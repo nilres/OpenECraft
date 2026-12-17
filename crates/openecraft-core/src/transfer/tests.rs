@@ -84,9 +84,11 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 
 #[test]
 fn definitions_the_target_lacks_come_with_the_page() {
-    let (src, page) = source();
+    let (mut src, page) = source();
+    src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();
     let mut to = target();
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert!(to.symbols.iter().all(|s| s.sort_key.is_empty()), "a place of the source says nothing here");
     // A symbol only the source has.
     assert_eq!(r.symbols, vec!["user:only_source".to_string()]);
     assert_eq!(to.symbol("user:only_source").unwrap().name, "Only in the source");
@@ -295,6 +297,25 @@ fn a_report_scheme_is_found_by_its_kind_and_name() {
     assert_eq!(r.schemes, ["Workshop"]);
     assert!(to.forms.schemes.iter().any(|s| s.name == "Workshop" && s.kind == terminals));
     assert_eq!(to.forms.schemes.len(), 2);
+}
+
+#[test]
+fn a_copied_report_page_brings_its_definition() {
+    use crate::model::forms::ReportDef;
+    let mut src = Project::new_default();
+    let def = |title: &str| ReportDef { name: "parts_by_number".into(), title: title.into(), ..Default::default() };
+    src.forms.report_defs = vec![def("Parts"), ReportDef { name: "unused".into(), ..Default::default() }];
+    let id = src.new_id();
+    src.pages.push(Page::new(id, "2", "Parts", PageKind::Report(ReportId::new("parts_by_number"))));
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    assert_eq!((r.report_defs.as_slice(), r.definitions()), (["parts_by_number".to_string()].as_slice(), 1));
+    assert_eq!(to.forms.report_defs, [def("Parts")]);
+    // The definition of that name the target has stays.
+    let mut to = Project::new_default();
+    to.forms.report_defs = vec![def("Own")];
+    assert!(copy_pages(&src, &[id], &mut to, 1).unwrap().report_defs.is_empty());
+    assert_eq!(to.forms.report_defs, [def("Own")]);
 }
 
 #[test]
@@ -770,6 +791,21 @@ fn duplicated_pages_drop_the_fixed_wire_numbers_the_project_uses() {
     assert_eq!((pg.wires[0].number.as_str(), pg.wires[0].number_fixed, pg.conn_defs[0].number.as_str()), ("W7", true, "W7"));
 }
 
+/// A definition point of a duplicated page is bound to the copy of its line.
+#[test]
+fn duplicated_definition_points_are_bound_to_the_copies_of_their_lines() {
+    let (mut prj, _) = across_pages();
+    let mut c = ConnDef { id: prj.new_id(), pos: p(60.0, 40.0), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    let line = c.line;
+    assert_ne!(line, 0);
+    prj.pages[0].conn_defs.push(c);
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let i = prj.pages[0].wires.iter().position(|w| w.id == line).unwrap();
+    assert_ne!(prj.pages[1].wires[i].id, line);
+    assert_eq!(prj.pages[1].conn_defs[0].line, prj.pages[1].wires[i].id);
+}
+
 #[test]
 fn connection_classes_the_target_lacks_come_with_their_wires() {
     use crate::potentials::ConnectionClass;
@@ -796,4 +832,21 @@ fn connection_classes_the_target_lacks_come_with_their_wires() {
     let mut names = r.connection_classes.clone();
     names.sort();
     assert_eq!(names, ["Safety", "Shared"]);
+}
+
+#[test]
+fn a_page_type_the_target_lacks_comes_with_its_page() {
+    use crate::model::page_types::PageType;
+    let (mut src, page) = source();
+    src.page_types.push(PageType { key: "draft".into(), name: "Draft".into(), base: "schematic".into(), ..Default::default() });
+    src.pages.iter_mut().find(|pg| pg.id == page).unwrap().type_key = "draft".into();
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.page_types, ["draft"]);
+    let copy = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    assert!(!to.analysed(copy), "a draft page stays out of the target's netlist");
+    // The target has the type now: a further copy takes it.
+    let r = copy_pages(&src, &[page], &mut to, 2).unwrap();
+    assert!(r.page_types.is_empty());
+    assert_eq!(to.page_types.len(), 1);
 }

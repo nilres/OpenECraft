@@ -158,7 +158,13 @@ Plant A/
 3. Unchanged files: their sections. Changed, added or removed files: read and parsed alone into their section (a
    page into a `Page`, a group file into its records, an area into its field, the index into page order and the
    small fields) and checked for merge markers (`integrity::check_markers`), as today only for changed files.
-   `Loaded::changed` names them as today.
+   `Loaded::changed` names them as today. *As built (PR 3):* PR 2 keeps everything but the pages in one section
+   (`sections::REST`), so a changed file other than a page or graphics file reads all files but the pages into that
+   section (`storage::join_rest`); a changed page file is its section as it stands (the files and the sections share
+   the store form in JSON), and the index always gives the page order. The cache written after an open takes its
+   sections from the files the same way (`sections::of_files`), not from the normalised project, which lacks what
+   nothing used at that moment. A section per record, area or library file
+   is left for later.
 4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
 5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others
    rebuilt (first version: all of them when any file changed); the save's tracking is filled from the stamps.
@@ -270,7 +276,9 @@ with a flipped bit are rebuilt without an error, a folder with the `.gitignore` 
 **PR 3 (M). Changed files patch the cache.** Section 3 steps 3 and 4. Tests: a checkout that changes three pages
 reads three files, a page added and one removed, the page order changed through the index, a group file changed by a
 merge, a structure row renamed in its file only changes the identifiers on every page, a file of an older layout
-reads every file, a file with merge markers is refused as today.
+reads every file, a file with merge markers is refused as today. As built: "reads three files" counts the page files
+(the index is read for the order at every patched open); a changed file outside `pages/` reads all files outside
+`pages/` (step 3).
 
 **PR 4 (M). Written in the background.** Section 5: the saved state, the job, the times, the writing program only,
 cancellation; the editor's open of a folder moves to a job too. Tests: the UI thread never waits on a slow file
@@ -439,6 +447,33 @@ Done-when 1 and 3 together.
 **PR 12 (S). Browser.** After the OPFS implementation of 3.30: the cache and the graphics source in the OPFS worker,
 `graphics_ready` answered from it. Tests in the web build: a reopen from OPFS uses the cache, a page shown loads one
 graphics file without blocking the frame.
+
+**As built (PR 12, the file system's side; plan 3.30, "As built (slice 3, the times of the snapshot)").** The
+mirror of the private file system (`fsys::mirror::MirrorFs`) reports change times: those the worker read of the
+files of a load (`File.lastModified`, snapshot version 3) and the page's clock for its own writes, never before a
+time loaded or written before. So `stamps::now` takes a time on a mirror, the stamps of a folder there hold without
+hashing and the open cache is written and read as on the desktop: a folder opened twice on a mirror is served from
+the cache the second time, and after a load of the page (the disk's times, not those of the page's writes) the
+first open hashes every file once, keeps the cache and takes the new stamps
+(`store::cache::tests::a_folder_on_the_mirror_of_the_browser_opens_from_the_cache`). The time the worker reports
+of a file is the later of `lastModified` and the time it recorded before it last wrote or moved the file
+(`/.openecraft-times`), so a stamp never holds for content written later even where a browser does not move
+`lastModified` on a write of an access handle; with the files' times ahead of the page's clock, the stamps stay
+racy (hashed, never stale) until the clock catches up (plan 3.30, "The worker's own times"). A worker that records
+nothing (a tab of an earlier build across a deploy, a site rolled back) can still leave a stamp holding for content it
+wrote with the same length where a browser does not move `lastModified`: the check of `lastModified` in a browser
+comes before the web editor's cache context (plan 3.30, "Writers that record nothing"); a page with a build ID asks
+for the worker of its build (`opfs.js?build=<ID>`). The stamps' safety with the worker's clock as close to the
+page's as in a browser is tested
+(`store::cache::tests::a_stamp_on_the_mirror_fails_for_a_file_the_worker_wrote_after_it`). Left of PR 12: the graphics
+source and `graphics_ready` in the OPFS worker (after PR 8 and 3.3; the mirror holds every file in memory today,
+pages on demand need the worker to keep size and time of a file not read and fetch its content), the open cache
+in the web editor, after that check in a browser (its autosave folder takes none, `ProjectFolderStore::without_copies`;
+the editor's own folders have the build ID and the kept record of the computer, whose ID is the secret),
+the cache written in the background (PR 4), the clock file of
+`stamps::now` (two changes for the worker per time taken, the file made and removed; the mirror could give `FileSystem::now` without a
+file), and the tests in the web build (a reopen from OPFS that uses the cache, a page shown that loads one
+graphics file without blocking the frame).
 
 **Conversion.** Neither item changes a project file or raises a layout. `folded.json` gains `"blake3"` (PR 1); a
 build before it reads the SHA-256 hashes as before. The cache is ignored by every older build.

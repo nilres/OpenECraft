@@ -89,5 +89,5 @@ fn unknown_fields_survive_open_and_save() {
     let (back, _, conv) = restore(&archive(&prj, &ArchiveOptions::default()).unwrap()).unwrap();
     assert!(conv.steps.is_empty());
     assert_eq!(json_of(&back), original, "archive");
-    assert_eq!(json_of(&unpack(&pack(&prj).unwrap()).unwrap()), original, "packed");
+    assert_eq!(json_of(&unpack(&pack(&prj)).unwrap()), original, "packed");
 }

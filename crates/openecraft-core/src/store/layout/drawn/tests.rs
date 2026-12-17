@@ -454,15 +454,16 @@ fn damaged(tag: &str) -> (Fs, PathBuf, Project) {
 fn writers_of_the_whole_project_fail_on_a_drawing_that_cannot_be_read() {
     let (fs, manifest, loaded) = damaged("damaged-writers");
     let page = graphics::path(loaded.pages[0].id);
-    assert!(loaded.try_to_json().is_err_and(|e| e.contains(&page)), ".oec");
+    assert!(loaded.checked_json().is_err_and(|e| e.contains(&page)), ".oec");
     assert_eq!(loaded.to_json(), "");
     let opts = crate::archive::ArchiveOptions { date: "2026-12-12".into(), ..Default::default() };
     assert!(crate::archive::archive_with(&loaded, &opts, Vec::new()).is_err_and(|e| e.contains(&page)), "an archive without a project");
-    assert!(crate::archive::pack(&loaded).is_err_and(|e| e.contains(&page)), "the packed project");
+    let packed = crate::archive::pack(&loaded);
+    assert!(crate::archive::not_packed(&packed) && packed.contains(&page), "the packed project");
     assert!(ProjectFolder::open_in(&fs, &manifest).unwrap().archive_with(&loaded, &opts, Vec::new()).is_err(), "the archive of the folder");
     let readable = drawn_project();
-    assert!(crate::archive::unpack(&crate::archive::pack(&readable).unwrap()).unwrap() == readable);
-    assert_eq!(readable.try_to_json().unwrap(), readable.to_json());
+    assert!(crate::archive::unpack(&crate::archive::pack(&readable)).unwrap() == readable);
+    assert_eq!(readable.checked_json().unwrap(), readable.to_json());
 }
 
 /// Review of PR 9: a drawing only an undo step holds that the folder saved before cannot give
@@ -502,4 +503,107 @@ fn a_rebound_drawing_leaves_the_old_folder() {
     let before = new.loaded();
     assert!(old.keep(loaded.pages[1].id));
     assert_eq!(new.loaded(), before, "the old folder loads none of them before it writes");
+}
+
+#[test]
+fn a_folder_that_is_gone_gives_no_empty_drawing_until_it_is_back() {
+    let prj = drawn_project();
+    let (fs, manifest, _store, mut loaded) = opened(&prj);
+    // The folder is moved, or its drive is gone: the file is not found, as a removed one.
+    let dir = manifest.parent().unwrap();
+    let (index, graphics_file) = (dir.join(INDEX_FILE), file(&manifest, prj.pages[0].id));
+    let (kept_index, kept) = (fs.read(&index).unwrap(), fs.read(&graphics_file).unwrap());
+    fs.remove_file(&index).unwrap();
+    fs.remove_file(&graphics_file).unwrap();
+    assert!(loaded.pages[0].graphics().is_empty() && loaded.pages[0].graphics_failed().is_some());
+    assert!(loaded.checked_json().is_err(), "a save as into a file does not write the page empty");
+    assert!(crate::archive::archive_with(&loaded, &Default::default(), Vec::new()).is_err(), "nor an archive");
+    assert!(ProjectFolder::create_at_in(&fs, Path::new("/mem/drawn/copy/Plant.oecproj"), &loaded).is_err(), "nor another folder");
+    // Back again: the page shown anew reads its file.
+    fs.write(&index, &kept_index).unwrap();
+    fs.write(&graphics_file, &kept).unwrap();
+    let page = loaded.pages[0].id;
+    assert!(loaded.retry_graphics(page));
+    assert_eq!(loaded.pages[0].graphics(), prj.pages[0].graphics());
+    assert!(!loaded.retry_graphics(page), "read: nothing to try again");
+}
+
+#[test]
+fn a_graphics_file_with_a_field_of_a_newer_version_is_joined_with_its_page_or_refused() {
+    let prj = drawn_project();
+    let (fs, manifest, _store, loaded) = opened(&prj);
+    let path = file(&manifest, prj.pages[0].id);
+    let mut value: serde_json::Value = serde_json::from_slice(&fs.read(&path).unwrap()).unwrap();
+    value["of_a_newer_version"] = serde_json::json!({ "a": 1 });
+    fs.write(&path, &serde_json::to_vec_pretty(&value).unwrap()).unwrap();
+    // Changed after the open: read without the field, an edit would write the file without it.
+    assert!(loaded.pages[0].graphics().is_empty());
+    assert!(loaded.pages[0].graphics_failed().is_some_and(|e| e.contains(&graphics::path(prj.pages[0].id))));
+    // The open takes the whole file into the page.
+    let again = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    assert!(again.pages[0].graphics_on_disk().is_none());
+    assert_eq!(again.pages[0].graphics(), prj.pages[0].graphics());
+    assert!(again.pages[1..].iter().all(|pg| pg.graphics_on_disk().is_some()), "the other drawings stay on disk");
+}
+
+#[test]
+fn a_fold_loads_no_drawing_and_writes_no_graphics_file() {
+    use crate::changes::{ChangeSet, Input};
+    let prj = drawn_project();
+    let (fs, manifest, mut store, loaded) = opened(&prj);
+    let mut edited = loaded.clone();
+    edited.pages[1].name.push_str(" (edited)");
+    let changes = store.touched(&loaded, &edited, &ChangeSet([Input::Page(edited.pages[1].id)].into())).unwrap();
+    assert_eq!(changes.pages.keys().cloned().collect::<Vec<_>>(), [format!("pages/{}.json", edited.pages[1].id)]);
+    assert!(changes.removed.is_empty(), "{:?}", changes.removed);
+    store.commit_counted(&changes).unwrap();
+    assert_eq!(graphics_of(&store).loaded(), 0);
+    assert!(ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project == edited);
+}
+
+#[test]
+fn a_patched_open_cache_keeps_the_drawings_on_disk() {
+    let prj = drawn_project();
+    let fs: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/patched/plant/Plant.oecproj");
+    let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+    folder.cache = super::super::CacheFor::Given(super::super::Context::new(b"secret", "build"));
+    folder.open_project(true).unwrap();
+    let page = manifest.parent().unwrap().join(format!("pages/{}.json", prj.pages[0].id));
+    let text = String::from_utf8(fs.read(&page).unwrap()).unwrap().replacen("\"name\": \"", "\"name\": \"Renamed ", 1);
+    fs.write(&page, text.as_bytes()).unwrap();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, super::super::Opened::Patched);
+    assert!(loaded.project.pages.iter().all(|pg| pg.graphics_on_disk().is_some() && pg.graphics_if_loaded().is_none()));
+    assert_eq!(folder.graphics().loaded(), 0);
+    assert_eq!(loaded.project.pages[0].graphics(), prj.pages[0].graphics());
+}
+
+#[test]
+fn the_copies_of_a_page_read_its_file_once_after_their_drawings_went() {
+    let (_, _, store, mut loaded) = opened(&drawn_project());
+    let source = graphics_of(&store);
+    let of: Arc<dyn GraphicsSource> = source.clone();
+    loaded.pages[0].graphics();
+    let mut committed = loaded.clone();
+    assert!(loaded.pages[0].unload_graphics(&of) && committed.pages[0].unload_graphics(&of));
+    loaded.pages[0].graphics();
+    assert!(committed.pages[0].graphics_if_loaded().is_some(), "they share the drawing again");
+    assert_eq!(source.loaded(), 2);
+}
+
+#[test]
+fn no_drawing_goes_while_a_step_of_a_fold_is_stopped() {
+    let (_, _, mut store, loaded) = opened(&drawn_project());
+    let source = graphics_of(&store);
+    let of: Arc<dyn GraphicsSource> = source.clone();
+    let mut shown = loaded.clone();
+    shown.pages[0].graphics();
+    source.set_stopped(true);
+    assert!(!shown.pages[0].unload_graphics(&of), "its file may not be in place yet");
+    // The next save finishes the step first.
+    let mut edited = loaded.clone();
+    edited.pages[1].name.push_str(" (edited)");
+    commit(&mut store, &loaded, &edited);
+    assert!(shown.pages[0].unload_graphics(&of));
 }

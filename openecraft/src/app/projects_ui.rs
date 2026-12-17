@@ -258,11 +258,10 @@ impl App {
         let scope = self.projects_ui.copy_scope;
         // The copy of an archive with a PDF gets a PDF again.
         let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
-        let reports: Vec<_> = self.plugins.reports().cloned().collect();
         let mut log = Vec::new();
         for path in paths {
             // The whole path: projects of the same name in different folders are told apart.
-            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &reports) {
+            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &|p| self.plugins.reports_of(p)) {
                 Ok(to) => log.push(tr_fmt!("{}: copied to {}", path, to.display())),
                 Err(e) => log.push(format!("{path}: {e}")),
             }
@@ -295,7 +294,7 @@ impl App {
                 }
                 continue;
             }
-            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, openecraft_analysis::reports::builtin()))) {
+            match b.apply_on_disk(&path, &date, true, Some((openecraft_pdf::pdf::document_with, &|p: &openecraft_core::model::Project| self.plugins.reports_of(p)))) {
                 Ok((c, Some(entry))) => {
                     log.push(tr_fmt!("{}: {} changes saved", name, c.len()));
                     self.projects_ui.db.upsert(entry);
@@ -404,7 +403,7 @@ impl App {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
-        match self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
+        match sub.checked_json().and_then(|json| self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &json)) {
             Ok(Some(path)) => {
                 let step = Step::Extract { name: st.sub_name.clone(), description: st.sub_description.clone(), pages, date };
                 if let Err(e) = projects_step(&mut self.session, &self.plugins, step) {

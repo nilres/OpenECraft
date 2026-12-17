@@ -103,6 +103,11 @@ fn xy(q: P) -> String {
     format!("{:.0} / {:.0}", q.x, q.y)
 }
 
+/// The function a further placement shows, by its item id; empty for a function.
+fn placement_of(s: &SymbolInst) -> String {
+    if s.is_placement() { format!("#{}", s.function) } else { String::new() }
+}
+
 fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
     let mut d = changed(&[
         (tr_const!("Symbol"), o.sym.clone(), n.sym.clone()),
@@ -114,6 +119,7 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Position"), xy(o.pos), xy(n.pos)),
         (tr_const!("Rotation"), format!("{}°", o.rot as u32 * 90), format!("{}°", n.rot as u32 * 90)),
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
+        (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
     ]);
     let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();
@@ -192,6 +198,12 @@ fn diff<T: PartialEq>(old: &[T], new: &[T], k: &Kind<T>, out: &mut Vec<Change>) 
 
 fn no_details<T>(_: &T, _: &T) -> Vec<Detail> {
     Vec::new()
+}
+
+/// Definition points without the binding to their line: it follows from the wires and the places,
+/// and a revision stored by an older build has none.
+fn unbound(points: &[ConnDef]) -> Vec<ConnDef> {
+    points.iter().map(|c| ConnDef { line: 0, t: 0.0, ..c.clone() }).collect()
 }
 
 fn mid(a: P, b: P) -> P {
@@ -316,7 +328,7 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
                 changes.extend(dd.dimension_changes.iter().cloned());
                 changes.extend(dd.image_changes.iter().cloned());
                 let conn = Kind { what: "Connection definition point", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (String::new(), c.pos), details: &no_details };
-                diff(&o.conn_defs, &n.conn_defs, &conn, &mut changes);
+                diff(&unbound(&o.conn_defs), &unbound(&n.conn_defs), &conn, &mut changes);
                 let cable = Kind { what: "Cable definition", id: &|c: &CableDef| c.id, describe: &|c: &CableDef| (c.cable.clone(), mid(c.a, c.b)), details: &no_details };
                 diff(&o.cable_defs, &n.cable_defs, &cable, &mut changes);
                 let tee = Kind { what: "T-junction", id: &|j: &Junction| j.id, describe: &|j: &Junction| (String::new(), j.pos), details: &no_details };
@@ -473,7 +485,7 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
 pub fn change_in_next_revision<R>(prj: &mut Project, start: bool, date: &str, mut f: impl FnMut(&mut Project) -> Result<R, String>) -> Result<R, String> {
     use crate::model::released;
     released::clear();
-    let author = prj.info.creator.clone();
+    let author = crate::settings::signer(&[], &prj.info.creator);
     let mut work = prj.clone();
     let error = match f(&mut work) {
         Ok(done) => {
@@ -616,6 +628,7 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
     let unlocked = |pages: &[Page]| pages.iter().map(|p| {
         let mut p = p.clone();
         p.locked = false;
+        p.conn_defs = unbound(&p.conn_defs);
         p
     }).collect::<Vec<_>>();
     if prj.revisions[i].state == State::InReview && unlocked(&prj.revisions[i].pages.0) != unlocked(&crate::properties::pages_with_rows(prj)) {

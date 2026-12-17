@@ -136,7 +136,7 @@ fn report_names_replace_the_variant_names_of_format_1() {
 #[test]
 fn packed_projects_are_small_and_read_back() {
     let prj = crate::sample::demo_project();
-    let packed = pack(&prj).unwrap();
+    let packed = pack(&prj);
     assert!(packed.len() * 4 < prj.to_json().len(), "{} vs {}", packed.len(), prj.to_json().len());
     assert_eq!(unpack(&packed).unwrap().pages.len(), prj.pages.len());
     assert!(unpack("{}").is_err());
@@ -213,6 +213,27 @@ fn the_steps_of_each_fixture_are_reported() {
     assert_eq!(steps(6), vec!["13 structure identifiers of report blocks and pre-planning saved as row ids".to_string()]);
     let (prj, _) = convert(FIXTURES[3].1).unwrap();
     assert_eq!(prj.devices["-M1"].values.keys().map(String::as_str).collect::<Vec<_>>(), ["device.technical"]);
+}
+
+/// A file of a build before 2.20 has definition points without `line` / `t`: they are
+/// bound by their place when it is read, a point on no wire stays unbound, and the
+/// file written again keeps `pos` beside the binding for such a build.
+#[test]
+fn definition_points_without_a_line_are_bound_on_open() {
+    let (prj, conv) = read_project(include_bytes!("fixtures/unbound-points.oec")).unwrap();
+    assert!(conv.steps.is_empty(), "{:?}", conv.steps);
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!((points[0].line, points[0].t), (2, 0.25));
+    assert_eq!(points[1].line, 0);
+    let text = prj.to_json();
+    assert!(text.contains("\"line\": 2") && text.contains("\"pos\""), "{text}");
+    let (again, conv) = read_project(text.as_bytes()).unwrap();
+    assert!(conv.steps.is_empty() && again == prj);
+    // An older build drops the binding: the next open binds the point again.
+    let mut old: serde_json::Value = serde_json::from_str(&text).unwrap();
+    old["pages"][0]["conn_defs"][0].as_object_mut().unwrap().retain(|k, _| k != "line" && k != "t");
+    let (rebound, _) = read_project(old.to_string().as_bytes()).unwrap();
+    assert_eq!(rebound.pages[0].conn_defs, prj.pages[0].conn_defs);
 }
 
 /// The JSON of a project with a field no version knows at every level that keeps
@@ -363,7 +384,7 @@ fn every_reader_refuses_a_newer_format() {
     // A recovery copy.
     let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(text.as_bytes(), 6)));
     refused(unpack(&packed).unwrap_err());
-    assert_eq!(unpack(&pack(&prj).unwrap()).unwrap().format, FORMAT);
+    assert_eq!(unpack(&pack(&prj)).unwrap().format, FORMAT);
 }
 
 #[test]
@@ -473,4 +494,55 @@ fn only_a_project_with_regions_is_written_in_the_newest_format() {
     assert!(!conv.converted() && !back.standards.libraries.is_empty());
     standards.pages[0].regions.push(region());
     assert_eq!(standards.file_format(), NEWEST_FORMAT);
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl crate::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(crate::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_is_not_packed_or_archived_without_it() {
+    let mut prj = demo_project();
+    assert!(!not_packed(&pack(&prj)));
+    let summary = prj.pages[0].graphics().summary();
+    prj.pages[0].put_on_disk(std::sync::Arc::new(Damaged), "h".into(), summary);
+    let packed = pack(&prj);
+    assert!(not_packed(&packed));
+    assert!(unpack(&packed).is_err_and(|e| e.contains("damaged")), "the reason is told");
+    assert!(archive_with(&prj, &ArchiveOptions::default(), Vec::new()).is_err_and(|e| e.contains("damaged")));
+}
+
+/// In a file written before points had a line the wires held the number shown: a point that
+/// says otherwise (renumbered or typed since) gives way, in the revisions too.
+#[test]
+fn points_of_an_older_file_take_the_number_shown() {
+    use crate::geom::p;
+    use crate::model::{revision::{Revision, Snapshot}, ConnDef, Project, Wire};
+    let mut prj = Project::default();
+    // Wire number, set by hand, number of the point, number it has to give.
+    let cases = [("5", true, "W7", "5"), ("6", false, "W8", ""), ("", false, "W9", "W9"), ("W4", true, "W4", "W4")];
+    for (i, (wire, fixed, point, _)) in cases.into_iter().enumerate() {
+        let (id, y) = (10 + i as u64, 20.0 + 20.0 * i as f32);
+        prj.pages[0].wires.push(Wire { id, a: p(20.0, y), b: p(60.0, y), number: wire.into(), number_fixed: fixed, ..Default::default() });
+        prj.pages[0].conn_defs.push(ConnDef { id: 20 + i as u64, pos: p(40.0, y), number: point.into(), ..Default::default() });
+    }
+    prj.revisions.push(Revision { name: "A".into(), pages: Snapshot(std::sync::Arc::new(prj.pages.clone())), ..Default::default() });
+    let (read, _) = read_project(prj.to_json().as_bytes()).unwrap();
+    let want = cases.map(|c| c.3);
+    for page in [&read.pages[0], &read.revisions[0].pages.0[0]] {
+        assert_eq!(page.conn_defs.iter().map(|c| c.number.as_str()).collect::<Vec<_>>(), want);
+    }
+    let open = crate::netlist::Netlist::build(&read, false);
+    let shown = crate::wirenum::wire_numbers(&read, &open, None);
+    assert_eq!([10, 11, 12, 13].map(|id| shown[&id].as_str()), ["5", "6", "W9", "W4"]);
+    // A bound point is read before its wire and stays as it is.
+    let mut bound = read.clone();
+    bound.pages[0].conn_defs[0].number = "W7".into();
+    let (again, _) = read_project(bound.to_json().as_bytes()).unwrap();
+    assert_eq!(again.pages[0].conn_defs[0].number, "W7");
 }
