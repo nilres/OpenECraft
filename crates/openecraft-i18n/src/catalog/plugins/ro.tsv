@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: capătul superior / stâng al liniei merge transversal spre brațul drept / inferior · 2: spre brațul stâng / superior (implicit 2)
 A cable definition needs a start and an end point	O definire de cablu necesită un punct de start și unul final
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	O jaluzea uzuală: screen, roller_blind, blackout, venetian_25 sau louvres_80
+A connection needs two different connection points	O conexiune are nevoie de două puncte de conexiune diferite
 A copper bar needs at least one segment	O bară de cupru necesită cel puțin un segment
 A mounting plane cannot be parallel to {}	Un plan de montaj nu poate fi paralel cu {}
 A new formula {} needs its formula	O formulă nouă {} are nevoie de formula sa
@@ -334,6 +335,7 @@ Draw wires in their colour	Desenare conductoare în culoarea lor
 Draw wires to the connection points facing its free arms	Desenează fire către punctele de conexiune aflate în fața brațelor sale libere
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Scara desenului: lungimea reală pe milimetru pe pagină, de ex. 50 pentru 1 : 50 (dimensiunile formelor, cote noi)
 Draws a circuit from a description on a new page	Desenează un circuit după o descriere pe o pagină nouă
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Desenează încă o dată o funcție a unui dispozitiv, de ex. monofilar sau pe o pagină de prezentare generală: noul simbol afișează datele ei. O funcție desenată doar monofilar își primește astfel simbolul multifilar. Tipul de reprezentare rezultă din pagină și din simbol. Cu enclosure în loc de page și symbol plasează dispozitivul unei funcții principale în amplasarea în tablou
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Desenează o pagină ca SVG așa cum o arată previzualizarea; opțiuni: alb-negru, centrată pe elemente, cu elementele straturilor care nu se tipăresc, fără referințe încrucișate (fiecare dezactivată implicit)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Desenează o regiune cu un contur de orice formă: dispozitivele a căror funcție principală se află în ea preiau identificatorii ei de structură în locul celor ai paginii
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Desenează un conductor între două puncte de conexiune, de ex. -K1:A1 la -S1:14 (#id:pin pentru cele ambigue, numele pentru potențiale, 1, 2… pentru punctele fără denumire)
@@ -370,6 +372,7 @@ End holes from the bar end as a multiple of the width	Găurile de capăt de la c
 End: device tag and connection point, e.g. -S1:14	Sfârșit: identificator de dispozitiv și punct de conexiune, de ex. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Cale de evacuare: id-ul ei așa cum îl arată calculate_emergency_lighting
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Inversează sursa și destinația unei conexiuni într-un singur pas; terminațiile și celelalte date ale fiecărui capăt rămân la punctul său de conexiune
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Înlocuiește simbolul unei plasări cu unul cu același număr de puncte de conexiune; datele și conductoarele rămân. update_symbol acceptă și unul cu alt număr
 Explain a page	Explică o pagină
 Explains the circuits and devices of a page	Explică circuitele și dispozitivele unei pagini
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportă proiectul într-un format din list_exports; formatele binare (dwg, jt) necesită un fișier de ieșire
@@ -539,8 +542,12 @@ Invalid view definition: {}	Definiție de vizualizare nevalidă: {}
 It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
 Item id	ID element
 Item id of the frame	Id-ul elementului cadrului
+Item id of the symbol (list_placements)	ID-ul de element al simbolului (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	ID-ul de element al simbolului funcției sau al uneia dintre plasările ei (list_placements)
+Item id of the symbol or the panel item (list_placements)	ID-ul de element al simbolului sau al elementului din amplasarea în tablou (list_placements)
 Item ids	ID-uri elemente
 Item numbers	Numere de element
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Elementul {} se află în dispunerea tabloului: modificați-l cu set_panel_item sau place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elemente desenate selectate, pe care le arată centre_view (în editor: implicit selecția)
 Its name	Numele său
 Jumper number	Număr de punte
@@ -709,6 +716,7 @@ Machine of the copper bars	Mașina pentru barele de cupru
 Machine of the sheet metal faces	Mașina pentru fețele din tablă
 Machine {} is in use	Mașina {} este în uz
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Factor de mentenanță: ponderea luminii care rămâne cu lămpi îmbătrânite și suprafețe murdare, peste 0 până la 1 (implicit 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Face dintr-o funcție funcția principală a dispozitivului ei: celelalte simboluri de funcție principală ale acestuia devin auxiliare
 Makes pages or page items content of a project option	Face din pagini sau elemente de pagină conținutul unei opțiuni de proiect
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Face din firele de la pinii unui conector conductorii unui cablu plat (panglică): pinul n primește conductorul n, ca la conectorii IDC
 Manufacturer to prefer	Producător preferat
@@ -742,6 +750,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Mută un pin al unui conector înaintea altui pin; nu se renumerotează nimic
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Mută o coloană afișată a unui formular de raport înaintea altei coloane afișate; coloanele ascunse rămân ascunse
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Mută un identificator de structură printre identificatorii nivelului său sau un cod al unui aspect de pagină printre coduri; nimic nu este renumerotat
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Mută un simbol al unui dispozitiv, și pe altă pagină: își păstrează ID-ul, identificatorul și legăturile; conductoarele paginii părăsite rămân acolo. Pe aceeași pagină, move_items mută mai multe elemente
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Mută un simbol al bibliotecii proiectului înaintea altui simbol din biblioteca sa în centrul de inserare; se schimbă doar cheile de sortare
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Mută o bornă înaintea altei borne din șirul ei; într-un șir cu niveluri pe simboluri se mută tot blocul; nu se renumerotează nimic
 Moves an air-termination rod, changes its height, renames or removes it	Mută o tijă de captare, îi modifică înălțimea, o redenumește sau o elimină
@@ -948,6 +957,7 @@ Page name (default: all pages)	Numele paginii (implicit: toate paginile)
 Page name (default: next number)	Nume pagină (implicit: următorul număr)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina țintei: full (implicit) sau local (număr în secțiune dacă ambele pagini sunt în aceeași secțiune)
 Page template (list_page_templates) instead of kind	Șablon de pagină (list_page_templates) în locul lui kind
+Page to move it to (default: its page)	Pagina pe care se mută (implicit: pagina sa)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} nu poate primi tipul de pagină {}: nu se bazează pe tipul felului ei ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} conține funcții, pe care un tip de pagină grafic nu le acceptă: {}
 Page {} is generated and cannot be edited	Pagina {} este generată și nu poate fi editată
@@ -957,6 +967,7 @@ Panel manufacturing	Fabricarea tablourilor
 Panel of a field grid: with its plastic cover (false: taken off)	Panou al unei grile de câmpuri: cu capacul din plastic (false: scos)
 Paper height in mm (custom paper)	Înălțimea hârtiei în mm (format personalizat)
 Paper width in mm (custom paper)	Lățimea hârtiei în mm (format personalizat)
+Parameter {} does not go with {}	Parametrul {} nu se folosește împreună cu {}
 Parameters of the prompt	Parametrii promptului
 Part lifecycle	Ciclul de viață al articolului
 Part number of a luminaire for the ceiling	Numărul articolului unui corp de iluminat de tavan
@@ -996,7 +1007,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plasează o piesă T direcționată unde se întâlnesc trei fire: indică aparatul de la care pornesc cele două fire ale conexiunii (sursa) și ordinea țintelor lor, în locul ordinii din schemă
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plasează o încrucișare direcționată unde două fire se încrucișează: le leagă, iar fiecare capăt al liniei sale este cablat întâi drept înainte, apoi spre un braț transversal
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Plasează un articol pe o pagină: simbolul funcției sale principale cu denumirile punctelor de conexiune, ca dispozitiv nou căruia i se atribuie articolul (articolele proiectului și catalogul exemplu)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plasează un simbol pe o pagină. Fără identificator se folosește următorul liber; contactele auxiliare primesc următoarele numere de contact libere ale dispozitivului lor
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plasează un simbol pe o pagină ca funcție de sine stătătoare; place_function desenează încă o dată una existentă. Fără identificator se folosește următorul liber; contactele auxiliare primesc următoarele numere de contact libere ale dispozitivului lor
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plasează o carcasă (+CAB1), un dispozitiv (-M1) sau un loc al mașinii (+M1) la un nod al rețelei de trasee
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plasează un accesoriu de carcasă (ventilator, filtru, presetupă, lampă, mâner, bară PE) pe o față
 Places of the group (0 = not limited)	Locurile grupului (0 = nelimitat)
@@ -1119,6 +1130,7 @@ Removes a report block; the pages it generated stay	Elimină un bloc de raport; 
 Removes a routing path or reservation	Elimină o cale de pozare sau o rezervare
 Removes a segment with everything below it	Elimină un segment cu tot ce se află sub el
 Removes a station; its cards stay unassigned, its bus connections are removed	Elimină o stație; cardurile sale rămân neatribuite, conexiunile sale de magistrală sunt eliminate
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Elimină un simbol al unui dispozitiv. Dacă acesta conține datele funcției sale, o plasare suplimentară le preia; singura plasare a unei funcții principale nu se elimină (delete_device șterge dispozitivul). Elimină și un dispozitiv din amplasarea în tablou
 Removes a user property with all its values and placements	Elimină o proprietate de utilizator cu toate valorile și plasările sale
 Removes the bus connection of a port	Elimină conexiunea de magistrală a unui port
 Removes the bus system with its connections	Elimină sistemul de magistrală cu conexiunile sale
@@ -1609,6 +1621,8 @@ Wire numbering and wiring marks	Numerotarea conductoarelor și marcaje de cablar
 Wire type, e.g. H07V-K	Tip de conductor, de ex. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Fire care se încrucișează fără conexiune: none, arc, bridge sau gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Conductoare prea subțiri pentru dispozitivul lor de protecție și căderea de tensiune a cablurilor (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Cu line 0: punctul de conexiune spre care duce conexiunea, <id simbol>:<index pin>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Cu line 0: punctul de conexiune din care pornește conexiunea, <id simbol>:<index pin>
 With the daylight factor of every point of the grid	Cu factorul de lumină naturală al fiecărui punct al grilei
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Cuvinte de căutat în titlurile, numele și termenii de căutare (standarde precum VDE 0100-600) ale rapoartelor
 Working area in x, mm	Zonă de lucru pe x, mm

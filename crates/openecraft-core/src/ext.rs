@@ -153,7 +153,7 @@ pub struct Command {
     /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
     pub ctx: Option<Arc<CtxFn>>,
     /// The command reads the project (the default). One that only reads shipped data
-    /// ([`Registry::without_project`]) runs in the editor (File › Start), on the command line
+    /// ([`Registry::without_project`]) runs in the editor (without an open project), on the command line
     /// and in the MCP server before a project is open, on an empty project; only a command
     /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
     pub needs_project: bool,

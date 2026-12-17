@@ -138,6 +138,7 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
         // Device tags (renamed when placed) and hidden ids of the old symbols by symbol and place.
         let old_tags: Vec<(String, crate::geom::P, String, u64)> =
             prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && !s.tag.is_empty()).map(|s| (s.sym.clone(), s.pos - at, s.tag.clone(), s.id)).collect();
+        let auxiliary: std::collections::BTreeSet<u64> = prj.pages[pi].symbols.iter().filter(|s| old.contains(&s.id) && s.auxiliary).map(|s| s.id).collect();
         ops::delete(&mut prj.pages[pi], &old);
         let ids = ops::paste(prj, pi, &clip, at);
         let mut new = std::collections::BTreeMap::new();
@@ -148,6 +149,14 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
                 new.insert(*old, s.id);
             }
         }
+        // An auxiliary function stays one beside the main function of its device outside the box.
+        let mains: std::collections::BTreeSet<String> = if auxiliary.is_empty() {
+            Default::default()
+        } else {
+            prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| !ids.contains(&s.id) && !s.auxiliary && crate::placements::draws_main(prj, s)).map(|s| s.tag.clone()).collect()
+        };
+        let again: std::collections::BTreeSet<u64> = auxiliary.iter().filter_map(|id| new.get(id)).copied().collect();
+        prj.pages[pi].symbols.iter_mut().filter(|s| again.contains(&s.id) && mains.contains(&s.tag)).for_each(|s| s.auxiliary = true);
         // Further placements of the replaced functions, in the box and elsewhere, stay theirs.
         crate::placements::renumbered(prj, &new);
         let wires = if m.autoconnect { routing::apply_autoconnect_to(prj, pi, &ids, Some(&ids)) } else { Vec::new() };

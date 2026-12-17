@@ -54,7 +54,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referentietekening is de koppeling met haar bestand kwijt: koppel haar opnieuw.
 1 symbol of the plugins added to the project library	1 symbool van de plug-ins aan de projectbibliotheek toegevoegd
 1 window	1 raam
-1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
+1. File › New creates a project (or open the demo from the welcome page).	1. Bestand › Nieuw maakt een project (of open de demo via de startpagina).
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -542,7 +542,7 @@ Closed / filled	Gesloten / gevuld
 Closed curve	Gesloten kromme
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
-Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
+Closes the project, asking to save unsaved changes, and shows the welcome page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Codestap
 Codes of the classes	Codes van de klassen
@@ -991,6 +991,7 @@ Every command of the editor and of the plugins by name	Elke opdracht van de edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
@@ -1054,8 +1055,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Bestandsnaam
 File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Bestand › Begin bij elke start: recente projecten, de demo- en voorbeeldprojecten en de projecten van de projectserver
-File › Start: new, recent, demo and example projects and the tutorial	Bestand › Begin: nieuwe, recente, demo- en voorbeeldprojecten en de tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
@@ -2657,7 +2656,7 @@ Show the pane below its tabs	Het deelvenster onder zijn tabbladen tonen
 Show the pane beside its tabs	Het deelvenster naast zijn tabbladen tonen
 Show the pane in a window of its own, to move to another monitor and maximize	Het deelvenster in een eigen venster tonen, om naar een andere monitor te verplaatsen en te maximaliseren
 Show the ribbon	Het lint tonen
-Show the start page	De startpagina tonen
+Show the welcome page	De startpagina tonen
 Show this wire	Deze draad weergeven
 Show who may use the project	Weergeven wie het project mag gebruiken
 Shown	Getoond
@@ -3297,6 +3296,7 @@ Weather	Weer
 Weather file …	Weerbestand …
 Web at cutouts	Brug bij uitsparingen
 Web between holes	Brug tussen boringen
+Welcome page	Startpagina
 Welcome to OpenECraft	Welkom bij OpenECraft
 What is new	Nieuw
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Wat in de kastlay-out of de 3D-weergave geselecteerd is, op zijn pagina van het schema: de hoofdfunctie van een apparaat, de draden van een verbinding, de aders van een kabel
@@ -3452,7 +3452,9 @@ e.g. round(POWER_KW * 2, 1)	bijv. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	bijv. draad te kort, klem ontbreekt
 empty	leeg
 female	bus
+from the definition point on page {}	van het definitiepunt op pagina {}
 from the parts	uit de artikelen
+from the wire	van de draad
 given	vast
 horizontal	horizontaal
 if	als

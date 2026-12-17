@@ -79,6 +79,7 @@ Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the subproject first	Aktivér først option {} i delprojektet
 Activate option {} in the target project first	Aktivér først option {} i målprojektet
+Active representation types	Aktive repræsentationstyper
 Actuated by	Aktiveret af
 Actuation	Aktivering
 Actuator type	Aktuatortype
@@ -339,7 +340,6 @@ Conductors selected for current-carrying capacity and voltage drop	Ledere valgt 
 Conduit	Installationsrør
 Connected	Tilsluttet
 Connection definition point on page {} is not on a wire	Forbindelsesdefinitionspunktet på side {} ligger ikke på en ledning
-Connection definitions	Forbindelsesdefinitioner
 Connection list	Forbindelsesliste
 Connection point descriptions	Beskrivelser af tilslutningspunkter
 Connection point {} is in more than one pair the current passes through	Tilslutningspunktet {} indgår i mere end ét par, som strømmen løber igennem
@@ -350,6 +350,7 @@ Connection symbols	Forbindelsessymboler
 Connection type	Tilslutningstype
 Connection {}	Forbindelse {}
 Connection {} has contradicting connection definition points	Forbindelsen {} har modstridende forbindelsesdefinitionspunkter
+Connection {} is drawn: its planned definition point on page {} is not read	Forbindelsen {} er tegnet: dens planlagte definitionspunkt på side {} læses ikke
 Connections of the conductors	Ledernes forbindelser
 Connector pin-outs and flat cables	Stikforbindelsers benforbindelse og fladkabler
 Connector pin-outs: mating faces and pin tables (SVG)	Stikforbindelsers benforbindelse: stiksider og bentabeller (SVG)
@@ -470,6 +471,7 @@ Daylight: the room has no window to the sky, asked for {}	Dagslys: rummet har in
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter uden ledning
+Definition points that contradict each other	Definitionspunkter, der modsiger hinanden
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -1475,6 +1477,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Side {} 
 Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
+Page {} takes no placements of functions: its symbols are graphics	Side {} accepterer ingen placeringer af funktioner: dens symboler er grafik
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Side {}: en strukturbetegnelse på siden, i en strukturboks eller i et område henviser til række {}, som filen mangler: angiv den igen
 Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke længere
 Page {}: mounting layout pages stay in the main project	Side {}: sider med monteringslayout forbliver i hovedprojektet
@@ -1763,6 +1766,7 @@ Report form	Rapportformular
 Report kind	Rapporttype
 Report pages	Rapportsider
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst
+Representation types	Repræsentationstyper
 Residual current circuit breaker 1-pole + N (RCBO)	Fejlstrømsafbryder med overstrømsbeskyttelse 1-polet + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Fejlstrømsafbryder med overstrømsbeskyttelse 2-polet (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Fejlstrømsafbryder med overstrømsbeskyttelse 3-polet + N (RCBO)
@@ -2090,6 +2094,7 @@ Switches / Sensors	Afbrydere / sensorer
 Switches, pushbuttons	Afbrydere, trykknapper
 Switching frequency	Koblingshyppighed
 Switching output	Koblingsudgang
+Symbol {} belongs to no device: it is no placement of a function	Symbol {} hører ikke til nogen enhed: det er ikke en placering af en funktion
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Symboler som enkelte linjer og tekster i stedet for blokke med enhedsbetegnelser og tilslutningspunkter som attributter
 Syntax error in the formula at {}	Syntaksfejl i formlen ved {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	T-stykket på side {} passer ikke til sine ledere: det kræver en leder i dets retning, to på tværs og intet tilslutningspunkt der
@@ -2253,6 +2258,7 @@ The reference drawing has no scale	Referencetegningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Relækredsløbet fra niveau 2 indbygget i et skab med to monteringsniveauer: automatsikring og klemrække på monteringspladen, relæet på en plade på afstandsbolte foran den med egen monteringsskinne og kabelkanal, trykknapper og lamper i døren; ledningerne mellem de to niveauer føres i 3D rundt om pladen og giver deres længder, pladen har sit eget boremønster, og dens afstandsbolte bores i monteringspladen.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapportdefinitionen bruger {}, som denne version af OpenECraft ikke kender: den kræver muligvis en nyere version
 The report step {} gave a row with {} values for {} columns	Rapporttrinnet {} gav en række med {} værdier til {} kolonner
+The representation type {} is not active in this project	Repræsentationstypen {} er ikke aktiv i dette projekt
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Den krævede belysningsstyrke kan ikke være negativ, jævnheden ligger mellem 0 og 1
 The result of a format needs at least one part	Resultatet af et format skal have mindst én del
 The revision is already released	Revisionen er allerede frigivet
@@ -2399,6 +2405,8 @@ Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
+Unknown report step: {}	Ukendt rapporttrin: {}
+Unknown representation type: {}	Ukendt repræsentationstype: {}
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'
@@ -2864,6 +2872,8 @@ yellow	gul
 {}: string {} of PV array {}: {} is no device with PV input data	{}: streng {} i solcelleanlæg {}: {} er ingen enhed med PV-indgangsdata
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: dens frie kant ville ramme skabets side
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: svingramme {} kan ikke svinge ud: {} på dens bagside ville ramme skabets side
+{}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} tegner ingen hovedfunktion; udskift symbolet først
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} tilslutningspunkter, det tegnede symbol har {}
 {}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
@@ -2878,12 +2888,17 @@ yellow	gul
 {}: the busbar {} of earth electrode {} does not exist	{}: skinnen {} til jordelektrode {} findes ikke
 {}: the class {} has the letter code {} in {}	{}: klassen {} har bogstavkoden {} i {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: udskæringen til {} går hen over fugen mellem dørfløjene og skæres i hånden
+{}: the device has its main function at symbol {}; place that function instead	{}: apparatets hovedfunktion er ved symbol {}; placer den funktion i stedet
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: enheden har ingen hovedfunktion at placere i tavlelayoutet; brug place_panel_device
 {}: the device {} of PV array {} does not exist	{}: enheden {} for solcelleanlæg {} findes ikke
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: udstyret på samleskinnesystemet {} trækker {} A med samtidighedsfaktoren {}, over dets mærkestrøm {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: jordskinnen {} for solcellefelt {} findes ikke
 {}: the freestanding PV array {} stands on {}	{}: det jordmonterede solcellefelt {} står på {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: de jordmonterede solcellefelter {} og {} overlapper hinanden
-{}: the function has a single-line placement already	{}: funktionen har allerede en enstreget placering
+{}: the function is already placed as {} in enclosure {}	{}: funktionen er allerede placeret som {} i kapsling {}
+{}: the function is already placed as {} on page {}	{}: funktionen er allerede placeret som {} på side {}
+{}: the function is in no representation that can hold the main function	{}: funktionen er ikke i nogen repræsentation, der kan indeholde hovedfunktionen
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: selve funktionen kan ikke tegnes på oversigtsside {}; placér den der med place_function
 {}: the function texts of the two symbols differ	{}: de to symbolers funktionstekster er forskellige
 {}: the further designation {} is not a reference designation	{}: den yderligere betegnelse {} er ikke en referencebetegnelse
 {}: the further designation {} is the tag of another device	{}: den yderligere betegnelse {} er mærkningen af en anden enhed
@@ -2893,12 +2908,14 @@ yellow	gul
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: lynbeskyttelsen har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: the module {} of PV array {} has no electrical data	{}: modulet {} i solcelleanlæg {} har ingen elektriske data
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parrene, som strømmen løber igennem, passer ikke til tilslutningspunkterne i dens funktionsdefinition, beregningerne stopper der
+{}: the representation type {} is not active in this project	{}: repræsentationstypen {} er ikke aktiv i dette projekt
 {}: the station has no port {}	{}: Stationen har ingen port {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: strengene i solcelleanlæg {} forbinder {} moduler, anlægget har {}
 {}: the symbol is the function of further placements	{}: symbolet er funktionen for yderligere placeringer
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) er større end arbejdsområdet for {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: {} er {} mm tyk, {} kan højst tage {} mm
 {}: there is no letter-code class {}	{}: der findes ingen bogstavkodeklasse {}
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: dette er den eneste placering af hovedfunktionen; flyt rollen med set_main_function, eller slet enheden med delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: Spændingsfald {} V ({} %) over {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Ledningsfarven {} afviger fra potentialedefinitionen ({})
 {}: wire without core designation	{}: ledning uden lederbetegnelse

@@ -1149,7 +1149,11 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
 fn a_merged_index_takes_the_format_its_standards_need() {
     use crate::model::{FORMAT, STANDARDS_FORMAT};
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
-    let mut base = demo_project();
+    // Without the points placed for wire numbers, which need a newer format on their own.
+    let mut plain = demo_project();
+    plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    plain.format = plain.file_format();
+    let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
     // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
     // are a conflict that keeps ours, the format must not take their change alone.
@@ -1162,11 +1166,14 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert!(merged.standards.libraries.contains_key("nfpa"));
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
     // Both sides without standards: the older format stays.
-    let plain = demo_project();
     let mut renamed = plain.clone();
     renamed.info.name = "Renamed".into();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
+    // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
+    let numbered = demo_project();
+    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::NEWEST_FORMAT));
 }
 
 #[test]

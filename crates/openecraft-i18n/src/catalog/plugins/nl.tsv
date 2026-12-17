@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: het bovenste / linker uiteinde van de lijn gaat dwars naar de rechter / onderste arm · 2: naar de linker / bovenste arm (standaard 2)
 A cable definition needs a start and an end point	Een kabeldefinitie heeft een begin- en een eindpunt nodig
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Een gangbare zonwering: screen, roller_blind, blackout, venetian_25 of louvres_80
+A connection needs two different connection points	Een verbinding heeft twee verschillende aansluitpunten nodig
 A copper bar needs at least one segment	Een koperrail heeft minimaal één segment nodig
 A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
@@ -334,6 +335,7 @@ Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tekenschaal: werkelijke lengte per millimeter op de pagina, bijv. 50 voor 1 : 50 (afmetingen van vormen, nieuwe maatvoeringen)
 Draws a circuit from a description on a new page	Tekent een stroomkring volgens een beschrijving op een nieuwe pagina
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Tekent een functie van een apparaat nog een keer, bijv. eenlijnig of op een overzichtspagina: het nieuwe symbool toont de gegevens ervan. Een functie die alleen eenlijnig is getekend, krijgt zo haar meerlijnige symbool. Het weergavetype volgt uit de pagina en het symbool. Met enclosure in plaats van page en symbol plaatst het het apparaat van een hoofdfunctie in de kastlay-out
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Tekent een pagina als SVG zoals de voorvertoning haar toont; opties: zwart-wit, gecentreerd op elementen, met de elementen van lagen die niet worden afgedrukt, zonder kruisverwijzingen (elk standaard uit)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tekent een gebied met een omtrek van willekeurige vorm: de apparaten waarvan de hoofdfunctie erin ligt krijgen zijn structuuraanduidingen in plaats van die van de pagina
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tekent een draad tussen twee aansluitpunten, bijv. -K1:A1 naar -S1:14 (#id:pin bij dubbelzinnige, de naam bij potentialen, 1, 2… bij punten zonder benaming)
@@ -370,6 +372,7 @@ End holes from the bar end as a multiple of the width	Eindboringen vanaf het rai
 End: device tag and connection point, e.g. -S1:14	Einde: apparaataanduiding en aansluitpunt, bijv. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Vluchtroute: zijn id zoals calculate_emergency_lighting het toont
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Verwisselt bron en doel van een verbinding in één stap; de afwerkingen en de andere gegevens van elk uiteinde blijven bij zijn aansluitpunt
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vervangt het symbool van een plaatsing door een symbool met hetzelfde aantal aansluitpunten; de gegevens en de draden blijven behouden. update_symbol accepteert ook een symbool met een ander aantal
 Explain a page	Pagina uitleggen
 Explains the circuits and devices of a page	Legt de stroomkringen en apparaten van een pagina uit
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exporteert het project in een indeling van list_exports; binaire indelingen (dwg, jt) vereisen een uitvoerbestand
@@ -539,8 +542,12 @@ Invalid view definition: {}	Ongeldige weergavedefinitie: {}
 It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
 Item id	Element-id
 Item id of the frame	Element-id van het frame
+Item id of the symbol (list_placements)	Element-id van het symbool (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Element-id van het symbool van de functie of van een van haar plaatsingen (list_placements)
+Item id of the symbol or the panel item (list_placements)	Element-id van het symbool of van het element in de kastlay-out (list_placements)
 Item ids	Element-id's
 Item numbers	Itemnummers
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Element {} staat in de kastopbouw: wijzig het met set_panel_item of place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Geselecteerd getekende elementen, die centre_view toont (in de editor: standaard de selectie)
 Its name	Zijn naam
 Jumper number	Brugnummer
@@ -709,6 +716,7 @@ Machine of the copper bars	Machine van de koperrails
 Machine of the sheet metal faces	Machine van de plaatvlakken
 Machine {} is in use	Machine {} is in gebruik
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Onderhoudsfactor: het aandeel van het licht dat overblijft bij verouderde lampen en vuile oppervlakken, boven 0 tot 1 (standaard 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Maakt een functie de hoofdfunctie van haar apparaat: de andere symbolen van een hoofdfunctie van het apparaat worden hulpfuncties
 Makes pages or page items content of a project option	Maakt pagina's of pagina-elementen tot inhoud van een projectoptie
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Maakt de draden aan de pinnen van een connector aders van een platte (lint)kabel: pin n krijgt ader n, zoals bij IDC-connectoren
 Manufacturer to prefer	Voorkeursfabrikant
@@ -742,6 +750,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Verplaatst een pin van een stekker vóór een andere pin; er wordt niets hernummerd
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Verplaatst een getoonde kolom van een rapportformulier vóór een andere getoonde kolom; verborgen kolommen blijven verborgen
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Verplaatst een structuuraanduiding tussen de aanduidingen van zijn niveau, of een code van een pagina-aspect tussen de codes; er wordt niets hernummerd
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Verplaatst een symbool van een apparaat, ook naar een andere pagina: het behoudt zijn id, zijn aanduiding en zijn koppelingen; draden van de pagina die het verlaat, blijven daar. Op dezelfde pagina verplaatst move_items meerdere elementen
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Verplaatst een symbool van de projectbibliotheek vóór een ander symbool van zijn bibliotheek in het invoegcentrum; alleen sorteersleutels veranderen
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Verplaatst een klem vóór een andere klem van zijn strook; in een strook met etages op de symbolen gaat het hele blok mee; er wordt niets hernummerd
 Moves an air-termination rod, changes its height, renames or removes it	Verplaatst een opvangstaaf, wijzigt de hoogte, hernoemt of verwijdert hem
@@ -948,6 +957,7 @@ Page name (default: all pages)	Paginanaam (standaard: alle pagina's)
 Page name (default: next number)	Paginanaam (standaard: volgend nummer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Pagina van het doel: full (standaard) of local (nummer binnen de sectie als beide pagina's in dezelfde sectie liggen)
 Page template (list_page_templates) instead of kind	Paginasjabloon (list_page_templates) in plaats van kind
+Page to move it to (default: its page)	Pagina waarnaar het wordt verplaatst (standaard: zijn eigen pagina)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Pagina {} kan het paginatype {} niet aannemen: het is niet gebaseerd op het type van haar soort ({})
 Page {} holds functions, which a graphic page type does not take: {}	Pagina {} bevat functies, die een grafisch paginatype niet aanneemt: {}
 Page {} is generated and cannot be edited	Pagina {} wordt gegenereerd en kan niet worden bewerkt
@@ -957,6 +967,7 @@ Panel manufacturing	Kastbouw
 Panel of a field grid: with its plastic cover (false: taken off)	Veld van een veldraster: met zijn kunststof afdekking (false: verwijderd)
 Paper height in mm (custom paper)	Papierhoogte in mm (aangepast papier)
 Paper width in mm (custom paper)	Papierbreedte in mm (aangepast papier)
+Parameter {} does not go with {}	Parameter {} gaat niet samen met {}
 Parameters of the prompt	Parameters van de prompt
 Part lifecycle	Levenscyclus van artikelen
 Part number of a luminaire for the ceiling	Artikelnummer van een armatuur voor het plafond
@@ -996,7 +1007,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Plaatst een gericht T-stuk waar drie draden samenkomen: het benoemt het apparaat waar de twee draden van de verbinding beginnen (de bron) en de volgorde van hun doelen, in plaats van de schemavolgorde
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Plaatst een gerichte kruising waar twee draden kruisen: hij verbindt ze, en elk uiteinde van zijn lijn wordt eerst rechtdoor en dan naar een dwarse arm bedraad
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Plaatst een artikel op een pagina: het symbool van de hoofdfunctie met de aansluitaanduidingen, als nieuw apparaat waaraan het artikel wordt toegewezen (projectartikelen en voorbeeldcatalogus)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plaatst een symbool op een pagina. Zonder aanduiding wordt de volgende vrije gebruikt; hulpcontacten krijgen de volgende vrije contactnummers van hun apparaat
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Plaatst een symbool op een pagina als eigen functie; place_function tekent een bestaande functie nog een keer. Zonder aanduiding wordt de volgende vrije gebruikt; hulpcontacten krijgen de volgende vrije contactnummers van hun apparaat
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Plaatst een behuizing (+CAB1), een apparaat (-M1) of een machineplaats (+M1) bij een knooppunt van het tracénetwerk
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Plaatst een behuizingstoebehoren (ventilator, filter, kabelwartel, lamp, handgreep, PE-rail) op een vlak
 Places of the group (0 = not limited)	Plaatsen van de groep (0 = onbeperkt)
@@ -1119,6 +1130,7 @@ Removes a report block; the pages it generated stay	Verwijdert een rapportblok; 
 Removes a routing path or reservation	Verwijdert een routeringspad of reservering
 Removes a segment with everything below it	Verwijdert een segment met alles eronder
 Removes a station; its cards stay unassigned, its bus connections are removed	Verwijdert een station; de kaarten ervan blijven niet-toegewezen, de busverbindingen worden verwijderd
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Verwijdert een symbool van een apparaat. Als het de gegevens van zijn functie bevat, neemt een extra plaatsing die over; de enige plaatsing van een hoofdfunctie wordt niet verwijderd (delete_device verwijdert het apparaat). Verwijdert ook een apparaat uit de kastlay-out
 Removes a user property with all its values and placements	Verwijdert een gebruikerseigenschap met alle waarden en plaatsingen
 Removes the bus connection of a port	Verwijdert de busverbinding van een poort
 Removes the bus system with its connections	Verwijdert het bussysteem met de verbindingen ervan
@@ -1609,6 +1621,8 @@ Wire numbering and wiring marks	Draadnummering en bedradingsmarkeringen
 Wire type, e.g. H07V-K	Draadtype, bijv. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Draden die elkaar kruisen zonder verbinding: none, arc, bridge of gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Draden die te dun zijn voor hun beveiliging en de spanningsval van de kabels (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding naartoe loopt, <symbool-id>:<pinindex>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Met line 0: het aansluitpunt waar de verbinding begint, <symbool-id>:<pinindex>
 With the daylight factor of every point of the grid	Met de daglichtfactor van elk punt van het raster
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Woorden om te zoeken in de titels, namen en zoektermen (normen zoals VDE 0100-600) van de rapporten
 Working area in x, mm	Werkbereik in x, mm

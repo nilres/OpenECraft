@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: a vonal felső / bal vége keresztben a jobb / alsó ágba megy · 2: a bal / felső ágba (alapértelmezés 2)
 A cable definition needs a start and an end point	A kábeldefinícióhoz kezdő- és végpont szükséges
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Gyakori árnyékoló: screen, roller_blind, blackout, venetian_25 vagy louvres_80
+A connection needs two different connection points	Egy összeköttetéshez két különböző csatlakozási pont kell
 A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szükséges
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
@@ -334,6 +335,7 @@ Draw wires in their colour	Vezetékek rajzolása a saját színükben
 Draw wires to the connection points facing its free arms	Vezetékek rajzolása a szabad karjaival szemközti csatlakozási pontokhoz
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Rajz léptéke: valós hossz az oldal milliméterenként, pl. 50 az 1 : 50 léptékhez (alakzatok méretei, új méretezések)
 Draws a circuit from a description on a new page	Leírás alapján áramkört rajzol egy új oldalra
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Még egyszer megrajzolja egy készülék funkcióját, pl. egyvonalasan vagy egy áttekintő oldalon: az új szimbólum a funkció adatait mutatja. A csak egyvonalasan megrajzolt funkció így kapja meg többvonalas szimbólumát. Az ábrázolástípus az oldalból és a szimbólumból adódik. Ha page és symbol helyett enclosure van megadva, egy főfunkció készülékét helyezi el a szekrényelrendezésben
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Egy oldalt SVG-ként rajzol meg úgy, ahogy az előnézete mutatja; beállítások: fekete-fehéren, elemekre középre igazítva, a nem nyomtatott rétegek elemeivel, kereszthivatkozások nélkül (alapértelmezésben mind kikapcsolva)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tetszőleges alakú körvonalú tartományt rajzol: azok a készülékek, amelyek főfunkciója benne van, az oldal helyett az ő struktúrajelölőit kapják
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Vezetéket rajzol két csatlakozási pont között, pl. -K1:A1 és -S1:14 között (#id:pin a nem egyértelműeknél, potenciáloknál a név, megnevezés nélküli pontoknál 1, 2…)
@@ -370,6 +372,7 @@ End holes from the bar end as a multiple of the width	Végfuratok a sín végét
 End: device tag and connection point, e.g. -S1:14	Vég: készülékazonosító és csatlakozási pont, pl. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Menekülési útvonal: azonosítója, ahogy a calculate_emergency_lighting mutatja
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Egy lépésben felcseréli egy kapcsolat forrását és célját; az egyes végek végződései és egyéb adatai a csatlakozási pontjuknál maradnak
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Egy elhelyezés szimbólumát azonos számú csatlakozási ponttal rendelkezőre cseréli; az adatok és a vezetékek megmaradnak. Az update_symbol eltérő számút is elfogad
 Explain a page	Oldal magyarázata
 Explains the circuits and devices of a page	Elmagyarázza egy oldal áramköreit és készülékeit
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	A projektet a list_exports egyik formátumában exportálja; a bináris formátumokhoz (dwg, jt) kimeneti fájl szükséges
@@ -539,8 +542,12 @@ Invalid view definition: {}	Érvénytelen nézetdefiníció: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
+Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
+Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
 Item ids	Elemazonosítók
 Item numbers	Tételszámok
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	A(z) {} elem a szekrényelrendezésben van: a set_panel_item vagy a place_panel_device paranccsal módosítsa
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Kijelöltként rajzolt elemek, amelyeket a centre_view mutat (a szerkesztőben: alapértelmezés szerint a kijelölés)
 Its name	Neve
 Jumper number	Áthidalásszám
@@ -709,6 +716,7 @@ Machine of the copper bars	A rézsínek gépe
 Machine of the sheet metal faces	A lemezfelületek gépe
 Machine {} is in use	A(z) {} gép használatban van
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Karbantartási tényező: a fény azon hányada, amely elöregedett lámpákkal és szennyezett felületekkel megmarad, 0 fölött 1-ig (alapérték 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Egy funkciót a készüléke főfunkciójává tesz: a készülék többi főfunkció-szimbóluma segédfunkcióvá válik
 Makes pages or page items content of a project option	Oldalakat vagy oldalelemeket egy projektopció tartalmává tesz
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	A csatlakozó lábain lévő vezetékeket szalagkábel ereivé teszi: az n. láb az n. eret kapja, mint az IDC csatlakozóknál
 Manufacturer to prefer	Előnyben részesített gyártó
@@ -742,6 +750,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Egy csatlakozódugó lábát egy másik láb elé helyezi; semmit sem számoz újra
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Egy kimutatásűrlap megjelenített oszlopát egy másik megjelenített oszlop elé helyezi; a rejtett oszlopok rejtve maradnak
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Áthelyez egy struktúraazonosítót a saját szintjének azonosítói között, vagy egy oldalaspektus kódját a kódok között; semmi sem számozódik át
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Áthelyezi egy készülék szimbólumát, akár másik oldalra is: megtartja azonosítóját, készülékazonosítóját és kapcsolatait; az elhagyott oldal vezetékei ott maradnak. Ugyanazon az oldalon a move_items több elemet helyez át
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	A projektkönyvtár egy szimbólumát a könyvtára egy másik szimbóluma elé helyezi a beszúrási központban; csak a rendezési kulcsok változnak
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Egy sorkapcsot a léce egy másik sorkapcsa elé helyez; olyan lécen, amelynek szimbólumain szintek vannak, az egész blokk mozog; semmit sem számoz újra
 Moves an air-termination rod, changes its height, renames or removes it	Áthelyez egy felfogórudat, módosítja a magasságát, átnevezi vagy eltávolítja
@@ -948,6 +957,7 @@ Page name (default: all pages)	Lapnév (alapértelmezés: minden lap)
 Page name (default: next number)	Oldalnév (alapértelmezés: következő szám)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	A cél oldala: full (alapértelmezett) vagy local (szakaszon belüli szám, ha mindkét oldal ugyanabban a szakaszban van)
 Page template (list_page_templates) instead of kind	Oldalsablon (list_page_templates) a kind helyett
+Page to move it to (default: its page)	Az oldal, ahová át kell helyezni (alapértelmezés: a saját oldala)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	A(z) {} oldal nem veheti fel a(z) {} oldaltípust: nem a fajtája típusán alapul ({})
 Page {} holds functions, which a graphic page type does not take: {}	A(z) {} oldal funkciókat tartalmaz, amelyeket grafikus oldaltípus nem fogad: {}
 Page {} is generated and cannot be edited	A(z) {} oldal generált, nem szerkeszthető
@@ -957,6 +967,7 @@ Panel manufacturing	Szekrénygyártás
 Panel of a field grid: with its plastic cover (false: taken off)	Mezőrács mezője: a műanyag burkolatával (false: levéve)
 Paper height in mm (custom paper)	Papírmagasság mm-ben (egyéni papír)
 Paper width in mm (custom paper)	Papírszélesség mm-ben (egyéni papír)
+Parameter {} does not go with {}	A(z) {} paraméter nem használható ezzel: {}
 Parameters of the prompt	A prompt paraméterei
 Part lifecycle	Alkatrész életciklusa
 Part number of a luminaire for the ceiling	Mennyezeti lámpatest cikkszáma
@@ -996,7 +1007,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Irányított T-elemet helyez el, ahol három vezeték találkozik: megadja, melyik készülékből indul a kapcsolat két vezetéke (a forrás), és a céljaik sorrendjét a kapcsolási rajz sorrendje helyett
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Irányított kereszteződést helyez el, ahol két vezeték keresztezi egymást: összeköti őket, és vonalának mindkét vége először egyenesen, majd egy keresztágba vezetékeződik
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Elhelyez egy alkatrészt egy oldalon: fő funkciójának szimbólumát a csatlakozási pontok jelöléseivel, új készülékként, amelyhez az alkatrész hozzá van rendelve (projektalkatrészek és mintakatalógus)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Szimbólumot helyez el egy oldalon. Azonosító nélkül a következő szabad kerül felhasználásra; a segédérintkezők a készülékük következő szabad érintkezőszámait kapják
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Szimbólumot helyez el egy oldalon önálló funkcióként; a place_function egy meglévőt rajzol meg még egyszer. Azonosító nélkül a következő szabad kerül felhasználásra; a segédérintkezők a készülékük következő szabad érintkezőszámait kapják
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Szekrényt (+CAB1), készüléket (-M1) vagy géphelyet (+M1) helyez el a terepi nyomvonalhálózat egy csomópontján
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Szekrénytartozékot (ventilátor, szűrő, kábeltömszelence, lámpa, fogantyú, PE-sín) helyez el egy felületen
 Places of the group (0 = not limited)	A csoport helyei (0 = korlátlan)
@@ -1119,6 +1130,7 @@ Removes a report block; the pages it generated stay	Eltávolít egy kimutatásbl
 Removes a routing path or reservation	Eltávolít egy fektetési utat vagy foglalást
 Removes a segment with everything below it	Eltávolít egy szegmenst mindazzal együtt, ami alatta van
 Removes a station; its cards stay unassigned, its bus connections are removed	Eltávolít egy állomást; a kártyái hozzárendelés nélkül maradnak, a buszkapcsolatai törlődnek
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Eltávolítja egy készülék szimbólumát. Ha az a funkciója adatait hordozza, egy további elhelyezés veszi át azokat; a főfunkció egyetlen elhelyezése nem távolítható el (a delete_device törli a készüléket). Készüléket a szekrényelrendezésből is eltávolít
 Removes a user property with all its values and placements	Eltávolít egy felhasználói tulajdonságot az összes értékével és elhelyezésével együtt
 Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt
@@ -1609,6 +1621,8 @@ Wire numbering and wiring marks	Vezetékszámozás és huzalozási jelölések
 Wire type, e.g. H07V-K	Vezetéktípus, pl. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Csatlakozás nélkül keresztező vezetékek: none, arc, bridge vagy gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	A védőkészülékükhöz túl vékony vezetékek és a kábelek feszültségesése (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahová az összeköttetés vezet, <szimbólumazonosító>:<érintkezőindex>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 0 esetén: a csatlakozási pont, ahonnan az összeköttetés indul, <szimbólumazonosító>:<érintkezőindex>
 With the daylight factor of every point of the grid	A rács minden pontjának nappali fénytényezőjével
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	A kimutatások címében, nevében és keresőszavaiban (például VDE 0100-600 szabvány) keresendő szavak
 Working area in x, mm	Munkaterület x irányban, mm
