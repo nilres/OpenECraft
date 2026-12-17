@@ -532,6 +532,17 @@ refleja con cada símbolo colocado; los textos o hilos que estorban siguen despl
 designación, y un lado elegido en un símbolo colocado tiene prioridad. Comando:
 `set_pin_designation_side`.
 
+Cada punto de conexión de una función colocada tiene un identificador estable que conserva
+cuando el símbolo se sustituye por otro, cuando su símbolo de biblioteca gana o pierde
+puntos de conexión y cuando el proyecto se guarda y se vuelve a abrir; un punto que el
+nuevo símbolo no tiene se elimina y se notifica, y su identificador no se vuelve a asignar.
+Un punto lleva además atributos lógicos: su designación, una descripción, su tipo
+(eléctrico, fluido o interno, según el símbolo), el tipo de señal y de potencial, la
+dirección (in, out, both, none), la terminación, cuántas conexiones admite, los tipos de
+puente que acepta, la transferencia de potencial y el tipo de puerto fluido. Los formatos
+los leen como propiedades de `connection_points` (por ejemplo `id` o `direction`).
+Comandos: `list_points`, `set_point_property`, `reset_point_property`.
+
 Colocado automáticamente, el bloque de identificador queda a la izquierda de un símbolo
 vertical y encima de uno horizontal. Donde allí chocaría con un símbolo vecino, pasa al
 otro lado, encima o debajo, lo primero que quede libre de símbolos y de hilos con todas

@@ -538,6 +538,17 @@ Seite dreht und spiegelt sich mit jedem platzierten Symbol; Texte oder Leitungen
 verschieben eine Bezeichnung weiterhin, und eine an einem platzierten Symbol gewählte Seite
 geht vor. Befehl: `set_pin_designation_side`.
 
+Jeder Anschlusspunkt einer platzierten Funktion hat eine feste ID, die er behält, wenn das
+Symbol durch ein anderes ersetzt wird, wenn sein Bibliothekssymbol Anschlusspunkte gewinnt
+oder verliert und wenn das Projekt gespeichert und wieder geöffnet wird; ein Punkt, den das
+neue Symbol nicht hat, entfällt und wird gemeldet, und seine ID wird nie wieder vergeben.
+Ein Punkt trägt außerdem Logikattribute: seine Bezeichnung, eine Beschreibung, seinen Typ
+(elektrisch, Fluid oder intern, aus dem Symbol), den Signal- und Potenzialtyp, die Richtung
+(in, out, both, none), die Anschlussart, wie viele Verbindungen er aufnimmt, die
+Brückenarten, die er annimmt, die Potenzialweitergabe und den Fluid-Anschlusstyp. Formate
+lesen sie als Eigenschaften von `connection_points` (zum Beispiel `id` oder `direction`).
+Befehle: `list_points`, `set_point_property`, `reset_point_property`.
+
 Automatisch platziert sitzt der Kennzeichenblock links von einem senkrechten Symbol und
 über einem waagerechten. Wo er dort in ein benachbartes Symbol laufen würde, geht er auf
 die andere Seite, nach oben oder unten, je nachdem, wo er zuerst mit allen seinen Zeilen,

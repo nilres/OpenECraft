@@ -536,6 +536,17 @@ sinon une. Le côté tourne et se reflète avec chaque symbole placé ; des text
 gênants déplacent toujours une désignation, et un côté choisi sur un symbole placé passe
 en premier. Commande : `set_pin_designation_side`.
 
+Chaque point de connexion d'une fonction placée a un identifiant stable qu'il garde quand
+le symbole est remplacé par un autre, quand son symbole de bibliothèque gagne ou perd des
+points de connexion et quand le projet est enregistré puis rouvert ; un point que le
+nouveau symbole n'a pas est supprimé et signalé, et son identifiant n'est jamais redonné.
+Un point porte aussi des attributs logiques : sa désignation, une description, son type
+(électrique, fluide ou interne, d'après le symbole), le type de signal et de potentiel, le
+sens (in, out, both, none), le raccordement, le nombre de connexions qu'il accepte, les
+types de pont qu'il accepte, le report de potentiel et le type de raccord fluide. Les
+formats les lisent comme propriétés de `connection_points` (par exemple `id` ou
+`direction`). Commandes : `list_points`, `set_point_property`, `reset_point_property`.
+
 Placé automatiquement, le bloc de repère se trouve à gauche d'un symbole vertical et
 au-dessus d'un symbole horizontal. Là où il heurterait un symbole voisin, il passe de
 l'autre côté, au-dessus ou au-dessous, selon ce qui est le premier dégagé de symboles et

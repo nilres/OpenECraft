@@ -486,8 +486,10 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// the old one. A function definition the new symbol does not fit is cleared (an unknown
 /// one is kept). Potentials, interruption points, junctions and graphics are only
 /// exchanged with symbols of their own kind (their designation names nets); device
-/// boxes are drawn to their size and are not exchanged.
-pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<(), String> {
+/// boxes are drawn to their size and are not exchanged. The connection points keep their
+/// stable numbers and logic attributes with their designations (`openecraft_model::points`); returns
+/// the numbers and designations of the points the new symbol lacks.
+pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let symbols = prj.symbol_table();
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
@@ -496,7 +498,7 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         _ => crate::symlib::scaled_key(key, crate::symlib::scale_of(&s.sym).1),
     };
     if s.sym == key {
-        return Ok(());
+        return Ok(Vec::new());
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
@@ -512,8 +514,10 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         .collect();
     let pg = &mut prj.pages[page];
     follow_points(pg, &moves);
-    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(()) };
+    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(Vec::new()) };
     s.sym = key;
+    let designations: Vec<String> = (new.pins.len()..old.pins.len()).map(|pin| s.point_value(&old, pin, "designation").unwrap_or_default()).collect();
+    let dropped: Vec<(u32, String)> = s.fit_points(new.pins.len()).into_iter().zip(designations).collect();
     s.pins.truncate(new.pins.len());
     s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
     s.pin_placements.truncate(new.pins.len());
@@ -531,7 +535,7 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
             s.function_def.clear();
         }
     }
-    Ok(())
+    Ok(dropped)
 }
 
 /// Moves the wire ends and junctions at the first point of each of `moves` to its second;

@@ -2349,3 +2349,33 @@ fn polylines_and_polygons_become_splines_by_an_option() {
         assert!(e.contains(text), "{args}: {e}");
     }
 }
+
+/// The done-when of roadmap 2.43: a connection point keeps its id and its logic attributes
+/// when its symbol is replaced; the points the new symbol lacks are reported.
+#[test]
+fn connection_points_keep_their_ids_and_attributes_through_symbol_changes() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1" })).unwrap();
+    let id = coil["id"].clone();
+    let set = run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "A2", "attribute": "direction", "value": "out" })).unwrap();
+    assert_eq!((&set["id"], &set["value"]), (&json!(2), &json!("out")));
+    run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "#1", "attribute": "description", "value": "Coil +" })).unwrap();
+    assert!(run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "A2", "attribute": "type", "value": "fluid" })).is_err());
+    assert!(run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "B7", "attribute": "direction", "value": "in" })).is_err());
+
+    let point = |s: &mut Session, pin: usize| run(s, "list_points", json!({ "page": "1", "id": id })).unwrap()["points"][pin].clone();
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "no" })).unwrap();
+    let (a1, a2) = (point(&mut s, 0), point(&mut s, 1));
+    assert_eq!((&a1["id"], &a1["designation"], &a1["description"]), (&json!(1), &json!("A1"), &json!("Coil +")));
+    assert_eq!((&a2["id"], &a2["designation"], &a2["direction"], &a2["type"]), (&json!(2), &json!("A2"), &json!("out"), &json!("electrical")));
+
+    let fewer = run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "plc_in" })).unwrap();
+    assert_eq!(fewer["dropped_points"], json!([{ "id": 2, "designation": "A2" }]));
+    assert_eq!(point(&mut s, 0)["description"], "Coil +");
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "coil" })).unwrap();
+    let again = point(&mut s, 1);
+    assert_eq!((&again["id"], &again["direction"]), (&json!(3), &json!("")), "a new point, not the dropped one");
+
+    run(&mut s, "reset_point_property", json!({ "page": "1", "id": id, "point": "A1", "attribute": "description" })).unwrap();
+    assert_eq!(point(&mut s, 0)["set"], json!([]));
+}

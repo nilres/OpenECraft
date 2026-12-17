@@ -25,6 +25,7 @@ pub mod objectid;
 pub mod options;
 pub mod parts;
 pub mod placements;
+pub mod points;
 pub mod properties;
 pub mod props;
 pub mod schema;

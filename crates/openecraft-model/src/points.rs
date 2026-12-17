@@ -1,0 +1,176 @@
+//! Connection points with stable IDs and logic attributes (roadmap 2.43; AG-27 of
+//! `docs/architecture/domain-model.md`, section "Connection points").
+//!
+//! A connection point is named by the hidden id of its function (symbol) and its point
+//! number ([`SymbolInst::point_id`]), which stays when the symbol is replaced, when the
+//! library symbol gains or loses pins and when the project is saved and opened again. A
+//! dropped point gives its number up for good. Its logic attributes ([`ATTRIBUTES`]) are a
+//! default of the symbol, overridden by a value set on the point ([`SymbolInst::point_values`]).
+
+use crate::model::SymbolInst;
+use crate::symbols::SymbolDef;
+use openecraft_i18n::{tr, tr_fmt};
+use std::collections::HashSet;
+
+/// What an attribute takes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Kind {
+    Text,
+    /// One of the given words.
+    Choice(&'static [&'static str]),
+    /// A whole number of 0 or more.
+    Count,
+    /// `true` or `false`.
+    Flag,
+    /// Words separated by commas.
+    List,
+}
+
+/// The logic attributes of a connection point (AG-27): name and kind. `designation` is the
+/// designation of the point ([`SymbolInst::pins`]); `type` is derived from the symbol and
+/// cannot be set.
+pub const ATTRIBUTES: &[(&str, Kind)] = &[
+    ("designation", Kind::Text),
+    ("description", Kind::Text),
+    ("type", Kind::Choice(&["electrical", "fluid", "internal"])),
+    ("signal_type", Kind::Text),
+    ("potential_type", Kind::Text),
+    ("direction", Kind::Choice(&["in", "out", "both", "none"])),
+    ("termination", Kind::Text),
+    ("max_targets", Kind::Count),
+    ("jumper_kinds", Kind::List),
+    ("potential_transfer", Kind::Flag),
+    ("fluid_port_type", Kind::Text),
+];
+
+/// The kind of attribute `name`; None for no attribute.
+pub fn kind(name: &str) -> Option<Kind> {
+    ATTRIBUTES.iter().find(|(n, _)| *n == name).map(|(_, k)| *k)
+}
+
+impl SymbolInst {
+    /// The number of points as stored: those numbered, or one per designation; `n` for a
+    /// symbol without either (placed in code, not fitted yet).
+    fn points_len(&self, n: usize) -> usize {
+        match (self.point_ids.len(), self.pins.len()) {
+            (0, 0) => n,
+            (0, pins) => pins,
+            (ids, _) => ids,
+        }
+    }
+
+    /// The stable number of the connection point of pin `pin` (1, 2, 3 … unless points were
+    /// dropped or added since the symbol was placed).
+    pub fn point_id(&self, pin: usize) -> u32 {
+        match self.point_ids.get(pin) {
+            Some(id) => *id,
+            None if self.point_ids.is_empty() => pin as u32 + 1,
+            // Pins added since the last fit get numbers after all others.
+            None => self.point_ids.iter().copied().max().unwrap_or(0).max(self.point_max) + 1 + (pin - self.point_ids.len()) as u32,
+        }
+    }
+
+    /// The pin of the connection point with number `id`; it may lie beyond the pins of the
+    /// symbol when the numbers are those of the order of the pins.
+    pub fn pin_of_point(&self, id: u32) -> Option<usize> {
+        if self.point_ids.is_empty() {
+            return (id > 0).then(|| id as usize - 1);
+        }
+        self.point_ids.iter().position(|x| *x == id)
+    }
+
+    /// Fits the points to a symbol with `n` pins, before the designations are fitted: the
+    /// points of the pins it keeps keep their numbers, those it lacks are dropped with their
+    /// values, new ones get numbers never given before. Returns the numbers of the dropped points.
+    pub fn fit_points(&mut self, n: usize) -> Vec<u32> {
+        let old = self.points_len(n);
+        let mut ids: Vec<u32> = (0..old).map(|pin| self.point_id(pin)).collect();
+        let dropped = ids.split_off(n.min(old));
+        let mut next = ids.iter().chain(&dropped).copied().max().unwrap_or(0).max(self.point_max) + 1;
+        let mut seen = HashSet::new();
+        for id in &mut ids {
+            if *id == 0 || !seen.insert(*id) {
+                (*id, next) = (next, next + 1);
+            }
+        }
+        while ids.len() < n {
+            ids.push(next);
+            next += 1;
+        }
+        self.point_max = match next - 1 {
+            used if used as usize > n => used,
+            _ => 0,
+        };
+        let in_order = ids.iter().enumerate().all(|(i, id)| *id as usize == i + 1);
+        self.point_ids = if in_order { Vec::new() } else { ids };
+        let kept: HashSet<u32> = (0..n).map(|pin| self.point_id(pin)).collect();
+        self.point_values.retain(|id, _| kept.contains(id));
+        dropped
+    }
+
+    /// The value of attribute `name` at the connection point of pin `pin`: the one set on the
+    /// point, else the default of the symbol (empty when it has none). None for no attribute.
+    pub fn point_value(&self, def: &SymbolDef, pin: usize, name: &str) -> Option<String> {
+        kind(name)?;
+        let set = self.point_values.get(&self.point_id(pin)).and_then(|v| v.get(name)).cloned();
+        Some(match name {
+            "designation" => self.pins.get(pin).filter(|d| !d.is_empty()).cloned().unwrap_or_else(|| def.pins.get(pin).map(|p| p.label.to_string()).unwrap_or_default()),
+            "type" => point_type(def, pin).into(),
+            "fluid_port_type" => set.unwrap_or_else(|| def.fluid_ports.get(&pin).map(|k| format!("{k:?}").to_lowercase()).unwrap_or_default()),
+            _ => set.unwrap_or_default(),
+        })
+    }
+
+    /// Sets attribute `name` of the connection point of pin `pin`; an empty value drops the
+    /// value set there, so the default of the symbol applies again.
+    pub fn set_point_value(&mut self, pin: usize, name: &str, value: &str) -> Result<(), String> {
+        let value = value.trim();
+        let kind = kind(name).ok_or_else(|| tr_fmt!("Unknown connection point attribute: {}", name))?;
+        match (name, kind) {
+            ("type", _) => return Err(tr("The type of a connection point is derived from its symbol and cannot be set").to_string()),
+            ("designation", _) => {
+                if self.pins.len() <= pin {
+                    self.pins.resize(pin + 1, String::new());
+                }
+                self.pins[pin] = value.to_string();
+                return Ok(());
+            }
+            _ if value.is_empty() => {}
+            (_, Kind::Choice(words)) if !words.contains(&value) => return Err(tr_fmt!("{} takes one of: {}", name, words.join(", "))),
+            (_, Kind::Count) if value.parse::<u32>().is_err() => return Err(tr_fmt!("{} takes a whole number of 0 or more", name)),
+            (_, Kind::Flag) if !matches!(value, "true" | "false") => return Err(tr_fmt!("{} takes true or false", name)),
+            _ => {}
+        }
+        let id = self.point_id(pin);
+        let values = self.point_values.entry(id).or_default();
+        match kind {
+            _ if value.is_empty() => {
+                values.remove(name);
+            }
+            Kind::List => {
+                values.insert(name.into(), value.split(',').map(str::trim).filter(|w| !w.is_empty()).collect::<Vec<_>>().join(","));
+            }
+            _ => {
+                values.insert(name.into(), value.into());
+            }
+        }
+        if values.is_empty() {
+            self.point_values.remove(&id);
+        }
+        Ok(())
+    }
+}
+
+/// The type of the connection point of pin `pin`: inside the symbol, a fluid port or electrical.
+pub fn point_type(def: &SymbolDef, pin: usize) -> &'static str {
+    if def.pins.get(pin).is_some_and(|p| p.internal) {
+        "internal"
+    } else if def.fluid_ports.contains_key(&pin) {
+        "fluid"
+    } else {
+        "electrical"
+    }
+}
+
+#[cfg(test)]
+mod tests;

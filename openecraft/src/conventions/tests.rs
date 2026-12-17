@@ -451,6 +451,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
     ("placements", &["engine", "model", "symbols"]),
+    ("points", &["model", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
     ("page_tree", &["model", "sections", "structure"]),
     ("allocation", &["frame", "geom", "model"]),
@@ -478,7 +479,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("properties", &["block_format", "format_lang", "frame", "functions", "model", "parts", "placements", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "text", "units"]),
     ("settings", &["history", "model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
-    ("schema", &["block_format", "model", "properties", "units"]),
+    ("schema", &["block_format", "model", "points", "properties", "units"]),
     ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
