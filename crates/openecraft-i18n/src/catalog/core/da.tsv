@@ -317,6 +317,9 @@ Coils / Relays	Spoler / relæer
 Coils and contacts	Spoler og kontakter
 Coils, valves, lamps, heaters and motors	Spoler, ventiler, lamper, varmelegemer og motorer
 Collision	Kollision
+Colour of highlighted objects	Farve på fremhævede objekter
+Colour of new objects being placed	Farve på nye objekter, der placeres
+Colour of selected objects	Farve på markerede objekter
 Column Segment is missing	Kolonnen Segment mangler
 Column of the main function	Kolonne for hovedfunktionen
 Column {} cannot be changed	Kolonnen {} kan ikke ændres
@@ -531,6 +534,7 @@ Disconnector 3-pole, lockable	Adskiller 3-polet, aflåselig
 Disconnector 4-pole	Adskiller 4-polet
 Disconnector 4-pole, lockable	Adskiller 4-polet, aflåselig
 Displacement	Slagvolumen
+Distance at which the pointer snaps to a key point	Afstand, hvor markøren fanger et nøglepunkt
 Distribution board	Fordelingstavle
 Distribution board (IEC 61439)	Fordelingstavle (IEC 61439)
 Division by zero in the formula	Division med nul i formlen
@@ -845,6 +849,7 @@ Heating element three-phase	Varmelegeme trefaset
 Heating, ventilation and air conditioning	Varme, ventilation og aircondition
 Height of the room	Rumhøjde
 Hertz	Hertz
+Hide the axis triad of the 3D view	Skjul aksekorset i 3D-visningen
 High-risk task area	Højrisiko-arbejdsplads
 Higher-level product (-)	Overordnet produkt (-)
 Higher-level product of the page	Sidens overordnede produkt
@@ -1959,6 +1964,7 @@ Single-pole switching devices in the line conductors	Enpolede koblingsudstyr i f
 Siren	Sirene
 Site address	Opstillingsstedets adresse
 Size (mm)	Størrelse (mm)
+Size of the grips of a selected item	Størrelse på greb for et markeret element
 Skipped	Sprunget over
 Slats	Lameller
 Slats are above 0 and at most 500 mm wide and apart	Lameller er over 0 og højst 500 mm brede og med højst 500 mm afstand
@@ -2301,6 +2307,7 @@ Through-beam transmitter	Gennemstrålingssender
 Thyristor	Thyristor
 Tightening torque	Tilspændingsmoment
 Tilted on a flat roof	Skråt på fladt tag
+Time a key point stays marked after the pointer left it	Tid, et nøglepunkt forbliver markeret, efter markøren har forladt det
 Time function	Tidsfunktion
 Time range	Tidsområde
 Time relay coil KT (GB)	Tidsrelæspole KT (GB)
@@ -2733,6 +2740,7 @@ yellow	gul
 {} single part assignments converted to part lists	{} enkelte artikeltildelinger konverteret til artikellister
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
+{} takes a colour written #rrggbb, not {}	{} tager en farve skrevet #rrggbb, ikke {}
 {} takes a whole number from {} to {}	{} tager et heltal fra {} til {}
 {} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}

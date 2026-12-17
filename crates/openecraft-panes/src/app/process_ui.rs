@@ -45,9 +45,9 @@ pub fn medium_combo(ui: &mut egui::Ui, id: &str, value: &mut Option<Medium>, def
 
 pub fn status_color(s: Status) -> Color32 {
     match s {
-        Status::Planned => Color32::GRAY,
+        Status::Planned => crate::style::neutral(),
         Status::InProgress => crate::style::warning(),
-        Status::Engineered => Color32::from_rgb(50, 170, 80),
+        Status::Engineered => crate::style::ok(),
     }
 }
 
@@ -365,7 +365,7 @@ pub fn electro_fluid_tab(session: &mut Session, st: &mut ProcessUi, ui: &mut egu
                 } else if !missing.is_empty() {
                     ui.colored_label(crate::style::warning(), tr("Not in the schematic"));
                 } else if !els.is_empty() {
-                    ui.colored_label(Color32::from_rgb(50, 170, 80), tr("Linked"));
+                    ui.colored_label(crate::style::ok(), tr("Linked"));
                 } else {
                     ui.label("");
                 }
