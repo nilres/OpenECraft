@@ -1624,7 +1624,6 @@ Pressure switch NO	Pressostat sluttekontakt
 Pressure switch NO (NFPA)	Trykafbryder, slutte (NFPA)
 Primary voltage	Primærspænding
 Printed circuit board {}	Printkort {}
-Problem	Problem
 Process component	Proceskomponent
 Process connection	Procestilslutning
 Process function	Procesfunktion
@@ -2398,7 +2397,6 @@ Unknown letter-code class: {}	Ukendt bogstavkodeklasse: {}
 Unknown macro	Ukendt makro
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
-Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown representation type: {}	Ukendt repræsentationstype: {}
 Unknown revision	Ukendt revision
 Unknown settings level: {}	Ukendt indstillingsniveau: {}
