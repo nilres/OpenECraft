@@ -40,6 +40,15 @@ pub(super) enum AfterReading {
     Reopened { unsaved: bool },
 }
 
+/// A project whose save raises its file or folder to the newest file format: it is written once
+/// the user agrees (D-R5).
+pub(super) struct Raised {
+    pub(super) project: u32,
+    pub(super) from: u32,
+    pub(super) keep: Keep,
+    pub(super) question: String,
+}
+
 use super::edit_step as step;
 
 impl App {
@@ -74,6 +83,10 @@ impl App {
             }
             return;
         }
+        // The file or folder needs a newer file format now: asked first.
+        if !save_as && self.raised_from().is_some() {
+            return self.ask_raised(ctx);
+        }
         // A folder kept in the browser is saved with every change: Save downloads nothing.
         if !save_as && self.kept_in_browser() {
             let name = self.session.file_name.clone().unwrap_or_default();
@@ -95,6 +108,52 @@ impl App {
             _ => self.session.prj.checked_json().and_then(|json| self.io.save_as(&self.save_name(ext), filter, &json)).map(|path| path.map(|p| (p, 0))),
         };
         self.saved(ctx, result);
+    }
+
+    /// The file format of the file or folder Save writes to, when it raises that to the newest
+    /// format and the user has not agreed yet.
+    fn raised_from(&self) -> Option<u32> {
+        match &self.web_target {
+            Some(target) => target.format().filter(|from| !self.session.raise_agreed() && openecraft_core::store::raises(*from, &self.session.prj)),
+            None => self.session.raised_from(),
+        }
+    }
+
+    /// Asks whether the project in front may be saved in the newest file format
+    /// (`raised_window`), once at a time for each project. One whose original has no place
+    /// stays unsaved.
+    pub(super) fn ask_raised(&mut self, ctx: &egui::Context) {
+        self.session.take_raise();
+        let project = self.current;
+        if self.raised.iter().any(|r| r.project == project) {
+            return;
+        }
+        let Some(from) = self.raised_from() else { return };
+        let name = self.session.file_name.clone().unwrap_or_default();
+        // The browser has no place beside a file or folder for a copy.
+        let keep = if self.web_target.is_some() || self.session.on_own_file_system() {
+            Keep::Overwrites
+        } else {
+            // Read for the name of the copy only; a folder has no bytes.
+            Keep::Backup(name.clone(), std::fs::read(&name).unwrap_or_default())
+        };
+        match keep.question_to(&name, from, openecraft_core::model::NEWEST_FORMAT) {
+            Ok(question) => self.raised.push(Raised { project, from, keep, question }),
+            Err(e) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
+        }
+    }
+
+    /// Upgrade: the original is kept, then the project is saved. Without the copy it is not.
+    pub(super) fn agree_raised(&mut self, ctx: &egui::Context, r: Raised) {
+        self.with_project(r.project, |app| {
+            if let Keep::Backup(path, _) = &r.keep {
+                if let Err(e) = openecraft_core::store::keep_original(std::path::Path::new(path), r.from) {
+                    return app.notify_error(ctx, tr_fmt!("Saving failed: {}", e));
+                }
+            }
+            app.session.agree_raise();
+            app.save(ctx, false);
+        });
     }
 
     /// The project is a folder kept in the browser that takes its changes; after a failed write
@@ -245,6 +304,12 @@ impl App {
         } else {
             path
         };
+        // Chosen again as the place to save to: the original is kept as Save does.
+        if self.session.file_name.as_deref() == Some(path.as_str()) {
+            if let Some(from) = self.session.raised_from() {
+                openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
+            }
+        }
         io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
     }
 
@@ -256,7 +321,12 @@ impl App {
             Ok(Some((path, foreign))) => {
                 self.remember_recent(&path);
                 let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
+                let new = self.session.file_name.as_deref() != Some(path.as_str());
                 self.session.file_name = Some(path.clone());
+                // A file this session wrote first is no older project: nothing to ask or keep.
+                if new {
+                    self.session.agree_raise();
+                }
                 // Other copies of a folder may be edited from now on: this one creates its
                 // objects as the computer's client number.
                 self.session.work_on_copy();
@@ -755,7 +825,7 @@ impl App {
             return;
         }
         // A question waits for its answer: the action it is about stays.
-        if self.discard.pending().is_some() || self.upgrade.pending().is_some() {
+        if self.discard.pending().is_some() || self.upgrade.pending().is_some() || !self.raised.is_empty() {
             return self.notify_error(ctx, tr("Answer the open question first, then drop the project again"));
         }
         let plugins = &self.plugins;
@@ -1320,6 +1390,7 @@ impl App {
         match result {
             Ok(io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }) => {
                 let merged = io::changed_note(&prj, &changed);
+                let format = conv.from;
                 let keep = match handle {
                     Some(_) => Keep::Overwrites,
                     None if is_archive || !openecraft_ui::io::has_file_system() => Keep::Stays,
@@ -1340,7 +1411,7 @@ impl App {
                         app.replace_project(prj, file);
                         if let Some(handle) = handle {
                             app.session.file_name = Some(name);
-                            app.web_target = Some(io::WebTarget::File { handle, archive: is_archive });
+                            app.web_target = Some(io::WebTarget::File { handle, archive: is_archive, format });
                         }
                     }
                     if let Some(merged) = merged {
