@@ -128,3 +128,28 @@ fn a_request_not_taken_in_time_is_withdrawn_and_one_taken_is_answered_however_lo
     drop(serving.join().unwrap());
     _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn the_drawing_of_a_page_deleted_at_the_host_is_kept_for_the_undo() {
+    use crate::store::{ProjectFolderStore, ProjectStore};
+    let dir = folder("deleted-page");
+    let manifest = dir.join("Plant.oecproj");
+    ProjectFolderStore::create(&manifest, &crate::sample::demo_project()).unwrap();
+    let prj = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    let index = prj.pages.iter().position(|pg| pg.graphics_on_disk().is_some()).unwrap();
+    let page = prj.pages[index].clone();
+    assert!(page.graphics_if_loaded().is_none());
+    let delete = TypedOp::Delete { at: crate::engine::Place { parent: crate::engine::PROJECT, index }, object: Object::Page(Box::new(page.clone())) };
+    let first = host(&dir);
+    let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
+    let files = [format!("{}.json", page.id), format!("{}.graphics.json", page.id)].map(|name| dir.join("pages").join(name));
+    let serving = answering(first, 1, move |_| {
+        files.iter().for_each(|f| std::fs::remove_file(f).unwrap());
+        Answer::Applied { seq: 1 }
+    });
+    assert_eq!(client.apply(&Txn::new(ClientId(3), Origin::Mcp, "delete_page", 7, vec![Op::Typed(delete)])), Ok(1));
+    drop(serving.join().unwrap());
+    assert!(page.graphics_if_loaded().is_some(), "shared with the undo step");
+    assert!(serde_json::to_string(&page).is_ok(), "the undo can send it");
+    _ = std::fs::remove_dir_all(dir);
+}

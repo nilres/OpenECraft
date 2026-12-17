@@ -15,7 +15,7 @@
 //! Not in the browser: it has no sockets (its tabs meet through a channel of the browser).
 
 use super::{journal, replay};
-use crate::engine::Txn;
+use crate::engine::{Object, Op, Txn, TypedOp};
 use crate::fsys::{FileSystem, Fs};
 use crate::uuid;
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -308,8 +308,14 @@ impl Client {
         }
     }
 
-    /// Sends `txn` to the host, which applies and journals it; its number there.
+    /// Sends `txn` to the host, which applies and journals it; its number there. The drawings of
+    /// deleted pages are loaded first: the host removes their files, and an undo here needs them.
     pub fn apply(&self, txn: &Txn) -> Result<u64, Failed> {
+        for op in &txn.ops {
+            if let Op::Typed(TypedOp::Delete { object: Object::Page(page), .. }) = op {
+                page.graphics();
+            }
+        }
         match self.ask(Request::Apply(txn.clone()))? {
             Answer::Applied { seq } => Ok(seq),
             other => Err(refused(other)),
