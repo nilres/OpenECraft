@@ -19,6 +19,7 @@ use crate::engine::Origin;
 use crate::fsys::FileSystem;
 use crate::model::Project;
 use openecraft_i18n::{io_error, tr, tr_fmt};
+use std::collections::BTreeSet;
 use std::io;
 use std::path::Path;
 
@@ -95,6 +96,11 @@ impl Pending {
         self.lines.iter().map(|l| l.seq).max().unwrap_or(0)
     }
 
+    /// The numbers of the lines to replay.
+    pub fn seqs(&self) -> impl Iterator<Item = u64> + '_ {
+        self.lines.iter().map(|l| l.seq)
+    }
+
     /// Replays the lines over `prj` and keeps them: for every state of an undo history (a
     /// takeover, `History::rebase`), [`Pending::replay`] for the report.
     pub fn replay_over(&self, prj: &mut Project) -> Report {
@@ -167,16 +173,16 @@ fn drop_lock(fs: &dyn FileSystem, dir: &Path, name: &str) {
 }
 
 /// Removes those of the replayed segments `names` that `client` wrote and no fold holds: the
-/// user discarded what they brought ([`journal::discard`]). The segments of other clients and
-/// the lines of command line runs and agents the session had taken stay and are replayed
-/// again. Returns how many segments went.
-pub fn discard_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], client: u16) -> usize {
+/// user discarded what they brought ([`journal::discard`]). The segments of other clients, the
+/// lines of command line runs and agents the session had taken and those numbered `kept` (of a
+/// host it took over from) stay and are replayed again. Returns how many segments went.
+pub fn discard_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], client: u16, kept: &BTreeSet<u64>) -> usize {
     let Ok(folded) = journal::folded_seq(fs, project_dir) else { return 0 };
     let own = |name: &str| {
         let (other, number, ..) = journal::segment_key(name);
         !other && number == client
     };
-    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name), |l| matches!(l.front_end, Origin::Cli | Origin::Mcp));
+    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name), |l| matches!(l.front_end, Origin::Cli | Origin::Mcp) || kept.contains(&l.seq));
     for name in &gone {
         drop_lock(fs, &project_dir.join(journal::DIR), name);
     }

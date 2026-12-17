@@ -319,7 +319,8 @@ pub struct Session {
     replayed: Vec<String>,
     /// The number of the journal at the last fold: its later lines are not in the files.
     folded_line: u64,
-    /// The numbers of the steps of other programs this host confirmed: never discarded.
+    /// The numbers of the steps of other programs this host confirmed, and of those a host it
+    /// took over from left: never discarded.
     confirmed: BTreeSet<u64>,
     /// The user discards what the folder lacks ([`Session::discard_unfolded`]).
     discarded: bool,
@@ -1387,8 +1388,9 @@ impl Session {
     /// The user discards the changes the folder lacks (they wait for the newest file format, or
     /// a fold failed): nothing folds them, and closing or replacing the project takes their lines
     /// out of the journal, so that the next open does not replay them. Another edit or Save keeps them after all.
+    /// Nothing for a session that follows a host: the host has its steps and writes them.
     pub fn discard_unfolded(&mut self) {
-        if self.stored.is_some() {
+        if self.stored.is_some() && self.guest.is_none() {
             self.feed_journal();
             self.discarded = true;
         }
@@ -1420,7 +1422,7 @@ impl Session {
             };
             journal::discard(&*fs, &dir, self.folded_line, own, |l| self.confirmed.contains(&l.seq));
         }
-        replay::discard_replayed(&*fs, &dir, &std::mem::take(&mut self.replayed), self.prj.client);
+        replay::discard_replayed(&*fs, &dir, &std::mem::take(&mut self.replayed), self.prj.client, &self.confirmed);
         self.unfolded_since = None;
     }
 

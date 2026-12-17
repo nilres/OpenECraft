@@ -787,3 +787,26 @@ fn the_undo_of_a_page_a_guest_deleted_has_its_drawing() {
     drop(s);
     drop(host);
 }
+
+#[test]
+fn changes_discarded_after_a_takeover_go_but_those_the_old_host_left_stay() {
+    let (_dir, manifest) = project_folder("takeover-discard");
+    let mut first = open_folder(&manifest);
+    let mut second = open_folder(&manifest);
+    follow_first(&mut first, &mut second);
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "From the old host".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    // No fold is due after the takeover.
+    second.set_clock(|| 0);
+    // While it follows the host nothing is discarded: the host has its steps.
+    second.discard_unfolded();
+    assert!(!second.discarded);
+    kill(first);
+    serve_until(&mut [&mut second], |s| s[0].is_host());
+    let name = second.prj.pages[1].name.clone();
+    second.edit(Origin::Editor, "rename", |p| p.pages[1].name = "Discarded".into());
+    second.discard_unfolded();
+    drop(second);
+    let s = open_folder(&manifest);
+    assert_eq!((s.prj.pages[0].name.as_str(), s.prj.pages[1].name.as_str()), ("From the old host", name.as_str()));
+}

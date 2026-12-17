@@ -346,6 +346,7 @@ impl Session {
                 self.sync(all);
             }
             self.replayed = pending.segments().to_vec();
+            self.confirmed.extend(pending.seqs());
         }
         // Its own, steps of the history already: only what the old host's lines put over them
         // goes back, as one change (replayed over the states before them, they would become
