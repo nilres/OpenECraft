@@ -366,6 +366,30 @@ fn show_in_schematic_selects_the_function_drawn_twice_without_the_contacts() {
 }
 
 #[test]
+fn the_selection_the_cross_select_mode_takes_over_keeps_the_probed_function() {
+    let (mut app, ctx) = app();
+    let sym = app.session.analysis.index.devices["-K1"].mains[0].sym_id;
+    let item = panel::locate(&app.session.prj, "-K1").map(|(ei, it)| (ei, it.id)).unwrap();
+    let contact = app.session.prj.pages.iter().enumerate().find_map(|(pi, p)| p.symbols.iter().find(|s| s.tag == "-K1" && s.id != sym).map(|s| (pi, s.id))).expect("a contact");
+    app.run(&ctx, Cmd::CrossSelect);
+    // A contact selected on the page: the layout selects the device, the probe stays the contact.
+    app.session.page = contact.0;
+    app.editor.selection = [contact.1].into_iter().collect();
+    app.cross_select_frame();
+    app.cross_select_frame();
+    assert_eq!(app.panel_ui.pick().items, vec![item]);
+    assert_eq!(app.session.probe.function, Some(contact.1));
+    // The device picked in the layout: the page selects its symbols, the probe stays the main function.
+    app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick::default());
+    app.cross_select_frame();
+    app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick { items: vec![item], ..Default::default() });
+    app.cross_select_frame();
+    app.cross_select_frame();
+    assert!(!app.editor.selection.is_empty());
+    assert_eq!(app.session.probe.function, Some(sym));
+}
+
+#[test]
 fn the_device_tree_follows_the_layout() {
     let (mut app, _ctx) = app();
     let (_, _, item) = placed_main(&app);

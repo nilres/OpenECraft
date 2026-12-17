@@ -240,6 +240,8 @@ impl App {
             Changed::Nothing => {}
         }
         self.cross.last = Some((self.page_selection(), self.panel_ui.pick()));
+        // What the mode just selected is not a change of the user's to probe from.
+        self.cross.probe_seen = self.cross.last.clone();
     }
 }
 
