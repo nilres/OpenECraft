@@ -1302,7 +1302,7 @@ Imported {} page templates	{} sayfa şablonu içe aktarıldı
 Imported {} parts into the database	{} parça veritabanına aktarıldı
 Imported {} rule sets	{} kural seti içe aktarıldı
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} istasyon, {} modül, {} bus sistemi, {} bağlantı içe aktarıldı; {} adres ve {} metin değiştirildi
-Imported {} title blocks and {} report schemes	{} antet ve {} rapor düzeni içe aktarıldı
+Imported {} title blocks, {} report schemes and {} report definitions	{} antet, {} rapor düzeni ve {} rapor tanımı içe aktarıldı
 Imported {}. Not imported: {}	{} içe aktarıldı. İçe aktarılmayan: {}
 Importing {} from the parts server…	{} parça sunucusundan içe aktarılıyor…
 Import…	İçe aktar…
@@ -3631,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} duvara montaj için uygun değil: bir montaj rayına yerleştirin
 {} is set off by hand; the next click lets it go	{} elle kapatıldı; sonraki tıklama onu serbest bırakır
 {} is set on by hand; the next click lets it go	{} elle açıldı; sonraki tıklama onu serbest bırakır
-{} is used by: {}	{} şunlar tarafından kullanılıyor: {}
 {} items copied	{} öğe kopyalandı
 {} items deleted	{} öğe silindi
 {} items selected	{} öğe seçildi

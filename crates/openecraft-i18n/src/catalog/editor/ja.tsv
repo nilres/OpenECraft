@@ -1284,7 +1284,7 @@ Imported {} page templates	{} 個のページテンプレートをインポー�
 Imported {} parts into the database	{} 個の部品をデータベースにインポートしました
 Imported {} rule sets	{} 個のルールセットをインポートしました
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	ステーション {} 個、モジュール {} 個、バスシステム {} 個、接続 {} 件をインポートしました。アドレス {} 個とテキスト {} 個を変更しました
-Imported {} title blocks and {} report schemes	{} 個の表題欄と {} 個のレポートスキームをインポートしました
+Imported {} title blocks, {} report schemes and {} report definitions	{} 個の表題欄、{} 個のレポートスキーム、{} 個のレポート定義をインポートしました
 Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
 Import…	インポート…
@@ -3559,7 +3559,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} は壁取付用ではありません: 取付レールに配置してください
 {} is set off by hand; the next click lets it go	{} は手動でオフに設定されています。次のクリックで解放されます
 {} is set on by hand; the next click lets it go	{} は手動でオンに設定されています。次のクリックで解放されます
-{} is used by: {}	{} は次で使用されています: {}
 {} items copied	{} 個のアイテムをコピーしました
 {} items deleted	{} 個の項目を削除しました
 {} items selected	{} 個の要素を選択

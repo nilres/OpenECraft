@@ -2225,6 +2225,8 @@ The record of the key {} has the ID {}	{} anahtarının kaydının kimliği {}
 The record {} belongs in {}	{} kaydı {} dosyasına aittir
 The reference drawing has no scale	Referans çiziminin ölçeği yok
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	2. seviyenin röle devresi, iki montaj seviyeli bir panoya yerleştirilmiş: montaj plakasında sigorta ve klemens dizisi, önündeki mesafe parçalı plakada kendi montaj rayı ve kablo kanalıyla röle, kapıda butonlar ve lambalar; iki seviye arasındaki teller plakanın çevresinden 3B olarak döşenir ve uzunluklarını verir, plakanın kendi delme şeması vardır ve mesafe parçaları montaj plakasına delinir.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapor tanımı, OpenECraft'ın bu sürümünün bilmediği {} öğesini kullanıyor: daha yeni bir sürüm gerekebilir
+The report step {} gave a row with {} values for {} columns	Rapor adımı {}, {} değerli bir satır verdi, sütun sayısı ise {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Gerekli aydınlık şiddeti negatif olamaz, düzgünlük 0 ile 1 arasındadır
 The result of a format needs at least one part	Bir biçimin sonucu en az bir parça gerektirir
 The revision is already released	Revizyon zaten yayımlandı
@@ -2369,6 +2371,7 @@ Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
+Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'

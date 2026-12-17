@@ -1302,7 +1302,7 @@ Imported {} page templates	Importováno šablon stránek: {}
 Imported {} parts into the database	Do databáze importováno artiklů: {}
 Imported {} rule sets	Importováno sad pravidel: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importováno stanic: {}, modulů: {}, sběrnicových systémů: {}, spojení: {}; změněno adres: {} a textů: {}
-Imported {} title blocks and {} report schemes	Importováno rohových razítek: {} a schémat výkazů: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Importováno rohových razítek: {}, schémat výkazů: {} a definic výkazů: {}
 Imported {}. Not imported: {}	Importováno: {}. Neimportováno: {}
 Importing {} from the parts server…	Import {} ze serveru artiklů…
 Import…	Importovat…
@@ -3631,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} není určen pro montáž na stěnu: umístěte jej na lištu
 {} is set off by hand; the next click lets it go	{}: ručně nastaveno na vypnuto; dalším kliknutím se uvolní
 {} is set on by hand; the next click lets it go	{}: ručně nastaveno na zapnuto; dalším kliknutím se uvolní
-{} is used by: {}	{} používá: {}
 {} items copied	Zkopírováno {} prvků
 {} items deleted	Odstraněno položek: {}
 {} items selected	Vybráno prvků: {}

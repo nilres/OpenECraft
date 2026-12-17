@@ -2226,6 +2226,8 @@ The record of the key {} has the ID {}	Запис ключа {} має ID {}
 The record {} belongs in {}	Запис {} має бути в {}
 The reference drawing has no scale	В опорного креслення немає масштабу
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейна схема рівня 2, вбудована в шафу на двох монтажних рівнях: автоматичний вимикач і клемна колодка на монтажній панелі, реле на панелі на стійках перед нею з власною монтажною рейкою та кабельним каналом, кнопки й лампи у дверях; проводи між двома рівнями прокладаються в 3D навколо панелі й дають свої довжини, панель має власне креслення свердління, а її стійки свердляться в монтажній панелі.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Визначення звіту використовує {}, невідоме цій версії OpenECraft: можливо, потрібна новіша версія
+The report step {} gave a row with {} values for {} columns	Крок звіту {} повернув рядок, де значень: {}, а стовпців: {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Потрібна освітленість не може бути від’ємною, рівномірність лежить між 0 і 1
 The result of a format needs at least one part	Результату формату потрібна принаймні одна частина
 The revision is already released	Ревізію вже затверджено
@@ -2370,6 +2372,7 @@ Unknown letter-code class: {}	Невідомий клас літерного к�
 Unknown macro	Невідомий макрос
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
+Unknown report step: {}	Невідомий крок звіту: {}
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'

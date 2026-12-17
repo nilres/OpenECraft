@@ -5,7 +5,8 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::Project;
+use openecraft_core::forms::ReportDef;
+use openecraft_core::model::{Page, PageKind, Project};
 use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
 use openecraft_core::structure::Aspect;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -106,7 +107,96 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: move_report_column,
     },
+    CtxSpec {
+        name: "run_report_definition",
+        help: tr_const!("Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format"),
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total"))],
+        run: |c, a| run_report_definition(c.project(), a),
+    },
+    CtxSpec {
+        name: "define_report",
+        help: tr_const!("Stores a report definition in the project, a report of its name beside the built-in ones; a definition of the same name is replaced"),
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate), groups, total, code (a step of list_report_steps)"))],
+        run: define_report,
+    },
+    CtxSpec {
+        name: "list_report_definitions",
+        help: tr_const!("Lists the report definitions stored in the project"),
+        params: &[],
+        run: |c, _| Ok(json!(c.project().forms.report_defs)),
+    },
+    CtxSpec {
+        name: "delete_report",
+        help: tr_const!("Deletes a report definition of the project"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the report definition"))],
+        run: delete_report,
+    },
 ];
+
+/// Stores a definition after running it once, so that one which does not parse or names an
+/// unknown property is refused before it is kept.
+fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let def: ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
+    if !crate::is_snake_case(&def.name) {
+        return Err(tr_fmt!("The name of a report definition must be snake_case: {}", def.name));
+    }
+    if openecraft_core::model::ReportId::new(&def.name).builtin().is_some() || is_fixed(&def.name) {
+        return Err(tr_fmt!("{} is the name of a built-in report", def.name));
+    }
+    // Whether a plugin has the step is not known here: the report says so while none has it.
+    if !def.code.is_empty() && !crate::is_snake_case(&def.code) {
+        return Err(tr_fmt!("Unknown report step: {}", def.code));
+    }
+    openecraft_analysis::report_def::run(ctx.project(), &def)?;
+    ctx.edit(|prj| {
+        let defs = &mut prj.forms.report_defs;
+        match defs.iter_mut().find(|d| d.name == def.name) {
+            Some(d) => *d = def.clone(),
+            None => defs.push(def.clone()),
+        }
+        Ok(json!({ "name": def.name, "definitions": defs.len() }))
+    })
+}
+
+/// Whether a report of the built-in plugins has this name: it would hide a definition of the project.
+fn is_fixed(name: &str) -> bool {
+    static NAMES: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    let names = NAMES.get_or_init(|| {
+        let mut reg = Registry::default();
+        for p in super::plugins() {
+            let _ = p.register(&mut reg);
+        }
+        reg.reports.into_iter().map(|r| r.name).collect()
+    });
+    names.iter().any(|n| n == name)
+}
+
+/// The report blocks of a report and the pages of it that no block made (not those with a fixed table).
+fn users_of_report(prj: &Project, name: &str) -> Vec<String> {
+    let blocks = prj.report_blocks.iter().filter(|b| b.kind.as_str() == name).map(|b| b.name.clone());
+    let pages = prj.pages.iter().filter(|p| matches!(p.kind, PageKind::Report(id) if id.as_str() == name));
+    let own = |p: &&Page| p.report.as_ref().is_none_or(|r| r.frozen.is_none() && !prj.report_blocks.iter().any(|b| b.name == r.block));
+    blocks.chain(pages.filter(own).map(|p| p.name.clone())).collect()
+}
+
+fn delete_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let name = a.req("name");
+        let users = users_of_report(prj, name);
+        if !users.is_empty() {
+            return Err(tr_fmt!("{} is used by: {}", name, users.join(", ")));
+        }
+        let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
+        prj.forms.report_defs.remove(i);
+        Ok(json!({ "removed": name }))
+    })
+}
+
+fn run_report_definition(prj: &Project, a: &Args) -> Result<Value, String> {
+    let def: ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
+    let t = openecraft_analysis::report_def::run(prj, &def)?;
+    Ok(json!({ "headers": t.headers, "rows": t.rows }))
+}
 
 pub fn block_json(prj: &openecraft_core::model::Project, b: &ReportBlock) -> Value {
     let pages: Vec<String> = report_blocks::report_pages(prj, Some(&b.name)).into_iter().map(|i| prj.pages[i].name.clone()).collect();

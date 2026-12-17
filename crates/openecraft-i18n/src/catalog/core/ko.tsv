@@ -2148,6 +2148,8 @@ The record of the key {} has the ID {}	키 {}의 레코드 ID는 {}입니다
 The record {} belongs in {}	레코드 {}은(는) {}에 있어야 합니다
 The reference drawing has no scale	참조 도면에 배율이 없습니다
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴링 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	보고서 정의가 이 버전의 OpenECraft에서 알 수 없는 {}을(를) 사용합니다: 최신 버전이 필요할 수 있습니다
+The report step {} gave a row with {} values for {} columns	보고서 단계 {}에서 값이 {}개인 행을 반환했지만 열은 {}개입니다
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	필요 조도는 음수일 수 없으며 균제도는 0~1 사이입니다
 The result of a format needs at least one part	형식의 결과에는 부분이 하나 이상 필요합니다
 The revision is already released	개정이 이미 릴리스되었습니다
@@ -2290,6 +2292,7 @@ Unknown letter-code class: {}	알 수 없는 문자 코드 클래스: {}
 Unknown macro	알 수 없는 매크로
 Unknown name {} in the formula	수식에 알 수 없는 이름 {}이(가) 있습니다
 Unknown object: {}	알 수 없는 개체: {}
+Unknown report step: {}	알 수 없는 보고서 단계: {}
 Unknown revision	알 수 없는 개정
 Unknown settings level: {}	알 수 없는 설정 수준: {}
 Unknown symbol '{}'	알 수 없는 심볼 '{}'

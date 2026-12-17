@@ -1302,7 +1302,7 @@ Imported {} page templates	{} sidmallar importerade
 Imported {} parts into the database	{} artiklar importerade till databasen
 Imported {} rule sets	{} regelverk importerade
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystem, {} anslutningar importerade; {} adresser och {} texter ändrade
-Imported {} title blocks and {} report schemes	{} namnrutor och {} rapportscheman importerade
+Imported {} title blocks, {} report schemes and {} report definitions	{} namnrutor, {} rapportscheman och {} rapportdefinitioner importerade
 Imported {}. Not imported: {}	{} importerad. Inte importerat: {}
 Importing {} from the parts server…	Importerar {} från artikelservern…
 Import…	Importera…
@@ -3631,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} är inte avsedd för väggmontage: placera den på en skena
 {} is set off by hand; the next click lets it go	{} är manuellt satt till av; nästa klick frigör den
 {} is set on by hand; the next click lets it go	{} är manuellt satt till på; nästa klick frigör den
-{} is used by: {}	{} används av: {}
 {} items copied	{} objekt kopierade
 {} items deleted	{} objekt borttagna
 {} items selected	{} objekt markerade

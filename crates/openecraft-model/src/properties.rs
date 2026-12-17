@@ -1149,6 +1149,9 @@ impl Object {
 }
 
 pub fn find_symbol(prj: &Project, id: u64) -> Option<(usize, &SymbolInst)> {
+    if let Some(place) = kept_symbols(prj, |k| k.by_id.get(&id).copied()) {
+        return place.map(|(pi, i)| (pi, &prj.pages[pi].symbols[i]));
+    }
     prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.id == id).map(|s| (pi, s)))
 }
 
@@ -1156,10 +1159,11 @@ fn find_symbol_mut(prj: &mut Project, id: u64) -> Option<&mut SymbolInst> {
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id)
 }
 
-/// The symbols of every device of one project by tag (page, position on it), main functions first.
+/// The symbols of one project (page, position on it): of every device by tag, main functions first, and by id.
 struct DeviceSymbols {
     project: *const Project,
     places: HashMap<String, Vec<(usize, usize)>>,
+    by_id: HashMap<u64, (usize, usize)>,
 }
 
 thread_local! {
@@ -1181,31 +1185,36 @@ impl Drop for KeptDeviceSymbols<'_> {
     }
 }
 
-/// For a list that reads properties of every device of `prj`: until the result is dropped, they find the symbols
-/// of a device (on this thread) without going through all pages for each.
+/// What `read` gives of the symbols kept for this project ([`keep_device_symbols`]); none when they are not kept.
+fn kept_symbols<T>(prj: &Project, read: impl FnOnce(&DeviceSymbols) -> T) -> Option<T> {
+    DEVICE_SYMBOLS.with(|k| {
+        let kept = k.borrow();
+        kept.as_ref().filter(|k| std::ptr::eq(k.project, prj)).map(read)
+    })
+}
+
+/// For a list that reads properties of every device or function of `prj`: until the result is dropped, they find
+/// the symbols of a device and a symbol by its id (on this thread) without going through all pages for each.
 pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     let table = prj.symbol_table();
     let mut places: HashMap<String, Vec<(usize, usize)>> = HashMap::new();
+    let mut by_id: HashMap<u64, (usize, usize)> = HashMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (i, s) in pg.symbols.iter().enumerate() {
             places.entry(s.tag.clone()).or_default().push((pi, i));
+            by_id.entry(s.id).or_insert((pi, i));
         }
     }
     for v in places.values_mut() {
         v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
     }
-    let kept = DeviceSymbols { project: prj, places };
+    let kept = DeviceSymbols { project: prj, places, by_id };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
 }
 
 /// The symbols of a device, main functions first.
 fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
-    let kept: Option<Vec<(usize, usize)>> = DEVICE_SYMBOLS.with(|k| {
-        let kept = k.borrow();
-        let kept = kept.as_ref().filter(|k| std::ptr::eq(k.project, prj))?;
-        Some(kept.places.get(tag).cloned().unwrap_or_default())
-    });
-    if let Some(places) = kept {
+    if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag).map(move |s| (pi, s))).collect();

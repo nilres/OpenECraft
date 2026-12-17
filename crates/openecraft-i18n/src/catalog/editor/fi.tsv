@@ -1313,7 +1313,7 @@ Imported {} page templates	Tuotu {} sivumallia
 Imported {} parts into the database	Tuotu {} osaa tietokantaan
 Imported {} rule sets	Tuotu {} sääntökokoelmaa
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Tuotu {} asemaa, {} moduulia, {} väyläjärjestelmää, {} yhteyttä; {} osoitetta ja {} tekstiä muutettu
-Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raporttimallia
+Imported {} title blocks, {} report schemes and {} report definitions	Tuotu {} nimiötä, {} raporttimallia ja {} raporttimääritystä
 Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…
@@ -3675,7 +3675,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} ei ole tarkoitettu seinäasennukseen: aseta se asennuskiskoon
 {} is set off by hand; the next click lets it go	{} on asetettu käsin pois; seuraava napsautus vapauttaa sen
 {} is set on by hand; the next click lets it go	{} on asetettu käsin päälle; seuraava napsautus vapauttaa sen
-{} is used by: {}	Kohdetta {} käyttää: {}
 {} items copied	{} kohdetta kopioitiin
 {} items deleted	Kohteita poistettu: {}
 {} items selected	{} kohdetta valittu

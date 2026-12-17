@@ -1301,7 +1301,7 @@ Imported {} page templates	Імпортовано шаблонів сторін�
 Imported {} parts into the database	Імпортовано виробів до бази даних: {}
 Imported {} rule sets	Імпортовано наборів правил: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Імпортовано станцій: {}, модулів: {}, шинних систем: {}, з’єднань: {}; змінено адрес: {} і текстів: {}
-Imported {} title blocks and {} report schemes	Імпортовано основних написів: {} і схем звітів: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Імпортовано основних написів: {}, схем звітів: {} і визначень звітів: {}
 Imported {}. Not imported: {}	Імпортовано: {}. Не імпортовано: {}
 Importing {} from the parts server…	Імпорт {} із сервера виробів…
 Import…	Імпортувати…
@@ -3630,7 +3630,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} не призначений для настінного монтажу: встановіть його на рейку
 {} is set off by hand; the next click lets it go	{} вимкнено вручну; наступне клацання звільнить його
 {} is set on by hand; the next click lets it go	{} увімкнено вручну; наступне клацання звільнить його
-{} is used by: {}	{} використовується для: {}
 {} items copied	Скопійовано елементів: {}
 {} items deleted	Видалено елементів: {}
 {} items selected	Вибрано елементів: {}

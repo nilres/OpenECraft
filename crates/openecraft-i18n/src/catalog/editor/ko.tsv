@@ -1282,7 +1282,7 @@ Imported {} page templates	페이지 템플릿 {}개 가져옴
 Imported {} parts into the database	부품 {}개를 데이터베이스로 가져옴
 Imported {} rule sets	규칙 세트 {}개 가져옴
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	스테이션 {}개, 모듈 {}개, 버스 시스템 {}개, 연결 {}개 가져옴. 주소 {}개 및 텍스트 {}개 변경됨
-Imported {} title blocks and {} report schemes	표제란 {}개 및 보고서 스키마 {}개 가져옴
+Imported {} title blocks, {} report schemes and {} report definitions	표제란 {}개, 보고서 스키마 {}개 및 보고서 정의 {}개 가져옴
 Imported {}. Not imported: {}	{} 가져옴. 가져오지 않음: {}
 Importing {} from the parts server…	부품 서버에서 {} 가져오는 중…
 Import…	가져오기…
@@ -3554,7 +3554,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not in the parts database yet: import it, then drag it here	{}이(가) 아직 부품 데이터베이스에 없습니다. 가져온 후 여기로 드래그하세요
 {} is set off by hand; the next click lets it go	{}이(가) 수동으로 꺼짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
 {} is set on by hand; the next click lets it go	{}이(가) 수동으로 켜짐으로 설정되어 있습니다. 다음 클릭으로 해제됩니다
-{} is used by: {}	{}을(를) 사용하는 항목: {}
 {} items copied	항목 {}개를 복사했습니다
 {} items deleted	항목 {}개 삭제됨
 {} items selected	항목 {}개 선택됨

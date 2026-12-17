@@ -2168,6 +2168,8 @@ The record of the key {} has the ID {}	キー {} のレコードの ID は {} �
 The record {} belongs in {}	レコード {} は {} に属します
 The reference drawing has no scale	参照図面に尺度がありません
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	レポート定義はこのバージョンの OpenECraft が認識できない {} を使用しています: 新しいバージョンが必要な可能性があります
+The report step {} gave a row with {} values for {} columns	レポートステップ {} は {} 個の値を持つ行を返しましたが、列は {} 個です
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	必要照度は負にできません。均斉度は0～1です
 The result of a format needs at least one part	書式の結果には少なくとも 1 つの部分が必要です
 The revision is already released	このリビジョンは既にリリースされています
@@ -2310,6 +2312,7 @@ Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
+Unknown report step: {}	不明なレポートステップ: {}
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'

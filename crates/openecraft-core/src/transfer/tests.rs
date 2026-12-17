@@ -300,6 +300,25 @@ fn a_report_scheme_is_found_by_its_kind_and_name() {
 }
 
 #[test]
+fn a_copied_report_page_brings_its_definition() {
+    use crate::model::forms::ReportDef;
+    let mut src = Project::new_default();
+    let def = |title: &str| ReportDef { name: "parts_by_number".into(), title: title.into(), ..Default::default() };
+    src.forms.report_defs = vec![def("Parts"), ReportDef { name: "unused".into(), ..Default::default() }];
+    let id = src.new_id();
+    src.pages.push(Page::new(id, "2", "Parts", PageKind::Report(ReportId::new("parts_by_number"))));
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    assert_eq!((r.report_defs.as_slice(), r.definitions()), (["parts_by_number".to_string()].as_slice(), 1));
+    assert_eq!(to.forms.report_defs, [def("Parts")]);
+    // The definition of that name the target has stays.
+    let mut to = Project::new_default();
+    to.forms.report_defs = vec![def("Own")];
+    assert!(copy_pages(&src, &[id], &mut to, 1).unwrap().report_defs.is_empty());
+    assert_eq!(to.forms.report_defs, [def("Own")]);
+}
+
+#[test]
 fn property_rows_of_copied_symbols_and_devices_come_along() {
     use crate::properties::{self, DataType, Object, ObjectClass, PropDef};
     let define = |prj: &mut Project| {

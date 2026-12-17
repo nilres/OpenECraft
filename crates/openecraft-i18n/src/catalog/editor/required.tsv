@@ -1642,7 +1642,7 @@ Imported {} page templates	{} Seitenvorlagen importiert	{} modèles de page impo
 Imported {} parts into the database	{} Artikel in die Datenbank importiert	{} articles importés dans la base de données	{} artículos importados en la base de datos
 Imported {} rule sets	{} Regelwerke importiert	{} jeux de règles importés	{} conjuntos de reglas importados
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} Stationen, {} Baugruppen, {} Bussysteme, {} Verbindungen importiert; {} Adressen und {} Texte geändert	{} stations, {} modules, {} systèmes de bus, {} liaisons importés ; {} adresses et {} textes modifiés	Importadas {} estaciones, {} módulos, {} sistemas de bus, {} conexiones; {} direcciones y {} textos cambiados
-Imported {} title blocks and {} report schemes	{} Schriftfelder und {} Auswertungsschemata importiert	{} cartouches et {} schémas de rapport importés	{} cajetines y {} esquemas de informe importados
+Imported {} title blocks, {} report schemes and {} report definitions	{} Schriftfelder, {} Auswertungsschemata und {} Auswertungsdefinitionen importiert	{} cartouches, {} schémas de rapport et {} définitions de rapport importés	{} cajetines, {} esquemas de informe y {} definiciones de informe importados
 Imported {}. Not imported: {}	{} importiert. Nicht importiert: {}	{} importé. Non importé : {}	{} importado. No importado: {}
 Importing {} from the parts server…	{} wird vom Artikelserver übernommen…	Importation de {} depuis le serveur d'articles…	Importando {} desde el servidor de artículos…
 Imports the file into the open project as one step that can be undone	Importiert die Datei als einen Schritt, der sich rückgängig machen lässt, in das offene Projekt	Importe le fichier dans le projet ouvert en une étape annulable	Importa el archivo en el proyecto abierto como un paso que se puede deshacer
@@ -4428,7 +4428,6 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is not made for wall mounting: place it on a mounting rail	{} ist nicht für Wandmontage vorgesehen: auf eine Tragschiene setzen	{} n'est pas prévu pour le montage mural : placez-le sur un rail	{} no está previsto para montaje mural: colóquelo sobre un carril
 {} is set off by hand; the next click lets it go	{} ist von Hand ausgeschaltet; der nächste Klick gibt es wieder frei	{} est désactivé à la main ; le prochain clic le libère	{} está desactivado a mano; el siguiente clic lo libera
 {} is set on by hand; the next click lets it go	{} ist von Hand eingeschaltet; der nächste Klick gibt es wieder frei	{} est activé à la main ; le prochain clic le libère	{} está activado a mano; el siguiente clic lo libera
-{} is used by: {}	{} wird verwendet von: {}	{} est utilisé par : {}	{} lo usan: {}
 {} items copied	{} Elemente kopiert	{} éléments copiés	{} elementos copiados
 {} items deleted	{} Elemente gelöscht	{} éléments supprimés	{} elementos eliminados
 {} items selected	{} Elemente ausgewählt	{} éléments sélectionnés	{} elementos seleccionados

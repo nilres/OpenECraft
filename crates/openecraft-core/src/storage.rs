@@ -248,11 +248,12 @@ pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> 
     canonical(&index).map(Some)
 }
 
-/// The index `content` without the version of the library files: it no longer claims that every
-/// record was written without the items of the library files (`library::restore`).
-pub(crate) fn index_unmarked(content: &[u8]) -> Result<Vec<u8>, String> {
+/// The index `content` with the version `library` of the library files the folder had before (0: none):
+/// it does not claim that every record was written without the items of the kinds filed since
+/// (`library::restore`).
+pub(crate) fn index_unmarked(content: &[u8], library: u32) -> Result<Vec<u8>, String> {
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    index.library = 0;
+    index.library = library;
     canonical(&index)
 }
 

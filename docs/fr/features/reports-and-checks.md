@@ -195,7 +195,7 @@ textes d'un dessin de cadre remplissent tous les champs des cartouches et prenne
 des révisions, par exemple BROUILLON pendant qu'une révision est préparée, POUR
 APPROBATION en relecture, rien (ou TEL QUE CONSTRUIT) une fois validée (*Formulaires ›
 Cartouches › Tampon*, `set_stamp`).
-**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport et cadres propres
+**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport, définitions de rapport et cadres propres
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
 publication demande le droit de modifier les catalogues) ; les cadres qu'une norme du
@@ -204,6 +204,7 @@ choisissent les colonnes, leur ordre (commande `move_report_column` pour les rap
 intégrés), le titre et les lignes par page de rapport,
 l'alignement de chaque colonne, les colonnes totalisées dans une ligne de total sous la
 dernière ligne (avec l'unité de leurs valeurs) et une ligne sur deux ombrée.
+**Définitions de rapport** (feuille de route 3.20, première étape) : un rapport fait de formats – les objets d'un type (pages, appareils, fonctions, câbles ou articles) retenus par un filtre, triés par des formats, avec une colonne par format ; une colonne marquée facultative est omise lorsqu'elle est vide dans chaque ligne. Des formats de groupe réunissent en une ligne tous les objets qui donnent les mêmes valeurs ; une colonne montre alors la valeur du premier d'entre eux ou un agrégat (`count`, `sum`, `min`, `max`, `avg` ou `list` des valeurs différentes), et une ligne de total peut suivre. `define_report` enregistre une définition dans le projet (une du même nom est remplacée), `list_report_definitions` les liste et `delete_report` en supprime une qu'aucun bloc de rapport ni aucune page n'utilise ; chaque définition enregistrée est un rapport de son nom dans le volet *Rapports*, `list_reports`, `report --kind`, les pages de rapport et les blocs de rapports. Une définition peut nommer une étape de code d'un plugin (`code`, listée par `list_report_steps`) qui transforme sa table en la table affichée, pour ce que les formats ne peuvent pas exprimer ; sans ce plugin, ou lorsque l'étape échoue, le rapport le dit et ses blocs de rapports gardent leurs pages ; il ne montre jamais la table sans l'étape. Une définition d'une version plus récente (un type d'objet ou un agrégat inconnu) est conservée telle quelle et le dit aussi. `run_report_definition` exécute une définition donnée en JSON sans l'enregistrer (et sans son étape de code) ; la table des matières est produite par une définition avec les mêmes lignes que le rapport intégré.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,

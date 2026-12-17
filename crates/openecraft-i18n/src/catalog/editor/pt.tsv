@@ -1302,7 +1302,7 @@ Imported {} page templates	{} modelos de página importados
 Imported {} parts into the database	{} peças importadas para o banco de dados
 Imported {} rule sets	{} conjuntos de regras importados
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importados {} estações, {} módulos, {} sistemas de barramento, {} conexões; {} endereços e {} textos alterados
-Imported {} title blocks and {} report schemes	{} selos e {} esquemas de relatório importados
+Imported {} title blocks, {} report schemes and {} report definitions	{} selos, {} esquemas de relatório e {} definições de relatório importados
 Imported {}. Not imported: {}	{} importado. Não importado: {}
 Importing {} from the parts server…	Importando {} do servidor de peças…
 Import…	Importar…
@@ -3631,7 +3631,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} não é feito para montagem na parede: coloque-o em um trilho
 {} is set off by hand; the next click lets it go	{} está desativado manualmente; o próximo clique o libera
 {} is set on by hand; the next click lets it go	{} está ativado manualmente; o próximo clique o libera
-{} is used by: {}	{} é usado por: {}
 {} items copied	{} itens copiados
 {} items deleted	{} itens excluídos
 {} items selected	{} itens selecionados
