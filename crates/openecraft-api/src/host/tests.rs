@@ -1358,6 +1358,44 @@ fn a_scoped_run_covers_only_its_scope() {
     assert!(whole.is_empty(), "{whole:?}");
 }
 
+/// A check asked about some pages only keeps its finding on another page about an object of the scope: the run did not
+/// ask it about that page, so it cannot have found it again.
+#[test]
+fn a_finding_of_a_page_not_asked_about_stays() {
+    struct Paged(std::sync::Arc<std::sync::Mutex<Vec<usize>>>);
+    impl Plugin for Paged {
+        fn info(&self) -> Info {
+            Info { id: "paged".into(), name: Text::Borrowed("Paged"), version: "1".into(), description: Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            // On the first page, about the symbol of the second.
+            let on = |prj: &openecraft_core::model::Project, page: usize| match (page, prj.pages[1].symbols.first()) {
+                (0, Some(s)) => vec![Issue::plain(Severity::Warning, "first", Some((0, prj.pages[0].id))).about([s.id])],
+                _ => Vec::new(),
+            };
+            let asked = self.0.clone();
+            reg.check("paged", "Paged", move |prj, _| Ok((0..prj.pages.len()).flat_map(|p| on(prj, p)).collect())).check_pages(move |prj, _, pages| {
+                asked.lock().unwrap().extend_from_slice(pages);
+                Ok(pages.iter().flat_map(|p| on(prj, *p)).collect())
+            });
+            Ok(())
+        }
+    }
+    let asked = std::sync::Arc::default();
+    let mut p = Plugins::default();
+    p.add(&Paged(std::sync::Arc::clone(&asked)), Origin::BuiltIn).unwrap();
+    let mut prj = three_pages();
+    let id = prj.new_id();
+    prj.pages[1].symbols.push(openecraft_core::model::SymbolInst { id, sym: "motor3".into(), tag: "-K1".into(), ..Default::default() });
+    let whole = p.check_run(&prj, &Analysis::build(&prj), &CheckRun::default(), &[]);
+    assert_eq!(whole.len(), 1);
+    let run = CheckRun { scope: crate::RunScope::Pages(vec![1]), ..Default::default() };
+    assert!(run.covers(&prj, &whole[0]), "by its object");
+    let after = p.check_run(&prj, &Analysis::build(&prj), &run, &whole);
+    assert_eq!(*asked.lock().unwrap(), vec![1]);
+    assert_eq!(after, whole);
+}
+
 /// Roadmap F15.3: a completed-only run checks again the accepted messages and nothing else. Of
 /// accepted a (still there), accepted b (fixed), c not accepted (fixed) and d (new), it keeps a,
 /// drops b, leaves c as it was and does not add d; a check without accepted messages does not run.

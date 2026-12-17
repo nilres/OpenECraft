@@ -806,7 +806,8 @@ pub fn accepted_check(id: &str) -> &str {
 /// - A local check with an entry per page ([`Check::pages`]) is asked about the pages of the
 ///   scope only; every other check runs whole and keeps the issues in the scope
 ///   ([`CheckRun::covering`]: by its target or any of its objects; an issue without either
-///   lies in no scope but the project).
+///   lies in no scope but the project). Of a check asked about some pages only, the scope
+///   holds its issues on those pages: it was not asked about the others.
 /// - The issues of `previous` outside the scope stay as they are; those inside are replaced.
 /// - Completed only: only the checks with an accepted issue run, and only the accepted
 ///   issues of the scope are replaced: those still found stay, the others are gone, and
@@ -832,7 +833,9 @@ pub fn run_check<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project,
     let ran: std::collections::BTreeSet<&str> = checks.iter().map(|c| c.name.as_str()).collect();
     let failure = is_failure;
     let covers = run.covering(prj);
-    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (covers(i) && (!run.completed_only || i.accepted));
+    let paged: std::collections::BTreeSet<&str> = checks.iter().filter(|c| c.pages.is_some() && pages.is_some()).map(|c| c.name.as_str()).collect();
+    let asked = |i: &Issue| !paged.contains(i.check.as_str()) || i.target.is_some_and(|t| pages.as_ref().is_some_and(|p| p.contains(&t.0)));
+    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (covers(i) && asked(i) && (!run.completed_only || i.accepted));
     let fresh = openecraft_core::checks::apply_settings(prj, labelled.collect()).into_iter().filter(|i| failure(i) || replaced(i));
     let mut issues: Vec<Issue> = previous.iter().filter(|i| !replaced(i)).cloned().chain(fresh).collect();
     issues.sort_by_key(|i| i.severity);
