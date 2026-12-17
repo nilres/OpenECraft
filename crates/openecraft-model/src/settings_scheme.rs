@@ -58,8 +58,8 @@ pub fn export(prj: &Project) -> String {
         marking: Some(prj.marking.clone()),
         fluid: Some(prj.fluid.clone()),
         cross_references: Some(prj.xref.clone()),
-        checks_off: Some(prj.check_settings.disabled.clone()),
-        message_levels: Some(prj.check_settings.levels.clone()),
+        checks_off: Some(prj.check_settings.disabled_checks()),
+        message_levels: Some(prj.check_settings.message_levels()),
         layers: Some(prj.layers.clone()),
         default_layers: Some(prj.default_layers.clone()),
         settings: Some(crate::settings::project_values(prj).into_iter().map(|(k, v)| (k, v.into())).collect()),
@@ -138,11 +138,11 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         taken.push(tr_const!("Cross references"));
     }
     if let Some(v) = s.checks_off {
-        prj.check_settings.disabled = v;
+        prj.check_settings.set_disabled(&v);
         taken.push(tr_const!("Checks"));
     }
     if let Some(v) = s.message_levels {
-        prj.check_settings.levels = v;
+        prj.check_settings.set_levels(v);
         taken.push(tr_const!("Message levels"));
     }
     // Layers of the file are added or take its settings; the project's others stay,
