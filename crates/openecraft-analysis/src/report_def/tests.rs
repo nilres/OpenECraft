@@ -1131,14 +1131,53 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
 
 #[test]
 fn connections_of_one_key_read_their_own_rows() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::{Cable, SymbolInst, Wire};
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let mut prj = Project::default();
+    prj.symbols.push(UserSymbol { key: "user:point".into(), pins: vec![UserPin::default()], ..Default::default() });
+    for (id, x) in [(1, -10.0), (2, 50.0)] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "user:point".into(), tag: format!("-A{id}"), pos: p(x, 0.0), ..Default::default() });
+    }
+    // Two cores of -W1 side by side between -A1 and -A2.
+    let wires = [
+        (8, p(-10.0, 0.0), p(0.0, 0.0), ""),
+        (9, p(40.0, 0.0), p(50.0, 0.0), ""),
+        (10, p(0.0, 0.0), p(40.0, 0.0), "OG"),
+        (11, p(0.0, 0.0), p(0.0, 20.0), ""),
+        (12, p(0.0, 20.0), p(40.0, 20.0), "WH"),
+        (13, p(40.0, 20.0), p(40.0, 0.0), ""),
+    ];
+    for (id, a, b, core) in wires {
+        let cable = if core.is_empty() { String::new() } else { "-W1".to_string() };
+        prj.pages[0].wires.push(Wire { id, a, b, explicit_junctions: Some(true), cable, core: core.into(), color: core.into(), ..Default::default() });
+    }
+    prj.cables.push(Cable { id: 90, tag: "-W1".into(), cores: "OG WH".into(), ..Default::default() });
+    let an = Analysis::build(&prj);
+    let def = ReportDef {
+        filter: "route_traced".into(),
+        sorts: vec![ReportSort { format: "core".into(), descending: false }],
+        columns: ["key", "connection.core", "color", "route_traced"].map(|f| col("X", f, 1.0)).to_vec(),
+        ..connection_list()
+    };
+    assert_eq!(run(&prj, &an, &def).unwrap().rows, [["1:0-2:0", "OG", "OG", "true"], ["1:0-2:0", "WH", "WH", "true"]]);
+}
+
+#[test]
+fn the_data_of_a_connection_is_shown_as_typed_and_says_whether_it_is_drawn() {
     let prj = demo_project();
     let mut an = Analysis::build(&prj);
-    let mut parallel = an.connections[0].clone();
-    parallel.cable = "-W99".into();
-    Arc::make_mut(&mut an.connections).push(parallel);
-    let def = ReportDef { columns: vec![col("Cable", "connection.cable", 1.0)], ..connection_list() };
-    let cables: Vec<String> = run(&prj, &an, &def).unwrap().rows.into_iter().map(|r| r[0].clone()).collect();
-    assert_eq!(cables, an.connections.iter().map(|c| c.cable.clone()).collect::<Vec<_>>(), "every connection with its own cable");
+    let values = ["007", "1.20", "2,5 mm²", "true", "1/4\"", "", "1e3"];
+    for (i, c) in Arc::make_mut(&mut an.connections).iter_mut().enumerate() {
+        let v = |k: usize| values[(i + k) % values.len()].to_string();
+        (c.number, c.cross_section, c.core, c.wire_type, c.color, c.route_traced) = (v(0), v(1), v(2), v(3), v(4), i % 2 == 0);
+    }
+    assert!(an.connections.len() > values.len());
+    let (new, old) = (run(&prj, &an, &connection_list()).unwrap(), table(&prj, &an, ReportKind::ConnectionList));
+    assert_eq!((new.rows, new.targets), (old.rows, old.targets));
+    let drawn = ReportDef { filter: "route_traced".into(), columns: vec![col("Key", "key", 1.0)], ..connection_list() };
+    let keys: Vec<String> = an.connections.iter().step_by(2).map(|c| c.key.to_string()).collect();
+    assert_eq!(run(&prj, &an, &drawn).unwrap().rows.concat(), keys);
 }
 
 #[test]

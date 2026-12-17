@@ -1131,7 +1131,7 @@ impl DerivedKind {
             DerivedKind::Marker => &["material", "category", "category_code", "text", "count", "enclosure", "group"],
             DerivedKind::Connection => &[
                 "number", "potential", "from", "to", "page", "color", "cross_section", "cable", "core", "wire_type", "key", "from_device", "to_device", "to_page",
-                "harness",
+                "harness", "route_traced",
             ],
         }
     }

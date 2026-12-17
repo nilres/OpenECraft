@@ -785,7 +785,7 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("tubing", ReportRoot::Tubing, &["type", "part", "pieces"]),
         def("loops", ReportRoot::PctLoop, &["name", "devices"]),
         def("markers", ReportRoot::Marker, &["text", "count", "group"]),
-        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section"]),
+        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section", "page", "to_page"]),
     ]
 }
 
@@ -803,6 +803,7 @@ fn with_definitions(mut prj: Project) -> Project {
 fn definition_projects() -> Vec<(String, Project)> {
     let mut projects = vec![("demo".to_string(), openecraft_core::sample::demo_project()), ("bench".to_string(), openecraft_core::sample::bench_project(60, 2026))];
     projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    projects.push(("frames".to_string(), with_frames()));
     projects.into_iter().map(|(on, prj)| (on, with_definitions(prj))).collect()
 }
 
@@ -1005,6 +1006,31 @@ fn a_definition_and_the_device_list_follow_the_settings_of_this_computer_a_forma
         let shows = |t: &openecraft_core::table::Table, text: &str| t.rows.iter().any(|r| r.iter().any(|c| c == text));
         assert!(shows(&first, "4321") && shows(&other, "4322") && !shows(&other, "4321"), "{id:?}");
     }
+}
+
+#[test]
+fn a_connection_definition_follows_the_connections() {
+    use openecraft_analysis::report_def::run;
+    let mut prj = openecraft_core::sample::bench_project(30, 1);
+    prj.forms.report_defs = defs();
+    let def = prj.forms.report_defs.iter().find(|d| d.name == "def_connections").unwrap().clone();
+    let id = ReportId::new("def_connections");
+    let mut cache = QueryDb::default();
+    let before = with_defs(&prj, &mut cache).report(&prj, id).unwrap();
+    assert!(!before.rows.is_empty());
+    prj.revisions.push(Default::default());
+    let an = with_defs(&prj, &mut cache);
+    assert!(Arc::ptr_eq(&before, &an.report(&prj, id).unwrap()));
+    assert_eq!(an.reports_computed(), 1);
+    for p in prj.pages.iter_mut() {
+        p.wires.clear();
+    }
+    let an = with_defs(&prj, &mut cache);
+    let after = an.report(&prj, id).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+    assert!(after.rows.len() < before.rows.len());
+    assert_eq!(*after, run(&prj, &an, &def).unwrap());
+    assert!(an.reports_undeclared().is_empty());
 }
 
 #[test]
