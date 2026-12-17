@@ -599,12 +599,12 @@ fn a_net_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
 fn the_data_of_a_net_sorts_by_its_value_and_filters_the_same_in_every_language() {
     use openecraft_core::model::potentials::{PotentialDef, PotentialKind};
     use openecraft_i18n::{with_lang, Lang};
-    assert_eq!(quantity_value("2.5 mm²", UnitGroup::Area).text(), "2.5 mm²");
     assert_eq!(quantity_value("1 kV", UnitGroup::Voltage).kind(), "quantity");
     for text in ["400 V AC", "24V", "024 V", "2 x 1.5 mm²", "V", "x"] {
         assert_eq!(quantity_value(text, UnitGroup::Voltage), Value::Text(text.into()), "shown as it was typed");
     }
-    assert_eq!(quantity_value("", UnitGroup::Area), Value::Empty);
+    assert_eq!(quantity_value("2.5 mm²", UnitGroup::Area), Value::Text("2.5 mm²".into()), "a quantity would show mm2");
+    assert_eq!(quantity_value("", UnitGroup::Voltage), Value::Empty);
     let mut prj = demo_project();
     let an = Analysis::build(&prj);
     let once = |name: &str| an.netlist.nets.iter().filter(|n| n.name == name).count() == 1;

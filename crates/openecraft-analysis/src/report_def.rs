@@ -370,7 +370,8 @@ impl DerivedRows {
                     text_value(&defined.map(|d| format!("{:?}", d.kind)).unwrap_or_default()),
                     quantity_value(&def.voltage, UnitGroup::Voltage),
                     text_value(&def.color),
-                    quantity_value(&def.cross_section, UnitGroup::Area),
+                    // Typed with `mm²`, which a quantity would show as `mm2`: a text, as in the overview.
+                    text_value(&def.cross_section),
                     text_value(&pins),
                     text_value(&pages),
                 ];
@@ -389,8 +390,8 @@ fn text_value(text: &str) -> Value {
     }
 }
 
-/// A text typed for a quantity: a quantity where it shows as it was typed (`24 V`, `2.5 mm²`), so that it sorts and
-/// adds up by its value, else the text (`400 V AC`).
+/// A text typed for a quantity: a quantity where it shows as it was typed (`24 V`), so that it sorts and compares by
+/// its value, else the text (`400 V AC`).
 fn quantity_value(text: &str, group: UnitGroup) -> Value {
     let amount = text.split_once(' ').and_then(|(number, unit)| Some((number.parse::<f64>().ok().filter(|x| x.is_finite())?, group.unit(unit)?)));
     amount.map(|(number, unit)| Value::quantity(number, unit)).filter(|v| v.text() == text).unwrap_or_else(|| text_value(text))
