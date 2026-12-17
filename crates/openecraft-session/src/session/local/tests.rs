@@ -801,6 +801,58 @@ fn a_host_on_a_share_that_lost_the_lease_sends_its_later_steps_to_the_new_host_a
     assert_eq!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project.pages[1].name, "After the wake");
 }
 
+/// A host on a share that slept past the lease and wrote a step after the wake, the program that
+/// took its folder over meanwhile, and the session of the journal of the first.
+fn taken_over_in_the_sleep(manifest: &Path) -> (Session, Session, String) {
+    let mut first = open_on_share(manifest);
+    first.edit(Origin::Editor, "rename", |p| p.pages[0].name = "Before the sleep".into());
+    first.journal.as_mut().unwrap().flush().unwrap();
+    let third = open_on_share_with(manifest, after_the_lease);
+    assert!(third.is_host() && third.prj.pages[0].name == "Before the sleep");
+    first.edit(Origin::Editor, "rename", |p| p.pages[1].name = "After the wake".into());
+    let session = first.journal.as_ref().unwrap().session().to_string();
+    (first, third, session)
+}
+
+#[test]
+fn a_host_on_a_share_that_lost_the_lease_and_closes_before_it_noticed_writes_nothing_and_sends_its_last_steps() {
+    let (_dir, manifest) = project_folder("share-closed-late");
+    let before = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let (first, mut third, _) = taken_over_in_the_sleep(&manifest);
+    drop(first);
+    let files = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    assert_eq!((&files.pages[0].name, &files.pages[1].name), (&before.pages[0].name, &before.pages[1].name), "the new host alone writes the files");
+    serve_until(&mut [&mut third], |s| s[0].prj.pages[1].name == "After the wake");
+}
+
+#[test]
+fn a_host_on_a_share_that_follows_the_new_one_folds_nothing_when_it_closes() {
+    let (_dir, manifest) = project_folder("share-follows");
+    let before = stored_page_name(&manifest);
+    let (mut first, mut third, _) = taken_over_in_the_sleep(&manifest);
+    first.leave_lost_host();
+    assert!(first.follows_host() && first.unfolded_since.is_some());
+    assert!(!first.fold_committed());
+    drop(first);
+    assert_eq!(stored_page_name(&manifest), before);
+    serve_until(&mut [&mut third], |s| s[0].prj.pages[1].name == "After the wake");
+}
+
+#[test]
+fn discarding_on_a_share_another_program_took_over_takes_none_of_its_lines() {
+    let (_dir, manifest) = project_folder("share-discard-late");
+    let (mut first, mut third, session) = taken_over_in_the_sleep(&manifest);
+    let name = third.prj.pages[1].name.clone();
+    first.discard_unfolded();
+    drop(first);
+    assert!(journal_sessions(&manifest).contains(&session), "the new host has not folded what it read there");
+    for _ in 0..20 {
+        third.serve_clients(true);
+        std::thread::sleep(std::time::Duration::from_millis(5));
+    }
+    assert_eq!((third.prj.pages[0].name.as_str(), &third.prj.pages[1].name), ("Before the sleep", &name), "the discarded step is not sent");
+}
+
 #[test]
 fn a_folder_on_a_share_that_cannot_be_read_is_not_asked_for_again_and_again() {
     let (dir, manifest) = project_folder("share-unreadable");

@@ -848,7 +848,7 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   once its heartbeat or a check of the lease finds the higher number, answers the requests it holds nothing (the
   guests send them to the new host), closes its listener, drops its journal and follows the new host, sending it
   its steps journaled after the cut, or without a cut all those after the folded number
-  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale). An editor that can neither
+  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale), also one that closes before it noticed. An editor that can neither
   host nor join a folder on a share (the share fails for a moment) writes nothing to it, neither journal nor fold,
   says so and tries again every 2 s (`session::local::Unhosted`): without a lease nothing fences its writes. The
   session file names the lease of its host (`SessionFile::lease`), and `lease::claim` and `lease::holder` wait for

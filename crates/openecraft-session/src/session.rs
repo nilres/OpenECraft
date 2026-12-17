@@ -1431,7 +1431,8 @@ impl Session {
             return false;
         }
         self.feed_journal();
-        if self.unfolded_since.is_none() || self.discarded {
+        // A host that lost the folder of a share follows the new one, which writes the files.
+        if self.unfolded_since.is_none() || self.discarded || self.guest.is_some() {
             return false;
         }
         self.fold();

@@ -676,6 +676,8 @@ impl Session {
         let Some(host) = self.host.take() else { return };
         drop(host);
         self.lease = None;
+        // The new host has the steps or gets them: none is discarded.
+        self.discarded = false;
         let dir = self.stored_at.as_deref().and_then(Path::parent).map(Path::to_path_buf);
         let (mut own, mut seen) = (Vec::new(), 0);
         if let (Some(mut journal), Some(dir)) = (self.journal.take(), dir) {
@@ -701,11 +703,20 @@ impl Session {
         if self.host.is_some() {
             self.answer_last_requests();
             self.fold_committed();
+            // Another program took the share over and nobody noticed yet: what it did not read goes
+            // to it, unless the user discards it; the steps it read are its own.
+            let lost = self.host.as_ref().is_some_and(local::Host::on_share) && self.lease_lost();
+            if lost && !std::mem::take(&mut self.discarded) && self.unfolded_since.is_some() {
+                self.leave_lost_host();
+                self.fold_committed();
+            }
         }
         self.requests.clear();
-        // The lease of a share went with the host (handed over, unless lost).
+        // The lease of a share went with the host (handed over, unless lost): nothing fences a
+        // write from here, and what that fold left stays in the journal.
         if self.host.take().is_some_and(|host| host.on_share()) {
             self.lease = None;
+            self.unfolded_since = None;
         }
     }
 
