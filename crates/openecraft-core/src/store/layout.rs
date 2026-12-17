@@ -1002,7 +1002,6 @@ impl ProjectFolder {
             }
             (project, conversion) = storage::join(&files).map_err(name_damaged)?;
         }
-        let fit = taken.is_some() && named_as_now && storage::sections::fit(&files, &project);
         let drawn = cache::Drawn::all_of(drawn.into_iter().map(|(id, content)| (id, (seen.stamps.get(&storage::graphics::path(id)).map(|s| s.hash.clone()).unwrap_or_default(), content))).collect());
         self.put_on_disk(&mut project, &drawn);
         let encoded = if taken.is_some() && named_as_now { sections::of_files(files, &project) } else { None };
