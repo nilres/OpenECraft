@@ -477,7 +477,6 @@ Delivery date	Data di consegna
 Delta	Triangolo
 Demand (diversity factor {})	Fabbisogno (fattore di contemporaneità {})
 Demand {} A above the usable {} A of the supply	Fabbisogno {} A superiore ai {} A utilizzabili dell'alimentazione
-Density	Densità
 Description (since last revision)	Descrizione (dall'ultima revisione)
 Description and part	Descrizione e articolo
 Description of the last revision	Descrizione dell'ultima revisione
@@ -1624,7 +1623,6 @@ Pressure switch NO	Pressostato NA
 Pressure switch NO (NFPA)	Pressostato NA (NFPA)
 Primary voltage	Tensione primaria
 Printed circuit board {}	Circuito stampato {}
-Problem	Problema
 Process component	Componente di processo
 Process connection	Attacco di processo
 Process function	Funzione di processo
@@ -2399,7 +2397,6 @@ Unknown letter-code class: {}	Classe del codice letterale sconosciuta: {}
 Unknown macro	Macro sconosciuta
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
-Unknown report step: {}	Passo di report sconosciuto: {}
 Unknown representation type: {}	Tipo di rappresentazione sconosciuto: {}
 Unknown revision	Revisione sconosciuta
 Unknown settings level: {}	Livello di impostazioni sconosciuto: {}

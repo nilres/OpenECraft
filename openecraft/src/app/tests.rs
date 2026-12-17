@@ -32,6 +32,29 @@ fn tablet_mode_of_a_wiring_start_is_not_stored() {
 }
 
 #[test]
+fn the_tablet_mode_stored_before_the_densities_is_the_touch_density() {
+    let mut old: ShellState = serde_json::from_str(r#"{"tablet": true}"#).unwrap();
+    old.migrate_density();
+    assert_eq!(old.density, crate::style::Density::Touch);
+    assert!(old.tablet());
+    let stored = serde_json::to_string(&old).unwrap();
+    assert!(!stored.contains("\"tablet\""), "{stored}");
+    let mut none: ShellState = serde_json::from_str("{}").unwrap();
+    none.migrate_density();
+    assert_eq!(none.density, crate::style::Density::Compact);
+}
+
+#[test]
+fn a_wiring_start_shows_the_touch_density_over_the_one_chosen() {
+    let mut shell = ShellState { density: crate::style::Density::Comfortable, tablet_once: true, ..Default::default() };
+    assert_eq!(shell.density(), crate::style::Density::Touch);
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.density(), crate::style::Density::Comfortable);
+    shell.set_density(crate::style::Density::Compact);
+    assert_eq!(shell.density(), crate::style::Density::Compact, "a density chosen ends the tablet mode of the session");
+}
+
+#[test]
 fn a_closed_project_is_stored_with_the_shell() {
     let shell = ShellState { closed: true, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();

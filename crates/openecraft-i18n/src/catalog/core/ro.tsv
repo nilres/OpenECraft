@@ -477,7 +477,6 @@ Delivery date	Data livrării
 Delta	Triunghi
 Demand (diversity factor {})	Necesar (factor de simultaneitate {})
 Demand {} A above the usable {} A of the supply	Necesar {} A peste cei {} A utilizabili ai alimentării
-Density	Densitate
 Description (since last revision)	Descriere (de la ultima revizie)
 Description and part	Descriere și articol
 Description of the last revision	Descrierea ultimei revizii
@@ -1624,7 +1623,6 @@ Pressure switch NO	Presostat ND
 Pressure switch NO (NFPA)	Presostat ND (NFPA)
 Primary voltage	Tensiune primară
 Printed circuit board {}	Placă de circuit imprimat {}
-Problem	Problemă
 Process component	Componentă de proces
 Process connection	Racord de proces
 Process function	Funcție de proces
@@ -2399,7 +2397,6 @@ Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
-Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown representation type: {}	Tip de reprezentare necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}

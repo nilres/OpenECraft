@@ -477,7 +477,6 @@ Delivery date	Дата поставки
 Delta	Трикутник
 Demand (diversity factor {})	Потреба (коефіцієнт одночасності {})
 Demand {} A above the usable {} A of the supply	Потреба {} A перевищує допустимі {} A живлення
-Density	Густина
 Description (since last revision)	Опис (після останньої ревізії)
 Description and part	Опис і виріб
 Description of the last revision	Опис останньої ревізії
@@ -1624,7 +1623,6 @@ Pressure switch NO	Реле тиску, замикальне
 Pressure switch NO (NFPA)	Реле тиску, замикальне (NFPA)
 Primary voltage	Первинна напруга
 Printed circuit board {}	Друкована плата {}
-Problem	Проблема
 Process component	Компонент процесу
 Process connection	Технологічне приєднання
 Process function	Функція процесу
@@ -2399,7 +2397,6 @@ Unknown letter-code class: {}	Невідомий клас літерного к�
 Unknown macro	Невідомий макрос
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
-Unknown report step: {}	Невідомий крок звіту: {}
 Unknown representation type: {}	Невідомий тип подання: {}
 Unknown revision	Невідома ревізія
 Unknown settings level: {}	Невідомий рівень налаштувань: {}

@@ -588,7 +588,6 @@ Delivery date	Liefertermin	Date de livraison	Fecha de entrega
 Delta	Dreieck	Triangle	Triángulo
 Demand (diversity factor {})	Bedarf (Gleichzeitigkeitsfaktor {})	Demande (facteur de simultanéité {})	Demanda (factor de simultaneidad {})
 Demand {} A above the usable {} A of the supply	Bedarf {} A über den nutzbaren {} A der Einspeisung	Demande {} A supérieure aux {} A utilisables de l'alimentation	Demanda {} A superior a los {} A utilizables de la alimentación
-Density	Dichte	Densité	Densidad
 Depth (mm)	Tiefe (mm)	Profondeur (mm)	Fondo (mm)
 Description (since last revision)	Beschreibung (seit der letzten Revision)	Description (depuis la dernière révision)	Descripción (desde la última revisión)
 Description and part	Beschreibung und Artikel	Description et article	Descripción y artículo
@@ -1924,7 +1923,6 @@ Pressure switch NO (NFPA)	Druckschalter Schließer (NFPA)	Pressostat NO (NFPA)	P
 Previous page number in section	Vorherige Seitennummer im Abschnitt	Numéro de page précédent dans la section	Número de página anterior en la sección
 Primary voltage	Primärspannung	Tension primaire	Tensión primaria
 Printed circuit board {}	Leiterplatte {}	Circuit imprimé {}	Placa de circuito impreso {}
-Problem	Problem	Problème	Problema
 Process component	Prozesskomponente	Composant de procédé	Componente de proceso
 Process connection	Prozessanschluss	Raccord process	Conexión al proceso
 Process function	Prozessfunktion	Fonction de procédé	Función de proceso
@@ -2865,7 +2863,6 @@ Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inco
 Unknown parameter: {} (known: {})	Unbekannter Parameter: {} (bekannt: {})	Paramètre inconnu : {} (connus : {})	Parámetro desconocido: {} (conocidos: {})
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
-Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown representation type: {}	Unbekannte Darstellungsart: {}	Type de représentation inconnu : {}	Tipo de representación desconocido: {}
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}

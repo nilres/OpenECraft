@@ -164,6 +164,7 @@ Daylight factor	Factor de lumină naturală
 Default value	Valoare implicită
 Degree of protection	Grad de protecție
 Delete	Ștergere
+Density	Densitate
 Deny	Refuzare
 Depth	Adâncime
 Descending	Descrescător
@@ -603,6 +604,7 @@ Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
 Privacy	Confidențialitate
+Problem	Problemă
 Problems	Probleme
 Process engineering	Inginerie de proces
 Product	Produs
@@ -876,6 +878,7 @@ Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
 Unknown report scheme: {}	Schemă de raport necunoscută: {}
+Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
 Unknown segment	Segment necunoscut

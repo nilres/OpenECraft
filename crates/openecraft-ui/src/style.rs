@@ -1,6 +1,6 @@
 //! The look of the editor: the colours of states (errors, warnings, locks, success) in a
 //! light and a dark variant with enough contrast against the panel background, and the
-//! spacing of the shell. No widgets.
+//! spacing of the shell in its densities. No widgets.
 
 use egui::Color32;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -155,9 +155,7 @@ pub fn text_ratio(dark: bool, amount: f32) -> f32 {
 /// Spacing of the shell (applied once at start).
 pub fn apply(ctx: &egui::Context) {
     ctx.all_styles_mut(|s| {
-        s.spacing.item_spacing = egui::vec2(6.0, 4.0);
-        s.spacing.button_padding = egui::vec2(6.0, 3.0);
-        s.spacing.interact_size.y = 20.0;
+        Density::Compact.apply_to(&mut s.spacing);
         s.spacing.indent = 16.0;
     });
     for theme in [egui::Theme::Light, egui::Theme::Dark] {
@@ -244,20 +242,60 @@ pub fn tones(v: &egui::Visuals) -> Tones {
     }
 }
 
-/// Touch sizes (tablet mode at the workbench): larger buttons and rows, no smaller
-/// than 40 points.
-pub fn touch(ctx: &egui::Context, on: bool) {
-    ctx.all_styles_mut(|s| {
-        if on {
-            s.spacing.interact_size.y = 40.0;
-            s.spacing.button_padding = egui::vec2(12.0, 8.0);
-            s.spacing.item_spacing = egui::vec2(10.0, 8.0);
-        } else {
-            s.spacing.interact_size.y = 20.0;
-            s.spacing.button_padding = egui::vec2(6.0, 3.0);
-            s.spacing.item_spacing = egui::vec2(6.0, 4.0);
+/// How much room the shell gives its rows and buttons: compact on the desktop, comfortable
+/// for a larger look, touch for a touch screen (tablet mode at the workbench). Every pane that
+/// takes its sizes from egui's spacing or the widgets of [`crate::ui_kit`] follows it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Density {
+    #[default]
+    Compact,
+    Comfortable,
+    Touch,
+}
+
+/// The sizes of a [`Density`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Sizes {
+    /// The least height of a button, a field or a row.
+    pub interact: f32,
+    pub button_padding: egui::Vec2,
+    pub item_spacing: egui::Vec2,
+}
+
+impl Density {
+    pub const ALL: [Density; 3] = [Density::Compact, Density::Comfortable, Density::Touch];
+
+    pub fn title(self) -> &'static str {
+        match self {
+            Density::Compact => openecraft_i18n::tr_const!("Compact (desktop)"),
+            Density::Comfortable => openecraft_i18n::tr_const!("Comfortable"),
+            Density::Touch => openecraft_i18n::tr_const!("Touch (tablet)"),
         }
-    });
+    }
+
+    pub fn sizes(self) -> Sizes {
+        let (interact, button_padding, item_spacing) = match self {
+            Density::Compact => (20.0, egui::vec2(6.0, 3.0), egui::vec2(6.0, 4.0)),
+            Density::Comfortable => (28.0, egui::vec2(9.0, 5.0), egui::vec2(8.0, 6.0)),
+            // No smaller than 40 points: a thumb at the workbench.
+            Density::Touch => (40.0, egui::vec2(12.0, 8.0), egui::vec2(10.0, 8.0)),
+        };
+        Sizes { interact, button_padding, item_spacing }
+    }
+
+    /// The sizes in egui's spacing.
+    pub fn apply_to(self, s: &mut egui::style::Spacing) {
+        let z = self.sizes();
+        s.interact_size.y = z.interact;
+        s.button_padding = z.button_padding;
+        s.item_spacing = z.item_spacing;
+    }
+}
+
+/// Gives every style of the context the sizes of `density`.
+pub fn density(ctx: &egui::Context, density: Density) {
+    ctx.all_styles_mut(|s| density.apply_to(&mut s.spacing));
 }
 
 /// The smallest side of what is pressed at the workbench (wiring, mounting), with gloves or a thumb.

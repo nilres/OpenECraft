@@ -157,3 +157,34 @@ fn the_tones_of_the_widgets_keep_contrast() {
         }
     }
 }
+
+#[test]
+fn the_densities_grow_from_compact_to_touch() {
+    let sizes = Density::ALL.map(Density::sizes);
+    for pair in sizes.windows(2) {
+        let (a, b) = (pair[0], pair[1]);
+        assert!(a.interact < b.interact && a.button_padding.y < b.button_padding.y && a.item_spacing.y < b.item_spacing.y, "{a:?} {b:?}");
+    }
+    assert!(Density::Touch.sizes().interact >= 40.0, "a thumb at the workbench");
+    assert_eq!(Density::default(), Density::Compact);
+}
+
+#[test]
+fn a_density_sets_the_spacing_of_both_themes() {
+    let ctx = egui::Context::default();
+    apply(&ctx);
+    for d in [Density::Touch, Density::Comfortable, Density::Compact] {
+        density(&ctx, d);
+        for theme in [egui::Theme::Light, egui::Theme::Dark] {
+            let s = ctx.style_of(theme);
+            assert_eq!((s.spacing.interact_size.y, s.spacing.button_padding, s.spacing.item_spacing), (d.sizes().interact, d.sizes().button_padding, d.sizes().item_spacing), "{d:?}");
+            assert_eq!(s.spacing.indent, 16.0, "the indent stays");
+        }
+    }
+}
+
+#[test]
+fn a_density_is_stored_by_its_name() {
+    assert_eq!(serde_json::to_string(&Density::Comfortable).unwrap(), "\"comfortable\"");
+    assert_eq!(serde_json::from_str::<Density>("\"touch\"").unwrap(), Density::Touch);
+}

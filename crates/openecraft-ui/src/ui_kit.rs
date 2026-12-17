@@ -15,7 +15,7 @@ pub fn card<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
         .inner_margin(Margin::symmetric(10, 8))
         .show(ui, |ui| {
             ui.set_min_width(ui.available_width());
-            // Not below the density of the shell (`style::touch`).
+            // Not below the density of the shell (`style::Density`).
             let gap = ui.spacing().item_spacing.y.max(6.0);
             ui.spacing_mut().item_spacing.y = gap;
             let v = ui.visuals_mut();

@@ -477,7 +477,6 @@ Delivery date	Toimituspäivä
 Delta	Kolmio
 Demand (diversity factor {})	Tarve (samanaikaisuuskerroin {})
 Demand {} A above the usable {} A of the supply	Tarve {} A yli syötön käytettävissä olevan {} A
-Density	Tiheys
 Description (since last revision)	Kuvaus (edellisen revision jälkeen)
 Description and part	Kuvaus ja osa
 Description of the last revision	Viimeisimmän revision kuvaus
@@ -1624,7 +1623,6 @@ Pressure switch NO	Painekytkin sulkeutuva
 Pressure switch NO (NFPA)	Painekytkin, sulkeutuva (NFPA)
 Primary voltage	Ensiöjännite
 Printed circuit board {}	Piirilevy {}
-Problem	Ongelma
 Process component	Prosessikomponentti
 Process connection	Prosessiliitäntä
 Process function	Prosessitoiminto
@@ -2401,7 +2399,6 @@ Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
-Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}

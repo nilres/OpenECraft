@@ -164,6 +164,7 @@ Daylight factor	Gün ışığı faktörü
 Default value	Varsayılan değer
 Degree of protection	Koruma derecesi
 Delete	Sil
+Density	Yoğunluk
 Deny	Reddet
 Depth	Derinlik
 Descending	Azalan
@@ -603,6 +604,7 @@ Previous page	Önceki sayfa
 Price	Fiyat
 Price unit	Fiyat birimi
 Privacy	Gizlilik
+Problem	Sorun
 Problems	Sorunlar
 Process engineering	Proses mühendisliği
 Product	Ürün
@@ -876,6 +878,7 @@ Unknown parameter: {}	Bilinmeyen parametre: {}
 Unknown part: {}	Bilinmeyen parça: {}
 Unknown property: {}	Bilinmeyen özellik: {}
 Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
+Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown report: {}	Bilinmeyen rapor: {}
 Unknown scheme: {}	Bilinmeyen şema: {}
 Unknown segment	Bilinmeyen segment

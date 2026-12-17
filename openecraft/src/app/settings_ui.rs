@@ -358,11 +358,18 @@ impl App {
                 ui.label(tr("Text contrast"));
                 ui.horizontal(|ui| self.cmd_menu(ui, Cmd::TextContrast));
                 ui.end_row();
-                ui.label(tr("Tablet mode"));
-                let mut tablet = self.shell.tablet();
-                if ui.checkbox(&mut tablet, tr(commands::def(Cmd::TabletMode).tip)).changed() {
-                    self.shell.set_tablet(tablet);
-                }
+                ui.label(tr("Density"));
+                ui.vertical(|ui| {
+                    ui.horizontal_wrapped(|ui| {
+                        let now = self.shell.density();
+                        for d in crate::style::Density::ALL {
+                            if ui.selectable_label(now == d, tr(d.title())).clicked() && now != d {
+                                self.shell.set_density(d);
+                            }
+                        }
+                    });
+                    ui.weak(tr("The room given to rows and buttons; touch is the tablet mode for a touch screen at the workbench"));
+                });
                 ui.end_row();
                 ui.label(tr("Ribbon"));
                 ui.checkbox(&mut self.shell.ribbon_minimized, tr("Minimize the ribbon"));

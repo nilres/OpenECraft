@@ -477,7 +477,6 @@ Delivery date	Дата поставки
 Delta	Треугольник
 Demand (diversity factor {})	Расчётная (коэффициент одновременности {})
 Demand {} A above the usable {} A of the supply	Потребность {} A выше допустимых {} A питания
-Density	Плотность
 Description (since last revision)	Описание (с последней ревизии)
 Description and part	Описание и изделие
 Description of the last revision	Описание последней ревизии
@@ -1624,7 +1623,6 @@ Pressure switch NO	Реле давления, замыкающее
 Pressure switch NO (NFPA)	Реле давления, замыкающий контакт (NFPA)
 Primary voltage	Первичное напряжение
 Printed circuit board {}	Печатная плата {}
-Problem	Проблема
 Process component	Технологический компонент
 Process connection	Присоединение к процессу
 Process function	Технологическая функция
@@ -2399,7 +2397,6 @@ Unknown letter-code class: {}	Неизвестный класс буквенно
 Unknown macro	Неизвестный макрос
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
-Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}

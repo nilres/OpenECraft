@@ -477,7 +477,6 @@ Delivery date	Leveransdatum
 Delta	Triangel
 Demand (diversity factor {})	Behov (sammanlagringsfaktor {})
 Demand {} A above the usable {} A of the supply	Behov {} A över matningens användbara {} A
-Density	Densitet
 Description (since last revision)	Beskrivning (sedan senaste revisionen)
 Description and part	Beskrivning och artikel
 Description of the last revision	Beskrivning av den senaste revisionen
@@ -1624,7 +1623,6 @@ Pressure switch NO	Tryckvakt slutande
 Pressure switch NO (NFPA)	Tryckvakt, slutande (NFPA)
 Primary voltage	Primärspänning
 Printed circuit board {}	Kretskort {}
-Problem	Problem
 Process component	Processkomponent
 Process connection	Processanslutning
 Process function	Processfunktion
@@ -2399,7 +2397,6 @@ Unknown letter-code class: {}	Okänd bokstavskodsklass: {}
 Unknown macro	Okänt makro
 Unknown name {} in the formula	Okänt namn {} i formeln
 Unknown object: {}	Okänt objekt: {}
-Unknown report step: {}	Okänt rapportsteg: {}
 Unknown representation type: {}	Okänd representationstyp: {}
 Unknown revision	Okänd revision
 Unknown settings level: {}	Okänd inställningsnivå: {}

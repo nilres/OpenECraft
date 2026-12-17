@@ -457,7 +457,6 @@ Delivery date	交货日期
 Delta	三角形
 Demand (diversity factor {})	需求（同时系数 {}）
 Demand {} A above the usable {} A of the supply	需求 {} A 超过电源进线可用的 {} A
-Density	密度
 Description (since last revision)	描述（自上次修订以来）
 Description and part	描述和部件
 Description of the last revision	最新修订的描述
@@ -1557,7 +1556,6 @@ Pressure switch NC	压力开关，常闭
 Pressure switch NO	压力开关 常开触点
 Pressure switch NO (NFPA)	压力开关，常开 (NFPA)
 Primary voltage	一次电压
-Problem	问题
 Process component	过程组件
 Process connection	过程连接
 Process function	过程功能
@@ -2311,7 +2309,6 @@ Unknown letter-code class: {}	未知的字母代码类别：{}
 Unknown macro	未知宏
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
-Unknown report step: {}	未知报表步骤：{}
 Unknown representation type: {}	未知表示类型：{}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}

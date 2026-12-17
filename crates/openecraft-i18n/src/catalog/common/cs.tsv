@@ -164,6 +164,7 @@ Daylight factor	Činitel denní osvětlenosti
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
 Delete	Odstranit
+Density	Hustota
 Deny	Odepřít
 Depth	Hloubka
 Descending	Sestupně
@@ -603,6 +604,7 @@ Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
 Privacy	Ochrana soukromí
+Problem	Problém
 Problems	Problémy
 Process engineering	Procesní technika
 Product	Produkt
@@ -876,6 +878,7 @@ Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
 Unknown segment	Neznámý segment

@@ -164,6 +164,7 @@ Daylight factor	Daglichtfactor
 Default value	Standaardwaarde
 Degree of protection	Beschermingsgraad
 Delete	Verwijderen
+Density	Dichtheid
 Deny	Weigeren
 Depth	Diepte
 Descending	Aflopend
@@ -603,6 +604,7 @@ Previous page	Vorige pagina
 Price	Prijs
 Price unit	Prijseenheid
 Privacy	Privacy
+Problem	Probleem
 Problems	Problemen
 Process engineering	Procestechniek
 Product	Product
@@ -875,6 +877,7 @@ Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}
 Unknown property: {}	Onbekende eigenschap: {}
 Unknown report scheme: {}	Onbekend rapportschema: {}
+Unknown report step: {}	Onbekende rapportstap: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment

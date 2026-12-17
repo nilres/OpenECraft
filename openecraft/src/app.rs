@@ -411,8 +411,8 @@ pub struct App {
     scroll_nav: bool,
     /// Selection and page of the last frame (to see a change).
     last_selection: (usize, Vec<u64>),
-    /// The touch sizes of the tablet mode are applied (or not).
-    tablet_applied: Option<bool>,
+    /// The density whose sizes are applied.
+    density_applied: Option<crate::style::Density>,
     contrast_applied: Option<f32>,
     /// A part dropped onto a page that is being downloaded from the parts server.
     pending_drop: Option<crate::parts_ui::PendingDrop>,
@@ -561,6 +561,7 @@ impl App {
             }
         }
         shell.migrate_wheel_source_policy();
+        shell.migrate_density();
         shell.migrate_update_check();
         shell.migrate_startup();
         openecraft_i18n::init(language.as_deref());
@@ -781,7 +782,7 @@ impl App {
             raise_main: false,
             scroll_nav: false,
             last_selection: (0, Vec::new()),
-            tablet_applied: None,
+            density_applied: None,
             contrast_applied: None,
             pending_drop: None,
             pending_enclosure: None,
@@ -1962,16 +1963,17 @@ impl App {
         ordered_page_tabs(&self.session.prj, &self.page_tabs)
     }
 
-    /// UI scale, text contrast and theme of the shell (tablet mode enlarges everything).
+    /// UI scale, density, text contrast and theme of the shell (tablet mode enlarges everything).
     fn apply_scale(&mut self, ctx: &egui::Context) {
         let tablet = self.shell.tablet();
         let scale = if tablet { self.shell.ui_scale.max(1.4) } else { self.shell.ui_scale }.clamp(0.75, 2.0);
         if (ctx.zoom_factor() - scale).abs() > 0.001 {
             ctx.set_zoom_factor(scale);
         }
-        if self.tablet_applied != Some(tablet) {
-            crate::style::touch(ctx, tablet);
-            self.tablet_applied = Some(tablet);
+        let density = self.shell.density();
+        if self.density_applied != Some(density) {
+            crate::style::density(ctx, density);
+            self.density_applied = Some(density);
         }
         if self.contrast_applied != Some(self.shell.text_contrast) {
             crate::style::text_contrast(ctx, self.shell.text_contrast);

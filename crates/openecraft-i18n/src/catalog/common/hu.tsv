@@ -165,6 +165,7 @@ Daylight factor	Nappali fénytényező
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
 Delete	Törlés
+Density	Sűrűség
 Deny	Megtagadás
 Depth	Mélység
 Descending	Csökkenő
@@ -605,6 +606,7 @@ Previous page	Előző oldal
 Price	Ár
 Price unit	Áregység
 Privacy	Adatvédelem
+Problem	Probléma
 Problems	Problémák
 Process engineering	Folyamattechnika
 Product	Termék
@@ -879,6 +881,7 @@ Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens
