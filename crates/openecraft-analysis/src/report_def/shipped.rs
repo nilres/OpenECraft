@@ -27,7 +27,7 @@ fn connected(mut first: Vec<ReportColumn>) -> Vec<ReportColumn> {
 /// potential list keeps its function: a long `connection_points` value would exceed the
 /// formula's value limit (`MAX_SIZE`). So does the connection list: its definition takes
 /// more than twice as long, as do those of the copper bars, the panel legend and the hose
-/// configuration. So do the reports with a total or summary row that says what it sums (hose
+/// configuration, also with many rows. So do the reports with a total or summary row that says what it sums (hose
 /// list, cable totals, harness data, installation circuits), with a heading row before its
 /// members (fluid device groups) and with columns that the structure settings choose (table
 /// of contents).

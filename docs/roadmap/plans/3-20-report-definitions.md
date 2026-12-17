@@ -154,8 +154,10 @@ the formats moves to PR 8, and the PR says why.
 PR 6 moved the terminal strip overview and the terminal line-up (roots `terminal_strip` and `strip_element`). Eight
 of its reports move to PR 8 and keep their functions:
 
-- Slower than twice their functions as definitions (debug build, `bench_project(400)` and the examples): copper bars
-  (2.1×), panel legend (3.6×), hose configuration (about 5× on the examples with hoses). To measure again in a release
+- Slower than twice their functions as definitions (debug build, `bench_project(400)` and the examples), and the
+  more so the more rows they have: panel legend (3.6× at 1,250 rows), hose configuration (about 5× also at 43 rows),
+  copper bars (2.1× at 600 rows, at the limit). The two moved reports are 2× to 4× on the small examples, where the
+  run of a definition costs more than its rows, but 1.1× to 1.25× at 96 to 384 rows. To measure again in a release
   build before PR 8.
 - Not expressible by the evaluator: the table of contents (its level columns follow the structure settings, also when
   they are empty), the cable totals and the installation circuits (a total row that says `Total` in a column without an
