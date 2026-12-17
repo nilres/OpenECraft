@@ -182,7 +182,10 @@ pièce.
 - **EDZ** (archives de l'EPLAN Data Portal, 7-Zip ou ZIP comme ABB les publie) : le XML d'articles qu'elles
   contiennent est lu comme ci-dessus, avec les distances, la puissance dissipée et le
   lien vers la fiche technique. Les macros de fenêtre 2D incorporées deviennent des
-  symboles du projet. L'image du produit est conservée avec l'article sous forme de petit
+  symboles du projet. Une macro est reconnue à son contenu, quelle que soit son extension
+  (`.ema`, ou `.ems` comme EPLAN 2025 enregistre celles du Data Portal) ; un fichier de
+  macro de l'article qui n'est pas une macro de fenêtre lisible par cette version est
+  signalé comme tel. L'image du produit est conservée avec l'article sous forme de petit
   JPEG (192 px au plus) et montrée dans les détails de l'article avec ses données de
   montage (montage, trous, découpe, distances) et les fils que ses points de connexion
   acceptent.

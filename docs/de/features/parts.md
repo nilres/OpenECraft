@@ -177,7 +177,10 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   eine Tragschiene dieser Größe (*Tragschiene 35 mm*).
 - **EDZ** (Archive des EPLAN Data Portal, 7-Zip oder ZIP, wie ABB sie veröffentlicht): Das Artikel-XML darin wird wie oben
   gelesen, zusammen mit Abständen, Verlustleistung und dem Link zum Datenblatt.
-  Eingebettete 2D-Fenstermakros werden Projektsymbole. Das Produktbild wird als kleines
+  Eingebettete 2D-Fenstermakros werden Projektsymbole. Ein Makro wird an seinem Inhalt
+  erkannt, gleich welche Endung es hat (`.ema`, oder `.ems`, wie EPLAN 2025 die Makros des
+  Data Portal speichert); eine Makrodatei des Artikels, die kein Fenstermakro ist, das
+  diese Version liest, wird als solche gemeldet. Das Produktbild wird als kleines
   JPEG (höchstens 192 px) mit dem Artikel aufbewahrt und in den Artikeldetails mit seinen
   Montagedaten
   (Montage, Bohrungen, Ausschnitt, Abstände) und den Drähten gezeigt, die seine

@@ -535,6 +535,7 @@ Terminators, filters	Afsluitingen, filters
 Test	Testen
 Test accessories	Testtoebehoren
 The EPLAN Data Portal only offers searching and reading parts	Het EPLAN Data Portal biedt alleen het zoeken en lezen van artikelen
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	De EPLAN-macro {} van het artikel zit in het bestand, maar is geen venstermacro die deze versie kan lezen
 The EPLAN macro {} of the part is not in the file	De EPLAN-macro {} van het artikel zit niet in het bestand
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Het ZIP-archief is geen behuizingspakket: het bevat geen stuklijst (bill-of-material.csv)
 The access settings would leave nobody who manages users	Met deze toegangsinstellingen kan niemand meer gebruikers beheren

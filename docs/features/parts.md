@@ -154,7 +154,9 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   a mounting rail of that size (*Mounting rail 35 mm*).
 - **EDZ** (EPLAN Data Portal archives, 7-Zip or ZIP as ABB publishes them): the parts XML inside is read as above,
   together with clearances, power loss and the datasheet link. Embedded 2D window
-  macros become project symbols. The product picture is kept with the part as a small
+  macros become project symbols. A macro is recognised by its content, whatever its
+  extension (`.ema`, or `.ems` as EPLAN 2025 saves those of the Data Portal); a macro
+  file of the part that is not a window macro this version reads is reported as such. The product picture is kept with the part as a small
   JPEG (at most 192 px) and shown in the part details with its mounting data
   (mounting, holes, cutout, clearances) and the wires its connection points take.
   A 3D macro of the part (EPLAN Pro Panel, `…_3D.ema`, `P_ARTICLE_MACRO`) gives it
