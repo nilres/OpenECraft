@@ -183,11 +183,21 @@ y debajo de ella (*Rótulos de filas también a la derecha*, *Rótulos de column
 abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`). Un marco tomado de una
 norma del proyecto (*Normas* abajo) se lista con su norma y no se puede editar: cópielo para
 cambiarlo.
+*Numeración de columnas* (`set_frame` con `column_numbering`) empieza las columnas de nuevo
+en cada página (*Empezar de nuevo en cada página*), las continúa por las páginas del proyecto (*En todo el
+proyecto*) o por las páginas de la misma estructura (p. ej. *Por la estructura: Función*:
+las páginas de `=A1` siguen contando juntas, `=A2` vuelve a empezar en 1). Las páginas sin
+franjas, como la portada, no añaden columnas, y las referencias cruzadas nombran las
+columnas que muestran las franjas. Textos especiales del marco: `{frame}`, `{frame.paper}`,
+`{frame.size}`, `{frame.columns}`, `{frame.rows}`, `{frame.column.first}` y
+`{frame.column.last}` en los cajetines; los textos de un dibujo de marco rellenan todos los
+marcadores de los cajetines y admiten además `{frame.column}` y `{frame.row}`, la columna y
+la fila en el texto.
 **Sello**: un texto grande que cruza cada página y sigue el flujo de trabajo de
 revisiones, p. ej. BORRADOR mientras se prepara una revisión, PARA APROBACIÓN en
 revisión, nada (o SEGÚN CONSTRUCCIÓN) cuando está liberada (*Formularios › Cajetines ›
 Sello*, `set_stamp`).
-**Biblioteca de la empresa**: los cajetines, los esquemas de informe y los marcos
+**Biblioteca de la empresa**: los cajetines, los esquemas de informe, las definiciones de informe y los marcos
 propios del proyecto se publican en el servidor de artículos y se cargan en otros
 proyectos (*Cajetines › Biblioteca de la empresa*, `parts_company_forms` (`publish`);
 publicar requiere el derecho a editar catálogos); los marcos que tiene una norma del
@@ -196,7 +206,7 @@ columnas, su orden (comando `move_report_column` para los informes integrados), 
 encabezado y las filas por página de informe, la alineación de
 cada columna, las columnas sumadas en una fila de totales bajo la última fila (con la
 unidad de sus valores) y el sombreado de una de cada dos filas.
-**Definiciones de informe** (hoja de ruta 3.20, primer paso): un informe hecho de formatos – los objetos de un tipo (páginas, aparatos, funciones, cables o artículos) que conserva un filtro, ordenados por formatos, con una columna por formato; una columna marcada como opcional se omite cuando está vacía en todas las filas. Los formatos de grupo reúnen en una fila todos los objetos que dan los mismos valores; una columna muestra entonces el valor del primero de ellos o un agregado (`count`, `sum`, `min`, `max`, `avg` o `list` de los valores distintos), y puede seguir una fila de total. `define_report` guarda una definición en el proyecto (una del mismo nombre se sustituye), `list_report_definitions` las lista y `delete_report` elimina una; cada definición guardada es un informe con su nombre en el panel *Informes*, `list_reports`, `report --kind`, las páginas de informe y los bloques de informes. Una definición puede nombrar un paso de código de un plugin (`code`, listado por `list_report_steps`) que convierte su tabla en la tabla mostrada, para lo que los formatos no pueden expresar; sin ese plugin, el informe no está disponible (sus páginas de informe conservan su contenido), nunca la tabla sin el paso. `run_report_definition` ejecuta una definición dada en JSON sin guardarla (y sin su paso de código); el índice se genera a partir de una definición con las mismas filas que el informe integrado.
+**Definiciones de informe** (hoja de ruta 3.20, primer paso): un informe hecho de formatos – los objetos de un tipo (páginas, aparatos, funciones, cables o artículos) que conserva un filtro, ordenados por formatos, con una columna por formato; una columna marcada como opcional se omite cuando está vacía en todas las filas. Los formatos de grupo reúnen en una fila todos los objetos que dan los mismos valores; una columna muestra entonces el valor del primero de ellos o un agregado (`count`, `sum`, `min`, `max`, `avg` o `list` de los valores distintos), y puede seguir una fila de total. `define_report` guarda una definición en el proyecto (una del mismo nombre se sustituye), `list_report_definitions` las lista y `delete_report` elimina una que no use ningún bloque de informes ni ninguna página; cada definición guardada es un informe con su nombre en el panel *Informes*, `list_reports`, `report --kind`, las páginas de informe y los bloques de informes. Una definición puede nombrar un paso de código de un plugin (`code`, listado por `list_report_steps`) que convierte su tabla en la tabla mostrada, para lo que los formatos no pueden expresar; sin ese plugin, el informe no está disponible (sus páginas de informe conservan su contenido), nunca la tabla sin el paso. `run_report_definition` ejecuta una definición dada en JSON sin guardarla (y sin su paso de código); el índice se genera a partir de una definición con las mismas filas que el informe integrado.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas

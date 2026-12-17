@@ -386,7 +386,7 @@ pub fn page_table(prj: &Project, an: &Analysis, page_i: usize) -> Option<PageTab
 /// the tag as the page shows it (when no other device is shown the same).
 pub fn tag_pages(prj: &Project, parts: Option<crate::model::TagParts>) -> std::collections::BTreeMap<String, usize> {
     let mut out = std::collections::BTreeMap::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
             out.entry(s.tag.clone()).or_insert(pi);
         }
@@ -493,12 +493,12 @@ pub fn total_row(table: &Table, rows: &[usize], cols: &[usize], summed: &[String
 
 /// The columns a form sums: those of its `totals` and, unless it hides them
 /// ([`ReportForm::hide_sums`]), those the report sums itself in its total rows
-/// ([`Table::sum_rows`]).
+/// ([`Table::sum_rows`], without [`Table::not_summed`]).
 pub fn form_totals(report: &Table, form: &ReportForm) -> Vec<String> {
     let mut out = form.totals.clone();
     if !form.hide_sums {
         let sums = &report.rows[report.rows.len().saturating_sub(report.sum_rows)..];
-        for (c, header) in report.headers.iter().enumerate() {
+        for (c, header) in report.headers.iter().enumerate().filter(|(c, _)| !report.not_summed.contains(c)) {
             let summed = sums.iter().any(|r| r.get(c).is_some_and(|v| v.trim() == "?" || cell_number(v).is_some()));
             if summed && !out.iter().any(|t| forms::find_column(std::slice::from_ref(header), t).is_some()) {
                 out.push(header.to_string());
@@ -883,7 +883,7 @@ pub fn output_to_file(src: &Project, an: &Analysis, pages: &[usize], target: &st
     // Not `Project::from_json`: that registers the symbols of the other project.
     let mut prj = Project::read_json(target)?;
     let n = output_to_project(src, an, pages, &mut prj)?;
-    Ok((prj.to_json(), n))
+    Ok((prj.checked_json()?, n))
 }
 
 /// A structure level of the report blocks: a function (`=`) and a location (`+`)
