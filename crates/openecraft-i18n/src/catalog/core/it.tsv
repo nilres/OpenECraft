@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Un num
 A section number must not be empty or contain a dot	Un numero di sezione non può essere vuoto né contenere un punto
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
+A text of {} is closer than {} mm to a text of {}	Un testo di {} è a meno di {} mm da un testo di {}
+A text of {} is {} mm high, less than {} mm	Un testo di {} è alto {} mm, meno di {} mm
+A text of {} leaves the drawing area	Un testo di {} esce dall'area di disegno
+A text of {} runs into the title block	Un testo di {} invade il cartiglio
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motore trifase nei due sensi di rotazione con contattori interbloccati: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motore trifase avviato a stella e in marcia a triangolo: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motore trifase ad avviamento diretto: circuito di potenza e di comando dimensionati in base alla potenza del motore, schema morsetti, lista collegamenti, lista dispositivi e distinta base opzionali
@@ -305,6 +309,7 @@ Circular milling	Fresatura circolare
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classi dell'edizione 2019 secondo la funzione intrinseca: -KF1 relè, -QA1 contattore, -SJ1 pulsante
 Classroom	Aula
 Clear sky	Cielo sereno
+Clearance between the texts on the pages	Distanza tra i testi sulle pagine
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Il numero client {} è registrato al computer {} su questo lato e al computer {} sull'altro: una copia di uno di questi due rami deve eseguire resolve_client_clash prima del merge
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Il numero client {} di questa copia di lavoro è stato abbandonato risolvendo una collisione: riaprire il progetto
 Clip / snap-on	Clip / a scatto
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Temperatura ambiente minima
 Minimum bending radius	Raggio di curvatura minimo
 Minimum clearance	Distanza minima
 Minimum conductor cross-section	Sezione minima del conduttore
+Minimum height of the texts on the pages	Altezza minima dei testi sulle pagine
 Minimum operating temperature	Temperatura di esercizio minima
 Minute	Minuto
 Mirror contacts	Contatti a specchio
@@ -2747,6 +2753,7 @@ yellow	giallo
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
 {} takes a colour written #rrggbb, not {}	{} accetta un colore scritto #rrggbb, non {}
+{} takes a number from {} to {}	{} accetta un numero da {} a {}
 {} takes a whole number from {} to {}	{} accetta un numero intero da {} a {}
 {} takes {} values	{} accetta {} valori
 {} texts are not translated into {}	{} testi non sono tradotti in {}

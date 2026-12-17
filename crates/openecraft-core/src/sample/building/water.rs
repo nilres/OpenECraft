@@ -9,7 +9,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "3", "Water supply P&ID", PageKind::Schematic, "WAT", "TR");
     let mut g = Pg { prj, page };
     // House connection room: main shut-off, water meter, check valve, motor valve.
-    g.sym("pid_connection", 20.0, 100.0, 0, "+HR-UM1", "", "Water main");
+    g.sym("pid_connection", 20.0, 100.0, 0, "+HR-UM1", "", "Water main").tag_at(-4.5, -10.5);
     g.sym("pid_valve", 44.0, 100.0, 0, "+HR-QM1", "", "Main shut-off");
     g.sym("pid_flow_meter", 68.0, 100.0, 0, "+HR-BF1", "", "Water meter");
     g.sym("pid_check_valve", 92.0, 100.0, 0, "+HR-RM1", "", "");

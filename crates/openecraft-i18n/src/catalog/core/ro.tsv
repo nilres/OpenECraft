@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Un num
 A section number must not be empty or contain a dot	Un număr de secțiune nu poate fi gol și nu poate conține un punct
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
+A text of {} is closer than {} mm to a text of {}	Un text al {} este la mai puțin de {} mm de un text al {}
+A text of {} is {} mm high, less than {} mm	Un text al {} are înălțimea de {} mm, mai mică de {} mm
+A text of {} leaves the drawing area	Un text al {} iese din zona de desen
+A text of {} runs into the title block	Un text al {} intră în cartuș
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motor trifazat în ambele sensuri de rotație cu contactoare interblocate: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motor trifazat pornit în stea și funcționând în triunghi: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motor trifazat cu pornire directă: circuitul de putere și cel de comandă dimensionate după puterea motorului, opțional schemă de borne, listă de conexiuni, listă de dispozitive și listă de materiale
@@ -305,6 +309,7 @@ Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
 Classroom	Sală de clasă
 Clear sky	Cer senin
+Clearance between the texts on the pages	Distanța dintre textele de pe pagini
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Numărul de client {} este înregistrat la calculatorul {} pe această parte și la calculatorul {} pe cealaltă: o copie a uneia dintre cele două ramuri trebuie să ruleze resolve_client_clash înainte de îmbinare
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Numărul de client {} al acestei copii de lucru a fost abandonat la rezolvarea unui conflict: deschideți din nou proiectul
 Clip / snap-on	Clemă / fixare prin clic
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
 Minimum conductor cross-section	Secțiune minimă a conductorului
+Minimum height of the texts on the pages	Înălțimea minimă a textelor de pe pagini
 Minimum operating temperature	Temperatură minimă de funcționare
 Minute	Minut
 Mirror contacts	Contacte oglindă
@@ -2747,6 +2753,7 @@ yellow	galben
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
 {} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
+{} takes a number from {} to {}	{} acceptă un număr de la {} la {}
 {} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}

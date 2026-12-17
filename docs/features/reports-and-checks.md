@@ -271,3 +271,14 @@ one item never count against each other: a symbol draws its connection point
 designations at its pins and its texts inside it by design. The message names the
 item (its tag or its text) and what it runs into: a text, a symbol, a wire by its
 number, or a line by where it is; a click selects the item.
+
+The check also warns where a text runs into the title block or leaves the drawing area:
+the inside of the border and of the column and row strips, above the title block, down to
+the border on a page without a title block. On a page whose plot frame is hidden it is the
+whole sheet; in a frame with a drawing of its own it is everything inside the margins. The
+texts of the plot frame and the title block are never reported. A text smaller than the
+minimum height is reported too, once per item with its smallest text. Two settings hold the
+limits, for the project or a level above it ([settings levels](../command-line.md)):
+`project.min_text_height` (the text size in mm, 1.5 without a value, 0 switches it off) and
+`project.text_clearance` (the space in mm the texts of two items must keep, 0 without a
+value: only overlaps are reported). They are among the properties of the project.

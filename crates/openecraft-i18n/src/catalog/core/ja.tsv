@@ -49,6 +49,10 @@ A section number consists of letters and digits and does not start with 0	セク
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
+A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
+A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
+A text of {} leaves the drawing area	{} のテキストが作図領域の外に出ています
+A text of {} runs into the title block	{} のテキストが表題欄に入っています
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
@@ -292,6 +296,7 @@ Circular milling	円弧フライス加工
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
 Classroom	教室
 Clear sky	晴天
+Clearance between the texts on the pages	ページのテキストの間隔
 Clip / snap-on	クリップ / スナップオン
 Clockwise	時計回り
 Cloud	雲マーク
@@ -1134,6 +1139,7 @@ Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
 Minimum conductor cross-section	最小導体断面積
+Minimum height of the texts on the pages	ページのテキストの最小の高さ
 Minimum operating temperature	最低動作温度
 Minute	分
 Mirror contacts	ミラー接点
@@ -2678,6 +2684,7 @@ yellow	黄
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
 {} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
+{} takes a number from {} to {}	{} は {} から {} までの数値を取ります
 {} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません

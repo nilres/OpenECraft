@@ -11,7 +11,7 @@ pub(super) fn pv(prj: &mut Project, section: u64) {
     for (k, x0) in [40.0, 220.0].into_iter().enumerate() {
         let n = k + 1;
         let side = if n == 1 { "East" } else { "West" };
-        g.sym("pv", x0, 40.0, 0, &format!("+ROOF-G{n}"), "", &format!("String {n} ({side})\n9 x 430 Wp"));
+        g.sym("pv", x0, 40.0, 0, &format!("+ROOF-G{n}"), "", &format!("String {n} ({side})\n9 x 430 Wp")).tag_at(-24.5, 5.0);
         // String cable to the fuses of the generator junction box.
         let cable = format!("=PV-W5{n}");
         g.w(x0, 36.0, x0, 28.0).core(x0, 28.0, x0 + 60.0, 28.0, &cable, "RD").w(x0 + 60.0, 28.0, x0 + 60.0, 56.0);

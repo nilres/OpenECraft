@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Ном
 A section number must not be empty or contain a dot	Номер раздела не может быть пустым или содержать точку
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
+A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
+A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
+A text of {} leaves the drawing area	Текст {} выходит за область чертежа
+A text of {} runs into the title block	Текст {} заходит на основную надпись
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с пуском в звезде и работой в треугольнике: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трёхфазный двигатель с прямым включением: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору схема клемм, список соединений, список устройств и спецификация
@@ -305,6 +309,7 @@ Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Учебный класс
 Clear sky	Ясное небо
+Clearance between the texts on the pages	Зазор между текстами на страницах
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клиента {} закреплён за компьютером {} на этой стороне и за компьютером {} на другой: копия одной из этих двух веток должна выполнить resolve_client_clash перед слиянием
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клиента {} этой рабочей копии был отдан при разрешении конфликта: откройте проект заново
 Clip / snap-on	Защёлка
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Минимальная температура окр
 Minimum bending radius	Минимальный радиус изгиба
 Minimum clearance	Минимальное расстояние
 Minimum conductor cross-section	Минимальное сечение проводника
+Minimum height of the texts on the pages	Минимальная высота текстов на страницах
 Minimum operating temperature	Минимальная рабочая температура
 Minute	Минута
 Mirror contacts	Зеркальные контакты
@@ -2747,6 +2753,7 @@ yellow	жёлтый
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
 {} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
+{} takes a number from {} to {}	{} принимает число от {} до {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}

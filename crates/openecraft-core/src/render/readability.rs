@@ -1,8 +1,9 @@
 //! What the items of a page draw, as far as reading it goes ([`drawn`]): every text with
 //! the box its letters cover and the item it belongs to, and every line; and where a text
-//! of one item overlaps a text of another or lies on a line of another ([`findings`]), for
-//! the check `readability`. The page is drawn through [`draw_sheet`], the path of the
-//! canvas and the exports, so what is checked is what is printed.
+//! of one item overlaps a text of another or lies on a line of another ([`findings`]), or is
+//! too small or not in the drawing area ([`faults`]), for the check `readability`. The page
+//! is drawn through [`draw_sheet`], the path of the canvas and the exports, so what is
+//! checked is what is printed.
 
 use super::*;
 use crate::netlist::Netlist;
@@ -14,6 +15,8 @@ const TOUCH: f32 = 0.1;
 /// Height of the capitals of Helvetica (718/1000 em) at the 1.25 rendering scale, in
 /// text sizes; descenders are left out, so a wire number just above its wire is clear.
 const CAP: f32 = 0.9;
+/// How far a size may be below the limit and still count as equal (mm): sizes are scaled.
+const SIZE_STEP: f32 = 0.01;
 /// Corners of the polygon a circle is checked as.
 const CIRCLE_STEPS: usize = 16;
 
@@ -28,6 +31,8 @@ pub struct DrawnText {
     /// The anchor point and the turn of the text (degrees, counter-clockwise).
     pub at: P,
     pub angle: f32,
+    /// The height it is drawn with, mm on paper.
+    pub size: f32,
     /// The box of the letters around `at` before the turn: from the baseline up to the
     /// height of the capitals, as wide as the PDF export draws it.
     pub local: R,
@@ -50,21 +55,31 @@ impl DrawnText {
         text::rotate(q - self.at, -self.angle)
     }
 
-    /// The box of `other` in the frame of this text.
-    fn local_bounds(&self, other: &DrawnText) -> R {
+    /// The box of `other`, grown by `by`, in the frame of this text.
+    fn local_bounds(&self, other: &DrawnText, by: f32) -> R {
         let mut r = R::nothing();
-        for q in other.local.expand(-TOUCH / 2.0).corners() {
+        for q in other.local.expand(by).corners() {
             r.extend(self.local_point(other.at + text::rotate(q, other.angle)));
         }
         r
     }
 
-    /// Do the letters of the two texts overlap? Two boxes overlap when they do in the
-    /// directions of both (separating axes).
+    /// Do the letters of the two texts overlap?
     pub fn overlaps(&self, other: &DrawnText) -> bool {
+        self.meets(other, -TOUCH / 2.0)
+    }
+
+    /// Are the letters of the two texts closer than `clearance`?
+    pub fn closer_than(&self, other: &DrawnText, clearance: f32) -> bool {
+        self.meets(other, clearance / 2.0)
+    }
+
+    /// Do the boxes of the two texts, both grown by `by`, overlap? Two boxes overlap when
+    /// they do in the directions of both (separating axes).
+    fn meets(&self, other: &DrawnText, by: f32) -> bool {
         let inside = |a: &DrawnText, b: &DrawnText| {
-            let r = a.local.expand(-TOUCH / 2.0);
-            r.is_valid() && r.overlaps(&a.local_bounds(b))
+            let r = a.local.expand(by);
+            r.is_valid() && r.overlaps(&a.local_bounds(b, by))
         };
         inside(self, other) && inside(other, self)
     }
@@ -164,7 +179,7 @@ impl Draw for Recorder {
             VAnchor::Bottom => -s * 0.1,
         };
         let local = R::from_points(p(x, base - s * CAP), p(x + w, base));
-        self.drawn.texts.push(DrawnText { owner, symbol, text: shown.to_string(), at: pos, angle: style.angle, local });
+        self.drawn.texts.push(DrawnText { owner, symbol, text: shown.to_string(), at: pos, angle: style.angle, size: s, local });
     }
 
     fn image(&mut self, _: &ImageItem) {}
@@ -206,6 +221,9 @@ pub enum Clash {
     Line,
     /// The graphics of another placed symbol.
     Symbol,
+    /// The space around a text of another item (`Finding::other_text`), which it does not
+    /// overlap.
+    Near,
 }
 
 /// A text of `item` that runs into `other`; one per pair of items and kind of clash. An item
@@ -217,7 +235,7 @@ pub struct Finding {
     pub other: (u64, bool),
     /// The text of `item` (index into [`Drawn::texts`]).
     pub text: usize,
-    /// The text of `other` it overlaps ([`Clash::Text`]).
+    /// The text of `other` it overlaps or is too close to ([`Clash::Text`], [`Clash::Near`]).
     pub other_text: Option<usize>,
 }
 
@@ -237,7 +255,9 @@ impl RTreeObject for Boxed {
 /// texts and lines of one item never count against each other: a symbol draws its texts on
 /// and beside its own graphics by design (connection point designations at their pins, the
 /// texts of a black box inside it). The text drawn later is the one found (it lies on top).
-pub fn findings(drawn: &Drawn) -> Vec<Finding> {
+/// Texts of two items that do not overlap but are closer than `clearance` (mm, 0: none) are
+/// found too, unless other texts of the two overlap.
+pub fn findings(drawn: &Drawn, clearance: f32) -> Vec<Finding> {
     let texts = &drawn.texts;
     let tree = RTree::bulk_load(texts.iter().enumerate().map(|(i, t)| Boxed { i, r: t.bounds() }).collect());
     let near = |r: R| -> Vec<usize> {
@@ -256,6 +276,18 @@ pub fn findings(drawn: &Drawn) -> Vec<Finding> {
             }
         }
     }
+    if clearance > 0.0 {
+        for (j, b) in texts.iter().enumerate() {
+            for i in near(b.bounds().expand(clearance)).into_iter().take_while(|i| *i < j) {
+                let a = &texts[i];
+                let (ka, kb) = ((a.owner, a.symbol), (b.owner, b.symbol));
+                let pair = (ka.min(kb), ka.max(kb));
+                if ka != kb && !seen.contains(&(Clash::Text as u8, pair.0, pair.1)) && b.closer_than(a, clearance) && seen.insert((Clash::Near as u8, pair.0, pair.1)) {
+                    found.push(Finding { clash: Clash::Near, item: kb, other: ka, text: j, other_text: Some(i) });
+                }
+            }
+        }
+    }
     for l in &drawn.lines {
         let clash = if l.symbol { Clash::Symbol } else { Clash::Line };
         for i in near(R::from_points(l.a, l.b)) {
@@ -266,6 +298,88 @@ pub fn findings(drawn: &Drawn) -> Vec<Finding> {
             }
         }
     }
+    found
+}
+
+/// Where the texts of the items of a page belong.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Sheet {
+    /// The drawing area.
+    pub area: R,
+    /// The area of the title block, if the page has one.
+    pub title_block: Option<R>,
+}
+
+/// The drawing area and the title block of page `page_i` as its plot frame draws them: inside
+/// the border and the column and row strips (only the kinds of pages that show them), above
+/// the title block (a page whose title block form is empty has none). A frame with a drawing
+/// of its own says nothing about where its title block is: the area is all inside its
+/// margins. A hidden frame leaves the whole sheet.
+pub fn sheet(prj: &Project, page_i: usize) -> Sheet {
+    let f = crate::frame::of_page(prj, page_i);
+    let b = f.border();
+    if !f.visible {
+        return Sheet { area: R::from_points(p(0.0, 0.0), p(f.width(), f.height())), title_block: None };
+    }
+    if !f.artwork.is_empty() {
+        return Sheet { area: b, title_block: None };
+    }
+    let strips = f.strips && crate::frame::has_strips(prj.pages[page_i].kind);
+    let top = f.title_origin();
+    let mut area = if strips { f.area() } else { R { min: b.min, max: p(b.max.x, top.y) } };
+    if !crate::forms::title_block(prj, page_i).items.is_empty() {
+        // The forms are as wide as their scale makes them, also on a wider sheet.
+        let block = R { min: top, max: p(top.x + crate::frame::TITLE_W * f.title_scale(), b.max.y) };
+        return Sheet { area, title_block: Some(block) };
+    }
+    if !(strips && f.bottom_strip) {
+        area.max.y = b.max.y;
+    }
+    Sheet { area, title_block: None }
+}
+
+/// What is wrong with a text on its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum FaultKind {
+    /// It runs into the title block.
+    TitleBlock,
+    /// It leaves the drawing area.
+    Outside,
+    /// It is smaller than the minimum.
+    Small,
+}
+
+/// A text of `item` that is too small or not in the drawing area; one per item and kind.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Fault {
+    pub kind: FaultKind,
+    pub item: (u64, bool),
+    /// Index into [`Drawn::texts`].
+    pub text: usize,
+}
+
+/// The texts that run into the title block or leave the drawing area of `sheet`, and of every
+/// item with texts below `min_height` (mm) the smallest one. The texts of the plot frame and
+/// the title block are not among those [`drawn`] gives.
+pub fn faults(drawn: &Drawn, sheet: &Sheet, min_height: f32) -> Vec<Fault> {
+    let mut found = Vec::new();
+    let mut seen = BTreeSet::new();
+    let mut small: BTreeMap<(u64, bool), usize> = BTreeMap::new();
+    for (i, t) in drawn.texts.iter().enumerate() {
+        let (item, r) = ((t.owner, t.symbol), t.bounds());
+        let kind = if sheet.title_block.is_some_and(|b| b.expand(-TOUCH).overlaps(&r)) {
+            Some(FaultKind::TitleBlock)
+        } else {
+            (!sheet.area.expand(TOUCH).contains_rect(&r)).then_some(FaultKind::Outside)
+        };
+        if let Some(kind) = kind.filter(|k| seen.insert((*k as u8, item))) {
+            found.push(Fault { kind, item, text: i });
+        }
+        if t.size < min_height - SIZE_STEP && small.get(&item).is_none_or(|s| t.size < drawn.texts[*s].size) {
+            small.insert(item, i);
+        }
+    }
+    found.extend(small.into_iter().map(|(item, text)| Fault { kind: FaultKind::Small, item, text }));
     found
 }
 

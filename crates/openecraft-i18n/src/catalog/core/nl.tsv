@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Een se
 A section number must not be empty or contain a dot	Een sectienummer mag niet leeg zijn of een punt bevatten
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
+A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
+A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
+A text of {} leaves the drawing area	Een tekst van {} valt buiten het tekengebied
+A text of {} runs into the title block	Een tekst van {} loopt in het titelblok
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor die in ster start en in driehoek draait: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Een direct ingeschakelde draaistroommotor: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optioneel klemmenplan, verbindingslijst, apparatenlijst en stuklijst
@@ -305,6 +309,7 @@ Circular milling	Circulair frezen
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen van de uitgave van 2019 naar de inherente functie: -KF1 relais, -QA1 magneetschakelaar, -SJ1 drukknop
 Classroom	Klaslokaal
 Clear sky	Heldere hemel
+Clearance between the texts on the pages	Ruimte tussen de teksten op de pagina's
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Clientnummer {} staat aan deze kant op naam van computer {} en aan de andere kant op naam van computer {}: een kopie van een van die twee branches moet resolve_client_clash uitvoeren vóór de merge
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Clientnummer {} van deze werkkopie is opgegeven bij het oplossen van een conflict: open het project opnieuw
 Clip / snap-on	Klem / klik
@@ -1167,6 +1172,7 @@ Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
 Minimum conductor cross-section	Minimale aderdoorsnede
+Minimum height of the texts on the pages	Minimale hoogte van de teksten op de pagina's
 Minimum operating temperature	Minimale bedrijfstemperatuur
 Minute	Minuut
 Mirror contacts	Spiegelcontacten
@@ -2748,6 +2754,7 @@ yellow	geel
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
 {} takes a colour written #rrggbb, not {}	{} neemt een kleur geschreven als #rrggbb, niet {}
+{} takes a number from {} to {}	{} neemt een getal van {} tot {}
 {} takes a whole number from {} to {}	{} neemt een geheel getal van {} tot {}
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}

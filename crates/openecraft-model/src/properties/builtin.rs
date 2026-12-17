@@ -598,4 +598,6 @@ pub(super) const ROWS: &[Row] = &[
     r("project.libraries_folder", tr_const!("Default folder of libraries"), Project, General, Text, "").setting(),
     r("project.part_categories", tr_const!("Category tree of the part browser"), Project, General, Text, "").setting(),
     r("project.auto_backup", tr_const!("Keep a backup of a project file when it is saved"), Project, General, Bool, "").setting(),
+    r("project.min_text_height", tr_const!("Minimum height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.text_clearance", tr_const!("Clearance between the texts on the pages"), Project, General, Real, "mm").setting(),
 ];

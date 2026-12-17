@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Bölü
 A section number must not be empty or contain a dot	Bölüm numarası boş olamaz ve nokta içeremez
 A task area is at least 100 mm wide and deep	Bir görev alanı en az 100 mm genişlik ve derinliktedir
 A task area lies between the floor and the ceiling at {} mm	Bir görev alanı tabanla tavan arasında {} mm yükseklikte bulunur
+A text of {} is closer than {} mm to a text of {}	{} öğesinin bir metni {} mm'den daha yakın: {} öğesinin bir metni
+A text of {} is {} mm high, less than {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm'den az
+A text of {} leaves the drawing area	{} öğesinin bir metni çizim alanının dışına çıkıyor
+A text of {} runs into the title block	{} öğesinin bir metni antete giriyor
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kilitlemeli kontaktörlerle iki yönde çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Yıldızda kalkış yapan ve üçgende çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
@@ -305,6 +309,7 @@ Circular milling	Dairesel frezeleme
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 baskısının doğal fonksiyona göre sınıfları: -KF1 röle, -QA1 kontaktör, -SJ1 buton
 Classroom	Sınıf
 Clear sky	Açık gökyüzü
+Clearance between the texts on the pages	Sayfalardaki metinler arasındaki boşluk
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	İstemci numarası {} bu tarafta {} bilgisayarına, diğer tarafta {} bilgisayarına kayıtlı: bu iki daldan birinin kopyası birleştirmeden önce resolve_client_clash çalıştırmalı
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Bu çalışma kopyasının istemci numarası {} bir çakışma çözülürken bırakıldı: projeyi yeniden açın
 Clip / snap-on	Klips / geçmeli
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
 Minimum conductor cross-section	Minimum iletken kesiti
+Minimum height of the texts on the pages	Sayfalardaki metinlerin en küçük yüksekliği
 Minimum operating temperature	Minimum çalışma sıcaklığı
 Minute	Dakika
 Mirror contacts	Ayna kontaklar
@@ -2746,6 +2752,7 @@ yellow	sarı
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
 {} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
+{} takes a number from {} to {}	{}, {} ile {} arasında bir sayı alır
 {} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi

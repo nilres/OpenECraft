@@ -300,6 +300,16 @@ pub const RECENT_PROJECTS: &str = "project.recent_projects";
 /// The entries of the list of recent projects without a setting.
 pub const RECENT_PROJECTS_DEFAULT: usize = 12;
 
+/// The smallest height a text may have on paper for the check `readability`, mm (the size of
+/// the text); none: [`MIN_TEXT_HEIGHT_DEFAULT`], 0: any height.
+pub const MIN_TEXT_HEIGHT: &str = "project.min_text_height";
+/// The space the check `readability` asks for between the texts of two items, mm; none: 0,
+/// only texts that overlap are reported.
+pub const TEXT_CLEARANCE: &str = "project.text_clearance";
+/// The smallest text the program draws itself (inscriptions of imported symbols).
+pub const MIN_TEXT_HEIGHT_DEFAULT: f32 = 1.5;
+const TEXT_LIMIT_RANGE: (f32, f32) = (0.0, 20.0);
+
 /// The undo steps and the entries of the list of recent projects a setting may ask for.
 const UNDO_STEPS_RANGE: (i64, i64) = (1, 10_000);
 const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
@@ -454,11 +464,18 @@ pub fn range(key: &str) -> Option<(i64, i64)> {
     }
 }
 
-/// Refuses a value outside the range of a setting and a colour not written `#rrggbb`
+/// Refuses a value outside the range of a setting (also a length) and a colour not written `#rrggbb`
 /// (`key` the full key, `value` checked by its type; "" passes).
 pub fn check_range(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
         return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
+    }
+    if matches!(key, MIN_TEXT_HEIGHT | TEXT_CLEARANCE) {
+        let (least, most) = TEXT_LIMIT_RANGE;
+        return match value.trim().parse::<f32>() {
+            Ok(n) if !(least..=most).contains(&n) => Err(tr_fmt!("{} takes a number from {} to {}", key, least, most)),
+            _ => Ok(()),
+        };
     }
     let (Some((least, most)), Ok(n)) = (range(key), value.trim().parse::<i64>()) else { return Ok(()) };
     if n < least || n > most {
@@ -507,6 +524,21 @@ pub fn sign_new(prj: &mut Project, known: &[&str]) {
     if prj.info.creator.trim().is_empty() {
         prj.info.creator = signer(known, &account_name());
     }
+}
+
+/// The smallest text height of the check `readability` ([`MIN_TEXT_HEIGHT`]), mm.
+pub fn min_text_height(prj: &Project) -> f32 {
+    text_limit(prj, MIN_TEXT_HEIGHT, MIN_TEXT_HEIGHT_DEFAULT)
+}
+
+/// The space between texts the check `readability` asks for ([`TEXT_CLEARANCE`]), mm.
+pub fn text_clearance(prj: &Project) -> f32 {
+    text_limit(prj, TEXT_CLEARANCE, 0.0)
+}
+
+fn text_limit(prj: &Project, key: &str, default: f32) -> f32 {
+    let (least, most) = TEXT_LIMIT_RANGE;
+    resolve(prj, key).0.trim().parse::<f32>().ok().filter(|n| n.is_finite()).map_or(default, |n| n.clamp(least, most))
 }
 
 /// The undo steps kept for the project ([`UNDO_STEPS`]), at least one.

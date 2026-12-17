@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	A szak
 A section number must not be empty or contain a dot	A szakaszszám nem lehet üres, és nem tartalmazhat pontot
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
+A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
+A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
+A text of {} leaves the drawing area	{} egyik szövege kilóg a rajzterületről
+A text of {} runs into the title block	{} egyik szövege belelóg a szövegmezőbe
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Háromfázisú motor mindkét forgásirányban, reteszelt mágneskapcsolókkal: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Csillagban induló és deltában járó háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Közvetlenül bekapcsolt háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható sorkapocsterv, összeköttetéslista, készüléklista és anyagjegyzék
@@ -305,6 +309,7 @@ Circular milling	Körkörös marás
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
 Classroom	Tanterem
 Clear sky	Derült ég
+Clearance between the texts on the pages	Az oldalak szövegei közötti távolság
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	A(z) {} kliensszám ezen az oldalon a(z) {} számítógéphez, a másikon a(z) {} számítógéphez tartozik: a két ág egyikének egy példányában futtatni kell a resolve_client_clash parancsot az egyesítés előtt
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Ennek a munkapéldánynak a(z) {} kliensszámáról lemondtak egy ütközés feloldásakor: nyissa meg újra a projektet
 Clip / snap-on	Bepattintás
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
 Minimum conductor cross-section	Minimális vezető-keresztmetszet
+Minimum height of the texts on the pages	Az oldalak szövegeinek legkisebb magassága
 Minimum operating temperature	Minimális üzemi hőmérséklet
 Minute	Perc
 Mirror contacts	Tükörérintkezők
@@ -2747,6 +2753,7 @@ yellow	sárga
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
 {} takes a colour written #rrggbb, not {}	{} #rrggbb formában írt színt fogad el, nem {}
+{} takes a number from {} to {}	A(z) {} számot fogad {} és {} között
 {} takes a whole number from {} to {}	A(z) {} egész számot fogad {} és {} között
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}

@@ -322,3 +322,14 @@ Anschlüssen und seine Texte in sich mit Absicht. Die Meldung nennt das Element 
 Kennzeichen oder seinen Text) und worauf es trifft: einen Text, ein Symbol, eine
 Verbindung mit ihrer Nummer oder eine Linie mit ihrer Lage; ein Klick wählt das Element
 aus.
+
+Die Prüfung warnt auch, wo ein Text in das Schriftfeld ragt oder die Zeichenfläche verlässt:
+das Innere des Rahmens und der Spalten- und Zeilenleisten, oberhalb des Schriftfelds, auf
+einer Seite ohne Schriftfeld bis zum Rahmen. Auf einer Seite mit ausgeblendetem Plotrahmen
+ist es das ganze Blatt, in einem Rahmen mit eigener Zeichnung alles innerhalb der Ränder.
+Die Texte des Plotrahmens und des Schriftfelds werden nie gemeldet. Auch ein Text unter der
+Mindesthöhe wird gemeldet, einmal je Element mit seinem kleinsten Text. Zwei Einstellungen
+halten die Grenzen, für das Projekt oder eine Ebene darüber ([Einstellungsebenen](../command-line.md)): `project.min_text_height` (die Textgröße in mm, 1,5 ohne Wert, 0
+schaltet sie ab) und `project.text_clearance` (der Abstand in mm, den die Texte zweier
+Elemente halten müssen, 0 ohne Wert: nur Überdeckungen werden gemeldet). Sie stehen unter
+den Eigenschaften des Projekts.

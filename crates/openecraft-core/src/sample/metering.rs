@@ -665,7 +665,7 @@ fn coupling_switch_issue(prj: &Project) -> Option<crate::issue::Issue> {
 fn na_control(prj: &mut Project, section: u64) {
     let i = page(prj, section, "2", "Release, motor operator and fire brigade switch", PageKind::Schematic, "NA", "HV");
     let mut g = Pg { prj, page: i };
-    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 100.0, 24.0);
+    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 100.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 160.0, 236.0);
     g.w(100.0, 24.0, 100.0, 36.0);
     g.sym("term", 100.0, 40.0, 0, "-X30", "1", "");

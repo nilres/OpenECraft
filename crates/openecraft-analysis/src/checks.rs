@@ -107,7 +107,11 @@ pub fn builtin() -> Vec<Check> {
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())
         })
-        .on_pages(|prj, an, pages| Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, *p)).collect())),
+        .on_pages(|prj, an, pages| {
+            let limits = readability_limits(prj);
+            Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, *p, limits)).collect())
+        })
+        .comparing(readability_limits),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
@@ -218,22 +222,31 @@ fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str,
 
 /// Texts that cannot be read on the pages of the items (schematics, overviews, graphics), one
 /// page at a time: a text of one item on a text of another, or on a wire, a line or the
-/// graphics of another symbol ([`openecraft_core::render::readability`]). Warnings only, one
-/// per item and the item it runs into.
+/// graphics of another symbol, in the title block or outside the drawing area, or smaller than
+/// the project asks for ([`openecraft_core::render::readability`]). Warnings only, one per
+/// item and the item it runs into.
 fn check_readability(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist) -> Vec<Issue> {
-    (0..prj.pages.len()).flat_map(|page_i| readability_on(prj, idx, nets, open, page_i)).collect()
+    let limits = readability_limits(prj);
+    (0..prj.pages.len()).flat_map(|page_i| readability_on(prj, idx, nets, open, page_i, limits)).collect()
+}
+
+/// The smallest text height and the clearance between texts, mm: settings, whose outer levels
+/// are no part of the project.
+fn readability_limits(prj: &Project) -> (f32, f32) {
+    (openecraft_core::settings::min_text_height(prj), openecraft_core::settings::text_clearance(prj))
 }
 
 /// The readability warnings of one page ([`check_readability`]): the entry of a run on some pages.
-fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, page_i: usize) -> Vec<Issue> {
+fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, page_i: usize, (min_height, clearance): (f32, f32)) -> Vec<Issue> {
     use openecraft_core::issue;
     use openecraft_core::geom::P;
-    use openecraft_core::render::readability::{drawn, findings, Clash};
+    use openecraft_core::render::readability::{drawn, faults, findings, sheet, Clash, FaultKind};
     let mut v: Vec<Issue> = Vec::new();
     if let Some(page) = prj.pages.get(page_i).filter(|pg| matches!(pg.kind, PageKind::Schematic | PageKind::Overview | PageKind::Graphic)) {
         let d = drawn(prj, idx, nets, open, page_i);
-        let found = findings(&d);
-        if found.is_empty() {
+        let found = findings(&d, clearance);
+        let faults = faults(&d, &sheet(prj, page_i), min_height);
+        if found.is_empty() && faults.is_empty() {
             return v;
         }
         // Looked up once per page, not once per finding: a crowded page has many of both. The
@@ -260,12 +273,25 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
             let place = openecraft_core::frame::reference(prj, page_i, t.at);
             let i = match f.clash {
                 Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, name(f.other, f.other_text, t.at)),
+                Clash::Near => issue!(Severity::Warning, at, "A text of {} is closer than {} mm to a text of {}", this, clearance, name(f.other, f.other_text, t.at)),
                 Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on the symbol {}", this, name(f.other, None, t.at)),
                 Clash::Line => match wire(f.other).map(number_of).as_deref() {
                     Some("") => issue!(Severity::Warning, at, "A text of {} lies on a wire at {}", this, place),
                     Some(number) => issue!(Severity::Warning, at, "A text of {} lies on wire {}", this, number),
                     None => issue!(Severity::Warning, at, "A text of {} lies on a line at {}", this, place),
                 },
+            };
+            if seen.insert((f.item.0, format!("{:?}", i.text))) {
+                v.push(i);
+            }
+        }
+        for f in faults {
+            let (at, t) = (Some((page_i, f.item.0)), &d.texts[f.text]);
+            let this = name(f.item, Some(f.text), t.at);
+            let i = match f.kind {
+                FaultKind::TitleBlock => issue!(Severity::Warning, at, "A text of {} runs into the title block", this),
+                FaultKind::Outside => issue!(Severity::Warning, at, "A text of {} leaves the drawing area", this),
+                FaultKind::Small => issue!(Severity::Warning, at, "A text of {} is {} mm high, less than {} mm", this, (t.size * 100.0).round() / 100.0, min_height),
             };
             if seen.insert((f.item.0, format!("{:?}", i.text))) {
                 v.push(i);

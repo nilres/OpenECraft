@@ -53,6 +53,10 @@ A section number consists of letters and digits and does not start with 0	Ett av
 A section number must not be empty or contain a dot	Ett avsnittsnummer får inte vara tomt eller innehålla en punkt
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
+A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
+A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
+A text of {} leaves the drawing area	En text från {} går utanför ritområdet
+A text of {} runs into the title block	En text från {} går in i namnrutan
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasmotor i båda rotationsriktningarna med förreglade kontaktorer: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfria rapportsidor
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	En trefasmotor som startar i stjärna och går i triangel: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfria rapportsidor
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	En direktstartad trefasmotor: kraft- och styrkrets dimensionerade utifrån motoreffekten, valfritt plintschema, förbindelselista, apparatlista och stycklista
@@ -305,6 +309,7 @@ Circular milling	Cirkelfräsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i utgåvan från 2019 efter den inneboende funktionen: -KF1 relä, -QA1 kontaktor, -SJ1 tryckknapp
 Classroom	Klassrum
 Clear sky	Klar himmel
+Clearance between the texts on the pages	Avstånd mellan texterna på sidorna
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Klientnummer {} är registrerat på datorn {} på den här sidan och på datorn {} på den andra: en kopia av en av de två grenarna måste köra resolve_client_clash före sammanslagningen
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Klientnummer {} för denna arbetskopia gavs upp när en konflikt löstes: öppna projektet igen
 Clip / snap-on	Clips / snäppfäste
@@ -1168,6 +1173,7 @@ Minimum ambient temperature	Lägsta omgivningstemperatur
 Minimum bending radius	Minsta böjradie
 Minimum clearance	Minsta avstånd
 Minimum conductor cross-section	Minsta ledararea
+Minimum height of the texts on the pages	Minsta höjd på texterna på sidorna
 Minimum operating temperature	Lägsta drifttemperatur
 Minute	Minut
 Mirror contacts	Spegelkontakter
@@ -2747,6 +2753,7 @@ yellow	gul
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
 {} takes a colour written #rrggbb, not {}	{} tar en färg skriven #rrggbb, inte {}
+{} takes a number from {} to {}	{} tar ett tal från {} till {}
 {} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}

@@ -8,7 +8,7 @@ pub(super) fn single_line(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "3", "Single-line diagram", PageKind::Overview, "", "");
     let mut g = Pg { prj, page };
     g.text(48.0, 30.0, "3/PEN AC 400 V 50 Hz, TN-C-S", 2.5).text(48.0, 36.0, "-W1 NAYY-J 4 x 150 from the utility", 2.5);
-    g.sym("sl_fuse", 40.0, 52.0, 0, "=GRID+HAK-F1", "", "House connection box");
+    g.sym("sl_fuse", 40.0, 52.0, 0, "=GRID+HAK-F1", "", "House connection box").tag_at(3.7, -3.0);
     g.path(&[(40.0, 60.0), (40.0, 80.0), (240.0, 80.0)]);
     g.text(250.0, 81.0, "Busbar =MD+MD", 2.5);
     for (x, q, p, to) in [(80.0, "=MD+MD-Q1", "=MD+MD-P1", "=CTL+CC1 automation"), (160.0, "=MD+MD-Q2", "=MD+MD-P2", ""), (240.0, "=MD+MD-Q3", "=MD+MD-P3", "=WAT+CC2 pumps")] {

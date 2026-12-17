@@ -122,8 +122,8 @@ fn rails_in(g: &mut Pg) {
 }
 
 fn dc_rails(g: &mut Pg) {
-    // The texts of +24V above it: the circuits drop from the rail.
-    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 400.0, 24.0);
+    // The cross reference of +24V above its name: the circuits drop from the rail.
+    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
 }
 

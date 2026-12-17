@@ -304,3 +304,14 @@ unos contra otros: un símbolo dibuja las designaciones de sus puntos de conexi�
 sus conexiones y sus textos dentro de él a propósito. El mensaje nombra el elemento (su
 identificador o su texto) y aquello con lo que choca: un texto, un símbolo, un cable
 por su número o una línea por su posición; un clic selecciona el elemento.
+
+La comprobación también avisa donde un texto invade el cajetín o sale del área de dibujo: el
+interior del borde y de las franjas de columnas y filas, por encima del cajetín, hasta el
+borde en una página sin cajetín. En una página con el marco oculto es toda la
+hoja; en un marco con dibujo propio, todo lo que está dentro de los márgenes. Los textos del
+marco y del cajetín nunca se notifican. También se notifica un texto más pequeño que la
+altura mínima, una vez por elemento con su texto más pequeño. Dos ajustes contienen los
+límites, para el proyecto o un nivel superior ([niveles de ajustes](../command-line.md)):
+`project.min_text_height` (el tamaño del texto en mm, 1,5 sin valor, 0 lo desactiva) y
+`project.text_clearance` (el espacio en mm que deben guardar los textos de dos elementos, 0
+sin valor: solo se notifican las superposiciones). Están entre las propiedades del proyecto.

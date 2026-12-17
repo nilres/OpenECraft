@@ -52,7 +52,7 @@ pub(super) fn control(prj: &mut Project, section: u64) {
     let mut g = Pg { prj, page };
     g.dc_rails();
     for (x, ch, tag, text) in [(40.0, "DO4", "-K2", "Circulating pump heat pump"), (80.0, "DO5", "-K3", "Hot water circulation"), (120.0, "DO6", "-K1", "Heat pump enable")] {
-        g.sym("plc_out", x, 120.0, 0, "=CTL-A12", ch, text).w(x, 124.0, x, 196.0);
+        g.sym("plc_out", x, 120.0, 0, "=CTL-A12", ch, text).tag_at(-5.0, -9.5).w(x, 124.0, x, 196.0);
         g.sym("coil", x, 200.0, 0, tag, "", "").w(x, 204.0, x, 236.0);
     }
     // Enable: the relay contact between SG1 and SG2 of the heat pump.

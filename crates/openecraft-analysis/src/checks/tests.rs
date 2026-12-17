@@ -848,6 +848,25 @@ fn readability_warns_once_per_item_and_message_on_each_page() {
     assert!(issues.iter().all(|i| i.message() == "A text of \"Note\" overlaps a text of \"Note\""), "{issues:?}");
 }
 
+#[test]
+fn readability_warns_of_texts_off_the_drawing_area_too_small_or_too_close() {
+    use openecraft_core::{geom::P, settings};
+    let mut prj = Project::default();
+    for (x, y, size, text) in [(200.0, 100.0, 3.0, "Read"), (200.0, 265.0, 3.0, "Low"), (200.0, 2.0, 3.0, "High"), (200.0, 150.0, 1.2, "Tiny"), (200.0, 103.5, 3.0, "Below")] {
+        let id = prj.new_id();
+        prj.pages[0].texts.push(TextItem { id, pos: P { x, y }, text: text.into(), size, ..Default::default() });
+    }
+    let messages = |prj: &Project| {
+        let an = Analysis::build(prj);
+        check_readability(prj, &an.index, &an.netlist, &an.open).iter().map(|i| i.message()).collect::<Vec<_>>()
+    };
+    let placed = ["A text of \"Low\" runs into the title block", "A text of \"High\" leaves the drawing area"];
+    assert_eq!(messages(&prj), [placed[0], placed[1], "A text of \"Tiny\" is 1.2 mm high, less than 1.5 mm"]);
+    settings::set(&mut prj, settings::MIN_TEXT_HEIGHT, "0").unwrap();
+    settings::set(&mut prj, settings::TEXT_CLEARANCE, "1").unwrap();
+    assert_eq!(messages(&prj), ["A text of \"Below\" is closer than 1 mm to a text of \"Read\"", placed[0], placed[1]]);
+}
+
 /// A check with an entry per page finds on each page what its whole run finds there (roadmap
 /// F15.3): two texts on each other on a page of the demo.
 #[test]

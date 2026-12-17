@@ -302,3 +302,15 @@ comptent jamais les uns contre les autres : un symbole dessine les désignations
 points de connexion à ses connexions et ses textes en lui-même à dessein. Le message
 nomme l'élément (son repère ou son texte) et ce qu'il rencontre : un texte, un symbole,
 un fil par son numéro ou une ligne par son emplacement ; un clic sélectionne l'élément.
+
+La vérification avertit aussi là où un texte empiète sur le cartouche ou sort de la zone de
+dessin : l'intérieur du cadre et des bandes de colonnes et de lignes, au-dessus du
+cartouche, jusqu'au cadre sur une page sans cartouche. Sur une page dont le cadre
+est masqué, c'est toute la feuille ; dans un cadre avec son propre dessin, tout ce qui est à
+l'intérieur des marges. Les textes du cadre et du cartouche ne sont jamais signalés. Un
+texte plus petit que la hauteur minimale est signalé aussi, une fois par élément avec son
+plus petit texte. Deux réglages contiennent les limites, pour le projet ou un niveau
+supérieur ([niveaux de réglages](../command-line.md)) : `project.min_text_height` (la
+taille du texte en mm, 1,5 sans valeur, 0 la désactive) et `project.text_clearance`
+(l'espace en mm que les textes de deux éléments doivent garder, 0 sans valeur : seuls les
+chevauchements sont signalés). Ils font partie des propriétés du projet.

@@ -503,3 +503,5 @@
 503	project.libraries_folder
 504	project.part_categories
 505	project.auto_backup
+506	project.min_text_height
+507	project.text_clearance
