@@ -694,17 +694,19 @@ impl Session {
     /// through here: it answers the guests of this program first ([`Session::answer_last_requests`])
     /// and folds what they sent into the folder they edit, then drops the host and the requests
     /// it holds (a guest of another program asks its next host again). A host that lost the
-    /// lease of a share leaves through [`Session::leave_lost_host`].
-    pub(super) fn leave_host(&mut self) {
-        if self.host.is_some() {
+    /// lease of a share leaves through [`Session::leave_lost_host`]. Whether it folded: only
+    /// steps, as [`Session::fold_committed`] (the project of the start stays out).
+    pub(super) fn leave_host(&mut self) -> bool {
+        let folded = self.host.is_some() && {
             self.answer_last_requests();
-            self.fold_now();
-        }
+            self.fold_committed()
+        };
         self.requests.clear();
         // The lease of a share went with the host (handed over, unless lost).
         if self.host.take().is_some_and(|host| host.on_share()) {
             self.lease = None;
         }
+        folded
     }
 
     /// Before a host closes: answers what guests of this program sent it that it has not

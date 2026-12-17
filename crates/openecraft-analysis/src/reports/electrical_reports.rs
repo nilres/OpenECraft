@@ -418,7 +418,7 @@ fn fed_text(prj: &Project, nl: &Netlist, circuit: Option<&openecraft_core::insta
         let Some(net) = nl.nets.get(n) else { continue };
         for pr in &net.pins {
             let Some(s) = prj.pages.get(pr.page).filter(|pg| prj.analysed(pg)).and_then(|pg| pg.symbols.get(pr.sym)) else { continue };
-            let terminal = prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, openecraft_core::symbols::Func::Terminal | openecraft_core::symbols::Func::Potential | openecraft_core::symbols::Func::Interruption));
+            let terminal = prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), openecraft_core::symbols::Func::Terminal | openecraft_core::symbols::Func::Potential | openecraft_core::symbols::Func::Interruption));
             if s.tag.is_empty() || s.tag == item.tag || terminal || boards.iter().any(|b| b.tag == s.tag) {
                 continue;
             }
