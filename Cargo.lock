@@ -3818,6 +3818,7 @@ dependencies = [
  "openecraft-base",
  "openecraft-design",
  "openecraft-i18n",
+ "openecraft-jobs",
  "openecraft-model",
  "openecraft-parts",
  "openecraft-query",

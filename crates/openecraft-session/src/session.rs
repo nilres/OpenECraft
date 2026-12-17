@@ -7,9 +7,8 @@ use openecraft_core::store::journal::{self, Journal};
 use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
 use openecraft_core::fsys::Fs;
 use openecraft_core::store::history::Writer;
-use openecraft_core::store::{fold, layout, replay, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{cache, fold, layout, replay, ProjectFolderStore, ProjectStore};
 use openecraft_core::engine::replay::Conflict;
-
 use openecraft_api::{Check, Plugins, Report, ReportList, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
@@ -26,6 +25,19 @@ use crate::shape;
 use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
+
+/// Whether the project folder may be written in the newest file format when it is in an older one
+/// on the disk ([`Session::raised_from`]).
+#[derive(Default)]
+struct Raise {
+    agreed: bool,
+    /// The folds wait for the answer; a new transaction looks again.
+    held: bool,
+    /// The question is to be asked ([`Session::take_raise`]).
+    ask: bool,
+    /// It was asked: not again for every edit after Cancel.
+    told: bool,
+}
 
 /// The open project: readable through `Deref`, written only by typed ops ([`Session::apply_ops`],
 /// a command, the history). A field of its own, so that a borrow of it leaves the rest of the
@@ -125,6 +137,12 @@ impl Prj {
     /// (`Project::unload_graphics`): no change of the project, which stays equal.
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
         self.project.unload_graphics(of, keep)
+    }
+
+    /// Puts the drawings held in memory on disk where `binder` names a file that holds them
+    /// (`Project::bind_graphics`): no change of the project, which stays equal.
+    pub fn bind_graphics(&mut self, binder: &openecraft_core::model::page_graphics::Binder<'_>) -> usize {
+        self.project.bind_graphics(binder)
     }
 
     /// Tries the graphics file of a page that could not be read again (`Page::retry_graphics`): no
@@ -278,6 +296,9 @@ pub struct Session {
     drawings_changed: Vec<String>,
     /// The graphics files read and the time (`clock`) when drawings were last let go.
     drawings_dropped: (usize, u64),
+    /// How many writes to the folder had succeeded when the drawings in memory were last
+    /// compared with its files ([`Session::bind_drawings`]): only a write makes another match.
+    bound_writes: Option<u64>,
     /// The files of the folder were compared with `stored` since it was attached: they are of this
     /// layout and format and name the rows it has (`ProjectStore::pages_stale`; otherwise the first
     /// write writes every file); until then the first write checks.
@@ -332,6 +353,8 @@ pub struct Session {
     clock: Arc<dyn Fn() -> u64 + Send + Sync>,
     /// How many times the project was written to its folder ([`Session::store_writes`]).
     store_writes: u64,
+    /// Whether the folder may be written in the newest file format.
+    raise: Raise,
     save_error: Option<String>,
     /// The lease of a share this session hosts its folder under ([`Session::host_under_lease`]).
     lease: Option<openecraft_core::store::lease::Held>,
@@ -342,6 +365,16 @@ pub struct Session {
     share: Option<openecraft_core::store::share::Options>,
     /// Files of the folder another program changed that a write would have replaced.
     store_foreign: usize,
+    /// When the open cache of the folder was last handed over (milliseconds of
+    /// `uuid::now_ms`): after a commit at most once a minute.
+    cache_written: Option<u64>,
+    /// The folder a commit wrote since its open cache was last handed over: its write is
+    /// handed over by a later commit, when the project goes to another file or is closed,
+    /// or at the close; with the file name of the folder.
+    cache_due: Option<(String, layout::CacheRefresh)>,
+    /// Who writes the open cache of the folder: none, the writer of the process (tests: a
+    /// held one).
+    pub cache_writer: Option<cache::Writer>,
     /// The revision lines of the library items this session's writes of the project folder
     /// make (`store::history`): one writer per open project.
     pub writer: Writer,
@@ -525,6 +558,9 @@ type Routed = Arc<Mutex<Option<Result<QueryDb, ()>>>>;
 /// Where a build in the background starts.
 const STARTED: Progress = Progress { step: Step::Netlists, done: 0, total: 0 };
 
+/// Milliseconds between two writes of the open cache of a project folder after commits.
+const CACHE_EVERY: u64 = 60_000;
+
 struct Built {
     progress: Progress,
     result: Option<Result<(Analysis, QueryDb), ()>>,
@@ -642,12 +678,17 @@ impl Session {
             focused: false,
             clock: Arc::new(openecraft_core::uuid::now_ms),
             store_writes: 0,
+            bound_writes: None,
+            raise: Raise::default(),
             stored_checked: false,
             save_error: None,
             lease: None,
             lease_folded: 0,
             share: None,
             store_foreign: 0,
+            cache_written: None,
+            cache_due: None,
+            cache_writer: None,
             writer: editor_writer(),
             replaced: true,
             opening: None,
@@ -729,7 +770,10 @@ impl Session {
             writer.wait = std::time::Duration::ZERO;
         }
         self.writer.replace(writer);
-        self.attach_store();
+        // Agreed for the project before.
+        self.raise = Raise::default();
+        // A new project: no drawings of a folder before.
+        self.attach(None);
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.restart_history("replace_project");
@@ -907,6 +951,13 @@ impl Session {
     /// The journal of the folder starts a new editing session; what the folder before lacked
     /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
+        let from = self.drawings.take();
+        self.attach(from);
+    }
+
+    /// [`Session::attach_store`]; `from`: the folder the project was saved to before (none for a
+    /// new project), whose drawings its undo steps may hold.
+    fn attach(&mut self, from: Option<Arc<layout::FolderGraphics>>) {
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
         self.drawings = folder.as_deref().and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
@@ -920,6 +971,8 @@ impl Session {
             base.clients.0.retain(|c| c.number != base.client);
         }
         self.stored = base;
+        // After the host folded the last steps into the folder before, with its drawings.
+        self.take_drawings(from.as_ref());
         if folder.is_none() {
             // Saved elsewhere (a download in the browser): the folder takes no more steps.
             self.fs = None;
@@ -996,6 +1049,94 @@ impl Session {
         self.replay_taken_over();
         self.unconfirmed = None;
         self.lost = false;
+        self.settle_cache();
+        self.raise = Raise { agreed: self.raise.agreed, ..Raise::default() };
+    }
+
+    /// The format the project's file or folder has on the disk when saving raises it to the newest
+    /// file format, which the user has not agreed to yet ([`openecraft_core::store::raised_from`]).
+    pub fn raised_from(&self) -> Option<u32> {
+        let path = self.file_name.as_deref().filter(|_| !self.raise.agreed)?;
+        openecraft_core::store::raised_from(&*self.file_system(), std::path::Path::new(path), &self.prj)
+    }
+
+    /// The user agreed to the newest file format, or the file is one this session wrote first.
+    pub fn agree_raise(&mut self) {
+        self.raise = Raise { agreed: true, ..Raise::default() };
+    }
+
+    /// The user agreed to the newest file format ([`Session::agree_raise`]).
+    pub fn raise_agreed(&self) -> bool {
+        self.raise.agreed
+    }
+
+    /// Whether the folder waits for an answer about the newest file format, once for each time
+    /// the project comes to need it and each Save.
+    pub fn take_raise(&mut self) -> bool {
+        std::mem::take(&mut self.raise.ask)
+    }
+
+    /// Whether the fold waits: it would raise the folder to the newest file format without the
+    /// user's consent. The changes stay unsaved meanwhile.
+    fn hold_raise(&mut self) -> bool {
+        if self.raise.agreed {
+            return false;
+        }
+        let from = self.stored_at.as_deref().and_then(|m| openecraft_core::store::raised_from(&*self.file_system(), m, self.history.committed()));
+        if from.is_none() {
+            self.raise = Raise::default();
+            return false;
+        }
+        self.raise.held = true;
+        if !std::mem::replace(&mut self.raise.told, true) {
+            self.raise.ask = true;
+        }
+        true
+    }
+
+    /// The drawings of the pages after the project was read from or saved to its file (plan 3.27,
+    /// PR 9): saved into a folder from another (Save as), those on disk are read from the new
+    /// folder's files from now on (`FolderGraphics::adopt`) and those held in memory that its files
+    /// hold go on disk; saved as a file that holds them all (`.oec`, `.oecp`), those on disk are
+    /// loaded, so that the folder they came from may go. Detached from its file, or with a folder
+    /// that cannot be opened, they stay as they are: nothing was saved elsewhere.
+    fn take_drawings(&mut self, from: Option<&Arc<layout::FolderGraphics>>) {
+        match self.drawings.clone() {
+            Some(folder) => {
+                let adopted = folder.adopt(&self.prj, from);
+                self.bind_drawings(&folder);
+                self.note_unread(adopted.failed);
+            }
+            None if self.file_name.as_deref().is_some_and(|f| !layout::is_manifest(std::path::Path::new(f))) => {
+                let held = layout::hold_drawings(&self.prj, from);
+                self.note_unread(held.failed);
+            }
+            None => {}
+        }
+    }
+
+    /// Drawings of undo steps the folder saved to before could not give (Save as): it is still needed.
+    fn note_unread(&mut self, failed: usize) {
+        if failed > 0 {
+            self.drawings_changed.push(openecraft_i18n::tr_fmt!("{} drawings kept for undo could not be read from the folder the project was saved to before: keep that folder", failed));
+        }
+    }
+
+    /// Puts the drawings held in memory that the files of `folder` hold on disk, in the project,
+    /// its history and the copy of the folder alike (so that their pages stay equal without
+    /// loading); those of the pages shown last stay loaded.
+    fn bind_drawings(&mut self, folder: &Arc<layout::FolderGraphics>) {
+        self.bound_writes = Some(self.store_writes);
+        let shown = self.shown_pages.clone();
+        let current = self.prj.pages.get(self.page).map(|pg| pg.id);
+        let also = self.shown_also.clone();
+        let keep = move |page: u64| shown.holds(page) || current == Some(page) || also.contains(&page);
+        let binder = folder.binder(&keep);
+        self.prj.bind_graphics(&binder);
+        self.history.bind_graphics(&binder);
+        if let Some(stored) = &mut self.stored {
+            stored.bind_graphics(&binder);
+        }
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
@@ -1007,6 +1148,55 @@ impl Session {
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
+    }
+
+    /// The project was attached to its file anew: the commits of another folder before
+    /// (replaced, File › Save as) still reach its cache; those of the same folder, read or
+    /// saved again, are in the cache that read or save writes.
+    fn settle_cache(&mut self) {
+        if self.cache_due.as_ref().is_some_and(|(of, _)| self.file_name.as_deref() != Some(of.as_str())) {
+            self.hand_over_cache();
+        }
+        self.cache_written = None;
+        self.cache_due = None;
+    }
+
+    /// Hands the write of the open cache of the folder (`store::cache`) to the writer of the
+    /// process: the folder as the commits left it, never an edit not written
+    /// (`ProjectFolder::refresh_cache`), at most once a minute ([`CACHE_EVERY`]; a clock set
+    /// back since the last does not hold it back); a commit within the minute is written by
+    /// a later one, when the project goes to another file or is closed
+    /// ([`Session::close_cache`]), or at the close ([`Session::closing_cache_write`]).
+    fn write_open_cache(&mut self, store: &ProjectFolderStore) {
+        let now = openecraft_core::uuid::now_ms();
+        let Some(file) = self.file_name.clone() else { return };
+        self.cache_due = Some((file, store.cache_refresh()));
+        if self.cache_written.is_some_and(|at| now.checked_sub(at).is_some_and(|since| since < CACHE_EVERY)) {
+            return;
+        }
+        self.hand_over_cache();
+        self.cache_written = Some(now);
+    }
+
+    /// The project is closed (its window, the session dropped): the write of the open cache
+    /// its commits left due is handed to the writer.
+    pub fn close_cache(&mut self) {
+        self.hand_over_cache();
+    }
+
+    /// Hands the write of the open cache a commit left due to the writer.
+    fn hand_over_cache(&mut self) {
+        if let Some(write) = self.cache_due.take().and_then(|(_, due)| due.write()) {
+            cache::submit_to(self.cache_writer.as_ref(), write);
+        }
+    }
+
+    /// The write of the open cache of the folder at the close of the project, when a commit
+    /// wrote the folder since its cache was last handed over; none without a folder. Reads
+    /// no file: the folder is the one of the commit. Run it beside the window
+    /// ([`cache::Write::run`]): it is the last, and stops the writes before it.
+    pub fn closing_cache_write(&self) -> Option<cache::Write> {
+        self.cache_due.as_ref()?.1.write()
     }
 
     /// The project is saved per operation: it has a folder.
@@ -1124,6 +1314,8 @@ impl Session {
         // have no line, so a fold keeps them at once.
         let dropped = fresh[0].0 > self.journaled + 1;
         self.journaled = last;
+        // An undo may have taken back what needs the newest file format.
+        self.raise.held = false;
         // A session that follows a host sends them there: one journal per folder.
         if self.guest.is_some() {
             return self.send_to_host(&fresh);
@@ -1164,7 +1356,7 @@ impl Session {
     /// journal does not have (a project restored with unsaved changes, a client number registered).
     /// Never while the session follows a host, which folds.
     fn unfolded(&self) -> bool {
-        self.stored.is_some() && self.guest.is_none() && !self.lost && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
+        self.stored.is_some() && self.guest.is_none() && !self.lost && !self.raise.held && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
     }
 
     /// The history state the folder holds, confirmed by its file system or not yet.
@@ -1234,6 +1426,8 @@ impl Session {
             return;
         }
         self.feed_journal();
+        // Save asks again about the newest file format.
+        (self.raise.held, self.raise.told) = (false, false);
         if self.unfolded() {
             self.fold();
         }
@@ -1279,6 +1473,9 @@ impl Session {
     /// shortcut: on the calling thread, only the changed files; a writer thread when a fold is
     /// seen to stop the window (plan 3-1 PR 3)
     fn fold(&mut self) {
+        if self.hold_raise() {
+            return;
+        }
         let (Some(base), Some(manifest)) = (&self.stored, self.stored_at.clone()) else { return };
         // Every line of the transactions folded is in the journal before its number is.
         let disk = self.file_system();
@@ -1318,10 +1515,10 @@ impl Session {
                 Some((set, rows)) if !stale => store.touched(base, committed, set, rows)?,
                 _ => store.changes(Some(base), committed, stale)?,
             };
-            store.commit_folded(&changes, seq, &retry, Some(writer))
+            store.commit_folded(&changes, seq, &retry, Some(writer)).map(|saved| (store, saved))
         };
         match folder.map_err(fold::Stopped::from).and_then(write) {
-            Ok(saved) => {
+            Ok((store, saved)) => {
                 self.store_writes += 1;
                 self.stored = Some(committed.clone());
                 self.folded_rev = Some(self.history.rev);
@@ -1340,6 +1537,7 @@ impl Session {
                 let fs = self.file_system();
                 self.unconfirmed = Some((self.history.state(), fs.barrier()));
                 self.poll_disk();
+                self.write_open_cache(&store);
                 if let (Some(journal), Some(seq), Some(dir)) = (&self.journal, seq, manifest.parent()) {
                     journal::drop_folded(&*fs, dir, journal.client(), journal.session(), seq);
                     replay::drop_replayed(&*fs, dir, &std::mem::take(&mut self.replayed), seq);
@@ -1767,6 +1965,11 @@ impl Session {
         }
         if dropped {
             self.drawings_dropped = (read, (self.clock)());
+            // Edited drawings the folder's files hold now (saved) go on disk too: compared again only
+            // after a write, not at every page that leaves the list.
+            if self.bound_writes != Some(self.store_writes) {
+                self.bind_drawings(&drawings);
+            }
             // Only drawings of the folder saved to go: one of another folder (the project was
             // saved as, or the page copied) is not read there again.
             let (shown, of): (_, Arc<dyn GraphicsSource>) = (&self.shown_pages, drawings.clone());
