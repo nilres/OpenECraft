@@ -408,8 +408,8 @@ pub enum Cmd {
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
-/// they run (File › Start is shown instead of the pages and the layout, panes open as
-/// windows over it); the others wait for a project.
+/// they run (the panes of the project stay in their places, empty, with the welcome page in
+/// front); the others wait for a project.
 const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::Backstage,
     Cmd::StartPage,
@@ -603,7 +603,7 @@ use Icon as I;
 pub static ALL: &[Def] = &[
     // ---------------------------------------------------------------- file
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
-    d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tip(tr_const!("File › Start: new, recent, demo and example projects and the tutorial")),
+    d(C::StartPage, "start_page", tr_const!("Welcome page"), I::Home).tool(ToolPane::Start).tip(tr_const!("New and recent projects, the demo and example projects, the tutorial and what is new")),
     d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
     d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
         .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),
@@ -624,7 +624,7 @@ pub static ALL: &[Def] = &[
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
-        .tip(tr_const!("Closes the project, asking to save unsaved changes, and shows the start page")),
+        .tip(tr_const!("Closes the project, asking to save unsaved changes, and shows the welcome page")),
     d(C::ProjectTemplate, "project_template", tr_const!("Template parameters"), I::Template).tool(ToolPane::ProjectTemplate)
         .tip(tr_const!("Name, parameters, formulas and page conditions of the project as a template")),
     d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::Upload),

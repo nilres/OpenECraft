@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referans çizimi dosyasıyla bağlantısını kaybetti: yeniden bağlayın.
 1 symbol of the plugins added to the project library	Eklentilerin 1 sembolü proje kitaplığına eklendi
 1 window	1 pencere
-1. File › New creates a project (or open the demo from File › Start).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı Dosya › Başlat bölümünden açın).
+1. File › New creates a project (or open the demo from the welcome page).	1. Dosya › Yeni bir proje oluşturur (veya tanıtımı başlangıç sayfasından açın).
 3D macro	3D makro
 3D macro {} inserted	3D makro {} eklendi
 3D macro {} saved	3D makro {} kaydedildi
@@ -544,7 +544,7 @@ Closed / filled	Kapalı / dolu
 Closed curve	Kapalı eğri
 Closed {} on the project server	{} proje sunucusunda kapatıldı
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft'ı kapatır, indirilen güncellemeyi yükler ve yeniden başlatır
-Closes the project, asking to save unsaved changes, and shows the start page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
+Closes the project, asking to save unsaved changes, and shows the welcome page	Projeyi kapatır, kaydedilmemiş değişiklikleri kaydetmeyi sorar ve başlangıç sayfasını gösterir
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Kod adımı
 Codes of the classes	Sınıfların kodları
@@ -995,6 +995,7 @@ Every command of the editor and of the plugins by name	Düzenleyicinin ve eklent
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
@@ -1058,8 +1059,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Dosya adı
 File of another system (connector)	Başka bir sistemin dosyası (bağlayıcı)
 File {}	Dosya {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Her başlangıçta Dosya › Başlat: son projeler, tanıtım ve örnek projeler ve proje sunucusunun projeleri
-File › Start: new, recent, demo and example projects and the tutorial	Dosya › Başlat: yeni, son, tanıtım ve örnek projeler ve eğitim
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Diğer sistemlerin dosyaları (CSV, JSON, KiCad, FreeCAD)
 Fill	Doldur
 Filled	Dolu
@@ -2663,7 +2662,7 @@ Show the pane below its tabs	Paneli sekmelerinin altında göster
 Show the pane beside its tabs	Paneli sekmelerinin yanında göster
 Show the pane in a window of its own, to move to another monitor and maximize	Paneli başka bir monitöre taşınıp büyütülebilen ayrı bir pencerede göster
 Show the ribbon	Şeridi göster
-Show the start page	Başlangıç sayfasını göster
+Show the welcome page	Başlangıç sayfasını göster
 Show this wire	Bu teli göster
 Show who may use the project	Projeyi kimlerin kullanabileceğini göster
 Shown	Gösterilir
@@ -3303,6 +3302,7 @@ Weather	Hava durumu
 Weather file …	Hava durumu dosyası …
 Web at cutouts	Kesimlerdeki ara
 Web between holes	Delikler arası ara
+Welcome page	Başlangıç sayfası
 Welcome to OpenECraft	OpenECraft'a hoş geldiniz
 What is new	Yenilikler
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Pano yerleşiminde veya 3B görünümde seçilen, şemadaki sayfasında: bir cihazın ana işlevi, bir bağlantının telleri, bir kablonun damarları
@@ -3804,14 +3804,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Daire
 ☐ Rect	☐ Dikdörtgen
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Çakışmalar: son dışa aktarımdan bu yana hem projede hem diğer sistemde değiştirildi; işaretlenen çakışmaların üzerine yazılır
-⚠ Problem	⚠ Sorun
 ⚠ conflict	⚠ çakışma
 ✔ All items are mounted.	✔ Tüm öğeler monte edildi.
 ✔ All wires are wired.	✔ Tüm teller kablolandı.
-✔ Mounted	✔ Monte edildi
 ✔ No problems found.	✔ Sorun bulunamadı.
 ✔ The project data is consistent.	✔ Proje verileri tutarlı.
-✔ Wired	✔ Kablolandı
 ➕ Default value	➕ Varsayılan değer
 ➕ Image	➕ Görüntü
 ➕ Insert (click into the page)	➕ Ekle (sayfaya tıklayın)

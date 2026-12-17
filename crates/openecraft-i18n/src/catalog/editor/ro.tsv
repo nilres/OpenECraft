@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 desen de referință a pierdut legătura cu fișierul său: legați-l din nou.
 1 symbol of the plugins added to the project library	1 simbol al pluginurilor adăugat în biblioteca proiectului
 1 window	1 fereastră
-1. File › New creates a project (or open the demo from File › Start).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din Fișier › Start).
+1. File › New creates a project (or open the demo from the welcome page).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din pagina de start).
 3D macro	Macro 3D
 3D macro {} inserted	Macro-ul 3D {} a fost inserat
 3D macro {} saved	Macro-ul 3D {} a fost salvat
@@ -544,7 +544,7 @@ Closed / filled	Închis / umplut
 Closed curve	Curbă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
-Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
+Closes the project, asking to save unsaved changes, and shows the welcome page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Pas de cod
 Codes of the classes	Codurile claselor
@@ -995,6 +995,7 @@ Every command of the editor and of the plugins by name	Orice comandă a editorul
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
@@ -1058,8 +1059,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Nume fișier
 File of another system (connector)	Fișier al unui alt sistem (conector)
 File {}	Fișierul {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Fișier › Start la fiecare pornire: proiecte recente, proiectele demonstrative și exemplele și proiectele serverului de proiecte
-File › Start: new, recent, demo and example projects and the tutorial	Fișier › Start: proiecte noi, recente, demonstrative și exemple și tutorialul
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (CSV, JSON, KiCad, FreeCAD)
 Fill	Completare
 Filled	Umplut
@@ -2661,7 +2660,7 @@ Show the pane below its tabs	Afișează panoul sub filele sale
 Show the pane beside its tabs	Afișează panoul lângă filele sale
 Show the pane in a window of its own, to move to another monitor and maximize	Afișează panoul într-o fereastră proprie, de mutat pe alt monitor și maximizat
 Show the ribbon	Afișarea panglicii
-Show the start page	Afișează pagina de start
+Show the welcome page	Afișează pagina de start
 Show this wire	Afișare acest conductor
 Show who may use the project	Afișați cine poate folosi proiectul
 Shown	Afișat
@@ -3300,6 +3299,7 @@ Weather	Meteo
 Weather file …	Fișier meteo …
 Web at cutouts	Punte de material la decupaje
 Web between holes	Punte de material între găuri
+Welcome page	Pagina de start
 Welcome to OpenECraft	Bun venit în OpenECraft
 What is new	Noutăți
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ce este selectat în amplasarea în tablou sau în vederea 3D, pe pagina sa din schemă: funcția principală a unui dispozitiv, conductoarele unei conexiuni, firele unui cablu
@@ -3801,14 +3801,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cerc
 ☐ Rect	☐ Dreptunghi
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicte: modificate în proiect și în celălalt sistem de la ultimul export; conflictele bifate sunt suprascrise
-⚠ Problem	⚠ Problemă
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Toate elementele sunt montate.
 ✔ All wires are wired.	✔ Toate conductoarele sunt cablate.
-✔ Mounted	✔ Montat
 ✔ No problems found.	✔ Nu s-au găsit probleme.
 ✔ The project data is consistent.	✔ Datele proiectului sunt consecvente.
-✔ Wired	✔ Cablat
 ➕ Default value	➕ Valoare implicită
 ➕ Image	➕ Imagine
 ➕ Insert (click into the page)	➕ Inserare (faceți clic în pagină)
