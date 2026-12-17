@@ -38,8 +38,17 @@ impl App {
         if !self.shown_tabs().contains(&self.ribbon.tab) {
             self.ribbon.tab = TabId::Home;
         }
+        // The title bar and the tab row: a band in the tone of the pane tab bars, painted
+        // behind them once their height is known.
+        let band = ui.painter().add(egui::Shape::Noop);
+        let top = ui.max_rect().top();
         self.quick_access(ui);
-        self.tab_row(ui);
+        // File takes the whole window, as a mode of its own, left by Back or Esc.
+        if self.backstage.is_none() {
+            self.tab_row(ui);
+        }
+        let rect = egui::Rect::from_x_y_ranges(ui.max_rect().x_range(), top..=ui.min_rect().bottom()).expand2(egui::vec2(8.0, 0.0)).with_min_y(top - 2.0);
+        ui.painter().set(band, egui::Shape::rect_filled(rect, 0.0, crate::style::tones(ui.visuals()).header));
         let peek = matches!(self.ribbon.tips, Some(Tips::Commands(_)));
         if (!self.shell.ribbon_minimized || peek) && self.backstage.is_none() {
             ui.add_space(2.0);
@@ -614,7 +623,7 @@ impl App {
         match tips {
             Tips::Tabs => {
                 if letter == 'F' {
-                    self.backstage = Some(crate::ribbon::Page::Start);
+                    self.backstage = Some(self.file_first_page());
                     self.ribbon.tips = None;
                 } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;

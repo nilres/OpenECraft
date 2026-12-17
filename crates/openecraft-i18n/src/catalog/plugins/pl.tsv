@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: górny / lewy koniec linii idzie poprzecznie do prawego / dolnego ramienia · 2: do lewego / górnego ramienia (domyślnie 2)
 A cable definition needs a start and an end point	Definicja kabla wymaga punktu początkowego i końcowego
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Typowa osłona: screen, roller_blind, blackout, venetian_25 lub louvres_80
+A connection needs two different connection points	Połączenie wymaga dwóch różnych punktów przyłączeniowych
 A copper bar needs at least one segment	Szyna miedziana wymaga co najmniej jednego odcinka
 A mounting plane cannot be parallel to {}	Płaszczyzna montażowa nie może być równoległa do {}
 A new formula {} needs its formula	Nowa formuła {} wymaga podania formuły
@@ -332,6 +333,7 @@ Draw wires in their colour	Rysuj przewody w ich kolorze
 Draw wires to the connection points facing its free arms	Narysować przewody do punktów przyłączenia naprzeciw jego wolnych ramion
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Skala rysunku: rzeczywista długość na milimetr strony, np. 50 dla 1 : 50 (rozmiary kształtów, nowe wymiary)
 Draws a circuit from a description on a new page	Rysuje obwód według opisu na nowej stronie
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Rysuje funkcję urządzenia jeszcze raz, np. jednokreskowo lub na stronie przeglądu: nowy symbol pokazuje jej dane. Funkcja narysowana tylko jednokreskowo otrzymuje w ten sposób swój symbol wielokreskowy. Typ reprezentacji wynika ze strony i symbolu. Z enclosure zamiast page i symbol umieszcza urządzenie funkcji głównej w zabudowie szafy
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Rysuje stronę jako SVG tak, jak pokazuje ją podgląd; opcje: czarno-biało, wyśrodkowaną na elementach, z elementami warstw, które nie są drukowane, bez odsyłaczy (każda domyślnie wyłączona)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Rysuje obszar o obrysie dowolnego kształtu: urządzenia, których funkcja główna w nim leży, przejmują jego oznaczenia struktury zamiast oznaczeń strony
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Rysuje przewód między dwoma punktami połączeń, np. -K1:A1 do -S1:14 (#id:pin dla niejednoznacznych, nazwa dla potencjałów, 1, 2… dla punktów bez oznaczenia)
@@ -368,6 +370,7 @@ End holes from the bar end as a multiple of the width	Otwory końcowe od końca 
 End: device tag and connection point, e.g. -S1:14	Koniec: oznaczenie urządzenia i punkt połączenia, np. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Droga ewakuacyjna: jej id tak, jak pokazuje je calculate_emergency_lighting
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Zamienia źródło i cel połączenia w jednym kroku; zakończenia i inne dane każdego końca pozostają przy jego punkcie przyłączenia
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Wymienia symbol umieszczenia na inny o tej samej liczbie punktów połączeń; dane i przewody pozostają. update_symbol przyjmuje też symbol o innej liczbie
 Explain a page	Objaśnij stronę
 Explains the circuits and devices of a page	Objaśnia obwody i urządzenia strony
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Eksportuje projekt w formacie z list_exports; formaty binarne (dwg, jt) wymagają pliku wyjściowego
@@ -536,8 +539,12 @@ Invalid value for {}: {}	Nieprawidłowa wartość dla {}: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
 Item id	Identyfikator elementu
 Item id of the frame	Identyfikator elementu ramki
+Item id of the symbol (list_placements)	Identyfikator elementu symbolu (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	Identyfikator elementu symbolu funkcji lub jednego z jej umieszczeń (list_placements)
+Item id of the symbol or the panel item (list_placements)	Identyfikator elementu symbolu lub elementu zabudowy szafy (list_placements)
 Item ids	Identyfikatory elementów
 Item numbers	Numery elementów
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Element {} znajduje się w zabudowie szafy: zmień go za pomocą set_panel_item lub place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementy rysowane jako zaznaczone, które pokazuje centre_view (w edytorze: domyślnie zaznaczenie)
 Its name	Jego nazwa
 Jumper number	Numer mostka
@@ -705,6 +712,7 @@ Machine of the copper bars	Maszyna dla szyn miedzianych
 Machine of the sheet metal faces	Maszyna dla powierzchni blaszanych
 Machine {} is in use	Maszyna {} jest w użyciu
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Współczynnik utrzymania: udział światła, który pozostaje przy zestarzałych lampach i zabrudzonych powierzchniach, powyżej 0 do 1 (domyślnie 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Ustawia funkcję jako funkcję główną jej urządzenia: pozostałe jego symbole funkcji głównej stają się pomocnicze
 Makes pages or page items content of a project option	Dodaje strony lub elementy stron do zawartości opcji projektu
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Czyni przewody na pinach złącza żyłami kabla płaskiego (taśmy): pin n dostaje żyłę n, jak w złączach IDC
 Manufacturer to prefer	Preferowany producent
@@ -737,6 +745,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Przenosi pin wtyku przed inny pin; nic nie jest przenumerowywane
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Przesuwa wyświetlaną kolumnę formularza raportu przed inną wyświetlaną kolumnę; ukryte kolumny pozostają ukryte
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Przesuwa identyfikator struktury wśród identyfikatorów jego poziomu lub kod aspektu strony wśród kodów; nic nie jest przenumerowywane
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Przenosi symbol urządzenia, także na inną stronę: zachowuje on swój identyfikator, oznaczenie i powiązania; przewody opuszczanej strony pozostają na niej. Na tej samej stronie move_items przenosi kilka elementów
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Przesuwa symbol biblioteki projektu przed inny symbol jego biblioteki w centrum wstawiania; zmieniają się tylko klucze sortowania
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Przenosi zacisk przed inny zacisk tej samej listwy; na listwie z piętrami na symbolach przenoszony jest cały blok; nic nie jest przenumerowywane
 Moves an air-termination rod, changes its height, renames or removes it	Przesuwa iglicę odgromową, zmienia jej wysokość, nazwę lub ją usuwa
@@ -938,6 +947,7 @@ Page name (default: all pages)	Nazwa strony (domyślnie: wszystkie strony)
 Page name (default: next number)	Nazwa strony (domyślnie: następny numer)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Strona celu: full (domyślnie) lub local (numer w sekcji, jeśli obie strony są w tej samej sekcji)
 Page template (list_page_templates) instead of kind	Szablon strony (list_page_templates) zamiast kind
+Page to move it to (default: its page)	Strona, na którą ma zostać przeniesiony (domyślnie: jego strona)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Strona {} nie może przyjąć typu strony {}: nie opiera się on na typie jej rodzaju ({})
 Page {} holds functions, which a graphic page type does not take: {}	Strona {} zawiera funkcje, których graficzny typ strony nie przyjmuje: {}
 Page {} is generated and cannot be edited	Strona {} jest generowana i nie można jej edytować
@@ -947,6 +957,7 @@ Panel manufacturing	Produkcja szaf sterowniczych
 Panel of a field grid: with its plastic cover (false: taken off)	Pole siatki pól: z osłoną z tworzywa (false: zdjęta)
 Paper height in mm (custom paper)	Wysokość papieru w mm (format niestandardowy)
 Paper width in mm (custom paper)	Szerokość papieru w mm (format niestandardowy)
+Parameter {} does not go with {}	Parametru {} nie można użyć razem z {}
 Parameters of the prompt	Parametry promptu
 Part lifecycle	Cykl życia artykułu
 Part number of a luminaire for the ceiling	Numer artykułu oprawy sufitowej
@@ -986,7 +997,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umieszcza trójnik kierunkowy tam, gdzie spotykają się trzy przewody: wskazuje urządzenie, od którego wychodzą dwa przewody połączenia (źródło), i kolejność ich celów zamiast kolejności na schemacie
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umieszcza skrzyżowanie kierunkowe tam, gdzie krzyżują się dwa przewody: łączy je, a każdy koniec jego linii jest łączony najpierw na wprost, a potem z jednym poprzecznym ramieniem
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Umieszcza artykuł na stronie: symbol jego funkcji głównej z oznaczeniami punktów przyłączeniowych, jako nowe urządzenie z przypisanym artykułem (artykuły projektu i katalog przykładowy)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umieszcza symbol na stronie. Bez oznaczenia używane jest następne wolne; styki pomocnicze otrzymują następne wolne numery styków swojego urządzenia
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umieszcza symbol na stronie jako samodzielną funkcję; place_function rysuje istniejącą jeszcze raz. Bez oznaczenia używane jest następne wolne; styki pomocnicze otrzymują następne wolne numery styków swojego urządzenia
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umieszcza obudowę (+CAB1), urządzenie (-M1) lub lokalizację maszyny (+M1) w węźle sieci tras
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umieszcza akcesorium obudowy (wentylator, filtr, dławik kablowy, oświetlenie, uchwyt, szynę PE) na ścianie
 Places of the group (0 = not limited)	Miejsca grupy (0 = bez ograniczenia)
@@ -1108,6 +1119,7 @@ Removes a report block; the pages it generated stay	Usuwa blok raportu; wygenero
 Removes a routing path or reservation	Usuwa ścieżkę prowadzenia lub rezerwację
 Removes a segment with everything below it	Usuwa segment wraz z całą zawartością poniżej
 Removes a station; its cards stay unassigned, its bus connections are removed	Usuwa stację; jej karty pozostają nieprzypisane, jej połączenia magistrali są usuwane
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Usuwa symbol urządzenia. Jeśli zawiera on dane swojej funkcji, przejmuje je kolejne umieszczenie; jedyne umieszczenie funkcji głównej nie jest usuwane (delete_device usuwa urządzenie). Usuwa też urządzenie z zabudowy szafy
 Removes a user property with all its values and placements	Usuwa właściwość użytkownika wraz ze wszystkimi wartościami i umieszczeniami
 Removes the bus connection of a port	Usuwa połączenie magistrali portu
 Removes the bus system with its connections	Usuwa system magistrali wraz z jego połączeniami
@@ -1375,8 +1387,8 @@ The counters this computer kept for the project, by client number	Liczniki, któ
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
 The cross references (default: shown)	Odsyłacze (domyślnie: pokazane)
 The cycle time has to be between 1 and 10000 ms	Czas cyklu musi mieścić się w zakresie od 1 do 10000 ms
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definicja jako JSON z nazwą (snake_case) i tytułem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip lub strip_element), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definicja jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip lub strip_element), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definicja jako JSON z nazwą (snake_case) i tytułem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip lub strip_element), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definicja jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip lub strip_element), filter, each, sorts (format, descending) i columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Urządzenia nie mieszczą się na szynie {}
 The drawing as DXF text	Rysunek jako tekst DXF
 The end: from or to	Koniec: from lub to
@@ -1590,6 +1602,8 @@ Wire numbering and wiring marks	Numeracja przewodów i znaczniki okablowania
 Wire type, e.g. H07V-K	Typ przewodu, np. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Przewody krzyżujące się bez połączenia: none, arc, bridge lub gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Przewody zbyt cienkie dla ich zabezpieczenia oraz spadek napięcia na kablach (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	Przy line 0: punkt przyłączeniowy, do którego prowadzi połączenie, <id symbolu>:<indeks pinu>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	Przy line 0: punkt przyłączeniowy, z którego wychodzi połączenie, <id symbolu>:<indeks pinu>
 With the daylight factor of every point of the grid	Ze współczynnikiem światła dziennego każdego punktu siatki
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Słowa do wyszukania w tytułach, nazwach i hasłach (normach takich jak VDE 0100-600) raportów
 Working area in x, mm	Obszar roboczy w x, mm

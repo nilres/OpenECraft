@@ -1081,7 +1081,7 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1109,6 +1109,14 @@ pub enum DerivedKind {
     TerminalStrip,
     /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
     StripElement,
+    /// A wire, cable or tube routed in 3D.
+    Route,
+    /// A bundle of the 3D routing.
+    Bundle,
+    /// A field cable planned through the route network.
+    FieldCable,
+    /// A bonding conductor or a bonding point.
+    Bonding,
 }
 
 impl DerivedKind {
@@ -1128,6 +1136,10 @@ impl DerivedKind {
             DerivedKind::CableCore => "cable_core",
             DerivedKind::TerminalStrip => "terminal_strip",
             DerivedKind::StripElement => "strip_element",
+            DerivedKind::Route => "route",
+            DerivedKind::Bundle => "bundle",
+            DerivedKind::FieldCable => "field_cable",
+            DerivedKind::Bonding => "bonding",
         }
     }
 
@@ -1159,6 +1171,15 @@ impl DerivedKind {
             ],
             DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
             DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::Route => &[
+                "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
+                "bundles", "routed", "status",
+            ],
+            DerivedKind::Bundle => &["name", "items", "diameter", "diameter_text", "length", "length_text", "classes", "branches", "cable_ties", "contents"],
+            DerivedKind::FieldCable => &[
+                "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
+            ],
+            DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
         }
     }
 
@@ -1202,6 +1223,10 @@ impl Object {
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
             Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
             Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
+            Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
+            Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
+            Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
+            Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
         }
     }
 
@@ -1352,7 +1377,10 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         parts.entry(p.number.clone()).or_insert(i);
     }
     for v in places.values_mut() {
-        v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
+        v.sort_by_key(|&(pi, i)| {
+            let s = &prj.pages[pi].symbols[i];
+            !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
+        });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
@@ -1373,7 +1401,7 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
-    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
+    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. })));
     v
 }
 
@@ -2153,7 +2181,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 CROSS_REFERENCES => CROSS_REFERENCE_TEXT.get().map(|f| f(prj, pi, s)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
-                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| d.func), Some(Func::Main { .. }))),
+                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
                 _ => return None,
             })

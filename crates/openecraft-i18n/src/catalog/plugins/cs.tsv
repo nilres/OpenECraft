@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1: horní / levý konec čáry jde napříč k pravému / dolnímu rameni · 2: k levému / hornímu rameni (výchozí 2)
 A cable definition needs a start and an end point	Definice kabelu vyžaduje počáteční a koncový bod
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	Běžné stínění: screen, roller_blind, blackout, venetian_25 nebo louvres_80
+A connection needs two different connection points	Spojení potřebuje dva různé přípojné body
 A copper bar needs at least one segment	Měděná přípojnice potřebuje alespoň jeden úsek
 A mounting plane cannot be parallel to {}	Montážní rovina nemůže být rovnoběžná s {}
 A new formula {} needs its formula	Nový vzorec {} potřebuje svůj výraz
@@ -332,6 +333,7 @@ Draw wires in their colour	Kreslit vodiče v jejich barvě
 Draw wires to the connection points facing its free arms	Nakreslit vodiče k připojovacím bodům naproti jeho volným ramenům
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Měřítko výkresu: skutečná délka na milimetr stránky, např. 50 pro 1 : 50 (velikosti tvarů, nové kóty)
 Draws a circuit from a description on a new page	Nakreslí obvod podle popisu na novou stránku
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	Nakreslí funkci přístroje ještě jednou, např. jednopólově nebo na stránce přehledu: nový symbol zobrazuje její data. Funkce nakreslená jen jednopólově tak získá svůj vícepólový symbol. Typ zobrazení vyplývá ze stránky a symbolu. S enclosure místo page a symbol umístí přístroj hlavní funkce do rozvržení rozváděče
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	Nakreslí stránku jako SVG tak, jak ji ukazuje náhled; volby: černobíle, vystředěnou na prvky, s prvky vrstev, které se netisknou, bez křížových odkazů (každá ve výchozím stavu vypnutá)
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Nakreslí oblast s obrysem libovolného tvaru: přístroje, jejichž hlavní funkce v ní leží, převezmou její označení struktury místo označení stránky
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Nakreslí vodič mezi dvěma přípojnými body, např. -K1:A1 do -S1:14 (#id:pin u nejednoznačných, název u potenciálů, 1, 2… u bodů bez označení)
@@ -368,6 +370,7 @@ End holes from the bar end as a multiple of the width	Koncové otvory od konce p
 End: device tag and connection point, e.g. -S1:14	Konec: označení přístroje a přípojný bod, např. -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	Úniková cesta: její id, jak ho zobrazuje calculate_emergency_lighting
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	Prohodí zdroj a cíl spojení v jednom kroku; zakončení a ostatní údaje každého konce zůstanou u jeho připojovacího bodu
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	Vymění symbol umístění za jiný se stejným počtem přípojných bodů; data a vodiče zůstanou. update_symbol přijme i symbol s jiným počtem
 Explain a page	Vysvětlit stránku
 Explains the circuits and devices of a page	Vysvětlí obvody a přístroje stránky
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Exportuje projekt ve formátu z list_exports; binární formáty (dwg, jt) vyžadují výstupní soubor
@@ -535,8 +538,12 @@ Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
+Item id of the symbol (list_placements)	ID prvku symbolu (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	ID prvku symbolu funkce nebo jednoho z jejích umístění (list_placements)
+Item id of the symbol or the panel item (list_placements)	ID prvku symbolu nebo prvku rozvržení rozváděče (list_placements)
 Item ids	ID prvků
 Item numbers	Čísla položek
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	Prvek {} je v sestavě rozváděče: změňte ho pomocí set_panel_item nebo place_panel_device
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Prvky kreslené jako vybrané, které ukazuje centre_view (v editoru: výchozí výběr)
 Its name	Její název
 Jumper number	Číslo propojky
@@ -704,6 +711,7 @@ Machine of the copper bars	Stroj pro měděné přípojnice
 Machine of the sheet metal faces	Stroj pro plechové plochy
 Machine {} is in use	Stroj {} se používá
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	Udržovací činitel: podíl světla, který zbývá při zestárlých zdrojích a znečištěných plochách, nad 0 až po 1 (výchozí 0,8)
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	Učiní funkci hlavní funkcí jejího přístroje: jeho ostatní symboly hlavní funkce se stanou pomocnými
 Makes pages or page items content of a project option	Udělá ze stránek nebo prvků stránek obsah projektové volby
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	Udělá z vodičů na pinech konektoru žíly plochého kabelu: pin n dostane žílu n, jako u konektorů IDC
 Manufacturer to prefer	Preferovaný výrobce
@@ -736,6 +744,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	Přesune pin konektoru před jiný pin; nic se nepřečísluje
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	Přesune zobrazený sloupec formuláře výkazu před jiný zobrazený sloupec; skryté sloupce zůstanou skryté
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	Přesune identifikátor struktury mezi identifikátory jeho úrovně nebo kód aspektu stránky mezi kódy; nic se nepřečíslovává
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	Přesune symbol přístroje, i na jinou stránku: ponechá si své ID, označení a vazby; vodiče opuštěné stránky na ní zůstanou. Na téže stránce přesouvá move_items více prvků
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	Přesune symbol knihovny projektu před jiný symbol jeho knihovny v centru vkládání; mění se jen klíče řazení
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	Přesune svorku před jinou svorku její svorkovnice; ve svorkovnici s patry na symbolech se přesune celý blok; nic se nepřečísluje
 Moves an air-termination rod, changes its height, renames or removes it	Přesune jímací tyč, změní její výšku, přejmenuje ji nebo odstraní
@@ -937,6 +946,7 @@ Page name (default: all pages)	Název strany (výchozí: všechny strany)
 Page name (default: next number)	Název stránky (výchozí: další číslo)
 Page of the target: full (default) or local (number within the section if both pages are in the same section)	Stránka cíle: full (výchozí) nebo local (číslo v oddílu, pokud jsou obě stránky ve stejném oddílu)
 Page template (list_page_templates) instead of kind	Šablona stránky (list_page_templates) místo kind
+Page to move it to (default: its page)	Stránka, na kterou se má přesunout (výchozí: jeho stránka)
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	Stránka {} nemůže převzít typ stránky {}: není založen na typu jejího druhu ({})
 Page {} holds functions, which a graphic page type does not take: {}	Stránka {} obsahuje funkce, které grafický typ stránky nepřijímá: {}
 Page {} is generated and cannot be edited	Stránka {} je generovaná a nelze ji upravit
@@ -946,6 +956,7 @@ Panel manufacturing	Výroba rozváděčů
 Panel of a field grid: with its plastic cover (false: taken off)	Pole rastru polí: s plastovým krytem (false: sejmutý)
 Paper height in mm (custom paper)	Výška papíru v mm (vlastní formát)
 Paper width in mm (custom paper)	Šířka papíru v mm (vlastní formát)
+Parameter {} does not go with {}	Parametr {} nelze použít spolu s {}
 Parameters of the prompt	Parametry promptu
 Part lifecycle	Životní cyklus artiklu
 Part number of a luminaire for the ceiling	Číslo artiklu stropního svítidla
@@ -985,7 +996,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	Umístí směrovaný T-kus, kde se stýkají tři vodiče: určuje přístroj, od něhož vycházejí dva vodiče spojení (zdroj), a pořadí jejich cílů namísto pořadí ve schématu
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	Umístí směrované křížení, kde se kříží dva vodiče: spojí je a každý konec jeho čáry je zapojen nejprve rovně a pak k jednomu rameni napříč
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	Umístí artikl na stránku: symbol jeho hlavní funkce s označením přípojných bodů, jako nový přístroj, kterému je artikl přiřazen (artikly projektu a ukázkový katalog)
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umístí symbol na stránku. Bez označení se použije další volné; pomocné kontakty dostanou další volná čísla kontaktů svého přístroje
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	Umístí symbol na stránku jako samostatnou funkci; place_function nakreslí existující funkci ještě jednou. Bez označení se použije další volné; pomocné kontakty dostanou další volná čísla kontaktů svého přístroje
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	Umístí skříň (+CAB1), přístroj (-M1) nebo umístění stroje (+M1) do uzlu sítě tras v poli
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	Umístí příslušenství skříně (ventilátor, filtr, kabelovou vývodku, svítidlo, rukojeť, přípojnici PE) na plochu
 Places of the group (0 = not limited)	Místa skupiny (0 = neomezeno)
@@ -1107,6 +1118,7 @@ Removes a report block; the pages it generated stay	Odebere blok výkazů; strá
 Removes a routing path or reservation	Odebere trasu vedení nebo rezervaci
 Removes a segment with everything below it	Odebere segment se vším, co je pod ním
 Removes a station; its cards stay unassigned, its bus connections are removed	Odebere stanici; její karty zůstanou nepřiřazené, její sběrnicová spojení se odeberou
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	Odstraní symbol přístroje. Pokud nese data své funkce, převezme je další umístění; jediné umístění hlavní funkce se neodstraní (delete_device odstraní přístroj). Odebere také přístroj z rozvržení rozváděče
 Removes a user property with all its values and placements	Odebere uživatelskou vlastnost se všemi hodnotami a umístěními
 Removes the bus connection of a port	Odebere sběrnicové spojení portu
 Removes the bus system with its connections	Odebere sběrnicový systém s jeho spojeními
@@ -1374,8 +1386,8 @@ The counters this computer kept for the project, by client number	Čítače, kte
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
 The drawing as DXF text	Výkres jako text DXF
 The end: from or to	Konec: from nebo to
@@ -1587,6 +1599,8 @@ Wire numbering and wiring marks	Číslování vodičů a značky zapojení
 Wire type, e.g. H07V-K	Typ vodiče, např. H07V-K
 Wires crossing without connection: none, arc, bridge or gap	Vodiče křížící se bez spojení: none, arc, bridge nebo gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	Vodiče příliš tenké pro svůj ochranný přístroj a úbytek napětí kabelů (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	S line 0: přípojný bod, ke kterému spojení vede, <id symbolu>:<index pinu>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	S line 0: přípojný bod, ze kterého spojení vychází, <id symbolu>:<index pinu>
 With the daylight factor of every point of the grid	S činitelem denní osvětlenosti každého bodu mřížky
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	Slova hledaná v názvech, jménech a hledaných výrazech (normách jako VDE 0100-600) výkazů
 Working area in x, mm	Pracovní prostor v ose x, mm
