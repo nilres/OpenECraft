@@ -66,8 +66,7 @@ fn a_placement_is_analysed_as_the_netlist_reads_it() {
     ] {
         let symbol = SymbolInst { id, sym: sym.into(), tag: "-M7".into(), ..SymbolInst::default() };
         let mut page = Page::new(id, &id.to_string(), "", kind);
-        page.type_key = page_type.into();
-        page.symbols = vec![symbol];
+        (page.type_key, page.symbols) = (page_type.into(), vec![symbol]);
         prj.pages.push(page);
         assert_eq!(placements(&prj, "-M7").last().map(|p| (p.id, p.analysed)), Some((id, analysed)));
     }

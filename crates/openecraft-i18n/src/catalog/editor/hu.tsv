@@ -3805,14 +3805,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Kör
 ☐ Rect	☐ Téglalap
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Ütközések: a legutóbbi export óta a projektben és a másik rendszerben is módosultak; a bejelölt ütközések felülíródnak
-⚠ Problem	⚠ Probléma
 ⚠ conflict	⚠ ütközés
 ✔ All items are mounted.	✔ Minden elem fel van szerelve.
 ✔ All wires are wired.	✔ Minden vezeték be van kötve.
-✔ Mounted	✔ Felszerelve
 ✔ No problems found.	✔ Nem található probléma.
 ✔ The project data is consistent.	✔ A projektadatok konzisztensek.
-✔ Wired	✔ Bekötve
 ➕ Default value	➕ Alapértelmezett érték
 ➕ Image	➕ Kép
 ➕ Insert (click into the page)	➕ Beszúrás (kattintson az oldalra)

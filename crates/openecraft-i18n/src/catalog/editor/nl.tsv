@@ -3806,14 +3806,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cirkel
 ☐ Rect	☐ Rechthoek
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicten: sinds de laatste export gewijzigd in het project en in het andere systeem; aangevinkte conflicten worden overschreven
-⚠ Problem	⚠ Probleem
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Alle elementen zijn gemonteerd.
 ✔ All wires are wired.	✔ Alle draden zijn bedraad.
-✔ Mounted	✔ Gemonteerd
 ✔ No problems found.	✔ Geen problemen gevonden.
 ✔ The project data is consistent.	✔ De projectgegevens zijn consistent.
-✔ Wired	✔ Bedraad
 ➕ Default value	➕ Standaardwaarde
 ➕ Image	➕ Afbeelding
 ➕ Insert (click into the page)	➕ Invoegen (klik in de pagina)

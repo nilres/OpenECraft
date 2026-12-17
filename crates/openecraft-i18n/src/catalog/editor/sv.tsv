@@ -3806,14 +3806,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cirkel
 ☐ Rect	☐ Rektangel
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikter: ändrade i projektet och i det andra systemet sedan den senaste exporten; markerade konflikter skrivs över
-⚠ Problem	⚠ Problem
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Alla objekt är monterade.
 ✔ All wires are wired.	✔ Alla ledningar är inkopplade.
-✔ Mounted	✔ Monterad
 ✔ No problems found.	✔ Inga problem hittades.
 ✔ The project data is consistent.	✔ Projektdata är konsekventa.
-✔ Wired	✔ Inkopplad
 ➕ Default value	➕ Standardvärde
 ➕ Image	➕ Bild
 ➕ Insert (click into the page)	➕ Infoga (klicka på sidan)
