@@ -1114,7 +1114,7 @@ impl App {
             }
         });
         ui.add_space(4.0);
-        ui.weak(tr("The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points another axis up so that it stands on Z. They apply to the 3D models of parts and EDZ archives read from now on."));
+        ui.weak(tr("The tessellation quality sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models are divided into triangles; a model that would get too many is divided more coarsely. The unit is that of STEP files without a length unit and of STL and OBJ files. Only the largest body leaves out the parts of a model that do not touch its largest one. The up axis turns a model whose file points another axis up so that it stands on Z. They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP) read from now on."));
         if let Some((key, value)) = write {
             self.write_user_setting(ui.ctx(), key, &value);
         }

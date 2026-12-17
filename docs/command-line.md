@@ -158,7 +158,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.import_bodies` (`all`, `largest`) keeps every body of a model or only its
   largest one (the parts that do not touch it are left out); `project.import_up_axis`
   (`z`, `y`, `x`) names the axis the file points up and turns the model to stand on Z.
-  They apply to the 3D models of parts and EDZ archives read afterwards. They are
+  They apply to the 3D models of parts and the STEP models of enclosure packages (ZIP)
+  read afterwards; the 3D macros of EDZ archives keep their own geometry. They are
   settings of this computer: `set_setting_level --level user --key import_up_axis
   --value y` keeps one, and *Settings › Import of 3D data* of the editor writes the same
   file.
