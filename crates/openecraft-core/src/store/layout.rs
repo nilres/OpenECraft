@@ -166,6 +166,22 @@ thread_local! {
     static STEPPING: std::cell::RefCell<Option<Key>> = const { std::cell::RefCell::new(None) };
 }
 
+/// Marks this thread as in a step of a folder while `Seen` is not locked yet.
+struct Stepping;
+
+impl Stepping {
+    fn start(key: Key) -> Stepping {
+        STEPPING.with(|stepping| *stepping.borrow_mut() = Some(key));
+        Stepping
+    }
+}
+
+impl Drop for Stepping {
+    fn drop(&mut self) {
+        STEPPING.with(|stepping| *stepping.borrow_mut() = None);
+    }
+}
+
 /// Whether a [`Step`] of this thread holds `Seen` of the folder `key`.
 fn stepping(key: &Key) -> bool {
     STEPPING.with(|stepping| stepping.borrow().as_ref() == Some(key))
@@ -1620,6 +1636,14 @@ impl ProjectFolder {
                 })
                 .unwrap_or(false),
         };
+        // The drawings held of the pages that change are loaded before `Seen` is locked: a job that
+        // reads one holds its cell and may ask for `Seen`.
+        let drawing = self.graphics();
+        let unreadable: BTreeSet<String> = {
+            let _stepping = Stepping::start(self.key());
+            let names = changes.pages.keys().cloned().chain(changes.removed.iter().map(|name| disk_name(name)));
+            names.filter(|name| !drawing.before_change(name)).collect()
+        };
         let held = seen_of(&self.key());
         let mut seen = Step::over(&self.key(), held.as_deref(), || hash_disk(fs, dir));
         // The files the repair put in place or removed are seen as they are now: they are no
@@ -1659,11 +1683,9 @@ impl ProjectFolder {
                 Some(_) => first.extend(own_files_attributed(fs, dir, self.manifest.layout).map(|text| (".gitattributes".to_string(), text.into_bytes()))),
             }
         }
-        let drawing = self.graphics();
         let mut staged = Staged { writes: Vec::new(), written: Vec::new(), touched };
         let mut index_written = None;
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
-            drawing.before_change(name);
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
                 saved.foreign += 1;
                 continue;
@@ -1690,7 +1712,7 @@ impl ProjectFolder {
             let known = same.contains(&rel) || old.as_ref().map_or_else(|| fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)), |old| seen.holds(&rel, old));
             if known {
                 // A damaged graphics file of a page still held stays (`drawn`).
-                if !drawing.before_change(&rel) {
+                if unreadable.contains(&rel) {
                     continue;
                 }
                 staged.touched.file(&rel, old.as_deref(), None);

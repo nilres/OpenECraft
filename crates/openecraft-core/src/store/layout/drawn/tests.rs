@@ -607,3 +607,91 @@ fn no_drawing_goes_while_a_step_of_a_fold_is_stopped() {
     commit(&mut store, &loaded, &edited);
     assert!(shown.pages[0].unload_graphics(&of));
 }
+
+/// A memory file system whose first read of one file waits until a commit holds `Seen` of the
+/// folder, at most two seconds.
+#[derive(Debug)]
+struct SlowRead {
+    fs: Fs,
+    file: std::sync::Mutex<Option<(PathBuf, Key)>>,
+    entered: std::sync::mpsc::SyncSender<()>,
+}
+
+impl crate::fsys::FileSystem for SlowRead {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        let slow = {
+            let mut file = self.file.lock().unwrap();
+            if file.as_ref().is_some_and(|(slow, _)| slow == path) { file.take() } else { None }
+        };
+        if let Some((_, key)) = slow {
+            self.entered.send(()).unwrap();
+            let seen = super::super::seen_of(&key).unwrap();
+            let end = std::time::Instant::now() + std::time::Duration::from_secs(2);
+            while seen.try_lock().is_ok() && std::time::Instant::now() < end {
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+        }
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<fsys::Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.fs.id()
+    }
+}
+
+#[test]
+fn a_page_deleted_while_a_job_reads_its_drawing_does_not_hang_the_commit() {
+    let (entered, reading) = std::sync::mpsc::sync_channel(1);
+    let slow = Arc::new(SlowRead { fs: fsys::MemoryFs::shared(), file: Default::default(), entered });
+    let fs: Fs = slow.clone();
+    let manifest = PathBuf::from("/mem/drawn-slow/plant/Plant.oecproj");
+    ProjectFolder::create_at_in(&fs, &manifest, &drawn_project()).unwrap();
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let loaded = store.load().unwrap().project;
+    // The document page: its drawing names an embedded file, which the read notes in `Seen`.
+    let doc = loaded.pages.last().unwrap().clone();
+    let mut without = loaded.clone();
+    without.pages.pop();
+    let changes = store.changes(Some(&loaded), &without, false).unwrap();
+    *slow.file.lock().unwrap() = Some((file(&manifest, doc.id), store.folder.key()));
+    let job = std::thread::spawn({
+        let doc = doc.clone();
+        move || doc.with_graphics(|g| g.document().is_some())
+    });
+    reading.recv_timeout(std::time::Duration::from_secs(20)).unwrap();
+    let (done, committed) = std::sync::mpsc::channel();
+    std::thread::spawn(move || done.send(store.commit_counted(&changes).map(|_| ())));
+    committed.recv_timeout(std::time::Duration::from_secs(60)).expect("the commit and the job do not wait for each other").unwrap();
+    assert!(job.join().unwrap());
+    assert!(!fs.exists(&file(&manifest, doc.id)));
+    assert!(doc.graphics().document().is_some(), "kept for undo");
+}
