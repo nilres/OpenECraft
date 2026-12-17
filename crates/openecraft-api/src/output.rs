@@ -4,7 +4,7 @@
 //! of the editor alike. Where a result goes to a file the
 //! front end writes it ([`Files`]): the command line to disk, the editor not at all.
 
-use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, section_id};
+use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, report_named, section_id};
 use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
@@ -83,6 +83,14 @@ pub static TOOLS: &[Tool] = &[
         run: list_reports,
     },
     Tool {
+        name: "list_report_steps",
+        help: tr_const!("Lists the code steps of plugins a report definition can name (code): name and title"),
+        params: &[],
+        needs_project: false,
+        effect: Effect::Read,
+        run: list_report_steps,
+    },
+    Tool {
         name: "report",
         help: tr_const!("Generates a report as table"),
         params: &[
@@ -117,6 +125,21 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         effect: Effect::Change,
         run: export,
+    },
+    Tool {
+        name: "preview",
+        help: tr_const!("Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)"),
+        params: &[
+            optional("page", Kind::Str, tr_const!("Page (in the editor: default the page shown)")),
+            optional("ids", Kind::Ids, tr_const!("Items drawn selected, which centre_view shows (in the editor: default the selection)")),
+            optional("black_white", Kind::Bool, tr_const!("Black on white, as printed in black and white")),
+            optional("centre_view", Kind::Bool, tr_const!("Only the area around the items, in the middle")),
+            optional("invisible_objects", Kind::Bool, tr_const!("Also the items of layers that are not printed")),
+            optional("cross_references", Kind::Bool, tr_const!("The cross references (default: shown)")),
+        ],
+        needs_project: true,
+        effect: Effect::Read,
+        run: preview,
     },
     Tool {
         name: "add_page",
@@ -479,11 +502,15 @@ fn list_checks(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut d
     Ok(Value::Array(list))
 }
 
-fn list_reports(plugins: &Plugins, _: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+fn list_reports(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let query = a.str("search").unwrap_or("");
+    let reports = match prj {
+        Some(prj) => plugins.reports_of(prj),
+        None => plugins.reports().cloned().collect(),
+    };
     Ok(Value::Array(
-        plugins
-            .reports()
+        reports
+            .iter()
             .map(|r| (r, text(&r.title).to_string()))
             .filter(|(r, t)| r.matches(t, query))
             .map(|(r, t)| json!({ "name": r.name, "title": t, "keywords": r.keywords }))
@@ -491,13 +518,33 @@ fn list_reports(plugins: &Plugins, _: Option<&mut Project>, a: &Args, _: &mut dy
     ))
 }
 
+fn list_report_steps(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let step = |s: &crate::ReportStep| {
+        let mut v = json!({ "name": s.name, "title": text(&s.title).to_string() });
+        if let Some(reads) = step_reads(s) {
+            v["reads"] = reads;
+        }
+        v
+    };
+    Ok(Value::Array(plugins.report_steps().map(step).collect()))
+}
+
+/// The areas a code step declares, by the names of the external protocol (lower case); None: it reads everything.
+pub fn step_reads(s: &crate::ReportStep) -> Option<Value> {
+    s.reads.as_ref().map(|r| r.areas.iter().map(|a| format!("{a:?}").to_lowercase()).collect())
+}
+
 fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let id = report_id(plugins, a.req("kind"))?;
     let prj = need(prj)?;
+    let reports = plugins.reports_of(prj);
+    let r = report_named(&reports, a.req("kind"))?;
+    let (id, title) = (openecraft_core::model::ReportId::new(&r.name), text(&r.title).to_string());
     let mut an = Analysis::build(prj);
-    an.set_reports(plugins.reports().cloned());
-    let title = plugins.report(id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title());
+    an.set_reports(reports);
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
+    if table.failed {
+        return Err(table.rows.into_iter().flatten().collect::<Vec<_>>().join(" "));
+    }
     let mut unknown: Vec<String> = Vec::new();
     let form = a.str("scheme").map(|name| prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).map(|s| &s.form).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))).transpose()?;
     // Without a scheme: the report's columns, without the part data only schemes show.
@@ -603,6 +650,27 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
 }
 
+fn preview(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let prj = need(prj)?;
+    let page = page_index(prj, a.str("page").ok_or_else(|| tr_fmt!("Missing parameter: {}", "page"))?)?;
+    Ok(preview_page(plugins, prj, page, a))
+}
+
+/// The page `page` as SVG as the `preview` tool draws it with the options of `a`; a host
+/// that knows the page shown gives it by its index.
+pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> Value {
+    let shown = openecraft_core::svg::Preview {
+        black_white: a.flag("black_white"),
+        centre_view: a.flag("centre_view"),
+        invisible_objects: a.flag("invisible_objects"),
+        cross_references: a.0.get("cross_references").and_then(Value::as_bool).unwrap_or(true),
+        selected: a.ids("ids"),
+    };
+    let mut an = Analysis::build(prj);
+    an.set_reports(plugins.reports_of(prj));
+    Value::String(openecraft_core::svg::page_preview(prj, &an, page, &shown))
+}
+
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
@@ -664,7 +732,7 @@ pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&
     }
     translation::with_language(prj, &lang, |prj| {
         let mut an = Analysis::build(prj);
-        an.set_reports(plugins.reports().cloned());
+        an.set_reports(plugins.reports_of(prj));
         (e.run)(prj, &an, &Args(&args))
     })
 }
@@ -672,7 +740,7 @@ pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&
 fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let report = match a.str("kind").map(|k| k.trim().to_ascii_lowercase()) {
         Some(k) if !matches!(k.as_str(), "schematic" | "overview" | "graphic" | "graphics" | "cover" | "mounting" | "drilling" | "installation_plan" | "model_view") => {
-            Some(report_id(plugins, &k).map_err(|_| tr_fmt!("Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan, model_view or a report of list_reports)", k))?)
+            Some(report_id(plugins, prj.as_deref(), &k).map_err(|_| tr_fmt!("Unknown page type: {} (schematic, overview, graphic, cover, mounting, drilling, installation_plan, model_view or a report of list_reports)", k))?)
         }
         _ => None,
     };

@@ -10,7 +10,7 @@ pub use crate::parallel::{join, par_map, par_map_n, threads};
 use crate::model::{Project, ReportId};
 use crate::netlist::{Connection, NetQueries, Netlist};
 use crate::panel::{self, OpenWire, RoutedWire};
-use crate::report_queries::ReportDb;
+use crate::report_queries::{Reader, ReportDb};
 use crate::table::Table;
 pub use queries::PanelQueries;
 use openecraft_i18n::tr;
@@ -45,6 +45,8 @@ pub struct Analysis {
     pub ends: crate::production::Ends,
     /// Fill levels of the cable ducts the wiring runs through.
     pub duct_fill: Vec<panel::DuctFill>,
+    /// The weight of each enclosure, by index ([`panel::enclosure_weight`]).
+    pub weights: Vec<panel::Weight>,
     /// 3D routing of wires, cables and tubes.
     pub routing: crate::routing3d::Routing,
     /// `routing` is what is left of the routing of an earlier state until the routing
@@ -189,6 +191,11 @@ impl Analysis {
         QueryDb::default().analyse(prj)
     }
 
+    /// The connection of a key ([`crate::netlist::connection_key`]), if the drawing has it: the first of several, as
+    /// the parallel cores of a cable, or two cables with the same source and target, join the same connection points.
+    pub fn connection(&self, key: &crate::netlist::ConnectionKey) -> Option<&Connection> {
+        self.connections.iter().find(|c| c.key == *key)
+    }
 }
 
 impl QueryDb {
@@ -237,8 +244,8 @@ impl Analysis {
         step(Step::Wiring);
         panels.sync_changed(prj, &conns, changes.as_ref());
         let (mut wiring, open_wires) = panels.wiring(prj, &conns);
-        // The queries are not shared between threads: these two run before the routing.
-        let (field, changes) = (panels.field(prj, &conns), panels.changes(prj));
+        // The queries are not shared between threads: these run before the routing.
+        let (field, changes, weights) = (panels.field(prj, &conns), panels.changes(prj), panels.weights(prj));
         step(Step::Routing);
         let (routing, routes_pending) = match before {
             None => (crate::routing3d::analyse_cached(prj, &mut wiring, &conns, &open, kept, &|done, total| progress(Progress { step: Step::Routing, done, total })), false),
@@ -263,6 +270,7 @@ impl Analysis {
             ends: panels.ends(prj, &conns),
             connections: conns,
             duct_fill: fill,
+            weights,
             routing,
             routes_pending,
             field,
@@ -291,7 +299,33 @@ impl Analysis {
     pub fn report(&self, prj: &Project, id: impl Into<ReportId>) -> Option<Arc<Table>> {
         let id = id.into();
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
-        Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default())))
+        crate::frame::with_column_offsets(prj, || Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))))
+    }
+
+    /// Makes the table of report `id`, which declares its reads, for a window that is to find it: outside the
+    /// queries, which stay free for other tables while a plugin takes its time. A report with a [`Report::key`] then
+    /// gives this table for as long as the analysis is shown, also after the language or a setting changed: it is
+    /// not computed on the thread of the window, the next analysis has the new one.
+    pub fn make_report(&mut self, prj: &Project, id: impl Into<ReportId>) {
+        let id = id.into();
+        let Some(at) = self.reports.iter().position(|r| r.name == id.as_str() && r.reads.is_some()) else { return };
+        let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, &self.reports[at]));
+        let r = &mut self.reports[at];
+        if r.key.is_none() || self.id == 0 {
+            return;
+        }
+        let stamp = r.stamp.clone();
+        let now = move || (openecraft_i18n::lang(), stamp.as_ref().map(|s| s()));
+        let (then, areas, given) = (now(), r.areas.clone(), table.clone());
+        r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(Table::clone(&given)));
+        r.reads = Some(Arc::new(move |rd: &Reader| {
+            // What the table was made from, so that the queries compute it again for a later analysis.
+            rd.project(&areas);
+            if every || now() != then {
+                rd.each_analysis();
+            }
+            Ok(Table::clone(&table))
+        }));
     }
 
     /// How many report tables the queries computed so far, for tests.

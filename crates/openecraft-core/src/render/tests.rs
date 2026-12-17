@@ -43,10 +43,75 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     let reopened:Project=serde_json::from_str(&saved).unwrap();
     let mut second=Rec::default();draw_frame(&mut second,&reopened,0);
     assert!(second.texts.iter().any(|(_,text,_,_)|text=="Updated caption"));
-    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].shapes.is_empty());
+    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].graphics().shapes().is_empty());
     project.forms.frames[0].visible=false;
     let mut hidden=Rec::default();draw_frame(&mut hidden,&project,0);
     assert!(hidden.line_positions.is_empty() && hidden.texts.is_empty());
+}
+
+#[test]
+fn a_frame_numbers_its_columns_over_a_structure_level_and_shows_its_special_texts() {
+    use crate::frame::{ColumnNumbering, PlotFrame};
+    use crate::structure::Aspect;
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for (i, function) in ["A1", "A1", "A2"].into_iter().enumerate() {
+        let mut page = crate::model::Page::new(i as u64 + 1, &(i + 1).to_string(), "", PageKind::Schematic);
+        page.function = function.into();
+        prj.pages.push(page);
+    }
+    crate::frame::set(&mut prj, PlotFrame { name: "Paths".into(), column_numbering: ColumnNumbering::Structure(Aspect::Function), ..Default::default() }).unwrap();
+    prj.forms.default_frame = "Paths".into();
+    // Column and row texts of the strips: the second page of =A1 goes on, =A2 starts again.
+    let strip = |page: usize| {
+        let mut d = Rec::default();
+        draw_frame(&mut d, &prj, page);
+        let top = crate::frame::of_page(&prj, page).border().min.y + 2.5;
+        let mut columns: Vec<(f32, String)> = d.texts.iter().filter(|(q, ..)| q.y == top).map(|(q, t, ..)| (q.x, t.clone())).collect();
+        columns.sort_by(|a, b| a.0.total_cmp(&b.0));
+        (columns.into_iter().map(|c| c.1).collect::<Vec<_>>(), d.texts.iter().any(|(_, t, ..)| t == "A"))
+    };
+    let expect = |from: usize| ((from..from + 10).map(|c| c.to_string()).collect::<Vec<_>>(), true);
+    assert_eq!(strip(0), expect(1));
+    assert_eq!(strip(1), expect(11));
+    assert_eq!(strip(2), expect(1));
+    // Cross references name the column the strip shows.
+    assert_eq!(crate::frame::reference(&prj, 1, p(16., 50.)), format!("/2{}11", prj.xref.separator));
+    // Special texts of a frame drawing: project and page properties, frame properties and
+    // the column and row at the text.
+    prj.info.name = "Plant".into();
+    let text = |pos: P, text: &str| Prim::Text { pos, text: text.into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None };
+    prj.forms.frames[0].artwork = vec![
+        text(p(20., 290.), "{project} {page}"),
+        text(p(120., 290.), "{frame} {frame.paper} {frame.columns}x{frame.rows}"),
+        text(p(220., 290.), "{frame.column.first}-{frame.column.last}"),
+        text(p(16., 60.), "{frame.column}{frame.row}"),
+    ];
+    let mut d = Rec::default();
+    draw_frame(&mut d, &prj, 1);
+    let texts: Vec<&str> = d.texts.iter().map(|(_, t, ..)| t.as_str()).collect();
+    assert_eq!(texts, ["Plant =A1/2", "Paths A3 10x6", "11-20", "11B"]);
+}
+
+#[test]
+fn frame_texts_escape_and_trim_like_title_blocks_and_stay_empty_on_pages_without_strips() {
+    use crate::frame::{ColumnNumbering, PlotFrame};
+    let mut prj = Project::default();
+    let at = prj.pages.len();
+    crate::ops::add_page(&mut prj, PageKind::Report(ReportId::new("plugin_contents")), at);
+    let text = |pos: P, text: &str| Prim::Text { pos, text: text.into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None };
+    let artwork = vec![text(p(16., 60.), "{{frame.column}} { frame.row }"), text(p(16., 290.), "[{frame.column}|{frame.column.first}]")];
+    crate::frame::set(&mut prj, PlotFrame { name: "Paths".into(), column_numbering: ColumnNumbering::Project, artwork, ..Default::default() }).unwrap();
+    prj.forms.default_frame = "Paths".into();
+    let drawn = |page: usize| {
+        let mut d = Rec::default();
+        draw_frame(&mut d, &prj, page);
+        d.texts.into_iter().map(|t| t.1).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(0), ["{frame.column} B", "[1|1]"]);
+    // A report page has no columns: neither its own nor a range of the next page's.
+    assert_eq!(drawn(at), ["{frame.column} ", "[|]"]);
+    assert_eq!(crate::frame::column_range(&prj, at), (String::new(), String::new()));
 }
 
 /// The frame editor's preview draws the title block in the edited frame, also when the
@@ -122,11 +187,11 @@ fn an_explicit_reference_field_suppresses_only_duplicate_automatic_references() 
         SymbolInst {id:2,sym:"no".into(),tag:"-K1".into(),pos:p(80.,40.),..Default::default()}];
     let symbol=&prj.pages[0].symbols[1];let idx=Index::build(&prj);
     let mut def=(*prj.symbol("no").unwrap()).clone();
-    let mut automatic=Rec::default();draw_annotations(&mut automatic,&prj,&idx,0,false,&def,symbol,Ink::Line);
+    let mut automatic=Rec::default();draw_annotations(&mut automatic,&prj,&idx,0,false,true,&def,symbol,Ink::Line);
     assert_eq!(automatic.page_links.len(),1);
     def.prims.push(Prim::PropertyBlock(PropertyBlock {rows:vec![BlockRow::Property(references::PROPERTY.into())],
         pos:p(0.,0.),step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:0.,align:BlockAlign::Start,color:None}));
-    let mut explicit=Rec::default();draw_annotations(&mut explicit,&prj,&idx,0,false,&def,symbol,Ink::Line);
+    let mut explicit=Rec::default();draw_annotations(&mut explicit,&prj,&idx,0,false,true,&def,symbol,Ink::Line);
     assert!(explicit.page_links.is_empty());
     assert!(explicit.texts.iter().any(|(_,t,_,_)|t=="-K1"));
 }
@@ -2050,6 +2115,71 @@ fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
 }
 
 #[test]
+fn a_dashed_spline_keeps_its_gaps_along_the_whole_curve() {
+    let spline = |dashed: bool| Shape {
+        kind: ShapeKind::Polyline,
+        pts: vec![p(20.0, 20.0), p(40.0, 30.0), p(60.0, 20.0)],
+        spline: true,
+        dashed,
+        ..Default::default()
+    };
+    let (pts, _) = graphics::outline(&spline(true));
+    let len: f32 = pts.windows(2).map(|w| w[0].dist(w[1])).sum();
+    let mut draw = Rec::default();
+    draw_shape(&mut draw, &spline(true), Ink::Line);
+    // The strokes are dashes of 1.5 mm with gaps of 1 mm, not the short steps of the curve.
+    assert!(draw.lines.is_empty());
+    let n = draw.polys.len() as f32;
+    assert!(n >= (len / 2.5).floor() && n <= (len / 2.5).ceil(), "{n} strokes on {len} mm");
+    for (stroke, _, fill) in &draw.polys {
+        assert!(!fill);
+        let l: f32 = stroke.windows(2).map(|w| w[0].dist(w[1])).sum();
+        assert!(l <= 1.5 + 1e-3, "{l}");
+    }
+    let gap = draw.polys[0].0.last().unwrap().dist(draw.polys[1].0[0]);
+    assert!((gap - 1.0).abs() < 0.05, "{gap}");
+    // Solid, it is one curve.
+    let mut solid = Rec::default();
+    draw_shape(&mut solid, &spline(false), Ink::Line);
+    assert!(solid.lines.is_empty() && solid.polys.len() == 1, "{:?}", solid.polys.len());
+}
+
+#[test]
+fn a_dash_dot_spline_draws_its_dashes_across_the_steps_of_the_curve() {
+    let s = Shape {
+        kind: ShapeKind::Polygon,
+        pts: vec![p(0.0, 0.0), p(40.0, 0.0), p(40.0, 30.0), p(0.0, 30.0)],
+        spline: true,
+        ..Default::default()
+    };
+    let mut prj = Project::default();
+    prj.layers.push(graphics::Layer { line_type: graphics::LineType::DashDot, ..graphics::Layer::new("Hidden") });
+    let look = graphics::Look::of(&prj, "Hidden");
+    let mut draw = Rec::default();
+    draw_shape_on_layer(&mut draw, &s, Ink::Line, look);
+    let longest = draw.polys.iter().map(|(q, _, _)| q.windows(2).map(|w| w[0].dist(w[1])).sum::<f32>()).fold(0.0, f32::max);
+    assert!((longest - 6.0).abs() < 1e-3, "{longest}");
+}
+
+#[test]
+fn regions_are_drawn_on_screen_and_not_printed() {
+    use crate::model::region::Region;
+    let mut prj = Project::default();
+    prj.pages[0].regions.push(Region { id: 9, name: "Field zone".into(), polygon: vec![p(20.0, 20.0), p(120.0, 20.0), p(120.0, 90.0), p(20.0, 90.0)], ..Default::default() });
+    let an = Analysis::build(&prj);
+    let named = |screen: bool| {
+        let mut draw = Rec::default();
+        draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts { screen, hide_frame: true, ..Default::default() });
+        (draw.texts.iter().any(|(_, text, _, _)| text == "Field zone"), draw.lines.len())
+    };
+    let (on_screen, screen_lines) = named(true);
+    let (printed, print_lines) = named(false);
+    assert!(on_screen && screen_lines > 0);
+    assert!(!printed);
+    assert_eq!(print_lines, 0);
+}
+
+#[test]
 fn resulting_labels_fall_back_to_the_values_of_the_wire() {
     use crate::model::wiring::{WireLabel, WireLabelKind};
     let mut prj = Project::default();
@@ -2132,4 +2262,24 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     let mut draw = Rec::default();
     draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
+}
+
+/// A placed label of the wire number prints the number of the definition point.
+#[test]
+fn a_placed_number_label_shows_the_number_of_a_definition_point() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    let labels = vec![WireLabel { kind: WireLabelKind::Number, ..Default::default() }];
+    prj.pages[0].wires.push(Wire { id: 10, a: p(40., 40.), b: p(80., 40.), number: "5".into(), hide_labels: true, labels, ..Default::default() });
+    let drawn = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut draw = Rec::default();
+        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0));
+        draw.styled.iter().map(|s| s.1.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&prj), ["5"]);
+    prj.pages[0].conn_defs.push(ConnDef { id: 11, line: 10, t: 0.5, pos: p(60., 40.), number: "W7".into(), ..Default::default() });
+    assert_eq!(drawn(&prj), ["W7"]);
+    prj.pages[0].wires[0].number.clear();
+    assert_eq!(drawn(&prj), ["W7"]);
 }

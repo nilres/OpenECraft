@@ -534,9 +534,15 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
     Ok(())
 }
 
-/// Moves the wire ends and junctions at the first point of each of `moves` to its second.
+/// Moves the wire ends and junctions at the first point of each of `moves` to its second;
+/// the definition points on those wires keep their share of the drawn length.
 fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     let to = |q: P| moves.iter().find(|(a, _)| a.same(q)).map(|(_, b)| *b);
+    let line = |wires: &[Wire], id: u64| wires.iter().position(|w| w.id == id);
+    let held: Vec<(usize, f32)> = page.conn_defs.iter().enumerate().filter_map(|(i, c)| {
+        let w = &page.wires[line(&page.wires, c.line)?];
+        c.lies_on(w).then(|| (i, w.share_at(c.pos)))
+    }).collect();
     for w in &mut page.wires {
         if let Some(b) = to(w.a) {
             w.a = b;
@@ -548,6 +554,12 @@ fn follow_points(page: &mut Page, moves: &[(P, P)]) {
     for j in &mut page.junctions {
         if let Some(b) = to(j.pos) {
             j.pos = b;
+        }
+    }
+    for (i, share) in held {
+        let c = &mut page.conn_defs[i];
+        if let Some(w) = line(&page.wires, c.line).map(|at| &page.wires[at]) {
+            (c.pos, c.t) = (w.at_share(share), share);
         }
     }
 }
@@ -708,17 +720,40 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.regions.retain(|s| !sel.contains(&s.id));
 }
 
-/// Removes zero length wires and merges exact duplicates.
+/// Brings the placements `sel` (symbols, texts, pictures, shapes, dimensions) to the front
+/// of the others of their kind (`front`) or sends them to the back: items are drawn in the
+/// order of their list. Returns how many moved.
+pub fn restack(page: &mut Page, sel: &BTreeSet<u64>, front: bool) -> usize {
+    fn order<T>(items: &mut Vec<T>, id: impl Fn(&T) -> u64, sel: &BTreeSet<u64>, front: bool) -> usize {
+        let before: Vec<u64> = items.iter().map(&id).collect();
+        let (picked, rest): (Vec<T>, Vec<T>) = std::mem::take(items).into_iter().partition(|t| sel.contains(&id(t)));
+        *items = if front { rest.into_iter().chain(picked).collect() } else { picked.into_iter().chain(rest).collect() };
+        // The selected items that changed their place.
+        before.iter().zip(items.iter()).filter(|(was, t)| sel.contains(&id(t)) && **was != id(t)).count()
+    }
+    let mut n = order(&mut page.symbols, |s| s.id, sel, front) + order(&mut page.texts, |t| t.id, sel, front);
+    if selects_drawn(page, sel) {
+        n += order(page.graphics_mut().shapes_mut(), |s| s.id, sel, front);
+        n += order(page.graphics_mut().dimensions_mut(), |s| s.id, sel, front);
+        n += order(page.graphics_mut().images_mut(), |s| s.id, sel, front);
+    }
+    n
+}
+
+/// Removes zero length wires and merges exact duplicates; the definition points of a duplicate
+/// go to the wire that stays.
 pub fn cleanup_wires(page: &mut Page) {
     page.wires.retain(|w| !w.a.same(w.b));
     let mut seen:HashMap<_,Vec<usize>> = HashMap::new();
     let mut kept: Vec<Wire> = Vec::new();
+    let mut gone: Vec<(u64, u64)> = Vec::new();
     for w in std::mem::take(&mut page.wires) {
         let (a, b) = (w.a.key(), w.b.key());
         let k = if a <= b { (a, b) } else { (b, a) };
         let group=seen.entry(k).or_default();
         if let Some(&index) = group.iter().find(|&&index| w.same_properties(&kept[index])) {
             let target = &mut kept[index];
+            gone.push((w.id, target.id));
             for mut label in w.labels.clone() {
                 label.rebase(&w, target.a, target.b);
                 if !target.labels.contains(&label) {target.labels.push(label);}
@@ -726,6 +761,12 @@ pub fn cleanup_wires(page: &mut Page) {
         } else {group.push(kept.len());kept.push(w);}
     }
     page.wires = kept;
+    for c in &mut page.conn_defs {
+        if let Some(&(_, id)) = gone.iter().find(|g| g.0 == c.line) {
+            c.line = id;
+            c.bind(&page.wires);
+        }
+    }
 }
 
 const CLIP_MAGIC: &str = "openecraft-clipboard-v1";
@@ -873,7 +914,8 @@ fn paste_symbol_definitions<'a>(prj:&mut Project,clip:&'a Clip)->HashMap<&'a str
         .map(|(definition,key)|(definition.key.as_str(),key)).collect()
 }
 
-/// Installs definitions without replacing local revisions; returns a key per input.
+/// Installs definitions without replacing local revisions; returns a key per input. The manual
+/// order is the project's: it makes no definition differ, and a new one comes without a place.
 pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::UserSymbol])->Vec<String> {
     let mut library_keys = Vec::with_capacity(definitions.len());
     for definition in definitions {
@@ -881,12 +923,16 @@ pub fn merge_symbol_definitions(prj:&mut Project,definitions:&[crate::symlib::Us
         let mut suffix = 0;
         loop {
             match prj.symbols.iter().find(|s| s.key == incoming.key) {
-                Some(existing) if existing == &incoming => break,
-                Some(_) => {
+                Some(existing) => {
+                    incoming.sort_key.clone_from(&existing.sort_key);
+                    if *existing == incoming {
+                        break;
+                    }
                     suffix += 1;
                     incoming.key = format!("{}_import_{}", definition.key, suffix);
                 }
                 None => {
+                    incoming.sort_key.clear();
                     prj.symbols.push(incoming.clone());
                     break;
                 }
@@ -1243,6 +1289,9 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.number.clear();
         if let Some(tag)=cable_tags.get(&x.cable) {x.set_cable(tag.clone());}
         else {x.set_cable("");x.core.clear();}
+        // Bound to its pasted line, or else to the wire it lands on.
+        x.line = new_ids.iter().find(|(o, _)| *o == x.line).map_or(0, |(_, n)| *n);
+        x.bind(&prj.pages[page_i].wires);
         new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }
