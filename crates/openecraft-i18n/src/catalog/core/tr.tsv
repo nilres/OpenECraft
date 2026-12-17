@@ -1623,7 +1623,6 @@ Pressure switch NO	Basınç şalteri NA
 Pressure switch NO (NFPA)	Basınç şalteri NA (NFPA)
 Primary voltage	Primer gerilim
 Printed circuit board {}	Baskılı devre kartı {}
-Problem	Sorun
 Process component	Proses bileşeni
 Process connection	Proses bağlantısı
 Process function	Proses fonksiyonu
@@ -2397,7 +2396,6 @@ Unknown letter-code class: {}	Bilinmeyen harf kodu sınıfı: {}
 Unknown macro	Bilinmeyen makro
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
-Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown representation type: {}	Bilinmeyen gösterim türü: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
