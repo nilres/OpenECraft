@@ -145,11 +145,10 @@ fn view(prj: &Project, k: u64, of_enclosure: &[u64], keys: &BTreeSet<&str>) -> P
         .iter()
         .map(|p| {
             let symbols = p.symbols.iter().map(|s| crate::model::SymbolInst { pos: Default::default(), rot: 0, mirror: false, size: None, label_place: None, xref_place: None, ..s.clone() }).collect();
-            {
-                let mut pg = crate::model::Page::new(0, "1", "", p.kind);
-                pg.symbols = symbols;
-                pg
-            }
+            let mut pg = crate::model::Page::new(0, "1", "", p.kind);
+            pg.type_key = p.type_key.clone();
+            pg.symbols = symbols;
+            pg
         })
         .collect();
     v.next_id = 0; // nothing the router reads, and every new object raises it
@@ -284,3 +283,6 @@ impl RouteQueries {
         *self.db.get(&LENGTH, (k, key.to_string())).ok()?
     }
 }
+
+#[cfg(test)]
+mod tests;

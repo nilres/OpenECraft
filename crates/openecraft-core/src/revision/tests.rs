@@ -367,6 +367,30 @@ fn a_change_in_the_next_revision_needs_the_yes_and_is_all_or_nothing() {
 }
 
 #[test]
+fn the_override_identity_is_the_author_of_the_next_revision() {
+    use crate::model::released::Refusal;
+    use crate::settings::{with_levels, Levels, IDENTITY};
+    let id = released_demo().pages[1].id;
+    let edit = |prj: &mut Project| {
+        let refusal = Refusal::of(prj, [id]);
+        if !refusal.is_empty() {
+            return Err(refusal.refuse());
+        }
+        prj.info.description = "changed".into();
+        Ok(())
+    };
+    let mut prj = released_demo();
+    prj.info.creator = "Creator".into();
+    let user = Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(user, || change_in_next_revision(&mut prj, true, "2026-12-01", edit)).unwrap();
+    assert_eq!(prj.revisions.last().map(|r| r.author.as_str()), Some("J. Doe"));
+    let mut prj = released_demo();
+    prj.info.creator = "Creator".into();
+    change_in_next_revision(&mut prj, true, "2026-12-01", edit).unwrap();
+    assert_eq!(prj.revisions.last().map(|r| r.author.as_str()), Some("Creator"), "without an identity: the creator");
+}
+
+#[test]
 fn regions_added_moved_and_removed_are_listed_one_by_one() {
     use crate::model::region::Region;
     let square = |x: f32| vec![p(x, 10.0), p(x + 20.0, 10.0), p(x + 20.0, 30.0), p(x, 30.0)];
@@ -381,6 +405,14 @@ fn regions_added_moved_and_removed_are_listed_one_by_one() {
     assert!(changes.contains(&(100, ChangeKind::Modified, "Field".into())));
     assert!(changes.iter().any(|c| c.0 == 101 && c.1 == ChangeKind::Removed));
     assert!(changes.contains(&(102, ChangeKind::Added, "Yard".into())));
+}
+
+#[test]
+fn a_symbol_made_a_further_placement_says_so() {
+    let o = SymbolInst { sym: "sl_cb".into(), tag: "-Q1".into(), ..Default::default() };
+    let n = SymbolInst { function: 100, ..o.clone() };
+    let d = symbol_details(&o, &n);
+    assert_eq!(d.iter().map(|d| (d.field, d.old.as_str(), d.new.as_str())).collect::<Vec<_>>(), [("Further placement of", "", "#100")]);
 }
 
 /// A folder whose graphics files cannot be read.
@@ -406,4 +438,25 @@ fn a_drawing_that_cannot_be_read_is_not_marked_as_deleted() {
         compare_drawn(std::slice::from_ref(&released), std::slice::from_ref(&now), &mut drawn);
     }
     assert!(drawn.diffs.is_empty(), "nothing is kept of a drawing not read");
+}
+
+/// A revision stored by a build without the binding of definition points: the points are no
+/// change, and an approved revision can still be released.
+#[test]
+fn the_binding_of_a_definition_point_is_no_change() {
+    let mut prj = demo_project();
+    let i = prj.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    let pos = prj.pages[i].wires[0].point_at(0.5);
+    prj.pages[i].conn_defs.push(ConnDef { id: 900_020, pos, ..Default::default() });
+    create(&mut prj, "A", "", "", "", false);
+    prj.workflow = Workflow { approvers: vec!["Anna".into()], required: 1 };
+    prj.pages[i].description = "changed".into();
+    create(&mut prj, "B", "", "", "", false);
+    submit(&mut prj, 1).unwrap();
+    decide(&mut prj, 1, "Anna", "", true, "").unwrap();
+    let old = prj.pages.clone();
+    prj.pages[i].bind_points();
+    assert_ne!(prj.pages[i].conn_defs.last().unwrap().line, 0);
+    assert!(compare(&old, &prj.pages).is_empty());
+    release(&mut prj, 1, false).unwrap();
 }
