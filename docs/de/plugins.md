@@ -387,9 +387,9 @@ Prüfläufe mit Umfang (eine Seite, die Auswahl, ein Strukturknoten, ein Gerät,
 Meldungen; Werkzeug `check`) führen eine lokale Prüfung mit einem Einstieg für einige Seiten in einem Aufruf nur auf den Seiten des
 Umfangs aus: `Check::on_pages(run)` oder `.check_pages(|prj, analysis, pages| …)` nach `reg.check(…)`
 geben diesen Einstieg, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` prüft einen Umfang.
-Jede andere Prüfung läuft ganz, und nur ihre Meldungen auf den Seiten oder Objekten des Umfangs bleiben:
-Eine Meldung gehört zum Umfang durch ihre Seite oder durch jedes ihrer Objekte (ihr Element und `objects`);
-eine Meldung ohne Seite und Objekte gehört zu keinem Umfang außer dem ganzen Projekt.
+Jede andere Prüfung läuft ganz, und nur ihre Meldungen auf den Seiten oder Objekten des Umfangs bleiben;
+eine Meldung gehört zum Umfang durch ihre Seite oder durch jedes ihrer Objekte (ihr Element und `objects`),
+eine Meldung ohne Seite und Objekte zu keinem Umfang außer dem ganzen Projekt.
 
 `describe` wird einmal gefragt, wenn das Plugin geladen wird; Prüfungen laufen im Editor
 nach jeder Änderung des Projekts, sollten also schnell antworten. Die
