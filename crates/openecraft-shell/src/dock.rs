@@ -71,8 +71,8 @@ impl LeftTab {
 /// The tools of the editor that are panes (they were windows before).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ToolPane {
-    /// The start page of earlier versions, now File › Start: only read from stored
-    /// arrangements, which drop it (`from_json`, `PaneWindows::tidy`).
+    /// The welcome page: new and recent projects, the examples, the tutorial and what is
+    /// new; shown at the start (Settings › On startup) and when no project is open.
     Start,
     Help,
     Reports,
@@ -112,6 +112,8 @@ pub enum ToolPane {
     /// The library items of the project with their hashes and revisions.
     LibraryItems,
     ReportBlocks,
+    /// The report designer: report definitions of the project (roadmap 3.20).
+    ReportDesigner,
     Parts,
     DataPortal,
     ProjectServer,
@@ -137,7 +139,8 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 50] = [
+    pub const ALL: [ToolPane; 52] = [
+        ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -174,6 +177,7 @@ impl ToolPane {
         ToolPane::Forms,
         ToolPane::LibraryItems,
         ToolPane::ReportBlocks,
+        ToolPane::ReportDesigner,
         ToolPane::Parts,
         ToolPane::DataPortal,
         ToolPane::ProjectServer,
@@ -197,10 +201,10 @@ impl ToolPane {
     }
 
     /// Tools open as floating windows, so that it is clear what a button opened; the
-    /// find results, the AI assistant (beside the page it works on) and the page
+    /// welcome page (a document beside the page), the find results, the AI assistant (beside the page it works on) and the page
     /// properties (a tab beside the properties, following the chosen page) open docked.
     pub fn floats(self) -> bool {
-        !matches!(self, ToolPane::Find | ToolPane::Assistant | ToolPane::PageProperties)
+        !matches!(self, ToolPane::Start | ToolPane::Find | ToolPane::Assistant | ToolPane::PageProperties)
     }
 
     /// Size of the tool's window when it opens.
@@ -619,12 +623,12 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
-            tools(&[T::Reports, T::ReportBlocks, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
+            tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::LibraryItems, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
         (tr_const!("Plugins"), tools(&[T::PluginCommands, T::PluginPanes, T::Plugins])),
-        (tr_const!("Help"), tools(&[T::Help])),
+        (tr_const!("Help"), tools(&[T::Start, T::Help])),
     ]
 }
 
@@ -730,7 +734,7 @@ pub fn default_tree_for(workspace: Workspace) -> Tree<Pane> {
             let library = tabs(&mut tiles, &[Pane::Library]);
             let props = tabs(&mut tiles, &[Pane::Properties]);
             let side = linear(&mut tiles, LinearDir::Vertical, &[(library, 1.3), (props, 1.0)]);
-            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 230.0), (center, 910.0), (side, 300.0)])
+            linear(&mut tiles, LinearDir::Horizontal, &[(nav, 320.0), (center, 820.0), (side, 300.0)])
         }
         Workspace::Panel => {
             let nav = tabs(&mut tiles, &[Pane::LayoutSpaces, Pane::Navigator(LeftTab::Devices)]);
@@ -1042,13 +1046,9 @@ pub fn to_json(tree: &Tree<Pane>) -> String {
     serde_json::to_string(tree).unwrap_or_default()
 }
 
-/// A saved arrangement; `None` if it cannot be read, is empty or has a pane twice. The
-/// start page of earlier versions is dropped from it.
+/// A saved arrangement; `None` if it cannot be read, is empty or has a pane twice.
 pub fn from_json(text: &str) -> Option<Tree<Pane>> {
-    let mut tree: Tree<Pane> = serde_json::from_str(text).ok()?;
-    if let Some(id) = find(&tree, Pane::Tool(ToolPane::Start)) {
-        tree.remove_recursively(id);
-    }
+    let tree: Tree<Pane> = serde_json::from_str(text).ok()?;
     let root = tree.root()?;
     tree.tiles.get(root)?;
     let all: Vec<Pane> = tree.tiles.tiles().filter_map(|t| if let Tile::Pane(p) = t { Some(*p) } else { None }).collect();

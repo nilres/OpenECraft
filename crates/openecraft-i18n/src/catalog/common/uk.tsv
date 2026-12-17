@@ -42,6 +42,7 @@ At rest	У спокої
 Automatic	Автоматично
 Automation	Автоматизація
 Aux	Доп.
+Average	Середнє
 Average illuminance	Середня освітленість
 Barrier	Огородження
 Below	Знизу
@@ -120,6 +121,7 @@ Connecting…	Підключення…
 Connection class	Клас з’єднання
 Connection class {} already exists	Клас з’єднання {} уже існує
 Connection point	Точка підключення
+Connection point {}	Точка підключення {}
 Connection points	Точки підключення
 Connections	З’єднання
 Connector	Роз’єм
@@ -162,6 +164,7 @@ Daylight factor	Коефіцієнт денного світла
 Default value	Значення за замовчуванням
 Degree of protection	Ступінь захисту
 Delete	Видалити
+Density	Густина
 Deny	Заборонити
 Depth	Глибина
 Descending	За спаданням
@@ -184,6 +187,7 @@ Diode	Діод
 Direction	Напрямок
 Discard	Скасувати
 Discard changes	Скасувати зміни
+Discard the unsaved changes of {}?	Відхилити незбережені зміни {}?
 Disconnector, main switch	Роз’єднувач, головний вимикач
 Display	Відображення
 Document	Документ
@@ -376,6 +380,7 @@ Maintenance factor	Коефіцієнт обслуговування
 Manufacturer	Виробник
 Manufacturers	Виробники
 Manufacturing	Виготовлення
+Markers	Маркери
 Marking	Маркування
 Match case	Враховувати регістр
 Material	Матеріал
@@ -433,6 +438,7 @@ No item with id {}	Немає елемента з ідентифікатором
 No item {}	Немає елемента {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
+No layer {}	Немає шару {}
 No machine {}	Немає верстата {}
 No macro named {}	Немає макросу з назвою {}
 No observer {}	Немає спостерігача {}
@@ -498,7 +504,6 @@ OK	OK
 Off	Вимк.
 On	Увімк.
 Only rows containing this text	Лише рядки з цим текстом
-Only the items of this kind, e.g. part, symbol or title_block	Лише елементи цього виду, наприклад part, symbol або title_block
 Only web and e-mail addresses (http, https, mailto) are links	Посиланнями можуть бути лише веб- і поштові адреси (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Знову відкривати в знову відкритому проєкті діалоги, відкриті під час виходу
 OpenECraft	OpenECraft
@@ -523,6 +528,7 @@ PLC	ПЛК
 PLC address {} used on several cards: {}	Адресу ПЛК {} використано на кількох платах: {}
 PLC address {} used {} times on card {}	Адресу ПЛК {} використано {} разів на платі {}
 PLC card	Плата ПЛК
+PLC channels	Канали ПЛК
 PV array	Фотоелектричне поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Кількість в упаковці
@@ -598,6 +604,7 @@ Previous page	Попередня сторінка
 Price	Ціна
 Price unit	Одиниця ціни
 Privacy	Конфіденційність
+Problem	Проблема
 Problems	Проблеми
 Process engineering	Технологія процесів
 Product	Виріб
@@ -761,7 +768,6 @@ Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти
 Start	Пуск
-Start page	Початкова сторінка
 Started	Розпочато
 State	Стан
 Status	Стан
@@ -808,6 +814,7 @@ Texts	Тексти
 The PLC plugin is switched off	Плагін ПЛК вимкнено
 The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The doors shown closed (otherwise they are left out and the inside shows)	Двері показано зачиненими (інакше їх пропущено і видно внутрішність)
+The first {} of {} rows	Перші {} з {} рядків
 The freestanding PV array {} stands outside the plot boundary	Наземне фотоелектричне поле {} стоїть за межею ділянки
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Засліплення оцінюється на припущених місцях: у сітці, сидячи, дивлячись уздовж обох осей приміщення
 The glare rating UGR {} is above its limit of {}	Оцінка засліплення UGR {} перевищує свою межу {}
