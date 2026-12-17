@@ -1113,7 +1113,7 @@ fn three_pages() -> openecraft_core::model::Project {
     prj.pages.clear();
     for (i, d) in ["a", "b", "c"].iter().enumerate() {
         let id = prj.new_id();
-        prj.pages.push(openecraft_core::model::Page { id, name: (i + 1).to_string(), description: (*d).into(), ..Default::default() });
+        prj.pages.push(openecraft_core::model::Page::new(id, &(i + 1).to_string(), d, openecraft_core::model::PageKind::Schematic));
     }
     prj
 }
@@ -1166,7 +1166,7 @@ fn a_completed_only_run_rechecks_exactly_the_completed_findings() {
     prj.pages[1].description.clear();
     prj.pages[2].description.clear();
     let id = prj.new_id();
-    prj.pages.push(openecraft_core::model::Page { id, name: "4".into(), description: "d".into(), ..Default::default() });
+    prj.pages.push(openecraft_core::model::Page::new(id, "4", "d", openecraft_core::model::PageKind::Schematic));
     let runs = ran.load(std::sync::atomic::Ordering::Relaxed);
     let after = p.check_run(&prj, &Analysis::build(&prj), &CheckRun { completed_only: true, ..Default::default() }, &previous);
     assert_eq!(ran.load(std::sync::atomic::Ordering::Relaxed), runs, "the check without accepted messages did not run");
@@ -1314,4 +1314,82 @@ mod batches {
         assert_eq!(refused(json!({ "command": "add_text", "args": { "page": page, "nonsense": 1 } })), crate::ErrorKind::NotFound);
         assert_eq!(refused(json!({ "args": {} })), crate::ErrorKind::Failed);
     }
+}
+
+/// A command with a context and a plain one: both take the placements of a function along in their step.
+#[test]
+fn commands_hand_a_deleted_function_to_its_placement() {
+    struct Plain;
+    impl Plugin for Plain {
+        fn info(&self) -> Info {
+            Info { id: "plain_delete".into(), name: Text::Borrowed("Plain"), version: "1".into(), description: Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("drop_function", "Deletes object 100.", vec![], |prj, _| {
+                for pg in &mut prj.pages {
+                    pg.symbols.retain(|s| s.id != 100);
+                }
+                Ok(Value::Null)
+            });
+            Ok(())
+        }
+    }
+    let mut p = plugins();
+    p.add(&Plain, Origin::BuiltIn).unwrap();
+    let built_in = Plugins::new(Vec::<String>::new());
+    for (name, a) in [("drop_function", json!({})), ("delete_items", json!({ "page": "1", "ids": [100] }))] {
+        let mut prj = openecraft_core::model::Project { next_id: 1000, ..Default::default() };
+        prj.pages = (1..=2).map(|i| openecraft_core::model::Page::new(i, &i.to_string(), "", openecraft_core::model::PageKind::Schematic)).collect();
+        for (page, id, function, text) in [(0, 100, 0, "Pump"), (1, 200, 100, "")] {
+            let mut s = openecraft_core::model::SymbolInst { id, sym: "coil".into(), function, function_text: text.into(), ..Default::default() };
+            s.set_tag("-K1");
+            prj.pages[page].symbols.push(s);
+        }
+        prj.sync_device_ids();
+        let before = prj.clone();
+        let mut h = History::new(&prj);
+        let p = if p.command(name).is_some() { &p } else { &built_in };
+        p.run_txn(p.command(name).unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Mcp, true, &args(a)).unwrap_or_else(|e| panic!("{name}: {e}"));
+        let s = &prj.pages[1].symbols[0];
+        assert_eq!((prj.pages[0].symbols.len(), s.function, s.function_text.as_str()), (0, 0, "Pump"), "{name}");
+        h.undo(&mut prj);
+        assert_eq!(prj, before, "{name}: one undo step");
+    }
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+struct Drawings;
+
+impl Plugin for Drawings {
+    fn info(&self) -> Info {
+        Info { id: "drawings".into(), name: Text::Borrowed("Drawings"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        reg.exporter("shapes", "Shapes", "txt", |prj| Ok(prj.pages.iter().map(|pg| pg.graphics().shapes().len()).sum::<usize>().to_string()));
+        reg.exporter("names", "Names", "txt", |prj| Ok(prj.pages.iter().map(|pg| pg.name.clone()).collect()));
+        Ok(())
+    }
+}
+
+#[test]
+fn an_export_that_reads_a_drawing_that_cannot_be_read_fails_naming_the_page() {
+    let mut p = Plugins::default();
+    p.add(&Drawings, Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let summary = prj.pages[1].graphics().summary();
+    prj.pages[1].put_on_disk(std::sync::Arc::new(Damaged), "h".into(), summary);
+    let an = Analysis::build(&prj);
+    let map = Map::new();
+    let failed = (p.exporter("shapes").unwrap().run)(&prj, &an, &Args(&map)).err().unwrap_or_default();
+    assert!(failed.contains(&prj.pages[1].name) && failed.contains("damaged"), "not written without its drawing: {failed}");
+    assert!((p.exporter("names").unwrap().run)(&prj, &an, &Args(&map)).is_ok(), "an export that reads no drawing runs");
 }

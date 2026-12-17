@@ -347,6 +347,7 @@ impl App {
                     self.goto(pi, 0);
                 }
             }
+            T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
             T::ImportPreview => {
                 let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
                 let ctx = ui.ctx().clone();
@@ -452,6 +453,12 @@ impl App {
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::Forms => self.forms_pane(ui),
+            T::ReportDesigner => {
+                let view_only = self.view_only();
+                if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, &self.plugins, self.current, view_only, ui) {
+                    self.goto(page, id);
+                }
+            }
             T::ReportBlocks => {
                 let reports = self.report_list("");
                 let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
@@ -549,10 +556,11 @@ impl App {
         self.page_tabs_bar(ui);
         let page = self.session.page;
         let locked_by = self.page_locked_by();
-        self.editor.read_only = locked_by.is_some() || self.remote.viewer();
+        self.editor.read_only = locked_by.is_some() || self.view_only();
         self.editor.read_only_reason = match locked_by {
             Some(user) => tr_fmt!("Locked by {} on the project server – read only", user),
             None if self.remote.viewer() => tr("You may only view this project.").to_string(),
+            None if self.edited_in_another_tab() => tr("Another tab of the browser edits this project – read only").to_string(),
             None => String::new(),
         };
         self.editor.review_selected = self.review_ui.selected;

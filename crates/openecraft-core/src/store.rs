@@ -18,6 +18,7 @@ use std::path::{Path, PathBuf};
 pub mod cache;
 pub mod conformance;
 pub mod fold;
+pub mod history;
 pub mod integrity;
 pub mod journal;
 pub mod layout;

@@ -48,7 +48,7 @@ use crate::model::structure_refs::{self, Rows};
 use crate::model::{Page, Project};
 use crate::objectid;
 use graphics::Graphics;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeMap, SerializeStruct};
 use serde::{Deserialize, Serialize, Serializer};
@@ -249,11 +249,12 @@ pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> 
     canonical(&index).map(Some)
 }
 
-/// The index `content` without the version of the library files: it no longer claims that every
-/// record was written without the items of the library files (`library::restore`).
-pub(crate) fn index_unmarked(content: &[u8]) -> Result<Vec<u8>, String> {
+/// The index `content` with the version `library` of the library files the folder had before (0: none):
+/// it does not claim that every record was written without the items of the kinds filed since
+/// (`library::restore`).
+pub(crate) fn index_unmarked(content: &[u8], library: u32) -> Result<Vec<u8>, String> {
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    index.library = 0;
+    index.library = library;
     canonical(&index)
 }
 
@@ -605,7 +606,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        let gfx = Graphics::of(pg);
+                        let gfx = Graphics::of(pg)?;
                         if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
@@ -616,7 +617,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                             None => {
                                 kept.pages.insert(drawn);
                             }
-                            Some(gfx) if was.and_then(|was| Graphics::of(was)).is_some_and(|was| was == gfx) => {
+                            Some(gfx) if was.and_then(|was| Graphics::of(was).ok().flatten()).is_some_and(|was| was == gfx) => {
                                 kept.pages.insert(drawn);
                             }
                             // A page that had drawn content keeps its file ([`graphics::stay`]).
@@ -1069,7 +1070,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     out
 }
 
-fn missing_file(path: &str) -> String {
+pub(crate) fn missing_file(path: &str) -> String {
     tr_fmt!("The project file {} is missing", path)
 }
 
@@ -1565,6 +1566,41 @@ fn join_group(files: &Files, folder: &str) -> Result<Option<Raw>, String> {
     }
     list.extend(by_id.into_values().flatten());
     Ok((!list.is_empty()).then(|| raw(&list)))
+}
+
+/// The drawing of the graphics file `content` of a page on disk (plan 3.27, section 6), its
+/// embedded files taken from `embedded` (`files/<name>`); an error names what is missing or
+/// cannot be read, or a field that is none of the graphics: the open of the project keeps it
+/// with the page (`graphics::unknown_fields`), here it would be lost.
+pub(crate) fn read_drawing(content: &[u8], embedded: &Files) -> Result<crate::model::page_graphics::Drawing, String> {
+    if graphics::unknown_fields(content) {
+        return Err(tr("It holds data of a newer version of OpenECraft: open the project again").to_string());
+    }
+    let encoded: BTreeMap<String, Shared<String>> = embedded.iter().map(|(path, bytes)| (path.clone(), base64_encode(bytes).into())).collect();
+    let missing = Rc::new(RefCell::new(None::<String>));
+    let noted = missing.clone();
+    let reader = move |stored: &str| {
+        let path = stored.strip_prefix(FILE_REF)?;
+        let data = encoded.get(path).cloned();
+        if data.is_none() {
+            noted.borrow_mut().get_or_insert_with(|| path.to_string());
+        }
+        data
+    };
+    let read = with_reader(Box::new(reader), || serde_json::from_slice::<Graphics>(content)).map_err(|e| e.to_string())?;
+    let missing = missing.borrow_mut().take();
+    match missing {
+        Some(path) => Err(missing_file(&path)),
+        None => Ok(read.into_drawing()),
+    }
+}
+
+/// The graphics file of drawn fields `g` as the split files write it (its embedded files
+/// apart, named by their content): what the hash of a graphics file on disk is compared with.
+pub fn graphics_file(g: crate::model::PageGraphics<'_>) -> Result<Vec<u8>, String> {
+    let sink = Rc::new(RefCell::new(Files::new()));
+    let taken = sink.clone();
+    with_writer(Box::new(move |doc| take_out(doc, &mut taken.borrow_mut())), || structure_refs::pages_scope(|| canonical(&Graphics::from(g))))
 }
 
 /// The pages: each page file joined with its graphics file, if it has one.

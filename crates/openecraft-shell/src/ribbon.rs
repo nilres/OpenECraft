@@ -121,7 +121,7 @@ pub static TABS: &[Tab] = &[
             g(
                 "graphics",
                 tr_const!("Graphics"),
-                &[S(C::LineTool), S(C::RectTool), S(C::CircleTool), S(C::EllipseTool), S(C::ArcTool), S(C::SectorTool), S(C::PolylineTool), S(C::PolygonTool), S(C::InsertImage)],
+                &[S(C::LineTool), S(C::RectTool), S(C::CircleTool), S(C::EllipseTool), S(C::ArcTool), S(C::SectorTool), S(C::SplineTool), S(C::PolylineTool), S(C::PolygonTool), S(C::InsertImage)],
             ),
             g("dimensions", tr_const!("Dimension"), &[S(C::DimAligned), S(C::DimHorizontal), S(C::DimVertical)]),
             g("review", tr_const!("Review"), &[L(C::CommentTool), S(C::Markup)]),
@@ -141,7 +141,7 @@ pub static TABS: &[Tab] = &[
                 &[S(C::AutoConnect), S(C::KeepConnections), S(C::Route), S(C::AutoConnectSelection), S(C::JoinCollinear), S(C::ApplyConnDefs)],
             ),
             g("object_snap", tr_const!("Object snap"), &[S(C::SnapEndpoint), S(C::SnapMidpoint), S(C::SnapIntersection), S(C::SnapPerpendicular), S(C::SnapTangent), S(C::SnapCentre)]),
-            g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits)]),
+            g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits), S(C::KeyboardCursor)]),
             g("layer", tr_const!("Layer"), &[L(C::ActiveLayer), S(C::LayersPane)]),
             g("properties", tr_const!("Properties"), &[L(C::Properties), S(C::PropertiesPane)]),
         ],
@@ -223,7 +223,7 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
-            g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks)]),
+            g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
@@ -260,6 +260,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
+            g("library", tr_const!("Library"), &[L(C::LibraryItems)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts)]),
             g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase), S(C::EditFormat)]),
