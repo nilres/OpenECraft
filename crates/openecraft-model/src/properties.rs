@@ -1136,7 +1136,7 @@ impl DerivedKind {
             ],
             DerivedKind::Hose => &[
                 "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
-                "fitting_to", "pressure", "bends",
+                "fitting_to", "pressure", "bends", "length_text",
             ],
             DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "length_text", "bends", "fittings"],
             DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],

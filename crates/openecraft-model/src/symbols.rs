@@ -854,7 +854,6 @@ impl Def {
     }
 }
 
-/// Bounding box of a symbol's graphics and pins (texts are not included).
 /// The graphics `prims` drawn `factor` times their size: lines, shapes and pictures
 /// scale, texts move with them and keep their size.
 pub fn scale_prims(prims: &[Prim], factor: f32) -> Vec<Prim> {
@@ -877,6 +876,7 @@ pub fn scale_prims(prims: &[Prim], factor: f32) -> Vec<Prim> {
         .collect()
 }
 
+/// Bounding box of a symbol's graphics and pins (texts are not included).
 pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
     let mut bounds = R::nothing();
     for prim in prims {

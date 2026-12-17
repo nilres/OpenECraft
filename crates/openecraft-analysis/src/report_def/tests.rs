@@ -367,11 +367,12 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
 #[test]
 fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
-    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+    for (key, prj) in std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))) {
         let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
         let t = run_alone(&prj, &def).unwrap();
         let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
-        assert!(!list.rows.is_empty());
+        // The lighting example has floor plans only, no schematic with devices to list.
+        assert_eq!(list.rows.is_empty(), key == "office_lighting", "{key}");
         for (row, target) in list.rows.iter().zip(&list.targets) {
             assert_eq!(places.get(row[0].as_str()), Some(target), "{}", row[0]);
         }
@@ -464,7 +465,7 @@ fn names_are_checked_at_the_elements_and_a_set_that_fails_is_said() {
     let def = |root, each: &str, format: &str| ReportDef { root, each: each.into(), columns: vec![col("Value", format, 1.0)], ..ReportDef::default() };
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number")).is_ok());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number -- of the point")).is_ok());
-    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "number")).is_err(), "no property of a device");
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "kind")).is_err(), "no property of a device");
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "nubmer")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points[knid = 1]", "number")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "device.tag", "device.tag")).is_err(), "a property is no set");
@@ -1069,7 +1070,8 @@ fn hose_list() -> ReportDef {
             col("Medium", "medium", 1.1),
             col("Nominal size", "size", 0.8),
             col("Colour", "color", 0.6),
-            col("Length (m)", "if(length, format(value_of(length), \"0.00\"), \"–\")", 0.7),
+            // As the hose list shows it: a format would round a length on a tie the other way.
+            col("Length (m)", "length_text", 0.7),
             col("Page", "page", 0.6),
         ],
         ..ReportDef::default()
