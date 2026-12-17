@@ -110,13 +110,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "run_report_definition",
         help: tr_const!("Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format"),
-        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total"))],
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total"))],
         run: |c, a| run_report_definition(c.project(), a),
     },
     CtxSpec {
         name: "define_report",
         help: tr_const!("Stores a report definition in the project, a report of its name beside the built-in ones; a definition of the same name is replaced"),
-        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)"))],
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)"))],
         run: define_report,
     },
     CtxSpec {
@@ -137,6 +137,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 /// unknown property is refused before it is kept.
 fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let def: ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
+    check_definition(ctx.project(), &def)?;
+    ctx.edit(|prj| {
+        let name = def.name.clone();
+        store_definition(prj, &name, def.clone())?;
+        Ok(json!({ "name": def.name, "definitions": prj.forms.report_defs.len() }))
+    })
+}
+
+/// Whether `def` may be stored and runs on the project as it is.
+fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
+    check_item(prj, def)?;
+    openecraft_analysis::report_def::run_alone(prj, def).map(|_| ())
+}
+
+/// Whether `def` may be stored: a snake_case name that no built-in report has, formats that parse. Makes no rows: the
+/// report designer asks on the thread of the window.
+pub fn check_item(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if !crate::is_snake_case(&def.name) {
         return Err(tr_fmt!("The name of a report definition must be snake_case: {}", def.name));
     }
@@ -147,15 +164,25 @@ fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if !def.code.is_empty() && !crate::is_snake_case(&def.code) {
         return Err(tr_fmt!("Unknown report step: {}", def.code));
     }
-    openecraft_analysis::report_def::run(ctx.project(), &def)?;
-    ctx.edit(|prj| {
-        let defs = &mut prj.forms.report_defs;
-        match defs.iter_mut().find(|d| d.name == def.name) {
-            Some(d) => *d = def.clone(),
-            None => defs.push(def.clone()),
-        }
-        Ok(json!({ "name": def.name, "definitions": defs.len() }))
-    })
+    openecraft_analysis::report_def::check(prj, def)
+}
+
+/// Stores a checked definition in the place of the one named `replacing` (`define_report`, the report designer):
+/// that one renamed and changed, else a definition of the same name, else a new one at the end. Another
+/// definition of the new name is refused, and so is renaming one that report blocks or pages use.
+pub fn store_definition(prj: &mut Project, replacing: &str, def: ReportDef) -> Result<(), String> {
+    if def.name != replacing && prj.forms.report_defs.iter().any(|d| d.name == replacing) {
+        unused(prj, replacing)?;
+    }
+    let defs = &mut prj.forms.report_defs;
+    if def.name != replacing && defs.iter().any(|d| d.name == def.name) {
+        return Err(tr_fmt!("A report definition named {} exists already", def.name));
+    }
+    match defs.iter().position(|d| d.name == replacing).or_else(|| defs.iter().position(|d| d.name == def.name)) {
+        Some(i) => defs[i] = def,
+        None => defs.push(def),
+    }
+    Ok(())
 }
 
 /// Whether a report of the built-in plugins has this name: it would hide a definition of the project.
@@ -179,22 +206,35 @@ fn users_of_report(prj: &Project, name: &str) -> Vec<String> {
     blocks.chain(pages.filter(own).map(|p| p.name.clone())).collect()
 }
 
+/// Refuses to take away the name of a report that report blocks or pages use.
+fn unused(prj: &Project, name: &str) -> Result<(), String> {
+    let users = users_of_report(prj, name);
+    if users.is_empty() {
+        Ok(())
+    } else {
+        Err(tr_fmt!("{} is used by: {}", name, users.join(", ")))
+    }
+}
+
+/// Deletes the definition `name` (`delete_report`, the report designer); one that report blocks or pages use is refused.
+pub fn delete_definition(prj: &mut Project, name: &str) -> Result<(), String> {
+    unused(prj, name)?;
+    let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
+    prj.forms.report_defs.remove(i);
+    Ok(())
+}
+
 fn delete_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
-        let users = users_of_report(prj, name);
-        if !users.is_empty() {
-            return Err(tr_fmt!("{} is used by: {}", name, users.join(", ")));
-        }
-        let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
-        prj.forms.report_defs.remove(i);
+        delete_definition(prj, name)?;
         Ok(json!({ "removed": name }))
     })
 }
 
 fn run_report_definition(prj: &Project, a: &Args) -> Result<Value, String> {
     let def: ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
-    let t = openecraft_analysis::report_def::run(prj, &def)?;
+    let t = openecraft_analysis::report_def::run_alone(prj, &def)?;
     Ok(json!({ "headers": t.headers, "rows": t.rows }))
 }
 

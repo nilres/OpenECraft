@@ -126,7 +126,7 @@ fn page_name(prj: &Project, page: usize) -> Result<String, String> {
     Ok(full)
 }
 
-/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values, as an open edit.
+/// The point `before` as drawn replaced by `after`, and the wires of its connection take its values but the number (read from the point), as an open edit.
 fn open_conn_def(session: &mut Session, page: usize, before: &ConnDef, after: &ConnDef) -> Result<(), String> {
     let prj: &Project = &session.prj;
     let now = check(prj, page, before.id, |pg| pg.conn_defs.as_slice(), |c| c.id)?;

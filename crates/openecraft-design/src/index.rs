@@ -144,7 +144,7 @@ impl Index {
             for s in &page.symbols {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
                 let loc = Loc { page: pi, sym_id: s.id, pos: s.pos };
-                if def.func == Func::Interruption {
+                if s.func(&def) == Func::Interruption {
                     if page.kind == PageKind::Schematic {
                         idx.interruptions.entry(s.interruption_key()).or_default().push(loc);
                     }
