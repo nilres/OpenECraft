@@ -67,6 +67,11 @@ fn totals_keep_units_and_unknown_values_apart() {
     assert_eq!(scheme_table(&table, None).rows.len(), 5);
     let t = scheme_table(&table, Some(&ReportForm::default()));
     assert_eq!((t.rows.len(), t.targets.len(), t.sum_rows, t.units.as_slice()), (4, 4, 0, [(1, 0)].as_slice()));
+    // A column whose value in the total row is no sum is added up only when the form asks for it.
+    assert_eq!(form_totals(&table, &ReportForm::default()), ["Total"]);
+    table.not_summed = vec![1];
+    assert!(form_totals(&table, &ReportForm::default()).is_empty());
+    assert_eq!(form_totals(&table, &ReportForm { totals: vec!["Total".into()], ..Default::default() }), ["Total"]);
 }
 
 #[test]

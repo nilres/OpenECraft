@@ -85,6 +85,7 @@ fn with_every_kind() -> Project {
     prj.property_db.properties.push(properties::PropDef { key: "user.p".into(), name: "P".into(), ..Default::default() });
     prj.property_db.replacements.push(properties::ReplacementTable { name: "colours".into(), ..Default::default() });
     prj.page_templates.push(serde_json::from_str(r#"{"name": "PT"}"#).unwrap());
+    prj.page_types.push(serde_json::from_str(r#"{"key": "draft", "base": "schematic"}"#).unwrap());
     prj.layers.push(serde_json::from_str(r#"{"name": "LY1"}"#).unwrap());
     with_further_kinds(&mut prj);
     with_labeling_schemes(&mut prj);
@@ -104,7 +105,7 @@ fn with_further_kinds(prj: &mut Project) {
     prj.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Motor".to_string())]));
 }
 
-/// Gives `prj` two report definitions, the kind of folder layout 12 (roadmap 3.20).
+/// Gives `prj` two report definitions, the kind of folder layout 13 (roadmap 3.20).
 fn with_report_definitions(prj: &mut Project) {
     use crate::model::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
     let col = |header: &str, format: &str| ReportColumn { header: header.into(), format: format.into(), ..Default::default() };
@@ -741,8 +742,8 @@ fn a_report_definition_is_a_file_of_its_own_that_leaves_the_forms() {
     assert_eq!(order, ["page_names", "parts_by_number"].map(storage::file_stem));
     let forms = String::from_utf8_lossy(&files["data/forms.json"]);
     assert!(!forms.contains("report_defs"), "{forms}");
-    // The files of layout 11 kept them in the forms, without IDs; they read the same.
-    let old = layout_11_files(&prj);
+    // The files of layout 12 kept them in the forms, without IDs; they read the same.
+    let old = layout_12_files(&prj);
     assert!(!old.keys().any(|p| p.starts_with("library/general/report_definition")));
     assert!(String::from_utf8_lossy(&old["data/forms.json"]).contains("parts_by_number"));
 }
@@ -845,8 +846,9 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
     let mut without = prj.clone();
-    // The report definitions of layout 12 are in the forms of these files, without IDs too.
+    // The report definitions of layout 13 are in the forms of these files, without IDs too.
     without.library_ids.remove("labeling_scheme");
+    without.library_ids.remove("page_type");
     without.library_ids.remove("report_definition");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();

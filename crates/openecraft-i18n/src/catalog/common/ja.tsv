@@ -332,6 +332,7 @@ Length	長さ
 Letter-code class	英字コードのクラス
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	A から Z の文字。ほかに認めるコードは | の後に (QA|FC)。空: シンボルの文字
 Level	レベル
+Library items	ライブラリ項目
 Lifecycle	ライフサイクル
 Light	ライト
 Light distribution	配光
@@ -399,6 +400,7 @@ NO contact	a接点
 Name	名前
 Name (default: the name of the file)	名前（既定：ファイル名）
 Name of the block	ブロックの名前
+Name of the copy	コピーの名前
 Name of the plot, e.g. the cadastral parcel	敷地の名前（例：地番）
 Name of the point, e.g. a survey point	点の名前（例：測量点）
 Name of the scheme	スキームの名前
@@ -463,6 +465,7 @@ No title block named {}	{} という名前の表題欄はありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
 No user defined property {}	ユーザー定義プロパティ {} がありません
 No wire with id {}	ID {} の電線はありません
+No workspace named {}	{} という名前のワークスペースはありません
 Nominal size	呼び径
 None	なし
 Not OK	NG
@@ -490,7 +493,9 @@ OK	OK
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
+Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Operating pressure	使用圧力
@@ -830,6 +835,7 @@ To check	要確認
 Tools	工具
 Top	上
 Total	合計
+Total weight	総重量
 Transformer	変圧器
 Tutorial	チュートリアル
 Type	タイプ
@@ -850,6 +856,7 @@ Unknown face: {}	不明な面: {}
 Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
+Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown language: {}	不明な言語: {}
 Unknown macro box	不明なマクロボックス
 Unknown node: {}	不明なノード: {}
@@ -920,6 +927,7 @@ page {}	ページ {}
 pcs	個
 portrait	縦
 rejected	却下
+removed	削除
 right	右
 spare	予備
 strip {} mm, {}	被覆除去 {} mm、{}
@@ -937,6 +945,7 @@ yes	はい
 {} exists already: pass overwrite to replace it	{} は既に存在します。置き換えるには overwrite を指定してください
 {} is not a PNG or JPEG image	{} は PNG または JPEG 画像ではありません
 {} is not defined	{} は定義されていません
+{} is used by: {}	{} は次で使用されています: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx、均斉度 {}
 {} mm	{} mm
