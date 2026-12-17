@@ -86,6 +86,8 @@ pub struct Session {
     /// Tools the MCP server offers: names or prefixes ending in `*`; empty = all
     /// (`OPENECRAFT_MCP_TOOLS`).
     pub mcp_tools: Vec<String>,
+    /// `OPENECRAFT_MCP_TOOLS` was set: the offer is a boundary, not only a short list.
+    pub mcp_tools_restricted: bool,
     /// Folder the files of the MCP tools must be in; `None` = anywhere (the command
     /// line). See `mcp::root_from_env`.
     pub mcp_root: Option<PathBuf>,
@@ -143,6 +145,7 @@ impl Session {
             vault,
             plugins,
             mcp_tools: Vec::new(),
+            mcp_tools_restricted: false,
             mcp_root: None,
             templates: None,
             origin: openecraft_core::engine::Origin::Cli,
@@ -162,6 +165,8 @@ impl Session {
         let vault = std::mem::replace(&mut self.vault, Vault::new(Box::new(Http)));
         let mut run = Session::with(server, vault, std::mem::take(&mut self.plugins));
         run.templates = self.templates.clone();
+        run.mcp_tools = self.mcp_tools.clone();
+        run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();
         run.origin = self.origin;
         run
@@ -219,9 +224,13 @@ impl Session {
         let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
         let (mut next, r) = build(prj)?;
+        if let Some(h) = &self.history {
+            // Further placements follow their function: its new device tag, or its data when it was deleted.
+            openecraft_core::placements::changes(&next, h.committed()).apply(&mut next, h.committed());
+        }
         fixups(&mut next, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
-            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)) {
                 return Err(reason);
             }
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
@@ -888,6 +897,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
     }
     if let Some(h) = history {
         prj.follow_library_ids(h.committed());
+        openecraft_core::conndef::follow(prj, h.committed(), None);
     }
 }
 

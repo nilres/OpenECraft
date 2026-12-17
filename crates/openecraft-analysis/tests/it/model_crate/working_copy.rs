@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 use std::path::Path;
 use openecraft_core::history::History;
-use openecraft_core::model::{Page, PageKind, TextItem};
+use openecraft_core::model::{ConnDef, Page, PageKind, SymbolInst, TextItem};
 use openecraft_core::objectid::{counter_of, make};
 use openecraft_core::sample::demo_project;
 use openecraft_core::storage::{join, split, Files};
@@ -797,4 +797,22 @@ fn the_record_keeps_the_first_copy_of_a_place_and_its_larger_number() {
     assert_eq!((merged.copy("p", "/a").map(|r| r.seq), merged.copy("p", "/b").map(|r| r.id.as_str())), (Some(8), Some("0000000c")));
     let plain = Computer::new(|| 7);
     assert!(!String::from_utf8(plain.to_json()).unwrap().contains("copies"));
+}
+
+/// Regression: the ends of a planned connection are kept as text and follow their symbols, or the
+/// plan would name those of the other computer.
+#[test]
+fn a_planned_connection_follows_its_symbols_when_a_clash_is_resolved() {
+    use openecraft_core::model::connection::PinKey;
+    let (base, mut a, mut b) = same_number(100);
+    add(&mut b, "B", 4);
+    let page = add(&mut a, "A", 0)[0];
+    let ends = [a.new_id(), a.new_id()];
+    let id = a.new_id();
+    let pg = a.pages.iter_mut().find(|p| p.id == page).unwrap();
+    pg.symbols.extend(ends.map(|id| SymbolInst { id, sym: "lamp".into(), ..Default::default() }));
+    pg.conn_defs.push(ConnDef { id, from: Some(PinKey(ends[0], 0)), to: Some(PinKey(ends[1], 1)), ..Default::default() });
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
+    let pg = a.pages.iter().find(|p| p.id == done.ids[&page]).unwrap();
+    assert_eq!(pg.conn_defs[0].planned(), Some((PinKey(done.ids[&ends[0]], 0), PinKey(done.ids[&ends[1]], 1))));
 }

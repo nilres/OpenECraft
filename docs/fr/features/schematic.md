@@ -205,7 +205,7 @@ selon elle. Commandes : `define_structure` (aspect `document`),
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
 image de contacts avec tous les contacts et leurs emplacements, les points d'interruption
 renvoient à leurs homologues sur d'autres pages. *Liaisons › Renvois…* règle le format
-(préfixe, séparateur, ligne : `/3.4`, `3-4`, `/3.4.B`), quand la structure de la page
+(préfixe, séparateur, ligne, séparateur de ligne : `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), quand la structure de la page
 cible est montrée (quand elle diffère, toujours, jamais), comment la page cible est nommée
 (son nom complet, ou seulement son numéro dans la section quand elle est dans la section
 de la page du renvoi : `/19.4` au lieu de `/1.4.19.4` sur la page `1.4.14`), ce à quoi les points d'interruption renvoient (tous les autres
@@ -251,7 +251,9 @@ leurs contacts. *Sous le symbole* ou *En bas de la page* règle où elle se trou
 symbole peut avoir son propre emplacement dans *Placement des propriétés*, et faire
 glisser l'image de contacts d'un symbole sélectionné la place manuellement
 (*Réinitialiser* la remet en place). *Contacts avec points de connexion* dessine une
-ligne par contact avec ses points de connexion et son renvoi ; *Croix avec renvois*
+ligne par contact avec ses points de connexion et son renvoi, et une ligne avec son propre
+symbole pour une fonction auxiliaire qui n'est pas un contact (un déclencheur, une commande
+motorisée), que la croix laisse au bloc du repère ; *Croix avec renvois*
 dessine à la place la croix classique : un contact NO et un contact NF au-dessus d'une
 ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les renvois des
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
@@ -576,6 +578,12 @@ dans le projet qu'aucun point de connexion de potentiel ne porte encore ; faites
 glisser un dans la page (ou cliquez dessus, puis dans la page) pour le placer avec
 repère, adresse et désignations. Commande :
 `list_unplaced`.
+
+La commande `list_placements` liste où un appareil apparaît : ses symboles sur les pages et
+ses éléments dans l'implantation d'armoire, chacun avec son type de représentation
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), sa
+position et si ses points de connexion sont évalués (`analysed`) ; un appareil placé nulle
+part a une liste vide.
 
 ## Langues
 

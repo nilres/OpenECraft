@@ -26,7 +26,7 @@ pub fn is_box(s: &SymbolInst) -> bool {
 
 /// A device connection point (built-in or a user symbol with that function).
 pub fn is_point(prj: &Project, s: &SymbolInst) -> bool {
-    s.sym == DEVICE_POINT || prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Connection)
+    s.sym == DEVICE_POINT || prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Connection)
 }
 
 /// Outline of a box on its page.
@@ -116,7 +116,7 @@ pub fn device_pins(prj: &Project, tag: &str) -> Vec<String> {
     for page in prj.pages.iter().filter(|pg| prj.analysed(pg)) {
         let views = view_outlines(prj, page);
         for s in page.symbols.iter().filter(|s| s.tag == tag && !(is_point(prj, s) && on_view(&views, s))) {
-            if !prj.symbol(&s.sym).is_some_and(|d| names_device_pins(d.func)) {
+            if !prj.symbol(&s.sym).is_some_and(|d| names_device_pins(s.func(&d))) {
                 continue;
             }
             for d in s.pins.iter().filter(|d| !d.is_empty()) {
