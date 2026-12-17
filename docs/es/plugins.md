@@ -386,7 +386,8 @@ solo los mensajes aceptados; herramienta `check`) ejecutan una comprobación loc
 solo en las páginas del alcance, en una llamada: `Check::on_pages(run)` o `.check_pages(|prj, analysis, pages| …)` después de
 `reg.check(…)` dan esa entrada, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` comprueba un alcance.
 Cualquier otra comprobación se ejecuta entera, y solo se guardan sus mensajes en las páginas u objetos del
-alcance; un mensaje sin página no pertenece a ningún alcance salvo al proyecto entero.
+alcance: un mensaje está en el alcance por su página o por cualquiera de sus objetos (su elemento y `objects`);
+un mensaje sin página ni objetos no pertenece a ningún alcance salvo al proyecto entero.
 
 `describe` se pide una vez cuando se carga el plugin; las comprobaciones se ejecutan tras
 cada cambio del proyecto en el editor, por lo que deben responder con rapidez. Los ajustes
