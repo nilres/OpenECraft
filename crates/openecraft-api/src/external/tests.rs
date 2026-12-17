@@ -850,7 +850,7 @@ fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
     let mut prj = Project::default();
     prj.info.name = "line".into();
     let args = json!({ "kind": "of_line" });
-    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    (crate::output::find("report").unwrap().run)(&p, Some(&mut prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
     assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
 }
 
