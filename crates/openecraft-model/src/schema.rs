@@ -97,7 +97,8 @@ pub fn applies(d: &PropDef, kind: ObjectClass) -> bool {
 }
 
 /// Gives a user defined property a new key. Its id stays and so do its values and
-/// the property texts placed on pages. Returns the number of values moved.
+/// the property texts placed on pages; the formats of block properties and report
+/// definitions that read it name it anew. Returns the number of values moved.
 pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, String> {
     let Some(old) = Schema::of(prj).by_id(id).filter(|d| !d.builtin).map(|d| d.key.clone()) else {
         return Err(tr_fmt!("No user defined property {}", id.0));
@@ -127,6 +128,7 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     for (i, f) in crate::block_format::rebound(prj) {
         prj.property_db.properties[i].format = f;
     }
+    let reports = report_formats(prj, id);
     if let Some(d) = prj.property_db.properties.iter_mut().find(|d| d.id == id) {
         d.key = new_key.into();
     }
@@ -138,7 +140,8 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
         .filter(|(_, d)| d.format.bindings.iter().any(|b| b.id == id))
         .map(|(i, d)| crate::block_format::renamed(prj, d, id, &old, new_key).map(|f| (i, f)))
         .collect();
-    let renamed = match renamed {
+    let renamed = renamed.and_then(|formats| Ok((formats, report_texts(prj, &reports, id, &old, new_key)?)));
+    let (renamed, texts) = match renamed {
         Ok(r) => r,
         Err(e) => {
             if let Some(d) = prj.property_db.properties.iter_mut().find(|d| d.id == id) {
@@ -174,7 +177,34 @@ pub fn rename(prj: &mut Project, id: PropId, new_key: &str) -> Result<usize, Str
     for (i, f) in renamed {
         prj.property_db.properties[i].format = f;
     }
+    for (r, i, text) in texts {
+        if let Some(f) = prj.forms.report_defs[r].formats_mut().nth(i) {
+            *f = text;
+        }
+    }
     Ok(n)
+}
+
+/// The formats of the report definitions that read the property `id`: the index of the definition and
+/// of the format in it, with a property of the kind and the name of the definition that has the format.
+fn report_formats(prj: &Project, id: PropId) -> Vec<(usize, usize, PropDef)> {
+    let mut out = Vec::new();
+    for (r, def) in prj.forms.report_defs.iter().enumerate() {
+        for (i, text) in def.formats().enumerate() {
+            let d = PropDef { key: def.name.clone(), class: def.root.class(), ..Default::default() };
+            // A text that does not parse reads nothing.
+            let Ok(format) = crate::block_format::bind(prj, &d, text, &[]) else { continue };
+            if format.bindings.iter().any(|b| b.id == id) {
+                out.push((r, i, PropDef { format, ..d }));
+            }
+        }
+    }
+    out
+}
+
+/// The texts of [`report_formats`] after the rename, with their places.
+fn report_texts(prj: &Project, formats: &[(usize, usize, PropDef)], id: PropId, old: &str, new_key: &str) -> Result<Vec<(usize, usize, String)>, String> {
+    formats.iter().map(|(r, i, d)| crate::block_format::renamed(prj, d, id, old, new_key).map(|f| (*r, *i, f.text))).collect()
 }
 
 /// Removes a user defined property with its values by id (see `properties::undefine`).

@@ -8,10 +8,10 @@ use openecraft_core::format_lang::{find_function, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::params::Text;
-use openecraft_core::properties::{keep_device_symbols, Object, ObjectClass, PropDef};
+use openecraft_core::properties::{keep_device_symbols, Object, PropDef};
 use openecraft_core::table::Table;
 use openecraft_core::units::UnitGroup;
-use openecraft_i18n::tr_fmt;
+use openecraft_i18n::{tr_const, tr_fmt};
 use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
@@ -19,7 +19,8 @@ use std::sync::Arc;
 /// The report definitions of a project as reports named by them, for
 /// [`openecraft_core::ext::Registry::report_source`]. A report looks its definition up by
 /// name in the project it runs on, so a later version of the project runs the later
-/// definition.
+/// definition. One that does not run any more gives a table that says why: an error
+/// would be shown as an empty report.
 pub fn reports(prj: &Project) -> Vec<Report> {
     prj.forms
         .report_defs
@@ -33,7 +34,7 @@ pub fn reports(prj: &Project) -> Vec<Report> {
                 title: Text::Owned(title),
                 keywords: Vec::new(),
                 run: Arc::new(move |prj: &Project, _: &Analysis| match prj.forms.report_defs.iter().find(|d| d.name == name) {
-                    Some(d) => run(prj, d),
+                    Some(d) => Ok(run(prj, d).unwrap_or_else(error_table)),
                     None => Err(tr_fmt!("Unknown report: {}", name)),
                 }),
                 reads: None,
@@ -44,15 +45,21 @@ pub fn reports(prj: &Project) -> Vec<Report> {
         .collect()
 }
 
+/// The table of a definition that does not run.
+fn error_table(error: String) -> Table {
+    let mut t = Table::new([tr_const!("Error")]);
+    t.push(vec![error], None);
+    t
+}
+
 /// The page index and item a row jumps to.
 type Target = Option<(usize, u64)>;
 
 /// The table of a report definition; a format that does not parse or names a property that the objects of the
 /// root do not have is refused.
 pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
-    let formats = std::iter::once(&def.filter).chain(def.sorts.iter().map(|s| &s.format)).chain(&def.groups).chain(def.columns.iter().map(|c| &c.format));
-    for f in formats.filter(|f| !f.trim().is_empty()) {
-        let of_root = PropDef { class: class(def.root), ..PropDef::default() };
+    for f in def.formats().filter(|f| !f.trim().is_empty()) {
+        let of_root = PropDef { class: def.root.class(), ..PropDef::default() };
         if let Some(error) = check_def_with(prj, &of_root, f, &SetSizes::default()).errors.into_iter().next() {
             return Err(error);
         }
@@ -127,6 +134,8 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
         t.push(shown.iter().map(|&i| row[i].clone()).collect(), target);
     }
     t.sum_rows = usize::from(total);
+    let no_sum = |c: &ReportColumn| matches!(c.aggregate, Some(Aggregate::Min | Aggregate::Max | Aggregate::Avg | Aggregate::List));
+    t.not_summed = shown.iter().enumerate().filter(|(_, &i)| no_sum(&def.columns[i])).map(|(k, _)| k).collect();
     Ok(t)
 }
 
@@ -180,17 +189,6 @@ fn objects(prj: &Project, root: ReportRoot) -> Vec<(Object, Option<(usize, u64)>
         ReportRoot::Device => prj.all_tags().into_iter().map(|t| (Object::Device(t), None)).collect(),
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
-    }
-}
-
-/// The kind of object whose properties the formats of a root read.
-fn class(root: ReportRoot) -> ObjectClass {
-    match root {
-        ReportRoot::Page => ObjectClass::Page,
-        ReportRoot::Device => ObjectClass::Device,
-        ReportRoot::Function => ObjectClass::Function,
-        ReportRoot::Cable => ObjectClass::Cable,
-        ReportRoot::Part => ObjectClass::Part,
     }
 }
 

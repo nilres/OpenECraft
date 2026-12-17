@@ -833,6 +833,28 @@ fn project_reporter() -> External {
 }
 
 #[test]
+fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
+    let asked = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let (n, inner) = (asked.clone(), project_reporter().transport);
+    let counting = External::new(
+        project_reporter().info,
+        Arc::new(move |req: &Value| {
+            if req["method"] == "list_reports" {
+                n.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            }
+            inner(req)
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&counting, Origin::External("per_project".into())).unwrap();
+    let mut prj = Project::default();
+    prj.info.name = "line".into();
+    let args = json!({ "kind": "of_line" });
+    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
+}
+
+#[test]
 fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
     let mut p = Plugins::default();
     p.add(&project_reporter(), Origin::External("per_project".into())).unwrap();

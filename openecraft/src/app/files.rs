@@ -553,7 +553,7 @@ impl App {
                     if job.cancelled() {
                         return Done::Export { name, title, extension, out: Err(String::new()) };
                     }
-                    export_in(&snapshot.prj, snapshot.reports.clone(), &e, l, &args)
+                    export_in(&snapshot.prj, snapshot.reports.of(&snapshot.prj), &e, l, &args)
                 }
                 None => {
                     let an = snapshot.analyse();

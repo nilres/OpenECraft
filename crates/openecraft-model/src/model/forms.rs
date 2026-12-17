@@ -4,6 +4,7 @@ use crate::model::ReportKind;
 use crate::geom::P;
 use super::ReportId;
 use super::document::Document;
+use super::properties::ObjectClass;
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -59,13 +60,14 @@ impl Forms {
         self.reports.values().chain(self.schemes.iter().map(|s| &s.form))
     }
 
-    /// The measures of the stamp and the report forms, as bits.
+    /// The measures of the stamp, the report forms and the report definitions, as bits.
     fn float_bits(&self) -> Vec<u32> {
         let mut out = vec![self.stamp.size.to_bits(), self.stamp.angle.to_bits()];
         for f in self.report_forms() {
             out.push(f.text_size.to_bits());
             out.extend(f.widths.values().map(|w| w.to_bits()));
         }
+        out.extend(self.report_defs.iter().flat_map(|d| &d.columns).map(|c| c.width.to_bits()));
         out
     }
 
@@ -80,6 +82,7 @@ impl Forms {
         };
         f.reports.values_mut().for_each(zero);
         f.schemes.iter_mut().for_each(|s| zero(&mut s.form));
+        f.report_defs.iter_mut().flat_map(|d| &mut d.columns).for_each(|c| c.width = 0.0);
         f
     }
 }
@@ -477,6 +480,18 @@ pub struct ReportDef {
     pub total: bool,
 }
 
+impl ReportDef {
+    /// Its formats: the filter, the sorts, the groups, the columns.
+    pub fn formats(&self) -> impl Iterator<Item = &String> {
+        std::iter::once(&self.filter).chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
+    }
+
+    /// [`ReportDef::formats`] to change, in the same order.
+    pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
+        std::iter::once(&mut self.filter).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
+    }
+}
+
 /// The kind of object a [`ReportDef`] has a row for.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -487,6 +502,19 @@ pub enum ReportRoot {
     Function,
     Cable,
     Part,
+}
+
+impl ReportRoot {
+    /// The kind of object whose properties the formats of a definition read.
+    pub fn class(self) -> ObjectClass {
+        match self {
+            ReportRoot::Page => ObjectClass::Page,
+            ReportRoot::Device => ObjectClass::Device,
+            ReportRoot::Function => ObjectClass::Function,
+            ReportRoot::Cable => ObjectClass::Cable,
+            ReportRoot::Part => ObjectClass::Part,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

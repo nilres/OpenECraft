@@ -4,7 +4,7 @@
 //! of the editor alike. Where a result goes to a file the
 //! front end writes it ([`Files`]): the command line to disk, the editor not at all.
 
-use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, section_id};
+use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, report_named, section_id};
 use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
@@ -512,10 +512,11 @@ fn list_reports(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut 
 
 fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let id = report_id(plugins, Some(prj), a.req("kind"))?;
+    let reports = plugins.reports_of(prj);
+    let r = report_named(&reports, a.req("kind"))?;
+    let (id, title) = (openecraft_core::model::ReportId::new(&r.name), text(&r.title).to_string());
     let mut an = Analysis::build(prj);
-    an.set_reports(plugins.reports_of(prj));
-    let title = plugins.report_of(prj, id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title());
+    an.set_reports(reports);
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
     let mut unknown: Vec<String> = Vec::new();
     let form = a.str("scheme").map(|name| prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).map(|s| &s.form).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))).transpose()?;

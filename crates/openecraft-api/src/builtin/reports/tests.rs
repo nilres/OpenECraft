@@ -297,6 +297,22 @@ fn a_defined_report_is_stored_listed_by_every_front_end_and_placed_by_a_report_b
 }
 
 #[test]
+fn a_definition_that_a_report_block_or_page_uses_is_not_deleted() {
+    use openecraft_core::model::{PageKind, ReportId};
+    let (p, prj) = setup();
+    let stored = step(&p, &prj, "define_report", json!({ "definition": parts_by_number().to_string() }), true, &[]);
+    let id = ReportId::new("parts_by_number");
+    let mut used = stored.clone();
+    used.report_blocks.push(ReportBlock { name: "Parts".into(), kind: id, ..Default::default() });
+    let page = used.new_id();
+    used.pages.push(openecraft_core::model::Page::new(page, "S77", "Parts", PageKind::Report(id)));
+    let delete = |prj: &Project| crate::builtin::step_testing::attempt(&p, prj, "delete_report", json!({ "name": "parts_by_number" })).0;
+    let error = delete(&used).unwrap_err();
+    assert!(error.contains("Parts") && error.contains("S77"), "{error}");
+    assert!(delete(&stored).is_ok());
+}
+
+#[test]
 fn a_definition_is_replaced_by_its_name_deleted_and_refused_when_it_cannot_run() {
     let (p, prj) = setup();
     let def = parts_by_number();
@@ -313,6 +329,9 @@ fn a_definition_is_replaced_by_its_name_deleted_and_refused_when_it_cannot_run()
     let mut builtin = def.clone();
     builtin["name"] = json!("device_list");
     assert!(refused(builtin).contains("device_list"));
+    let mut statistics = def.clone();
+    statistics["name"] = json!("project_statistics");
+    assert!(refused(statistics).contains("project_statistics"), "a report of another built-in plugin");
     let mut spaced = def.clone();
     spaced["name"] = json!("Parts List");
     refused(spaced);

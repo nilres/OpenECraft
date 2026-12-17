@@ -3630,7 +3630,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} не призначений для настінного монтажу: встановіть його на рейку
 {} is set off by hand; the next click lets it go	{} вимкнено вручну; наступне клацання звільнить його
 {} is set on by hand; the next click lets it go	{} увімкнено вручну; наступне клацання звільнить його
-{} is used by: {}	{} використовується для: {}
 {} items copied	Скопійовано елементів: {}
 {} items deleted	Видалено елементів: {}
 {} items selected	Вибрано елементів: {}

@@ -148,6 +148,33 @@ fn the_built_in_analysis_has_the_definitions_of_the_project_but_none_named_as_a_
 }
 
 #[test]
+fn a_stored_definition_that_does_not_run_any_more_says_why() {
+    use openecraft_core::model::ReportId;
+    let mut prj = demo_project();
+    prj.forms.report_defs = vec![ReportDef { name: "old".into(), columns: vec![col("Page", "user.gone", 1.0)], ..ReportDef::default() }];
+    let an = crate::builtin_analysis(&prj);
+    let table = an.report(&prj, ReportId::new("old")).unwrap();
+    assert_eq!(table.header_keys(), ["Error"]);
+    assert!(table.rows.len() == 1 && table.rows[0][0].contains("user.gone"), "{:?}", table.rows);
+}
+
+#[test]
+fn a_form_adds_up_the_sums_of_a_definition_but_no_mean_or_extreme() {
+    let agg = |header: &str, a: Aggregate| ReportColumn { aggregate: Some(a), ..col(header, "page.symbols", 1.0) };
+    let columns = vec![
+        ReportColumn { optional: true, ..col("Nothing", "\"\"", 1.0) },
+        agg("Pages", Aggregate::Count),
+        agg("Sum", Aggregate::Sum),
+        agg("Most", Aggregate::Max),
+        agg("Least", Aggregate::Min),
+        agg("Mean", Aggregate::Avg),
+        agg("All", Aggregate::List),
+    ];
+    let t = run(&demo_project(), &ReportDef { groups: vec!["page.type".into()], columns, total: true, ..ReportDef::default() }).unwrap();
+    assert_eq!(openecraft_core::report_blocks::form_totals(&t, &Default::default()), ["Pages", "Sum"]);
+}
+
+#[test]
 fn an_aggregate_gives_what_the_function_of_the_format_language_gives() {
     let q = |x: f64, u: &str| Value::quantity(x, openecraft_core::format_lang::find_unit(u).unwrap());
     let sum = |values: Vec<Value>| combine(Aggregate::Sum, values);

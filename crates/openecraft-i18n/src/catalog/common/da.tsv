@@ -953,6 +953,7 @@ yes	ja
 {} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
 {} is not defined	{} er ikke defineret
+{} is used by: {}	{} bruges af: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, jævnhed {}
 {} mm	{} mm

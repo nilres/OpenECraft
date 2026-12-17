@@ -3558,7 +3558,6 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is not made for wall mounting: place it on a mounting rail	{} 不适合墙面安装：请将其放在安装导轨上
 {} is set off by hand; the next click lets it go	{} 已手动设为关；下次单击将释放它
 {} is set on by hand; the next click lets it go	{} 已手动设为开；下次单击将释放它
-{} is used by: {}	{} 已被以下项使用：{}
 {} items copied	已复制 {} 个元素
 {} items deleted	已删除 {} 个项目
 {} items selected	已选择 {} 个元素

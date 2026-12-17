@@ -955,6 +955,7 @@ yes	kyllä
 {} is missing at this revision	{} puuttuu tästä revisiosta
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
 {} is not defined	{} ei ole määritetty
+{} is used by: {}	Kohdetta {} käyttää: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, tasaisuus {}
 {} mm	{} mm
