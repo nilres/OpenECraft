@@ -1103,7 +1103,10 @@ impl DerivedKind {
     pub fn names(self) -> &'static [&'static str] {
         match self {
             DerivedKind::Net => &["name", "named", "type", "kind", "voltage", "color", "cross_section", "connection_points", "pages"],
-            DerivedKind::PlcChannel => &["card", "address", "type", "function_text", "connected", "location", "symbolic"],
+            DerivedKind::PlcChannel => &[
+                "card", "address", "type", "function_text", "connected", "location", "symbolic", "data_type", "channel", "terminal", "station", "controller", "rack",
+                "slot", "byte", "bit",
+            ],
         }
     }
 

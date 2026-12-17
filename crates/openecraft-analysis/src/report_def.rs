@@ -9,6 +9,7 @@ use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::netlist::Netlist;
 use openecraft_core::params::Text;
+use openecraft_core::plc_hw;
 use openecraft_core::properties::{device_place, find_symbol, keep_device_symbols, DerivedKind, Object};
 use openecraft_core::schema::path::Node;
 use openecraft_core::table::Table;
@@ -382,14 +383,28 @@ impl DerivedRows {
         Self::new(DerivedKind::Net, rows)
     }
 
-    /// The PLC points of a netlist in the order of the PLC assignment, each leading to its symbol: its cells there and
-    /// its symbolic name.
+    /// The PLC points of a netlist in the order of the PLC assignment, each leading to its symbol: its cells there, the
+    /// other data of the point, the place of its card in the hardware (`controller` is the station whose address space
+    /// the address is in) and the numbers of its address.
     fn plc(prj: &Project, nl: &Netlist) -> Self {
         let rows = openecraft_core::plc::points(prj, nl)
             .into_iter()
             .map(|p| {
                 let mut values = crate::reports::plc_cells(&p).map(|v| text_value(&v)).to_vec();
-                values.push(text_value(&p.symbolic));
+                let card = prj.plc_cards.get(&p.card).cloned().unwrap_or_default();
+                let (byte, bit) = address_numbers(&p.address);
+                values.extend([
+                    text_value(&p.symbolic),
+                    text_value(&p.data_type),
+                    text_value(&p.channel),
+                    text_value(&p.terminal),
+                    text_value(&card.station),
+                    text_value(&plc_hw::card_domain(prj, &p.card)),
+                    number_value(&card.rack),
+                    number_value(&card.slot),
+                    byte,
+                    bit,
+                ]);
                 (values, Some((p.page, p.id)))
             })
             .collect();
@@ -410,6 +425,21 @@ fn text_value(text: &str) -> Value {
 fn quantity_value(text: &str, group: UnitGroup) -> Value {
     let amount = text.split_once(' ').and_then(|(number, unit)| Some((number.parse::<f64>().ok().filter(|x| x.is_finite())?, group.unit(unit)?)));
     amount.map(|(number, unit)| Value::quantity(number, unit)).filter(|v| v.text() == text).unwrap_or_else(|| text_value(text))
+}
+
+/// A text typed for a number: a number where it shows as it was typed (`4`), else the text (`04`, `X2`).
+fn number_value(text: &str) -> Value {
+    let number = text.parse::<f64>().ok().filter(|x| x.is_finite()).map(Value::Num);
+    number.filter(|v| v.text() == text).unwrap_or_else(|| text_value(text))
+}
+
+/// The byte and the bit of a PLC address (`I1.7`), the byte alone of a word (`IW64`); nothing for other texts.
+fn address_numbers(address: &str) -> (Value, Value) {
+    let number = |x: u32| Value::Num(f64::from(x));
+    match plc_hw::parse_address(address) {
+        Some(a) => (number(a.byte), number(a.bit)),
+        None => (plc_hw::parse_word_address(address).map_or(Value::Empty, |(_, byte)| number(byte)), Value::Empty),
+    }
 }
 
 /// The number of a value that is sorted by value, with the kind of a quantity (in SI).

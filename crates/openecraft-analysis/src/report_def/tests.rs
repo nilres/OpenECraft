@@ -656,13 +656,79 @@ fn a_plc_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     assert!(!alone.rows.is_empty(), "the demo has PLC channels");
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
     assert_eq!(alone.targets, table(&prj, &an, ReportKind::PlcAssignment).targets, "a row leads to its symbol");
-    let rows = DerivedRows::plc(&prj, &an.netlist);
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::PlcChannel).unwrap();
     let channel = Object::Derived(DerivedKind::PlcChannel, 0);
     let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
     assert_eq!(read(&channel, "plc.address"), read(&channel, "address"));
     assert!(matches!(read(&channel, "nonsense"), Value::Error(_)), "an unknown name is refused");
     assert!(matches!(read(&channel, "net.address"), Value::Error(_)), "a channel is no net");
     assert!(matches!(read(&Object::Derived(DerivedKind::Net, 0), "address"), Value::Error(_)), "a net is no channel");
-    let on_device = run_alone(&prj, &ReportDef { root: ReportRoot::Device, columns: vec![col("Address", "plc.address", 1.0)], ..def }).unwrap();
-    assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::PlcChannel.names() {
+        assert!(with(ReportRoot::PlcChannel, name).is_ok() && with(ReportRoot::PlcChannel, &format!("plc.{name}")).is_ok(), "{name}");
+    }
+    for text in ["nonsense", "net.address", "voltage", "device.tag"] {
+        assert!(with(ReportRoot::PlcChannel, text).is_err(), "{text}");
+    }
+    assert!(with(ReportRoot::Net, "address").is_err() && with(ReportRoot::Device, "plc.address").is_err());
+}
+
+#[test]
+fn a_plc_channel_names_its_controller_and_its_numbers_filter_and_sort_as_numbers() {
+    use openecraft_core::model::PlcCard;
+    use openecraft_core::plc_hw::{Station, StationKind};
+    assert_eq!((number_value("4"), number_value("04"), number_value("X2"), number_value("")), (Value::Num(4.0), Value::Text("04".into()), Value::Text("X2".into()), Value::Empty));
+    assert_eq!(address_numbers("%IX10.7"), (Value::Num(10.0), Value::Num(7.0)));
+    assert_eq!(address_numbers("IW64"), (Value::Num(64.0), Value::Empty));
+    assert_eq!((address_numbers("U1"), address_numbers("")), ((Value::Empty, Value::Empty), (Value::Empty, Value::Empty)));
+    let mut prj = demo_project();
+    let cards = openecraft_core::plc::cards(&prj);
+    let [a, b] = [cards[0].clone(), cards[1].clone()];
+    let own = |name: &str| Station { name: name.into(), ..Default::default() };
+    prj.plc.stations = vec![own("CPU 1"), own("CPU 2"), Station { name: "ET 1".into(), kind: StationKind::IoDevice, controller: "CPU 2".into(), ..Default::default() }];
+    prj.plc_cards.insert(a.clone(), PlcCard { station: "CPU 1".into(), rack: "0".into(), slot: "4".into(), ..Default::default() });
+    prj.plc_cards.insert(b.clone(), PlcCard { station: "ET 1".into(), slot: "X2".into(), ..Default::default() });
+    // The second card has the addresses 10.0, 9.0 and so on.
+    let mut byte = 10;
+    for s in prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).filter(|s| s.tag == b) {
+        s.label = format!("I{byte}.0");
+        byte -= 1;
+    }
+    assert!(byte < 9, "the second card has several points");
+    let an = Analysis::build(&prj);
+    let cell = |filter: &str, formats: [&str; 4]| {
+        let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), sorts: vec![ReportSort { format: "byte".into(), descending: true }], ..plc_assignment() };
+        run(&prj, &an, &def).unwrap().rows
+    };
+    let second = cell("controller = \"CPU 2\"", ["card", "station", "slot", "address"]);
+    assert_eq!(second.len(), 10 - byte, "{second:?}");
+    assert_eq!(second[0], [b.as_str(), "ET 1", "X2", "I10.0"]);
+    assert_eq!(second[1][3], "I9.0", "by number");
+    assert_eq!(cell("byte >= 10", ["card", "byte", "bit", "data_type"]), [[b.as_str(), "10", "0", "Bool"]]);
+    let first = cell("rack = 0 and slot = 4", ["card", "station", "controller", "rack"]);
+    assert!(!first.is_empty() && first.iter().all(|r| *r == [a.as_str(), "CPU 1", "CPU 1", "0"]), "{first:?}");
+}
+
+#[test]
+fn an_unconnected_plc_channel_is_a_row_and_one_on_a_page_outside_the_analysis_is_none() {
+    use openecraft_core::model::page_types::PageType;
+    let mut prj = demo_project();
+    let (page, id) = run_alone(&prj, &plc_assignment()).unwrap().targets[0].expect("the demo has PLC channels");
+    let mut copy = prj.pages[page].symbols.iter().find(|s| s.id == id).unwrap().clone();
+    copy.id = prj.new_id();
+    copy.label = "I77.0".into();
+    let mut spare = prj.pages[page].clone();
+    (spare.id, spare.name) = (prj.new_id(), "spare".into());
+    (spare.symbols, spare.wires) = (vec![copy], Vec::new());
+    prj.pages.push(spare);
+    let unused = ReportDef { filter: "connected = \"\" and address = \"I77.0\"".into(), ..plc_assignment() };
+    let rows = |prj: &Project| {
+        let an = Analysis::build(prj);
+        assert_eq!(run(prj, &an, &plc_assignment()).unwrap().rows, table(prj, &an, ReportKind::PlcAssignment).rows);
+        run(prj, &an, &unused).unwrap().rows.len()
+    };
+    assert_eq!(rows(&prj), 1, "a channel without a connection");
+    prj.page_types.push(PageType { key: "draft".into(), base: "schematic".into(), ..Default::default() });
+    prj.pages.last_mut().unwrap().type_key = "draft".into();
+    assert_eq!(rows(&prj), 0, "its page is not analysed");
 }
