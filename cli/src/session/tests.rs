@@ -594,7 +594,7 @@ fn a_run_on_a_folder_the_editor_has_open_joins_it_and_its_steps_appear_in_the_ed
     // One journal: the editor's, with the run's step as its line (in the history after the fold the run's second
     // open asked for); the run wrote no history of its own.
     let segments = journal::segments(&openecraft_core::fsys::Native, &plant).unwrap();
-    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, &plant);
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, &plant);
     let lines: Vec<_> = segments.segments.iter().flat_map(|s| &s.lines).chain(history.iter().flat_map(|s| &s.lines)).collect();
     let sessions: std::collections::BTreeSet<&str> = lines.iter().map(|l| l.session.as_str()).collect();
     assert_eq!(sessions.len(), 1, "{sessions:?}");
@@ -687,7 +687,7 @@ fn a_run_that_joined_an_editor_joins_the_one_that_opens_the_folder_again_and_wri
     // Every step once in the history of the folder: the run kept only the one it wrote alone.
     let plant = dir.join("plant");
     let segments = journal::segments(&openecraft_core::fsys::Native, &plant).unwrap();
-    let history = openecraft_core::store::history::read(&openecraft_core::fsys::Native, &plant);
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, &plant);
     let from_run: Vec<String> = segments
         .segments
         .iter()
