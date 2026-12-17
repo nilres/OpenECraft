@@ -379,10 +379,19 @@ fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs(
     assert_eq!(table.rows.last().unwrap(), &vec!["Rows".to_string(), plain.rows.len().to_string()]);
     let r = p.report_of(&stored, "parts_by_number").unwrap();
     assert_eq!((r.run)(&stored, &an).unwrap().rows, table.rows);
-    // Without the plugin, and in the analysis without plugins, the report is not available: never the table without the step.
+    // Without the plugin, and in the analysis without plugins, the report names the missing step: never the table without it.
     let (bare, _) = setup();
-    assert!(bare.report_of(&stored, "parts_by_number").is_none() && bare.reports_of(&stored).iter().all(|r| r.name != "parts_by_number"));
-    assert!(openecraft_analysis::builtin_reports(&stored).iter().all(|r| r.name != "parts_by_number"));
+    for reports in [bare.reports_of(&stored), openecraft_analysis::builtin_reports(&stored)] {
+        let r = reports.iter().find(|r| r.name == "parts_by_number").expect("listed");
+        let t = (r.run)(&stored, &an).unwrap();
+        assert!(t.failed && t.rows.len() == 1 && t.rows[0][0].contains("count_rows"), "{:?}", t.rows);
+    }
+    let report = crate::output::find("report").unwrap();
+    let asked = serde_json::Map::from_iter([("kind".to_string(), json!("parts_by_number"))]);
+    let error = (report.run)(&bare, Some(&mut stored.clone()), &crate::Args(&asked), &mut crate::output::NoFiles).unwrap_err();
+    assert!(error.contains("count_rows"), "{error}");
+    def["code"] = json!("Not a name");
+    assert!(crate::builtin::step_testing::attempt(&p, &prj, "define_report", json!({ "definition": def.to_string() })).0.is_err());
     // A command that generates report blocks without the plugins keeps the pages of such a block.
     let mut placed = stored.clone();
     placed.report_blocks.push(ReportBlock { name: "Parts".into(), kind: ReportId::new("parts_by_number"), ..Default::default() });

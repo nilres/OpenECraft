@@ -18,15 +18,15 @@ use std::sync::Arc;
 
 /// The report definitions of a project as reports named by them, for
 /// [`openecraft_core::ext::Registry::report_source`]; `steps` are the code steps they may
-/// name; one that names a step none of them is is left out, as a report not available. A
-/// report looks its definition up by name in the project it runs on, so a later version of
-/// the project runs the later definition. One that does not run any more gives a table that
-/// says why: an error would be shown as an empty report.
+/// name. A report looks its definition up by name in the project it runs on, so a later
+/// version of the project runs the later definition. One that does not run (its formats, its
+/// step that no plugin has or that failed) gives a table that says why ([`Table::failed`]):
+/// an error would be shown as an empty report.
 pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
     prj.forms
         .report_defs
         .iter()
-        .filter(|d| !d.name.is_empty() && (d.code.is_empty() || steps.contains_key(&d.code)))
+        .filter(|d| !d.name.is_empty())
         .map(|d| {
             let (name, steps) = (d.name.clone(), steps.clone());
             let title = if d.title.is_empty() { d.name.clone() } else { d.title.clone() };
@@ -34,9 +34,12 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
                 name: d.name.clone(),
                 title: Text::Owned(title),
                 keywords: Vec::new(),
-                run: Arc::new(move |prj: &Project, an: &Analysis| match prj.forms.report_defs.iter().find(|d| d.name == name) {
-                    Some(d) => Ok(run_with(prj, an, d, &steps).unwrap_or_else(error_table)),
-                    None => Err(tr_fmt!("Unknown report: {}", name)),
+                run: Arc::new(move |prj: &Project, an: &Analysis| {
+                    let table = match prj.forms.report_defs.iter().find(|d| d.name == name) {
+                        Some(d) => run_with(prj, an, d, &steps),
+                        None => Err(tr_fmt!("Unknown report: {}", name)),
+                    };
+                    Ok(table.unwrap_or_else(error_table))
                 }),
                 reads: None,
                 areas: Vec::new(),
@@ -50,6 +53,7 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
 fn error_table(error: String) -> Table {
     let mut t = Table::new([tr_const!("Error")]);
     t.push(vec![error], None);
+    t.failed = true;
     t
 }
 
@@ -63,14 +67,39 @@ pub fn run_with(prj: &Project, an: &Analysis, def: &ReportDef, steps: &ReportSte
         return Ok(table);
     }
     match steps.get(&def.code) {
-        Some(step) => step(prj, an, table),
+        Some(step) => fitted(&def.code, step(prj, an, table)?, prj.pages.len()),
         None => Err(tr_fmt!("Unknown report step: {}", def.code)),
     }
+}
+
+/// The table of code step `step` as the views may read it: every row as long as the headers (one with more values is
+/// refused: they would be lost), a width per column, a target per row on a page there is, and no column beyond the last.
+fn fitted(step: &str, mut t: Table, pages: usize) -> Result<Table, String> {
+    let n = t.headers.len();
+    if let Some(row) = t.rows.iter().find(|r| r.len() > n) {
+        return Err(tr_fmt!("The report step {} gave a row with {} values for {} columns", step, row.len(), n));
+    }
+    t.rows.iter_mut().for_each(|r| r.resize(n, String::new()));
+    t.widths.resize(n, 1.0);
+    t.widths.iter_mut().filter(|w| !w.is_finite() || **w <= 0.0).for_each(|w| *w = 1.0);
+    t.targets.resize(t.rows.len(), None);
+    t.targets.iter_mut().filter(|t| t.is_some_and(|(page, _)| page >= pages)).for_each(|t| *t = None);
+    t.sum_rows = t.sum_rows.min(t.rows.len());
+    for columns in [&mut t.tag_columns, &mut t.device_link_columns, &mut t.on_demand, &mut t.not_summed] {
+        columns.retain(|c| *c < n);
+    }
+    t.units.retain(|(value, unit)| *value < n && *unit < n);
+    t.tree_column = t.tree_column.filter(|c| *c < n);
+    t.depth.resize(if t.tree_column.is_some() { t.rows.len() } else { 0 }, 0);
+    Ok(t)
 }
 
 /// The table of a report definition without its code step; a format that does not parse or names a property that
 /// the objects of the root do not have is refused.
 pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
+    if let Some(name) = def.unknown() {
+        return Err(tr_fmt!("The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version", name));
+    }
     for f in def.formats().filter(|f| !f.trim().is_empty()) {
         let of_root = PropDef { class: def.root.class(), ..PropDef::default() };
         if let Some(error) = check_def_with(prj, &of_root, f, &SetSizes::default()).errors.into_iter().next() {
@@ -84,7 +113,7 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
             Err(e) => Value::Error(describe(text, &e)),
         }
     };
-    let mut rows = objects(prj, def.root)
+    let mut rows = objects(prj, &def.root)
         .into_iter()
         .filter(|(obj, _)| def.filter.trim().is_empty() || eval(obj, &def.filter).truth())
         .map(|(obj, target)| {
@@ -121,14 +150,14 @@ pub fn run(prj: &Project, def: &ReportDef) -> Result<Table, String> {
             return String::new();
         }
         let values = || objs.iter().map(|o| eval(o, &c.format));
-        match c.aggregate {
+        match &c.aggregate {
             None if total => String::new(),
             None => objs.first().map(|o| eval(o, &c.format).text()).unwrap_or_default(),
             Some(Aggregate::List) => {
                 let mut seen: HashSet<String> = HashSet::new();
                 items(values()).iter().filter(|v| seen.insert(key(v))).map(Value::text).collect::<Vec<_>>().join(", ")
             }
-            Some(a) => combine(a, values().collect()).text(),
+            Some(a) => combine(a.clone(), values().collect()).text(),
         }
     };
     let mut cells: Vec<Vec<String>> = groups.iter().map(|(_, objs)| def.columns.iter().map(|c| cell(c, objs, false)).collect()).collect();
@@ -195,13 +224,14 @@ fn key(v: &Value) -> String {
 }
 
 /// The objects of a kind in the order of the project, each with the place a row jumps to.
-fn objects(prj: &Project, root: ReportRoot) -> Vec<(Object, Option<(usize, u64)>)> {
+fn objects(prj: &Project, root: &ReportRoot) -> Vec<(Object, Option<(usize, u64)>)> {
     match root {
         ReportRoot::Page => prj.pages.iter().enumerate().map(|(i, p)| (Object::Page(p.id), Some((i, 0)))).collect(),
         ReportRoot::Function => prj.pages.iter().enumerate().flat_map(|(i, p)| p.symbols.iter().map(move |s| (Object::Function(s.id), Some((i, s.id))))).collect(),
         ReportRoot::Device => prj.all_tags().into_iter().map(|t| (Object::Device(t), None)).collect(),
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
         ReportRoot::Part => prj.parts.iter().map(|p| (Object::Part(p.number.clone()), None)).collect(),
+        ReportRoot::Unknown(_) => Vec::new(),
     }
 }
 

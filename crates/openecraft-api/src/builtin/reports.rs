@@ -143,6 +143,10 @@ fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if openecraft_core::model::ReportId::new(&def.name).builtin().is_some() || is_fixed(&def.name) {
         return Err(tr_fmt!("{} is the name of a built-in report", def.name));
     }
+    // Whether a plugin has the step is not known here: the report says so while none has it.
+    if !def.code.is_empty() && !crate::is_snake_case(&def.code) {
+        return Err(tr_fmt!("Unknown report step: {}", def.code));
+    }
     openecraft_analysis::report_def::run(ctx.project(), &def)?;
     ctx.edit(|prj| {
         let defs = &mut prj.forms.report_defs;

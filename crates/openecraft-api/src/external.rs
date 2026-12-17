@@ -205,6 +205,25 @@ fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
     Ok(table)
 }
 
+/// The table of a `report_step` answer. The widths, the total rows and the columns they do not sum are those the answer
+/// gives, else those of the table `sent` as long as the columns are the same.
+fn step_table(sent: &Table, answer: Value, pages: usize) -> Result<Table, String> {
+    fn given<T: for<'a> Deserialize<'a>>(answer: &Value, key: &str) -> Result<Option<T>, String> {
+        answer.get(key).filter(|v| !v.is_null()).cloned().map(decode).transpose()
+    }
+    let widths: Option<Vec<f32>> = given(&answer, "widths")?;
+    let sum_rows: Option<usize> = given(&answer, "sum_rows")?;
+    let not_summed: Option<Vec<usize>> = given(&answer, "not_summed")?;
+    let mut t = report_table(answer, pages)?;
+    let same = t.header_texts() == sent.header_texts();
+    if let Some(widths) = widths.or_else(|| same.then(|| sent.widths.clone())) {
+        t.widths = widths;
+    }
+    t.sum_rows = sum_rows.unwrap_or(if same { sent.sum_rows } else { 0 });
+    t.not_summed = not_summed.unwrap_or_else(|| if same { sent.not_summed.clone() } else { Vec::new() });
+    Ok(t)
+}
+
 #[derive(Deserialize)]
 struct CommandDesc {
     name: String,
@@ -560,7 +579,11 @@ impl Plugin for External {
             let (t, name) = (self.transport.clone(), s.name.clone());
             reg.report_step(s.name.clone(), text(s.title, &s.name), move |prj, _, table| {
                 let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
-                report_table(ask(&t, json!({ "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(&table), "project": project_value(prj)? }))?, prj.pages.len())
+                let request = json!({
+                    "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(&table),
+                    "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed, "project": project_value(prj)?
+                });
+                step_table(&table, ask(&t, request)?, prj.pages.len())
             });
         }
         for e in desc.exporters {

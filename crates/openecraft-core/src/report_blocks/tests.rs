@@ -101,6 +101,43 @@ fn frozen_tables_keep_where_their_rows_lead() {
 }
 
 #[test]
+fn a_failed_report_keeps_the_pages_of_its_block_and_shows_why_on_each() {
+    let reports = |failed: bool| {
+        let mut reg = crate::ext::Registry::default();
+        reg.report("of_plugin", "Of a plugin", move |_: &Project, _: &Analysis| {
+            let mut t = Table::new([if failed { "Error" } else { "Name" }]);
+            if failed {
+                t.push(vec!["no answer".into()], None);
+            } else {
+                (0..25).for_each(|i| t.push(vec![format!("row {i}")], None));
+            }
+            t.failed = failed;
+            Ok(t)
+        });
+        reg.reports
+    };
+    let mut prj = demo_project();
+    let kind = ReportId::new("of_plugin");
+    prj.forms.reports.insert(kind, ReportForm { rows: 10, columns: vec!["Name".into()], ..Default::default() });
+    prj.report_blocks.push(ReportBlock { name: "Names".into(), kind, auto: true, ..Default::default() });
+    let ids = |prj: &Project| report_pages(prj, Some("Names")).into_iter().map(|i| prj.pages[i].id).collect::<Vec<_>>();
+    generate_all_with(&mut prj, reports(false)).unwrap();
+    let pages = ids(&prj);
+    assert!(pages.len() > 1);
+
+    let mut an = Analysis::build(&prj);
+    an.set_reports(reports(true));
+    assert!(!outdated(&prj, &an), "a block that follows the project does not follow a failure");
+    for i in report_pages(&prj, Some("Names")) {
+        assert_eq!(page_table(&prj, &an, i).unwrap().rows, [["no answer"]], "every page says why");
+    }
+    let done = generate_blocks(&mut prj, &an, &["Names".to_string()]).unwrap();
+    assert_eq!((done.blocks.len(), done.skipped), (0, vec!["Names".to_string()]));
+    generate_all_with(&mut prj, reports(true)).unwrap();
+    assert_eq!(ids(&prj), pages);
+}
+
+#[test]
 fn a_level_holds_the_blocks_at_and_below_it() {
     let block = |function: &str, location: &str| ReportBlock { function: function.into(), location: location.into(), ..Default::default() };
     let a1 = BlockLevel::new("=A1", "");

@@ -156,6 +156,54 @@ fn a_stored_definition_that_does_not_run_any_more_says_why() {
     let table = an.report(&prj, ReportId::new("old")).unwrap();
     assert_eq!(table.header_keys(), ["Error"]);
     assert!(table.rows.len() == 1 && table.rows[0][0].contains("user.gone"), "{:?}", table.rows);
+    assert!(table.failed, "report blocks keep their pages");
+}
+
+#[test]
+fn a_definition_of_a_newer_version_is_kept_as_it_is_and_says_so() {
+    let mut prj = demo_project();
+    let count = ReportColumn { aggregate: Some(Aggregate::Count), ..col("Pages", "", 1.0) };
+    let def = |name: &str| ReportDef { name: name.into(), columns: vec![count.clone()], ..ReportDef::default() };
+    prj.forms.report_defs = vec![def("known"), def("root"), def("aggregate")];
+    let mut file: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
+    let defs = &mut file["forms"]["report_defs"];
+    assert_eq!((defs[0]["root"].as_str(), defs[0]["columns"][0]["aggregate"].as_str()), (Some("page"), Some("count")));
+    defs[1]["root"] = "galaxy".into();
+    defs[2]["columns"][0]["aggregate"] = "median".into();
+    let read = Project::from_json(&file.to_string()).expect("the rest of the project opens");
+    let [known, root, aggregate] = &read.forms.report_defs[..] else { panic!("three definitions") };
+    assert_eq!((&known.root, &known.columns[0].aggregate), (&ReportRoot::Page, &Some(Aggregate::Count)));
+    assert!(run(&read, known).is_ok());
+    assert!(run(&read, root).unwrap_err().contains("galaxy"));
+    assert!(run(&read, aggregate).unwrap_err().contains("median"));
+    let saved: serde_json::Value = serde_json::from_str(&read.to_json()).unwrap();
+    assert_eq!(saved["forms"]["report_defs"], file["forms"]["report_defs"], "saved as they were");
+}
+
+#[test]
+fn the_table_of_a_code_step_fits_its_columns_or_is_refused() {
+    use openecraft_core::ext::ReportStepFn;
+    let prj = demo_project();
+    let an = Analysis::build(&prj);
+    let def = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], code: "odd".into(), ..ReportDef::default() };
+    let with = |step: Arc<ReportStepFn>| run_with(&prj, &an, &def, &ReportSteps::from([("odd".to_string(), step)]));
+    let t = with(Arc::new(|prj: &Project, _: &Analysis, mut t: Table| {
+        t.headers.push("More".into());
+        t.targets = vec![Some((prj.pages.len(), 0)), Some((0, 0))];
+        (t.sum_rows, t.not_summed, t.tag_columns) = (1000, vec![1, 2], vec![7]);
+        Ok(t)
+    }))
+    .unwrap();
+    assert!(t.rows.len() > 2 && t.rows.iter().all(|r| r.len() == 2));
+    assert_eq!((t.widths.len(), t.targets.len(), t.sum_rows), (2, t.rows.len(), t.rows.len()));
+    assert_eq!((t.targets[0], t.targets[1]), (None, Some((0, 0))), "a page the project does not have");
+    assert_eq!((t.not_summed, t.tag_columns), (vec![1], Vec::new()));
+    let error = with(Arc::new(|_: &Project, _: &Analysis, mut t: Table| {
+        t.rows[0].push("lost".into());
+        Ok(t)
+    }))
+    .unwrap_err();
+    assert!(error.contains("odd"), "{error}");
 }
 
 #[test]

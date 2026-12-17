@@ -40,6 +40,9 @@ pub struct Table {
     /// (value column, unit column): prices in the currency of their unit price. Totals
     /// add up the values of each unit apart.
     pub units: Vec<(usize, usize)>,
+    /// The one row says why the report has no table now (a definition that does not run, a code step
+    /// whose plugin is missing or failed): report blocks keep their pages meanwhile.
+    pub failed: bool,
 }
 
 impl Table {

@@ -530,6 +530,9 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
     let mut an = Analysis::build(prj);
     an.set_reports(reports);
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
+    if table.failed {
+        return Err(table.rows.into_iter().flatten().collect::<Vec<_>>().join(" "));
+    }
     let mut unknown: Vec<String> = Vec::new();
     let form = a.str("scheme").map(|name| prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).map(|s| &s.form).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))).transpose()?;
     // Without a scheme: the report's columns, without the part data only schemes show.
