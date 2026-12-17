@@ -653,7 +653,7 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
         }
         ReportKind::TerminalConnections => terminal_table(prj, &an.connections),
         ReportKind::PinConnections => pin_table(prj, &an.connections),
-        ReportKind::DeviceConnections => device_table(prj, &an.index, &an.connections),
+        ReportKind::DeviceConnections => device_table(prj, &an.connections),
         ReportKind::CableConnections => cable_table(prj, &an.connections),
         _ => panic!("{k:?} is shipped: write down its table here"),
     }
@@ -723,10 +723,14 @@ fn pin_table(prj: &Project, conns: &[Connection]) -> Table {
     t
 }
 
-fn device_table(prj: &Project, idx: &Index, conns: &[Connection]) -> Table {
+fn device_table(prj: &Project, conns: &[Connection]) -> Table {
     use openecraft_core::symbols::Func;
     let mut t = point_columns([("Device", 0.8), ("Connection point", 0.8), ("Function", 1.2)]);
-    for tag in idx.sorted_tags() {
+    // The devices of the analysed pages, an analysed type of overview page too.
+    let mut tags: Vec<String> = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| p.symbols.iter().map(|s| s.tag.clone())).filter(|t| !t.is_empty()).collect();
+    tags.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b));
+    tags.dedup();
+    for tag in &tags {
         for (page, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for (sym, s) in pg.symbols.iter().enumerate().filter(|(_, s)| &s.tag == tag) {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
@@ -880,7 +884,8 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     assert_eq!(keys.iter().filter(|k| **k == "2").count(), 3, "two clamps outside, one wire inside: {keys:?}");
     assert!(keys.contains(&"98") && keys.contains(&"5") && keys.contains(&"5@2") && !keys.contains(&"99"), "{keys:?}");
     assert_eq!(cells(&terminals, "1", [0, 2, 3]), [["-X1", "", ""]], "a terminal without a wire");
-    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["External", "=+24V", ""], ["Internal", "-K1:A1", "-W1"]]);
+    // A potential is no wire end of a connection (netlist::connections): the external side fed by +24V has none.
+    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["Internal", "-K1:A1", "-W1"]]);
     let pins = rows(ReportKind::PinConnections);
     assert_eq!(cells(&pins, "2", [0, 2, 3]), [["-X10", "Socket side", "-K7:A2"], ["-X10", "Pin side", "-K8:A1"]], "both halves of a pin");
     assert_eq!(cells(&pins, "3", [0, 2, 3]), [["-X10", "", ""]]);
