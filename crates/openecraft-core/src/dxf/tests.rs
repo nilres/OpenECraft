@@ -274,12 +274,12 @@ fn a_filled_arrow_head_is_a_solid_in_dxf() {
     let mut prj = crate::model::Project::default();
     let id = prj.new_id();
     let line = crate::model::Shape { id, a: P { x: 20.0, y: 20.0 }, b: P { x: 60.0, y: 20.0 }, ..Default::default() };
-    prj.pages[0].shapes.push(line);
+    prj.pages[0].graphics_mut().shapes_mut().push(line);
     let solids = |prj: &crate::model::Project| {
         let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
         pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
     };
     assert_eq!(solids(&prj), 0);
-    prj.pages[0].shapes[0].end_arrow = crate::model::LineEnd::Filled;
+    prj.pages[0].graphics_mut().shapes_mut()[0].end_arrow = crate::model::LineEnd::Filled;
     assert_eq!(solids(&prj), 1);
 }
