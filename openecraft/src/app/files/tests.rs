@@ -1014,3 +1014,34 @@ fn discard_changes_takes_them_out_of_the_journal() {
     app.discard_changes(&ctx, false);
     assert!(app.discard.pending().is_none() && segments() == 0);
 }
+
+/// Save as of a project whose folder waits for the answer about the newest file format leaves that
+/// folder in its format: the consent to write the new one first is none for it.
+#[test]
+fn save_as_leaves_the_folder_that_was_not_to_be_raised_as_it_is() {
+    use openecraft_core::fsys::Native;
+    use openecraft_core::model::{Project, SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::store::{layout, ProjectFolderStore};
+    let dir = std::env::temp_dir().join(format!("openecraft-raise-save-as-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let [before, copy] = ["plant", "copy"].map(|name| dir.join(name).join(format!("{name}.oecproj")));
+    ProjectFolderStore::create(&before, &Project::default()).unwrap();
+    let (mut app, ctx) = app();
+    app.replace_project(ProjectFolderStore::open(&before).unwrap().load().unwrap().project, Some(before.display().to_string()));
+    assert!(app.session.is_host());
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    assert!(!app.session.fold_committed() && app.session.take_raise(), "asked; the user cancels");
+    ProjectFolderStore::create(&copy, &app.session.prj).unwrap();
+    app.saved(&ctx, Ok(Some((copy.display().to_string(), 0))));
+    let formats = || [&before, &copy].map(|manifest| layout::format_on_disk(&Native, manifest));
+    assert_eq!(formats(), [Some(FORMAT), Some(NEWEST_FORMAT)]);
+    // The new folder asks nothing.
+    app.session.prj.test_edit().info.name = "Edited".into();
+    app.session.commit(true);
+    app.session.fold_now();
+    assert!(!app.session.take_raise() && !app.session.dirty());
+    assert_eq!(formats()[0], Some(FORMAT));
+    drop(app);
+    let _ = std::fs::remove_dir_all(&dir);
+}
