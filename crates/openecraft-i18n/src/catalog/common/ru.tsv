@@ -603,6 +603,7 @@ Previous page	Предыдущий лист
 Price	Цена
 Price unit	Единица цены
 Privacy	Конфиденциальность
+Problem	Проблема
 Problems	Проблемы
 Process engineering	Технология процессов
 Product	Продукт
@@ -876,6 +877,7 @@ Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
 Unknown property: {}	Неизвестное свойство: {}
 Unknown report scheme: {}	Неизвестная схема отчёта: {}
+Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
 Unknown segment	Неизвестный сегмент
