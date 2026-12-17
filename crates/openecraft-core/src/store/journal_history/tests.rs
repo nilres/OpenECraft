@@ -216,6 +216,9 @@ fn the_revision_lines_of_the_library_items_share_the_folder_and_are_no_error_of_
     // A segment of the library items' writer (plan 3.13): no header, lines of its own form.
     let library = r#"{"v":1,"copy":"0a0b0c0d","seq":1,"client":"12","session":"0a0b0c0d-s1","time":"2026-12-03T00:00:00.000Z","front_end":"editor","author":"x","command":"save","library":[{"kind":"symbol","id":"s1","key":"user:x","hash":"h1","prev":[]}]}"#;
     fs.write(&dir().join("history/12/2026-12-03-0a0b0c0d-s1.jsonl"), format!("{library}\n").as_bytes()).unwrap();
+    // A sync as the first save of a session: the copied line comes first.
+    let copied = format!(r#"{{"v":1,"copy":"0a0b0c0d","seq":2,"copied":{}}}"#, library.replace("0a0b0c0d", "bbbb0000").replace("h1", "h0"));
+    fs.write(&dir().join("history/12/2026-12-03-0a0b0c0d-s2.jsonl"), format!("{copied}\n").as_bytes()).unwrap();
     assert!(check(&fs, dir()).is_empty());
     assert_eq!(ordered(&read(&fs, dir())).len(), 1);
     let items = super::super::history::library(&fs, dir());

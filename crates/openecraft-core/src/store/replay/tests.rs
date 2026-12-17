@@ -61,6 +61,25 @@ fn the_lines_after_the_folded_number_are_replayed_in_their_order() {
 }
 
 #[test]
+fn discarded_segments_go_but_those_of_other_clients_and_folded_lines_stay() {
+    let (fs, manifest, prj) = folder();
+    let dir = manifest.parent().unwrap();
+    let (page, name) = (prj.pages[0].id, prj.pages[0].name.clone());
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    write_segment(&fs, dir, "1-2026-12-03-a1b2.jsonl", &rename(5, page, &name, "B"));
+    write_segment(&fs, dir, "1-2026-12-03-a1b2-1.jsonl", &(rename(4, page, "x", "y") + &rename(6, page, "B", "C")));
+    write_segment(&fs, dir, "2-2026-12-03-c3d4.jsonl", &rename(7, page, &name, "Theirs"));
+    write_segment(&fs, dir, "1-2026-12-03-e5f6.jsonl", &rename(8, page, "C", "D"));
+    let from_run = rename(10, page, "C", "D").replace(r#""front_end":"editor""#, r#""front_end":"cli""#);
+    write_segment(&fs, dir, "1-2026-12-03-e5f6-1.jsonl", &(rename(9, page, "B", "C") + &from_run));
+    let names = ["1-2026-12-03-a1b2.jsonl", "1-2026-12-03-a1b2-1.jsonl", "2-2026-12-03-c3d4.jsonl", "1-2026-12-03-e5f6-1.jsonl"].map(String::from);
+    assert_eq!(discard_replayed(&*fs, dir, &names, 1, &BTreeSet::new()), 1);
+    assert_eq!(fs.read(&dir.join(journal::DIR).join("1-2026-12-03-e5f6-1.jsonl")).unwrap(), from_run.as_bytes(), "the line of a command line run stays");
+    let left: Vec<String> = journal::segments(&*fs, dir).unwrap().segments.into_iter().map(|s| s.name).collect();
+    assert_eq!(left, ["1-2026-12-03-a1b2-1.jsonl", "1-2026-12-03-e5f6.jsonl", "1-2026-12-03-e5f6-1.jsonl", "2-2026-12-03-c3d4.jsonl"], "a folded line, a segment not replayed and another client");
+}
+
+#[test]
 fn a_folder_without_a_journal_has_nothing_to_replay() {
     let (fs, manifest, _) = folder();
     let pending = pending(&*fs, manifest.parent().unwrap()).unwrap();
