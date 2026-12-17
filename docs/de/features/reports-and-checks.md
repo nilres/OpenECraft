@@ -83,7 +83,8 @@ Fehlerstromschutzschalters abschaltet; auf der Seite mit Linien von Zweig zu Zwe
 gezeichnet, die BMK direkt hinter den Linien. Ein Betriebsmittel, das in keinem Schrank sitzt, gehört zum Verteiler
 der Betriebsmittel mit gleicher Funktion und gleichem Ort, die dort sitzen. Jede Zeile nennt die Art (Sicherungsautomat,
 Sicherung, Motorschutzschalter, FI/LS-Schalter für einen Leitungsschutzschalter mit
-Fehlerstromfunktion, Brandschutzschalter (AFDD) über die technischen
+Fehlerstromfunktion in seinem Artikel oder mit der Funktionsdefinition eines
+FI/LS-Schalters, auch an einem eigenen Symbol, Brandschutzschalter (AFDD) über die technischen
 Daten `Arc fault detection: yes` seines Artikels (z. B. `GEN.AFDD-MCB-1PN-B16`, ein
 Leitungsschutzschalter mit Fehlerlichtbogen-Erkennung; `no` geht vor die Beschreibung)
 oder bei Artikeln ohne sie `AFDD` / `arc fault` in Beschreibung oder technischen Daten,

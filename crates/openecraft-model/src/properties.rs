@@ -830,6 +830,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
+        crate::functions::settle_kind(&prj.symbol_table(), f);
         // Pairs written right are normalised; others stay as written, marked where shown.
         if let Ok(t) = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)) {
             f.through = t;

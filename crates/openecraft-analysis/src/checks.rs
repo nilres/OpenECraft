@@ -538,7 +538,7 @@ fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index
             *spare.entry(f.kind).or_default() += r.quantity() as usize;
         }
     }
-    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::parts::kind_of_symbol(&s.sym));
+    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::functions::kind_of(prj, s));
     mains
         .iter()
         .filter(|l| match kind(l).and_then(|k| spare.get_mut(&k)).filter(|n| **n > 0) {
@@ -553,7 +553,7 @@ fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index
 }
 
 fn poles_of_one_device(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]) -> bool {
-    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::parts::kind_of_symbol(&s.sym));
+    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::functions::kind_of(prj, s));
     let Some(first) = mains.first().and_then(kind) else { return false };
     let provided = openecraft_core::parts::available_functions(prj, None, tag).iter().filter(|f| f.kind == first).count();
     mains.iter().all(|l| kind(l) == Some(first)) && provided >= mains.len()

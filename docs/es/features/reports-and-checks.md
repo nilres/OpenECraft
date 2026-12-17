@@ -82,7 +82,8 @@ corta la apertura de un diferencial; en la página, dibujado con líneas de rama
 las referencias justo después de las líneas. Un dispositivo que no está en ningún armario pertenece al cuadro
 de los dispositivos de la misma función y ubicación que sí lo están. Cada fila indica la clase (interruptor
 automático, fusible, guardamotor, interruptor diferencial combinado para un automático
-con función diferencial, detector de arco eléctrico (AFDD) por los datos técnicos
+con función diferencial en su artículo o con la definición de función de un interruptor
+diferencial combinado, también en un símbolo propio, detector de arco eléctrico (AFDD) por los datos técnicos
 `Arc fault detection: yes` de su artículo (p. ej. `GEN.AFDD-MCB-1PN-B16`, un interruptor
 automático con detección de arco; `no` prevalece sobre la descripción) o, para
 artículos sin ellos, `AFDD` / `arc fault` en la descripción o los datos técnicos, interruptor diferencial, protector contra

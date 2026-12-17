@@ -72,7 +72,8 @@ the schematic, so that it shows what switching off a residual current device cut
 on a page drawn with lines from branch to branch, the tags right after the lines. A device not placed in a cabinet belongs to the
 board of the devices of the same function and location that are.
 Each row has the kind (circuit breaker, fuse, motor protection switch, RCBO for a
-breaker with a residual current function, arc fault detection device by the tech data
+breaker with a residual current function in its part or with the function definition of an
+RCBO, also on a symbol of your own, arc fault detection device by the tech data
 `Arc fault detection: yes` of its part (e.g. `GEN.AFDD-MCB-1PN-B16`, a circuit breaker
 with arc fault detection; `no` overrides the description) or, for parts without it,
 `AFDD` / `arc fault` in the description or tech data, residual current device, surge protective device, main switch, switch),

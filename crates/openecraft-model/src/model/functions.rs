@@ -44,6 +44,11 @@ pub struct FunctionDef {
     /// cross-section. `None`: as the kind has it (`functions::passes_potential_by_default`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pass_potential: Option<bool>,
+    /// A circuit breaker with a residual current release (RCBO): the residual current device of
+    /// its own circuit (`functions::residual_release`). `None`: as the built-in definition of
+    /// its symbol has it, also in a definition stored before the field.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub residual_release: Option<bool>,
     #[serde(skip)]
     pub builtin: bool,
 }
