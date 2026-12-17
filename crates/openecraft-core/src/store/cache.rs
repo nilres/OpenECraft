@@ -61,7 +61,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 2;
+pub const FORMAT: u32 = 3;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
@@ -146,6 +146,15 @@ pub struct Files {
     pub documents: BTreeSet<String>,
 }
 
+/// The project of a cache ([`Cached::project`]).
+pub struct Decoded {
+    pub project: Project,
+    /// The embedded files read (`documents/<name>`).
+    pub named: BTreeSet<String>,
+    /// The graphics files not joined, by page: hash and content.
+    pub drawn: BTreeMap<u64, (String, Vec<u8>)>,
+}
+
 /// A cache read and checked: its header fits this build, the folder and the user.
 pub struct Cached {
     pub files: Files,
@@ -218,12 +227,13 @@ impl Cached {
     /// The project of the sections with the graphics files of its pages and the embedded
     /// files it names, read from the folder `dir`: a graphics file must hold the hash of its
     /// stamp. An embedded file that is not there is left out (`sections::decode` fails for
-    /// one the project needs). Also gives the embedded files read (`documents/<name>`). What
-    /// normalising the project derives is taken from its index when the cache has one
-    /// (`storage::indexes::NORMALISED`).
-    pub fn project(&self, fs: &dyn FileSystem, dir: &Path) -> Result<(Project, BTreeSet<String>), String> {
+    /// one the project needs). Also gives the embedded files read (`documents/<name>`).
+    /// `on_disk`: the graphics files are checked and given back ([`Decoded`]) instead of joined, for
+    /// pages kept on disk (plan 3.27, section 6). What normalising the project derives is taken
+    /// from its index when the cache has one (`storage::indexes::NORMALISED`).
+    pub fn project(&self, fs: &dyn FileSystem, dir: &Path, on_disk: bool) -> Result<Decoded, String> {
         let normalised = indexes::find(&self.indexes().collect::<Vec<_>>(), &indexes::NORMALISED);
-        self.project_with(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, normalised)
+        self.project_with(fs, dir, &self.sections().collect::<Vec<_>>(), &self.files.stamps, &self.files.documents, on_disk, normalised)
     }
 
     /// The sections of this cache, by name, in their order: [`sections::REST`], then the pages.
@@ -245,12 +255,13 @@ impl Cached {
     /// graphics files holding the hashes of the stamps `stamps`, the sections naming the
     /// embedded files `documents`: those of the cache with the files changed since applied
     /// (plan 3.27, section 3). The project is normalised: changed files feed every index.
-    pub fn project_of(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>) -> Result<(Project, BTreeSet<String>), String> {
-        self.project_with(fs, dir, sections, stamps, documents, None)
+    pub fn project_of(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool) -> Result<Decoded, String> {
+        self.project_with(fs, dir, sections, stamps, documents, on_disk, None)
     }
 
     /// [`Cached::project_of`], normalised unless the index `normalised` fits.
-    fn project_with(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, normalised: Option<&[u8]>) -> Result<(Project, BTreeSet<String>), String> {
+    #[allow(clippy::too_many_arguments)]
+    fn project_with(&self, fs: &dyn FileSystem, dir: &Path, sections: &[(&str, &[u8])], stamps: &Table, documents: &BTreeSet<String>, on_disk: bool, normalised: Option<&[u8]>) -> Result<Decoded, String> {
         let drawn: Vec<(String, String)> = sections
             .iter()
             .filter(|(name, _)| *name != sections::REST)
@@ -266,7 +277,29 @@ impl Cached {
                 Ok((page.clone(), content))
             })
         });
-        let drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
+        let mut drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
+        let mut apart = BTreeMap::new();
+        if on_disk {
+            for (section, content) in std::mem::take(&mut drawn) {
+                let Some(id) = sections::page_id(&section) else { continue };
+                // A field this version does not know is kept by the read of the files only
+                // (`graphics::join_into`), as when the drawings are joined (`graphics::read_into`).
+                if graphics::unknown_fields(&content) {
+                    return Err(format!("{section}: a drawing with other fields"));
+                }
+                let hash = stamps.get(&graphics::path(id)).map(|stamp| stamp.hash.clone()).unwrap_or_default();
+                apart.insert(id, (hash, content));
+            }
+            // The embedded files of the drawings are read with them; one gone is a miss, as when
+            // the drawings are joined.
+            let gone = apart.values().flat_map(|(_, content)| storage::named_embedded(content)).find(|path| {
+                let name = path.strip_prefix(storage::EMBEDDED).unwrap_or(path);
+                !storage::is_embedded_name(name) || !fs.is_file(&dir.join(super::layout::DOCUMENTS).join(name))
+            });
+            if let Some(path) = gone {
+                return Err(format!("{path} gone or named otherwise"));
+            }
+        }
         let mut named: BTreeSet<String> = documents.clone();
         for content in drawn.values() {
             named.extend(storage::named_embedded(content));
@@ -283,7 +316,8 @@ impl Cached {
         if !normalised.is_some_and(|index| crate::phases::time("indexes", || indexes::Normalised::take(index, &mut project))) {
             project.normalize();
         }
-        Ok((project, documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect()))
+        let named = documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect();
+        Ok(Decoded { project, named, drawn: apart })
     }
 
     /// Writes this cache again with the files `files` (stamps taken anew, the same hashes) and
@@ -302,21 +336,20 @@ impl Cached {
     }
 }
 
-/// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
-/// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
-/// Returns whether it was written: a project whose pages share an id has none, nor one with
-/// an embedded file the files hold under another name than its content gives. The open-time
-/// indexes of `prj` are written after the sections (`storage::indexes`).
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files) -> Result<bool, String> {
-    let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
-    // A document read from a file of another name than its content gives
-    // (`storage::embedded_path`), which the cache would look for: none.
+/// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
+/// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
+/// and a rename. Returns whether it was written: not when a section names an embedded file
+/// that is not among the files. The open-time indexes `built` (`storage::indexes::build` of
+/// the project the sections encode, none for sections of the files as they stand) are
+/// written after the sections.
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, files: Files) -> Result<bool, String> {
+    // A document the folder does not hold under the name of the section: the cache would
+    // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
     if !encoded.documents.iter().all(read) {
         return Ok(false);
     }
     let files = Files { documents: encoded.documents, ..files };
-    let built = indexes::build(prj);
     let parts: Vec<(&str, &[u8])> = encoded.sections.iter().chain(&built).map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
     write_parts(fs, dir, ctx, folder_layout, CODEC, &files, &parts)?;
     Ok(true)
