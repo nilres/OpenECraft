@@ -149,7 +149,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
-  cuadro de ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  cuadro de ajustes seguirán. `project.active_representation_types` enumera los tipos de representación que
+  usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
+  un símbolo de otro tipo no se puede colocar con `place_function` ni `move_placement`, y una
+  comprobación avisa de los ya dibujados. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - **Espacios de trabajo**: los espacios de trabajo guardados del editor van a un archivo
   con *Ver › Espacios de trabajo › Exportar espacios de trabajo…* y vuelven en otro
@@ -478,7 +481,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   palabras de una consulta), `describe_tool` (descripción y parámetros) y `call_tool`
   (llama a cualquier herramienta por su nombre). Los nombres separados por comas eligen
   otras herramientas, `parts_*` todas las herramientas que empiezan por `parts_`, `*` todas
-  (p. ej. `core,panel*,parts_*`).
+  (p. ej. `core,panel*,parts_*`). Nombrar herramientas limita el servidor a ellas:
+  `find_tools`, `describe_tool` y `call_tool` entonces solo encuentran, describen y
+  llaman a las herramientas nombradas. El servidor habla la revisión MCP sin estado
+  `2026-07-28` (`server/discover`, sin saludo inicial) y las revisiones con saludo
+  `2025-11-25`, `2025-06-18`, `2025-03-26` y `2024-11-05`.
 - Cada herramienta del servidor MCP tiene un título (su nombre en palabras) y anotaciones,
   según las cuales un cliente decide si pregunta a su usuario antes de una llamada:
   `readOnlyHint` para una herramienta que no cambia nada del proyecto (`list_…`, `get_…`, `check`,

@@ -105,7 +105,7 @@ fn header(prj: &Project) -> Project {
         strips: _, plugs: _, plc_cards: _, plc: _, revisions: _, harnesses: _, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops: _, languages,
         wiring_marks: _, mounting_marks: _, preplanning: _, structures, page_templates, page_types, layers, default_layers, plot_table, workflow, baselines: _, review: _, inspection: _,
         electrical, grid, property_db, accept_properties_from_macros, field: _, subprojects: _, model_options, xref, check_settings, protection: _, integration, clients, names: _,
-        stored_names: _, library_ids, standards, property_rows, simulation: _, next_id, client, id_floor, symbol_cache: _, extra,
+        stored_names: _, library_ids, standards, property_rows, simulation: _, next_id, client, id_floor, symbol_cache: _, function_places: _, extra,
     } = prj;
     let mut out = Project {
         format: *format,
