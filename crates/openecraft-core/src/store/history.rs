@@ -1,387 +1,899 @@
-//! The history of a project folder (plan 3.26 PR 4): the folded lines of the operation
-//! journal, kept in `history/`, which is committed to git. A segment holds the lines of one
-//! client, editing session and day (UTC), `history/<client>/<YYYY-MM-DD>-<session>.jsonl`,
-//! and is appended only by that session ([`keep`]), so two branches never append to the same
-//! file and their merge never conflicts. The runs of the command line are no editing session
-//! of their own: the runs of one client append to one segment per day and branch
-//! ([`run_session`], [`record_run`]).
+//! Revision lines of the library items (roadmap 3.13 PR 2, `docs/roadmap/plans/3-13-library-hashes.md`):
+//! a save or commit of a project folder that adds, changes, renames or removes library item
+//! files appends one line to the folder's `history/`, in the line form of the operation
+//! journal's history (plan 3.26), each entry with the item's ID, key, new hash
+//! (`storage::library::item_hash`, null for a removal) and the hash it replaced (`prev`).
+//! The item files stay as they are.
 //!
-//! The first line of a segment is its header: the segments of the same client it follows,
-//! each with the length of what it held then (whole lines) and the BLAKE3 hash of those
-//! bytes. A new segment follows the segments of its client that have lines no other segment
-//! follows (one, several after a merge of branches), so the segments form a graph, as
-//! commits do, and a segment that is missing or changed is found ([`check`]); the newest
-//! segment of a branch is covered once a later one follows it. The lines are those of the
-//! journal (`engine::journal::Line`), with the writer's sequence number and the session:
-//! [`ordered`] rebuilds the order of the lines of all clients. `.gitattributes` turns off
-//! the conversion of line ends for `history/**` and `*.jsonl`, which would break the hashes.
-//! shortcut: a new segment reads the headers of all segments of its client; a record of the
-//! heads in `journal/` when that is seen to cost (plan 3.26 PR 6)
+//! A line goes to the segment `history/<client>/<date>-<copy>-<session>.jsonl` (the date in
+//! UTC): `copy` is a random name of the working copy, kept in the computer's record by
+//! project ID and folder ([`working_copy::Computer::copies`]) with the sequence number of its
+//! last line, so that no two working copies write the same file and git merges of `history/`
+//! never conflict. The editor's session is a random name per open; the command line and MCP
+//! use `cli-<branch>`, so that their runs of one day and branch share one segment. The branch
+//! is read from the git `HEAD` at every write: a program that stays open across a `git switch`
+//! writes the lines after it to the segment of the new branch (the editor to a new session
+//! name), so that no segment file is written on two branches. A reftable repository keeps no
+//! branch in its `HEAD` file: its lines go to `cli` as outside git. Before the first line of a
+//! [`Writer`] the number is raised to the highest one of the working copy's newest segments: a
+//! record lost or set back never gives a number twice.
+//!
+//! A line is appended under the lock file [`LOCK`] (not in git). A lock held longer than
+//! [`Writer::wait`] is waited for no longer: the line stays in memory and goes with the next
+//! save, which tries the lock once without waiting while lines are pending, or when the writer
+//! is closed. A save that fails after writing item files keeps their line pending the same
+//! way; a commit, whose files take their places as one step (`store::fold`), does so only when
+//! its step began and the next one finishes it. A lock file older than [`STALE`] was left by a
+//! killed program: it is taken over and reported once ([`Writer::take_notes`], shown by the
+//! front ends with their other notes), as are the lines given up when the writer closes. A line
+//! that cannot be written never fails the save. The author of a line is the login name unless
+//! the front end names another: the identity the user set (`openecraft_session::session::default_author`),
+//! or the command line's `--author` per run.
+//!
+//! Reading (3.13 PR 3): [`library`] reads the entries of every segment on demand, by item and
+//! in the order of their chain ([`order`]); [`LibraryHistory::of`] gives an item's revisions,
+//! its changed date and whether it was changed outside the history, [`LibraryHistory::check`]
+//! what the check reports (lines skipped, such items), [`history_json`] the answer of the tool
+//! `library_history`.
+//! shortcut: a writer of its own until the operation journal writes the history (plan 3.26 PR 4 takes the entries over)
 
-use super::journal;
-use crate::engine::journal::Line;
-use crate::engine::Txn;
-use crate::fsys::FileSystem;
+use crate::engine::journal::utc_time;
+use crate::engine::{Kind, Log, Origin};
+use crate::fsys::{self, FileSystem, Fs, Lock};
+use crate::storage::library::{self, Item};
+use crate::working_copy::{self, Computer, CopyRecord};
+use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashMap};
-use std::io;
+use std::collections::{BTreeMap, BTreeSet};
+use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, UNIX_EPOCH};
 
 /// The folder of the history in a project folder.
 pub const DIR: &str = "history";
-/// The version of the header of a segment (`history`).
+/// The lock file held while a line is written, in the folder of the journal (not in git).
+pub const LOCK: &str = "journal/history.lock";
+/// The version of the line form (`v`).
 pub const VERSION: u32 = 1;
-/// The session of the runs of the command line without a branch of git ([`run_session`]).
-pub const RUN_SESSION: &str = "cli";
+/// How long a lock held by another writer is waited for.
+pub const WAIT: Duration = Duration::from_secs(2);
+/// The age after which a lock file counts as left by a killed program.
+pub const STALE: Duration = Duration::from_secs(30);
+/// The pause between two tries of a held lock.
+const STEP: Duration = Duration::from_millis(20);
 
-/// The first line of a segment.
-#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-struct Header {
-    history: u32,
-    follows: Vec<Follow>,
-}
-
-/// A segment a segment follows: its name in the folder of the client, the length of what it
-/// held then (whole lines, the header included) and the BLAKE3 hash of those bytes.
+/// One line of a segment: the library items one save or commit changed.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Follow {
-    pub segment: String,
-    pub bytes: u64,
-    pub blake3: String,
-}
-
-/// A segment of the history as read.
-#[derive(Clone, Debug, Default, PartialEq)]
-pub struct Segment {
-    /// The client, the name of its folder.
+pub struct Line {
+    pub v: u32,
+    /// The working copy that wrote the line (8 hex digits).
+    pub copy: String,
+    /// The working copy's own number: (`copy`, `seq`) names the line across all copies.
+    pub seq: u64,
+    /// The client number of the working copy (`Project::client`).
     pub client: String,
-    /// The name of the file in the folder of the client.
-    pub name: String,
-    pub follows: Vec<Follow>,
-    pub lines: Vec<Line>,
-    /// The end of each line in the file (after its newline), for the lengths of [`Follow`].
-    ends: Vec<u64>,
-    /// The first line that cannot be read (from 1, the header is line 1), before a torn last line.
-    pub error: Option<(usize, String)>,
+    /// `<copy>-<session>`, the name of the segment after its date.
+    pub session: String,
+    /// UTC with milliseconds, `2026-12-07T14:05:09.120Z`.
+    pub time: String,
+    /// `editor`, `editor-agent` (the editor's assistant and MCP endpoint), `cli`, `mcp`.
+    pub front_end: String,
+    pub author: String,
+    /// The command whose edit the save wrote (`save` when it has none).
+    pub command: String,
+    pub library: Vec<Entry>,
 }
 
-/// What [`check`] finds wrong.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Broken {
-    /// `by` follows `segment`, which is not there (`client/name`).
-    Missing { segment: String, by: String },
-    /// `by` follows `segment`, which no longer holds what it held then.
-    Changed { segment: String, by: String },
-    /// The first line of `segment` is no header.
-    Header { segment: String },
-    /// Line `line` of `segment` cannot be read.
-    Line { segment: String, line: usize, message: String },
+/// The revision of one item.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Entry {
+    pub kind: String,
+    pub id: String,
+    pub key: String,
+    /// The item's hash after the save; null when it was removed (a tombstone).
+    pub hash: Option<String>,
+    /// The hash of the item the save replaced or removed; empty for an item added.
+    pub prev: Vec<String>,
 }
 
-/// The path of the segment of `client`, `date` and `session` in the project folder.
-pub fn segment_path(client: &str, date: &str, session: &str) -> String {
-    format!("{DIR}/{}/{}-{}.{}", part(client), part(date), part(session), journal::SEGMENT_EXT)
-}
-
-/// A name a path can hold: letters, digits, `-`, `_` and `.` (not leading); others become `_`.
-fn part(name: &str) -> String {
-    let safe: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.') { c } else { '_' }).collect();
-    match safe.trim_start_matches('.') {
-        "" => "_".to_string(),
-        s => s.to_string(),
-    }
-}
-
-/// Appends the folded `lines` to the segments of their client, session and day, in the
-/// order of their numbers; a line at or below the highest number its segment holds is there
-/// already (a fold repeated after a crash) and is left out. A new segment gets its header
-/// first ([`Header`]). Each segment written is flushed to the disk. Returns how many lines
-/// were added; on an error some segments may be written, and a repeat adds the rest.
-pub fn keep(fs: &dyn FileSystem, project_dir: &Path, lines: &[Line]) -> io::Result<usize> {
-    let mut by_segment: BTreeMap<String, Vec<&Line>> = BTreeMap::new();
-    for line in lines {
-        by_segment.entry(segment_path(&line.client, line.date(), &line.session)).or_default().push(line);
-    }
-    let mut added = 0;
-    for (rel, mut lines) in by_segment {
-        lines.sort_by_key(|l| l.seq);
-        lines.dedup_by_key(|l| l.seq);
-        added += append(fs, project_dir, &rel, &lines)?;
-    }
-    Ok(added)
-}
-
-/// Appends `lines` (in order) to the segment `rel`, made with its header when missing.
-fn append(fs: &dyn FileSystem, project_dir: &Path, rel: &str, lines: &[&Line]) -> io::Result<usize> {
-    let path = project_dir.join(rel);
-    let folder = path.parent().expect("a segment is in a folder").to_path_buf();
-    let old = match fs.read(&path) {
-        Ok(old) => Some(old),
-        Err(e) if e.kind() == io::ErrorKind::NotFound => None,
-        Err(e) => return Err(e),
-    };
-    // A last line without its newline is from a crash: cut, so that the next line starts a line.
-    let whole = old.as_deref().map(|b| &b[..complete_len(b)]).filter(|b| !b.is_empty());
-    let after = whole.map_or(0, crate::engine::journal::max_seq);
-    let fresh: Vec<&&Line> = lines.iter().filter(|l| l.seq > after).collect();
-    if fresh.is_empty() {
-        return Ok(0);
-    }
-    let mut text = String::new();
-    for line in &fresh {
-        text.push_str(&line.encode().map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?);
-    }
-    match whole {
-        Some(whole) if Some(whole.len()) == old.as_ref().map(Vec::len) => fs.append(&path, text.as_bytes())?,
-        Some(whole) => fs.write_atomic(&path, &[whole, text.as_bytes()].concat())?,
-        None => {
-            fs.create_dir_all(&folder)?;
-            let name = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-            let header = Header { history: VERSION, follows: heads(fs, &folder, &name) };
-            let header = serde_json::to_string(&header).map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))? + "\n";
-            fs.write_atomic(&path, (header + &text).as_bytes())?;
-            flush_folder(fs, &folder);
-            flush_folder(fs, &project_dir.join(DIR));
-        }
-    }
-    fs.flush(&path)?;
-    Ok(fresh.len())
-}
-
-fn flush_folder(fs: &dyn FileSystem, folder: &Path) {
-    let _ = fs.flush(folder);
-}
-
-/// The length of the whole lines of `bytes`.
-fn complete_len(bytes: &[u8]) -> usize {
-    bytes.iter().rposition(|b| *b == b'\n').map_or(0, |n| n + 1)
-}
-
-/// The segments of the folder of a client that have lines no other segment follows, but
-/// `name`: what a new segment `name` follows.
-fn heads(fs: &dyn FileSystem, folder: &Path, name: &str) -> Vec<Follow> {
-    let files: Vec<(String, Vec<u8>)> = segment_files(fs, folder).into_iter().filter(|(n, _)| n != name).filter_map(|(n, b)| Some((n, b.ok()?))).collect();
-    let mut covered: HashMap<String, u64> = HashMap::new();
-    for (_, bytes) in &files {
-        for follow in header_of(bytes).map(|h| h.follows).unwrap_or_default() {
-            let at = covered.entry(follow.segment).or_default();
-            *at = (*at).max(follow.bytes);
-        }
-    }
-    files
-        .iter()
-        .filter_map(|(n, bytes)| {
-            let whole = &bytes[..complete_len(bytes)];
-            (whole.len() as u64 > covered.get(n).copied().unwrap_or(0)).then(|| Follow { segment: n.clone(), bytes: whole.len() as u64, blake3: blake3::hash(whole).to_hex().to_string() })
+/// The entries of the item files a save replaced (`old`) and wrote (`new`), matched by kind
+/// and ID: an item added (`prev` empty), changed, renamed (the same ID under another key: one
+/// entry) or removed (`hash` null). An item whose key and hash stayed makes none.
+pub fn revisions(old: &[Item], new: &[Item]) -> Vec<Entry> {
+    let by_id = |items: &[Item]| items.iter().map(|i| ((i.kind.clone(), i.id.clone()), i.clone())).collect::<BTreeMap<_, _>>();
+    let (old, new) = (by_id(old), by_id(new));
+    let ids: BTreeSet<&(String, String)> = old.keys().chain(new.keys()).collect();
+    ids.into_iter()
+        .filter_map(|id| match (old.get(id), new.get(id)) {
+            (Some(o), Some(n)) if o.hash == n.hash && o.key == n.key => None,
+            (o, Some(n)) => Some(Entry { kind: n.kind.clone(), id: n.id.clone(), key: n.key.clone(), hash: Some(n.hash.clone()), prev: o.map(|o| vec![o.hash.clone()]).unwrap_or_default() }),
+            (Some(o), None) => Some(Entry { kind: o.kind.clone(), id: o.id.clone(), key: o.key.clone(), hash: None, prev: vec![o.hash.clone()] }),
+            (None, None) => None,
         })
         .collect()
 }
 
-/// The header of a segment: its first line.
-fn header_of(bytes: &[u8]) -> Option<Header> {
-    let first = bytes.split(|b| *b == b'\n').next()?;
-    serde_json::from_slice::<Header>(first.strip_suffix(b"\r").unwrap_or(first)).ok().filter(|h| h.history >= 1)
+/// The library item files a save or commit wrote and removed, with what they held before.
+#[derive(Debug, Default)]
+pub(crate) struct Touched {
+    /// Whether the files are looked at (a save with a writer).
+    on: bool,
+    old: Vec<Item>,
+    new: Vec<Item>,
 }
 
-/// The segment files of a folder by name, sorted, each with its bytes or the error of reading it.
-fn segment_files(fs: &dyn FileSystem, folder: &Path) -> Vec<(String, io::Result<Vec<u8>>)> {
-    let mut files: Vec<(String, io::Result<Vec<u8>>)> = fs
-        .list(folder)
-        .unwrap_or_default()
-        .into_iter()
-        .filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == journal::SEGMENT_EXT))
-        .map(|e| (e.name, fs.read(&e.path)))
-        .collect();
-    files.sort_by(|a, b| a.0.cmp(&b.0));
-    files
+impl Touched {
+    /// The files of a save; `on`: with a writer, else they are not looked at.
+    pub(crate) fn new(on: bool) -> Touched {
+        Touched { on, ..Touched::default() }
+    }
+
+    /// The file `rel` held `old` and holds `new` now (none: it was not there, it was removed).
+    pub(crate) fn file(&mut self, rel: &str, old: Option<&[u8]>, new: Option<&[u8]>) {
+        if !self.on {
+            return;
+        }
+        self.old.extend(old.and_then(|o| library::item_of_file(rel, o)));
+        self.new.extend(new.and_then(|n| library::item_of_file(rel, n)));
+    }
+
+    /// Whether the old content of the file `rel` is looked at: a library file of a save with a writer.
+    pub(crate) fn wants(&self, rel: &str) -> bool {
+        self.on && rel.strip_prefix(library::DIR).is_some_and(|rest| rest.starts_with('/'))
+    }
+
+    pub(crate) fn entries(&self) -> Vec<Entry> {
+        revisions(&self.old, &self.new)
+    }
 }
 
-/// The segments of the history of `project_dir`, by client and name; none without a history.
-/// A segment that cannot be read is left out ([`check`] names it as missing where one follows it).
-pub fn read(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Segment> {
-    let mut clients: Vec<String> = fs.list(&project_dir.join(DIR)).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir).map(|e| e.name).collect();
-    clients.sort_by_cached_key(|c| (c.parse::<u64>().unwrap_or(u64::MAX), c.clone()));
-    let mut out = Vec::new();
-    for client in clients {
-        for (name, bytes) in segment_files(fs, &project_dir.join(DIR).join(&client)) {
-            if let Ok(bytes) = bytes {
-                out.push(parse(&client, &name, &bytes));
-            }
+/// What a writer has to tell the user once, translated where it is shown ([`Note::message`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Note {
+    /// The lock file was left by a program that stopped and was taken over.
+    LockTakenOver(PathBuf),
+    /// Lines that could not be written when the writer was closed, given up.
+    Dropped(usize),
+}
+
+impl Note {
+    pub fn message(&self) -> String {
+        match self {
+            Note::LockTakenOver(path) => tr_fmt!("The lock {} was left by a program that stopped and was taken over", path.display()),
+            Note::Dropped(n) => tr_fmt!("{} revision lines of library items could not be written to the history of the project folder and were given up", n),
         }
     }
-    out
 }
 
-/// A segment of its bytes.
-fn parse(client: &str, name: &str, bytes: &[u8]) -> Segment {
-    let mut segment = Segment { client: client.to_string(), name: name.to_string(), ..Segment::default() };
-    let done = complete_len(bytes);
-    let mut start = 0;
-    for (n, piece) in bytes[..done].split_inclusive(|b| *b == b'\n').enumerate() {
-        let end = start + piece.len();
-        let text = piece.strip_suffix(b"\n").unwrap_or(piece);
-        let text = text.strip_suffix(b"\r").unwrap_or(text);
-        if n == 0 {
-            match header_of(piece) {
-                Some(header) => segment.follows = header.follows,
-                None => segment.error = Some((1, "no header".to_string())),
-            }
-        } else if !text.iter().all(u8::is_ascii_whitespace) {
-            match serde_json::from_slice::<Line>(text) {
-                Ok(line) => {
-                    segment.lines.push(line);
-                    segment.ends.push(end as u64);
-                }
-                Err(e) => {
-                    segment.error.get_or_insert((n + 1, e.to_string()));
-                }
-            }
-        }
-        start = end;
-    }
-    segment
+/// How a writer names its segments after the working copy.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Name {
+    /// An editing session: a name of its own per open.
+    Session(String),
+    /// The command line and MCP: `cli-<branch>` of the git work tree the folder is in
+    /// (`cli-detached` for a detached head, `cli` outside git).
+    Branch,
 }
 
-impl Segment {
-    /// `client/name`.
-    pub fn id(&self) -> String {
-        format!("{}/{}", self.client, self.name)
-    }
-
-    /// How many lines end within the first `bytes` bytes.
-    fn lines_within(&self, bytes: u64) -> usize {
-        self.ends.partition_point(|&end| end <= bytes)
-    }
+/// Where a writer keeps the working copy's ID and number.
+#[derive(Clone, Debug)]
+pub enum Record {
+    /// The computer's record the app put in place (`working_copy::install`); without one, a
+    /// record of this writer alone.
+    Installed(Arc<Mutex<Computer>>),
+    /// A record of the caller's (the tests: two folders, one computer).
+    Shared(Arc<Mutex<Computer>>),
 }
 
-/// What is wrong with the history of `project_dir`: segments that are missing or were
-/// changed after another followed them, headers and lines that cannot be read. Empty for a
-/// sound history (or none).
-pub fn check(fs: &dyn FileSystem, project_dir: &Path) -> Vec<Broken> {
-    let mut broken = Vec::new();
-    let mut clients: Vec<String> = fs.list(&project_dir.join(DIR)).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir).map(|e| e.name).collect();
-    clients.sort();
-    for client in clients {
-        let folder = project_dir.join(DIR).join(&client);
-        let files: BTreeMap<String, io::Result<Vec<u8>>> = segment_files(fs, &folder).into_iter().collect();
-        for (name, bytes) in &files {
-            let id = format!("{client}/{name}");
-            let Ok(bytes) = bytes else { continue };
-            let segment = parse(&client, name, bytes);
-            match segment.error {
-                Some((1, _)) => broken.push(Broken::Header { segment: id.clone() }),
-                Some((line, message)) => broken.push(Broken::Line { segment: id.clone(), line, message }),
-                None => {}
-            }
-            for follow in &segment.follows {
-                let followed = format!("{client}/{}", follow.segment);
-                let held = files.get(&follow.segment).and_then(|b| b.as_ref().ok());
-                match held {
-                    None => broken.push(Broken::Missing { segment: followed, by: id.clone() }),
-                    Some(other) => {
-                        let prefix = usize::try_from(follow.bytes).ok().and_then(|n| other.get(..n));
-                        if prefix.is_none_or(|p| blake3::hash(p).to_hex().as_str() != follow.blake3) {
-                            broken.push(Broken::Changed { segment: followed, by: id.clone() });
-                        }
-                    }
-                }
-            }
+impl Record {
+    fn get(&self, project: &str, place: &str) -> Option<CopyRecord> {
+        let own = |c: &Arc<Mutex<Computer>>| c.lock().ok().and_then(|c| c.copy(project, place).cloned());
+        match self {
+            Record::Installed(own_record) => working_copy::with_installed(|i| i.copy(project, place)).unwrap_or_else(|| own(own_record)),
+            Record::Shared(c) => own(c),
         }
     }
-    broken
-}
 
-/// The lines of `segments` in the order they were made: a segment's lines after the lines of
-/// the segments it follows that it saw, and lines of segments that do not follow each other
-/// (two clients, two branches) in the order of their numbers. One writer gives all clients of
-/// a session their numbers, so their lines come in the order the writer took them.
-pub fn ordered(segments: &[Segment]) -> Vec<&Line> {
-    let index: HashMap<(&str, &str), usize> = segments.iter().enumerate().map(|(i, s)| ((s.client.as_str(), s.name.as_str()), i)).collect();
-    // Per segment: the segments it follows and how many of their lines it saw.
-    let needs: Vec<Vec<(usize, usize)>> = segments
-        .iter()
-        .map(|s| s.follows.iter().filter_map(|f| index.get(&(s.client.as_str(), f.segment.as_str())).map(|&i| (i, segments[i].lines_within(f.bytes)))).collect())
-        .collect();
-    let mut next = vec![0usize; segments.len()];
-    let total: usize = segments.iter().map(|s| s.lines.len()).sum();
-    let mut out = Vec::with_capacity(total);
-    while out.len() < total {
-        let open = |i: &usize| next[*i] < segments[*i].lines.len();
-        let key = |i: &usize| {
-            let line = &segments[*i].lines[next[*i]];
-            (line.seq, segments[*i].client.as_str(), segments[*i].name.as_str())
+    fn put(&self, project: &str, place: &str, copy: &CopyRecord) {
+        let own = |c: &Arc<Mutex<Computer>>| {
+            if let Ok(mut c) = c.lock() {
+                c.keep_copy(project, place, copy);
+            }
         };
-        let ready = (0..segments.len()).filter(open).filter(|&i| needs[i].iter().all(|&(j, seen)| next[j] >= seen.min(segments[j].lines.len()))).min_by_key(key);
-        // A cycle (never written so): the lowest number goes on.
-        let Some(i) = ready.or_else(|| (0..segments.len()).filter(open).min_by_key(key)) else { break };
-        out.push(&segments[i].lines[next[i]]);
-        next[i] += 1;
-    }
-    out
-}
-
-/// The session of the runs of the command line in a project folder on the branch of git it
-/// is checked out on: `cli`, or `cli-<branch>` (a branch whose name a path cannot hold gets a
-/// part of its hash, so that two branches never share a segment).
-pub fn run_session(branch: Option<&str>) -> String {
-    match branch {
-        None => RUN_SESSION.to_string(),
-        Some(branch) => {
-            let safe = part(branch);
-            match safe == branch {
-                true => format!("{RUN_SESSION}-{safe}"),
-                false => format!("{RUN_SESSION}-{safe}-{}", &blake3::hash(branch.as_bytes()).to_hex()[..8]),
+        match self {
+            // A record that cannot be written costs nothing: the number is raised from the segments.
+            Record::Installed(own_record) => {
+                if working_copy::with_installed(|i| i.keep_copy(project, place, copy)).is_none() {
+                    own(own_record);
+                }
             }
+            Record::Shared(c) => own(c),
         }
     }
 }
 
-/// The branch of git the folder `dir` is checked out on: the `HEAD` of the repository of the
-/// nearest folder above with a `.git` (a folder, or a file naming it, as a worktree has);
-/// none outside a repository or with a detached `HEAD`.
-pub fn git_branch(fs: &dyn FileSystem, dir: &Path) -> Option<String> {
-    let mut at = Some(dir);
-    while let Some(folder) = at {
-        let git = folder.join(".git");
-        if let Ok(stat) = fs.stat(&git) {
-            let git_dir = match stat.is_dir {
-                true => git,
-                false => {
-                    let text = String::from_utf8(fs.read(&git).ok()?).ok()?;
-                    let named = PathBuf::from(text.trim().strip_prefix("gitdir:")?.trim());
-                    if named.is_absolute() { named } else { folder.join(named) }
+/// The folder a writer writes into, found at its first line.
+#[derive(Clone, Debug)]
+struct Bound {
+    project: String,
+    /// The canonical folder path the record keys the working copy by.
+    place: String,
+    copy: String,
+    /// `<copy>-<name>`.
+    session: String,
+    /// The branch of the work tree when the session name was given ([`branch_name`]).
+    head: String,
+    seq: u64,
+}
+
+/// The writer of the revision lines of one open project, kept by the session of a front end
+/// and passed to its saves and commits (`ProjectFolderStore::commit_with`, `save_to`).
+/// Opening another project makes a new one. Dropping it writes the lines still pending.
+#[derive(Debug)]
+pub struct Writer {
+    /// The front end of the session: `Editor` or `Cli`.
+    host: Origin,
+    /// The front end the next line names ([`Writer::set_origin`]).
+    pub front_end: String,
+    pub author: String,
+    /// The command the next line names.
+    pub command: String,
+    /// The client number of the working copy, the folder of its segments.
+    pub client: u16,
+    /// The last entry of the log [`Writer::follow`] looked at.
+    followed: u64,
+    /// The front end and the command are those of a step no line was made for yet.
+    named: bool,
+    name: Name,
+    record: Record,
+    /// How long a lock held by another writer is waited for ([`WAIT`]).
+    pub wait: Duration,
+    /// The clock, milliseconds since 1970 (UTC): the time of a line and the age of a lock.
+    pub now_ms: fn() -> u64,
+    /// The folder of the pending lines: file system, folder, project ID.
+    target: Option<(Fs, PathBuf, String)>,
+    bound: Option<Bound>,
+    pending: Vec<Line>,
+    notes: Vec<Note>,
+    dropped: usize,
+}
+
+impl Writer {
+    /// A writer of the front end `host` (`Editor`, `Cli`) naming its segments by `name`,
+    /// keeping the working copy in the computer's record, the author the login name.
+    pub fn new(host: Origin, name: Name) -> Writer {
+        Writer {
+            host,
+            front_end: origin_name(host).into(),
+            author: login_name(),
+            command: String::new(),
+            client: 0,
+            followed: 0,
+            named: false,
+            name,
+            record: Record::Installed(Arc::default()),
+            wait: WAIT,
+            now_ms: crate::uuid::now_ms,
+            target: None,
+            bound: None,
+            pending: Vec::new(),
+            notes: Vec::new(),
+            dropped: 0,
+        }
+    }
+
+    /// The writer of an editing session of the editor: a session name of its own.
+    pub fn editor() -> Writer {
+        Writer::new(Origin::Editor, Name::Session(random_name()))
+    }
+
+    /// The writer of the command line and MCP: the segment of the day and branch.
+    pub fn cli() -> Writer {
+        Writer::new(Origin::Cli, Name::Branch)
+    }
+
+    /// Keeps the working copy in `record` instead of the computer's record.
+    pub fn with_record(mut self, record: Arc<Mutex<Computer>>) -> Writer {
+        self.record = Record::Shared(record);
+        self
+    }
+
+    /// The next line names the edits of `origin`: through the editor's host (its assistant and
+    /// MCP endpoint, `Mcp`) `editor-agent`, else the origin's name.
+    pub fn set_origin(&mut self, origin: Origin) {
+        self.front_end = match (self.host, origin) {
+            (Origin::Editor, Origin::Mcp) => "editor-agent".into(),
+            (Origin::Editor, _) => "editor".into(),
+            (_, origin) => origin_name(origin).into(),
+        };
+    }
+
+    /// Names the next line after the steps of `log` since the last call: the front end and the
+    /// command of the last one that changed library items (`undo`, `redo` as in the journal),
+    /// since a fold holds several steps. Without one (a folder of an older layout, a restored
+    /// project) the line is a `save` of `origin`.
+    pub fn follow(&mut self, log: &Log, origin: Origin) {
+        let last = log.entries().last().map_or(0, |e| e.seq);
+        // A log with a lower number started anew.
+        let followed = std::mem::replace(&mut self.followed, last);
+        let followed = if last < followed { 0 } else { followed };
+        let step = log.entries().iter().rev().take_while(|e| e.seq > followed).find(|e| e.txn.changes_library());
+        if let Some(step) = step {
+            self.set_origin(step.txn.origin);
+            self.command = match step.kind {
+                Kind::Do => step.txn.command.clone(),
+                Kind::Undo => "undo".into(),
+                Kind::Redo => "redo".into(),
+            };
+            self.named = true;
+        } else if !self.named {
+            self.set_origin(origin);
+            self.command.clear();
+        }
+    }
+
+    /// The log starts anew (the project was replaced under the same writer).
+    pub fn log_restarted(&mut self) {
+        self.followed = 0;
+    }
+
+    /// The lines not written yet.
+    pub fn pending(&self) -> usize {
+        self.pending.len()
+    }
+
+    /// Lines given up when the writer was closed.
+    pub fn dropped(&self) -> usize {
+        self.dropped
+    }
+
+    /// What to tell the user once: a lock taken over, lines given up.
+    pub fn take_notes(&mut self) -> Vec<Note> {
+        std::mem::take(&mut self.notes)
+    }
+
+    /// Puts `next` in place of this writer (another project opened): the lines still pending
+    /// are written first, and what is still to be told goes on with `next`.
+    pub fn replace(&mut self, next: Writer) {
+        let mut old = std::mem::replace(self, next);
+        old.close();
+        self.notes.append(&mut old.notes);
+    }
+
+    /// The working copy's ID once the first line of the folder was written.
+    pub fn copy(&self) -> Option<&str> {
+        self.bound.as_ref().map(|b| b.copy.as_str())
+    }
+
+    /// Records `entries` of a save of the folder `dir` of the project `project` (its ID) as one
+    /// line, and writes it with the lines still pending. A line that cannot be written stays
+    /// pending; nothing fails the save.
+    pub(crate) fn record(&mut self, fs: &Fs, dir: &Path, project: &str, entries: Vec<Entry>) {
+        if entries.is_empty() && self.pending.is_empty() {
+            return;
+        }
+        // Lines pending from before: the lock is tried once without waiting, so that a lock left
+        // held does not hold up every save (the editor saves on its thread).
+        let wait = if self.pending.is_empty() { self.wait } else { Duration::ZERO };
+        self.hold(fs, dir, project, entries);
+        self.write(fs, dir, project, wait);
+    }
+
+    /// Keeps `entries` as a line for the folder without writing it: a save that failed after
+    /// writing item files. The next save with this writer, or its close, writes it.
+    pub(crate) fn hold(&mut self, fs: &Fs, dir: &Path, project: &str, entries: Vec<Entry>) {
+        // Another folder: the lines of the one before go there first.
+        if self.target.as_ref().is_some_and(|(f, d, p)| f.id() != fs.id() || d != dir || p != project) {
+            self.close();
+            self.bound = None;
+        }
+        self.target = Some((fs.clone(), dir.to_path_buf(), project.to_string()));
+        if !entries.is_empty() {
+            let command = if self.command.is_empty() { "save".to_string() } else { self.command.clone() };
+            let line = Line { v: VERSION, copy: String::new(), seq: 0, client: self.client.to_string(), session: String::new(), time: utc_time((self.now_ms)()), front_end: self.front_end.clone(), author: self.author.clone(), command, library: entries };
+            self.pending.push(line);
+            self.named = false;
+        }
+    }
+
+    /// Writes the lines still pending into the folder of the last line; those that cannot be
+    /// written are given up and counted ([`Writer::dropped`]).
+    pub fn close(&mut self) {
+        if self.pending.is_empty() {
+            return;
+        }
+        if let Some((fs, dir, project)) = self.target.clone() {
+            self.write(&fs, &dir, &project, self.wait);
+        }
+        if !self.pending.is_empty() {
+            self.dropped += self.pending.len();
+            self.notes.push(Note::Dropped(self.pending.len()));
+            self.pending.clear();
+        }
+    }
+
+    fn write(&mut self, fs: &Fs, dir: &Path, project: &str, wait: Duration) {
+        if self.pending.is_empty() {
+            return;
+        }
+        let Some(_lock) = self.lock(fs, dir, wait) else { return };
+        // The branch as it is now: a program open across a `git switch` follows it.
+        let head = branch_name(&**fs, dir);
+        let mut b = match self.bound.take() {
+            Some(b) => b,
+            None => self.bind(fs, dir, project, &head),
+        };
+        if b.head != head {
+            let name = match &mut self.name {
+                Name::Branch => head.clone(),
+                // The session's segment stays on the branch it was written on: a new name.
+                Name::Session(name) => {
+                    *name = random_name();
+                    name.clone()
                 }
             };
-            let head = String::from_utf8(fs.read(&git_dir.join("HEAD")).ok()?).ok()?;
-            return head.trim().strip_prefix("ref:")?.trim().strip_prefix("refs/heads/").map(str::to_string);
+            b.session = format!("{}-{name}", b.copy);
+            b.head = head;
         }
-        at = folder.parent();
+        while let Some(line) = self.pending.first_mut() {
+            if line.seq == 0 {
+                let kept = self.record.get(&b.project, &b.place).filter(|c| c.id == b.copy).map_or(0, |c| c.seq);
+                line.seq = b.seq.max(kept) + 1;
+                line.copy = b.copy.clone();
+                line.session = b.session.clone();
+            }
+            let Ok(json) = serde_json::to_string(&*line) else { break };
+            let folder = dir.join(DIR).join(&line.client);
+            let segment = folder.join(format!("{}-{}.jsonl", line.time.get(..10).unwrap_or_default(), line.session));
+            // After a line a crash or a full disk cut off: not glued to it, or both are lost.
+            let torn = fs.read(&segment).is_ok_and(|bytes| bytes.last().is_some_and(|b| *b != b'\n'));
+            let text = format!("{}{json}\n", if torn { "\n" } else { "" });
+            if fs.create_dir_all(&folder).and_then(|()| fs.append(&segment, text.as_bytes())).is_err() {
+                // Not written: the next try draws number, copy and segment again, since another
+                // writer of the copy may take this number meanwhile.
+                (line.seq, line.copy, line.session) = (0, String::new(), String::new());
+                break;
+            }
+            b.seq = b.seq.max(line.seq);
+            self.record.put(&b.project, &b.place, &CopyRecord { id: b.copy.clone(), seq: b.seq });
+            self.pending.remove(0);
+        }
+        self.bound = Some(b);
     }
-    None
+
+    /// The working copy of the folder: its ID from the record (a new one drawn), its number
+    /// raised to the highest of its segments; `head` the branch of its work tree now.
+    fn bind(&self, fs: &Fs, dir: &Path, project: &str, head: &str) -> Bound {
+        let place = fs.canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()).display().to_string();
+        let kept = self.record.get(project, &place);
+        let copy = kept.as_ref().map_or_else(random_name, |c| c.id.clone());
+        let seq = kept.map_or(0, |c| c.seq).max(highest_seq(&**fs, dir, &copy));
+        let name = match &self.name {
+            Name::Session(name) => name.clone(),
+            Name::Branch => head.to_string(),
+        };
+        let bound = Bound { project: project.into(), place, session: format!("{copy}-{name}"), head: head.to_string(), copy, seq };
+        self.record.put(&bound.project, &bound.place, &CopyRecord { id: bound.copy.clone(), seq: bound.seq });
+        bound
+    }
+
+    /// Takes the lock of the history, waiting up to `wait` for another writer (none: one try);
+    /// a lock older than [`STALE`] is taken over and noted.
+    fn lock(&mut self, fs: &Fs, dir: &Path, wait: Duration) -> Option<Lock> {
+        let path = dir.join(LOCK);
+        fs.create_dir_all(path.parent()?).ok()?;
+        let tries = wait.as_millis() / STEP.as_millis();
+        let (mut tried, mut taken_over) = (0, false);
+        loop {
+            match Lock::take(fs, &path, "history") {
+                Ok(lock) => return Some(lock),
+                Err(e) if e.kind() == ErrorKind::AlreadyExists => {
+                    let modified = fs.stat(&path).ok().and_then(|s| s.modified).and_then(|m| m.duration_since(UNIX_EPOCH).ok());
+                    let age = modified.map(|m| (self.now_ms)().saturating_sub(u64::try_from(m.as_millis()).unwrap_or(u64::MAX)));
+                    if !taken_over && age.is_some_and(|age| age > STALE.as_millis() as u64) {
+                        taken_over = true;
+                        if fs.remove_file(&path).is_ok() {
+                            self.notes.push(Note::LockTakenOver(fsys::display_path(&path).into()));
+                        }
+                        continue;
+                    }
+                    if tried >= tries {
+                        return None;
+                    }
+                    tried += 1;
+                    std::thread::sleep(STEP);
+                }
+                Err(_) => return None,
+            }
+        }
+    }
 }
 
-/// Keeps the transactions `txns` of a run of the command line, written to the files of
-/// `project_dir` already, in the run's segment of today (`session` of [`run_session`]):
-/// numbered after the journal and that segment. A run keeps no journal, so with no line of
-/// the journal waiting to be folded the number is recorded as folded (`journal/seq.json`),
-/// and a later writer goes on after it. Returns how many lines were added.
-/// shortcut: an editor that has the folder open counts on its own (plan 3.26 PR 5)
-pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, txns: &[Txn], now_ms: u64) -> io::Result<usize> {
-    if txns.is_empty() {
-        return Ok(0);
+impl Drop for Writer {
+    fn drop(&mut self) {
+        self.close();
     }
-    let folded = journal::folded_seq(fs, project_dir)?;
-    let last = journal::last_seq(fs, project_dir)?;
-    let today = crate::engine::journal::utc_time(now_ms);
-    let rel = segment_path(&client.to_string(), &today[..10], session);
-    let before = fs.read(&project_dir.join(&rel)).map_or(0, |b| crate::engine::journal::max_seq(&b));
-    let start = last.max(before);
-    let lines: Vec<Line> = txns.iter().enumerate().map(|(i, txn)| Line::at(start + 1 + i as u64, client, session, txn, now_ms)).collect();
-    let added = keep(fs, project_dir, &lines)?;
-    if folded == last {
-        journal::write_seq(fs, project_dir, start + txns.len() as u64)?;
+}
+
+/// The name of a front end in a line.
+fn origin_name(origin: Origin) -> &'static str {
+    match origin {
+        Origin::Editor => "editor",
+        Origin::Cli => "cli",
+        Origin::Mcp => "mcp",
+        Origin::Plugin => "plugin",
+        Origin::Import => "import",
     }
-    Ok(added)
+}
+
+/// The login name of the user (none in the browser).
+pub fn login_name() -> String {
+    std::env::var("USERNAME").or_else(|_| std::env::var("USER")).unwrap_or_default()
+}
+
+/// 8 random hex digits.
+fn random_name() -> String {
+    format!("{:08x}", crate::uuid::random() as u32)
+}
+
+/// The highest sequence number of the lines of the working copy `copy` in the segments of
+/// `dir` it wrote: the last lines of its segments of the newest day (a segment is appended
+/// to in the order of the numbers, which grow with the time).
+fn highest_seq(fs: &dyn FileSystem, dir: &Path, copy: &str) -> u64 {
+    let mine = format!("-{copy}-");
+    let mut segments = Vec::new();
+    for client in fs.list(&dir.join(DIR)).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir) {
+        segments.extend(fs.list(&client.path).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir && e.name.contains(&mine) && e.name.ends_with(".jsonl")));
+    }
+    let day = |name: &str| name.get(..10).unwrap_or_default().to_string();
+    let Some(newest) = segments.iter().map(|e| day(&e.name)).max() else { return 0 };
+    let mut highest = 0;
+    for segment in segments.iter().filter(|e| day(&e.name) == newest) {
+        let Ok(bytes) = fs.read(&segment.path) else { continue };
+        #[derive(Deserialize)]
+        struct Head {
+            copy: String,
+            seq: u64,
+        }
+        // The last line that reads (one cut off by a crash does not).
+        let last = bytes.split(|b| *b == b'\n').rev().filter_map(|text| serde_json::from_slice::<Head>(text).ok()).find(|head| head.copy == copy);
+        highest = highest.max(last.map_or(0, |head| head.seq));
+    }
+    highest
+}
+
+/// `cli-<branch>` of the git work tree `dir` is in: the branch of its `HEAD` (a `.git` file's
+/// `gitdir:` followed, as in a worktree or submodule, also relative to it), `cli-detached` for
+/// a detached head, `cli` outside git and in a reftable repository, whose `HEAD` file names no
+/// branch (`refs/heads/.invalid`). Characters a file name cannot hold become `_`, a `/` `+`.
+fn branch_name(fs: &dyn FileSystem, dir: &Path) -> String {
+    // Without the verbatim prefix of Windows, under which a relative `gitdir:` (`..`) does not resolve.
+    let plain = |path: &Path| fs.canonicalize(path).map(|c| PathBuf::from(fsys::display_path(&c)));
+    let mut at = plain(dir).unwrap_or_else(|_| dir.to_path_buf());
+    loop {
+        let git = at.join(".git");
+        if let Ok(stat) = fs.stat(&git) {
+            let gitdir = if stat.is_dir {
+                Some(git)
+            } else {
+                let text = fs.read(&git).ok().map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
+                text.lines().next().and_then(|l| l.strip_prefix("gitdir:")).map(|p| at.join(p.trim())).map(|g| plain(&g).unwrap_or(g))
+            };
+            let head = gitdir.and_then(|g| fs.read(&g.join("HEAD")).ok()).map(|h| String::from_utf8_lossy(&h).trim().to_string()).unwrap_or_default();
+            return match head.strip_prefix("ref:").map(str::trim) {
+                Some(reference) => {
+                    let branch = reference.strip_prefix("refs/heads/").unwrap_or(reference);
+                    if branch == ".invalid" {
+                        return "cli".into();
+                    }
+                    let safe: String = branch.chars().map(|c| if c == '/' { '+' } else if c.is_ascii_alphanumeric() || "._-".contains(c) { c } else { '_' }).collect();
+                    format!("cli-{safe}")
+                }
+                None => "cli-detached".into(),
+            };
+        }
+        if !at.pop() {
+            return "cli".into();
+        }
+    }
+}
+
+/// One revision of an item as read from the history ([`library`]): the entry with what its
+/// line says of it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Revision {
+    pub copy: String,
+    pub seq: u64,
+    /// As the line has it ([`parse_time`] reads it).
+    pub time: String,
+    /// The instant of `time`, milliseconds since 1970 (UTC); none for a time that does not read.
+    #[serde(skip)]
+    pub at: Option<i64>,
+    pub author: String,
+    pub front_end: String,
+    pub command: String,
+    /// The key the item had after the revision.
+    pub key: String,
+    pub hash: Option<String>,
+    pub prev: Vec<String>,
+}
+
+/// The library entries of a folder's history ([`library`]), by item.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct LibraryHistory {
+    /// The revisions of every item the history names, by kind and ID, in their order ([`order`]).
+    pub items: BTreeMap<(String, String), Vec<Revision>>,
+    /// Lines that could not be read, skipped.
+    pub damaged: usize,
+    /// Lines of a newer version of the line form, skipped.
+    pub newer: usize,
+    /// Segments and folders that could not be read.
+    pub unread: usize,
+    /// The project has changes its folder does not hold yet (an edit before the next fold, a
+    /// dry run), set by the reader: an item whose hash no revision has may be one of them, so
+    /// none is called changed outside the history.
+    pub unsaved: bool,
+}
+
+/// What the history says of one item of the project.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct ItemHistory {
+    pub kind: String,
+    pub key: String,
+    pub id: String,
+    /// The item's hash now.
+    pub hash: String,
+    /// The time of the latest revision, in their order, whose hash is the item's now; none for
+    /// an item without revisions and for one changed outside the history.
+    pub changed: Option<String>,
+    /// The item has revisions and none of them has its hash now: it was changed outside the
+    /// history (a build before this one, the merge driver, a hand edit).
+    pub outside: bool,
+    pub revisions: Vec<Revision>,
+}
+
+impl LibraryHistory {
+    /// The revisions of the item `id` of `kind`, in their order.
+    pub fn revisions(&self, kind: &str, id: &str) -> &[Revision] {
+        self.items.get(&(kind.to_string(), id.to_string())).map_or(&[], Vec::as_slice)
+    }
+
+    /// The history of the item `item` of the project.
+    pub fn of(&self, item: &Item) -> ItemHistory {
+        let revisions = self.revisions(&item.kind, &item.id).to_vec();
+        let changed = revisions.iter().rev().find(|r| r.hash.as_deref() == Some(item.hash.as_str())).map(|r| r.time.clone());
+        let outside = !self.unsaved && !revisions.is_empty() && changed.is_none();
+        ItemHistory { kind: item.kind.clone(), key: item.key.clone(), id: item.id.clone(), hash: item.hash.clone(), changed, outside, revisions }
+    }
+
+    /// Every hash the item `id` of `kind` had or replaced in the history.
+    pub fn chain(&self, kind: &str, id: &str) -> BTreeSet<&str> {
+        self.revisions(kind, id).iter().flat_map(|r| r.hash.iter().chain(&r.prev)).map(String::as_str).collect()
+    }
+
+    /// What the check of the history reports for the project's `items`, translated: lines
+    /// skipped, files that could not be read, items changed outside the history.
+    pub fn check(&self, items: &[Item]) -> Vec<String> {
+        let mut notes = Vec::new();
+        if self.damaged > 0 {
+            notes.push(tr_fmt!("{} lines of the history of the project folder could not be read and were skipped", self.damaged));
+        }
+        if self.newer > 0 {
+            notes.push(tr_fmt!("{} lines of the history of the project folder were written by a newer version and were skipped", self.newer));
+        }
+        if self.unread > 0 {
+            notes.push(tr_fmt!("{} files or folders of the history of the project folder could not be read", self.unread));
+        }
+        let outside = items.iter().filter(|i| self.of(i).outside).count();
+        if outside > 0 {
+            notes.push(tr_fmt!("{} library items were changed outside the history (by an older version, a merge or by hand); their next change links them again", outside));
+        }
+        notes
+    }
+}
+
+/// Reads the library entries of every segment of the history of the folder `dir`,
+/// de-duplicated by (`copy`, `seq`) and item, the revisions of each item in their order ([`order`]).
+/// A line that does not read is counted in [`LibraryHistory::damaged`], one of a newer
+/// version in [`LibraryHistory::newer`]; both are skipped. A file or folder that cannot be
+/// read is counted in [`LibraryHistory::unread`]. A line copied from another folder
+/// (`{"v", "copy", "seq", "copied": <line>}`) counts as the line it copies with the entries
+/// it holds: several partial copies of one line and the line itself add up. Read on demand
+/// (the pane, the tools), never at open.
+pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
+    let mut out = LibraryHistory::default();
+    let mut seen = BTreeSet::new();
+    let mut found: BTreeMap<(String, String), Vec<Revision>> = BTreeMap::new();
+    // What is not there is no error: a folder without history, a segment a merge took away.
+    let failed = |e: &std::io::Error| usize::from(e.kind() != ErrorKind::NotFound);
+    let listed = |path: &Path, unread: &mut usize| {
+        let mut entries = fs.list(path).unwrap_or_else(|e| {
+            *unread += failed(&e);
+            Vec::new()
+        });
+        entries.sort_by(|a, b| a.name.cmp(&b.name));
+        entries
+    };
+    for client in listed(&dir.join(DIR), &mut out.unread).into_iter().filter(|e| e.stat.is_dir) {
+        for segment in listed(&client.path, &mut out.unread).into_iter().filter(|e| !e.stat.is_dir && e.name.ends_with(".jsonl")) {
+            let bytes = match fs.read(&segment.path) {
+                Ok(bytes) => bytes,
+                Err(e) => {
+                    out.unread += failed(&e);
+                    continue;
+                }
+            };
+            for text in bytes.split(|b| *b == b'\n').filter(|t| !t.iter().all(u8::is_ascii_whitespace)) {
+                match read_line(text) {
+                    Read::Line(line) => {
+                        let at = parse_time(&line.time);
+                        for e in line.library {
+                            if !seen.insert((line.copy.clone(), line.seq, e.kind.clone(), e.id.clone())) {
+                                continue;
+                            }
+                            let revision = Revision { copy: line.copy.clone(), seq: line.seq, time: line.time.clone(), at, author: line.author.clone(), front_end: line.front_end.clone(), command: line.command.clone(), key: e.key, hash: e.hash, prev: e.prev };
+                            found.entry((e.kind, e.id)).or_default().push(revision);
+                        }
+                    }
+                    Read::Newer => out.newer += 1,
+                    Read::Damaged => out.damaged += 1,
+                    Read::Other => {}
+                }
+            }
+        }
+    }
+    out.items = found.into_iter().map(|(id, revisions)| (id, order(revisions))).collect();
+    out
+}
+
+enum Read {
+    Line(Box<Line>),
+    Newer,
+    Damaged,
+    Other,
+}
+
+fn read_line(text: &[u8]) -> Read {
+    let newer = |v: &serde_json::Value| v.get("v").and_then(serde_json::Value::as_u64).is_some_and(|v| v > u64::from(VERSION));
+    let Ok(value) = serde_json::from_slice::<serde_json::Value>(text) else { return Read::Damaged };
+    // The header and the lines of a segment of the operation journal's history (`store::journal_history`).
+    if value.get("history").is_some() || value.get("ops").is_some() {
+        return Read::Other;
+    }
+    if newer(&value) {
+        return Read::Newer;
+    }
+    let value = match value.get("copied") {
+        Some(copied) if newer(copied) => return Read::Newer,
+        Some(copied) => copied.clone(),
+        None => value,
+    };
+    match serde_json::from_value::<Line>(value) {
+        Ok(line) if !line.copy.is_empty() => Read::Line(Box::new(line)),
+        _ => Read::Damaged,
+    }
+}
+
+/// The revisions of one item in their order: by the chain first (a revision whose `prev`
+/// names another's `hash` follows it), then by `seq` within one working copy, and by time
+/// only between revisions that neither link nor share a working copy, so that a clock that
+/// is wrong on one computer can only misplace unlinked revisions. Revisions linked both ways
+/// (a revert on two working copies) are taken by time, those of one working copy still by
+/// their number. The working copies are merged by their next revisions: the cost follows the
+/// revisions, the links between working copies and the number of working copies.
+pub fn order(revisions: Vec<Revision>) -> Vec<Revision> {
+    let mut with_hash: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    // The revisions left of every working copy, the next one last.
+    let mut copies: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    for (i, r) in revisions.iter().enumerate() {
+        if let Some(hash) = &r.hash {
+            with_hash.entry(hash).or_default().push(i);
+        }
+        copies.entry(&r.copy).or_default().push(i);
+    }
+    for copy in copies.values_mut() {
+        copy.sort_by_key(|&i| std::cmp::Reverse(revisions[i].seq));
+    }
+    // How many revisions of other working copies come first, and which wait for each.
+    let mut waits = vec![0_usize; revisions.len()];
+    let mut followers: Vec<Vec<usize>> = vec![Vec::new(); revisions.len()];
+    for (b, rb) in revisions.iter().enumerate() {
+        for &a in rb.prev.iter().filter_map(|p| with_hash.get(p.as_str())).flatten() {
+            if revisions[a].copy != rb.copy {
+                waits[b] += 1;
+                followers[a].push(b);
+            }
+        }
+    }
+    let key = |i: &usize| (revisions[*i].at.unwrap_or(i64::MAX), revisions[*i].copy.as_str());
+    let mut sorted = Vec::with_capacity(revisions.len());
+    loop {
+        let next = || copies.values().filter_map(|c| c.last().copied());
+        // Linked both ways: the earliest of the next ones.
+        let Some(i) = next().filter(|&i| waits[i] == 0).min_by_key(key).or_else(|| next().min_by_key(key)) else { break };
+        if let Some(copy) = copies.get_mut(revisions[i].copy.as_str()) {
+            copy.pop();
+        }
+        for &b in &followers[i] {
+            waits[b] -= 1;
+        }
+        sorted.push(i);
+    }
+    let mut slots: Vec<Option<Revision>> = revisions.into_iter().map(Some).collect();
+    sorted.into_iter().filter_map(|i| slots[i].take()).collect()
+}
+
+/// Milliseconds since 1970 (UTC) of a time in RFC 3339 form: `2026-12-07T14:05:09.120Z`, with
+/// any number of fraction digits or none, `Z` or an offset (`+01:00`, `-0500`). The writer
+/// writes the first form; lines copied from elsewhere may hold the others. Times are compared
+/// as instants, never as text.
+pub fn parse_time(text: &str) -> Option<i64> {
+    let t = text.trim();
+    let b = t.as_bytes();
+    if b.len() < 20 || !matches!(b[10], b'T' | b't' | b' ') || b[13] != b':' || b[16] != b':' {
+        return None;
+    }
+    let secs = i64::try_from(openecraft_parts::unix_from_date(t)?).ok()?;
+    let mut rest = t.get(19..)?;
+    let mut ms = 0;
+    if let Some(r) = rest.strip_prefix('.').or_else(|| rest.strip_prefix(',')) {
+        let digits = r.len() - r.trim_start_matches(|c: char| c.is_ascii_digit()).len();
+        if digits == 0 {
+            return None;
+        }
+        let first: String = r[..digits].chars().chain("000".chars()).take(3).collect();
+        ms = first.parse::<i64>().ok()?;
+        rest = &r[digits..];
+    }
+    let offset = match rest {
+        "Z" | "z" => 0,
+        _ => {
+            let sign = match rest.as_bytes().first()? {
+                b'+' => 1,
+                b'-' => -1,
+                _ => return None,
+            };
+            let hm: String = rest[1..].chars().filter(|c| *c != ':').collect();
+            if hm.len() != 4 || !hm.chars().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            sign * (hm[..2].parse::<i64>().ok()? * 60 + hm[2..].parse::<i64>().ok()?)
+        }
+    };
+    Some(secs * 1000 + ms - offset * 60_000)
+}
+
+/// The answer of the tool `library_history` for the project's `items` and the history of its
+/// folder (none: the project is not in a folder, `history` false): with `select` (kind and
+/// key) that item's revisions, else every item with its changed date and number of revisions;
+/// `notes` what the check of the history reports ([`LibraryHistory::check`]).
+pub fn history_json(history: Option<&LibraryHistory>, items: &[Item], select: Option<(&str, &str)>) -> Result<serde_json::Value, String> {
+    use serde_json::json;
+    let empty = LibraryHistory::default();
+    let h = history.unwrap_or(&empty);
+    let mut out = match select {
+        Some((kind, key)) => {
+            let item = items.iter().find(|i| i.kind == kind && i.key == key).ok_or_else(|| tr_fmt!("No library item {} of the kind {}", key, kind))?;
+            let i = h.of(item);
+            json!({ "kind": i.kind, "key": i.key, "id": i.id, "hash": i.hash, "changed": i.changed, "outside_history": i.outside, "revisions": i.revisions })
+        }
+        None => {
+            let list: Vec<serde_json::Value> = items
+                .iter()
+                .map(|item| {
+                    let i = h.of(item);
+                    json!({ "kind": i.kind, "key": i.key, "id": i.id, "hash": i.hash, "changed": i.changed, "outside_history": i.outside, "revisions": i.revisions.len() })
+                })
+                .collect();
+            json!({ "items": list })
+        }
+    };
+    out["history"] = json!(history.is_some());
+    out["skipped_lines"] = json!(h.damaged + h.newer);
+    out["unread_files"] = json!(h.unread);
+    out["notes"] = json!(h.check(items));
+    Ok(out)
 }
 
 #[cfg(test)]
