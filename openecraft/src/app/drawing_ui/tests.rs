@@ -293,3 +293,14 @@ fn a_typed_region_value_left_without_the_panel_is_dropped_not_stored_later() {
         unchanged(&app, &before, rev, writes);
     }
 }
+
+/// Regression: a planned definition point names the connection it plans, also when an end is gone.
+#[test]
+fn a_planned_point_names_the_two_ends_of_its_connection() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 900, sym: "lamp".into(), tag: "-H1".into(), ..Default::default() });
+    let cd = ConnDef { id: 901, from: Some(conndef::PinKey(900, 0)), to: Some(conndef::PinKey(77, 1)), ..Default::default() };
+    let ends = planned_ends(&prj, &cd).unwrap();
+    assert!(ends.contains("-H1") && ends.ends_with("– 77:1"), "{ends}");
+    assert_eq!(planned_ends(&prj, &ConnDef { line: 5, ..cd }), None);
+}

@@ -43,6 +43,7 @@ At rest	Nyugalomban
 Automatic	Automatikus
 Automation	Automatizálás
 Aux	Segéd
+Average	Átlag
 Average illuminance	Átlagos megvilágítás
 Barrier	Védőburkolat
 Below	Alul
@@ -121,6 +122,7 @@ Connecting…	Csatlakozás…
 Connection class	Összeköttetési osztály
 Connection class {} already exists	A(z) {} összeköttetési osztály már létezik
 Connection point	Csatlakozási pont
+Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
 Connections	Összeköttetések
 Connector	Csatlakozó
@@ -163,6 +165,7 @@ Daylight factor	Nappali fénytényező
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
 Delete	Törlés
+Density	Sűrűség
 Deny	Megtagadás
 Depth	Mélység
 Descending	Csökkenő
@@ -185,6 +188,7 @@ Diode	Dióda
 Direction	Irány
 Discard	Elvetés
 Discard changes	Módosítások elvetése
+Discard the unsaved changes of {}?	Elveti a(z) {} nem mentett változtatásait?
 Disconnector, main switch	Szakaszoló, főkapcsoló
 Display	Megjelenítés
 Document	Dokumentum
@@ -378,6 +382,7 @@ Maintenance factor	Karbantartási tényező
 Manufacturer	Gyártó
 Manufacturers	Gyártók
 Manufacturing	Gyártás
+Markers	Feliratok
 Marking	Jelölés
 Match case	Kis- és nagybetűk megkülönböztetése
 Material	Anyag
@@ -435,6 +440,7 @@ No item with id {}	Nincs {} azonosítójú elem
 No item {}	Nincs {} elem
 No items to save in {}	Nincs menthető elem itt: {}
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
+No layer {}	Nincs {} réteg
 No machine {}	Nincs ilyen gép: {}
 No macro named {}	Nincs {} nevű makró
 No observer {}	Nincs ilyen megfigyelő: {}
@@ -500,7 +506,6 @@ OK	OK
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
-Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
@@ -525,6 +530,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	A(z) {} PLC-cím több kártyán is használatban van: {}
 PLC address {} used {} times on card {}	A(z) {} PLC-cím {} alkalommal szerepel a(z) {} kártyán
 PLC card	PLC-kártya
+PLC channels	PLC-csatornák
 PV array	PV-mező
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Csomagolási egység
@@ -600,6 +606,7 @@ Previous page	Előző oldal
 Price	Ár
 Price unit	Áregység
 Privacy	Adatvédelem
+Problem	Probléma
 Problems	Problémák
 Process engineering	Folyamattechnika
 Product	Termék
@@ -764,7 +771,6 @@ Stand-offs	Távtartók
 Standard	Szabvány
 Standards	Szabványok
 Start	Kezdés
-Start page	Kezdőlap
 Started	Elkezdve
 State	Állapot
 Status	Állapot
@@ -811,6 +817,7 @@ Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
 The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
+The first {} of {} rows	Az első {} sor a(z) {} sorból
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	A káprázást feltételezett üléseknél értékelik: rácson, ülve, a helyiség mindkét tengelye mentén nézve
 The glare rating UGR {} is above its limit of {}	A káprázási érték UGR {} a határa, {} fölött van

@@ -52,7 +52,7 @@ fn drawing_the_pane_and_the_settings_writes_nothing() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.check_settings.disabled.push("devices".into());
     prj.check_settings.levels.insert("wires.3f9a1c".into(), Level::Off);
-    prj.check_settings.accepted.push(Accepted { id: issue().fingerprint(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into() });
+    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into() });
     app.replace_project(prj, None);
     let (before, rev) = (project(&app.session), app.session.history.rev);
     for _ in 0..2 {
@@ -79,7 +79,7 @@ fn every_click_is_one_step() {
         Step::Check("devices".into(), false),
         Step::Check("devices".into(), true),
         Step::Check("wires".into(), false),
-        Step::Unaccept(issue().fingerprint()),
+        Step::Unaccept(issue().finding_key()),
         accept(true),
         accept(false),
     ];
@@ -96,7 +96,7 @@ fn accepting_keeps_who_when_and_what() {
     let mut session = session();
     step(&mut session, accept(true)).unwrap();
     let a = &session.prj.check_settings.accepted[0];
-    assert_eq!((a.id.as_str(), a.message.as_str(), a.user.as_str(), a.date.as_str()), (issue().fingerprint().as_str(), "A device without a part", "nils", "2026-12-07"));
+    assert_eq!((a.id.as_str(), a.message.as_str(), a.user.as_str(), a.date.as_str()), (issue().finding_key().as_str(), "A device without a part", "nils", "2026-12-07"));
 }
 
 #[test]
@@ -143,9 +143,9 @@ fn the_messages_no_longer_reported_are_taken_back_in_one_step() {
     other.check = "wires".into();
     step(&mut session, accept(true)).unwrap();
     step(&mut session, Step::Accept { issue: other.clone(), on: true, user: String::new(), date: String::new() }).unwrap();
-    one_step(&mut session, |s| step(s, Step::RemoveStale(vec![issue().fingerprint()]))).unwrap();
+    one_step(&mut session, |s| step(s, Step::RemoveStale(vec![issue().finding_key()]))).unwrap();
     let ids: Vec<&str> = session.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect();
-    assert_eq!(ids, [other.fingerprint()]);
+    assert_eq!(ids, [other.finding_key()]);
 }
 
 #[test]

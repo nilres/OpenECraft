@@ -14,13 +14,13 @@ use egui::RichText;
 /// connection symbols of EPLAN (the source port has no number).
 pub fn junction_preview(ui: &mut egui::Ui, j: &Junction, selected: bool) -> egui::Response {
     use openecraft_core::geom::{p, P};
-    let size = egui::vec2(44.0, 44.0);
-    let (resp, painter) = ui.allocate_painter(size, egui::Sense::click());
+    let side = crate::style::large_row(ui.spacing());
+    let (resp, painter) = ui.allocate_painter(egui::Vec2::splat(side), egui::Sense::click());
     let rect = resp.rect;
     let stroke = if selected { ui.visuals().selection.stroke } else { ui.visuals().widgets.inactive.fg_stroke };
     painter.rect_stroke(rect, 3.0, stroke, egui::StrokeKind::Inside);
     let c = rect.center();
-    let k = 1.6;
+    let k = 1.6 * side / 44.0;
     let at = |q: P| egui::pos2(c.x + q.x * k, c.y + q.y * k);
     struct Painter<'a>(&'a egui::Painter, &'a dyn Fn(P) -> egui::Pos2, egui::Color32);
     impl Draw for Painter<'_> {
@@ -169,6 +169,39 @@ pub fn box_line_title(l: structure::BoxLine) -> &'static str {
         structure::BoxLine::DashDot => tr("Dash-dot"),
         structure::BoxLine::Dashed => tr("Dashed"),
         structure::BoxLine::Solid => tr("Solid"),
+    }
+}
+
+/// The name of a line type: a built-in one translated, one of the table as it is named.
+pub fn line_type_title(name: &str) -> String {
+    match name {
+        "solid" => tr("Solid"),
+        "dashed" => tr("Dashed"),
+        "dash_dot" => tr("Dash-dot"),
+        "dotted" => tr("Dotted"),
+        "dash_dot_dot" => tr("Dash-dot-dot"),
+        _ => name,
+    }
+    .to_string()
+}
+
+/// The name of a projection of a line type.
+pub fn projection_title(p: graphics::Projection) -> &'static str {
+    match p {
+        graphics::Projection::Segment => tr("Anew at every corner"),
+        graphics::Projection::Continuous => tr("Continuous"),
+    }
+}
+
+/// The name of an arrow head at the end of a shape; an end of a later version by its
+/// stored name.
+pub fn arrow_title(e: LineEnd) -> &'static str {
+    match e {
+        LineEnd::None => tr("No arrow"),
+        LineEnd::Open => tr("Open arrow"),
+        LineEnd::Closed => tr("Closed arrow"),
+        LineEnd::Filled => tr("Filled arrow"),
+        LineEnd::Other(name) => name,
     }
 }
 

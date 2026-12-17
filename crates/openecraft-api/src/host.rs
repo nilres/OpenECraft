@@ -329,8 +329,9 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.report_steps)
     }
 
-    fn report_step_map(&self) -> ReportSteps {
-        self.report_steps().map(|s| (s.name.clone(), s.run.clone())).collect()
+    /// The code steps by their names, as a report definition runs them.
+    pub fn report_step_map(&self) -> ReportSteps {
+        self.report_steps().map(|s| (s.name.clone(), s.clone())).collect()
     }
 
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {
@@ -458,7 +459,7 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name))) {
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -486,6 +487,8 @@ impl Plugins {
         }
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
+            openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::checks::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
             if sync_ids {
                 prj.sync_device_ids();
@@ -504,7 +507,7 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name)) {
+        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj))) {
             if let Some(before) = before {
                 *prj = before;
             }
@@ -618,6 +621,14 @@ impl Plugins {
                         None => Ok(()),
                     })
                     .and_then(|()| body(&mut ctx, &Args(args)));
+                // Further placements follow their function (its tag, its data when it was deleted), before the ids are synced.
+                if result.is_ok() && openecraft_core::placements::touched(ctx.ops()) {
+                    let before = history.committed();
+                    let follow = openecraft_core::placements::changes(ctx.project(), before);
+                    if !follow.is_empty() {
+                        result = result.and_then(|v| ctx.edit(|p| { follow.apply(p, before); Ok(()) }).map(|_| v));
+                    }
+                }
                 // The ids of new devices are part of the step (`names`), not a leftover of it; they change the fields beside the pages only.
                 if sync_ids {
                     result = result.and_then(|v| ctx.beside_pages().edit(|p| { p.sync_device_ids(); Ok(()) }).map(|_| v));
@@ -629,6 +640,16 @@ impl Plugins {
                     // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
                     let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
+                    // Definition points follow their wires: an edit of their pages alone, most steps need none.
+                    let loose = openecraft_core::conndef::loose_pages(ctx.project(), before, named.as_deref());
+                    if !loose.is_empty() {
+                        let bound = ctx.on_pages(&loose).edit(|p| {
+                            openecraft_core::conndef::follow(p, before, Some(&loose));
+                            Ok(())
+                        });
+                        // Where old files repeat ids the points are bound at the next open.
+                        bound.unwrap_or_default();
+                    }
                     if named.is_some() {
                         ctx.beside_pages();
                     }
@@ -637,6 +658,8 @@ impl Plugins {
                     let edited = ctx.edit(|p| {
                         let kept = if named.is_some() { Vec::new() } else { openecraft_core::structure_boxes::follow(p, before) };
                         let glands = openecraft_core::routing3d::glands::follow(p, before, named.as_deref());
+                        // The accepted messages of what the step deleted go with it (beside the pages).
+                        openecraft_core::checks::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
@@ -666,7 +689,12 @@ impl Plugins {
                     }
                     None => Ok(()),
                 };
-                (started.and_then(|()| (command.run)(prj, &Args(args))), None)
+                let result = started.and_then(|()| (command.run)(prj, &Args(args)));
+                if result.is_ok() {
+                    let before = history.committed();
+                    openecraft_core::placements::changes(prj, before).apply(prj, before);
+                }
+                (result, None)
             }
         };
         (result, ops, fixups)
@@ -769,10 +797,10 @@ pub(crate) fn is_failure(i: &Issue) -> bool {
     i.key() == Some(FAILED)
 }
 
-/// The name of the check that found an accepted issue, from its stored id (`code:hash:item`, the
-/// code `check.template` or `check`).
+/// The name of the check that found an accepted issue, from its stored finding key
+/// (`Issue::finding_key`, the code `check.template` or `check`).
 pub fn accepted_check(id: &str) -> &str {
-    id.split(':').next().unwrap_or_default().split('.').next().unwrap_or_default()
+    openecraft_core::issue::key_check(id)
 }
 
 /// A check run of a scope (roadmap F15.3) with the project's settings applied: the issues
@@ -780,7 +808,9 @@ pub fn accepted_check(id: &str) -> &str {
 ///
 /// - A local check with an entry per page ([`Check::pages`]) is asked about the pages of the
 ///   scope only; every other check runs whole and keeps the issues in the scope
-///   ([`CheckRun::covers`]: an issue without a target lies in no scope but the project).
+///   ([`CheckRun::covering`]: by its target or any of its objects; an issue without either
+///   lies in no scope but the project). Of a check asked about some pages only, the scope
+///   holds its issues on those pages: it was not asked about the others.
 /// - The issues of `previous` outside the scope stay as they are; those inside are replaced.
 /// - Completed only: only the checks with an accepted issue run, and only the accepted
 ///   issues of the scope are replaced: those still found stay, the others are gone, and
@@ -805,7 +835,10 @@ pub fn run_check<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project,
     // A check that failed is reported whatever the scope, in place of its failure before.
     let ran: std::collections::BTreeSet<&str> = checks.iter().map(|c| c.name.as_str()).collect();
     let failure = is_failure;
-    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (run.covers(i) && (!run.completed_only || i.accepted));
+    let covers = run.covering(prj);
+    let paged: std::collections::BTreeSet<&str> = checks.iter().filter(|c| c.pages.is_some() && pages.is_some()).map(|c| c.name.as_str()).collect();
+    let asked = |i: &Issue| !paged.contains(i.check.as_str()) || i.target.is_some_and(|t| pages.as_ref().is_some_and(|p| p.contains(&t.0)));
+    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (covers(i) && asked(i) && (!run.completed_only || i.accepted));
     let fresh = openecraft_core::checks::apply_settings(prj, labelled.collect()).into_iter().filter(|i| failure(i) || replaced(i));
     let mut issues: Vec<Issue> = previous.iter().filter(|i| !replaced(i)).cloned().chain(fresh).collect();
     issues.sort_by_key(|i| i.severity);

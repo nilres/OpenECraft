@@ -268,9 +268,11 @@ pub enum Cmd {
     PropertyDatabase,
     EditFormat,
     SymbolEditor,
+    EditSymbol,
     Forms,
     LibraryItems,
     ReportBlocks,
+    ReportDesigner,
     PartsManagement,
     DataPortal,
     ProjectServer,
@@ -405,8 +407,8 @@ pub enum Cmd {
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
-/// they run (File › Start is shown instead of the pages and the layout, panes open as
-/// windows over it); the others wait for a project.
+/// they run (the panes of the project stay in their places, empty, with the welcome page in
+/// front); the others wait for a project.
 const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::Backstage,
     Cmd::StartPage,
@@ -600,7 +602,7 @@ use Icon as I;
 pub static ALL: &[Def] = &[
     // ---------------------------------------------------------------- file
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
-    d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tip(tr_const!("File › Start: new, recent, demo and example projects and the tutorial")),
+    d(C::StartPage, "start_page", tr_const!("Welcome page"), I::Home).tool(ToolPane::Start).tip(tr_const!("New and recent projects, the demo and example projects, the tutorial and what is new")),
     d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
     d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
         .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),
@@ -621,7 +623,7 @@ pub static ALL: &[Def] = &[
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
-        .tip(tr_const!("Closes the project, asking to save unsaved changes, and shows the start page")),
+        .tip(tr_const!("Closes the project, asking to save unsaved changes, and shows the welcome page")),
     d(C::ProjectTemplate, "project_template", tr_const!("Template parameters"), I::Template).tool(ToolPane::ProjectTemplate)
         .tip(tr_const!("Name, parameters, formulas and page conditions of the project as a template")),
     d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::Upload),
@@ -980,11 +982,14 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Property definitions, function definitions, placement schemes and the values of all objects")),
     d(C::EditFormat, "edit_format", tr_const!("Format…"), I::Calculator).tip(tr_const!("Edits the format of a block property as text or as a list of elements")),
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
+    d(C::EditSymbol, "edit_symbol", tr_const!("Edit symbol"), I::SymbolEditor)
+        .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
         .tool(ToolPane::LibraryItems)
         .tip(tr_const!("The library items of the project with their hashes, changed dates and revisions")),
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
+    d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)
