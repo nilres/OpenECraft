@@ -15,13 +15,12 @@ impl App {
     /// One navigator tab (a docked pane), with the work area chooser above it.
     pub(super) fn navigator(&mut self, ui: &mut egui::Ui, idx: &Index, tab: LeftTab) {
         let area = self.session.prj.structures.work_area(&self.work_area).cloned();
-        self.navigator_header(ui, tab);
         match tab {
             LeftTab::Pages => {
                 let stamp = self.page_stamp();
                 self.page_marks.follow(stamp);
                 self.page_rows_shown.borrow_mut().clear();
-                openecraft_panes::ui_kit::toolbar(ui, |ui| {
+                openecraft_ui::ui_kit::toolbar(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
                         self.icon_cmd(ui, Cmd::NewSchematicPage);
                         self.icon_cmd(ui, Cmd::NewSection);
@@ -118,8 +117,8 @@ impl App {
                 });
             }
             LeftTab::Devices => {
-                openecraft_panes::ui_kit::toolbar(ui, |ui| {
-                    ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                openecraft_ui::ui_kit::toolbar(ui, |ui| {
+                    openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                         let by_type = self.devices_by_type;
                         if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), by_type).clicked() {
                             self.devices_by_type = !by_type;
@@ -146,10 +145,11 @@ impl App {
                         let dev = &idx.devices[tag];
                         let title = openecraft_view::device_title(tag, structured);
                         let is_placing = placing.as_deref() == Some(tag.as_str());
+                        let title = if is_placing { format!("{title}  ✏") } else { title };
                         let is_sel = selected.as_deref() == Some(tag.as_str());
                         let mut text = RichText::new(title).monospace().strong();
                         if is_placing {
-                            text = text.color(openecraft_shell::style::surface(ui.visuals()).accent_fg);
+                            text = text.color(openecraft_shell::style::tones(ui.visuals()).accent_fg);
                         }
                         if is_sel {
                             text = text.background_color(ui.visuals().selection.bg_fill);
@@ -217,10 +217,10 @@ impl App {
 }
 
 impl App {
-    /// Title of a navigator with its Edit in table and help buttons.
-    fn navigator_header(&mut self, ui: &mut egui::Ui, tab: LeftTab) {
+    /// The table *Edit in table* of the pane menu opens for a navigator.
+    pub(super) fn navigator_table(tab: LeftTab) -> Option<openecraft_core::tables::TableKind> {
         use openecraft_core::tables::TableKind;
-        let table = match tab {
+        match tab {
             LeftTab::Pages => Some(TableKind::Pages),
             LeftTab::Devices => Some(TableKind::Devices),
             LeftTab::Connections => Some(TableKind::Connections),
@@ -228,21 +228,7 @@ impl App {
             LeftTab::Plc => Some(TableKind::Plc),
             LeftTab::Strips => Some(TableKind::Terminals),
             _ => None,
-        };
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(self.pane_title(Pane::Navigator(tab)).text()).strong());
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if icons::button(ui, Icon::Help, tr("Help")).clicked() {
-                    self.help_for(Pane::Navigator(tab));
-                }
-                if let Some(k) = table {
-                    if icons::button(ui, Icon::Table, tr("Edit in table…")).clicked() {
-                        self.open_table(k, "");
-                    }
-                }
-            });
-        });
-        ui.separator();
+        }
     }
 
     /// Opens Edit in table with a kind of rows (and a filter).
@@ -517,7 +503,7 @@ impl App {
         // Placed terminal symbols by strip and designation.
         let placed = |tag: &str, label: &str| {
             prj.pages.iter().enumerate().find_map(|(pi, pg)| {
-                pg.symbols.iter().find(|s| s.tag == tag && s.label == label && prj.symbol(&s.sym).is_some_and(|d| d.func == openecraft_core::symbols::Func::Terminal)).map(|s| (pi, s.id))
+                pg.symbols.iter().find(|s| s.tag == tag && s.label == label && prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == openecraft_core::symbols::Func::Terminal)).map(|s| (pi, s.id))
             })
         };
         let free = |ui: &mut egui::Ui, id: (&str, &str, &str), payload: crate::editor::PlacePayload, text: String| -> bool {
@@ -526,7 +512,7 @@ impl App {
             })
             .clicked()
         };
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal(|ui| {
                 ui.label(RichText::new(tr("Terminal strips")).strong());
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {

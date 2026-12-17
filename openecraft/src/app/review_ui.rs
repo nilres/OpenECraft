@@ -9,15 +9,14 @@ use openecraft_i18n::{tr, tr_fmt};
 pub(crate) use openecraft_panes::app::review_ui::*;
 
 impl App {
-    /// Name for comments, markup and approvals: the project server user, otherwise
-    /// the project's creator.
+    /// Name for comments, markup, approvals, new revisions and the approval workflow (the
+    /// name checked against the approvers), by `settings::signer`: a name the project server
+    /// or the sign-in knows, else the override identity of Settings › General, else the
+    /// account name of this computer, else the project's creator.
     pub(super) fn user_name(&self) -> String {
-        let user = self.remote.user.trim();
-        if user.is_empty() {
-            self.session.prj.info.creator.clone()
-        } else {
-            user.to_string()
-        }
+        let account = openecraft_core::settings::account_name();
+        let fallback = if account.trim().is_empty() { self.session.prj.info.creator.clone() } else { account };
+        openecraft_core::settings::signer(&self.remote.known_names(), &fallback)
     }
 
     pub(super) fn today(&self) -> String {
@@ -88,7 +87,7 @@ impl App {
 
     /// The "Review" tab of the navigator.
     pub(super) fn review_tab(&mut self, ui: &mut egui::Ui) {
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.checkbox(&mut self.editor.review_layer, tr("Show on the pages"));
                 ui.checkbox(&mut self.review_ui.all_pages, tr("All pages"));
@@ -99,7 +98,7 @@ impl App {
             });
         });
         if let Tool::Markup(MarkupKind::Text, _) = self.editor.tool {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.add(egui::TextEdit::multiline(&mut self.review_ui.markup_text).hint_text(tr("Markup text")).desired_rows(2).desired_width(f32::INFINITY));
             });
             ui.add_space(6.0);
@@ -108,8 +107,8 @@ impl App {
         let open = self.session.prj.review.live_comments().filter(|c| !c.status.is_done()).count();
         let mut goto = None;
         let selected = self.review_ui.selected_comment(&self.session.prj.review);
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, &tr_fmt!("Comments ({} open)", open));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("Comments ({} open)", open));
             let mut n = 0;
             let mut shown = 0;
             for (row, c) in self.session.prj.review.comments.iter().enumerate().filter(|(_, c)| !c.deleted) {
@@ -158,8 +157,8 @@ impl App {
         let mut steps = Vec::new();
         let mut typed = None;
         let markups: Vec<(usize, review::Markup)> = self.session.prj.review.markups.iter().enumerate().filter(|(_, m)| !m.deleted && m.page == page_id).map(|(row, m)| (row, m.clone())).collect();
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, tr("Markup on this page"));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, tr("Markup on this page"));
             if markups.is_empty() {
                 ui.weak(tr("None – draw it with the redline / greenline tools of the toolbar."));
             }
@@ -219,8 +218,8 @@ impl App {
         let requests = review::sorted_requests(&self.session.prj);
         let user_name = self.user_name();
         let today = self.today();
-        openecraft_panes::ui_kit::card(ui, |ui| {
-            openecraft_panes::ui_kit::card_header(ui, &tr_fmt!("Comment #{} – {} {}", comment_num, c.author, c.date));
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card_header(ui, &tr_fmt!("Comment #{} – {} {}", comment_num, c.author, c.date));
             ui.add(egui::TextEdit::multiline(&mut text).hint_text(tr("What should be checked or changed?")).desired_rows(3).desired_width(f32::INFINITY));
             egui::Grid::new(("comment_meta", id)).num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                 ui.label(tr("Status"));
@@ -240,18 +239,18 @@ impl App {
                 ui.end_row();
             });
             if !c.replies.is_empty() {
-                openecraft_panes::ui_kit::hairline(ui);
+                openecraft_ui::ui_kit::hairline(ui);
                 for r in &c.replies {
                     ui.label(RichText::new(format!("{} {}", r.author, r.date)).small().weak());
                     ui.label(&r.text);
                 }
             }
-            ui.horizontal(|ui| {
-                let w = (ui.available_width() - 72.0).max(100.0);
-                ui.add(egui::TextEdit::singleline(&mut self.review_ui.reply).hint_text(tr("Reply…")).desired_width(w));
+            openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                 if ui.add_enabled(!self.review_ui.reply.trim().is_empty(), egui::Button::new(tr("Reply"))).clicked() {
                     steps.push(Step::Reply { target, user: user_name.clone(), date: today.clone(), text: self.review_ui.reply.clone() });
                 }
+                let w = ui.available_width().max(100.0);
+                ui.add(egui::TextEdit::singleline(&mut self.review_ui.reply).hint_text(tr("Reply…")).desired_width(w));
             });
             if icons::text_button(ui, Icon::Delete, tr("Delete comment")).clicked() {
                 steps.push(Step::DeleteComment(target));

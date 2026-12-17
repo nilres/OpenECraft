@@ -92,14 +92,14 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
     let rev = session.history.rev;
     let mut notice = None;
     ui.scope(|ui| {
-        crate::ui_kit::card(ui, |ui| {
-            ui.horizontal(|ui| {
-                let w = (ui.available_width() - 64.0).max(100.0);
+        openecraft_ui::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::row_from_right(ui, |ui| {
+                search_now |= ui.button(tr("Find")).clicked();
+                let w = ui.available_width().max(100.0);
                 let r = ui.add(egui::TextEdit::singleline(&mut st.query.text).hint_text(tr("Text to find")).desired_width(w));
                 if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
                     search_now = true;
                 }
-                search_now |= ui.button(tr("Find")).clicked();
             });
             ui.horizontal_wrapped(|ui| {
                 ui.checkbox(&mut st.query.case_sensitive, tr("Match case"));
@@ -122,14 +122,14 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
                     }
                 }
             });
-            crate::ui_kit::hairline(ui);
-            ui.horizontal(|ui| {
-                let w = (ui.available_width() - 96.0).max(100.0);
-                ui.add(egui::TextEdit::singleline(&mut st.with).hint_text(tr("Replace with")).desired_width(w));
+            openecraft_ui::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::row_from_right(ui, |ui| {
                 replace = ui
                     .add_enabled(!st.query.text.is_empty(), egui::Button::new(tr("Replace all")))
                     .on_hover_text(tr("Replaces in free texts, function texts, page, device and cable descriptions; released pages stay"))
                     .clicked();
+                let w = ui.available_width().max(100.0);
+                ui.add(egui::TextEdit::singleline(&mut st.with).hint_text(tr("Replace with")).desired_width(w));
             });
         });
         ui.add_space(6.0);

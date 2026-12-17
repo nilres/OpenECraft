@@ -22,7 +22,7 @@ impl App {
         let mut export = false;
         let mut settings = false;
         if self.session.issues_outdated() {
-            openecraft_panes::ui_kit::card(ui, |ui| {
+            openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.label(RichText::new(tr("Results of an earlier state: the project changed since it was last checked")).weak());
                     if ui.button(tr("Check again")).on_hover_text(tr("Check the project as it is now")).clicked() {
@@ -39,20 +39,20 @@ impl App {
         let (page_idx, selection_ids) = (self.session.page, self.editor.selection.clone());
         let can_scoped = self.session.can_check_scoped();
         let outdated = self.session.issues_outdated();
-        openecraft_panes::ui_kit::toolbar(ui, |ui| {
+        openecraft_ui::ui_kit::toolbar(ui, |ui| {
             let st = &mut self.check_ui;
             ui.horizontal_wrapped(|ui| {
-                use openecraft_shell::style::Level as StyleLevel;
+                use crate::style::Level as StyleLevel;
                 let e_text = super::counted(ne, tr("1 error"), tr_fmt!("{} errors", ne));
-                if openecraft_panes::ui_kit::severity_chip(ui, StyleLevel::Error, &e_text, st.errors).on_hover_text(tr("Errors")).clicked() {
+                if openecraft_ui::ui_kit::severity_chip(ui, StyleLevel::Error, &e_text, st.errors).on_hover_text(tr("Errors")).clicked() {
                     st.errors = !st.errors;
                 }
                 let w_text = super::counted(nw, tr("1 warning"), tr_fmt!("{} warnings", nw));
-                if openecraft_panes::ui_kit::severity_chip(ui, StyleLevel::Warning, &w_text, st.warnings).on_hover_text(tr("Warnings")).clicked() {
+                if openecraft_ui::ui_kit::severity_chip(ui, StyleLevel::Warning, &w_text, st.warnings).on_hover_text(tr("Warnings")).clicked() {
                     st.warnings = !st.warnings;
                 }
                 let n_text = super::counted(ni, tr("1 note"), tr_fmt!("{} notes", ni));
-                if openecraft_panes::ui_kit::severity_chip(ui, StyleLevel::Info, &n_text, st.notes).on_hover_text(tr("Notes")).clicked() {
+                if openecraft_ui::ui_kit::severity_chip(ui, StyleLevel::Info, &n_text, st.notes).on_hover_text(tr("Notes")).clicked() {
                     st.notes = !st.notes;
                 }
                 ui.toggle_value(&mut st.accepted, tr_fmt!("Accepted ({})", accepted)).on_hover_text(tr("Show the messages accepted as checked"));
