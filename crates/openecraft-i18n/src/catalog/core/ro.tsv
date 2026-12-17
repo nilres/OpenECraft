@@ -317,6 +317,9 @@ Coils / Relays	Bobine / relee
 Coils and contacts	Bobine și contacte
 Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
 Collision	Coliziune
+Colour of highlighted objects	Culoarea obiectelor evidențiate
+Colour of new objects being placed	Culoarea obiectelor noi în curs de plasare
+Colour of selected objects	Culoarea obiectelor selectate
 Column Segment is missing	Lipsește coloana Segment
 Column of the main function	Coloana funcției principale
 Column {} cannot be changed	Coloana {} nu poate fi modificată
@@ -532,6 +535,7 @@ Disconnector 3-pole, lockable	Separator tripolar, blocabil
 Disconnector 4-pole	Separator tetrapolar
 Disconnector 4-pole, lockable	Separator tetrapolar, blocabil
 Displacement	Cilindree
+Distance at which the pointer snaps to a key point	Distanța la care cursorul se prinde de un punct cheie
 Distribution board	Tablou de distribuție
 Distribution board (IEC 61439)	Tablou de distribuție (IEC 61439)
 Division by zero in the formula	Împărțire la zero în formulă
@@ -846,6 +850,7 @@ Heating element three-phase	Element de încălzire trifazat
 Heating, ventilation and air conditioning	Încălzire, ventilație și climatizare
 Height of the room	Înălțimea încăperii
 Hertz	Hertz
+Hide the axis triad of the 3D view	Ascunde triedrul axelor din vizualizarea 3D
 High-risk task area	Zonă de lucru cu risc ridicat
 Higher-level product (-)	Produs de nivel superior (-)
 Higher-level product of the page	Produsul de nivel superior al paginii
@@ -1624,7 +1629,6 @@ Pressure switch NO	Presostat ND
 Pressure switch NO (NFPA)	Presostat ND (NFPA)
 Primary voltage	Tensiune primară
 Printed circuit board {}	Placă de circuit imprimat {}
-Problem	Problemă
 Process component	Componentă de proces
 Process connection	Racord de proces
 Process function	Funcție de proces
@@ -1961,6 +1965,7 @@ Single-pole switching devices in the line conductors	Aparate de comutație unipo
 Siren	Sirenă
 Site address	Adresa amplasamentului
 Size (mm)	Dimensiune (mm)
+Size of the grips of a selected item	Dimensiunea mânerelor unui element selectat
 Skipped	Omis
 Slats	Lamele
 Slats are above 0 and at most 500 mm wide and apart	Lamelele au lățimea și distanța dintre ele peste 0 și cel mult 500 mm
@@ -2303,6 +2308,7 @@ Through-beam transmitter	Emițător barieră unidirecțională
 Thyristor	Tiristor
 Tightening torque	Cuplu de strângere
 Tilted on a flat roof	Înclinat pe acoperiș plat
+Time a key point stays marked after the pointer left it	Timpul cât un punct cheie rămâne marcat după ce cursorul l-a părăsit
 Time function	Funcție de temporizare
 Time range	Domeniu de timp
 Time relay coil KT (GB)	Bobină de releu de timp KT (GB)
@@ -2399,7 +2405,6 @@ Unknown letter-code class: {}	Clasă a codului de litere necunoscută: {}
 Unknown macro	Macro necunoscut
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
-Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown representation type: {}	Tip de reprezentare necunoscut: {}
 Unknown revision	Revizie necunoscută
 Unknown settings level: {}	Nivel de setări necunoscut: {}
@@ -2737,6 +2742,7 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
 {} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}

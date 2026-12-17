@@ -317,6 +317,9 @@ Coils / Relays	Катушки / реле
 Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
+Colour of highlighted objects	Цвет выделенных объектов
+Colour of new objects being placed	Цвет новых объектов при размещении
+Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
 Column of the main function	Столбец главной функции
 Column {} cannot be changed	Столбец {} нельзя изменить
@@ -532,6 +535,7 @@ Disconnector 3-pole, lockable	Разъединитель 3-полюсный, с 
 Disconnector 4-pole	Разъединитель 4-полюсный
 Disconnector 4-pole, lockable	Разъединитель 4-полюсный, с запиранием
 Displacement	Рабочий объём
+Distance at which the pointer snaps to a key point	Расстояние, на котором указатель привязывается к ключевой точке
 Distribution board	Распределительный щит
 Distribution board (IEC 61439)	Распределительный щит (IEC 61439)
 Division by zero in the formula	Деление на ноль в формуле
@@ -846,6 +850,7 @@ Heating element three-phase	Нагревательный элемент трёх
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Height of the room	Высота помещения
 Hertz	Герц
+Hide the axis triad of the 3D view	Скрыть оси координат 3D-вида
 High-risk task area	Рабочая зона повышенной опасности
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
@@ -1624,7 +1629,6 @@ Pressure switch NO	Реле давления, замыкающее
 Pressure switch NO (NFPA)	Реле давления, замыкающий контакт (NFPA)
 Primary voltage	Первичное напряжение
 Printed circuit board {}	Печатная плата {}
-Problem	Проблема
 Process component	Технологический компонент
 Process connection	Присоединение к процессу
 Process function	Технологическая функция
@@ -1961,6 +1965,7 @@ Single-pole switching devices in the line conductors	Однополюсные к
 Siren	Сирена
 Site address	Адрес места установки
 Size (mm)	Размер (мм)
+Size of the grips of a selected item	Размер ручек выбранного элемента
 Skipped	Пропущено
 Slats	Ламели
 Slats are above 0 and at most 500 mm wide and apart	Ламели больше 0 и не шире и не дальше друг от друга 500 mm
@@ -2303,6 +2308,7 @@ Through-beam transmitter	Излучатель оптического датчи�
 Thyristor	Тиристор
 Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
+Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция
 Time range	Диапазон времени
 Time relay coil KT (GB)	Катушка реле времени KT (GB)
@@ -2399,7 +2405,6 @@ Unknown letter-code class: {}	Неизвестный класс буквенно
 Unknown macro	Неизвестный макрос
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
-Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
@@ -2737,6 +2742,7 @@ yellow	жёлтый
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
+{} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}

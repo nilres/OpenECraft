@@ -317,6 +317,9 @@ Coils / Relays	Kelat / releet
 Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
+Colour of highlighted objects	Korostettujen objektien väri
+Colour of new objects being placed	Sijoitettavien uusien objektien väri
+Colour of selected objects	Valittujen objektien väri
 Column Segment is missing	Sarake Segment puuttuu
 Column of the main function	Päätoiminnon sarake
 Column {} cannot be changed	Saraketta {} ei voi muuttaa
@@ -532,6 +535,7 @@ Disconnector 3-pole, lockable	Erotin, 3-napainen, lukittava
 Disconnector 4-pole	Erotin, 4-napainen
 Disconnector 4-pole, lockable	Erotin, 4-napainen, lukittava
 Displacement	Kierrostilavuus
+Distance at which the pointer snaps to a key point	Etäisyys, jolta osoitin tarttuu avainpisteeseen
 Distribution board	Jakokeskus
 Distribution board (IEC 61439)	Jakokeskus (IEC 61439)
 Division by zero in the formula	Jako nollalla kaavassa
@@ -846,6 +850,7 @@ Heating element three-phase	Lämmitysvastus kolmivaiheinen
 Heating, ventilation and air conditioning	Lämmitys, ilmanvaihto ja ilmastointi
 Height of the room	Tilan korkeus
 Hertz	Hertsi
+Hide the axis triad of the 3D view	Piilota 3D-näkymän akselisto
 High-risk task area	Korkean riskin tehtäväalue
 Higher-level product (-)	Ylemmän tason tuote (-)
 Higher-level product of the page	Sivun ylemmän tason tuote
@@ -1624,7 +1629,6 @@ Pressure switch NO	Painekytkin sulkeutuva
 Pressure switch NO (NFPA)	Painekytkin, sulkeutuva (NFPA)
 Primary voltage	Ensiöjännite
 Printed circuit board {}	Piirilevy {}
-Problem	Ongelma
 Process component	Prosessikomponentti
 Process connection	Prosessiliitäntä
 Process function	Prosessitoiminto
@@ -1961,6 +1965,7 @@ Single-pole switching devices in the line conductors	Yksinapaiset kytkinlaitteet
 Siren	Sireeni
 Site address	Asennuspaikan osoite
 Size (mm)	Koko (mm)
+Size of the grips of a selected item	Valitun kohteen kahvojen koko
 Skipped	Ohitettu
 Slats	Lamellit
 Slats are above 0 and at most 500 mm wide and apart	Lamellit ovat yli 0 ja enintään 500 mm leveitä ja välein
@@ -2305,6 +2310,7 @@ Through-beam transmitter	Läpisäteilyvalokennon lähetin
 Thyristor	Tyristori
 Tightening torque	Kiristysmomentti
 Tilted on a flat roof	Kallistettuna tasakatolla
+Time a key point stays marked after the pointer left it	Aika, jonka avainpiste pysyy merkittynä osoittimen poistuttua
 Time function	Aikatoiminto
 Time range	Aika-alue
 Time relay coil KT (GB)	Aikareleen kela KT (GB)
@@ -2401,7 +2407,6 @@ Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
-Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
@@ -2739,6 +2744,7 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
 {} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
