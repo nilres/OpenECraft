@@ -750,7 +750,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
   at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
-  `take_replayed`), and a project restored with unsaved changes does not replay.
+  `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
+  discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
+  replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
+  never those of another client.
 
 ## Speed of the storage layer
 

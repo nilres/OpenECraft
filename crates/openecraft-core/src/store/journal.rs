@@ -348,6 +348,19 @@ pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session
     folded.filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
 }
 
+/// Removes the segments `goes` takes by name whose lines are all above `after`: the user
+/// discarded them, so they are not replayed. A segment with an earlier line or one that
+/// cannot be read in full stays. Returns the names of those that went.
+pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool) -> Vec<String> {
+    let Ok(files) = segment_files(fs, project_dir) else { return Vec::new() };
+    let above = |bytes: &[u8]| {
+        let read = lines::lines(bytes);
+        read.error.is_none() && read.lines.iter().all(|l| l.seq > after)
+    };
+    let discarded = files.into_iter().filter(|(name, bytes)| goes(name) && bytes.as_ref().is_ok_and(|b| above(b)));
+    discarded.map(|(name, _)| name).filter(|name| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).collect()
+}
+
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
 /// but a torn last one, lines that cannot be read in full included; the ops are not read)
 /// and of [`SEQ_FILE`]; 0 without either. An error when a segment, the folder or the number
