@@ -497,7 +497,6 @@ OK	OK
 Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
-Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
 Open the dialogs again that were open at exit in the reopened project	再び開いたプロジェクトで終了時に開いていたダイアログを再び開く
 OpenECraft	OpenECraft
@@ -598,6 +597,7 @@ Previous page	前のページ
 Price	価格
 Price unit	価格単位
 Privacy	プライバシー
+Problem	問題
 Problems	問題
 Process engineering	プロセス工学
 Product	製品
@@ -760,7 +760,6 @@ Stand-offs	スペーサー
 Standard	規格
 Standards	規格
 Start	開始
-Start page	スタートページ
 Started	開始済み
 State	状態
 Status	ステータス
@@ -871,6 +870,7 @@ Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
 Unknown property: {}	不明なプロパティ: {}
 Unknown report scheme: {}	不明なレポートスキーム: {}
+Unknown report step: {}	不明なレポートステップ: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
 Unknown segment	不明なセグメント

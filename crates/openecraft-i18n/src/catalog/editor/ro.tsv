@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 desen de referință a pierdut legătura cu fișierul său: legați-l din nou.
 1 symbol of the plugins added to the project library	1 simbol al pluginurilor adăugat în biblioteca proiectului
 1 window	1 fereastră
-1. File › New creates a project (or open the demo from File › Start).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din Fișier › Start).
+1. File › New creates a project (or open the demo from the welcome page).	1. Fișier › Nou creează un proiect (sau deschideți demonstrația din pagina de start).
+2D and 3D environment	Mediu 2D și 3D
 3D macro	Macro 3D
 3D macro {} inserted	Macro-ul 3D {} a fost inserat
 3D macro {} saved	Macro-ul 3D {} a fost salvat
@@ -265,6 +266,8 @@ Archive project…	Arhivare proiect…
 Arms	Brațe
 Arrange	Aranjare
 Array	Câmp
+Arrow at the end	Săgeată la sfârșit
+Arrow at the start	Săgeată la început
 As a click on the page: a switch changes over, a push button is pressed for a moment	Ca un clic în pagină: un comutator comută, un buton este apăsat scurt
 As defined by the check	Așa cum este definit de verificare
 As set all year	Așa cum sunt setate, tot anul
@@ -541,10 +544,11 @@ Close page tab	Închidere filă de pagină
 Close project	Închidere proiect
 Close shared project	Închidere proiect partajat
 Closed / filled	Închis / umplut
+Closed arrow	Săgeată închisă
 Closed curve	Curbă închisă
 Closed {} on the project server	{} a fost închis pe serverul de proiecte
 Closes OpenECraft, installs the downloaded update and starts it again	Închide OpenECraft, instalează actualizarea descărcată și îl pornește din nou
-Closes the project, asking to save unsaved changes, and shows the start page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
+Closes the project, asking to save unsaved changes, and shows the welcome page	Închide proiectul, întreabă dacă se salvează modificările nesalvate și afișează pagina de start
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Pas de cod
 Codes of the classes	Codurile claselor
@@ -993,6 +997,7 @@ Every command of the editor and of the plugins by name	Orice comandă a editorul
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Fiecare pornire începe fără proiect: proiecte recente, proiectele demonstrative și exemplele și tutorialul
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
@@ -1056,11 +1061,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Nume fișier
 File of another system (connector)	Fișier al unui alt sistem (conector)
 File {}	Fișierul {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Fișier › Start la fiecare pornire: proiecte recente, proiectele demonstrative și exemplele și proiectele serverului de proiecte
-File › Start: new, recent, demo and example projects and the tutorial	Fișier › Start: proiecte noi, recente, demonstrative și exemple și tutorialul
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Fișiere ale altor sisteme (CSV, JSON, KiCad, FreeCAD)
 Fill	Completare
 Filled	Umplut
+Filled arrow	Săgeată plină
 Filter connections…	Filtrare conexiuni…
 Filter…	Filtru…
 Find	Căutare
@@ -1406,6 +1410,7 @@ Keep the luminaires on the ceiling	Păstrare corpuri de iluminat pe tavan
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
+Kept in the settings file of the user and used by every project.	Păstrat în fișierul de setări al utilizatorului și folosit de fiecare proiect.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
@@ -1745,6 +1750,7 @@ Next wire	Conductorul următor
 No PLC cards in the project.	Nu există carduri PLC în proiect.
 No PLC inputs / outputs placed.	Nu sunt plasate intrări / ieșiri PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Niciun accesoriu: presetupele, conectorii, clemele de ecran … intră în lista de materiale și sunt verificate în raport cu cablul.
+No arrow	Fără săgeată
 No blind	Fără jaluzea
 No blinds	Fără jaluzele
 No bus systems.	Nu există sisteme de magistrală.
@@ -1887,6 +1893,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Deschide un anumit proiect
 Open and save shared projects, lock pages	Deschiderea și salvarea proiectelor partajate, blocarea paginilor
 Open archive…	Deschidere arhivă…
+Open arrow	Săgeată deschisă
 Open as project	Deschidere ca proiect
 Open cable ducts	Deschide canalele de cabluri
 Open demo project	Deschidere proiect demonstrativ
@@ -2250,6 +2257,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Citiți un 
 Readdress card	Readresare card
 Reading the folder…	Se citește folderul…
 Reading the parts file	Se citește fișierul de piese
+Reading the project folder	Se citește dosarul proiectului
 Reading the reference drawing failed: {}	Citirea desenului de referință a eșuat: {}
 Reading the reference drawings	Se citesc desenele de referință
 Reading {}	Se citește {}
@@ -2659,7 +2667,7 @@ Show the pane below its tabs	Afișează panoul sub filele sale
 Show the pane beside its tabs	Afișează panoul lângă filele sale
 Show the pane in a window of its own, to move to another monitor and maximize	Afișează panoul într-o fereastră proprie, de mutat pe alt monitor și maximizat
 Show the ribbon	Afișarea panglicii
-Show the start page	Afișează pagina de start
+Show the welcome page	Afișează pagina de start
 Show this wire	Afișare acest conductor
 Show who may use the project	Afișați cine poate folosi proiectul
 Shown	Afișat
@@ -2907,6 +2915,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
+The browser keeps no settings file: the environment keeps the program default.	Browserul nu păstrează un fișier de setări: mediul păstrează valoarea implicită a programului.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The change request is gone	Cererea de modificare nu mai există
@@ -3298,6 +3307,7 @@ Weather	Meteo
 Weather file …	Fișier meteo …
 Web at cutouts	Punte de material la decupaje
 Web between holes	Punte de material între găuri
+Welcome page	Pagina de start
 Welcome to OpenECraft	Bun venit în OpenECraft
 What is new	Noutăți
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ce este selectat în amplasarea în tablou sau în vederea 3D, pe pagina sa din schemă: funcția principală a unui dispozitiv, conductoarele unei conexiuni, firele unui cablu
@@ -3392,6 +3402,7 @@ Wrap width (mm)	Lățime de rupere a rândurilor (mm)
 Write the file for the other system; later imports detect conflicts against this export	Scrieți fișierul pentru celălalt sistem; importurile ulterioare detectează conflictele față de acest export
 Writes the program into the project; a running simulation starts at rest with it	Scrie programul în proiect; o simulare în curs pornește din nou din repaus cu el
 Writes the saved workspaces to a file for another computer	Scrie spațiile de lucru salvate într-un fișier pentru alt calculator
+Writing the cache of the project folder	Se scrie memoria cache a dosarului proiectului
 Writing…	Se scrie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-LL-ZZ
@@ -3453,7 +3464,9 @@ e.g. round(POWER_KW * 2, 1)	de ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	de ex. conductor prea scurt, bornă lipsă
 empty	goală
 female	mamă
+from the definition point on page {}	de la punctul de definire de pe pagina {}
 from the parts	din articole
+from the wire	de la conductor
 given	dată
 horizontal	orizontal
 if	dacă
@@ -3797,14 +3810,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cerc
 ☐ Rect	☐ Dreptunghi
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicte: modificate în proiect și în celălalt sistem de la ultimul export; conflictele bifate sunt suprascrise
-⚠ Problem	⚠ Problemă
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Toate elementele sunt montate.
 ✔ All wires are wired.	✔ Toate conductoarele sunt cablate.
-✔ Mounted	✔ Montat
 ✔ No problems found.	✔ Nu s-au găsit probleme.
 ✔ The project data is consistent.	✔ Datele proiectului sunt consecvente.
-✔ Wired	✔ Cablat
 ➕ Default value	➕ Valoare implicită
 ➕ Image	➕ Imagine
 ➕ Insert (click into the page)	➕ Inserare (faceți clic în pagină)

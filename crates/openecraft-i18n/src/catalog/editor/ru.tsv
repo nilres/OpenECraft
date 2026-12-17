@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 опорный чертёж потерял связь со своим файлом: свяжите его снова.
 1 symbol of the plugins added to the project library	1 символ плагинов добавлен в библиотеку проекта
 1 window	1 окно
-1. File › New creates a project (or open the demo from File › Start).	1. Файл › Создать создаёт проект (или откройте демо в Файл › Начало).
+1. File › New creates a project (or open the demo from the welcome page).	1. Файл › Создать создаёт проект (или откройте демо на начальной странице).
+2D and 3D environment	2D- и 3D-среда
 3D macro	3D-макрос
 3D macro {} inserted	3D-макрос {} вставлен
 3D macro {} saved	3D-макрос {} сохранён
@@ -265,6 +266,8 @@ Archive project…	Архивировать проект…
 Arms	Плечи
 Arrange	Расставить
 Array	Поле
+Arrow at the end	Стрелка в конце
+Arrow at the start	Стрелка в начале
 As a click on the page: a switch changes over, a push button is pressed for a moment	Как щелчок на листе: выключатель переключается, кнопка нажимается на мгновение
 As defined by the check	Как задано проверкой
 As set all year	Как задано, весь год
@@ -541,10 +544,11 @@ Close page tab	Закрыть вкладку листа
 Close project	Закрыть проект
 Close shared project	Закрыть общий проект
 Closed / filled	Замкнутый / с заливкой
+Closed arrow	Закрытая стрелка
 Closed curve	Замкнутая кривая
 Closed {} on the project server	{} закрыт на сервере проектов
 Closes OpenECraft, installs the downloaded update and starts it again	Закрывает OpenECraft, устанавливает загруженное обновление и снова запускает программу
-Closes the project, asking to save unsaved changes, and shows the start page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
+Closes the project, asking to save unsaved changes, and shows the welcome page	Закрывает проект, предлагая сохранить несохранённые изменения, и показывает начальную страницу
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Шаг кода
 Codes of the classes	Коды классов
@@ -992,6 +996,7 @@ Every command of the editor and of the plugins by name	Любая команда
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Каждое соединение получает один номер для всех своих проводов; две стороны клеммы – это отдельные соединения.
 Every item of the scope that meets the conditions must meet the requirement.	Каждый элемент области применения, удовлетворяющий условиям, должен удовлетворять требованию.
 Every project without a value of its own takes this one	Каждый проект без собственного значения берёт это
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Каждый запуск начинается без проекта: последние проекты, демонстрационный проект и примеры и учебник
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Каждый инструмент — это панель: перетащите её вкладку рядом с листом, к навигаторам или наружу как окно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Каждый провод между двумя точками подключения получает собственный номер, например для заранее нарезанных проводов: соединение от A через B к C получает два.
 Everything	Всё
@@ -1055,11 +1060,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Имя файла
 File of another system (connector)	Файл другой системы (коннектор)
 File {}	Файл {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Файл › Начало при каждом запуске: последние проекты, демонстрационный проект и примеры и проекты сервера проектов
-File › Start: new, recent, demo and example projects and the tutorial	Файл › Начало: новые, последние, демонстрационные и примеры проектов и учебник
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других систем (CSV, JSON, KiCad, FreeCAD)
 Fill	Заполнить
 Filled	С заливкой
+Filled arrow	Залитая стрелка
 Filter connections…	Фильтр соединений…
 Filter…	Фильтр…
 Find	Найти
@@ -1405,6 +1409,7 @@ Keep the luminaires on the ceiling	Оставить светильники на 
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Kept changes	Сохранённые изменения
+Kept in the settings file of the user and used by every project.	Хранится в файле настроек пользователя и используется всеми проектами.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Хранятся в файле настроек пользователя. Проект может задать собственное число шагов отмены; имя и последние проекты являются настройками этого компьютера.
 Key tips of the ribbon	Клавиши доступа ленты
 Key: {}	Ключ: {}
@@ -1744,6 +1749,7 @@ Next wire	Следующий провод
 No PLC cards in the project.	В проекте нет плат ПЛК.
 No PLC inputs / outputs placed.	Входы / выходы ПЛК не размещены.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Нет принадлежностей: кабельные вводы, разъёмы, зажимы экрана … включаются в спецификацию и проверяются на соответствие кабелю.
+No arrow	Без стрелки
 No blind	Без жалюзи
 No blinds	Без жалюзи
 No bus systems.	Шинных систем нет.
@@ -1886,6 +1892,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Открыть определённый проект
 Open and save shared projects, lock pages	Открытие и сохранение общих проектов, блокировка листов
 Open archive…	Открыть архив…
+Open arrow	Открытая стрелка
 Open as project	Открыть как проект
 Open cable ducts	Открыть кабельные каналы
 Open demo project	Открыть демонстрационный проект
@@ -2249,6 +2256,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Прочи�
 Readdress card	Переадресовать плату
 Reading the folder…	Чтение папки…
 Reading the parts file	Чтение файла изделий
+Reading the project folder	Чтение папки проекта
 Reading the reference drawing failed: {}	Не удалось прочитать опорный чертёж: {}
 Reading the reference drawings	Чтение опорных чертежей
 Reading {}	Чтение {}
@@ -2658,7 +2666,7 @@ Show the pane below its tabs	Показать панель под её вкла�
 Show the pane beside its tabs	Показать панель рядом с её вкладками
 Show the pane in a window of its own, to move to another monitor and maximize	Показать панель в отдельном окне, которое можно перенести на другой монитор и развернуть
 Show the ribbon	Показать ленту
-Show the start page	Показать начальную страницу
+Show the welcome page	Показать начальную страницу
 Show this wire	Показать этот провод
 Show who may use the project	Показать, кто может использовать проект
 Shown	Показывается
@@ -2906,6 +2914,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Помощник хочет изменить проект: {}
 The band of 500 mm around the task area, as far as it lies in the room	Полоса 500 mm вокруг рабочей зоны, насколько она лежит в помещении
 The baselines changed meanwhile	Базовые версии тем временем изменились
+The browser keeps no settings file: the environment keeps the program default.	Браузер не хранит файл настроек: среда сохраняет значения программы по умолчанию.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не хранит файл настроек: имя и последние проекты сохраняют значение программы по умолчанию; число шагов отмены берётся из проекта или из значения программы по умолчанию.
 The browser's file system cannot be used	Файловую систему браузера нельзя использовать
 The change request is gone	Запроса на изменение больше нет
@@ -3298,6 +3307,7 @@ Weather	Погода
 Weather file …	Файл погоды …
 Web at cutouts	Перемычка у вырезов
 Web between holes	Перемычка между отверстиями
+Welcome page	Начальная страница
 Welcome to OpenECraft	Добро пожаловать в OpenECraft
 What is new	Что нового
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Выбранное в компоновке шкафа или в 3D-виде на его странице схемы: главная функция устройства, провода соединения, жилы кабеля
@@ -3392,6 +3402,7 @@ Wrap width (mm)	Ширина переноса (мм)
 Write the file for the other system; later imports detect conflicts against this export	Записать файл для другой системы; последующие импорты выявляют конфликты относительно этого экспорта
 Writes the program into the project; a running simulation starts at rest with it	Записывает программу в проект; запущенная симуляция начинается с ней заново из состояния покоя
 Writes the saved workspaces to a file for another computer	Записывает сохранённые рабочие пространства в файл для другого компьютера
+Writing the cache of the project folder	Запись кэша папки проекта
 Writing…	Пишет…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ГГГГ-ММ-ДД
@@ -3453,7 +3464,9 @@ e.g. round(POWER_KW * 2, 1)	например round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	например, провод слишком короткий, нет клеммы
 empty	пусто
 female	гнездо
+from the definition point on page {}	из точки определения на странице {}
 from the parts	из изделий
+from the wire	из провода
 given	задана
 horizontal	горизонтально
 if	если
@@ -3797,14 +3810,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Окружность
 ☐ Rect	☐ Прямоуг.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Конфликты: изменено в проекте и в другой системе после последнего экспорта; отмеченные конфликты будут перезаписаны
-⚠ Problem	⚠ Проблема
 ⚠ conflict	⚠ конфликт
 ✔ All items are mounted.	✔ Все элементы смонтированы.
 ✔ All wires are wired.	✔ Все провода смонтированы.
-✔ Mounted	✔ Смонтировано
 ✔ No problems found.	✔ Проблем не найдено.
 ✔ The project data is consistent.	✔ Данные проекта согласованы.
-✔ Wired	✔ Смонтирован
 ➕ Default value	➕ Значение по умолчанию
 ➕ Image	➕ Изображение
 ➕ Insert (click into the page)	➕ Вставить (щёлкните на листе)

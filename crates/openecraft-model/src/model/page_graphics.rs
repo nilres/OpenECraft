@@ -16,7 +16,7 @@ use super::document::Document;
 use super::{Dimension, ImageItem, Page, RefDrawing, Shape};
 use serde::{Deserialize, Serialize};
 use std::cell::{Cell, RefCell};
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, OnceLock, RwLock};
 
 /// The drawn fields of a page, for reading.
 #[derive(Clone, Copy)]
@@ -189,29 +189,66 @@ pub trait GraphicsSource: Send + Sync {
     fn holds(&self, _page: u64, _hash: &str) -> bool {
         true
     }
+
+    /// The cells of the pages on disk it reads that something still holds (pages, undo steps,
+    /// copies): what [`DiskCell::rebind`] moves to another folder after Save as.
+    fn cells(&self) -> Vec<Arc<DiskCell>> {
+        Vec::new()
+    }
+
+    /// `cell` reads another source from now on ([`DiskCell::rebind`]): it leaves the list of [`GraphicsSource::cells`].
+    fn forget(&self, _cell: &DiskCell) {}
 }
 
+/// What [`super::Project::bind_graphics`] asks of a page whose drawing is in memory: the source
+/// and the hash of a file that holds it, and whether it stays loaded; none: it stays as it is.
+pub type Binder<'a> = dyn Fn(&Page) -> Option<(Arc<dyn GraphicsSource>, String, bool)> + 'a;
+
 /// The drawing of a page on disk: its file and, once loaded, its content. Shared by the clones
-/// of the page.
+/// of the page. Its file can change folder ([`DiskCell::rebind`]: Save as), for every clone.
 pub struct DiskCell {
-    source: Arc<dyn GraphicsSource>,
+    bound: RwLock<Bound>,
     page: u64,
-    hash: String,
     summary: Summary,
     state: OnceLock<Result<(Drawing, String), String>>,
+    /// Held while the file is read, by a load and by a read that keeps nothing (a job's export):
+    /// a save loads the cell before it writes the file over ([`DiskCell::load`]), so a read on
+    /// another thread gets the file as it was, never the one written after.
+    reading: std::sync::Mutex<()>,
+}
+
+/// The source that reads the file of a [`DiskCell`] and the hash of the file when the cell was
+/// made or rebound.
+struct Bound {
+    source: Arc<dyn GraphicsSource>,
+    hash: String,
 }
 
 impl std::fmt::Debug for DiskCell {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("DiskCell").field("page", &self.page).field("hash", &self.hash).field("loaded", &self.state.get().map(|s| s.is_ok())).finish()
+        f.debug_struct("DiskCell").field("page", &self.page).field("hash", &self.stamp()).field("loaded", &self.state.get().map(|s| s.is_ok())).finish()
     }
 }
 
 impl DiskCell {
     /// The cell of a page put on disk, not loaded ([`GraphicsSource::register`]).
     fn new(source: Arc<dyn GraphicsSource>, page: u64, hash: String, summary: Summary) -> Arc<DiskCell> {
-        let cell = Arc::new(DiskCell { source: source.clone(), page, hash, summary, state: OnceLock::new() });
+        let cell = Arc::new(DiskCell { bound: RwLock::new(Bound { source: source.clone(), hash }), page, summary, state: OnceLock::new(), reading: std::sync::Mutex::new(()) });
         source.register(cell)
+    }
+
+    fn bound(&self) -> std::sync::RwLockReadGuard<'_, Bound> {
+        self.bound.read().unwrap_or_else(|e| e.into_inner())
+    }
+
+    /// The source that reads its file.
+    pub fn source(&self) -> Arc<dyn GraphicsSource> {
+        self.bound().source.clone()
+    }
+
+    /// The hash of the file when the cell was made or rebound.
+    fn stamp(&self) -> String {
+        self.bound().hash.clone()
     }
 
     /// The page whose graphics file it reads (the ID the page had when it was put on disk).
@@ -229,7 +266,53 @@ impl DiskCell {
     }
 
     fn loaded(&self) -> &Result<(Drawing, String), String> {
-        self.state.get_or_init(|| self.source.load(self.page, &self.hash))
+        if let Some(state) = self.state.get() {
+            return state;
+        }
+        let _reading = self.reading.lock().unwrap_or_else(|e| e.into_inner());
+        if self.state.get().is_none() {
+            let _ = self.state.set(self.read_file());
+        }
+        self.state.get().expect("set above")
+    }
+
+    /// Runs `f` with the drawing: the loaded one, else read from the file without keeping it
+    /// (`Page::with_graphics`), while no load reads it ([`DiskCell::reading`]). A file that cannot
+    /// be read marks the cell failed.
+    fn peek<R>(&self, f: impl FnOnce(Result<&Drawing, &str>) -> R) -> R {
+        let reading = self.reading.lock().unwrap_or_else(|e| e.into_inner());
+        if let Some(state) = self.state.get() {
+            drop(reading);
+            return f(state.as_ref().map(|(drawing, _)| drawing).map_err(String::as_str));
+        }
+        match self.read_file() {
+            Ok((drawing, _)) => {
+                drop(reading);
+                f(Ok(&drawing))
+            }
+            Err(e) => {
+                let _ = self.state.set(Err(e));
+                drop(reading);
+                f(Err(self.failed().unwrap_or_default()))
+            }
+        }
+    }
+
+    /// Reads the drawing from the file without keeping it.
+    pub fn read(&self) -> Result<(Drawing, String), String> {
+        let _reading = self.reading.lock().unwrap_or_else(|e| e.into_inner());
+        match self.state.get() {
+            Some(state) => state.clone(),
+            None => self.read_file(),
+        }
+    }
+
+    fn read_file(&self) -> Result<(Drawing, String), String> {
+        let (source, hash) = {
+            let bound = self.bound();
+            (bound.source.clone(), bound.hash.clone())
+        };
+        source.load(self.page, &hash)
     }
 
     fn drawing(&self) -> Option<&Drawing> {
@@ -238,10 +321,10 @@ impl DiskCell {
 
     /// The hash of the graphics file the drawing is: that of the file read, or the stamp's
     /// while it is not loaded (empty: no file).
-    pub fn file_hash(&self) -> &str {
+    pub fn file_hash(&self) -> String {
         match self.state.get() {
-            Some(Ok((_, hash))) => hash,
-            _ => &self.hash,
+            Some(Ok((_, hash))) => hash.clone(),
+            _ => self.stamp(),
         }
     }
 
@@ -259,18 +342,44 @@ impl DiskCell {
 
     /// Whether `source` reads it.
     pub fn is_of(&self, source: &Arc<dyn GraphicsSource>) -> bool {
-        address(&self.source) == address(source)
+        self.address() == address(source)
+    }
+
+    fn address(&self) -> usize {
+        address(&self.bound().source)
     }
 
     /// The hash the graphics file of drawing `g` would have in this cell's source
     /// ([`GraphicsSource::file_hash`]).
     pub fn hash_of(&self, g: PageGraphics<'_>) -> Option<String> {
-        self.source.file_hash(g)
+        self.source().file_hash(g)
+    }
+
+    /// Reads the drawing from the graphics file of the page in `source` from now on, a file of
+    /// hash `hash` that holds the drawing of this cell (the caller compared them: Save as wrote
+    /// it), for every clone of the page. Refused (false) for a cell whose file could not be read
+    /// and for one loaded from a file of another hash; such a cell keeps what it has.
+    pub fn rebind(self: &Arc<Self>, source: &Arc<dyn GraphicsSource>, hash: &str) -> bool {
+        match self.state.get() {
+            Some(Err(_)) => return false,
+            Some(Ok((_, read))) if read != hash => return false,
+            _ => {}
+        }
+        let old = {
+            let mut bound = self.bound.write().unwrap_or_else(|e| e.into_inner());
+            std::mem::replace(&mut *bound, Bound { source: source.clone(), hash: hash.to_string() }).source
+        };
+        if address(&old) != address(source) {
+            old.forget(self);
+        }
+        // Held elsewhere: registered as it is, never swapped for another cell.
+        let _ = source.register(self.clone());
+        true
     }
 
     /// The same graphics file with the same content: equal without loading.
     fn same_file(&self, other: &DiskCell) -> bool {
-        std::ptr::eq(self, other) || (address(&self.source) == address(&other.source) && self.page == other.page && self.file_hash() == other.file_hash())
+        std::ptr::eq(self, other) || (self.address() == other.address() && self.page == other.page && self.file_hash() == other.file_hash())
     }
 }
 
@@ -502,16 +611,15 @@ impl Page {
     /// (whole-project readers: exports, archives, comparisons). A file that cannot be read marks
     /// the drawing failed, as [`Page::graphics`] does.
     pub fn with_graphics<R>(&self, f: impl FnOnce(PageGraphics<'_>) -> R) -> R {
-        match self.unloaded() {
-            Some(cell) => match cell.source.load(cell.page, &cell.hash) {
-                Ok((drawing, _)) => f(drawing.graphics()),
+        match self.disk.as_deref() {
+            Some(cell) => cell.peek(|read| match read {
+                Ok(drawing) => f(drawing.graphics()),
                 Err(e) => {
-                    note_unreadable(|| self.unreadable(&e));
-                    let _ = cell.state.set(Err(e));
+                    note_unreadable(|| self.unreadable(e));
                     f(self.fields())
                 }
-            },
-            None => f(self.graphics()),
+            }),
+            None => f(self.fields()),
         }
     }
 
@@ -519,21 +627,16 @@ impl Page {
     /// file cannot be read ([`Page::graphics_checked`]), which also fails a [`drawings_read`]
     /// around the call.
     pub fn try_with_graphics<R>(&self, f: impl FnOnce(PageGraphics<'_>) -> R) -> Result<R, String> {
-        if let Some(e) = self.graphics_failed() {
-            note_unreadable(|| self.unreadable(e));
-            return Err(self.unreadable(e));
-        }
-        match self.unloaded() {
-            Some(cell) => match cell.source.load(cell.page, &cell.hash) {
-                Ok((drawing, _)) => Ok(f(drawing.graphics())),
+        match self.disk.as_deref() {
+            Some(cell) => cell.peek(|read| match read {
+                Ok(drawing) => Ok(f(drawing.graphics())),
                 Err(e) => {
-                    let unreadable = self.unreadable(&e);
+                    let unreadable = self.unreadable(e);
                     note_unreadable(|| unreadable.clone());
-                    let _ = cell.state.set(Err(e));
                     Err(unreadable)
                 }
-            },
-            None => Ok(f(self.graphics())),
+            }),
+            None => Ok(f(self.fields())),
         }
     }
 
@@ -587,7 +690,7 @@ impl Page {
         if !self.fields().is_empty() {
             return false;
         }
-        let (source, page, hash, summary) = (cell.source.clone(), cell.page, cell.hash.clone(), cell.summary.clone());
+        let (source, page, hash, summary) = (cell.source(), cell.page, cell.stamp(), cell.summary.clone());
         self.disk = Some(DiskCell::new(source, page, hash, summary));
         true
     }
@@ -601,11 +704,11 @@ impl Page {
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>) -> bool {
         let Some(cell) = self.disk.as_deref().filter(|cell| cell.is_of(of)) else { return false };
         let Some(Ok((drawing, hash))) = cell.state.get() else { return false };
-        if !cell.source.holds(cell.page, hash) {
+        let source = cell.source();
+        if !source.holds(cell.page, hash) {
             return false;
         }
-        let (source, hash, summary) = (cell.source.clone(), hash.clone(), drawing.graphics().summary());
-        let page = cell.page;
+        let (hash, summary, page) = (hash.clone(), drawing.graphics().summary(), cell.page);
         self.disk = Some(DiskCell::new(source, page, hash, summary));
         true
     }
@@ -625,6 +728,24 @@ impl Page {
         same
     }
 
+    /// Puts the drawing the page holds in memory on disk: the graphics file of the page that
+    /// `source` reads, of hash `hash`, which the caller found to hold this drawing (a save wrote
+    /// it). With `keep` the drawing stays loaded in the cell, else it leaves memory. False for a
+    /// page already on disk.
+    pub fn bind_graphics(&mut self, source: Arc<dyn GraphicsSource>, hash: String, keep: bool) -> bool {
+        if self.disk.is_some() {
+            return false;
+        }
+        let drawing = self.fields().to_drawing();
+        self.set_fields(Drawing::default());
+        let cell = DiskCell::new(source, self.id, hash.clone(), drawing.graphics().summary());
+        if keep {
+            let _ = cell.state.set(Ok((drawing, hash)));
+        }
+        self.disk = Some(cell);
+        true
+    }
+
     /// The cell of a page on disk, loaded or not.
     pub fn graphics_on_disk(&self) -> Option<&DiskCell> {
         self.disk.as_deref()
@@ -640,7 +761,7 @@ impl Page {
     /// ([`graphics_left_on`]).
     pub fn graphics_stay(&self) -> bool {
         let kept = self.disk.as_deref().filter(|cell| !cell.is_loaded() || cell.failed().is_some());
-        kept.is_some_and(|cell| cell.page == self.id && LEFT_ON.with(|f| f.get()) == address(&cell.source))
+        kept.is_some_and(|cell| cell.page == self.id && LEFT_ON.with(|f| f.get()) == cell.address())
     }
 
     /// Whether two pages hold the drawing of the same graphics file, known without loading.
@@ -654,6 +775,14 @@ impl Page {
         if let (Some(a), Some(b)) = (self.disk.as_deref(), other.disk.as_deref()) {
             if a.same_file(b) {
                 return (a.failed().is_none() && b.failed().is_none()) || self.fields() == other.fields();
+            }
+        }
+        // One side on disk and not loaded, the other in memory: by the hash of the file, without loading.
+        for (disk, held) in [(self, other), (other, self)] {
+            if let (Some(cell), None) = (disk.unloaded(), held.unloaded()) {
+                if held.graphics_failed().is_none() && cell.hash_of(held.held()).is_some_and(|h| h == cell.file_hash()) {
+                    return true;
+                }
             }
         }
         self.graphics() == other.graphics()
@@ -689,6 +818,7 @@ impl Page {
             type_key,
             plan,
             model,
+            mounting_face,
             report,
             symbols,
             wires,
@@ -730,6 +860,7 @@ impl Page {
             && *type_key == other.type_key
             && *plan == other.plan
             && *model == other.model
+            && *mounting_face == other.mounting_face
             && *report == other.report
             && *symbols == other.symbols
             && *wires == other.wires
@@ -751,6 +882,19 @@ impl super::Project {
     /// ([`Page::unload_graphics`]); returns how many.
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
         self.pages.iter_mut().filter(|pg| !keep(pg.id)).map(|pg| usize::from(pg.unload_graphics(of))).sum()
+    }
+
+    /// Puts the drawings the pages hold in memory on disk where `binder` names a file that holds
+    /// them ([`Page::bind_graphics`]: the source, the hash of the file and whether the drawing
+    /// stays loaded); returns how many.
+    pub fn bind_graphics(&mut self, binder: &Binder<'_>) -> usize {
+        let mut bound = 0;
+        for pg in self.pages.iter_mut().filter(|pg| pg.disk.is_none()) {
+            if let Some((source, hash, keep)) = binder(pg) {
+                bound += usize::from(pg.bind_graphics(source, hash, keep));
+            }
+        }
+        bound
     }
 
     /// [`Page::retry_graphics`] of the page `id`.

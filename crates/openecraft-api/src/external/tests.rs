@@ -95,6 +95,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     { "message": "hint" },
                     { "message": "page only", "page": 1 },
                     { "message": "no such page", "page": 999 },
+                    { "message": "pair 12", "page": 0, "item": 7, "objects": [3], "discriminator": "pair" },
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
@@ -144,6 +145,10 @@ fn external_plugins_answer_json_requests() {
     // A page without item points at the page; a page the project lacks at nothing.
     assert_eq!(issues[2].target, Some((1, 0)));
     assert_eq!(issues[3].target, None);
+    // Further objects and a discriminator make the key: the text does not.
+    assert_eq!((issues[4].object_ids(), issues[4].discriminator.as_deref()), (vec![3, 7], Some("pair")));
+    assert!(issues[4].finding_key().ends_with(":3+7"), "{}", issues[4].finding_key());
+    assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(table.rows, [["Plant 7"]]);
@@ -541,7 +546,7 @@ fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
     sent.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
     let given = sent.new_id();
     // The plugin's answer is read like a project file: as client 0.
-    let mut prj = answered_project(&sent, &sent.to_json(), true).unwrap();
+    let mut prj = answered_project(&sent, serde_json::from_str(&sent.to_json()).unwrap(), true).unwrap();
     assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
     assert_eq!(prj.new_id(), given + 1);
 }
@@ -878,6 +883,35 @@ fn an_old_plugin_without_the_field_gets_the_whole_project() {
     assert_eq!(sent_drawings(&log), [true, true]);
 }
 
+/// `"graphics": false` of the manifest holds for a pane and a report source too, which have no
+/// field of their own, and for the reports the source lists.
+#[test]
+fn the_manifest_without_graphics_holds_for_panes_and_report_sources() {
+    for graphics in [false, true] {
+        let log = Arc::new(Mutex::new(Vec::new()));
+        let requests = log.clone();
+        let info = Info { id: "drawn".into(), name: Text::Owned("Drawn".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        let mut plugin = External::new(
+            info,
+            Arc::new(move |req: &Value| {
+                requests.lock().unwrap().push(req.clone());
+                Ok(match req["method"].as_str().unwrap() {
+                    "describe" => json!({ "panes": [{ "name": "page_pane" }], "report_source": true }),
+                    "list_reports" => json!({ "reports": [{ "name": "listed" }] }),
+                    _ => json!({ "headers": ["Pages"], "rows": [] }),
+                })
+            }),
+        );
+        plugin.graphics = graphics;
+        let mut p = Plugins::new(Vec::<String>::new());
+        p.add(&plugin, Origin::External("drawn".into())).unwrap();
+        let prj = drawn();
+        (p.pane("page_pane").unwrap().run)(&prj).unwrap();
+        (p.report_of(&prj, "listed").unwrap().run)(&prj, &Analysis::default()).unwrap();
+        assert_eq!(sent_drawings(&log), [graphics; 3]);
+    }
+}
+
 /// An external command that changes one field of a project folder whose drawings are on disk writes
 /// one page file: a plugin without graphics gets none and its answer keeps them on disk, an old
 /// plugin's answer is compared by the hash of each graphics file.
@@ -1115,7 +1149,7 @@ fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
     let mut prj = Project::default();
     prj.info.name = "line".into();
     let args = json!({ "kind": "of_line" });
-    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    (crate::output::find("report").unwrap().run)(&p, Some(&mut prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
     assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
 }
 
@@ -1258,7 +1292,10 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
                     rows.push(json!(["Parts", req["project"]["parts"].as_array().map_or(0, |p| p.len()).to_string()]));
                     let mut targets = req["targets"].as_array().unwrap().clone();
                     targets.push(Value::Null);
-                    json!({ "headers": req["headers"], "rows": rows, "targets": targets })
+                    // A row may not have more values than the table has columns.
+                    let mut headers = req["headers"].as_array().unwrap().clone();
+                    headers.push(json!("Count"));
+                    json!({ "headers": headers, "rows": rows, "targets": targets })
                 }
                 _ => json!({}),
             })

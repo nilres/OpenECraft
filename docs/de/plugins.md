@@ -264,7 +264,7 @@ CLI gibt einem älteren Editor diese Merkmale nicht.
 | --- | --- |
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"], "graphics"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: das Plugin beantwortet `list_reports`; `report_steps`: Code-Schritte von Auswertungsdefinitionen, beantwortet von `report_step`; ein Host, der sie nicht kennt, übergeht sie) (alle Listen optional, `params` von Exportern und `keywords` von Berichten und `scope` von Prüfungen ebenfalls: `"local"`, wenn die Befunde nur von den abgefragten Objekten und ihren Nachbarn abhängen, `"global"` (Standard), wenn sie vom ganzen Projekt abhängen, etwa bei doppelten Namen; ein Host, der `scope` nicht kennt, ignoriert es; `notes` eines Importers ist `true`, wenn das Plugin `import_notes` beantwortet; Schemata von Kennbuchstaben sind nur Daten, es folgt keine Anfrage; `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exporters oder eines Prompts ist `false` für einen, der keine Zeichnung liest, siehe unten) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` nur, wenn der Befehl es geändert hat |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts. Eine Prüfung, die in `describe` `"pages": true` angibt, ist lokal und wird bei einem Lauf über einige Seiten in einer Anfrage mit `"pages": [<page index>, …]` gefragt: Sie antwortet mit den Meldungen auf diesen Seiten (der Host behält nur diese) |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator"}]}` – `page` / `item` / `objects` / `discriminator` optional; `page` allein zeigt auf die Seite, eine Seite, die das Projekt nicht hat, auf nichts. `objects` nennt weitere Objekte der Meldung und `discriminator` unterscheidet Meldungen zu denselben Objekten: Beide bilden ihren Schlüssel, an dem eine akzeptierte Meldung wiedererkannt wird (ohne `discriminator` unterscheidet sie der Text). Eine Prüfung, die in `describe` `"pages": true` angibt, ist lokal und wird bei einem Lauf über einige Seiten in einer Anfrage mit `"pages": [<page index>, …]` gefragt: Sie antwortet mit den Meldungen auf diesen Seiten (der Host behält nur diese) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, eines je Zeile (`null`: keines): wohin die Zeile führt, ein Link auf der Auswertungsseite und im PDF; `item` optional, eine Seite, die das Projekt nicht hat, führt nirgendwohin |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – nur bei einem Plugin mit `"report_source": true` angefragt: die Berichte, die es für dieses Projekt anbietet, jeder wie ein fester mit `report` ausgeführt; ein Name, den ein fester Bericht schon hat, oder einer, der nicht snake_case ist, entfällt, und ein Fehler liefert keine |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – nur bei einem Plugin mit `report_steps` angefragt: die Tabelle einer Auswertungsdefinition, die den Schritt nennt, übersetzte Überschriften, `targets` eines je Zeile (`null`: keines); die Antwort ist die angezeigte Tabelle, gelesen wie die Antwort auf `report`; `widths` (relative Spaltenbreiten), `sum_rows` (wie viele der letzten Zeilen Summen sind, keine Daten), `not_summed` (Spalten, deren Wert dort keine Summe ist), `tag_columns` (Spalten mit Betriebsmittelkennzeichen) und `device_link_columns` (Spalten, deren Kennzeichen zu ihren Betriebsmitteln verweisen) sind optional: Fehlen sie, gelten die der Anfrage weiter, wenn die Überschriften gleich sind |
@@ -313,7 +313,10 @@ ist danach ein Ereignis. Die Befehlszeile und MCP warten. Ein Programm, das ein 
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es
-nicht). `required` ist standardmäßig `true`.
+nicht). `required` ist standardmäßig `true`. Ein Parameter kann außerdem
+`values` (die feste Menge, die ein Text annehmen darf), `minimum` und `maximum`
+(einer Zahl) und einen `default` angeben; der Host prüft sie und zeigt sie im
+JSON-Schema des Werkzeugs (`enum`, `minimum`, `maximum`, `default`).
 
 Ein Gerätemodell aus `device_models` besteht aus Daten: den `symbols` (Schlüssel), für
 die es steht, der `kind` der Funktion wie in den Artikeln (`Coil`, `Signal`, `No`, …),
@@ -333,6 +336,8 @@ Ein Befehl, der mit einem Fehler antwortet, lässt das Projekt unverändert, auc
 Editor und im MCP-Server.
 
 Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. `API_VERSION` bleibt gleich.
+
+Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_defs[].number` (und `fixed`), der Quelle. Für früher geschriebene Plugins setzt der Host sie im gesendeten Projekt auch an jede Leitung der Verbindung, `wires[].number` (und `number_fixed: true`, wo sie von Hand gesetzt ist): ein Spiegel, der nicht mit dem Projekt gespeichert wird. Eine Leitungsnummer, die ein Befehl so zurückgibt, wie er sie bekam, ändert nichts; eine geänderte wird die Nummer ihrer Verbindung, gleich an welcher ihrer Leitungen sie steht (von mehreren geänderten Leitungen einer Verbindung die letzte); eine leere nimmt keine Nummer weg. `API_VERSION` bleibt gleich.
 
 Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
@@ -368,7 +373,7 @@ läuft, wenn sich diese Bereiche ändern. Der Titel eines Werkzeugs ist sein Nam
 in Wörtern (`set_spares`: *Set spares*).
 
 `needs_project` eines Befehls ist `false` für einen, der kein Projekt liest, nur eigene Daten
-(die mitgelieferte Bibliothek, wie `library_items`): Editor (Datei › Start), Kommandozeile und
+(die mitgelieferte Bibliothek, wie `library_items`): Editor (ohne geöffnetes Projekt), Kommandozeile und
 MCP-Server führen ihn aus, bevor ein Projekt geöffnet ist, auf einem leeren Projekt, das danach
 verworfen wird; der Standard ist `true`. Nur ein Befehl mit der Wirkung `read` darf das sagen: ein
 Plugin, das es für einen anderen Befehl angibt, wird beim Laden abgelehnt, damit keine Änderung
@@ -379,7 +384,8 @@ für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `imag
 seine Anfragen erhalten `project` dann in der Engineering-Form, jede Seite ohne diese fünf Felder, auch die Seiten von
 `revisions` und `baselines` und die von `model_options` geparkten, sodass ein Projektordner, der die Zeichnung einer
 Seite erst liest, wenn sie gebraucht wird, für ihn keine liest. `"graphics": false` in `plugin.json` ist die Vorgabe
-jedes Eintrags des Plugins; ohne beides erhält ein Eintrag wie bisher das ganze Projekt. Eine Seite des Projekts, mit
+jedes Eintrags des Plugins, auch seiner Bereiche, Berichtsschritte und Berichtsquelle, die kein eigenes `graphics`
+haben; ohne beides erhält ein Eintrag wie bisher das ganze Projekt. Eine Seite des Projekts, mit
 dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (geparkt oder nicht); eine unter
 einer neuen `id` geantwortete Seite ist eine neue Seite und behält keine, während die Seite der alten `id` mit ihrer
 Zeichnung gelöscht wird. Eine geantwortete Revision oder Baseline steht für die mit ihrem `name` gesendete (in ihrer
@@ -621,18 +627,30 @@ wird beim Öffnen des Projekts über seine Lage gebunden. Verschieben, Strecken,
 Neuverlegen des Leiters, sein Auftrennen durch ein eingefügtes Symbol und das
 Zusammenfassen mit einem Leiter in einer Flucht halten den Punkt auf seinem Stück der
 Linie; einen Punkt auf keiner Linie meldet die Prüfung `orphan_definition_point`.
-`targets`, `from`, `to` und `fixed` bleiben in der Datei erhalten; noch setzt sie nichts und
-nichts wertet sie aus.
+`targets` bleibt in der Datei erhalten, `fixed` hält eine von Hand gesetzte Nummer; `targets` wertet noch
+nichts aus.
 `place_definition_point` setzt einen Punkt über `line` und `t` (abgelehnt außerhalb von 0
 bis 1 oder für einen Leiter, der nicht auf der Seite liegt); es nimmt die Werte von
-`add_connection_definition`.
-Die Nummer einer Verbindung wird vor ihren Leitern von ihren Definitionspunkten gelesen
-(die kleinste ID zuerst): Setzen oder Ändern eines Punkts schreibt seine übrigen Werte auf
-die Leiter und nimmt andere Nummern von ihnen (`wires_changed` zählt die Leiter), schreibt
-seine eigene aber nicht dorthin, und `update_wire number=` setzt auch die Nummer der Punkte
-der Verbindung des Leiters. `get_page`, `trace_wire_routes` und `update_wire` antworten mit
-der Nummer der Punkte; im Projekt, das ein externes Plugin erhält, steht sie an den Punkten
-(`conn_defs`), nicht an den Leitern.
+`add_connection_definition`. Mit `line` 0 setzt es einen Punkt auf keiner Linie, der die
+Verbindung zwischen `from` und `to` vorplant, zwei Anschlüssen in der Form
+`<Symbol-ID>:<Anschluss>` (abgelehnt für einen unbekannten oder zweimal denselben):
+`list_connections` führt diese Verbindung mit den Werten des Punkts und ohne `wires`, solange
+keine gezeichnete Verbindung ihren Schlüssel hat, und einen Punkt, dessen Anschluss fehlt,
+meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert ihren
+Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
+`conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
+keine andere Verbindung.
+Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
+einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
+sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,
+deren gesetzte Punkte verschiedene Werte geben (sie ersetzt die Prüfung
+`connection_definitions`). Auf ihren Leitern steht keine Nummer: Setzen oder Ändern eines Punkts schreibt seine
+übrigen Werte auf die Leiter (`wires_changed` zählt sie), nicht aber seine Nummer.
+`update_wire number=` und die Leiternummerierung schreiben die Nummer auf die Punkte der
+Verbindung; eine Verbindung ohne Punkt erhält einen Punkt für ihre Nummer (`hidden: true`,
+nur als Leiternummer gezeichnet). Die Leiternummern einer älteren Datei gehen beim Öffnen
+auf solche Punkte über.
+`get_page`, `trace_wire_routes` und `update_wire` antworten mit der Nummer der Punkte.
 Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite
 Geltungsbereich der Eigenschaften, kein nachgewiesener Pfad von Punkt zu Punkt. Seiten
 mit expliziten Verbindungsknoten halten leiterlokale Eckpunkte getrennt, bis ein
@@ -1084,8 +1102,10 @@ den automatischen Verweistext; gewöhnliche Symbole behalten automatische Anmerk
 Bibliotheks-/Geistervorschauen ohne Projektkontext lassen die Verweiszeile leer.
 
 Der gemeinsame Befehl `list_cross_references` liefert für jede Funktion `id`, `page`,
-`tag`, mehrzeiligen `text` und `references` (Text und Zielseite, null für fehlende
-Ziele). Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
+`tag`, mehrzeiligen `text` und `references` (`text`, Zielseite `page`, null für fehlende
+Ziele, und `id`, das Symbol, zu dem er führt, null bei einem verknüpften Fluidgerät). Eine
+mehrfach gezeichnete Funktion listet ihre weiteren Platzierungen nach den anderen Funktionen,
+nach Darstellungsart (je eine mit `first_only`); eine Platzierung verweist auf ihre Funktion. Die optionalen Filter `id` und `page` verwenden native Symbol-IDs und
 Seitennamen. Die Eigenschaft ist auch über `get_properties` und Eigenschaftsauswahlen
 verfügbar; `set_properties` weist Versuche zurück, ihren berechneten Wert einzufrieren.
 
@@ -1110,6 +1130,10 @@ Systemwörterbuch (Roadmap 3.11): ein Wörterbuch, das alle Projekte eines Rechn
 Platzierte Eigenschaftstexte: Der Befehl `remove_placed_property` (`id`, `key`) des eingebauten Plugins `properties` entfernt den Text des Schlüssels, jede Kopie davon, und antwortet mit `removed` und `placed`; ein Schlüssel, der am Symbol nicht platziert ist, und ein Schlüssel, an den ein anderer Text des Symbols angedockt ist, werden abgelehnt. `get_page` listet die `placed_properties` jedes Symbols: `key`, `dx`, `dy`, `size`, `hidden` und `dock_to`. `place_property` und `remove_placed_property` ignorieren Leerzeichen um `key`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 Weitere Platzierungen: ein Symbol, das eine anderswo gezeichnete Funktion zeigt (Roadmap 2.19), hat in `get_page` `placement_of`, die Element-ID des Symbols dieser Funktion; `label` und `function_text` sind die der Funktion. `update_symbol` mit `label` oder `function_text` und die Befehle für Eigenschaften ändern die Funktion und werden abgelehnt, wo sie auf einer freigegebenen Seite gezeichnet ist.
+
+Operationen für Platzierungen (Roadmap 2.19): Das eingebaute Plugin `drawing` hat fünf Befehle für die Symbole eines Betriebsmittels. `id` ist die Element-ID eines Symbols; `list_placements` gibt zu jedem Symbol auch `function` an, die ID des Symbols, das seine Funktion hält, und `main`, ob diese Funktion die Hauptfunktion des Betriebsmittels ist oder sein könnte. `place_function` (`id`, `page`, `symbol`, `x`, `y`, optional `rotation` und `mirror`) zeichnet die Funktion von `id`, einer Funktion oder einer ihrer Platzierungen, noch einmal. Das neue Symbol ist eine weitere Platzierung und muss ein einpoliges Symbol oder ein Übersichtssymbol sein; auf einer Übersichtsseite geht jedes Symbol außer einem R&I-Symbol. Eine nur einpolig gezeichnete Funktion nimmt auf einer Schaltplanseite ihr mehrpoliges Symbol an: Dann ist das neue Symbol die Funktion und das alte ihre Platzierung, und die Antwort nennt dies in `function_moved` (`from`, `to`). Das lehnt der Befehl ab, wenn ein anderes Symbol die Hauptfunktion des Betriebsmittels hat (eine Hilfsfunktion bleibt daneben Hilfsfunktion), wenn die einzige Hauptfunktion zu einem Kontakt würde, und bei einem R&I-Symbol. `move_placement` (`id`, `x`, `y`, optional `page`) verschiebt ein Symbol, auch auf eine andere Seite; es behält seine ID, sein Kennzeichen und seine Verknüpfungen, und die Leitungen der Seite, die es verlässt, bleiben dort. Beide lehnen eine Grafikseite, eine nicht aktive Darstellungsart und eine zweite Platzierung einer anderen Art als `overview` ab; `move_placement` hält auch die Funktion selbst von einer Übersichtsseite fern, außer ihr Symbol ist ein Übersichtssymbol, ebenso die einzige Hauptfunktion eines Betriebsmittels, die einpolig gezeichnet ist. `replace_symbol` (`id`, `symbol`) tauscht das Symbol gegen eines mit derselben Anzahl von Anschlusspunkten und lehnt eine andere Anzahl ab, die `update_symbol` annimmt; eine weitere Platzierung bleibt bei beiden eine. Ein Tausch, der die Darstellungsart ändert, wird wie ein Verschieben geprüft und abgelehnt, wenn das Betriebsmittel danach keine Hauptfunktion hätte. Diese drei antworten mit dem Symbol, seiner `page` und seiner Darstellungsart (`type`), die ersten beiden auch mit `wires_cut`, wenn das Symbol in Leitungen eingefügt wurde. `remove_placement` (`id`) entfernt ein Symbol und antwortet mit `removed`, `tag` und `function`, dem Symbol, das die Funktion jetzt hält, oder `null`, wenn die Funktion mit ihrem einzigen Symbol entfallen ist. Es lehnt die einzige Platzierung der Hauptfunktion ab; eine Übersicht oder ein Element des Schaltschrankaufbaus zählt nicht als weitere. `set_main_function` (`id`) macht die Funktion zur Hauptfunktion ihres Betriebsmittels: Dessen andere Symbole einer Hauptfunktion werden Hilfsfunktionen. Es antwortet mit `tag`, `main` und `auxiliary` (deren IDs) und lehnt eine Funktion ab, die in keiner Darstellung steht, die die Hauptfunktion halten kann, und neben anderen Funktionen ein Symbol, das keine Hauptfunktion zeichnet, etwa einen Kontakt. Ein Betriebsmittel, dem nur Hilfsfunktionen bleiben (seine Hauptfunktion gelöscht oder mit anderem Kennzeichen, eine Kopie), erhält die erste davon als Hauptfunktion. Alle fünf lehnen ein Symbol ab, das zu keinem Betriebsmittel gehört, eine Tragschiene, einen Kanal oder ein anderes Element des Schaltschrankaufbaus, das kein Betriebsmittel ist, und eine Änderung auf einer freigegebenen Seite. Die Darstellungsart ergibt sich aus der Seite und dem Symbol. Die Projekteinstellung `project.active_representation_types` nennt die aktiven Arten, ihre Schlüssel durch Kommas getrennt (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, …; leer: alle), und lehnt einen unbekannten Schlüssel ab; die Prüfung `representation_types` warnt vor Symbolen von Betriebsmitteln, die in einer anderen Art gezeichnet sind. Geht eine Funktion auf ein anderes Symbol über, durch `remove_placement`, `place_function` oder das Löschen ihres Symbols, ist von da an dieses Symbol mit seiner eigenen Element-ID die Funktion: Lesen Sie die ID aus der Antwort oder erneut aus `list_placements`. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+Platzierungen im Schaltschrankaufbau (Roadmap 2.19): ein Element eines ganzen Betriebsmittels ist die Platzierung `panel_2d` der Hauptfunktion seines Betriebsmittels. `list_placements` gibt auch dafür `function` und `main` an; `function` ist `null` bei einer einzeln platzierten Klemme oder einem einzeln platzierten Artikel und bei einem Betriebsmittel ohne Hauptfunktion. Gespeichert wird dafür nichts: nach `set_main_function` gehört das Element zur neuen Hauptfunktion, und `rename_device` benennt das Element mit dem Betriebsmittel um. `place_function` mit `enclosure` (optional `face`) statt `page` und `symbol` platziert dort das Betriebsmittel der Hauptfunktion `id` (`id` darf auch das Element eines ganzen Betriebsmittels im Schaltschrankaufbau sein: es steht für seine Funktion), mit Artikel und Größe aus seinen Artikeln, und antwortet mit dem Element, seinem `enclosure`, `type` und `function`. Es lehnt eine Funktion ab, die nicht die Hauptfunktion ist, ein Betriebsmittel, das schon im Schaltschrankaufbau steht (auch mit seiner Gerätegruppe oder seinem Ventil), einen Raum sowie `page`, `symbol`, `rotation` oder `mirror` neben `enclosure`. `remove_placement` nimmt das Element `id` eines Betriebsmittels aus dem Schaltschrankaufbau; was darauf montiert ist, bleibt. Sein `function` ist die Funktion, die das Element gezeigt hat und die im Stromlaufplan bleibt, oder `null`, wo `list_placements` `null` angibt. `move_placement`, `set_main_function` und `replace_symbol` lehnen ein Element des Schaltschrankaufbaus ab: `set_panel_item` verschiebt es. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Geordnete Normen
 
@@ -1163,7 +1187,7 @@ abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Seitentypen
 
-Jede Seite hat einen Seitentyp, ein Bibliothekselement (Art `page_type`), das bestimmt, wie sich die Seite verhält: `list_page_types` listet die eingebauten Typen (einer je Seitenart: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) und die des Projekts mit `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` und `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) fügt einen Typ des Projekts auf Basis eines eingebauten hinzu oder ändert ihn (ein neuer Typ beginnt mit den Merkmalen seiner Basis; ein Typ mit dem Schlüssel eines eingebauten tritt an dessen Stelle; eine Änderung, mit der die Seiten des Typs ihn nicht annehmen könnten, wird abgelehnt); `set_page_type` (`page`, `type`) gibt einer Seite einen Typ auf Basis des eingebauten Typs ihrer Art und lehnt einen Grafiktyp für eine Seite mit Funktionen ab. Die Netzliste nimmt nur die Seiten eines Typs mit `analysed`. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+Jede Seite hat einen Seitentyp, ein Bibliothekselement (Art `page_type`), das bestimmt, wie sich die Seite verhält: `list_page_types` listet die eingebauten Typen (einer je Seitenart: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) und die des Projekts mit `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` und `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) fügt einen Typ des Projekts auf Basis eines eingebauten hinzu oder ändert ihn (ein neuer Typ beginnt mit den Merkmalen seiner Basis; ein Typ mit dem Schlüssel eines eingebauten tritt an dessen Stelle; eine Änderung, mit der die Seiten des Typs ihn nicht annehmen könnten, wird abgelehnt); `set_page_type` (`page`, `type`) gibt einer Seite einen Typ auf Basis des eingebauten Typs ihrer Art und lehnt einen Grafiktyp für eine Seite mit Funktionen ab. Die Netzliste, der Geräteindex, die Querverweise und die Nummerierung nehmen nur die Seiten eines Typs mit `analysed`; auf anderen Schaltplan- und Übersichtsseiten gehören nur die einpoligen Symbole und die Übersichtssymbole zu ihren Geräten. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Quelle und Ziel von Verbindungen
 

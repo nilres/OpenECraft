@@ -502,7 +502,6 @@ OK	OK
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
-Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft
@@ -603,6 +602,7 @@ Previous page	Página anterior
 Price	Preço
 Price unit	Unidade de preço
 Privacy	Privacidade
+Problem	Problema
 Problems	Problemas
 Process engineering	Engenharia de processos
 Product	Produto
@@ -766,7 +766,6 @@ Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas
 Start	Início
-Start page	Página inicial
 Started	Iniciado
 State	Estado
 Status	Status
@@ -877,6 +876,7 @@ Unknown parameter: {}	Parâmetro desconhecido: {}
 Unknown part: {}	Peça desconhecida: {}
 Unknown property: {}	Propriedade desconhecida: {}
 Unknown report scheme: {}	Esquema de relatório desconhecido: {}
+Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown report: {}	Relatório desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido

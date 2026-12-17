@@ -76,6 +76,7 @@ Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the subproject first	Сначала активируйте опцию {} в подпроекте
 Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
+Active representation types	Активные типы представления
 Actuated by	Приводится в действие
 Actuation	Привод
 Actuator type	Тип привода
@@ -316,6 +317,9 @@ Coils / Relays	Катушки / реле
 Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
+Colour of highlighted objects	Цвет выделенных объектов
+Colour of new objects being placed	Цвет новых объектов при размещении
+Colour of selected objects	Цвет выбранных объектов
 Column Segment is missing	Отсутствует столбец Segment
 Column of the main function	Столбец главной функции
 Column {} cannot be changed	Столбец {} нельзя изменить
@@ -336,7 +340,6 @@ Conductors selected for current-carrying capacity and voltage drop	Провод�
 Conduit	Электромонтажная труба
 Connected	Подключено
 Connection definition point on page {} is not on a wire	Точка определения соединения на листе {} не лежит на проводе
-Connection definitions	Определения соединений
 Connection list	Список соединений
 Connection point descriptions	Описания точек подключения
 Connection point {} is in more than one pair the current passes through	Точка подключения {} входит более чем в одну пару, через которую проходит ток
@@ -347,6 +350,7 @@ Connection symbols	Символы соединений
 Connection type	Тип подключения
 Connection {}	Соединение {}
 Connection {} has contradicting connection definition points	У соединения {} противоречивые точки определения соединения
+Connection {} is drawn: its planned definition point on page {} is not read	Соединение {} нарисовано: его запланированная точка определения на странице {} не читается
 Connections of the conductors	Соединения проводников
 Connector pin-outs and flat cables	Распиновки разъёмов и плоские кабели
 Connector pin-outs: mating faces and pin tables (SVG)	Распиновки разъёмов: стороны сочленения и таблицы контактов (SVG)
@@ -467,6 +471,7 @@ Daylight: the room has no window to the sky, asked for {}	Дневной све�
 Default {} ({})	По умолчанию {} ({})
 Definition	Определение
 Definition points on no line	Точки определения вне линии
+Definition points that contradict each other	Противоречащие друг другу точки определения
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта
@@ -530,6 +535,7 @@ Disconnector 3-pole, lockable	Разъединитель 3-полюсный, с 
 Disconnector 4-pole	Разъединитель 4-полюсный
 Disconnector 4-pole, lockable	Разъединитель 4-полюсный, с запиранием
 Displacement	Рабочий объём
+Distance at which the pointer snaps to a key point	Расстояние, на котором указатель привязывается к ключевой точке
 Distribution board	Распределительный щит
 Distribution board (IEC 61439)	Распределительный щит (IEC 61439)
 Division by zero in the formula	Деление на ноль в формуле
@@ -844,6 +850,7 @@ Heating element three-phase	Нагревательный элемент трёх
 Heating, ventilation and air conditioning	Отопление, вентиляция и кондиционирование
 Height of the room	Высота помещения
 Hertz	Герц
+Hide the axis triad of the 3D view	Скрыть оси координат 3D-вида
 High-risk task area	Рабочая зона повышенной опасности
 Higher-level product (-)	Вышестоящее изделие (-)
 Higher-level product of the page	Вышестоящий продукт листа
@@ -1470,6 +1477,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Лист
 Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
+Page {} takes no placements of functions: its symbols are graphics	Лист {} не принимает размещения функций: его символы являются графикой
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Лист {}: идентификатор структуры листа, рамки структуры или области ссылается на строку {}, которой нет в файле: задайте его заново
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
@@ -1621,7 +1629,6 @@ Pressure switch NO	Реле давления, замыкающее
 Pressure switch NO (NFPA)	Реле давления, замыкающий контакт (NFPA)
 Primary voltage	Первичное напряжение
 Printed circuit board {}	Печатная плата {}
-Problem	Проблема
 Process component	Технологический компонент
 Process connection	Присоединение к процессу
 Process function	Технологическая функция
@@ -1758,6 +1765,7 @@ Report form	Форма отчёта
 Report kind	Вид отчёта
 Report pages	Листы отчётов
 Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
+Representation types	Типы представления
 Residual current circuit breaker 1-pole + N (RCBO)	Автоматический выключатель дифференциального тока 1-полюсный + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Автоматический выключатель дифференциального тока 2-полюсный (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Автоматический выключатель дифференциального тока 3-полюсный + N (RCBO)
@@ -1957,6 +1965,7 @@ Single-pole switching devices in the line conductors	Однополюсные к
 Siren	Сирена
 Site address	Адрес места установки
 Size (mm)	Размер (мм)
+Size of the grips of a selected item	Размер ручек выбранного элемента
 Skipped	Пропущено
 Slats	Ламели
 Slats are above 0 and at most 500 mm wide and apart	Ламели больше 0 и не шире и не дальше друг от друга 500 mm
@@ -2085,6 +2094,7 @@ Switches / Sensors	Выключатели / датчики
 Switches, pushbuttons	Выключатели, кнопки
 Switching frequency	Частота коммутаций
 Switching output	Коммутационный выход
+Symbol {} belongs to no device: it is no placement of a function	Символ {} не принадлежит ни одному устройству: он не является размещением функции
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Символы как отдельные линии и тексты вместо блоков с обозначениями устройств и точками подключения в виде атрибутов
 Syntax error in the formula at {}	Синтаксическая ошибка в формуле в месте {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	Т-образный узел на странице {} не соответствует своим проводам: нужен один провод в его направлении, два поперёк и никакой точки подключения там
@@ -2247,6 +2257,7 @@ The reference drawing has no scale	У опорного чертежа нет м�
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейная схема уровня 2, встроенная в шкаф на двух монтажных уровнях: автоматический выключатель и клеммная колодка на монтажной панели, реле на панели на стойках перед ней с собственной монтажной рейкой и кабельным каналом, кнопки и лампы в двери; провода между двумя уровнями прокладываются в 3D вокруг панели и дают свои длины, у панели свой чертёж сверления, а её стойки сверлятся в монтажной панели.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Определение отчёта использует {}, неизвестное этой версии OpenECraft: возможно, требуется более новая версия
 The report step {} gave a row with {} values for {} columns	Шаг отчёта {} вернул строку, где значений: {}, а столбцов: {}
+The representation type {} is not active in this project	Тип представления {} не активен в этом проекте
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Требуемая освещённость не может быть отрицательной, равномерность лежит между 0 и 1
 The result of a format needs at least one part	Результату формата нужна хотя бы одна часть
 The revision is already released	Ревизия уже выпущена
@@ -2297,6 +2308,7 @@ Through-beam transmitter	Излучатель оптического датчи�
 Thyristor	Тиристор
 Tightening torque	Момент затяжки
 Tilted on a flat roof	С наклоном на плоской крыше
+Time a key point stays marked after the pointer left it	Время, в течение которого ключевая точка остаётся отмеченной после ухода указателя
 Time function	Временная функция
 Time range	Диапазон времени
 Time relay coil KT (GB)	Катушка реле времени KT (GB)
@@ -2393,7 +2405,7 @@ Unknown letter-code class: {}	Неизвестный класс буквенно
 Unknown macro	Неизвестный макрос
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
-Unknown report step: {}	Неизвестный шаг отчёта: {}
+Unknown representation type: {}	Неизвестный тип представления: {}
 Unknown revision	Неизвестная ревизия
 Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
@@ -2730,6 +2742,7 @@ yellow	жёлтый
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
+{} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}
@@ -2859,6 +2872,8 @@ yellow	жёлтый
 {}: string {} of PV array {}: {} is no device with PV input data	{}: цепочка {} фотоэлектрического поля {}: {} не является устройством с данными входа ФЭ
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: её свободный край ударился бы о бок шкафа
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: поворотная рама {} не может повернуться наружу: {} на её задней стороне ударился бы о бок шкафа
+{}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не изображает главную функцию; сначала замените символ
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: число точек подключения у символа {} — {}, у начерченного символа — {}
 {}: symbol {} is no function of this device	{}: символ {} не является функцией этого устройства
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
@@ -2873,12 +2888,17 @@ yellow	жёлтый
 {}: the busbar {} of earth electrode {} does not exist	{}: шины {} заземлителя {} не существует
 {}: the class {} has the letter code {} in {}	{}: класс {} имеет буквенный код {} в {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: вырез для {} выходит за стык между створками двери и выполняется вручную
+{}: the device has its main function at symbol {}; place that function instead	{}: главная функция устройства находится у символа {}; разместите вместо этого её
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: у устройства нет главной функции для размещения в компоновке шкафа; используйте place_panel_device
 {}: the device {} of PV array {} does not exist	{}: устройство {} фотоэлектрического поля {} не существует
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: устройства на системе сборных шин {} потребляют {} A с коэффициентом одновременности {}, выше её номинального тока {} A
 {}: the earthing busbar {} of PV array {} does not exist	{}: шины заземления {} фотоэлектрического поля {} не существует
 {}: the freestanding PV array {} stands on {}	{}: наземное фотоэлектрическое поле {} стоит на {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: наземные фотоэлектрические поля {} и {} накладываются друг на друга
-{}: the function has a single-line placement already	{}: у функции уже есть однолинейное размещение
+{}: the function is already placed as {} in enclosure {}	{}: функция уже размещена как {} в корпусе {}
+{}: the function is already placed as {} on page {}	{}: функция уже размещена как {} на листе {}
+{}: the function is in no representation that can hold the main function	{}: у функции нет представления, которое может содержать главную функцию
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: саму функцию нельзя начертить на листе обзора {}; разместите её там с помощью place_function
 {}: the function texts of the two symbols differ	{}: тексты функций двух символов различаются
 {}: the further designation {} is not a reference designation	{}: дополнительное обозначение {} не является референсным обозначением
 {}: the further designation {} is the tag of another device	{}: дополнительное обозначение {} является обозначением другого устройства
@@ -2888,12 +2908,14 @@ yellow	жёлтый
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: у молниезащиты нет стен, вдоль которых она проходит: у здания нет помещений и крыш
 {}: the module {} of PV array {} has no electrical data	{}: у модуля {} фотоэлектрического поля {} нет электрических данных
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: пары, через которые проходит ток, не соответствуют точкам подключения его определения функции, расчёты останавливаются там
+{}: the representation type {} is not active in this project	{}: тип представления {} не активен в этом проекте
 {}: the station has no port {}	{}: у станции нет порта {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: цепочки фотоэлектрического поля {} соединяют {} модулей, в поле {}
 {}: the symbol is the function of further placements	{}: символ является функцией дополнительных размещений
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} мм) больше рабочей зоны {}
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: толщина {} – {} мм, {} обрабатывает не более {} мм
 {}: there is no letter-code class {}	{}: класса буквенного кода {} нет
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: это единственное размещение главной функции; передайте роль с помощью set_main_function или удалите устройство с помощью delete_device
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы

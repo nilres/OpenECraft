@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 rysunek referencyjny utracił połączenie ze swoim plikiem: połącz go ponownie.
 1 symbol of the plugins added to the project library	Dodano 1 symbol wtyczek do biblioteki projektu
 1 window	1 okno
-1. File › New creates a project (or open the demo from File › Start).	1. Plik › Nowy tworzy projekt (lub otwórz demo w Plik › Początek).
+1. File › New creates a project (or open the demo from the welcome page).	1. Plik › Nowy tworzy projekt (lub otwórz demo na stronie startowej).
+2D and 3D environment	Środowisko 2D i 3D
 3D macro	Makro 3D
 3D macro {} inserted	Wstawiono makro 3D {}
 3D macro {} saved	Zapisano makro 3D {}
@@ -265,6 +266,8 @@ Archive project…	Archiwizuj projekt…
 Arms	Ramiona
 Arrange	Rozmieść
 Array	Pole
+Arrow at the end	Strzałka na końcu
+Arrow at the start	Strzałka na początku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jak kliknięcie na stronie: łącznik przełącza się, przycisk jest na chwilę wciskany
 As defined by the check	Zgodnie z definicją kontroli
 As set all year	Jak ustawiono przez cały rok
@@ -541,10 +544,11 @@ Close page tab	Zamknij kartę strony
 Close project	Zamknij projekt
 Close shared project	Zamknij projekt współdzielony
 Closed / filled	Zamknięty / wypełniony
+Closed arrow	Strzałka zamknięta
 Closed curve	Krzywa zamknięta
 Closed {} on the project server	Zamknięto {} na serwerze projektów
 Closes OpenECraft, installs the downloaded update and starts it again	Zamyka OpenECraft, instaluje pobraną aktualizację i uruchamia program ponownie
-Closes the project, asking to save unsaved changes, and shows the start page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
+Closes the project, asking to save unsaved changes, and shows the welcome page	Zamyka projekt, pytając o zapisanie niezapisanych zmian, i pokazuje stronę startową
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Krok kodu
 Codes of the classes	Kody klas
@@ -993,6 +997,7 @@ Every command of the editor and of the plugins by name	Każde polecenie edytora 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Każde połączenie otrzymuje jeden numer dla wszystkich swoich przewodów; dwie strony zacisku są oddzielnymi połączeniami.
 Every item of the scope that meets the conditions must meet the requirement.	Każdy element zakresu, który spełnia warunki, musi spełniać wymaganie.
 Every project without a value of its own takes this one	Każdy projekt bez własnej wartości przyjmuje tę
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Każde uruchomienie zaczyna się bez projektu: ostatnie projekty, projekty demonstracyjne i przykładowe oraz samouczek
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Każde narzędzie jest panelem: przeciągnij jego kartę obok strony, do nawigatorów lub na zewnątrz jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Każdy przewód między dwoma punktami połączenia otrzymuje własny numer, np. dla przewodów przyciętych wstępnie: połączenie z A przez B do C otrzymuje dwa.
 Everything	Wszystko
@@ -1056,11 +1061,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Nazwa pliku
 File of another system (connector)	Plik innego systemu (konektor)
 File {}	Plik {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Plik › Początek przy każdym uruchomieniu: ostatnie projekty, projekty demonstracyjne i przykładowe oraz projekty serwera projektów
-File › Start: new, recent, demo and example projects and the tutorial	Plik › Początek: projekty nowe, ostatnie, demonstracyjne i przykładowe oraz samouczek
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Pliki innych systemów (CSV, JSON, KiCad, FreeCAD)
 Fill	Wypełnij
 Filled	Wypełniony
+Filled arrow	Strzałka wypełniona
 Filter connections…	Filtruj połączenia…
 Filter…	Filtr…
 Find	Znajdź
@@ -1407,6 +1411,7 @@ Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Kept changes	Zachowane zmiany
+Kept in the settings file of the user and used by every project.	Zapisane w pliku ustawień użytkownika i używane przez każdy projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Zapisane w pliku ustawień użytkownika. Projekt może ustawić własną liczbę kroków cofania; nazwa i ostatnie projekty są ustawieniami tego komputera.
 Key tips of the ribbon	Klawisze dostępu wstążki
 Key: {}	Klucz: {}
@@ -1746,6 +1751,7 @@ Next wire	Następny przewód
 No PLC cards in the project.	Brak kart PLC w projekcie.
 No PLC inputs / outputs placed.	Nie umieszczono wejść / wyjść PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Brak akcesoriów: dławiki, złącza, zaciski ekranu … trafiają do zestawienia materiałów i są sprawdzane względem kabla.
+No arrow	Bez strzałki
 No blind	Bez osłony
 No blinds	Brak osłon
 No bus systems.	Brak systemów magistral.
@@ -1888,6 +1894,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Otwórz określony projekt
 Open and save shared projects, lock pages	Otwieraj i zapisuj projekty współdzielone, blokuj strony
 Open archive…	Otwórz archiwum…
+Open arrow	Strzałka otwarta
 Open as project	Otwórz jako projekt
 Open cable ducts	Otwórz korytka kablowe
 Open demo project	Otwórz projekt demonstracyjny
@@ -2251,6 +2258,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Odczytaj pl
 Readdress card	Zmień adresację karty
 Reading the folder…	Odczytywanie folderu…
 Reading the parts file	Odczyt pliku części
+Reading the project folder	Odczytywanie folderu projektu
 Reading the reference drawing failed: {}	Wczytanie rysunku referencyjnego nie powiodło się: {}
 Reading the reference drawings	Wczytywanie rysunków referencyjnych
 Reading {}	Odczyt {}
@@ -2660,7 +2668,7 @@ Show the pane below its tabs	Pokaż panel pod jego kartami
 Show the pane beside its tabs	Pokaż panel obok jego kart
 Show the pane in a window of its own, to move to another monitor and maximize	Pokaż panel we własnym oknie, które można przenieść na inny monitor i zmaksymalizować
 Show the ribbon	Pokaż wstążkę
-Show the start page	Pokaż stronę startową
+Show the welcome page	Pokaż stronę startową
 Show this wire	Pokaż ten przewód
 Show who may use the project	Pokaż, kto może korzystać z projektu
 Shown	Pokazywane
@@ -2908,6 +2916,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asystent chce zmienić projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pas 500 mm wokół obszaru zadania wzrokowego, o ile leży w pomieszczeniu
 The baselines changed meanwhile	Wersje bazowe zmieniły się w międzyczasie
+The browser keeps no settings file: the environment keeps the program default.	Przeglądarka nie ma pliku ustawień: środowisko zachowuje ustawienie domyślne programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: nazwa i ostatnie projekty zachowują wartość domyślną programu; liczba kroków cofania pochodzi z projektu lub z wartości domyślnej programu.
 The browser's file system cannot be used	Nie można użyć systemu plików przeglądarki
 The change request is gone	Wniosek o zmianę już nie istnieje
@@ -3301,6 +3310,7 @@ Weather	Pogoda
 Weather file …	Plik pogodowy …
 Web at cutouts	Mostek przy wycięciach
 Web between holes	Mostek między otworami
+Welcome page	Strona startowa
 Welcome to OpenECraft	Witamy w OpenECraft
 What is new	Co nowego
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	To, co jest zaznaczone w zabudowie szafy lub w widoku 3D, na jego stronie schematu: funkcja główna urządzenia, przewody połączenia, żyły kabla
@@ -3395,6 +3405,7 @@ Wrap width (mm)	Szerokość zawijania (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapisz plik dla innego systemu; późniejsze importy wykrywają konflikty względem tego eksportu
 Writes the program into the project; a running simulation starts at rest with it	Zapisuje program w projekcie; działająca symulacja zaczyna z nim od stanu spoczynku
 Writes the saved workspaces to a file for another computer	Zapisuje zapisane obszary robocze do pliku dla innego komputera
+Writing the cache of the project folder	Zapisywanie pamięci podręcznej folderu projektu
 Writing…	Pisanie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
@@ -3456,7 +3467,9 @@ e.g. round(POWER_KW * 2, 1)	np. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	np. przewód za krótki, brak zacisku
 empty	pusta
 female	żeński
+from the definition point on page {}	z punktu definicji na stronie {}
 from the parts	z artykułów
+from the wire	z przewodu
 given	zadana
 horizontal	poziomo
 if	jeśli
@@ -3803,14 +3816,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Okrąg
 ☐ Rect	☐ Prostokąt
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikty: zmienione w projekcie i w innym systemie od ostatniego eksportu; zaznaczone konflikty zostaną nadpisane
-⚠ Problem	⚠ Problem
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Wszystkie elementy są zamontowane.
 ✔ All wires are wired.	✔ Wszystkie przewody są podłączone.
-✔ Mounted	✔ Zamontowane
 ✔ No problems found.	✔ Nie znaleziono problemów.
 ✔ The project data is consistent.	✔ Dane projektu są spójne.
-✔ Wired	✔ Podłączony
 ➕ Default value	➕ Wartość domyślna
 ➕ Image	➕ Obraz
 ➕ Insert (click into the page)	➕ Wstaw (kliknij na stronie)

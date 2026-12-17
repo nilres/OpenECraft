@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 viitepiirustus menetti linkin tiedostoonsa: linkitä se uudelleen.
 1 symbol of the plugins added to the project library	1 laajennusten symboli lisätty projektikirjastoon
 1 window	1 ikkuna
-1. File › New creates a project (or open the demo from File › Start).	1. Tiedosto › Uusi luo projektin (tai avaa esittely kohdasta Tiedosto › Aloitus).
+1. File › New creates a project (or open the demo from the welcome page).	1. Tiedosto › Uusi luo projektin (tai avaa esittely aloitussivulta).
+2D and 3D environment	2D- ja 3D-ympäristö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -265,6 +266,8 @@ Archive project…	Arkistoi projekti…
 Arms	Haarat
 Arrange	Järjestä
 Array	Kenttä
+Arrow at the end	Nuoli lopussa
+Arrow at the start	Nuoli alussa
 As a click on the page: a switch changes over, a push button is pressed for a moment	Kuten napsautus sivulla: kytkin vaihtaa tilaa, painiketta painetaan hetken
 As defined by the check	Tarkistuksen määrittämä
 As set all year	Kuten asetettu koko vuoden
@@ -545,10 +548,11 @@ Close page tab	Sulje sivuvälilehti
 Close project	Sulje projekti
 Close shared project	Sulje jaettu projekti
 Closed / filled	Suljettu / täytetty
+Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
-Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
+Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Koodivaihe
 Codes of the classes	Luokkien tunnukset
@@ -1004,6 +1008,7 @@ Every command of the editor and of the plugins by name	Editorin ja laajennusten 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everything	Kaikki
@@ -1067,11 +1072,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Tiedostonimi
 File of another system (connector)	Toisen järjestelmän tiedosto (konnektori)
 File {}	Tiedosto {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Tiedosto › Aloitus joka käynnistyksessä: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä projektipalvelimen projektit
-File › Start: new, recent, demo and example projects and the tutorial	Tiedosto › Aloitus: uudet, viimeisimmät, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
+Filled arrow	Täytetty nuoli
 Filter connections…	Suodata yhteyksiä…
 Filter…	Suodatin…
 Find	Etsi
@@ -1419,6 +1423,7 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
+Kept in the settings file of the user and used by every project.	Tallennetaan käyttäjän asetustiedostoon ja käytetään jokaisessa projektissa.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Tallennetaan käyttäjän asetustiedostoon. Projekti voi asettaa oman kumoamisvaiheiden määränsä; nimi ja viimeisimmät projektit ovat tämän tietokoneen asetuksia.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
@@ -1758,6 +1763,7 @@ Next wire	Seuraava johto
 No PLC cards in the project.	Projektissa ei ole PLC-kortteja.
 No PLC inputs / outputs placed.	PLC-tuloja / -lähtöjä ei ole sijoitettu.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Ei tarvikkeita: läpiviennit, liittimet, suojavaippapuristimet … menevät osaluetteloon ja tarkistetaan kaapelia vasten.
+No arrow	Ei nuolta
 No blind	Ei kaihdinta
 No blinds	Ei kaihtimia
 No bus systems.	Ei väyläjärjestelmiä.
@@ -1904,6 +1910,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Avaa tietty projekti
 Open and save shared projects, lock pages	Avaa ja tallenna jaettuja projekteja, lukitse sivuja
 Open archive…	Avaa arkisto…
+Open arrow	Avoin nuoli
 Open as project	Avaa projektina
 Open cable ducts	Avaa johtokanavat
 Open demo project	Avaa esittelyprojekti
@@ -2271,6 +2278,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Lue toisen 
 Readdress card	Osoita kortti uudelleen
 Reading the folder…	Luetaan kansiota…
 Reading the parts file	Luetaan osatiedostoa
+Reading the project folder	Luetaan projektikansiota
 Reading the reference drawing failed: {}	Viitepiirustuksen lukeminen epäonnistui: {}
 Reading the reference drawings	Luetaan viitepiirustuksia
 Reading {}	Luetaan {}
@@ -2683,7 +2691,7 @@ Show the pane below its tabs	Näytä ruutu välilehtiensä alla
 Show the pane beside its tabs	Näytä ruutu välilehtiensä vieressä
 Show the pane in a window of its own, to move to another monitor and maximize	Näytä ruutu omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Show the ribbon	Näytä valintanauha
-Show the start page	Näytä aloitussivu
+Show the welcome page	Näytä aloitussivu
 Show this wire	Näytä tämä johto
 Show who may use the project	Näytä, kuka saa käyttää projektia
 Shown	Näytetään
@@ -2937,6 +2945,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
+The browser keeps no settings file: the environment keeps the program default.	Selaimella ei ole asetustiedostoa: ympäristö säilyttää ohjelman oletuksen.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
 The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi käyttää
 The change request is gone	Muutospyyntöä ei enää ole
@@ -3341,6 +3350,7 @@ Weather	Sää
 Weather file …	Säätiedosto …
 Web at cutouts	Kannas aukkojen kohdalla
 Web between holes	Kannas reikien välissä
+Welcome page	Aloitussivu
 Welcome to OpenECraft	Tervetuloa OpenECraftiin
 What is new	Uutta
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Kaappiasennuksessa tai 3D-näkymässä valittu kaavion sivullaan: laitteen päätoiminto, liitännän johdot, kaapelin johtimet
@@ -3435,6 +3445,7 @@ Wrap width (mm)	Rivitysleveys (mm)
 Write the file for the other system; later imports detect conflicts against this export	Kirjoita tiedosto toista järjestelmää varten; myöhemmät tuonnit havaitsevat ristiriidat tätä vientiä vasten
 Writes the program into the project; a running simulation starts at rest with it	Kirjoittaa ohjelman projektiin; käynnissä oleva simulaatio alkaa sen kanssa uudelleen lepotilasta
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
+Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP
@@ -3497,7 +3508,9 @@ e.g. round(POWER_KW * 2, 1)	esim. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	esim. johto liian lyhyt, riviliitin puuttuu
 empty	tyhjä
 female	naaras
+from the definition point on page {}	sivun {} määrityspisteestä
 from the parts	osista
+from the wire	johdosta
 given	annettu
 horizontal	vaakasuora
 if	jos
@@ -3842,14 +3855,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Ympyrä
 ☐ Rect	☐ Suorakulmio
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Ristiriidat: muutettu sekä projektissa että toisessa järjestelmässä edellisen viennin jälkeen; valitut ristiriidat korvataan
-⚠ Problem	⚠ Ongelma
 ⚠ conflict	⚠ ristiriita
 ✔ All items are mounted.	✔ Kaikki kohteet on asennettu.
 ✔ All wires are wired.	✔ Kaikki johdot on johdotettu.
-✔ Mounted	✔ Asennettu
 ✔ No problems found.	✔ Ongelmia ei löytynyt.
 ✔ The project data is consistent.	✔ Projektitiedot ovat johdonmukaiset.
-✔ Wired	✔ Johdotettu
 ➕ Default value	➕ Oletusarvo
 ➕ Image	➕ Kuva
 ➕ Insert (click into the page)	➕ Lisää (napsauta sivua)

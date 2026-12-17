@@ -11,6 +11,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::functions::{self, FunctionDef};
 use crate::model::*;
+use crate::model::page_types::DeviceScope;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
@@ -1136,7 +1137,7 @@ impl DerivedKind {
             ],
             DerivedKind::Hose => &[
                 "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
-                "fitting_to", "pressure", "bends",
+                "fitting_to", "pressure", "bends", "length_text",
             ],
             DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "length_text", "bends", "fittings"],
             DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],
@@ -1342,7 +1343,10 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
         parts.entry(p.number.clone()).or_insert(i);
     }
     for v in places.values_mut() {
-        v.sort_by_key(|&(pi, i)| !matches!(table.get(&prj.pages[pi].symbols[i].sym).map(|d| d.func), Some(Func::Main { .. })));
+        v.sort_by_key(|&(pi, i)| {
+            let s = &prj.pages[pi].symbols[i];
+            !matches!(table.get(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. }))
+        });
     }
     let kept = DeviceSymbols { project: prj, places, by_id, parts };
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
@@ -1363,7 +1367,7 @@ fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
     let mut v: Vec<(usize, &SymbolInst)> = prj.pages.iter().enumerate().flat_map(|(pi, pg)| pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()).map(move |s| (pi, s))).collect();
-    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| d.func), Some(Func::Main { .. })));
+    v.sort_by_key(|(_, s)| !matches!(prj.symbol(&s.sym).map(|d| s.func(&d)), Some(Func::Main { .. })));
     v
 }
 
@@ -2143,7 +2147,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 CROSS_REFERENCES => CROSS_REFERENCE_TEXT.get().map(|f| f(prj, pi, s)).unwrap_or_default(),
                 "function.definition" => functions::of_symbol(prj, s).map(|f| f.title()).unwrap_or_default(),
                 "function.category" => functions::of_symbol(prj, s).map(|f| f.category.title().to_string()).unwrap_or_default(),
-                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| d.func), Some(Func::Main { .. }))),
+                "function.main" => yes_no(matches!(prj.symbol(&f.sym).map(|d| f.func(&d)), Some(Func::Main { .. }))),
                 "terminal.strip" | "plc.card" => s.tag.clone(),
                 _ => return None,
             })
@@ -2180,11 +2184,16 @@ pub enum DeviceRole {
     Box,
 }
 
-/// The role of a symbol on a page of `kind`; none without a device tag, for a symbol that is no function of a
-/// device, and on a page that does not count: only schematic pages and the overview symbols of overview pages do.
-pub fn device_role(kind: PageKind, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
+/// The role of a symbol on a page of which the devices have `scope` ([`Project::device_scope`]); none without a device
+/// tag, for a symbol that is no function of a device, and for one its page does not count.
+pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
     let func = s.func(def);
-    if s.tag.is_empty() || !matches!(kind, PageKind::Schematic | PageKind::Overview) || (kind == PageKind::Overview && func != Func::Overview) {
+    let counts = match scope {
+        DeviceScope::Functions => true,
+        DeviceScope::Overviews => func == Func::Overview,
+        DeviceScope::Nothing => false,
+    };
+    if s.tag.is_empty() || !counts {
         return None;
     }
     Some(match func {
@@ -2229,7 +2238,7 @@ fn listed_functions<'a>(prj: &Project, symbols: &[(usize, &'a SymbolInst)]) -> V
     let mut v: Vec<(u8, usize, &'a SymbolInst)> = Vec::new();
     for &(pi, s) in symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        let rank = match device_role(prj.pages[pi].kind, &def, s) {
+        let rank = match device_role(prj.device_scope(&prj.pages[pi]), &def, s) {
             Some(DeviceRole::Main) => 0,
             Some(DeviceRole::Plc | DeviceRole::Other) => 1,
             Some(DeviceRole::Aux) => 2,

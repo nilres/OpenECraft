@@ -142,6 +142,7 @@ fn every_page_field_has_a_side() {
         type_key: "engineering",
         plan: "engineering",
         model: "engineering",
+        mounting_face: "engineering",
         report: "engineering",
         symbols: "engineering",
         wires: "engineering",
@@ -593,6 +594,118 @@ fn renamed_and_namesake_revisions_and_baselines_keep_their_own_drawings() {
         assert!(b.project.0.pages[0].same_drawing_on_disk(&sent.baselines[i].project.0.pages[0]), "baseline {i}");
     }
     assert!(sources.iter().all(|s| s.loads() == 0));
+}
+
+/// A source whose files hash as the length of the shapes' list (`file_hash`).
+#[derive(Default)]
+struct Hashed(Counted);
+
+impl GraphicsSource for Hashed {
+    fn load(&self, page: u64, hash: &str) -> Result<(Drawing, String), String> {
+        self.0.load(page, hash)
+    }
+
+    fn file_hash(&self, g: PageGraphics<'_>) -> Option<String> {
+        Some(format!("{}", g.shapes().len()))
+    }
+}
+
+#[test]
+fn a_rebound_cell_reads_its_new_source_for_every_clone() {
+    let (old, new) = (Arc::new(Counted::default()), Arc::new(Counted::default()));
+    let pg = on_disk(&old);
+    let copy = pg.clone();
+    let cell = pg.disk.clone().unwrap();
+    let to: Arc<dyn GraphicsSource> = new.clone();
+    assert!(cell.rebind(&to, "h"));
+    assert!(copy.graphics_on_disk().is_some_and(|cell| cell.is_of(&to)), "the clone follows");
+    assert_eq!(copy.graphics(), drawn().graphics());
+    assert_eq!((old.loads(), new.loads()), (0, 1));
+    // A cell loaded from a file of another hash keeps what it holds.
+    let loaded = on_disk(&old);
+    loaded.graphics();
+    assert!(!loaded.disk.clone().unwrap().rebind(&to, "other"));
+}
+
+#[test]
+fn a_drawing_in_memory_goes_on_disk_and_stays_equal() {
+    let source = Arc::new(Counted::default());
+    let mut prj = super::super::Project { pages: vec![drawn(), drawn()], ..Default::default() };
+    prj.pages[1].id = 9;
+    let before = prj.clone();
+    let of: Arc<dyn GraphicsSource> = source.clone();
+    let bound = prj.bind_graphics(&|pg: &Page| (pg.id == 9).then(|| (of.clone(), "h".to_string(), false)));
+    assert_eq!(bound, 1);
+    assert!(prj.pages[1].graphics_if_loaded().is_none() && prj.pages[0].graphics_on_disk().is_none());
+    assert_eq!(prj.pages[1].drawn_ids(), before.pages[1].drawn_ids(), "the summary of the drawing");
+    let kept = prj.bind_graphics(&|_: &Page| Some((of.clone(), "h".to_string(), true)));
+    assert_eq!(kept, 1, "a page on disk is not bound again");
+    assert!(prj.pages[0].graphics_if_loaded().is_some(), "kept loaded");
+    assert_eq!(source.loads(), 0);
+}
+
+#[test]
+fn a_page_on_disk_and_one_in_memory_compare_by_the_hash_of_the_file_first() {
+    let source = Arc::new(Hashed::default());
+    let mut pg = drawn();
+    let summary = pg.graphics().summary();
+    pg.put_on_disk(source.clone(), "1".into(), summary);
+    assert!(pg == drawn() && drawn() == pg, "the same hash: equal without loading");
+    assert_eq!(source.0.loads(), 0);
+    let mut other = drawn();
+    other.graphics_mut().shapes_mut().clear();
+    assert!(pg != other, "another hash: the drawings are compared");
+    assert_eq!(source.0.loads(), 1);
+}
+
+/// A source whose file holds `file` shapes; its first load waits at a gate after saying so.
+struct Gated {
+    file: std::sync::Mutex<usize>,
+    entered: std::sync::Mutex<Option<std::sync::mpsc::Sender<()>>>,
+    gate: std::sync::Mutex<Option<std::sync::mpsc::Receiver<()>>>,
+}
+
+impl GraphicsSource for Gated {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(Drawing, String), String> {
+        let first = self.entered.lock().unwrap().take();
+        if let Some(entered) = first {
+            entered.send(()).unwrap();
+            let gate = self.gate.lock().unwrap().take().unwrap();
+            gate.recv().unwrap();
+        }
+        let n = *self.file.lock().unwrap();
+        let shapes = (1..=n as u64).map(|id| Shape { id, ..Default::default() }).collect();
+        Ok((Drawing { shapes, ..Default::default() }, n.to_string()))
+    }
+}
+
+/// Review of PR 9: a job that reads a drawing without keeping it (an export) and a save that
+/// loads the cell before it writes the file over (`FolderGraphics::keep`) take turns, so the job
+/// reads the file as it was, not the one written after.
+#[test]
+fn a_read_on_a_job_and_the_load_before_a_write_take_turns() {
+    use std::sync::mpsc::channel;
+    let (entered, entering) = channel();
+    let (open, gate) = channel();
+    let source = Arc::new(Gated { file: std::sync::Mutex::new(1), entered: std::sync::Mutex::new(Some(entered)), gate: std::sync::Mutex::new(Some(gate)) });
+    let mut pg = Page::default();
+    pg.put_on_disk(source.clone(), "1".into(), Summary::default());
+    let on_job = pg.clone();
+    let job = std::thread::spawn(move || on_job.with_graphics(|g| g.shapes().len()));
+    entering.recv().unwrap();
+    let (saver_pg, file) = (pg.clone(), source.clone());
+    let (wrote, written) = channel();
+    let saver = std::thread::spawn(move || {
+        saver_pg.graphics_on_disk().unwrap().load();
+        *file.file.lock().unwrap() = 2;
+        wrote.send(()).unwrap();
+    });
+    let wrote_first = written.recv_timeout(std::time::Duration::from_millis(300)).is_ok();
+    open.send(()).unwrap();
+    assert_eq!(job.join().unwrap(), 1, "the job reads the file as it was");
+    saver.join().unwrap();
+    assert!(!wrote_first, "the write waits for the read");
+    assert_eq!(pg.graphics().shapes().len(), 1, "the load before the write holds the file as it was");
 }
 
 #[test]

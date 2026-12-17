@@ -121,6 +121,7 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
         (tr_const!("Mirrored"), o.mirror.to_string(), n.mirror.to_string()),
         (tr_const!("Further placement of"), placement_of(o), placement_of(n)),
         (tr_const!("Function definition"), o.function_def.clone(), n.function_def.clone()),
+        (tr_const!("Auxiliary function"), o.auxiliary.to_string(), n.auxiliary.to_string()),
     ]);
     let keys: std::collections::BTreeSet<&String> = o.values.keys().chain(n.values.keys()).collect();
     for k in keys {
@@ -138,7 +139,6 @@ fn symbol_details(o: &SymbolInst, n: &SymbolInst) -> Vec<Detail> {
 
 fn wire_details(o: &Wire, n: &Wire) -> Vec<Detail> {
     let d = changed(&[
-        (tr_const!("Wire number"), o.number.clone(), n.number.clone()),
         (tr_const!("Colour"), o.color.clone(), n.color.clone()),
         (tr_const!("Cross-section"), o.cross_section.clone(), n.cross_section.clone()),
         (tr_const!("Cable"), o.cable.clone(), n.cable.clone()),
@@ -196,14 +196,25 @@ fn diff<T: PartialEq>(old: &[T], new: &[T], k: &Kind<T>, out: &mut Vec<Change>) 
     }
 }
 
+fn number_details(o: &ConnDef, n: &ConnDef) -> Vec<Detail> {
+    changed(&[(tr_const!("Wire number"), o.number.clone(), n.number.clone())])
+}
+
 fn no_details<T>(_: &T, _: &T) -> Vec<Detail> {
     Vec::new()
 }
 
-/// Definition points without the binding to their line: it follows from the wires and the places,
-/// and a revision stored by an older build has none.
-fn unbound(points: &[ConnDef]) -> Vec<ConnDef> {
-    points.iter().map(|c| ConnDef { line: 0, t: 0.0, ..c.clone() }).collect()
+/// Definition points, those placed for a number ([`ConnDef::hidden`]) only with `numbers`, without
+/// the binding to their line: it follows from the wires and the places, and a revision stored by an
+/// older build has none.
+fn unbound(points: &[ConnDef], numbers: bool) -> Vec<ConnDef> {
+    points.iter().filter(|c| numbers || !c.hidden).map(|c| ConnDef { line: 0, t: 0.0, ..c.clone() }).collect()
+}
+
+/// The points placed for a number on a page, each with the ID of its wire and without its place,
+/// which follows from the wire.
+fn numbers_by_wire(page: &Page) -> Vec<ConnDef> {
+    page.conn_defs.iter().filter(|c| c.hidden).map(|c| ConnDef { id: c.line, line: 0, t: 0.0, pos: P::default(), ..c.clone() }).collect()
 }
 
 fn mid(a: P, b: P) -> P {
@@ -219,7 +230,7 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
 /// own file while it is on disk, without loading it.
 pub fn drawn_hash(pg: &Page, by: &DiskCell) -> Option<String> {
     match pg.graphics_on_disk() {
-        Some(own) if own.failed().is_none() => Some(own.file_hash().to_string()),
+        Some(own) if own.failed().is_none() => Some(own.file_hash()),
         _ => by.hash_of(pg.graphics()),
     }
 }
@@ -320,7 +331,7 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
                 }
                 let sym = Kind { what: "Symbol", id: &|s: &SymbolInst| s.id, describe: &|s: &SymbolInst| (format!("{} {}", s.tag, s.label).trim().to_string(), s.pos), details: &symbol_details };
                 diff(&o.symbols, &n.symbols, &sym, &mut changes);
-                let wire = Kind { what: "Wire", id: &|w: &Wire| w.id, describe: &|w: &Wire| (w.number.clone(), mid(w.a, w.b)), details: &wire_details };
+                let wire = Kind { what: "Wire", id: &|w: &Wire| w.id, describe: &|w: &Wire| (String::new(), mid(w.a, w.b)), details: &wire_details };
                 diff(&o.wires, &n.wires, &wire, &mut changes);
                 let text = Kind { what: "Text", id: &|t: &TextItem| t.id, describe: &|t: &TextItem| (t.text.lines().next().unwrap_or("").to_string(), t.pos), details: &text_details };
                 diff(&o.texts, &n.texts, &text, &mut changes);
@@ -328,7 +339,13 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
                 changes.extend(dd.dimension_changes.iter().cloned());
                 changes.extend(dd.image_changes.iter().cloned());
                 let conn = Kind { what: "Connection definition point", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (String::new(), c.pos), details: &no_details };
-                diff(&unbound(&o.conn_defs), &unbound(&n.conn_defs), &conn, &mut changes);
+                // A point placed for a number is the number of its wire: by the wire, whatever the
+                // ID and the place of the point, and the wire is the jump target.
+                let (o_numbers, n_numbers) = (numbers_by_wire(o), numbers_by_wire(n));
+                diff(&unbound(&o.conn_defs, false), &unbound(&n.conn_defs, false), &conn, &mut changes);
+                let place = |c: &ConnDef| [n, o].into_iter().find_map(|pg| pg.wires.iter().find(|w| w.id == c.id)).map_or(c.pos, |w| mid(w.a, w.b));
+                let number = Kind { what: "Wire number", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (c.number.clone(), place(c)), details: &number_details };
+                diff(&o_numbers, &n_numbers, &number, &mut changes);
                 let cable = Kind { what: "Cable definition", id: &|c: &CableDef| c.id, describe: &|c: &CableDef| (c.cable.clone(), mid(c.a, c.b)), details: &no_details };
                 diff(&o.cable_defs, &n.cable_defs, &cable, &mut changes);
                 let tee = Kind { what: "T-junction", id: &|j: &Junction| j.id, describe: &|j: &Junction| (String::new(), j.pos), details: &no_details };
@@ -628,7 +645,7 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
     let unlocked = |pages: &[Page]| pages.iter().map(|p| {
         let mut p = p.clone();
         p.locked = false;
-        p.conn_defs = unbound(&p.conn_defs);
+        p.conn_defs = unbound(&p.conn_defs, true);
         p
     }).collect::<Vec<_>>();
     if prj.revisions[i].state == State::InReview && unlocked(&prj.revisions[i].pages.0) != unlocked(&crate::properties::pages_with_rows(prj)) {
