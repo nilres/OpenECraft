@@ -493,7 +493,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
                     // and that `to` will not give later: of another client, or below the
                     // counter of its own (an item restored from a baseline keeps its id).
                     let used = used_ids(to);
-                    let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
+                    let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::given_counter(id).is_none_or(|n| n < to.next_id.max(to.id_floor.0));
                     let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(*id)).collect();
                     if let Some(i) = at {
                         keep.extend(page_ids(&to.pages[i]));
