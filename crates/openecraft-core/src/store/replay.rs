@@ -141,7 +141,7 @@ impl Replayed {
 
 /// Removes the segments `names` of the journal of `project_dir` once a fold recorded `seq`
 /// or a higher number: those whose lines all have such a number. Their lines go to the
-/// history first ([`crate::store::history::keep`]). Returns how many went.
+/// history first ([`crate::store::journal_history::keep`]). Returns how many went.
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
     let read = |name: &String| Some((name.clone(), fs.read(&dir.join(name)).ok()?));

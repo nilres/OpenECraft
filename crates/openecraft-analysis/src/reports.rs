@@ -594,21 +594,15 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         t.headers.push(c.name.clone().into());
         t.widths.push(1.2);
     }
+    let _kept = (!props.is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
     for tag in idx.sorted_tags() {
         let dev = &idx.devices[tag];
         let first = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first()).copied();
         let Some(loc) = first else { continue };
         let inst = prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id);
         let (name, ftext) = inst
-            .map(|s| (prj.symbol(&s.sym).map(|d| tr(d.name)).unwrap_or("?").to_string(), openecraft_core::text::function_text(prj, loc.page, s).to_string()))
+            .map(|s| (openecraft_core::properties::main_function_text(prj, s, dev.mains.len(), dev.others.len()), openecraft_core::text::function_text(prj, loc.page, s).to_string()))
             .unwrap_or_default();
-        let name = if dev.mains.is_empty() && !dev.others.is_empty() {
-            format!("{name} ×{}", dev.others.len())
-        } else if dev.mains.is_empty() {
-            "(missing main function)".into()
-        } else {
-            name
-        };
         let data = prj.devices.get(tag).cloned().unwrap_or_default();
         // One row per part: the device's own values in the first, the tag in every row
         // (forms leave it blank in the further rows with `blank_repeats`).
