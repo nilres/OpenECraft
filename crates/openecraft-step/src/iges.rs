@@ -17,7 +17,7 @@ pub fn parse_iges(bytes: &[u8]) -> Result<Mesh3d, String> {
         return Err("the IGES file contains no solids or surfaces".into());
     }
     let bodies = to_bodies(&ir, "IGES").map_err(|e| format!("IGES file: {e}"))?;
-    let shells: Vec<_> = bodies.into_iter().flat_map(body_shells).map(|shell| (shell, Matrix4::identity())).collect();
+    let shells: Vec<_> = bodies.into_iter().flat_map(body_shells).map(|shell| (shell, vec![Matrix4::identity()])).collect();
     // cadmpeg converts lengths to millimetres while decoding.
     mesh_shells(&shells, 1.0)
 }

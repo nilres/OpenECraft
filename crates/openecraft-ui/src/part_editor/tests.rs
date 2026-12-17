@@ -53,6 +53,22 @@ fn models_are_assigned_to_the_part() {
 }
 
 #[test]
+fn faces_a_model_lacks_are_told() {
+    // One face of the cuboid on a surface that is not read.
+    let step = include_str!("../../../openecraft-step/src/import/cuboid_mm.step").replace("#18 = ADVANCED_FACE('', (#19), #80, .T.);", "#18 = ADVANCED_FACE('', (#19), #990, .T.);\n#990 = OFFSET_SURFACE('', #80, 0., .F.);");
+    let mut part = Part { number: "NEW.PART".into(), ..Default::default() };
+    let msg = with_lang(Lang::En, || apply_model(&mut part, ModelKind::Mesh3d, "part.stp", step.as_bytes())).unwrap();
+    assert_eq!(msg, "part.stp: 3D model with 10 triangles (10.0 × 20.0 × 30.0 mm) assigned to NEW.PART – unreadable faces left out: 1 (OFFSET_SURFACE)");
+    assert_eq!(part.model_3d.unwrap().triangles.len(), 10);
+
+    // Without types only the number, of many types the first ones.
+    let lacks = |faces, types: std::ops::Range<char>| left_out(&Missing { faces, types: types.map(String::from).collect() });
+    assert_eq!(lacks(0, 'a'..'a'), None);
+    assert_eq!(lacks(3, 'a'..'a').as_deref(), Some("3"));
+    assert_eq!(lacks(9, 'a'..'h').as_deref(), Some("9 (a, b, c, d, e, …)"));
+}
+
+#[test]
 fn model_file_filters() {
     assert_eq!(ModelKind::Front2d.filter().1, &["svg"]);
     assert_eq!(ModelKind::Mesh3d.filter().1, &["stl", "obj", "step", "stp", "igs", "iges", "x_t", "x_b", "xmt_txt", "xmt_bin", "ifc", "jt", "sc"]);
