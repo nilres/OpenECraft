@@ -3799,14 +3799,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Окружность
 ☐ Rect	☐ Прямоуг.
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Конфликты: изменено в проекте и в другой системе после последнего экспорта; отмеченные конфликты будут перезаписаны
-⚠ Problem	⚠ Проблема
 ⚠ conflict	⚠ конфликт
 ✔ All items are mounted.	✔ Все элементы смонтированы.
 ✔ All wires are wired.	✔ Все провода смонтированы.
-✔ Mounted	✔ Смонтировано
 ✔ No problems found.	✔ Проблем не найдено.
 ✔ The project data is consistent.	✔ Данные проекта согласованы.
-✔ Wired	✔ Смонтирован
 ➕ Default value	➕ Значение по умолчанию
 ➕ Image	➕ Изображение
 ➕ Insert (click into the page)	➕ Вставить (щёлкните на листе)

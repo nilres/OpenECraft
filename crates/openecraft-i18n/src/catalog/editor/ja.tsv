@@ -3726,14 +3726,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ 円
 ☐ Rect	☐ 四角形
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 競合: 前回のエクスポート以降にプロジェクトと相手システムの両方で変更されています。選択した競合は上書きされます
-⚠ Problem	⚠ 問題
 ⚠ conflict	⚠ 競合
 ✔ All items are mounted.	✔ すべてのアイテムが取付済みです。
 ✔ All wires are wired.	✔ すべての電線が配線済みです。
-✔ Mounted	✔ 取付済み
 ✔ No problems found.	✔ 問題は見つかりませんでした。
 ✔ The project data is consistent.	✔ プロジェクトデータに矛盾はありません。
-✔ Wired	✔ 配線済み
 ➕ Default value	➕ 既定値
 ➕ Image	➕ 画像
 ➕ Insert (click into the page)	➕ 挿入 (ページ内をクリック)

@@ -48,3 +48,24 @@ fn a_row_filled_from_the_right_is_one_line_high() {
     .clear();
     assert!(height > 0.0 && height < 60.0, "{height}");
 }
+
+#[test]
+fn cards_in_a_row_stand_side_by_side_with_their_contents_below_each_other() {
+    let ctx = egui::Context::default();
+    let mut rects = Vec::new();
+    ctx.run_ui(egui::RawInput::default(), |ui| {
+        rects.clear();
+        ui.horizontal_top(|ui| {
+            for _ in 0..2 {
+                card_column(ui, 200.0, |ui| {
+                    rects.push(ui.label("a").rect);
+                    rects.push(ui.label("b").rect);
+                });
+            }
+        });
+    })
+    .textures_delta
+    .clear();
+    assert!(rects[1].top() >= rects[0].bottom(), "below each other: {rects:?}");
+    assert!(rects[2].left() >= rects[0].left() + 200.0 && rects[2].left() < rects[0].left() + 240.0, "side by side: {rects:?}");
+}
