@@ -336,7 +336,6 @@ Conductor class	Classe do condutor
 Conductors selected for current-carrying capacity and voltage drop	Condutores escolhidos pela capacidade de corrente e queda de tensão
 Conduit	Eletroduto
 Connected	Conectado
-Connection definition point on page {} is not applied to its connection	O ponto de definição de conexão na página {} não está aplicado à sua conexão
 Connection definition point on page {} is not on a wire	O ponto de definição de conexão na página {} não está em um fio
 Connection definitions	Definições de conexão
 Connection list	Lista de conexões
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	O ponto de conexão {} está sobre outr
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	O símbolo de conexão na página {} cabla a sua conexão em laço: os símbolos da conexão dão-lhe mais fios do que os seus dispositivos precisam
 Connection symbols	Símbolos de conexão
 Connection type	Tipo de conexão
+Connection {}	Conexão {}
 Connection {} has contradicting connection definition points	A conexão {} tem pontos de definição de conexão contraditórios
 Connections of the conductors	Conexões dos condutores
 Connector pin-outs and flat cables	Pinagens de conectores e cabos planos
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam 
 Copper-bonded steel	Aço cobreado
 Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
 Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
+Core {}	Veia {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Luz do dia: nenhuma janela para o céu
 Daylight: the room has no window to the sky, asked for {}	Luz do dia: a sala não tem janela para o céu, exigido {}
 Default {} ({})	Padrão {} ({})
 Definition	Definição
+Definition points on no line	Pontos de definição fora de uma linha
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
@@ -867,6 +869,7 @@ Hose	Mangueira
 Hose configuration	Configuração de mangueiras
 Hose defaults	Padrões de mangueira
 Hose list	Lista de mangueiras
+Hose {}	Mangueira {}
 Hose {} – {} without length	Mangueira {} – {} sem comprimento
 Hose {} – {}: length {} m shorter than the routed {} m	Mangueira {} – {}: comprimento {} m menor que os {} m roteados
 Hose {}: different media on its wires ({})	Mangueira {}: meios diferentes em seus fios ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Mangueira {}: diâmetros nomi
 Hose {}: length {} m shorter than its 3D route of {} m	Mangueira {}: comprimento {} m menor que sua rota 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Mangueira {}: linha de pressão {} conectada ao retorno / escape {}
 Hose {}: rated for {} bar, operating pressure {} bar	Mangueira {}: especificada para {} bar, pressão de operação {} bar
+Hoses	Mangueiras
 Hour	Hora
 Hour meter	Horímetro
 House connection box	Caixa de entrada de energia
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Chave fim de curso NA (NFPA)
 Line reactor	Reator de linha
 Linear motor 3-phase	Motor linear trifásico
 Lines of the type {} are drawn dashed.	Linhas do tipo {} são desenhadas tracejadas.
+List of values	Lista de valores
 Literal braces	Chaves literais
 Litre per minute	Litro por minuto
 Litre per second	Litro por segundo
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Chave manual NA, com retenção
 Manual work	Trabalho manual
 Manufacturer's table	Tabela do fabricante
 Manufacturing line (stations as levels)	Linha de produção (estações como níveis)
+Marker {}	Marcador {}
 Marking (CSV)	Marcação (CSV)
 Marking (Excel)	Marcação (Excel)
 Mass	Massa
 Mating faces	Faces de acoplamento
 Max. pressure (bar)	Pressão máx. (bar)
+Maximum	Máximo
 Maximum ambient temperature	Temperatura ambiente máxima
 Maximum conductor cross-section	Seção transversal máxima do condutor
 Maximum installation altitude	Altitude de instalação máxima
@@ -1146,6 +1153,7 @@ Millibar	Milibar
 Millimetre	Milímetro
 Millisecond	Milissegundo
 Millivolt	Milivolt
+Minimum	Mínimo
 Minimum ambient temperature	Temperatura ambiente mínima
 Minimum bending radius	Raio de curvatura mínimo
 Minimum clearance	Distância mínima
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Nomeia o item de painel {}, que
 Names section {}, which the files do not have	Nomeia a seção {}, que os arquivos não têm
 Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
+Net {}	Rede {}
+Nets	Redes
 Network (m)	Rede (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Condutores neutro e de proteção identificados
@@ -1403,6 +1413,7 @@ Overvoltage relay	Relé de sobretensão
 Own item {}	Item próprio {}
 P&ID / process (ISO 10628)	P&ID / processo (ISO 10628)
 P&ID number	Número do P&ID
+PCT loop {}	Malha de instrumentação {}
 PCT loop {} has no instrument in the P&ID	A malha de instrumentação {} não tem instrumento no P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	A malha de instrumentação {} está no P&ID, mas não no pré-planejamento
 PCT loop {}: devices not in the schematic yet: {}	Malha de instrumentação {}: dispositivos ainda não estão no esquema elétrico: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	Cartão de CLP 8 saídas digitais
 PLC card data of {} without PLC points	Dados de cartão de CLP de {} sem pontos de CLP
 PLC card {} is not assigned to a station	O cartão de CLP {} não está atribuído a uma estação
 PLC card {}: station {} does not exist	Cartão de CLP {}: a estação {} não existe
+PLC channel {}	Canal de CLP {}
 PLC connection point	Ponto de conexão de CLP
 PLC data	Dados do CLP
 PLC device comments for Mitsubishi GX Works (CSV)	Comentários de dispositivos do CLP para Mitsubishi GX Works (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Dados de plugue de {} sem pinos
 Plug female socket	Soquete fêmea de plugue
 Plug male pin	Pino macho de plugue
 Plug pin and socket	Pino e soquete de plugue
+Plug pin {}	Pino de plugue {}
+Plug pins	Pinos de plugue
 Plug tag, e.g. -X10 (default: all plugs)	Identificação do conector, p. ex. -X10 (padrão: todos os conectores)
 Plug, socket outlet	Plugue, tomada
 Plug-in jumper	Ponte de encaixe
@@ -2111,6 +2125,7 @@ Terminal parts	Peças das pontas
 Terminal strip data of {} without terminals	Dados de régua de bornes de {} sem bornes
 Terminal strip overview	Visão geral de réguas de bornes
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
+Terminal {}	Borne {}
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
@@ -2235,6 +2250,8 @@ The record {} belongs in {}	O registro {} pertence a {}
 The reference drawing has no scale	O desenho de referência não tem escala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
 The representation type {} is not active in this project	O tipo de representação {} não está ativo neste projeto
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	A definição de relatório usa {}, que esta versão do OpenECraft não conhece: pode precisar de uma versão mais recente
+The report step {} gave a row with {} values for {} columns	A etapa de relatório {} retornou uma linha com {} valores para {} colunas
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	A iluminância exigida não pode ser negativa, a uniformidade fica entre 0 e 1
 The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
 The revision is already released	A revisão já está liberada
@@ -2339,7 +2356,9 @@ Tripping characteristic	Característica de disparo
 Trunking	Canaleta
 Tube	Tubo
 Tubes	Tubos
+Tubing	Tubos
 Tubing / piping list	Lista de tubos / tubulações
+Tubing {}	Tubo {}
 Turned once (quarter landing)	Com um giro (patamar de canto)
 Turned twice (two quarter landings)	Com dois giros (dois patamares de canto)
 Twin ferrule	Terminal tubular duplo
@@ -2380,6 +2399,7 @@ Unknown macro	Macro desconhecida
 Unknown name {} in the formula	Nome desconhecido {} na fórmula
 Unknown object: {}	Objeto desconhecido: {}
 Unknown representation type: {}	Tipo de representação desconhecido: {}
+Unknown report step: {}	Etapa de relatório desconhecida: {}
 Unknown revision	Revisão desconhecida
 Unknown settings level: {}	Nível de configuração desconhecido: {}
 Unknown symbol '{}'	Símbolo desconhecido '{}'

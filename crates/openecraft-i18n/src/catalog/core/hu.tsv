@@ -336,7 +336,6 @@ Conductor class	Vezetőosztály
 Conductors selected for current-carrying capacity and voltage drop	Vezetők a terhelhetőség és a feszültségesés alapján kiválasztva
 Conduit	Védőcső
 Connected	Foglalt
-Connection definition point on page {} is not applied to its connection	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs alkalmazva az összeköttetésére
 Connection definition point on page {} is not on a wire	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs vezetéken
 Connection definitions	Összeköttetés-definíciók
 Connection list	Összeköttetéslista
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	A(z) {} csatlakozási pont egy másikon
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	A(z) {}. lapon lévő kapcsolati szimbólum hurokban vezetékezi a kapcsolatát: a kapcsolat szimbólumai több vezetéket adnak neki, mint amennyire a készülékeinek szüksége van
 Connection symbols	Kapcsolati szimbólumok
 Connection type	Csatlakozás típusa
+Connection {}	{} összeköttetés
 Connection {} has contradicting connection definition points	A(z) {} összeköttetésnek ellentmondó összeköttetés-definíciós pontjai vannak
 Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítá
 Copper-bonded steel	Rézbevonatú acél
 Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
 Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
+Core {}	{}. ér
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Nappali fény: nincs égre néző ablak
 Daylight: the room has no window to the sky, asked for {}	Nappali fény: a helyiségnek nincs égre néző ablaka, előírt: {}
 Default {} ({})	Alapértelmezés {} ({})
 Definition	Definíció
+Definition points on no line	Vezetéken kívüli definíciós pontok
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
@@ -867,6 +869,7 @@ Hose	Tömlő
 Hose configuration	Tömlőkonfiguráció
 Hose defaults	Tömlő-alapértékek
 Hose list	Tömlőlista
+Hose {}	{}. tömlő
 Hose {} – {} without length	{} – {} tömlő hossz nélkül
 Hose {} – {}: length {} m shorter than the routed {} m	{} – {} tömlő: a(z) {} m hossz rövidebb a fektetett {} m-nél
 Hose {}: different media on its wires ({})	{} tömlő: különböző közegek a vezetékein ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző né
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hoses	Tömlők
 Hour	Óra
 Hour meter	Üzemóra-számláló
 House connection box	Csatlakozószekrény
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
+List of values	Értékek listája
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manual work	Kézi munka
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
+Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
 Mass	Tömeg
 Mating faces	Csatlakozó felületek
 Max. pressure (bar)	Max. nyomás (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximális környezeti hőmérséklet
 Maximum conductor cross-section	Maximális vezető-keresztmetszet
 Maximum installation altitude	Maximális telepítési magasság
@@ -1146,6 +1153,7 @@ Millibar	Millibar
 Millimetre	Milliméter
 Millisecond	Milliszekundum
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	A fájlokban nem szereplő {} s
 Names section {}, which the files do not have	A fájlokban nem szereplő {} szakaszra hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
+Net {}	{} hálózat
+Nets	Hálózatok
 Network (m)	Hálózat (m)
 Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
@@ -1403,6 +1413,7 @@ Overvoltage relay	Túlfeszültség-relé
 Own item {}	Saját pont: {}
 P&ID / process (ISO 10628)	P&ID / folyamattechnika (ISO 10628)
 P&ID number	P&ID-szám
+PCT loop {}	{}. PCT-kör
 PCT loop {} has no instrument in the P&ID	A(z) {} PCT-körnek nincs műszere a P&ID-ben
 PCT loop {} is in the P&ID but not in the pre-planning	A(z) {} PCT-kör szerepel a P&ID-ben, de az előtervezésben nem
 PCT loop {}: devices not in the schematic yet: {}	{} PCT-kör: még nem a kapcsolási rajzon lévő készülékek: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	PLC-kártya, 8 digitális kimenet
 PLC card data of {} without PLC points	{} PLC-kártyaadatai PLC-pontok nélkül
 PLC card {} is not assigned to a station	A(z) {} PLC-kártya nincs állomáshoz rendelve
 PLC card {}: station {} does not exist	{} PLC-kártya: a(z) {} állomás nem létezik
+PLC channel {}	{}. PLC-csatorna
 PLC connection point	PLC-csatlakozási pont
 PLC data	PLC-adatok
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandusmegjegyzések a Mitsubishi GX Workshöz (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
+Plug pin {}	{}. csatlakozódugó-érintkező
+Plug pins	Csatlakozódugó-érintkezők
 Plug tag, e.g. -X10 (default: all plugs)	Csatlakozó jelölése, pl. -X10 (alapértelmezés: minden csatlakozó)
 Plug, socket outlet	Csatlakozódugó, dugaszolóaljzat
 Plug-in jumper	Dugaszolható áthidaló
@@ -2111,6 +2125,7 @@ Terminal parts	Végződések cikkszámai
 Terminal strip data of {} without terminals	{} sorkapocsléc-adatai sorkapcsok nélkül
 Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
+Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
@@ -2235,6 +2250,8 @@ The record {} belongs in {}	A(z) {} rekord helye: {}
 The reference drawing has no scale	A referenciarajznak nincs léptéke
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	A 2. szint relés kapcsolása két szerelési szintű szekrénybe építve: kismegszakító és sorkapocsléc a szerelőlapon, a relé előtte távtartókon álló lapon saját szerelősínnel és kábelcsatornával, nyomógombok és lámpák az ajtóban; a két szint közötti vezetékek 3D-ben a lap körül futnak és megadják a hosszukat, a lapnak saját furatképe van, távtartóit pedig a szerelőlapba fúrják.
 The representation type {} is not active in this project	A(z) {} ábrázolástípus nem aktív ebben a projektben
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	A kimutatásdefiníció ezt használja: {}, amelyet az OpenECraft e verziója nem ismer: lehet, hogy újabb verzió szükséges hozzá
+The report step {} gave a row with {} values for {} columns	A(z) {} kimutatáslépés {} értéket tartalmazó sort adott {} oszlophoz
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Az előírt megvilágítás nem lehet negatív, az egyenletesség 0 és 1 között van
 The result of a format needs at least one part	Egy formátum eredményéhez legalább egy rész szükséges
 The revision is already released	A revízió már ki van adva
@@ -2339,7 +2356,9 @@ Tripping characteristic	Kioldási jelleggörbe
 Trunking	Kábelcsatorna
 Tube	Cső
 Tubes	Csövek
+Tubing	Csövek
 Tubing / piping list	Cső- / tömlőanyag-lista
+Tubing {}	{}. cső
 Turned once (quarter landing)	Egyszer forduló (negyedpihenő)
 Turned twice (two quarter landings)	Kétszer forduló (két negyedpihenő)
 Twin ferrule	Iker érvéghüvely
@@ -2380,6 +2399,7 @@ Unknown macro	Ismeretlen makró
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
+Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'

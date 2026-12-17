@@ -257,11 +257,16 @@ fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
     for r in rows {
         assert_eq!(r["type"], "multi_line");
         assert!(r["page"].is_string() && r["enclosure"].is_null());
-        assert_eq!(r["main_allowed"], true);
+        assert_eq!((&r["main_allowed"], &r["analysed"]), (&json!(true), &json!(true)));
         assert!(r["function"] == r["id"] && r["main"].is_boolean());
     }
     assert!(rows.iter().any(|r| r["main"] == true));
-    assert!(run(&mut s, "list_placements", json!({ "tag": "-NOPE" })).is_err());
+    // A planned device is one, placed nowhere; a symbol without a tag belongs to none.
+    s.project_mut().unwrap().devices.entry("-M99".into()).or_default();
+    assert_eq!(run(&mut s, "list_placements", json!({ "tag": " -M99 " })).unwrap(), json!([]));
+    for unknown in ["-NOPE", ""] {
+        assert!(run(&mut s, "list_placements", json!({ "tag": unknown })).unwrap_err().contains("No device"), "{unknown:?}");
+    }
 }
 
 #[test]

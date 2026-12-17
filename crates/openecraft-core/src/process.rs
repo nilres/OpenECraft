@@ -89,6 +89,15 @@ impl Status {
             Status::Engineered => tr("Engineered"),
         }
     }
+
+    /// Name in reports and on the command line, the same in every language.
+    pub fn code(self) -> &'static str {
+        match self {
+            Status::Planned => "planned",
+            Status::InProgress => "in_engineering",
+            Status::Engineered => "engineered",
+        }
+    }
 }
 
 /// A loop with what the P&ID and the schematic say about it.

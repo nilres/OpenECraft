@@ -300,6 +300,25 @@ fn a_report_scheme_is_found_by_its_kind_and_name() {
 }
 
 #[test]
+fn a_copied_report_page_brings_its_definition() {
+    use crate::model::forms::ReportDef;
+    let mut src = Project::new_default();
+    let def = |title: &str| ReportDef { name: "parts_by_number".into(), title: title.into(), ..Default::default() };
+    src.forms.report_defs = vec![def("Parts"), ReportDef { name: "unused".into(), ..Default::default() }];
+    let id = src.new_id();
+    src.pages.push(Page::new(id, "2", "Parts", PageKind::Report(ReportId::new("parts_by_number"))));
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &[id], &mut to, 1).unwrap();
+    assert_eq!((r.report_defs.as_slice(), r.definitions()), (["parts_by_number".to_string()].as_slice(), 1));
+    assert_eq!(to.forms.report_defs, [def("Parts")]);
+    // The definition of that name the target has stays.
+    let mut to = Project::new_default();
+    to.forms.report_defs = vec![def("Own")];
+    assert!(copy_pages(&src, &[id], &mut to, 1).unwrap().report_defs.is_empty());
+    assert_eq!(to.forms.report_defs, [def("Own")]);
+}
+
+#[test]
 fn property_rows_of_copied_symbols_and_devices_come_along() {
     use crate::properties::{self, DataType, Object, ObjectClass, PropDef};
     let define = |prj: &mut Project| {
@@ -770,6 +789,21 @@ fn duplicated_pages_drop_the_fixed_wire_numbers_the_project_uses() {
     let r = copy_pages(&source, &[source.pages[0].id], &mut to, 1).unwrap();
     let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
     assert_eq!((pg.wires[0].number.as_str(), pg.wires[0].number_fixed, pg.conn_defs[0].number.as_str()), ("W7", true, "W7"));
+}
+
+/// A definition point of a duplicated page is bound to the copy of its line.
+#[test]
+fn duplicated_definition_points_are_bound_to_the_copies_of_their_lines() {
+    let (mut prj, _) = across_pages();
+    let mut c = ConnDef { id: prj.new_id(), pos: p(60.0, 40.0), ..Default::default() };
+    c.bind(&prj.pages[0].wires);
+    let line = c.line;
+    assert_ne!(line, 0);
+    prj.pages[0].conn_defs.push(c);
+    duplicate_pages(&mut prj, &[0], None).unwrap();
+    let i = prj.pages[0].wires.iter().position(|w| w.id == line).unwrap();
+    assert_ne!(prj.pages[1].wires[i].id, line);
+    assert_eq!(prj.pages[1].conn_defs[0].line, prj.pages[1].wires[i].id);
 }
 
 #[test]

@@ -31,6 +31,31 @@ fn stored_name(manifest: &std::path::Path) -> String {
     ProjectFolder::open(manifest).unwrap().load().unwrap().project.info.name
 }
 
+/// A wire changed by an edit that places no definition points takes them along in the same
+/// undo step, so that opening the project again binds nothing anew.
+#[test]
+fn definition_points_follow_their_wire_in_the_step_that_changes_it() {
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|pg| !pg.wires.is_empty()).unwrap();
+    let (id, pos) = (prj.new_id(), prj.pages[page].wires[0].point_at(0.5));
+    prj.pages[page].conn_defs.push(openecraft_core::model::ConnDef { id, pos, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    let point = |s: &Session| s.prj.pages[page].conn_defs.iter().find(|c| c.id == id).unwrap().clone();
+    let before = point(&s);
+    assert_ne!(before.line, 0);
+    let bend = openecraft_core::geom::p(12.0, 12.0);
+    s.prj.test_edit().pages[page].wires.iter_mut().find(|w| w.id == before.line).unwrap().bend = Some([bend, bend]);
+    s.commit(true);
+    let after = point(&s);
+    assert!(after.pos != before.pos && after.line == before.line, "{after:?}");
+    let mut opened = (*s.prj).clone();
+    opened.normalize();
+    assert_eq!(opened.pages[page].conn_defs, s.prj.pages[page].conn_defs);
+    s.undo();
+    assert_eq!(point(&s), before);
+    assert!(!s.dirty());
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");
@@ -1652,6 +1677,156 @@ fn the_structure_and_the_checks_of_an_edit_run_beside_the_window() {
     assert_eq!(calls.len(), 1);
     assert!(calls.iter().all(|(t, name)| *t != here && name == "Edited"));
     assert_eq!(named(&s), vec!["Edited".to_string()]);
+}
+
+/// A plugin that tells on which thread it was asked for the reports of a project, and offers one named after it.
+struct Listing(Calls);
+
+impl openecraft_api::Plugin for Listing {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "listing".into(), name: openecraft_api::Text::Borrowed("Listing"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.report_source(move |prj, _| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            let mut own = openecraft_api::Registry::default();
+            own.report(format!("of_{}", prj.info.name), "Own", |_, _| Ok(Default::default()));
+            own.reports
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_reports_of_a_project_are_asked_for_beside_the_window_once_per_edit() {
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Listing(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut s = Session::new(demo_project(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    // A page less: the analysis shown is emptied until the build is there.
+    s.edit(openecraft_core::engine::Origin::default(), "delete_page", |p| {
+        p.info.name = "edited".into();
+        p.pages.pop();
+    });
+    s.refresh(&plugins, false);
+    assert!(calls.lock().unwrap().is_empty(), "the window does not wait for the plugin");
+    assert!(s.analysis.reports().iter().any(|r| r.name == "device_list"), "the reports stay listed meanwhile");
+    settle(&mut s, &plugins, &queue);
+    assert!(s.analysis.reports().iter().any(|r| r.name == "of_edited"));
+    let here = std::thread::current().id();
+    let calls = calls.lock().unwrap();
+    assert!(calls.len() == 1 && calls.iter().all(|(t, name)| *t != here && name == "edited"), "{calls:?}");
+}
+
+/// A plugin with a report of one row that tells on which thread it was made.
+struct Slow(Calls);
+
+impl openecraft_api::Plugin for Slow {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "slow".into(), name: openecraft_api::Text::Borrowed("Slow"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        let calls = self.0.clone();
+        reg.report("slow_names", "Slow", move |prj, _| {
+            calls.lock().unwrap().push((std::thread::current().id(), prj.info.name.clone()));
+            let mut t = Table::new(["Name"]);
+            t.push(vec![prj.info.name.clone()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn the_table_of_a_plugin_on_the_page_shown_is_made_beside_the_window() {
+    use openecraft_core::report_blocks::{generate_all_with, page_table, ReportBlock};
+    let calls = Calls::default();
+    let mut plugins = Plugins::new(Vec::<String>::new());
+    plugins.add(&Slow(calls.clone()), openecraft_api::Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let kind = ReportId::new("slow_names");
+    prj.report_blocks.push(ReportBlock { name: "Names".into(), kind, auto: true, ..Default::default() });
+    let reports = plugins.reports_of(&prj);
+    generate_all_with(&mut prj, reports).unwrap();
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.page = s.prj.pages.iter().position(|p| p.kind == PageKind::Report(kind)).unwrap();
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    calls.lock().unwrap().clear();
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    settle(&mut s, &plugins, &queue);
+    // The page asks for its table when it is drawn.
+    assert_eq!(page_table(&s.prj, &s.analysis, s.page).unwrap().rows, [["Edited"]]);
+    let here = std::thread::current().id();
+    let calls = calls.lock().unwrap();
+    assert!(!calls.is_empty() && calls.iter().all(|(t, _)| *t != here), "{calls:?}");
+}
+
+#[test]
+fn the_table_of_a_definition_on_the_page_shown_is_made_beside_the_window() {
+    use openecraft_core::forms::{ReportColumn, ReportDef};
+    use openecraft_core::report_blocks::{generate_all_with, page_table, ReportBlock};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let kind = ReportId::new("project_names");
+    prj.forms.report_defs.push(ReportDef { name: "project_names".into(), columns: ["project.name", "project.undo_steps"].map(|f| ReportColumn { header: f.into(), format: f.into(), ..Default::default() }).into(), ..Default::default() });
+    prj.report_blocks.push(ReportBlock { name: "Names".into(), kind, auto: true, ..Default::default() });
+    let reports = plugins.reports_of(&prj);
+    generate_all_with(&mut prj, reports).unwrap();
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.page = s.prj.pages.iter().position(|p| p.kind == PageKind::Report(kind)).unwrap();
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    let before = s.analysis.reports_computed();
+    drain(&queue);
+    assert!(s.analysis.reports_computed() > before, "made by the build");
+    settle(&mut s, &plugins, &queue);
+    let table = page_table(&s.prj, &s.analysis, s.page).unwrap();
+    assert!(!table.rows.is_empty() && table.rows.iter().all(|r| r[0] == "Edited"), "{:?}", table.rows);
+
+    // The window asked the analysis before for its table meanwhile; the next edit still gives a new one.
+    rename(&mut s, "Again");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    let shown = |s: &Session| page_table(&s.prj, &s.analysis, s.page).unwrap().rows[0].clone();
+    assert_eq!(shown(&s)[0], "Edited", "the analysis shown gives its table");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Again");
+    rename(&mut s, "Last");
+    s.refresh(&plugins, false);
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Last");
+
+    // After a change of a setting of this computer the window computes nothing: the next analysis does.
+    let before = shown(&s)[1].clone();
+    assert_ne!(before, "4321");
+    let levels = || Levels { user: [(UNDO_STEPS.to_string(), "4321".to_string())].into(), ..Default::default() };
+    assert_eq!(with_levels(levels(), || shown(&s))[1], before);
+    with_levels(levels(), || {
+        s.set_runner(None);
+        s.invalidate();
+        s.refresh(&plugins, false);
+        assert_eq!(shown(&s)[1], "4321");
+    });
 }
 
 #[test]

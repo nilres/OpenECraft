@@ -318,7 +318,6 @@ Conductor class	导体等级
 Conductors selected for current-carrying capacity and voltage drop	导体按载流量和电压降选择
 Conduit	导管
 Connected	已连接
-Connection definition point on page {} is not applied to its connection	页 {} 上的连接定义点未应用到其连接
 Connection definition point on page {} is not on a wire	页 {} 上的连接定义点不在导线上
 Connection definitions	连接定义
 Connection list	连接列表
@@ -329,6 +328,7 @@ Connection point {} lies on another one.	连接点 {} 与另一个连接点重�
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	第 {} 页上的连接符号将其连接接成了环路：连接的符号给出的导线多于其设备所需
 Connection symbols	连接符号
 Connection type	连接类型
+Connection {}	连接 {}
 Connection {} has contradicting connection definition points	连接 {} 有相互矛盾的连接定义点
 Connections of the conductors	导体的连接
 Connector pin-outs and flat cables	连接器引脚分配和扁平电缆
@@ -379,6 +379,7 @@ Copper bar {}: {} segments need {} bends	铜排 {}：{} 个段需要 {} 个折�
 Copper-bonded steel	铜包钢
 Copy ({}) of the archive of {}	{1} 的归档的副本（{0}）
 Copy ({}) of the archive of {}: {}	{1} 的归档的副本（{0}）：{2}
+Core {}	芯线 {}
 Core {} occurs more than once on cable {}	电缆 {1} 上的芯线 {0} 出现不止一次
 Cores used	已用芯线
 Cores × cross-section	芯线 × 截面积
@@ -448,6 +449,7 @@ Daylight: no window to the sky	日光：没有通向天空的窗
 Daylight: the room has no window to the sky, asked for {}	日光：房间没有通向天空的窗，要求 {}
 Default {} ({})	默认 {} ({})
 Definition	定义
+Definition points on no line	不在线上的定义点
 Degree	度
 Delete projects	删除项目
 Delivery date	交货日期
@@ -839,6 +841,7 @@ Hose	软管
 Hose configuration	软管配置
 Hose defaults	软管默认值
 Hose list	软管列表
+Hose {}	软管 {}
 Hose {} – {} without length	软管 {} – {} 没有长度
 Hose {} – {}: length {} m shorter than the routed {} m	软管 {} – {}：长度 {} m 短于布线长度 {} m
 Hose {}: different media on its wires ({})	软管 {}：其导线上的介质不同（{}）
@@ -846,6 +849,7 @@ Hose {}: different nominal sizes on its wires ({})	软管 {}：其导线上的�
 Hose {}: length {} m shorter than its 3D route of {} m	软管 {}：长度 {} m 短于其 3D 布线的 {} m
 Hose {}: pressure line {} connected to return / exhaust {}	软管 {}：压力管路 {} 连接到了回流 / 排气 {}
 Hose {}: rated for {} bar, operating pressure {} bar	软管 {}：额定压力 {} bar，工作压力 {} bar
+Hoses	软管
 Hour	小时
 Hour meter	运行小时计
 House connection box	进户箱
@@ -994,6 +998,7 @@ Limit switch NO (NFPA)	限位开关 常开触点 (NFPA)
 Line reactor	进线电抗器
 Linear motor 3-phase	三相直线电机
 Lines of the type {} are drawn dashed.	类型为 {} 的线条绘制为虚线。
+List of values	值列表
 Literal braces	大括号（原义）
 Litre per minute	升每分
 Litre per second	升每秒
@@ -1058,11 +1063,13 @@ Manual switch NO, latching	手动开关，常开，自锁
 Manual work	手工作业
 Manufacturer's table	制造商表
 Manufacturing line (stations as levels)	生产线（工位作为层级）
+Marker {}	标记 {}
 Marking (CSV)	标记 (CSV)
 Marking (Excel)	标记 (Excel)
 Mass	质量
 Mating faces	插合面
 Max. pressure (bar)	最大压力 (bar)
+Maximum	最大值
 Maximum ambient temperature	最高环境温度
 Maximum conductor cross-section	最大导体截面积
 Maximum installation altitude	最大安装海拔
@@ -1094,6 +1101,7 @@ Milliampere	毫安
 Millimetre	毫米
 Millisecond	毫秒
 Millivolt	毫伏
+Minimum	最小值
 Minimum ambient temperature	最低环境温度
 Minimum bending radius	最小弯曲半径
 Minimum clearance	最小间距
@@ -1188,6 +1196,8 @@ Names panel item {}, which the files do not have	引用了文件中不存在的�
 Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
+Net {}	网络 {}
+Nets	网络
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
@@ -1341,6 +1351,7 @@ Overvoltage relay	过电压继电器
 Own item {}	自定义项目 {}
 P&ID / process (ISO 10628)	P&ID / 过程 (ISO 10628)
 P&ID number	P&ID 编号
+PCT loop {}	PCT 回路 {}
 PCT loop {} has no instrument in the P&ID	PCT 回路 {} 在 P&ID 中没有仪表
 PCT loop {} is in the P&ID but not in the pre-planning	PCT 回路 {} 在 P&ID 中，但不在预规划中
 PCT loop {}: devices not in the schematic yet: {}	PCT 回路 {}：设备尚未在原理图中：{}
@@ -1362,6 +1373,7 @@ PLC card 8 digital outputs	PLC 卡件 8 路数字量输出
 PLC card data of {} without PLC points	{} 的 PLC 卡件数据没有 PLC 连接点
 PLC card {} is not assigned to a station	PLC 卡件 {} 未分配给站
 PLC card {}: station {} does not exist	PLC 卡件 {}：站 {} 不存在
+PLC channel {}	PLC 通道 {}
 PLC connection point	PLC 连接点
 PLC data	PLC 数据
 PLC device comments for Mitsubishi GX Works (CSV)	用于 Mitsubishi GX Works 的 PLC 软元件注释 (CSV)
@@ -1473,6 +1485,8 @@ Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
 Plug male pin	插头插针
 Plug pin and socket	插头插针和插孔
+Plug pin {}	插头插针 {}
+Plug pins	插头插针
 Plug tag, e.g. -X10 (default: all plugs)	插头标识，例如 -X10（默认：所有插头）
 Plug, socket outlet	插头、插座
 Plug-in jumper	插入式跳线
@@ -2041,6 +2055,7 @@ Terminal parts	端子物料
 Terminal strip data of {} without terminals	{} 的端子排数据没有端子
 Terminal strip overview	端子排概览
 Terminal strips and PLC addresses	端子排和 PLC 地址
+Terminal {}	端子 {}
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
@@ -2150,6 +2165,8 @@ The record {} belongs in {}	记录 {} 应位于 {}
 The reference drawing has no scale	参考图纸没有比例
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
 The representation type {} is not active in this project	表示类型 {} 在此项目中未启用
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	报表定义使用了此版本的 OpenECraft 无法识别的 {}：可能需要更新的版本
+The report step {} gave a row with {} values for {} columns	报表步骤 {} 返回了一行 {} 个值，但只有 {} 列
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	要求照度不能为负，均匀度介于 0 和 1 之间
 The result of a format needs at least one part	格式的结果至少需要一个部分
 The revision is already released	该修订已发布
@@ -2251,7 +2268,9 @@ Tripping characteristic	脱扣特性
 Trunking	线槽
 Tube	管子
 Tubes	管子
+Tubing	管材
 Tubing / piping list	管材 / 管道列表
+Tubing {}	管材 {}
 Turned once (quarter landing)	单转（转角平台）
 Turned twice (two quarter landings)	双转（两个转角平台）
 Twin ferrule	双线管型端子
@@ -2292,6 +2311,7 @@ Unknown macro	未知宏
 Unknown name {} in the formula	公式中有未知名称 {}
 Unknown object: {}	未知对象：{}
 Unknown representation type: {}	未知表示类型：{}
+Unknown report step: {}	未知报表步骤：{}
 Unknown revision	未知修订
 Unknown settings level: {}	未知的设置级别：{}
 Unknown symbol '{}'	未知符号“{}”

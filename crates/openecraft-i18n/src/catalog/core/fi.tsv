@@ -336,7 +336,6 @@ Conductor class	Johdinluokka
 Conductors selected for current-carrying capacity and voltage drop	Johtimet valittu kuormitettavuuden ja jännitteenaleneman mukaan
 Conduit	Asennusputki
 Connected	Käytössä
-Connection definition point on page {} is not applied to its connection	Yhteyden määrityspistettä sivulla {} ei ole käytetty yhteyteensä
 Connection definition point on page {} is not on a wire	Yhteyden määrityspiste sivulla {} ei ole johdolla
 Connection definitions	Yhteysmäärittelyt
 Connection list	Yhteysluettelo
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	Liitäntäpiste {} on toisen päällä.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sivun {} liitossymboli johdottaa liitoksensa silmukaksi: liitoksen symbolit antavat sille enemmän johtimia kuin sen laitteet tarvitsevat
 Connection symbols	Liitossymbolit
 Connection type	Liitäntätyyppi
+Connection {}	Yhteys {}
 Connection {} has contradicting connection definition points	Yhteydellä {} on ristiriitaisia yhteyden määrityspisteitä
 Connections of the conductors	Johtimien liitokset
 Connector pin-outs and flat cables	Liittimien nastajärjestykset ja lattakaapelit
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {}
 Copper-bonded steel	Kuparipinnoitettu teräs
 Copy ({}) of the archive of {}	Kopio ({}) arkistosta {}
 Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
+Core {}	Johdin {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Päivänvalo: ei ikkunaa taivaalle
 Daylight: the room has no window to the sky, asked for {}	Päivänvalo: tilassa ei ole ikkunaa taivaalle, vaadittu {}
 Default {} ({})	Oletus {} ({})
 Definition	Määritelmä
+Definition points on no line	Määrityspisteet ilman johtoa
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
@@ -867,6 +869,7 @@ Hose	Letku
 Hose configuration	Letkukokoonpano
 Hose defaults	Letkujen oletukset
 Hose list	Letkuluettelo
+Hose {}	Letku {}
 Hose {} – {} without length	Letku {} – {} ilman pituutta
 Hose {} – {}: length {} m shorter than the routed {} m	Letku {} – {}: pituus {} m lyhyempi kuin reititetty {} m
 Hose {}: different media on its wires ({})	Letku {}: eri väliaineita sen johdoissa ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Letku {}: eri nimelliskokoja 
 Hose {}: length {} m shorter than its 3D route of {} m	Letku {}: pituus {} m lyhyempi kuin sen {} m:n 3D-reitti
 Hose {}: pressure line {} connected to return / exhaust {}	Letku {}: painelinja {} yhdistetty paluuseen / poistoon {}
 Hose {}: rated for {} bar, operating pressure {} bar	Letku {}: mitoitettu {} barille, käyttöpaine {} bar
+Hoses	Letkut
 Hour	Tunti
 Hour meter	Käyttötuntimittari
 House connection box	Liittymiskaappi
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Rajakytkin sulkeutuva (NFPA)
 Line reactor	Verkkokuristin
 Linear motor 3-phase	Lineaarimoottori, 3-vaiheinen
 Lines of the type {} are drawn dashed.	Tyypin {} viivat piirretään katkoviivoina.
+List of values	Arvoluettelo
 Literal braces	Aaltosulkeet (kirjaimellisesti)
 Litre per minute	Litra minuutissa
 Litre per second	Litra sekunnissa
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	Käsikytkin, sulkeutuva, lukittuva
 Manual work	Käsityö
 Manufacturer's table	Valmistajan taulukko
 Manufacturing line (stations as levels)	Tuotantolinja (asemat tasoina)
+Marker {}	Merkintä {}
 Marking (CSV)	Merkinnät (CSV)
 Marking (Excel)	Merkinnät (Excel)
 Mass	Massa
 Mating faces	Liitinpinnat
 Max. pressure (bar)	Enimmäispaine (bar)
+Maximum	Maksimi
 Maximum ambient temperature	Suurin ympäristön lämpötila
 Maximum conductor cross-section	Suurin johdinpoikkipinta-ala
 Maximum installation altitude	Suurin asennuskorkeus
@@ -1146,6 +1153,7 @@ Millibar	Millibaari
 Millimetre	Millimetri
 Millisecond	Millisekunti
 Millivolt	Millivoltti
+Minimum	Minimi
 Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota t
 Names section {}, which the files do not have	Viittaa osioon {}, jota tiedostoissa ei ole
 Names structure identifier row {}, which the files do not have	Viittaa rakennetunnusten riviin {}, jota tiedostoissa ei ole
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
+Net {}	Verkko {}
+Nets	Verkot
 Network (m)	Verkko (m)
 Neutral (N)	Nollajohdin (N)
 Neutral and protective conductors identified	Nolla- ja suojajohtimet merkitty
@@ -1403,6 +1413,7 @@ Overvoltage relay	Ylijänniterele
 Own item {}	Oma kohta {}
 P&ID / process (ISO 10628)	PI / prosessi (ISO 10628)
 P&ID number	PI-kaavion numero
+PCT loop {}	Instrumentointipiiri {}
 PCT loop {} has no instrument in the P&ID	Instrumentointipiirillä {} ei ole instrumenttia PI-kaaviossa
 PCT loop {} is in the P&ID but not in the pre-planning	Instrumentointipiiri {} on PI-kaaviossa, mutta ei esisuunnittelussa
 PCT loop {}: devices not in the schematic yet: {}	Instrumentointipiiri {}: laitteita ei vielä piirikaaviossa: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	PLC-kortti 8 digitaalilähtöä
 PLC card data of {} without PLC points	PLC-kortin {} tiedot ilman PLC-liitäntöjä
 PLC card {} is not assigned to a station	PLC-korttia {} ei ole määritetty asemaan
 PLC card {}: station {} does not exist	PLC-kortti {}: asemaa {} ei ole olemassa
+PLC channel {}	PLC-kanava {}
 PLC connection point	PLC-liitäntäpiste
 PLC data	PLC-tiedot
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-laitekommentit Mitsubishi GX Worksille (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
 Plug female socket	Pistoliittimen naarasholkki
 Plug male pin	Pistoliittimen urosnasta
 Plug pin and socket	Pistoliittimen nasta ja holkki
+Plug pin {}	Pistoliittimen nasta {}
+Plug pins	Pistoliittimen nastat
 Plug tag, e.g. -X10 (default: all plugs)	Liittimen tunnus, esim. -X10 (oletus: kaikki liittimet)
 Plug, socket outlet	Pistoliitin, pistorasia
 Plug-in jumper	Pistosilta
@@ -2111,6 +2125,7 @@ Terminal parts	Päätteiden nimikkeet
 Terminal strip data of {} without terminals	Riviliitinriman {} tiedot ilman riviliittimiä
 Terminal strip overview	Riviliitinrimojen yleiskatsaus
 Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
+Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
@@ -2237,6 +2252,8 @@ The record {} belongs in {}	Tietue {} kuuluu tiedostoon {}
 The reference drawing has no scale	Viitepiirustuksella ei ole mittakaavaa
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Tason 2 relekytkentä rakennettuna kaappiin kahdelle asennustasolle: johdonsuojakatkaisija ja riviliitinrivi asennuslevyllä, rele sen edessä välitapeilla olevalla levyllä omalla asennuskiskollaan ja johtokourullaan, painikkeet ja merkkilamput ovessa; kahden tason väliset johtimet reititetään 3D:nä levyn ympäri ja antavat pituutensa, levyllä on oma porauskuvansa ja sen välitapit porataan asennuslevyyn.
 The representation type {} is not active in this project	Esitystyyppi {} ei ole käytössä tässä projektissa
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Raporttimääritys käyttää kohdetta {}, jota tämä OpenECraftin versio ei tunne: se saattaa vaatia uudemman version
+The report step {} gave a row with {} values for {} columns	Raporttivaihe {} antoi rivin, jossa on {} arvoa, kun sarakkeita on {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Vaadittu valaistusvoimakkuus ei voi olla negatiivinen, tasaisuus on 0–1
 The result of a format needs at least one part	Muodon tulos tarvitsee vähintään yhden osan
 The revision is already released	Revisio on jo vapautettu
@@ -2341,7 +2358,9 @@ Tripping characteristic	Laukaisuominaiskäyrä
 Trunking	Johtokouru
 Tube	Putki (letku)
 Tubes	Putket
+Tubing	Putket
 Tubing / piping list	Putki- / putkistoluettelo
+Tubing {}	Putki {}
 Turned once (quarter landing)	Kerran kääntyvät (kulmatasanne)
 Turned twice (two quarter landings)	Kahdesti kääntyvät (kaksi kulmatasannetta)
 Twin ferrule	Kaksoispääteholkki
@@ -2382,6 +2401,7 @@ Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
+Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
 Unknown symbol '{}'	Tuntematon symboli '{}'

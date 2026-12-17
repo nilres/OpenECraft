@@ -21,7 +21,8 @@ pub enum Surface {
 pub struct RepresentationType {
     pub key: &'static str,
     pub surface: Surface,
-    /// Its placements take part in the net and connection queries.
+    /// Its placements take part in the net and connection queries (the rule of the type; what a
+    /// placed symbol does: `analysed` of `list_placements`).
     pub analysed: bool,
     /// A function placed in it may be the main function of its device.
     pub main_allowed: bool,

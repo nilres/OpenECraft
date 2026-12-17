@@ -336,7 +336,6 @@ Conductor class	İletken sınıfı
 Conductors selected for current-carrying capacity and voltage drop	İletkenler akım taşıma kapasitesi ve gerilim düşümüne göre seçilmiş
 Conduit	Tesisat borusu
 Connected	Bağlı
-Connection definition point on page {} is not applied to its connection	{} sayfasındaki bağlantı tanım noktası bağlantısına uygulanmamış
 Connection definition point on page {} is not on a wire	{} sayfasındaki bağlantı tanım noktası bir tel üzerinde değil
 Connection definitions	Bağlantı tanımları
 Connection list	Bağlantı listesi
@@ -347,6 +346,7 @@ Connection point {} lies on another one.	Bağlantı noktası {} başka bir nokta
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sayfa {} üzerindeki bağlantı sembolü bağlantısını döngü halinde bağlıyor: bağlantının sembolleri ona cihazlarının gerektirdiğinden fazla tel veriyor
 Connection symbols	Bağlantı sembolleri
 Connection type	Bağlantı tipi
+Connection {}	Bağlantı {}
 Connection {} has contradicting connection definition points	{} bağlantısında çelişen bağlantı tanım noktaları var
 Connections of the conductors	İletken bağlantıları
 Connector pin-outs and flat cables	Konnektör pin dizilimleri ve yassı kablolar
@@ -397,6 +397,7 @@ Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} bü
 Copper-bonded steel	Bakır kaplı çelik
 Copy ({}) of the archive of {}	{1} tarihli arşivin kopyası ({0})
 Copy ({}) of the archive of {}: {}	{1} tarihli arşivin kopyası ({0}): {2}
+Core {}	Damar {}
 Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
@@ -466,6 +467,7 @@ Daylight: no window to the sky	Gün ışığı: gökyüzüne bakan pencere yok
 Daylight: the room has no window to the sky, asked for {}	Gün ışığı: odanın gökyüzüne bakan penceresi yok, istenen {}
 Default {} ({})	Varsayılan {} ({})
 Definition	Tanım
+Definition points on no line	Hiçbir hat üzerinde olmayan tanım noktaları
 Degree	Derece
 Degree Celsius	Santigrat derece
 Degree Fahrenheit	Fahrenheit derece
@@ -867,6 +869,7 @@ Hose	Hortum
 Hose configuration	Hortum yapılandırması
 Hose defaults	Hortum varsayılanları
 Hose list	Hortum listesi
+Hose {}	Hortum {}
 Hose {} – {} without length	Uzunluğu olmayan hortum {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	Hortum {} – {}: {} m uzunluk, yönlendirilen {} m'den kısa
 Hose {}: different media on its wires ({})	Hortum {}: tellerinde farklı ortamlar ({})
@@ -874,6 +877,7 @@ Hose {}: different nominal sizes on its wires ({})	Hortum {}: tellerinde farklı
 Hose {}: length {} m shorter than its 3D route of {} m	Hortum {}: {} m uzunluk, {} m'lik 3D güzergâhından kısa
 Hose {}: pressure line {} connected to return / exhaust {}	Hortum {}: basınç hattı {}, dönüş / egzoz {} ile bağlı
 Hose {}: rated for {} bar, operating pressure {} bar	Hortum {}: {} bar için derecelendirilmiş, çalışma basıncı {} bar
+Hoses	Hortumlar
 Hour	Saat
 Hour meter	Çalışma saati sayacı
 House connection box	Bina bağlantı kutusu
@@ -1039,6 +1043,7 @@ Limit switch NO (NFPA)	Limit şalteri NA (NFPA)
 Line reactor	Şebeke reaktörü
 Linear motor 3-phase	Lineer motor 3 fazlı
 Lines of the type {} are drawn dashed.	{} türündeki çizgiler kesikli çizilir.
+List of values	Değer listesi
 Literal braces	Süslü parantezler (değişmez)
 Litre per minute	Dakikada litre
 Litre per second	Saniyede litre
@@ -1104,11 +1109,13 @@ Manual switch NO, latching	El şalteri NA, kalıcı
 Manual work	El işçiliği
 Manufacturer's table	Üretici tablosu
 Manufacturing line (stations as levels)	Üretim hattı (seviye olarak istasyonlar)
+Marker {}	İşaretleyici {}
 Marking (CSV)	Etiketleme (CSV)
 Marking (Excel)	Etiketleme (Excel)
 Mass	Kütle
 Mating faces	Eşleşme yüzleri
 Max. pressure (bar)	Maks. basınç (bar)
+Maximum	Maksimum
 Maximum ambient temperature	Maksimum ortam sıcaklığı
 Maximum conductor cross-section	Maksimum iletken kesiti
 Maximum installation altitude	Maksimum kurulum yüksekliği
@@ -1146,6 +1153,7 @@ Millibar	Milibar
 Millimetre	Milimetre
 Millisecond	Milisaniye
 Millivolt	Milivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
@@ -1241,6 +1249,8 @@ Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğ
 Names section {}, which the files do not have	Dosyalarda olmayan {} bölümüne başvuruyor
 Names structure identifier row {}, which the files do not have	Dosyalarda olmayan {} yapı tanımlayıcı satırına başvuruyor
 Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
+Net {}	Ağ {}
+Nets	Ağlar
 Network (m)	Ağ (m)
 Neutral (N)	Nötr (N)
 Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaretli
@@ -1403,6 +1413,7 @@ Overvoltage relay	Aşırı gerilim rölesi
 Own item {}	Kendi madde {}
 P&ID / process (ISO 10628)	P&ID / proses (ISO 10628)
 P&ID number	P&ID numarası
+PCT loop {}	PCT döngüsü {}
 PCT loop {} has no instrument in the P&ID	PCT döngüsü {} için P&ID'de enstrüman yok
 PCT loop {} is in the P&ID but not in the pre-planning	PCT döngüsü {} P&ID'de var ancak ön planlamada yok
 PCT loop {}: devices not in the schematic yet: {}	PCT döngüsü {}: henüz şemada olmayan cihazlar: {}
@@ -1424,6 +1435,7 @@ PLC card 8 digital outputs	PLC kartı 8 dijital çıkış
 PLC card data of {} without PLC points	PLC noktası olmayan {} PLC kartı verileri
 PLC card {} is not assigned to a station	PLC kartı {} bir istasyona atanmamış
 PLC card {}: station {} does not exist	PLC kartı {}: {} istasyonu mevcut değil
+PLC channel {}	PLC kanalı {}
 PLC connection point	PLC bağlantı noktası
 PLC data	PLC verileri
 PLC device comments for Mitsubishi GX Works (CSV)	Mitsubishi GX Works için PLC cihaz yorumları (CSV)
@@ -1537,6 +1549,8 @@ Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
 Plug male pin	Fiş erkek pini
 Plug pin and socket	Fiş pini ve soketi
+Plug pin {}	Fiş pini {}
+Plug pins	Fiş pinleri
 Plug tag, e.g. -X10 (default: all plugs)	Konnektör etiketi, ör. -X10 (varsayılan: tüm konnektörler)
 Plug, socket outlet	Fiş, priz
 Plug-in jumper	Geçme köprü
@@ -2110,6 +2124,7 @@ Terminal parts	Uç parçaları
 Terminal strip data of {} without terminals	Klemensi olmayan {} klemens şeridi verileri
 Terminal strip overview	Klemens şeridi genel bakışı
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
+Terminal {}	Klemens {}
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
@@ -2234,6 +2249,8 @@ The record {} belongs in {}	{} kaydı {} dosyasına aittir
 The reference drawing has no scale	Referans çiziminin ölçeği yok
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	2. seviyenin röle devresi, iki montaj seviyeli bir panoya yerleştirilmiş: montaj plakasında sigorta ve klemens dizisi, önündeki mesafe parçalı plakada kendi montaj rayı ve kablo kanalıyla röle, kapıda butonlar ve lambalar; iki seviye arasındaki teller plakanın çevresinden 3B olarak döşenir ve uzunluklarını verir, plakanın kendi delme şeması vardır ve mesafe parçaları montaj plakasına delinir.
 The representation type {} is not active in this project	{} gösterim türü bu projede etkin değil
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Rapor tanımı, OpenECraft'ın bu sürümünün bilmediği {} öğesini kullanıyor: daha yeni bir sürüm gerekebilir
+The report step {} gave a row with {} values for {} columns	Rapor adımı {}, {} değerli bir satır verdi, sütun sayısı ise {}
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Gerekli aydınlık şiddeti negatif olamaz, düzgünlük 0 ile 1 arasındadır
 The result of a format needs at least one part	Bir biçimin sonucu en az bir parça gerektirir
 The revision is already released	Revizyon zaten yayımlandı
@@ -2338,7 +2355,9 @@ Tripping characteristic	Açma karakteristiği
 Trunking	Kablo kanalı
 Tube	Tüp
 Tubes	Tüpler
+Tubing	Tüpler
 Tubing / piping list	Tüp / boru listesi
+Tubing {}	Tüp {}
 Turned once (quarter landing)	Bir kez dönen (köşe sahanlığı)
 Turned twice (two quarter landings)	İki kez dönen (iki köşe sahanlığı)
 Twin ferrule	İkiz yüksük
@@ -2379,6 +2398,7 @@ Unknown macro	Bilinmeyen makro
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown representation type: {}	Bilinmeyen gösterim türü: {}
+Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown revision	Bilinmeyen revizyon
 Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'

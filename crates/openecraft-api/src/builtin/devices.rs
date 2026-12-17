@@ -323,10 +323,11 @@ fn renumber_devices(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
     use openecraft_core::cross_select::placements::{placements, Container};
-    let tag = a.req("tag");
+    let tag = a.req("tag").trim();
     let found = placements(prj, tag);
-    if found.is_empty() && !prj.all_tags().iter().any(|t| t == tag) {
-        return Err(tr_fmt!("No device {}", tag));
+    // A device of the project that is placed nowhere has an empty list.
+    if found.is_empty() && !prj.unplaced_tags().any(|t| t == tag) {
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)));
     }
     let mains = openecraft_core::placements::main_candidates(prj, tag);
     Ok(Value::Array(
@@ -337,7 +338,7 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
                     Container::Page(i) => (Some(prj.pages[i].name.as_str()), None),
                     Container::Enclosure(e) => (None, Some(prj.layout.enclosures[e].name.as_str())),
                 };
-                let mut v = json!({ "type": p.ty.key, "page": page, "enclosure": enclosure, "id": p.id, "x": p.x, "y": p.y, "main_allowed": p.ty.main_allowed, "analysed": p.ty.analysed });
+                let mut v = json!({ "type": p.ty.key, "page": page, "enclosure": enclosure, "id": p.id, "x": p.x, "y": p.y, "main_allowed": p.ty.main_allowed, "analysed": p.analysed });
                 if page.is_some() {
                     let function = prj.function_id(p.id).unwrap_or(p.id);
                     v["function"] = function.into();
