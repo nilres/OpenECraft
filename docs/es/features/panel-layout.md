@@ -1198,7 +1198,7 @@ puede doblar con su radio.
 
 ## Armarios de contadores: el asistente y las reglas de las distribuidoras
 
-*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de inicio)
+*Archivo › Nuevo › Asistente de armario de contadores…* (también en la página de bienvenida)
 planifica un armario de contadores y su distribución a partir de unas pocas respuestas y
 crea el proyecto. Pregunta paso a paso:
 
