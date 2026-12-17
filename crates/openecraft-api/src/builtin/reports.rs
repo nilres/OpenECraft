@@ -6,7 +6,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::forms::ReportDef;
-use openecraft_core::model::Project;
+use openecraft_core::model::{Page, PageKind, Project};
 use openecraft_core::report_blocks::{self, BlockLevel, ReportBlock};
 use openecraft_core::structure::Aspect;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -150,8 +150,12 @@ pub fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
     if !crate::is_snake_case(&def.name) {
         return Err(tr_fmt!("The name of a report definition must be snake_case: {}", def.name));
     }
-    if openecraft_core::model::ReportId::new(&def.name).builtin().is_some() {
+    if openecraft_core::model::ReportId::new(&def.name).builtin().is_some() || is_fixed(&def.name) {
         return Err(tr_fmt!("{} is the name of a built-in report", def.name));
+    }
+    // Whether a plugin has the step is not known here: the report says so while none has it.
+    if !def.code.is_empty() && !crate::is_snake_case(&def.code) {
+        return Err(tr_fmt!("Unknown report step: {}", def.code));
     }
     openecraft_analysis::report_def::run(prj, def).map(|_| ())
 }
@@ -171,9 +175,34 @@ pub fn store_definition(prj: &mut Project, replacing: &str, def: ReportDef) -> R
     Ok(())
 }
 
+/// Whether a report of the built-in plugins has this name: it would hide a definition of the project.
+fn is_fixed(name: &str) -> bool {
+    static NAMES: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    let names = NAMES.get_or_init(|| {
+        let mut reg = Registry::default();
+        for p in super::plugins() {
+            let _ = p.register(&mut reg);
+        }
+        reg.reports.into_iter().map(|r| r.name).collect()
+    });
+    names.iter().any(|n| n == name)
+}
+
+/// The report blocks of a report and the pages of it that no block made (not those with a fixed table).
+fn users_of_report(prj: &Project, name: &str) -> Vec<String> {
+    let blocks = prj.report_blocks.iter().filter(|b| b.kind.as_str() == name).map(|b| b.name.clone());
+    let pages = prj.pages.iter().filter(|p| matches!(p.kind, PageKind::Report(id) if id.as_str() == name));
+    let own = |p: &&Page| p.report.as_ref().is_none_or(|r| r.frozen.is_none() && !prj.report_blocks.iter().any(|b| b.name == r.block));
+    blocks.chain(pages.filter(own).map(|p| p.name.clone())).collect()
+}
+
 fn delete_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
+        let users = users_of_report(prj, name);
+        if !users.is_empty() {
+            return Err(tr_fmt!("{} is used by: {}", name, users.join(", ")));
+        }
         let i = prj.forms.report_defs.iter().position(|d| d.name == name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No report definition named {}", name)))?;
         prj.forms.report_defs.remove(i);
         Ok(json!({ "removed": name }))
