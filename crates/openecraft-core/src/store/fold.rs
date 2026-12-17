@@ -4,7 +4,9 @@
 //! flushed; then they are renamed into place, the files to remove are removed, the folders
 //! are flushed and the journal goes. A crash before the journal leaves the folder as it was
 //! (the temporary files are no part of the project); after it, the next open finishes the
-//! step ([`recover`]). A rename or a removal that another program refuses for a moment (a
+//! step ([`recover`]). The journal names the hashes of the new files and of those they replace,
+//! so a file another program changed meanwhile (a `git pull` after a crash, an older version)
+//! stays as it is. A rename or a removal that another program refuses for a moment (a
 //! virus scanner, a search indexer, a sync client) is tried again with a growing wait
 //! ([`Retry`]). Folder flushes are as good as the file system offers
 //! ([`fsys::flush_unsupported`]); Windows cannot flush a folder.
@@ -18,6 +20,7 @@
 use super::lease;
 use crate::fsys::{self, FileSystem};
 use crate::parallel::par_map;
+use crate::storage::stamps;
 use openecraft_i18n::{io_error, tr_fmt};
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeSet;
@@ -71,26 +74,44 @@ impl Retry {
 }
 
 /// What [`JOURNAL`] holds: the files written beside their places and the files to remove,
-/// by their paths in the project folder, in the order the step takes.
+/// by their paths in the project folder, in the order the step takes, with the hashes that
+/// tell whether a file is still the one the step was made for.
 #[derive(Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 struct Entry {
     write: Vec<String>,
     remove: Vec<String>,
+    /// The BLAKE3 hashes of the new files of `write`, and of those in their places before the
+    /// step (empty: there was none).
+    blake3: Vec<String>,
+    before: Vec<String>,
+    /// The hashes of the files of `remove`.
+    removed: Vec<String>,
     /// The session of a step staged in its fence `.save/<n>/` ([`apply_staged`]), which holds
-    /// the files of `write` as `w<i>`.
+    /// the files of `write` as `w<i>` (`blake3` their hashes; no `before` and `removed`).
     #[serde(skip_serializing_if = "Option::is_none")]
     stage: Option<u64>,
-    /// The BLAKE3 hashes of the files of `write`, of a staged step.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    blake3: Vec<String>,
+}
+
+/// Why a step did not end. `journaled`: its journal is on the disk, so the next open, commit
+/// or save finishes it; otherwise the folder is as it was before.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Stopped {
+    pub error: String,
+    pub journaled: bool,
+}
+
+impl From<String> for Stopped {
+    fn from(error: String) -> Stopped {
+        Stopped { error, journaled: false }
+    }
 }
 
 /// Writes `writes` and removes `removes` (paths in the project folder `dir`, `/` separated)
 /// as one step, in their order: all of it happens, also after a crash, or nothing. A
 /// file is written to the target of a link that has its path. A step of one file needs no
 /// journal: its rename is one step.
-pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], removes: &[String], retry: &Retry) -> Result<(), String> {
+pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], removes: &[String], retry: &Retry) -> Result<(), Stopped> {
     if writes.is_empty() && removes.is_empty() {
         return Ok(());
     }
@@ -98,6 +119,13 @@ pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], remo
     for folder in paths.iter().filter_map(|p| p.parent()).collect::<BTreeSet<_>>() {
         fs.create_dir_all(folder).map_err(|e| cannot_write(folder, &e))?;
     }
+    // A step that did not begin leaves nothing beside the files.
+    let unstage = |error: String| {
+        for path in &paths {
+            let _ = fs.remove_file(&tmp_path(path));
+        }
+        Stopped::from(error)
+    };
     // Beside their places and on the disk first: the project stays as it was until all are.
     let staged: Vec<(&PathBuf, &Vec<u8>)> = paths.iter().zip(writes.iter().map(|(_, content)| content)).collect();
     let written = par_map(&staged, |(path, content)| {
@@ -105,23 +133,29 @@ pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], remo
         fs.write(&tmp, content).and_then(|()| fs.flush(&tmp)).map_err(|e| cannot_write(path, &e))
     });
     if let Some(error) = written.into_iter().find_map(Result::err) {
-        for path in &paths {
-            let _ = fs.remove_file(&tmp_path(path));
-        }
-        return Err(error);
+        return Err(unstage(error));
     }
-    let journal = (writes.len() + removes.len() > 1).then(|| dir.join(JOURNAL));
-    if let Some(path) = &journal {
-        let entry = Entry { write: writes.iter().map(|(rel, _)| rel.clone()).collect(), remove: removes.to_vec(), ..Entry::default() };
+    if writes.len() + removes.len() == 1 {
+        return place(fs, dir, writes.iter().map(|(rel, _)| rel.as_str()), removes, retry).map_err(unstage);
+    }
+    let path = dir.join(JOURNAL);
+    let journal = || -> Result<(), String> {
+        let hashes = |paths: &[PathBuf]| par_map(paths, |path| hash_of(fs, path)).into_iter().collect::<Result<Vec<_>, _>>();
+        let gone: Vec<PathBuf> = removes.iter().map(|rel| dir.join(rel)).collect();
+        let entry = Entry {
+            write: writes.iter().map(|(rel, _)| rel.clone()).collect(),
+            remove: removes.to_vec(),
+            blake3: writes.iter().map(|(_, content)| stamps::hash(content)).collect(),
+            before: hashes(&paths)?,
+            removed: hashes(&gone)?,
+            stage: None,
+        };
         let json = serde_json::to_vec(&entry).map_err(|e| e.to_string())?;
-        write_durable(fs, path, &json).map_err(|e| cannot_write(path, &e))?;
-    }
-    place(fs, dir, writes.iter().map(|(rel, _)| rel.as_str()), removes, retry)?;
-    if let Some(path) = &journal {
-        fs.remove_file(path).map_err(|e| cannot_write(path, &e))?;
-        flush_folder(fs, &dir.join(DIR));
-    }
-    Ok(())
+        write_durable(fs, &path, &json).map_err(|e| cannot_write(&path, &e))
+    };
+    journal().map_err(unstage)?;
+    let done = place(fs, dir, writes.iter().map(|(rel, _)| rel.as_str()), removes, retry).and_then(|()| drop_journal(fs, dir, &path, retry));
+    done.map_err(|error| Stopped { error, journaled: true })
 }
 
 /// [`apply`] by the host of session `n` under the lease of a share (ADR 0008, "Fencing
@@ -130,8 +164,9 @@ pub fn apply(fs: &dyn FileSystem, dir: &Path, writes: &[(String, Vec<u8>)], remo
 /// the fence and removed there, and the journal is written in the fence, renamed beside it
 /// and moved back when the step is done. Every rename thus needs the fence, which is never
 /// made again: once a new host moved it aside, this host changes no file more and the error
-/// says it lost the lease ([`lease::lost`]).
-pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, Vec<u8>)], removes: &[String], retry: &Retry) -> Result<(), String> {
+/// says it lost the lease ([`lease::lost`]). Once its journal is beside the fence, the next
+/// repair finishes the step ([`Stopped::journaled`]).
+pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, Vec<u8>)], removes: &[String], retry: &Retry) -> Result<(), Stopped> {
     if writes.is_empty() && removes.is_empty() {
         return Ok(());
     }
@@ -139,11 +174,11 @@ pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, 
     // A failure while the fence is gone: the lease was lost.
     let fenced = |error: String| if fs.is_dir(&fence) { error } else { lease::lost(fs, dir, n).to_string() };
     if !fs.is_dir(&fence) {
-        return Err(fenced(String::new()));
+        return Err(fenced(String::new()).into());
     }
     let paths: Vec<PathBuf> = writes.iter().map(|(rel, _)| fsys::written_path(fs, &dir.join(rel))).collect();
     for folder in paths.iter().filter_map(|p| p.parent()).collect::<BTreeSet<_>>() {
-        fs.create_dir_all(folder).map_err(|e| cannot_write(folder, &e))?;
+        fs.create_dir_all(folder).map_err(|e| Stopped::from(cannot_write(folder, &e)))?;
     }
     let staged: Vec<(PathBuf, &Vec<u8>)> = writes.iter().enumerate().map(|(i, (_, content))| (fence.join(format!("w{i}")), content)).collect();
     let unstage = || {
@@ -154,51 +189,55 @@ pub fn apply_staged(fs: &dyn FileSystem, dir: &Path, n: u64, writes: &[(String, 
     let written = par_map(&staged, |(at, content)| fs.write(at, content).and_then(|()| fs.flush(at)).map_err(|e| cannot_write(at, &e)));
     if let Some(error) = written.into_iter().find_map(Result::err) {
         unstage();
-        return Err(fenced(error));
+        return Err(fenced(error).into());
     }
     let entry = Entry {
         write: writes.iter().map(|(rel, _)| rel.clone()).collect(),
         remove: removes.to_vec(),
         stage: Some(n),
-        blake3: writes.iter().map(|(_, content)| blake3::hash(content).to_hex().to_string()).collect(),
+        blake3: writes.iter().map(|(_, content)| stamps::hash(content)).collect(),
+        ..Entry::default()
     };
     let journal = writes.len() + removes.len() > 1;
     let (path, kept) = (dir.join(STAGED), fence.join(JOURNAL_NAME));
     if journal {
-        let json = serde_json::to_vec(&entry).map_err(|e| e.to_string())?;
+        let json = serde_json::to_vec(&entry).map_err(|e| Stopped::from(e.to_string()))?;
         let placed = fs.write(&kept, &json).and_then(|()| fs.flush(&kept)).and_then(|()| retry.run(|| fs.rename(&kept, &path)));
         if let Err(e) = placed {
             unstage();
             let _ = fs.remove_file(&kept);
-            return Err(fenced(cannot_write(&path, &e)));
+            return Err(fenced(cannot_write(&path, &e)).into());
         }
         flush_folder(fs, &dir.join(DIR));
     }
-    place_staged(fs, dir, &fence, &entry, retry, false, Some(&fence)).map_err(fenced)?;
+    let journaled = |error: String| Stopped { error: fenced(error), journaled: journal };
+    place_staged(fs, dir, &fence, &entry, retry, false, Some(&fence)).map_err(journaled)?;
     if journal {
-        retry.run(|| fs.rename(&path, &kept)).map_err(|e| fenced(cannot_write(&path, &e)))?;
+        retry.run(|| fs.rename(&path, &kept)).map_err(|e| journaled(cannot_write(&path, &e)))?;
         let _ = fs.remove_file(&kept);
         flush_folder(fs, &dir.join(DIR));
     }
     Ok(())
 }
 
-/// What a writer's [`recover_as`] finished: the files of the step put in place or removed,
-/// and those left as they were because their staged bytes lost their hash.
+/// What a repair finished ([`recover_as`]): the files of the step put in place or removed, and
+/// those left as they were: another program changed them since the step was made, or their
+/// staged bytes lost their hash.
 #[derive(Debug, Default, PartialEq)]
 pub struct Repaired {
     pub changed: Vec<String>,
     pub damaged: Vec<String>,
 }
 
-/// Finishes a step a crash stopped after its journal was written; returns whether there was
-/// one. A journal that cannot be read was not finished: its step never began, the journal
+/// Finishes a step a crash stopped after its journal was written: none when there was none,
+/// otherwise the files left as they are because another program changed them since the step
+/// was made. A journal that cannot be read was not finished: its step never began, the journal
 /// goes. Only paths inside the folder are touched, whatever it names ([`confined`]). A step
 /// staged under the lease of a share is left to the host ([`recover_as`]): a program that only
 /// reads (a guest, a tool, a host that lost the lease) changes no file of it, also when its
 /// fence was moved aside.
-pub fn recover(fs: &dyn FileSystem, dir: &Path, retry: &Retry) -> Result<bool, String> {
-    finish(fs, dir, None, retry).map(|done| done.is_some())
+pub fn recover(fs: &dyn FileSystem, dir: &Path, retry: &Retry) -> Result<Option<Vec<String>>, String> {
+    repair(fs, dir, None, retry).map(|done| done.map(|r| r.damaged))
 }
 
 /// [`recover`] by a program that writes the folder: the host of session `own` under the lease
@@ -211,15 +250,15 @@ pub fn recover(fs: &dyn FileSystem, dir: &Path, retry: &Retry) -> Result<bool, S
 /// gone from where a later host would find it, so a host that lost the lease in the middle
 /// of a repair removes nothing of the host after it. None when no step was finished.
 pub fn recover_as(fs: &dyn FileSystem, dir: &Path, own: Option<u64>, retry: &Retry) -> Result<Option<Repaired>, String> {
-    finish(fs, dir, Some(own), retry)
+    repair(fs, dir, Some(own), retry)
 }
 
 /// [`recover`] (`writer` none) and [`recover_as`] (`writer`: the session it writes as): the
 /// journal of a step beside its places, then that of a staged step.
-fn finish(fs: &dyn FileSystem, dir: &Path, writer: Option<Option<u64>>, retry: &Retry) -> Result<Option<Repaired>, String> {
+fn repair(fs: &dyn FileSystem, dir: &Path, writer: Option<Option<u64>>, retry: &Retry) -> Result<Option<Repaired>, String> {
     let mut done: Option<Repaired> = None;
     for journal in [JOURNAL, STAGED] {
-        if let Some(one) = finish_one(fs, dir, journal, writer, retry)? {
+        if let Some(one) = repair_one(fs, dir, journal, writer, retry)? {
             let all = done.get_or_insert_with(Repaired::default);
             all.changed.extend(one.changed);
             all.damaged.extend(one.damaged);
@@ -228,13 +267,13 @@ fn finish(fs: &dyn FileSystem, dir: &Path, writer: Option<Option<u64>>, retry: &
     Ok(done)
 }
 
-/// [`finish`] of the journal `journal`.
-fn finish_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Option<u64>>, retry: &Retry) -> Result<Option<Repaired>, String> {
+/// [`repair`] of the journal `journal`.
+fn repair_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Option<u64>>, retry: &Retry) -> Result<Option<Repaired>, String> {
     let path = dir.join(journal);
     let bytes = match fs.read(&path) {
         Ok(bytes) => bytes,
         Err(e) if e.kind() == io::ErrorKind::NotFound => return Ok(None),
-        Err(e) => return Err(tr_fmt!("Cannot read {}: {}", path.display(), io_error(&e))),
+        Err(e) => return Err(cannot_read(&path, &e)),
     };
     // The fence of a writer under a lease: once it is gone, the lease was lost.
     let own_fence = writer.flatten().map(|k| (k, lease::fence(dir, k)));
@@ -249,7 +288,7 @@ fn finish_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Opt
     if let Ok(entry) = serde_json::from_slice::<Entry>(&bytes) {
         if entry.write.iter().chain(&entry.remove).all(|rel| confined(rel)) {
             match entry.stage {
-                None => place(fs, dir, entry.write.iter().map(String::as_str), &entry.remove, retry)?,
+                None => repaired.damaged = finish(fs, dir, &entry, retry).map_err(fenced)?,
                 Some(n) => {
                     let Some(own) = writer else { return Ok(None) };
                     let fence = lease::fence(dir, n);
@@ -268,7 +307,7 @@ fn finish_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Opt
                     }
                 }
             }
-            repaired.changed = entry.write.iter().filter(|rel| !repaired.damaged.contains(rel)).chain(&entry.remove).cloned().collect();
+            repaired.changed = entry.write.iter().chain(&entry.remove).filter(|rel| !repaired.damaged.contains(rel)).cloned().collect();
         }
     }
     match &own_fence {
@@ -276,11 +315,89 @@ fn finish_one(fs: &dyn FileSystem, dir: &Path, journal: &str, writer: Option<Opt
             let kept = fence.join(JOURNAL_NAME);
             retry.run(|| fs.rename(&path, &kept)).map_err(|e| fenced(cannot_write(&path, &e)))?;
             let _ = fs.remove_file(&kept);
+            flush_folder(fs, &dir.join(DIR));
         }
-        None => fs.remove_file(&path).map_err(|e| cannot_write(&path, &e))?,
+        // The program that made the step may run still, and have gone on with its next one.
+        None if fs.read(&path).is_ok_and(|now| now == bytes) => drop_journal(fs, dir, &path, retry)?,
+        None => {}
+    }
+    Ok(Some(repaired))
+}
+
+/// Puts the files of `entry` that are not in place yet there, as far as each place still holds
+/// the file the step was made for and the file beside it is whole, and returns the others. The
+/// graphics of a page stay with its page. When files of the project stay, so do those of the
+/// journal (the folded number, the record of the hashes): its lines are not all in the files.
+fn finish(fs: &dyn FileSystem, dir: &Path, entry: &Entry, retry: &Retry) -> Result<Vec<String>, String> {
+    let n = entry.write.len();
+    if entry.blake3.len() != n || entry.before.len() != n || entry.removed.len() != entry.remove.len() {
+        // A journal without hashes (a build of the development).
+        place(fs, dir, entry.write.iter().map(String::as_str), &entry.remove, retry)?;
+        return Ok(Vec::new());
+    }
+    let of_journal = |rel: &str| rel.strip_prefix(super::journal::DIR).is_some_and(|rest| rest.starts_with('/'));
+    let (mut writes, mut kept): (Vec<&str>, Vec<String>) = (Vec::new(), Vec::new());
+    for ((rel, new), before) in entry.write.iter().zip(&entry.blake3).zip(&entry.before) {
+        let path = fsys::written_path(fs, &dir.join(rel));
+        let tmp = tmp_path(&path);
+        // The file beside first: a program that still runs may move it meanwhile.
+        let whole = hash_of(fs, &tmp)? == *new;
+        let now = hash_of(fs, &path)?;
+        if now == *new {
+            if whole {
+                let _ = fs.remove_file(&tmp);
+            }
+        } else if whole && now == *before {
+            writes.push(rel);
+        } else if !of_journal(rel) {
+            kept.push(rel.clone());
+        }
+    }
+    let page = |rel: &str| rel.strip_prefix("pages/").and_then(|file| file.split('.').next()).map(str::to_string);
+    let theirs: BTreeSet<String> = kept.iter().filter_map(|rel| page(rel)).collect();
+    writes.retain(|rel| {
+        let stays = page(rel).is_some_and(|page| theirs.contains(&page));
+        if stays {
+            kept.push(rel.to_string());
+        }
+        !stays
+    });
+    let mut removes = Vec::new();
+    for (rel, before) in entry.remove.iter().zip(&entry.removed) {
+        let now = hash_of(fs, &dir.join(rel))?;
+        if now.is_empty() {
+            continue;
+        }
+        if now == *before {
+            removes.push(rel.clone());
+        } else {
+            kept.push(rel.clone());
+        }
+    }
+    if !kept.is_empty() {
+        writes.retain(|rel| !of_journal(rel));
+    }
+    place(fs, dir, writes.into_iter(), &removes, retry)?;
+    Ok(kept)
+}
+
+/// Removes the journal `path` of a step that is in place; another program may have done it already.
+fn drop_journal(fs: &dyn FileSystem, dir: &Path, path: &Path, retry: &Retry) -> Result<(), String> {
+    match retry.run(|| fs.remove_file(path)) {
+        Err(e) if e.kind() != io::ErrorKind::NotFound => return Err(cannot_write(path, &e)),
+        _ => {}
     }
     flush_folder(fs, &dir.join(DIR));
-    Ok(Some(repaired))
+    Ok(())
+}
+
+/// The hash of the file `path`, empty when there is none.
+fn hash_of(fs: &dyn FileSystem, path: &Path) -> Result<String, String> {
+    match fs.read(path) {
+        Ok(bytes) => Ok(stamps::hash(&bytes)),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(String::new()),
+        Err(e) => Err(cannot_read(path, &e)),
+    }
 }
 
 /// Renames the written files into place and removes the others, then flushes their folders
@@ -326,7 +443,7 @@ fn place_staged(fs: &dyn FileSystem, dir: &Path, from: &Path, entry: &Entry, ret
         folders.extend(path.parent().map(Path::to_path_buf));
         if check {
             let Ok(bytes) = fs.read(&source) else { continue };
-            if entry.blake3.get(i).is_some_and(|want| *want != blake3::hash(&bytes).to_hex().to_string()) {
+            if entry.blake3.get(i).is_some_and(|want| *want != stamps::hash(&bytes)) {
                 damaged.push(rel.clone());
                 continue;
             }
@@ -381,15 +498,20 @@ fn flush_folder(fs: &dyn FileSystem, folder: &Path) {
     let _ = fs.flush(folder);
 }
 
-/// A relative path inside the project folder: no root, no drive, no `.` or `..`.
+/// A relative path inside the project folder: no root, no drive, no `.` or `..`. `\` and `:`
+/// are characters of a name outside Windows.
 fn confined(rel: &str) -> bool {
-    !rel.is_empty() && rel.split('/').all(|part| !part.is_empty() && part != "." && part != ".." && !part.contains(['\\', ':']))
+    !rel.is_empty() && rel.split('/').all(|part| !part.is_empty() && part != "." && part != ".." && !(cfg!(windows) && part.contains(['\\', ':'])))
 }
 
 fn tmp_path(path: &Path) -> PathBuf {
     let mut tmp = path.as_os_str().to_owned();
     tmp.push(TMP);
     tmp.into()
+}
+
+fn cannot_read(path: &Path, e: &io::Error) -> String {
+    tr_fmt!("Cannot read {}: {}", path.display(), io_error(e))
 }
 
 fn cannot_write(path: &Path, e: &io::Error) -> String {

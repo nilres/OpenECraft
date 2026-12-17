@@ -6,11 +6,12 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 | --- | --- | --- | --- |
 | Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
 | Check | adds issues to the project check | *Messages* pane | `check` |
-| Report | table generated from the project | *Reports* pane, report pages and report blocks | `report --kind <name>` |
+| Report | table generated from the project, or one that depends on the project (`reg.report_source(…)`), or a code step of report definitions (`reg.report_step(…)`) | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
 | Importer | project file of another program, read as a new project | *File › Import › Import project of another program…* and *File › Open* | `import_project` |
 | Merger | file of another system whose records are imported into the open project, shown as a proposal first | *File › Import › Import into open project* | `import_into` |
 | Prompt | task for an AI assistant, written from the project and its parameters | `/name` in the *AI assistant* pane | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
+| Ribbon button | button with a title in a group that starts a command of the same plugin (`Registry::ribbon_button`) | *Plugins* tab | listed by `plugins` |
 
 An importer reads the bytes of a file and answers with a project of its own and, in
 sentences, what the file holds and the project does not (`Registry::importer`, with the
@@ -127,6 +128,10 @@ standards it follows and other names. The *Reports* pane, `list_reports` (`searc
 and the website find a report by every word of the search in its title as shown, its
 name or one keyword, ignoring case, spaces and punctuation (`Report::matches`), so
 `VDE 0100 600` finds the inspection and test report by `DIN VDE 0100-600`.
+
+Reports that depend on the project come from `reg.report_source(|prj, _steps| …)`: a function that gives them for the project asked about, listed after the fixed reports by `Plugins::reports_of(&prj)` (and found by `Plugins::report_of`) in the *Reports* pane, `list_reports`, `report --kind`, report pages, report blocks and the website. A name a fixed report already has is left out. The built-in plugin `project_reports` publishes the report definitions of the project this way (`forms.report_defs`, roadmap 3.20): `define_report` stores one, `list_report_definitions` lists them and `delete_report` deletes one; a definition runs on the project it is asked for, so its table follows every change of the definition. An external plugin offers them with `"report_source": true` in its answer to `describe`: the host then asks `list_reports`.
+
+A report definition can end in a code step (`ReportDef::code`): `reg.report_step(name, title, |prj, an, table| …)` gets the table of the definition and gives the table shown, for what formats cannot express (diagrams, calculations). The report source of `project_reports` gets the steps of all enabled plugins (`reg.report_source(|prj, steps| …)`), so a step of any plugin serves the definitions of every project; a definition that names a step no enabled plugin has, or whose step fails, gives a table that says so (`Table::failed`: its report blocks keep their pages), never the table without the step. A row with more values than there are columns is refused, a shorter one is filled up. `list_report_steps` lists the steps. An external plugin declares them with `report_steps` in its answer to `describe` and answers the request `report_step`.
 
 The tables of the reports are queries (`openecraft_core::report_queries`): kept while the
 project and the language are as they were. A report added with `reg.report(…)` reads
@@ -261,15 +266,50 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}]}` (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title"}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
+| `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – asked only of a plugin with `"report_source": true`: the reports it offers for this project, each run with `report` like a fixed one; a name a fixed report already has, or one that is not snake_case, is left out, and an error lists none |
+| `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – asked only of a plugin with `report_steps`: the table of a report definition that names the step, translated headers, `targets` one per row (`null`: none); the answer is the table shown, read like the answer to `report`; `widths` (relative column widths), `sum_rows` (how many of the last rows are totals, not data), `not_summed` (columns whose value there is no sum), `tag_columns` (columns of device tags) and `device_link_columns` (columns whose tags link to their devices) are optional: left out, those of the request stay when the headers are the same |
+| `{"method": "pane", "name", "project"}` | like `report`: the table the pane shows |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | any answer; an `error` is shown, the change stays |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
 | `{"method": "merge", "name", "params": {…}, "data": "<base64>"}` | `{"system": "…", "records": [{"kind": "device", "foreign": "…", "key": "…", "fields": {"description": "…", "part": "…"}, "source": {"<column>": "…"}}], "left_out": ["…"]}` – only asked of a merger listed under `mergers`; `source` (optional): the columns of the record as the file names them, read by an import scheme; `left_out` (optional) as for `import` |
 | `{"method": "prompt", "name", "params": {…}, "project"}` | `{"text": "the request for the model"}` – only asked of a prompt of `describe` |
+
+A ribbon button of `ribbon` is data: the `command` of the plugin it starts (one the plugin
+describes, or the plugin is not loaded), its `title` (default: the name of the command) and
+its `group` (default: the name of the plugin). The editor shows the buttons in the Plugins
+tab of the ribbon; `plugins` lists them. No request follows.
+
+A pane of `panes` is a table of the open project: its `name`, `title` (default: the name)
+and `help` (what it shows). The editor shows it in View › Panes › Plugin panes and asks for it
+again after every change of the project (`pane`, answered like `report`); `plugin_pane` reads it
+on the command line and in MCP. A built-in plugin adds one with `reg.pane(name, title, help, |prj| …)`.
+
+A symbol of `symbols` is a user symbol as a project file stores it (`UserSymbol`: `key`,
+`name`, `library`, `letter`, `prims`, …); its key starts with `user:` and no other plugin has
+it. A command that names it as `symbol` (`place_symbol`) puts the definition into the project's
+library in the same step, and Add plugin symbols in the Plugins tab adds all of them, so the
+project draws them without the plugin. The project keeps its definition: neither a later version
+of the plugin nor a symbol of the plugin under a key the project has replaces it, so choose keys
+of your own (`user:<plugin>_…`). `plugins` lists their keys. A built-in plugin adds one
+with `reg.symbol(…)`.
+
+An event of `events` tells the plugin that the project changed: `changed` is the only one so
+far (another name refuses the plugin). It comes after the change is committed, one for a
+step, a batch or an undo, from the editor, the command line and MCP alike, and an opened
+project is no change. It names what changed, never the values: the hidden ids of the `pages`
+and `enclosures`, the other `areas` (`pages`, `layout` or a field of the project), or
+`everything`. It carries no project, so that an event is cheap; the plugin reads the project
+with its next command. An error the plugin answers is shown and the change stays. The editor
+does not wait for the plugin: what changes while it runs is one event after it. The command
+line and MCP wait. A program that has not answered an event after 30 seconds is stopped. A built-in
+plugin adds a handler with `reg.on_change(name, |prj, event| …)`, which reads the project and
+cannot change it.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
@@ -951,7 +991,7 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 `list_library_items` (plugin `library`, read only) lists the library items of the project
 (parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
-`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`; another name is an error that
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`; another name is an error that
 lists these.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
@@ -984,6 +1024,10 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
+
+### Page types
+
+Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place; a change that the pages of the type could not take is refused); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. The netlist takes only the pages of an `analysed` type. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Source and target of connections
 

@@ -106,7 +106,7 @@ fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
         }
         assert!(mirror.borrow().confirm(batch.mirror, batch.last()));
         let fresh = MirrorFs::new(1);
-        fresh.load(fresh.id(), 0, mirror::snapshot(&*disk, folder).unwrap()).unwrap();
+        fresh.load_with_times(fresh.id(), 0, mirror::snapshot(&*disk, folder).unwrap(), &mirror::times(&*disk, folder).unwrap()).unwrap();
         *mirror.borrow_mut() = std::sync::Arc::new(fresh);
     };
     let fs = || -> Fs { mirror.borrow().clone() };
@@ -159,34 +159,43 @@ fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
     assert_eq!(fs().read(&dir.join(format!("pages/{}.json", demo.pages[1].id))).unwrap(), page(1).into_bytes(), "the reloaded mirror reads the disk");
 }
 
-/// The change times of a mirror restart with every load of the page, so a mirror reports
-/// none and a stamp taken on it never holds: every check hashes the file, also the check
-/// of a file another tab changed with the same size before the next load. Slice 3 gives
-/// the mirror real times; then the unchanged file holds and the changed one does not.
+/// The mirror gives each file the time the worker read of it (`File.lastModified`), so a
+/// stamp taken on it holds on the next load of the page for the file no one changed, and
+/// not for a file another tab changed with the same size before that load. A snapshot of
+/// an earlier worker has no times: a stamp of it never holds (every check hashes).
 #[test]
-fn a_stamp_taken_on_the_mirror_never_holds() {
+fn a_stamp_taken_on_the_mirror_holds_until_the_file_changes() {
     use crate::storage::stamps::{self, Stamp};
-    use fsys::mirror::{snapshot, MirrorFs};
+    use fsys::mirror::{decode_snapshot, encode_timed_snapshot, snapshot, times, MirrorFs};
     use fsys::FileSystem;
     let (disk, dir) = (fsys::MemoryFs::new(), Path::new("/opfs/p"));
+    disk.advance(std::time::Duration::from_secs(1_765_000_000));
     disk.create_dir_all(dir).unwrap();
     disk.write(&dir.join("page.json"), b"{\"v\":1}").unwrap();
-    let first = MirrorFs::new(1);
-    first.load(first.id(), 0, snapshot(&disk, dir).unwrap()).unwrap();
-    let stat = first.stat(&dir.join("page.json")).unwrap();
-    assert_eq!(stat.modified, None, "the mirror reports no change time");
-    // Taken long after the file changed: not racy, so only the missing time can make
-    // the stamp fail.
-    let taken = std::time::SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(10);
+    // The page loads the folder as the worker sends it.
+    let page = |nonce| {
+        let mirror = MirrorFs::new(nonce);
+        let (_, entries, times) = decode_snapshot(&encode_timed_snapshot(mirror.id(), &snapshot(&disk, dir).unwrap(), &times(&disk, dir).unwrap()).unwrap()).unwrap();
+        mirror.load_with_times(mirror.id(), 0, entries, &times).unwrap();
+        mirror
+    };
+    let stat = page(1).stat(&dir.join("page.json")).unwrap();
+    assert!(stat.modified.is_some(), "the time of the disk");
+    // Taken long after the file changed: not racy, so only a change can make it fail.
+    let taken = stat.modified.unwrap() + std::time::Duration::from_secs(10);
     let stamp = Stamp::new(&stat, stamps::hash(b"{\"v\":1}"), Some(taken));
     let step = std::time::Duration::from_millis(1);
-    assert!(!stamp.holds(&stat, step), "not even for the unchanged file");
+    assert!(stamp.holds(&page(2).stat(&dir.join("page.json")).unwrap(), step), "the unchanged file on the next load");
+    disk.advance(std::time::Duration::from_secs(1));
     disk.write(&dir.join("page.json"), b"{\"v\":2}").unwrap();
-    let second = MirrorFs::new(2);
-    second.load(second.id(), 0, snapshot(&disk, dir).unwrap()).unwrap();
-    let now = second.stat(&dir.join("page.json")).unwrap();
+    let now = page(3).stat(&dir.join("page.json")).unwrap();
     assert_eq!(now.len, stat.len);
     assert!(!stamp.holds(&now, step), "the file is read and its change found");
+    let old = MirrorFs::new(4);
+    old.load(old.id(), 0, snapshot(&disk, dir).unwrap()).unwrap();
+    let timeless = old.stat(&dir.join("page.json")).unwrap();
+    assert_eq!(timeless.modified, None, "a snapshot without times");
+    assert!(!Stamp::new(&timeless, stamps::hash(b"{\"v\":2}"), Some(taken)).holds(&timeless, step));
 }
 
 #[test]
@@ -480,7 +489,7 @@ fn a_fold_writes_only_the_files_the_operations_touched() {
     let page = format!("pages/{id}.json");
     assert_eq!(changes.pages.keys().collect::<Vec<_>>(), vec![&page], "the page touched, not the others");
     assert!(changes.removed.is_empty());
-    let saved = store.commit_folded(&changes, Some(7), &fold::Retry::default()).unwrap();
+    let saved = store.commit_folded(&changes, Some(7), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved, Saved { changed: 1, foreign: 0 });
     let after = project_files(&fs, dir);
     let written: Vec<&String> = after.iter().filter(|(rel, content)| before.get(*rel) != Some(content)).map(|(rel, _)| rel).collect();
@@ -505,7 +514,7 @@ fn a_fold_leaves_the_files_a_full_save_writes() {
         let base = store.load().unwrap().project;
         let (new, set, rows) = edited(&base, edit);
         let changes = store.touched(&base, &new, &set, &rows).unwrap();
-        store.commit_folded(&changes, Some(1), &fold::Retry::default()).unwrap();
+        store.commit_folded(&changes, Some(1), &fold::Retry::default(), None).unwrap();
         let mut full = ProjectFolderStore::open_in(&mem, &saved).unwrap();
         full.load().unwrap();
         full.save(&new).unwrap();
@@ -534,7 +543,7 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     // The fold changes the first one.
     let (new, set, rows) = edited(&old, |p| p.cables[first].description = "ours".into());
     let changes = store.touched(&old, &new, &set, &rows).unwrap();
-    let saved = store.commit_folded(&changes, Some(3), &fold::Retry::default()).unwrap();
+    let saved = store.commit_folded(&changes, Some(3), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 0, "merged record by record");
     let read = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project;
     assert_eq!(read.cables[first].description, "ours");
@@ -545,7 +554,7 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
     let (newer, set, rows) = edited(&new, |p| p.pages[1].name.push('!'));
     let changes = store.touched(&new, &newer, &set, &rows).unwrap();
-    let saved = store.commit_folded(&changes, Some(4), &fold::Retry::default()).unwrap();
+    let saved = store.commit_folded(&changes, Some(4), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 1);
     assert_eq!(fs.read(&dir.join(format!("pages/{id}.json"))).unwrap(), b"{\"theirs\":true}");
 }
@@ -580,7 +589,7 @@ impl Twins {
     fn fold(&mut self, history: &crate::history::History, label: &str) -> Changeset {
         let committed = history.committed();
         let changes = self.folded.touched(&self.base, committed, &history.changes_since(self.rev), &history.rows_since(self.rev)).unwrap();
-        let done = self.folded.commit_folded(&changes, None, &fold::Retry::default()).unwrap();
+        let done = self.folded.commit_folded(&changes, None, &fold::Retry::default(), None).unwrap();
         assert_eq!(done.foreign, 0, "{label}");
         self.saved.save(committed).unwrap();
         let (a, b) = (project_files(&self.fs, &self.dirs.0), project_files(&self.fs, &self.dirs.1));
@@ -716,4 +725,34 @@ fn device_rows_changed_beside_the_ops_are_written() {
     let whole = Changeset::between(Some(&old), &new).unwrap();
     let touched = Changeset::touched_in(&old, &new, &cable_set, &no_rows, &storage::nothing_present).unwrap();
     assert!(effect(&touched, &old) == effect(&whole, &old), "no device op");
+}
+
+/// The files of a fold that stopped right after its save journal was written: the page `id`
+/// as `new` has it waits beside its place.
+fn stopped_fold(fs: &fsys::MemoryFs, dir: &Path, id: u64, old: &[u8], new: &[u8]) {
+    let page = format!("pages/{id}.json");
+    let hash = storage::stamps::hash;
+    let entry = serde_json::json!({"write": [page], "remove": [], "blake3": [hash(new)], "before": [hash(old)], "removed": []});
+    fs.write(&dir.join(format!("{page}.tmp")), new).unwrap();
+    fs.create_dir_all(&dir.join(fold::DIR)).unwrap();
+    fs.write(&dir.join(fold::JOURNAL), &serde_json::to_vec(&entry).unwrap()).unwrap();
+}
+
+#[test]
+fn a_full_save_finishes_a_stopped_fold_first() {
+    let fs = fsys::MemoryFs::shared();
+    let mem: Fs = fs.clone();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    ProjectFolderStore::create_in(&mem, &manifest, &demo_project()).unwrap();
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    let old = store.load().unwrap().project;
+    let id = old.pages[1].id;
+    let mut new = old.clone();
+    new.pages[1].name.push_str(" (stopped)");
+    let page = format!("pages/{id}.json");
+    stopped_fold(&fs, dir, id, &fs.read(&dir.join(&page)).unwrap(), &storage::split(&new).unwrap()[&page]);
+    // No file waits for the next open, which would put it over what the save wrote.
+    let _ = store.save(&old);
+    assert!(!fs.exists(&dir.join(fold::JOURNAL)) && !fs.exists(&dir.join(format!("{page}.tmp"))));
 }

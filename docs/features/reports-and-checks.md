@@ -173,7 +173,7 @@ column and row at the text.
 **Stamp**: a large text across every page that follows the revision workflow, e.g.
 DRAFT while a revision is prepared, FOR APPROVAL in review, nothing (or AS BUILT) when
 released (*Forms › Title blocks › Stamp*, `set_stamp`).
-**Company library**: the project's own title blocks, report schemes and plot frames are
+**Company library**: the project's own title blocks, report schemes, report definitions and plot frames are
 published to the parts server and loaded into other projects (*Title blocks › Company
 library*, `parts_company_forms` (`publish`); publishing needs the
 right to edit catalogs); plot frames a standard of the project has are left out of a load
@@ -181,6 +181,7 @@ and named. Report forms choose the columns, their order (command `move_report_co
 built-in reports), the heading and
 the rows per report page, the alignment of each column, columns summed in a total row
 below the last row (with the unit of their values) and shaded every second row.
+**Report definitions** (roadmap 3.20, first step): a report made of formats – the objects of one kind (pages, devices, functions, cables or parts) that a filter keeps, sorted by formats, with a column per format; a column marked optional is left out when it is empty in every row. Group formats make one row of all objects that give the same values; a column then shows the value of the first of them or an aggregate (`count`, `sum`, `min`, `max`, `avg`, or `list` of the different values), and a total row can follow. A row leads to its page, function, device (its main function) or cable (its definition line); a column marked `tags` holds device tags, one marked `device_links` lists tags that link to their devices on report pages. `define_report` stores a definition in the project (one of the same name is replaced), `list_report_definitions` lists them and `delete_report` deletes one that no report block or page uses; every stored definition is a report of its name in the *Reports* pane, `list_reports`, `report --kind`, report pages and report blocks. A definition can name a code step of a plugin (`code`, listed by `list_report_steps`) that turns its table into the table shown, for what formats cannot express; without that plugin, or when the step fails, the report says so and its report blocks keep their pages; it never shows the table without the step. A definition of a newer version (an unknown object kind or aggregate) is kept as it is and says so too. `run_report_definition` runs one given as JSON without storing it (and without its code step); the table of contents runs from a definition with the same rows as the built-in report.
 **Graphical forms**: a report form of the terminal, cable or plug diagram or the PLC
 assignment can switch to its graphical form – the strip drawn with a box per terminal (levels marked), end
 brackets and end plates, jumper bridges and the external and internal targets with
