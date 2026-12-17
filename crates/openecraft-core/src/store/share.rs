@@ -274,6 +274,11 @@ impl Admit {
         Admit { fs, dir, known: Arc::default(), ttl: ADMIT_CACHE }
     }
 
+    /// The file system of the admissions, whose clock the host keeps its time by.
+    pub(crate) fn file_system(&self) -> &Fs {
+        &self.fs
+    }
+
     /// Whether `token` ([`Admission::token`]) is the admission of a guest of the session; none
     /// when its file cannot be read now other than because it is not there (the share fails for
     /// a moment) and was not read before: neither, the host answers nothing and the guest asks
