@@ -1616,14 +1616,14 @@ pub struct SymbolInst {
     #[serde(skip_serializing_if = "stored_default")]
     pub pins: Vec<String>,
     /// Stable numbers of the connection points, one per symbol pin (roadmap 2.43,
-    /// [`crate::points`]); empty: 1, 2, 3 … in the order of the pins.
+    /// module `points`); empty: 1, 2, 3 … in the order of the pins.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub point_ids: Vec<u32>,
     /// The highest connection point number given out, so that the number of a dropped point
     /// is not given again; 0: none beyond the points there are.
     #[serde(skip_serializing_if = "is_zero")]
     pub point_max: u32,
-    /// Logic attributes set on connection points, by point number ([`crate::points::ATTRIBUTES`]).
+    /// Logic attributes set on connection points, by point number (`points::ATTRIBUTES`).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub point_values: BTreeMap<u32, properties::Values>,
     /// Tag block placed by hand: position of its top-left corner relative to `pos`.

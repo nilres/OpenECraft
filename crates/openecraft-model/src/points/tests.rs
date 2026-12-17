@@ -33,6 +33,7 @@ fn points_are_numbered_in_pin_order_and_keep_their_numbers_when_pins_go_and_come
     s.pins.truncate(2);
     assert!(s.point_values.is_empty(), "the values of a dropped point go with it");
     assert_eq!(s.point_max, 3);
+    assert_eq!((s.point_id(2), s.pin_of_point(3)), (4, None), "a pin added before the next fit does not take the dropped number");
     // A new third point gets a number never given before.
     assert!(s.fit_points(3).is_empty());
     assert_eq!((0..3).map(|pin| s.point_id(pin)).collect::<Vec<_>>(), [1, 2, 4]);

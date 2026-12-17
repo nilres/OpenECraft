@@ -102,7 +102,8 @@ impl SymbolInst {
             _ => 0,
         };
         let in_order = ids.iter().enumerate().all(|(i, id)| *id as usize == i + 1);
-        self.point_ids = if in_order { Vec::new() } else { ids };
+        // Once a number was dropped, the list stays, so a pin added before the next fit cannot take it.
+        self.point_ids = if in_order && self.point_max == 0 { Vec::new() } else { ids };
         let kept: HashSet<u32> = (0..n).map(|pin| self.point_id(pin)).collect();
         self.point_values.retain(|id, _| kept.contains(id));
         dropped
