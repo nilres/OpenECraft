@@ -26,6 +26,12 @@ impl SymbolInst {
         self.function != 0
     }
 
+    /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
+    /// wrongly: a further placement, or an auxiliary function.
+    pub fn newest_format(&self) -> bool {
+        self.is_placement() || self.auxiliary
+    }
+
     /// What the symbol is in the evaluation: the function of its definition, an overview
     /// for a further placement, or an auxiliary function where the symbol of a main function is
     /// not the main function of its device ([`SymbolInst::auxiliary`]).

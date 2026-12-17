@@ -531,6 +531,31 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
     }
 }
 
+/// So is one with a further placement or an auxiliary function: 0.1.6 would take the placement
+/// for a function of its own.
+#[test]
+fn a_project_with_further_placements_is_written_in_the_newest_format() {
+    use crate::model::{options, page_templates::PageTemplate, revision, SymbolInst};
+    use std::sync::Arc;
+    let symbol = SymbolInst { id: 900_001, sym: "coil".into(), tag: "-K1".into(), ..Default::default() };
+    let mut plain = Project::default();
+    plain.pages[0].symbols.push(symbol.clone());
+    assert_eq!(plain.file_format(), FORMAT);
+    for symbol in [SymbolInst { id: 900_002, function: 900_001, ..symbol.clone() }, SymbolInst { id: 900_002, auxiliary: true, ..symbol }] {
+        let mut held = vec![("page", plain.clone()), ("parked symbol", plain.clone()), ("revision", plain.clone()), ("page template", plain.clone())];
+        held[0].1.pages[0].symbols.push(symbol.clone());
+        let pages = held[0].1.pages.clone();
+        held[1].1.model_options.options.push(options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: pages[0].id, index: 0, item: options::Item::Symbol(Box::new(symbol.clone())), order: Vec::new() }], ..Default::default() });
+        held[2].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(pages)), ..Default::default() });
+        let mut template = PageTemplate { name: "T".into(), ..Default::default() };
+        template.content.symbols.push(symbol);
+        held[3].1.page_templates.push(template);
+        for (at, prj) in held {
+            assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
+        }
+    }
+}
+
 /// The wire numbers of an older file are on points once it is open: the project is stamped with
 /// the format it is then written in.
 #[test]
