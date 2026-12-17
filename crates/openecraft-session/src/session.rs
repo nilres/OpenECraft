@@ -680,10 +680,10 @@ impl Session {
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
         // What the folder of the project before lacks goes there first, with the last steps of its
         // guests. The same folder opened again was read without it: it is read once more.
-        self.leave_host();
+        let left = self.leave_host();
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
         let same = file_name.is_some() && here(&self.fs) == here(&fs) && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
-        if self.fold_committed() && same {
+        if (self.fold_committed() || left) && same {
             if let Some(loaded) = self.stored_at.as_deref().and_then(|m| self.folder(m).and_then(|f| f.load()).ok()) {
                 prj = loaded.project;
             }
