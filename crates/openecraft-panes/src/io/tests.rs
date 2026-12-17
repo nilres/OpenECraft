@@ -140,14 +140,14 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
 
 #[test]
 fn a_project_of_a_newer_format_is_not_opened() {
-    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::NEWEST_FORMAT;
     let newer = NEWEST_FORMAT + 1;
     let refused = |err: Option<String>| {
         let err = err.expect("refused");
         assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
     };
     let prj = demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {newer},"), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {newer},"), 1);
     refused(open_project("plant.oec", text.as_bytes()).err());
     // A project folder on disk.
     let dir = temp_dir("io-newer");
@@ -228,9 +228,9 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
     assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), folder::save_stopped());
     // A project file is written whole, an archive as an archive.
-    let file = WebTarget::File { handle, archive: false };
+    let file = WebTarget::File { handle, archive: false, format: 8 };
     assert!(matches!(file.write(&edited, || Ok(Vec::new())).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
-    let archive = WebTarget::File { handle, archive: true };
+    let archive = WebTarget::File { handle, archive: true, format: 8 };
     assert!(matches!(archive.write(&edited, || Ok(b"PK".to_vec())).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
 }
 
@@ -247,10 +247,10 @@ fn a_browser_save_beside_an_index_another_program_rewrote_is_refused() {
 
 #[test]
 fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
-    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+    use openecraft_core::model::NEWEST_FORMAT;
     let dir = temp_dir("io-save-newer");
     let file = dir.join("plant.oec");
-    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let newer = demo_project().to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     std::fs::write(&file, &newer).unwrap();
     let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None, None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");
@@ -400,6 +400,16 @@ fn save_as_oec_of_a_drawing_that_cannot_be_read_fails_and_writes_nothing() {
     let err = write_project(&FileIo::default(), &file.display().to_string(), &loaded, &mut None, None).unwrap_err();
     assert!(err.contains(&openecraft_core::storage::graphics::path(loaded.pages[0].id)), "{err}");
     assert!(!file.exists(), "no file written");
+}
+
+#[test]
+fn a_project_folder_is_read_beside_the_window_and_a_file_at_once() {
+    let dir = temp_dir("io-beside");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &demo_project()).unwrap();
+    assert!(reads_beside(&manifest.display().to_string()));
+    assert!(!reads_beside(&dir.join("plant.oec").display().to_string()));
+    assert!(!reads_beside("drawing.dxf"));
 }
 
 #[test]

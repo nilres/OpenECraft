@@ -270,7 +270,7 @@ project; using a separate updated CLI does not give an older editor these featur
 | --- | --- |
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes are data only, no request follows) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` optional; `page` alone points at the page, a page the project does not have at nothing. A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator"}]}` – `page` / `item` / `objects` / `discriminator` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – asked only of a plugin with `"report_source": true`: the reports it offers for this project, each run with `report` like a fixed one; a name a fixed report already has, or one that is not snake_case, is left out, and an error lists none |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – asked only of a plugin with `report_steps`: the table of a report definition that names the step, translated headers, `targets` one per row (`null`: none); the answer is the table shown, read like the answer to `report`; `widths` (relative column widths), `sum_rows` (how many of the last rows are totals, not data), `not_summed` (columns whose value there is no sum), `tag_columns` (columns of device tags) and `device_link_columns` (columns whose tags link to their devices) are optional: left out, those of the request stay when the headers are the same |
@@ -315,7 +315,10 @@ cannot change it.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
-does not know it). `required` defaults to `true`.
+does not know it). `required` defaults to `true`. A parameter may also declare
+`values` (the fixed set a text may take), `minimum` and `maximum` (of a number)
+and a `default`; the host checks them and shows them in the JSON Schema of the
+tool (`enum`, `minimum`, `maximum`, `default`).
 
 A device model of `device_models` is data: the `symbols` (keys) it stands for, the
 `kind` of function as in the parts (`Coil`, `Signal`, `No`, …), the `drive` (`none`,
@@ -334,6 +337,8 @@ A command that answers with an error leaves the project unchanged, also in the e
 and the MCP server.
 
 The structure identifiers are in the text form in `project.structures` (`entries` per aspect, as in a structure template file), without the hidden ids of their levels. The host carries the ids over to the project a command answers with, by aspect and identifier; a project answered with `segments` rows works too. An entry may have a `sort_key`, the manual place of the identifier among those of its level (`move_structure`): optional, base-62 characters (`0-9A-Za-z`) not ending in `0`, compared in plain byte order (`"10"` comes before `"2"`); identifiers with a key come before those without, which follow by text, and a level with a key that breaks these rules gets new keys at its next move. A plugin that leaves the keys out keeps the order the host had. `API_VERSION` stays the same.
+
+The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
@@ -365,7 +370,7 @@ runs again only when its slice of the project (what `read` returns) changes; `.c
 after `reg.check(…)` makes one that runs again only when those areas change. The title of a tool is its name as words (`set_spares`: *Set spares*).
 
 `needs_project` of a command is `false` for one that reads no project, only data of its own
-(the shipped library, as `library_items` does): the editor (File › Start), the command line and
+(the shipped library, as `library_items` does): the editor (without an open project), the command line and
 the MCP server run it before a project is open, on an empty project that is then thrown away;
 the default is `true`. Only a command with the effect `read` may say so: a plugin that declares
 it for another command is refused when it is loaded, so that no change is lost without a word.
@@ -573,15 +578,27 @@ them for builds that do not know the binding, and a point without a line is boun
 place when the project is opened. Moving, stretching, bending or rerouting the wire, splitting it
 by an inserted symbol and joining it with a wire in line keep the point on its piece of
 the line; a point on no line is reported by the check `orphan_definition_point`.
-`targets`, `from`, `to` and `fixed` are kept in the file; nothing sets them or acts on them yet.
+`targets` is kept in the file, nothing acts on it yet; `fixed` marks a number set by hand.
 `place_definition_point` places a point by `line` and `t` (refused outside 0 to 1 or for a
-wire not on the page); it takes the values of `add_connection_definition`.
-The number of a connection is read from its definition points (the lowest ID first) before
-its wires: placing or changing a point puts its other values onto the wires
-and takes other numbers off them (`wires_changed` counts the wires), but does not write its
-own there, and `update_wire number=` sets the number of the points of the wire's connection
-too. `get_page`, `trace_wire_routes` and `update_wire` answer the number of the points; in
-the project an external plugin gets it is at the points (`conn_defs`), not at the wires.
+wire not on the page); it takes the values of `add_connection_definition`. With `line` 0
+it places a point on no line that pre-plans the connection between `from` and `to`, two
+connection points written `<symbol id>:<pin>` (refused for an unknown one or the same one
+twice): `list_connections` lists that connection with the values of the point and no
+`wires` while no drawn connection has its key, and a point whose connection point is gone
+is reported by `orphan_definition_point`. Planning the same connection again
+changes its point; a planned point whose connection is drawn is reported by
+`conflicting_definition_points`. Automatic numbering does not give its number to
+another connection.
+The number of a connection is on its definition points (placed points first: on a
+connection between two connection points the one nearer its source along the wires, else
+the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
+connection whose placed points give different values (it replaces the check
+`connection_definitions`). On its wires there is no number: placing or changing a point puts its other values onto the
+wires (`wires_changed` counts them) but not its number. `update_wire number=` and wire
+numbering write the number onto the points of the connection; a connection without one gets
+a point placed for its number (`hidden: true`, drawn only as the wire number). The wire
+numbers of an older file move onto such points when it is opened.
+`get_page`, `trace_wire_routes` and `update_wire` answer the number of the points.
 When `route_traced` is false, the wire list is the existing net-wide property scope,
 not a demonstrated point-to-point path. Explicit-junction pages keep wire-local
 vertices separate until a valid endpoint, junction or directional pin contact joins
@@ -980,8 +997,10 @@ the automatic reference text; ordinary symbols retain automatic annotations.
 Library/ghost previews without project context leave the reference row empty.
 
 The shared `list_cross_references` command returns each function's `id`, `page`,
-`tag`, multiline `text` and `references` (text and target page, null for missing
-targets). Optional `id` and `page` filters use native symbol IDs and page names.
+`tag`, multiline `text` and `references` (`text`, target `page`, null for missing
+targets, and `id`, the symbol it leads to, null for a linked fluid device). A function
+drawn more than once lists its further placements after the other functions, by
+representation type (one of each with `first_only`); a placement refers to its function. Optional `id` and `page` filters use native symbol IDs and page names.
 The property is also available through `get_properties` and property pickers;
 `set_properties` rejects attempts to freeze its computed value.
 
@@ -1006,6 +1025,10 @@ System dictionary (roadmap 3.11): a dictionary shared by all projects of a compu
 Placed property texts: the command `remove_placed_property` (`id`, `key`) of the built-in plugin `properties` removes the text of the key, every copy of it, and answers `removed` and `placed`; a key not placed at the symbol and a key another text of the symbol is docked to are refused. `get_page` lists the `placed_properties` of each symbol: `key`, `dx`, `dy`, `size`, `hidden` and `dock_to`. `place_property` and `remove_placed_property` ignore blanks around `key`. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 Further placements: a symbol that shows a function drawn elsewhere (roadmap 2.19) has `placement_of`, the item id of the symbol of that function, in `get_page`; its `label` and `function_text` are those of the function. `update_symbol` with `label` or `function_text` and the property commands change the function, and are refused where it is drawn on a released page.
+
+Placement operations (roadmap 2.19): the built-in plugin `drawing` has five commands for the symbols of a device. `id` is the item id of a symbol; `list_placements` gives for each symbol also `function`, the id of the symbol that holds its function, and `main`, whether that function is the main function of the device or could be it. `place_function` (`id`, `page`, `symbol`, `x`, `y`, optional `rotation` and `mirror`) draws the function of `id`, a function or one of its placements, once more. The new symbol is a further placement and has to be a single-line or overview symbol; on an overview page any symbol but a P&ID one will do. A function drawn only in single-line takes its multi-line symbol on a schematic page: the new symbol is the function then and the old one its placement, and the answer says so in `function_moved` (`from`, `to`). It refuses this where another symbol has the main function of the device (an auxiliary function stays auxiliary beside it), where the only main function would become a contact, and for a P&ID symbol. `move_placement` (`id`, `x`, `y`, optional `page`) moves a symbol, also to another page; it keeps its id, its tag and its links, and the wires of the page it leaves stay there. Both refuse a graphics page, a representation type that is not active and a second placement of a type other than `overview`; `move_placement` also keeps the function itself off an overview page, unless its symbol is an overview symbol, and the only main function of a device, drawn in single-line. `replace_symbol` (`id`, `symbol`) exchanges the symbol for one with the same number of connection points and refuses another number, which `update_symbol` takes; a further placement stays one with both. An exchange that changes the representation type is checked like a move and refused where it would leave the device without a main function. These three answer with the symbol, its `page` and its representation type (`type`), the first two also with `wires_cut` when the symbol was put into wires. `remove_placement` (`id`) removes a symbol and answers with `removed`, `tag` and `function`, the symbol that holds the function now, or `null` when the function is gone with its only symbol. It refuses the only placement of the main function; an overview or an item of the panel layout does not count as another one. `set_main_function` (`id`) makes the function the main function of its device: its other symbols of a main function become auxiliary functions. It answers with `tag`, `main` and `auxiliary` (their ids), and refuses a function that is in no representation that can hold the main function and, beside other functions, a symbol that draws no main function, such as a contact. A device left with auxiliary functions alone (its main function deleted or given another tag, a copy) gets the first of them as its main function. All five refuse a symbol that belongs to no device, a rail, a duct or another panel item that is no device and a change on a released page. The representation type follows from the page and the symbol. The project setting `project.active_representation_types` lists the active types, their keys separated by commas (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, …; empty: all), and refuses an unknown key; the check `representation_types` warns of symbols of devices drawn in another type. When a function passes to another symbol, by `remove_placement`, `place_function` or the deletion of its symbol, that symbol with its own item id is the function from then on: read the id from the answer or from `list_placements` again. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+Placements in the panel layout (roadmap 2.19): a panel item of a whole device is the placement `panel_2d` of the main function of its device. `list_placements` gives `function` and `main` for it too; `function` is `null` for one terminal or one article placed by itself and for a device without a main function. Nothing is stored for this: after `set_main_function` the item belongs to the new main function, and `rename_device` renames the item with the device. `place_function` with `enclosure` (optional `face`) instead of `page` and `symbol` places the device of the main function `id` there (`id` may also be a panel item of a whole device: it stands for its function), with the article and the size from its parts, and answers with the item, its `enclosure`, `type` and `function`. It refuses a function that is not the main one, a device already in the panel layout (also with its device group or its valve), a room, and `page`, `symbol`, `rotation` or `mirror` beside `enclosure`. `remove_placement` takes the item `id` of a device out of the panel layout; what is mounted on it stays. Its `function` is the function the item showed, which stays in the schematic, or `null` where `list_placements` gives `null`. `move_placement`, `set_main_function` and `replace_symbol` refuse a panel item: `set_panel_item` moves it. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Ordered standards
 
@@ -1054,7 +1077,7 @@ their own file would have. The addition is backwards compatible; `API_VERSION` i
 
 ### Page types
 
-Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place; a change that the pages of the type could not take is refused); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. The netlist takes only the pages of an `analysed` type. The additions are backwards compatible; `API_VERSION` is unchanged.
+Every page has a page type, a library item (kind `page_type`) that decides how the page behaves: `list_page_types` lists the built-in types (one per page kind: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) and those of the project with `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` and `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) adds or changes a type of the project based on a built-in one (a new type starts with the flags of its base; a type with the key of a built-in one takes its place; a change that the pages of the type could not take is refused); `set_page_type` (`page`, `type`) gives a page a type based on the built-in type of its kind and refuses a graphic type for a page with functions. The netlist, the device index, the cross references and the numbering take only the pages of an `analysed` type; on other schematic and overview pages only the single-line and overview symbols belong to their devices. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Source and target of connections
 

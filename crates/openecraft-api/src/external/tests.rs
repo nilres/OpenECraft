@@ -95,6 +95,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     { "message": "hint" },
                     { "message": "page only", "page": 1 },
                     { "message": "no such page", "page": 999 },
+                    { "message": "pair 12", "page": 0, "item": 7, "objects": [3], "discriminator": "pair" },
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
@@ -144,6 +145,10 @@ fn external_plugins_answer_json_requests() {
     // A page without item points at the page; a page the project lacks at nothing.
     assert_eq!(issues[2].target, Some((1, 0)));
     assert_eq!(issues[3].target, None);
+    // Further objects and a discriminator make the key: the text does not.
+    assert_eq!((issues[4].object_ids(), issues[4].discriminator.as_deref()), (vec![3, 7], Some("pair")));
+    assert!(issues[4].finding_key().ends_with(":3+7"), "{}", issues[4].finding_key());
+    assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(table.rows, [["Plant 7"]]);
@@ -541,7 +546,7 @@ fn a_project_a_plugin_answers_with_goes_on_as_the_working_copy_that_was_sent() {
     sent.work_as(&openecraft_core::working_copy::Computer::new(|| 1), "p", 4);
     let given = sent.new_id();
     // The plugin's answer is read like a project file: as client 0.
-    let mut prj = answered_project(&sent, &sent.to_json()).unwrap();
+    let mut prj = answered_project(&sent, serde_json::from_str(&sent.to_json()).unwrap()).unwrap();
     assert_eq!((prj.client, &prj.clients), (sent.client, &sent.clients));
     assert_eq!(prj.new_id(), given + 1);
 }
@@ -850,7 +855,7 @@ fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
     let mut prj = Project::default();
     prj.info.name = "line".into();
     let args = json!({ "kind": "of_line" });
-    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    (crate::output::find("report").unwrap().run)(&p, Some(&mut prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
     assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
 }
 
@@ -993,7 +998,10 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
                     rows.push(json!(["Parts", req["project"]["parts"].as_array().map_or(0, |p| p.len()).to_string()]));
                     let mut targets = req["targets"].as_array().unwrap().clone();
                     targets.push(Value::Null);
-                    json!({ "headers": req["headers"], "rows": rows, "targets": targets })
+                    // A row may not have more values than the table has columns.
+                    let mut headers = req["headers"].as_array().unwrap().clone();
+                    headers.push(json!("Count"));
+                    json!({ "headers": headers, "rows": rows, "targets": targets })
                 }
                 _ => json!({}),
             })

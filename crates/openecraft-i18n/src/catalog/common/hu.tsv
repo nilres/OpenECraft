@@ -504,7 +504,6 @@ OK	OK
 Off	Ki
 On	Be
 Only rows containing this text	Csak az ezt a szöveget tartalmazó sorok
-Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only web and e-mail addresses (http, https, mailto) are links	Csak webes és e-mail-címek (http, https, mailto) lehetnek hivatkozások
 Open the dialogs again that were open at exit in the reopened project	Az újra megnyitott projektben a kilépéskor nyitva lévő párbeszédablakok újbóli megnyitása
 OpenECraft	OpenECraft
@@ -605,6 +604,7 @@ Previous page	Előző oldal
 Price	Ár
 Price unit	Áregység
 Privacy	Adatvédelem
+Problem	Probléma
 Problems	Problémák
 Process engineering	Folyamattechnika
 Product	Termék
@@ -769,7 +769,6 @@ Stand-offs	Távtartók
 Standard	Szabvány
 Standards	Szabványok
 Start	Kezdés
-Start page	Kezdőlap
 Started	Elkezdve
 State	Állapot
 Status	Állapot
@@ -880,6 +879,7 @@ Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
 Unknown property: {}	Ismeretlen tulajdonság: {}
 Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
+Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens

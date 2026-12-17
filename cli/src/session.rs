@@ -29,7 +29,7 @@ pub enum Upgrade {
     Agreed,
     /// `open_project` without `upgrade`: it is not written; opening it with `upgrade` agrees.
     Ask,
-    /// `--project`, which has no way to agree: `convert_project` upgrades the file.
+    /// `--project` without `--upgrade`: `convert_project` upgrades the file.
     Convert,
 }
 
@@ -70,6 +70,9 @@ pub struct Session {
     /// The file the project was read from when opening converted it from an older format:
     /// it is written over only with consent, after a backup of it (D-R5).
     older: Option<Older>,
+    /// Whether the file of the project may be raised to the newest file format when a change
+    /// needs it; none for a file this session wrote first, which is no older project.
+    raise: Option<Upgrade>,
     /// Files of the project folder changed since this app last wrote it, as [`Session::open`]
     /// or a save that met changes of another program found them (a git merge or pull): the
     /// project data is to be checked.
@@ -83,6 +86,8 @@ pub struct Session {
     /// Tools the MCP server offers: names or prefixes ending in `*`; empty = all
     /// (`OPENECRAFT_MCP_TOOLS`).
     pub mcp_tools: Vec<String>,
+    /// `OPENECRAFT_MCP_TOOLS` was set: the offer is a boundary, not only a short list.
+    pub mcp_tools_restricted: bool,
     /// Folder the files of the MCP tools must be in; `None` = anywhere (the command
     /// line). See `mcp::root_from_env`.
     pub mcp_root: Option<PathBuf>,
@@ -133,12 +138,14 @@ impl Session {
             #[cfg(test)]
             analyses: 0,
             older: None,
+            raise: Some(Upgrade::Ask),
             changed: Vec::new(),
             warnings: Vec::new(),
             server,
             vault,
             plugins,
             mcp_tools: Vec::new(),
+            mcp_tools_restricted: false,
             mcp_root: None,
             templates: None,
             origin: openecraft_core::engine::Origin::Cli,
@@ -158,6 +165,8 @@ impl Session {
         let vault = std::mem::replace(&mut self.vault, Vault::new(Box::new(Http)));
         let mut run = Session::with(server, vault, std::mem::take(&mut self.plugins));
         run.templates = self.templates.clone();
+        run.mcp_tools = self.mcp_tools.clone();
+        run.mcp_tools_restricted = self.mcp_tools_restricted;
         run.mcp_root = self.mcp_root.clone();
         run.origin = self.origin;
         run
@@ -278,6 +287,7 @@ impl Session {
         self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
+        self.raise = Some(Upgrade::Ask);
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
             (key, registered)
@@ -342,6 +352,7 @@ impl Session {
             }
             (conv, is_archive)
         };
+        self.raise = Some(upgrade);
         // An archive is never written over.
         if conv.converted() && !is_archive {
             self.older = Some(Older { path: file, conv: conv.clone(), upgrade });
@@ -350,8 +361,26 @@ impl Session {
     }
 
     /// Before `target` is written: when it is the file of an older format the project was
-    /// read from, refuses without consent, otherwise keeps the original beside it first.
+    /// read from, or one the project now raises to the newest format, refuses without consent,
+    /// otherwise keeps the original beside it first.
     fn keep_original(&mut self, target: &Path) -> Result<(), String> {
+        self.keep_older(target)?;
+        let Some(from) = self.raised_from(target) else { return Ok(()) };
+        match self.raise {
+            None => Ok(()),
+            Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()),
+            Some(_) => Err(not_raised(target, from)),
+        }
+    }
+
+    /// The format of the file of the project at `target` when writing it raises that to the newest one.
+    fn raised_from(&self, target: &Path) -> Option<u32> {
+        self.path.as_deref().filter(|p| same_file(p, target))?;
+        openecraft_core::store::raised_from(&openecraft_core::fsys::Native, target, self.project.as_ref()?)
+    }
+
+    /// [`Session::keep_original`] for a file opening converted from an older format.
+    fn keep_older(&mut self, target: &Path) -> Result<(), String> {
         let Some(o) = self.older.as_ref().filter(|o| same_file(&o.path, target)) else { return Ok(()) };
         if o.upgrade != Upgrade::Agreed {
             return Err(self.not_written().unwrap_or_default());
@@ -364,7 +393,10 @@ impl Session {
     /// Why the file of an older format the project was read from is not written, and what
     /// agrees to it; none when it may be written.
     pub fn not_written(&self) -> Option<String> {
-        let o = self.older.as_ref()?;
+        let Some(o) = self.older.as_ref() else {
+            let path = self.path.as_deref().filter(|_| !matches!(self.raise, None | Some(Upgrade::Agreed)))?;
+            return self.raised_from(path).map(|from| not_raised(path, from));
+        };
         let name = o.path.display();
         match o.upgrade {
             Upgrade::Ask => Some(tr_fmt!("{} is in the older file format {} and is not written: open it or save it with upgrade to write it in format {} (the original is kept beside it)", name, o.conv.from, FORMAT)),
@@ -383,6 +415,9 @@ impl Session {
     /// Agrees that the file of an older format the project was read from is written over
     /// (`save_project` with `upgrade`): the changes made since opening it stay.
     pub fn agree_upgrade(&mut self) {
+        if self.raise.is_some() {
+            self.raise = Some(Upgrade::Agreed);
+        }
         if let Some(o) = &mut self.older {
             o.upgrade = Upgrade::Agreed;
         }
@@ -414,6 +449,17 @@ impl Session {
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
         self.keep_original(&path)?;
+        // Another file than the one it was read from: the project is this session's there.
+        let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
+        let saved = self.write_to(path, synced)?;
+        if new {
+            self.raise = None;
+        }
+        Ok(saved)
+    }
+
+    /// Writes the project to `path` ([`Session::save`]): as `synced`, if its devices got their ids.
+    fn write_to(&mut self, path: PathBuf, synced: Option<Project>) -> Result<PathBuf, String> {
         let prj = synced.as_ref().or(self.project.as_ref()).ok_or_else(no_project)?;
         // The record of the counter before the files that hold the new ids: without it they are not written.
         self.keep_counter_of(prj)?;
@@ -572,7 +618,7 @@ impl Session {
     /// first: the folder it was copied from goes on with it. Returns the new ID.
     pub fn new_project_id(&mut self) -> Result<String, String> {
         if let Some(path) = self.path.clone() {
-            self.keep_original(&path)?;
+            self.keep_older(&path)?;
         }
         let id = copies::renew(self.path.as_deref(), || self.keep_counter())?;
         self.work_on_copy();
@@ -664,10 +710,15 @@ impl Session {
     /// The history of the library items of the open project folder, read now; none for a
     /// project that is not in a folder.
     pub fn library_history(&self) -> Option<openecraft_core::store::history::LibraryHistory> {
-        let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
-        let mut history = openecraft_core::store::history::library(&openecraft_core::fsys::Native, manifest.parent()?);
+        let mut history = openecraft_core::store::history::library(&openecraft_core::fsys::Native, &self.folder()?);
         history.unsaved = self.unsaved() || self.writer.pending() > 0;
         Some(history)
+    }
+
+    /// The project folder of the open project; none for a project that is not in one.
+    pub fn folder(&self) -> Option<PathBuf> {
+        let manifest = self.path.as_deref().filter(|p| layout::is_manifest(p) && p.is_file())?;
+        manifest.parent().map(Path::to_path_buf)
     }
 
     /// What the check of the history of the open project folder finds
@@ -897,6 +948,11 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
     let r = f(h);
     h.origin = own;
     r
+}
+
+/// Why the project at `path`, of the format `from`, is not written in the newest one.
+fn not_raised(path: &Path, from: u32) -> String {
+    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, openecraft_core::model::NEWEST_FORMAT)
 }
 
 fn no_project() -> String {

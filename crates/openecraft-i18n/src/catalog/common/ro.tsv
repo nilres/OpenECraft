@@ -502,7 +502,6 @@ OK	OK
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
-Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
@@ -603,6 +602,7 @@ Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
 Privacy	Confidențialitate
+Problem	Problemă
 Problems	Probleme
 Process engineering	Inginerie de proces
 Product	Produs
@@ -766,7 +766,6 @@ Stand-offs	Distanțiere
 Standard	Standard
 Standards	Standarde
 Start	Start
-Start page	Pagina de start
 Started	Început
 State	Stare
 Status	Stare
@@ -877,6 +876,7 @@ Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
 Unknown report scheme: {}	Schemă de raport necunoscută: {}
+Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
 Unknown segment	Segment necunoscut

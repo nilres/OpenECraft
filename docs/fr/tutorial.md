@@ -20,10 +20,12 @@ ci-dessous peuvent y être essayées.
 - *Fichier › Nouveau › Nouveau projet* démarre un projet vide avec une page de schéma ;
   les modèles en dessous partent d'un modèle intégré (cadres de style IEC ou NFPA,
   structure, potentiels) et *À partir d'un fichier modèle…* de n'importe quel projet
-  enregistré. *Fichier › Départ*, sur lequel l'éditeur
+  enregistré. La **page d'accueil**, un onglet à côté de la page sur lequel l'éditeur
   s'ouvre, montre les mêmes choix, les projets ouverts en dernier à côté des projets de
-  démonstration et d'exemple et les projets du serveur de projets (*Fichier › Paramètres
-  › Au démarrage* rouvre plutôt le dernier projet).
+  démonstration et d'exemple, les chapitres de ce tutoriel et les nouveautés (*Fichier ›
+  Paramètres › Au démarrage* rouvre plutôt le dernier projet et désactive la page
+  d'accueil). *Fichier › Ouvrir le projet* liste les projets récents selon le jour de leur
+  dernière ouverture et les projets du serveur de projets.
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
@@ -50,7 +52,7 @@ ci-dessous peuvent y être essayées.
   qu'un plantage au milieu peut laisser un mélange d'anciens et de nouveaux fichiers ;
   gardez une copie ou utilisez git. Avant la première modification d'un jour, le dossier
   garde une sauvegarde de ses fichiers de projet, `backup.oecz` (elle s'ouvre comme toute
-  archive ; celle prise par une autre version est gardée sept jours). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification, comme celle après un git checkout ou pull, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde. Un dossier dans
+  archive ; celle prise par une autre version est gardée sept jours). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. L'éditeur le garde à côté de sa fenêtre, si bien que ni l'ouverture ni une modification ne l'attendent : après les modifications écrites dans le dossier au plus une fois par minute et à sa fermeture, toujours le projet tel que les fichiers le contiennent, jamais une modification pas encore écrite ; il lit aussi un dossier à côté de sa fenêtre. La première ouverture après un git checkout ou pull, ou après des modifications que l'éditeur n'a pas gardées, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde. Un dossier dans
   lequel une fusion git a laissé un fichier avec les deux versions, ou un fichier qui
   n'est pas du JSON valide, n'est pas ouvert : le message nomme le fichier et la date de
   la sauvegarde. Si des fichiers ont changé depuis la dernière écriture de l'application
@@ -58,8 +60,8 @@ ci-dessous peuvent y être essayées.
   avertit ; *Projets › Vérification › Vérifier le projet* les montre et les répare. La version web garde son fichier unique.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
-  d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit
-  ouvert ou commencé.
+  d'armoire et outils : leurs panneaux restent vides à leur place, la page d'accueil
+  devant, jusqu'à ce qu'un projet soit ouvert ou commencé.
 
 ## 2. Pages et structure
 

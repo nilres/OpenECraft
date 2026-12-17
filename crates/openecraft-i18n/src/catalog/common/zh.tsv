@@ -497,7 +497,6 @@ OK	OK
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
-Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
 OpenECraft	OpenECraft
@@ -598,6 +597,7 @@ Previous page	上一页
 Price	价格
 Price unit	价格单位
 Privacy	隐私
+Problem	问题
 Problems	问题
 Process engineering	过程工程
 Product	产品
@@ -760,7 +760,6 @@ Stand-offs	支座
 Standard	标准
 Standards	标准
 Start	开始
-Start page	开始页
 Started	已开始
 State	状态
 Status	状态
@@ -871,6 +870,7 @@ Unknown parameter: {}	未知参数：{}
 Unknown part: {}	未知部件：{}
 Unknown property: {}	未知属性：{}
 Unknown report scheme: {}	未知报表方案：{}
+Unknown report step: {}	未知报表步骤：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
 Unknown segment	未知规划段

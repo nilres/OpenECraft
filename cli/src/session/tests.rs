@@ -508,3 +508,39 @@ fn further_placements_follow_the_edits_of_the_tools() {
     s.undo().unwrap();
     assert_eq!(s.project().unwrap().pages[1].symbols[0].function, 100);
 }
+
+#[test]
+fn a_file_is_raised_to_the_newest_format_only_with_upgrade() {
+    use openecraft_core::model::{SymbolInst, FORMAT, NEWEST_FORMAT};
+    let dir = temp_dir("session-raise");
+    let file = dir.join("plant.oec");
+    let path = file.to_str().unwrap();
+    let on_disk = || archive::file_format(&std::fs::read(&file).unwrap());
+    // A main function keeps the other one auxiliary.
+    let raise = |s: &mut Session| s.edit("", |p| p.pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }))).unwrap();
+    let mut s = session();
+    s.replace(Project::default(), None);
+    s.save(Some(path)).unwrap();
+    let original = std::fs::read(&file).unwrap();
+    assert_eq!(on_disk(), FORMAT);
+    let backup = dir.join(format!("plant.oec.format{FORMAT}.bak"));
+    // Another session opens it: refused without consent, the changes stay.
+    let mut other = session();
+    other.open(path).unwrap();
+    assert!(other.not_written().is_none());
+    raise(&mut other);
+    let e = other.save(None).unwrap_err();
+    assert!(e.contains("pass upgrade") && other.not_written().as_deref() == Some(e.as_str()), "{e}");
+    assert!(other.unsaved() && !backup.exists());
+    assert_eq!(std::fs::read(&file).unwrap(), original);
+    other.agree_upgrade();
+    other.save(None).unwrap();
+    assert_eq!(std::fs::read(&backup).unwrap(), original);
+    assert_eq!(on_disk(), NEWEST_FORMAT);
+    // The session that wrote the file first is asked nothing.
+    std::fs::write(&file, &original).unwrap();
+    std::fs::remove_file(&backup).unwrap();
+    raise(&mut s);
+    s.save(None).unwrap();
+    assert!(on_disk() == NEWEST_FORMAT && !backup.exists());
+}

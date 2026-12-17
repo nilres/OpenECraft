@@ -262,7 +262,7 @@ editor más antiguo.
 | --- | --- |
 | `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"]}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}], "exporters": [{"name", "title", "extension", "params", "accepts"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
-| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>}]}` – `page` / `item` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada. Una comprobación que declara `"pages": true` en `describe` es local y una ejecución sobre algunas páginas la consulta en una petición con `"pages": [<page index>, …]`: responde con los mensajes de esas páginas (el host solo guarda esos) |
+| `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator"}]}` – `page` / `item` / `objects` / `discriminator` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada. `objects` nombra otros objetos del mensaje y `discriminator` distingue los mensajes sobre los mismos objetos: ambos forman su clave, por la que se reconoce un mensaje aceptado (sin `discriminator`, el texto los distingue). Una comprobación que declara `"pages": true` en `describe` es local y una ejecución sobre algunas páginas la consulta en una petición con `"pages": [<page index>, …]`: responde con los mensajes de esas páginas (el host solo guarda esos) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – solo se solicita a un plugin con `"report_source": true`: los informes que ofrece para este proyecto, cada uno ejecutado con `report` como uno fijo; un nombre que ya tiene un informe fijo, o uno que no está en snake_case, se omite, y un error no lista ninguno |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – solo se solicita a un plugin con `report_steps`: la tabla de una definición de informe que nombra el paso, encabezados traducidos, `targets` uno por fila (`null`: ninguno); la respuesta es la tabla mostrada, leída como la respuesta a `report`; `widths` (anchos relativos de las columnas), `sum_rows` (cuántas de las últimas filas son totales y no datos), `not_summed` (columnas cuyo valor allí no es una suma), `tag_columns` (columnas de identificadores de dispositivo) y `device_link_columns` (columnas cuyos identificadores llevan a sus dispositivos) son opcionales: si faltan, siguen valiendo los de la petición cuando los encabezados son los mismos |
@@ -310,7 +310,10 @@ proyecto y no puede cambiarlo.
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
 elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON), `list` (arreglo JSON;
 un anfitrión anterior no lo conoce). `required` es `true`
-por defecto.
+por defecto. Un parámetro también puede declarar `values` (el conjunto fijo
+que puede tomar un texto), `minimum` y `maximum` (de un número) y un
+`default`; el anfitrión los comprueba y los muestra en el JSON Schema de la
+herramienta (`enum`, `minimum`, `maximum`, `default`).
 
 Un modelo de dispositivo de `device_models` son datos: los `symbols` (claves) que
 representa, el `kind` de la función como en las piezas (`Coil`, `Signal`, `No`, …), el
@@ -330,6 +333,8 @@ Un comando que responde con un error deja el proyecto sin cambios, también en e
 en el servidor MCP.
 
 Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
+
+El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
 
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
@@ -364,7 +369,7 @@ ejecuta de nuevo cuando cambian esas áreas. El título de una herramienta es su
 (`set_spares`: *Set spares*).
 
 `needs_project` de un comando es `false` para uno que no lee ningún proyecto, solo datos propios
-(la biblioteca suministrada, como `library_items`): el editor (Archivo › Inicio), la línea de comandos y
+(la biblioteca suministrada, como `library_items`): el editor (sin proyecto abierto), la línea de comandos y
 el servidor MCP lo ejecutan antes de que haya un proyecto abierto, sobre un proyecto vacío que luego
 se descarta; el valor por defecto es `true`. Solo un comando con el efecto `read` puede decirlo: un
 plugin que lo declara para otro comando se rechaza al cargarlo, para que ningún cambio se pierda sin
@@ -599,16 +604,28 @@ identificador de su hilo y `t` la fracción de la longitud dibujada del hilo des
 punto sin línea se liga por su posición al abrir el proyecto. Mover, estirar, curvar o volver a
 trazar el hilo, cortarlo con un símbolo insertado y unirlo con un hilo alineado mantienen
 el punto en su tramo de la línea; un punto sin línea lo informa la comprobación
-`orphan_definition_point`. `targets`, `from`, `to` y `fixed` se conservan en el archivo;
-todavía nada los fija ni los usa. `place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a
-1 o para un hilo que no está en la página); toma los valores de
-`add_connection_definition`.
-El número de una conexión se lee de sus puntos de definición (el ID más bajo primero)
-antes que de sus hilos: colocar o cambiar un punto pone sus otros valores en los hilos
-y quita de ellos otros números (`wires_changed` cuenta los hilos), pero no escribe allí el
-suyo, y `update_wire number=` fija también el número de los puntos de la conexión del hilo.
-`get_page`, `trace_wire_routes` y `update_wire` responden con el número de los puntos; en el
-proyecto que recibe un plugin externo está en los puntos (`conn_defs`), no en los hilos.
+`orphan_definition_point`. `targets` se conserva en el archivo,
+todavía nada lo usa; `fixed` marca un número puesto a mano.
+`place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a 1 o
+para un hilo que no está en la página); toma los valores de `add_connection_definition`.
+Con `line` 0 coloca un punto sin línea que planifica de antemano la conexión entre `from` y
+`to`, dos puntos de conexión escritos `<id del símbolo>:<pin>` (se rechaza uno desconocido o
+dos veces el mismo): `list_connections` lista esa conexión con los valores del punto y sin
+`wires` mientras ninguna conexión dibujada tenga su clave, y un punto cuyo punto de conexión
+ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma conexión cambia
+su punto; un punto planificado cuya conexión está dibujada lo informa
+`conflicting_definition_points`. La numeración automática no da su número a
+otra conexión.
+El número de una conexión está en sus puntos de definición (los puntos colocados primero:
+en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
+hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de
+una conexión cuyos puntos colocados dan valores distintos (sustituye a la comprobación
+`connection_definitions`). En sus hilos no hay número: colocar o cambiar un punto pone sus otros
+valores en los hilos (`wires_changed` los cuenta) pero no su número. `update_wire number=`
+y la numeración de hilos escriben el número en los puntos de la conexión; una conexión sin
+punto recibe un punto colocado para su número (`hidden: true`, dibujado solo como número de
+hilo). Los números de hilo de un archivo más antiguo pasan a esos puntos al abrirlo.
+`get_page`, `trace_wire_routes` y `update_wire` responden con el número de los puntos.
 Cuando `route_traced` es falso, la lista de hilos es el ámbito de propiedades existente de
 toda la red, no un camino demostrado de punto a punto. Las páginas con nodos de conexión
 explícitos mantienen separados los vértices locales de cada hilo hasta que un extremo, un
@@ -1069,8 +1086,10 @@ Las vistas previas de biblioteca y las fantasma sin contexto de proyecto dejan v
 fila de referencia.
 
 El comando compartido `list_cross_references` devuelve de cada función su `id`, `page`,
-`tag`, el `text` de varias líneas y las `references` (texto y página de destino, null para
-los destinos ausentes). Los filtros opcionales `id` y `page` usan identificadores nativos
+`tag`, el `text` de varias líneas y las `references` (`text`, página de destino `page`, null para
+los destinos ausentes, e `id`, el símbolo al que lleva, null para un dispositivo de fluidos
+vinculado). Una función dibujada varias veces lista sus colocaciones adicionales después de las
+otras funciones, por tipo de representación (una de cada uno con `first_only`); una colocación remite a su función. Los filtros opcionales `id` y `page` usan identificadores nativos
 de símbolo y nombres de página.
 La propiedad está disponible también mediante `get_properties` y los selectores de
 propiedades; `set_properties` rechaza los intentos de congelar su valor calculado.
@@ -1096,6 +1115,10 @@ Diccionario del sistema (hoja de ruta 3.11): un diccionario que comparten todos 
 Textos de propiedades colocados: el comando `remove_placed_property` (`id`, `key`) del plugin integrado `properties` elimina el texto de la clave, cada copia de ella, y responde con `removed` y `placed`; se rechazan una clave no colocada en el símbolo y una clave a la que está acoplado otro texto del símbolo. `get_page` enumera las `placed_properties` de cada símbolo: `key`, `dx`, `dy`, `size`, `hidden` y `dock_to`. `place_property` y `remove_placed_property` ignoran los espacios alrededor de `key`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 Colocaciones adicionales: un símbolo que muestra una función dibujada en otro lugar (hoja de ruta 2.19) tiene en `get_page` `placement_of`, el identificador del símbolo de esa función; su `label` y su `function_text` son los de la función. `update_symbol` con `label` o `function_text` y los comandos de propiedades cambian la función, y se rechazan donde está dibujada en una página liberada.
+
+Operaciones de colocaciones (hoja de ruta 2.19): el plugin integrado `drawing` tiene cinco comandos para los símbolos de un dispositivo. `id` es el identificador de un símbolo; `list_placements` indica además para cada símbolo `function`, el identificador del símbolo que lleva su función, y `main`, si esa función es la función principal del dispositivo o podría serlo. `place_function` (`id`, `page`, `symbol`, `x`, `y`, opcionales `rotation` y `mirror`) dibuja una vez más la función de `id`, una función o una de sus colocaciones. El símbolo nuevo es una colocación adicional y tiene que ser un símbolo unifilar o de vista general; en una página de vista general vale cualquier símbolo salvo uno P&ID. Una función dibujada solo en unifilar toma su símbolo multifilar en una página de esquema: entonces el símbolo nuevo es la función y el antiguo su colocación, y la respuesta lo indica en `function_moved` (`from`, `to`). El comando lo rechaza cuando otro símbolo tiene la función principal del dispositivo (una función auxiliar lo sigue siendo a su lado), cuando la única función principal pasaría a ser un contacto y con un símbolo P&ID. `move_placement` (`id`, `x`, `y`, opcional `page`) mueve un símbolo, también a otra página; conserva su identificador, su designación y sus enlaces, y los cables de la página que deja se quedan allí. Ambos rechazan una página gráfica, un tipo de representación que no está activo y una segunda colocación de un tipo distinto de `overview`; `move_placement` tampoco lleva la función misma a una página de vista general, salvo que su símbolo sea un símbolo de vista general, ni la única función principal de un dispositivo, dibujada en unifilar. `replace_symbol` (`id`, `symbol`) cambia el símbolo por uno con el mismo número de puntos de conexión y rechaza otro número, que `update_symbol` admite; con ambos, una colocación adicional lo sigue siendo. Un cambio de símbolo que cambia el tipo de representación se comprueba como un movimiento y se rechaza si deja el dispositivo sin función principal. Estos tres responden con el símbolo, su `page` y su tipo de representación (`type`), los dos primeros también con `wires_cut` cuando el símbolo se insertó en cables. `remove_placement` (`id`) quita un símbolo y responde con `removed`, `tag` y `function`, el símbolo que lleva ahora la función, o `null` cuando la función ha desaparecido con su único símbolo. Rechaza la única colocación de la función principal; una vista general o un elemento del diseño del armario no cuenta como otra. `set_main_function` (`id`) convierte la función en la función principal de su dispositivo: los demás símbolos de una función principal de este pasan a ser funciones auxiliares. Responde con `tag`, `main` y `auxiliary` (sus identificadores), y rechaza una función que no está en ninguna representación que pueda llevar la función principal y, junto a otras funciones, un símbolo que no dibuja una función principal, como un contacto. Un dispositivo al que solo le quedan funciones auxiliares (su función principal eliminada o con otra designación, una copia) recibe la primera como función principal. Los cinco rechazan un símbolo que no pertenece a ningún dispositivo, un carril, una canaleta u otro elemento del diseño del armario que no sea un dispositivo y un cambio en una página liberada. El tipo de representación resulta de la página y del símbolo. El ajuste del proyecto `project.active_representation_types` enumera los tipos activos, sus claves separadas por comas (`multi_line`, `single_line`, `overview`, `pid`, `fluid`, …; vacío: todos), y rechaza una clave desconocida; la comprobación `representation_types` avisa de los símbolos de dispositivos dibujados en otro tipo. Cuando una función pasa a otro símbolo, por `remove_placement`, `place_function` o el borrado de su símbolo, ese símbolo con su propio identificador es la función desde entonces: lea el identificador en la respuesta o de nuevo en `list_placements`. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
+Colocaciones en el diseño del armario (hoja de ruta 2.19): un elemento de un dispositivo entero es la colocación `panel_2d` de la función principal de su dispositivo. `list_placements` da también `function` y `main` para él; `function` es `null` para un borne o un artículo colocados por separado y para un dispositivo sin función principal. No se guarda nada para ello: después de `set_main_function` el elemento pertenece a la nueva función principal, y `rename_device` cambia el nombre del elemento junto con el dispositivo. `place_function` con `enclosure` (`face` opcional) en lugar de `page` y `symbol` coloca allí el dispositivo de la función principal `id` (`id` también puede ser el elemento de un dispositivo entero en el diseño del armario: representa su función), con el artículo y el tamaño de sus artículos, y responde con el elemento, su `enclosure`, `type` y `function`. Rechaza una función que no es la principal, un dispositivo que ya está en el diseño del armario (también con su grupo de dispositivos o su válvula), una sala, y `page`, `symbol`, `rotation` o `mirror` junto a `enclosure`. `remove_placement` quita el elemento `id` de un dispositivo del diseño del armario; lo que está montado encima se queda. Su `function` es la función que mostraba el elemento y que permanece en el esquema, o `null` donde `list_placements` da `null`. `move_placement`, `set_main_function` y `replace_symbol` rechazan un elemento del diseño del armario: `set_panel_item` lo mueve. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Normas ordenadas
 
@@ -1148,7 +1171,7 @@ versiones anteriores; `API_VERSION` no cambia.
 
 ### Tipos de página
 
-Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes solo toma las páginas de un tipo `analysed`. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+Cada página tiene un tipo de página, un elemento de biblioteca (tipo `page_type`) que decide cómo se comporta la página: `list_page_types` lista los tipos integrados (uno por clase de página: `schematic`, `cover`, `report`, `mounting`, `drilling`, `overview`, `graphic`, `document`, `installation_plan`, `model_view`) y los del proyecto con `key`, `name`, `base`, `flags` (`analysed`, `autoconnect`, `report`, `graphic`, `planning`, `topology`), `origin` y `document_kind`. `define_page_type` (`key`, `name`, `base`, `flags`, `remove`) añade o cambia un tipo del proyecto basado en uno integrado (un tipo nuevo empieza con los indicadores de su base; un tipo con la clave de uno integrado ocupa su lugar; se rechaza un cambio que las páginas del tipo no podrían tomar); `set_page_type` (`page`, `type`) da a una página un tipo basado en el tipo integrado de su clase y rechaza un tipo gráfico para una página con funciones. La lista de redes, el índice de dispositivos, las referencias cruzadas y la numeración solo toman las páginas de un tipo `analysed`; en las demás páginas de esquema y de vista general, solo los símbolos unifilares y de vista general pertenecen a sus dispositivos. Las ampliaciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Origen y destino de las conexiones
 

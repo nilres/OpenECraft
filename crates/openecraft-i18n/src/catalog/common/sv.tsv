@@ -502,7 +502,6 @@ OK	OK
 Off	Av
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
-Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 Open the dialogs again that were open at exit in the reopened project	Öppna dialogrutorna som var öppna vid avslut igen i det återöppnade projektet
 OpenECraft	OpenECraft
@@ -603,6 +602,7 @@ Previous page	Föregående sida
 Price	Pris
 Price unit	Prisenhet
 Privacy	Integritet
+Problem	Problem
 Problems	Problem
 Process engineering	Processteknik
 Product	Produkt
@@ -766,7 +766,6 @@ Stand-offs	Distanser
 Standard	Standard
 Standards	Standarder
 Start	Start
-Start page	Startsida
 Started	Påbörjad
 State	Tillstånd
 Status	Status
@@ -877,6 +876,7 @@ Unknown parameter: {}	Okänd parameter: {}
 Unknown part: {}	Okänd artikel: {}
 Unknown property: {}	Okänd egenskap: {}
 Unknown report scheme: {}	Okänt rapportschema: {}
+Unknown report step: {}	Okänt rapportsteg: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
 Unknown segment	Okänt segment

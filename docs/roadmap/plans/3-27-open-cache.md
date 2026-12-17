@@ -178,6 +178,30 @@ storage.md ("Indexes at open"). PR 5 first measures the open in phases (list, re
 normalise, session indexes, analysis) and caches what is a pure function of the files, largest first.
 **Assumption:** `normalize` and the session's indexes are a large share of an open from one JSON text.
 
+*As built (PR 5):* the phases are marks of `openecraft_base::phases` (measured only when a caller asks: the speed
+benchmark, tests, `OPENECRAFT_CACHE_LOG`). At 1,000 pages on the memory file system an open from the cache took about
+260 ms, of it normalising 58 ms, the largest phase that is a pure function of the files (decode 30 ms, resolve 25 ms;
+the rest is reading, listing and checking). The indexes are parts of the cache after the sections, named
+`index/<name>/<version>` (`storage::indexes`, cache format 3), each saying which files feed it (`Feeds`); an open with
+changed files keeps only the indexes none of them feeds. The first, `normalised`, holds the counter of ids and what
+tells its sections (pages, device IDs); it is written by a save, only when normalising the project changes nothing (an open
+of the files writes the files' sections as they stand and no index), and an open from the cache that takes it does
+not normalise. The references to devices and cables (`DeviceRef`, `CableRef`) are
+not in the sections and take no part in `==`, nor do the ids the rows of the device tables are kept under: taking the
+index keeps the rows under the ids of their devices (`Project::adopt_device_ids`) and binds the references
+(`Project::bind_devices`), and the index is written only when that gives them as normalising does
+(`Project::bound_ids`, `Project::device_tables_agree`); the tests compare both for the cached open and the files.
+`Feeds::Pages` includes `project.json`, which holds the order of the pages, and `data/` and `documents/`, whose rows
+(the levels of the structure, by id) and files a page names and its read resolves.
+Every file feeds it: a patched cache has none until it is written
+whole again (a save, or PR 4's background write). The symbol table measured 0 ms (built from the user symbols only
+when used, and no longer at an open from the cache), so it has no index; neither do the session's indexes, which
+the session builds lazily, or the analysis (2.11). The session normalises once more (`Session::new`, `replace`,
+about 45 ms): left for a follow-up that hands the session the store's normalised project; until then an open in the editor is
+no faster, so the changelog claims no speed. Building the index clones and normalises the project inside the cache
+write, which is synchronous until PR 4 moves it to the background with the rest of the write. 3.14 and 3.15 have no
+indexes on this branch yet; they join `storage::indexes::INDEXES`.
+
 ### 5. Writing the cache (3.27)
 
 - **The saved state only:** the cache shows the project as the last save or fold wrote it, never a later edit: the
@@ -285,10 +309,48 @@ cancellation; the editor's open of a folder moves to a job too. Tests: the UI th
 system (a `MemoryFs` that sleeps), a write cancelled halfway leaves the old cache valid, a read-only client never
 writes the cache, an edit after a save then a cache write and a kill reopens with the files' project (with 3.26: the
 operation applied once), a save followed by an open reads no file.
+*As built:* an open or save hands a `cache::Write` of what the files held (the project and the stamps it read or
+wrote) to the writer of the process (`cache::write_in_background`; the editor installs one on its jobs runner, a
+`Slots` entry per folder; without one, the command line, the write runs at once). The save's write takes the time of
+the file system and stamps the files again when it runs, so a file changed in between keeps the save's stamp. A write
+appends section by section to its temporary file and stops at the next section when cancelled or when a newer write
+of the folder was handed out (a number per folder, checked again under a lock before the rename), removing its
+temporary file. Deviation: the editor's commits write only the files that changed, and the project in memory is not
+always what they leave (a normalised open, a file of another program kept, a group file merged), so the cache after
+commits is not encoded from the project but refreshed from the files (`ProjectFolder::refresh_cache`: the files changed
+since the cache are read into their sections as section 3 reads them), at most once a minute after a commit and as a
+step of the closing window; a full save still hands over the project it wrote. The writer of the folder is the process
+that read it to edit (`load`); a read (`peek`) never hands a write over. The editor reads a project folder as a job and
+shows that it reads it instead of the project until it is read. Tests: a `MemoryFs` on a share that sleeps and stops
+for `.cache/` (the save returns, the old cache stays until the write ends), a write cancelled after its temporary file
+was begun, an older write stopped by a newer one, a read-only client, a save, a commit, its write and a kill, a save
+followed by an open that reads no project file, a commit that kept a file of another program, and in the session one
+cache write per minute and the last at the close. With 3.26 (not on this branch): the cache records the folded
+sequence number and the journal is replayed after it, so the operation after the save is applied once; here the
+commit's files give it. After review: "on close" is best effort as well: the closing window waits for the last refresh
+at most three seconds, then asks it to stop and closes (a write stuck on a share ends with the process; the old cache
+stays). A refresh runs the write of its read inside itself, under its own number and cancellation (`Writer::within`),
+so a save handed out while it reads wins and a cancel of its job stops it; a stopped write never removes `.cache/`,
+which a newer write may have begun in. A commit left due when another project replaces the folder's is handed over
+then, and the close uses the folder of the last commit (no manifest read on the UI thread). Opens dropped onto the
+window or read while a folder is read wait for it, so the last choice wins. The editor installs the writer before
+its window opens (`App::write_caches_beside`), not in `App::new`, so the editor's tests keep writing at once. Tests
+added: a hung last write does not hold the close, a save during a refresh's read stops the refresh, a refresh
+cancelled while it writes leaves the old cache, an open write stopped by a save leaves `.cache/` to it, a commit
+hands its write to the session's writer and a replaced project hands over the due one, a project dropped while a
+folder is read opens after it, and building an `App` installs no writer. After the third review: the close also waits,
+within the same three seconds, for the writes already handed to the process writer (the first commit of a minute, an
+open that read files, a save: `cache::background_writer`, `Writer::busy`); a refresh takes the cache context of its
+commit to the thread it runs on; a folder opened with File › Open replaces the project in front when it was chosen,
+not the one in front when its read ends; the page of the last session waits for the folder read again at the start;
+an open stopped by the close question is told. Tests: the closing writes are written (the caches of both project
+windows), the close waits for the writes handed over and not longer than its limit, a frame during the read keeps the
+last page, File › Open in a project window replaces that project.
 
 **PR 5 (M). Open-time indexes.** The open measured in phases; `normalize`'s results and the symbol table first, as
 named and versioned sections; the indexes of 3.14 and 3.15 join as they are built. Tests: the indexes from the cache
-equal those built from the files for every example; a changed file rebuilds the indexes it feeds.
+equal those built from the files for every example; a changed file rebuilds the indexes it feeds. As built: the
+symbol table measured nothing and has no index (section 4).
 
 **PR 6 (S). Benchmark and memory.** `speed.rs` writes the bench project as a folder and times an open from files and
 from the cache at 1,000 and 5,000 pages (limits measured plus half, lowered as work lands); a counting allocator in
