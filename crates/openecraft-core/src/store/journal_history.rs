@@ -183,9 +183,10 @@ fn header_of(bytes: &[u8]) -> Option<Header> {
     serde_json::from_slice::<Header>(first.strip_suffix(b"\r").unwrap_or(first)).ok().filter(|h| h.history >= 1)
 }
 
-/// Whether `text` is a revision line of the library items ([`super::history::Line`]).
+/// Whether `text` is a revision line of the library items ([`super::history::Line`]), or one a
+/// sync copied from another folder.
 fn is_library_line(text: &[u8]) -> bool {
-    serde_json::from_slice::<serde_json::Value>(text).is_ok_and(|v| v.get("library").is_some())
+    serde_json::from_slice::<serde_json::Value>(text).is_ok_and(|v| v.get("library").is_some() || v.get("copied").is_some())
 }
 
 /// The segment files of a folder by name, sorted, each with its bytes or the error of reading it.
