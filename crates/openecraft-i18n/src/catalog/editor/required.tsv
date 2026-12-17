@@ -2665,8 +2665,8 @@ Plugin panes	Plugin-Fenster	Panneaux de plugin	Paneles de plugin
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins fügen Befehle, Prüfungen, Berichte und Exporte hinzu. Externe Plugins werden aus den Ordnern der Umgebungsvariable {} geladen (ein Unterordner mit einer plugin.json je Plugin).	Les plugins ajoutent des commandes, des vérifications, des rapports et des exports. Les plugins externes sont chargés depuis les dossiers de la variable d'environnement {} (un sous-dossier avec un plugin.json par plugin).	Los plugins añaden comandos, comprobaciones, informes y exportaciones. Los plugins externos se cargan desde las carpetas de la variable de entorno {} (una subcarpeta con un plugin.json por plugin).
 Plus and minus leads from the modules to the inverter	Plus- und Minusleitung von den Modulen zum Wechselrichter	Câbles plus et moins des modules à l'onduleur	Cables positivo y negativo de los módulos al inversor
 Point	Punkt	Point	Punto
-Point {}	Punkt {}	Point {}	Punto {}
 Point at a project to see where it is kept.	Zeigen Sie auf ein Projekt, um zu sehen, wo es gespeichert ist.	Pointez un projet pour voir où il est enregistré.	Señale un proyecto para ver dónde está guardado.
+Point {}	Punkt {}	Point {}	Punto {}
 Points	Punkte	Points	Puntos
 Points of the centre line	Punkte der Mittellinie	Points de l'axe	Puntos del eje
 Polygon	Polygon	Polygone	Polígono
