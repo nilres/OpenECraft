@@ -729,3 +729,61 @@ fn discarded_changes_go_but_the_steps_of_other_programs_stay() {
     assert_eq!(s.prj.pages[0].name, "From the command line", "confirmed to the other program");
     assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded");
 }
+
+/// A guest deletes a page whose drawing it never loaded, and the host, in another program, removes
+/// the files of the page: its undo still has the drawing and sends it.
+#[test]
+fn the_undo_of_a_page_a_guest_deleted_has_its_drawing() {
+    use openecraft_core::engine::object::Object;
+    use openecraft_core::model::page_graphics::GraphicsSource;
+    let (_dir, manifest) = project_folder("guest-deletes");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    // No session: one of this process would load the drawing itself before it removes the file.
+    let host = local::Host::start(openecraft_core::fsys::native(), &dir, 9, "a1b2", 5, "editor", Arc::new(|| {})).unwrap().unwrap();
+    let mut s = open_folder(&manifest);
+    let index = s.prj.pages.iter().position(|pg| pg.graphics_on_disk().is_some() && pg.has_graphics()).unwrap();
+    let id = s.prj.pages[index].id;
+    let files = [format!("{id}.json"), format!("{id}.graphics.json")].map(|name| dir.join("pages").join(name));
+    assert!(files[1].is_file());
+    let mut taken: Vec<Txn> = Vec::new();
+    let mut serve = |s: &mut Session, done: fn(&Session, &[Txn]) -> bool| {
+        let start = std::time::Instant::now();
+        while !done(s, &taken) {
+            assert!(start.elapsed() < std::time::Duration::from_secs(30), "waited in vain: {} taken", taken.len());
+            for incoming in host.poll() {
+                let answer = match &incoming.request {
+                    Request::Fold => Answer::Folded { seq: 5 },
+                    Request::Apply(txn) => {
+                        files.iter().for_each(|f| _ = std::fs::remove_file(f));
+                        taken.push(txn.clone());
+                        Answer::Applied { seq: 5 + taken.len() as u64 }
+                    }
+                    Request::Since { .. } => unreachable!("answered by the listener"),
+                };
+                incoming.answer(answer);
+            }
+            s.serve_clients(true);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+    };
+    // The files read after the first fold of the host.
+    serve(&mut s, |s, _| s.guest.as_ref().is_some_and(|g| g.received == 5));
+    assert!(s.prj.pages[index].graphics_if_loaded().is_none());
+    s.edit(Origin::Editor, "delete_page", |p| _ = p.pages.remove(index));
+    serve(&mut s, |s, taken| taken.len() == 1 && !s.dirty());
+    s.undo();
+    assert_eq!(s.prj.pages[index].id, id);
+    // As `refresh` drops the drawings of the pages not shown lately.
+    let of: Arc<dyn GraphicsSource> = s.drawings.clone().unwrap();
+    s.prj.unload_graphics(&of, |_| false);
+    assert!(s.prj.pages[index].graphics_if_loaded().is_some(), "its file is gone: it stays loaded");
+    s.commit(true);
+    serve(&mut s, |_, taken| taken.len() == 2);
+    let back = taken[1].ops.iter().find_map(|op| match op {
+        Op::Typed(TypedOp::Create { object: Object::Page(page), .. }) => Some(page),
+        _ => None,
+    });
+    assert!(back.is_some_and(|page| page.id == id && !page.graphics().is_empty()), "sent with its drawing");
+    drop(s);
+    drop(host);
+}
