@@ -409,8 +409,9 @@ pub fn resolved<'a>(plugins: &Plugins, prj: &'a Project, run: &CheckRun, issues:
     let in_scope = |id: &str| match (run.scope(), objects(id)) {
         (RunScope::Project, _) => true,
         (_, ids) if ids.is_empty() => false,
-        (RunScope::Pages(pages), ids) => pages.iter().filter_map(|p| prj.pages.get(*p)).any(|pg| ids.iter().any(|id| openecraft_core::options::item_ids(pg).contains(id))),
-        (RunScope::Items(items), ids) => items.iter().any(|(_, id)| ids.contains(id)),
+        // Every object in the scope: the run covered the finding then, whichever object it points at.
+        (RunScope::Pages(pages), ids) => ids.iter().all(|id| pages.iter().filter_map(|p| prj.pages.get(*p)).any(|pg| openecraft_core::options::item_ids(pg).contains(id))),
+        (RunScope::Items(items), ids) => ids.iter().all(|id| items.iter().any(|(_, item)| item == id)),
     };
     openecraft_core::checks::stale_accepted(prj, issues).into_iter().filter(|a| ran(&a.id) && in_scope(&a.id)).collect()
 }
