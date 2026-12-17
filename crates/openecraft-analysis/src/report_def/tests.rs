@@ -1044,6 +1044,33 @@ fn strip_values() -> Project {
     prj
 }
 
+#[test]
+fn the_data_of_strips_and_their_elements_compares_as_numbers_and_is_the_same_in_every_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let prj = strip_values();
+    let an = Analysis::build(&prj);
+    for lang in [Lang::En, Lang::De] {
+        let found = |root: ReportRoot, filter: &str, format: &str| {
+            let def = ReportDef { root, filter: filter.into(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() };
+            with_lang(lang, || run(&prj, &an, &def)).unwrap().rows.concat()
+        };
+        assert_eq!(found(ReportRoot::TerminalStrip, "spares = 2 and terminals > 3 and length > 1 mm", "terminal_strip.strip"), ["-X1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::StripElement, "kind = \"spare\"", "strip_element.strip"), ["-X1", "-X1"], "{lang:?}");
+        assert_eq!(found(ReportRoot::StripElement, "jumper = 2", "designation"), ["3"], "{lang:?}");
+        assert_eq!(found(ReportRoot::StripElement, "strip = \"-X1\" and start = 0 mm", "number"), ["1"], "{lang:?}");
+    }
+    for root in [ReportRoot::TerminalStrip, ReportRoot::StripElement] {
+        let kind = root.derived().unwrap();
+        let with = |format: &str| check(&prj, &ReportDef { root: root.clone(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() });
+        for name in kind.names() {
+            assert!(with(name).is_ok() && with(&format!("{}.{name}", kind.key())).is_ok(), "{root:?} {name}");
+        }
+        assert!(with("side").is_err() && with("net.name").is_err(), "{root:?}");
+    }
+    let alone = run_alone(&prj, &shipped(ReportKind::TerminalStripOverview).unwrap()).unwrap();
+    assert_eq!(alone, table(&prj, &an, ReportKind::TerminalStripOverview), "the strips run alone as with their analysis");
+}
+
 /// The guard of the shipped definitions, which run instead of their report functions: each is named
 /// as its report, gives the table of that function on the demo, every example, [`typed_values`], [`connection_values`] and
 /// [`strip_values`] in
