@@ -165,6 +165,7 @@ Daylight factor	Činitel denní osvětlenosti
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
 Delete	Odstranit
+Density	Hustota
 Deny	Odepřít
 Depth	Hloubka
 Descending	Sestupně
@@ -506,7 +507,6 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
-Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft

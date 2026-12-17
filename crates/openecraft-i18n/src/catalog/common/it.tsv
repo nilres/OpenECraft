@@ -165,6 +165,7 @@ Daylight factor	Fattore di luce diurna
 Default value	Valore predefinito
 Degree of protection	Grado di protezione
 Delete	Elimina
+Density	Densità
 Deny	Nega
 Depth	Profondità
 Descending	Decrescente
@@ -506,7 +507,6 @@ OK	OK
 Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
-Only the items of this kind, e.g. part, symbol or title_block	Solo gli elementi di questo tipo, ad es. part, symbol o title_block
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
 Open the dialogs again that were open at exit in the reopened project	Riapri nel progetto riaperto le finestre di dialogo aperte all'uscita
 OpenECraft	OpenECraft

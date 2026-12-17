@@ -485,7 +485,6 @@ Delivery date	Leverdatum
 Delta	Driehoek
 Demand (diversity factor {})	Vraag (gelijktijdigheidsfactor {})
 Demand {} A above the usable {} A of the supply	Vraag {} A boven de bruikbare {} A van de voeding
-Density	Dichtheid
 Description (since last revision)	Beschrijving (sinds laatste revisie)
 Description and part	Beschrijving en artikel
 Description of the last revision	Beschrijving van de laatste revisie
@@ -1333,6 +1332,7 @@ Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
+Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten

@@ -485,7 +485,6 @@ Delivery date	Data de entrega
 Delta	Triângulo
 Demand (diversity factor {})	Demanda (fator de simultaneidade {})
 Demand {} A above the usable {} A of the supply	Demanda {} A acima dos {} A utilizáveis da alimentação
-Density	Densidade
 Description (since last revision)	Descrição (desde a última revisão)
 Description and part	Descrição e peça
 Description of the last revision	Descrição da última revisão
@@ -1332,6 +1331,7 @@ Not connected	Não conectado
 Not in the single-line diagram	Fora do diagrama unifilar
 Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Not reached	Não atingido
+Not undone: {} changed {} since this step	Não desfeito: {} alterou {} desde esta etapa
 Nothing required	Nada exigido
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA

@@ -485,7 +485,6 @@ Delivery date	Leveransdatum
 Delta	Triangel
 Demand (diversity factor {})	Behov (sammanlagringsfaktor {})
 Demand {} A above the usable {} A of the supply	Behov {} A över matningens användbara {} A
-Density	Densitet
 Description (since last revision)	Beskrivning (sedan senaste revisionen)
 Description and part	Beskrivning och artikel
 Description of the last revision	Beskrivning av den senaste revisionen
@@ -1332,6 +1331,7 @@ Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
 Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Not reached	Ej uppnådd
+Not undone: {} changed {} since this step	Inte ångrat: {} har ändrat {} sedan detta steg
 Nothing required	Inget krävs
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter

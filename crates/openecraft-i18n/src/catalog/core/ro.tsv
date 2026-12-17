@@ -485,7 +485,6 @@ Delivery date	Data livrării
 Delta	Triunghi
 Demand (diversity factor {})	Necesar (factor de simultaneitate {})
 Demand {} A above the usable {} A of the supply	Necesar {} A peste cei {} A utilizabili ai alimentării
-Density	Densitate
 Description (since last revision)	Descriere (de la ultima revizie)
 Description and part	Descriere și articol
 Description of the last revision	Descrierea ultimei revizii
@@ -1332,6 +1331,7 @@ Not connected	Neconectat
 Not in the single-line diagram	Nu este în schema monofilară
 Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Not reached	Neatins
+Not undone: {} changed {} since this step	Nu s-a anulat: {} a modificat {} după acest pas
 Nothing required	Nimic necesar
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND

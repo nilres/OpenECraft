@@ -485,7 +485,6 @@ Delivery date	Teslim tarihi
 Delta	Üçgen
 Demand (diversity factor {})	Talep (eş zamanlılık faktörü {})
 Demand {} A above the usable {} A of the supply	Talep {} A, beslemenin kullanılabilir {} A değerinin üzerinde
-Density	Yoğunluk
 Description (since last revision)	Açıklama (son revizyondan bu yana)
 Description and part	Açıklama ve parça
 Description of the last revision	Son revizyonun açıklaması
@@ -1332,6 +1331,7 @@ Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
+Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
 Nothing required	Gerekli bir şey yok
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
