@@ -49,7 +49,7 @@ Comparing two projects lists added, changed and removed objects by ID, and an in
 ## Pull requests
 
 1. **(M) Changes by ID and verification of an incoming project.** `compare::changes(a, b)` with the change record;
-   devices paired by ID, items moved between pages as moved; `openecraft_analysis::verify_incoming(incoming,
+   devices paired by ID, items moved between pages as moved; `openecraft_analysis::incoming::verify_incoming(incoming,
    reference)`; commands `compare_projects` and `verify_incoming` (with `other` / `reference` as project JSON or
    `baseline` by name). Tests: a renamed device is changed (not removed and added), a symbol moved to another page is
    moved, an added page and a deleted cable are listed with their IDs; an incoming copy of the demo with an edit and
@@ -66,6 +66,9 @@ Comparing two projects lists added, changed and removed objects by ID, and an in
 4. **(M) The Compare pane on the change records**: one row per object with its changed properties, moved objects,
    devices by ID (a renamed device is taken over as a rename), a verification of an incoming project from a file;
    the comparison as a job with partial results (one kind after the other), cancellable ([2.5](../phase-2-object-model.md#2-5)).
+
+PR 1 meets the done-when and closes the item; PRs 2 to 4 go beyond it and become follow-ups of their own once
+2.6, 2.7 and 3.26 allow them.
 
 ## Risks
 
