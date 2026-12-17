@@ -25,6 +25,19 @@ use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
+/// Whether the project folder may be written in the newest file format when it is in an older one
+/// on the disk ([`Session::raised_from`]).
+#[derive(Default)]
+struct Raise {
+    agreed: bool,
+    /// The folds wait for the answer; a new transaction looks again.
+    held: bool,
+    /// The question is to be asked ([`Session::take_raise`]).
+    ask: bool,
+    /// It was asked: not again for every edit after Cancel.
+    told: bool,
+}
+
 /// The open project: readable through `Deref`, written only by typed ops ([`Session::apply_ops`],
 /// a command, the history). A field of its own, so that a borrow of it leaves the rest of the
 /// session (page, analysis, probe) free. It counts the writes, so that a frame without
@@ -303,6 +316,8 @@ pub struct Session {
     clock: Box<dyn Fn() -> u64 + Send + Sync>,
     /// How many times the project was written to its folder ([`Session::store_writes`]).
     store_writes: u64,
+    /// Whether the folder may be written in the newest file format.
+    raise: Raise,
     save_error: Option<String>,
     /// Files of the folder another program changed that a write would have replaced.
     store_foreign: usize,
@@ -573,6 +588,7 @@ impl Session {
             fold_retry: None,
             clock: Box::new(openecraft_core::uuid::now_ms),
             store_writes: 0,
+            raise: Raise::default(),
             stored_checked: false,
             save_error: None,
             store_foreign: 0,
@@ -654,6 +670,8 @@ impl Session {
             writer.wait = std::time::Duration::ZERO;
         }
         self.writer.replace(writer);
+        // Agreed for the project before.
+        self.raise = Raise::default();
         self.attach_store();
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
@@ -893,6 +911,48 @@ impl Session {
         self.unfolded_since = None;
         self.unconfirmed = None;
         self.lost = false;
+        self.raise = Raise { agreed: self.raise.agreed, ..Raise::default() };
+    }
+
+    /// The format the project's file or folder has on the disk when saving raises it to the newest
+    /// file format, which the user has not agreed to yet ([`openecraft_core::store::raised_from`]).
+    pub fn raised_from(&self) -> Option<u32> {
+        let path = self.file_name.as_deref().filter(|_| !self.raise.agreed)?;
+        openecraft_core::store::raised_from(&*self.file_system(), std::path::Path::new(path), &self.prj)
+    }
+
+    /// The user agreed to the newest file format, or the file is one this session wrote first.
+    pub fn agree_raise(&mut self) {
+        self.raise = Raise { agreed: true, ..Raise::default() };
+    }
+
+    /// The user agreed to the newest file format ([`Session::agree_raise`]).
+    pub fn raise_agreed(&self) -> bool {
+        self.raise.agreed
+    }
+
+    /// Whether the folder waits for an answer about the newest file format, once for each time
+    /// the project comes to need it and each Save.
+    pub fn take_raise(&mut self) -> bool {
+        std::mem::take(&mut self.raise.ask)
+    }
+
+    /// Whether the fold waits: it would raise the folder to the newest file format without the
+    /// user's consent. The changes stay unsaved meanwhile.
+    fn hold_raise(&mut self) -> bool {
+        if self.raise.agreed {
+            return false;
+        }
+        let from = self.stored_at.as_deref().and_then(|m| openecraft_core::store::raised_from(&*self.file_system(), m, self.history.committed()));
+        if from.is_none() {
+            self.raise = Raise::default();
+            return false;
+        }
+        self.raise.held = true;
+        if !std::mem::replace(&mut self.raise.told, true) {
+            self.raise.ask = true;
+        }
+        true
     }
 
     /// Like [`Session::attach_store`] for a project restored with unsaved changes: `base`
@@ -1017,6 +1077,8 @@ impl Session {
             }
         }
         self.journaled = last;
+        // An undo may have taken back what needs the newest file format.
+        self.raise.held = false;
         let now = (self.clock)();
         self.unfolded_since.get_or_insert(now);
         self.last_edit = now;
@@ -1029,7 +1091,7 @@ impl Session {
     /// Whether the folder lacks something of the project: changes not folded, or changes the
     /// journal does not have (a project restored with unsaved changes, a client number registered).
     fn unfolded(&self) -> bool {
-        self.stored.is_some() && !self.lost && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
+        self.stored.is_some() && !self.lost && !self.raise.held && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
     }
 
     /// The history state the folder holds, confirmed by its file system or not yet.
@@ -1096,6 +1158,8 @@ impl Session {
             return;
         }
         self.feed_journal();
+        // Save asks again about the newest file format.
+        (self.raise.held, self.raise.told) = (false, false);
         if self.unfolded() {
             self.fold();
         }
@@ -1122,6 +1186,9 @@ impl Session {
     /// shortcut: on the calling thread, only the changed files; a writer thread when a fold is
     /// seen to stop the window (plan 3-1 PR 3)
     fn fold(&mut self) {
+        if self.hold_raise() {
+            return;
+        }
         let (Some(base), Some(manifest)) = (&self.stored, self.stored_at.clone()) else { return };
         // Every line of the transactions folded is in the journal before its number is.
         let seq = self.journal.as_mut().map(|j| {

@@ -3842,14 +3842,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Ympyrä
 ☐ Rect	☐ Suorakulmio
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Ristiriidat: muutettu sekä projektissa että toisessa järjestelmässä edellisen viennin jälkeen; valitut ristiriidat korvataan
-⚠ Problem	⚠ Ongelma
 ⚠ conflict	⚠ ristiriita
 ✔ All items are mounted.	✔ Kaikki kohteet on asennettu.
 ✔ All wires are wired.	✔ Kaikki johdot on johdotettu.
-✔ Mounted	✔ Asennettu
 ✔ No problems found.	✔ Ongelmia ei löytynyt.
 ✔ The project data is consistent.	✔ Projektitiedot ovat johdonmukaiset.
-✔ Wired	✔ Johdotettu
 ➕ Default value	➕ Oletusarvo
 ➕ Image	➕ Kuva
 ➕ Insert (click into the page)	➕ Lisää (napsauta sivua)

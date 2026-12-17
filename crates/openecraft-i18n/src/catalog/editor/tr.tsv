@@ -3800,14 +3800,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Daire
 ☐ Rect	☐ Dikdörtgen
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Çakışmalar: son dışa aktarımdan bu yana hem projede hem diğer sistemde değiştirildi; işaretlenen çakışmaların üzerine yazılır
-⚠ Problem	⚠ Sorun
 ⚠ conflict	⚠ çakışma
 ✔ All items are mounted.	✔ Tüm öğeler monte edildi.
 ✔ All wires are wired.	✔ Tüm teller kablolandı.
-✔ Mounted	✔ Monte edildi
 ✔ No problems found.	✔ Sorun bulunamadı.
 ✔ The project data is consistent.	✔ Proje verileri tutarlı.
-✔ Wired	✔ Kablolandı
 ➕ Default value	➕ Varsayılan değer
 ➕ Image	➕ Görüntü
 ➕ Insert (click into the page)	➕ Ekle (sayfaya tıklayın)

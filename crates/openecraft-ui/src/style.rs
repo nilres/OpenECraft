@@ -260,5 +260,15 @@ pub fn touch(ctx: &egui::Context, on: bool) {
     });
 }
 
+/// The smallest side of what is pressed at the workbench (wiring, mounting), with gloves or a thumb.
+pub const WORKBENCH_TARGET: f32 = 44.0;
+
+/// The sizes of the workbench panes, in tablet mode or not.
+pub fn workbench(s: &mut egui::style::Spacing) {
+    s.interact_size.y = WORKBENCH_TARGET;
+    s.button_padding = egui::vec2(12.0, 9.0);
+    s.item_spacing = egui::vec2(8.0, 8.0);
+}
+
 #[cfg(test)]
 mod tests;

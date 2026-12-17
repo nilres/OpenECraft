@@ -3719,14 +3719,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ 원
 ☐ Rect	☐ 사각형
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ 충돌: 마지막 내보내기 이후 프로젝트와 다른 시스템 양쪽에서 변경되었습니다. 선택한 충돌은 덮어씁니다
-⚠ Problem	⚠ 문제
 ⚠ conflict	⚠ 충돌
 ✔ All items are mounted.	✔ 모든 항목이 장착되었습니다.
 ✔ All wires are wired.	✔ 모든 전선의 배선이 완료되었습니다.
-✔ Mounted	✔ 장착됨
 ✔ No problems found.	✔ 문제가 없습니다.
 ✔ The project data is consistent.	✔ 프로젝트 데이터가 일관됩니다.
-✔ Wired	✔ 배선 완료
 ➕ Default value	➕ 기본값
 ➕ Image	➕ 이미지
 ➕ Insert (click into the page)	➕ 삽입(페이지 클릭)
