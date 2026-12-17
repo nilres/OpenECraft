@@ -180,7 +180,8 @@ fn the_diagram_reports_declare_their_reads_and_are_kept_by_what_they_do_not_read
     let strip = openecraft_core::strips::strip_tags(&prj).into_iter().next().expect("a strip");
     prj.strips.entry(strip.clone()).or_default().spares += 3;
     let an = analysis(&prj, &mut cache, &reports);
-    an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    let diagram = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    assert_ne!(diagram.rows, before[0].rows, "the diagram shows the spares");
     assert_eq!(an.reports_computed(), 7, "only the report that was asked for ran");
     assert!(an.reports_undeclared().is_empty());
 }

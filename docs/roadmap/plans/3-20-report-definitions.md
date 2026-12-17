@@ -180,7 +180,9 @@ declare their reads.
 
 - **Formats too slow for large reports.** The bill of materials evaluates formats for every part of 2,000 pages.
   The compiled formats of 2.7 PR 3 and the benchmark `cargo bench -p openecraft-analysis --bench reads` decide
-  this. A definition slower than twice its function stays a code step until the evaluator is fast enough.
+  this. A definition slower than twice its function stays a code step until the evaluator is fast enough. The
+  ratio counts on a large project (PR 4: marking on 2,000 pages); on the small examples the fixed cost of a run
+  outweighs the rows and does not decide.
 - **Cell differences hidden in today's code:** rounding, unit display, sort order of equal keys. The equality test
   shows them. The fix goes into the evaluator only when it is a general rule; otherwise into the definition.
 - **Root kinds without an `Object`:** terminals, PLC points, connections, wires and hoses. Terminals and PLC points
