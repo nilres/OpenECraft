@@ -507,7 +507,8 @@ impl DerivedRows {
         Self::new(DerivedKind::Loop, rows)
     }
 
-    /// The markers in the order of the marking report: its cells, `count` as a number. They lead nowhere, as there.
+    /// The markers in the order of the marking report: its cells, `count` as a number, and the category as the CSV export
+    /// names it, the same in every language. They lead nowhere, as there.
     fn markers(prj: &Project, idx: &Index, conns: &[Connection]) -> Self {
         let rows = marking::markers(prj, idx, conns)
             .iter()
@@ -516,6 +517,7 @@ impl DerivedRows {
                 let values = vec![
                     text_value(&material),
                     text_value(&category),
+                    text_value(m.category.code()),
                     text_value(&text),
                     Value::Num(f64::from(m.count)),
                     text_value(&enclosure),

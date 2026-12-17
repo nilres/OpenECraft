@@ -180,7 +180,7 @@ fn run_report_definition_lists_the_pct_loops_of_the_analysis() {
 #[test]
 fn run_report_definition_lists_the_markers_of_the_analysis() {
     let (p, prj) = setup();
-    let def = json!({ "root": "marker", "filter": "category = \"Device marker\"", "columns": [{ "header": "Text", "format": "marker.text" }, { "header": "Count", "format": "count", "aggregate": "sum" }], "groups": ["category"] }).to_string();
+    let def = json!({ "root": "marker", "filter": "category_code = \"device\"", "columns": [{ "header": "Text", "format": "marker.text" }, { "header": "Count", "format": "count", "aggregate": "sum" }], "groups": ["category_code"] }).to_string();
     let out = read_answer(&p, &prj, "run_report_definition", json!({ "definition": def }));
     let rows = out["rows"].as_array().unwrap();
     assert_eq!(rows.len(), 1, "{rows:?}");
