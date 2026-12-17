@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 referenciarajz elvesztette a fájljára mutató hivatkozást: csatolja újra.
 1 symbol of the plugins added to the project library	A bővítmények 1 szimbóluma hozzáadva a projektkönyvtárhoz
 1 window	1 ablak
-1. File › New creates a project (or open the demo from File › Start).	1. A Fájl › Új létrehoz egy projektet (vagy nyissa meg a bemutatót a Fájl › Kezdés helyen).
+1. File › New creates a project (or open the demo from the welcome page).	1. A Fájl › Új létrehoz egy projektet (vagy nyissa meg a bemutatót a kezdőlapon).
 3D macro	3D-makró
 3D macro {} inserted	A(z) {} 3D-makró beszúrva
 3D macro {} saved	A(z) {} 3D-makró mentve
@@ -544,7 +544,7 @@ Closed / filled	Zárt / kitöltött
 Closed curve	Zárt görbe
 Closed {} on the project server	{} bezárva a projektszerveren
 Closes OpenECraft, installs the downloaded update and starts it again	Bezárja az OpenECraftot, telepíti a letöltött frissítést, és újraindítja
-Closes the project, asking to save unsaved changes, and shows the start page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
+Closes the project, asking to save unsaved changes, and shows the welcome page	Bezárja a projektet, megkérdezi, mentse-e a nem mentett módosításokat, és megjeleníti a kezdőlapot
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Kódlépés
 Codes of the classes	Az osztályok kódjai
@@ -993,6 +993,7 @@ Every command of the editor and of the plugins by name	A szerkesztő és a bőv�
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Minden indítás projekt nélkül kezdődik: legutóbbi projektek, a bemutató- és mintaprojektek és az oktatóanyag
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden
@@ -1056,8 +1057,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Fájlnév
 File of another system (connector)	Más rendszer fájlja (összekötő)
 File {}	{} fájl
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Fájl › Kezdés minden indításkor: legutóbbi projektek, a bemutató- és mintaprojektek és a projektkiszolgáló projektjei
-File › Start: new, recent, demo and example projects and the tutorial	Fájl › Kezdés: új, legutóbbi, bemutató- és mintaprojektek és az oktatóanyag
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Más rendszerek fájljai (CSV, JSON, KiCad, FreeCAD)
 Fill	Kitöltés
 Filled	Kitöltött
@@ -2660,7 +2659,7 @@ Show the pane below its tabs	A panel megjelenítése a lapjai alatt
 Show the pane beside its tabs	A panel megjelenítése a lapjai mellett
 Show the pane in a window of its own, to move to another monitor and maximize	A panel megjelenítése saját ablakban, amely másik monitorra helyezhető és teljes méretűre nagyítható
 Show the ribbon	A menüszalag megjelenítése
-Show the start page	A kezdőlap megjelenítése
+Show the welcome page	A kezdőlap megjelenítése
 Show this wire	A vezeték megjelenítése
 Show who may use the project	Annak megjelenítése, hogy ki használhatja a projektet
 Shown	Megjelenik
@@ -3299,6 +3298,7 @@ Weather	Időjárás
 Weather file …	Időjárási fájl …
 Web at cutouts	Anyaghíd a kivágásoknál
 Web between holes	Anyaghíd a furatok között
+Welcome page	Kezdőlap
 Welcome to OpenECraft	Üdvözli az OpenECraft
 What is new	Újdonságok
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Ami a szekrényelrendezésben vagy a 3D nézetben ki van jelölve, a kapcsolási rajz saját lapján: egy készülék fő funkciója, egy összeköttetés vezetékei, egy kábel erei
@@ -3455,7 +3455,9 @@ e.g. round(POWER_KW * 2, 1)	pl. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	pl. túl rövid a vezeték, hiányzik a sorkapocs
 empty	üres
 female	hüvely
+from the definition point on page {}	a(z) {} oldal definíciós pontjáról
 from the parts	az alkatrészekből
+from the wire	a vezetékről
 given	megadott
 horizontal	vízszintes
 if	ha
@@ -3799,14 +3801,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Kör
 ☐ Rect	☐ Téglalap
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Ütközések: a legutóbbi export óta a projektben és a másik rendszerben is módosultak; a bejelölt ütközések felülíródnak
-⚠ Problem	⚠ Probléma
 ⚠ conflict	⚠ ütközés
 ✔ All items are mounted.	✔ Minden elem fel van szerelve.
 ✔ All wires are wired.	✔ Minden vezeték be van kötve.
-✔ Mounted	✔ Felszerelve
 ✔ No problems found.	✔ Nem található probléma.
 ✔ The project data is consistent.	✔ A projektadatok konzisztensek.
-✔ Wired	✔ Bekötve
 ➕ Default value	➕ Alapértelmezett érték
 ➕ Image	➕ Kép
 ➕ Insert (click into the page)	➕ Beszúrás (kattintson az oldalra)

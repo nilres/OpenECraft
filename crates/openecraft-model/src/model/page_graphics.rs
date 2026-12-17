@@ -703,6 +703,7 @@ impl Page {
             type_key,
             plan,
             model,
+            mounting_face,
             report,
             symbols,
             wires,
@@ -744,6 +745,7 @@ impl Page {
             && *type_key == other.type_key
             && *plan == other.plan
             && *model == other.model
+            && *mounting_face == other.mounting_face
             && *report == other.report
             && *symbols == other.symbols
             && *wires == other.wires
