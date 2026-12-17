@@ -6,7 +6,7 @@ use crate::editor::Tool;
 use openecraft_core::graphics::{self, DefaultLayers};
 use crate::io::Loaded;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{junctions, pin_designation};
+use openecraft_core::netlist::{junctions, pin_designation, PinRef};
 use openecraft_core::render;
 use openecraft_core::engine::Object;
 use openecraft_core::{cabledef, conndef, properties, props, references, structure, wirenum};
@@ -549,6 +549,9 @@ impl App {
             v.dedup();
             ui.label(tr("Connection:"));
             ui.label(RichText::new(v.join(" – ")).monospace());
+        } else if let Some(ends) = planned_ends(&self.session.prj, &before) {
+            ui.label(tr("Connection:"));
+            ui.label(RichText::new(ends).monospace());
         } else {
             ui.colored_label(crate::style::lock(), tr("Not on a wire"));
         }
@@ -1561,6 +1564,14 @@ fn arrow_rows(ui: &mut egui::Ui, s: &mut Shape) {
         });
         ui.end_row();
     }
+}
+
+/// The two connection points a pre-planned definition point connects, by their designations;
+/// one that is gone by its key.
+fn planned_ends(prj: &Project, cd: &ConnDef) -> Option<String> {
+    let (a, b) = cd.planned()?;
+    let name = |e: conndef::PinKey| conndef::locate(prj, e).map_or_else(|| e.to_string(), |(page, sym)| pin_designation(prj, PinRef { page, sym, pin: e.1 }));
+    Some(format!("{} – {}", name(a), name(b)))
 }
 
 #[cfg(test)]

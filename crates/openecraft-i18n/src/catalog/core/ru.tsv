@@ -336,7 +336,6 @@ Conductors selected for current-carrying capacity and voltage drop	Провод�
 Conduit	Электромонтажная труба
 Connected	Подключено
 Connection definition point on page {} is not on a wire	Точка определения соединения на листе {} не лежит на проводе
-Connection definitions	Определения соединений
 Connection list	Список соединений
 Connection point descriptions	Описания точек подключения
 Connection point {} is in more than one pair the current passes through	Точка подключения {} входит более чем в одну пару, через которую проходит ток
@@ -347,6 +346,7 @@ Connection symbols	Символы соединений
 Connection type	Тип подключения
 Connection {}	Соединение {}
 Connection {} has contradicting connection definition points	У соединения {} противоречивые точки определения соединения
+Connection {} is drawn: its planned definition point on page {} is not read	Соединение {} нарисовано: его запланированная точка определения на странице {} не читается
 Connections of the conductors	Соединения проводников
 Connector pin-outs and flat cables	Распиновки разъёмов и плоские кабели
 Connector pin-outs: mating faces and pin tables (SVG)	Распиновки разъёмов: стороны сочленения и таблицы контактов (SVG)
@@ -467,6 +467,7 @@ Daylight: the room has no window to the sky, asked for {}	Дневной све�
 Default {} ({})	По умолчанию {} ({})
 Definition	Определение
 Definition points on no line	Точки определения вне линии
+Definition points that contradict each other	Противоречащие друг другу точки определения
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта

@@ -12,7 +12,7 @@ pub use panel::Layout;
 pub use openecraft_parts::natural_cmp;
 pub use openecraft_parts::{Part, PartRef};
 use serde::{Deserialize, Serialize};
-use std::collections::{BTreeMap, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fmt;
 use std::sync::{Mutex, OnceLock};
 
@@ -104,11 +104,17 @@ pub const FORMAT: u32 = 8;
 /// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
 /// regions is written in it, so that those builds refuse it and still open every other one.
 pub const STANDARDS_FORMAT: u32 = 9;
-/// The newest file format this version reads and writes: 10 holds regions ([`region`]), whose
-/// identifiers are written by row, so that a version of an older format refuses the file instead
-/// of keeping the regions as unknown data and dropping their rows. Nothing else changed: a
-/// project without regions is still written in [`STANDARDS_FORMAT`] or [`FORMAT`].
-pub const NEWEST_FORMAT: u32 = 10;
+/// The file format 10: regions ([`region`]), whose identifiers are written by row, so that a
+/// version of an older format refuses the file instead of keeping the regions as unknown data
+/// and dropping their rows.
+pub const REGIONS_FORMAT: u32 = 10;
+/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
+/// ([`ConnDef::from`], [`ConnDef::to`]). The builds of format 10 (0.1.6) know neither: they would
+/// draw every such point, find no number on the wires and drop the ends of the planned
+/// connections, so they refuse the file. A project without them is still written in
+/// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
+pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -1471,6 +1477,7 @@ impl Page {
     /// another number than their wire, with the number to give instead. There the number on
     /// the wires was the one shown, the point's only where it was applied last: the point
     /// takes one set by hand and gives none beside an automatic one.
+    #[allow(deprecated)]
     fn outdated_numbers(&self) -> Vec<(usize, String)> {
         let of = |c: &ConnDef| {
             let w = self.wires.iter().find(|w| c.lies_on(w)).filter(|w| !w.number.is_empty() && w.number != c.number)?;
@@ -2133,11 +2140,14 @@ pub struct Wire {
     /// Hose / tube / pipe configuration (line type, part, fittings, rating).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hose: Option<fluid::HoseConfig>,
-    /// Wire (connection) number; all wires of a connection carry the same number.
+    /// Wire (connection) number of an older file: moved onto a definition point on load
+    /// ([`Project::normalize`]), so empty in a project read; plan 2.20, PR 4.
     #[serde(skip_serializing_if = "String::is_empty")]
+    #[deprecated(note = "the number of a connection is on its definition points (`connection::set_number`, `wirenum::number_of`)")]
     pub number: String,
-    /// Set manually: automatic numbering keeps it.
+    /// Set manually: automatic numbering keeps it (an older file, as `number`).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
+    #[deprecated(note = "the number of a connection is on its definition points (`connection::set_number`, `wirenum::number_of`)")]
     pub number_fixed: bool,
     /// Suppress automatic number and cable/core labels when annotations are placed separately.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -2269,10 +2279,24 @@ impl Wire {
         match self.explicit_junctions {None=>"inherit",Some(true)=>"explicit",Some(false)=>"implicit"}
     }
 
+    /// Whether it carries a number of an older file or clip ([`Wire::clear_legacy_number`]).
+    #[allow(deprecated)]
+    pub fn has_legacy_number(&self) -> bool {
+        !self.number.is_empty() || self.number_fixed
+    }
+
+    /// Forgets a number a wire of an older file or clip carries, read nowhere once its
+    /// connection is numbered on definition points ([`Project::normalize`]).
+    #[allow(deprecated)]
+    pub fn clear_legacy_number(&mut self) {
+        self.number.clear();
+        self.number_fixed = false;
+    }
+
     pub fn same_properties(&self,other:&Self)->bool {
         self.bend.is_none() && other.bend.is_none() && self.color==other.color && self.cross_section==other.cross_section && self.wire_type==other.wire_type && self.class==other.class
             && self.medium==other.medium && self.length==other.length && self.hose==other.hose
-            && self.number_fixed==other.number_fixed && (!self.number_fixed || self.number==other.number) && self.hide_labels==other.hide_labels
+            && self.hide_labels==other.hide_labels
             && self.cable==other.cable && self.core==other.core && self.explicit_junctions==other.explicit_junctions
     }
 }
@@ -3361,14 +3385,21 @@ pub struct ConnDef {
     pub t: f32,
     #[serde(skip_serializing_if = "is_zero")]
     pub targets: PointTargets,
-    /// The connection of a point on no line (pre-planned).
+    /// The source end of the connection of a point on no line (pre-planned, `line` 0,
+    /// [`ConnDef::planned`]).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub from: Option<connection::ConnectionKey>,
+    pub from: Option<connection::PinKey>,
+    /// The target end of that connection.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub to: Option<connection::ConnectionKey>,
+    pub to: Option<connection::PinKey>,
     /// The number is set by hand: automatic numbering keeps it.
     #[serde(skip_serializing_if = "is_zero")]
     pub fixed: bool,
+    /// Placed for the number of its connection (numbering, a number typed for the
+    /// connection), not by hand: drawn only as the number of its wire, never selected,
+    /// and it goes with its wire ([`ConnDef::fixes_number`]).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub hidden: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub number: String,
     #[serde(skip_serializing_if = "String::is_empty")]
@@ -3687,6 +3718,9 @@ impl ConnDef {
     /// on it, else the first wire there. A point on no wire keeps its line (an orphan); a
     /// wire of no length holds none.
     pub fn bind(&mut self, wires: &[Wire]) {
+        if self.planned().is_some() {
+            return;
+        }
         let own = wires.iter().find(|w| w.id == self.line && self.lies_on(w));
         if let Some(w) = own.or_else(|| wires.iter().find(|w| self.lies_on(w))) {
             self.line = w.id;
@@ -3694,16 +3728,35 @@ impl ConnDef {
         }
     }
 
+    /// The connection of a pre-planned point (on no line): its source and target ends.
+    pub fn planned(&self) -> Option<(connection::PinKey, connection::PinKey)> {
+        self.from.zip(self.to).filter(|_| self.line == 0)
+    }
+
     /// Whether it lies on `w`.
     pub fn lies_on(&self, w: &Wire) -> bool {
         !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
+    }
+
+    /// Whether the builds of the file formats before [`NEWEST_FORMAT`] would read it wrongly: one
+    /// placed for a number, or one with the ends of a pre-planned connection.
+    pub fn newest_format(&self) -> bool {
+        self.hidden || self.from.is_some() || self.to.is_some()
+    }
+
+    /// Whether it gives a number set by hand, which automatic numbering keeps: a point
+    /// placed by hand always does, one placed for the number when `fixed`.
+    pub fn fixes_number(&self) -> bool {
+        !self.number.is_empty() && (self.fixed || !self.hidden)
     }
 }
 
 /// Brings the binding of `points` up to date with `wires`: a point on its line gets its share
 /// there, one that is not (written by an older build, moved, its wire changed or gone) is bound
-/// by its place ([`ConnDef::bind`]). Binding again changes nothing.
-pub fn bind_points(points: &mut [ConnDef], wires: &[Wire]) {
+/// by its place ([`ConnDef::bind`]). One placed for a number ([`ConnDef::hidden`]) goes back onto its
+/// line at its share, and goes when that is gone and no wire is at its place. Binding again changes
+/// nothing.
+pub fn bind_points(points: &mut Vec<ConnDef>, wires: &[Wire]) {
     if points.is_empty() {
         return;
     }
@@ -3711,12 +3764,24 @@ pub fn bind_points(points: &mut [ConnDef], wires: &[Wire]) {
     for w in wires {
         lines.entry(w.id).or_insert(w);
     }
-    for c in points.iter_mut().filter(|c| c.from.is_none()) {
-        match lines.get(&c.line).filter(|w| c.lies_on(w)) {
-            Some(w) => c.t = w.share_at(c.pos),
-            None => c.bind(wires),
+    points.retain_mut(|c| {
+        let line = lines.get(&c.line);
+        match line {
+            _ if c.planned().is_some() => {}
+            Some(w) if c.lies_on(w) => c.t = w.share_at(c.pos),
+            Some(w) if c.hidden => c.pos = w.at_share(c.t.clamp(0.0, 1.0)),
+            _ => c.bind(wires),
         }
-    }
+        !c.hidden || line.is_some() || lines.get(&c.line).is_some_and(|w| c.lies_on(w))
+    });
+}
+
+/// The IDs of the points [`Project::migrate_wire_numbers`] places: that of each wire (page ID,
+/// wire ID), and those in use.
+#[derive(Default)]
+struct PointIds {
+    of_wire: std::collections::HashMap<(u64, u64), u64>,
+    used: std::collections::HashSet<u64>,
 }
 
 /// How near to a wire a definition point lies on it, in millimetres.
@@ -3865,14 +3930,26 @@ impl Project {
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
-    /// model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard other
-    /// than General holds items, else [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
+    /// point the builds before do not know ([`ConnDef::newest_format`]; those of parked options,
+    /// revisions, baselines and page templates too), else [`REGIONS_FORMAT`] while a page (parked
+    /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
+    /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        let mut parked = self.model_options.options.iter().flat_map(|o| o.parked.iter());
-        let parked_regions = parked.any(|p| matches!(&p.item, options::Item::Page(pg) if !pg.regions.is_empty()));
-        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item);
+        let newest = |pg: &Page| pg.conn_defs.iter().any(ConnDef::newest_format);
+        let parked_newest = parked().any(|item| match item {
+            options::Item::Page(pg) => newest(pg),
+            options::Item::ConnDef(c) => c.newest_format(),
+            _ => false,
+        });
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
+        if self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| t.content.conn_defs.iter().any(ConnDef::newest_format)) {
             return NEWEST_FORMAT;
+        }
+        let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
+        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+            return REGIONS_FORMAT;
         }
         let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
         if held { STANDARDS_FORMAT } else { FORMAT }
@@ -3904,9 +3981,21 @@ impl Project {
 
     pub fn normalize(&mut self) {
         self.standards.normalize_names();
-        self.format = self.file_format();
         self.fix_next_id();
         self.take_wire_numbers();
+        self.migrate_wire_numbers();
+        // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
+        let cs = &mut self.check_settings;
+        for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {
+            *name = "conflicting_definition_points".into();
+        }
+        let renamed = |code: &str| code.strip_prefix("connection_definitions.").map(|rest| format!("conflicting_definition_points.{rest}"));
+        cs.levels = std::mem::take(&mut cs.levels).into_iter().map(|(code, level)| (renamed(&code).unwrap_or(code), level)).collect();
+        for a in &mut cs.accepted {
+            if let Some(id) = renamed(&a.id) {
+                a.id = id;
+            }
+        }
         if self.clients.get(0).is_none() {
             self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
         }
@@ -3933,6 +4022,8 @@ impl Project {
             let id = self.new_id();
             self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
         }
+        // Last: the numbers of older files are on points now, which need the newest format.
+        self.format = self.file_format();
     }
 
     /// Makes `next_id` larger than the counter of every id of this client in use (and,
@@ -3940,12 +4031,82 @@ impl Project {
     pub fn fix_next_id(&mut self) {
         // The targets of further placements too: a new object must not get the number of a missing one.
         let links = self.pages.iter().flat_map(|p| &p.symbols).map(|s| s.function).filter(|id| *id != 0);
-        let max = self.object_ids().into_iter().chain(links).filter(|id| crate::objectid::client_of(*id) == self.client).map(crate::objectid::counter_of).max();
+        let max = self.object_ids().into_iter().chain(links).filter(|id| crate::objectid::client_of(*id) == self.client).filter_map(crate::objectid::given_counter).max();
         self.next_id = self.next_id.max(max.map_or(0, |m| m + 1));
         // Client 0 skips the ids reserved for subprojects: a working copy that took one
         // out keeps no counter of client 0 in the files.
         if self.client == 0 {
             self.next_id = self.next_id.max(self.subprojects.reserved_end());
+        }
+    }
+
+    /// Moves the numbers older files keep on their wires onto points placed for them
+    /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
+    /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
+    /// parked options and baselines too: the point of a wire has the same ID in all of
+    /// them, so that a revision still equals the pages it was made of, and on every computer
+    /// and in every branch that opens the file ([`crate::objectid::derived`]).
+    fn migrate_wire_numbers(&mut self) {
+        let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
+        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(legacy));
+        if !self.pages.iter().any(legacy) && !parked() && !kept() {
+            return;
+        }
+        let mut ids = PointIds { used: self.object_ids().into_iter().collect(), ..Default::default() };
+        let mut pages = std::mem::take(&mut self.pages);
+        let mut options = std::mem::take(&mut self.model_options);
+        let mut revisions = std::mem::take(&mut self.revisions);
+        let mut baselines = std::mem::take(&mut self.baselines);
+        for pg in &mut pages {
+            self.migrate_page_numbers(pg, &mut ids);
+        }
+        for o in &mut options.options {
+            for p in &mut o.parked {
+                if let options::Item::Page(pg) = &mut p.item {
+                    self.migrate_page_numbers(pg, &mut ids);
+                }
+            }
+        }
+        for r in revisions.iter_mut().filter(|r| r.pages.0.iter().any(legacy)) {
+            std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
+        }
+        for b in baselines.iter_mut().filter(|b| b.project.0.pages.iter().any(legacy)) {
+            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
+        }
+        (self.pages, self.model_options, self.revisions, self.baselines) = (pages, options, revisions, baselines);
+    }
+
+    /// [`Project::migrate_wire_numbers`] of one page. A wire whose line holds a point placed
+    /// for its number already (a clip or file that kept the point and wrote the number on
+    /// the wire) gives that point its number instead, and its ID to the revisions.
+    #[allow(deprecated)]
+    fn migrate_page_numbers(&mut self, pg: &mut Page, ids: &mut PointIds) {
+        // The first point placed for a number on each line.
+        let mut placed: BTreeMap<u64, usize> = BTreeMap::new();
+        for (i, c) in pg.conn_defs.iter().enumerate().filter(|(_, c)| c.hidden) {
+            let first = placed.entry(c.line).or_insert(i);
+            if c.id < pg.conn_defs[*first].id {
+                *first = i;
+            }
+        }
+        for w in pg.wires.iter_mut().filter(|w| w.has_legacy_number()) {
+            if !w.number.is_empty() {
+                let number = std::mem::take(&mut w.number);
+                match placed.get(&w.id) {
+                    Some(&i) => {
+                        let c = &mut pg.conn_defs[i];
+                        (c.number, c.fixed) = (number, w.number_fixed);
+                        ids.of_wire.entry((pg.id, w.id)).or_insert(c.id);
+                    }
+                    None => {
+                        let PointIds { of_wire, used } = &mut *ids;
+                        let id = *of_wire.entry((pg.id, w.id)).or_insert_with(|| crate::objectid::derived(w.id).filter(|id| used.insert(*id)).unwrap_or_else(|| self.new_id()));
+                        pg.conn_defs.push(ConnDef { id, pos: w.at_share(0.5), line: w.id, t: 0.5, hidden: true, fixed: w.number_fixed, number, ..Default::default() });
+                    }
+                }
+            }
+            w.number_fixed = false;
         }
     }
 
