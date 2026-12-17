@@ -669,7 +669,7 @@ impl App {
         let mut freeze = false;
         let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
         // The tab of the page shown is scrolled into view when the page changes.
-        let seen = ui.id().with(("page_tab_seen", self.current));
+        let seen = ui.scope_id().with(("page_tab_seen", self.current));
         let turned = ui.data(|d| d.get_temp::<Option<u64>>(seen)) != Some(current);
         ui.data_mut(|d| d.insert_temp(seen, current));
         openecraft_ui::ui_kit::row_from_right(ui, |ui| {
