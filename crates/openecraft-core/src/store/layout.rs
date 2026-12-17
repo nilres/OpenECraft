@@ -678,8 +678,16 @@ impl ProjectFolder {
     /// many files another program changed meanwhile and kept.
     fn finish_step(&self, retry: &fold::Retry) -> Result<usize, String> {
         let kept = fold::recover(&*self.fs, self.dir(), retry)?.map_or(0, |kept| kept.len());
-        self.graphics().set_stopped(false);
+        self.step_finished();
         Ok(kept)
+    }
+
+    /// Loaded drawings may be dropped again after a step that stopped: not while a staged step is
+    /// left to its host, whose files are not in place yet.
+    fn step_finished(&self) {
+        if !self.fs.exists(&self.dir().join(fold::STAGED)) {
+            self.graphics().set_stopped(false);
+        }
     }
 
     /// The project from the open cache, or from the files; `write`: a miss writes the cache.
@@ -1422,7 +1430,7 @@ impl ProjectFolder {
         // files whose staged bytes lost their hash, stay as they were, counted as another
         // program's, as those the takeover left.
         let repaired = fold::recover_as(fs, dir, under, retry)?;
-        self.graphics().set_stopped(false);
+        self.step_finished();
         let theirs = repaired.as_ref().map_or(0, |done| done.damaged.len()) + self.lease.as_ref().map_or(0, lease::Held::take_damaged);
         storage::refuse_newer_index(self.fs.read(&dir.join(INDEX_FILE)).ok().as_deref())?;
         // Under a lease nothing is written outside the fence: the backup of the day, the
