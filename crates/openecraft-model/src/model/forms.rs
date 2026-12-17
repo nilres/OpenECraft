@@ -553,6 +553,8 @@ pub enum ReportRoot {
     PctLoop,
     /// The markers of the analysis, as the marking report lists them.
     Marker,
+    /// The point-to-point connections of the analysis, as the connection list lists them.
+    Connection,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -562,7 +564,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -578,6 +580,7 @@ impl ReportRoot {
             ReportRoot::Tubing => tr("Tubing"),
             ReportRoot::PctLoop => tr("PCT loops"),
             ReportRoot::Marker => tr("Markers"),
+            ReportRoot::Connection => tr("Connections"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -591,7 +594,7 @@ impl ReportRoot {
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Unknown(_) => return None,
+            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Unknown(_) => return None,
         })
     }
 
@@ -609,6 +612,7 @@ impl ReportRoot {
             ReportRoot::Tubing => Some(DerivedKind::Tubing),
             ReportRoot::PctLoop => Some(DerivedKind::Loop),
             ReportRoot::Marker => Some(DerivedKind::Marker),
+            ReportRoot::Connection => Some(DerivedKind::Connection),
             _ => None,
         }
     }

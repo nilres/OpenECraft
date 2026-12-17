@@ -1076,32 +1076,35 @@ fn connection_list(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire type"), 1.0),
     ]);
     for c in conns {
-        t.push(connection_cells(prj, c).map(|(_, v)| v.text()).into(), connection_target(prj, c));
+        t.push(connection_cells(prj, c).into(), connection_target(prj, c));
     }
     t
 }
 
-/// The cells of a connection in the connection list, each with its property name in a report
-/// definition.
-pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [(&'static str, Value); 10] {
-    let s = &prj.pages[c.a.page].symbols[c.a.sym];
+/// The cells of a connection in the connection list.
+pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [String; 10] {
     [
-        ("number", text_value(&c.number)),
-        ("potential", text_value(&c.net)),
-        ("from", text_value(&pin_designation(prj, c.a))),
-        ("to", text_value(&pin_designation(prj, c.b))),
-        ("page", text_value(&loc_str(prj, c.a.page, s.pos))),
-        ("color", text_value(&c.color)),
-        ("cross_section", text_value(&c.cross_section)),
-        ("cable", text_value(&c.cable)),
-        ("core", text_value(&c.core)),
-        ("wire_type", text_value(&c.wire_type)),
+        c.number.clone(),
+        c.net.clone(),
+        pin_designation(prj, c.a),
+        pin_designation(prj, c.b),
+        pin_place(prj, c.a),
+        c.color.clone(),
+        c.cross_section.clone(),
+        c.cable.clone(),
+        c.core.clone(),
+        c.wire_type.clone(),
     ]
 }
 
-/// Where a row of a connection leads: the symbol at its source end.
+/// Where a connection leads: the symbol at its source end.
 pub(crate) fn connection_target(prj: &Project, c: &Connection) -> Option<(usize, u64)> {
     Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id))
+}
+
+/// Where a connection end is drawn: its page, column and row as a cross reference shows them.
+pub(crate) fn pin_place(prj: &Project, pin: PinRef) -> String {
+    loc_str(prj, pin.page, prj.pages[pin.page].symbols[pin.sym].pos)
 }
 
 /// Device of a connection end (`-X1:3` → `-X1`).

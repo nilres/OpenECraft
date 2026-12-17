@@ -972,6 +972,24 @@ fn values_and_bounds_that_are_no_finite_number_are_refused() {
 }
 
 #[test]
+fn a_connection_is_an_object_named_by_its_key() {
+    let mut prj = project();
+    let key = openecraft_core::model::connection::ConnectionKey::new((11, 1), (10, 0));
+    let obj = Object::Connection(key);
+    let text = openecraft_core::schema::path::reference(&prj, &obj);
+    assert_eq!(text, "connection:10:0-11:1");
+    assert_eq!(Object::parse(&prj, &text).unwrap(), obj);
+    assert_eq!(Object::parse(&prj, "connection:11:1-10:0").unwrap(), obj, "either order");
+    assert_eq!(obj.title(&prj), "Connection 10:0-11:1");
+    assert!(obj.classes(&prj).is_empty());
+    assert_eq!(get(&prj, &obj, "function.label"), "");
+    assert!(set(&mut prj, &obj, "function.label", "x").is_err());
+    for missing in ["connection:10:0-99:0", "connection:10:0-11:99", "connection:10-11", "connection:10:0-10:0"] {
+        assert!(Object::parse(&prj, missing).is_err(), "{missing}");
+    }
+}
+
+#[test]
 fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
     let prj = (openecraft_core::sample::EXAMPLES[0].build)();
     let other = project();

@@ -41,6 +41,7 @@ pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
         Some(DerivedKind::Loop) => &[Area::Index],
         Some(DerivedKind::Marker) => &[Area::Index, Area::Connections],
+        Some(DerivedKind::Connection) => &[Area::Connections],
     }
 }
 
@@ -429,6 +430,7 @@ impl DerivedRows {
             DerivedKind::Tubing => Self::tubing(prj, rd.open()),
             DerivedKind::Loop => Self::loops(prj, rd.index()),
             DerivedKind::Marker => Self::markers(prj, rd.index(), rd.connections()),
+            DerivedKind::Connection => Self::connections(prj, rd.connections()),
         })
     }
 
@@ -608,6 +610,26 @@ impl DerivedRows {
             })
             .collect();
         Self::new(DerivedKind::Marker, rows)
+    }
+
+    /// The connections in the order of the connection list, each leading to the symbol at its source end: its cells
+    /// there, its key, the devices of its ends, where its target end is drawn and its harness.
+    fn connections(prj: &Project, conns: &[Connection]) -> Self {
+        let rows = conns
+            .iter()
+            .map(|c| {
+                let mut values = crate::reports::connection_cells(prj, c).map(|v| text_value(&v)).to_vec();
+                values.extend([
+                    text_value(&c.key.to_string()),
+                    text_value(&crate::reports::device_of(prj, c.a)),
+                    text_value(&crate::reports::device_of(prj, c.b)),
+                    text_value(&crate::reports::pin_place(prj, c.b)),
+                    text_value(&c.harness),
+                ]);
+                (values, crate::reports::connection_target(prj, c))
+            })
+            .collect();
+        Self::new(DerivedKind::Connection, rows)
     }
 }
 
