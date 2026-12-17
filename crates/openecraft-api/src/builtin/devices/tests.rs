@@ -338,7 +338,7 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     let paired: Vec<(u64, String)> = r["paired"].as_array().unwrap().iter().map(|p| (p["id"].as_u64().unwrap(), p["template"]["pins"].as_str().unwrap().to_string())).collect();
     assert_eq!(paired, vec![(id[0], "A1 A2".into()), (id[1], "13 14".into()), (id[2], "23 24".into())]);
     // The third contact has no template yet, the NC template no function.
-    assert_eq!(r["unpaired"], json!([id[3]]));
+    assert_eq!(r["unpaired"], json!([{ "id": id[3] }]));
     assert_eq!(r["open"].as_array().unwrap().len(), 1);
     assert_eq!(r["open"][0]["pins"], "31 32");
     let pins = |s: &Session, id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().pins.join(" ");
@@ -351,7 +351,7 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.as_str()), Some("T.K1"));
     let pairing = parts::pair_templates(prj, None, "-K1");
     assert!(pairing.unpaired.is_empty());
-    assert_eq!(pairing.pairs.iter().find(|(f, _)| *f == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
+    assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
     // The main part is an assembly: its parts, nested ones too, go into the bill of materials.
     assert_eq!(parts::assembly_components(prj, "T.K1", 1.0), vec![("T.BODY".to_string(), 1.0), ("T.SCREW".to_string(), 6.0)]);
 

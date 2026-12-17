@@ -15,11 +15,10 @@ fn a_function_keeps_the_template_of_its_designations() {
     // The left contact has no designations, the right one those of the second template.
     prj.pages[0].symbols.extend([no(7, 10.0, &[]), no(8, 20.0, &["23", "24"])]);
     let pairing = pair_templates(&prj, None, "-K1");
-    let pins: Vec<(u64, &str)> = pairing.pairs.iter().map(|(id, t)| (*id, t.pins.as_str())).collect();
+    let pins: Vec<(u64, &str)> = pairing.pairs.iter().map(|(f, t)| (f.id, t.pins.as_str())).collect();
     assert_eq!(pins, vec![(7, "13 14"), (8, "23 24")]);
     assert_eq!(pairing.open, vec![FunctionTemplate::new(FnKind::No, "33 34")]);
     assert!(pairing.unpaired.is_empty());
-    assert_eq!(reserve_functions(&prj, None, "-K1"), pairing.open);
     assert_eq!(apply_designations(&mut prj, None, "-K1"), 1);
     let pins = |id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.join(" ");
     assert_eq!((pins(7), pins(8)), ("13 14".to_string(), "23 24".to_string()));
@@ -39,4 +38,71 @@ fn a_part_brings_its_assembly_into_the_project() {
     let numbers: Vec<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
     assert_eq!(numbers, vec!["T.A", "T.B", "T.C"]);
     assert_eq!(assembly_components(&prj, "T.A", 1.0), vec![("T.B".to_string(), 2.0), ("T.C".to_string(), 4.0)]);
+}
+
+#[test]
+fn reserve_contacts_are_the_templates_no_function_takes() {
+    let mut prj = Project::default();
+    let functions = vec![FunctionTemplate::new(FnKind::No, ""), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22"), FunctionTemplate::new(FnKind::No, "33 34")];
+    prj.parts.push(Part { number: "T.K1".into(), functions, ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false });
+    let no = |id: u64, x: f32| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), ..Default::default() };
+    // Contacts without designations take the templates with as many designations as
+    // their connection points first, in the order of their places; a template without
+    // designations is the last choice of its kind.
+    prj.pages[0].symbols.extend([no(7, 30.0), no(8, 10.0), no(9, 20.0)]);
+    let pairing = pair_templates(&prj, None, "-K1");
+    let pins: Vec<(u64, &str)> = pairing.pairs.iter().map(|(f, t)| (f.id, t.pins.as_str())).collect();
+    assert_eq!(pins, vec![(8, "13 14"), (9, "33 34"), (7, "")]);
+    assert_eq!(reserve_functions(&prj, None, "-K1"), vec![FunctionTemplate::new(FnKind::Nc, "21 22")]);
+    // A fourth contact finds no template; the NC template stays in reserve.
+    prj.pages[0].symbols.push(no(10, 40.0));
+    let pairing = pair_templates(&prj, None, "-K1");
+    assert_eq!(pairing.unpaired, vec![PlacedFn { id: 10, channel: None }]);
+    assert_eq!(reserve_functions(&prj, None, "-K1"), vec![FunctionTemplate::new(FnKind::Nc, "21 22")]);
+}
+
+#[test]
+fn the_channels_of_a_plc_card_pair_by_their_index() {
+    let mut prj = Project::default();
+    let ch = |index: u16| crate::symbols::PlcChannelDef { key: format!("ch{index}"), index, input: Some(true), data_type: "Bool".into(), ..Default::default() };
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:card".into(), func: Func::Plc, plc_channels: vec![ch(0), ch(1)], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 5, sym: "user:card".into(), tag: "-A1".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.A1".into(), functions: vec![FunctionTemplate::new(FnKind::PlcInput, "")], ..Default::default() });
+    prj.devices.entry("-A1".into()).or_default().parts.push(PartRef { number: "T.A1".into(), count: 1, total: false });
+    let pairing = pair_templates(&prj, None, "-A1");
+    let paired: Vec<PlacedFn> = pairing.pairs.iter().map(|(f, _)| *f).collect();
+    assert_eq!(paired, vec![PlacedFn { id: 5, channel: Some(0) }]);
+    assert_eq!(pairing.unpaired, vec![PlacedFn { id: 5, channel: Some(1) }]);
+}
+
+#[test]
+fn a_part_already_in_the_project_still_brings_its_assembly() {
+    let mut db = PartsDb::default();
+    let part = |number: &str, of: &[&str]| Part { number: number.into(), components: of.iter().map(|n| Component { number: n.to_string(), quantity: 2.0 }).collect(), ..Default::default() };
+    for p in [part("T.B", &["T.C"]), part("T.C", &[])] {
+        db.upsert(p);
+    }
+    let mut prj = Project::default();
+    prj.parts.push(part("T.A", &["T.B"]));
+    ensure_in_project(&mut prj, &db, "T.A");
+    let numbers: Vec<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, vec!["T.A", "T.B", "T.C"]);
+    assert_eq!(assembly_components(&prj, "T.A", 1.0), vec![("T.B".to_string(), 2.0), ("T.C".to_string(), 4.0)]);
+}
+
+#[test]
+fn selecting_a_part_skips_accessories_known_only_to_the_database() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, ..Default::default() });
+    db.upsert(Part { number: "T.NEW".into(), ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.OLD".into(), ..Default::default() });
+    // An older file: the accessory is assigned, but its data is not in the project.
+    let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
+    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false });
+    refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false });
+    select_part(&mut prj, &db, "-K1", "T.NEW").unwrap();
+    let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
+    assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
 }

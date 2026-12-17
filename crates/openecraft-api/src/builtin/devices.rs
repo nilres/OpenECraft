@@ -293,8 +293,21 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Err(unknown_part(Some(prj), number, None));
     }
     let pairing = parts::select_part(prj, &db, tag, number)?;
-    let pairs: Vec<Value> = pairing.pairs.iter().map(|(id, t)| json!({ "id": id, "template": t })).collect();
-    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": pairing.unpaired }))
+    // The channels of a PLC card share the card's id: they carry their channel index.
+    let function = |f: &parts::PlacedFn| {
+        let mut v = json!({ "id": f.id });
+        if let Some(c) = f.channel {
+            v["channel"] = json!(c);
+        }
+        v
+    };
+    let pairs: Vec<Value> = pairing.pairs.iter().map(|(f, t)| {
+        let mut v = function(f);
+        v["template"] = json!(t);
+        v
+    }).collect();
+    let unpaired: Vec<Value> = pairing.unpaired.iter().map(function).collect();
+    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired }))
     })
 }
 
