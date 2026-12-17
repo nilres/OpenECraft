@@ -990,7 +990,8 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
                 "report_step" => {
                     log.lock().unwrap().push(req.clone());
                     let mut rows = req["rows"].as_array().unwrap().clone();
-                    rows.push(json!(["Parts", req["project"]["parts"].as_array().map_or(0, |p| p.len()).to_string()]));
+                    // One value: the table has the one column of the definition.
+                    rows.push(json!([format!("Parts {}", req["project"]["parts"].as_array().map_or(0, |p| p.len()))]));
                     let mut targets = req["targets"].as_array().unwrap().clone();
                     targets.push(Value::Null);
                     json!({ "headers": req["headers"], "rows": rows, "targets": targets })
@@ -1023,7 +1024,7 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     let table = first.report(&prj, id).unwrap();
     assert_eq!(table.rows.len(), plain.rows.len() + 1);
     assert_eq!(table.targets[..plain.rows.len()], plain.targets[..], "the targets lead to the pages although the step reads none");
-    assert_eq!(table.rows.last().unwrap(), &vec!["Parts".to_string(), prj.parts.len().to_string()]);
+    assert_eq!(table.rows.last().unwrap(), &vec![format!("Parts {}", prj.parts.len())]);
     let req = asked.lock().unwrap()[0].clone();
     let sent_symbols: usize = req["project"]["pages"].as_array().into_iter().flatten().map(|p| p["symbols"].as_array().map_or(0, Vec::len)).sum();
     assert_eq!(sent_symbols, 0, "the plugin gets the project with only the parts, not the pages");
@@ -1040,5 +1041,5 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     let after = an.report(&prj, id).unwrap();
     assert!(!Arc::ptr_eq(&table, &after), "asked again after an edit of the parts it reads");
     assert_eq!(asked.lock().unwrap().len(), 2);
-    assert_eq!(after.rows.last().unwrap(), &vec!["Parts".to_string(), prj.parts.len().to_string()]);
+    assert_eq!(after.rows.last().unwrap(), &vec![format!("Parts {}", prj.parts.len())]);
 }
