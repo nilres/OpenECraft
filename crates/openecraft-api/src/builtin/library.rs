@@ -103,8 +103,8 @@ fn without_older<L: Clone>(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Pro
     Ok(older.into_iter().map(|(kind, key)| format!("{kind}:{key}")).collect())
 }
 
-/// A form library (title blocks, report schemes, plot frames) without the items of which the
-/// project holds a newer revision, and their names: the company forms of the parts server and
+/// A form library (title blocks, report schemes, report definitions, plot frames) without the items of
+/// which the project holds a newer revision, and their names: the company forms of the parts server and
 /// the editor's form library files.
 pub fn forms_without_older(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Project, lib: &mut FormLibrary) -> Result<Vec<String>, String> {
     without_older(
@@ -118,9 +118,10 @@ pub fn forms_without_older(fs: &dyn FileSystem, folder: Option<&Path>, prj: &Pro
         |lib, older| {
             lib.title_blocks.retain(|f| !older("title_block", &f.name));
             lib.schemes.retain(|s| !older("report_scheme", &s.name));
+            lib.report_defs.retain(|d| !older("report_definition", &d.name));
             lib.frames.retain(|f| !older("plot_frame", &f.name));
         },
-        &["title_block", "report_scheme", "plot_frame"],
+        &["title_block", "report_scheme", "report_definition", "plot_frame"],
     )
 }
 

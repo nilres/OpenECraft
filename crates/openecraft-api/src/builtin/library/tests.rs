@@ -45,7 +45,7 @@ fn list_library_items_only_reads() {
 // The by-name imports keep the project's newer revisions (3.13 PR 6).
 
 use openecraft_core::engine::Origin;
-use openecraft_core::forms::{Form, FormItem};
+use openecraft_core::forms::{Form, FormItem, ReportDef};
 use openecraft_core::fsys::{Fs, MemoryFs};
 use openecraft_core::geom::p;
 use openecraft_core::sample::demo_project;
@@ -79,23 +79,35 @@ fn block(name: &str, width: f32) -> Form {
     Form { name: name.into(), items: vec![FormItem::Line { a: p(0.0, 0.0), b: p(10.0, 0.0), width, color: None, dashed: false, show: Default::default() }] }
 }
 
+fn definition(name: &str, title: &str) -> ReportDef {
+    ReportDef { name: name.into(), title: title.into(), ..Default::default() }
+}
+
 #[test]
-fn a_form_library_with_an_older_revision_of_a_title_block_keeps_the_projects() {
+fn a_form_library_with_older_revisions_of_a_title_block_and_a_report_definition_keeps_the_projects() {
     let mut prj = demo_project();
     prj.forms.title_blocks.push(block("TB", 0.1));
-    let (fs, dir, prj) = folder_with("forms", prj, &[&|p| p.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().items = block("TB", 0.2).items]);
-    // The first revision and a new block: the old one is left out and named, the new one taken.
-    let mut lib = FormLibrary { title_blocks: vec![block("TB", 0.1), block("New", 0.5)], ..Default::default() };
+    prj.forms.report_defs.push(definition("pages", "Pages"));
+    let (fs, dir, prj) = folder_with("forms", prj, &[&|p| {
+        p.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().items = block("TB", 0.2).items;
+        p.forms.report_defs.iter_mut().find(|d| d.name == "pages").unwrap().title = "Pages 2".into();
+    }]);
+    // The first revisions and new items: the old ones are left out and named, the new ones taken.
+    let mut lib = FormLibrary { title_blocks: vec![block("TB", 0.1), block("New", 0.5)], report_defs: vec![definition("pages", "Pages"), definition("new", "New")], ..Default::default() };
     let older = forms_without_older(&*fs, Some(&dir), &prj, &mut lib).unwrap();
-    assert_eq!(older, vec!["title_block:TB".to_string()]);
+    assert_eq!(older, vec!["report_definition:pages".to_string(), "title_block:TB".to_string()]);
     assert_eq!(lib.title_blocks.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), ["New"]);
+    assert_eq!(lib.report_defs, [definition("new", "New")]);
     let mut merged = prj.clone();
-    assert_eq!(forms::merge(&mut merged, lib).title_blocks, 1);
+    let n = forms::merge(&mut merged, lib);
+    assert_eq!((n.title_blocks, n.report_defs), (1, 1));
+    assert_eq!(merged.forms.report_defs.iter().find(|d| d.name == "pages").unwrap(), &definition("pages", "Pages 2"));
     assert_eq!(merged.forms.title_blocks.iter().find(|f| f.name == "TB").unwrap(), &block("TB", 0.2));
     // A revision the project does not know is newer: taken as before.
-    let mut lib = FormLibrary { title_blocks: vec![block("TB", 0.3)], ..Default::default() };
+    let mut lib = FormLibrary { title_blocks: vec![block("TB", 0.3)], report_defs: vec![definition("pages", "Pages 3")], ..Default::default() };
     assert!(forms_without_older(&*fs, Some(&dir), &prj, &mut lib).unwrap().is_empty());
     assert_eq!(lib.title_blocks, [block("TB", 0.3)]);
+    assert_eq!(lib.report_defs, [definition("pages", "Pages 3")]);
     // A project not in a folder has no history: nothing is left out.
     let mut lib = FormLibrary { title_blocks: vec![block("TB", 0.1)], ..Default::default() };
     assert!(forms_without_older(&*fs, None, &prj, &mut lib).unwrap().is_empty());

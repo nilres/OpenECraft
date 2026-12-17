@@ -445,7 +445,7 @@ As built: `older` takes `incoming` as a copy of the project with the imported li
 hashed as the project would hold them, and gives kind and key; it reads the folder's history only (a project not in
 a folder leaves nothing out). The filters of both front ends are `openecraft_api::builtin::library`'s
 `forms_without_older` and `properties_without_older`, which drop the older entries of the library (title blocks, report
-schemes, plot frames; property and function definitions, property schemes, replacement tables) and name them
+schemes, report definitions, plot frames; property and function definitions, property schemes, replacement tables) and name them
 `<kind>:<key>`: the tools answer them as `older`, the editor names them in a message. Subprojects, macros and
 `transfer` are unchanged.
 
