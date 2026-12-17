@@ -713,6 +713,23 @@ fn a_mounting_page_of_the_door_alone_draws_the_legend_plates() {
     let alone = texts(&prj);
     assert!(alone.iter().any(|t| t == "PUMP") && alone.iter().any(|t| t == "RUNNING"), "{alone:?}");
     assert!(!alone.iter().any(|t| t == "Mounting plate"), "the door alone: {alone:?}");
+    assert!(alone.iter().any(|t| t == "Door (front view)"), "the page names its face: {alone:?}");
+}
+
+#[test]
+fn a_window_cuts_what_crosses_its_edge() {
+    let mut d = Rec::default();
+    let mut w = Window { d: &mut d, r: R::from_points(p(0.0, 0.0), p(10.0, 10.0)) };
+    // A rail longer than the window: its area and its two long edges end at the window.
+    w.poly(&[p(-5.0, 4.0), p(15.0, 4.0), p(15.0, 6.0), p(-5.0, 6.0)], true, 0.0, Ink::Plate, true);
+    w.poly(&[p(-5.0, 4.0), p(15.0, 4.0), p(15.0, 6.0), p(-5.0, 6.0)], true, 0.2, Ink::Line, false);
+    w.poly(&[p(20.0, 4.0), p(25.0, 4.0), p(25.0, 6.0)], true, 0.0, Ink::Plate, true);
+    w.text(p(12.0, 5.0), "outside", 2.0, Anchor::Center, VAnchor::Middle, Ink::Text);
+    assert_eq!(d.polys.len(), 1, "{:?}", d.polys);
+    let cut = &d.polys[0].0;
+    assert!(cut.len() == 4 && cut.iter().all(|q| q.x.abs() < 0.001 || (q.x - 10.0).abs() < 0.001), "{cut:?}");
+    assert_eq!(d.line_positions.len(), 2, "{:?}", d.line_positions);
+    assert!(d.texts.is_empty());
 }
 
 /// A rail of `n` remote I/O modules, 15 mm wide, in the enclosure +1E62.

@@ -272,8 +272,9 @@ pub enum PropRef {
     PageGrid,
     PagePlan,
     PageModel,
-    /// The page type (roadmap 2.38); added last of the page fields, so older logs read the same.
+    /// The page type (roadmap 2.38); added after the fields above, so older logs read the same.
     PageType,
+    /// The one face a mounting layout page shows; added after `PageType` for the same reason.
     PageMountingFace,
     SymbolTag,
     SymbolLabel,

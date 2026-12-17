@@ -3261,7 +3261,9 @@ fn face_window(prj: &Project, e: &Enclosure, face: Face) -> R {
     R::from_points(p((r.min.x - 40.0).max(0.0), (r.min.y - 40.0).max(0.0)), p((r.max.x + 40.0).min(vw), (r.max.y + 40.0).min(vh)))
 }
 
-/// Draws only what lies wholly inside `r` (a window onto a larger view).
+/// Draws only what lies inside `r` (a window onto a larger view): lines and areas that
+/// cross its edge, such as a rail longer than its devices, are cut there; circles and
+/// texts show when they lie inside.
 struct Window<'a> {
     d: &'a mut dyn Draw,
     r: R,
@@ -3271,17 +3273,52 @@ impl Window<'_> {
     fn holds(&self, q: P) -> bool {
         q.x >= self.r.min.x - 0.01 && q.x <= self.r.max.x + 0.01 && q.y >= self.r.min.y - 0.01 && q.y <= self.r.max.y + 0.01
     }
+
+    /// The part of a filled outline inside the window, cut at one edge after the other.
+    fn cut(&self, pts: &[P]) -> Vec<P> {
+        let r = self.r;
+        // How far a point lies inside each edge.
+        let edges: [&dyn Fn(P) -> f32; 4] = [&|q| q.x - r.min.x, &|q| r.max.x - q.x, &|q| q.y - r.min.y, &|q| r.max.y - q.y];
+        let mut out = pts.to_vec();
+        for inside in edges {
+            let from = std::mem::take(&mut out);
+            for (i, b) in from.iter().enumerate() {
+                let a = from[(i + from.len() - 1) % from.len()];
+                let (da, db) = (inside(a), inside(*b));
+                if (da < 0.0) != (db < 0.0) {
+                    let t = da / (da - db);
+                    out.push(p(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t));
+                }
+                if db >= 0.0 {
+                    out.push(*b);
+                }
+            }
+        }
+        out
+    }
 }
 
 impl Draw for Window<'_> {
     fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
-        if self.holds(a) && self.holds(b) {
+        if let Some((a, b)) = self.r.clip(a, b) {
             self.d.line(a, b, width, ink, dashed);
         }
     }
     fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool) {
         if pts.iter().all(|q| self.holds(*q)) {
             self.d.poly(pts, closed, width, ink, fill);
+        } else if fill {
+            let cut = self.cut(pts);
+            if cut.len() > 2 {
+                self.d.poly(&cut, true, width, ink, true);
+            }
+        } else {
+            for s in pts.windows(2) {
+                self.line(s[0], s[1], width, ink, false);
+            }
+            if let (true, [first, .., last]) = (closed, pts) {
+                self.line(*last, *first, width, ink, false);
+            }
         }
     }
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
@@ -3301,6 +3338,12 @@ impl Draw for Window<'_> {
     }
     fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
         self.d.measure(part, text, size)
+    }
+    fn group(&mut self, ink: Ink) {
+        self.d.group(ink);
+    }
+    fn layer(&mut self, name: Option<&str>) {
+        self.d.layer(name);
     }
     fn item(&mut self, id: Option<u64>) {
         self.d.item(id);
@@ -3366,13 +3409,18 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Fac
     let mut x = origin.x;
     for (f, (fw, _)) in faces.iter().zip(&sizes) {
         let o = p(x, origin.y);
+        if faces.len() > 1 || window.is_some() {
+            let title = if *f == Face::Door { tr("Door (front view)").to_string() } else { e.face_title(*f) };
+            d.text(p(o.x + fw * k / 2.0, o.y - 3.0), &title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
+        }
         if let Some(r) = window {
-            // Only what lies wholly inside the window, which is drawn dashed.
+            // Only what lies inside the window, which is drawn dashed.
             let (from, to) = (o, o + p(r.width() * k, r.height() * k));
             let shifted = o - p(r.min.x * k, r.min.y * k);
             let mut inside = Window { d, r: R::from_points(from, to) };
             draw_enclosure_tagged(&mut inside, e, *f, false, shifted, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
-            draw_legend_plates(&mut inside, prj, e, *f, shifted, k);
+            // The plates keep their text height, so at a small scale they may reach over the edge.
+            draw_legend_plates(d, prj, e, *f, shifted, k);
             for (a, b) in [(from, p(to.x, from.y)), (p(to.x, from.y), to), (to, p(from.x, to.y)), (p(from.x, to.y), from)] {
                 d.line(a, b, 0.25, Ink::Frame, true);
             }
@@ -3380,10 +3428,6 @@ fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Fac
             continue;
         }
         draw_enclosure_tagged(d, e, *f, false, o, k, &BTreeSet::new(), &BTreeSet::new(), prj, &tags);
-        if faces.len() > 1 {
-            let title = if *f == Face::Door { tr("Door (front view)").to_string() } else { e.face_title(*f) };
-            d.text(p(o.x + fw * k / 2.0, o.y - 3.0), &title, 3.0, Anchor::Center, VAnchor::Bottom, Ink::Text);
-        }
         x += (fw + gap) * k;
     }
     // Dimensions
