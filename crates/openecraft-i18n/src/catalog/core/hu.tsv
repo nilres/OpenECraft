@@ -865,6 +865,7 @@ Hose	Tömlő
 Hose configuration	Tömlőkonfiguráció
 Hose defaults	Tömlő-alapértékek
 Hose list	Tömlőlista
+Hose {}	{}. tömlő
 Hose {} – {} without length	{} – {} tömlő hossz nélkül
 Hose {} – {}: length {} m shorter than the routed {} m	{} – {} tömlő: a(z) {} m hossz rövidebb a fektetett {} m-nél
 Hose {}: different media on its wires ({})	{} tömlő: különböző közegek a vezetékein ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző né
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hoses	Tömlők
 Hour	Óra
 Hour meter	Üzemóra-számláló
 House connection box	Csatlakozószekrény
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manual work	Kézi munka
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
+Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
 Mass	Tömeg
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	A fájlokban nem szereplő {} s
 Names section {}, which the files do not have	A fájlokban nem szereplő {} szakaszra hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
+Net {}	{} hálózat
+Nets	Hálózatok
 Network (m)	Hálózat (m)
 Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
@@ -1404,6 +1409,7 @@ Overvoltage relay	Túlfeszültség-relé
 Own item {}	Saját pont: {}
 P&ID / process (ISO 10628)	P&ID / folyamattechnika (ISO 10628)
 P&ID number	P&ID-szám
+PCT loop {}	{}. PCT-kör
 PCT loop {} has no instrument in the P&ID	A(z) {} PCT-körnek nincs műszere a P&ID-ben
 PCT loop {} is in the P&ID but not in the pre-planning	A(z) {} PCT-kör szerepel a P&ID-ben, de az előtervezésben nem
 PCT loop {}: devices not in the schematic yet: {}	{} PCT-kör: még nem a kapcsolási rajzon lévő készülékek: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	PLC-kártya, 8 digitális kimenet
 PLC card data of {} without PLC points	{} PLC-kártyaadatai PLC-pontok nélkül
 PLC card {} is not assigned to a station	A(z) {} PLC-kártya nincs állomáshoz rendelve
 PLC card {}: station {} does not exist	{} PLC-kártya: a(z) {} állomás nem létezik
+PLC channel {}	{}. PLC-csatorna
 PLC connection point	PLC-csatlakozási pont
 PLC data	PLC-adatok
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandusmegjegyzések a Mitsubishi GX Workshöz (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Kioldási jelleggörbe
 Trunking	Kábelcsatorna
 Tube	Cső
 Tubes	Csövek
+Tubing	Csövek
 Tubing / piping list	Cső- / tömlőanyag-lista
+Tubing {}	{}. cső
 Turned once (quarter landing)	Egyszer forduló (negyedpihenő)
 Turned twice (two quarter landings)	Kétszer forduló (két negyedpihenő)
 Twin ferrule	Iker érvéghüvely

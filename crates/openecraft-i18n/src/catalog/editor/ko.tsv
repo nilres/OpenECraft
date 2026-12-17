@@ -1534,7 +1534,6 @@ Mark as not wirable; describe the problem in the note	배선 불가로 표시. �
 Mark as open	미완료로 표시
 Mark as wired	배선 완료로 표시
 Marker material	마커 재질
-Markers	마커
 Marking…	마킹…
 Marks of items that no longer exist	더 이상 존재하지 않는 항목의 표시
 Marks of wires that no longer exist	더 이상 없는 전선의 표시
@@ -1960,7 +1959,6 @@ Own place	자체 위치
 PCT loops (pre-planning)	PCT 루프(사전 계획)
 PDF with comments	주석이 있는 PDF
 PDF {}	PDF {}
-PLC channels	PLC 채널
 PLC hardware and bus topology	PLC 하드웨어 및 버스 토폴로지
 PLC overview	PLC 개요
 PLC program	PLC 프로그램

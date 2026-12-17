@@ -865,6 +865,7 @@ Hose	Slange
 Hose configuration	Slangekonfiguration
 Hose defaults	Slangestandarder
 Hose list	Slangeliste
+Hose {}	Slange {}
 Hose {} – {} without length	Slange {} – {} uden længde
 Hose {} – {}: length {} m shorter than the routed {} m	Slange {} – {}: Længden {} m er kortere end de førte {} m
 Hose {}: different media on its wires ({})	Slange {}: forskellige medier på dens ledninger ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Slange {}: forskellige nomine
 Hose {}: length {} m shorter than its 3D route of {} m	Slange {}: Længden {} m er kortere end dens 3D-føring på {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slange {}: Trykledningen {} er forbundet med retur / udluftning {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slange {}: dimensioneret til {} bar, driftstryk {} bar
+Hoses	Slanger
 Hour	Time
 Hour meter	Timetæller
 House connection box	Stikledningsskab
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Manuel afbryder, slutte, låsende
 Manual work	Manuelt arbejde
 Manufacturer's table	Producenttabel
 Manufacturing line (stations as levels)	Produktionslinje (stationer som niveauer)
+Marker {}	Mærkat {}
 Marking (CSV)	Mærkater (CSV)
 Marking (Excel)	Mærkater (Excel)
 Mass	Masse
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Nævner skabsdelen {}, som file
 Names section {}, which the files do not have	Nævner afsnittet {}, som filerne ikke har
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
+Net {}	Net {}
+Nets	Net
 Network (m)	Net (m)
 Neutral (N)	Nulleder (N)
 Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
@@ -1404,6 +1409,7 @@ Overvoltage relay	Overspændingsrelæ
 Own item {}	Eget punkt {}
 P&ID / process (ISO 10628)	P&ID / proces (ISO 10628)
 P&ID number	P&ID-nummer
+PCT loop {}	PCT-sløjfe {}
 PCT loop {} has no instrument in the P&ID	PCT-sløjfen {} har intet instrument i P&ID'et
 PCT loop {} is in the P&ID but not in the pre-planning	PCT-sløjfen {} findes i P&ID'et, men ikke i forplanlægningen
 PCT loop {}: devices not in the schematic yet: {}	PCT-sløjfe {}: Enheder, der endnu ikke er i diagrammet: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	PLC-kort 8 digitale udgange
 PLC card data of {} without PLC points	PLC-kortdata for {} uden PLC-punkter
 PLC card {} is not assigned to a station	PLC-kortet {} er ikke tildelt en station
 PLC card {}: station {} does not exist	PLC-kort {}: Stationen {} findes ikke
+PLC channel {}	PLC-kanal {}
 PLC connection point	PLC-tilslutningspunkt
 PLC data	PLC-data
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-enhedskommentarer til Mitsubishi GX Works (CSV)
@@ -2334,7 +2341,9 @@ Tripping characteristic	Udløsekarakteristik
 Trunking	Kabelkanal
 Tube	Rør (slange)
 Tubes	Slanger
+Tubing	Rør
 Tubing / piping list	Rør- / slangeliste
+Tubing {}	Rør {}
 Turned once (quarter landing)	Drejet én gang (kvartreposen)
 Turned twice (two quarter landings)	Drejet to gange (to kvartreposer)
 Twin ferrule	Dobbelt terminalrør

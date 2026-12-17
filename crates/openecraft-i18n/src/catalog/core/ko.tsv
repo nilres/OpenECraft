@@ -840,6 +840,7 @@ Hose	호스
 Hose configuration	호스 구성
 Hose defaults	호스 기본값
 Hose list	호스 목록
+Hose {}	호스 {}
 Hose {} – {} without length	길이 없는 호스 {} – {}
 Hose {} – {}: length {} m shorter than the routed {} m	호스 {0} – {1}: 길이 {2} m가 배선 경로 {3} m보다 짧음
 Hose {}: different media on its wires ({})	호스 {}: 전선마다 매체가 다름({})
@@ -847,6 +848,7 @@ Hose {}: different nominal sizes on its wires ({})	호스 {}: 전선마다 호�
 Hose {}: length {} m shorter than its 3D route of {} m	호스 {0}: 길이 {1} m가 3D 경로 {2} m보다 짧음
 Hose {}: pressure line {} connected to return / exhaust {}	호스 {0}: 압력 라인 {1}이(가) 리턴 / 배기 {2}에 연결됨
 Hose {}: rated for {} bar, operating pressure {} bar	호스 {0}: 정격 {1} bar, 작동 압력 {2} bar
+Hoses	호스
 Hour	시간
 Hour meter	운전 시간계
 House connection box	인입함
@@ -1060,6 +1062,7 @@ Manual switch NO, latching	수동 스위치 a접점, 래칭
 Manual work	수작업
 Manufacturer's table	제조업체 표
 Manufacturing line (stations as levels)	제조 라인(스테이션을 레벨로)
+Marker {}	마커 {}
 Marking (CSV)	마킹(CSV)
 Marking (Excel)	마킹(Excel)
 Mass	질량
@@ -1197,6 +1200,8 @@ Names panel item {}, which the files do not have	파일에 없는 패널 항목 
 Names section {}, which the files do not have	파일에 없는 구역 {}을(를) 가리킵니다
 Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
 Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
+Net {}	네트 {}
+Nets	네트
 Network (m)	네트워크(m)
 Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
@@ -1350,6 +1355,7 @@ Overvoltage relay	과전압 릴레이
 Own item {}	자체 항목 {}
 P&ID / process (ISO 10628)	P&ID / 공정(ISO 10628)
 P&ID number	P&ID 번호
+PCT loop {}	PCT 루프 {}
 PCT loop {} has no instrument in the P&ID	PCT 루프 {}에 P&ID의 계기가 없습니다
 PCT loop {} is in the P&ID but not in the pre-planning	PCT 루프 {}이(가) P&ID에는 있지만 사전 계획에는 없습니다
 PCT loop {}: devices not in the schematic yet: {}	PCT 루프 {}: 아직 회로도에 없는 장치: {}
@@ -1371,6 +1377,7 @@ PLC card 8 digital outputs	PLC 카드 디지털 출력 8점
 PLC card data of {} without PLC points	PLC 포인트가 없는 {}의 PLC 카드 데이터
 PLC card {} is not assigned to a station	PLC 카드 {}이(가) 스테이션에 지정되지 않았습니다
 PLC card {}: station {} does not exist	PLC 카드 {0}: 스테이션 {1}이(가) 없습니다
+PLC channel {}	PLC 채널 {}
 PLC connection point	PLC 연결 지점
 PLC data	PLC 데이터
 PLC device comments for Mitsubishi GX Works (CSV)	Mitsubishi GX Works용 PLC 디바이스 주석(CSV)
@@ -2255,7 +2262,9 @@ Tripping characteristic	트립 특성
 Trunking	케이블 덕트
 Tube	튜브
 Tubes	튜브
+Tubing	튜브
 Tubing / piping list	튜브 / 배관 목록
+Tubing {}	튜브 {}
 Turned once (quarter landing)	한 번 꺾임 (모서리 참)
 Turned twice (two quarter landings)	두 번 꺾임 (모서리 참 두 개)
 Twin ferrule	이중 페룰

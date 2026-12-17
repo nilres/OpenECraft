@@ -865,6 +865,7 @@ Hose	Furtun
 Hose configuration	Configurație furtunuri
 Hose defaults	Valori implicite ale furtunurilor
 Hose list	Listă de furtunuri
+Hose {}	Furtunul {}
 Hose {} – {} without length	Furtunul {} – {} nu are lungime
 Hose {} – {}: length {} m shorter than the routed {} m	Furtunul {} – {}: lungimea de {} m este mai mică decât cei {} m pozați
 Hose {}: different media on its wires ({})	Furtunul {}: medii diferite pe conductoarele sale ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Furtunul {}: diametre nominal
 Hose {}: length {} m shorter than its 3D route of {} m	Furtunul {}: lungimea de {} m este mai mică decât traseul său 3D de {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Furtunul {}: conducta de presiune {} este conectată la returul / evacuarea {}
 Hose {}: rated for {} bar, operating pressure {} bar	Furtunul {}: dimensionat pentru {} bar, presiune de lucru {} bar
+Hoses	Furtunuri
 Hour	Oră
 Hour meter	Contor de ore de funcționare
 House connection box	Cutie de branșament
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Comutator manual ND, cu reținere
 Manual work	Lucru manual
 Manufacturer's table	Tabelul producătorului
 Manufacturing line (stations as levels)	Linie de fabricație (stații ca niveluri)
+Marker {}	Marcajul {}
 Marking (CSV)	Marcare (CSV)
 Marking (Excel)	Marcare (Excel)
 Mass	Masă
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Numește elementul de dulap {},
 Names section {}, which the files do not have	Numește secțiunea {}, pe care fișierele nu o au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
+Net {}	Rețeaua {}
+Nets	Rețele
 Network (m)	Rețea (m)
 Neutral (N)	Neutru (N)
 Neutral and protective conductors identified	Conductoare de nul și de protecție marcate
@@ -1404,6 +1409,7 @@ Overvoltage relay	Releu de supratensiune
 Own item {}	Punct propriu {}
 P&ID / process (ISO 10628)	P&ID / procese (ISO 10628)
 P&ID number	Număr P&ID
+PCT loop {}	Bucla AMC {}
 PCT loop {} has no instrument in the P&ID	Bucla AMC {} nu are niciun instrument în P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Bucla AMC {} se află în P&ID, dar nu în preplanificare
 PCT loop {}: devices not in the schematic yet: {}	Bucla AMC {}: dispozitive care nu sunt încă în schemă: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	Card PLC 8 ieșiri digitale
 PLC card data of {} without PLC points	Date de card PLC pentru {} fără puncte PLC
 PLC card {} is not assigned to a station	Cardul PLC {} nu este atribuit unei stații
 PLC card {}: station {} does not exist	Cardul PLC {}: stația {} nu există
+PLC channel {}	Canalul PLC {}
 PLC connection point	Punct de conexiune PLC
 PLC data	Date PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Comentarii de dispozitiv PLC pentru Mitsubishi GX Works (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Caracteristică de declanșare
 Trunking	Canal de cablu
 Tube	Tub
 Tubes	Tuburi
+Tubing	Tuburi
 Tubing / piping list	Listă de tuburi / conducte
+Tubing {}	Tubul {}
 Turned once (quarter landing)	Cu o întoarcere (podest de colț)
 Turned twice (two quarter landings)	Cu două întoarceri (două podeste de colț)
 Twin ferrule	Manșon dublu

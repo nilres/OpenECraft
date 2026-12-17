@@ -865,6 +865,7 @@ Hose	Hadice
 Hose configuration	Konfigurace hadic
 Hose defaults	Výchozí hodnoty hadic
 Hose list	Seznam hadic
+Hose {}	Hadice {}
 Hose {} – {} without length	Hadice {} – {} bez délky
 Hose {} – {}: length {} m shorter than the routed {} m	Hadice {} – {}: délka {} m je kratší než vedených {} m
 Hose {}: different media on its wires ({})	Hadice {}: různá média na jejích vodičích ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Hadice {}: různé jmenovité
 Hose {}: length {} m shorter than its 3D route of {} m	Hadice {}: délka {} m je kratší než její 3D trasa {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Hadice {}: tlakové vedení {} spojeno se zpětným vedením / odfukem {}
 Hose {}: rated for {} bar, operating pressure {} bar	Hadice {}: dimenzována na {} bar, provozní tlak {} bar
+Hoses	Hadice
 Hour	Hodina
 Hour meter	Počítadlo provozních hodin
 House connection box	Přípojková skříň
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Ruční spínač, spínací, s aretací
 Manual work	Ruční práce
 Manufacturer's table	Tabulka výrobce
 Manufacturing line (stations as levels)	Výrobní linka (stanice jako úrovně)
+Marker {}	Popis {}
 Marking (CSV)	Popisování (CSV)
 Marking (Excel)	Popisování (Excel)
 Mass	Hmotnost
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {
 Names section {}, which the files do not have	Odkazuje na oddíl {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
+Net {}	Síť {}
+Nets	Sítě
 Network (m)	Síť (m)
 Neutral (N)	Střední vodič (N)
 Neutral and protective conductors identified	Nulové a ochranné vodiče označeny
@@ -1404,6 +1409,7 @@ Overvoltage relay	Přepěťové relé
 Own item {}	Vlastní bod {}
 P&ID / process (ISO 10628)	P&ID / procesní technika (ISO 10628)
 P&ID number	Číslo P&ID
+PCT loop {}	Smyčka MaR {}
 PCT loop {} has no instrument in the P&ID	Smyčka MaR {} nemá v P&ID žádný přístroj
 PCT loop {} is in the P&ID but not in the pre-planning	Smyčka MaR {} je v P&ID, ale ne v předběžném návrhu
 PCT loop {}: devices not in the schematic yet: {}	Smyčka MaR {}: přístroje zatím nejsou ve schématu: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	Karta PLC 8 digitálních výstupů
 PLC card data of {} without PLC points	Data karty PLC {} bez přípojných bodů PLC
 PLC card {} is not assigned to a station	Karta PLC {} není přiřazena ke stanici
 PLC card {}: station {} does not exist	Karta PLC {}: stanice {} neexistuje
+PLC channel {}	Kanál PLC {}
 PLC connection point	Přípojný bod PLC
 PLC data	Údaje PLC
 PLC device comments for Mitsubishi GX Works (CSV)	Komentáře operandů PLC pro Mitsubishi GX Works (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Vypínací charakteristika
 Trunking	Elektroinstalační kanál
 Tube	Trubka
 Tubes	Trubky
+Tubing	Trubky
 Tubing / piping list	Seznam trubek / potrubí
+Tubing {}	Trubka {}
 Turned once (quarter landing)	Jednou zalomené (čtvrtinová podesta)
 Turned twice (two quarter landings)	Dvakrát zalomené (dvě čtvrtinové podesty)
 Twin ferrule	Dvojitá dutinka

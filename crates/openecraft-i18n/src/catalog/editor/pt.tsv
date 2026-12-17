@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Marcar como não fiável; 
 Mark as open	Marcar como aberto
 Mark as wired	Marcar como fiado
 Marker material	Material do marcador
-Markers	Marcadores
 Marking…	Marcação…
 Marks of items that no longer exist	Marcas de itens que não existem mais
 Marks of wires that no longer exist	Marcas de fios que não existem mais
@@ -1993,7 +1992,6 @@ Own place	Lugar próprio
 PCT loops (pre-planning)	Malhas de instrumentação (pré-planejamento)
 PDF with comments	PDF com comentários
 PDF {}	PDF {}
-PLC channels	Canais de CLP
 PLC hardware and bus topology	Hardware de CLP e topologia de barramento
 PLC overview	Visão geral do CLP
 PLC program	Programa do CLP

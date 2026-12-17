@@ -378,6 +378,7 @@ Maintenance factor	Коэффициент эксплуатации
 Manufacturer	Производитель
 Manufacturers	Производители
 Manufacturing	Изготовление
+Markers	Маркеры
 Marking	Маркировка
 Match case	С учётом регистра
 Material	Материал
@@ -525,6 +526,7 @@ PLC	ПЛК
 PLC address {} used on several cards: {}	Адрес ПЛК {} используется на нескольких платах: {}
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
+PLC channels	Каналы ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке

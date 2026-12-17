@@ -865,6 +865,7 @@ Hose	Slang
 Hose configuration	Slangconfiguratie
 Hose defaults	Standaardwaarden voor slangen
 Hose list	Slangenlijst
+Hose {}	Slang {}
 Hose {} – {} without length	Slang {} – {} zonder lengte
 Hose {} – {}: length {} m shorter than the routed {} m	Slang {} – {}: lengte {} m korter dan de gerouteerde {} m
 Hose {}: different media on its wires ({})	Slang {}: verschillende media op de draden ervan ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Slang {}: verschillende nomin
 Hose {}: length {} m shorter than its 3D route of {} m	Slang {}: lengte {} m korter dan de 3D-route van {} m
 Hose {}: pressure line {} connected to return / exhaust {}	Slang {}: drukleiding {} verbonden met retour / ontluchting {}
 Hose {}: rated for {} bar, operating pressure {} bar	Slang {}: geschikt voor {} bar, werkdruk {} bar
+Hoses	Slangen
 Hour	Uur
 Hour meter	Bedrijfsurenteller
 House connection box	Huisaansluitkast
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Handschakelaar maakcontact, vergrendelend
 Manual work	Handwerk
 Manufacturer's table	Fabrikanttabel
 Manufacturing line (stations as levels)	Productielijn (stations als niveaus)
+Marker {}	Markering {}
 Marking (CSV)	Markering (CSV)
 Marking (Excel)	Markering (Excel)
 Mass	Massa
@@ -1241,6 +1244,8 @@ Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de 
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
+Net {}	Net {}
+Nets	Netten
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1405,6 +1410,7 @@ Overvoltage relay	Overspanningsrelais
 Own item {}	Eigen punt {}
 P&ID / process (ISO 10628)	P&ID / proces (ISO 10628)
 P&ID number	P&ID-nummer
+PCT loop {}	PCT-lus {}
 PCT loop {} has no instrument in the P&ID	PCT-lus {} heeft geen instrument in het P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	PCT-lus {} staat in het P&ID maar niet in de voorplanning
 PCT loop {}: devices not in the schematic yet: {}	PCT-lus {}: apparaten nog niet in het schema: {}
@@ -1426,6 +1432,7 @@ PLC card 8 digital outputs	PLC-kaart 8 digitale uitgangen
 PLC card data of {} without PLC points	PLC-kaartgegevens van {} zonder PLC-aansluitingen
 PLC card {} is not assigned to a station	PLC-kaart {} is niet aan een station toegewezen
 PLC card {}: station {} does not exist	PLC-kaart {}: station {} bestaat niet
+PLC channel {}	PLC-kanaal {}
 PLC connection point	PLC-aansluitpunt
 PLC data	PLC-gegevens
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandcommentaren voor Mitsubishi GX Works (CSV)
@@ -2336,7 +2343,9 @@ Tripping characteristic	Uitschakelkarakteristiek
 Trunking	Kabelgoot
 Tube	Buis (flexibel)
 Tubes	Slangen
+Tubing	Buizen
 Tubing / piping list	Buis- / leidinglijst
+Tubing {}	Buis {}
 Turned once (quarter landing)	Eenmaal gedraaid (kwartbordes)
 Turned twice (two quarter landings)	Tweemaal gedraaid (twee kwartbordessen)
 Twin ferrule	Dubbele adereindhuls

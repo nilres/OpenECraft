@@ -1537,7 +1537,6 @@ Mark as not wirable; describe the problem in the note	标记为无法接线；�
 Mark as open	标记为待完成
 Mark as wired	标记为已接线
 Marker material	标记材料
-Markers	标记
 Marking…	标记…
 Marks of items that no longer exist	已不存在的元件的标记
 Marks of wires that no longer exist	已不存在的导线的标记
@@ -1963,7 +1962,6 @@ Own place	自定位置
 PCT loops (pre-planning)	PCT 回路（预规划）
 PDF with comments	带批注的 PDF
 PDF {}	PDF {}
-PLC channels	PLC 通道
 PLC hardware and bus topology	PLC 硬件和总线拓扑
 PLC overview	PLC 概览
 PLC program	PLC 程序

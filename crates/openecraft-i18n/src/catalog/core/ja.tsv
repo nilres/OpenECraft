@@ -843,6 +843,7 @@ Hose	ホース
 Hose configuration	ホース構成
 Hose defaults	ホースの既定値
 Hose list	ホースリスト
+Hose {}	ホース {}
 Hose {} – {} without length	ホース {} – {} に長さがありません
 Hose {} – {}: length {} m shorter than the routed {} m	ホース {} – {}: 長さ {} m が配線ルートの {} m より短くなっています
 Hose {}: different media on its wires ({})	ホース {}: 電線ごとに媒体が異なります ({})
@@ -850,6 +851,7 @@ Hose {}: different nominal sizes on its wires ({})	ホース {}: 電線ごとに
 Hose {}: length {} m shorter than its 3D route of {} m	ホース {}: 長さ {} m が 3D ルートの {} m より短くなっています
 Hose {}: pressure line {} connected to return / exhaust {}	ホース {}: 圧力ライン {} が戻り / 排気 {} に接続されています
 Hose {}: rated for {} bar, operating pressure {} bar	ホース {}: 定格 {} bar ですが、使用圧力は {} bar です
+Hoses	ホース
 Hour	時間
 Hour meter	稼働時間計
 House connection box	引込盤
@@ -1075,6 +1077,7 @@ Manual switch NO, latching	手動スイッチ a接点 (保持形)
 Manual work	手作業
 Manufacturer's table	メーカーの表
 Manufacturing line (stations as levels)	製造ライン (ステーションを階層として)
+Marker {}	マーカー {}
 Marking (CSV)	マーキング (CSV)
 Marking (Excel)	マーキング (Excel)
 Mass	質量
@@ -1212,6 +1215,8 @@ Names panel item {}, which the files do not have	ファイルにない盤内部�
 Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
 Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
 Names {}, which the files do not have	ファイルにない {} を参照しています
+Net {}	ネット {}
+Nets	ネット
 Network (m)	ネットワーク (m)
 Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
@@ -1365,6 +1370,7 @@ Overvoltage relay	過電圧継電器
 Own item {}	独自項目 {}
 P&ID / process (ISO 10628)	P&ID / プロセス (ISO 10628)
 P&ID number	P&ID 番号
+PCT loop {}	計装ループ {}
 PCT loop {} has no instrument in the P&ID	計装ループ {} には P&ID 内に計器がありません
 PCT loop {} is in the P&ID but not in the pre-planning	計装ループ {} は P&ID にありますが、事前計画にありません
 PCT loop {}: devices not in the schematic yet: {}	計装ループ {}: まだ回路図にないデバイス: {}
@@ -1386,6 +1392,7 @@ PLC card 8 digital outputs	PLC カード デジタル出力 8 点
 PLC card data of {} without PLC points	PLC ポイントのない {} の PLC カードデータ
 PLC card {} is not assigned to a station	PLC カード {} がステーションに割り当てられていません
 PLC card {}: station {} does not exist	PLC カード {}: ステーション {} が存在しません
+PLC channel {}	PLC チャンネル {}
 PLC connection point	PLC 接続ポイント
 PLC data	PLC データ
 PLC device comments for Mitsubishi GX Works (CSV)	Mitsubishi GX Works 用 PLC デバイスコメント (CSV)
@@ -2275,7 +2282,9 @@ Tripping characteristic	引き外し特性
 Trunking	配線ダクト
 Tube	チューブ
 Tubes	チューブ
+Tubing	チューブ
 Tubing / piping list	チューブ / 配管リスト
+Tubing {}	チューブ {}
 Turned once (quarter landing)	1 回曲がり (踊り場)
 Turned twice (two quarter landings)	2 回曲がり (2 つの踊り場)
 Twin ferrule	ツインフェルール

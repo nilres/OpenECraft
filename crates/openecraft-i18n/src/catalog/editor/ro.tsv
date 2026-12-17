@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Marcare ca imposibil de ca
 Mark as open	Marcare ca deschis
 Mark as wired	Marcare ca cablat
 Marker material	Material de marcare
-Markers	Marcaje
 Marking…	Marcare…
 Marks of items that no longer exist	Marcaje ale elementelor care nu mai există
 Marks of wires that no longer exist	Marcaje ale conductoarelor care nu mai există
@@ -1993,7 +1992,6 @@ Own place	Loc propriu
 PCT loops (pre-planning)	Bucle AMC (preplanificare)
 PDF with comments	PDF cu comentarii
 PDF {}	PDF {}
-PLC channels	Canale PLC
 PLC hardware and bus topology	Hardware PLC și topologie de magistrală
 PLC overview	Prezentare PLC
 PLC program	Program PLC

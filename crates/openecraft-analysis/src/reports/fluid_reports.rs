@@ -85,13 +85,24 @@ pub(super) fn tubing(prj: &Project, open: &Netlist) -> Table {
         (tr_const!("Fittings"), 2.2),
     ]);
     for m in fluid::tubing(prj, &fluid::hoses(prj, open)) {
-        let fittings: Vec<String> = m.fittings.iter().map(|(f, n)| format!("{n}× {f}")).collect();
-        t.push(
-            vec![m.line.title().into(), m.size, m.medium.title().into(), m.part, m.pieces.to_string(), length_text(m.length), m.bends.to_string(), fittings.join(", ")],
-            None,
-        );
+        t.push(tubing_cells(&m).into(), None);
     }
     t
+}
+
+/// The cells of a row of the tubing list, the first properties of its row in a report definition.
+pub(crate) fn tubing_cells(m: &fluid::Tubing) -> [String; 8] {
+    let fittings: Vec<String> = m.fittings.iter().map(|(f, n)| format!("{n}× {f}")).collect();
+    [
+        m.line.title().into(),
+        m.size.clone(),
+        m.medium.title().into(),
+        m.part.clone(),
+        m.pieces.to_string(),
+        length_text(m.length),
+        m.bends.to_string(),
+        fittings.join(", "),
+    ]
 }
 
 pub(super) fn groups(prj: &Project, idx: &Index) -> Table {

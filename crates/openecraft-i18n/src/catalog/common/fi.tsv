@@ -378,6 +378,7 @@ Maintenance factor	Huoltokerroin
 Manufacturer	Valmistaja
 Manufacturers	Valmistajat
 Manufacturing	Valmistus
+Markers	Merkinnät
 Marking	Merkinnät
 Match case	Sama kirjainkoko
 Material	Materiaali
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-osoitetta {} käytetään useissa korteissa: {}
 PLC address {} used {} times on card {}	PLC-osoitetta {} käytetään {} kertaa kortilla {}
 PLC card	PLC-kortti
+PLC channels	PLC-kanavat
 PV array	Aurinkopaneelikenttä
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakkauskoko

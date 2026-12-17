@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Megjelölés nem beköthet
 Mark as open	Megjelölés nyitottként
 Mark as wired	Megjelölés bekötöttként
 Marker material	Jelölőanyag
-Markers	Feliratok
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
 Marks of wires that no longer exist	Már nem létező vezetékek jelölései
@@ -1993,7 +1992,6 @@ Own place	Saját hely
 PCT loops (pre-planning)	PCT-körök (előtervezés)
 PDF with comments	PDF megjegyzésekkel
 PDF {}	PDF {}
-PLC channels	PLC-csatornák
 PLC hardware and bus topology	PLC-hardver és busztopológia
 PLC overview	PLC-áttekintés
 PLC program	PLC-program

@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Markeren als niet bedraadb
 Mark as open	Markeren als open
 Mark as wired	Markeren als bedraad
 Marker material	Markeringsmateriaal
-Markers	Markeringen
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
 Marks of wires that no longer exist	Markeringen van draden die niet meer bestaan
@@ -1993,7 +1992,6 @@ Own place	Eigen plaats
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
-PLC channels	PLC-kanalen
 PLC hardware and bus topology	PLC-hardware en bustopologie
 PLC overview	PLC-overzicht
 PLC program	PLC-programma

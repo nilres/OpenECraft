@@ -1562,7 +1562,6 @@ Mark as not wirable; describe the problem in the note	Kablolanamaz olarak işare
 Mark as open	Açık olarak işaretle
 Mark as wired	Kablolandı olarak işaretle
 Marker material	İşaret malzemesi
-Markers	İşaretleyiciler
 Marking…	İşaretleme…
 Marks of items that no longer exist	Artık mevcut olmayan öğelerin işaretleri
 Marks of wires that no longer exist	Artık var olmayan tellerin işaretleri
@@ -1993,7 +1992,6 @@ Own place	Kendi yeri
 PCT loops (pre-planning)	PCT döngüleri (ön planlama)
 PDF with comments	Yorumlu PDF
 PDF {}	PDF {}
-PLC channels	PLC kanalları
 PLC hardware and bus topology	PLC donanımı ve bus topolojisi
 PLC overview	PLC genel bakışı
 PLC program	PLC programı

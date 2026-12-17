@@ -865,6 +865,7 @@ Hose	Шланг
 Hose configuration	Конфігурація шлангів
 Hose defaults	Параметри шлангів за замовчуванням
 Hose list	Перелік шлангів
+Hose {}	Шланг {}
 Hose {} – {} without length	Шланг {} – {} без довжини
 Hose {} – {}: length {} m shorter than the routed {} m	Шланг {} – {}: довжина {} м менша за прокладені {} м
 Hose {}: different media on its wires ({})	Шланг {}: різні середовища на його проводах ({})
@@ -872,6 +873,7 @@ Hose {}: different nominal sizes on its wires ({})	Шланг {}: різні н�
 Hose {}: length {} m shorter than its 3D route of {} m	Шланг {}: довжина {} м менша за його 3D-трасу {} м
 Hose {}: pressure line {} connected to return / exhaust {}	Шланг {}: напірну лінію {} з’єднано зі зливом / випуском {}
 Hose {}: rated for {} bar, operating pressure {} bar	Шланг {}: розрахований на {} bar, робочий тиск {} bar
+Hoses	Шланги
 Hour	Година
 Hour meter	Лічильник мотогодин
 House connection box	Вступний щит
@@ -1103,6 +1105,7 @@ Manual switch NO, latching	Ручний вимикач, замикальний, 
 Manual work	Ручна робота
 Manufacturer's table	Таблиця виробника
 Manufacturing line (stations as levels)	Виробнича лінія (станції як рівні)
+Marker {}	Маркер {}
 Marking (CSV)	Маркування (CSV)
 Marking (Excel)	Маркування (Excel)
 Mass	Маса
@@ -1242,6 +1245,8 @@ Names panel item {}, which the files do not have	Посилається на е�
 Names section {}, which the files do not have	Посилається на розділ {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
+Net {}	Мережа {}
+Nets	Мережі
 Network (m)	Мережа (м)
 Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені
@@ -1404,6 +1409,7 @@ Overvoltage relay	Реле максимальної напруги
 Own item {}	Власний пункт {}
 P&ID / process (ISO 10628)	P&ID / технологія (ISO 10628)
 P&ID number	Номер P&ID
+PCT loop {}	Контур КВПіА {}
 PCT loop {} has no instrument in the P&ID	Контур КВПіА {} не має приладу на P&ID
 PCT loop {} is in the P&ID but not in the pre-planning	Контур КВПіА {} є на P&ID, але не в попередньому плануванні
 PCT loop {}: devices not in the schematic yet: {}	Контур КВПіА {}: пристрої, яких ще немає на схемі: {}
@@ -1425,6 +1431,7 @@ PLC card 8 digital outputs	Плата ПЛК, 8 дискретних виход�
 PLC card data of {} without PLC points	Дані плати ПЛК {} без точок ПЛК
 PLC card {} is not assigned to a station	Плату ПЛК {} не призначено станції
 PLC card {}: station {} does not exist	Плата ПЛК {}: станція {} не існує
+PLC channel {}	Канал ПЛК {}
 PLC connection point	Точка підключення ПЛК
 PLC data	Дані ПЛК
 PLC device comments for Mitsubishi GX Works (CSV)	Коментарі пристроїв ПЛК для Mitsubishi GX Works (CSV)
@@ -2335,7 +2342,9 @@ Tripping characteristic	Характеристика розчеплення
 Trunking	Кабельний короб
 Tube	Трубка
 Tubes	Шланги
+Tubing	Труби
 Tubing / piping list	Перелік труб / шлангів
+Tubing {}	Труба {}
 Turned once (quarter landing)	З одним поворотом (кутовий майданчик)
 Turned twice (two quarter landings)	З двома поворотами (два кутові майданчики)
 Twin ferrule	Подвійний наконечник-гільза

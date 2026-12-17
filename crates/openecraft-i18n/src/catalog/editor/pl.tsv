@@ -1563,7 +1563,6 @@ Mark as not wirable; describe the problem in the note	Oznacz jako niemożliwy do
 Mark as open	Oznacz jako otwarty
 Mark as wired	Oznacz jako podłączony
 Marker material	Materiał oznaczników
-Markers	Oznaczniki
 Marking…	Oznaczanie…
 Marks of items that no longer exist	Znaczniki elementów, które już nie istnieją
 Marks of wires that no longer exist	Znaczniki przewodów, które już nie istnieją
@@ -1994,7 +1993,6 @@ Own place	Własne miejsce
 PCT loops (pre-planning)	Pętle AKPiA (planowanie wstępne)
 PDF with comments	PDF z komentarzami
 PDF {}	PDF {}
-PLC channels	Kanały PLC
 PLC hardware and bus topology	Sprzęt PLC i topologia magistrali
 PLC overview	Przegląd PLC
 PLC program	Program PLC
