@@ -472,6 +472,28 @@ fn device_connection_points_391_and_392_are_single_pins_named_by_their_plug() {
 }
 
 #[test]
+fn an_eplan_image_becomes_a_picture_of_the_symbol() {
+    let png = b"\x89PNG\r\n\x1a\nlogo";
+    let hex: String = png.iter().map(|b| format!("{b:02x}")).collect();
+    let image = |hidden: &str| {
+        format!(
+            r#"<O91 A1="91/1" A406="{hidden}" A1651="80/84" A1652="92/87" A1671="$(IMG)\Logo(1).png" A1674="1181" A1675="236"/><ExternalFile Path="$(IMG)\Logo(1).png" Coding="Hex">{hex}</ExternalFile>"#
+        )
+    };
+    let v = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("0")))).unwrap();
+    let pictures: Vec<_> = v[0].symbol.prims.iter().filter(|prim| matches!(prim, Prim::Image { .. })).collect();
+    let data = openecraft_core::document::Document::new("Logo(1).png", png).data;
+    // Top left, top right, bottom right, bottom left, y down from the reference point.
+    assert_eq!(pictures, [&Prim::Image { name: "Logo(1).png".into(), data, corners: [p(8., 5.), p(20., 5.), p(20., 8.), p(8., 8.)] }]);
+    assert!(!v[0].warnings.iter().any(|w| w.contains("O91") || w.contains("ExternalFile")), "{:?}", v[0].warnings);
+    // A hidden image is not drawn; one without its file is noted.
+    let hidden = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("1")))).unwrap();
+    assert!(!hidden[0].symbol.prims.iter().any(|prim| matches!(prim, Prim::Image { .. })));
+    let missing = decode(&MACRO.replace("<O4><O26>", r#"<O4><O26><O91 A1="91/1" A1651="80/84" A1652="92/87" A1671="$(IMG)\x.png"/>"#)).unwrap();
+    assert!(missing[0].warnings.contains("image $(IMG)\\x.png"), "{:?}", missing[0].warnings);
+}
+
+#[test]
 fn repeated_two_sided_designations_remain_two_independent_endpoints() {
     let text = MACRO.replace("A185=\"1\"", "A185=\"L1;L1\"").replace("A1262=\"13\"", "A1262=\"22\"");
     let v = decode(&text).unwrap();
