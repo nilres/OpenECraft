@@ -32,7 +32,7 @@ fn an_incoming_project_is_verified_against_its_reference() {
     assert!(data("more than once") && data("-Q99"), "{:?}", v.data.findings);
     assert!(!v.new_findings.is_empty());
     // Only findings the reference does not have are new.
-    let known: BTreeSet<String> = crate::checked_analysis(&reference).issues.iter().map(Issue::fingerprint).collect();
-    assert!(!known.is_empty() && v.new_findings.iter().all(|i| !known.contains(&i.fingerprint())));
+    let known: BTreeSet<String> = crate::checked_analysis(&reference).issues.iter().map(Issue::finding_key).collect();
+    assert!(!known.is_empty() && v.new_findings.iter().all(|i| !known.contains(&i.finding_key())));
     assert!(!v.passed());
 }

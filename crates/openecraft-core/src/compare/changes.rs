@@ -5,8 +5,8 @@
 //! id (parts, potentials, connection classes) pair by their name.
 
 use super::{page_name, Section};
-use crate::model::{ByDevice, Project};
-use crate::revision::ChangeKind;
+use crate::model::{ByDevice, Page, Project};
+use crate::revision::{ChangeKind, Detail};
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
@@ -84,42 +84,85 @@ pub fn changes(a: &Project, b: &Project) -> Vec<ObjectChange> {
     out
 }
 
-/// Pages and their items by id; an item removed from one page and added to another is moved.
+/// Kind and id of an item of a page.
+type Item = (&'static str, u64);
+
+/// The items of `page` with their labels, as the comparison with a page without any names them.
+fn items_of(page: &Page) -> Vec<(Item, String)> {
+    let blank = Page::new(page.id, "", "", page.kind);
+    let found = crate::revision::compare(std::slice::from_ref(&blank), std::slice::from_ref(page));
+    found.into_iter().flat_map(|pc| pc.changes).filter(|c| c.kind == ChangeKind::Added).map(|c| ((c.what, c.id), c.label)).collect()
+}
+
+/// The records of a changed item: one per detail, one without a property when none is named.
+fn changed_item(object: &'static str, id: u64, name: &str, page: Option<u64>, details: &[Detail], out: &mut Vec<ObjectChange>) {
+    let whole = ObjectChange::whole(Kind::Changed, object, Some(id), name.into(), page);
+    if details.is_empty() {
+        out.push(whole);
+        return;
+    }
+    out.extend(details.iter().map(|d| ObjectChange { property: d.field.into(), old: d.old.clone(), new: d.new.clone(), ..whole.clone() }));
+}
+
+/// Pages and their items by id; an item that is on another page in `b` is moved, also from or to a
+/// page only one side has, and its changed properties follow.
 fn pages(a: &Project, b: &Project, out: &mut Vec<ObjectChange>) {
     let name_in = |prj: &Project, id: u64| prj.pages.iter().find(|p| p.id == id).map(page_name).unwrap_or_default();
-    let mut list = Vec::new();
-    for pc in crate::revision::compare(&crate::properties::pages_with_rows(a), &crate::properties::pages_with_rows(b)) {
+    let (pa, pb) = (crate::properties::pages_with_rows(a), crate::properties::pages_with_rows(b));
+    let found = crate::revision::compare(&pa, &pb);
+    // Where the items that are no longer, or newly, on a page are. Of a page only one side has the
+    // comparison names the page alone.
+    let (mut gone, mut come) = (BTreeMap::new(), BTreeMap::new());
+    for pc in &found {
+        for c in &pc.changes {
+            match (c.kind, c.what) {
+                (ChangeKind::Removed, "Page") => gone.extend(pa.iter().filter(|p| p.id == c.id).flat_map(items_of).map(|(item, _)| (item, c.id))),
+                (ChangeKind::Added, "Page") => come.extend(pb.iter().filter(|p| p.id == c.id).flat_map(items_of).map(|(item, label)| (item, (c.id, label)))),
+                (ChangeKind::Removed, what) => {
+                    gone.insert((what, c.id), pc.page_id);
+                }
+                (ChangeKind::Added, what) => {
+                    come.insert((what, c.id), (pc.page_id, c.label.clone()));
+                }
+                (ChangeKind::Modified, _) => {}
+            }
+        }
+    }
+    let is_moved = |item: &Item| gone.contains_key(item) && come.contains_key(item);
+    for pc in found {
         for c in pc.changes {
-            let kind = match c.kind {
-                ChangeKind::Added => Kind::Added,
-                ChangeKind::Removed => Kind::Removed,
-                ChangeKind::Modified => Kind::Changed,
-            };
             let name = if c.what == "Page" { Some(name_in(b, pc.page_id)).filter(|n| !n.is_empty()).unwrap_or_else(|| name_in(a, pc.page_id)) } else { c.label };
             let page = (c.what != "Page").then_some(pc.page_id);
-            if c.details.is_empty() || kind != Kind::Changed {
-                list.push(ObjectChange::whole(kind, c.what, Some(c.id), name.clone(), page));
-            }
-            for d in c.details.iter().filter(|_| kind == Kind::Changed) {
-                list.push(ObjectChange { kind, object: c.what, id: Some(c.id), name: name.clone(), page, property: d.field.into(), old: d.old.clone(), new: d.new.clone() });
-            }
-        }
-    }
-    // An id removed on one page and added on another: one moved object, on the page it is on now.
-    let added: BTreeMap<(&str, u64), u64> = list.iter().filter(|c| c.kind == Kind::Added && c.object != "Page").filter_map(|c| Some(((c.object, c.id?), c.page?))).collect();
-    let mut moved = BTreeMap::new();
-    for c in list.iter().filter(|c| c.kind == Kind::Removed && c.object != "Page") {
-        if let (Some(id), Some(from)) = (c.id, c.page) {
-            if let Some(&to) = added.get(&(c.object, id)) {
-                moved.insert((c.object, id), (from, to));
+            match c.kind {
+                ChangeKind::Modified => changed_item(c.what, c.id, &name, page, &c.details, out),
+                _ if is_moved(&(c.what, c.id)) => {}
+                ChangeKind::Added => out.push(ObjectChange::whole(Kind::Added, c.what, Some(c.id), name, page)),
+                ChangeKind::Removed => out.push(ObjectChange::whole(Kind::Removed, c.what, Some(c.id), name, page)),
             }
         }
     }
-    for c in list {
-        match c.id.and_then(|id| moved.get(&(c.object, id))) {
-            Some(_) if c.kind == Kind::Removed => {}
-            Some(&(from, to)) => out.push(ObjectChange { kind: Kind::Moved, property: "Page".into(), old: name_in(a, from), new: name_in(b, to), ..c }),
-            None => out.push(c),
+    let mut moved: BTreeMap<(u64, u64), Vec<(Item, &str)>> = BTreeMap::new();
+    for (item, from) in &gone {
+        if let Some((to, label)) = come.get(item) {
+            moved.entry((*from, *to)).or_default().push((*item, label.as_str()));
+        }
+    }
+    for ((from, to), items) in moved {
+        // The two pages compared as one: the properties of the items that went from one to the other.
+        let mut details: BTreeMap<Item, Vec<Detail>> = BTreeMap::new();
+        if let (Some(old), Some(new)) = (pa.iter().find(|p| p.id == from), pb.iter().find(|p| p.id == to)) {
+            let mut old = old.clone();
+            old.id = to;
+            let both = crate::revision::compare(std::slice::from_ref(&old), std::slice::from_ref(new));
+            details.extend(both.into_iter().flat_map(|pc| pc.changes).filter(|c| c.kind == ChangeKind::Modified).map(|c| ((c.what, c.id), c.details)));
+        }
+        let (old_page, new_page) = (name_in(a, from), name_in(b, to));
+        for ((object, id), label) in items {
+            let whole = ObjectChange::whole(Kind::Moved, object, Some(id), label.into(), Some(to));
+            out.push(ObjectChange { property: "Page".into(), old: old_page.clone(), new: new_page.clone(), ..whole });
+            if let Some(details) = details.get(&(object, id)) {
+                changed_item(object, id, label, Some(to), details, out);
+            }
         }
     }
 }

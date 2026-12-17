@@ -53,6 +53,32 @@ fn objects_pair_by_id() {
 }
 
 #[test]
+fn a_moved_item_brings_its_changes_along_also_to_a_new_page() {
+    let a = demo_project();
+    let mut b = a.clone();
+    let at = b.pages[1].symbols.iter().position(|s| !s.is_placement()).unwrap();
+    let mut sym = b.pages[1].symbols.remove(at);
+    sym.function_text = "moved along".into();
+    let id = sym.id;
+    let page = b.new_id();
+    let mut new = Page::new(page, "99", "extra", PageKind::Schematic);
+    new.symbols.push(sym);
+    b.pages.push(new);
+
+    let c = changes(&a, &b);
+    let found = find(&c, "Symbol", id);
+    assert_eq!(found.iter().map(|x| x.kind).collect::<Vec<_>>(), [Kind::Moved, Kind::Changed], "{found:?}");
+    assert_eq!((found[0].page, found[0].old.clone()), (Some(page), page_name(&a.pages[1])));
+    assert_eq!((found[1].property.as_str(), found[1].new.as_str()), ("Function text", "moved along"));
+    // The page it was on is gone: the item is not.
+    let back = changes(&b, &a);
+    assert_eq!(find(&back, "Page", page)[0].kind, Kind::Removed);
+    let found = find(&back, "Symbol", id);
+    assert_eq!(found.iter().map(|x| x.kind).collect::<Vec<_>>(), [Kind::Moved, Kind::Changed], "{found:?}");
+    assert_eq!(found[0].page, Some(a.pages[1].id));
+}
+
+#[test]
 fn changed_properties_are_listed_one_by_one() {
     let a = demo_project();
     let mut b = a.clone();

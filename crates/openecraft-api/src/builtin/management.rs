@@ -234,7 +234,7 @@ fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {
     out["new_findings"] = v
         .new_findings
         .iter()
-        .map(|i| json!({ "severity": severity(i.severity), "check": i.check, "message": i.message(), "fingerprint": i.fingerprint(), "page": i.target.and_then(|t| prj.pages.get(t.0)).map(|p| p.name.clone()), "id": i.target.map(|t| t.1).filter(|id| *id != 0) }))
+        .map(|i| json!({ "severity": severity(i.severity), "check": i.check, "message": i.message(), "fingerprint": i.finding_key(), "page": i.target.and_then(|t| prj.pages.get(t.0)).map(|p| p.name.clone()), "id": i.target.map(|t| t.1).filter(|id| *id != 0) }))
         .collect();
     out["rules"] = v
         .rules

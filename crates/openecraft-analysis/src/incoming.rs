@@ -16,7 +16,7 @@ pub struct Incoming {
     pub changes: Vec<ObjectChange>,
     /// The data check of the incoming project, with the counts of all its check findings.
     pub data: Verification,
-    /// Findings of the checks the reference does not have (by fingerprint).
+    /// Findings of the checks the reference does not have (by finding key).
     pub new_findings: Vec<Issue>,
     /// The rules of the planning rule sets that the incoming project violates.
     pub rules: Vec<CheckResult>,
@@ -34,8 +34,8 @@ impl Incoming {
 /// Verifies `incoming` against `reference` with the built-in checks; changes neither.
 pub fn verify_incoming(incoming: &Project, reference: &Project) -> Incoming {
     let an = crate::checked_analysis(incoming);
-    let known: BTreeSet<String> = crate::checked_analysis(reference).issues.iter().map(Issue::fingerprint).collect();
-    let new_findings = an.issues.iter().filter(|i| !known.contains(&i.fingerprint())).cloned().collect();
+    let known: BTreeSet<String> = crate::checked_analysis(reference).issues.iter().map(Issue::finding_key).collect();
+    let new_findings = an.issues.iter().filter(|i| !known.contains(&i.finding_key())).cloned().collect();
     let rules = rules::verify(incoming, &an.connections).into_iter().filter(|r| !r.failed.is_empty()).collect();
     Incoming { changes: changes(reference, incoming), data: openecraft_core::verify::verify_with(incoming, &an), new_findings, rules }
 }
