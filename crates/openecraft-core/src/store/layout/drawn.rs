@@ -17,7 +17,7 @@
 //! - One source per folder in the process, as the files seen ([`super::SEEN`]); a reopen
 //!   puts the pages on disk with the same source.
 
-use super::{cannot_read, Key, ProjectFolder, DOCUMENTS, INDEX_FILE, SEEN};
+use super::{cannot_read, stepping, with_seen, Key, ProjectFolder, DOCUMENTS, INDEX_FILE};
 use crate::fsys::Fs;
 use crate::model::page_graphics::{DiskCell, Drawing, GraphicsSource, Summary};
 use crate::model::{Page, PageGraphics};
@@ -127,9 +127,7 @@ impl FolderGraphics {
 
     /// Notes what the folder now holds of `rel` (read by a load): the save takes it as read.
     fn seen(&self, rel: &str, content: Option<&[u8]>) {
-        let Ok(mut all) = SEEN.lock() else { return };
-        let Some(seen) = all.get_mut(&self.key) else { return };
-        match content {
+        with_seen(&self.key, |seen| match content {
             Some(content) => {
                 let path = self.dir.join(rel);
                 if let Ok(stat) = self.fs.stat(&path) {
@@ -137,7 +135,7 @@ impl FolderGraphics {
                 }
             }
             None => seen.remove(rel),
-        }
+        });
     }
 }
 
@@ -160,9 +158,7 @@ impl GraphicsSource for FolderGraphics {
                     let name = &named[EMBEDDED.len()..];
                     if let Ok(bytes) = self.fs.read(&self.dir.join(DOCUMENTS).join(name)) {
                         embedded.insert(named.clone(), bytes);
-                        if let Some(seen) = SEEN.lock().ok().as_mut().and_then(|all| all.get_mut(&self.key)) {
-                            seen.name(format!("{DOCUMENTS}/{name}"));
-                        }
+                        with_seen(&self.key, |seen| seen.name(format!("{DOCUMENTS}/{name}")));
                     }
                 }
                 storage::read_drawing(content, &embedded).map_err(|e| format!("{rel}: {e}"))?
@@ -187,12 +183,15 @@ impl GraphicsSource for FolderGraphics {
         if self.stopped.load(Ordering::SeqCst) {
             return false;
         }
-        let Ok(all) = SEEN.lock() else { return true };
-        let Some(seen) = all.get(&self.key) else { return true };
-        match seen.stamps.get(&graphics::path(page)) {
+        // A commit of this thread changes the files: the drawing stays.
+        if stepping(&self.key) {
+            return false;
+        }
+        with_seen(&self.key, |seen| match seen.stamps.get(&graphics::path(page)) {
             Some(stamp) => stamp.hash == hash,
             None => hash.is_empty(),
-        }
+        })
+        .unwrap_or(true)
     }
 
     fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {

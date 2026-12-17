@@ -160,6 +160,28 @@ fn lock_seen(seen: &Mutex<Seen>) -> MutexGuard<'_, Seen> {
     seen.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
+thread_local! {
+    /// The folder whose `Seen` a [`Step`] of this thread holds under its lock.
+    static STEPPING: std::cell::RefCell<Option<Key>> = const { std::cell::RefCell::new(None) };
+}
+
+/// Whether a [`Step`] of this thread holds `Seen` of the folder `key`.
+fn stepping(key: &Key) -> bool {
+    STEPPING.with(|stepping| stepping.borrow().as_ref() == Some(key))
+}
+
+/// `f` over `Seen` of the folder `key` for what reads beside a commit (the graphics of its pages,
+/// `drawn`): none when this process did not read the folder, or while a [`Step`] of this thread
+/// holds it, whose `Seen` is the one the commit leaves.
+fn with_seen<R>(key: &Key, f: impl FnOnce(&mut Seen) -> R) -> Option<R> {
+    if stepping(key) {
+        return None;
+    }
+    let seen = seen_of(key)?;
+    let mut held = lock_seen(&seen);
+    Some(f(&mut held))
+}
+
 /// A copy of `Seen` of the folder `key`, if this process read or wrote it.
 fn seen_copy(key: &Key) -> Option<Seen> {
     seen_of(key).map(|seen| lock_seen(&seen).clone())
@@ -182,9 +204,13 @@ enum Held<'a> {
 
 impl<'a> Step<'a> {
     /// The step over `Seen` of a folder under its lock `held`, else over the one `fresh` makes.
-    fn over(held: Option<&'a Mutex<Seen>>, fresh: impl FnOnce() -> Seen) -> Step<'a> {
+    fn over(key: &Key, held: Option<&'a Mutex<Seen>>, fresh: impl FnOnce() -> Seen) -> Step<'a> {
         Step::new(match held {
-            Some(held) => Held::Locked(lock_seen(held)),
+            Some(held) => {
+                let locked = lock_seen(held);
+                STEPPING.with(|stepping| *stepping.borrow_mut() = Some(key.clone()));
+                Held::Locked(locked)
+            }
             None => Held::Own(fresh()),
         })
     }
@@ -230,6 +256,7 @@ impl std::ops::DerefMut for Step<'_> {
 
 impl Drop for Step<'_> {
     fn drop(&mut self) {
+        STEPPING.with(|stepping| *stepping.borrow_mut() = None);
         if self.done {
             return;
         }
@@ -918,7 +945,7 @@ impl ProjectFolder {
         };
         let present: Vec<&String> = changed.iter().copied().filter(|rel| now.contains_key(*rel)).collect();
         let read = read_all(&present, &now)?;
-        let mut seen = Seen { stamps: now, sha256 };
+        let mut seen = Seen { stamps: now, sha256, ..Seen::default() };
         for (rel, content) in &read {
             let stamp = seen.stamps.get(rel).cloned().unwrap_or_default();
             seen.insert(rel.clone(), stamp, content, recorded.as_ref());
@@ -1499,7 +1526,7 @@ impl ProjectFolder {
                 .unwrap_or(false),
         };
         let held = seen_of(&self.key());
-        let mut seen = Step::over(held.as_deref(), || hash_disk(fs, dir));
+        let mut seen = Step::over(&self.key(), held.as_deref(), || hash_disk(fs, dir));
         // The files the repair put in place or removed are seen as they are now: they are no
         // other program's, and the record of this commit names their hashes.
         if let Some(done) = &repaired {

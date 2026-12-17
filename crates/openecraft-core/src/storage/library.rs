@@ -1122,7 +1122,7 @@ pub(crate) fn layout_10_files(prj: &Project) -> Files {
 pub(crate) fn layout_12_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
     let mut filed = Filed::new();
-    extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed).unwrap();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed, None).unwrap();
     let index = crate::storage::index_with_library(&files[INDEX], 1, filed).unwrap().unwrap();
     files.insert(INDEX.into(), index);
     files
