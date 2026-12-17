@@ -8,7 +8,7 @@ use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
 use openecraft_core::store::{fold, layout, replay, ProjectFolderStore, ProjectStore};
 use openecraft_core::engine::replay::Conflict;
 
-use openecraft_api::{Check, Plugins, Report};
+use openecraft_api::{Check, Plugins, Report, Told};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
 use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
@@ -176,6 +176,10 @@ pub struct Session {
     index_db: openecraft_core::index::IndexDb,
     /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    /// What the event handlers of the plugins were last told of.
+    told: Told,
+    /// The event handlers running beside the window, one round at a time under the one key `()`: their errors.
+    telling: Slots<(), Vec<String>>,
     index_writes: Option<u64>,
     /// The count of writes at the last commit: a commit without a write since compares nothing.
     committed_writes: u64,
@@ -349,7 +353,7 @@ fn ms(time: std::time::Duration) -> u64 {
 impl Drop for Session {
     /// Closing the project folds what its folder lacks.
     fn drop(&mut self) {
-        self.fold_now();
+        self.fold_committed();
     }
 }
 
@@ -471,9 +475,11 @@ impl Session {
         let working = work(&mut prj, file_name.as_deref());
         let mut copies = CopyNotice::default();
         copies.check(file_name.as_deref().map(std::path::Path::new));
-        let history = History::new(&prj);
+        let mut history = History::new(&prj);
+        history.limit_by(openecraft_core::settings::undo_steps);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
+        let told = Told::at(&history);
         Session {
             prj: Prj::new(prj, 0),
             page,
@@ -487,6 +493,8 @@ impl Session {
             index: Index::default(),
             index_db: Default::default(),
             index_rev: 0,
+            told,
+            telling: Slots::default(),
             index_writes: None,
             committed_writes: 0,
             ids_synced_rev: None,
@@ -556,8 +564,14 @@ impl Session {
     /// A project folder replays the transactions of its journal that its files lack
     /// ([`replay`]): the next fold writes them.
     pub fn replace(&mut self, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        // What the folder of the project before lacks goes there first.
-        self.fold_now();
+        // What the folder of the project before lacks goes there first. The same folder opened
+        // again was read without it: it is read once more.
+        let same = file_name.is_some() && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
+        if self.fold_committed() && same {
+            if let Some(loaded) = self.stored_at.as_deref().and_then(|m| ProjectFolderStore::open(m).and_then(|f| f.load()).ok()) {
+                prj = loaded.project;
+            }
+        }
         let replayed = replay_journal(file_name.as_deref(), &mut prj);
         prj.normalize();
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
@@ -570,7 +584,7 @@ impl Session {
         self.attach_store();
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
-        self.history.replace(&self.prj, "replace_project");
+        self.restart_history("replace_project");
         // The folder holds the replacement: no line of the journal.
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.committed_writes = self.prj.writes();
@@ -608,6 +622,13 @@ impl Session {
         self.routing = None;
         self.asked = None;
         self.probe = Default::default();
+    }
+
+    /// Starts the history over with the project as it is (it was opened). An opened project is no change of it: the
+    /// plugins are told of what changes from here.
+    pub fn restart_history(&mut self, command: &str) {
+        self.history.replace(&self.prj, command);
+        self.told = Told::at(&self.history);
     }
 
     /// The 3D routing of the project as it is now is searched elsewhere (the worker
@@ -735,7 +756,7 @@ impl Session {
     /// every committed change is written to it ([`Session::commit`]). Without a folder
     /// the project is saved only by Save.
     /// The journal of the folder starts a new editing session; what the folder before lacked
-    /// is not written to it ([`Session::fold_now`] first, as Save and [`Session::replace`] do).
+    /// is not written to it (fold first, as Save and [`Session::replace`] do).
     pub fn attach_store(&mut self) {
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && f.is_file());
         self.stored = folder.map(|_| {
@@ -800,6 +821,12 @@ impl Session {
         }
     }
 
+    /// Folds the committed transactions when it is time, for a project whose window is not
+    /// drawn (a drawn one commits: [`Session::commit`]).
+    pub fn fold_when_due(&mut self) {
+        self.flush_store();
+    }
+
     /// Hands the entries of the history's log not handed yet to the journal: one line per
     /// transaction, an undo or redo with the command `undo` or `redo`.
     fn feed_journal(&mut self) {
@@ -812,6 +839,11 @@ impl Session {
         let fresh: Vec<&openecraft_core::engine::log::Entry> = entries.iter().filter(|e| e.seq > self.journaled).collect();
         if fresh.is_empty() {
             return;
+        }
+        // The log keeps few entries (twice the undo steps): those it dropped since the last time
+        // have no line, so a fold keeps them at once.
+        if fresh[0].seq > self.journaled + 1 {
+            self.unfolded_since = Some(0);
         }
         if let Some(journal) = &mut self.journal {
             for entry in fresh {
@@ -849,16 +881,17 @@ impl Session {
     /// Whether a fold is due at `now`: after the idle time or the longest time of
     /// [`FoldTimes`], at once without a journal that writes (none, or one that cannot write
     /// its lines) or for changes the journal does not have, and when a failed fold is to be
-    /// tried again.
+    /// tried again. A clock set back never holds a fold up: a time still to come counts as over.
     fn fold_due(&self, now: u64) -> bool {
         if let Some((at, _)) = self.fold_retry {
-            return now >= at;
+            return now >= at || at > now.saturating_add(FOLD_RETRY_MAX_MS);
         }
         if self.journal.as_ref().is_none_or(Journal::is_read_only) {
             return true;
         }
         match self.unfolded_since {
             None => true,
+            Some(_) if now < self.last_edit => true,
             Some(since) => now.saturating_sub(self.last_edit) >= ms(self.fold_times.idle) || now.saturating_sub(since) >= ms(self.fold_times.longest),
         }
     }
@@ -870,16 +903,35 @@ impl Session {
             return None;
         }
         let now = (self.clock)();
+        if self.fold_due(now) {
+            return Some(std::time::Duration::ZERO);
+        }
         let at = match (self.fold_retry, self.unfolded_since) {
             (Some((at, _)), _) => at,
-            (None, Some(since)) if self.journal.as_ref().is_some_and(|j| !j.is_read_only()) => (self.last_edit + ms(self.fold_times.idle)).min(since + ms(self.fold_times.longest)),
+            (None, Some(since)) if self.journal.as_ref().is_some_and(|j| !j.is_read_only()) => self.last_edit.saturating_add(ms(self.fold_times.idle)).min(since.saturating_add(ms(self.fold_times.longest))),
             _ => now,
         };
         Some(std::time::Duration::from_millis(at.saturating_sub(now)))
     }
 
-    /// Folds what the folder lacks into its files now (Save, close, before the project is
-    /// replaced): the changes of the transactions since the last fold.
+    /// Folds the transactions of this session the files lack: when it closes, before its project
+    /// is replaced, a question about unsaved changes or the state of the app is stored; returns whether the files got them. A project that only counts as unsaved is
+    /// not written: the one the editor starts with is attached to the folder of the last session
+    /// ([`Session::attach_store_to`]) before the stored copy takes its place.
+    pub fn fold_committed(&mut self) -> bool {
+        if self.stored.is_none() {
+            return false;
+        }
+        self.feed_journal();
+        if self.unfolded_since.is_none() {
+            return false;
+        }
+        self.fold();
+        self.unfolded_since.is_none()
+    }
+
+    /// Folds what the folder lacks into its files now (Save), also changes that are no
+    /// transaction of this session (a project restored with unsaved changes).
     pub fn fold_now(&mut self) {
         if self.stored.is_none() {
             return;
@@ -952,7 +1004,7 @@ impl Session {
             };
             store.commit_folded(&changes, seq, &fold::Retry::default())
         };
-        match folder.and_then(write) {
+        match folder.map_err(fold::Stopped::from).and_then(write) {
             Ok(saved) => {
                 self.store_writes += 1;
                 self.stored = Some(committed.clone());
@@ -970,11 +1022,18 @@ impl Session {
                     replay::drop_replayed(&openecraft_core::fsys::Native, dir, &std::mem::take(&mut self.replayed), seq);
                 }
             }
-            Err(e) => {
+            Err(fold::Stopped { error, journaled }) => {
+                // The next fold finishes this step first: its changes count from here, also when
+                // an undo takes these back meanwhile.
+                if journaled {
+                    self.stored = Some(committed.clone());
+                    self.folded_rev = Some(self.history.rev);
+                    self.stored_checked = true;
+                }
                 let (at, failed) = self.fold_retry.unwrap_or((0, 0));
                 // Shown once per transaction, not at every try.
                 if at == 0 {
-                    self.save_error = Some(e);
+                    self.save_error = Some(error);
                 }
                 let wait = FOLD_RETRY_MS.saturating_mul(1 << failed.min(5)).min(FOLD_RETRY_MAX_MS);
                 self.fold_retry = Some(((self.clock)().saturating_add(wait).max(1), failed + 1));
@@ -1291,6 +1350,14 @@ impl Session {
         Ok(changed)
     }
 
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
+    /// any level): after the settings of this computer changed. A new step, a project put
+    /// in place and a rebase read it by themselves (`History::limit_by`); undo and redo
+    /// never drop a step.
+    pub fn follow_undo_steps(&mut self) {
+        self.history.follow_limit();
+    }
+
     /// Takes the edit still open back: the project as last committed.
     fn drop_open(&mut self) {
         self.prj.open.clear();
@@ -1310,6 +1377,7 @@ impl Session {
     /// again with it).
     pub fn refresh(&mut self, plugins: &Plugins, editing: bool) {
         self.refresh_analysis(plugins);
+        self.tell_plugins(plugins);
         let writes = self.prj.writes();
         // Writes not committed yet reach the index while `editing` only (a drag shows its devices as it goes).
         if self.index_rev == self.history.rev && (!editing || self.index_writes == Some(writes)) {
@@ -1320,6 +1388,34 @@ impl Session {
         self.index = self.index_db.build_changed(&self.prj, changes.as_ref());
         self.index_rev = self.history.rev;
         self.index_writes = Some(writes);
+    }
+
+    /// Tells the event handlers of `plugins` what was committed since they were last told: beside the window where there
+    /// is a runner ([`Session::set_runner`]), since a plugin program may take long. While they run the next event
+    /// waits and gathers what changes, so that events keep their order and none is lost.
+    fn tell_plugins(&mut self, plugins: &Plugins) {
+        for (_, outcome) in self.telling.finished() {
+            match outcome {
+                Outcome::Done(errors) => self.refused.extend(errors),
+                Outcome::Failed(e) => self.refused.push(e),
+                Outcome::Cancelled => {}
+            }
+        }
+        if !self.telling.is_empty() {
+            return;
+        }
+        let event = plugins.change_event(&self.history, self.told);
+        self.told = Told::at(&self.history);
+        let Some(event) = event else { return };
+        let handlers = plugins.event_handlers();
+        // The committed project: the open one may hold a drag.
+        let Some(runner) = self.runner.clone() else {
+            self.refused.extend(openecraft_api::tell(&handlers, self.history.committed(), &event));
+            return;
+        };
+        let (prj, lang) = (self.history.committed().clone(), openecraft_i18n::lang());
+        let job = move |_: &Ctx| openecraft_i18n::with_lang(lang, || openecraft_api::tell(&handlers, &prj, &event));
+        self.telling.start(&runner, (), openecraft_i18n::tr("Plugins"), job);
     }
 
     /// Rebuilds the analysis like [`Session::refresh`], but not the device index: a

@@ -418,3 +418,33 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     assert_eq!(saved.foreign, 1);
     assert_eq!(fs.read(&dir.join(format!("pages/{id}.json"))).unwrap(), b"{\"theirs\":true}");
 }
+
+/// The files of a fold that stopped right after its save journal was written: the page `id`
+/// as `new` has it waits beside its place.
+fn stopped_fold(fs: &fsys::MemoryFs, dir: &Path, id: u64, old: &[u8], new: &[u8]) {
+    let page = format!("pages/{id}.json");
+    let hash = storage::stamps::hash;
+    let entry = serde_json::json!({"write": [page], "remove": [], "blake3": [hash(new)], "before": [hash(old)], "removed": []});
+    fs.write(&dir.join(format!("{page}.tmp")), new).unwrap();
+    fs.create_dir_all(&dir.join(fold::DIR)).unwrap();
+    fs.write(&dir.join(fold::JOURNAL), &serde_json::to_vec(&entry).unwrap()).unwrap();
+}
+
+#[test]
+fn a_full_save_finishes_a_stopped_fold_first() {
+    let fs = fsys::MemoryFs::shared();
+    let mem: Fs = fs.clone();
+    let manifest = PathBuf::from("/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    ProjectFolderStore::create_in(&mem, &manifest, &demo_project()).unwrap();
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    let old = store.load().unwrap().project;
+    let id = old.pages[1].id;
+    let mut new = old.clone();
+    new.pages[1].name.push_str(" (stopped)");
+    let page = format!("pages/{id}.json");
+    stopped_fold(&fs, dir, id, &fs.read(&dir.join(&page)).unwrap(), &storage::split(&new).unwrap()[&page]);
+    // No file waits for the next open, which would put it over what the save wrote.
+    let _ = store.save(&old);
+    assert!(!fs.exists(&dir.join(fold::JOURNAL)) && !fs.exists(&dir.join(format!("{page}.tmp"))));
+}

@@ -113,7 +113,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`) and the labeling schemes (`labeling_scheme`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`) and the page types (`page_type`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -174,6 +174,10 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
   commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
   layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).
+- Page types (2.38, folder layout 12): the page types of the project (`Project::page_types`) are a list keyed by
+  `key`, a field of `project.json` no version before had. Older builds refuse a folder of layout 12 by its layout and
+  an archive of it by the archive version 7 (3 to 6 are still read), since they would skip the files and analyse the
+  pages of a type that is not analysed.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -617,14 +621,16 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first).
   Built (3.26 PR 2): the session of a project folder hands every entry of its history's log to the journal (an undo
   or redo with the command `undo` or `redo`) and folds them into the files after 2 s without a commit, after at most
-  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `FoldTimes`);
+  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `fold_committed`, `FoldTimes`);
   the editor wakes for the next fold (`Session::fold_due_in`). A fold writes the files of the pages the folded
   transactions touched (the history's change sets, `Changeset::touched_in`: the other pages are neither compared
   nor split, the fields beside the pages are compared) and the record of the hashes and `journal/seq.json` after
   them, as one step of the save journal `store::fold` (`.save/fold.json`: every new file beside its place and
   flushed, then the journal, then the renames, the removals and the flushes of their folders; a rename or removal
   refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
-  stopped after its journal). Then the folded segments of the session go. The first fold after the folder was
+  stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
+  new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
+  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
   is tried again after 1 s, doubled up to 30 s, and at once after the next commit. The times are no settings of the
