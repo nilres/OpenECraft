@@ -1118,7 +1118,7 @@ impl DerivedKind {
                 "fitting_to", "pressure", "bends",
             ],
             DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "bends", "fittings"],
-            DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status"],
+            DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],
         }
     }
 

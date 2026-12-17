@@ -910,7 +910,7 @@ fn a_loop_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     assert_eq!(alone.rows, run(&prj, &an, &def).unwrap().rows);
     assert_eq!(alone.targets, table(&prj, &an, ReportKind::PctLoops).targets, "a row leads to the first instrument of its loop");
     assert!(alone.targets.iter().any(Option::is_some));
-    let rows = DerivedRows::loops(&prj, &an.index);
+    let rows = DerivedRows::of(&prj, &an, &ReportRoot::PctLoop).unwrap();
     let lp = Object::Derived(DerivedKind::Loop, 0);
     let read = |obj: &Object, text: &str| evaluate_text_in(&prj, Some(&rows), obj, text).unwrap().value;
     assert_eq!(read(&lp, "loop.name"), read(&lp, "name"));
@@ -919,6 +919,42 @@ fn a_loop_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names() {
     assert!(matches!(read(&lp, "plc.number"), Value::Error(_)), "a loop is no channel");
     assert!(matches!(read(&lp, "hose.number"), Value::Error(_)), "a loop is no hose");
     assert!(matches!(read(&Object::Derived(DerivedKind::Hose, 0), "name"), Value::Error(_)), "a hose is no loop");
-    let on_device = run_alone(&prj, &ReportDef { root: ReportRoot::Device, columns: vec![col("Loop", "loop.name", 1.0)], ..def }).unwrap();
-    assert!(!on_device.rows.is_empty() && on_device.rows.iter().all(|r| !r[0].is_empty()), "every row an error message");
+    let with = |root: ReportRoot, format: &str| check(&prj, &ReportDef { root, columns: vec![col("X", format, 1.0)], ..def.clone() });
+    for name in DerivedKind::Loop.names() {
+        assert!(with(ReportRoot::PctLoop, name).is_ok() && with(ReportRoot::PctLoop, &format!("loop.{name}")).is_ok(), "{name}");
+    }
+    assert!(with(ReportRoot::PctLoop, "nonsense").is_err() && with(ReportRoot::PctLoop, "hose.number").is_err());
+    assert!(with(ReportRoot::Hose, "status").is_err() && with(ReportRoot::Device, "loop.name").is_err());
+}
+
+#[test]
+fn a_loop_is_found_by_its_status_and_its_devices_in_every_language() {
+    use openecraft_core::process::PctLoop;
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = openecraft_core::sample::example("building_services").unwrap();
+    prj.pct_loops.push(PctLoop { name: "900".into(), range: "0 … 10 bar".into(), devices: vec!["-NIX1".into(), "-NIX10".into()], ..Default::default() });
+    prj.pct_loops.push(PctLoop { name: "901".into(), devices: vec!["-NIX10".into()], ..Default::default() });
+    prj.pct_loops.push(PctLoop { name: "902".into(), ..Default::default() });
+    let an = Analysis::build(&prj);
+    for lang in [Lang::En, Lang::De] {
+        let found = |filter: &str, formats: [&str; 3]| {
+            let def = ReportDef { filter: filter.into(), columns: formats.map(|f| col("X", f, 1.0)).to_vec(), ..pct_loop_list() };
+            with_lang(lang, || run(&prj, &an, &def)).unwrap()
+        };
+        let one = found("\"-NIX1\" in devices and status_code = \"planned\"", ["name", "devices", "missing"]);
+        assert_eq!((one.rows, one.targets), (vec![vec!["900".to_string(), "-NIX1, -NIX10".into(), "-NIX1, -NIX10".into()]], vec![None]), "{lang:?}");
+        let bare = found("name = \"902\" and devices = \"\" and defined", ["status_code", "variable_code", "missing"]);
+        assert_eq!(bare.rows, [["planned", "", ""]], "a loop without instruments and devices, {lang:?}");
+        for filter in ["variable_code = \"T\"", "\"TIC\" in functions"] {
+            let t = found(filter, ["name", "functions", "variable"]);
+            assert!(!t.rows.is_empty() && t.targets.iter().all(Option::is_some), "{filter} {lang:?}");
+        }
+    }
+    let every = ReportDef {
+        filter: "\"-NIX10\" in devices".into(),
+        groups: vec!["status_code".into()],
+        columns: vec![ReportColumn { aggregate: Some(Aggregate::List), ..col("X", "devices", 1.0) }],
+        ..pct_loop_list()
+    };
+    assert_eq!(run(&prj, &an, &every).unwrap().rows, [["-NIX1, -NIX10"]], "each device once");
 }

@@ -477,9 +477,31 @@ impl DerivedRows {
         Self::new(DerivedKind::Tubing, rows)
     }
 
-    /// The PCT loops in the order of the PCT loop list, each leading to its first instrument.
+    /// The PCT loops in the order of the PCT loop list, each leading to its first instrument: its cells there, the
+    /// status and the function letter of the measured variable that are the same in every language, whether it is planned
+    /// and not only found in the P&ID, and its devices that are not in the schematic yet.
     fn loops(prj: &Project, idx: &Index) -> Self {
-        let rows = process::loops(prj, idx).iter().map(|l| (crate::reports::pct_loop_cells(l).map(|v| text_value(&v)).to_vec(), l.target)).collect();
+        let rows = process::loops(prj, idx)
+            .iter()
+            .map(|l| {
+                let [name, description, _, variable, range, _, status] = crate::reports::pct_loop_cells(l);
+                let letter: String = l.functions.first().and_then(|f| f.chars().next()).into_iter().collect();
+                let values = vec![
+                    text_value(&name),
+                    text_value(&description),
+                    list_value(&l.functions),
+                    text_value(&variable),
+                    text_value(&range),
+                    list_value(&l.devices),
+                    text_value(&status),
+                    text_value(l.status.code()),
+                    text_value(&letter),
+                    Value::Bool(l.defined),
+                    list_value(&l.missing),
+                ];
+                (values, l.target)
+            })
+            .collect();
         Self::new(DerivedKind::Loop, rows)
     }
 }
@@ -498,6 +520,15 @@ fn text_value(text: &str) -> Value {
         Value::Empty
     } else {
         Value::Text(text.to_string())
+    }
+}
+
+/// Texts as a list, shown with commas between them; empty without any.
+fn list_value(texts: &[String]) -> Value {
+    if texts.is_empty() {
+        Value::Empty
+    } else {
+        Value::List(texts.iter().map(|t| text_value(t)).collect())
     }
 }
 
