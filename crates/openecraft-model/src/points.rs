@@ -91,9 +91,13 @@ impl SymbolInst {
     /// Fits the points to the pins of a library symbol that changed, `labels` its designations
     /// (AG-27): a point stays with the pin of its designation when both are unique, the others
     /// keep their order on the pins left. Designations, pin placements and wire ends go with
-    /// their points. Returns the numbers of the dropped points.
+    /// their points. With as many pins as points nothing moves: designations of its own, such as
+    /// a switch drawn with its outputs first, stay at their places. Returns the numbers of the dropped points.
     pub fn fit_points_to(&mut self, labels: &[&str]) -> Vec<u32> {
         let old = self.points_len(labels.len());
+        if old == labels.len() {
+            return self.fit_points(old);
+        }
         let once = |l: &str| self.pins.iter().filter(|d| *d == l).count() == 1 && labels.iter().filter(|x| **x == l).count() == 1;
         let mut map: Vec<Option<usize>> = labels.iter().map(|l| self.pins.iter().position(|d| d == l).filter(|i| *i < old && once(l))).collect();
         let mut free = (0..old).filter(|i| !map.contains(&Some(*i))).collect::<Vec<_>>().into_iter();

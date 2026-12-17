@@ -142,3 +142,15 @@ fn points_follow_their_designations_when_the_library_symbol_loses_a_middle_pin()
     assert_eq!(s.fit_points_to(&["13", "21"]), [3]);
     assert_eq!(s.pins, ["A", "B", "C"], "designations by place are fitted by the caller");
 }
+
+/// A symbol whose designations are its own order of the library's pins (a switch drawn with its
+/// outputs first) keeps them at their places when it is read: there is nothing to fit.
+#[test]
+fn designations_of_its_own_in_another_order_stay_at_their_places() {
+    let mut prj = project();
+    prj.pages[0].symbols[0].pins = vec!["3".into(), "1".into(), "2".into()];
+    prj.normalize();
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!(s.pins, ["3", "1", "2"]);
+    assert!(s.point_ids.is_empty(), "the numbers are those of the order");
+}
