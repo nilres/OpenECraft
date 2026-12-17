@@ -504,8 +504,10 @@ pub fn placed_functions(prj: &Project, tag: &str) -> Vec<(FnKind, Vec<String>, u
     all_placed_functions(prj,Some(tag)).into_iter().map(|(_,k,pins,id,_)|(k,pins,id)).collect()
 }
 
-/// The placed functions with tag, kind, pins, symbol id and, for a PLC card, the channel.
-fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>)->Vec<(&'a str,FnKind,Vec<String>,u64,Option<usize>)> {
+/// A placed function: tag, kind, pins, symbol id and, for a PLC card, the channel.
+type PlacedRow<'a> = (&'a str, FnKind, Vec<String>, u64, Option<usize>);
+
+fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>)->Vec<PlacedRow<'a>> {
     let mut v=Vec::new();
     for pg in &prj.pages {
         for s in pg.symbols.iter().filter(|s|!s.is_placement() && tag.is_none_or(|tag|s.tag==tag)) {
