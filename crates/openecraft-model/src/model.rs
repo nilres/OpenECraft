@@ -3674,7 +3674,7 @@ pub fn bind_points(points: &mut Vec<ConnDef>, wires: &[Wire]) {
     points.retain_mut(|c| {
         let line = lines.get(&c.line);
         match line {
-            _ if c.from.is_some() => {}
+            _ if c.planned().is_some() => {}
             Some(w) if c.lies_on(w) => c.t = w.share_at(c.pos),
             Some(w) if c.hidden => c.pos = w.at_share(c.t.clamp(0.0, 1.0)),
             _ => c.bind(wires),

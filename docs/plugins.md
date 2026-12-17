@@ -584,7 +584,8 @@ twice): `list_connections` lists that connection with the values of the point an
 `wires` while no drawn connection has its key, and a point whose connection point is gone
 is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
-`conflicting_definition_points`.
+`conflicting_definition_points`. Automatic numbering does not give its number to
+another connection.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a

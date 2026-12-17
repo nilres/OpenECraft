@@ -373,13 +373,15 @@ fn a_planned_point_of_a_drawn_connection_is_reported() {
     let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
     let id = prj.new_id();
     prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), color: "VT".into(), ..Default::default() });
-    let open = Netlist::build(&prj, false);
-    assert!(conndef::conflicts(&prj, &open).is_empty(), "not drawn yet");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert!(conndef::drawn_plans(&prj, &connections(&prj, &nl, &open)).is_empty(), "not drawn yet");
     let (a, b) = (pins(&prj, top)[1], pins(&prj, lamp)[0]);
     wire(&mut prj, a, b);
     let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
-    assert_eq!(connections(&prj, &nl, &open).len(), 1, "listed once, as drawn");
-    assert_eq!(conndef::conflicts(&prj, &open).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, id))]);
+    let conns = connections(&prj, &nl, &open);
+    assert_eq!(conns.len(), 1, "listed once, as drawn");
+    assert!(conndef::conflicts(&prj, &open).is_empty());
+    assert_eq!(conndef::drawn_plans(&prj, &conns).iter().map(|i| i.target).collect::<Vec<_>>(), [Some((0, id))]);
 }
 
 /// F06.8: a point on no line names a connection not drawn yet by its two connection
@@ -528,4 +530,67 @@ fn a_cut_leaves_the_number_of_a_point_on_one_connection() {
     for c in connections(&prj, &nl, &open) {
         assert_eq!(c.number, if c.wires.contains(&(0, of)) { "W7" } else { "" }, "{line}: {c:?}");
     }
+}
+
+/// Regression: a plan between two connection points of one net that no drawn connection joins is
+/// listed as not drawn, so the check does not call it drawn.
+#[test]
+fn a_plan_between_points_not_joined_directly_is_not_reported_as_drawn() {
+    let mut prj = Project::default();
+    let ends = [("no", p(40.0, 20.0), 1), ("lamp", p(40.0, 100.0), 0), ("lamp", p(100.0, 100.0), 0)].map(|(key, pos, pin)| conndef::PinKey(sym(&mut prj, key, pos), pin));
+    let at = ends.map(|e| pins(&prj, e.0)[e.1]);
+    wire(&mut prj, at[0], at[1]);
+    wire(&mut prj, at[1], at[2]);
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    let drawn = connections(&prj, &nl, &open);
+    assert_eq!(drawn.len(), 2);
+    let key = |a: usize, b: usize| openecraft_core::model::connection::ConnectionKey::new(ends[a].into(), ends[b].into());
+    let (a, b) = [(0, 1), (1, 2), (0, 2)].into_iter().find(|&(a, b)| drawn.iter().all(|c| c.key != key(a, b))).unwrap();
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(ends[a]), to: Some(ends[b]), color: "VT".into(), ..Default::default() });
+    let all = connections(&prj, &nl, &open);
+    assert!(all.iter().any(|c| c.key == key(a, b) && c.wires.is_empty()));
+    assert!(conndef::drawn_plans(&prj, &all).is_empty());
+}
+
+/// Regression: the number of a planned connection is not given to a drawn one.
+#[test]
+fn numbering_leaves_out_the_number_of_a_planned_connection() {
+    let (mut prj, _) = two_connections();
+    let [first, _] = renumber(&mut prj, false);
+    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[0].symbols[3].id);
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(a, 0)), to: Some(conndef::PinKey(b, 1)), number: first.clone(), fixed: true, ..Default::default() });
+    let numbers = renumber(&mut prj, false);
+    assert!(numbers.iter().all(|n| !n.is_empty() && *n != first), "{numbers:?}");
+}
+
+/// Regression: points placed by hand with two numbers are reported by their check alone.
+#[test]
+fn two_numbers_placed_by_hand_are_reported_once() {
+    let (mut prj, _) = two_connections();
+    point(&mut prj, p(40.0, 40.0), "W1");
+    point(&mut prj, p(40.0, 60.0), "W2");
+    let (nl, open) = (Netlist::build(&prj, true), Netlist::build(&prj, false));
+    assert_eq!(conndef::conflicts(&prj, &open).len(), 1);
+    let issues = openecraft_analysis::checks::check_wires(&prj, &nl, &open);
+    assert!(!issues.iter().any(|i| i.message().contains("Different wire numbers")));
+}
+
+/// Regression: a plan to a symbol of an inactive option is not lost, and select all leaves it out.
+#[test]
+fn a_plan_to_a_parked_symbol_is_no_orphan_and_is_not_selected_with_the_drawing() {
+    let mut prj = Project::default();
+    let top = sym(&mut prj, "no", p(40.0, 20.0));
+    let lamp = sym(&mut prj, "lamp", p(40.0, 100.0));
+    let id = prj.new_id();
+    prj.pages[0].conn_defs.push(ConnDef { id, from: Some(conndef::PinKey(top, 1)), to: Some(conndef::PinKey(lamp, 0)), ..Default::default() });
+    assert!(!openecraft_core::ops::all_ids(&prj.pages[0]).contains(&id));
+    openecraft_core::options::define(&mut prj, "Lamp", "", "").unwrap();
+    openecraft_core::options::assign(&mut prj, "Lamp", &[lamp]).unwrap();
+    openecraft_core::options::set_active(&mut prj, "Lamp", false).unwrap();
+    assert!(conndef::orphans(&prj).is_empty());
+    openecraft_core::options::remove(&mut prj, "Lamp").unwrap();
+    prj.pages[0].symbols.retain(|s| s.id != lamp);
+    assert_eq!(conndef::orphans(&prj).len(), 1);
 }

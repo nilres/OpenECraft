@@ -421,7 +421,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
         "open_wire_ends" => check_open_wire_ends(prj),
         "orphan_definition_point" => openecraft_core::conndef::orphans(prj),
-        "conflicting_definition_points" => openecraft_core::conndef::conflicts(prj, &an.open),
+        "conflicting_definition_points" => [openecraft_core::conndef::conflicts(prj, &an.open), openecraft_core::conndef::drawn_plans(prj, &an.connections)].concat(),
         "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();

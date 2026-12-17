@@ -30,7 +30,8 @@
 //! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is left to a later pull request of 3.28
 
 use crate::fsys::{FileSystem, Native};
-use crate::model::Project;
+use crate::model::options::Item;
+use crate::model::{ConnDef, Page, Project};
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
@@ -665,8 +666,9 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 }
 
 /// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
-/// baseline ([`BASELINE_PAGE_ID`]) and the object a check message accepted was about (the
-/// last part of `Issue::fingerprint`, `code:hash:item`).
+/// baseline ([`BASELINE_PAGE_ID`]), the object a check message accepted was about (the
+/// last part of `Issue::fingerprint`, `code:hash:item`) and the symbols a pre-planned definition
+/// point connects ([`ConnDef::planned`]).
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     // The protections are keyed by id (roadmap 2.36).
     for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
@@ -686,6 +688,23 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
                 accepted.id = format!("{head}:{id}");
             }
         }
+    }
+    let plan = |c: &mut ConnDef| [&mut c.from, &mut c.to].into_iter().flatten().for_each(|end| end.0 = map.get(&end.0).copied().unwrap_or(end.0));
+    let plans = |pages: &[Page]| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some()));
+    let in_pages = |pages: &mut [Page]| pages.iter_mut().flat_map(|pg| &mut pg.conn_defs).for_each(plan);
+    in_pages(&mut prj.pages);
+    for parked in prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+        match &mut parked.item {
+            Item::Page(pg) => pg.conn_defs.iter_mut().for_each(plan),
+            Item::ConnDef(c) => plan(c),
+            _ => {}
+        }
+    }
+    for r in prj.revisions.iter_mut().filter(|r| plans(&r.pages.0)) {
+        in_pages(std::sync::Arc::make_mut(&mut r.pages.0));
+    }
+    for b in prj.baselines.iter_mut().filter(|b| plans(&b.project.0.pages)) {
+        in_pages(&mut std::sync::Arc::make_mut(&mut b.project.0).pages);
     }
 }
 

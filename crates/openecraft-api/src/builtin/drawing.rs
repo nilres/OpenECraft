@@ -2093,7 +2093,9 @@ fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, Strin
     let key = connection::ConnectionKey::new(from.into(), to.into());
     let same = |c: &ConnDef| c.planned().is_some_and(|(f, t)| connection::ConnectionKey::new(f.into(), t.into()) == key);
     if let Some(pi) = prj.pages.iter().position(|pg| pg.conn_defs.iter().any(same)) {
-        editable(prj, &prj.pages[pi].name.clone())?;
+        if prj.pages[pi].locked {
+            return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
+        }
         let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
         for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section)] {
             if a.str(name).is_some() {

@@ -612,7 +612,8 @@ Verbindung zwischen `from` und `to` vorplant, zwei Anschlüssen in der Form
 keine gezeichnete Verbindung ihren Schlüssel hat, und einen Punkt, dessen Anschluss fehlt,
 meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert ihren
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
-`conflicting_definition_points`.
+`conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
+keine andere Verbindung.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,

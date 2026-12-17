@@ -150,7 +150,7 @@ pub fn points_in<'a>(prj: &Project, index: &crate::model::connection::Index<'a>,
 
 /// For a connection between two connection points: each wire of the page of its source
 /// ([`crate::netlist::source_of`]) by ID, with the length along the wires from the source
-/// to its ends `a` and `b` (infinite where not reached) and its own length.
+/// to its ends `a` and `b` (infinite where not reached) and its own drawn length.
 fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, f32)>> {
     let mut pins = net.pins.clone();
     pins.sort_by_key(|p| (p.page, p.sym, p.pin));
@@ -160,13 +160,14 @@ fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, 
     let s = &prj.pages[src.page].symbols[src.sym];
     let q = prj.symbol(&s.sym).filter(|d| src.pin < d.pins.len())?.pin_world(src.pin, s.pos, s.rot, s.mirror);
     let wires: Vec<&Wire> = net.wires.iter().filter(|w| w.0 == src.page).filter_map(|&(pi, id)| prj.pages[pi].wires.iter().find(|w| w.id == id)).collect();
+    let length = |w: &Wire| w.drawn_points().windows(2).map(|s| s[0].dist(s[1])).sum::<f32>();
+    let wires: Vec<(&Wire, f32)> = wires.into_iter().map(|w| (w, length(w))).collect();
     // shortcut: wires meet at their ends only (a T onto the middle of a wire is not followed); enough for two connection points.
-    let mut dist: HashMap<(i64, i64), f32> = wires.iter().flat_map(|w| [w.a, w.b]).filter(|e| e.same(q)).map(|e| (e.key(), 0.0)).collect();
+    let mut dist: HashMap<(i64, i64), f32> = wires.iter().flat_map(|(w, _)| [w.a, w.b]).filter(|e| e.same(q)).map(|e| (e.key(), 0.0)).collect();
     let mut changed = true;
     while changed {
         changed = false;
-        for w in &wires {
-            let len = w.a.dist(w.b);
+        for &(w, len) in &wires {
             for (x, y) in [(w.a, w.b), (w.b, w.a)] {
                 let Some(&d) = dist.get(&x.key()) else { continue };
                 let e = dist.entry(y.key()).or_insert(f32::INFINITY);
@@ -178,7 +179,7 @@ fn source_distances(prj: &Project, net: &Net) -> Option<HashMap<u64, (f32, f32, 
         }
     }
     let at = |k: (i64, i64)| dist.get(&k).copied().unwrap_or(f32::INFINITY);
-    Some(wires.iter().map(|w| (w.id, (at(w.a.key()), at(w.b.key()), w.a.dist(w.b)))).collect())
+    Some(wires.iter().map(|&(w, len)| (w.id, (at(w.a.key()), at(w.b.key()), len))).collect())
 }
 
 /// Whether the number of a connection is set by hand ([`ConnDef::fixes_number`]), by a
@@ -304,7 +305,8 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let order = connections_in_order(prj, &units);
     let points = crate::model::connection::Index::all(prj);
     let def_of = |name: &str| prj.potentials.iter().find(|d| d.name == name);
-    let mut used: HashSet<String> = HashSet::new();
+    // The numbers of the connections planned and not drawn yet are taken.
+    let mut used: HashSet<String> = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter(|c| c.planned().is_some() && !c.number.is_empty()).map(|c| c.number.clone()).collect();
     let mut todo = Vec::new();
     let mut skipped = Vec::new();
     let mut kept = Vec::new();

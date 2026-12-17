@@ -7,9 +7,9 @@
 
 use crate::geom::P;
 use crate::model::*;
-use crate::netlist::{Net, Netlist};
+use crate::netlist::{Connection, ConnectionKey, Net, Netlist};
 use crate::issue::{Issue, Severity};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 pub use crate::model::connection::{definition_points_of, effective, locate, placing_page, set_number, set_numbers, values_of, Index, PinKey, Source, Value, Values};
 
 /// Wire of the page the point `q` lies on.
@@ -132,8 +132,6 @@ pub fn label(cd: &ConnDef) -> String {
 /// `conflicting_definition_points`): the point nearer the source wins
 /// ([`crate::wirenum::points_in`]), the number per part that carries one
 /// ([`crate::wirenum::units_of`]); one issue per connection, on the first point that loses.
-/// A pre-planned point for a connection that is drawn is one too: the drawn connection
-/// does not read it.
 pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
     let index = Index::all(prj);
     let visible = |net: &Net| -> Vec<&ConnDef> { crate::wirenum::points_in(prj, &index, net).into_iter().filter(|c| !c.hidden).collect() };
@@ -166,34 +164,37 @@ pub fn conflicts(prj: &Project, open: &Netlist) -> Vec<Issue> {
         let page = net.wires.iter().map(|w| w.0).find(|&pi| prj.pages[pi].conn_defs.iter().any(|c| c.id == loser.id));
         v.push(crate::issue!(Severity::Warning, page.map(|pi| (pi, loser.id)), "Connection {} has contradicting connection definition points", crate::wirenum::number_in(prj, &index, unit)));
     }
-    v.extend(planned_but_drawn(prj, open));
     v
 }
 
-/// Pre-planned points whose connection is drawn: its two ends on one connection of `open`.
-// shortcut: on a connection of three or more connection points the two ends may not be joined by a wire of their own; compare with `netlist::connections` if that reports too much.
-fn planned_but_drawn(prj: &Project, open: &Netlist) -> Vec<Issue> {
-    let mut v = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate() {
-        for cd in pg.conn_defs.iter().filter(|c| !c.hidden) {
-            let Some((from, to)) = cd.planned() else { continue };
-            let net = |e: PinKey| open.connection_point_net.get(&(e.0, e.1));
-            if net(from).is_some_and(|n| Some(n) == net(to)) {
-                v.push(crate::issue!(Severity::Warning, Some((pi, cd.id)), "Connection {} is drawn: its planned definition point on page {} is not read", crate::model::connection::ConnectionKey::new(from.into(), to.into()), pg.name));
-            }
-        }
+/// Pre-planned points whose connection is drawn since ([`crate::netlist::connections`]): the drawn
+/// connection does not read them.
+pub fn drawn_plans(prj: &Project, connections: &[Connection]) -> Vec<Issue> {
+    let plans: Vec<(usize, &ConnDef, ConnectionKey)> = prj.pages.iter().enumerate()
+        .flat_map(|(pi, pg)| pg.conn_defs.iter().filter_map(move |c| c.planned().map(|(a, b)| (pi, c, ConnectionKey::new(a.into(), b.into())))))
+        .collect();
+    if plans.is_empty() {
+        return Vec::new();
     }
-    v
+    let drawn: HashSet<ConnectionKey> = connections.iter().filter(|c| !c.wires.is_empty()).map(|c| c.key).collect();
+    plans.into_iter().filter(|(_, _, key)| drawn.contains(key))
+        .map(|(pi, c, key)| crate::issue!(Severity::Warning, Some((pi, c.id)), "Connection {} is drawn: its planned definition point on page {} is not read", key, prj.pages[pi].name))
+        .collect()
 }
 
 /// Points on no line: off their line with no wire under them to bind to, as when their
 /// wire was deleted (check `orphan_definition_point`). A pre-planned point (on no line,
-/// `from` / `to`) is one only when an end of its connection is gone.
+/// `from` / `to`) is one only when an end of its connection is gone, not while its symbol
+/// belongs to an inactive option.
 pub fn orphans(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
+    let parked = |id: u64| prj.model_options.options.iter().flat_map(|o| &o.parked).any(|p| match &p.item {
+        crate::model::options::Item::Page(pg) => pg.symbols.iter().any(|s| s.id == id),
+        item => item.id() == id,
+    });
     for (pi, pg) in prj.pages.iter().enumerate() {
         let lost = |c: &ConnDef| match c.planned() {
-            Some((a, b)) => [a, b].into_iter().any(|e| crate::model::connection::locate(prj, e).is_none()),
+            Some((a, b)) => [a, b].into_iter().any(|e| locate(prj, e).is_none() && !parked(e.0)),
             None => wire_of(pg, c).is_none(),
         };
         for cd in pg.conn_defs.iter().filter(|c| !c.hidden && lost(c)) {

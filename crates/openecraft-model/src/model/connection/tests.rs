@@ -129,3 +129,13 @@ fn the_check_of_contradicting_points_stays_switched_off_under_its_new_name() {
     assert_eq!(cs.levels.keys().map(String::as_str).collect::<Vec<_>>(), ["conflicting_definition_points.0a1b2c", "orphan_definition_point.0a1b2c"], "levels and accepted messages go with it");
     assert_eq!(cs.accepted[0].id, "conflicting_definition_points.0a1b2c:00000001:7");
 }
+
+/// Regression: a point with ends and a line is an ordinary one and keeps up with its wire.
+#[test]
+fn a_point_with_ends_on_a_line_is_bound_like_any_other() {
+    let wires = [Wire { id: 9, a: P::default(), b: crate::geom::p(10.0, 0.0), ..Default::default() }];
+    let ends = ConnDef { from: Some(PinKey(1, 0)), to: Some(PinKey(2, 0)), pos: crate::geom::p(5.0, 0.0), ..Default::default() };
+    let mut points = vec![ConnDef { id: 1, line: 9, ..ends.clone() }, ConnDef { id: 2, ..ends }];
+    crate::model::bind_points(&mut points, &wires);
+    assert_eq!(points.iter().map(|c| (c.line, c.t)).collect::<Vec<_>>(), [(9, 0.5), (0, 0.0)]);
+}

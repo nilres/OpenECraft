@@ -366,8 +366,9 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .chain(g.shapes().iter().map(|s| s.id))
         .chain(g.dimensions().iter().map(|s| s.id))
         .chain(g.images().iter().map(|s| s.id))
-        // A point placed for a number is its wire's number, never an item of its own.
-        .chain(page.conn_defs.iter().filter(|s| !s.hidden).map(|s| s.id))
+        // A point placed for a number is its wire's number, never an item of its own; a planned
+        // one is not on the sheet.
+        .chain(page.conn_defs.iter().filter(|s| !s.hidden && s.planned().is_none()).map(|s| s.id))
         .chain(page.cable_defs.iter().map(|s| s.id))
         .chain(page.junctions.iter().map(|s| s.id))
         .chain(page.structure_boxes.iter().map(|s| s.id))

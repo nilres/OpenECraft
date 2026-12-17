@@ -851,3 +851,22 @@ fn a_page_type_the_target_lacks_comes_with_its_page() {
     assert!(r.page_types.is_empty());
     assert_eq!(to.page_types.len(), 1);
 }
+
+/// Regression: a connection planned between copied symbols is planned between the copies; one to a
+/// symbol that stays behind stays too.
+#[test]
+fn a_planned_connection_is_copied_with_both_its_symbols() {
+    use crate::model::connection::PinKey;
+    let (mut src, pages) = across_pages();
+    let [a, b] = [0, 1].map(|i| src.pages[i].symbols[0].id);
+    let id = src.new_id();
+    src.pages[0].conn_defs.push(ConnDef { id, from: Some(PinKey(a, 0)), to: Some(PinKey(b, 1)), ..Default::default() });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages, &mut to, 1).unwrap();
+    let [one, two] = [0, 1].map(|i| to.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    assert_eq!(one.conn_defs[0].planned(), Some((PinKey(one.symbols[0].id, 0), PinKey(two.symbols[0].id, 1))));
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert!(alone.conn_defs.is_empty());
+    assert!(crate::conndef::orphans(&to).is_empty());
+}
