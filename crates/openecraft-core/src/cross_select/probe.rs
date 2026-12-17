@@ -86,7 +86,7 @@ impl Probe {
     }
 
     pub fn from_plc(&mut self, point: &plc::Point) {
-        *self = Probe { tag: tag_of_point(point), function: Some(point.id).filter(|_| !point.card.is_empty()) };
+        *self = Probe { tag: tag_of_point(point), function: (!point.card.is_empty()).then_some(point.id) };
     }
 
     /// The symbol that holds the probed function now: another one may have taken it over.
