@@ -1624,7 +1624,6 @@ Pressure switch NO	Nyomáskapcsoló, záróérintkező
 Pressure switch NO (NFPA)	Nyomáskapcsoló, záróérintkező (NFPA)
 Primary voltage	Primer feszültség
 Printed circuit board {}	Nyomtatott áramköri lap {}
-Problem	Probléma
 Process component	Folyamatkomponens
 Process connection	Folyamatcsatlakozás
 Process function	Folyamatfunkció
@@ -2399,7 +2398,6 @@ Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
-Unknown report step: {}	Ismeretlen kimutatáslépés: {}
 Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
