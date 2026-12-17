@@ -1057,6 +1057,9 @@ impl Session {
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
         self.drawings = self.folder_drawings(self.file_name.as_deref().map(std::path::Path::new));
+        if let Some(drawings) = &self.drawings {
+            drawings.share_ids(&self.prj);
+        }
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
         self.attach_journal(folder);
