@@ -25,7 +25,7 @@ use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
-use std::sync::Arc;
+use std::sync::{Arc, OnceLock};
 use std::thread::JoinHandle;
 use std::time::Duration;
 
@@ -64,7 +64,17 @@ pub struct Announcement {
     pub session: String,
     /// The program (`editor`).
     pub app: String,
+    /// The number of the program that hosts ([`program_number`]; not the ID of its process:
+    /// std has no process in the browser).
     pub pid: u32,
+}
+
+/// The number of this program in the session files of its hosts, drawn once from the file
+/// system.
+static PROGRAM: OnceLock<u32> = OnceLock::new();
+
+fn program_number(fs: &dyn FileSystem) -> u32 {
+    *PROGRAM.get_or_init(|| fs.nonce() as u32)
 }
 
 /// What a client asks the host.
@@ -167,7 +177,7 @@ impl Host {
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let key = format!("{:016x}{:016x}", uuid::random(), uuid::random());
-        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: std::process::id() };
+        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs) };
         let dir = project_dir.join(SESSION_DIR);
         fs.create_dir_all(&dir)?;
         let file = dir.join(LOCAL_FILE);
