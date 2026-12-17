@@ -349,6 +349,8 @@ Arms	Arme	Bras	Brazos
 Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
+Arrow at the end	Pfeil am Ende	Flèche à la fin	Flecha al final
+Arrow at the start	Pfeil am Anfang	Flèche au début	Flecha al inicio
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
@@ -707,6 +709,7 @@ Close page tab	Seitenregisterkarte schließen	Fermer l'onglet de page	Cerrar la 
 Close project	Projekt schließen	Fermer le projet	Cerrar el proyecto
 Close shared project	Gemeinsames Projekt schließen	Fermer le projet partagé	Cerrar el proyecto compartido
 Closed / filled	Geschlossen / gefüllt	Fermé / rempli	Cerrado / relleno
+Closed arrow	Geschlossener Pfeil	Flèche fermée	Flecha cerrada
 Closed curve	Geschlossene Kurve	Courbe fermée	Curva cerrada
 Closed {} on the project server	{} auf dem Projektserver geschlossen	{} fermé sur le serveur de projets	{} cerrado en el servidor de proyectos
 Closes OpenECraft, installs the downloaded update and starts it again	Schließt OpenECraft, installiert das heruntergeladene Update und startet es neu	Ferme OpenECraft, installe la mise à jour téléchargée et le redémarre	Cierra OpenECraft, instala la actualización descargada y lo vuelve a iniciar
@@ -1334,6 +1337,7 @@ File…	Datei…	Fichier…	Archivo…
 Fill	Füllen	Remplir	Rellenar
 Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Combler les trous des appareils supprimés	Rellenar los huecos de dispositivos borrados
 Filled	Gefüllt	Rempli	Relleno
+Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
 Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
@@ -2167,6 +2171,7 @@ Next wire	Nächster Draht	Fil suivant	Cable siguiente
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Kein Zubehör: Verschraubungen, Steckverbinder, Schirmklemmen … gehen in die Stückliste ein und werden gegen das Kabel geprüft.	Aucun accessoire : presse-étoupes, connecteurs, colliers de blindage … entrent dans la nomenclature et sont vérifiés par rapport au câble.	Sin accesorios: prensaestopas, conectores, abrazaderas de pantalla … entran en la lista de materiales y se comprueban frente al cable.
+No arrow	Kein Pfeil	Pas de flèche	Sin flecha
 No blind	Ohne Sonnenschutz	Sans store	Sin persiana
 No blinds	Kein Sonnenschutz	Aucun store	Sin persianas
 No building yet: create one with New building, then put rooms on its levels.	Noch kein Gebäude: mit Neues Gebäude anlegen, dann Räume auf seine Ebenen stellen.	Aucun bâtiment : créez-en un avec Nouveau bâtiment, puis placez des pièces sur ses niveaux.	Aún no hay edificios: cree uno con Nuevo edificio y coloque salas en sus niveles.
@@ -2351,6 +2356,7 @@ Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir 
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
+Open arrow	Offener Pfeil	Flèche ouverte	Flecha abierta
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
 Open demo project	Demoprojekt öffnen	Ouvrir le projet de démonstration	Abrir proyecto de demostración
@@ -3757,6 +3763,7 @@ The project is checked in a worker beside the page; the results shown are those 
 The project is not in a project folder: the items show their hashes and no history.	Das Projekt liegt in keinem Projektordner: Die Elemente zeigen ihre Hashes und keinen Verlauf.	Le projet n'est pas dans un dossier de projet : les éléments affichent leurs hashs et aucun historique.	El proyecto no está en una carpeta de proyecto: los elementos muestran sus hashes y ningún historial.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Das Projekt ist wieder auf dem Projektserver geöffnet (eine neue Sitzung). Ihre Änderungen bleiben erhalten und werden bei Bedarf erneut gesperrt.	Le projet est de nouveau ouvert sur le serveur de projets (une nouvelle session). Vos modifications sont conservées et verrouillées à nouveau si nécessaire.	El proyecto vuelve a estar abierto en el servidor de proyectos (una nueva sesión). Sus cambios se conservan y se vuelven a bloquear según sea necesario.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Das Projekt ist wieder auf dem Projektserver geöffnet. Inzwischen von einem anderen Benutzer geändert: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Le projet est de nouveau ouvert sur le serveur de projets. Modifié entre-temps par un autre utilisateur : {}. Votre version est conservée dans le volet Serveur de projets.	El proyecto vuelve a estar abierto en el servidor de proyectos. Modificado mientras tanto por otro usuario: {}. Su versión se conserva en el panel Servidor de proyectos.
+The project now holds data the older file format cannot keep: connection numbers, planned connections, or further placements or auxiliary functions of a device.	Das Projekt enthält jetzt Daten, die das ältere Dateiformat nicht aufnehmen kann: Verbindungsnummern, vorgeplante Verbindungen oder weitere Platzierungen oder Hilfsfunktionen eines Betriebsmittels.	Le projet contient maintenant des données que l'ancien format de fichier ne peut pas conserver : numéros de connexion, connexions planifiées, ou placements supplémentaires ou fonctions auxiliaires d'un appareil.	El proyecto contiene ahora datos que el formato de archivo anterior no puede guardar: números de conexión, conexiones planificadas, o colocaciones adicionales o funciones auxiliares de un dispositivo.
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Das Projekt der letzten Sitzung konnte nicht aus dem Dateisystem des Browsers gelesen werden. Es bleibt dort und erscheint beim nächsten Start wieder, der es lesen kann; laden Sie herunter, was Sie bis dahin zeichnen.	Le projet de la dernière session n'a pas pu être lu dans le système de fichiers du navigateur. Il y reste et réapparaîtra au prochain démarrage qui pourra le lire ; téléchargez ce que vous dessinez d'ici là.	No se pudo leer el proyecto de la última sesión del sistema de archivos del navegador. Permanece allí y volverá a aparecer en el próximo inicio que pueda leerlo; descargue lo que dibuje hasta entonces.
 The project of the last session is now kept in the browser's file system.	Das Projekt der letzten Sitzung wird jetzt im Dateisystem des Browsers gespeichert.	Le projet de la dernière session est désormais conservé dans le système de fichiers du navigateur.	El proyecto de la última sesión se guarda ahora en el sistema de archivos del navegador.
 The project of the link could not be opened: {}	Das Projekt des Links konnte nicht geöffnet werden: {}	Le projet du lien n'a pas pu être ouvert : {}	No se pudo abrir el proyecto del enlace: {}
