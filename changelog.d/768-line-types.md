@@ -6,4 +6,5 @@
   shape properties or with the commands `list_line_types`, `set_line_type`,
   `remove_line_type`, `set_shape_line_type` and `set_layer_line_type`. The lines look the
   same on screen and in the PDF, SVG and DXF / DWG export; older projects read unchanged,
-  and older versions draw a line of the table dashed (#768).
+  and older versions draw a line of the table dashed. A layer taken by
+  `sync_library` brings its line type along; one the project defines otherwise stays (#768).

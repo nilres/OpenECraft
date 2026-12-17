@@ -43,7 +43,7 @@ pub const EXT: &str = "oecproj";
 pub(crate) const DOCUMENTS: &str = "documents";
 const MODELS: &str = "models";
 /// The index of the split format on disk.
-const INDEX_FILE: &str = "project.json";
+pub(super) const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";

@@ -13,18 +13,22 @@
 //! records ([`history::Synced`]): the source's revisions of each item the project's history
 //! lacks, then one entry of the command `sync_library`. The sync writes no history itself; the
 //! front end leaves the notes on its session's writer ([`history::Writer::note_sync`]) before it
-//! makes the take one undo step. [`sync`] reads both folders and gives the answer of the tool
-//! `sync_library`, the same for the command line and the editor's host.
+//! makes the take one undo step. A taken layer brings the line type it names where the project
+//! has none of that name; one the project defines otherwise stays and is noted. [`sync`] reads
+//! both folders and gives the answer of the tool `sync_library`, the same for the command line and the editor's host.
 
 use crate::fsys::FileSystem;
+use crate::model::graphics::LineTypeDef;
 use crate::model::Project;
 use crate::storage::library::{self, Item};
-use crate::storage::Files;
+use crate::storage::{index_fields, Files};
 use crate::store::history::{self, Entry, LibraryHistory, Line, Synced, VERSION};
+use crate::store::layout::INDEX_FILE;
 use openecraft_i18n::tr_fmt;
 use serde::Serialize;
 use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
+use std::io::ErrorKind;
 use std::path::Path;
 use std::time::UNIX_EPOCH;
 
@@ -37,6 +41,9 @@ pub struct Side {
     pub times: BTreeMap<(String, String), String>,
     /// The library files by their path in the folder: those of the source are what a take copies.
     pub files: Files,
+    /// The line types the layers name, as the project file of the folder defines them, by the key
+    /// of the layer; none for a folder that holds only the library.
+    pub line_types: BTreeMap<String, LineTypeDef>,
 }
 
 impl Side {
@@ -274,8 +281,18 @@ pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen:
     for row in rows.iter().filter(|r| r.case != Case::RemovedInSource && !Project::ONE_ITEM_KINDS.contains(&r.kind.as_str())) {
         next.library_ids.entry(row.kind.clone()).or_default().entry(row.key.clone()).or_insert_with(|| row.id().to_string());
     }
+    for (_, t) in line_types(theirs, rows.iter().copied()) {
+        if !next.line_types.iter().any(|own| own.name == t.name) {
+            next.line_types.push(t.clone());
+        }
+    }
     let notes = rows.iter().map(|row| synced(ours, theirs, row)).collect();
     Ok(Some((next, notes)))
+}
+
+/// The rows that take a layer with a line type of the source's table, with that line type.
+fn line_types<'a>(theirs: &'a Side, rows: impl Iterator<Item = &'a Row>) -> impl Iterator<Item = (&'a Row, &'a LineTypeDef)> {
+    rows.filter(|r| r.kind == "layer" && r.case != Case::RemovedInSource).filter_map(move |r| theirs.line_types.get(&r.key).map(|t| (r, t)))
 }
 
 /// What the save that writes the take of `row` records.
@@ -331,7 +348,32 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path) -> Result<Side, String> {
         }
     }
     let items = library::items_of(&files)?.items;
-    Ok(Side { items, history: history::library(fs, dir), times, files })
+    let line_types = line_types_of(fs, dir, &files)?;
+    Ok(Side { items, history: history::library(fs, dir), times, files, line_types })
+}
+
+/// [`Side::line_types`] of the folder `dir` with the library files `files`.
+fn line_types_of(fs: &dyn FileSystem, dir: &Path, files: &Files) -> Result<BTreeMap<String, LineTypeDef>, String> {
+    let path = dir.join(INDEX_FILE);
+    let index = match fs.read(&path) {
+        Ok(index) => index,
+        Err(e) if e.kind() == ErrorKind::NotFound => return Ok(BTreeMap::new()),
+        Err(e) => return Err(tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+    };
+    let invalid = |e: String| tr_fmt!("Not a valid project file: {}", format!("{}: {e}", path.display()));
+    let table: Vec<LineTypeDef> = match index_fields(&index).map_err(invalid)?.get("line_types") {
+        Some(raw) => serde_json::from_str(raw.get()).map_err(|e| invalid(e.to_string()))?,
+        None => return Ok(BTreeMap::new()),
+    };
+    let mut named = BTreeMap::new();
+    for (_, content) in files.iter().filter(|(rel, _)| rel.split('/').nth(2) == Some("layer")) {
+        let envelope: Value = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+        let (key, name) = (envelope["key"].as_str(), envelope["item"]["line_type_name"].as_str());
+        if let (Some(key), Some(t)) = (key, table.iter().find(|t| Some(t.name.as_str()) == name)) {
+            named.insert(key.to_string(), t.clone());
+        }
+    }
+    Ok(named)
 }
 
 /// The folder of a source given as a folder or as a file in it (a manifest).
@@ -375,7 +417,11 @@ pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &
     }
     let chosen = |r: &Row| r.by_default || named.contains(r.name().as_str());
     let taken = if dry_run { None } else { apply(prj, &ours, &theirs, &plan, chosen)? };
-    let answer = sync_json(&plan, &source_dir, dry_run, &chosen);
+    let mut answer = sync_json(&plan, &source_dir, dry_run, &chosen);
+    let kept = line_types(&theirs, plan.rows.iter().filter(|r| r.case != Case::Same && chosen(r))).filter(|(_, t)| prj.line_types.iter().any(|own| own.name == t.name && own != *t));
+    if let Some(notes) = answer["notes"].as_array_mut() {
+        notes.extend(kept.map(|(r, t)| json!(tr_fmt!("The line type {} of the layer {} is defined otherwise in the source: that of the project is kept", t.name, r.key))));
+    }
     Ok(Outcome { answer, taken })
 }
 
