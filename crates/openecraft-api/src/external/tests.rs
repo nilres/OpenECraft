@@ -889,3 +889,86 @@ fn a_plugin_is_not_sent_a_project_with_a_drawing_that_cannot_be_read() {
     prj.pages[0].put_on_disk(Arc::new(Damaged), "h".into(), summary);
     assert!(project_value(&prj).is_err_and(|e| e.contains("damaged")), "it would get null");
 }
+
+#[test]
+fn a_report_step_of_a_plugin_gets_the_table_of_a_definition_and_answers_the_table_shown() {
+    let info = Info { id: "stepper".into(), name: Text::Owned("Stepper".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let asked = Arc::new(Mutex::new(Vec::new()));
+    let log = asked.clone();
+    let plugin = External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            Ok(match req["method"].as_str().unwrap() {
+                "describe" => json!({ "report_steps": [{ "name": "upper", "title": "Upper case" }] }),
+                "report_step" => {
+                    log.lock().unwrap().push(req.clone());
+                    let rows: Vec<Vec<String>> = req["rows"].as_array().unwrap().iter().map(|r| r.as_array().unwrap().iter().map(|c| c.as_str().unwrap().to_uppercase()).collect()).collect();
+                    json!({ "headers": req["headers"], "rows": rows, "targets": req["targets"] })
+                }
+                _ => json!({}),
+            })
+        }),
+    );
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("stepper".into())).unwrap();
+    assert_eq!(p.report_steps().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["upper"]);
+    let mut prj = demo_project();
+    prj.forms.report_defs.push(openecraft_core::forms::ReportDef {
+        name: "pages_upper".into(),
+        root: openecraft_core::forms::ReportRoot::Page,
+        columns: vec![openecraft_core::forms::ReportColumn { header: "Page".into(), format: "page.name".into(), ..Default::default() }],
+        code: "upper".into(),
+        ..Default::default()
+    });
+    let plain = openecraft_analysis::report_def::run(&prj, &prj.forms.report_defs[0]).unwrap();
+    let r = p.report_of(&prj, "pages_upper").unwrap();
+    let table = (r.run)(&prj, &Analysis::build(&prj)).unwrap();
+    assert_eq!(table.rows.len(), plain.rows.len());
+    assert!(table.rows.iter().zip(&plain.rows).all(|(a, b)| a[0] == b[0].to_uppercase()));
+    assert_eq!(table.targets, plain.targets, "the targets go to the plugin and back");
+    let req = asked.lock().unwrap()[0].clone();
+    assert_eq!((req["name"].as_str(), req["headers"].clone()), (Some("upper"), json!(["Page"])));
+}
+
+#[test]
+fn the_answer_of_a_report_step_keeps_the_total_row_and_the_widths_unless_it_says_otherwise() {
+    let mut sent = Table::new(["Part", "Qty"]);
+    sent.widths = vec![3.0, 1.0];
+    sent.push(vec!["A".into(), "2".into()], None);
+    sent.push(vec![String::new(), "2".into()], None);
+    (sent.sum_rows, sent.not_summed) = (1, vec![0]);
+    (sent.tag_columns, sent.device_link_columns) = (vec![0], vec![0]);
+    let answer = |more: Value| {
+        let mut a = json!({ "headers": ["Part", "Qty"], "rows": [["A", "2"], ["", "2"]] });
+        a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        step_table(&sent, a, 1)
+    };
+    let t = answer(json!({ "tag_columns": [1] })).unwrap();
+    assert_eq!((t.tag_columns, t.device_link_columns), (vec![1], vec![0]), "the links of the tags stay");
+    let t = answer(json!({})).unwrap();
+    assert_eq!((t.sum_rows, t.widths, t.not_summed), (1, vec![3.0, 1.0], vec![0]), "a form would add the total to its own");
+    let t = answer(json!({ "sum_rows": 0, "widths": [1, 2], "not_summed": [] })).unwrap();
+    assert_eq!((t.sum_rows, t.widths, t.not_summed), (0, vec![1.0, 2.0], Vec::new()));
+    let t = answer(json!({ "headers": ["Part", "Price"] })).unwrap();
+    assert_eq!((t.sum_rows, t.widths), (0, vec![1.0, 1.0]), "other columns: a table of its own");
+    assert!(t.tag_columns.is_empty() && t.device_link_columns.is_empty());
+    assert!(answer(json!({ "sum_rows": "one" })).is_err());
+}
+
+#[test]
+fn a_report_step_that_fails_gives_its_reason_as_a_failed_table() {
+    let info = Info { id: "stepper".into(), name: Text::Owned("Stepper".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| match req["method"].as_str().unwrap() {
+            "describe" => Ok(json!({ "report_steps": [{ "name": "broken" }] })),
+            _ => Err("no answer".to_string()),
+        }),
+    );
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("stepper".into())).unwrap();
+    let mut prj = demo_project();
+    prj.forms.report_defs.push(openecraft_core::forms::ReportDef { name: "pages".into(), code: "broken".into(), ..Default::default() });
+    let t = (p.report_of(&prj, "pages").unwrap().run)(&prj, &Analysis::build(&prj)).unwrap();
+    assert!(t.failed && t.rows == [["no answer"]], "{:?}", t.rows);
+}

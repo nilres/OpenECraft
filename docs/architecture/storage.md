@@ -113,7 +113,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`) and the page types (`page_type`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
+  (`page_type`) and the report definitions (`report_definition`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -145,7 +146,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   item or a single value that the record holds otherwise than its file (a translation both changed, an item both
   branches added under one key) refuses to open, naming both files. Items are compared as the model reads them, so
   a field written out at its default is no difference; and a differing item refuses only beside an index this
-  version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
+  version wrote (`"library"`, `library::INDEX_LIBRARY`: at least the version the kind is in files from, 1 for these kinds) whose record keys are unique and not empty, the keys it
   would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
   files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
   write marks the index only if the folder's index was marked before or the write covers every record of
@@ -178,6 +179,18 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   `key`, a field of `project.json` no version before had. Older builds refuse a folder of layout 12 by its layout and
   an archive of it by the archive version 7 (3 to 6 are still read), since they would skip the files and analyse the
   pages of a type that is not analysed.
+- Fourth slice (folder layout 13): the report definitions of the project (`forms.report_defs`, made of formats,
+  roadmap 3.20) are a kind of their own, `report_definition`, keyed by their name, as one file each in
+  `library/general/report_definition/<stem>.json` with the order in `library/general/report_definition.order.json`.
+  They leave `data/forms.json`, which keeps the rest of the forms. Folders of layout 12 and before keep the
+  definitions in `data/forms.json`; they are read as before and the first save or commit moves them, with the IDs
+  derived from their names. A write of layout 13 marks the index `"library": 2` (it was 1 from layout 11): beside an index of 1
+  a definition of `data/forms.json` gives way to its file, the other kinds are compared as before. The forms library
+  (`forms::FormLibrary`, also the company library of the parts server) carries the definitions. Unlike
+  the labeling schemes, the report definitions are not traced in the index: their record is `data/forms.json`, as
+  for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
+  earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of
+  layout 13 by its layout and an archive of it by the archive version 8 (versions 1 to 7 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -188,7 +201,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
+- Not library items: views (navigator, tree, list filter, property
   overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
   them); the project template (`Project::template`), which is what makes this project a template (its name,
   parameters and formulas), one per project and part of no library a project could share.

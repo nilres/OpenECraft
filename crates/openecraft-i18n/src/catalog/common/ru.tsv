@@ -42,6 +42,7 @@ At rest	В покое
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
+Average	Среднее
 Average illuminance	Средняя освещённость
 Barrier	Ограждение
 Below	Снизу
@@ -184,6 +185,7 @@ Diode	Диод
 Direction	Направление
 Discard	Отменить
 Discard changes	Отменить изменения
+Discard the unsaved changes of {}?	Отменить несохранённые изменения {}?
 Disconnector, main switch	Разъединитель, главный выключатель
 Display	Отображение
 Document	Документ
@@ -808,6 +810,7 @@ Texts	Тексты
 The PLC plugin is switched off	Плагин ПЛК отключён
 The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The doors shown closed (otherwise they are left out and the inside shows)	Двери показаны закрытыми (иначе они не показываются и видно внутреннее пространство)
+The first {} of {} rows	Первые {} из {} строк
 The freestanding PV array {} stands outside the plot boundary	Наземное фотоэлектрическое поле {} стоит за границей участка
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Блескость оценивается на предполагаемых местах: на сетке, сидя, глядя вдоль обеих осей помещения
 The glare rating UGR {} is above its limit of {}	Оценка блескости UGR {} выше предела {}

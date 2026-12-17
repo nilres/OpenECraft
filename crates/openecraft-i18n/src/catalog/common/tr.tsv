@@ -42,6 +42,7 @@ At rest	Durağan durumda
 Automatic	Otomatik
 Automation	Otomasyon
 Aux	Yrd.
+Average	Ortalama
 Average illuminance	Ortalama aydınlık şiddeti
 Barrier	Bariyer
 Below	Altta
@@ -184,6 +185,7 @@ Diode	Diyot
 Direction	Yön
 Discard	At
 Discard changes	Değişiklikleri at
+Discard the unsaved changes of {}?	{} öğesinin kaydedilmemiş değişiklikleri atılsın mı?
 Disconnector, main switch	Ayırıcı, ana şalter
 Display	Görünüm
 Document	Belge
@@ -808,6 +810,7 @@ Texts	Metinler
 The PLC plugin is switched off	PLC eklentisi kapalı
 The change could not be made an undo step and was not made	Değişiklik bir geri alma adımı yapılamadı ve uygulanmadı
 The doors shown closed (otherwise they are left out and the inside shows)	Kapılar kapalı gösterilir (aksi halde çıkarılır ve iç kısım görünür)
+The first {} of {} rows	İlk {} satır (toplam {})
 The freestanding PV array {} stands outside the plot boundary	Arazi tipi PV dizisi {} arsa sınırının dışında duruyor
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Kamaşma varsayılan oturma yerlerinde değerlendirilir: ızgara üzerinde, oturarak, odanın her iki ekseni boyunca bakarak
 The glare rating UGR {} is above its limit of {}	Kamaşma değerlendirmesi UGR {}, {} sınırının üzerinde

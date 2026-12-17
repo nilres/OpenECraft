@@ -42,6 +42,7 @@ At rest	Em repouso
 Automatic	Automático
 Automation	Automação
 Aux	Aux.
+Average	Média
 Average illuminance	Iluminância média
 Barrier	Barreira
 Below	Abaixo
@@ -184,6 +185,7 @@ Diode	Diodo
 Direction	Direção
 Discard	Descartar
 Discard changes	Descartar alterações
+Discard the unsaved changes of {}?	Descartar as alterações não salvas de {}?
 Disconnector, main switch	Seccionador, chave geral
 Display	Exibição
 Document	Documento
@@ -808,6 +810,7 @@ Texts	Textos
 The PLC plugin is switched off	O plug-in CLP está desativado
 The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The doors shown closed (otherwise they are left out and the inside shows)	As portas mostradas fechadas (caso contrário, são omitidas e o interior aparece)
+The first {} of {} rows	As primeiras {} de {} linhas
 The freestanding PV array {} stands outside the plot boundary	O arranjo FV no solo {} fica fora do limite do terreno
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	O ofuscamento é avaliado em assentos presumidos: em uma grade, sentados, olhando ao longo dos dois eixos da sala
 The glare rating UGR {} is above its limit of {}	O índice de ofuscamento UGR {} está acima de seu limite de {}

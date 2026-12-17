@@ -1,7 +1,7 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
@@ -64,6 +64,7 @@ pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::P
 pub struct ReportList {
     fixed: Vec<Report>,
     sources: Vec<std::sync::Arc<ReportSourceFn>>,
+    steps: ReportSteps,
 }
 
 impl ReportList {
@@ -72,7 +73,7 @@ impl ReportList {
     /// project's report never hides a fixed one.
     pub fn of(&self, prj: &Project) -> Vec<Report> {
         let mut out = self.fixed.clone();
-        for r in self.sources.iter().flat_map(|source| source(prj)) {
+        for r in self.sources.iter().flat_map(|source| source(prj, &self.steps)) {
             if !out.iter().any(|o| o.name == r.name) {
                 out.push(r);
             }
@@ -254,7 +255,7 @@ impl Plugins {
 
     /// The fixed reports and the report sources, to ask for the reports of a project on another thread.
     pub fn report_list(&self) -> ReportList {
-        ReportList { fixed: self.reports().cloned().collect(), sources: self.enabled().flat_map(|r| &r.report_sources).cloned().collect() }
+        ReportList { fixed: self.reports().cloned().collect(), sources: self.enabled().flat_map(|r| &r.report_sources).cloned().collect(), steps: self.report_step_map() }
     }
 
     /// The reports for a project ([`ReportList::of`]). It waits for external plugins: not for every frame or
@@ -267,7 +268,10 @@ impl Plugins {
     pub fn report_of(&self, prj: &Project, name: &str) -> Option<Report> {
         match self.report(name) {
             Some(r) => Some(r.clone()),
-            None => self.enabled().flat_map(|r| &r.report_sources).flat_map(|source| source(prj)).find(|r| r.name == name),
+            None => {
+                let steps = self.report_step_map();
+                self.enabled().flat_map(|r| &r.report_sources).flat_map(|source| source(prj, &steps)).find(|r| r.name == name)
+            }
         }
     }
 
@@ -318,6 +322,16 @@ impl Plugins {
 
     pub fn pane(&self, name: &str) -> Option<&crate::PluginPane> {
         self.panes().find(|p| p.name == name)
+    }
+
+    /// The code steps report definitions can name ([`Registry::report_step`]).
+    pub fn report_steps(&self) -> impl Iterator<Item = &ReportStep> {
+        self.enabled().flat_map(|r| &r.report_steps)
+    }
+
+    /// The code steps by their names, as a report definition runs them.
+    pub fn report_step_map(&self) -> ReportSteps {
+        self.report_steps().map(|s| (s.name.clone(), s.run.clone())).collect()
     }
 
     pub fn exporters(&self) -> impl Iterator<Item = &Exporter> {

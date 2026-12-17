@@ -42,6 +42,7 @@ At rest	Lepotilassa
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu
+Average	Keskiarvo
 Average illuminance	Keskimääräinen valaistusvoimakkuus
 Barrier	Suojus
 Below	Alapuolella
@@ -184,6 +185,7 @@ Diode	Diodi
 Direction	Suunta
 Discard	Hylkää
 Discard changes	Hylkää muutokset
+Discard the unsaved changes of {}?	Hylätäänkö kohteen {} tallentamattomat muutokset?
 Disconnector, main switch	Erotin, pääkytkin
 Display	Esitys
 Document	Dokumentti
@@ -808,6 +810,7 @@ Texts	Tekstit
 The PLC plugin is switched off	PLC-laajennus on poistettu käytöstä
 The change could not be made an undo step and was not made	Muutoksesta ei voitu tehdä kumoamisvaihetta, eikä sitä tehty
 The doors shown closed (otherwise they are left out and the inside shows)	Ovet näytetään suljettuina (muuten ne jätetään pois ja sisäpuoli näkyy)
+The first {} of {} rows	Ensimmäiset {} riviä {} rivistä
 The freestanding PV array {} stands outside the plot boundary	Maa-asennettu aurinkopaneelikenttä {} on tontin rajan ulkopuolella
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Häikäisyä arvioidaan oletetuilla istumapaikoilla: ruudukossa, istuen, tilan molempia akseleita pitkin katsoen
 The glare rating UGR {} is above its limit of {}	Häikäisyluku UGR {} ylittää rajansa {}

@@ -83,6 +83,14 @@ pub static TOOLS: &[Tool] = &[
         run: list_reports,
     },
     Tool {
+        name: "list_report_steps",
+        help: tr_const!("Lists the code steps of plugins a report definition can name (code): name and title"),
+        params: &[],
+        needs_project: false,
+        effect: Effect::Read,
+        run: list_report_steps,
+    },
+    Tool {
         name: "report",
         help: tr_const!("Generates a report as table"),
         params: &[
@@ -510,6 +518,10 @@ fn list_reports(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut 
     ))
 }
 
+fn list_report_steps(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    Ok(Value::Array(plugins.report_steps().map(|s| json!({ "name": s.name, "title": text(&s.title).to_string() })).collect()))
+}
+
 fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
     let reports = plugins.reports_of(prj);
@@ -518,6 +530,9 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
     let mut an = Analysis::build(prj);
     an.set_reports(reports);
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
+    if table.failed {
+        return Err(table.rows.into_iter().flatten().collect::<Vec<_>>().join(" "));
+    }
     let mut unknown: Vec<String> = Vec::new();
     let form = a.str("scheme").map(|name| prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).map(|s| &s.form).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))).transpose()?;
     // Without a scheme: the report's columns, without the part data only schemes show.

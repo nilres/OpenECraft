@@ -47,6 +47,30 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
+/// The reports beyond the built-in ones (a plugin's, a definition with a code step) the window asks for by itself once
+/// an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
+fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
+    let shown = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none())).and_then(|p| match p.kind {
+        PageKind::Report(kind) => Some(kind),
+        _ => None,
+    });
+    let following = prj.report_blocks.iter().filter(|b| b.auto).map(|b| b.kind);
+    following.chain(shown).chain(wanted.iter().copied()).filter(|kind| kind.builtin().is_none()).collect()
+}
+
+/// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`
+/// then give them at once, for as long as it is shown. They are made outside the queries, which the window asks for
+/// other tables meanwhile. A report that declares its reads is left to the queries, which keep its table over edits.
+fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[ReportId], cancelled: impl Fn() -> bool) {
+    let mut reports = analysis.reports().to_vec();
+    for kind in kinds.iter().take_while(|_| !cancelled()) {
+        let Some(r) = reports.iter_mut().find(|r| r.name == kind.as_str() && r.reads.is_none()) else { continue };
+        let table = openecraft_core::frame::with_column_offsets(prj, || (r.run)(prj, analysis)).unwrap_or_default();
+        r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(table.clone()));
+    }
+    analysis.set_reports(reports);
+}
+
 fn next_generation() -> u64 {
     GENERATION.fetch_add(1, Ordering::Relaxed) + 1
 }
@@ -1820,6 +1844,7 @@ impl Session {
         }
         let (prj, reports) = (self.prj.clone(), plugins.report_list());
         let wanted: Vec<ReportId> = self.reports.lock().map(|r| r.wanted.iter().copied().collect()).unwrap_or_default();
+        let drawn = plugin_reports_drawn(&self.prj, self.page, &wanted);
         let job = move |ctx: &Ctx| -> Option<Rebuilt> {
             // Stops the build at its next step: the unwinding is caught below and is not a failure.
             let progress = |p: Progress| {
@@ -1836,7 +1861,8 @@ impl Session {
                     if ctx.cancelled() {
                         return None;
                     }
-                    let analysis = analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress);
+                    let mut analysis = analyse(&prj, &mut queries, before.as_ref(), reports.of(&prj), |_, _, _| Vec::new(), &progress);
+                    make_tables(&mut analysis, &prj, &drawn, || ctx.cancelled());
                     let shape = shape::of(&prj);
                     // For the checks, which start from the queries as built.
                     let mut for_checks = queries.clone();
@@ -2282,6 +2308,7 @@ impl Session {
         let shared = Arc::new(Mutex::new(Built { progress: STARTED, result: None }));
         let (rev, lang) = (self.history.rev, openecraft_i18n::lang());
         let prj = self.prj.clone();
+        let drawn = plugin_reports_drawn(&self.prj, self.page, &[]);
         let mut cache = std::mem::take(&mut self.cache);
         self.cache_rev = None;
         self.checking.cancel(&());
@@ -2297,7 +2324,8 @@ impl Session {
                 };
                 let built = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     openecraft_i18n::with_lang(lang, || {
-                        let an = analyse(&prj, &mut cache, None, reports.of(&prj), |p, a, q| openecraft_api::run_checks_in(q, &checks, p, a), &progress);
+                        let mut an = analyse(&prj, &mut cache, None, reports.of(&prj), |p, a, q| openecraft_api::run_checks_in(q, &checks, p, a), &progress);
+                        make_tables(&mut an, &prj, &drawn, || false);
                         (an, cache)
                     })
                 }));

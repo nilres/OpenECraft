@@ -80,6 +80,15 @@ struct Description {
     symbols: Vec<openecraft_core::model::symlib::UserSymbol>,
     /// The events the plugin is told of with an `event` request: `changed`.
     events: Vec<String>,
+    /// Code steps of report definitions: answered by `report_step` with the table.
+    report_steps: Vec<StepDesc>,
+}
+
+#[derive(Deserialize)]
+struct StepDesc {
+    name: String,
+    #[serde(default)]
+    title: String,
 }
 
 #[derive(Deserialize)]
@@ -194,6 +203,29 @@ fn report_table(answer: Value, pages: usize) -> Result<Table, String> {
         table.push(row, target);
     }
     Ok(table)
+}
+
+/// The table of a `report_step` answer. The widths, the total rows, the columns they do not sum and those of device
+/// tags are those the answer gives, else those of the table `sent` as long as the columns are the same.
+fn step_table(sent: &Table, answer: Value, pages: usize) -> Result<Table, String> {
+    fn given<T: for<'a> Deserialize<'a>>(answer: &Value, key: &str) -> Result<Option<T>, String> {
+        answer.get(key).filter(|v| !v.is_null()).cloned().map(decode).transpose()
+    }
+    let widths: Option<Vec<f32>> = given(&answer, "widths")?;
+    let sum_rows: Option<usize> = given(&answer, "sum_rows")?;
+    let columns = |key: &str| given::<Vec<usize>>(&answer, key);
+    let (not_summed, tags, links) = (columns("not_summed")?, columns("tag_columns")?, columns("device_link_columns")?);
+    let mut t = report_table(answer, pages)?;
+    let same = t.header_texts() == sent.header_texts();
+    if let Some(widths) = widths.or_else(|| same.then(|| sent.widths.clone())) {
+        t.widths = widths;
+    }
+    t.sum_rows = sum_rows.unwrap_or(if same { sent.sum_rows } else { 0 });
+    let kept = |given: Option<Vec<usize>>, sent: &[usize]| given.unwrap_or_else(|| if same { sent.to_vec() } else { Vec::new() });
+    t.not_summed = kept(not_summed, &sent.not_summed);
+    t.tag_columns = kept(tags, &sent.tag_columns);
+    t.device_link_columns = kept(links, &sent.device_link_columns);
+    Ok(t)
 }
 
 #[derive(Deserialize)]
@@ -464,6 +496,11 @@ fn text(s: String, name: &str) -> Text {
     Text::Owned(if s.is_empty() { name.to_string() } else { s })
 }
 
+/// The targets of the rows of a table as the plugin answers them (`report_table`).
+fn table_targets(table: &Table) -> Vec<Value> {
+    table.targets.iter().map(|t| t.map_or(Value::Null, |(page, item)| json!({ "page": page, "item": item }))).collect()
+}
+
 /// Where a row of a report leads: a page (index in `pages`) and an item on it.
 #[derive(Deserialize)]
 struct TargetDesc {
@@ -540,7 +577,19 @@ impl Plugin for External {
         }
         if desc.report_source {
             let t = self.transport.clone();
-            reg.report_source(move |prj| project_reports(&t, prj));
+            reg.report_source(move |prj, _| project_reports(&t, prj));
+        }
+        for s in desc.report_steps {
+            let (t, name) = (self.transport.clone(), s.name.clone());
+            reg.report_step(s.name.clone(), text(s.title, &s.name), move |prj, _, table| {
+                let headers: Vec<&str> = table.headers.iter().map(crate::params::text).collect();
+                let request = json!({
+                    "method": "report_step", "name": name, "headers": headers, "rows": table.rows, "targets": table_targets(&table),
+                    "widths": table.widths, "sum_rows": table.sum_rows, "not_summed": table.not_summed,
+                    "tag_columns": table.tag_columns, "device_link_columns": table.device_link_columns, "project": project_value(prj)?
+                });
+                step_table(&table, ask(&t, request)?, prj.pages.len())
+            });
         }
         for e in desc.exporters {
             let (t, name) = (self.transport.clone(), e.name.clone());
