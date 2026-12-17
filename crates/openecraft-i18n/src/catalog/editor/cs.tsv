@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 referenční výkres ztratil odkaz na svůj soubor: propojte jej znovu.
 1 symbol of the plugins added to the project library	1 symbol pluginů přidán do knihovny projektu
 1 window	1 okno
-1. File › New creates a project (or open the demo from File › Start).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo v Soubor › Začátek).
+1. File › New creates a project (or open the demo from the welcome page).	1. Soubor › Nový vytvoří projekt (nebo otevřete demo na úvodní stránce).
+2D and 3D environment	Prostředí 2D a 3D
 3D macro	3D makro
 3D macro {} inserted	3D makro {} vloženo
 3D macro {} saved	3D makro {} uloženo
@@ -265,6 +266,8 @@ Archive project…	Archivovat projekt…
 Arms	Ramena
 Arrange	Uspořádat
 Array	Pole
+Arrow at the end	Šipka na konci
+Arrow at the start	Šipka na začátku
 As a click on the page: a switch changes over, a push button is pressed for a moment	Jako kliknutí na stránce: spínač se přepne, tlačítko se krátce stiskne
 As defined by the check	Podle definice kontroly
 As set all year	Celoročně podle nastavení
@@ -541,10 +544,11 @@ Close page tab	Zavřít kartu stránky
 Close project	Zavřít projekt
 Close shared project	Zavřít sdílený projekt
 Closed / filled	Uzavřené / vyplněné
+Closed arrow	Uzavřená šipka
 Closed curve	Uzavřená křivka
 Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
-Closes the project, asking to save unsaved changes, and shows the start page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
+Closes the project, asking to save unsaved changes, and shows the welcome page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Krok kódu
 Codes of the classes	Kódy tříd
@@ -599,7 +603,6 @@ Connection classes	Třídy spojení
 Connection definition point	Bod definice spojení
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Bod definice spojení: určuje číslo, barvu, průřez a žílu kabelu spojení
 Connection point designations	Označení přípojných bodů
-Connection point {}	Přípojný bod {}
 Connection points 1 and 2 are connected inside	Přípojné body 1 a 2 jsou vnitřně propojeny
 Connection:	Spojení:
 Connections ({})	Spojení ({})
@@ -994,6 +997,7 @@ Every command of the editor and of the plugins by name	Každý příkaz editoru 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Každé spojení dostane jedno číslo pro všechny své vodiče; obě strany svorky jsou samostatná spojení.
 Every item of the scope that meets the conditions must meet the requirement.	Každý prvek rozsahu, který splňuje podmínky, musí splňovat požadavek.
 Every project without a value of its own takes this one	Každý projekt bez vlastní hodnoty převezme tuto
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Každé spuštění začíná bez projektu: poslední projekty, demonstrační a ukázkové projekty a výukový kurz
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Každý nástroj je panel: přetáhněte jeho kartu vedle stránky, k navigátorům nebo ven jako okno.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Každý vodič mezi dvěma přípojnými body dostane vlastní číslo, např. pro předem nařezané vodiče: spojení z A přes B do C dostane dvě.
 Everything	Vše
@@ -1057,11 +1061,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Název souboru
 File of another system (connector)	Soubor jiného systému (konektor)
 File {}	Soubor {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Soubor › Začátek při každém spuštění: poslední projekty, demonstrační a ukázkové projekty a projekty serveru projektů
-File › Start: new, recent, demo and example projects and the tutorial	Soubor › Začátek: nové, poslední, demonstrační a ukázkové projekty a výukový kurz
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CSV, JSON, KiCad, FreeCAD)
 Fill	Vyplnit
 Filled	Vyplněné
+Filled arrow	Vyplněná šipka
 Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
@@ -1150,6 +1153,7 @@ Furniture	Nábytek
 Furniture and task areas	Nábytek a oblasti zrakového úkolu
 Furniture, task areas and observers	Nábytek, oblasti zrakového úkolu a pozorovatelé
 Further devices	Další přístroje
+Further placement of the function on page {}	Další umístění funkce na stránce {}
 Further project settings	Další nastavení projektu
 Gap	Mezera
 Gap between devices	Mezera mezi přístroji
@@ -1383,6 +1387,7 @@ Items on the layer	Objekty ve vrstvě
 Items pasted: {}	Vložené prvky: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Prvky s ukotvením si je ponechají; ostatní se vloží relativně ke kliknutí.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Položky, přístroje, umístění, spojení, vodiče a dokumenty v jednom souboru JSON pro systémy bez konektoru
+Its label, function text and properties are those of the function; editing them here changes the function.	Popisek, text funkce a vlastnosti patří funkci; jejich úprava zde mění funkci.
 Its middle band is half as wide; a wider route is an open area or several routes	Její střední pás je poloviční šířky; širší cesta je protipanická oblast nebo několik cest
 Its middle in the floor plan of the room	Její střed v půdorysu místnosti
 Its pages and subsections go to the section above	Jeho stránky a pododdíly přejdou do nadřazeného oddílu
@@ -1405,6 +1410,7 @@ Keep the luminaires on the ceiling	Ponechat svítidla na stropě
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
+Kept in the settings file of the user and used by every project.	Uloženo v souboru nastavení uživatele a použito každým projektem.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
@@ -1562,7 +1568,6 @@ Mark as not wirable; describe the problem in the note	Označit jako nezapojiteln
 Mark as open	Označit jako otevřený
 Mark as wired	Označit jako zapojený
 Marker material	Materiál štítků
-Markers	Popisy
 Marking…	Značení…
 Marks of items that no longer exist	Značky prvků, které již neexistují
 Marks of wires that no longer exist	Značky vodičů, které již neexistují
@@ -1745,6 +1750,7 @@ Next wire	Další vodič
 No PLC cards in the project.	V projektu nejsou žádné karty PLC.
 No PLC inputs / outputs placed.	Nejsou umístěny žádné vstupy / výstupy PLC.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Žádné příslušenství: vývodky, konektory, stínicí svorky … se zahrnou do kusovníku a zkontrolují vůči kabelu.
+No arrow	Bez šipky
 No blind	Bez stínění
 No blinds	Žádné stínění
 No bus systems.	Žádné sběrnicové systémy.
@@ -1887,6 +1893,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Otevřít určitý projekt
 Open and save shared projects, lock pages	Otevírat a ukládat sdílené projekty, zamykat stránky
 Open archive…	Otevřít archiv…
+Open arrow	Otevřená šipka
 Open as project	Otevřít jako projekt
 Open cable ducts	Otevřít kabelové kanály
 Open demo project	Otevřít ukázkový projekt
@@ -1993,7 +2000,6 @@ Own place	Vlastní místo
 PCT loops (pre-planning)	Smyčky MaR (předběžný návrh)
 PDF with comments	PDF s komentáři
 PDF {}	PDF {}
-PLC channels	Kanály PLC
 PLC hardware and bus topology	Hardware PLC a topologie sběrnice
 PLC overview	Přehled PLC
 PLC program	Program PLC
@@ -2251,6 +2257,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Načíst so
 Readdress card	Přeadresovat kartu
 Reading the folder…	Čtení složky…
 Reading the parts file	Čtení souboru dílů
+Reading the project folder	Čtení složky projektu
 Reading the reference drawing failed: {}	Načtení referenčního výkresu selhalo: {}
 Reading the reference drawings	Načítání referenčních výkresů
 Reading {}	Čtení {}
@@ -2660,7 +2667,7 @@ Show the pane below its tabs	Zobrazit panel pod jeho kartami
 Show the pane beside its tabs	Zobrazit panel vedle jeho karet
 Show the pane in a window of its own, to move to another monitor and maximize	Zobrazit panel ve vlastním okně, které lze přesunout na jiný monitor a maximalizovat
 Show the ribbon	Zobrazit pás karet
-Show the start page	Zobrazit úvodní stránku
+Show the welcome page	Zobrazit úvodní stránku
 Show this wire	Zobrazit tento vodič
 Show who may use the project	Zobrazit, kdo smí projekt používat
 Shown	Zobrazeno
@@ -2908,6 +2915,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pás 500 mm kolem oblasti zrakového úkolu, pokud leží v místnosti
 The baselines changed meanwhile	Základní verze se mezitím změnily
+The browser keeps no settings file: the environment keeps the program default.	Prohlížeč nemá soubor nastavení: prostředí ponechává výchozí hodnotu programu.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
 The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
 The change request is gone	Požadavek na změnu už neexistuje
@@ -3300,6 +3308,7 @@ Weather	Počasí
 Weather file …	Soubor počasí …
 Web at cutouts	Můstek u výřezů
 Web between holes	Můstek mezi otvory
+Welcome page	Úvodní stránka
 Welcome to OpenECraft	Vítejte v OpenECraft
 What is new	Co je nového
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Co je vybráno v rozvržení rozváděče nebo ve 3D zobrazení, na jeho stránce schématu: hlavní funkce přístroje, vodiče spojení, žíly kabelu
@@ -3394,6 +3403,7 @@ Wrap width (mm)	Šířka zalomení (mm)
 Write the file for the other system; later imports detect conflicts against this export	Zapsat soubor pro jiný systém; pozdější importy zjistí konflikty vůči tomuto exportu
 Writes the program into the project; a running simulation starts at rest with it	Zapíše program do projektu; běžící simulace s ním začne znovu v klidu
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
+Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
@@ -3455,7 +3465,9 @@ e.g. round(POWER_KW * 2, 1)	např. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	např. vodič je příliš krátký, chybí svorka
 empty	prázdná
 female	zdířka
+from the definition point on page {}	z bodu definice na stránce {}
 from the parts	z artiklů
+from the wire	z vodiče
 given	zadaná
 horizontal	vodorovně
 if	pokud
@@ -3799,14 +3811,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Kružnice
 ☐ Rect	☐ Obdélník
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikty: od posledního exportu změněno v projektu i v jiném systému; zaškrtnuté konflikty se přepíšou
-⚠ Problem	⚠ Problém
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Všechny prvky jsou namontovány.
 ✔ All wires are wired.	✔ Všechny vodiče jsou zapojeny.
-✔ Mounted	✔ Namontováno
 ✔ No problems found.	✔ Nebyly nalezeny žádné problémy.
 ✔ The project data is consistent.	✔ Data projektu jsou konzistentní.
-✔ Wired	✔ Zapojeno
 ➕ Default value	➕ Výchozí hodnota
 ➕ Image	➕ Obrázek
 ➕ Insert (click into the page)	➕ Vložit (klikněte do stránky)

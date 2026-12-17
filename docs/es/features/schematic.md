@@ -202,7 +202,7 @@ páginas según ella. Comandos: `define_structure` (aspecto `document`), `set_pa
 Los contactos muestran dónde está su bobina (`/3.4`), las bobinas muestran una
 imagen de contactos con todos los contactos y sus posiciones, y los puntos de
 interrupción remiten a sus homólogos en otras páginas. *Conexiones › Referencias
-cruzadas…* fija el formato (prefijo, separador, fila: `/3.4`, `3-4`, `/3.4.B`), cuándo
+cruzadas…* fija el formato (prefijo, separador, fila, separador de fila: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), cuándo
 se muestra la estructura de la página de destino (cuando difiere, siempre, nunca), cómo
 se nombra la página de destino (su nombre completo, o solo su número dentro de la sección
 cuando está en la sección de la página de la referencia: `/19.4` en lugar de `/1.4.19.4`
@@ -251,7 +251,8 @@ del símbolo* o *En la parte inferior de la página* fija dónde va; un símbolo
 su propia posición en *Colocación de propiedades*, y arrastrar la imagen de contactos de
 un símbolo seleccionado la coloca a mano (*Restablecer* la devuelve). *Contactos con
 puntos de conexión* dibuja una fila por contacto con sus puntos de conexión y su
-referencia cruzada; *Cruz con referencias cruzadas* dibuja en su lugar la cruz clásica: un
+referencia cruzada, y una fila con su propio símbolo para una función auxiliar que no es un
+contacto (un disparador, un mando motorizado), que la cruz deja al bloque del identificador; *Cruz con referencias cruzadas* dibuja en su lugar la cruz clásica: un
 contacto NA y un contacto NC sobre una línea (los contactos principales a su izquierda, si
 los hay) y debajo las referencias cruzadas de los contactos en sus columnas, un contacto
 conmutado en ambas. Comandos:
@@ -456,6 +457,13 @@ predeterminada de su tipo; exportación DXF / DWG por capa. *Subir* y *Bajar* ca
 mostrarlas y no cambia lo que se dibuja encima. *Exportar…* e *Importar…* del panel Capas llevan las capas con sus ajustes a
 otros proyectos como esquema de ajustes (el esquema completo también las incluye).
 
+**Extremos en flecha:** las líneas, arcos, polilíneas y splines abiertos llevan una punta
+de flecha al inicio y al final (*Flecha al inicio* y *Flecha al final* en sus propiedades:
+sin flecha, flecha abierta, cerrada o rellena; línea de comandos / MCP: `set_shape_arrows`).
+La punta crece con el grosor de la línea (2,5 mm de largo, diez veces el grosor de las
+líneas más anchas), sigue una curva y se dibuja igual en pantalla y en la exportación PDF,
+SVG y DXF / DWG; la línea termina en la base de una punta cerrada o rellena.
+
 Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma al
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
@@ -574,6 +582,12 @@ arrastre uno a la página (o haga clic en él y después en la página) para col
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
 
+El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
+páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
+colocado en ninguna parte tiene una lista vacía.
+
 ## Idiomas
 
 Inglés, alemán, francés, español, portugués (Brasil), italiano, neerlandés,
@@ -653,7 +667,7 @@ vuelve a descargar un proyecto soltado en lugar de escribir el archivo. En Linux
 requiere X11 o XWayland hasta que la biblioteca de ventanas lo admita en Wayland: inicie
 el programa sin `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`), el Flatpak con
 `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
-*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+*Archivo › Abrir* (agrupados por ese día) y de la página de bienvenida muestran el día en que cada uno se abrió por
 última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
 dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
 Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto

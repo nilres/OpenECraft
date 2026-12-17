@@ -121,6 +121,7 @@ Connecting…	Ansluter…
 Connection class	Förbindelseklass
 Connection class {} already exists	Förbindelseklassen {} finns redan
 Connection point	Anslutningspunkt
+Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
 Connections	Förbindelser
 Connector	Kontaktdon
@@ -378,6 +379,7 @@ Maintenance factor	Underhållsfaktor
 Manufacturer	Tillverkare
 Manufacturers	Tillverkare
 Manufacturing	Tillverkning
+Markers	Märkningar
 Marking	Märkning
 Match case	Matcha versaler/gemener
 Material	Material
@@ -500,7 +502,6 @@ OK	OK
 Off	Av
 On	På
 Only rows containing this text	Endast rader som innehåller den här texten
-Only the items of this kind, e.g. part, symbol or title_block	Endast objekten av denna typ, t.ex. part, symbol eller title_block
 Only web and e-mail addresses (http, https, mailto) are links	Endast webb- och e-postadresser (http, https, mailto) är länkar
 Open the dialogs again that were open at exit in the reopened project	Öppna dialogrutorna som var öppna vid avslut igen i det återöppnade projektet
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adress {} används på flera kort: {}
 PLC address {} used {} times on card {}	PLC-adress {} används {} gånger på kort {}
 PLC card	PLC-kort
+PLC channels	PLC-kanaler
 PV array	Solcellsfält
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Förpackningsantal
@@ -600,6 +602,7 @@ Previous page	Föregående sida
 Price	Pris
 Price unit	Prisenhet
 Privacy	Integritet
+Problem	Problem
 Problems	Problem
 Process engineering	Processteknik
 Product	Produkt
@@ -763,7 +766,6 @@ Stand-offs	Distanser
 Standard	Standard
 Standards	Standarder
 Start	Start
-Start page	Startsida
 Started	Påbörjad
 State	Tillstånd
 Status	Status

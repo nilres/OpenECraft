@@ -110,13 +110,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "run_report_definition",
         help: tr_const!("Runs a report definition without storing it: the objects of one kind that a filter keeps, sorted, with a column per format"),
-        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total"))],
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total"))],
         run: |c, a| run_report_definition(c.project(), a),
     },
     CtxSpec {
         name: "define_report",
         help: tr_const!("Stores a report definition in the project, a report of its name beside the built-in ones; a definition of the same name is replaced"),
-        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (page, device, function, cable or part), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)"))],
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)"))],
         run: define_report,
     },
     CtxSpec {
@@ -148,7 +148,7 @@ fn define_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// Whether `def` may be stored and runs on the project as it is.
 fn check_definition(prj: &Project, def: &ReportDef) -> Result<(), String> {
     check_item(prj, def)?;
-    openecraft_analysis::report_def::run(prj, def).map(|_| ())
+    openecraft_analysis::report_def::run_alone(prj, def).map(|_| ())
 }
 
 /// Whether `def` may be stored: a snake_case name that no built-in report has, formats that parse. Makes no rows: the
@@ -234,7 +234,7 @@ fn delete_report(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 fn run_report_definition(prj: &Project, a: &Args) -> Result<Value, String> {
     let def: ReportDef = serde_json::from_str(a.req("definition")).map_err(|e| tr_fmt!("Invalid report definition: {}", e))?;
-    let t = openecraft_analysis::report_def::run(prj, &def)?;
+    let t = openecraft_analysis::report_def::run_alone(prj, &def)?;
     Ok(json!({ "headers": t.headers, "rows": t.rows }))
 }
 

@@ -1,5 +1,16 @@
 use super::*;
 
+#[test]
+fn the_stamp_follows_the_values_of_the_levels_and_the_level_they_are_at() {
+    let one = |value: &str| Values::from([(UNDO_STEPS.to_string(), value.to_string())]);
+    let of = |levels: Levels| with_levels(levels, stamp);
+    let user = of(Levels { user: one("50"), ..Default::default() });
+    assert_eq!(user, of(Levels { user: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels { user: one("60"), ..Default::default() }));
+    assert_ne!(user, of(Levels { company: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels::default()));
+}
+
 fn values(pairs: &[(&str, &str)]) -> Values {
     pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
 }
@@ -410,4 +421,44 @@ fn the_start_settings_are_refused_at_the_project_level() {
         assert_eq!(resolve(&prj, REOPEN_PROJECT), ("true".to_string(), SettingLevel::User));
         assert!(machine_only(REOPEN_PAGE) && machine_only(REOPEN_DIALOGS) && !machine_only(WARN_MOVED));
     });
+}
+
+#[test]
+fn the_environment_of_the_user_resolves_from_the_levels_of_this_computer() {
+    assert_eq!((handle_size(), key_point_radius(), key_point_time()), (7.0, 10.0, 0.0));
+    assert_eq!(color(SELECTION_COLOR), None);
+    assert!(axis_triad());
+    let levels = Levels { company: values(&[(SELECTION_COLOR, "#102030")]), ..user(&[(HANDLE_SIZE, "12"), (KEY_POINT_RADIUS, "20"), (KEY_POINT_TIME, "1500"), (HIGHLIGHT_COLOR, "#A0b0C0"), (HIDE_AXIS_TRIAD, "true")]) };
+    with_levels(levels, || {
+        assert_eq!((handle_size(), key_point_radius(), key_point_time()), (12.0, 20.0, 1.5));
+        assert_eq!(color(SELECTION_COLOR), Some([0x10, 0x20, 0x30]), "a company colour");
+        assert_eq!(color(HIGHLIGHT_COLOR), Some([0xa0, 0xb0, 0xc0]));
+        assert_eq!(color(NEW_OBJECT_COLOR), None);
+        assert!(!axis_triad());
+    });
+    // A value stored out of range by hand is kept within it.
+    with_levels(user(&[(HANDLE_SIZE, "500")]), || assert_eq!(handle_size(), 30.0));
+}
+
+#[test]
+fn the_environment_takes_colours_and_numbers_in_range_and_no_project_value() {
+    let mut values = Values::new();
+    assert_eq!(set_in(&mut values, "selection_color", "#ff8000"), Ok(SELECTION_COLOR));
+    assert!(set_in(&mut values, SELECTION_COLOR, "orange").is_err());
+    assert!(set_in(&mut values, HIGHLIGHT_COLOR, "#12345").is_err());
+    assert!(set_in(&mut values, HANDLE_SIZE, "2").is_err());
+    assert!(set_in(&mut values, KEY_POINT_TIME, "10000").is_ok());
+    assert_eq!(color_text([255, 128, 0]), "#ff8000");
+    assert_eq!(parse_color(&color_text([1, 2, 3])), Some([1, 2, 3]));
+    let (read, notes) = parse(r#"{"project.new_object_color":"blue","project.handle_size":2}"#, SettingLevel::User).unwrap();
+    assert_eq!(read.get(HANDLE_SIZE).map(String::as_str), Some("3"));
+    assert!(!read.contains_key(NEW_OBJECT_COLOR));
+    assert_eq!(notes.len(), 2, "{notes:?}");
+    let mut prj = Project::default();
+    for key in ENVIRONMENT {
+        assert!(machine_only(key), "{key}");
+        let valid = if COLORS.contains(&key) { "#000000" } else if key == HIDE_AXIS_TRIAD { "true" } else { "10" };
+        assert!(set_in(&mut Values::new(), key, valid).is_ok(), "{key}");
+        assert!(set(&mut prj, key, valid).is_err(), "{key} is refused for the project");
+    }
 }

@@ -204,7 +204,7 @@ Kennzeichnung sortieren* ordnet die Seiten danach. Befehle: `define_structure` (
 Kontakte zeigen, wo ihre Spule ist (`/3.4`), Spulen zeigen einen
 Kontaktspiegel mit allen Kontakten und deren Orten, Unterbrechungspunkte verweisen auf
 ihre Gegenstücke auf anderen Seiten. *Verbindungen › Querverweise…* legt das Format fest
-(Präfix, Trennzeichen, Zeile: `/3.4`, `3-4`, `/3.4.B`), wann die Struktur der Zielseite
+(Präfix, Trennzeichen, Zeile, Zeilentrennzeichen: `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), wann die Struktur der Zielseite
 gezeigt wird (wenn sie abweicht, immer, nie), wie die Zielseite genannt wird (mit vollem
 Namen oder nur mit ihrer Nummer im Abschnitt, wenn sie im Abschnitt der Seite mit dem
 Verweis liegt: `/19.4` statt `/1.4.19.4` auf Seite `1.4.14`), worauf Unterbrechungspunkte verweisen (alle anderen Punkte, Stern vom ersten
@@ -250,7 +250,9 @@ auf der Seite* legt fest, wo er steht; ein Symbol kann in der *Eigenschaftsplatz
 einen eigenen Platz haben, und Ziehen am Kontaktspiegel eines markierten Symbols
 platziert ihn von Hand (*Zurücksetzen* bringt ihn zurück). *Kontakte mit
 Anschlusspunkten* zeichnet eine Zeile je Kontakt mit seinen Anschlusspunkten und seinem
-Querverweis; *Kreuz mit Querverweisen* zeichnet stattdessen das klassische Kreuz: ein
+Querverweis und eine Zeile mit dem
+eigenen Symbol für eine Hilfsfunktion, die kein Kontakt ist (ein Arbeitsstromauslöser, ein
+Motorantrieb), die das Kreuz dem Kennzeichenblock überlässt; *Kreuz mit Querverweisen* zeichnet stattdessen das klassische Kreuz: ein
 Schließer und ein Öffner über einer Linie (die Hauptkontakte links davon, wenn es welche
 gibt) und darunter die Querverweise der Kontakte in ihren Spalten, einen Wechsler in
 beiden. Befehle:
@@ -460,6 +462,14 @@ nur der Anzeige und ändert nicht, was obenauf gezeichnet wird.
 *Exportieren…* und *Importieren…* des Ebenen-Bereichs tragen die Ebenen mit ihren
 Einstellungen als Einstellungsschema in andere Projekte (das ganze Schema trägt sie auch).
 
+**Pfeilenden:** Linien, Bögen, Polylinien und offene Splines tragen eine Pfeilspitze an
+ihrem Anfang und an ihrem Ende (*Pfeil am Anfang* und *Pfeil am Ende* in ihren
+Eigenschaften: kein Pfeil, offener, geschlossener oder gefüllter Pfeil; Kommandozeile / MCP:
+`set_shape_arrows`). Die Spitze wächst mit der Linienbreite (2,5 mm lang, das Zehnfache der
+Breite breiterer Linien), folgt einer Kurve und wird auf dem Bildschirm und im PDF-, SVG-
+und DXF- / DWG-Export gleich gezeichnet; die Linie endet an der Basis einer geschlossenen
+oder gefüllten Spitze.
+
 Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder Form ändern,
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte
@@ -580,6 +590,12 @@ Seite ziehen (oder anklicken, dann in die Seite klicken), um es mit Kennzeichen,
 und Bezeichnungen zu platzieren. Befehl:
 `list_unplaced`.
 
+Wo ein Betriebsmittel erscheint, listet der Befehl `list_placements`: seine Symbole auf den
+Seiten und seine Elemente im Schaltschrankaufbau, jeweils mit ihrer Darstellungsart
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), ihrer
+Position und der Angabe, ob ihre Anschlüsse ausgewertet werden (`analysed`); ein
+Betriebsmittel, das nirgends platziert ist, hat eine leere Liste.
+
 ## Sprachen
 
 Englisch, Deutsch, Französisch, Spanisch, Portugiesisch (Brasilien), Italienisch,
@@ -659,7 +675,7 @@ hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unt
 braucht das Hineinziehen X11 oder XWayland, bis die Fensterbibliothek es unter Wayland
 kann: Starten Sie das Programm ohne `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
 openecraft`), das Flatpak mit `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Datei › Öffnen* geht überall. Die zuletzt
-verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
+verwendeten Projekte unter *Datei › Öffnen* (nach diesem Tag gruppiert) und auf der Startseite zeigen den Tag, an dem
 jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
 geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
 kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie enthalten soll:

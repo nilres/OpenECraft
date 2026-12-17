@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 referensritning förlorade länken till sin fil: länka den igen.
 1 symbol of the plugins added to the project library	1 symbol från pluginerna har lagts till i projektbiblioteket
 1 window	1 fönster
-1. File › New creates a project (or open the demo from File › Start).	1. Arkiv › Nytt skapar ett projekt (eller öppna demon från Arkiv › Start).
+1. File › New creates a project (or open the demo from the welcome page).	1. Arkiv › Nytt skapar ett projekt (eller öppna demon från startsidan).
+2D and 3D environment	2D- och 3D-miljö
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} infogat
 3D macro {} saved	3D-makro {} sparat
@@ -265,6 +266,8 @@ Archive project…	Arkivera projekt…
 Arms	Armar
 Arrange	Ordna
 Array	Fält
+Arrow at the end	Pil i slutet
+Arrow at the start	Pil i början
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som ett klick på sidan: en brytare slår om, en tryckknapp trycks in ett ögonblick
 As defined by the check	Som kontrollen definierar
 As set all year	Som inställt hela året
@@ -541,10 +544,11 @@ Close page tab	Stäng sidflik
 Close project	Stäng projekt
 Close shared project	Stäng delat projekt
 Closed / filled	Sluten / fylld
+Closed arrow	Sluten pil
 Closed curve	Sluten kurva
 Closed {} on the project server	{} stängd på projektservern
 Closes OpenECraft, installs the downloaded update and starts it again	Stänger OpenECraft, installerar den nedladdade uppdateringen och startar det igen
-Closes the project, asking to save unsaved changes, and shows the start page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
+Closes the project, asking to save unsaved changes, and shows the welcome page	Stänger projektet, frågar om osparade ändringar ska sparas och visar startsidan
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Kodsteg
 Codes of the classes	Klassernas koder
@@ -599,7 +603,6 @@ Connection classes	Förbindelseklasser
 Connection definition point	Förbindelsedefinitionspunkt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Förbindelsedefinitionspunkt: definierar nummer, färg, tvärsnitt och kabelledare för en förbindelse
 Connection point designations	Anslutningspunktsbeteckningar
-Connection point {}	Anslutningspunkt {}
 Connection points 1 and 2 are connected inside	Anslutningspunkt 1 och 2 är internt förbundna
 Connection:	Förbindelse:
 Connections ({})	Förbindelser ({})
@@ -994,6 +997,7 @@ Every command of the editor and of the plugins by name	Alla kommandon i redigera
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Varje förbindelse får ett nummer för alla sina ledningar; plintens två sidor är separata förbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Varje objekt i omfattningen som uppfyller villkoren måste uppfylla kravet.
 Every project without a value of its own takes this one	Varje projekt utan eget värde tar detta
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Varje start börjar utan projekt: senaste projekt, demo- och exempelprojekten och självstudien
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Varje verktyg är en panel: dra dess flik bredvid sidan, till navigatorerna eller ut som ett fönster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Varje ledning mellan två anslutningspunkter får ett eget nummer, t.ex. för förkapade ledningar: en förbindelse från A via B till C får två.
 Everything	Allt
@@ -1057,11 +1061,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Filnamn
 File of another system (connector)	Fil från ett annat system (anslutning)
 File {}	Fil {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Arkiv › Start vid varje start: senaste projekt, demo- och exempelprojekten och projektserverns projekt
-File › Start: new, recent, demo and example projects and the tutorial	Arkiv › Start: nya, senaste, demo- och exempelprojekt och självstudien
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV, JSON, KiCad, FreeCAD)
 Fill	Fyll
 Filled	Fylld
+Filled arrow	Fylld pil
 Filter connections…	Filtrera förbindelser…
 Filter…	Filtrera…
 Find	Sök
@@ -1150,6 +1153,7 @@ Furniture	Möbler
 Furniture and task areas	Möbler och synuppgiftsområden
 Furniture, task areas and observers	Möbler, synuppgiftsområden och observatörer
 Further devices	Ytterligare apparater
+Further placement of the function on page {}	Ytterligare placering av funktionen på sida {}
 Further project settings	Övriga projektinställningar
 Gap	Mellanrum
 Gap between devices	Avstånd mellan apparater
@@ -1383,6 +1387,7 @@ Items on the layer	Objekt på lagret
 Items pasted: {}	Inklistrade element: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Objekt med förankring behåller den; de övriga infogas relativt klicket.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Artiklar, apparater, placeringar, förbindelser, ledningar och dokument i en JSON-fil för system utan anslutning
+Its label, function text and properties are those of the function; editing them here changes the function.	Etikett, funktionstext och egenskaper är funktionens; en ändring här ändrar funktionen.
 Its middle band is half as wide; a wider route is an open area or several routes	Dess mittband är hälften så brett; en bredare väg är en öppen yta eller flera vägar
 Its middle in the floor plan of the room	Dess mitt i rummets planritning
 Its pages and subsections go to the section above	Dess sidor och underavsnitt flyttas till avsnittet ovanför
@@ -1405,6 +1410,7 @@ Keep the luminaires on the ceiling	Behåll armaturerna i taket
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
+Kept in the settings file of the user and used by every project.	Sparas i användarens inställningsfil och används av varje projekt.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
@@ -1562,7 +1568,6 @@ Mark as not wirable; describe the problem in the note	Markera som ej inkopplings
 Mark as open	Markera som öppen
 Mark as wired	Markera som inkopplad
 Marker material	Märkmaterial
-Markers	Märkningar
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
 Marks of wires that no longer exist	Markeringar för ledningar som inte längre finns
@@ -1745,6 +1750,7 @@ Next wire	Nästa ledning
 No PLC cards in the project.	Inga PLC-kort i projektet.
 No PLC inputs / outputs placed.	Inga PLC-ingångar / -utgångar placerade.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Inga tillbehör: förskruvningar, kontaktdon, skärmklämmor … ingår i stycklistan och kontrolleras mot kabeln.
+No arrow	Ingen pil
 No blind	Inget solskydd
 No blinds	Inga solskydd
 No bus systems.	Inga bussystem.
@@ -1887,6 +1893,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Öppna ett visst projekt
 Open and save shared projects, lock pages	Öppna och spara delade projekt, lås sidor
 Open archive…	Öppna arkiv…
+Open arrow	Öppen pil
 Open as project	Öppna som projekt
 Open cable ducts	Öppna kabelkanaler
 Open demo project	Öppna demoprojekt
@@ -1993,7 +2000,6 @@ Own place	Egen plats
 PCT loops (pre-planning)	Instrumentslingor (förprojektering)
 PDF with comments	PDF med kommentarer
 PDF {}	PDF {}
-PLC channels	PLC-kanaler
 PLC hardware and bus topology	PLC-hårdvara och busstopologi
 PLC overview	PLC-översikt
 PLC program	PLC-program
@@ -2251,6 +2257,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Läs en fil
 Readdress card	Adressera om kort
 Reading the folder…	Läser mappen…
 Reading the parts file	Läser artikelfilen
+Reading the project folder	Läser projektmappen
 Reading the reference drawing failed: {}	Det gick inte att läsa referensritningen: {}
 Reading the reference drawings	Läser referensritningarna
 Reading {}	Läser {}
@@ -2660,7 +2667,7 @@ Show the pane below its tabs	Visa panelen under dess flikar
 Show the pane beside its tabs	Visa panelen bredvid dess flikar
 Show the pane in a window of its own, to move to another monitor and maximize	Visa panelen i ett eget fönster som kan flyttas till en annan skärm och maximeras
 Show the ribbon	Visa menyfliksområdet
-Show the start page	Visa startsidan
+Show the welcome page	Visa startsidan
 Show this wire	Visa den här ledningen
 Show who may use the project	Visa vem som får använda projektet
 Shown	Visas
@@ -2908,6 +2915,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
 The baselines changed meanwhile	Baslinjerna har ändrats under tiden
+The browser keeps no settings file: the environment keeps the program default.	Webbläsaren har ingen inställningsfil: miljön behåller programmets standard.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
 The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The change request is gone	Ändringsbegäran finns inte längre
@@ -3300,6 +3308,7 @@ Weather	Väder
 Weather file …	Väderfil …
 Web at cutouts	Material vid urtag
 Web between holes	Material mellan hål
+Welcome page	Startsida
 Welcome to OpenECraft	Välkommen till OpenECraft
 What is new	Nyheter
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Det som är markerat i skåplayouten eller 3D-vyn, på dess sida i schemat: en apparats huvudfunktion, en förbindelses ledningar, en kabels ledare
@@ -3394,6 +3403,7 @@ Wrap width (mm)	Radbrytningsbredd (mm)
 Write the file for the other system; later imports detect conflicts against this export	Skriv filen för det andra systemet; senare importer upptäcker konflikter mot den här exporten
 Writes the program into the project; a running simulation starts at rest with it	Skriver programmet till projektet; en pågående simulering börjar om i vila med det
 Writes the saved workspaces to a file for another computer	Skriver de sparade arbetsytorna till en fil för en annan dator
+Writing the cache of the project folder	Skriver projektmappens cache
 Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
@@ -3455,7 +3465,9 @@ e.g. round(POWER_KW * 2, 1)	t.ex. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	t.ex. ledningen för kort, plint saknas
 empty	tom
 female	hona
+from the definition point on page {}	från definitionspunkten på sidan {}
 from the parts	från artiklarna
+from the wire	från ledningen
 given	angiven
 horizontal	horisontell
 if	om
@@ -3799,14 +3811,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cirkel
 ☐ Rect	☐ Rektangel
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikter: ändrade i projektet och i det andra systemet sedan den senaste exporten; markerade konflikter skrivs över
-⚠ Problem	⚠ Problem
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Alla objekt är monterade.
 ✔ All wires are wired.	✔ Alla ledningar är inkopplade.
-✔ Mounted	✔ Monterad
 ✔ No problems found.	✔ Inga problem hittades.
 ✔ The project data is consistent.	✔ Projektdata är konsekventa.
-✔ Wired	✔ Inkopplad
 ➕ Default value	➕ Standardvärde
 ➕ Image	➕ Bild
 ➕ Insert (click into the page)	➕ Infoga (klicka på sidan)

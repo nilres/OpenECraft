@@ -121,6 +121,7 @@ Connecting…	Подключение…
 Connection class	Класс соединения
 Connection class {} already exists	Класс соединения {} уже существует
 Connection point	Точка подключения
+Connection point {}	Точка подключения {}
 Connection points	Точки подключения
 Connections	Соединения
 Connector	Разъём
@@ -378,6 +379,7 @@ Maintenance factor	Коэффициент эксплуатации
 Manufacturer	Производитель
 Manufacturers	Производители
 Manufacturing	Изготовление
+Markers	Маркеры
 Marking	Маркировка
 Match case	С учётом регистра
 Material	Материал
@@ -500,7 +502,6 @@ OK	OK
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
-Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	ПЛК
 PLC address {} used on several cards: {}	Адрес ПЛК {} используется на нескольких платах: {}
 PLC address {} used {} times on card {}	Адрес ПЛК {} используется {} раз на плате {}
 PLC card	Плата ПЛК
+PLC channels	Каналы ПЛК
 PV array	Фотоэлектрическое поле
 PVC (70 °C)	ПВХ (70 °C)
 Packaging quantity	Количество в упаковке
@@ -600,6 +602,7 @@ Previous page	Предыдущий лист
 Price	Цена
 Price unit	Единица цены
 Privacy	Конфиденциальность
+Problem	Проблема
 Problems	Проблемы
 Process engineering	Технология процессов
 Product	Продукт
@@ -763,7 +766,6 @@ Stand-offs	Дистанционные стойки
 Standard	Стандарт
 Standards	Стандарты
 Start	Начало
-Start page	Начальная страница
 Started	Начато
 State	Состояние
 Status	Состояние

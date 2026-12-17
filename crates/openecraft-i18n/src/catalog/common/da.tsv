@@ -121,6 +121,7 @@ Connecting…	Opretter forbindelse…
 Connection class	Forbindelsesklasse
 Connection class {} already exists	Forbindelsesklassen {} findes allerede
 Connection point	Tilslutningspunkt
+Connection point {}	Tilslutningspunkt {}
 Connection points	Tilslutningspunkter
 Connections	Forbindelser
 Connector	Stikforbinder
@@ -378,6 +379,7 @@ Maintenance factor	Vedligeholdelsesfaktor
 Manufacturer	Producent
 Manufacturers	Producenter
 Manufacturing	Produktion
+Markers	Mærkater
 Marking	Mærkater
 Match case	Forskel på store og små bogstaver
 Material	Materiale
@@ -500,7 +502,6 @@ OK	OK
 Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
-Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
 Open the dialogs again that were open at exit in the reopened project	Åbn de dialogbokse, der var åbne ved afslutning, igen i det genåbnede projekt
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adressen {} bruges på flere kort: {}
 PLC address {} used {} times on card {}	PLC-adressen {} bruges {} gange på kort {}
 PLC card	PLC-kort
+PLC channels	PLC-kanaler
 PV array	Solcelleanlæg
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakningsstørrelse
@@ -600,6 +602,7 @@ Previous page	Forrige side
 Price	Pris
 Price unit	Prisenhed
 Privacy	Privatliv
+Problem	Problem
 Problems	Problemer
 Process engineering	Procesteknik
 Product	Produkt
@@ -763,7 +766,6 @@ Stand-offs	Afstandsbolte
 Standard	Standard
 Standards	Standarder
 Start	Start
-Start page	Startside
 Started	Startet
 State	Tilstand
 Status	Status

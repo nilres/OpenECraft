@@ -121,6 +121,7 @@ Connecting…	Conectando…
 Connection class	Classe de conexão
 Connection class {} already exists	A classe de conexão {} já existe
 Connection point	Ponto de conexão
+Connection point {}	Ponto de conexão {}
 Connection points	Pontos de conexão
 Connections	Conexões
 Connector	Conector
@@ -378,6 +379,7 @@ Maintenance factor	Fator de manutenção
 Manufacturer	Fabricante
 Manufacturers	Fabricantes
 Manufacturing	Fabricação
+Markers	Marcadores
 Marking	Marcação
 Match case	Diferenciar maiúsculas e minúsculas
 Material	Material
@@ -500,7 +502,6 @@ OK	OK
 Off	Desativado
 On	Ativado
 Only rows containing this text	Apenas linhas que contêm este texto
-Only the items of this kind, e.g. part, symbol or title_block	Somente os itens deste tipo, p. ex. part, symbol ou title_block
 Only web and e-mail addresses (http, https, mailto) are links	Somente endereços web e de e-mail (http, https, mailto) são links
 Open the dialogs again that were open at exit in the reopened project	Reabrir no projeto reaberto as caixas de diálogo abertas ao sair
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	CLP
 PLC address {} used on several cards: {}	Endereço de CLP {} usado em vários cartões: {}
 PLC address {} used {} times on card {}	Endereço de CLP {} usado {} vezes no cartão {}
 PLC card	Cartão de CLP
+PLC channels	Canais de CLP
 PV array	Sistema fotovoltaico
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Quantidade por embalagem
@@ -600,6 +602,7 @@ Previous page	Página anterior
 Price	Preço
 Price unit	Unidade de preço
 Privacy	Privacidade
+Problem	Problema
 Problems	Problemas
 Process engineering	Engenharia de processos
 Product	Produto
@@ -763,7 +766,6 @@ Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas
 Start	Início
-Start page	Página inicial
 Started	Iniciado
 State	Estado
 Status	Status

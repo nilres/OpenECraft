@@ -121,6 +121,7 @@ Connecting…	Verbinden…
 Connection class	Verbindingsklasse
 Connection class {} already exists	Verbindingsklasse {} bestaat al
 Connection point	Aansluitpunt
+Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
 Connections	Verbindingen
 Connector	Connector
@@ -378,6 +379,7 @@ Maintenance factor	Onderhoudsfactor
 Manufacturer	Fabrikant
 Manufacturers	Fabrikanten
 Manufacturing	Productie
+Markers	Markeringen
 Marking	Markering
 Match case	Hoofdlettergevoelig
 Material	Materiaal
@@ -500,7 +502,6 @@ OK	OK
 Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
-Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
 Open the dialogs again that were open at exit in the reopened project	De dialoogvensters die bij het afsluiten open waren opnieuw openen in het heropende project
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-adres {} op meerdere kaarten gebruikt: {}
 PLC address {} used {} times on card {}	PLC-adres {} {} keer op kaart {} gebruikt
 PLC card	PLC-kaart
+PLC channels	PLC-kanalen
 PV array	PV-veld
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Verpakkingseenheid
@@ -600,6 +602,7 @@ Previous page	Vorige pagina
 Price	Prijs
 Price unit	Prijseenheid
 Privacy	Privacy
+Problem	Probleem
 Problems	Problemen
 Process engineering	Procestechniek
 Product	Product
@@ -763,7 +766,6 @@ Stand-offs	Afstandsbouten
 Standard	Norm
 Standards	Normen
 Start	Begin
-Start page	Startpagina
 Started	Gestart
 State	Status
 Status	Status

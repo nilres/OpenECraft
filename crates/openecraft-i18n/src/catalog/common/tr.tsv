@@ -121,6 +121,7 @@ Connecting…	Bağlanıyor…
 Connection class	Bağlantı sınıfı
 Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection point	Bağlantı noktası
+Connection point {}	Bağlantı noktası {}
 Connection points	Bağlantı noktaları
 Connections	Bağlantılar
 Connector	Konnektör
@@ -378,6 +379,7 @@ Maintenance factor	Bakım faktörü
 Manufacturer	Üretici
 Manufacturers	Üreticiler
 Manufacturing	Üretim
+Markers	İşaretleyiciler
 Marking	İşaretleme
 Match case	Büyük/küçük harf eşleştir
 Material	Malzeme
@@ -500,7 +502,6 @@ OK	Tamam
 Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
-Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
 Open the dialogs again that were open at exit in the reopened project	Yeniden açılan projede çıkışta açık olan iletişim kutularını yeniden aç
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC adresi {} birden fazla kartta kullanılıyor: {}
 PLC address {} used {} times on card {}	PLC adresi {0}, {2} kartında {1} kez kullanılıyor
 PLC card	PLC kartı
+PLC channels	PLC kanalları
 PV array	PV dizisi
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Ambalaj miktarı
@@ -600,6 +602,7 @@ Previous page	Önceki sayfa
 Price	Fiyat
 Price unit	Fiyat birimi
 Privacy	Gizlilik
+Problem	Sorun
 Problems	Sorunlar
 Process engineering	Proses mühendisliği
 Product	Ürün
@@ -763,7 +766,6 @@ Stand-offs	Mesafe parçaları
 Standard	Standart
 Standards	Standartlar
 Start	Başlat
-Start page	Başlangıç sayfası
 Started	Başladı
 State	Durum
 Status	Durum

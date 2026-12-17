@@ -56,7 +56,8 @@
 1 reference drawing lost the link to its file: link it again.	1 referentietekening is de koppeling met haar bestand kwijt: koppel haar opnieuw.
 1 symbol of the plugins added to the project library	1 symbool van de plug-ins aan de projectbibliotheek toegevoegd
 1 window	1 raam
-1. File › New creates a project (or open the demo from File › Start).	1. Bestand › Nieuw maakt een project (of open de demo via Bestand › Begin).
+1. File › New creates a project (or open the demo from the welcome page).	1. Bestand › Nieuw maakt een project (of open de demo via de startpagina).
+2D and 3D environment	2D- en 3D-omgeving
 3D macro	3D-macro
 3D macro {} inserted	3D-macro {} ingevoegd
 3D macro {} saved	3D-macro {} opgeslagen
@@ -265,6 +266,8 @@ Archive project…	Project archiveren…
 Arms	Armen
 Arrange	Rangschikken
 Array	Veld
+Arrow at the end	Pijl aan het eind
+Arrow at the start	Pijl aan het begin
 As a click on the page: a switch changes over, a push button is pressed for a moment	Zoals een klik op de pagina: een schakelaar schakelt om, een drukknop wordt kort ingedrukt
 As defined by the check	Zoals gedefinieerd door de controle
 As set all year	Zoals het hele jaar ingesteld
@@ -541,10 +544,11 @@ Close page tab	Paginatabblad sluiten
 Close project	Project sluiten
 Close shared project	Gedeeld project sluiten
 Closed / filled	Gesloten / gevuld
+Closed arrow	Gesloten pijl
 Closed curve	Gesloten kromme
 Closed {} on the project server	{} gesloten op de projectserver
 Closes OpenECraft, installs the downloaded update and starts it again	Sluit OpenECraft, installeert de gedownloade update en start het opnieuw
-Closes the project, asking to save unsaved changes, and shows the start page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
+Closes the project, asking to save unsaved changes, and shows the welcome page	Sluit het project, vraagt om niet-opgeslagen wijzigingen op te slaan en toont de startpagina
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Codestap
 Codes of the classes	Codes van de klassen
@@ -599,7 +603,6 @@ Connection classes	Verbindingsklassen
 Connection definition point	Verbindingsdefinitiepunt
 Connection definition point: defines number, colour, cross-section and cable core of a connection	Verbindingsdefinitiepunt: bepaalt nummer, kleur, doorsnede en kabelader van een verbinding
 Connection point designations	Aansluitbenamingen
-Connection point {}	Aansluitpunt {}
 Connection points 1 and 2 are connected inside	Aansluitpunten 1 en 2 zijn intern verbonden
 Connection:	Verbinding:
 Connections ({})	Verbindingen ({})
@@ -994,6 +997,7 @@ Every command of the editor and of the plugins by name	Elke opdracht van de edit
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Elke verbinding krijgt één nummer voor al haar draden; de twee zijden van een klem zijn afzonderlijke verbindingen.
 Every item of the scope that meets the conditions must meet the requirement.	Elk element van het bereik dat aan de voorwaarden voldoet, moet aan de vereiste voldoen.
 Every project without a value of its own takes this one	Elk project zonder eigen waarde neemt deze over
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Elke start begint zonder project: recente projecten, de demo- en voorbeeldprojecten en de tutorial
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Elk hulpmiddel is een paneel: sleep het tabblad naast de pagina, naar de navigators of los als venster.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Elke draad tussen twee aansluitpunten krijgt een eigen nummer, bijv. voor voorgesneden draden: een verbinding van A via B naar C krijgt er twee.
 Everything	Alles
@@ -1057,11 +1061,10 @@ File format version {}. Files of older versions are converted when they are open
 File name	Bestandsnaam
 File of another system (connector)	Bestand van een ander systeem (connector)
 File {}	Bestand {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Bestand › Begin bij elke start: recente projecten, de demo- en voorbeeldprojecten en de projecten van de projectserver
-File › Start: new, recent, demo and example projects and the tutorial	Bestand › Begin: nieuwe, recente, demo- en voorbeeldprojecten en de tutorial
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen (CSV, JSON, KiCad, FreeCAD)
 Fill	Vullen
 Filled	Gevuld
+Filled arrow	Gevulde pijl
 Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
@@ -1150,6 +1153,7 @@ Furniture	Meubilair
 Furniture and task areas	Meubilair en taakgebieden
 Furniture, task areas and observers	Meubilair, taakgebieden en waarnemers
 Further devices	Verdere apparaten
+Further placement of the function on page {}	Verdere plaatsing van de functie op pagina {}
 Further project settings	Overige projectinstellingen
 Gap	Tussenruimte
 Gap between devices	Afstand tussen apparaten
@@ -1383,6 +1387,7 @@ Items on the layer	Elementen op de laag
 Items pasted: {}	Geplakte elementen: {}
 Items with an anchor keep it; the others are inserted relative to the click.	Elementen met een verankering behouden die; de andere worden ten opzichte van de klik ingevoegd.
 Items, devices, placements, connections, wires and documents in one JSON file for systems without a connector	Artikelen, apparaten, plaatsingen, verbindingen, draden en documenten in één JSON-bestand voor systemen zonder connector
+Its label, function text and properties are those of the function; editing them here changes the function.	Label, functietekst en eigenschappen zijn die van de functie; hier wijzigen wijzigt de functie.
 Its middle band is half as wide; a wider route is an open area or several routes	Zijn middenband is half zo breed; een bredere route is een open ruimte of meerdere routes
 Its middle in the floor plan of the room	Zijn midden in de plattegrond van de ruimte
 Its pages and subsections go to the section above	De pagina's en subsecties gaan naar de bovenliggende sectie
@@ -1405,6 +1410,7 @@ Keep the luminaires on the ceiling	De armaturen op het plafond houden
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
+Kept in the settings file of the user and used by every project.	Bewaard in het instellingenbestand van de gebruiker en gebruikt door elk project.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
@@ -1562,7 +1568,6 @@ Mark as not wirable; describe the problem in the note	Markeren als niet bedraadb
 Mark as open	Markeren als open
 Mark as wired	Markeren als bedraad
 Marker material	Markeringsmateriaal
-Markers	Markeringen
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
 Marks of wires that no longer exist	Markeringen van draden die niet meer bestaan
@@ -1745,6 +1750,7 @@ Next wire	Volgende draad
 No PLC cards in the project.	Geen PLC-kaarten in het project.
 No PLC inputs / outputs placed.	Geen PLC-in- / uitgangen geplaatst.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Geen toebehoren: wartels, connectors, afschermklemmen … komen in de stuklijst en worden gecontroleerd op de kabel.
+No arrow	Geen pijl
 No blind	Geen zonwering
 No blinds	Geen zonwering
 No bus systems.	Geen bussystemen.
@@ -1887,6 +1893,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	Een bepaald project openen
 Open and save shared projects, lock pages	Gedeelde projecten openen en opslaan, pagina's vergrendelen
 Open archive…	Archief openen…
+Open arrow	Open pijl
 Open as project	Openen als project
 Open cable ducts	Kabelgoten openen
 Open demo project	Demoproject openen
@@ -1993,7 +2000,6 @@ Own place	Eigen plaats
 PCT loops (pre-planning)	PCT-lussen (voorplanning)
 PDF with comments	PDF met opmerkingen
 PDF {}	PDF {}
-PLC channels	PLC-kanalen
 PLC hardware and bus topology	PLC-hardware en bustopologie
 PLC overview	PLC-overzicht
 PLC program	PLC-programma
@@ -2251,6 +2257,7 @@ Read a file of the other system (CSV or JSON) and review the changes	Een bestand
 Readdress card	Kaart opnieuw adresseren
 Reading the folder…	Map lezen…
 Reading the parts file	Onderdelenbestand lezen
+Reading the project folder	Projectmap wordt gelezen
 Reading the reference drawing failed: {}	Het inlezen van de referentietekening is mislukt: {}
 Reading the reference drawings	Referentietekeningen worden ingelezen
 Reading {}	{} lezen
@@ -2660,7 +2667,7 @@ Show the pane below its tabs	Het deelvenster onder zijn tabbladen tonen
 Show the pane beside its tabs	Het deelvenster naast zijn tabbladen tonen
 Show the pane in a window of its own, to move to another monitor and maximize	Het deelvenster in een eigen venster tonen, om naar een andere monitor te verplaatsen en te maximaliseren
 Show the ribbon	Het lint tonen
-Show the start page	De startpagina tonen
+Show the welcome page	De startpagina tonen
 Show this wire	Deze draad weergeven
 Show who may use the project	Weergeven wie het project mag gebruiken
 Shown	Getoond
@@ -2908,6 +2915,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	De assistent wil het project wijzigen: {}
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
 The baselines changed meanwhile	De baselines zijn intussen gewijzigd
+The browser keeps no settings file: the environment keeps the program default.	De browser heeft geen instellingenbestand: de omgeving houdt de standaard van het programma.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
 The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
@@ -3300,6 +3308,7 @@ Weather	Weer
 Weather file …	Weerbestand …
 Web at cutouts	Brug bij uitsparingen
 Web between holes	Brug tussen boringen
+Welcome page	Startpagina
 Welcome to OpenECraft	Welkom bij OpenECraft
 What is new	Nieuw
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Wat in de kastlay-out of de 3D-weergave geselecteerd is, op zijn pagina van het schema: de hoofdfunctie van een apparaat, de draden van een verbinding, de aders van een kabel
@@ -3394,6 +3403,7 @@ Wrap width (mm)	Afbreekbreedte (mm)
 Write the file for the other system; later imports detect conflicts against this export	Het bestand voor het andere systeem schrijven; latere imports detecteren conflicten ten opzichte van deze export
 Writes the program into the project; a running simulation starts at rest with it	Schrijft het programma naar het project; een lopende simulatie begint daarmee weer in rust
 Writes the saved workspaces to a file for another computer	Schrijft de opgeslagen werkruimten naar een bestand voor een andere computer
+Writing the cache of the project folder	Cache van de projectmap wordt geschreven
 Writing…	Schrijven…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	JJJJ-MM-DD
@@ -3455,7 +3465,9 @@ e.g. round(POWER_KW * 2, 1)	bijv. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	bijv. draad te kort, klem ontbreekt
 empty	leeg
 female	bus
+from the definition point on page {}	van het definitiepunt op pagina {}
 from the parts	uit de artikelen
+from the wire	van de draad
 given	vast
 horizontal	horizontaal
 if	als
@@ -3799,14 +3811,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Cirkel
 ☐ Rect	☐ Rechthoek
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Conflicten: sinds de laatste export gewijzigd in het project en in het andere systeem; aangevinkte conflicten worden overschreven
-⚠ Problem	⚠ Probleem
 ⚠ conflict	⚠ conflict
 ✔ All items are mounted.	✔ Alle elementen zijn gemonteerd.
 ✔ All wires are wired.	✔ Alle draden zijn bedraad.
-✔ Mounted	✔ Gemonteerd
 ✔ No problems found.	✔ Geen problemen gevonden.
 ✔ The project data is consistent.	✔ De projectgegevens zijn consistent.
-✔ Wired	✔ Bedraad
 ➕ Default value	➕ Standaardwaarde
 ➕ Image	➕ Afbeelding
 ➕ Insert (click into the page)	➕ Invoegen (klik in de pagina)

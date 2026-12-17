@@ -121,6 +121,7 @@ Connecting…	Yhdistetään…
 Connection class	Yhteysluokka
 Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
+Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
 Connections	Yhteydet
 Connector	Liitin
@@ -378,6 +379,7 @@ Maintenance factor	Huoltokerroin
 Manufacturer	Valmistaja
 Manufacturers	Valmistajat
 Manufacturing	Valmistus
+Markers	Merkinnät
 Marking	Merkinnät
 Match case	Sama kirjainkoko
 Material	Materiaali
@@ -500,7 +502,6 @@ OK	OK
 Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
-Only the items of this kind, e.g. part, symbol or title_block	Vain tämän lajin kohteet, esim. part, symbol tai title_block
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
 Open the dialogs again that were open at exit in the reopened project	Avaa uudelleen avatussa projektissa lopetettaessa auki olleet valintaikkunat uudelleen
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	PLC-osoitetta {} käytetään useissa korteissa: {}
 PLC address {} used {} times on card {}	PLC-osoitetta {} käytetään {} kertaa kortilla {}
 PLC card	PLC-kortti
+PLC channels	PLC-kanavat
 PV array	Aurinkopaneelikenttä
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Pakkauskoko
@@ -600,6 +602,7 @@ Previous page	Edellinen sivu
 Price	Hinta
 Price unit	Hintayksikkö
 Privacy	Tietosuoja
+Problem	Ongelma
 Problems	Ongelmat
 Process engineering	Prosessitekniikka
 Product	Tuote
@@ -763,7 +766,6 @@ Stand-offs	Välitapit
 Standard	Standardi
 Standards	Standardit
 Start	Aloitus
-Start page	Aloitussivu
 Started	Aloitettu
 State	Tila
 Status	Tila

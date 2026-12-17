@@ -121,6 +121,7 @@ Connecting…	Se conectează…
 Connection class	Clasă de conexiune
 Connection class {} already exists	Clasa de conexiune {} există deja
 Connection point	Punct de conexiune
+Connection point {}	Punct de conexiune {}
 Connection points	Puncte de conexiune
 Connections	Conexiuni
 Connector	Conector
@@ -378,6 +379,7 @@ Maintenance factor	Factor de mentenanță
 Manufacturer	Producător
 Manufacturers	Producători
 Manufacturing	Fabricație
+Markers	Marcaje
 Marking	Marcare
 Match case	Potrivire litere mari și mici
 Material	Material
@@ -500,7 +502,6 @@ OK	OK
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
-Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adresa PLC {} este folosită pe mai multe carduri: {}
 PLC address {} used {} times on card {}	Adresa PLC {} este folosită de {} ori pe cardul {}
 PLC card	Card PLC
+PLC channels	Canale PLC
 PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
@@ -600,6 +602,7 @@ Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
 Privacy	Confidențialitate
+Problem	Problemă
 Problems	Probleme
 Process engineering	Inginerie de proces
 Product	Produs
@@ -763,7 +766,6 @@ Stand-offs	Distanțiere
 Standard	Standard
 Standards	Standarde
 Start	Start
-Start page	Pagina de start
 Started	Început
 State	Stare
 Status	Stare

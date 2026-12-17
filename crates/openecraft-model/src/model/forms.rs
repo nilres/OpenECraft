@@ -5,6 +5,7 @@ use crate::geom::P;
 use super::ReportId;
 use super::document::Document;
 use super::properties::ObjectClass;
+use crate::properties::DerivedKind;
 use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -540,6 +541,28 @@ pub enum ReportRoot {
     Function,
     Cable,
     Part,
+    /// The nets of the analysis.
+    Net,
+    /// The PLC channels of the analysis, as the PLC assignment lists them.
+    PlcChannel,
+    /// The hoses of the analysis, as the hose list lists them.
+    Hose,
+    /// The rows of the tubing list: the hoses of one line type, size, part and medium.
+    Tubing,
+    /// The PCT loops of the analysis, as the PCT loop list lists them.
+    PctLoop,
+    /// The markers of the analysis, as the marking report lists them.
+    Marker,
+    /// The point-to-point connections of the analysis, as the connection list lists them.
+    Connection,
+    /// The terminals with what is connected on each side, as the terminal connections list them.
+    Terminal,
+    /// The plug pins with what is connected on each side, as the pin connections list them.
+    PlugPin,
+    /// The connection points of the devices with their connections, as the device connections list them.
+    ConnectionPoint,
+    /// The cores of the cables with both ends, as the cable connections list them.
+    CableCore,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -549,7 +572,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -559,19 +582,54 @@ impl ReportRoot {
             ReportRoot::Function => tr("Functions"),
             ReportRoot::Cable => tr("Cables"),
             ReportRoot::Part => tr("Parts"),
+            ReportRoot::Net => tr("Nets"),
+            ReportRoot::PlcChannel => tr("PLC channels"),
+            ReportRoot::Hose => tr("Hoses"),
+            ReportRoot::Tubing => tr("Tubing"),
+            ReportRoot::PctLoop => tr("PCT loops"),
+            ReportRoot::Marker => tr("Markers"),
+            ReportRoot::Connection => tr("Connections"),
+            ReportRoot::Terminal => tr("Terminals"),
+            ReportRoot::PlugPin => tr("Plug pins"),
+            ReportRoot::ConnectionPoint => tr("Connection points"),
+            ReportRoot::CableCore => tr("Cores"),
             ReportRoot::Unknown(name) => name,
         }
     }
 
-    /// The kind of object whose properties the formats of a definition read.
-    pub fn class(&self) -> ObjectClass {
-        match self {
+    /// The kind of object whose properties the formats of a definition read; none for rows of the analysis, which have
+    /// names of their own ([`DerivedKind::names`]), and for a root of a newer version.
+    pub fn class(&self) -> Option<ObjectClass> {
+        Some(match self {
             ReportRoot::Page => ObjectClass::Page,
             ReportRoot::Device => ObjectClass::Device,
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Unknown(_) => ObjectClass::Project,
+            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint | ReportRoot::CableCore | ReportRoot::Unknown(_) => return None,
+        })
+    }
+
+    /// The rows come from an analysis of the project, not from the project alone.
+    pub fn analysed(&self) -> bool {
+        self.derived().is_some()
+    }
+
+    /// The kind of rows of the analysis it stands for.
+    pub fn derived(&self) -> Option<DerivedKind> {
+        match self {
+            ReportRoot::Net => Some(DerivedKind::Net),
+            ReportRoot::PlcChannel => Some(DerivedKind::PlcChannel),
+            ReportRoot::Hose => Some(DerivedKind::Hose),
+            ReportRoot::Tubing => Some(DerivedKind::Tubing),
+            ReportRoot::PctLoop => Some(DerivedKind::Loop),
+            ReportRoot::Marker => Some(DerivedKind::Marker),
+            ReportRoot::Connection => Some(DerivedKind::Connection),
+            ReportRoot::Terminal => Some(DerivedKind::Terminal),
+            ReportRoot::PlugPin => Some(DerivedKind::PlugPin),
+            ReportRoot::ConnectionPoint => Some(DerivedKind::ConnectionPoint),
+            ReportRoot::CableCore => Some(DerivedKind::CableCore),
+            _ => None,
         }
     }
 }

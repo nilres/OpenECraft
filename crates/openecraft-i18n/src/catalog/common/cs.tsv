@@ -121,6 +121,7 @@ Connecting…	Připojování…
 Connection class	Třída spojení
 Connection class {} already exists	Třída spojení {} již existuje
 Connection point	Přípojný bod
+Connection point {}	Přípojný bod {}
 Connection points	Přípojné body
 Connections	Spojení
 Connector	Konektor
@@ -378,6 +379,7 @@ Maintenance factor	Udržovací činitel
 Manufacturer	Výrobce
 Manufacturers	Výrobci
 Manufacturing	Výroba
+Markers	Popisy
 Marking	Značení
 Match case	Rozlišovat malá a velká písmena
 Material	Materiál
@@ -500,7 +502,6 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
-Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
@@ -525,6 +526,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adresa PLC {} použita na více kartách: {}
 PLC address {} used {} times on card {}	Adresa PLC {} použita {}krát na kartě {}
 PLC card	Karta PLC
+PLC channels	Kanály PLC
 PV array	FV pole
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Balicí jednotka
@@ -600,6 +602,7 @@ Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
 Privacy	Ochrana soukromí
+Problem	Problém
 Problems	Problémy
 Process engineering	Procesní technika
 Product	Produkt
@@ -763,7 +766,6 @@ Stand-offs	Distanční sloupky
 Standard	Norma
 Standards	Normy
 Start	Začátek
-Start page	Úvodní stránka
 Started	Zahájeno
 State	Stav
 Status	Stav
