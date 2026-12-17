@@ -409,10 +409,11 @@ fn a_function_of_the_terminal_category_carries_its_designation() {
     // Without the terminal category the function stays what it is and carries no label.
     assert_eq!(kinds.iter().filter(|(f, _)| *f == openecraft_core::symbols::Func::Terminal).count(), 1, "{kinds:?}");
     assert!(kinds.iter().any(|(f, l)| *f != openecraft_core::symbols::Func::Terminal && l.is_empty()), "{kinds:?}");
-    // The placed terminal has its number, the other device none.
+    // The placed terminal has its number; the other device draws nothing (symbol 999 is unknown), so the macro
+    // places no symbol for it.
     let m = openecraft_core::macros::eplan_window(&list[0]).unwrap();
     let label = |tag: &str| m.clip.symbols.iter().find(|s| s.tag == tag).map(|s| s.label.as_str());
-    assert_eq!((label("-A1"), label("-A2")), (Some("7"), Some("")));
+    assert_eq!((label("-A1"), label("-A2")), (Some("7"), None));
 }
 
 #[test]
