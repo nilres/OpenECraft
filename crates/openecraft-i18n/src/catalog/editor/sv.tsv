@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	En a
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammal ritning som grafik på en ny schemasida (linjer, bågar, texter, block)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En öppen el-CAE-redigerare i EPLAN Electric P8:s anda.
 Another gesture for the same function	En till gest för samma funktion
+Another tab of the browser edits this project – read only	En annan flik i webbläsaren redigerar projektet – skrivskyddat
+Another tab of the browser holds the folder	En annan flik i webbläsaren håller mappen
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Ytterligare en variant av ett befintligt makro med det här namnet (t.ex. B), väljs vid infogning
 Answer the open question first, then drop the project again	Besvara den öppna frågan först och släpp sedan projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Valfri projektfil: dess inställningar, formulär, struktur, potentialer och sidor blir början på det nya projektet
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektfil
 Project file…	Projektfil…
 Project folder	Projektmapp
+Project folders you open in the browser are kept here.	Projektmappar som du öppnar i webbläsaren sparas här.
 Project information	Projektinformation
 Project of another program	Projekt från ett annat program
 Project on the project server	Projekt på projektservern
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Projektserver: {} / Projekt
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projekttexter (funktionstexter, sidbeskrivningar, fria texter, beskrivningar) skrivs på källspråket; ordlistan översätter dem rad för rad. Rapporter och namnrutor följer utdataspråket.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekt från en första krets till en hel anläggning, vart och ett visar fler av funktionerna
+Projects in the browser	Projekt i webbläsaren
 Projects on the project server {}	Projekt på projektservern {}
 Projects on the server	Projekt på servern
 Properties…	Egenskaper…
@@ -2282,6 +2286,7 @@ Remove all control points	Ta bort alla stödpunkter
 Remove control point	Ta bort stödpunkt
 Remove from cable	Ta bort från kabel
 Remove from harness	Ta bort från kabelstam
+Remove from the browser	Ta bort från webbläsaren
 Remove from the group	Ta bort från gruppen
 Remove from the harness	Ta bort från kabelstammen
 Remove from the list	Ta bort från listan
@@ -2303,6 +2308,7 @@ Remove unused	Ta bort oanvända
 Remove unused entries	Ta bort oanvända poster
 Remove unused project parts	Ta bort oanvända projektartiklar
 Remove {}	Ta bort {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Ta bort {} från webbläsaren? Kopian där raderas med de ändringar som gjorts i den; det kan inte ångras.
 Remove {} old marks	Ta bort {} gamla markeringar
 Removes the definitions no page or device uses	Tar bort de definitioner som ingen sida eller apparat använder
 Removes the mounting plane with everything mounted on it	Tar bort monteringsplanet med allt som är monterat på det
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Assistenten vill ändra projektet:
 The band of 500 mm around the task area, as far as it lies in the room	Bandet på 500 mm runt synuppgiftsområdet, så långt det ligger i rummet
 The baselines changed meanwhile	Baslinjerna har ändrats under tiden
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Webbläsaren har ingen inställningsfil: namnet och de senaste projekten behåller programmets standard; antalet ångra-steg kommer från projektet eller programmets standard.
+The browser's file system cannot be used	Webbläsarens filsystem kan inte användas
 The change request is gone	Ändringsbegäran finns inte längre
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check warns about cable ducts filled above this level	Kontrollen varnar för kabelkanaler som är fyllda över den här nivån
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Filen kunde inte importeras som artiklar.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har inget av de format som artiklar läses från: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-paketet från en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den första huvudfunktionen och apparatboxen, inte en lista över alla; huvudfunktionens hjälpkontakter listas alltid
+The folder holds no project folder (.oecproj file).	Mappen innehåller ingen projektmapp (.oecproj-fil).
+The folder holds several project folders: choose the folder of one of them.	Mappen innehåller flera projektmappar: välj mappen för en av dem.
 The format changed while this dialog was open. Reopen it to edit the format.	Formatet ändrades medan dialogrutan var öppen. Öppna den igen för att redigera formatet.
 The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
 The glare rating of the luminaires at the seat where they glare most	Armaturernas bländningsvärdering vid den plats där de bländar mest
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Projektet kunde int
 The project data is locked by {}: the properties cannot be changed now.	Projektdata är låsta av {}: egenskaperna kan inte ändras nu.
 The project data of {} is locked by {}: nothing can be copied into it.	Projektdata för {} är låsta av {}: inget kan kopieras dit.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
+The project folder could not be opened in the browser.	Projektmappen kunde inte öppnas i webbläsaren.
+The project folder could not be written: {}	Projektmappen kunde inte skrivas: {}
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project has no reference drawings	Projektet har inga referensritningar
 The project has no rooms	Projektet har inga rum
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} är inte projekt: släpp en projektfil eller projektmapp för att öppna den
 {} at {}, {}	{} kl. {}, {}
 {} attached to {}	{} ihopbyggd med {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hör till en projektmapp. Välj den mappen: webbläsaren ber om att få läsa dess filer, sparar en kopia av projektet i sitt eget filsystem och öppnar den där. Mappen på datorn förblir som den är.
 {} bundles, {} branch points	{} knippen, {} förgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} knippen, {} förgreningspunkter, {} buntband
 {} bus cables created	{} busskablar skapade
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} hörn, {} m², omkrets {} m
 {} could not be imported as parts.	{} kunde inte importeras som artiklar.
 {} could not be imported.	{} kunde inte importeras.
+{} could not be removed from the browser: {}	{} kunde inte tas bort från webbläsaren: {}
 {} details	{} detaljer
 {} device descriptions imported	{} enhetsbeskrivningar importerade
 {} devices	{} enheter
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} vid nöddrift
 {} in {}	{} i {}
 {} installation plan pages added	{} installationsplansidor tillagda
+{} is edited in another tab of the browser: it is shown read only here.	{} redigeras i en annan flik i webbläsaren: här visas det skrivskyddat.
 {} is in the schematic	{} finns i schemat
 {} is in the schematic: cable {} from {}	{} finns i schemat: kabel {} från {}
+{} is kept in the browser and saved with every change.	{} finns i webbläsaren och sparas vid varje ändring.
 {} is neither in the parts database nor on the parts server	{} finns varken i artikeldatabasen eller på artikelservern
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} är inte en projektfil: släpp en projektfil (.oec, .oecz) för att öppna den; en mapp öppnas med Arkiv › Öppna
+{} is not a project kept in the browser	{} är inget projekt som sparas i webbläsaren
 {} is not a project: drop a project file or folder to open it	{} är inte ett projekt: släpp en projektfil eller projektmapp för att öppna den
 {} is not an enclosure: only enclosures can be dropped here	{} är ingen kapsling: här kan bara kapslingar släppas
 {} is not available now	{} är inte tillgängligt nu

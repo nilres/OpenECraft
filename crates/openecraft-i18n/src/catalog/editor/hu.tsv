@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Egy 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Régi rajz grafikaként egy új kapcsolásirajz-oldalon (vonalak, ívek, szövegek, blokkok)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Nyílt elektrotechnikai CAE-szerkesztő az EPLAN Electric P8 szellemében.
 Another gesture for the same function	Újabb kézmozdulat ugyanahhoz a funkcióhoz
+Another tab of the browser edits this project – read only	A böngésző egy másik lapja szerkeszti ezt a projektet – csak olvasható
+Another tab of the browser holds the folder	A mappát a böngésző egy másik lapja használja
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Egy meglévő, ilyen nevű makró további változata (pl. B), beszúráskor választható
 Answer the open question first, then drop the project again	Először válaszoljon a nyitott kérdésre, majd húzza ide újra a projektet
 Any project file: its settings, forms, structure, potentials and pages start the new project	Bármely projektfájl: a beállításai, űrlapjai, struktúrája, potenciáljai és oldalai képezik az új projekt kiindulópontját
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Projekt alap�
 Project file	Projektfájl
 Project file…	Projektfájl…
 Project folder	Projektmappa
+Project folders you open in the browser are kept here.	A böngészőben megnyitott projektmappák itt tárolódnak.
 Project information	Projektinformációk
 Project of another program	Másik program projektje
 Project on the project server	Projekt a projektkiszolgálón
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Projektkiszolgáló: {} / P
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	A projektszövegek (funkciószövegek, oldalleírások, szabad szövegek, leírások) a forrásnyelven íródnak; a szótár soronként fordítja őket. A kimutatások és szövegmezők a kimeneti nyelvet követik.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projektek az első áramkörtől a teljes létesítményig, mindegyik több funkciót mutat be
+Projects in the browser	Projektek a böngészőben
 Projects on the project server {}	Projektek a(z) {} projektkiszolgálón
 Projects on the server	Projektek a kiszolgálón
 Properties…	Tulajdonságok…
@@ -2282,6 +2286,7 @@ Remove all control points	Összes támpont eltávolítása
 Remove control point	Támpont eltávolítása
 Remove from cable	Eltávolítás a kábelből
 Remove from harness	Eltávolítás a kábelkötegből
+Remove from the browser	Eltávolítás a böngészőből
 Remove from the group	Eltávolítás a csoportból
 Remove from the harness	Eltávolítás a kábelkötegből
 Remove from the list	Eltávolítás a listából
@@ -2303,6 +2308,7 @@ Remove unused	Nem használtak eltávolítása
 Remove unused entries	Nem használt bejegyzések eltávolítása
 Remove unused project parts	Nem használt projektalkatrészek eltávolítása
 Remove {}	{} eltávolítása
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Eltávolítja a böngészőből: {}? Az ott tárolt másolat a benne végzett módosításokkal együtt törlődik; ez nem vonható vissza.
 Remove {} old marks	{} régi jelölés eltávolítása
 Removes the definitions no page or device uses	Eltávolítja azokat a definíciókat, amelyeket egyetlen oldal vagy készülék sem használ
 Removes the mounting plane with everything mounted on it	Eltávolítja a szerelősíkot mindennel, ami rá van szerelve
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Az asszisztens módosítani szeret
 The band of 500 mm around the task area, as far as it lies in the room	Az 500 mm-es sáv a látási feladat területe körül, amennyire a helyiségben fekszik
 The baselines changed meanwhile	Az alapállapotok időközben megváltoztak
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
+The browser's file system cannot be used	A böngésző fájlrendszere nem használható
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	A fájlt nem sikerült alkatrészként importálni.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	A fájl egyik olyan formátumnak sem felel meg, amelyből alkatrészek olvashatók: CSV, JSON, BMEcat, EPLAN XML, EDZ vagy egy szekrénykonfigurátor ZIP-csomagja.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Az első főfunkció és eszközdoboz, nem az összes listája; a főfunkció segédérintkezői mindig szerepelnek
+The folder holds no project folder (.oecproj file).	A mappa nem tartalmaz projektmappát (.oecproj fájlt).
+The folder holds several project folders: choose the folder of one of them.	A mappa több projektmappát tartalmaz: válassza ki az egyikük mappáját.
 The format changed while this dialog was open. Reopen it to edit the format.	A formátum megváltozott, amíg ez az ablak nyitva volt. Nyissa meg újra a formátum szerkesztéséhez.
 The format is empty: add its first part.	A formátum üres: adja hozzá az első részét.
 The glare rating of the luminaires at the seat where they glare most	A lámpatestek káprázási értéke azon az ülésen, ahol a legjobban kápráztatnak
@@ -3017,6 +3026,8 @@ The project could not be restored to before this request: {}	A projektet nem sik
 The project data is locked by {}: the properties cannot be changed now.	A projektadatokat {} zárolta: a tulajdonságok most nem módosíthatók.
 The project data of {} is locked by {}: nothing can be copied into it.	A(z) {} projekt adatait {} zárolta: semmi sem másolható bele.
 The project database needs the desktop version: the browser cannot search folders.	A projektadatbázishoz az asztali verzió szükséges: a böngésző nem tud mappákban keresni.
+The project folder could not be opened in the browser.	A projektmappát nem sikerült megnyitni a böngészőben.
+The project folder could not be written: {}	A projektmappát nem sikerült írni: {}
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
 The project has no rooms	A projektnek nincsenek helyiségei
@@ -3529,6 +3540,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{}: nem projektek; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} at {}, {}	{} ekkor: {}, {}
 {} attached to {}	{} sorolva ehhez: {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} egy projektmappához tartozik. Válassza ki ezt a mappát: a böngésző engedélyt kér a fájljai olvasására, a projekt másolatát a saját fájlrendszerében tárolja, és ott nyitja meg. A számítógépén lévő mappa változatlan marad.
 {} bundles, {} branch points	{} köteg, {} elágazási pont
 {} bundles, {} branch points, {} cable ties	{} köteg, {} elágazási pont, {} kábelkötegelő
 {} bus cables created	{} buszkábel létrehozva
@@ -3563,6 +3575,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
 {} could not be imported as parts.	A(z) {} fájlt nem sikerült alkatrészként importálni.
 {} could not be imported.	{} importálása nem sikerült.
+{} could not be removed from the browser: {}	{} eltávolítása a böngészőből nem sikerült: {}
 {} details	{} részlet
 {} device descriptions imported	{} eszközleírás importálva
 {} devices	{} készülék
@@ -3602,10 +3615,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} biztonsági üzemben
 {} in {}	{} itt: {}
 {} installation plan pages added	Hozzáadott telepítési terv oldalak: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} szerkesztés alatt áll a böngésző egy másik lapján: itt csak olvasható.
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
+{} is kept in the browser and saved with every change.	{} a böngészőben tárolódik, és minden módosításkor mentésre kerül.
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{}: nem projektfájl; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
+{} is not a project kept in the browser	{} nem a böngészőben tárolt projekt
 {} is not a project: drop a project file or folder to open it	{}: nem projekt; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} is not an enclosure: only enclosures can be dropped here	{} nem szekrény: ide csak szekrényeket lehet ejteni
 {} is not available now	{} most nem érhető el

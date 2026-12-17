@@ -3546,6 +3546,22 @@ fn a_project_folder_on_another_file_system_is_saved_per_operation_there() {
     assert!(!s.saves_per_operation());
 }
 
+/// Nothing waits on a file system of its own (a sleep panics in the browser), and its folder gets
+/// no daily backup; on the computer's disk the writer waits as before.
+#[test]
+fn a_folder_on_another_file_system_waits_for_nothing_and_takes_no_backup() {
+    let mem = std::sync::Arc::new(openecraft_core::fsys::MemoryFs::new());
+    let fs: openecraft_core::fsys::Fs = mem.clone();
+    let (mut s, _manifest) = folder_on(&fs);
+    assert_eq!(s.writer.wait, std::time::Duration::ZERO);
+    s.prj.test_edit().info.name = "Changed".into();
+    s.commit(true);
+    assert!(!s.dirty());
+    assert!(!mem.files().iter().any(|f| f.ends_with("backup.oecz")), "{:?}", mem.files());
+    s.replace(demo_project(), None, None);
+    assert_eq!(s.writer.wait, openecraft_core::store::history::WAIT);
+}
+
 /// The browser's mirror: a write is on the disk once its worker confirmed it. Until then the
 /// project shows as not saved, and the frame never waits for the worker.
 #[test]
@@ -3572,9 +3588,13 @@ fn a_project_folder_on_the_mirror_is_saved_once_the_worker_confirmed_its_changes
     s.commit(true);
     let batch = mirror.take();
     mirror.fail(batch.mirror, batch.first, "QuotaExceededError");
-    assert!(s.poll_disk());
+    assert!(!s.folder_failed() && s.poll_disk());
     assert!(s.dirty() && !s.awaiting_disk());
     assert!(s.take_save_error().is_some_and(|e| e.contains("QuotaExceededError")));
+    // The file system takes no more: no fold is tried again, and the failure is told once.
+    assert!(s.folder_failed() && s.fold_due_in().is_none());
+    s.commit(true);
+    assert!(!s.fold_committed() && s.dirty() && s.take_save_error().is_none());
 }
 
 /// The operation journal of the folder on its file system: each committed step a line, an

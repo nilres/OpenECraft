@@ -43,10 +43,10 @@ fn pumped(p: &mut BrowserProjects) -> Event {
 
 #[test]
 fn the_files_of_the_project_folder_are_picked_and_others_left_out() {
-    let paths: Vec<String> = ["Plant/Plant.oecproj", "Plant/pages/1.json", "Plant/.git/HEAD", "Plant/Old/Old.oecproj", "Plant/Old/pages/2.json"].map(String::from).to_vec();
+    let paths: Vec<String> = ["Plant/Plant.oecproj", "Plant/pages/1.json", "Plant/.git/HEAD", "Plant/journal/history.lock", "Plant/output/plan.pdf", "Plant/backup.oecz", "Plant/Old/Old.oecproj", "Plant/Old/pages/2.json"].map(String::from).to_vec();
     let picked = picked_files("Plant.oecproj", &paths).unwrap();
     let names: Vec<&str> = picked.iter().map(|(_, name)| name.as_str()).collect();
-    assert_eq!(names, ["Plant.oecproj", "pages/1.json", "Old/Old.oecproj", "Old/pages/2.json"], "the folder of the manifest picked, without hidden folders");
+    assert_eq!(names, ["Plant.oecproj", "pages/1.json", "Old/Old.oecproj", "Old/pages/2.json"], "the folder of the manifest picked, without hidden folders and the files of the computer");
     assert_eq!(picked[0].0, 0);
     // The manifest at the top is taken when the name does not match.
     assert_eq!(picked_files("Renamed.oecproj", &paths).unwrap()[0].1, "Plant.oecproj");
@@ -237,6 +237,55 @@ fn a_folder_copied_in_without_the_list_is_listed_all_the_same() {
     let mut next = tab(&disk, &locks, &control, false);
     pumped_list(&mut next);
     assert_eq!(next.kept().iter().map(|k| k.name.as_str()).collect::<Vec<_>>(), ["Plant"]);
+}
+
+/// A kept folder removed goes from the disk, then from the list, and lets its lock go; one open
+/// here or in another tab stays.
+#[test]
+fn a_kept_folder_removed_goes_from_the_disk_and_the_list() {
+    let (disk, locks, control) = (Arc::new(MemoryFs::new()), Rc::default(), Rc::default());
+    let mut p = tab(&disk, &locks, &control, false);
+    pumped_list(&mut p);
+    p.copy_in("Plant.oecproj", picked_folder("Plant")).unwrap();
+    let Event::Opened(opened) = pumped(&mut p) else { panic!("not opened") };
+    p.sync();
+    p.pump();
+    let kept = p.kept().pop().expect("listed");
+    let settle = |p: &mut BrowserProjects| (0..6).for_each(|_| assert!(p.pump().is_none()));
+    assert!(p.in_use(&opened.manifest));
+    p.remove(&kept).unwrap();
+    settle(&mut p);
+    assert!(disk.is_file(&opened.manifest), "open here: it stays");
+    let mut other = tab(&disk, &locks, &control, false);
+    pumped_list(&mut other);
+    other.remove(&kept).unwrap();
+    settle(&mut other);
+    assert_eq!(other.take_failures().len(), 1, "open in another tab");
+    assert!(disk.is_file(&opened.manifest) && other.kept().len() == 1);
+    p.close();
+    settle(&mut p);
+    p.remove(&kept).unwrap();
+    assert!(p.in_use(&opened.manifest), "not opened meanwhile");
+    settle(&mut p);
+    assert!(p.take_failures().is_empty() && p.kept().is_empty() && !p.in_use(&opened.manifest));
+    assert!(disk.files().is_empty(), "{:?}", disk.files());
+    assert!(locks.borrow().is_empty());
+    assert!(p.remove(&Kept { manifest: "/openecraft/autosave/project.oecproj".into(), ..kept }).is_err(), "only folders kept");
+}
+
+/// What the session folds after the frame's pump is handed to the worker at once, and a list
+/// still read takes its answer all the same.
+#[test]
+fn a_fold_is_handed_to_the_worker_without_another_pump() {
+    let (disk, held) = (Arc::new(MemoryFs::new()), Rc::new(Cell::new(true)));
+    let mut p = projects(&disk, &held);
+    p.sync();
+    pumped_list(&mut p);
+    p.copy_in("Plant.oecproj", picked_folder("Plant")).unwrap();
+    let Event::Opened(opened) = pumped(&mut p) else { panic!("not opened") };
+    opened.fs.write(&opened.manifest, b"folded").unwrap();
+    p.send();
+    assert_eq!(disk.read(&opened.manifest).unwrap(), b"folded");
 }
 
 /// The copy counts as saved, and is listed, only once the worker made its files: a folder

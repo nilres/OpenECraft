@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Bod 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Starý výkres jako grafika na nové stránce schématu (čáry, oblouky, texty, bloky)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Otevřený elektrotechnický CAE editor v duchu EPLAN Electric P8.
 Another gesture for the same function	Další gesto pro stejnou funkci
+Another tab of the browser edits this project – read only	Tento projekt upravuje jiná karta prohlížeče – jen pro čtení
+Another tab of the browser holds the folder	Složku drží jiná karta prohlížeče
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Další varianta existujícího makra s tímto názvem (např. B), volitelná při vkládání
 Answer the open question first, then drop the project again	Nejprve odpovězte na otevřenou otázku, potom projekt přetáhněte znovu
 Any project file: its settings, forms, structure, potentials and pages start the new project	Libovolný projektový soubor: jeho nastavení, formuláře, struktura, potenciály a stránky tvoří základ nového projektu
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Výchozí nas
 Project file	Projektový soubor
 Project file…	Soubor projektu…
 Project folder	Složka projektu
+Project folders you open in the browser are kept here.	Zde se uchovávají složky projektů, které otevřete v prohlížeči.
 Project information	Informace o projektu
 Project of another program	Projekt jiného programu
 Project on the project server	Projekt na serveru projektů
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Server projektů: {} / Proj
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Texty projektu (texty funkcí, popisy stránek, volné texty, popisy) se píší ve zdrojovém jazyce; slovník je překládá řádek po řádku. Výkazy a rohová razítka se řídí výstupním jazykem.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekty od prvního obvodu po celé zařízení, každý ukazuje více funkcí
+Projects in the browser	Projekty v prohlížeči
 Projects on the project server {}	Projekty na serveru projektů {}
 Projects on the server	Projekty na serveru
 Properties…	Vlastnosti…
@@ -2282,6 +2286,7 @@ Remove all control points	Odstranit všechny průchozí body
 Remove control point	Odstranit průchozí bod
 Remove from cable	Odebrat z kabelu
 Remove from harness	Odebrat ze svazku
+Remove from the browser	Odebrat z prohlížeče
 Remove from the group	Odebrat ze skupiny
 Remove from the harness	Odebrat z kabelového svazku
 Remove from the list	Odebrat ze seznamu
@@ -2303,6 +2308,7 @@ Remove unused	Odebrat nepoužívané
 Remove unused entries	Odebrat nepoužívané položky
 Remove unused project parts	Odebrat nepoužité artikly projektu
 Remove {}	Odebrat: {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Odebrat {} z prohlížeče? Kopie uložená v prohlížeči se odstraní i se změnami, které v ní byly provedeny; nelze to vrátit zpět.
 Remove {} old marks	Odebrat staré značky ({})
 Removes the definitions no page or device uses	Odebere definice, které nepoužívá žádná stránka ani přístroj
 Removes the mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Asistent chce změnit projekt: {}
 The band of 500 mm around the task area, as far as it lies in the room	Pás 500 mm kolem oblasti zrakového úkolu, pokud leží v místnosti
 The baselines changed meanwhile	Základní verze se mezitím změnily
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Prohlížeč neuchovává soubor nastavení: jméno a poslední projekty si ponechávají výchozí hodnotu programu; počet kroků zpět pochází z projektu nebo z výchozí hodnoty programu.
+The browser's file system cannot be used	Souborový systém prohlížeče nelze použít
 The change request is gone	Požadavek na změnu už neexistuje
 The changes are written in English.	Změny jsou popsány anglicky.
 The check warns about cable ducts filled above this level	Kontrola upozorní na kabelové kanály zaplněné nad tuto mez
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Soubor se nepodařilo importovat jako artikly.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Soubor nemá žádný z formátů, ze kterých se artikly načítají: CSV, JSON, BMEcat, EPLAN XML, EDZ nebo balíček ZIP konfigurátoru skříní.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	První hlavní funkce a box zařízení, ne seznam všech; pomocné kontakty hlavní funkce jsou vždy uvedeny
+The folder holds no project folder (.oecproj file).	Složka neobsahuje žádnou složku projektu (soubor .oecproj).
+The folder holds several project folders: choose the folder of one of them.	Složka obsahuje několik složek projektů: vyberte složku jednoho z nich.
 The format changed while this dialog was open. Reopen it to edit the format.	Formát se změnil, když byl tento dialog otevřený. Otevřete ho znovu a upravte formát.
 The format is empty: add its first part.	Formát je prázdný: přidejte jeho první část.
 The glare rating of the luminaires at the seat where they glare most	Hodnocení oslnění od svítidel na místě, kde oslňují nejvíce
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Projekt nelze obnov
 The project data is locked by {}: the properties cannot be changed now.	Data projektu zamkl uživatel {}: vlastnosti nyní nelze změnit.
 The project data of {} is locked by {}: nothing can be copied into it.	Data projektu {} jsou uzamčena uživatelem {}: nelze do něj nic kopírovat.
 The project database needs the desktop version: the browser cannot search folders.	Databáze projektů vyžaduje desktopovou verzi: prohlížeč nemůže prohledávat složky.
+The project folder could not be opened in the browser.	Složku projektu se v prohlížeči nepodařilo otevřít.
+The project folder could not be written: {}	Složku projektu se nepodařilo zapsat: {}
 The project folder has a new project ID	Složka projektu má nové ID projektu
 The project has no reference drawings	Projekt nemá žádné referenční výkresy
 The project has no rooms	Projekt nemá žádné místnosti
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} nejsou projekty: přetáhněte projektový soubor nebo složku, abyste jej otevřeli
 {} at {}, {}	{} v {}, {}
 {} attached to {}	{} připojena k {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} patří do složky projektu. Vyberte tuto složku: prohlížeč požádá o čtení jejích souborů, uchová kopii projektu ve svém souborovém systému a otevře ji tam. Složka ve vašem počítači zůstane beze změny.
 {} bundles, {} branch points	Svazky: {}, body odbočení: {}
 {} bundles, {} branch points, {} cable ties	Svazky: {}, body odbočení: {}, stahovací pásky: {}
 {} bus cables created	Vytvořeno sběrnicových kabelů: {}
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} rohů, {} m², obvod {} m
 {} could not be imported as parts.	{} se nepodařilo importovat jako artikly.
 {} could not be imported.	{} se nepodařilo importovat.
+{} could not be removed from the browser: {}	{} se nepodařilo odebrat z prohlížeče: {}
 {} details	Podrobnosti: {}
 {} device descriptions imported	Importováno popisů zařízení: {}
 {} devices	Přístroje: {}
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} v nouzovém provozu
 {} in {}	{} v {}
 {} installation plan pages added	Přidané stránky instalačního plánu: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} se upravuje v jiné kartě prohlížeče: zde se zobrazuje jen pro čtení.
 {} is in the schematic	{} je ve schématu
 {} is in the schematic: cable {} from {}	{} je ve schématu: kabel {} od {}
+{} is kept in the browser and saved with every change.	{} se uchovává v prohlížeči a ukládá se při každé změně.
 {} is neither in the parts database nor on the parts server	{} není v databázi artiklů ani na serveru artiklů
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} není projektový soubor: přetáhněte projektový soubor (.oec, .oecz), abyste jej otevřeli; složka se otevírá přes Soubor › Otevřít
+{} is not a project kept in the browser	{} není projekt uchovávaný v prohlížeči
 {} is not a project: drop a project file or folder to open it	{} není projekt: přetáhněte projektový soubor nebo složku, abyste jej otevřeli
 {} is not an enclosure: only enclosures can be dropped here	{} není skříň: sem lze pustit jen skříně
 {} is not available now	{} teď není k dispozici

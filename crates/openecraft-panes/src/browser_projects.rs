@@ -72,6 +72,14 @@ struct Listing {
     mark: u64,
 }
 
+/// A kept folder to be removed: locked and loaded, then emptied in its mirror.
+struct Removal {
+    name: String,
+    folder: Folder,
+    /// Its files were removed in the mirror; the worker follows.
+    made: bool,
+}
+
 /// How an opening ended.
 pub enum Event {
     Opened(Box<Opened>),
@@ -228,6 +236,8 @@ pub struct BrowserProjects {
     failures: Vec<String>,
     /// The lines of the list of folders copied in, waiting for their folder to be on the disk.
     listing: Vec<Listing>,
+    /// The folders being removed ([`BrowserProjects::remove`]).
+    removing: Vec<Removal>,
     /// The list was asked for once more after it could not be read.
     relisted: bool,
 }
@@ -248,7 +258,7 @@ impl BrowserProjects {
     /// The projects with the workers `start` gives; the list is asked for at once.
     pub fn with_workers(mut start: Starter) -> Option<BrowserProjects> {
         let list = Folder::start(start()?, PathBuf::from(LIST), false);
-        Some(BrowserProjects { start, list: Some(list), opening: None, open: None, again: None, closing: Vec::new(), failures: Vec::new(), listing: Vec::new(), relisted: false })
+        Some(BrowserProjects { start, list: Some(list), opening: None, open: None, again: None, closing: Vec::new(), failures: Vec::new(), listing: Vec::new(), removing: Vec::new(), relisted: false })
     }
 
     /// The list of kept projects was read.
@@ -304,6 +314,68 @@ impl BrowserProjects {
         Ok(())
     }
 
+    /// The kept folder of `manifest` is open, closing, being opened or being removed here.
+    pub fn in_use(&self, manifest: &Path) -> bool {
+        let opening = self.opening.iter().map(|o| &o.folder);
+        let removing = self.removing.iter().map(|r| &r.folder);
+        self.open.iter().chain(&self.closing).chain(opening).chain(removing).any(|f| Some(f.dir.as_path()) == manifest.parent())
+    }
+
+    /// Removes a kept folder from the private file system and then its line from the list; it
+    /// cannot be undone. One in use here ([`BrowserProjects::in_use`]) stays; a failure, also that
+    /// another tab has it open, is told by [`BrowserProjects::take_failures`].
+    pub fn remove(&mut self, kept: &Kept) -> Result<(), String> {
+        let manifest = Path::new(&kept.manifest);
+        let dir = manifest.parent().filter(|dir| dir.parent() == Some(Path::new(ROOT))).ok_or_else(|| tr_fmt!("{} is not a project kept in the browser", manifest.display()))?;
+        if self.in_use(manifest) {
+            return Ok(());
+        }
+        let started = (self.start)().ok_or_else(no_worker)?;
+        self.removing.push(Removal { name: kept.name.clone(), folder: Folder::start(started, dir.to_path_buf(), true), made: false });
+        Ok(())
+    }
+
+    /// Goes on with the folders being removed; the line of one goes once its worker removed it.
+    fn remove_made(&mut self) {
+        let (failures, mut gone) = (&mut self.failures, Vec::new());
+        self.removing.retain_mut(|r| {
+            let done = if r.made {
+                r.folder.sync();
+                r.folder.unconfirmed().map(|waiting| !waiting)
+            } else {
+                match r.folder.pump() {
+                    None => return true,
+                    Some(Ok(true)) => {
+                        r.made = true;
+                        let removed = remove_tree(&*r.folder.mirror, &r.folder.dir).map_err(|e| openecraft_i18n::io_error(&e));
+                        r.folder.sync();
+                        removed.map(|()| false)
+                    }
+                    Some(Ok(false)) => Err(tr("Another tab of the browser holds the folder").to_string()),
+                    Some(Err(why)) => Err(why),
+                }
+            };
+            match done {
+                Ok(false) => true,
+                Ok(true) => {
+                    gone.push(line_of(&r.folder.dir));
+                    false
+                }
+                Err(why) => {
+                    failures.push(tr_fmt!("{} could not be removed from the browser: {}", r.name, why));
+                    false
+                }
+            }
+        });
+        if let Some(list) = self.list.as_ref().filter(|l| !gone.is_empty() && matches!(l.stage, Stage::Ready { .. })) {
+            for line in gone {
+                // Without its folder a line left over only fails to open.
+                let _ = list.mirror.remove_file(&line);
+            }
+            list.sync();
+        }
+    }
+
     /// An opening is under way.
     pub fn opening(&self) -> bool {
         self.opening.is_some() || self.again.is_some()
@@ -321,14 +393,15 @@ impl BrowserProjects {
             open.sync();
         }
         self.close_made();
+        self.remove_made();
         self.write_listing();
         if let Some(manifest) = self.again.take() {
             let open = self.open.as_ref()?;
             let fs: Fs = open.mirror.clone();
             // The changes of the session before that the worker has not made yet are waited for anew.
             let written = Some(FileSystem::barrier(&*open.mirror));
-            return Some(match ProjectFolderStore::open_in(&fs, &manifest).and_then(|store| store.load()) {
-                Ok(loaded) => Event::Opened(Box::new(Opened { project: loaded.project, manifest, fs, read_only: false, written })),
+            return Some(match read(&fs, &manifest) {
+                Ok(project) => Event::Opened(Box::new(Opened { project, manifest, fs, read_only: false, written })),
                 Err(why) => Event::Failed(why),
             });
         }
@@ -342,17 +415,17 @@ impl BrowserProjects {
         };
         let Opening { folder, manifest, copy } = self.opening.take()?;
         let fs: Fs = folder.mirror.clone();
-        let read = match copy {
+        let opened = match copy {
             Some(_) if !held => Err(tr("Another tab of the browser holds the folder").to_string()),
             Some((name, files)) => self.write_copy(&folder.mirror, &folder.dir, &name, &manifest, files).map(Some),
             None => Ok(None),
         }
-        .and_then(|copied| Ok((copied, ProjectFolderStore::open_in(&fs, &manifest).and_then(|store| store.load())?)));
+        .and_then(|copied| Ok((copied, read(&fs, &manifest)?)));
         folder.sync();
-        Some(match read {
-            Ok((written, loaded)) => {
+        Some(match opened {
+            Ok((written, project)) => {
                 self.keep_open(folder);
-                Event::Opened(Box::new(Opened { project: loaded.project, manifest, fs, read_only: !held, written }))
+                Event::Opened(Box::new(Opened { project, manifest, fs, read_only: !held, written }))
             }
             Err(why) => Event::Failed(why),
         })
@@ -371,7 +444,7 @@ impl BrowserProjects {
         }
         let mark = mirror.barrier();
         let kept = Kept { name: name.to_string(), manifest: openecraft_core::fsys::mirror::wire(manifest).map_err(failed)?, kept: mirror.now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64) };
-        let file = Path::new(LIST).join(format!("{}.json", dir.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()));
+        let file = line_of(dir);
         let json = serde_json::to_vec_pretty(&kept).map_err(|e| e.to_string())?;
         self.listing.push(Listing { file, json, fs: mirror.clone(), mark });
         Ok(mark)
@@ -401,13 +474,22 @@ impl BrowserProjects {
         list.sync();
     }
 
+    /// Hands the changes made since to the worker of the open folder: after a fold, which no frame
+    /// may follow for a while.
+    pub fn send(&self) {
+        if let Some(open) = self.open.as_ref().filter(|open| open.writes()) {
+            open.worker.send(&open.mirror);
+        }
+    }
+
     /// Hands the changes of the open folder to its worker and takes its answers (every frame;
     /// [`BrowserProjects::pump`] does it too).
     pub fn sync(&self) {
         if let Some(open) = &self.open {
             open.sync();
         }
-        if let Some(list) = &self.list {
+        // Not while the list is read: its answer is for `pump`.
+        if let Some(list) = self.list.as_ref().filter(|_| self.listed()) {
             list.sync();
         }
         for folder in &self.closing {
@@ -469,6 +551,29 @@ fn no_worker() -> String {
     tr("The browser's file system cannot be used").to_string()
 }
 
+/// The project of the kept folder of `manifest`: without the open cache, until the times of the
+/// files are checked in browsers, and the daily backup, which nobody could reach there.
+fn read(fs: &Fs, manifest: &Path) -> Result<Project, String> {
+    ProjectFolderStore::open_in(fs, manifest)?.without_copies().load().map(|loaded| loaded.project)
+}
+
+/// The file of the list for the kept folder `dir`.
+fn line_of(dir: &Path) -> PathBuf {
+    Path::new(LIST).join(format!("{}.json", dir.file_name().map(|n| n.to_string_lossy()).unwrap_or_default()))
+}
+
+/// Removes the folder `dir` with everything in it.
+fn remove_tree(fs: &dyn FileSystem, dir: &Path) -> std::io::Result<()> {
+    for entry in fs.list(dir)? {
+        if entry.stat.is_dir {
+            remove_tree(fs, &entry.path)?;
+        } else {
+            fs.remove_file(&entry.path)?;
+        }
+    }
+    fs.remove_dir(dir)
+}
+
 /// A name for a folder of [`ROOT`]: letters, digits, `-` and `_` of `name`.
 fn slug(name: &str) -> String {
     let slug: String = name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).take(40).collect();
@@ -482,10 +587,12 @@ fn slug(name: &str) -> String {
 /// The files of the project folder among `paths` (every path below a folder the browser
 /// handed over, separated by `/`): its manifest first (the one named `manifest_name` at the
 /// top, else the top one), then the files of its folder, each with its index in `paths` and
-/// its name in the folder. Hidden folders (`.git`, `.cache`) are left out.
+/// its name in the folder. Hidden folders (`.git`, `.cache`) and what git ignores in a project
+/// folder (the journal with its lock, the output, the daily backup) are left out.
 pub fn picked_files(manifest_name: &str, paths: &[String]) -> Result<Vec<(usize, String)>, String> {
     let file_name = |path: &str| path.rsplit('/').next().unwrap_or(path).to_string();
     let hidden = |path: &str| path.split('/').any(|part| part.starts_with('.'));
+    let of_the_computer = |name: &str| name.starts_with("journal/") || name.starts_with("output/") || name == "backup.oecz";
     let manifests: Vec<usize> = (0..paths.len()).filter(|&at| layout::is_manifest(Path::new(&paths[at])) && !hidden(&paths[at])).collect();
     let top = manifests.iter().map(|&at| paths[at].matches('/').count()).min().ok_or_else(|| tr("The folder holds no project folder (.oecproj file).").to_string())?;
     let at_top: Vec<usize> = manifests.into_iter().filter(|&at| paths[at].matches('/').count() == top).collect();
@@ -497,7 +604,7 @@ pub fn picked_files(manifest_name: &str, paths: &[String]) -> Result<Vec<(usize,
     let dir = paths[at].rsplit_once('/').map(|(dir, _)| format!("{dir}/")).unwrap_or_default();
     let mut picked = vec![(at, file_name(&paths[at]))];
     for (i, path) in paths.iter().enumerate() {
-        if let Some(name) = path.strip_prefix(&dir).filter(|name| i != at && !hidden(name) && !name.is_empty()) {
+        if let Some(name) = path.strip_prefix(&dir).filter(|name| i != at && !hidden(name) && !of_the_computer(name) && !name.is_empty()) {
             picked.push((i, name.to_string()));
         }
     }

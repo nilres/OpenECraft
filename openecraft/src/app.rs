@@ -353,6 +353,8 @@ pub struct App {
     browser: Option<crate::browser_projects::BrowserProjects>,
     /// The project is a folder of the browser's file system another tab edits: shown, not saved.
     browser_read_only: bool,
+    /// The project kept in the browser the user is asked about before it is removed.
+    browser_remove: Option<crate::browser_projects::Kept>,
     /// The timer of the automatic save to the project server.
     server_auto: crate::server_save::Auto,
     /// Ribbon: active tab, customisation, key tips.
@@ -740,6 +742,7 @@ impl App {
             autosave,
             browser,
             browser_read_only: false,
+            browser_remove: None,
             server_auto: crate::server_save::Auto::default(),
             ribbon,
             backstage: None,
@@ -1412,6 +1415,15 @@ impl App {
         for parked in &mut self.parked {
             parked.session.fold_committed();
         }
+        self.send_to_browser();
+    }
+
+    /// Hands what was folded into a folder kept in the browser to its worker at once: the next
+    /// frame may be long after.
+    fn send_to_browser(&self) {
+        if let Some(browser) = &self.browser {
+            browser.send();
+        }
     }
 
     /// Commits finished edits as one undo step and tells what the commit noted; returns
@@ -1434,6 +1446,7 @@ impl App {
         if let Some(wait) = waits.min() {
             ctx.request_repaint_after(wait);
         }
+        self.send_to_browser();
         self.tell_session_notes(ctx);
         can_commit
     }

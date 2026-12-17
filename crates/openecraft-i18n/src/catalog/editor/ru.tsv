@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	То
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Старый чертёж как графика на новом листе схемы (линии, дуги, тексты, блоки)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Открытый электротехнический САПР-редактор в духе EPLAN Electric P8.
 Another gesture for the same function	Ещё один жест для той же функции
+Another tab of the browser edits this project – read only	Этот проект редактируется в другой вкладке браузера – только чтение
+Another tab of the browser holds the folder	Папка занята другой вкладкой браузера
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Ещё один вариант существующего макроса с этим именем (например, B), выбирается при вставке
 Answer the open question first, then drop the project again	Сначала ответьте на открытый вопрос, затем снова перетащите проект
 Any project file: its settings, forms, structure, potentials and pages start the new project	Любой файл проекта: его настройки, формы, структура, потенциалы и листы становятся основой нового проекта
@@ -2180,6 +2182,7 @@ Project default; pages can choose their own in the page properties	Значен�
 Project file	Файл проекта
 Project file…	Файл проекта…
 Project folder	Папка проекта
+Project folders you open in the browser are kept here.	Здесь хранятся папки проектов, которые вы открываете в браузере.
 Project information	Сведения о проекте
 Project of another program	Проект другой программы
 Project on the project server	Проект на сервере проектов
@@ -2193,6 +2196,7 @@ Project server: {} / Project: {} – connection lost	Сервер проекто
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Тексты проекта (тексты функций, описания листов, свободные тексты, описания) пишутся на исходном языке; словарь переводит их построчно. Отчёты и основные надписи следуют языку вывода.
 Project: {}	Проект: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Проекты от первой цепи до целой установки, каждый показывает больше функций
+Projects in the browser	Проекты в браузере
 Projects on the project server {}	Проекты на сервере проектов {}
 Projects on the server	Проекты на сервере
 Properties…	Свойства…
@@ -2281,6 +2285,7 @@ Remove all control points	Удалить все опорные точки
 Remove control point	Удалить опорную точку
 Remove from cable	Удалить из кабеля
 Remove from harness	Удалить из жгута
+Remove from the browser	Удалить из браузера
 Remove from the group	Удалить из группы
 Remove from the harness	Удалить из жгута
 Remove from the list	Удалить из списка
@@ -2302,6 +2307,7 @@ Remove unused	Удалить неиспользуемые
 Remove unused entries	Удалить неиспользуемые записи
 Remove unused project parts	Удалить неиспользуемые изделия проекта
 Remove {}	Удалить: {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Удалить {} из браузера? Хранящаяся там копия будет удалена вместе с внесёнными в неё изменениями; это нельзя отменить.
 Remove {} old marks	Удалить старые отметки ({})
 Removes the definitions no page or device uses	Удаляет определения, которые не используются ни одним листом или устройством
 Removes the mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
@@ -2883,6 +2889,7 @@ The assistant wants to change the project: {}	Помощник хочет изм
 The band of 500 mm around the task area, as far as it lies in the room	Полоса 500 mm вокруг рабочей зоны, насколько она лежит в помещении
 The baselines changed meanwhile	Базовые версии тем временем изменились
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Браузер не хранит файл настроек: имя и последние проекты сохраняют значение программы по умолчанию; число шагов отмены берётся из проекта или из значения программы по умолчанию.
+The browser's file system cannot be used	Файловую систему браузера нельзя использовать
 The change request is gone	Запроса на изменение больше нет
 The changes are written in English.	Изменения описаны на английском языке.
 The check warns about cable ducts filled above this level	Проверка предупреждает о кабельных каналах, заполненных сверх этого уровня
@@ -2921,6 +2928,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Не удалось импортировать файл как изделия.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Файл не относится ни к одному из форматов, из которых читаются изделия: CSV, JSON, BMEcat, EPLAN XML, EDZ или ZIP-пакет конфигуратора корпусов.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Первая главная функция и блок устройства, а не список всех; вспомогательные контакты главной функции перечисляются всегда
+The folder holds no project folder (.oecproj file).	В папке нет папки проекта (файла .oecproj).
+The folder holds several project folders: choose the folder of one of them.	В папке несколько папок проектов: выберите папку одного из них.
 The format changed while this dialog was open. Reopen it to edit the format.	Формат изменился, пока это окно было открыто. Откройте его снова, чтобы изменить формат.
 The format is empty: add its first part.	Формат пуст: добавьте его первую часть.
 The glare rating of the luminaires at the seat where they glare most	Оценка блескости светильников на месте, где они слепят сильнее всего
@@ -3017,6 +3026,8 @@ The project could not be restored to before this request: {}	Не удалось
 The project data is locked by {}: the properties cannot be changed now.	Данные проекта заблокированы пользователем {}: свойства сейчас изменить нельзя.
 The project data of {} is locked by {}: nothing can be copied into it.	Данные проекта {} заблокированы пользователем {}: в него ничего нельзя скопировать.
 The project database needs the desktop version: the browser cannot search folders.	Для базы данных проектов требуется настольная версия: браузер не может просматривать папки.
+The project folder could not be opened in the browser.	Не удалось открыть папку проекта в браузере.
+The project folder could not be written: {}	Не удалось записать папку проекта: {}
 The project folder has a new project ID	У папки проекта новый ID проекта
 The project has no reference drawings	В проекте нет опорных чертежей
 The project has no rooms	В проекте нет помещений
@@ -3529,6 +3540,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} не являются проектами: перетащите файл или папку проекта, чтобы открыть его
 {} at {}, {}	{} в {}, {}
 {} attached to {}	{} пристроен к {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} относится к папке проекта. Выберите эту папку: браузер попросит разрешения прочитать её файлы, сохранит копию проекта в своей файловой системе и откроет её там. Папка на вашем компьютере останется без изменений.
 {} bundles, {} branch points	Пучков: {}, точек ответвления: {}
 {} bundles, {} branch points, {} cable ties	Пучков: {}, точек ответвления: {}, кабельных стяжек: {}
 {} bus cables created	Создано шинных кабелей: {}
@@ -3563,6 +3575,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} углов, {} м², периметр {} м
 {} could not be imported as parts.	Не удалось импортировать {} как изделия.
 {} could not be imported.	Не удалось импортировать {}.
+{} could not be removed from the browser: {}	Не удалось удалить {} из браузера: {}
 {} details	{} – подробности
 {} device descriptions imported	Импортировано описаний устройств: {}
 {} devices	Устройства: {}
@@ -3602,10 +3615,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} в аварийном режиме
 {} in {}	{} в {}
 {} installation plan pages added	Добавлено листов плана инсталляции: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} редактируется в другой вкладке браузера: здесь проект показан только для чтения.
 {} is in the schematic	{} есть на схеме
 {} is in the schematic: cable {} from {}	{} на схеме: кабель {} от {}
+{} is kept in the browser and saved with every change.	{} хранится в браузере и сохраняется при каждом изменении.
 {} is neither in the parts database nor on the parts server	{} нет ни в базе данных изделий, ни на сервере изделий
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} не является файлом проекта: перетащите файл проекта (.oec, .oecz), чтобы открыть его; папка открывается через Файл › Открыть
+{} is not a project kept in the browser	{} – не проект, хранящийся в браузере
 {} is not a project: drop a project file or folder to open it	{} не является проектом: перетащите файл или папку проекта, чтобы открыть его
 {} is not an enclosure: only enclosures can be dropped here	{} не является корпусом: сюда можно перетаскивать только корпуса
 {} is not available now	{} сейчас недоступно

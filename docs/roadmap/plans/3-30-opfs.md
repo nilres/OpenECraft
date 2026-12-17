@@ -504,15 +504,33 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
   mirror never sent; the folder opened again waiting for its worker and told its failure; a folder
   replaced keeping its lock and telling its failure. **Not run in a browser**: all of it.
 
+### As built (on master, the third review of the editor's project folders)
+
+- **Folds** (#782): a kept folder gets the files of an edit with a fold, as on the desktop, and its line of the
+  journal at once. The journal starts by itself with the folder (inline on a file system of its own), so
+  `Session::journal` is gone. A fold counts as saved once its changes are confirmed; a change the worker could
+  not make ends the folds of the folder (the mirror refuses every later one), and *File › Save* downloads the
+  project then.
+- **The folder open before is folded before the next one opens**: its worker goes with the opening, and a later
+  fold would have reached a mirror nobody reads. What is folded is handed to the worker in the same frame.
+- **Nothing waits in the browser**: the lock of the library history and a fold are tried once on a file system
+  of its own (`thread::sleep` panics on `wasm32-unknown-unknown`).
+- **No open cache and no daily backup** in a kept folder (`ProjectFolderStore::without_copies`), as for the
+  autosave: the cache until `lastModified` is checked in browsers. A copy leaves out what git ignores in a
+  project folder (`journal/`, `output/`, `backup.oecz`).
+- **Removing a kept folder** (`BrowserProjects::remove`): asked about first, under the lock of the folder, so one
+  open here or in another tab stays; its line of the list goes last.
+
 ### Left after the editor's project folders
 
 - **Reopening at the start**: a project of OPFS restored by the autosave keeps its file name but is not
   opened on its mirror again; *File › Settings › On startup* and the recent list do not reopen it.
-- **Removing a kept folder** from the list and from OPFS, and saving a kept folder back to the folder it came
-  from (a download as an archive works today).
+- **Saving a kept folder back** to the folder it came from (a download as an archive works today).
+- **A copy cut short** (the page closed, the quota reached) leaves an unlisted folder below
+  `/openecraft/projects`; nothing removes it yet.
 - **A command** of its own for the list (it sits on File › Open project as the recent projects do).
-- **The journal's folding and replay** (3.26 PR 2 and 3): until then the journal of a kept folder grows with
-  every step; the desktop does not journal yet.
+- **The journal's replay** (3.26 PR 3): a page closed before the fold (up to 2 seconds after the last edit, 10
+  while edits keep coming) leaves these edits in the journal only.
 - **A worker shared** by the folders of a page instead of one per folder, and the mirror of a folder closed
   dropped from memory.
 - **A read-only tab and the assistant**: the assistant's and the MCP endpoint's commands still change the

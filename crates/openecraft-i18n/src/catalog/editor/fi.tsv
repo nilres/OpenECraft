@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Katk
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Vanha piirustus grafiikkana uudella piirikaaviosivulla (viivat, kaaret, tekstit, lohkot)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Avoin sähkösuunnittelun CAE-editori EPLAN Electric P8:n hengessä.
 Another gesture for the same function	Toinen ele samalle toiminnolle
+Another tab of the browser edits this project – read only	Selaimen toinen välilehti muokkaa tätä projektia – vain luku
+Another tab of the browser holds the folder	Selaimen toinen välilehti pitää kansiota varattuna
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Toinen muunnelma olemassa olevasta samannimisestä makrosta (esim. B), valitaan lisättäessä
 Answer the open question first, then drop the project again	Vastaa ensin avoimeen kysymykseen ja pudota sitten projekti uudelleen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Mikä tahansa projektitiedosto: sen asetukset, lomakkeet, rakenne, potentiaalit ja sivut aloittavat uuden projektin
@@ -2202,6 +2204,7 @@ Project default; pages can choose their own in the page properties	Projektin ole
 Project file	Projektitiedosto
 Project file…	Projektitiedosto…
 Project folder	Projektikansio
+Project folders you open in the browser are kept here.	Selaimessa avaamasi projektikansiot säilytetään täällä.
 Project information	Projektin tiedot
 Project of another program	Toisen ohjelman projekti
 Project on the project server	Projekti projektipalvelimella
@@ -2215,6 +2218,7 @@ Project server: {} / Project: {} – connection lost	Projektipalvelin: {} / Proj
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projektin tekstit (toimintotekstit, sivujen kuvaukset, vapaat tekstit, kuvaukset) kirjoitetaan lähdekielellä; sanakirja kääntää ne rivi riviltä. Raportit ja nimiöt noudattavat tulostekieltä.
 Project: {}	Projekti: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekteja ensimmäisestä piiristä kokonaiseen laitokseen, kukin näyttää enemmän toiminnoista
+Projects in the browser	Projektit selaimessa
 Projects on the project server {}	Projektipalvelimen {} projektit
 Projects on the server	Palvelimen projektit
 Properties…	Ominaisuudet…
@@ -2304,6 +2308,7 @@ Remove all control points	Poista kaikki ohjauspisteet
 Remove control point	Poista ohjauspiste
 Remove from cable	Poista kaapelista
 Remove from harness	Poista johtosarjasta
+Remove from the browser	Poista selaimesta
 Remove from the group	Poista ryhmästä
 Remove from the harness	Poista johtosarjasta
 Remove from the list	Poista luettelosta
@@ -2325,6 +2330,7 @@ Remove unused	Poista käyttämättömät
 Remove unused entries	Poista käyttämättömät merkinnät
 Remove unused project parts	Poista käyttämättömät projektin osat
 Remove {}	Poista {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Poistetaanko {} selaimesta? Siellä säilytettävä kopio poistetaan siihen tehtyine muutoksineen; tätä ei voi kumota.
 Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
@@ -2914,6 +2920,7 @@ The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia:
 The band of 500 mm around the task area, as far as it lies in the room	500 mm:n kaista tehtäväalueen ympärillä, siltä osin kuin se on tilassa
 The baselines changed meanwhile	Lähtötasot ovat muuttuneet sillä välin
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Selain ei säilytä asetustiedostoa: nimi ja viimeisimmät projektit pitävät ohjelman oletuksen; kumoamisvaiheiden määrä tulee projektista tai ohjelman oletuksesta.
+The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi käyttää
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
@@ -2952,6 +2959,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Tiedostoa ei voitu tuoda osina.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Tiedosto ei ole missään muodoista, joista osia luetaan: CSV, JSON, BMEcat, EPLAN XML, EDZ tai kotelokonfiguraattorin ZIP-paketti.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Ensimmäinen päätoiminto ja laitelaatikko, ei luetteloa kaikista; päätoiminnon apukoskettimet luetellaan aina
+The folder holds no project folder (.oecproj file).	Kansiossa ei ole projektikansiota (.oecproj-tiedostoa).
+The folder holds several project folders: choose the folder of one of them.	Kansiossa on useita projektikansioita: valitse niistä yhden kansio.
 The format changed while this dialog was open. Reopen it to edit the format.	Muoto muuttui, kun tämä ikkuna oli auki. Avaa se uudelleen muokataksesi muotoa.
 The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäinen osa.
 The glare rating of the luminaires at the seat where they glare most	Valaisimien häikäisyluku paikalla, jossa ne häikäisevät eniten
@@ -3047,6 +3056,8 @@ The project could not be restored to before this request: {}	Projektia ei voitu 
 The project data is locked by {}: the properties cannot be changed now.	Projektin tiedot on lukinnut {}: ominaisuuksia ei voi nyt muuttaa.
 The project data of {} is locked by {}: nothing can be copied into it.	Projektin {} tiedot on lukinnut {}: siihen ei voi kopioida mitään.
 The project database needs the desktop version: the browser cannot search folders.	Projektitietokanta vaatii työpöytäversion: selain ei voi hakea kansioista.
+The project folder could not be opened in the browser.	Projektikansiota ei voitu avata selaimessa.
+The project folder could not be written: {}	Projektikansiota ei voitu kirjoittaa: {}
 The project folder has a new project ID	Projektikansiolla on uusi projektitunnus
 The project has no reference drawings	Projektissa ei ole viitepiirustuksia
 The project has no rooms	Projektissa ei ole tiloja
@@ -3573,6 +3584,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} eivät ole projekteja: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} at {}, {}	{} klo {}, {}
 {} attached to {}	{} liitetty koteloon {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} kuuluu projektikansioon. Valitse kyseinen kansio: selain pyytää lupaa lukea sen tiedostot, säilyttää projektin kopion omassa tiedostojärjestelmässään ja avaa sen siellä. Tietokoneesi kansio pysyy ennallaan.
 {} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} kuuluu jaettuun projektiin, joka on tiedostojen kansio. Valitse se kansio avataksesi projektin; selain kysyy luvan lukea sen tiedostot.
 {} bundles, {} branch points	{} nippua, {} haarautumispistettä
 {} bundles, {} branch points, {} cable ties	{} nippua, {} haarautumispistettä, {} nippusidettä
@@ -3608,6 +3620,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} kulmaa, {} m², piiri {} m
 {} could not be imported as parts.	Tiedostoa {} ei voitu tuoda osina.
 {} could not be imported.	Kohdetta {} ei voitu tuoda.
+{} could not be removed from the browser: {}	{}: poistaminen selaimesta epäonnistui: {}
 {} details	{} tiedot
 {} device descriptions imported	{} laitekuvausta tuotu
 {} devices	{} laitetta
@@ -3647,10 +3660,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} hätäkäytössä
 {} in {}	{} ({})
 {} installation plan pages added	Lisättyjä asennussuunnitelmasivuja: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} on muokattavana selaimen toisessa välilehdessä: täällä se näytetään vain luku -tilassa.
 {} is in the schematic	{} on kaaviossa
 {} is in the schematic: cable {} from {}	{} on kaaviossa: kaapeli {} kohteesta {}
+{} is kept in the browser and saved with every change.	{} säilytetään selaimessa ja tallennetaan jokaisen muutoksen yhteydessä.
 {} is neither in the parts database nor on the parts server	{} ei ole osatietokannassa eikä osapalvelimella
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} ei ole projektitiedosto: avaa projektitiedosto (.oec, .oecz) pudottamalla se; kansio avataan kohdasta Tiedosto › Avaa
+{} is not a project kept in the browser	{} ei ole selaimessa säilytettävä projekti
 {} is not a project: drop a project file or folder to open it	{} ei ole projekti: avaa projekti pudottamalla projektitiedosto tai -kansio
 {} is not an enclosure: only enclosures can be dropped here	{} ei ole kotelo: tähän voi pudottaa vain koteloita
 {} is not available now	{} ei ole nyt käytettävissä

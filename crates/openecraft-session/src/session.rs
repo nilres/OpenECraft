@@ -619,7 +619,13 @@ impl Session {
         self.copies.check(file_name.as_deref().filter(|_| self.fs.is_none()).map(std::path::Path::new));
         self.file_name = file_name;
         // Another project: a writer of its own (the lines of the one before are written as it goes).
-        self.writer.replace(editor_writer());
+        let mut writer = editor_writer();
+        if self.fs.is_some() {
+            // Nothing may wait in the browser (`thread::sleep` panics there): a lock held is tried
+            // again at the next fold.
+            writer.wait = std::time::Duration::ZERO;
+        }
+        self.writer.replace(writer);
         self.attach_store();
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
@@ -824,9 +830,17 @@ impl Session {
         self.fs.is_some()
     }
 
-    /// The project folder of `manifest` on the file system of the project file.
+    /// The folder could not be written: the last fold failed, or its file system lost a change.
+    pub fn folder_failed(&self) -> bool {
+        self.lost || self.fold_retry.is_some()
+    }
+
+    /// The project folder of `manifest` on the file system of the project file. One of its own has
+    /// no daily backup, which nobody could reach there, and no open cache until the times of its
+    /// files are checked in browsers (plan 3.30).
     fn folder(&self, manifest: &std::path::Path) -> Result<ProjectFolderStore, String> {
-        ProjectFolderStore::open_in(&self.file_system(), manifest)
+        let store = ProjectFolderStore::open_in(&self.file_system(), manifest)?;
+        Ok(if self.fs.is_some() { store.without_copies() } else { store })
     }
 
     /// What the journal of the folder has written, flushed and has on the disk for sure; none
@@ -1096,13 +1110,15 @@ impl Session {
         self.writer.follow(self.history.log(), openecraft_core::engine::Origin::Editor);
         self.writer.client = self.prj.client;
         let writer = &mut self.writer;
+        // No wait in the browser, see `replace_in`.
+        let retry = if self.fs.is_some() { fold::Retry { tries: 1, ..Default::default() } } else { fold::Retry::default() };
         let write = |mut store: ProjectFolderStore| {
             let stale = !checked && store.pages_stale(base)?;
             let changes = match &touched {
                 Some(set) if !stale => store.touched(base, committed, set)?,
                 _ => store.changes(Some(base), committed, stale)?,
             };
-            store.commit_folded(&changes, seq, &fold::Retry::default(), Some(writer))
+            store.commit_folded(&changes, seq, &retry, Some(writer))
         };
         match folder.map_err(fold::Stopped::from).and_then(write) {
             Ok(saved) => {

@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Een 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Een oude tekening als grafiek op een nieuwe schemapagina (lijnen, bogen, teksten, blokken)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Een open elektrische CAE-editor in de geest van EPLAN Electric P8.
 Another gesture for the same function	Nog een gebaar voor dezelfde functie
+Another tab of the browser edits this project – read only	Een ander tabblad van de browser bewerkt dit project – alleen-lezen
+Another tab of the browser holds the folder	Een ander tabblad van de browser houdt de map bezet
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Een andere variant van een bestaande macro met deze naam (bijv. B), te kiezen bij het invoegen
 Answer the open question first, then drop the project again	Beantwoord eerst de openstaande vraag en zet het project daarna opnieuw neer
 Any project file: its settings, forms, structure, potentials and pages start the new project	Elk projectbestand: de instellingen, formulieren, structuur, potentialen en pagina's ervan vormen het begin van het nieuwe project
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Projectstanda
 Project file	Projectbestand
 Project file…	Projectbestand…
 Project folder	Projectmap
+Project folders you open in the browser are kept here.	Projectmappen die u in de browser opent, worden hier bewaard.
 Project information	Projectinformatie
 Project of another program	Project van een ander programma
 Project on the project server	Project op de projectserver
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Projectserver: {} / Project
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projectteksten (functieteksten, paginabeschrijvingen, vrije teksten, beschrijvingen) worden in de brontaal geschreven; het woordenboek vertaalt ze regel voor regel. Rapporten en titelblokken volgen de uitvoertaal.
 Project: {}	Project: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projecten van een eerste stroomkring tot een hele installatie, elk toont meer van de functies
+Projects in the browser	Projecten in de browser
 Projects on the project server {}	Projecten op de projectserver {}
 Projects on the server	Projecten op de server
 Properties…	Eigenschappen…
@@ -2282,6 +2286,7 @@ Remove all control points	Alle steunpunten verwijderen
 Remove control point	Steunpunt verwijderen
 Remove from cable	Uit kabel verwijderen
 Remove from harness	Uit kabelboom verwijderen
+Remove from the browser	Uit de browser verwijderen
 Remove from the group	Uit de groep verwijderen
 Remove from the harness	Uit de kabelboom verwijderen
 Remove from the list	Uit de lijst verwijderen
@@ -2303,6 +2308,7 @@ Remove unused	Ongebruikte verwijderen
 Remove unused entries	Ongebruikte items verwijderen
 Remove unused project parts	Ongebruikte projectartikelen verwijderen
 Remove {}	{} verwijderen
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	{} uit de browser verwijderen? De kopie die daar wordt bewaard, wordt verwijderd met de wijzigingen erin; dit kan niet ongedaan worden gemaakt.
 Remove {} old marks	{} oude markeringen verwijderen
 Removes the definitions no page or device uses	Verwijdert de definities die door geen enkele pagina of geen enkel apparaat worden gebruikt
 Removes the mounting plane with everything mounted on it	Verwijdert het montagevlak met alles wat erop gemonteerd is
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	De assistent wil het project wijzi
 The band of 500 mm around the task area, as far as it lies in the room	De band van 500 mm rond het taakgebied, voor zover die in de ruimte ligt
 The baselines changed meanwhile	De baselines zijn intussen gewijzigd
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	De browser bewaart geen instellingenbestand: de naam en de recente projecten houden de programmastandaard; het aantal ongedaanmaakstappen komt uit het project of de programmastandaard.
+The browser's file system cannot be used	Het bestandssysteem van de browser kan niet worden gebruikt
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Het bestand kon niet als artikelen worden geïmporteerd.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Het bestand heeft geen van de formaten waaruit artikelen worden gelezen: CSV, JSON, BMEcat, EPLAN-XML, EDZ of het ZIP-pakket van een behuizingsconfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	De eerste hoofdfunctie en apparaatbox, geen lijst van alle; de hulpcontacten van een hoofdfunctie worden altijd vermeld
+The folder holds no project folder (.oecproj file).	De map bevat geen projectmap (.oecproj-bestand).
+The folder holds several project folders: choose the folder of one of them.	De map bevat meerdere projectmappen: kies de map van een ervan.
 The format changed while this dialog was open. Reopen it to edit the format.	De indeling is gewijzigd terwijl dit venster open was. Open het opnieuw om de indeling te bewerken.
 The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
 The glare rating of the luminaires at the seat where they glare most	De verblindingswaarde van de armaturen op de zitplaats waar ze het meest verblinden
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Het project kon nie
 The project data is locked by {}: the properties cannot be changed now.	De projectgegevens zijn vergrendeld door {}: de eigenschappen kunnen nu niet worden gewijzigd.
 The project data of {} is locked by {}: nothing can be copied into it.	De projectgegevens van {} zijn vergrendeld door {}: er kan niets naartoe worden gekopieerd.
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
+The project folder could not be opened in the browser.	De projectmap kon niet in de browser worden geopend.
+The project folder could not be written: {}	De projectmap kon niet worden geschreven: {}
 The project folder has a new project ID	De projectmap heeft een nieuwe project-ID
 The project has no reference drawings	Het project heeft geen referentietekeningen
 The project has no rooms	Het project heeft geen ruimtes
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} zijn geen projecten: zet een projectbestand of -map neer om het te openen
 {} at {}, {}	{} om {}, {}
 {} attached to {}	{} aangebouwd aan {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hoort bij een projectmap. Kies die map: de browser vraagt of hij de bestanden mag lezen, bewaart een kopie van het project in zijn eigen bestandssysteem en opent die daar. De map op uw computer blijft zoals ze is.
 {} bundles, {} branch points	{} bundels, {} aftakpunten
 {} bundles, {} branch points, {} cable ties	{} bundels, {} aftakpunten, {} kabelbinders
 {} bus cables created	{} buskabels gemaakt
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} hoeken, {} m², {} m omtrek
 {} could not be imported as parts.	{} kon niet als artikelen worden geïmporteerd.
 {} could not be imported.	{} kon niet worden geïmporteerd.
+{} could not be removed from the browser: {}	{} kon niet uit de browser worden verwijderd: {}
 {} details	{} details
 {} device descriptions imported	{} apparaatbeschrijvingen geïmporteerd
 {} devices	{} apparaten
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} in noodbedrijf
 {} in {}	{} in {}
 {} installation plan pages added	{} installatieplanpagina's toegevoegd
+{} is edited in another tab of the browser: it is shown read only here.	{} wordt in een ander tabblad van de browser bewerkt: hier wordt het alleen-lezen weergegeven.
 {} is in the schematic	{} staat in het schema
 {} is in the schematic: cable {} from {}	{} staat in het schema: kabel {} van {}
+{} is kept in the browser and saved with every change.	{} wordt in de browser bewaard en bij elke wijziging opgeslagen.
 {} is neither in the parts database nor on the parts server	{} staat niet in de artikeldatabase en niet op de artikelserver
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} is geen projectbestand: zet een projectbestand (.oec, .oecz) neer om het te openen; een map opent met Bestand › Openen
+{} is not a project kept in the browser	{} is geen project dat in de browser wordt bewaard
 {} is not a project: drop a project file or folder to open it	{} is geen project: zet een projectbestand of -map neer om het te openen
 {} is not an enclosure: only enclosures can be dropped here	{} is geen behuizing: hier kunnen alleen behuizingen worden neergezet
 {} is not available now	{} is nu niet beschikbaar

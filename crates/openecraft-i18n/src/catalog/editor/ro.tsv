@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Un p
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un desen vechi ca grafică pe o pagină de schemă nouă (linii, arce, texte, blocuri)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE electric deschis, în spiritul EPLAN Electric P8.
 Another gesture for the same function	Încă un gest pentru aceeași funcție
+Another tab of the browser edits this project – read only	O altă filă a browserului editează acest proiect – doar citire
+Another tab of the browser holds the folder	O altă filă a browserului folosește dosarul
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	O altă variantă a unui macro existent cu acest nume (de ex. B), aleasă la inserare
 Answer the open question first, then drop the project again	Răspundeți mai întâi la întrebarea deschisă, apoi plasați din nou proiectul
 Any project file: its settings, forms, structure, potentials and pages start the new project	Orice fișier de proiect: setările, formularele, structura, potențialele și paginile sale stau la baza noului proiect
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Valoare impli
 Project file	Fișier de proiect
 Project file…	Fișier de proiect…
 Project folder	Dosar de proiect
+Project folders you open in the browser are kept here.	Dosarele de proiect pe care le deschideți în browser sunt păstrate aici.
 Project information	Informații despre proiect
 Project of another program	Proiect al altui program
 Project on the project server	Proiect pe serverul de proiecte
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Server de proiecte: {} / Pr
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Textele proiectului (texte de funcție, descrieri de pagină, texte libere, descrieri) se scriu în limba sursă; dicționarul le traduce rând cu rând. Rapoartele și cartușele urmează limba de ieșire.
 Project: {}	Proiect: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Proiecte de la un prim circuit la o instalație întreagă, fiecare arată mai multe funcții
+Projects in the browser	Proiecte în browser
 Projects on the project server {}	Proiecte pe serverul de proiecte {}
 Projects on the server	Proiecte pe server
 Properties…	Proprietăți…
@@ -2282,6 +2286,7 @@ Remove all control points	Eliminare toate punctele de trecere
 Remove control point	Eliminare punct de trecere
 Remove from cable	Eliminare din cablu
 Remove from harness	Eliminare din cablaj
+Remove from the browser	Elimină din browser
 Remove from the group	Eliminare din grup
 Remove from the harness	Eliminare din cablaj
 Remove from the list	Eliminare din listă
@@ -2303,6 +2308,7 @@ Remove unused	Eliminare neutilizați
 Remove unused entries	Eliminare intrări neutilizate
 Remove unused project parts	Eliminare articole neutilizate ale proiectului
 Remove {}	Elimină {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Eliminați {} din browser? Copia păstrată acolo este ștearsă împreună cu modificările făcute în ea; acțiunea nu poate fi anulată.
 Remove {} old marks	Eliminare {} marcaje vechi
 Removes the definitions no page or device uses	Elimină definițiile pe care nu le folosește nicio pagină și niciun dispozitiv
 Removes the mounting plane with everything mounted on it	Elimină planul de montaj cu tot ce este montat pe el
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Asistentul vrea să modifice proie
 The band of 500 mm around the task area, as far as it lies in the room	Banda de 500 mm din jurul zonei de lucru, în măsura în care se află în încăpere
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
+The browser's file system cannot be used	Sistemul de fișiere al browserului nu poate fi folosit
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Fișierul nu a putut fi importat ca articole.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Fișierul nu are niciunul dintre formatele din care se citesc articole: CSV, JSON, BMEcat, EPLAN XML, EDZ sau pachetul ZIP al unui configurator de carcase.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Prima funcție principală și casetă de dispozitiv, nu o listă a tuturor; contactele auxiliare ale unei funcții principale sunt listate mereu
+The folder holds no project folder (.oecproj file).	Dosarul nu conține niciun dosar de proiect (fișier .oecproj).
+The folder holds several project folders: choose the folder of one of them.	Dosarul conține mai multe dosare de proiect: alegeți dosarul unuia dintre ele.
 The format changed while this dialog was open. Reopen it to edit the format.	Formatul s-a schimbat cât timp această fereastră era deschisă. Redeschideți-o pentru a edita formatul.
 The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
 The glare rating of the luminaires at the seat where they glare most	Indicele de orbire al corpurilor de iluminat la locul unde orbesc cel mai tare
@@ -3017,6 +3026,8 @@ The project could not be restored to before this request: {}	Proiectul nu a putu
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
 The project data of {} is locked by {}: nothing can be copied into it.	Datele proiectului {} sunt blocate de {}: nu se poate copia nimic în el.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
+The project folder could not be opened in the browser.	Dosarul de proiect nu a putut fi deschis în browser.
+The project folder could not be written: {}	Dosarul de proiect nu a putut fi scris: {}
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
 The project has no reference drawings	Proiectul nu are desene de referință
 The project has no rooms	Proiectul nu are încăperi
@@ -3529,6 +3540,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} nu sunt proiecte: plasați un fișier sau un dosar de proiect pentru a-l deschide
 {} at {}, {}	{} la {}, {}
 {} attached to {}	{} alăturată la {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} aparține unui dosar de proiect. Alegeți acel dosar: browserul cere permisiunea de a-i citi fișierele, păstrează o copie a proiectului în propriul sistem de fișiere și o deschide acolo. Dosarul de pe computer rămâne așa cum este.
 {} bundles, {} branch points	{} mănunchiuri, {} puncte de ramificație
 {} bundles, {} branch points, {} cable ties	{} mănunchiuri, {} puncte de ramificație, {} coliere de cablu
 {} bus cables created	{} cabluri de magistrală create
@@ -3563,6 +3575,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} colțuri, {} m², perimetru {} m
 {} could not be imported as parts.	{} nu a putut fi importat ca articole.
 {} could not be imported.	{} nu a putut fi importat.
+{} could not be removed from the browser: {}	{} nu a putut fi eliminat din browser: {}
 {} details	{} detalii
 {} device descriptions imported	{} descrieri de dispozitiv importate
 {} devices	{} aparate
@@ -3602,10 +3615,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} în funcționare de siguranță
 {} in {}	{} în {}
 {} installation plan pages added	Pagini de plan de instalare adăugate: {}
+{} is edited in another tab of the browser: it is shown read only here.	{} este editat în altă filă a browserului: aici este afișat doar pentru citire.
 {} is in the schematic	{} este în schemă
 {} is in the schematic: cable {} from {}	{} este în schemă: cablul {} de la {}
+{} is kept in the browser and saved with every change.	{} este păstrat în browser și salvat la fiecare modificare.
 {} is neither in the parts database nor on the parts server	{} nu se află nici în baza de date de articole, nici pe serverul de articole
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} nu este un fișier de proiect: plasați un fișier de proiect (.oec, .oecz) pentru a-l deschide; un dosar se deschide cu Fișier › Deschidere
+{} is not a project kept in the browser	{} nu este un proiect păstrat în browser
 {} is not a project: drop a project file or folder to open it	{} nu este un proiect: plasați un fișier sau un dosar de proiect pentru a-l deschide
 {} is not an enclosure: only enclosures can be dropped here	{} nu este o carcasă: aici se pot plasa doar carcase
 {} is not available now	{} nu este disponibil acum

@@ -59,7 +59,7 @@ impl App {
             return;
         }
         // A folder kept in the browser is saved with every change: Save downloads nothing.
-        if !save_as && self.session.on_own_file_system() && self.session.saves_per_operation() {
+        if !save_as && self.kept_in_browser() {
             let name = self.session.file_name.clone().unwrap_or_default();
             return self.notify_ok(ctx, tr_fmt!("{} is kept in the browser and saved with every change.", io::short_name(&name)));
         }
@@ -79,6 +79,12 @@ impl App {
             _ => self.session.prj.checked_json().and_then(|json| self.io.save_as(&self.save_name(ext), filter, &json)).map(|path| path.map(|p| (p, 0))),
         };
         self.saved(ctx, result);
+    }
+
+    /// The project is a folder kept in the browser that takes its changes; after a failed write
+    /// Save downloads the project instead.
+    pub(super) fn kept_in_browser(&self) -> bool {
+        self.session.on_own_file_system() && self.session.saves_per_operation() && !self.session.folder_failed()
     }
 
     /// Extension Save suggests: `.oecproj` (a project folder, saved per operation) on the
@@ -797,8 +803,12 @@ impl App {
     /// as saved once its worker made them. Never waits for the worker.
     pub(super) fn poll_browser_projects(&mut self, ctx: &egui::Context) {
         use crate::browser_projects::Event;
+        if self.browser.as_ref().is_some_and(|b| b.opening()) {
+            // The folder open now is closed when the next one opens: its last edits go there first.
+            self.fold_projects();
+        }
         let Some((event, failures)) = self.browser.as_mut().map(|b| (b.pump(), b.take_failures())) else { return };
-        // The changes of a folder closed meanwhile that never reached the disk.
+        // The changes of a folder closed meanwhile that never reached the disk, a folder not removed.
         for failure in failures {
             self.notify_error(ctx, failure);
         }

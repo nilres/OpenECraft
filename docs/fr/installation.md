@@ -269,7 +269,11 @@ dossier que la page n'a pas pu lire garde son projet. *Fichier › Ouvrir* d'un 
 projet (`.oecproj`) demande son dossier et en conserve une copie dans ce système de fichiers,
 où elle est enregistrée à chaque modification comme sur le bureau et son journal des
 transactions est écrit ; *Fichier › Ouvrir le projet* liste les dossiers conservés, pour les
-rouvrir. Un dossier qu'un autre onglet modifie s'y ouvre en lecture seule.
+rouvrir. Un dossier qu'un autre onglet modifie s'y ouvre en lecture seule. Le dossier de
+votre ordinateur reste tel quel : *Fichier › Enregistrer sous…* télécharge le projet avec les
+modifications faites dans le navigateur, et rouvrir le dossier crée une nouvelle copie sans
+elles. La liste retire aussi une copie avec ses modifications, ce qui est irréversible ;
+faites-le sur un ordinateur que d'autres utilisent aussi.
 
 ### Mentions légales d'un éditeur web
 

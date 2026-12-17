@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Bir 
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Yeni bir şema sayfasında grafik olarak eski bir çizim (çizgiler, yaylar, metinler, bloklar)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 anlayışında açık bir elektrik CAE düzenleyicisi.
 Another gesture for the same function	Aynı işlev için başka bir hareket
+Another tab of the browser edits this project – read only	Bu projeyi tarayıcının başka bir sekmesi düzenliyor – salt okunur
+Another tab of the browser holds the folder	Klasör tarayıcının başka bir sekmesi tarafından kullanılıyor
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Bu ada sahip mevcut bir makronun başka bir varyantı (ör. B), ekleme sırasında seçilir
 Answer the open question first, then drop the project again	Önce açık soruyu yanıtlayın, ardından projeyi yeniden bırakın
 Any project file: its settings, forms, structure, potentials and pages start the new project	Herhangi bir proje dosyası: ayarları, formları, yapısı, potansiyelleri ve sayfaları yeni projenin başlangıcını oluşturur
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Proje varsay�
 Project file	Proje dosyası
 Project file…	Proje dosyası…
 Project folder	Proje klasörü
+Project folders you open in the browser are kept here.	Tarayıcıda açtığınız proje klasörleri burada saklanır.
 Project information	Proje bilgileri
 Project of another program	Başka bir programın projesi
 Project on the project server	Proje sunucusundaki proje
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Proje sunucusu: {} / Proje:
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Proje metinleri (fonksiyon metinleri, sayfa açıklamaları, serbest metinler, açıklamalar) kaynak dilde yazılır; sözlük bunları satır satır çevirir. Raporlar ve antetler çıktı dilini izler.
 Project: {}	Proje: {}
 Projects from a first circuit to a whole plant, each showing more of the features	İlk devreden tüm tesise kadar projeler; her biri özelliklerin daha fazlasını gösterir
+Projects in the browser	Tarayıcıdaki projeler
 Projects on the project server {}	{} proje sunucusundaki projeler
 Projects on the server	Sunucudaki projeler
 Properties…	Özellikler…
@@ -2282,6 +2286,7 @@ Remove all control points	Tüm ara noktaları kaldır
 Remove control point	Ara noktayı kaldır
 Remove from cable	Kablodan çıkar
 Remove from harness	Kablo demetinden çıkar
+Remove from the browser	Tarayıcıdan kaldır
 Remove from the group	Gruptan kaldır
 Remove from the harness	Kablo demetinden çıkar
 Remove from the list	Listeden kaldır
@@ -2303,6 +2308,7 @@ Remove unused	Kullanılmayanları kaldır
 Remove unused entries	Kullanılmayan girdileri kaldır
 Remove unused project parts	Kullanılmayan proje parçalarını kaldır
 Remove {}	{} kaldır
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	{} tarayıcıdan kaldırılsın mı? Orada saklanan kopya, üzerinde yapılan değişikliklerle birlikte silinir; bu işlem geri alınamaz.
 Remove {} old marks	{} eski işareti kaldır
 Removes the definitions no page or device uses	Hiçbir sayfanın veya cihazın kullanmadığı tanımları kaldırır
 Removes the mounting plane with everything mounted on it	Montaj düzlemini üzerine monte edilen her şeyle birlikte kaldırır
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Asistan projeyi değiştirmek isti
 The band of 500 mm around the task area, as far as it lies in the room	Görev alanının etrafındaki 500 mm'lik şerit, odanın içinde kaldığı kadarıyla
 The baselines changed meanwhile	Referans sürümler bu arada değişti
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Tarayıcı ayar dosyası tutmaz: ad ve son projeler programın varsayılanını korur; geri alma adımı sayısı projeden veya programın varsayılanından gelir.
+The browser's file system cannot be used	Tarayıcının dosya sistemi kullanılamıyor
 The change request is gone	Değişiklik talebi artık yok
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Dosya parça olarak içe aktarılamadı.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Dosya, parçaların okunduğu biçimlerden hiçbiri değil: CSV, JSON, BMEcat, EPLAN XML, EDZ veya bir pano yapılandırıcısının ZIP paketi.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Tümünün listesi değil, ilk ana fonksiyon ve cihaz kutusu; bir ana fonksiyonun yardımcı kontakları her zaman listelenir
+The folder holds no project folder (.oecproj file).	Klasörde proje klasörü (.oecproj dosyası) yok.
+The folder holds several project folders: choose the folder of one of them.	Klasörde birden çok proje klasörü var: birinin klasörünü seçin.
 The format changed while this dialog was open. Reopen it to edit the format.	Bu pencere açıkken biçim değişti. Biçimi düzenlemek için pencereyi yeniden açın.
 The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The glare rating of the luminaires at the seat where they glare most	Armatürlerin en çok kamaştırdığı oturma yerindeki kamaşma değerlendirmesi
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Proje bu istekten �
 The project data is locked by {}: the properties cannot be changed now.	Proje verileri {} tarafından kilitlendi: özellikler şu anda değiştirilemez.
 The project data of {} is locked by {}: nothing can be copied into it.	{} projesinin verileri {} tarafından kilitlendi: içine hiçbir şey kopyalanamaz.
 The project database needs the desktop version: the browser cannot search folders.	Proje veritabanı için masaüstü sürümü gerekir: tarayıcı klasörlerde arama yapamaz.
+The project folder could not be opened in the browser.	Proje klasörü tarayıcıda açılamadı.
+The project folder could not be written: {}	Proje klasörü yazılamadı: {}
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
 The project has no reference drawings	Projede referans çizimi yok
 The project has no rooms	Projede oda yok
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} proje değil: açmak için bir proje dosyası veya klasörü bırakın
 {} at {}, {}	{} saat {}, {}
 {} attached to {}	{}, {} panosuna eklendi
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} bir proje klasörüne ait. O klasörü seçin: tarayıcı dosyalarını okumak için izin ister, projenin bir kopyasını kendi dosya sisteminde saklar ve orada açar. Bilgisayarınızdaki klasör olduğu gibi kalır.
 {} bundles, {} branch points	{} demet, {} dallanma noktası
 {} bundles, {} branch points, {} cable ties	{} demet, {} dallanma noktası, {} kablo bağı
 {} bus cables created	{} bus kablosu oluşturuldu
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} köşe, {} m², çevre {} m
 {} could not be imported as parts.	{} parça olarak içe aktarılamadı.
 {} could not be imported.	{} içe aktarılamadı.
+{} could not be removed from the browser: {}	{} tarayıcıdan kaldırılamadı: {}
 {} details	{} ayrıntı
 {} device descriptions imported	{} cihaz tanımı içe aktarıldı
 {} devices	{} cihaz
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	Acil durum işletiminde {}
 {} in {}	{} ({})
 {} installation plan pages added	{} tesisat planı sayfası eklendi
+{} is edited in another tab of the browser: it is shown read only here.	{} tarayıcının başka bir sekmesinde düzenleniyor: burada salt okunur gösteriliyor.
 {} is in the schematic	{} şemada
 {} is in the schematic: cable {} from {}	{} şemada: {} kablosu, {} kaynağından
+{} is kept in the browser and saved with every change.	{} tarayıcıda saklanıyor ve her değişiklikte kaydediliyor.
 {} is neither in the parts database nor on the parts server	{} ne parça veritabanında ne de parça sunucusunda var
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} bir proje dosyası değil: açmak için bir proje dosyası (.oec, .oecz) bırakın; bir klasör Dosya › Aç ile açılır
+{} is not a project kept in the browser	{} tarayıcıda saklanan bir proje değil
 {} is not a project: drop a project file or folder to open it	{} bir proje değil: açmak için bir proje dosyası veya klasörü bırakın
 {} is not an enclosure: only enclosures can be dropped here	{} bir pano değil: buraya yalnızca panolar bırakılabilir
 {} is not available now	{} şu anda kullanılamıyor

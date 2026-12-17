@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Et a
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	En gammel tegning som grafik på en ny diagramside (linjer, buer, tekster, blokke)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En åben el-CAE-editor i ånden fra EPLAN Electric P8.
 Another gesture for the same function	En bevægelse mere til samme funktion
+Another tab of the browser edits this project – read only	En anden fane i browseren redigerer dette projekt – skrivebeskyttet
+Another tab of the browser holds the folder	En anden fane i browseren holder mappen
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	En anden variant af en eksisterende makro med dette navn (f.eks. B), vælges ved indsættelse
 Answer the open question first, then drop the project again	Besvar først det åbne spørgsmål, og slip derefter projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Enhver projektfil: dens indstillinger, formularer, struktur, potentialer og sider danner udgangspunkt for det nye projekt
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Projektstanda
 Project file	Projektfil
 Project file…	Projektfil…
 Project folder	Projektmappe
+Project folders you open in the browser are kept here.	Projektmapper, du åbner i browseren, gemmes her.
 Project information	Projektinformation
 Project of another program	Projekt fra et andet program
 Project on the project server	Projekt på projektserveren
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Projektserver: {} / Projekt
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	Projekttekster (funktionstekster, sidebeskrivelser, frie tekster, beskrivelser) skrives på kildesproget; ordbogen oversætter dem linje for linje. Rapporter og tegningshoveder følger outputsproget.
 Project: {}	Projekt: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Projekter fra en første kreds til et helt anlæg, hvert viser flere af funktionerne
+Projects in the browser	Projekter i browseren
 Projects on the project server {}	Projekter på projektserveren {}
 Projects on the server	Projekter på serveren
 Properties…	Egenskaber…
@@ -2282,6 +2286,7 @@ Remove all control points	Fjern alle støttepunkter
 Remove control point	Fjern støttepunkt
 Remove from cable	Fjern fra kabel
 Remove from harness	Fjern fra ledningsnet
+Remove from the browser	Fjern fra browseren
 Remove from the group	Fjern fra gruppen
 Remove from the harness	Fjern fra ledningsnettet
 Remove from the list	Fjern fra listen
@@ -2303,6 +2308,7 @@ Remove unused	Fjern ubrugte
 Remove unused entries	Fjern ubrugte poster
 Remove unused project parts	Fjern ubrugte projektartikler
 Remove {}	Fjern {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Fjern {} fra browseren? Kopien, der gemmes der, slettes med de ændringer, der er lavet i den; det kan ikke fortrydes.
 Remove {} old marks	Fjern {} gamle markeringer
 Removes the definitions no page or device uses	Fjerner de definitioner, som ingen side eller enhed bruger
 Removes the mounting plane with everything mounted on it	Fjerner monteringsplanet med alt, hvad der er monteret på det
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	Assistenten vil ændre projektet: 
 The band of 500 mm around the task area, as far as it lies in the room	Båndet på 500 mm omkring synsopgaveområdet, for så vidt det ligger i rummet
 The baselines changed meanwhile	Baselines er ændret i mellemtiden
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browseren har ingen indstillingsfil: navnet og de seneste projekter beholder programmets standard; antallet af fortryd-trin kommer fra projektet eller programmets standard.
+The browser's file system cannot be used	Browserens filsystem kan ikke bruges
 The change request is gone	Ændringsanmodningen findes ikke mere
 The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Filen kunne ikke importeres som artikler.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Filen har ingen af de formater, som artikler læses fra: CSV, JSON, BMEcat, EPLAN XML, EDZ eller ZIP-pakken fra en kapslingskonfigurator.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	Den første hovedfunktion og enhedsboks, ikke en liste over alle; en hovedfunktions hjælpekontakter vises altid
+The folder holds no project folder (.oecproj file).	Mappen indeholder ingen projektmappe (.oecproj-fil).
+The folder holds several project folders: choose the folder of one of them.	Mappen indeholder flere projektmapper: vælg mappen til en af dem.
 The format changed while this dialog was open. Reopen it to edit the format.	Formatet blev ændret, mens dialogen var åben. Åbn den igen for at redigere formatet.
 The format is empty: add its first part.	Formatet er tomt: tilføj dets første del.
 The glare rating of the luminaires at the seat where they glare most	Armaturernes blændingsvurdering på den plads, hvor de blænder mest
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Projektet kunne ikk
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project data of {} is locked by {}: nothing can be copied into it.	Projektdataene for {} er låst af {}: intet kan kopieres ind i det.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
+The project folder could not be opened in the browser.	Projektmappen kunne ikke åbnes i browseren.
+The project folder could not be written: {}	Projektmappen kunne ikke skrives: {}
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project has no reference drawings	Projektet har ingen referencetegninger
 The project has no rooms	Projektet har ingen rum
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} er ikke projekter: slip en projektfil eller projektmappe for at åbne den
 {} at {}, {}	{} kl. {}, {}
 {} attached to {}	{} sammenbygget med {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} hører til en projektmappe. Vælg den mappe: browseren beder om at læse dens filer, gemmer en kopi af projektet i sit eget filsystem og åbner den der. Mappen på din computer forbliver, som den er.
 {} bundles, {} branch points	{} bundter, {} forgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} bundter, {} forgreningspunkter, {} kabelbindere
 {} bus cables created	{} buskabler oprettet
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} hjørner, {} m², omkreds {} m
 {} could not be imported as parts.	{} kunne ikke importeres som artikler.
 {} could not be imported.	{} kunne ikke importeres.
+{} could not be removed from the browser: {}	{} kunne ikke fjernes fra browseren: {}
 {} details	{} detaljer
 {} device descriptions imported	{} enhedsbeskrivelser importeret
 {} devices	{} enheder
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} i nøddrift
 {} in {}	{} i {}
 {} installation plan pages added	{} installationsplansider tilføjet
+{} is edited in another tab of the browser: it is shown read only here.	{} redigeres i en anden fane i browseren: her vises det skrivebeskyttet.
 {} is in the schematic	{} er i diagrammet
 {} is in the schematic: cable {} from {}	{} er i diagrammet: kabel {} fra {}
+{} is kept in the browser and saved with every change.	{} gemmes i browseren og opdateres ved hver ændring.
 {} is neither in the parts database nor on the parts server	{} findes hverken i artikeldatabasen eller på artikelserveren
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} er ikke en projektfil: slip en projektfil (.oec, .oecz) for at åbne den; en mappe åbnes med Filer › Åbn
+{} is not a project kept in the browser	{} er ikke et projekt gemt i browseren
 {} is not a project: drop a project file or folder to open it	{} er ikke et projekt: slip en projektfil eller projektmappe for at åbne den
 {} is not an enclosure: only enclosures can be dropped here	{} er ikke en kapsling: her kan kun kapslinger slippes
 {} is not available now	{} er ikke tilgængelig nu

@@ -234,6 +234,8 @@ An interruption point can have its own in its property Cross reference text	Un p
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Un vecchio disegno come grafica su una nuova pagina di schema (linee, archi, testi, blocchi)
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Un editor CAE elettrico aperto nello spirito di EPLAN Electric P8.
 Another gesture for the same function	Un altro gesto per la stessa funzione
+Another tab of the browser edits this project – read only	Un'altra scheda del browser modifica questo progetto – sola lettura
+Another tab of the browser holds the folder	Un'altra scheda del browser tiene occupata la cartella
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Un'altra variante di una macro esistente con questo nome (ad es. B), selezionabile durante l'inserimento
 Answer the open question first, then drop the project again	Rispondere prima alla domanda aperta, poi rilasciare di nuovo il progetto
 Any project file: its settings, forms, structure, potentials and pages start the new project	Qualsiasi file di progetto: le sue impostazioni, moduli, struttura, potenziali e pagine costituiscono l'inizio del nuovo progetto
@@ -2181,6 +2183,7 @@ Project default; pages can choose their own in the page properties	Predefinito d
 Project file	File di progetto
 Project file…	File di progetto…
 Project folder	Cartella di progetto
+Project folders you open in the browser are kept here.	Le cartelle di progetto aperte nel browser vengono conservate qui.
 Project information	Informazioni sul progetto
 Project of another program	Progetto di un altro programma
 Project on the project server	Progetto sul server dei progetti
@@ -2194,6 +2197,7 @@ Project server: {} / Project: {} – connection lost	Server dei progetti: {} / P
 Project texts (function texts, page descriptions, free texts, descriptions) are written in the source language; the dictionary translates them line by line. Reports and title blocks follow the output language.	I testi del progetto (testi funzione, descrizioni delle pagine, testi liberi, descrizioni) vengono scritti nella lingua di origine; il dizionario li traduce riga per riga. Report e cartigli seguono la lingua di output.
 Project: {}	Progetto: {}
 Projects from a first circuit to a whole plant, each showing more of the features	Progetti dal primo circuito a un intero impianto, ognuno mostra più funzioni
+Projects in the browser	Progetti nel browser
 Projects on the project server {}	Progetti sul server dei progetti {}
 Projects on the server	Progetti sul server
 Properties…	Proprietà…
@@ -2282,6 +2286,7 @@ Remove all control points	Rimuovi tutti i punti di passaggio
 Remove control point	Rimuovi punto di passaggio
 Remove from cable	Rimuovi dal cavo
 Remove from harness	Rimuovi dal cablaggio
+Remove from the browser	Rimuovi dal browser
 Remove from the group	Rimuovi dal gruppo
 Remove from the harness	Rimuovi dal cablaggio
 Remove from the list	Rimuovi dall'elenco
@@ -2303,6 +2308,7 @@ Remove unused	Rimuovi non utilizzati
 Remove unused entries	Rimuovi voci non utilizzate
 Remove unused project parts	Rimuovi articoli del progetto non utilizzati
 Remove {}	Rimuovi {}
+Remove {} from the browser? The copy kept there is deleted with the changes made to it; this cannot be undone.	Rimuovere {} dal browser? La copia conservata lì viene eliminata con le modifiche apportate; l'operazione non può essere annullata.
 Remove {} old marks	Rimuovi {} contrassegni obsoleti
 Removes the definitions no page or device uses	Rimuove le definizioni che nessuna pagina o dispositivo utilizza
 Removes the mounting plane with everything mounted on it	Rimuove il piano di montaggio con tutto ciò che vi è montato
@@ -2884,6 +2890,7 @@ The assistant wants to change the project: {}	L'assistente vuole modificare il p
 The band of 500 mm around the task area, as far as it lies in the room	La fascia di 500 mm attorno all'area del compito visivo, per quanto si trovi nel locale
 The baselines changed meanwhile	Le baseline sono cambiate nel frattempo
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
+The browser's file system cannot be used	Il file system del browser non può essere utilizzato
 The change request is gone	La richiesta di modifica non esiste più
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
@@ -2922,6 +2929,8 @@ The face of the cabinet the sheet is parallel to: its place and its distance are
 The file could not be imported as parts.	Non è stato possibile importare il file come articoli.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Il file non è in nessuno dei formati da cui si leggono gli articoli: CSV, JSON, BMEcat, XML EPLAN, EDZ o il pacchetto ZIP di un configuratore di armadi.
 The first main function and device box, not a list of all; the auxiliary contacts of a main function are always listed	La prima funzione principale e il primo box dispositivo, non un elenco di tutti; i contatti ausiliari di una funzione principale sono sempre elencati
+The folder holds no project folder (.oecproj file).	La cartella non contiene alcuna cartella di progetto (file .oecproj).
+The folder holds several project folders: choose the folder of one of them.	La cartella contiene più cartelle di progetto: scegliere la cartella di una di esse.
 The format changed while this dialog was open. Reopen it to edit the format.	Il formato è cambiato mentre questa finestra era aperta. Riaprila per modificarlo.
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
 The glare rating of the luminaires at the seat where they glare most	L'indice di abbagliamento degli apparecchi di illuminazione nel posto in cui abbagliano di più
@@ -3018,6 +3027,8 @@ The project could not be restored to before this request: {}	Non è stato possib
 The project data is locked by {}: the properties cannot be changed now.	I dati del progetto sono bloccati da {}: le proprietà non possono essere modificate ora.
 The project data of {} is locked by {}: nothing can be copied into it.	I dati del progetto {} sono bloccati da {}: non è possibile copiarvi nulla.
 The project database needs the desktop version: the browser cannot search folders.	Il database dei progetti richiede la versione desktop: il browser non può cercare nelle cartelle.
+The project folder could not be opened in the browser.	Impossibile aprire la cartella di progetto nel browser.
+The project folder could not be written: {}	Impossibile scrivere la cartella di progetto: {}
 The project folder has a new project ID	La cartella di progetto ha un nuovo ID progetto
 The project has no reference drawings	Il progetto non ha disegni di riferimento
 The project has no rooms	Il progetto non ha locali
@@ -3530,6 +3541,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} are not projects: drop a project file or folder to open one	{} non sono progetti: rilasciare un file o una cartella di progetto per aprirlo
 {} at {}, {}	{} alle {}, {}
 {} attached to {}	{} affiancato a {}
+{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} appartiene a una cartella di progetto. Scegliere quella cartella: il browser chiede di leggerne i file, conserva una copia del progetto nel proprio file system e la apre lì. La cartella sul computer resta com'è.
 {} bundles, {} branch points	{} fasci, {} punti di derivazione
 {} bundles, {} branch points, {} cable ties	{} fasci, {} punti di derivazione, {} fascette
 {} bus cables created	{} cavi bus creati
@@ -3564,6 +3576,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} corners, {} m², {} m round	{} vertici, {} m², {} m di perimetro
 {} could not be imported as parts.	Non è stato possibile importare {} come articoli.
 {} could not be imported.	Impossibile importare {}.
+{} could not be removed from the browser: {}	Impossibile rimuovere {} dal browser: {}
 {} details	{} dettagli
 {} device descriptions imported	{} descrizioni dispositivo importate
 {} devices	{} dispositivi
@@ -3603,10 +3616,13 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} in emergency operation	{} in funzionamento di emergenza
 {} in {}	{} in {}
 {} installation plan pages added	{} pagine del piano di installazione aggiunte
+{} is edited in another tab of the browser: it is shown read only here.	{} è in modifica in un'altra scheda del browser: qui viene mostrato in sola lettura.
 {} is in the schematic	{} è nello schema
 {} is in the schematic: cable {} from {}	{} è nello schema: cavo {} da {}
+{} is kept in the browser and saved with every change.	{} è conservato nel browser e salvato a ogni modifica.
 {} is neither in the parts database nor on the parts server	{} non è né nel database articoli né sul server articoli
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} non è un file di progetto: rilasciare un file di progetto (.oec, .oecz) per aprirlo; una cartella si apre con File › Apri
+{} is not a project kept in the browser	{} non è un progetto conservato nel browser
 {} is not a project: drop a project file or folder to open it	{} non è un progetto: rilasciare un file o una cartella di progetto per aprirlo
 {} is not an enclosure: only enclosures can be dropped here	{} non è un armadio: qui si possono rilasciare solo armadi
 {} is not available now	{} non è disponibile ora
