@@ -11,14 +11,14 @@ use openecraft_core::fluid::Medium;
 use openecraft_core::geom::{p, P, GRID};
 use openecraft_core::model::*;
 use openecraft_core::ops::{self, PlaceCtx};
-use openecraft_core::panel;
+use openecraft_core::panel::{self, PanelItem};
 use openecraft_core::parts;
 use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
 use openecraft_core::netlist::junctions;
-use openecraft_core::{cabledef, conndef, graphics, macro_boxes, render, routing};
+use openecraft_core::{cabledef, conndef, graphics, macro_boxes, placement_ops, render, representation, routing};
 use openecraft_core::macros::{self, MacroKind, MacroLibrary};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -36,6 +36,7 @@ macro_rules! on_its_page {
     }};
 }
 const JUNCTION_POLICY:Param=optional("junction_policy",Kind::Str,tr_const!("Wire junction policy: inherit, explicit or implicit"));
+const PLACEMENT_ID: Param = param("id", Kind::Int, tr_const!("Item id of the symbol (list_placements)"));
 const SHAPE_POINTS: &str = tr_const!("Points in mm, [[x, y], …], snapped to the grid: line, rectangle and ellipse their two ends or corners; circle, arc and sector the centre, then a point on the circle (the start of an arc); polyline two or more, polygon three or more");
 const SHAPE_RADIUS: Param = optional("radius", Kind::Num, tr_const!("Circles, arcs and sectors: radius in mm, towards their point (to the right of the centre without one)"));
 const SHAPE_SWEEP: Param = optional("sweep", Kind::Num, tr_const!("Arcs and sectors: angle in degrees, counter-clockwise from the start (negative: clockwise)"));
@@ -176,7 +177,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "place_symbol",
-        help: tr_const!("Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device"),
+        help: tr_const!("Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device"),
         params: &[
             PAGE,
             param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
@@ -190,6 +191,51 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             PINS,
         ],
         run: |c, a| c.edit(|p| place_symbol(p, a)),
+    },
+    CtxSpec {
+        name: "place_function",
+        help: tr_const!("Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Item id of the symbol of the function or of one of its placements (list_placements)")),
+            optional("page", Kind::Str, tr_const!("Page name as shown by list_pages")),
+            optional("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")),
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            ROTATION,
+            MIRROR,
+            optional("enclosure", Kind::Str, super::panel::ENCLOSURE),
+            optional("face", Kind::Str, super::panel::FACE),
+        ],
+        run: |c, a| c.edit(|p| place_function(p, a)),
+    },
+    CtxSpec {
+        name: "move_placement",
+        help: tr_const!("Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items"),
+        params: &[
+            PLACEMENT_ID,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+            optional("page", Kind::Str, tr_const!("Page to move it to (default: its page)")),
+        ],
+        run: |c, a| c.edit(|p| move_placement(p, a)),
+    },
+    CtxSpec {
+        name: "remove_placement",
+        help: tr_const!("Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout"),
+        params: &[param("id", Kind::Int, tr_const!("Item id of the symbol or the panel item (list_placements)"))],
+        run: |c, a| c.edit(|p| remove_placement(p, a)),
+    },
+    CtxSpec {
+        name: "set_main_function",
+        help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
+        params: &[PLACEMENT_ID],
+        run: |c, a| c.edit(|p| set_main_function(p, a)),
+    },
+    CtxSpec {
+        name: "replace_symbol",
+        help: tr_const!("Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number"),
+        params: &[PLACEMENT_ID, param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
+        run: |c, a| c.edit(|p| replace_symbol(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -726,7 +772,9 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             PAGE,
             param("line", Kind::Int, tr_const!("Id of the wire")),
-            param("t", Kind::Num, tr_const!("Share of the wire's length from its start, 0 to 1")),
+            optional("t", Kind::Num, tr_const!("Share of the wire's length from its start, 0 to 1")),
+            optional("from", Kind::Str, tr_const!("With line 0: the connection point the connection starts from, <symbol id>:<pin index>")),
+            optional("to", Kind::Str, tr_const!("With line 0: the connection point the connection leads to, <symbol id>:<pin index>")),
             optional("number", Kind::Str, tr_const!("Wire number")),
             optional("color", Kind::Str, tr_const!("Wire colour, e.g. BU")),
             optional("cross_section", Kind::Str, tr_const!("Cross-section, e.g. 1.5 mm²")),
@@ -1002,7 +1050,8 @@ struct PinAt {
     pins: usize,
 }
 
-/// Position of a connection point `TAG:PIN` / `#ID:PIN` / `POTENTIAL:PIN` on a page.
+/// Position of a connection point `TAG:PIN` / `#ID:PIN` / `POTENTIAL:PIN` on a page, of a
+/// terminal also `TAG:TERMINAL:PIN` as the reports name it.
 fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
     let (dev, pin) = spec.rsplit_once(':').ok_or_else(|| tr_fmt!("{} is not a connection point (TAG:PIN)", spec))?;
     let id = dev.strip_prefix('#').and_then(|n| n.parse::<u64>().ok());
@@ -1011,7 +1060,10 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
         let named = |f: Func| matches!(f, Func::Potential | Func::Interruption) && s.label == dev;
         let hit = match id {
             Some(id) => s.id == id,
-            None => s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d))),
+            None => {
+                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == s.terminal_key());
+                s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d)) || terminal(s.func(&d)))
+            }
         };
         if hit {
             let pins = pins_of(symbols, s);
@@ -1170,6 +1222,121 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
     }
     Ok(out)
+}
+
+/// The symbol the argument `id` names and its page, which may be edited.
+fn placed(prj: &Project, a: &Args) -> Result<(usize, u64), String> {
+    let id = placed_id(prj, a)?;
+    let (page, ..) = placement_ops::drawn(prj, id)?;
+    if !prj.pages[page].kind.is_drawing() {
+        return Err(crate::coded(crate::ErrorKind::Locked, tr_fmt!("Page {} is generated and cannot be edited", prj.pages[page].name)));
+    }
+    Ok((page, id))
+}
+
+/// The symbol the argument `id` names, on whatever page.
+fn placed_id(prj: &Project, a: &Args) -> Result<u64, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    if openecraft_core::properties::find_symbol(prj, id).is_none() {
+        if prj.layout.enclosures.iter().flat_map(|e| &e.items).any(|item| item.id == id) {
+            return Err(tr_fmt!("Item {} is in the panel layout: change it with set_panel_item or place_panel_device", id));
+        }
+        return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)));
+    }
+    Ok(id)
+}
+
+/// The placement `id` as the answer of a command, with its page and its representation type.
+fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    let mut out = symbol_json(prj, &prj.symbol_table(), s);
+    out["page"] = prj.pages[page].name.as_str().into();
+    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    Ok(out)
+}
+
+fn place_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let given = |name: &str| a.value(name).is_some_and(|v| !v.is_null());
+    let item = a.int("id").and_then(|id| prj.layout.enclosures.iter().find_map(|e| e.item(id as u64)));
+    let id = match item.and_then(|it| openecraft_core::placements::item_function(prj, it)) {
+        Some(function) => function,
+        None => placed_id(prj, a)?,
+    };
+    if a.str("enclosure").is_some() {
+        if let Some(name) = ["page", "symbol", "rotation", "mirror"].into_iter().find(|name| given(name)) {
+            return Err(tr_fmt!("Parameter {} does not go with {}", name, "enclosure"));
+        }
+        let (enclosure, face) = super::panel::device_place(prj, a)?;
+        let at = p(a.num("x").unwrap_or_default(), a.num("y").unwrap_or_default());
+        let item = placement_ops::place_in_panel(prj, id, enclosure, face, at)?;
+        let e = &prj.layout.enclosures[enclosure];
+        let it = e.item(item).ok_or_else(|| tr_fmt!("No enclosure {}", e.name))?;
+        let mut out = super::panel::item_json(prj, it);
+        out["enclosure"] = e.name.as_str().into();
+        out["type"] = "panel_2d".into();
+        out["function"] = openecraft_core::placements::item_function(prj, it).into();
+        return Ok(out);
+    }
+    if given("face") {
+        return Err(tr_fmt!("Parameter {} does not go with {}", "face", "page"));
+    }
+    if let Some(name) = ["page", "symbol"].into_iter().find(|name| a.str(name).is_none()) {
+        return Err(tr_fmt!("Missing parameter: {}", name));
+    }
+    let page = editable(prj, a.req("page"))?;
+    let def = symbol_def(prj, a.req("symbol"))?;
+    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let placed = placement_ops::place(prj, id, page, def.key, pos, rotation(a)?.unwrap_or(0), a.flag("mirror"))?;
+    let mut out = placement_json(prj, placed.id)?;
+    if placed.wires_cut > 0 {
+        out["wires_cut"] = placed.wires_cut.into();
+    }
+    if let Some(from) = placed.moved_from {
+        out["function_moved"] = json!({ "from": from, "to": placed.id });
+    }
+    Ok(out)
+}
+
+fn move_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (from, id) = placed(prj, a)?;
+    let page = match a.str("page") {
+        Some(name) => editable(prj, name)?,
+        None => from,
+    };
+    let pos = on_page(prj, page, num(a, "x").unwrap_or_default(), num(a, "y").unwrap_or_default())?;
+    let cut = placement_ops::move_to(prj, id, page, pos)?;
+    let mut out = placement_json(prj, id)?;
+    if cut > 0 {
+        out["wires_cut"] = cut.into();
+    }
+    Ok(out)
+}
+
+fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = a.int("id").unwrap_or_default() as u64;
+    let device = |it: &PanelItem| it.kind == panel::ItemKind::Device && !it.tag.is_empty();
+    if openecraft_core::properties::find_symbol(prj, id).is_none() && prj.layout.enclosures.iter().filter_map(|e| e.item(id)).any(device) {
+        let (tag, function) = placement_ops::remove_item(prj, id)?;
+        return Ok(json!({ "removed": id, "tag": tag, "function": function }));
+    }
+    let (page, id) = placed(prj, a)?;
+    let tag = prj.pages[page].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone());
+    let function = placement_ops::remove(prj, id)?;
+    Ok(json!({ "removed": id, "tag": tag, "function": function }))
+}
+
+fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let (main, auxiliary) = placement_ops::set_main(prj, id)?;
+    let (_, s, _) = placement_ops::drawn(prj, main)?;
+    Ok(json!({ "tag": s.tag, "main": main, "auxiliary": auxiliary }))
+}
+
+fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (_, id) = placed(prj, a)?;
+    let def = symbol_def(prj, a.req("symbol"))?;
+    placement_ops::replace_symbol(prj, id, def.key)?;
+    placement_json(prj, id)
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
@@ -1541,16 +1708,17 @@ fn connect(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "ids": ids, "points": path.into_iter().map(xy).collect::<Vec<_>>() }))
 }
 
-/// The number the wire `id` of page `page` shows; the netlist is built only for a project
-/// with numbers on definition points.
+/// The number of the connection of the wire `id` on the page `page`: that of the points on the
+/// wire itself when they agree, else of the connection (the netlist is built only then).
 fn wire_number(prj: &Project, page: usize, id: u64) -> String {
-    let own = || prj.pages[page].wires.iter().find(|w| w.id == id).map(|w| w.number.clone()).unwrap_or_default();
-    if prj.pages.iter().flat_map(|pg| &pg.conn_defs).all(|c| c.number.is_empty()) {
-        return own();
+    let points = conndef::definition_points_of(&conndef::Index::new(prj, [page]), &[(page, id)]);
+    let own = conndef::values_of(&points).number.text;
+    let agree = points.iter().all(|c| c.number.is_empty() || c.number == own);
+    if (!own.is_empty() && agree) || !prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|c| !c.number.is_empty()) {
+        return own;
     }
     let open = openecraft_core::netlist::Netlist::build(prj, false);
-    let unit = openecraft_core::wirenum::unit_of_wire(prj, &open, id);
-    unit.map(|u| conndef::values_of(&conndef::definition_points_of(&conndef::Index::new(prj, u.wires.iter().map(|w| w.0)), &u.wires)).number.text).filter(|n| !n.is_empty()).unwrap_or_else(own)
+    openecraft_core::wirenum::unit_of_wire(prj, &open, id).map(|unit| openecraft_core::wirenum::number_of(prj, &unit)).unwrap_or_default()
 }
 
 fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1568,26 +1736,27 @@ fn update_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
     } else { None };
     let color = a.str("color").map(|v| wire_color(prj, v)).transpose()?;
     let cross = a.str("cross_section").map(cross_section).transpose()?;
-    // The number of the connection is read from its definition points first; those on a
-    // released page stay as they are.
-    if let Some(n) = a.str("number").filter(|_| prj.pages.iter().flat_map(|pg| &pg.conn_defs).any(|c| !c.number.is_empty())) {
-        let open = openecraft_core::netlist::Netlist::build(prj, false);
-        if let Some(unit) = openecraft_core::wirenum::unit_of_wire(prj, &open, id) {
-            let locked: Vec<u64> = unit.wires.iter().map(|&(pi, line)| (&prj.pages[pi], line)).filter(|(pg, line)| pg.locked && pg.conn_defs.iter().any(|c| c.line == *line && !c.number.is_empty())).map(|(pg, _)| pg.id).collect();
-            if !locked.is_empty() {
-                return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+    // The number of the connection is on its definition points (a point is placed for it
+    // where there is none); those on a released page stay as they are, and none is placed there.
+    let number = match a.str("number") {
+        Some(n) => {
+            let open = openecraft_core::netlist::Netlist::build(prj, false);
+            if let Some(unit) = openecraft_core::wirenum::unit_of_wire(prj, &open, id) {
+                let placed = conndef::placing_page(prj, &unit.wires, n).map(|pi| prj.pages[pi].id);
+                let mut locked: Vec<u64> = unit.wires.iter().map(|&(pi, line)| (&prj.pages[pi], line)).filter(|(pg, line)| pg.locked && pg.conn_defs.iter().any(|c| c.line == *line && !c.number.is_empty())).map(|(pg, _)| pg.id).collect();
+                locked.extend(placed.filter(|&pid| prj.pages.iter().any(|pg| pg.id == pid && pg.locked)));
+                if !locked.is_empty() {
+                    return Err(openecraft_core::model::released::Refusal::of(prj, locked).refuse());
+                }
+                conndef::set_number(prj, &unit.wires, n, !n.is_empty());
             }
-            conndef::set_number(prj, &unit.wires, n);
+            n.to_string()
         }
-    }
-    let number = a.str("number").map_or_else(|| wire_number(prj, i, id), str::to_string);
+        None => wire_number(prj, i, id),
+    };
     let w = prj.pages[i].wires.iter_mut().find(|w| w.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", id)))?;
     if let Some(bend) = bend { w.bend = bend; }
     if let Some(policy)=policy {w.explicit_junctions=policy;}
-    if let Some(n) = a.str("number") {
-        w.number = n.into();
-        w.number_fixed = !n.is_empty();
-    }
     if let Some(hide) = a.value("hide_labels").and_then(Value::as_bool) {
         w.hide_labels = hide;
     }
@@ -2391,6 +2560,9 @@ fn add_connection_definition(prj: &mut Project, a: &Args) -> Result<Value, Strin
 fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let i = editable(prj, a.req("page"))?;
     let line = a.int("line").unwrap_or_default() as u64;
+    if line == 0 {
+        return plan_connection(prj, i, a);
+    }
     let t = num(a, "t").unwrap_or(-1.0);
     if !(0.0..=1.0).contains(&t) {
         return Err(crate::coded(crate::ErrorKind::OutOfRange, tr("The share of the wire's length must be from 0 to 1").to_string()));
@@ -2398,6 +2570,48 @@ fn place_definition_point(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let w = prj.pages[i].wires.iter().find(|w| w.id == line).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No wire with id {}", line)))?;
     let pos = w.at_share(t as f32);
     define_point(prj, i, line, pos, a)
+}
+
+/// A point on no line for the connection from `from` to `to` (pre-planned, F06.8): it
+/// gives that connection its values while it is not drawn. A connection planned already
+/// keeps its point, which takes the values given.
+fn plan_connection(prj: &mut Project, i: usize, a: &Args) -> Result<Value, String> {
+    let end = |name: &str| -> Result<conndef::PinKey, String> {
+        let text = a.str(name).unwrap_or_default();
+        text.parse().ok().filter(|&e| conndef::locate(prj, e).is_some()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection point {}", text)))
+    };
+    let (from, to) = (end("from")?, end("to")?);
+    if from == to {
+        return Err(tr("A connection needs two different connection points").to_string());
+    }
+    a.str("color").map(|v| wire_color(prj, v)).transpose()?;
+    a.str("cross_section").map(cross_section).transpose()?;
+    let class = class_arg(prj, a)?.unwrap_or_default();
+    let text = |name: &str| a.str(name).unwrap_or_default().to_string();
+    let fixed = a.str("number").is_some_and(|n| !n.is_empty());
+    let key = connection::ConnectionKey::new(from.into(), to.into());
+    let same = |c: &ConnDef| c.planned().is_some_and(|(f, t)| connection::ConnectionKey::new(f.into(), t.into()) == key);
+    if let Some(pi) = prj.pages.iter().position(|pg| pg.conn_defs.iter().any(same)) {
+        if prj.pages[pi].locked {
+            return Err(openecraft_core::model::released::Refusal::of(prj, [prj.pages[pi].id]).refuse());
+        }
+        let cd = prj.pages[pi].conn_defs.iter_mut().find(|c| same(c)).expect("found above");
+        for (name, field) in [("number", &mut cd.number), ("color", &mut cd.color), ("cross_section", &mut cd.cross_section)] {
+            if a.str(name).is_some() {
+                *field = text(name);
+            }
+        }
+        if a.str("number").is_some() {
+            cd.fixed = fixed;
+        }
+        if a.str("class").is_some() {
+            cd.class = class;
+        }
+        return Ok(json!({ "id": cd.id, "wires_changed": 0 }));
+    }
+    let id = prj.new_id();
+    prj.pages[i].conn_defs.push(ConnDef { id, from: Some(from), to: Some(to), fixed, number: text("number"), color: text("color"), cross_section: text("cross_section"), class, ..Default::default() });
+    Ok(json!({ "id": id, "wires_changed": 0 }))
 }
 
 /// A new definition point at `pos` on the wire `line` (also where another one runs through the
@@ -2420,7 +2634,7 @@ fn define_point(prj: &mut Project, i: usize, line: u64, pos: P, a: &Args) -> Res
     cd.id = prj.new_id();
     let id = cd.id;
     prj.pages[i].conn_defs.push(cd);
-    let changed = conndef::apply(prj, &open, i, id, false);
+    let changed = conndef::apply(prj, &open, i, id);
     Ok(json!({ "id": id, "wires_changed": changed }))
 }
 

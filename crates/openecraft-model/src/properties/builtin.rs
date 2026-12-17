@@ -585,4 +585,5 @@ pub(super) const ROWS: &[Row] = &[
     r("device.shown_function_text", tr_const!("Function text shown"), Device, General, Text, "").ro(),
     r("device.main_reference", tr_const!("Column of the main function"), Device, General, Text, "").ro(),
     r("device.aux_functions", tr_const!("Number of auxiliary functions"), Device, General, Integer, "").ro(),
+    r("project.active_representation_types", tr_const!("Active representation types"), Project, General, Text, "").setting(),
 ];

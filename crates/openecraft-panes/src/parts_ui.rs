@@ -106,7 +106,7 @@ pub struct PartsUi {
     checked: bool,
     /// Part (source, number) that receives the next imported model.
     model_target: Option<(Source, String)>,
-    /// No project is open (File › Start): its parts and their actions are greyed out.
+    /// No project is open (the welcome page): its parts and their actions are greyed out.
     pub no_project: bool,
 }
 

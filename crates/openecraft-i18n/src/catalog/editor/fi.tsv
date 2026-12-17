@@ -56,7 +56,7 @@
 1 reference drawing lost the link to its file: link it again.	1 viitepiirustus menetti linkin tiedostoonsa: linkitä se uudelleen.
 1 symbol of the plugins added to the project library	1 laajennusten symboli lisätty projektikirjastoon
 1 window	1 ikkuna
-1. File › New creates a project (or open the demo from File › Start).	1. Tiedosto › Uusi luo projektin (tai avaa esittely kohdasta Tiedosto › Aloitus).
+1. File › New creates a project (or open the demo from the welcome page).	1. Tiedosto › Uusi luo projektin (tai avaa esittely aloitussivulta).
 3D macro	3D-makro
 3D macro {} inserted	3D-makro {} lisätty
 3D macro {} saved	3D-makro {} tallennettu
@@ -551,7 +551,7 @@ Closed arrow	Suljettu nuoli
 Closed curve	Suljettu käyrä
 Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
-Closes the project, asking to save unsaved changes, and shows the start page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
+Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
 Cloudflare Access: {}	Cloudflare Access: {}
 Code step	Koodivaihe
 Codes of the classes	Luokkien tunnukset
@@ -1012,6 +1012,7 @@ Every command of the editor and of the plugins by name	Editorin ja laajennusten 
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
 Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
+Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jokainen käynnistys alkaa ilman projektia: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
 Everything	Kaikki
@@ -1075,8 +1076,6 @@ File format version {}. Files of older versions are converted when they are open
 File name	Tiedostonimi
 File of another system (connector)	Toisen järjestelmän tiedosto (konnektori)
 File {}	Tiedosto {}
-File › Start on every start: recent projects, the demo and example projects and the projects of the project server	Tiedosto › Aloitus joka käynnistyksessä: viimeisimmät projektit, esittely- ja esimerkkiprojektit sekä projektipalvelimen projektit
-File › Start: new, recent, demo and example projects and the tutorial	Tiedosto › Aloitus: uudet, viimeisimmät, esittely- ja esimerkkiprojektit sekä opetusohjelma
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedostot (CSV, JSON, KiCad, FreeCAD)
 Fill	Täytä
 Filled	Täytetty
@@ -2699,7 +2698,7 @@ Show the pane below its tabs	Näytä ruutu välilehtiensä alla
 Show the pane beside its tabs	Näytä ruutu välilehtiensä vieressä
 Show the pane in a window of its own, to move to another monitor and maximize	Näytä ruutu omassa ikkunassaan, jonka voi siirtää toiselle näytölle ja suurentaa
 Show the ribbon	Näytä valintanauha
-Show the start page	Näytä aloitussivu
+Show the welcome page	Näytä aloitussivu
 Show this wire	Näytä tämä johto
 Show who may use the project	Näytä, kuka saa käyttää projektia
 Shown	Näytetään
@@ -3360,6 +3359,7 @@ Weather	Sää
 Weather file …	Säätiedosto …
 Web at cutouts	Kannas aukkojen kohdalla
 Web between holes	Kannas reikien välissä
+Welcome page	Aloitussivu
 Welcome to OpenECraft	Tervetuloa OpenECraftiin
 What is new	Uutta
 What is selected in the panel layout or the 3D view on its page of the schematic: the main function of a device, the wires of a connection, the cores of a cable	Kaappiasennuksessa tai 3D-näkymässä valittu kaavion sivullaan: laitteen päätoiminto, liitännän johdot, kaapelin johtimet
@@ -3516,7 +3516,9 @@ e.g. round(POWER_KW * 2, 1)	esim. round(POWER_KW * 2, 1)
 e.g. wire too short, terminal missing	esim. johto liian lyhyt, riviliitin puuttuu
 empty	tyhjä
 female	naaras
+from the definition point on page {}	sivun {} määrityspisteestä
 from the parts	osista
+from the wire	johdosta
 given	annettu
 horizontal	vaakasuora
 if	jos
