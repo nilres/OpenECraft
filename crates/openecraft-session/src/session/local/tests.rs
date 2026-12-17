@@ -182,7 +182,7 @@ fn serve_until(sessions: &mut [&mut Session], done: impl Fn(&[&mut Session]) -> 
 fn journal_sessions(manifest: &Path) -> Vec<String> {
     let (fs, dir) = (&openecraft_core::fsys::Native, manifest.parent().unwrap());
     let segments = openecraft_core::store::journal::segments(fs, dir).unwrap();
-    let history = openecraft_core::store::history::read(fs, dir);
+    let history = openecraft_core::store::journal_history::read(fs, dir);
     let journaled = segments.segments.iter().flat_map(|s| &s.lines).chain(history.iter().flat_map(|s| &s.lines));
     let lines: std::collections::BTreeSet<(u64, String)> = journaled.map(|l| (l.seq, l.session.clone())).collect();
     lines.into_iter().map(|(_, session)| session).collect()
@@ -632,11 +632,11 @@ fn a_page_another_program_created_past_the_end_of_an_undo_state_is_not_taken_bac
     let mut s = Session::new(demo_project(), None);
     s.edit(Origin::Editor, "add page", |p| {
         let id = p.new_id();
-        p.pages.push(openecraft_core::model::Page { id, name: "Mine".into(), ..Default::default() });
+        p.pages.push(named_page(id, "Mine"));
     });
     // Another program appends a page after it.
     let n = s.prj.pages.len();
-    let page = openecraft_core::model::Page { id: 9_000_001, name: "Theirs".into(), ..Default::default() };
+    let page = named_page(9_000_001, "Theirs");
     let txn = Txn::new(ClientId(9), Origin::Cli, "add page", 0, vec![Op::Typed(TypedOp::Create { at: openecraft_core::engine::object::Place { parent: PROJECT, index: n }, object: openecraft_core::engine::object::Object::Page(Box::new(page)) })]);
     s.replay_lines(&[Line::at(1, 0, "", &txn, 0)]);
     assert!(s.prj.pages.iter().any(|p| p.name == "Theirs"));
@@ -883,4 +883,12 @@ fn a_host_on_a_share_that_cannot_check_its_lease_for_a_moment_does_not_refuse_th
     std::fs::remove_file(&sessions).unwrap();
     std::fs::rename(&away, &sessions).unwrap();
     assert!(matches!(first.apply_for_client(rename_page(&first.prj, &name, "Sent again")), Some(Answer::Applied { .. })));
+}
+
+/// The page `id` named `name`.
+fn named_page(id: u64, name: &str) -> openecraft_core::model::Page {
+    let mut page = openecraft_core::model::Page::default();
+    page.id = id;
+    page.name = name.into();
+    page
 }
