@@ -280,8 +280,10 @@ pub enum PropRef {
     PageGrid,
     PagePlan,
     PageModel,
-    /// The page type (roadmap 2.38); added last of the page fields, so older logs read the same.
+    /// The page type (roadmap 2.38); added after the fields above, so older logs read the same.
     PageType,
+    /// The one face a mounting layout page shows; added after `PageType` for the same reason.
+    PageMountingFace,
     SymbolTag,
     SymbolLabel,
     SymbolFunctionText,
@@ -309,7 +311,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 17] = [
+    pub const PAGE: [PropRef; 18] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -327,6 +329,7 @@ impl PropRef {
         PropRef::PagePlan,
         PropRef::PageModel,
         PropRef::PageType,
+        PropRef::PageMountingFace,
     ];
 
     fn kind(self) -> ObjectKind {
@@ -353,6 +356,7 @@ impl PropRef {
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
             PropRef::PageType => Value::Text(pg.type_key.clone()),
+            PropRef::PageMountingFace => Value::Text(pg.mounting_face.map(|f| f.key().to_string()).unwrap_or_default()),
             _ => unreachable!("{self:?} is no page field"),
         }
     }
@@ -394,6 +398,8 @@ impl PropRef {
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
             (PropRef::PageType, Value::Text(t)) => pg.type_key = t.clone(),
+            (PropRef::PageMountingFace, Value::Text(t)) if t.is_empty() => pg.mounting_face = None,
+            (PropRef::PageMountingFace, Value::Text(t)) => pg.mounting_face = Some(crate::model::panel::Face::from_key(t).filter(|f| crate::model::panel::Face::ALL.contains(f)).ok_or_else(wrong)?),
             _ => return Err(wrong()),
         }
         Ok(())

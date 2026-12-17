@@ -32,9 +32,9 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::collections::{BTreeMap, VecDeque};
-use std::sync::{Arc, Condvar, Mutex};
+use std::sync::{Arc, Condvar, Mutex, OnceLock};
 use std::thread::JoinHandle;
-use std::time::{Duration, Instant};
+use std::time::{Duration, SystemTime};
 
 pub mod guest;
 
@@ -79,7 +79,17 @@ pub struct Announcement {
     pub session: String,
     /// The program (`editor`).
     pub app: String,
+    /// The number of the program that hosts ([`program_number`]; not the ID of its process:
+    /// std has no process in the browser).
     pub pid: u32,
+}
+
+/// The number of this program in the session files of its hosts, drawn once from the file
+/// system.
+static PROGRAM: OnceLock<u32> = OnceLock::new();
+
+fn program_number(fs: &dyn FileSystem) -> u32 {
+    *PROGRAM.get_or_init(|| fs.nonce() as u32)
 }
 
 /// What a client asks the host.
@@ -120,7 +130,9 @@ struct Published {
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
     /// The last [`Request::Since`] of a guest.
-    seen: Option<Instant>,
+    seen: Option<SystemTime>,
+    /// The clock of the host: that of its file system (std has none in the browser).
+    fs: Fs,
 }
 
 type Shared = Arc<(Mutex<Published>, Condvar)>;
@@ -129,14 +141,15 @@ type Shared = Arc<(Mutex<Published>, Condvar)>;
 fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let (lock, published) = &**shared;
     let Ok(mut p) = lock.lock() else { return Answer::Refused(String::new()) };
-    p.seen = Some(Instant::now());
-    let deadline = Instant::now() + wait;
+    let now = p.fs.now();
+    p.seen = Some(now);
+    let deadline = now + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
             return Answer::Gap { epoch: p.epoch, floor: p.floor };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = deadline.duration_since(p.fs.now()).unwrap_or_default();
         if !txns.is_empty() || left.is_zero() {
             return Answer::Since { epoch, txns };
         }
@@ -261,7 +274,7 @@ impl Host {
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let key = format!("{:016x}{:016x}", uuid::random(), uuid::random());
-        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: std::process::id() };
+        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: program_number(&*fs) };
         let dir = project_dir.join(SESSION_DIR);
         fs.create_dir_all(&dir)?;
         let file = dir.join(LOCAL_FILE);
@@ -269,7 +282,7 @@ impl Host {
         let (tx, incoming) = mpsc::channel();
         let stop = Arc::new(AtomicBool::new(false));
         let stopped = Arc::clone(&stop);
-        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None }), Condvar::new()));
+        let published: Shared = Arc::new((Mutex::new(Published { epoch: 1, floor: seq, txns: VecDeque::new(), seen: None, fs: fs.clone() }), Condvar::new()));
         let shared = Arc::clone(&published);
         let listening = key.clone();
         let thread = std::thread::Builder::new().name("local-host".into()).spawn(move || listen(&listener, &listening, &tx, &wake, &stopped, &shared, wait))?;
@@ -319,7 +332,7 @@ impl Host {
     /// Whether a guest follows the host now: its transactions then reach the disk before it
     /// publishes them, since the guests act on them.
     pub fn has_guests(&self) -> bool {
-        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| at.elapsed() < GUEST_SEEN))
+        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| !p.fs.now().duration_since(at).is_ok_and(|since| since >= GUEST_SEEN)))
     }
 
     pub fn port(&self) -> u16 {

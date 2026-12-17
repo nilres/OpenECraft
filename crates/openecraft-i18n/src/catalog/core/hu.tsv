@@ -77,6 +77,7 @@ Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the subproject first	Először aktiválja a(z) {} opciót az alprojektben
 Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
+Active representation types	Aktív ábrázolástípusok
 Actuated by	Működteti
 Actuation	Működtetés
 Actuator type	Működtető típusa
@@ -337,9 +338,7 @@ Conductor class	Vezetőosztály
 Conductors selected for current-carrying capacity and voltage drop	Vezetők a terhelhetőség és a feszültségesés alapján kiválasztva
 Conduit	Védőcső
 Connected	Foglalt
-Connection definition point on page {} is not applied to its connection	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs alkalmazva az összeköttetésére
 Connection definition point on page {} is not on a wire	A(z) {}. oldalon lévő összeköttetés-definíciós pont nincs vezetéken
-Connection definitions	Összeköttetés-definíciók
 Connection list	Összeköttetéslista
 Connection point descriptions	Csatlakozási pontok leírásai
 Connection point {} is in more than one pair the current passes through	A(z) {} csatlakozási pont egynél több olyan párban szerepel, amelyen át az áram folyik
@@ -348,7 +347,9 @@ Connection point {} lies on another one.	A(z) {} csatlakozási pont egy másikon
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	A(z) {}. lapon lévő kapcsolati szimbólum hurokban vezetékezi a kapcsolatát: a kapcsolat szimbólumai több vezetéket adnak neki, mint amennyire a készülékeinek szüksége van
 Connection symbols	Kapcsolati szimbólumok
 Connection type	Csatlakozás típusa
+Connection {}	{} összeköttetés
 Connection {} has contradicting connection definition points	A(z) {} összeköttetésnek ellentmondó összeköttetés-definíciós pontjai vannak
+Connection {} is drawn: its planned definition point on page {} is not read	A(z) {} összeköttetés meg van rajzolva: a(z) {} oldalon lévő tervezett definíciós pontját nem olvassa be
 Connections of the conductors	A vezetők csatlakozásai
 Connector pin-outs and flat cables	Csatlakozók lábkiosztása és szalagkábelek
 Connector pin-outs: mating faces and pin tables (SVG)	Csatlakozók lábkiosztása: csatlakozó felületek és lábtáblázatok (SVG)
@@ -398,6 +399,7 @@ Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítá
 Copper-bonded steel	Rézbevonatú acél
 Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
 Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
+Core {}	{}. ér
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -467,6 +469,8 @@ Daylight: no window to the sky	Nappali fény: nincs égre néző ablak
 Daylight: the room has no window to the sky, asked for {}	Nappali fény: a helyiségnek nincs égre néző ablaka, előírt: {}
 Default {} ({})	Alapértelmezés {} ({})
 Definition	Definíció
+Definition points on no line	Vezetéken kívüli definíciós pontok
+Definition points that contradict each other	Egymásnak ellentmondó definíciós pontok
 Degree	Fok
 Degree Celsius	Celsius-fok
 Degree Fahrenheit	Fahrenheit-fok
@@ -756,6 +760,7 @@ Functional assignment (==)	Funkcionális hozzárendelés (==)
 Functional bonding	Funkcionális potenciálkiegyenlítés
 Furniture is at least 10 mm wide, deep and high	A bútor legalább 10 mm széles, mély és magas
 Furniture stands between the floor and the ceiling at {} mm	A bútor a padló és a mennyezet között áll, {} mm magasságban
+Further placement of	További elhelyezése ennek
 Further reference designations	További referenciajelölések
 Fuse (NFPA)	Biztosító (NFPA)
 Fuse (single-line)	Biztosító (egyvonalas)
@@ -867,6 +872,7 @@ Hose	Tömlő
 Hose configuration	Tömlőkonfiguráció
 Hose defaults	Tömlő-alapértékek
 Hose list	Tömlőlista
+Hose {}	{}. tömlő
 Hose {} – {} without length	{} – {} tömlő hossz nélkül
 Hose {} – {}: length {} m shorter than the routed {} m	{} – {} tömlő: a(z) {} m hossz rövidebb a fektetett {} m-nél
 Hose {}: different media on its wires ({})	{} tömlő: különböző közegek a vezetékein ({})
@@ -874,6 +880,7 @@ Hose {}: different nominal sizes on its wires ({})	{} tömlő: különböző né
 Hose {}: length {} m shorter than its 3D route of {} m	{} tömlő: a(z) {} m hossz rövidebb a(z) {} m-es 3D nyomvonalánál
 Hose {}: pressure line {} connected to return / exhaust {}	{} tömlő: a(z) {} nyomóvezeték a(z) {} visszafolyóval / kipufogóval van összekötve
 Hose {}: rated for {} bar, operating pressure {} bar	{} tömlő: {} bar névleges nyomásra méretezve, üzemi nyomás {} bar
+Hoses	Tömlők
 Hour	Óra
 Hour meter	Üzemóra-számláló
 House connection box	Csatlakozószekrény
@@ -1039,6 +1046,7 @@ Limit switch NO (NFPA)	Végálláskapcsoló, záróérintkező (NFPA)
 Line reactor	Hálózati fojtó
 Linear motor 3-phase	Lineáris motor, háromfázisú
 Lines of the type {} are drawn dashed.	A(z) {} típusú vonalak szaggatottan jelennek meg.
+List of values	Értékek listája
 Literal braces	Kapcsos zárójelek (szó szerint)
 Litre per minute	Liter percenként
 Litre per second	Liter másodpercenként
@@ -1104,11 +1112,13 @@ Manual switch NO, latching	Kézi kapcsoló, záróérintkező, reteszelő
 Manual work	Kézi munka
 Manufacturer's table	Gyártói táblázat
 Manufacturing line (stations as levels)	Gyártósor (állomások mint szintek)
+Marker {}	{}. felirat
 Marking (CSV)	Feliratozás (CSV)
 Marking (Excel)	Feliratozás (Excel)
 Mass	Tömeg
 Mating faces	Csatlakozó felületek
 Max. pressure (bar)	Max. nyomás (bar)
+Maximum	Maximum
 Maximum ambient temperature	Maximális környezeti hőmérséklet
 Maximum conductor cross-section	Maximális vezető-keresztmetszet
 Maximum installation altitude	Maximális telepítési magasság
@@ -1146,6 +1156,7 @@ Millibar	Millibar
 Millimetre	Milliméter
 Millisecond	Milliszekundum
 Millivolt	Millivolt
+Minimum	Minimum
 Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
@@ -1241,6 +1252,8 @@ Names panel item {}, which the files do not have	A fájlokban nem szereplő {} s
 Names section {}, which the files do not have	A fájlokban nem szereplő {} szakaszra hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
+Net {}	{} hálózat
+Nets	Hálózatok
 Network (m)	Hálózat (m)
 Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
@@ -1403,6 +1416,7 @@ Overvoltage relay	Túlfeszültség-relé
 Own item {}	Saját pont: {}
 P&ID / process (ISO 10628)	P&ID / folyamattechnika (ISO 10628)
 P&ID number	P&ID-szám
+PCT loop {}	{}. PCT-kör
 PCT loop {} has no instrument in the P&ID	A(z) {} PCT-körnek nincs műszere a P&ID-ben
 PCT loop {} is in the P&ID but not in the pre-planning	A(z) {} PCT-kör szerepel a P&ID-ben, de az előtervezésben nem
 PCT loop {}: devices not in the schematic yet: {}	{} PCT-kör: még nem a kapcsolási rajzon lévő készülékek: {}
@@ -1424,6 +1438,7 @@ PLC card 8 digital outputs	PLC-kártya, 8 digitális kimenet
 PLC card data of {} without PLC points	{} PLC-kártyaadatai PLC-pontok nélkül
 PLC card {} is not assigned to a station	A(z) {} PLC-kártya nincs állomáshoz rendelve
 PLC card {}: station {} does not exist	{} PLC-kártya: a(z) {} állomás nem létezik
+PLC channel {}	{}. PLC-csatorna
 PLC connection point	PLC-csatlakozási pont
 PLC data	PLC-adatok
 PLC device comments for Mitsubishi GX Works (CSV)	PLC-operandusmegjegyzések a Mitsubishi GX Workshöz (CSV)
@@ -1459,6 +1474,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} 
 Page {} is released: it cannot be changed	A(z) {} oldal ki van adva: nem módosítható
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
+Page {} takes no placements of functions: its symbols are graphics	A(z) {} oldalon nem helyezhetők el funkciók: a szimbólumai grafikák
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	{}. oldal: az oldal, egy struktúrakeret vagy egy tartomány struktúraazonosítója a(z) {}. sorra hivatkozik, amely hiányzik a fájlból: állítsa be újra
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
@@ -1536,6 +1552,8 @@ Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
 Plug male pin	Csatlakozódugó-tű
 Plug pin and socket	Csatlakozódugó tűvel és hüvellyel
+Plug pin {}	{}. csatlakozódugó-érintkező
+Plug pins	Csatlakozódugó-érintkezők
 Plug tag, e.g. -X10 (default: all plugs)	Csatlakozó jelölése, pl. -X10 (alapértelmezés: minden csatlakozó)
 Plug, socket outlet	Csatlakozódugó, dugaszolóaljzat
 Plug-in jumper	Dugaszolható áthidaló
@@ -1745,6 +1763,7 @@ Report form	Kimutatás-űrlap
 Report kind	Kimutatás fajtája
 Report pages	Kimutatásoldalak
 Report {} is not available: the plugin that provides it is not loaded	A(z) {} kimutatás nem érhető el: az azt biztosító bővítmény nincs betöltve
+Representation types	Ábrázolástípusok
 Residual current circuit breaker 1-pole + N (RCBO)	Túláramvédelmes áram-védőkapcsoló, 1 pólusú + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	Túláramvédelmes áram-védőkapcsoló, 2 pólusú (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	Túláramvédelmes áram-védőkapcsoló, 3 pólusú + N (RCBO)
@@ -2072,6 +2091,7 @@ Switches / Sensors	Kapcsolók / érzékelők
 Switches, pushbuttons	Kapcsolók, nyomógombok
 Switching frequency	Kapcsolási gyakoriság
 Switching output	Kapcsolókimenet
+Symbol {} belongs to no device: it is no placement of a function	A(z) {} szimbólum nem tartozik készülékhez: nem egy funkció elhelyezése
 Symbols as single lines and texts instead of blocks with their device tags and connection points as attributes	Szimbólumok különálló vonalakként és szövegekként blokkok helyett, amelyekben az eszközjelölések és a csatlakozási pontok attribútumok
 Syntax error in the formula at {}	Szintaktikai hiba a képletben itt: {}
 T-junction on page {} does not fit its wires: it needs one wire in its direction, two across and no connection point there	A(z) {}. lapon lévő T-elem nem illik a vezetékeihez: egy vezeték kell az irányában, kettő keresztben, és nem lehet ott csatlakozási pont
@@ -2108,10 +2128,12 @@ Terminal parts	Végződések cikkszámai
 Terminal strip data of {} without terminals	{} sorkapocsléc-adatai sorkapcsok nélkül
 Terminal strip overview	Sorkapocsléc-áttekintés
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
+Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Text file	Szövegfájl
+Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz importálható elemet
@@ -2162,6 +2184,8 @@ The format ended with an error	A formátum hibával ért véget
 The formula ends too early	A képlet túl korán véget ér
 The frame takes 0 to less than 1 of a window	A keret az ablak 0-tól 1 alatti részét foglalja el
 The function definition needs a key and a name	A funkciódefinícióhoz kulcs és név szükséges
+The function shown by {} is in an inactive option or outside this subproject	A(z) {} által mutatott funkció inaktív opcióban vagy ezen az alprojekten kívül van
+The function shown by {} is not in the project	A(z) {} által mutatott funkció nincs a projektben
 The glare from the windows at the seat with the most: DGP {}, {}	Az ablakok okozta káprázás a legerősebb ülésen: DGP {}, {}
 The illuminance outside is above 0	A kinti megvilágítás 0 fölött van
 The index of the project names no file layout: it was not written by OpenECraft	A projekt indexe nem nevez meg fájlelrendezést: nem az OpenECraft írta
@@ -2230,6 +2254,7 @@ The reference drawing has no scale	A referenciarajznak nincs léptéke
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	A 2. szint relés kapcsolása két szerelési szintű szekrénybe építve: kismegszakító és sorkapocsléc a szerelőlapon, a relé előtte távtartókon álló lapon saját szerelősínnel és kábelcsatornával, nyomógombok és lámpák az ajtóban; a két szint közötti vezetékek 3D-ben a lap körül futnak és megadják a hosszukat, a lapnak saját furatképe van, távtartóit pedig a szerelőlapba fúrják.
 The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	A kimutatásdefiníció ezt használja: {}, amelyet az OpenECraft e verziója nem ismer: lehet, hogy újabb verzió szükséges hozzá
 The report step {} gave a row with {} values for {} columns	A(z) {} kimutatáslépés {} értéket tartalmazó sort adott {} oszlophoz
+The representation type {} is not active in this project	A(z) {} ábrázolástípus nem aktív ebben a projektben
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Az előírt megvilágítás nem lehet negatív, az egyenletesség 0 és 1 között van
 The result of a format needs at least one part	Egy formátum eredményéhez legalább egy rész szükséges
 The revision is already released	A revízió már ki van adva
@@ -2334,7 +2359,9 @@ Tripping characteristic	Kioldási jelleggörbe
 Trunking	Kábelcsatorna
 Tube	Cső
 Tubes	Csövek
+Tubing	Csövek
 Tubing / piping list	Cső- / tömlőanyag-lista
+Tubing {}	{}. cső
 Turned once (quarter landing)	Egyszer forduló (negyedpihenő)
 Turned twice (two quarter landings)	Kétszer forduló (két negyedpihenő)
 Twin ferrule	Iker érvéghüvely
@@ -2374,6 +2401,7 @@ Unknown letter-code class: {}	Ismeretlen betűkód-osztály: {}
 Unknown macro	Ismeretlen makró
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
+Unknown representation type: {}	Ismeretlen ábrázolástípus: {}
 Unknown revision	Ismeretlen revízió
 Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
@@ -2626,6 +2654,7 @@ yellow	sárga
 {} from the left	{} balról
 {} from the right	{} jobbról
 {} frozen routes changed their length	{} rögzített nyomvonal hossza megváltozott
+{} further placements repaired	{} további elhelyezés javítva
 {} has neither a light distribution nor a luminous flux	A(z) {} nem rendelkezik sem fényeloszlással, sem fényárammal
 {} has no MTTFd, B10d, PL or PFHd	{} esetén nincs MTTFd, B10d, PL vagy PFHd
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
@@ -2641,6 +2670,11 @@ yellow	sárga
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a colour code of IEC 60757	A(z) {} az IEC 60757 színkódja
+{} is a further placement of a function with another device tag	{} egy másik készülékazonosítójú funkció további elhelyezése
+{} is a further placement of a placement, not of a function	{} egy elhelyezés további elhelyezése, nem egy funkcióé
+{} is a further placement with data of its own that is not shown	{} további elhelyezés saját, meg nem jelenített adatokkal
+{} is a further placement: its data is changed at its function	{} további elhelyezés: az adatai a funkciójánál módosíthatók
+{} is a further placement: its device tag is changed at its function	{} további elhelyezés: a készülékazonosítója a funkciójánál módosítható
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
 {} is a setting of the user: only the settings file of the user holds it	A(z) {} a felhasználó beállítása: csak a felhasználó beállításfájlja tartalmazza
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
@@ -2804,6 +2838,7 @@ yellow	sárga
 {}: none for this cross-section	{}: ehhez a keresztmetszethez nincs
 {}: not in the single-line diagram	{}: nincs az egyvonalas rajzon
 {}: not placed in the panel layout	{}: nincs elhelyezve a szekrényelrendezésben
+{}: only a single-line or overview symbol can be a further placement	{}: csak egyvonalas vagy áttekintő szimbólum lehet további elhelyezés
 {}: only terminals on schematic pages have levels ({})	{}: csak a kapcsolási rajz oldalain lévő sorkapcsoknak van szintje ({})
 {}: operations per year needed for the B10d of {}	{}: a(z) {} B10d-értékéhez szükséges az évenkénti kapcsolási szám
 {}: part {} is not in the project parts	{}: a(z) {} alkatrész nem szerepel a projekt alkatrészei között
@@ -2835,6 +2870,9 @@ yellow	sárga
 {}: string {} of PV array {}: {} is no device with PV input data	{0}: a(z) {2} PV-mező {1} stringje: a(z) {3} nem PV-bemeneti adatokkal rendelkező eszköz
 {}: swing frame {} cannot swing out: its free edge would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: szabad éle a szekrény oldalának ütközne
 {}: swing frame {} cannot swing out: {} on its back would hit the side of the cabinet	{}: a(z) {} lengőkeret nem tud kifordulni: a hátoldalán lévő {} a szekrény oldalának ütközne
+{}: symbol {} draws no main function; exchange the symbol first	{}: a(z) {} szimbólum nem főfunkciót ábrázol; előbb cserélje ki a szimbólumot
+{}: symbol {} has {} connection points, the symbol drawn has {}	{}: a(z) {} szimbólumnak {} csatlakozási pontja van, a megrajzolt szimbólumnak {}
+{}: symbol {} is no function of this device	{}: a(z) {} szimbólum nem ennek a készüléknek a funkciója
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: a(z) {} sorkapocs szintje a sorkapocslécről jön; ott módosítsa (set_terminal id nélkül), vagy előbb állítsa 1-re
@@ -2848,23 +2886,34 @@ yellow	sárga
 {}: the busbar {} of earth electrode {} does not exist	{}: a(z) {} sín a(z) {} földelőhöz nem létezik
 {}: the class {} has the letter code {} in {}	{}: a(z) {} osztály betűkódja {} itt: {}
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: a(z) {} kivágása átnyúlik az ajtószárnyak közötti illesztésen, kézzel készül
+{}: the device has its main function at symbol {}; place that function instead	{}: az eszköz főfunkciója a(z) {} szimbólumnál van; inkább azt a funkciót helyezze el
+{}: the device has no main function to place in the panel layout; use place_panel_device	{}: az eszköznek nincs főfunkciója, amely a szekrényelrendezésben elhelyezhető; használja ezt: place_panel_device
 {}: the device {} of PV array {} does not exist	{}: a(z) {} eszköz a(z) {} PV-mezőhöz nem létezik
 {}: the devices on the busbar system {} take {} A with the diversity factor {}, above its rated current {} A	{}: a(z) {} gyűjtősínrendszeren lévő készülékek {} A-t vesznek fel {} egyidejűségi tényezővel, a névleges áram ({} A) felett
 {}: the earthing busbar {} of PV array {} does not exist	{}: a(z) {} földelősín a(z) {} PV mezőhöz nem létezik
 {}: the freestanding PV array {} stands on {}	{}: a(z) {} szabadföldi PV-mező ezen áll: {}
 {}: the freestanding PV arrays {} and {} stand on each other	{}: a(z) {} és {} szabadföldi PV-mezők átfedik egymást
+{}: the function is already placed as {} in enclosure {}	{}: a funkció már el van helyezve mint {} a(z) {} szekrényben
+{}: the function is already placed as {} on page {}	{}: a funkció már el van helyezve mint {} a(z) {} oldalon
+{}: the function is in no representation that can hold the main function	{}: a funkciónak nincs olyan ábrázolása, amely a főfunkciót hordozhatja
+{}: the function itself cannot be drawn on overview page {}; place it there with place_function	{}: maga a funkció nem rajzolható meg a(z) {} áttekintő oldalon; ott a place_function paranccsal helyezze el
+{}: the function texts of the two symbols differ	{}: a két szimbólum funkciószövege eltér
 {}: the further designation {} is not a reference designation	{}: a(z) {} további jelölés nem referenciajelölés
 {}: the further designation {} is the tag of another device	{}: a(z) {} további jelölés egy másik készülék azonosítója
 {}: the generator junction box {} of PV array {} does not exist	{}: a(z) {} generátor csatlakozódoboz a(z) {} PV mezőhöz nem létezik
+{}: the labels of the two symbols differ	{}: a két szimbólum felirata eltér
 {}: the lightning protection has no earth electrode	{}: a villámvédelemnek nincs földelője
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: a villámvédelemnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: the module {} of PV array {} has no electrical data	{0}: a(z) {2} PV-mező {1} moduljának nincsenek elektromos adatai
 {}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: az áram által átjárt párok nem illenek a funkciódefiníció csatlakozási pontjaihoz, a számítások ott megállnak
+{}: the representation type {} is not active in this project	{}: a(z) {} ábrázolástípus nem aktív ebben a projektben
 {}: the station has no port {}	{}: az állomásnak nincs {} portja
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: a(z) {} PV-mező stringjei {} modult kötnek be, a mezőnek {} van
+{}: the symbol is the function of further placements	{}: a szimbólum további elhelyezések funkciója
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: a(z) {} ({} x {} mm) nagyobb a(z) {} munkaterületénél
 {}: the {} is {} mm thick, {} takes at most {} mm	{}: a(z) {} {} mm vastag, {} legfeljebb {} mm-t fogad
 {}: there is no letter-code class {}	{}: nincs {} betűkód-osztály
+{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device	{}: ez a főfunkció egyetlen elhelyezése; helyezze át a szerepet a set_main_function paranccsal, vagy törölje a készüléket a delete_device paranccsal
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a(z) {} érszín eltér a potenciáldefiníciótól ({})
 {}: wire without core designation	{}: vezeték érmegnevezés nélkül

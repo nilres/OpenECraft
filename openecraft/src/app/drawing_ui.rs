@@ -6,7 +6,7 @@ use crate::editor::Tool;
 use openecraft_core::graphics::{self, DefaultLayers, LineType};
 use crate::io::Loaded;
 use openecraft_core::model::*;
-use openecraft_core::netlist::{junctions, pin_designation};
+use openecraft_core::netlist::{junctions, pin_designation, PinRef};
 use openecraft_core::render;
 use openecraft_core::engine::Object;
 use openecraft_core::{cabledef, conndef, properties, props, references, structure, wirenum};
@@ -54,7 +54,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -138,7 +138,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && r.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| s.func(&d)), Some(openecraft_core::symbols::Func::Main { .. })))
             .filter(|s| structure::listed_under(pg, s.pos) == Some(Giver::Region(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
@@ -539,13 +539,16 @@ impl App {
         ui.label(RichText::new(tr("Connection definition point")).strong());
         let pg = &self.session.prj.pages[pi];
         let Some(before) = pg.conn_defs.iter().find(|c| c.id == id).cloned() else { return };
-        let on_wire = conndef::wire_at(pg, before.pos).map(|w| w.id);
+        let on_wire = conndef::wire_of(pg, &before).map(|w| w.id);
         if let Some(net) = on_wire.and_then(|w| self.session.analysis.open.net_of_wire(w)) {
             let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             v.sort_by(|a, b| natural_cmp(a, b));
             v.dedup();
             ui.label(tr("Connection:"));
             ui.label(RichText::new(v.join(" – ")).monospace());
+        } else if let Some(ends) = planned_ends(&self.session.prj, &before) {
+            ui.label(tr("Connection:"));
+            ui.label(RichText::new(ends).monospace());
         } else {
             ui.colored_label(crate::style::lock(), tr("Not on a wire"));
         }
@@ -1098,8 +1101,9 @@ impl App {
         // Number, connected points, first wire and all wires (page, id).
         type Row = (String, String, (usize, u64), Vec<(usize, u64)>);
         let mut rows: Vec<Row> = Vec::new();
+        let points = openecraft_core::conndef::Index::all(&self.session.prj);
         for net in wirenum::units(&self.session.prj, &self.session.analysis.open).iter().filter(|n| !n.wires.is_empty()) {
-            let number = wirenum::number_of(&self.session.prj, net);
+            let number = wirenum::number_in(&self.session.prj, &points, net);
             let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
             pins.sort_by(|a, b| natural_cmp(a, b));
             pins.dedup();
@@ -1435,6 +1439,14 @@ fn spline_closed_row(ui: &mut egui::Ui, s: &mut Shape) {
         s.kind = if closed { ShapeKind::Polygon } else { ShapeKind::Polyline };
     }
     ui.end_row();
+}
+
+/// The two connection points a pre-planned definition point connects, by their designations;
+/// one that is gone by its key.
+fn planned_ends(prj: &Project, cd: &ConnDef) -> Option<String> {
+    let (a, b) = cd.planned()?;
+    let name = |e: conndef::PinKey| conndef::locate(prj, e).map_or_else(|| e.to_string(), |(page, sym)| pin_designation(prj, PinRef { page, sym, pin: e.1 }));
+    Some(format!("{} – {}", name(a), name(b)))
 }
 
 #[cfg(test)]
