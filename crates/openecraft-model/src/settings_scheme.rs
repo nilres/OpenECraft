@@ -149,13 +149,11 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
         prj.check_settings.levels = v;
         taken.push(tr_const!("Message levels"));
     }
-    // Line types of the file likewise (before the layers that name them).
+    // Line types of the file likewise (before the layers that name them), defined as by the
+    // command: what uses them takes the look of older versions anew, one it refuses is left out.
     if let Some(v) = s.line_types {
-        for t in v.into_iter().filter(|t| !t.name.trim().is_empty()) {
-            match prj.line_types.iter_mut().find(|x| x.name == t.name) {
-                Some(x) => *x = t,
-                None => prj.line_types.push(t),
-            }
+        for t in v {
+            _ = crate::graphics::define_line_type(prj, t);
         }
         taken.push(tr_const!("Line types"));
     }
