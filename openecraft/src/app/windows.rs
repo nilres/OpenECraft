@@ -227,7 +227,7 @@ impl App {
             ui.set_width(380.0);
             let manifest = openecraft_core::store::layout::is_manifest(std::path::Path::new(&index));
             ui.label(if manifest {
-                tr_fmt!("{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there.", crate::io::short_name(&index))
+                tr_fmt!("{} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.", crate::io::short_name(&index))
             } else {
                 tr_fmt!("{} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.", crate::io::short_name(&index))
             });

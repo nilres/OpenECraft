@@ -161,7 +161,9 @@ Plant A/
    `Loaded::changed` names them as today. *As built (PR 3):* PR 2 keeps everything but the pages in one section
    (`sections::REST`), so a changed file other than a page or graphics file reads all files but the pages into that
    section (`storage::join_rest`); a changed page file is its section as it stands (the files and the sections share
-   the store form in JSON), and the index always gives the page order. A section per record, area or library file
+   the store form in JSON), and the index always gives the page order. The cache written after an open takes its
+   sections from the files the same way (`sections::of_files`), not from the normalised project, which lacks what
+   nothing used at that moment. A section per record, area or library file
    is left for later.
 4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
 5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others
@@ -544,9 +546,10 @@ for the worker of its build (`opfs.js?build=<ID>`). The stamps' safety with the 
 page's as in a browser is tested
 (`store::cache::tests::a_stamp_on_the_mirror_fails_for_a_file_the_worker_wrote_after_it`). Left of PR 12: the graphics
 source and `graphics_ready` in the OPFS worker (after PR 8 and 3.3; the mirror holds every file in memory today,
-pages on demand need the worker to keep size and time of a file not read and fetch its content), the cache context
-of the web editor checked in a browser (a build ID and the kept record of the computer, whose ID is the secret),
-the cache written in the background (PR 4) instead of with every save of the autosave folder, the clock file of
+pages on demand need the worker to keep size and time of a file not read and fetch its content), the open cache
+in the web editor, after that check in a browser (its autosave folder takes none, `ProjectFolderStore::without_copies`;
+the editor's own folders have the build ID and the kept record of the computer, whose ID is the secret),
+the cache written in the background (PR 4), the clock file of
 `stamps::now` (two changes for the worker per time taken, the file made and removed; the mirror could give `FileSystem::now` without a
 file), and the tests in the web build (a reopen from OPFS that uses the cache, a page shown that loads one
 graphics file without blocking the frame).

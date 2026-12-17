@@ -15,7 +15,8 @@
 // moves lastModified with every write of an access handle is not relied on.
 // Messages: {batch: ArrayBuffer} → {mirror, done} | {mirror, failed, message};
 // {mirror, load: path, handed, timed} → {mirror, load, as_of, snapshot: ArrayBuffer} | {mirror, load, error};
-// {lock: path} → {lock, held}; {unlock: path}; {end: true}. Mirrors and numbers are BigInts.
+// {lock: path} → {lock, held}; {unlock: path} → {lock, held}; {end: true}. {error}: the worker
+// stopped, it makes no batch and reads no folder any more. Mirrors and numbers are BigInts.
 "use strict";
 
 const MAGIC = [0x4f, 0x45, 0x43, 0x4d]; // "OECM"
@@ -44,6 +45,18 @@ const FOLD = 1000;
 const FOLDING = ".openecraft-times.folding";
 // The latest time recorded or read here; a new one is after it, also when the clock goes back.
 let latest = null;
+// The size of the record as this worker read or left it last: of another size, another worker
+// recorded or folded since.
+let known = null;
+// Why the worker stopped: a batch was lost without a mirror to fail, so that no later one may
+// be made (the disk would miss a change before it).
+let stopped = null;
+
+// Ends the work of the worker: the page fails its mirror with the error.
+function stop(error) {
+    stopped ??= describe(error);
+    postMessage({ error: stopped });
+}
 
 function describe(error) {
     return error && error.name ? `${error.name}: ${error.message}` : String(error);
@@ -166,16 +179,22 @@ async function entry(dir, name) {
 
 // The times recorded (path → the latest time of its lines) and the number of lines read.
 async function readTimes() {
-    const times = new Map();
     let file;
     try {
         file = await (await (await navigator.storage.getDirectory()).getFileHandle(TIMES)).getFile();
     } catch (error) {
-        if (error.name === "NotFoundError") return { times, lines: 0 };
+        if (error.name === "NotFoundError") return { times: new Map(), lines: 0 };
         throw error;
     }
+    return parseTimes(new Uint8Array(await file.arrayBuffer()));
+}
+
+// The times of the record `bytes`, all of it.
+function parseTimes(bytes) {
+    const times = new Map();
     let lines = 0;
-    for (const line of new TextDecoder().decode(await file.arrayBuffer()).split("\n")) {
+    known = bytes.length;
+    for (const line of new TextDecoder().decode(bytes).split("\n")) {
         let record;
         try {
             record = JSON.parse(line);
@@ -193,21 +212,32 @@ async function readTimes() {
 }
 
 // Records the paths as changed now, before a batch changes them: after every time recorded
-// or read here before.
+// or read here before, also by the worker of another tab meanwhile.
 async function record(paths) {
-    if (latest === null) await readTimes();
-    const time = Math.max(Date.now(), latest === null ? 0 : latest + 1);
-    latest = time;
     const handle = await (await (await navigator.storage.getDirectory()).getFileHandle(TIMES, { create: true })).createSyncAccessHandle();
     try {
         const size = handle.getSize();
+        if (size !== known) {
+            const bytes = new Uint8Array(size);
+            for (let at = 0; at < size;) {
+                const n = handle.read(bytes.subarray(at), { at });
+                if (n <= 0) throw new Error("the record of the times cannot be read");
+                at += n;
+            }
+            parseTimes(bytes);
+        }
+        const time = Math.max(Date.now(), latest === null ? 0 : latest + 1);
+        latest = time;
         // A line cut short before is ended, so that it does not swallow the first one here.
         const last = new Uint8Array(1);
         const lead = size > 0 && handle.read(last, { at: size - 1 }) === 1 && last[0] !== 10 ? "\n" : "";
         try {
-            writeAll(handle, new TextEncoder().encode(lead + paths.map(path => JSON.stringify([path, time]) + "\n").join("")), size);
+            const lines = new TextEncoder().encode(lead + paths.map(path => JSON.stringify([path, time]) + "\n").join(""));
+            writeAll(handle, lines, size);
             handle.flush();
+            known = size + lines.length;
         } catch (error) {
+            known = null;
             try {
                 handle.truncate(size);
             } catch (_) {
@@ -262,6 +292,7 @@ async function foldTimes(times, lines) {
         handle.close();
     }
     await file.move(root, TIMES);
+    known = bytes.length;
 }
 
 // Flushes and closes the files written. A file open for writing is locked, so it is
@@ -347,13 +378,14 @@ async function make(change) {
 }
 
 async function run(buffer) {
+    if (stopped !== null) return;
     let batch;
     try {
         batch = decode(buffer);
     } catch (error) {
         const { mirror, first } = error.head || {};
         if (mirror === null || mirror === undefined) {
-            postMessage({ error: describe(error) });
+            stop(error);
         } else if (!failed.has(mirror)) {
             failed.add(mirror);
             done.set(mirror, (first || 1n) - 1n);
@@ -401,6 +433,8 @@ async function run(buffer) {
 async function load(mirror, path, handed, timed) {
     const as_of = failed.has(mirror) ? done.get(mirror) || 0n : typeof handed === "bigint" ? handed : 0n;
     try {
+        // A snapshot without the batch lost would pass for one with it.
+        if (stopped !== null) throw new Error(stopped);
         closeFiles();
         const { times, lines } = timed ? await readTimes() : { times: new Map(), lines: 0 };
         const entries = [[path, null]];
@@ -425,13 +459,14 @@ async function load(mirror, path, handed, timed) {
             }
         };
         await walk(await folder(names(path), true), path);
+        const snapshot = encodeSnapshot(mirror, entries, timed);
+        postMessage({ mirror, load: path, as_of, snapshot }, [snapshot]);
+        // After the answer: the start of the editor does not wait for it.
         try {
             await foldTimes(times, lines);
         } catch (_) {
             // The record stays as it was; the load does not depend on it.
         }
-        const snapshot = encodeSnapshot(mirror, entries, timed);
-        postMessage({ mirror, load: path, as_of, snapshot }, [snapshot]);
     } catch (error) {
         postMessage({ mirror, load: path, error: describe(error) });
     }
@@ -467,11 +502,14 @@ async function lock(path) {
     });
 }
 
+// Answers whether the folder is still held here (locked more often than unlocked).
 function unlock(path) {
     const mine = locks.get(path);
-    if (!mine || --mine.count > 0) return;
-    locks.delete(path);
-    mine.release();
+    if (mine && --mine.count === 0) {
+        locks.delete(path);
+        mine.release();
+    }
+    postMessage({ lock: path, held: locks.has(path) });
 }
 
 // The batches and loads of every tab of the origin one after the other: a load of another
@@ -492,5 +530,5 @@ async function handle(message) {
 // One message after the other: a load reads what the batches before it made.
 let queue = Promise.resolve();
 onmessage = event => {
-    queue = queue.then(() => handle(event.data)).catch(error => postMessage({ error: describe(error) }));
+    queue = queue.then(() => handle(event.data)).catch(stop);
 };

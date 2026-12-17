@@ -159,9 +159,14 @@ hilo/conductor.
 Un punto de definición de conexión sobre un hilo fija
 el número, el color y la sección de toda la conexión y el conductor de su hilo; una
 línea de definición de cable trazada sobre hilos los convierte en conductores de un
-cable (un cable nuevo con conductores numerados, o uno elegido). La comprobación
-notifica los puntos situados junto a los hilos, los puntos contradictorios o no
-aplicados, y las líneas de cables desconocidos.
+cable (un cable nuevo con conductores numerados, o uno elegido). Un punto se queda en su
+tramo del hilo cuando el hilo se mueve, se estira, se curva, se vuelve a trazar, se divide por un
+símbolo insertado o se une con un hilo alineado. El número se lee del punto, así que se
+mantiene con estos cambios; un número escrito para la conexión pasa también al punto, y los
+números automáticos que sustituyen a los puestos a mano los quitan de los puntos. La
+comprobación notifica los puntos contradictorios y las líneas de cables desconocidos; la
+comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
+puntos situados junto a los hilos.
 
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 

@@ -39,7 +39,7 @@ fn archive_contains_project_files_and_manifest() {
     prj.pages.push(doc);
     prj.baselines.push(Default::default());
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
-    let bytes = archive_with(&prj, &opts, Vec::new());
+    let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
     assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", FORMAT));
     assert_eq!(m.version, SPLIT_VERSION);
@@ -62,7 +62,7 @@ fn archive_contains_project_files_and_manifest() {
     let (again, _) = read_project(&bytes).unwrap();
     assert_eq!(again.pages.len(), prj.pages.len());
     // Without the compact option the archive holds the whole project.
-    let (whole, _, _) = restore(&archive_with(&prj, &ArchiveOptions::default(), Vec::new())).unwrap();
+    let (whole, _, _) = restore(&archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap()).unwrap();
     assert!(whole == prj);
 }
 
@@ -215,6 +215,27 @@ fn the_steps_of_each_fixture_are_reported() {
     assert_eq!(prj.devices["-M1"].values.keys().map(String::as_str).collect::<Vec<_>>(), ["device.technical"]);
 }
 
+/// A file of a build before 2.20 has definition points without `line` / `t`: they are
+/// bound by their place when it is read, a point on no wire stays unbound, and the
+/// file written again keeps `pos` beside the binding for such a build.
+#[test]
+fn definition_points_without_a_line_are_bound_on_open() {
+    let (prj, conv) = read_project(include_bytes!("fixtures/unbound-points.oec")).unwrap();
+    assert!(conv.steps.is_empty(), "{:?}", conv.steps);
+    let points = &prj.pages[0].conn_defs;
+    assert_eq!((points[0].line, points[0].t), (2, 0.25));
+    assert_eq!(points[1].line, 0);
+    let text = prj.to_json();
+    assert!(text.contains("\"line\": 2") && text.contains("\"pos\""), "{text}");
+    let (again, conv) = read_project(text.as_bytes()).unwrap();
+    assert!(conv.steps.is_empty() && again == prj);
+    // An older build drops the binding: the next open binds the point again.
+    let mut old: serde_json::Value = serde_json::from_str(&text).unwrap();
+    old["pages"][0]["conn_defs"][0].as_object_mut().unwrap().retain(|k, _| k != "line" && k != "t");
+    let (rebound, _) = read_project(old.to_string().as_bytes()).unwrap();
+    assert_eq!(rebound.pages[0].conn_defs, prj.pages[0].conn_defs);
+}
+
 /// The JSON of a project with a field no version knows at every level that keeps
 /// them: the project, a page, a placed symbol, a wire, a text, a device, a cable and
 /// a property definition.
@@ -320,7 +341,7 @@ fn the_identifiers_of_a_format_4_file_get_rows_with_ids_and_keep_their_texts() {
     assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
     assert_eq!(again.structures, prj.structures);
     // The same in an archive and in the files of a folder.
-    let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new())).unwrap();
+    let (restored, _, _) = restore(&archive_with(&prj, &Default::default(), Vec::new()).unwrap()).unwrap();
     assert_eq!(restored.structures, prj.structures);
     let (joined, _) = storage::join(&storage::split(&prj).unwrap()).unwrap();
     assert_eq!(joined.structures, prj.structures);
@@ -473,4 +494,55 @@ fn only_a_project_with_regions_is_written_in_the_newest_format() {
     assert!(!conv.converted() && !back.standards.libraries.is_empty());
     standards.pages[0].regions.push(region());
     assert_eq!(standards.file_format(), NEWEST_FORMAT);
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl crate::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(crate::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_is_not_packed_or_archived_without_it() {
+    let mut prj = demo_project();
+    assert!(!not_packed(&pack(&prj)));
+    let summary = prj.pages[0].graphics().summary();
+    prj.pages[0].put_on_disk(std::sync::Arc::new(Damaged), "h".into(), summary);
+    let packed = pack(&prj);
+    assert!(not_packed(&packed));
+    assert!(unpack(&packed).is_err_and(|e| e.contains("damaged")), "the reason is told");
+    assert!(archive_with(&prj, &ArchiveOptions::default(), Vec::new()).is_err_and(|e| e.contains("damaged")));
+}
+
+/// In a file written before points had a line the wires held the number shown: a point that
+/// says otherwise (renumbered or typed since) gives way, in the revisions too.
+#[test]
+fn points_of_an_older_file_take_the_number_shown() {
+    use crate::geom::p;
+    use crate::model::{revision::{Revision, Snapshot}, ConnDef, Project, Wire};
+    let mut prj = Project::default();
+    // Wire number, set by hand, number of the point, number it has to give.
+    let cases = [("5", true, "W7", "5"), ("6", false, "W8", ""), ("", false, "W9", "W9"), ("W4", true, "W4", "W4")];
+    for (i, (wire, fixed, point, _)) in cases.into_iter().enumerate() {
+        let (id, y) = (10 + i as u64, 20.0 + 20.0 * i as f32);
+        prj.pages[0].wires.push(Wire { id, a: p(20.0, y), b: p(60.0, y), number: wire.into(), number_fixed: fixed, ..Default::default() });
+        prj.pages[0].conn_defs.push(ConnDef { id: 20 + i as u64, pos: p(40.0, y), number: point.into(), ..Default::default() });
+    }
+    prj.revisions.push(Revision { name: "A".into(), pages: Snapshot(std::sync::Arc::new(prj.pages.clone())), ..Default::default() });
+    let (read, _) = read_project(prj.to_json().as_bytes()).unwrap();
+    let want = cases.map(|c| c.3);
+    for page in [&read.pages[0], &read.revisions[0].pages.0[0]] {
+        assert_eq!(page.conn_defs.iter().map(|c| c.number.as_str()).collect::<Vec<_>>(), want);
+    }
+    let open = crate::netlist::Netlist::build(&read, false);
+    let shown = crate::wirenum::wire_numbers(&read, &open, None);
+    assert_eq!([10, 11, 12, 13].map(|id| shown[&id].as_str()), ["5", "6", "W9", "W4"]);
+    // A bound point is read before its wire and stays as it is.
+    let mut bound = read.clone();
+    bound.pages[0].conn_defs[0].number = "W7".into();
+    let (again, _) = read_project(bound.to_json().as_bytes()).unwrap();
+    assert_eq!(again.pages[0].conn_defs[0].number, "W7");
 }

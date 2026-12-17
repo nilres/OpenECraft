@@ -234,6 +234,7 @@ fn net_key(net: &Net) -> String {
 }
 
 /// The rows of a table. `nl`: potentials, `open`: connections (terminal sides apart).
+#[allow(clippy::too_many_lines)]
 pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec<Row> {
     let mut out = Vec::new();
     match kind {
@@ -259,6 +260,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
             }
         }
         TableKind::Connections => {
+            let points = crate::model::connection::Index::all(prj);
             for net in connection_nets(prj, open).iter().map(|u| &**u) {
                 let wires = crate::wirenum::wires_of(prj, net);
                 let mut ends: Vec<String> = net
@@ -278,7 +280,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                         ends.first().cloned().unwrap_or_default(),
                         ends.get(1..).map(|r| r.join(", ")).unwrap_or_default(),
                         potential,
-                        crate::wirenum::number_of(prj, net),
+                        crate::wirenum::number_in(prj, &points, net),
                         first(|w| &w.color),
                         first(|w| &w.cross_section),
                         first(|w| &w.cable),
@@ -705,11 +707,13 @@ fn set_terminal_key(prj: &mut Project, pi: usize, si: usize, value: &str) -> Res
 /// `3@2`; a bare number of a terminal with a level of its own takes it back to 1) and the
 /// label its designation (a level of its own stays); a change that touches its level goes
 /// through [`crate::panel::set_terminal_key`], checked and refitted, and any other number
-/// or designation of a terminal leaves a placed strip fitted to its blocks too.
+/// or designation of a terminal leaves a placed strip fitted to its blocks too. A further
+/// placement of a terminal changes the terminal.
 pub fn set_property(prj: &mut Project, obj: &crate::properties::Object, key: &str, value: &str) -> Result<(), String> {
     if let (crate::properties::Object::Function(id), "terminal.number" | "function.label") = (obj, key) {
+        let id = prj.editable_function(*id)?;
         let symbols = prj.symbol_table();
-        let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).filter(|s| symbols.get(&s.sym).is_some_and(|d| d.func == Func::Terminal));
+        let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id).filter(|s| symbols.get(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal));
         if let Some(s) = terminal {
             let (tag, own, value) = (s.tag.clone(), s.own_level(), value.trim());
             let keyed = crate::strips::parse_key(value).1.is_some();
@@ -720,7 +724,7 @@ pub fn set_property(prj: &mut Project, obj: &crate::properties::Object, key: &st
                 _ => None,
             };
             return match key_of {
-                Some(k) => crate::panel::set_terminal_key(prj, &tag, *id, &k).map(|_| ()),
+                Some(k) => crate::panel::set_terminal_key(prj, &tag, id, &k).map(|_| ()),
                 None => crate::panel::refitting(prj, &tag, |prj| crate::properties::set(prj, obj, key, value)),
             };
         }

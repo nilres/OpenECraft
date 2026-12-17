@@ -816,7 +816,7 @@ fn every_prefix_of_the_log_of_a_journal_on_the_mirror_is_a_journal() {
         assert_eq!(seqs, (1..=seqs.len() as u64).collect::<Vec<_>>(), "after {cut} changes");
     }
     let barrier = batch.changes.iter().rposition(|c| matches!(c, Change::Flush { .. })).expect("the flush of the journal is a barrier");
-    let last_write = batch.changes.iter().rposition(|c| matches!(c, Change::Write { .. })).unwrap();
+    let last_write = batch.changes.iter().rposition(|c| matches!(c, Change::Write { .. } | Change::Append { .. })).unwrap();
     assert!(barrier > last_write, "the barrier follows the lines");
     assert!(mirror.confirm(batch.mirror, batch.first + barrier as u64));
     assert_eq!(mirror.confirmed(), batch.last());

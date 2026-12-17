@@ -156,6 +156,8 @@ Project files: unchanged.
   also when a batch finds it stopped (not at the batch's own first change, which would pass a barrier handed out
   before), and refuses a load, failing the mirror: changes handed out may not have reached the worker, and a
   snapshot without them would drop them unnoticed. So the editor turns read-only and no change is lost silently.
+  A batch lost without a mirror to fail (its head cannot be read, the Web Lock refused) stops the worker itself:
+  it answers `{error}`, makes no later batch and refuses every load.
   Dropping the glue sends `{end: true}`: the worker makes the batches sent before and then ends with its locks
   (`terminate` would cut a batch off between a write and its flush). The messages of a stopped worker (its own
   failure, or a browser error) are details like the system's text of an `io::Error`: the journal's sentence around
@@ -165,7 +167,9 @@ Project files: unchanged.
 - **The Web Lock** is `openecraft-opfs:<path>` (the path as `wire` spells it), waited for at most two seconds, so a
   tab reloaded or opened again gets the lock the worker of the page before it gives back as it ends, and a second
   tab learns soon that it does not hold it (`held` false: the folder opens read-only; `ifAvailable` where
-  `AbortSignal.timeout` is missing). A folder locked twice in one tab is held until it was unlocked twice; a browser
+  `AbortSignal.timeout` is missing). A folder locked twice in one tab is held until it was unlocked twice; the worker
+  answers every lock and unlock with whether it holds the folder, and `held` waits for all of them, so a late answer
+  of a lock given back meanwhile is never taken for the next one; a browser
   without `navigator.locks` never holds one. The lock only advises: the worker makes the changes of any batch, and
   a load makes its folder when it is missing (the mirror does not log a folder it loaded, so the disk needs it
   before the first change below it), also for a tab without the lock. Slice 3 sends no changes of a folder the
@@ -277,6 +281,14 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
   an idle tab with the lock and one without, each beside the edits of the other; the store's conditional
   write with a value that cannot be written.
 
+- **Review before the merge**: a save of the folder is one step (`Folder::save` commits the changes since the
+  project the folder holds, `store::fold`), so a page closed in the middle leaves the project of before or the one
+  saved, never pages of both. A folder without its index (a page closed during the first save) holds no project: the
+  copy of IndexedDB is restored and the next save empties the folder first. The folder takes no daily backup
+  (`ProjectFolderStore::without_copies`): nobody can open it there, and it would keep a replaced project in the
+  browser. A folder that fails with a save under way gives that state to IndexedDB at once, and the editor tells it
+  (`Autosave::take_trouble`), as it tells a folder with the last project that cannot be read.
+
 ## As built (slice 3, the times of the snapshot)
 
 - **The snapshot with times** (wire version 3): the worker reads `File.lastModified` of each file of a load
@@ -362,9 +374,15 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
 - **Not run in a browser**: `File.lastModified` of OPFS after a write, a truncate and a `move` (no longer
   relied on for the worker's own writes, see above; still for writers that record nothing), the flush of
   the record before the batch's changes, and the whole open from the cache in the web editor.
-- **The web editor's autosave folder** gets the open cache when the editor has a cache context (a build ID
-  and a kept record of the computer, `Context::installed_as`): each save then writes the cache file through
-  the mirror too, as a save on the desktop does until 3.27 PR 4 writes it in the background.
+- **The web editor's autosave folder** has no open cache (`ProjectFolderStore::without_copies`; review before
+  the merge). A released page has a cache context (a build ID and the kept record of the computer,
+  `Context::installed_as`), so the times alone would have turned the cache on before the check of
+  `lastModified` in a browser; and a save of the folder is one step that writes no cache, so the cache would
+  keep a project replaced by another until the next start. The editor's own folders on OPFS take the cache
+  once that check is done.
+- **Review before the merge**: a worker reads the record again before it records when the record has another
+  size than it left (the worker of another tab recorded or folded meanwhile), so that its times are after that
+  worker's also with the clock set back; a load is answered before the record is folded.
 
 ### Left for the next part of slice 3
 
@@ -486,15 +504,33 @@ autosaved project in a project folder on OPFS and moves the project autosaved in
   mirror never sent; the folder opened again waiting for its worker and told its failure; a folder
   replaced keeping its lock and telling its failure. **Not run in a browser**: all of it.
 
+### As built (on master, the third review of the editor's project folders)
+
+- **Folds** (#782): a kept folder gets the files of an edit with a fold, as on the desktop, and its line of the
+  journal at once. The journal starts by itself with the folder (inline on a file system of its own), so
+  `Session::journal` is gone. A fold counts as saved once its changes are confirmed; a change the worker could
+  not make ends the folds of the folder (the mirror refuses every later one), and *File › Save* downloads the
+  project then.
+- **The folder open before is folded before the next one opens**: its worker goes with the opening, and a later
+  fold would have reached a mirror nobody reads. What is folded is handed to the worker in the same frame.
+- **Nothing waits in the browser**: the lock of the library history and a fold are tried once on a file system
+  of its own (`thread::sleep` panics on `wasm32-unknown-unknown`).
+- **No open cache and no daily backup** in a kept folder (`ProjectFolderStore::without_copies`), as for the
+  autosave: the cache until `lastModified` is checked in browsers. A copy leaves out what git ignores in a
+  project folder (`journal/`, `output/`, `backup.oecz`).
+- **Removing a kept folder** (`BrowserProjects::remove`): asked about first, under the lock of the folder, so one
+  open here or in another tab stays; its line of the list goes last.
+
 ### Left after the editor's project folders
 
 - **Reopening at the start**: a project of OPFS restored by the autosave keeps its file name but is not
   opened on its mirror again; *File › Settings › On startup* and the recent list do not reopen it.
-- **Removing a kept folder** from the list and from OPFS, and saving a kept folder back to the folder it came
-  from (a download as an archive works today).
+- **Saving a kept folder back** to the folder it came from (a download as an archive works today).
+- **A copy cut short** (the page closed, the quota reached) leaves an unlisted folder below
+  `/openecraft/projects`; nothing removes it yet.
 - **A command** of its own for the list (it sits on File › Open project as the recent projects do).
-- **The journal's folding and replay** (3.26 PR 2 and 3): until then the journal of a kept folder grows with
-  every step; the desktop does not journal yet.
+- **The journal's replay** (3.26 PR 3): a page closed before the fold (up to 2 seconds after the last edit, 10
+  while edits keep coming) leaves these edits in the journal only.
 - **A worker shared** by the folders of a page instead of one per folder, and the mirror of a folder closed
   dropped from memory.
 - **A read-only tab and the assistant**: the assistant's and the MCP endpoint's commands still change the

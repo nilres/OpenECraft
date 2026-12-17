@@ -113,7 +113,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`), the dictionary (`dictionary`) and the labeling schemes (`labeling_scheme`)
+  (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
+  (`page_type`) and the report definitions (`report_definition`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -145,7 +146,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   item or a single value that the record holds otherwise than its file (a translation both changed, an item both
   branches added under one key) refuses to open, naming both files. Items are compared as the model reads them, so
   a field written out at its default is no difference; and a differing item refuses only beside an index this
-  version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
+  version wrote (`"library"`, `library::INDEX_LIBRARY`: at least the version the kind is in files from, 1 for these kinds) whose record keys are unique and not empty, the keys it
   would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
   files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
   write marks the index only if the folder's index was marked before or the write covers every record of
@@ -174,6 +175,22 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
   commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
   layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).
+- Page types (2.38, folder layout 12): the page types of the project (`Project::page_types`) are a list keyed by
+  `key`, a field of `project.json` no version before had. Older builds refuse a folder of layout 12 by its layout and
+  an archive of it by the archive version 7 (3 to 6 are still read), since they would skip the files and analyse the
+  pages of a type that is not analysed.
+- Fourth slice (folder layout 13): the report definitions of the project (`forms.report_defs`, made of formats,
+  roadmap 3.20) are a kind of their own, `report_definition`, keyed by their name, as one file each in
+  `library/general/report_definition/<stem>.json` with the order in `library/general/report_definition.order.json`.
+  They leave `data/forms.json`, which keeps the rest of the forms. Folders of layout 12 and before keep the
+  definitions in `data/forms.json`; they are read as before and the first save or commit moves them, with the IDs
+  derived from their names. A write of layout 13 marks the index `"library": 2` (it was 1 from layout 11): beside an index of 1
+  a definition of `data/forms.json` gives way to its file, the other kinds are compared as before. The forms library
+  (`forms::FormLibrary`, also the company library of the parts server) carries the definitions. Unlike
+  the labeling schemes, the report definitions are not traced in the index: their record is `data/forms.json`, as
+  for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
+  earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of
+  layout 13 by its layout and an archive of it by the archive version 8 (versions 1 to 7 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -184,7 +201,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
+- Not library items: views (navigator, tree, list filter, property
   overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
   them); the project template (`Project::template`), which is what makes this project a template (its name,
   parameters and formulas), one per project and part of no library a project could share.
@@ -354,19 +371,26 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   (Save as into another folder, `.oec`, `.oecp`, archives) loads the drawing. Before a save removes or writes over a
   graphics file, the pages on disk of that file still held (undo steps) are loaded (`FolderGraphics::keep`), so an
   undo of a deleted page still has its drawing; a file such a page cannot read is not removed. While pages are on disk a whole save removes no embedded file.
-- **Foreign changes:** a load whose file differs from the stamp, or finds no file (a branch without the drawing),
+- **Foreign changes:** a load whose file differs from the stamp, or finds no file beside its page file (a branch without the drawing),
   takes the file (no file: an empty drawing, editable), notes it once (`FolderGraphics::take_changed`, shown by the
   session as a note) and records the file as seen, so the next save writes over it without counting it foreign. A file that cannot be parsed marks the
   drawing failed (`Page::graphics_failed`, shown on the page by the editor), also when a whole-project reader met
   it (`with_graphics`); its graphics file is never written. An export that reads such a drawing fails naming the page
-  (`page_graphics::drawings_read` around every exporter of `Plugins`), and the revision marks mark no drawn change of
-  it (what changed is not known).
+  (`page_graphics::drawings_read` around every exporter of `Plugins`, printing and the share link), every file of the whole
+  project is written from `Project::checked_json` (`to_json` gives an empty text), an operation on a drawn object of the
+  page is refused, and the revision marks mark no drawn change of
+  it (what changed is not known). A file gone with its page or the whole folder (moved, a drive unplugged), or one
+  with a field of a newer version, fails too. The session tries the file again when the page is shown anew
+  (`Page::retry_graphics`). The recovery copy of such a project holds the reason instead of the project
+  (`archive::not_packed`), or nothing when the folder has every change.
 - **Unloading:** the session keeps the drawings of the 32 pages shown last (`model::RecentPages`) and drops the
   others' that are on disk in the folder it saves to, unchanged and still those of their files as the folder last read
   or wrote them (`GraphicsSource::holds`), in the project, the history's committed copy and the copy of the folder
   the session writes against (`Project::unload_graphics`); the pages a front end shows beside the one worked in
   (second pages, `Session::show_also`) count as shown. A drawing of another folder (after Save as, or a page copied from another project)
-  stays loaded: it is not read again from a folder that may change or go.
+  stays loaded: it is not read again from a folder that may change or go. Drawings also go after many files were read
+  without a page shown (an export), at most once a minute, and none goes while a step of a fold is stopped. The copies
+  of a page take one cell again (`GraphicsSource::register`), so that they read the file once.
 - **Revision marks:** `revision::compare_drawn` compares a pair where either page is on disk by the hash of the
   graphics file (`GraphicsSource::file_hash` of the folder: `storage::graphics_file`, as the split writes it;
   that of the released pages computed once per revision) and loads the drawings, for one call, only where they
@@ -615,8 +639,8 @@ journal at once; the files are written through the save journal (changed files b
 names them, then the renames), so after a crash or power cut the project is as it was before the save or after it,
 and the operation journal replays what was not folded yet. For a power cut this needs the order of a durable fold:
 the new files and the save journal are flushed to the disk before the renames, and the folder after them, before
-any journal line is dropped (plan [3.26](../roadmap/plans/3-26-operation-journal.md#folding); `arch/next` flushes
-nothing yet, so today only a crash of the app is covered). Library files are written to a temporary file and
+any journal line is dropped (plan [3.26](../roadmap/plans/3-26-operation-journal.md#folding); built with 3.26 PR 2
+for the commits of a project folder; the replay of lines not folded comes with PR 3). Library files are written to a temporary file and
 renamed. What can still damage a project is outside the software: a failing disk, a share that reports a write as
 done before it is, a bad text merge, or a project copied while it is open. Against these:
 
@@ -673,8 +697,24 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   on every save and would drop it. A journal with a segment or a number file that cannot be read from the disk (a
   file held by another program) or a number file that does not parse is not opened. Limit: one writer per folder;
   two programs on one folder (the editor and the command line) count from the same number, and reading keeps the
-  lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first). No
-  session feeds it yet, so the files are still written by saves alone.
+  lines of both and lists the numbers they share (plan PR 5 makes the second program a client of the first).
+  Built (3.26 PR 2): the session of a project folder hands every entry of its history's log to the journal (an undo
+  or redo with the command `undo` or `redo`) and folds them into the files after 2 s without a commit, after at most
+  10 s of commits that keep coming, and at once on Save, close and replacement (`Session::fold_now`, `fold_committed`, `FoldTimes`);
+  the editor wakes for the next fold (`Session::fold_due_in`). A fold writes the files of the pages the folded
+  transactions touched (the history's change sets, `Changeset::touched_in`: the other pages are neither compared
+  nor split, the fields beside the pages are compared) and the record of the hashes and `journal/seq.json` after
+  them, as one step of the save journal `store::fold` (`.save/fold.json`: every new file beside its place and
+  flushed, then the journal, then the renames, the removals and the flushes of their folders; a rename or removal
+  refused by another program is tried again with a growing wait; the next open or commit finishes a step a crash
+  stopped after its journal, and the fold counts on from that step). The save journal names the BLAKE3 hashes of the
+  new files and of those they replace: a file another program changed after the crash (a `git pull`) stays as it is,
+  and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
+  attached compares the whole project, as the commits before did. A journal that cannot be opened or written
+  makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
+  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. Limits until PR 3: the lines of
+  an earlier session that stopped are not replayed (a kill loses at most the last 10 s in the files, though the
+  lines are in the journal), and the times are no settings of the editor yet.
 
 ## Speed of the storage layer
 
@@ -820,12 +860,14 @@ and converting its files:
   file is the section of its page as it stands (the files and the sections share the store form in JSON), a graphics
   file the drawing of its page, the index gives the order of the pages, and any other file (the index, `data/`, the
   library) gives the section of the rest, read from all of those files (`storage::join_rest`) but never from the
-  pages, since the rest is one section; the identifiers are resolved on the assembled project, so a structure row
+  pages, since the rest is one section. Every section in the cache is what its own files hold, also the first time
+  (`storage::sections::of_files`): the normalised project lacks what nothing uses at that moment (structure rows, ids,
+  property values), which a file changed later may use again. The identifiers are resolved on the assembled project, so a structure row
   renamed in its file reaches every page without reading one. The changed files are checked for merge markers as the
   open of the files checks them. The cache is then written anew with the sections taken (not by a read-only open).
   A file that cannot be taken alone (an index of another layout or format or holding the pages, a page file with its
-  graphics or not named after its page, an embedded file under another name than its content gives) reads every
-  file, as a miss does. Anything else, a cut or changed byte included, is a miss: the files are read as before and
+  graphics or not named after its page, a drawing with a field this version does not know, an embedded file under a
+  name this version does not give) reads every file, as a miss does. Anything else, a cut or changed byte included, is a miss: the files are read as before and
   the cache is written anew, with the listing and the time the check took (the folder is listed once). A miss is never an error. A file hashed again with its hash unchanged gets its new stamp in the cache when
   that spares the next open the hash: its size or times changed, or it holds now and did not before. A stamp that
   differs only in its time (a file dated after the time taken, or without a time, hashed at every open) does not
@@ -858,7 +900,7 @@ and converting its files:
   for a save that follows at once (`load_to_save`: `convert_project` in place, `vault_open`; the save writes it), a
   folder of an older layout, one whose page
   files still hold their graphics (the merge of an older layout), whose pages are held in the index, whose page
-  files are not named after their pages, or that holds an embedded file under another name than its content gives.
+  files are not named after their pages, or that names an embedded file as this version does not.
   `.cache/` is made only for a cache that is written (an open that writes none removes it again), and nothing is
   written through a link: `.cache` itself a link means no cache, its temporary files have a name of their own made
   anew (`create_new`), so another program writing the same cache has its own, and the clock is made anew after what

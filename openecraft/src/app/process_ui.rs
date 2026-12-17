@@ -80,7 +80,8 @@ impl App {
             return;
         }
         // The hose and its number as one change of each wire, open while the user types or drags.
-        let ops = wire_ops(&self.session.prj, &net, |w| set_hose(w, props.as_ref(), number.as_deref()));
+        let mut ops = wire_ops(&self.session.prj, &net, |w| set_hose(w, props.as_ref(), number.as_deref()));
+        ops.extend(number.iter().flat_map(|n| point_ops(&self.session.prj, &net, n)));
         // Made from the project's own wires: the ops fit.
         _ = self.session.apply_ops(ops);
     }

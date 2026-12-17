@@ -1810,10 +1810,18 @@ pub fn data_folder(name: &str) -> Option<String> {
 #[derive(Default)]
 struct Opfs {
     answers: Vec<mirror::Answer>,
-    /// Whether the page holds the lock of a folder, by its path as [`mirror::wire`] spells it.
-    held: std::collections::HashMap<String, bool>,
+    /// The locks asked for, by the path of the folder as [`mirror::wire`] spells it.
+    locks: std::collections::HashMap<String, FolderLock>,
     /// Why the worker stopped (it could not start, or failed): it makes nothing any more.
     stopped: Option<String>,
+}
+
+/// The lock of a folder as the worker answered last.
+#[derive(Default)]
+struct FolderLock {
+    /// Locks and unlocks the worker has not answered yet.
+    asked: u32,
+    held: bool,
 }
 
 /// A load for the worker: the mirror, the folder as [`mirror::wire`] spells it and the
@@ -1826,6 +1834,25 @@ struct LoadRequest {
 }
 
 impl Opfs {
+    /// A lock or unlock of the folder `path` is on its way to the worker, which answers each.
+    fn ask(&mut self, path: String) {
+        self.locks.entry(path).or_default().asked += 1;
+    }
+
+    /// The worker answered a lock or unlock of `path`.
+    #[cfg_attr(not(any(test, target_arch = "wasm32")), allow(dead_code))]
+    fn locked(&mut self, path: String, held: bool) {
+        let lock = self.locks.entry(path).or_default();
+        lock.asked = lock.asked.saturating_sub(1);
+        lock.held = held;
+    }
+
+    /// Whether the worker holds the folder `path`; none while an answer is missing: one
+    /// before it may be about a lock given back since.
+    fn held(&self, path: &str) -> Option<bool> {
+        self.locks.get(path).filter(|l| l.asked == 0).map(|l| l.held)
+    }
+
     /// The changes of `mirror` since the last call, encoded for the worker; none without
     /// changes. A batch that cannot go to the worker fails the mirror at the first change
     /// not confirmed (a barrier handed out before is not passed), which then refuses every
@@ -1950,29 +1977,29 @@ impl OpfsWorker {
     /// [`OpfsWorker::unlock`] or the page closes; [`OpfsWorker::held`] answers.
     pub fn lock(&self, folder: &Path) -> std::io::Result<()> {
         let path = mirror::wire(folder)?;
-        if let Ok(mut s) = self.state.lock() {
-            s.held.remove(&path);
-        }
         #[cfg(target_arch = "wasm32")]
         self.web.lock(&path, true).map_err(|e| std::io::Error::other(format!("{e:?}")))?;
+        self.state.lock().unwrap_or_else(|e| e.into_inner()).ask(path);
         Ok(())
     }
 
-    /// Gives the lock of `folder` back, for another tab.
+    /// Gives the lock of `folder` back, for another tab; a folder locked twice is held until
+    /// the second unlock.
     pub fn unlock(&self, folder: &Path) {
         let Ok(path) = mirror::wire(folder) else { return };
-        if let Ok(mut s) = self.state.lock() {
-            s.held.remove(&path);
-        }
         #[cfg(target_arch = "wasm32")]
-        let _ = self.web.lock(&path, false);
+        if self.web.lock(&path, false).is_err() {
+            return;
+        }
+        self.state.lock().unwrap_or_else(|e| e.into_inner()).ask(path);
     }
 
-    /// Whether the page got the lock of `folder` (false: another tab holds it, the folder
-    /// is opened read-only); none until the worker answered.
+    /// Whether the page has the lock of `folder` (false: another tab holds it, the folder
+    /// is opened read-only, or it was given back); none until the worker answered every
+    /// [`OpfsWorker::lock`] and [`OpfsWorker::unlock`] of it.
     pub fn held(&self, folder: &Path) -> Option<bool> {
         let path = mirror::wire(folder).ok()?;
-        self.state.lock().ok()?.held.get(&path).copied()
+        self.state.lock().ok()?.held(&path)
     }
 
     /// Why the worker stopped: it makes no change any more.
@@ -2009,7 +2036,7 @@ mod opfs_worker {
         let get = |key: &str| js_sys::Reflect::get(data, &JsValue::from_str(key)).unwrap_or(JsValue::UNDEFINED);
         let big = |key: &str| u64::try_from(get(key)).ok();
         if let Some(path) = get("lock").as_string() {
-            state.held.insert(path, get("held").is_truthy());
+            state.locked(path, get("held").is_truthy());
             return;
         }
         if let Some(why) = get("error").as_string().filter(|_| get("mirror").is_undefined()) {

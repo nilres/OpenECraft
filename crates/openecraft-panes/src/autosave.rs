@@ -7,6 +7,8 @@
 use crate::session::Session;
 use openecraft_parts::PartsDb;
 use openecraft_ui::io::Store;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 
 pub mod folder;
 
@@ -31,17 +33,47 @@ pub enum Mark {
     Older,
 }
 
+/// What the autosave has to tell of the folder of the private file system, with the reason
+/// ([`Autosave::take_trouble`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Trouble {
+    /// A save did not reach the folder: the project goes to the store from now on, also this
+    /// state of it at once (the caller saves again).
+    Unsaved(String),
+    /// The folder holds the project of the last session but could not be read: it stays there
+    /// and comes back at the next start that can, over what is drawn until then.
+    Unread(String),
+}
+
 /// Writes the packed project to `store` and, beside a folder (the browser's private file
 /// system), whether it is the newer copy: [`Mark::Newer`] only once the project is written,
-/// so that an older copy left in the store is never told newer.
-pub(crate) fn store_project(store: &Store, packed: Vec<u8>, mark: Mark) {
+/// so that an older copy left in the store is never told newer. Beside a folder a project that
+/// could not be packed ([`packed`]) leaves both copies as they are.
+pub(crate) fn store_project(store: &Store, packed: String, mark: Mark) {
+    if mark != Mark::Alone && (packed.is_empty() || openecraft_core::archive::not_packed(&packed)) {
+        return;
+    }
     if mark == Mark::Older {
         store.store(WHERE, IN_FOLDER.to_vec());
     }
-    store.store(PROJECT, packed);
+    store.store(PROJECT, packed.into_bytes());
     if mark == Mark::Newer {
         store.store_after(WHERE, IN_STORE.to_vec(), PROJECT);
     }
+}
+
+/// The recovery copy of the project of `session` (`prj`, a clone of it). One with a drawing that
+/// cannot be read is not kept without it: the start would write it over the folder. Nothing is kept
+/// when the folder has every change (`folder`, [`in_folder`]), which the start reads again;
+/// otherwise the copy says why there is none (`archive::unpack` gives it).
+pub fn packed(prj: &openecraft_core::model::Project, folder: bool) -> String {
+    let text = openecraft_core::archive::pack(prj);
+    if folder && openecraft_core::archive::not_packed(&text) { String::new() } else { text }
+}
+
+/// Whether the project folder has every change of the project.
+pub fn in_folder(session: &Session) -> bool {
+    session.saves_per_operation() && !session.dirty()
 }
 
 pub struct Autosave {
@@ -56,6 +88,8 @@ pub struct Autosave {
     writing: Option<std::thread::JoinHandle<()>>,
     /// History state of the project given to the last write, until it is known written.
     handed: Option<u64>,
+    /// The last write has no project, as a drawing cannot be read ([`packed`]): no recovery copy.
+    without: Arc<AtomicBool>,
     /// History state and time (`now_text`) of the last project known to be written.
     backup: Option<(u64, String)>,
     /// The stored copy could not be read (a newer version's): it is not replaced while
@@ -95,6 +129,8 @@ pub struct Autosave {
     mark_folder: bool,
     /// The project moved from the store into the folder: told once ([`Autosave::take_moved`]).
     moved: bool,
+    /// What went wrong with the folder, until the app tells it.
+    trouble: Option<Trouble>,
 }
 
 impl Autosave {
@@ -131,6 +167,7 @@ impl Autosave {
             awaiting_parts: Some(parts.clone()),
             writing: None,
             handed: None,
+            without: Arc::default(),
             backup: None,
             foreign_copy: false,
             refused: None,
@@ -139,6 +176,7 @@ impl Autosave {
             from_store: None,
             moving: None,
             moved: false,
+            trouble: None,
             awaiting_where: true,
             store_newer: false,
             folder_newer: false,
@@ -161,6 +199,16 @@ impl Autosave {
         std::mem::take(&mut self.moved)
     }
 
+    /// What went wrong with the folder of the private file system: once.
+    pub fn take_trouble(&mut self) -> Option<Trouble> {
+        self.trouble.take()
+    }
+
+    /// Why the folder failed, for [`Trouble`].
+    fn why(&self) -> String {
+        self.folder.as_ref().and_then(folder::Folder::failure).unwrap_or_default()
+    }
+
     /// The folder takes the project.
     fn in_folder(&self) -> bool {
         self.folder.as_ref().is_some_and(folder::Folder::is_open)
@@ -170,8 +218,12 @@ impl Autosave {
     pub fn poll(&mut self, session: &mut Session, parts: &mut PartsDb) -> bool {
         let mut replaced = false;
         let waiting = self.awaiting_project || self.awaiting_parts.is_some();
+        let open = self.in_folder();
         if let Some(folder) = &mut self.folder {
             folder.pump();
+        }
+        if open && !self.in_folder() {
+            self.trouble = Some(Trouble::Unsaved(self.why()));
         }
         while let Some((key, value)) = self.store.poll() {
             match key.as_str() {
@@ -211,6 +263,10 @@ impl Autosave {
             }
             (self.kept, self.to_folder, self.mark_folder) = (Some(generation), None, false);
         }
+        // The last save is lost with the folder: no copy of it is claimed.
+        if self.to_folder.is_some() && !self.in_folder() {
+            (self.to_folder, self.mark_folder, self.handed) = (None, false, None);
+        }
         if waiting && !self.awaiting_project && self.awaiting_parts.is_none() {
             // An undo step only when a part gets linked, as before; nothing to link: nothing is written (an edit still
             // open stays open).
@@ -244,6 +300,9 @@ impl Autosave {
         let from_store = stored.is_some() && (in_folder.is_none() || self.store_newer);
         let (folder_empty, store_readable) = (in_folder.is_none(), stored.as_ref().is_some_and(Result::is_ok));
         let unpacked = if from_store { stored } else { in_folder };
+        if waited && self.folder.is_some() && !folder_read && self.folder_newer && unpacked.is_none() {
+            self.trouble = Some(Trouble::Unread(self.why()));
+        }
         let unreadable = unpacked.as_ref().and_then(|r| r.as_ref().err().cloned());
         let prj = unpacked.and_then(Result::ok);
         if let Some(prj) = prj.filter(|_| waited && session.untouched()) {
@@ -300,6 +359,7 @@ impl Autosave {
                 }
                 Err(e) => {
                     log::warn!("The autosave goes back to IndexedDB: {e}");
+                    self.trouble = Some(Trouble::Unsaved(e));
                     Some(prj)
                 }
             },
@@ -314,9 +374,12 @@ impl Autosave {
         let mark = mark.unwrap_or(Mark::Alone);
         let parts = self.awaiting_parts.is_none().then(|| parts.clone());
         let store = self.store.clone();
+        let (folder, without) = (in_folder(session), self.without.clone());
         let write = move || {
             if let Some(prj) = project {
-                store_project(&store, openecraft_core::archive::pack(&prj).into_bytes(), mark);
+                let text = packed(&prj, folder);
+                without.store(text.is_empty() || openecraft_core::archive::not_packed(&text), Ordering::Release);
+                store_project(&store, text, mark);
             }
             if let Some(parts) = parts {
                 store.store(PARTS, parts.to_json().into_bytes());
@@ -355,7 +418,7 @@ impl Autosave {
             _ => self.writing.as_ref().is_none_or(|w| w.is_finished()) && self.store.stored(PROJECT),
         };
         if written {
-            if let Some(state) = self.handed.take() {
+            if let Some(state) = self.handed.take().filter(|_| !self.without.load(Ordering::Acquire)) {
                 self.backup = Some((state, openecraft_ui::io::now_text()));
             }
         }

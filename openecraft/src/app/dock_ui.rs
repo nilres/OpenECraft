@@ -347,6 +347,7 @@ impl App {
                     self.goto(pi, 0);
                 }
             }
+            T::LibraryItems => super::library_items_ui::library_items_pane(&self.session, &mut self.library_items, ui),
             T::ImportPreview => {
                 let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
                 let ctx = ui.ctx().clone();
@@ -452,6 +453,12 @@ impl App {
             T::PropertyDatabase => self.property_db_pane(ui),
             T::SymbolEditor => self.symbol_editor_pane(ui),
             T::Forms => self.forms_pane(ui),
+            T::ReportDesigner => {
+                let view_only = self.view_only();
+                if let Some((page, id)) = super::report_designer_ui::report_designer_pane(&mut self.session, &mut self.report_designer_ui, &self.plugins, self.current, view_only, ui) {
+                    self.goto(page, id);
+                }
+            }
             T::ReportBlocks => {
                 let reports = self.report_list("");
                 let out = super::report_blocks_ui::report_blocks_pane(&mut self.session, &mut self.report_blocks_ui, &reports, ui);
@@ -475,6 +482,11 @@ impl App {
             T::Vault => self.vault_pane(ui),
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
+            T::PluginPanes => {
+                if let Some((pg, id)) = super::plugins_ui::plugin_panes(ui, &mut self.plugins_ui, &self.plugins, self.current, &self.session.prj, self.session.prj.generation()) {
+                    self.goto(pg, id);
+                }
+            }
             T::Assistant => self.assistant_pane(ui),
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),

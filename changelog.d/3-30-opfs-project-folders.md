@@ -4,4 +4,5 @@
   the desktop. The project shows as saved once the browser has written the change (the status
   bar says *Saving…* until then), and *File › Save* downloads nothing for it.
   *File › Open project* lists the folders kept, to open them again; a folder another tab of
-  the browser edits opens read only, and its project data cannot be changed there.
+  the browser edits opens read only, and its project data cannot be changed there. The folder on
+  the computer stays as it is; a copy kept in the browser can be removed from the list.

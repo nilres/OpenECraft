@@ -199,8 +199,12 @@ pub trait GraphicsSource: Send + Sync {
     /// file (no file is no drawing). An error: the file cannot be read or is damaged.
     fn load(&self, page: u64, hash: &str) -> Result<(Drawing, String), String>;
 
-    /// A page was put on disk with `cell` (by the open, or unloaded again).
-    fn register(&self, _cell: &Arc<DiskCell>) {}
+    /// A page is put on disk with `cell` (by the open, or unloaded again): the cell it takes,
+    /// `cell` or one of the same file not loaded yet, so that the copies of a page (the project,
+    /// its history, the copy of the folder) read the file once and hold the same drawing.
+    fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {
+        cell
+    }
 
     /// The hash its graphics files would have with the drawing `g` (that of a stamp): what a page
     /// on disk is compared with without loading it. None: not known, the drawings are compared.
@@ -240,6 +244,12 @@ impl std::fmt::Debug for DiskCell {
 }
 
 impl DiskCell {
+    /// The cell of a page put on disk, not loaded ([`GraphicsSource::register`]).
+    fn new(source: Arc<dyn GraphicsSource>, page: u64, hash: String, summary: Summary) -> Arc<DiskCell> {
+        let cell = Arc::new(DiskCell { source: source.clone(), page, hash, summary, state: OnceLock::new() });
+        source.register(cell)
+    }
+
     /// The page whose graphics file it reads (the ID the page had when it was put on disk).
     pub fn page(&self) -> u64 {
         self.page
@@ -583,9 +593,11 @@ impl Page {
     }
 
     /// [`Page::with_graphics`] for a writer of the whole page: an error naming the page when its
-    /// file cannot be read ([`Page::graphics_checked`]).
+    /// file cannot be read ([`Page::graphics_checked`]), which also fails a [`drawings_read`]
+    /// around the call.
     pub fn try_with_graphics<R>(&self, f: impl FnOnce(PageGraphics<'_>) -> R) -> Result<R, String> {
         if let Some(e) = self.graphics_failed() {
+            note_unreadable(|| self.unreadable(e));
             return Err(self.unreadable(e));
         }
         match self.unloaded() {
@@ -593,6 +605,7 @@ impl Page {
                 Ok((drawing, _)) => Ok(f(drawing.graphics())),
                 Err(e) => {
                     let unreadable = self.unreadable(&e);
+                    note_unreadable(|| unreadable.clone());
                     let _ = cell.state.set(Err(e));
                     Err(unreadable)
                 }
@@ -640,9 +653,20 @@ impl Page {
     /// emptied.
     pub fn put_on_disk(&mut self, source: Arc<dyn GraphicsSource>, hash: String, summary: Summary) {
         self.set_fields(Drawing::default());
-        let cell = Arc::new(DiskCell { source, page: self.id, hash, summary, state: OnceLock::new() });
-        cell.source.register(&cell);
-        self.disk = Some(cell);
+        self.disk = Some(DiskCell::new(source, self.id, hash, summary));
+    }
+
+    /// Forgets that the drawing of the page could not be read, so that the next reader tries its
+    /// file again (a network drive that is back, a file repaired). A page whose fields hold edits
+    /// keeps them and the error. Returns whether it forgot one.
+    pub fn retry_graphics(&mut self) -> bool {
+        let Some(cell) = self.disk.as_deref().filter(|cell| cell.failed().is_some()) else { return false };
+        if !self.fields().is_empty() {
+            return false;
+        }
+        let (source, page, hash, summary) = (cell.source.clone(), cell.page, cell.hash.clone(), cell.summary.clone());
+        self.disk = Some(DiskCell::new(source, page, hash, summary));
+        true
     }
 
     /// Drops the drawing of a page on disk of `of` (the folder the project is saved to) that is
@@ -659,9 +683,7 @@ impl Page {
         }
         let (source, hash, summary) = (cell.source.clone(), hash.clone(), drawing.graphics().summary());
         let page = cell.page;
-        let cell = Arc::new(DiskCell { source, page, hash, summary, state: OnceLock::new() });
-        cell.source.register(&cell);
-        self.disk = Some(cell);
+        self.disk = Some(DiskCell::new(source, page, hash, summary));
         true
     }
 
@@ -726,6 +748,7 @@ impl Page {
             grid,
             document: _,
             kind,
+            type_key,
             plan,
             model,
             report,
@@ -766,6 +789,7 @@ impl Page {
             && *scale == other.scale
             && *grid == other.grid
             && *kind == other.kind
+            && *type_key == other.type_key
             && *plan == other.plan
             && *model == other.model
             && *report == other.report
@@ -789,6 +813,11 @@ impl super::Project {
     /// ([`Page::unload_graphics`]); returns how many.
     pub fn unload_graphics(&mut self, of: &Arc<dyn GraphicsSource>, keep: impl Fn(u64) -> bool) -> usize {
         self.pages.iter_mut().filter(|pg| !keep(pg.id)).map(|pg| usize::from(pg.unload_graphics(of))).sum()
+    }
+
+    /// [`Page::retry_graphics`] of the page `id`.
+    pub fn retry_graphics(&mut self, id: u64) -> bool {
+        self.pages.iter_mut().find(|pg| pg.id == id).is_some_and(Page::retry_graphics)
     }
 }
 
@@ -824,6 +853,11 @@ impl RecentPages {
         let dropped = self.pages.len() > self.limit;
         self.pages.truncate(self.limit);
         dropped
+    }
+
+    /// The page shown last.
+    pub fn last(&self) -> Option<u64> {
+        self.pages.front().copied()
     }
 
     /// Whether `page` is among the pages shown last.
