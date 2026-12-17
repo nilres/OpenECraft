@@ -1212,6 +1212,15 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
     KeptDeviceSymbols { before: DEVICE_SYMBOLS.with(|k| k.borrow_mut().replace(kept)), _project: std::marker::PhantomData }
 }
 
+/// The symbols of a device in the order of the project.
+pub(crate) fn placed_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<&'a SymbolInst> {
+    if let Some(mut places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
+        places.sort_unstable();
+        return places.into_iter().map(|(pi, i)| &prj.pages[pi].symbols[i]).collect();
+    }
+    prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| s.tag == tag).collect()
+}
+
 /// The symbols of a device, main functions first.
 fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
     if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {

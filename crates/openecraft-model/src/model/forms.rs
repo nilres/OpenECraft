@@ -470,7 +470,8 @@ pub struct ReportDef {
     /// A format that gives true for the objects listed; empty: all of them.
     pub filter: String,
     /// A set of each object (`device_functions`, `connection_points[kind = "PE"]`) that gives a
-    /// row per element, read at the element first and then at the object; empty: a row per object.
+    /// row per element, whose sorts, groups and columns are read at the element first and then at the
+    /// object; empty: a row per object.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub each: String,
     /// Formats sorted by, first one first; objects equal in all keep their order.
@@ -489,10 +490,25 @@ pub struct ReportDef {
 }
 
 impl ReportDef {
-    /// Its formats: the filter, the sorts, the groups, the columns.
+    /// Its formats: the filter, the set of `each`, the sorts, the groups, the columns.
     pub fn formats(&self) -> impl Iterator<Item = &String> {
-        std::iter::once(&self.filter).chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
+        [&self.filter, &self.each].into_iter().chain(self.sorts.iter().map(|s| &s.format)).chain(&self.groups).chain(self.columns.iter().map(|c| &c.format))
     }
+
+    /// The format `i` of [`ReportDef::formats`] written for the object, with the place its own text begins: one read
+    /// at the elements of `each` as a `map` over them, where its names are looked up as they are read.
+    pub fn at_object(&self, i: usize, text: &str) -> (String, usize) {
+        let each = self.each.trim();
+        if i < 2 || each.is_empty() || text.trim().is_empty() {
+            return (text.to_string(), 0);
+        }
+        // Line ends: a comment ends there.
+        let before = format!("map({each}\n, (");
+        (format!("{before}{text}{}", Self::AFTER), before.len())
+    }
+
+    /// What [`ReportDef::at_object`] writes after the text of a format at the elements.
+    pub const AFTER: &'static str = "\n))";
 
     /// The name of its root or of an aggregate this version does not know: the definition does not run here.
     pub fn unknown(&self) -> Option<&str> {
@@ -510,7 +526,7 @@ impl ReportDef {
 
     /// [`ReportDef::formats`] to change, in the same order.
     pub fn formats_mut(&mut self) -> impl Iterator<Item = &mut String> {
-        std::iter::once(&mut self.filter).chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
+        [&mut self.filter, &mut self.each].into_iter().chain(self.sorts.iter_mut().map(|s| &mut s.format)).chain(&mut self.groups).chain(self.columns.iter_mut().map(|c| &mut c.format))
     }
 }
 

@@ -323,10 +323,9 @@ fn function_symbols(prj: &Project, tag: &str) -> Vec<Node> {
     if tag.is_empty() {
         return Vec::new();
     }
-    prj.pages
-        .iter()
-        .flat_map(|pg| pg.symbols.iter())
-        .filter(|s| s.tag == tag && prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()))
+    properties::placed_symbols(prj, tag)
+        .into_iter()
+        .filter(|s| prj.symbol(&s.sym).is_some_and(|d| d.func.has_tag()))
         .map(|s| Node::Object(Object::Function(s.id)))
         .collect()
 }

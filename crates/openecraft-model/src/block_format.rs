@@ -644,7 +644,7 @@ fn failed(message: String) -> Computed {
 /// property at `obj` (the one the format belongs to).
 pub fn compute(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Computed {
     match program(&d.format.text, &d.format.bindings) {
-        Ok(p) => run(prj, obj, Some(key), &p, &d.format.bindings),
+        Ok(p) => run(prj, obj, None, Some(key), &p, &d.format.bindings),
         Err(e) => failed(describe(&d.format.text, &e)),
     }
 }
@@ -652,15 +652,31 @@ pub fn compute(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Computed 
 /// Evaluates a text as a format in the context of an object without a property of its own.
 pub fn evaluate_text(prj: &Project, obj: &Object, text: &str) -> Result<Computed, FormatError> {
     let program = program(text, &[])?;
-    Ok(run(prj, obj, None, &program, &[]))
+    Ok(run(prj, obj, None, None, &program, &[]))
 }
 
-fn run(prj: &Project, obj: &Object, key: Option<&str>, program: &Program, bindings: &[Binding]) -> Computed {
+/// [`evaluate_text`] at an element of a set of the object ([`elements`]): the names are read at the element first,
+/// then at the object, as in `map`.
+pub fn evaluate_at(prj: &Project, obj: &Object, element: &Node, text: &str) -> Result<Computed, FormatError> {
+    let program = program(text, &[])?;
+    Ok(run(prj, obj, Some(element), None, &program, &[]))
+}
+
+/// The elements of a set of an object (`connection_points[kind = "PE"]`); a text that gives no set is refused.
+pub fn elements(prj: &Project, obj: &Object, text: &str) -> Result<Vec<Node>, String> {
+    let expr = parse(text).map_err(|e| describe(text, &e))?;
+    let (_guard, budget) = enter(None, format_lang::depth(&expr))?;
+    let mut reader = Reader { prj, obj, at: None, bindings: &[], reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let found = format_lang::members(&expr, &mut reader, budget)?.ok_or_else(|| tr_fmt!("{} does not lead to a set of objects", text))?;
+    Ok(found.iter().filter_map(|e| reader.nodes.get(e.0 as usize).cloned()).collect())
+}
+
+fn run(prj: &Project, obj: &Object, at: Option<&Node>, key: Option<&str>, program: &Program, bindings: &[Binding]) -> Computed {
     let (_guard, budget) = match enter(key.map(|k| (obj, k)), program.depth()) {
         Ok(g) => g,
         Err(message) => return failed(message),
     };
-    let mut reader = Reader { prj, obj, bindings, reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
+    let mut reader = Reader { prj, obj, at, bindings, reads: Vec::new(), pending: 0, nodes: Vec::new(), handles: HashMap::new() };
     let outcome = program.run(&mut reader, budget);
     let mut value = outcome.value;
     // A nested evaluation runs out of what is left of the whole budget: say so in its terms.
@@ -717,6 +733,8 @@ enum Found {
 pub struct Reader<'a> {
     pub prj: &'a Project,
     pub obj: &'a Object,
+    /// The element of a set of the object whose names come first.
+    pub at: Option<&'a Node>,
     /// The names of the format that are bound to a property.
     pub bindings: &'a [Binding],
     pub reads: Vec<Read>,
@@ -917,6 +935,12 @@ impl<'a> Reader<'a> {
             Some(b) => Some(b?),
             None => None,
         };
+        if let Some(at) = self.at.filter(|_| from.is_none()) {
+            match self.walk(at, steps, 0, bound, relations) {
+                Err(ResolveError::Unknown) => {}
+                found => return found,
+            }
+        }
         self.walk(&node, steps, 0, bound, relations)
     }
 }
