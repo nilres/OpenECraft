@@ -461,7 +461,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   `crates/openecraft-panes/src/insert_center.rs` holds the search, favorites and recently used
   entries of the Insert center, `crates/openecraft-shell/src/shortcuts.rs` the keys of every command,
   `crates/openecraft-shell/src/gestures.rs` the mouse gestures and modifier keys of the views,
-  `crates/openecraft-shell/src/style.rs` the state colours (light and dark, tested for contrast).
+  `crates/openecraft-ui/src/style.rs` (re-exported by the shell) the state colours and the tones of the
+  surfaces (light and dark, tested for contrast), `crates/openecraft-ui/src/ui_kit.rs` the cards, chips
+  and segmented tabs drawn with them.
   The tests check that every command has a place in the shell and every pane a
   command, so a new feature cannot be unreachable. Icons are vector paths in
   `openecraft_ui::icons`.
@@ -469,7 +471,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   loop and the handful of helpers every pane needs (`notify`, `goto`, `show_pane`,
   `set_workspace`, `replace_project`, `add_page`). The ribbon and quick access row
   (`app/ribbon_ui.rs`), the backstage (`app/backstage.rs`), the status bar, the command
-  search, the settings dialog, the start page, the help pane, the Insert center and
+  search, the settings dialog, the welcome page, the help pane, the Insert center and
   the running of commands (`app/commands_ui.rs`) are `impl App` blocks in modules of
   their own; `app/dock_ui.rs` draws the panes, the page tabs and the panes floating
   as windows (tools open floating unless the user docked them: `dock::Placement`);

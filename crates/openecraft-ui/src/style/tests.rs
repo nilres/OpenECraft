@@ -124,3 +124,36 @@ fn text_contrast_is_applied_to_both_themes() {
     assert_eq!(dark, Color32::from_gray(STRONG_TEXT[0]));
     assert_eq!(light, Color32::from_gray(STRONG_TEXT[1]));
 }
+
+/// Texts on cards, chips, tabs and badges stay readable in both themes, at both ends of the
+/// text contrast.
+#[test]
+fn the_tones_of_the_widgets_keep_contrast() {
+    for base in [egui::Visuals::light(), egui::Visuals::dark()] {
+        for amount in [0.0, 1.0] {
+            let mut v = base.clone();
+            contrast_visuals(&mut v, amount);
+            let (t, c, dark) = (tones(&v), colors(v.dark_mode), v.dark_mode);
+            assert_ne!(t.card, t.content, "card and content, dark {dark}");
+            let mut pairs = vec![
+                ("text on a card", v.text_color(), t.card),
+                ("text on a row", v.text_color(), t.row_alt),
+                ("text on the bar of the tabs", v.text_color(), t.header),
+                ("active tab", t.tab_active_fg, t.tab_active_bg),
+                ("chip", t.chip_text, t.chip_bg),
+                ("button of the main action", t.ok_button_text, t.ok_button),
+            ];
+            for below in [t.card, t.content] {
+                pairs.extend([
+                    ("badge", t.accent_fg, over(t.accent_soft, below)),
+                    ("error", c.error, over(t.error_bg, below)),
+                    ("warning", c.warning, over(t.warning_bg, below)),
+                    ("ok", c.ok, over(t.ok_bg, below)),
+                ]);
+            }
+            for (what, fg, bg) in pairs {
+                assert!(contrast(fg, bg) >= 4.5, "{what}, dark {dark}, text contrast {amount}: {:.2}", contrast(fg, bg));
+            }
+        }
+    }
+}
