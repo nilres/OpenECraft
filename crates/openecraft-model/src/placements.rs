@@ -486,10 +486,16 @@ pub fn refused(before: &Project, after: &Project) -> Option<String> {
 
 // ------------------------------------------------------------- copies
 
-/// Points the placements of `page` to the new ids of their functions; a link without one stays.
+/// Points the placements of `page` to the new ids of their functions, and the pre-planned definition
+/// points to those of the symbols they connect; a link without one stays.
 pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.is_placement()) {
         s.function = new(s.function).unwrap_or(s.function);
+    }
+    for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
+        for end in [&mut c.from, &mut c.to].into_iter().flatten() {
+            end.0 = new(end.0).unwrap_or(end.0);
+        }
     }
 }
 

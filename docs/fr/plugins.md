@@ -332,6 +332,8 @@ serveur MCP aussi.
 
 Les identifiants de structure sont sous forme de texte dans `project.structures` (`entries` par aspect, comme dans un fichier modèle de structure), sans les identifiants cachés de leurs niveaux. L'hôte reporte les identifiants sur le projet que renvoie une commande, par aspect et identifiant ; un projet renvoyé avec des lignes `segments` fonctionne aussi. Une entrée peut avoir une `sort_key`, la place manuelle de l'identifiant parmi ceux de son niveau (`move_structure`) : facultative, en caractères base 62 (`0-9A-Za-z`) ne finissant pas par `0`, comparée dans le simple ordre des octets (`"10"` vient avant `"2"`) ; les identifiants avec une clé viennent avant ceux sans clé, qui suivent par texte, et un niveau dont une clé enfreint ces règles reçoit de nouvelles clés à son prochain déplacement. Un plugin qui omet les clés garde l'ordre qu'avait l'hôte. `API_VERSION` reste inchangé.
 
+Le numéro d'une connexion est sur ses points de définition de liaison, `conn_defs[].number` (et `fixed`), la source. Pour les plugins écrits avant, l'hôte le met aussi sur chaque fil de la connexion dans le projet qu'il envoie, `wires[].number` (et `number_fixed: true` là où il est fixé à la main) : un miroir, non enregistré avec le projet. Un numéro de fil qu'une commande renvoie tel qu'elle l'a reçu ne change rien ; un numéro modifié devient celui de sa connexion, quel que soit le fil qui le porte (de plusieurs fils modifiés d'une connexion, le dernier) ; un numéro vide n'en retire aucun. `API_VERSION` reste inchangé.
+
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
 qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans
@@ -598,16 +600,29 @@ l'identifiant de son fil et `t` la part de la longueur dessinée du fil depuis s
 sans ligne est lié par sa position à l'ouverture du projet. Déplacer, étirer, courber ou recâbler
 le fil, le couper par un symbole inséré et le joindre à un fil aligné gardent le point sur
 son morceau de ligne ; un point sur aucune ligne est signalé par la vérification
-`orphan_definition_point`. `targets`, `from`, `to` et `fixed` sont conservés dans le
-fichier ; rien ne les fixe ni ne les utilise encore. `place_definition_point` place un point par `line` et `t` (refusé hors de 0 à
-1 ou pour un fil qui n'est pas sur la page) ; il prend les valeurs de
-`add_connection_definition`.
-Le numéro d'une liaison est lu sur ses points de définition (le plus petit ID d'abord)
-avant ses fils : placer ou modifier un point met ses autres valeurs sur les fils
-et en retire les autres numéros (`wires_changed` compte les fils) sans y écrire le sien, et
-`update_wire number=` fixe aussi le numéro des points de la liaison du fil. `get_page`,
-`trace_wire_routes` et `update_wire` répondent avec le numéro des points ; dans le projet
-qu'un plugin externe reçoit, il est sur les points (`conn_defs`), pas sur les fils.
+`orphan_definition_point`. `targets` est conservé dans le
+fichier, rien ne l'utilise encore ; `fixed` marque un numéro saisi à la main.
+`place_definition_point` place un point par `line` et `t` (refusé hors de 0 à 1 ou pour un
+fil qui n'est pas sur la page) ; il prend les valeurs de `add_connection_definition`. Avec
+`line` 0, il place un point sur aucune ligne qui préplanifie la liaison entre `from` et
+`to`, deux points de raccordement écrits `<id du symbole>:<broche>` (refusé pour un point
+inconnu ou deux fois le même) : `list_connections` liste cette liaison avec les valeurs du
+point et sans `wires` tant qu'aucune liaison dessinée n'a sa clé, et un point dont le point
+de raccordement a disparu est signalé par `orphan_definition_point`. Planifier de nouveau la même liaison
+modifie son point ; un point planifié dont la liaison est dessinée est signalé par
+`conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
+une autre liaison.
+Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
+une liaison entre deux points de raccordement celui qui est le plus près de sa source le
+long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
+signale une liaison dont les points placés donnent des valeurs différentes (elle remplace
+la vérification `connection_definitions`). Sur ses fils, il n'y a pas de numéro : placer ou modifier un point met ses autres valeurs
+sur les fils (`wires_changed` les compte) mais pas son numéro. `update_wire number=` et la
+numérotation des fils écrivent le numéro sur les points de la liaison ; une liaison sans
+point reçoit un point placé pour son numéro (`hidden: true`, dessiné seulement comme numéro
+de fil). Les numéros de fil d'un fichier plus ancien passent sur de tels points à
+l'ouverture.
+`get_page`, `trace_wire_routes` et `update_wire` répondent avec le numéro des points.
 Lorsque `route_traced` vaut false, la liste des fils est la
 portée de propriétés existante à l'échelle du réseau, non un chemin démontré de point à
 point. Les pages à jonctions explicites gardent séparés les sommets propres à chaque fil

@@ -331,6 +331,8 @@ en el servidor MCP.
 
 Los identificadores de estructura están en forma de texto en `project.structures` (`entries` por aspecto, como en un archivo de plantilla de estructura), sin los ids ocultos de sus niveles. El host traslada los ids al proyecto con el que responde un comando, por aspecto e identificador; un proyecto devuelto con filas `segments` también funciona. Una entrada puede tener una `sort_key`, el lugar manual del identificador entre los de su nivel (`move_structure`): opcional, caracteres en base 62 (`0-9A-Za-z`) que no terminan en `0`, comparados en simple orden de bytes (`"10"` va antes que `"2"`); los identificadores con clave van antes que los que no la tienen, que siguen por texto, y un nivel con una clave que rompe estas reglas recibe claves nuevas en su siguiente movimiento. Un plugin que omite las claves conserva el orden que tenía el host. `API_VERSION` no cambia.
 
+El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
+
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
 muestra: `{"Report": "terminal_diagram"}` (un informe por su nombre en `list_reports`,
@@ -599,16 +601,28 @@ identificador de su hilo y `t` la fracción de la longitud dibujada del hilo des
 punto sin línea se liga por su posición al abrir el proyecto. Mover, estirar, curvar o volver a
 trazar el hilo, cortarlo con un símbolo insertado y unirlo con un hilo alineado mantienen
 el punto en su tramo de la línea; un punto sin línea lo informa la comprobación
-`orphan_definition_point`. `targets`, `from`, `to` y `fixed` se conservan en el archivo;
-todavía nada los fija ni los usa. `place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a
-1 o para un hilo que no está en la página); toma los valores de
-`add_connection_definition`.
-El número de una conexión se lee de sus puntos de definición (el ID más bajo primero)
-antes que de sus hilos: colocar o cambiar un punto pone sus otros valores en los hilos
-y quita de ellos otros números (`wires_changed` cuenta los hilos), pero no escribe allí el
-suyo, y `update_wire number=` fija también el número de los puntos de la conexión del hilo.
-`get_page`, `trace_wire_routes` y `update_wire` responden con el número de los puntos; en el
-proyecto que recibe un plugin externo está en los puntos (`conn_defs`), no en los hilos.
+`orphan_definition_point`. `targets` se conserva en el archivo,
+todavía nada lo usa; `fixed` marca un número puesto a mano.
+`place_definition_point` coloca un punto por `line` y `t` (se rechaza fuera de 0 a 1 o
+para un hilo que no está en la página); toma los valores de `add_connection_definition`.
+Con `line` 0 coloca un punto sin línea que planifica de antemano la conexión entre `from` y
+`to`, dos puntos de conexión escritos `<id del símbolo>:<pin>` (se rechaza uno desconocido o
+dos veces el mismo): `list_connections` lista esa conexión con los valores del punto y sin
+`wires` mientras ninguna conexión dibujada tenga su clave, y un punto cuyo punto de conexión
+ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma conexión cambia
+su punto; un punto planificado cuya conexión está dibujada lo informa
+`conflicting_definition_points`. La numeración automática no da su número a
+otra conexión.
+El número de una conexión está en sus puntos de definición (los puntos colocados primero:
+en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
+hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de
+una conexión cuyos puntos colocados dan valores distintos (sustituye a la comprobación
+`connection_definitions`). En sus hilos no hay número: colocar o cambiar un punto pone sus otros
+valores en los hilos (`wires_changed` los cuenta) pero no su número. `update_wire number=`
+y la numeración de hilos escriben el número en los puntos de la conexión; una conexión sin
+punto recibe un punto colocado para su número (`hidden: true`, dibujado solo como número de
+hilo). Los números de hilo de un archivo más antiguo pasan a esos puntos al abrirlo.
+`get_page`, `trace_wire_routes` y `update_wire` responden con el número de los puntos.
 Cuando `route_traced` es falso, la lista de hilos es el ámbito de propiedades existente de
 toda la red, no un camino demostrado de punto a punto. Las páginas con nodos de conexión
 explícitos mantienen separados los vértices locales de cada hilo hasta que un extremo, un

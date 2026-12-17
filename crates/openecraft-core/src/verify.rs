@@ -100,7 +100,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
     let mut max = None;
     for (id, pi) in ids(prj) {
         if crate::objectid::client_of(id) == prj.client {
-            max = max.max(Some(crate::objectid::counter_of(id)));
+            max = max.max(crate::objectid::given_counter(id));
         }
         if seen.insert(id, pi).is_some() {
             push(Severity::Error, tr_fmt!("Id {} is used more than once", id), pi.map(|pi| (pi, id)), pi.is_some());
