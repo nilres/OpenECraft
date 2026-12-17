@@ -3,7 +3,7 @@
 Roadmap item [3.20](../phase-3-project-file.md#3-20): report definitions with data, filter, grouping, sums and
 columns as formats; a report designer; the built-in reports shipped as definitions. Design:
 [queries.md](../../architecture/queries.md#reports) ("Reports", "Views"), [storage.md](../../architecture/storage.md)
-(library kind `reports/`, not built yet).
+(library kind `report_definition`).
 
 ## Done-when
 
@@ -89,8 +89,8 @@ designer.
 
 ### PR 1b: Stored definitions and the extension point (M)
 
-- **Storage.** The library kind `reports/`: one file per item (3.4) and a key in `Project::library_keys`. This
-  raises the folder layout and the archive version the way the labeling schemes did (#686). That is lane C's area,
+- **Storage.** The library kind `report_definition`: one file per item (3.4) and a key in `Project::library_keys`.
+  This raises the folder layout (13) and the archive version (8) the way the labeling schemes did (#686). That is lane C's area,
   so the bump is agreed on lane C's claim issue first.
 - **Extension point.** `Plugins::reports()` and `report(name)` know no project; the `Registry` is built once from
   the plugins. A project's own definitions therefore need a project-dependent report source in `Registry`, consumed

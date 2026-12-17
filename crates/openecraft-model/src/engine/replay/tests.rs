@@ -20,7 +20,10 @@ fn text(id: u64, text: &str, size: f32) -> TextItem {
 }
 
 fn project() -> Project {
-    let page = Page { id: PAGE, symbols: vec![symbol(11, 10.0), symbol(12, 20.0), symbol(13, 30.0)], texts: vec![text(17, "Pump", 3.5)], ..Default::default() };
+    let mut page = Page::default();
+    page.id = PAGE;
+    page.symbols = vec![symbol(11, 10.0), symbol(12, 20.0), symbol(13, 30.0)];
+    page.texts = vec![text(17, "Pump", 3.5)];
     Project { pages: vec![page], ..Default::default() }
 }
 
