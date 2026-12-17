@@ -11,6 +11,7 @@ use openecraft_core::potentials::Palette;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
 use crate::session::Session;
+use crate::style::WORKBENCH_TARGET;
 use openecraft_core::engine::TypedOp;
 use egui::{vec2, Color32, RichText, Stroke};
 
@@ -90,14 +91,6 @@ pub struct WiringUi {
     pub export: bool,
 }
 
-/// Larger controls for touch screens (44 px minimum target height).
-pub(crate) fn touch_spacing(ui: &mut egui::Ui) {
-    let s = ui.spacing_mut();
-    s.interact_size.y = 44.0;
-    s.button_padding = vec2(12.0, 9.0);
-    s.item_spacing = vec2(8.0, 8.0);
-}
-
 /// Visual state for workshop checklist rows and hero badges.
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub(crate) enum StepBadge {
@@ -107,10 +100,10 @@ pub(crate) enum StepBadge {
     Problem,
 }
 
-/// 44 × 44 px touch status button drawn with crisp vector icons instead of Unicode symbols.
+/// Touch status button drawn with crisp vector icons instead of Unicode symbols.
 pub(crate) fn status_button(ui: &mut egui::Ui, badge: StepBadge, tip: &str) -> egui::Response {
     let dark = ui.visuals().dark_mode;
-    let s = crate::style::surface(ui.visuals());
+    let s = crate::style::tones(ui.visuals());
     let c = crate::style::colors(dark);
     let (bg, fg) = match badge {
         StepBadge::Open => (ui.visuals().widgets.inactive.weak_bg_fill, ui.visuals().weak_text_color()),
@@ -118,7 +111,7 @@ pub(crate) fn status_button(ui: &mut egui::Ui, badge: StepBadge, tip: &str) -> e
         StepBadge::Changed => (s.warning_bg, c.warning),
         StepBadge::Problem => (s.error_bg, c.error),
     };
-    let (rect, resp) = ui.allocate_exact_size(vec2(44.0, 44.0), egui::Sense::click());
+    let (rect, resp) = ui.allocate_exact_size(egui::Vec2::splat(WORKBENCH_TARGET), egui::Sense::click());
     let stroke = if resp.hovered() { Stroke::new(1.5, fg) } else { Stroke::new(1.0, s.card_border) };
     ui.painter().rect_filled(rect, egui::CornerRadius::same(8), bg);
     ui.painter().rect_stroke(rect, egui::CornerRadius::same(8), stroke, egui::StrokeKind::Inside);
@@ -131,16 +124,18 @@ pub(crate) fn status_button(ui: &mut egui::Ui, badge: StepBadge, tip: &str) -> e
         StepBadge::Changed => icons::paint(ui.painter(), inner, Icon::Rotate, fg),
         StepBadge::Problem => icons::paint(ui.painter(), inner, Icon::Warning, fg),
     }
+    let enabled = ui.is_enabled();
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, enabled, tip));
     resp.on_hover_text(tip)
 }
 
 /// Tonal status pill for the current step hero card.
 pub(crate) fn status_pill(ui: &mut egui::Ui, badge: StepBadge, label: &str) {
     let dark = ui.visuals().dark_mode;
-    let s = crate::style::surface(ui.visuals());
+    let s = crate::style::tones(ui.visuals());
     let c = crate::style::colors(dark);
     let (bg, fg, icon) = match badge {
-        StepBadge::Open => (s.pill_bg, ui.visuals().weak_text_color(), None),
+        StepBadge::Open => (s.header, ui.visuals().weak_text_color(), None),
         StepBadge::Done => (s.ok_bg, c.ok, Some(Icon::Check)),
         StepBadge::Changed => (s.warning_bg, c.warning, Some(Icon::Rotate)),
         StepBadge::Problem => (s.error_bg, c.error, Some(Icon::Warning)),
@@ -162,44 +157,45 @@ pub(crate) fn status_pill(ui: &mut egui::Ui, badge: StepBadge, label: &str) {
         });
 }
 
-/// High-contrast WCAG AA primary workshop button ("Wired" / "Mounted").
+/// The main button of the workbench ("Wired" / "Mounted").
 pub(crate) fn primary_ok_button(ui: &mut egui::Ui, label: &str) -> egui::Response {
-    let (bg, fg) = crate::ui_kit::workshop_ok_colors(ui.visuals().dark_mode);
+    let s = crate::style::tones(ui.visuals());
+    let (bg, fg) = (s.ok_button, s.ok_button_text);
     let atom = egui::Atom::paint(vec2(16.0, 16.0), move |ui, args| icons::paint(ui.painter(), args.rect, Icon::Check, fg));
     ui.add(
         egui::Button::new((atom, RichText::new(label).strong().color(fg)))
             .fill(bg)
             .stroke(Stroke::NONE)
             .corner_radius(egui::CornerRadius::same(8))
-            .min_size(vec2(110.0, 44.0)),
+            .min_size(vec2(110.0, WORKBENCH_TARGET)),
     )
 }
 
-/// Touch-sized icon + text button (44 px tall) for secondary workshop actions.
+/// Touch-sized icon + text button for secondary workshop actions.
 pub(crate) fn touch_icon_button(ui: &mut egui::Ui, icon: Icon, label: &str, tint: Option<Color32>) -> egui::Response {
     let color = tint.unwrap_or_else(|| ui.visuals().text_color());
     let atom = egui::Atom::paint(vec2(16.0, 16.0), move |ui, args| icons::paint(ui.painter(), args.rect, icon, color));
     let btn = egui::Button::new((atom, RichText::new(label).strong().color(color)))
         .corner_radius(egui::CornerRadius::same(8))
-        .min_size(vec2(0.0, 44.0));
+        .min_size(vec2(0.0, WORKBENCH_TARGET));
     ui.add(btn)
 }
 
-/// Touch-sized 44 × 44 px navigation icon button (Previous / Next).
+/// Touch-sized navigation icon button (Previous / Next).
 pub(crate) fn touch_nav_button(ui: &mut egui::Ui, icon: Icon, tip: &str) -> egui::Response {
     let color = ui.visuals().text_color();
     let atom = egui::Atom::paint(vec2(16.0, 16.0), move |ui, args| icons::paint(ui.painter(), args.rect, icon, color));
     ui.add(
         egui::Button::new(atom)
             .corner_radius(egui::CornerRadius::same(8))
-            .min_size(vec2(44.0, 44.0)),
+            .min_size(egui::Vec2::splat(WORKBENCH_TARGET)),
     )
     .on_hover_text(tip)
 }
 
 /// Prominent accented tonal hero card for the active workshop step.
 pub(crate) fn hero_card<R>(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui) -> R) -> R {
-    let s = crate::style::surface(ui.visuals());
+    let s = crate::style::tones(ui.visuals());
     egui::Frame::new()
         .fill(s.card)
         .stroke(Stroke::new(1.5, s.accent_fg))
@@ -214,9 +210,9 @@ pub(crate) fn hero_card<R>(ui: &mut egui::Ui, body: impl FnOnce(&mut egui::Ui) -
 
 /// Compact metric chip for workshop step details (replaces vertical separators in wrapped rows).
 pub(crate) fn metric_chip(ui: &mut egui::Ui, text: &str, strong: bool) {
-    let s = crate::style::surface(ui.visuals());
+    let s = crate::style::tones(ui.visuals());
     egui::Frame::new()
-        .fill(s.pill_bg)
+        .fill(s.header)
         .stroke(Stroke::new(1.0, s.card_border))
         .corner_radius(egui::CornerRadius::same(6))
         .inner_margin(egui::Margin::symmetric(8, 3))
@@ -341,11 +337,11 @@ impl WiringUi {
     /// Progress, filters and the checklist (left side); gives the clicks that change the
     /// project.
     pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
-        touch_spacing(ui);
+        crate::style::workbench(ui.spacing_mut());
         let mut actions = Vec::new();
         let prog = wiring::progress(prj, &an.wiring, self.enclosure);
         ui.add_space(4.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.heading(tr("Wiring"));
             ui.add(
                 egui::ProgressBar::new(prog.fraction())
@@ -356,7 +352,7 @@ impl WiringUi {
             if prog.changed > 0 || prog.problems > 0 {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since wired · {} problems", prog.changed, prog.problems));
             }
-            crate::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("wiring_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {
@@ -371,14 +367,14 @@ impl WiringUi {
                 }
             });
             let filters: Vec<(Filter, &str)> = Filter::ALL.into_iter().map(|f| (f, f.title())).collect();
-            crate::ui_kit::segmented_tabs(ui, "wiring_filter_tabs", &filters, &mut self.filter);
+            openecraft_ui::ui_kit::segmented_tabs(ui, "wiring_filter_tabs", &filters, &mut self.filter);
         });
         ui.add_space(6.0);
         // Pin the footer BEFORE the scroll area so Export CSV / Remove old marks are never clipped.
         let stale = wiring::stale(prj, &an.wiring).len();
         let footer_frame = egui::Frame::new().inner_margin(egui::Margin { left: 0, right: 0, top: 6, bottom: 2 });
         egui::Panel::bottom("wiring_checklist_footer").frame(footer_frame).show_separator_line(true).show(ui, |ui| {
-            touch_spacing(ui);
+            crate::style::workbench(ui.spacing_mut());
             ui.horizontal_wrapped(|ui| {
                 if ui.button(tr("Export CSV")).on_hover_text(tr("Checklist with the wiring state")).clicked() {
                     self.export = true;
@@ -392,7 +388,7 @@ impl WiringUi {
         let current = self.current_index(an);
         let mut clicked: Option<usize> = None;
         let mut toggled: Option<usize> = None;
-        let surf = crate::style::surface(ui.visuals());
+        let surf = crate::style::tones(ui.visuals());
         egui::ScrollArea::vertical().id_salt("wiring_steps").auto_shrink([false, false]).show(ui, |ui| {
             let shown: Vec<&Step> = steps.iter().filter(|s| self.filter.shows(s.status)).collect();
             if shown.is_empty() {
@@ -420,7 +416,7 @@ impl WiringUi {
                         text.append(&format!("{} – {}\n", w.from, w.to), 0.0, strong);
                         let number = if w.number.is_empty() { String::new() } else { format!("{} · ", w.number) };
                         text.append(&format!("{number}{} · {} · {:.0} mm", w.color, w.cross_section, w.length), 0.0, weak);
-                        if ui.add(egui::Button::selectable(selected, text).fill(Color32::TRANSPARENT).min_size(vec2(ui.available_width(), 44.0))).clicked() {
+                        if ui.add(egui::Button::selectable(selected, text).fill(Color32::TRANSPARENT).min_size(vec2(ui.available_width(), WORKBENCH_TARGET))).clicked() {
                             clicked = Some(s.wire);
                         }
                     });
@@ -454,7 +450,7 @@ impl WiringUi {
     /// The current wire under a heading with its actions, above the 3D view; gives the clicks
     /// that change the project.
     pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
-        touch_spacing(ui);
+        crate::style::workbench(ui.spacing_mut());
         let mut actions = Vec::new();
         let Some(wi) = self.current_index(an) else {
             ui.add_space(8.0);
@@ -528,7 +524,7 @@ impl WiringUi {
                 if touch_icon_button(ui, Icon::Warning, tr("Problem"), Some(warn_color)).on_hover_text(tr("Mark as not wirable; describe the problem in the note")).clicked() {
                     actions.push(mark(Some(Mark::Problem), &self.note, true));
                 }
-                if status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, 44.0))).on_hover_text(tr("Mark as open")).clicked() {
+                if status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, WORKBENCH_TARGET))).on_hover_text(tr("Mark as open")).clicked() {
                     actions.push(mark(None, "", false));
                 }
                 let steps = self.steps(prj, an);

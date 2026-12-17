@@ -10,6 +10,7 @@ use openecraft_core::analysis::Analysis;
 use openecraft_core::mounting::{self, Mark, Phase, Status, Step};
 use crate::panel_ui::PanelUi;
 use crate::session::Session;
+use crate::style::WORKBENCH_TARGET;
 use openecraft_api::Plugins;
 use openecraft_core::engine::TypedOp;
 use crate::wiring_ui::{self, StepBadge};
@@ -87,14 +88,14 @@ fn item_of<'a>(prj: &'a Project, s: &Step) -> &'a PanelItem {
 }
 
 impl MountingUi {
-    /// Switch between wiring and mounting at the top of the checklist (44 px touch targets).
+    /// Switch between wiring and mounting at the top of the checklist.
     pub fn mode_switch(&mut self, ui: &mut egui::Ui) {
-        wiring_ui::touch_spacing(ui);
+        crate::style::workbench(ui.spacing_mut());
         ui.add_space(4.0);
-        let s = crate::style::surface(ui.visuals());
+        let s = crate::style::tones(ui.visuals());
         let weak = ui.visuals().weak_text_color();
         egui::Frame::new()
-            .fill(s.pill_bg)
+            .fill(s.header)
             .corner_radius(egui::CornerRadius::same(8))
             .inner_margin(egui::Margin::same(3))
             .show(ui, |ui| {
@@ -115,7 +116,7 @@ impl MountingUi {
                             .fill(if selected { s.tab_active_bg } else { Color32::TRANSPARENT })
                             .stroke(Stroke::NONE)
                             .corner_radius(egui::CornerRadius::same(6))
-                            .min_size(vec2(half, 38.0));
+                            .min_size(vec2(half, WORKBENCH_TARGET - 6.0));
                         let r = ui.add(btn);
                         let r = if tip.is_empty() { r } else { r.on_hover_text(tip) };
                         if r.clicked() {
@@ -203,10 +204,10 @@ impl MountingUi {
     /// that change the project.
     pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &Project, panel: &mut PanelUi) -> Vec<Action> {
         let mut actions = Vec::new();
-        wiring_ui::touch_spacing(ui);
+        crate::style::workbench(ui.spacing_mut());
         let prog = mounting::progress(prj, self.enclosure);
         ui.add_space(4.0);
-        crate::ui_kit::card(ui, |ui| {
+        openecraft_ui::ui_kit::card(ui, |ui| {
             ui.heading(tr("Mounting"));
             ui.add(
                 egui::ProgressBar::new(prog.fraction())
@@ -216,7 +217,7 @@ impl MountingUi {
             if prog.changed > 0 || prog.problems > 0 {
                 ui.colored_label(crate::style::warning(), tr_fmt!("{} changed since mounted · {} problems", prog.changed, prog.problems));
             }
-            crate::ui_kit::hairline(ui);
+            openecraft_ui::ui_kit::hairline(ui);
             let all = tr("All enclosures");
             let name = |e: Option<usize>| e.and_then(|e| prj.layout.enclosures.get(e)).map(|e| e.name.clone()).unwrap_or_else(|| all.to_string());
             egui::ComboBox::from_id_salt("mounting_enc").width(ui.available_width()).selected_text(name(self.enclosure)).show_ui(ui, |ui| {
@@ -226,14 +227,14 @@ impl MountingUi {
                 }
             });
             let filters: Vec<(Filter, &str)> = Filter::ALL.into_iter().map(|f| (f, f.title())).collect();
-            crate::ui_kit::segmented_tabs(ui, "mounting_filter_tabs", &filters, &mut self.filter);
+            openecraft_ui::ui_kit::segmented_tabs(ui, "mounting_filter_tabs", &filters, &mut self.filter);
         });
         ui.add_space(6.0);
         // Pin the footer BEFORE the scroll area so Export CSV / Remove old marks are never clipped.
         let stale = mounting::stale(prj).len();
         let footer_frame = egui::Frame::new().inner_margin(egui::Margin { left: 0, right: 0, top: 6, bottom: 2 });
         egui::Panel::bottom("mounting_checklist_footer").frame(footer_frame).show_separator_line(true).show(ui, |ui| {
-            wiring_ui::touch_spacing(ui);
+            crate::style::workbench(ui.spacing_mut());
             ui.horizontal_wrapped(|ui| {
                 if ui.button(tr("Export CSV")).on_hover_text(tr("Checklist with the mounting state")).clicked() {
                     self.export = true;
@@ -247,7 +248,7 @@ impl MountingUi {
         let current = self.current_step(&steps);
         let mut clicked: Option<usize> = None;
         let mut toggled: Option<usize> = None;
-        let surf = crate::style::surface(ui.visuals());
+        let surf = crate::style::tones(ui.visuals());
         egui::ScrollArea::vertical().id_salt("mounting_steps").auto_shrink([false, false]).show(ui, |ui| {
             let mut phase: Option<(usize, Phase)> = None;
             let mut any = false;
@@ -279,7 +280,7 @@ impl MountingUi {
                         text.append(&format!("{}\n", mounting::item_title(it)), 0.0, strong);
                         let part = if it.part.is_empty() { String::new() } else { format!("{} · ", it.part) };
                         text.append(&format!("{part}X {:.0} · Y {:.0} · {:.0} × {:.0} mm", it.x, it.y, it.w, it.h), 0.0, weak);
-                        if ui.add(egui::Button::selectable(selected, text).fill(Color32::TRANSPARENT).min_size(vec2(ui.available_width(), 44.0))).clicked() {
+                        if ui.add(egui::Button::selectable(selected, text).fill(Color32::TRANSPARENT).min_size(vec2(ui.available_width(), WORKBENCH_TARGET))).clicked() {
                             clicked = Some(i);
                         }
                     });
@@ -303,7 +304,7 @@ impl MountingUi {
     /// The current item under a heading with its actions, above the 3D view; gives the clicks
     /// that change the project.
     pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
-        wiring_ui::touch_spacing(ui);
+        crate::style::workbench(ui.spacing_mut());
         let mut actions = Vec::new();
         let steps = self.steps(prj);
         let Some(at) = self.current_step(&steps) else {
@@ -352,7 +353,7 @@ impl MountingUi {
                 if wiring_ui::touch_icon_button(ui, Icon::Warning, tr("Problem"), Some(warn_color)).on_hover_text(tr("Mark as not mountable; describe the problem in the note")).clicked() {
                     actions.push(mark(Some(Mark::Problem), &self.note, true));
                 }
-                if s.status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, 44.0))).on_hover_text(tr("Mark as open")).clicked() {
+                if s.status != Status::Open && ui.add(egui::Button::new(tr("Reset")).corner_radius(egui::CornerRadius::same(8)).min_size(vec2(0.0, WORKBENCH_TARGET))).on_hover_text(tr("Mark as open")).clicked() {
                     actions.push(mark(None, "", false));
                 }
                 let n = steps.len();
