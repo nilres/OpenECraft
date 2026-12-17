@@ -189,3 +189,20 @@ fn a_fold_that_waits_for_the_answer_about_the_format_is_refused_to_another_progr
     s.fold_now();
     assert!(s.take_raise(), "Save asks again");
 }
+
+/// The folder read beside the window for File > Open of the open project, while a step of
+/// another program came and was folded.
+#[test]
+fn the_same_folder_opened_again_has_the_steps_folded_while_it_was_read() {
+    let (_dir, manifest) = project_folder("reopened");
+    let mut s = open_folder(&manifest);
+    let read = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let txn = rename_page(&s.prj, &s.prj.pages[0].name, "From the command line");
+    let Answer::Applied { .. } = ask(&mut s, Request::Apply(txn)) else { panic!("applied") };
+    let Answer::Folded { .. } = ask(&mut s, Request::Fold) else { panic!("folded") };
+    s.replace(read, Some(manifest.display().to_string()), None);
+    assert_eq!(s.prj.pages[0].name, "From the command line");
+    s.edit(Origin::Editor, "rename", |p| p.info.name = "Later".into());
+    drop(s);
+    assert_eq!(stored_page_name(&manifest), "From the command line");
+}

@@ -724,10 +724,14 @@ impl Session {
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
         // What the folder of the project before lacks goes there first. The same folder opened
-        // again was read without it: it is read once more.
+        // again is read once more: it was read beside the window, while this session still took
+        // steps of other programs and folded them.
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
         let same = file_name.is_some() && here(&self.fs) == here(&fs) && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
-        if self.leave_folder() && same {
+        self.leave_folder();
+        // Ended, so that lines no fold could take are replayed below.
+        self.journal = None;
+        if same {
             if let Some(loaded) = self.stored_at.as_deref().and_then(|m| self.folder(m).and_then(|f| f.load()).ok()) {
                 prj = loaded.project;
             }
@@ -1365,13 +1369,12 @@ impl Session {
     }
 
     /// The project leaves its folder: folds what the folder lacks ([`Session::fold_committed`]),
-    /// or drops it once discarded. Returns whether the files got it.
-    fn leave_folder(&mut self) -> bool {
-        let folded = self.fold_committed();
+    /// or drops it once discarded.
+    fn leave_folder(&mut self) {
+        self.fold_committed();
         if self.discarded {
             self.drop_discarded();
         }
-        folded
     }
 
     /// Removes the lines not in the files from the journal: those of this session, and those of
