@@ -1323,7 +1323,6 @@ Suggest parts	Suggerisci articoli
 Suggests parts for the devices that have none	Suggerisce articoli per i dispositivi che non ne hanno
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Alimentazione (tensione, sistema di distribuzione, correnti di cortocircuito) e condizioni di posa dei conduttori; modifica i valori indicati
 Switch checks off, change message levels, accept messages as checked	Disattiva verifiche, modifica i livelli dei messaggi, accetta i messaggi come verificati
-Switches a check on or off (names as shown by list_checks)	Attiva o disattiva una verifica (nomi come mostrati da list_checks)
 Switches the project options with a condition by the configurator options	Commuta le opzioni di progetto con una condizione in base alle opzioni del configuratore
 Symbol id	ID simbolo
 Symbol ids	ID simboli

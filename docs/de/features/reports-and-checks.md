@@ -261,8 +261,14 @@ gemeldet werden). Die Registerkarte filtert nach Stufe, Seite und Text und expor
 Meldungen als CSV.
 Die Einstellungen werden mit dem Projekt gespeichert; die abgeschalteten Prüfungen und die
 geänderten
-Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. Befehle:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
+Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. Ein Prüfschema
+ist ein Bibliothekselement des Projekts: je Prüfung, ob sie läuft, die Stufe ihrer Meldungen
+und ihre Kategorie, je Meldungsart ihre Stufe; das Projekt verwendet eines davon, und die
+Einstellungen ändern dieses. Die abgeschalteten Prüfungen und Stufen eines Projekts einer
+früheren Version werden zu seinem Schema `project`, und eine Schemadatei wird in ein Schema
+importiert. Befehle:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 

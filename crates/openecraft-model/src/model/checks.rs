@@ -106,7 +106,7 @@ impl CheckScheme {
     }
 
     /// Changes the entry of `check`; an entry that says nothing goes.
-    pub fn edit(&mut self, check: &str, f: impl FnOnce(&mut CheckEntry)) {
+    pub fn change(&mut self, check: &str, f: impl FnOnce(&mut CheckEntry)) {
         let entry = self.checks.entry(check.to_string()).or_default();
         f(entry);
         if *entry == CheckEntry::default() {
@@ -176,7 +176,7 @@ impl CheckSettings {
         let (disabled, levels) = (std::mem::take(&mut self.disabled), std::mem::take(&mut self.levels));
         let scheme = self.active_mut();
         for name in disabled {
-            scheme.edit(&name, |e| e.enabled = false);
+            scheme.change(&name, |e| e.enabled = false);
         }
         for (code, level) in levels {
             scheme.levels.entry(code).or_insert(level);
@@ -218,7 +218,7 @@ impl CheckSettings {
     /// Switches a check on or off in the scheme the project uses.
     pub fn set_enabled(&mut self, check: &str, on: bool) {
         self.upgrade();
-        self.active_mut().edit(check, |e| e.enabled = on);
+        self.active_mut().change(check, |e| e.enabled = on);
     }
 
     /// Changes the level of a kind of message in the scheme the project uses; none takes the change back.
@@ -236,10 +236,10 @@ impl CheckSettings {
         self.upgrade();
         let scheme = self.active_mut();
         for name in scheme.disabled() {
-            scheme.edit(&name, |e| e.enabled = true);
+            scheme.change(&name, |e| e.enabled = true);
         }
         for name in names {
-            scheme.edit(name, |e| e.enabled = false);
+            scheme.change(name, |e| e.enabled = false);
         }
     }
 

@@ -1313,7 +1313,6 @@ Suggest parts	建议部件
 Suggests parts for the devices that have none	为没有部件的设备建议部件
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	电源进线（电压、接地系统、短路电流）和导体的敷设条件；更改指定的值
 Switch checks off, change message levels, accept messages as checked	关闭检查、更改消息级别、将消息接受为已检查
-Switches a check on or off (names as shown by list_checks)	打开或关闭检查（名称如 list_checks 所示）
 Switches the project options with a condition by the configurator options	根据配置器选项切换带条件的项目选项
 Symbol id	符号 ID
 Symbol ids	符号 ID

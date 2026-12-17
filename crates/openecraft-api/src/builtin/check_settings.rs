@@ -92,7 +92,7 @@ fn set_check(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if severity.is_some() || a.str("category").is_some() {
             s.upgrade();
-            s.active_mut().edit(&name, |e| {
+            s.active_mut().change(&name, |e| {
                 if let Some(l) = severity {
                     e.severity = l;
                 }

@@ -1323,7 +1323,6 @@ Suggest parts	Предложить изделия
 Suggests parts for the devices that have none	Предлагает изделия для устройств, у которых их нет
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Питание (напряжение, тип системы заземления, токи короткого замыкания) и условия прокладки проводников; изменяет указанные значения
 Switch checks off, change message levels, accept messages as checked	Отключать проверки, изменять уровни сообщений, принимать сообщения как проверенные
-Switches a check on or off (names as shown by list_checks)	Включает или отключает проверку (имена, как показывает list_checks)
 Switches the project options with a condition by the configurator options	Переключает опции проекта с условием по параметрам конфигуратора
 Symbol id	Идентификатор символа
 Symbol ids	Идентификаторы символов

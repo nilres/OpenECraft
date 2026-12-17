@@ -21,7 +21,7 @@ fn the_settings_of_an_earlier_version_become_the_scheme_of_the_project() {
 #[test]
 fn a_message_level_comes_before_the_severity_of_its_check() {
     let mut scheme = CheckScheme { name: "strict".into(), ..Default::default() };
-    scheme.edit("devices", |e| e.severity = Some(Level::Error));
+    scheme.change("devices", |e| e.severity = Some(Level::Error));
     scheme.levels.insert("devices.abc".into(), Level::Info);
     let s = CheckSettings { scheme: "strict".into(), schemes: vec![scheme], ..Default::default() };
     assert_eq!(s.level("devices.abc"), Some(Level::Info));
@@ -32,7 +32,7 @@ fn a_message_level_comes_before_the_severity_of_its_check() {
 #[test]
 fn a_scheme_the_project_does_not_name_changes_nothing() {
     let mut scheme = CheckScheme { name: "strict".into(), ..Default::default() };
-    scheme.edit("devices", |e| e.enabled = false);
+    scheme.change("devices", |e| e.enabled = false);
     let mut s = CheckSettings { schemes: vec![scheme], ..Default::default() };
     assert!(s.is_enabled("devices"));
     s.scheme = "missing".into();
