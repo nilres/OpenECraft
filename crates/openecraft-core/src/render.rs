@@ -1936,12 +1936,12 @@ fn own_glyph(d: &mut dyn Draw, prj: &Project, c: P, key: &str, ink: Ink) {
     let mut prims: Vec<Prim> = def.iter().flat_map(|def| def.prims.iter()).filter(|prim| !matches!(prim, Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) | Prim::Image { .. } | Prim::PartPicture { .. })).cloned().collect();
     let b = crate::symbols::bounds_of(&prims, std::iter::empty());
     let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
-    let (Some(def), true) = (def, !prims.is_empty() && w.max(h) > 0.0) else {
+    let (Some(_), true) = (def, !prims.is_empty() && w.max(h) > 0.0) else {
         return d.rect(c - p(3.0, 1.0), c + p(3.0, 1.0), 0.18, ink, false);
     };
     let rot = u8::from(h > w);
     let factor = (SIZE.x / w.max(h)).min(SIZE.y / w.min(h).max(0.01)).min(1.0);
-    prims = crate::symlib::scale_def(&SymbolDef { prims, ..SymbolDef::clone(&def) }, factor, key).prims;
+    prims = crate::symbols::scale_prims(&prims, factor);
     let at = SymbolInst { pos: c - (b.center() * factor).transform(rot, false), rot, ..Default::default() };
     draw_prims(d, &prims, &at, ink);
 }
