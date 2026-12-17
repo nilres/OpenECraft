@@ -468,3 +468,22 @@ fn a_failed_tool_keeps_the_undo_steps_of_a_project_with_a_value_that_is_no_numbe
     assert!(s.can_undo(), "the undo steps are kept");
     assert_eq!(s.steps(), steps, "no step, no replacement");
 }
+
+#[test]
+fn further_placements_follow_the_edits_of_the_tools() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let symbol = |id: u64, function: u64, text: &str| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), function, function_text: text.into(), ..Default::default() };
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    prj.pages[0].symbols.push(symbol(100, 0, "Pump"));
+    prj.pages[1].symbols.push(symbol(200, 100, ""));
+    let mut s = session();
+    s.replace(prj, None);
+    s.edit("", |p| p.pages[0].symbols[0].set_tag("-K7")).unwrap();
+    assert_eq!(s.project().unwrap().pages[1].symbols[0].tag, "-K7");
+    assert!(s.edit("", |p| p.pages[1].symbols[0].function_text = "Lost".into()).is_err());
+    s.edit("", |p| p.pages[0].symbols.clear()).unwrap();
+    let heir = &s.project().unwrap().pages[1].symbols[0];
+    assert_eq!((heir.function, heir.function_text.as_str()), (0, "Pump"));
+    s.undo().unwrap();
+    assert_eq!(s.project().unwrap().pages[1].symbols[0].function, 100);
+}
