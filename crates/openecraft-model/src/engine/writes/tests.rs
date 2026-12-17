@@ -220,6 +220,18 @@ fn redo_after_another_client_changed_another_object_or_before_the_undo_succeeds(
 }
 
 #[test]
+fn a_redo_step_kept_by_a_rebase_is_refused_over_later_writes_of_another() {
+    let mut e = Engine::new(project());
+    e.apply(rename(&e, A, 1, "A")).unwrap();
+    e.apply(rename(&e, B, 2, "B")).unwrap();
+    e.undo(A, 0).unwrap();
+    e.rebase(A, Origin::Editor, 0, Clone::clone);
+    assert_eq!(e.redo_steps(A), 1);
+    e.apply(rename(&e, B, 1, "C")).unwrap();
+    assert_eq!(e.redo_conflicts(A).len(), 1);
+}
+
+#[test]
 fn undo_the_rest_takes_back_what_the_others_left_and_redo_does_it_again() {
     let mut e = Engine::new(project());
     e.apply(rename_both(&e, A, "A1", "A2")).unwrap();
