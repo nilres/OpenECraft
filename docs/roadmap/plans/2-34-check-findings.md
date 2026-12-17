@@ -52,9 +52,10 @@ A finding keeps its key across runs, an accepted finding stays accepted, and a s
 
 1. **(M) Finding keys and acceptance by key.** `Issue::objects`, `Issue::discriminator`, `Issue::about`,
    `Issue::discriminated`, `Issue::finding_key` (`fingerprint` goes); `apply_settings`, `accept`, `stale_accepted`
-   and the CSV by key; `Accepted` documented as a finding state record and converted on load (old ids parsed and
-   written in key form); `renumber_texts` renumbers every id of a key; the worker carries the new fields; MCP and
-   command line give `key` beside `fingerprint`, and `accept_message` takes either. Tests: a key is the same in two
+   and the CSV by key; `Accepted` documented as a finding state record (the ids of an old file are keys of the same
+   form already and are taken as they are); `renumber_texts` renumbers every id of a key; the worker carries the new fields; external
+   plugins may send `objects` and `discriminator` with an issue. MCP and the command line keep the name `fingerprint`
+   (`key` there is the message template), now holding the finding key. Tests: a key is the same in two
    runs and after an unrelated edit; an accepted finding stays accepted after a run and after save and reload; an old
    file's accepted entries convert. No change to the checks themselves.
 2. **(M) Stable discriminators in the built-in checks**, after the open 2.19 and 2.20 PRs that change
@@ -81,4 +82,5 @@ A finding keeps its key across runs, an accepted finding stays accepted, and a s
 - Should "completed" (EPLAN's flag on a message, E-15-019) be a state of its own beside "accepted", or is an accepted
   finding the completed one, as `completed_only` treats it today?
 - Is a key that an older build silently does not match (after PR 2) acceptable, or should PR 2 raise the file format?
-- `accept_message` keeps the parameter `fingerprint` as an alias of `key`: drop it at the next `API_VERSION`?
+- The finding key is called `fingerprint` in the MCP and command line answers and in `accept_message`, because `key`
+  there names the message template: rename both at the next `API_VERSION`?
