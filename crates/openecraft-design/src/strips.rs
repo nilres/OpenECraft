@@ -58,19 +58,24 @@ pub fn strip_tags(prj: &Project) -> Vec<String> {
     v
 }
 
-/// Terminals of a strip in strip order: the stored order, a terminal not listed in it
+/// The terminal a symbol is, on any page; none for another symbol.
+pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
+    let s = prj.pages.get(page)?.symbols.get(sym).filter(|s| is_terminal(prj, s))?;
+    let level = s.own_level().or_else(|| prj.strips.get(&s.tag).and_then(|d| d.levels.get(&s.label)).copied()).unwrap_or(1).max(1);
+    Some(Terminal { page, sym, id: s.id, label: s.label.clone(), level, key: s.terminal_key() })
+}
+
+/// Terminals of a strip on the analysed pages in strip order: the stored order, a terminal not listed in it
 /// placed by designation among the listed ones ([`manual_rank`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     let mut v = Vec::new();
-    let data = prj.strips.get(strip);
     for (pi, pg) in prj.pages.iter().enumerate() {
-        if pg.kind != PageKind::Schematic {
+        if !prj.analysed(pg) {
             continue;
         }
         for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == strip && is_terminal(prj, s) {
-                let level = s.own_level().or_else(|| data.and_then(|d| d.levels.get(&s.label)).copied()).unwrap_or(1).max(1);
-                v.push(Terminal { page: pi, sym: si, id: s.id, label: s.label.clone(), level, key: s.terminal_key() });
+            if s.tag == strip {
+                v.extend(terminal_at(prj, pi, si));
             }
         }
     }
