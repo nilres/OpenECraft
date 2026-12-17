@@ -345,7 +345,8 @@ pub struct Report {
     pub stamp: Option<Arc<StampFn>>,
     /// What `run` and `reads` compute, for a report whose functions are made anew for each project
     /// (a report source): the queries tell the report by this number instead of the addresses of its
-    /// functions, so its table is kept across analyses while the number stays. None: by the addresses.
+    /// functions, so its table is kept across analyses while the number stays. None: by the addresses, which a later
+    /// report may get again: a source whose `reads` hold more than the name of the report sets the number.
     pub key: Option<u64>,
 }
 

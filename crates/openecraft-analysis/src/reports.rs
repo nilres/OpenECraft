@@ -5,7 +5,7 @@
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::ext::{ReadsFn, Report};
+use openecraft_core::ext::{ReadsFn, Report, StampFn};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
@@ -109,8 +109,9 @@ pub fn builtin() -> Vec<Report> {
                 keywords: keywords(k).iter().map(|w| (*w).to_string()).collect(),
                 run: Arc::new(move |prj, an| Ok(table(prj, an, k))),
                 reads,
+                // A property a report shows with the project information can show a setting through its format.
+                stamp: areas.as_ref().is_some_and(|a| a.contains(&Area::Info)).then(|| Arc::new(openecraft_core::settings::stamp) as Arc<StampFn>),
                 areas: areas.unwrap_or_default(),
-                stamp: None,
                 key: None,
             }
         })

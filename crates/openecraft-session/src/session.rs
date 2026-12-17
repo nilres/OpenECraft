@@ -14,7 +14,8 @@ use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::model::page_graphics::GraphicsSource;
 use openecraft_core::index::Index;
-use openecraft_core::ext::CheckQueries;
+use openecraft_core::ext::{CheckQueries, ReadsFn};
+use openecraft_core::report_queries::Reader;
 use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
 use openecraft_core::table::Table;
 use openecraft_core::working_copy;
@@ -47,7 +48,7 @@ const DRAWINGS_PAUSE_MS: u64 = 60_000;
 /// The last [`Prj::generation`] given out: every state of every open project has its own.
 static GENERATION: AtomicU64 = AtomicU64::new(0);
 
-/// The reports beyond the built-in ones (a plugin's, a definition with a code step) the window asks for by itself once
+/// The reports beyond the built-in ones (a plugin's, a definition of the project) the window asks for by itself once
 /// an analysis is shown: those of the report blocks that follow the project, of the page shown and the `wanted` ones.
 fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<ReportId> {
     let shown = prj.pages.get(page).filter(|p| p.report.as_ref().is_none_or(|r| r.frozen.is_none())).and_then(|p| match p.kind {
@@ -60,15 +61,35 @@ fn plugin_reports_drawn(prj: &Project, page: usize, wanted: &[ReportId]) -> Vec<
 
 /// Makes the tables of `kinds` on the thread of the build, since a plugin may take its time: the reports of `analysis`
 /// then give them at once, for as long as it is shown. They are made outside the queries, which the window asks for
-/// other tables meanwhile. A report that declares its reads is left to the queries, which keep its table over edits.
+/// other tables meanwhile. One that declares its reads is left to the queries, which keep its table over edits; with a
+/// [`Report::key`] (a definition) they are asked for it here, and it is then given like the others ([`made`]): the
+/// window asks the same queries for the analysis before until the build is shown.
 fn make_tables(analysis: &mut Analysis, prj: &Project, kinds: &[ReportId], cancelled: impl Fn() -> bool) {
     let mut reports = analysis.reports().to_vec();
     for kind in kinds.iter().take_while(|_| !cancelled()) {
-        let Some(r) = reports.iter_mut().find(|r| r.name == kind.as_str() && r.reads.is_none()) else { continue };
+        let Some(r) = reports.iter_mut().find(|r| r.name == kind.as_str()) else { continue };
+        if r.reads.is_some() {
+            if let Some(table) = r.key.and_then(|_| analysis.report(prj, *kind)) {
+                made(r, table);
+            }
+            continue;
+        }
         let table = openecraft_core::frame::with_column_offsets(prj, || (r.run)(prj, analysis)).unwrap_or_default();
         r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(table.clone()));
     }
     analysis.set_reports(reports);
+}
+
+/// Has `r`, a report of one analysis that declares its reads, give `table`, made for that analysis, for as long as the
+/// language and its stamp are those of now. Its key and areas stay, so that the queries keep the table for the next analysis.
+fn made(r: &mut Report, table: Arc<Table>) {
+    let (run, reads, stamp) = (r.run.clone(), r.reads.clone(), r.stamp.clone());
+    let now = move || (openecraft_i18n::lang(), stamp.as_ref().map(|s| s()));
+    let then = now();
+    let kept = Arc::new(move || (now() == then).then(|| Table::clone(&table)));
+    let of_run = kept.clone();
+    r.run = Arc::new(move |prj: &Project, an: &Analysis| of_run().map_or_else(|| run(prj, an), Ok));
+    r.reads = reads.map(|reads| Arc::new(move |rd: &Reader| kept().map_or_else(|| reads(rd), Ok)) as Arc<ReadsFn>);
 }
 
 fn next_generation() -> u64 {

@@ -1049,17 +1049,18 @@ fn every_definition_without_a_code_step_declares_its_reads() {
     let def = |i: usize, root: ReportRoot| ReportDef { name: format!("def_{i}"), root, columns: vec![col("Name", "name", 1.0)], ..ReportDef::default() };
     prj.forms.report_defs = ReportRoot::ALL.iter().enumerate().map(|(i, r)| def(i, r.clone())).collect();
     prj.forms.report_defs.push(ReportDef { name: "stepped".into(), code: "step".into(), ..def(99, ReportRoot::Device) });
+    prj.forms.report_defs.push(ReportDef { name: "newer".into(), ..def(99, ReportRoot::Unknown("later_root".into())) });
     let step: Arc<openecraft_core::ext::ReportStepFn> = Arc::new(|_, _, t| Ok(t));
     let steps: ReportSteps = [("step".to_string(), step)].into_iter().collect();
     let reports = reports(&prj, &steps);
-    assert_eq!(reports.len(), ReportRoot::ALL.len() + 1);
+    assert_eq!(reports.len(), ReportRoot::ALL.len() + 2);
     for (r, d) in reports.iter().zip(&prj.forms.report_defs) {
-        if d.code.is_empty() {
-            assert!(r.reads.is_some() && r.key.is_some(), "{:?}", d.root);
+        if d.code.is_empty() && d.unknown().is_none() {
+            assert!(r.reads.is_some() && r.stamp.is_some() && r.key.is_some(), "{:?}", d.root);
             assert_eq!(r.areas, areas(d), "{:?}", d.root);
             assert!(r.areas.starts_with(&PROJECT) && r.areas.ends_with(root_areas(&d.root)));
         } else {
-            assert!(r.reads.is_none() && r.key.is_none() && r.areas.is_empty(), "a code step reads everything");
+            assert!(r.reads.is_none() && r.key.is_none() && r.areas.is_empty(), "a code step or an unknown root reads everything");
         }
     }
 

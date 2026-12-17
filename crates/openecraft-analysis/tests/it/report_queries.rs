@@ -887,6 +887,87 @@ fn a_definition_is_kept_by_an_unrelated_edit_and_computed_again_by_its_own() {
 }
 
 #[test]
+fn a_kept_table_is_that_of_a_fresh_run_after_every_kind_of_edit() {
+    use openecraft_analysis::report_def::run;
+    use openecraft_core::forms::{ReportColumn, ReportDef, ReportRoot};
+    use openecraft_core::model::PartRef;
+    let mut prj = with_definitions(openecraft_core::sample::demo_project());
+    let of_sets = |name: &str, root: ReportRoot, each: &str, formats: &[&str]| ReportDef {
+        name: name.into(),
+        root,
+        each: each.into(),
+        columns: formats.iter().map(|f| ReportColumn { header: f.to_string().into(), format: f.to_string(), ..Default::default() }).collect(),
+        ..Default::default()
+    };
+    prj.forms.report_defs.extend([
+        of_sets("def_places", ReportRoot::Device, "", &["device.tag", "device.main_function", "device.main_reference", "device.manufacturers"]),
+        of_sets("def_part_rows", ReportRoot::Device, "device_parts", &["device.tag", "part.number", "quantity", "part.manufacturer"]),
+        of_sets("def_pins", ReportRoot::Function, "connection_points", &["device.tag", "kind"]),
+    ]);
+    let tag = prj.all_tags()[0].clone();
+    prj.devices.entry(tag).or_default().parts.push(PartRef { number: "NEW.1".into(), count: 2, ..Default::default() });
+    let edits: [Edit; 13] = [
+        ("a part that was missing", |p| p.parts.push(openecraft_core::parts::Part { number: "NEW.1".into(), manufacturer: "Maker E5".into(), ..Default::default() })),
+        ("the order of the symbols", |p| p.pages.iter_mut().for_each(|pg| pg.symbols.reverse())),
+        ("a page name", |p| p.pages[0].name = "E5".into()),
+        ("the order of the pages", |p| p.pages.swap(0, 1)),
+        ("the format of the cross references", |p| p.xref.prefix = "//".into()),
+        ("a plot frame", |p| {
+            p.forms.frames.push(openecraft_core::frame::PlotFrame { name: "Wide".into(), columns: 20, ..Default::default() });
+            p.forms.default_frame = "Wide".into();
+        }),
+        ("the format of a property of the user", |p| {
+            p.info.creator = "Creator E5".into();
+            p.property_db.properties.iter_mut().find(|d| d.key == "user.plant").unwrap().format.text = "project.creator".into();
+        }),
+        ("the text of the wire markers", |p| p.marking.wire_text = openecraft_core::marking::WireText::Destination),
+        ("a marker material", |p| p.marking.device_material = "E5.MARK".into()),
+        ("a planned loop", |p| p.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() })),
+        ("a device description", |p| p.devices.values_mut().for_each(|d| d.description.push('x'))),
+        ("the wires", |p| p.pages.iter_mut().for_each(|pg| pg.wires.clear())),
+        ("a page less", |p| p.pages.truncate(1)),
+    ];
+    let mut cache = QueryDb::default();
+    let names: Vec<ReportId> = prj.forms.report_defs.iter().map(|d| ReportId::new(&d.name)).collect();
+    let tables = |prj: &Project, cache: &mut QueryDb, what: &str| -> Vec<_> {
+        let an = with_defs(prj, cache);
+        let made: Vec<_> = names.iter().zip(&prj.forms.report_defs).map(|(id, def)| {
+            let kept = an.report(prj, *id).unwrap();
+            assert_eq!(*kept, run(prj, &an, def).unwrap(), "{} after {what}", def.name);
+            kept
+        }).collect();
+        assert!(an.reports_undeclared().is_empty(), "{what}: {:?}", an.reports_undeclared());
+        made
+    };
+    let mut before = tables(&prj, &mut cache, "nothing");
+    let mut changed = 0;
+    for (what, edit) in edits {
+        edit(&mut prj);
+        let after = tables(&prj, &mut cache, what);
+        changed += usize::from(before.iter().zip(&after).any(|(a, b)| a != b));
+        before = after;
+    }
+    assert!(changed > 6, "the edits change tables: {changed}");
+}
+
+#[test]
+fn a_definition_and_the_device_list_follow_the_settings_of_this_computer_a_format_shows() {
+    use openecraft_core::forms::{ReportColumn, ReportDef};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let mut prj = with_definitions(openecraft_core::sample::demo_project());
+    prj.property_db.properties.iter_mut().find(|d| d.key == "user.plant").unwrap().format.text = "project.undo_steps".into();
+    prj.forms.report_defs = vec![ReportDef { name: "def_steps".into(), columns: vec![ReportColumn { header: "Steps".into(), format: "project.undo_steps".into(), ..Default::default() }], ..Default::default() }];
+    let an = with_defs(&prj, &mut QueryDb::default());
+    let with = |steps: &str, id: ReportId| with_levels(Levels { user: [(UNDO_STEPS.to_string(), steps.to_string())].into(), ..Default::default() }, || an.report(&prj, id).unwrap());
+    for id in [ReportId::new("def_steps"), ReportId::from(ReportKind::DeviceList)] {
+        let (first, again, other) = (with("4321", id), with("4321", id), with("4322", id));
+        assert!(Arc::ptr_eq(&first, &again), "kept while the settings stay");
+        let shows = |t: &openecraft_core::table::Table, text: &str| t.rows.iter().any(|r| r.iter().any(|c| c == text));
+        assert!(shows(&first, "4321") && shows(&other, "4322") && !shows(&other, "4321"), "{id:?}");
+    }
+}
+
+#[test]
 fn a_net_definition_follows_the_netlist() {
     use openecraft_analysis::report_def::run;
     let mut prj = openecraft_core::sample::bench_project(30, 1);

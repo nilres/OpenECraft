@@ -3,8 +3,9 @@
 
 use openecraft_core::analysis::Analysis;
 use openecraft_core::block_format::{check_report_format, describe, elements, evaluate_at, evaluate_text_in, parse, Derived};
-use openecraft_core::ext::{ReadsFn, Report, ReportSteps};
+use openecraft_core::ext::{ReadsFn, Report, ReportSteps, StampFn};
 use openecraft_core::fluid;
+use openecraft_core::frame::with_column_offsets;
 use openecraft_core::format_lang::{find_function, Value};
 use openecraft_core::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
 use openecraft_core::index::Index;
@@ -17,6 +18,7 @@ use openecraft_core::process;
 use openecraft_core::properties::{device_place, find_symbol, keep_device_symbols, DerivedKind, Object};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::schema::path::Node;
+use openecraft_core::settings;
 use openecraft_core::table::Table;
 use openecraft_core::units::UnitGroup;
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -57,7 +59,8 @@ fn key_of(def: &ReportDef) -> u64 {
 /// name. `run` looks its definition up by name in the project it runs on, so a later version of
 /// the project runs the later definition; `reads` holds the definition as this version of the
 /// project has it ([`Report::key`]), so the source is asked again for each version. A definition
-/// with a code step reads everything: the step gets the whole project and analysis. One that does not run (its formats, its
+/// with a code step reads everything: the step gets the whole project and analysis; so does one
+/// that uses what only a newer version knows. One that does not run (its formats, its
 /// step that no plugin has or that failed) gives a table that says why ([`Table::failed`]):
 /// an error would be shown as an empty report.
 pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
@@ -68,7 +71,7 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
         .map(|d| {
             let (name, steps) = (d.name.clone(), steps.clone());
             let title = if d.title.is_empty() { d.name.clone() } else { d.title.clone() };
-            let declared = d.code.is_empty().then(|| {
+            let declared = (d.code.is_empty() && d.unknown().is_none()).then(|| {
                 let def = d.clone();
                 let reads: Arc<ReadsFn> = Arc::new(move |rd: &Reader| Ok(run_in(rd, &def).unwrap_or_else(error_table)));
                 (reads, areas(d), key_of(d))
@@ -86,8 +89,9 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
                 }),
                 areas: declared.as_ref().map(|(_, a, _)| a.clone()).unwrap_or_default(),
                 key: declared.as_ref().map(|(_, _, k)| *k),
+                // A format can show a setting, which the files of this computer give.
+                stamp: declared.is_some().then(|| Arc::new(settings::stamp) as Arc<StampFn>),
                 reads: declared.map(|(r, _, _)| r),
-                stamp: None,
             }
         })
         .collect()
@@ -162,7 +166,8 @@ pub fn run(prj: &Project, an: &Analysis, def: &ReportDef) -> Result<Table, Strin
 /// the analysis the root reads.
 fn run_in(rd: &Reader, def: &ReportDef) -> Result<Table, String> {
     let prj = rd.view(&PROJECT);
-    run_until(&prj, DerivedRows::read(&prj, rd, &def.root).as_ref(), def, &|| false)
+    // Found by the address of the project: the scope of the caller is not that of the view.
+    with_column_offsets(&prj, || run_until(&prj, DerivedRows::read(&prj, rd, &def.root).as_ref(), def, &|| false))
 }
 
 /// Whether `def` can run: it names nothing this version does not know, its formats parse and name properties that the

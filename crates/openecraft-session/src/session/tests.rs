@@ -1751,6 +1751,39 @@ fn the_table_of_a_plugin_on_the_page_shown_is_made_beside_the_window() {
 }
 
 #[test]
+fn the_table_of_a_definition_on_the_page_shown_is_made_beside_the_window() {
+    use openecraft_core::forms::{ReportColumn, ReportDef};
+    use openecraft_core::report_blocks::{generate_all_with, page_table, ReportBlock};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let kind = ReportId::new("project_names");
+    prj.forms.report_defs.push(ReportDef { name: "project_names".into(), columns: ["project.name", "project.undo_steps"].map(|f| ReportColumn { header: f.into(), format: f.into(), ..Default::default() }).into(), ..Default::default() });
+    prj.report_blocks.push(ReportBlock { name: "Names".into(), kind, auto: true, ..Default::default() });
+    let reports = plugins.reports_of(&prj);
+    generate_all_with(&mut prj, reports).unwrap();
+    let mut s = Session::new(prj, None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.page = s.prj.pages.iter().position(|p| p.kind == PageKind::Report(kind)).unwrap();
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = false;
+    rename(&mut s, "Edited");
+    s.refresh(&plugins, false);
+    let before = s.analysis.reports_computed();
+    drain(&queue);
+    assert!(s.analysis.reports_computed() > before, "made by the build");
+    settle(&mut s, &plugins, &queue);
+    let table = page_table(&s.prj, &s.analysis, s.page).unwrap();
+    assert!(!table.rows.is_empty() && table.rows.iter().all(|r| r[0] == "Edited"), "{:?}", table.rows);
+
+    // The table the build made is not given for other settings of this computer.
+    let steps = |n: &str| with_levels(Levels { user: [(UNDO_STEPS.to_string(), n.to_string())].into(), ..Default::default() }, || page_table(&s.prj, &s.analysis, s.page).unwrap().rows[0][1].clone());
+    assert_eq!((steps("4321"), steps("4322")), ("4321".to_string(), "4322".to_string()));
+}
+
+#[test]
 fn an_edit_during_the_build_cancels_it_and_the_next_result_is_the_newest() {
     let (plugins, calls) = counting_plugins();
     let mut s = Session::new(demo_project(), None);
