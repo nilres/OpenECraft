@@ -205,7 +205,7 @@ selon elle. Commandes : `define_structure` (aspect `document`),
 Les contacts montrent où se trouve leur bobine (`/3.4`), les bobines montrent une
 image de contacts avec tous les contacts et leurs emplacements, les points d'interruption
 renvoient à leurs homologues sur d'autres pages. *Liaisons › Renvois…* règle le format
-(préfixe, séparateur, ligne : `/3.4`, `3-4`, `/3.4.B`), quand la structure de la page
+(préfixe, séparateur, ligne, séparateur de ligne : `/3.4`, `3-4`, `/3.4.B`, `/3.4B`), quand la structure de la page
 cible est montrée (quand elle diffère, toujours, jamais), comment la page cible est nommée
 (son nom complet, ou seulement son numéro dans la section quand elle est dans la section
 de la page du renvoi : `/19.4` au lieu de `/1.4.19.4` sur la page `1.4.14`), ce à quoi les points d'interruption renvoient (tous les autres
@@ -251,7 +251,9 @@ leurs contacts. *Sous le symbole* ou *En bas de la page* règle où elle se trou
 symbole peut avoir son propre emplacement dans *Placement des propriétés*, et faire
 glisser l'image de contacts d'un symbole sélectionné la place manuellement
 (*Réinitialiser* la remet en place). *Contacts avec points de connexion* dessine une
-ligne par contact avec ses points de connexion et son renvoi ; *Croix avec renvois*
+ligne par contact avec ses points de connexion et son renvoi, et une ligne avec son propre
+symbole pour une fonction auxiliaire qui n'est pas un contact (un déclencheur, une commande
+motorisée), que la croix laisse au bloc du repère ; *Croix avec renvois*
 dessine à la place la croix classique : un contact NO et un contact NF au-dessus d'une
 ligne (les contacts principaux à leur gauche, s'il y en a) et, en dessous, les renvois des
 contacts dans leurs colonnes, un contact inverseur dans les deux. Commandes :
@@ -671,7 +673,7 @@ seuls des fichiers peuvent être déposés (un dossier s'ouvre avec *Fichier ›
 Linux, le dépôt demande X11 ou XWayland tant que la bibliothèque des fenêtres ne le gère
 pas sous Wayland : lancez le programme sans `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
 openecraft`), le Flatpak avec `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft` ; *Fichier › Ouvrir* fonctionne partout. Les
-projets récents de *Fichier › Ouvrir* et de la page d'accueil montrent le jour où chacun
+projets récents de *Fichier › Ouvrir* (groupés selon ce jour) et de la page d'accueil montrent le jour où chacun
 a été ouvert pour la dernière fois et comment il est enregistré (dossier de projet,
 fichier de projet, projet fractionné, archive) ; l'étoile en épingle un en haut de la
 liste. *Fichier › Copier le projet…* enregistre une copie sous un autre nom avec ce

@@ -105,6 +105,21 @@ fn a_project_an_older_version_opened_lately_stays_in_a_full_list() {
 }
 
 #[test]
+fn file_open_groups_the_projects_by_the_day_they_were_opened() {
+    let at = |date: &str| Recent { path: "p".into(), date: date.into(), pinned: false };
+    assert_eq!(when(&at("2026-03-01"), "2026-03-01"), When::Today);
+    assert_eq!(when(&at("2026-02-28"), "2026-03-01"), When::Yesterday, "across the end of a month");
+    assert_eq!(when(&at("2025-12-31"), "2026-01-01"), When::Yesterday, "across the end of a year");
+    assert_eq!(when(&at("2026-02-22"), "2026-03-01"), When::LastWeek);
+    assert_eq!(when(&at("2026-02-21"), "2026-03-01"), When::Older);
+    assert_eq!(when(&at(""), "2026-03-01"), When::Older, "lists of older versions have no day");
+    assert_eq!(when(&Recent { pinned: true, ..at("2020-01-01") }, "2026-03-01"), When::Pinned);
+    assert_eq!(day_number("1970-01-01"), Some(0));
+    assert_eq!(day_number("2000-03-01"), Some(11_017));
+    assert_eq!(day_number("2026-13-01"), None);
+}
+
+#[test]
 fn the_setting_of_the_recent_projects_limits_the_unpinned_ones() {
     let _read = settings_read();
     use openecraft_core::settings::{with_levels, Levels, RECENT_PROJECTS};
