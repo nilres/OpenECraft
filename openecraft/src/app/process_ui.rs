@@ -79,11 +79,11 @@ impl App {
         if props.is_none() && number.is_none() {
             return;
         }
-        // The hose and its number as one change of each wire, open while the user types or drags.
-        let mut ops = wire_ops(&self.session.prj, &net, |w| set_hose(w, props.as_ref(), number.as_deref()));
-        ops.extend(number.iter().flat_map(|n| point_ops(&self.session.prj, &net, n)));
-        // Made from the project's own wires: the ops fit.
-        _ = self.session.apply_ops(ops);
+        // The hose and its number as one change, open while the user types or drags.
+        _ = openecraft_panes::app::open_copy(&mut self.session, |prj| {
+            edit_hose(prj, &net, props.as_ref(), number.as_deref());
+            Ok(())
+        });
     }
 }
 

@@ -332,6 +332,8 @@ Editor und im MCP-Server.
 
 Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries` je Aspekt, wie in einer Strukturvorlage), ohne die versteckten IDs ihrer Ebenen. Der Host überträgt die IDs auf das Projekt, mit dem ein Befehl antwortet, nach Aspekt und Kennzeichen; ein Projekt mit `segments`-Zeilen funktioniert ebenfalls. Ein Eintrag kann einen `sort_key` haben, den manuellen Platz des Kennzeichens unter denen seiner Ebene (`move_structure`): optional, Base-62-Zeichen (`0-9A-Za-z`), die nicht auf `0` enden, verglichen in einfacher Byte-Reihenfolge (`"10"` kommt vor `"2"`); Kennzeichen mit Schlüssel kommen vor denen ohne, die nach Text folgen, und eine Ebene mit einem Schlüssel, der diese Regeln verletzt, erhält bei ihrer nächsten Verschiebung neue Schlüssel. Ein Plugin, das die Schlüssel weglässt, behält die Reihenfolge des Hosts. `API_VERSION` bleibt gleich.
 
+Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_defs[].number` (und `fixed`), der Quelle. Für früher geschriebene Plugins setzt der Host sie im gesendeten Projekt auch an jede Leitung der Verbindung, `wires[].number` (und `number_fixed: true`, wo sie von Hand gesetzt ist): ein Spiegel, der nicht mit dem Projekt gespeichert wird. Eine Leitungsnummer, die ein Befehl so zurückgibt, wie er sie bekam, ändert nichts; eine geänderte wird die Nummer ihrer Verbindung, gleich an welcher ihrer Leitungen sie steht (von mehreren geänderten Leitungen einer Verbindung die letzte); eine leere nimmt keine Nummer weg. `API_VERSION` bleibt gleich.
+
 Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
 zeigt: `{"Report": "terminal_diagram"}` (eine Auswertung mit ihrem Namen in
@@ -599,18 +601,30 @@ wird beim Öffnen des Projekts über seine Lage gebunden. Verschieben, Strecken,
 Neuverlegen des Leiters, sein Auftrennen durch ein eingefügtes Symbol und das
 Zusammenfassen mit einem Leiter in einer Flucht halten den Punkt auf seinem Stück der
 Linie; einen Punkt auf keiner Linie meldet die Prüfung `orphan_definition_point`.
-`targets`, `from`, `to` und `fixed` bleiben in der Datei erhalten; noch setzt sie nichts und
-nichts wertet sie aus.
+`targets` bleibt in der Datei erhalten, `fixed` hält eine von Hand gesetzte Nummer; `targets` wertet noch
+nichts aus.
 `place_definition_point` setzt einen Punkt über `line` und `t` (abgelehnt außerhalb von 0
 bis 1 oder für einen Leiter, der nicht auf der Seite liegt); es nimmt die Werte von
-`add_connection_definition`.
-Die Nummer einer Verbindung wird vor ihren Leitern von ihren Definitionspunkten gelesen
-(die kleinste ID zuerst): Setzen oder Ändern eines Punkts schreibt seine übrigen Werte auf
-die Leiter und nimmt andere Nummern von ihnen (`wires_changed` zählt die Leiter), schreibt
-seine eigene aber nicht dorthin, und `update_wire number=` setzt auch die Nummer der Punkte
-der Verbindung des Leiters. `get_page`, `trace_wire_routes` und `update_wire` antworten mit
-der Nummer der Punkte; im Projekt, das ein externes Plugin erhält, steht sie an den Punkten
-(`conn_defs`), nicht an den Leitern.
+`add_connection_definition`. Mit `line` 0 setzt es einen Punkt auf keiner Linie, der die
+Verbindung zwischen `from` und `to` vorplant, zwei Anschlüssen in der Form
+`<Symbol-ID>:<Anschluss>` (abgelehnt für einen unbekannten oder zweimal denselben):
+`list_connections` führt diese Verbindung mit den Werten des Punkts und ohne `wires`, solange
+keine gezeichnete Verbindung ihren Schlüssel hat, und einen Punkt, dessen Anschluss fehlt,
+meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert ihren
+Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
+`conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
+keine andere Verbindung.
+Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
+einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
+sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,
+deren gesetzte Punkte verschiedene Werte geben (sie ersetzt die Prüfung
+`connection_definitions`). Auf ihren Leitern steht keine Nummer: Setzen oder Ändern eines Punkts schreibt seine
+übrigen Werte auf die Leiter (`wires_changed` zählt sie), nicht aber seine Nummer.
+`update_wire number=` und die Leiternummerierung schreiben die Nummer auf die Punkte der
+Verbindung; eine Verbindung ohne Punkt erhält einen Punkt für ihre Nummer (`hidden: true`,
+nur als Leiternummer gezeichnet). Die Leiternummern einer älteren Datei gehen beim Öffnen
+auf solche Punkte über.
+`get_page`, `trace_wire_routes` und `update_wire` antworten mit der Nummer der Punkte.
 Wenn `route_traced` false ist, ist die Leiterliste der bisherige netzweite
 Geltungsbereich der Eigenschaften, kein nachgewiesener Pfad von Punkt zu Punkt. Seiten
 mit expliziten Verbindungsknoten halten leiterlokale Eckpunkte getrennt, bis ein

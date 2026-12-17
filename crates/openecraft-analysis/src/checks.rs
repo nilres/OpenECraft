@@ -45,7 +45,11 @@ pub fn builtin() -> Vec<Check> {
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
         reading("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::climate::rise::problems(prj)),
         Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page::new(0, "1", "", *k)).collect(), ..Project::default() })).local(),
-        entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| openecraft_core::conndef::problems(prj, &an.open)),
+        reading("conflicting_definition_points", tr_const!("Definition points that contradict each other"), &[Area::Pages, Area::Rest, Area::Open, Area::Connections], |prj, rd| {
+            let mut v = openecraft_core::conndef::conflicts(prj, rd.open());
+            v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
+            v
+        }),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
@@ -672,7 +676,9 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for net in openecraft_core::wirenum::units(prj, open) {
         let numbers = openecraft_core::wirenum::numbers_in(prj, &points, &net);
         let at = net.wires.first().copied();
-        if numbers.len() > 1 {
+        // Those of points placed by hand are reported by `conflicting_definition_points`.
+        let by_hand = || openecraft_core::conndef::definition_points_of(&points, &net.wires).iter().any(|c| !c.hidden && !c.number.is_empty());
+        if numbers.len() > 1 && !by_hand() {
             v.push(openecraft_core::issue!(Severity::Warning, at, "Different wire numbers in one connection: {}", numbers.join(", ")));
         }
         let potential = net.pins.first().and_then(|p| nl.pin_net.get(&(prj.pages[p.page].symbols[p.sym].id, p.pin)).copied());
