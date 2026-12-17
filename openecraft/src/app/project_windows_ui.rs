@@ -108,9 +108,14 @@ impl App {
                 self.shell.windows.open(&mut self.dock, Pane::Project(n));
                 self.notify_warning(ctx, tr_fmt!("Save {} before closing its window.", name));
             } else {
+                // The write of its open cache its last commits left due goes on without it.
+                if let Some(p) = self.parked.iter_mut().find(|p| p.project == n) {
+                    p.session.close_cache();
+                }
                 self.parked.retain(|p| p.project != n);
                 self.forms_ui.forget_typed(n);
                 self.plugins_ui.forget_project(n);
+                self.report_designer_ui.forget_project(n);
                 self.projects.close(n);
             }
         }

@@ -98,6 +98,7 @@ pub mod requests_ui;
 pub mod review_ui;
 pub mod revisions_ui;
 pub mod report_blocks_ui;
+pub mod report_designer_ui;
 pub mod report_page_ui;
 pub mod symbol_editor;
 pub mod update_ui;
@@ -120,6 +121,10 @@ pub struct ShellState {
     pub ui_scale: f32,
     /// Strength of the text of the user interface (0 the colours of egui, 1 the strongest).
     pub text_contrast: f32,
+    /// The room given to rows and buttons; touch is tablet mode.
+    pub density: openecraft_ui::style::Density,
+    /// Tablet mode as stored before the densities (read once, see `migrate_density`).
+    #[serde(skip_serializing)]
     pub tablet: bool,
     /// Tablet mode for this session only (`--wiring`, `#wiring`), not stored.
     #[serde(skip)]
@@ -129,7 +134,7 @@ pub struct ShellState {
     /// No project was open (File › Close project) when the app was closed.
     pub closed: bool,
     /// The unsaved changes were discarded when the app was closed: the autosaved
-    /// project is not kept open behind File › Start at the next start.
+    /// project is not kept open behind the welcome page at the next start.
     pub discarded: bool,
     /// The editor was started once.
     pub started: bool,
@@ -195,7 +200,9 @@ pub struct ShellState {
     pub wheel_source_policy_migrated: bool,
     /// What the editor opens when it starts.
     pub startup: crate::startup::Startup,
-    /// Reopen last project, the default of earlier versions, became File › Start.
+    /// The welcome page opens at the start and when the project is closed.
+    pub welcome: bool,
+    /// Reopen last project, the default of earlier versions, became the welcome page.
     pub startup_migrated: bool,
     /// The user picked a choice of Settings › On startup: it wins over a workstation or
     /// company value of `project.reopen_last_project`, also the start page. Stores of
@@ -213,6 +220,7 @@ impl Default for ShellState {
             ribbon_minimized: false,
             ui_scale: 1.0,
             text_contrast: 0.0,
+            density: openecraft_ui::style::Density::default(),
             tablet: false,
             tablet_once: false,
             dirty: false,
@@ -247,6 +255,7 @@ impl Default for ShellState {
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
+            welcome: true,
             startup_migrated: false,
             startup_chosen: false,
             seen_version: String::new(),
@@ -264,7 +273,7 @@ impl ShellState {
     }
 
     /// Earlier versions reopened the last project by default and stored that choice:
-    /// the editor starts on File › Start now (Settings › On startup brings it back).
+    /// the editor starts on the welcome page now (Settings › On startup brings it back).
     pub fn migrate_startup(&mut self) {
         if !self.startup_migrated {
             if self.startup == crate::startup::Startup::ReopenLast {
@@ -282,17 +291,33 @@ impl ShellState {
         }
     }
 
-    /// The touch sizes are shown: chosen in the settings or for this session.
-    pub fn tablet(&self) -> bool {
-        self.tablet || self.tablet_once
+    /// The tablet mode stored before the densities becomes the touch density.
+    pub fn migrate_density(&mut self) {
+        if std::mem::take(&mut self.tablet) {
+            self.density = openecraft_ui::style::Density::Touch;
+        }
     }
 
-    /// Switching tablet mode off also ends the one of this session.
+    /// The density shown: the one chosen, touch for a session in tablet mode.
+    pub fn density(&self) -> openecraft_ui::style::Density {
+        if self.tablet_once { openecraft_ui::style::Density::Touch } else { self.density }
+    }
+
+    /// The touch sizes are shown: chosen in the settings or for this session.
+    pub fn tablet(&self) -> bool {
+        self.density() == openecraft_ui::style::Density::Touch
+    }
+
+    /// Tablet mode on is the touch density, off the compact one; off also ends the tablet
+    /// mode of this session.
     pub fn set_tablet(&mut self, on: bool) {
-        self.tablet = on;
-        if !on {
-            self.tablet_once = false;
-        }
+        self.set_density(if on { openecraft_ui::style::Density::Touch } else { openecraft_ui::style::Density::Compact });
+    }
+
+    /// A density chosen ends the tablet mode of this session.
+    pub fn set_density(&mut self, d: openecraft_ui::style::Density) {
+        self.density = d;
+        self.tablet_once = false;
     }
 }
 
