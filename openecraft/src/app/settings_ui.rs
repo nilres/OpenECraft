@@ -865,11 +865,13 @@ impl App {
     }
 
     /// The settings of this computer changed: the undo steps and the author of the revision
-    /// lines of every open project and the recent projects take the new values at once.
+    /// lines of every open project and the recent projects take the new values at once, its reports
+    /// with the next analysis.
     pub(super) fn user_settings_changed(&mut self) {
         for s in std::iter::once(&mut self.session).chain(self.parked.iter_mut().map(|p| &mut p.session)) {
             s.follow_undo_steps();
             s.follow_author();
+            s.invalidate();
         }
         crate::recent::keep(&mut self.recent, crate::recent::kept());
     }

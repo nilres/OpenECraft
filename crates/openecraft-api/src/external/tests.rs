@@ -1027,6 +1027,7 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     let req = asked.lock().unwrap()[0].clone();
     let sent_symbols: usize = req["project"]["pages"].as_array().into_iter().flatten().map(|p| p["symbols"].as_array().map_or(0, Vec::len)).sum();
     assert_eq!(sent_symbols, 0, "the plugin gets the project with only the parts, not the pages");
+    assert!(["widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"].iter().all(|f| !req[*f].is_null()), "{req}");
     assert!(first.reports_undeclared().is_empty(), "{:?}", first.reports_undeclared());
 
     prj.revisions.push(Default::default());

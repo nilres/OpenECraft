@@ -1778,9 +1778,30 @@ fn the_table_of_a_definition_on_the_page_shown_is_made_beside_the_window() {
     let table = page_table(&s.prj, &s.analysis, s.page).unwrap();
     assert!(!table.rows.is_empty() && table.rows.iter().all(|r| r[0] == "Edited"), "{:?}", table.rows);
 
-    // The table the build made is not given for other settings of this computer.
-    let steps = |n: &str| with_levels(Levels { user: [(UNDO_STEPS.to_string(), n.to_string())].into(), ..Default::default() }, || page_table(&s.prj, &s.analysis, s.page).unwrap().rows[0][1].clone());
-    assert_eq!((steps("4321"), steps("4322")), ("4321".to_string(), "4322".to_string()));
+    // The window asked the analysis before for its table meanwhile; the next edit still gives a new one.
+    rename(&mut s, "Again");
+    s.refresh(&plugins, false);
+    drain(&queue);
+    let shown = |s: &Session| page_table(&s.prj, &s.analysis, s.page).unwrap().rows[0].clone();
+    assert_eq!(shown(&s)[0], "Edited", "the analysis shown gives its table");
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Again");
+    rename(&mut s, "Last");
+    s.refresh(&plugins, false);
+    settle(&mut s, &plugins, &queue);
+    assert_eq!(shown(&s)[0], "Last");
+
+    // After a change of a setting of this computer the window computes nothing: the next analysis does.
+    let before = shown(&s)[1].clone();
+    assert_ne!(before, "4321");
+    let levels = || Levels { user: [(UNDO_STEPS.to_string(), "4321".to_string())].into(), ..Default::default() };
+    assert_eq!(with_levels(levels(), || shown(&s))[1], before);
+    with_levels(levels(), || {
+        s.set_runner(None);
+        s.invalidate();
+        s.refresh(&plugins, false);
+        assert_eq!(shown(&s)[1], "4321");
+    });
 }
 
 #[test]
