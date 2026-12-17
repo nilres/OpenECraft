@@ -370,6 +370,8 @@ fn the_device_tree_follows_the_layout() {
     let (mut app, _ctx) = app();
     let (_, _, item) = placed_main(&app);
     assert_eq!(app.tree_tag(), None);
+    // A frame before: the first one takes no layout selection.
+    app.cross_select_frame();
     app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick { items: vec![item], ..Default::default() });
     app.cross_select_frame();
     assert_eq!(app.tree_tag(), app.session.prj.layout.enclosures[item.0].item(item.1).map(|i| i.tag.clone()));
