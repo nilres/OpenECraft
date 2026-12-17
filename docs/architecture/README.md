@@ -63,6 +63,7 @@ interface.
 | [queries.md](queries.md) | Incremental queries, block property evaluation, reports |
 | [speed.md](speed.md) | Speed budgets |
 | [windows.md](windows.md) | Windows and workspaces |
+| [ui.md](ui.md) | The user interface: what it keeps from EPLAN and what it changes, the visual system, rules for UI changes |
 | [collaboration.md](collaboration.md) | Co-authoring, network share, mark-up |
 | [automation.md](automation.md) | AI agents and scripts |
 | [versions.md](versions.md) | Schema evolution and versions |
