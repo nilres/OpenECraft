@@ -817,6 +817,7 @@ fn save_in_the_question_waits_for_the_worker_of_a_folder_kept_in_the_browser() {
     mirror.confirm(batch.mirror, batch.last());
     app.session.prj.test_edit().info.name = "Edited".into();
     app.session.commit(true);
+    app.session.fold_now();
     assert!(app.session.awaiting_disk());
     app.request_replace(&ctx, crate::app::Replace::Project(Box::new(openecraft_core::model::Project::new_default()), None));
     assert!(app.discard.pending().is_some());

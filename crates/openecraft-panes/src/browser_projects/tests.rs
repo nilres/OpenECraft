@@ -100,23 +100,24 @@ fn a_tab_without_the_lock_of_the_folder_opens_it_read_only() {
 }
 
 #[test]
-fn the_session_saves_the_folder_per_operation_and_counts_it_saved_once_the_worker_made_it() {
+fn the_session_journals_and_folds_the_folder_and_counts_it_saved_once_the_worker_made_it() {
     let (disk, held) = (Arc::new(MemoryFs::new()), Rc::new(Cell::new(true)));
     let mut p = projects(&disk, &held);
     p.copy_in("Plant.oecproj", picked_folder("Plant")).unwrap();
     let Event::Opened(opened) = pumped(&mut p) else { panic!("not opened") };
     let mut s = openecraft_session::session::Session::new(Project::default(), None);
     s.replace_in(Some(opened.fs.clone()), opened.project, Some(opened.manifest.display().to_string()), None);
-    s.journal(true).unwrap();
     s.prj.test_edit().info.name = "Edited".into();
     s.commit(true);
+    p.sync();
+    let on_disk: Fs = disk.clone();
+    let journal = openecraft_core::store::journal::segments(&*on_disk, opened.manifest.parent().unwrap()).unwrap();
+    assert_eq!(journal.segments.iter().map(|seg| seg.lines.len()).sum::<usize>(), 1, "the journal's line on the disk before the files");
+    s.fold_now();
     assert!(s.dirty() && s.awaiting_disk(), "the worker has not made it yet");
     p.sync();
     assert!(s.poll_disk() && !s.dirty());
-    let on_disk: Fs = disk.clone();
     assert_eq!(ProjectFolderStore::open_in(&on_disk, &opened.manifest).unwrap().load().unwrap().project.info.name, "Edited");
-    let journal = openecraft_core::store::journal::segments(&*on_disk, opened.manifest.parent().unwrap()).unwrap();
-    assert_eq!(journal.segments.iter().map(|seg| seg.lines.len()).sum::<usize>(), 1, "the journal's line on the disk");
 }
 
 #[test]
@@ -308,6 +309,7 @@ fn the_open_folder_opened_again_waits_for_the_change_its_worker_has_not_made() {
     control.slow.set(true);
     s.prj.test_edit().info.name = "Edited".into();
     s.commit(true);
+    s.fold_now();
     p.sync();
     assert!(s.awaiting_disk());
     p.open(&opened.manifest).unwrap();

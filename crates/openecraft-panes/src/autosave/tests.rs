@@ -425,6 +425,35 @@ fn the_edits_kept_in_the_store_after_the_folder_failed_win_over_the_folder_at_th
 }
 
 #[test]
+fn a_save_lost_with_the_folder_goes_to_the_store_at_once_and_is_told() {
+    let store = store("folder-lost");
+    let disk = std::sync::Arc::new(openecraft_core::fsys::MemoryFs::new());
+    let worker = folder::disk::Disk::new(&disk);
+    let control = worker.control.clone();
+    let mut autosave = with_disk(&store, worker);
+    let mut session = Session::new(named("first"), None);
+    arrive(&mut autosave, &mut session);
+    autosave.save(&session, &PartsDb::default());
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert_eq!(autosave.take_trouble(), None);
+    let first = autosave.backup().map(|(state, _)| *state);
+    // The batch is on its way when the worker ends.
+    control.silent.set(true);
+    edit(&mut session, "second");
+    autosave.save(&session, &PartsDb::default());
+    *control.stopped.borrow_mut() = Some("the worker ended".into());
+    autosave.poll(&mut session, &mut PartsDb::default());
+    assert_eq!(autosave.backup().map(|(state, _)| *state), first, "no copy of the lost save is claimed");
+    assert_eq!(autosave.take_trouble(), Some(Trouble::Unsaved("the worker ended".into())));
+    // What the app does then.
+    autosave.save(&session, &PartsDb::default());
+    autosave.finish();
+    assert_eq!(autosave.backup().map(|(state, _)| *state), Some(session.history.state()));
+    let (_, next) = restored(&store, &disk);
+    assert_eq!(next.prj.info.name, "second");
+}
+
+#[test]
 fn the_folder_wins_over_an_older_copy_of_the_store_which_is_let_go() {
     let store = store("folder-newer");
     let disk = std::sync::Arc::new(openecraft_core::fsys::MemoryFs::new());
@@ -532,6 +561,7 @@ fn a_tab_whose_folder_failed_before_it_was_read_never_outranks_the_folder() {
     let mut start = Session::new(named("start"), None);
     arrive(&mut failed, &mut start);
     assert_eq!(start.prj.info.name, "start");
+    assert_eq!(failed.take_trouble(), Some(Trouble::Unread("the access handles are still open".into())));
     failed.save(&start, &PartsDb::default());
     failed.poll(&mut start, &mut PartsDb::default());
     edit(&mut start, "scratch");
@@ -613,4 +643,28 @@ fn an_idle_tab_without_the_lock_does_not_outrank_the_later_edits_of_the_folder()
     }
     let (_, next) = restored(&store, &disk);
     assert_eq!(next.prj.info.name, "later");
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_project_with_a_drawing_that_cannot_be_read_leaves_no_copy_without_it() {
+    let mut prj = Project::new_default();
+    prj.pages[0].put_on_disk(Arc::new(Damaged), "h".into(), Default::default());
+    assert_eq!(packed(&prj, true), "", "the start reads the folder again");
+    assert!(openecraft_core::archive::unpack(&packed(&prj, false)).is_err_and(|e| e.contains("damaged")));
+    let mut autosave = arrived("damaged");
+    let mut session = Session::new(named("start"), None);
+    autosave.poll(&mut session, &mut PartsDb::default());
+    session.replace(prj, None, None);
+    autosave.save(&session, &PartsDb::default());
+    autosave.finish();
+    assert!(autosave.backup().is_none(), "no recovery copy is claimed");
 }

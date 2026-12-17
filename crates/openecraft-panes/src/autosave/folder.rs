@@ -1,7 +1,8 @@
 //! The autosaved project of the browser as a project folder (`.oecproj`) on the private
 //! file system of the page's origin (OPFS; roadmap 3.30 slice 3, the browser part of
 //! 3.14, `docs/roadmap/plans/3-30-opfs.md`) instead of one packed value in IndexedDB: a save
-//! writes only the files that changed. The folder lives in a [`MirrorFs`] whose changes
+//! writes only the files that changed, as one step (`store::fold`): a page closed in the middle
+//! leaves the project of before or the one saved. The folder lives in a [`MirrorFs`] whose changes
 //! the worker of the page (`opfs.js`, `openecraft_ui::io::OpfsWorker`) makes on the disk;
 //! it is read into the mirror before the store opens it, under the Web Lock of the folder.
 //! No browser code: the worker is a [`Worker`], which the tests replace by a disk in memory.
@@ -16,6 +17,9 @@ use std::sync::Arc;
 /// The folder of the autosaved project and its manifest, as the worker spells paths.
 pub const DIR: &str = "/openecraft/autosave";
 pub const MANIFEST: &str = "/openecraft/autosave/autosave.oecproj";
+/// The index of the project, which a save writes last: a folder without it holds no project
+/// (the page was closed during its first save).
+const INDEX: &str = "/openecraft/autosave/project.json";
 
 /// How long the lock is waited for before the autosave stays in IndexedDB (`opfs.js` itself
 /// answers within two seconds): a worker that never answers must not keep the project from
@@ -99,9 +103,43 @@ pub struct Folder {
     saved: Option<u64>,
     /// When the lock, then the load was asked for, by the clock of the page.
     asked: std::time::SystemTime,
-    /// The id of the mirror whose files the store read or wrote last: a save after a load
-    /// (which gives the mirror a new id) reads them first, so that it writes over them.
-    seen: std::cell::Cell<Option<u64>>,
+    /// The project the folder holds as the store read or wrote it last, with the id of the
+    /// mirror then: a save writes what changed since; after a load (which gives the mirror a
+    /// new id) it reads the folder first.
+    held: std::cell::RefCell<Option<(u64, Project)>>,
+}
+
+/// Makes the folder of `store`, which holds `before`, hold `prj`: the changes as one step, then
+/// the embedded files `prj` no longer names go.
+fn replace(store: &mut ProjectFolderStore, before: &Project, prj: &Project) -> Result<(), String> {
+    let stale = store.pages_stale(before)?;
+    let changes = store.changes(Some(before), prj, stale)?;
+    if changes.is_empty() {
+        return Ok(());
+    }
+    store.commit(&changes)?;
+    if store.meta().files > 0 {
+        store.save(prj)?;
+    }
+    Ok(())
+}
+
+/// Whether the folder of the autosave on `fs` holds a project.
+fn holds_project(fs: &dyn FileSystem) -> bool {
+    fs.is_file(Path::new(MANIFEST)) && fs.is_file(Path::new(INDEX))
+}
+
+/// Removes what is in the folder `dir`.
+fn clear(fs: &dyn FileSystem, dir: &Path) -> std::io::Result<()> {
+    for entry in fs.list(dir)? {
+        if entry.stat.is_dir {
+            clear(fs, &entry.path)?;
+            fs.remove_dir(&entry.path)?;
+        } else {
+            fs.remove_file(&entry.path)?;
+        }
+    }
+    Ok(())
 }
 
 impl Folder {
@@ -121,7 +159,7 @@ impl Folder {
             Err(e) => State::Failed(e.to_string()),
         };
         let asked = mirror.now();
-        Folder { mirror, worker, state, saved: None, asked, seen: std::cell::Cell::new(None) }
+        Folder { mirror, worker, state, saved: None, asked, held: std::cell::RefCell::new(None) }
     }
 
     /// The folder is given up: the autosave goes back to IndexedDB, and the lock, if this
@@ -215,9 +253,9 @@ impl Folder {
     /// not read or holds none yet.
     pub fn project(&self) -> Option<Result<Project, String>> {
         let fs = self.fs();
-        let read = (self.read() && fs.is_file(Path::new(MANIFEST))).then(|| ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).and_then(|store| store.load()).map(|loaded| loaded.project))?;
-        if read.is_ok() {
-            self.seen.set(Some(self.mirror.id()));
+        let read = (self.read() && holds_project(&*fs)).then(|| ProjectFolderStore::open_in(&fs, Path::new(MANIFEST)).and_then(|store| store.without_copies().load()).map(|loaded| loaded.project))?;
+        if let Ok(prj) = &read {
+            self.held.replace(Some((self.mirror.id(), prj.clone())));
         }
         Some(read)
     }
@@ -230,22 +268,28 @@ impl Folder {
             return Err(self.failure().unwrap_or_else(|| "another tab holds the folder".into()));
         }
         let (fs, manifest) = (self.fs(), Path::new(MANIFEST));
-        let written = if fs.is_file(manifest) {
-            ProjectFolderStore::open_in(&fs, manifest).and_then(|mut store| {
-                if self.seen.get() != Some(self.mirror.id()) {
-                    store.load_to_save()?;
-                }
-                store.save(prj).map(|_| ())
+        let mut prj = prj.clone();
+        prj.sync_device_ids();
+        let held = self.held.take().filter(|(id, _)| *id == self.mirror.id()).map(|(_, held)| held);
+        let written = if holds_project(&*fs) {
+            ProjectFolderStore::open_in(&fs, manifest).and_then(|store| {
+                let mut store = store.without_copies();
+                let before = match held {
+                    Some(held) => held,
+                    None => store.load_to_save()?.project,
+                };
+                replace(&mut store, &before, &prj)
             })
         } else {
-            ProjectFolderStore::create_in(&fs, manifest, prj).and_then(|mut store| store.save(prj).map(|_| ()))
+            let cleared = if fs.is_dir(Path::new(DIR)) { clear(&*fs, Path::new(DIR)) } else { Ok(()) };
+            cleared.map_err(|e| e.to_string()).and_then(|()| ProjectFolderStore::create_in(&fs, manifest, &prj)).and_then(|store| store.without_copies().save(&prj).map(|_| ()))
         };
         if let Err(e) = written {
             self.fail(e.clone());
             return Err(e);
         }
         self.saved = Some(self.mirror.logged());
-        self.seen.set(Some(self.mirror.id()));
+        self.held.replace(Some((self.mirror.id(), prj)));
         self.pump();
         match self.failure() {
             Some(why) => Err(why),
