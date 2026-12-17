@@ -114,9 +114,11 @@ de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una m
 propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
 mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
 distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
-para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
-punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
-selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+para un aspecto que la región da. *Insertar › Región* dibuja una: haz clic en sus esquinas, completa el contorno con doble
+clic, Enter o clic derecho y luego define su nombre, tipo, identificadores y valores en
+las *Propiedades*; una región se selecciona por su contorno y sus esquinas se arrastran
+por sus tiradores. Las regiones se dibujan en pantalla con un contorno de trazo y punto,
+su nombre y sus identificadores, y se omiten en las impresiones y exportaciones. Un proyecto con regiones se escribe
 en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
@@ -396,11 +398,29 @@ tiene el suyo. La barra de estado muestra entonces la posición del cursor en es
 respecto a él, marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de
 rejilla* cuenta las coordenadas de la barra de estado en pasos de la rejilla, marcadas con
 × y el tamaño de la rejilla. *Incremento* es el paso de las teclas de flecha que mueven la
-selección: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
+selección o el cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
 incremento y las unidades de rejilla pertenecen al editor, como el zoom, y no se guardan
 en el proyecto; abrir o crear un proyecto olvida el punto base. F8 y la ventana actúan
 para una página de la ventana principal y están desactivados mientras la página en uso
 está en una ventana propia; allí, use el campo de coordenadas de la barra de estado.
+
+**Cursor de teclado** (*Edición › Coordenadas › Cursor de teclado*, F9): un punto de la
+página que mueven las teclas, dibujado como un cuadrado con cuatro brazos, distinto de la
+cruz del puntero. Las teclas de flecha lo mueven el incremento. Mientras haya algo
+seleccionado y el cursor esté oculto, mueven la selección como antes; si no, la primera
+tecla de flecha muestra el cursor en el puntero (si no, en el último punto o en el centro
+de la página), sobre los pasos del incremento desde el punto base. Mayús con una tecla de
+flecha salta al siguiente punto de inserción o de elemento en esa dirección: puntos de
+inserción y de conexión de los símbolos, uniones, extremos de las conexiones, textos y
+los puntos de las formas, primero el más cercano a menos de 45 grados de la dirección
+(Alt con una tecla de flecha sigue siendo *Vista anterior* y *Vista siguiente*). Intro
+hace clic en el cursor con la herramienta en uso: selecciona, coloca un símbolo o un
+texto o añade un punto a una conexión o una forma; Intro de nuevo sobre el último punto
+colocado termina la conexión, la polilínea o el polígono. La barra de estado muestra la
+posición del cursor respecto al punto base, y la vista sigue al cursor cuando sale del
+panel de la página. Mover o pulsar el ratón sobre la página devuelve la página al
+puntero; F9 muestra u oculta el cursor. Las teclas se quedan con un campo de texto que
+tiene el teclado; se cambian en *Archivo › Ajustes › Teclas y gestos*.
 
 ## Textos
 
@@ -462,7 +482,8 @@ planos de implantación y planos de planta sencillos dibujados a escala.
 Línea de comandos / MCP: `add_shape` dibuja una línea, un rectángulo, un círculo, una
 elipse, un arco, un sector, una polilínea o un polígono con sus puntos, tipo de línea
 (continuo o discontinuo), grosor de línea, color, relleno y capa, y devuelve su ID;
-`update_shape` cambia sus puntos y su pluma. Una forma se dibuja en trazo y punto en una
+`update_shape` cambia sus puntos y su pluma. `spline` convierte una polilínea o un polígono
+en la curva suave que pasa por sus puntos. Una forma se dibuja en trazo y punto en una
 capa de ese tipo de línea.
 
 ## Cruces de hilos y conexiones en T
@@ -559,6 +580,12 @@ definidos en el proyecto que ningún punto de conexión de potencial lleva todav
 arrastre uno a la página (o haga clic en él y después en la página) para colocarlo con
 identificador, dirección y designaciones. Comando:
 `list_unplaced`.
+
+El comando `list_placements` enumera dónde aparece un dispositivo: sus símbolos en las
+páginas y sus elementos en el diseño del armario, cada uno con su tipo de representación
+(`multi_line`, `single_line`, `overview`, `pid`, `fluid`, `graphics`, `panel_2d`), su
+posición y si se evalúan sus puntos de conexión (`analysed`); un dispositivo que no está
+colocado en ninguna parte tiene una lista vacía.
 
 ## Idiomas
 

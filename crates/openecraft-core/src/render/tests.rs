@@ -43,7 +43,7 @@ fn frame_artwork_uses_live_page_properties_without_page_objects() {
     let reopened:Project=serde_json::from_str(&saved).unwrap();
     let mut second=Rec::default();draw_frame(&mut second,&reopened,0);
     assert!(second.texts.iter().any(|(_,text,_,_)|text=="Updated caption"));
-    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].shapes.is_empty());
+    assert!(reopened.pages[0].symbols.is_empty() && reopened.pages[0].graphics().shapes().is_empty());
     project.forms.frames[0].visible=false;
     let mut hidden=Rec::default();draw_frame(&mut hidden,&project,0);
     assert!(hidden.line_positions.is_empty() && hidden.texts.is_empty());
@@ -2162,6 +2162,24 @@ fn a_dash_dot_spline_draws_its_dashes_across_the_steps_of_the_curve() {
 }
 
 #[test]
+fn regions_are_drawn_on_screen_and_not_printed() {
+    use crate::model::region::Region;
+    let mut prj = Project::default();
+    prj.pages[0].regions.push(Region { id: 9, name: "Field zone".into(), polygon: vec![p(20.0, 20.0), p(120.0, 20.0), p(120.0, 90.0), p(20.0, 90.0)], ..Default::default() });
+    let an = Analysis::build(&prj);
+    let named = |screen: bool| {
+        let mut draw = Rec::default();
+        draw_page(&mut draw, &prj, &an.index, &an, 0, &Opts { screen, hide_frame: true, ..Default::default() });
+        (draw.texts.iter().any(|(_, text, _, _)| text == "Field zone"), draw.lines.len())
+    };
+    let (on_screen, screen_lines) = named(true);
+    let (printed, print_lines) = named(false);
+    assert!(on_screen && screen_lines > 0);
+    assert!(!printed);
+    assert_eq!(print_lines, 0);
+}
+
+#[test]
 fn arrow_heads_are_drawn_at_the_ends_and_the_line_stops_at_a_filled_one() {
     let line = Shape { a: p(0.0, 0.0), b: p(40.0, 0.0), start_arrow: LineEnd::Open, end_arrow: LineEnd::Filled, ..Default::default() };
     let mut draw = Rec::default();
@@ -2339,4 +2357,24 @@ fn resulting_labels_show_the_values_of_the_connection_class() {
     let mut draw = Rec::default();
     draw_wire_labels(&mut draw, &prj, (&an.netlist, &an.open), 0, &core_labels_with_index(&prj, &an.index, 0));
     assert_eq!(draw.styled.iter().map(|s| s.1.as_str()).collect::<Vec<_>>(), ["RD", "1 mm²"]);
+}
+
+/// A placed label of the wire number prints the number of the definition point.
+#[test]
+fn a_placed_number_label_shows_the_number_of_a_definition_point() {
+    use crate::model::wiring::{WireLabel, WireLabelKind};
+    let mut prj = Project::default();
+    let labels = vec![WireLabel { kind: WireLabelKind::Number, ..Default::default() }];
+    prj.pages[0].wires.push(Wire { id: 10, a: p(40., 40.), b: p(80., 40.), number: "5".into(), hide_labels: true, labels, ..Default::default() });
+    let drawn = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut draw = Rec::default();
+        draw_wire_labels(&mut draw, prj, (&an.netlist, &an.open), 0, &core_labels_with_index(prj, &an.index, 0));
+        draw.styled.iter().map(|s| s.1.clone()).collect::<Vec<_>>()
+    };
+    assert_eq!(drawn(&prj), ["5"]);
+    prj.pages[0].conn_defs.push(ConnDef { id: 11, line: 10, t: 0.5, pos: p(60., 40.), number: "W7".into(), ..Default::default() });
+    assert_eq!(drawn(&prj), ["W7"]);
+    prj.pages[0].wires[0].number.clear();
+    assert_eq!(drawn(&prj), ["W7"]);
 }
