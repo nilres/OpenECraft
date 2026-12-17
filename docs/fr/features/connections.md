@@ -298,7 +298,8 @@ borne sont des liaisons distinctes). Numérotation automatique : séquentielle,
 page/colonne (`3.4.1`) ou par nom de potentiel (`L1`, `+24V`), avec préfixe et valeur de
 départ ; les numéros fixés à la main sont conservés. Montrés sur le schéma, dans la liste
 des liaisons et la liste de fils de l'armoire ; vérifications des numéros contradictoires
-et en double.
+et en double. Un projet avec des numéros de liaison est écrit au format de fichier 11,
+que la version 0.1.6 et les plus anciennes refusent d'ouvrir.
 
 Pour des fils précoupés, le projet peut plutôt numéroter chaque fil (*Un numéro par
 fil* dans la numérotation des fils, `set_wire_numbering --per wire`) : une liaison est

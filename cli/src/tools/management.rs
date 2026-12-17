@@ -625,7 +625,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if open {
         s.open(&path.display().to_string())?;
     }
-    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": openecraft_core::model::FORMAT, "files_changed": saved.changed, "check": check }))
+    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": loaded.project.file_format(), "files_changed": saved.changed, "check": check }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {

@@ -265,7 +265,8 @@ One number per connection (all its wire segments; the two sides of a
 terminal are separate connections). Automatic numbering: sequential, page/column
 (`3.4.1`) or by potential name (`L1`, `+24V`), with prefix and start value; manually
 set numbers are kept. Shown on the schematic, in the connection list and the panel
-wire list; checks for conflicting and duplicate numbers.
+wire list; checks for conflicting and duplicate numbers. A project with connection numbers
+is written in file format 11, which version 0.1.6 and older refuse to open.
 
 For pre-cut wires the project can number every wire instead (*One number per wire*
 in the wire numbering, `set_wire_numbering --per wire`): a connection is split into

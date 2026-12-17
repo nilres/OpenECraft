@@ -5,3 +5,6 @@
   longer carry a number: the wire numbers of an older project move onto such points when
   it is opened, and a number set by hand stays fixed. Hose numbers of process diagrams
   move the same way.
+- **File format 11:** a project with connection numbers or planned connections is written in
+  file format 11. OpenECraft 0.1.6 and older refuse to open it, instead of losing its
+  numbers; a project without them keeps its format.

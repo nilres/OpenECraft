@@ -104,11 +104,17 @@ pub const FORMAT: u32 = 8;
 /// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
 /// regions is written in it, so that those builds refuse it and still open every other one.
 pub const STANDARDS_FORMAT: u32 = 9;
-/// The newest file format this version reads and writes: 10 holds regions ([`region`]), whose
-/// identifiers are written by row, so that a version of an older format refuses the file instead
-/// of keeping the regions as unknown data and dropping their rows. Nothing else changed: a
-/// project without regions is still written in [`STANDARDS_FORMAT`] or [`FORMAT`].
-pub const NEWEST_FORMAT: u32 = 10;
+/// The file format 10: regions ([`region`]), whose identifiers are written by row, so that a
+/// version of an older format refuses the file instead of keeping the regions as unknown data
+/// and dropping their rows.
+pub const REGIONS_FORMAT: u32 = 10;
+/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
+/// ([`ConnDef::from`], [`ConnDef::to`]). The builds of format 10 (0.1.6) know neither: they would
+/// draw every such point, find no number on the wires and drop the ends of the planned
+/// connections, so they refuse the file. A project without them is still written in
+/// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
+pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -3651,6 +3657,12 @@ impl ConnDef {
         !w.a.same(w.b) && w.distance_to(self.pos) < ON_WIRE
     }
 
+    /// Whether the builds of the file formats before [`NEWEST_FORMAT`] would read it wrongly: one
+    /// placed for a number, or one with the ends of a pre-planned connection.
+    pub fn newest_format(&self) -> bool {
+        self.hidden || self.from.is_some() || self.to.is_some()
+    }
+
     /// Whether it gives a number set by hand, which automatic numbering keeps: a point
     /// placed by hand always does, one placed for the number when `fixed`.
     pub fn fixes_number(&self) -> bool {
@@ -3837,14 +3849,26 @@ impl Project {
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
-    /// model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard other
-    /// than General holds items, else [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
+    /// point the builds before do not know ([`ConnDef::newest_format`]; those of parked options,
+    /// revisions, baselines and page templates too), else [`REGIONS_FORMAT`] while a page (parked
+    /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
+    /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        let mut parked = self.model_options.options.iter().flat_map(|o| o.parked.iter());
-        let parked_regions = parked.any(|p| matches!(&p.item, options::Item::Page(pg) if !pg.regions.is_empty()));
-        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+        let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item);
+        let newest = |pg: &Page| pg.conn_defs.iter().any(ConnDef::newest_format);
+        let parked_newest = parked().any(|item| match item {
+            options::Item::Page(pg) => newest(pg),
+            options::Item::ConnDef(c) => c.newest_format(),
+            _ => false,
+        });
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
+        if self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| t.content.conn_defs.iter().any(ConnDef::newest_format)) {
             return NEWEST_FORMAT;
+        }
+        let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
+        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+            return REGIONS_FORMAT;
         }
         let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
         if held { STANDARDS_FORMAT } else { FORMAT }
@@ -3876,7 +3900,6 @@ impl Project {
 
     pub fn normalize(&mut self) {
         self.standards.normalize_names();
-        self.format = self.file_format();
         self.fix_next_id();
         self.take_wire_numbers();
         self.migrate_wire_numbers();
@@ -3918,6 +3941,8 @@ impl Project {
             let id = self.new_id();
             self.pages.push(Page::new(id, "1", "Schematic", PageKind::Schematic));
         }
+        // Last: the numbers of older files are on points now, which need the newest format.
+        self.format = self.file_format();
     }
 
     /// Makes `next_id` larger than the counter of every id of this client in use (and,
