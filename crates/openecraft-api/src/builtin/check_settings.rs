@@ -124,9 +124,8 @@ fn set_level(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn accept(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let id = a.req("fingerprint").trim().to_string();
-        // code:hash:item, as `check` shows it
-        let parts: Vec<&str> = id.split(':').collect();
-        let valid = matches!(parts.as_slice(), [code, hash, item] if is_code(code) && hash.len() == 8 && hash.chars().all(|c| c.is_ascii_hexdigit()) && item.parse::<u64>().is_ok());
+        // The finding key, code:hash:items, as `check` shows it.
+        let valid = openecraft_core::issue::parse_key(&id).is_some_and(|(code, _, _)| is_code(code));
         if !valid {
             return Err(tr_fmt!("{} is not a message fingerprint as shown by check (code:hash:item)", id));
         }

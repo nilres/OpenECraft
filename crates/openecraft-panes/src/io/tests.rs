@@ -228,9 +228,9 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
     assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), folder::save_stopped());
     // A project file is written whole, an archive as an archive.
-    let file = WebTarget::File { handle, archive: false };
+    let file = WebTarget::File { handle, archive: false, format: 8 };
     assert!(matches!(file.write(&edited, || Ok(Vec::new())).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
-    let archive = WebTarget::File { handle, archive: true };
+    let archive = WebTarget::File { handle, archive: true, format: 8 };
     assert!(matches!(archive.write(&edited, || Ok(b"PK".to_vec())).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
 }
 
@@ -376,6 +376,30 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
         open_project(&name, b"").unwrap();
         assert!(cache.is_dir(), "an open to edit writes the open cache");
     });
+}
+
+/// A project folder whose first page has a damaged graphics file (a bad merge), opened.
+fn damaged_folder(name: &str) -> (std::path::PathBuf, Project) {
+    let dir = temp_dir(name);
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &prj).unwrap();
+    std::fs::write(dir.join("plant").join(openecraft_core::storage::graphics::path(prj.pages[0].id)), b"{\"shapes\": [{\"id\": ").unwrap();
+    let loaded = openecraft_core::store::ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    (dir, loaded)
+}
+
+/// Review of PR 9: Save as a project file of a project whose drawing cannot be read fails, never
+/// an empty file reported as saved.
+#[test]
+fn save_as_oec_of_a_drawing_that_cannot_be_read_fails_and_writes_nothing() {
+    let (dir, loaded) = damaged_folder("io-save-damaged");
+    let file = dir.join("Plant.oec");
+    let err = write_project(&FileIo::default(), &file.display().to_string(), &loaded, &mut None, None).unwrap_err();
+    assert!(err.contains(&openecraft_core::storage::graphics::path(loaded.pages[0].id)), "{err}");
+    assert!(!file.exists(), "no file written");
 }
 
 #[test]

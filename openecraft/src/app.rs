@@ -222,6 +222,8 @@ pub struct App {
     discard: crate::session::Guard<Replace>,
     /// A project of an older file format that waits for the user to agree to upgrade it.
     upgrade: crate::session::Guard<files::Upgrade>,
+    /// Projects whose save waits for the user to agree to the newest file format.
+    raised: Vec<files::Raised>,
     /// Recovery data is ready: the next close request is not cancelled.
     closing: bool,
     /// File › Close project: no project is open, the start page takes the place of the
@@ -678,6 +680,7 @@ impl App {
             manage_layouts: None,
             discard: Default::default(),
             upgrade: Default::default(),
+            raised: Vec::new(),
             closing: false,
             closed,
             shutdown: None,
@@ -1399,7 +1402,7 @@ impl App {
     /// ([`crate::session::Guard::after_save`]).
     pub(super) fn saves_under_way(&self) -> bool {
         // A folder kept in the browser is saved once its worker confirmed the last write.
-        self.remote.busy() || self.vault.busy() || self.session_of(crate::projects::MAIN).is_some_and(crate::session::Session::awaiting_disk)
+        !self.raised.is_empty() || self.remote.busy() || self.vault.busy() || self.session_of(crate::projects::MAIN).is_some_and(crate::session::Session::awaiting_disk)
     }
 
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
@@ -1433,6 +1436,9 @@ impl App {
         }
         // A question about the project of the start-up is no longer about the open one.
         self.upgrade.cancel();
+        // Nor is one about saving the project replaced.
+        let current = self.current;
+        self.raised.retain(|r| r.project != current);
         // The files of a split project as they were just read, if this is that project.
         let tracked = self.opened.take();
         self.web_target = None;
@@ -1521,6 +1527,11 @@ impl App {
             ctx.request_repaint_after(wait);
         }
         self.send_to_browser();
+        let mut raised: Vec<u32> = self.session.take_raise().then_some(self.current).into_iter().collect();
+        raised.extend(self.parked.iter_mut().filter_map(|p| p.session.take_raise().then_some(p.project)));
+        for project in raised {
+            self.with_project(project, |app| app.ask_raised(ctx));
+        }
         self.tell_session_notes(ctx);
         can_commit
     }
