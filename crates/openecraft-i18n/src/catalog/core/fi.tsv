@@ -1624,7 +1624,6 @@ Pressure switch NO	Painekytkin sulkeutuva
 Pressure switch NO (NFPA)	Painekytkin, sulkeutuva (NFPA)
 Primary voltage	Ensiöjännite
 Printed circuit board {}	Piirilevy {}
-Problem	Ongelma
 Process component	Prosessikomponentti
 Process connection	Prosessiliitäntä
 Process function	Prosessitoiminto
@@ -2401,7 +2400,6 @@ Unknown letter-code class: {}	Tuntematon kirjaintunnuksen luokka: {}
 Unknown macro	Tuntematon makro
 Unknown name {} in the formula	Tuntematon nimi {} kaavassa
 Unknown object: {}	Tuntematon objekti: {}
-Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown representation type: {}	Tuntematon esitystyyppi: {}
 Unknown revision	Tuntematon revisio
 Unknown settings level: {}	Tuntematon asetustaso: {}
