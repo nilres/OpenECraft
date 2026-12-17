@@ -673,7 +673,8 @@ impl ProjectFolder {
         };
         let ((loaded, seen), encoded) = self.read_listed(clock.map(|(taken, _)| taken), listed, true).inspect_err(|_| unmake())?;
         let written = match (clock, encoded) {
-            (Some(_), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, &loaded.project, &seen),
+            // Sections of the files as they stand, which need not be normalised: no index.
+            (Some(_), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, Vec::new(), &seen),
             _ => Ok(false),
         };
         cache::log(dir, &format!("written: {written:?}"));
@@ -844,11 +845,11 @@ impl ProjectFolder {
         Ok((Loaded { project, conversion: Conversion { from, steps: Vec::new() }, changed }, seen))
     }
 
-    /// Writes the open cache of the sections `encoded` of the files `seen`; best effort: an
-    /// error is no error of the open or save.
-    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, prj: &Project, seen: &Seen) -> Result<bool, String> {
+    /// Writes the open cache of the sections `encoded` of the files `seen`, with the open-time
+    /// indexes `built`; best effort: an error is no error of the open or save.
+    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, seen: &Seen) -> Result<bool, String> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, prj, cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() })
+        cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, built, cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() })
     }
 
     /// The project of the files, the files seen and their sections for the open cache
@@ -1216,8 +1217,9 @@ impl ProjectFolder {
             if let Some((taken, _)) = clock {
                 restamp(fs, dir, &mut seen, taken);
             }
-            // The files were written from this project: its sections are theirs.
-            let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| self.write_cache(&ctx, encoded, &prj, &seen)));
+            // The files were written from this project: its sections are theirs, and so are
+            // its open-time indexes.
+            let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| self.write_cache(&ctx, encoded, storage::indexes::build(&prj), &seen)));
             cache::log(dir, &format!("written after a save: {written:?}"));
             if written != Ok(true) && clock.is_some_and(|(_, made)| made) {
                 cache::unmake(fs, dir);
