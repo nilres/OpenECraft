@@ -194,6 +194,12 @@ fn no_details<T>(_: &T, _: &T) -> Vec<Detail> {
     Vec::new()
 }
 
+/// Definition points without the binding to their line: it follows from the wires and the places,
+/// and a revision stored by an older build has none.
+fn unbound(points: &[ConnDef]) -> Vec<ConnDef> {
+    points.iter().map(|c| ConnDef { line: 0, t: 0.0, ..c.clone() }).collect()
+}
+
 fn mid(a: P, b: P) -> P {
     p((a.x + b.x) / 2.0, (a.y + b.y) / 2.0)
 }
@@ -316,7 +322,7 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
                 changes.extend(dd.dimension_changes.iter().cloned());
                 changes.extend(dd.image_changes.iter().cloned());
                 let conn = Kind { what: "Connection definition point", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (String::new(), c.pos), details: &no_details };
-                diff(&o.conn_defs, &n.conn_defs, &conn, &mut changes);
+                diff(&unbound(&o.conn_defs), &unbound(&n.conn_defs), &conn, &mut changes);
                 let cable = Kind { what: "Cable definition", id: &|c: &CableDef| c.id, describe: &|c: &CableDef| (c.cable.clone(), mid(c.a, c.b)), details: &no_details };
                 diff(&o.cable_defs, &n.cable_defs, &cable, &mut changes);
                 let tee = Kind { what: "T-junction", id: &|j: &Junction| j.id, describe: &|j: &Junction| (String::new(), j.pos), details: &no_details };
@@ -616,6 +622,7 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
     let unlocked = |pages: &[Page]| pages.iter().map(|p| {
         let mut p = p.clone();
         p.locked = false;
+        p.conn_defs = unbound(&p.conn_defs);
         p
     }).collect::<Vec<_>>();
     if prj.revisions[i].state == State::InReview && unlocked(&prj.revisions[i].pages.0) != unlocked(&crate::properties::pages_with_rows(prj)) {

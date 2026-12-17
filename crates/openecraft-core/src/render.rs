@@ -621,7 +621,7 @@ fn draw_conn_def(d: &mut dyn Draw, page: &Page, cd: &ConnDef, ink: Ink) {
         return;
     }
     let text_ink = if ink == Ink::Line { Ink::CrossRef } else { ink };
-    let vertical = crate::conndef::wire_at(page, q).is_some_and(|w| (w.b.x - w.a.x).abs() < (w.b.y - w.a.y).abs());
+    let vertical = crate::conndef::wire_of(page, cd).is_some_and(|w| (w.b.x - w.a.x).abs() < (w.b.y - w.a.y).abs());
     if vertical {
         d.text(q + p(1.6, 0.0), &text, SMALL_SIZE, Anchor::Left, VAnchor::Middle, text_ink);
     } else {
@@ -1266,6 +1266,7 @@ fn cabled_wires(page: &Page) -> Vec<(&Wire, bool)> {
 /// per page the cable tag).
 fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
+    let numbers = page.wires.iter().any(|w| w.labels.iter().any(|l| l.kind == WireLabelKind::Number)).then(|| wirenum::wire_numbers(prj, open, Some(page_i)));
     for w in &page.wires {
         d.item(Some(w.id));
         let resulting = w.labels.iter().any(WireLabel::is_resulting).then(|| crate::potentials::props_of_wire(prj, nets, open, w.id));
@@ -1273,6 +1274,7 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             let text = match (label.kind, &resulting) {
                 (WireLabelKind::Color, Some(r)) if !r.color.is_empty() => &r.color,
                 (WireLabelKind::CrossSection, Some(r)) if !r.cross_section.is_empty() => &r.cross_section,
+                (WireLabelKind::Number, _) => numbers.as_ref().and_then(|n| n.get(&w.id)).map_or("", String::as_str),
                 _ => label.text(w),
             };
             if !text.is_empty() {
@@ -1282,11 +1284,12 @@ fn draw_wire_labels(d: &mut dyn Draw, prj: &Project, (nets, open): (&netlist::Ne
             }
         }
     }
-    let on_page = open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page_i));
-    for net in on_page.flat_map(|n| wirenum::units_of(prj, n)) {
+    let on_page: Vec<_> = open.nets.iter().filter(|n| n.wires.iter().any(|w| w.0 == page_i)).collect();
+    let points = crate::conndef::Index::new(prj, on_page.iter().flat_map(|n| n.wires.iter().map(|w| w.0)));
+    for net in on_page.into_iter().flat_map(|n| wirenum::units_of(prj, n)) {
         let Some(w) = wirenum::label_wire(page, page_i, &net) else { continue };
         d.item(Some(w.id));
-        let number = wirenum::number_of(prj, &net);
+        let number = wirenum::number_in(prj, &points, &net);
         if !number.is_empty() {
             // The number goes into the middle of the longer part of the wire beside
             // the cable stroke, clear of the ends with the connection point

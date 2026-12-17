@@ -42,6 +42,7 @@ At rest	În repaus
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
+Average	Medie
 Average illuminance	Iluminare medie
 Barrier	Barieră
 Below	Dedesubt
@@ -120,6 +121,7 @@ Connecting…	Se conectează…
 Connection class	Clasă de conexiune
 Connection class {} already exists	Clasa de conexiune {} există deja
 Connection point	Punct de conexiune
+Connection point {}	Punct de conexiune {}
 Connection points	Puncte de conexiune
 Connections	Conexiuni
 Connector	Conector
@@ -184,6 +186,7 @@ Diode	Diodă
 Direction	Direcție
 Discard	Renunțare
 Discard changes	Renunță la modificări
+Discard the unsaved changes of {}?	Renunțați la modificările nesalvate din {}?
 Disconnector, main switch	Separator, întrerupător principal
 Display	Afișare
 Document	Document
@@ -376,6 +379,7 @@ Maintenance factor	Factor de mentenanță
 Manufacturer	Producător
 Manufacturers	Producători
 Manufacturing	Fabricație
+Markers	Marcaje
 Marking	Marcare
 Match case	Potrivire litere mari și mici
 Material	Material
@@ -523,6 +527,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adresa PLC {} este folosită pe mai multe carduri: {}
 PLC address {} used {} times on card {}	Adresa PLC {} este folosită de {} ori pe cardul {}
 PLC card	Card PLC
+PLC channels	Canale PLC
 PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
@@ -808,6 +813,7 @@ Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
 The glare rating UGR {} is above its limit of {}	Indicele de orbire UGR {} depășește limita sa de {}
@@ -954,6 +960,7 @@ yes	da
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} is not defined	{} nu este definit
+{} is used by: {}	{} este folosit de: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, uniformitate {}
 {} mm	{} mm

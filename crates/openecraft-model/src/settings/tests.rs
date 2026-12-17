@@ -1,5 +1,16 @@
 use super::*;
 
+#[test]
+fn the_stamp_follows_the_values_of_the_levels_and_the_level_they_are_at() {
+    let one = |value: &str| Values::from([(UNDO_STEPS.to_string(), value.to_string())]);
+    let of = |levels: Levels| with_levels(levels, stamp);
+    let user = of(Levels { user: one("50"), ..Default::default() });
+    assert_eq!(user, of(Levels { user: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels { user: one("60"), ..Default::default() }));
+    assert_ne!(user, of(Levels { company: one("50"), ..Default::default() }));
+    assert_ne!(user, of(Levels::default()));
+}
+
 fn values(pairs: &[(&str, &str)]) -> Values {
     pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect()
 }
