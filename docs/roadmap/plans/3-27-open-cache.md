@@ -469,10 +469,101 @@ through `with_graphics` on jobs; Save as rebinding. Tests: exporting 5,000 pages
 archive of a folder with pages on disk equals the archive of the loaded project, Save as into a new folder then
 deleting the old one shows every page, Save as `.oec` holds every drawing.
 
+As built (PR 9): the whole-project readers read a drawing on disk for one call and keep none loaded:
+`render::draw_page` (SVG, PDF, DXF, print, page pictures, the PDF of an archive) takes the drawing through
+`with_graphics`, while the canvas' `draw_page_with_core_labels` keeps `graphics()` for the page shown; the split files
+of every save but the folder's own (Save as, `.oecp`, archives) through `storage::graphics::file_of` and
+`same_drawing` (`try_with_graphics`) instead of `graphics_checked`; `.oec` already wrote through
+`try_with_graphics`. The project comparison and the data check needed no change (hashes and summaries; tested). Exports
+already ran on jobs in the editor (`start_export`, a snapshot of the project); the archive of the Projects pane now
+runs on one too. Save as: a `DiskCell`'s source and hash can change (`DiskCell::rebind`, behind a lock), so a rebind
+reaches every clone (pages, undo steps, the session's copy of the folder, the analysis' inputs) without finding
+them; `GraphicsSource::cells` lists the live cells of a folder. `FolderGraphics::adopt`, called by
+`Session::attach_store` and the command line after a save into a folder, rebinds each cell of the other folders whose
+drawing the new folder's file holds (equal hashes, or read once and hashed: no cell loaded) and loads the others (undo
+steps of pages the new folder lacks); edited drawings held in memory go on disk where the files hold them
+(`FolderGraphics::binder`, `Project::bind_graphics`, in the project, the history's committed copy and the copy of the
+folder alike, so that they stay equal without loading), also when a page leaves the 32 shown last. Saved as `.oec` or
+`.oecp`, `layout::hold_drawings` loads the drawings on disk (the file holds them all). A page on disk not loaded and
+one in memory compare by the file's hash before loading (`Page::same_graphics`). Deviations: a cell loaded from a file
+whose bytes differ from the new folder's (an older form) stays loaded instead of rebinding; the done-when test counts
+loaded cells (`FolderGraphics::held`) after an export of 5,000 pages, not the peak during it (one drawing per page
+read, dropped after its page).
+
+As built (PR 9, review): `adopt` and `hold_drawings` take the folder the project was saved to before (the
+session's `drawings`, the command line's earlier path), whose cells undo steps or the history may hold when no page
+of the project is still on disk there. A read that keeps nothing (`with_graphics`, `try_with_graphics`: exports and
+archives on jobs) and the load of a cell take a lock of the cell in turn, so a job never reads a graphics file that a
+save wrote after loading the cell (`FolderGraphics::keep`), and never takes it as changed by another program.
+`attach_store` loads the drawings on disk only when the project was saved to a file (not a folder): a project
+detached from its folder (an upgrade declined, a folder that failed to open) keeps them on disk.
+`ref_drawing::all` loads only the pages whose summary counts a reference drawing. Not changed: the binder of the
+pages leaving the 32 shown last needs no guard for a write in flight, because a folder's files are written on the
+session's thread (`flush_store`), which records their hashes before it returns.
+
+As built (PR 9, second review): `.oec` did not write through `try_with_graphics` after all: every writer of a
+project file called `Project::to_json`, which turned the serialize error into an empty file. `Project::try_to_json`
+returns it, and the writers of a whole-project file take it: Save and Save as `.oec` (desktop and browser), the command
+line's `save`, `convert`, `extract_subproject` and vault upload, `projects::write_new` and batches; `archive_with`
+(its fallback as one project file) and `archive::pack` (autosave, the state at exit) return a `Result`, and a project
+that cannot be packed leaves the last autosave as it is. The archive job of the Projects pane reads the `models/`,
+`library/` and `history/` files on the window's thread (`ProjectFolder::beside_project`) and writes the archive with
+them on the job (`archive_beside`), so the window's saves meanwhile change nothing of it. `Adopted::failed` (and
+`hold_drawings`, which returns an `Adopted` now) counts the drawings of undo steps whose file in the old folder cannot
+be read; the editor notes it and the command line warns: keep that folder. A rebound cell leaves the list of its old
+folder (`GraphicsSource::forget`), whose `held` and `keep` no longer count or load it. The binder compares the
+drawings in memory with the folder's files when a page leaves the 32 shown last only after a write to the folder since
+the last comparison (`Session::store_writes`), so a folder that cannot be written does not serialize every edited
+drawing at each page change (`FolderGraphics::compared` counts them).
+
 **PR 10 (S). External plugins without graphics.** The manifest field, the engineering form, the hash comparison of a
 command's answer; `docs/plugins.md`. Tests: done-when 4 with an external check declaring `"graphics": false`
 registered in a `Plugins`, an external command that changes one field writes one page file, an old plugin without
 the field still gets the whole project.
+
+As built (PR 10): the field is `"graphics"` of an entry of `describe` (command, check, report, export, prompt;
+importers and mergers send no project), with `"graphics": false` in `plugin.json` as the default of the plugin's
+entries; without either an entry reads drawings, as before. No `Registry` field: an in-process plugin gets `&Project`
+and loads only what it reads through the accessors, so only the external protocol needed it. The engineering form is
+`graphics_apart` around the project's serialisation, with `revisions` and `baselines` written whole again (their pages
+are never on disk and their drawings are needed by the revision marks of the answer). The answer of a command goes
+through `answered_project`: `Page::keep_drawing_of` gives each page the drawing of the page sent with its ID (in order
+where old files repeat IDs) when it answered none in the engineering form, or when its drawing hashes as the sent
+page's graphics file (`DiskCell::hash_of` against `file_hash`, no load); a drawing the plugin changed, or one it
+answered for a page sent without it, stays as answered and is written. The engine's `diff` loaded the drawing of a
+page on disk whose engineering changed (`copy_objects` of `page_change` copied every list through `graphics_mut`); it
+now skips the drawn lists of two pages of the same file, as `page_ops` did. Tests: done-when 4 for an external check,
+report and export with a source that panics (`an_external_check_that_needs_no_graphics_loads_no_drawing`), one
+field changed by a command writes one page file both without graphics and for an old plugin (by hash), an old plugin
+gets the drawings, a command without graphics, its undo and redo load nothing, the model's `keep_drawing_of` cases and
+the engine's diff of a page on disk.
+
+As built (PR 10, review): the engineering form leaves the drawings out of every page, also those of `revisions` and
+`baselines` and those parked by `model_options`: the snapshots of a revision or baseline made in the session are
+clones of the pages and share their disk cells, so writing them whole loaded every graphics file per request (and a
+damaged one made `revisions` null), and parked pages lost theirs under `graphics_apart` without being given them back.
+`Project::keep_drawings_of` (model, `page_graphics.rs`) now gives the drawings back everywhere: pages and parked pages
+matched by ID across both (a command may park or unpark a page), the pages of a revision or baseline with those of
+the one of its name, else with the pages of the project; a revision or baseline that stays as sent shares its `Arc`
+again. In the engineering form a drawing answered for a page sent without one is refused with an error naming the
+page, instead of replacing a drawing the plugin never saw. The old-plugin path still compares the re-serialised
+drawing with the hash of the file's bytes: a file written by an older version does not match, so its page is loaded
+by the diff, which finds the drawing equal and leaves the cell of the page as it is (a cost of one load, as the
+request of such a plugin already had: it got every drawing).
+Tests: `the_engineering_form_loads_no_drawing_of_revisions_baselines_or_parked_pages`,
+`a_command_without_graphics_keeps_the_drawings_of_parked_and_snapshot_pages`,
+`a_command_without_graphics_that_answers_a_drawing_is_refused` (`openecraft-api`) and
+`an_answered_project_keeps_the_drawings_of_pages_moved_into_parked_pages_and_revisions` (model).
+
+As built (PR 10, second review): a revision or baseline of the answer was paired with the one sent by its name
+alone, and one without a namesake took the drawings of the live pages: a command without graphics that renamed
+revision "A" gave it today's drawings, and of two baselines named alike the second took the first one's. They are now
+paired by name in order of occurrence, a renamed one with the next one sent that no name took (`pairs`), and the pages
+of a paired one keep only the drawings of its own pages; only a revision or baseline the command adds falls back to
+the pages sent. A page answered under a new ID stays a new page without a drawing (it cannot be told apart from a
+delete and a create), which `docs/plugins.md` now says, as it says that a command without graphics cannot draw on a
+page that exists and declares `"graphics": true` to do so.
+Test: `renamed_and_namesake_revisions_and_baselines_keep_their_own_drawings` (model).
 
 **PR 11 (S). Cache and graphics together.** The stamps' graphics entries (highest IDs) feed section 6 on an open
 from the cache; the benchmark opens 5,000 pages from the cache, shows one page and reports loaded pages and memory.

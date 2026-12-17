@@ -113,6 +113,9 @@ pub struct Opts {
     /// Wires in their own inks, without the colours of their potentials (which are worked
     /// out on the whole project).
     pub plain_wires: bool,
+    /// Leave out the cross references: those of tag blocks and fields, of interruption
+    /// points and the contact images.
+    pub hide_cross_references: bool,
     /// Leave out the drawing of the page (pictures, shapes, dimensions): a page on disk loads
     /// none (what a check draws, plan 3.25: no check reads the graphics).
     pub hide_drawing: bool,
@@ -121,13 +124,10 @@ pub struct Opts {
     /// drawn without it and the front end draws again (the editor's canvas, which never waits
     /// on the disk, plan 3.27 PR 12).
     pub drawing_ready: bool,
-    /// Leave out the cross references: those of tag blocks and fields, of interruption
-    /// points and the contact images.
-    pub hide_cross_references: bool,
 }
 
-/// The drawn fields of `page` as `opts` draws them: loaded at once, or only once ready
-/// ([`Opts::drawing_ready`]).
+/// The drawn fields of `page` as `opts` draws them, kept loaded: loaded at once, or only once
+/// ready ([`Opts::drawing_ready`]).
 fn drawing_of<'a>(page: &'a Page, opts: &Opts) -> Option<PageGraphics<'a>> {
     if opts.drawing_ready {
         page.graphics_ready()
@@ -136,22 +136,31 @@ fn drawing_of<'a>(page: &'a Page, opts: &Opts) -> Option<PageGraphics<'a>> {
     }
 }
 
-/// Draws a complete page including frame and title block.
+/// Draws a complete page including frame and title block. An export of pages: a drawing on
+/// disk is read for the call and not kept loaded (`Page::with_graphics`, plan 3.27 / 3.3), so
+/// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
     let labels = core_labels_with_index(prj, idx, page_i);
-    draw_page_with_core_labels(d, prj, idx, an, page_i, opts, &labels);
+    if opts.drawing_ready {
+        return draw_page_with_core_labels(d, prj, idx, an, page_i, opts, &labels);
+    }
+    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, Some(g))));
 }
 
-/// The editor shares one page layout between drawing, hit testing and dragging.
+/// The editor shares one page layout between drawing, hit testing and dragging. The page shown
+/// keeps its drawing loaded (`Page::graphics`), or is drawn without it while it loads
+/// ([`Opts::drawing_ready`]).
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    crate::frame::with_column_offsets(prj, || draw_page_in(d, prj, idx, an, page_i, opts, labels));
+    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, drawing_of(&prj.pages[page_i], opts)));
 }
 
-/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once.
-fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
+/// drawn fields `g` of the page (none while they load).
+#[allow(clippy::too_many_arguments)]
+fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     if !opts.hide_ref_drawings {
-        for r in drawing_of(page, opts).map_or(&[][..], |g| g.ref_drawings()) {
+        for r in g.map_or(&[][..], |g| g.ref_drawings()) {
             ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
         }
     }
@@ -176,10 +185,10 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
-        PageKind::Document => crate::document::draw(d, &frame, drawing_of(page, opts).and_then(|g| g.document())),
+        PageKind::Document => crate::document::draw(d, &frame, g.and_then(|g| g.document())),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
-    draw_sheet(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels);
+    draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, g.filter(|_| !opts.hide_drawing));
     if !opts.hide_revision_marks {
         draw_revision_marks(d, prj, an, page_i);
     }
@@ -201,8 +210,22 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
 /// The items of a page (pictures, shapes, wires with their numbers, symbols, free texts, …)
 /// without its frame, the content its kind generates, the revision marks and the review;
 /// each item announced with [`Draw::item`] or [`Draw::begin_symbol`]. Needs of the analysis
-/// only the two netlists (`nets`, `open`: wire colours and numbers).
-pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
+/// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
+pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+    if opts.hide_drawing {
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+    }
+    if opts.drawing_ready {
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, drawing_of(&prj.pages[page_i], opts));
+    }
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)));
+}
+
+/// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
+/// them out or while they load.
+#[allow(clippy::too_many_arguments)]
+fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     let shown = |layer: &str| graphics::shown(prj, layer, !opts.screen);
     let item_ink = |id: u64, own: Option<[u8; 3]>, layer: &str, normal: Ink| {
@@ -217,8 +240,7 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             _ => normal,
         }
     };
-    let drawing = (!opts.hide_drawing).then(|| drawing_of(page, opts)).flatten();
-    for img in drawing.map_or(&[][..], |g| g.images()).iter().filter(|i| shown(&i.layer)) {
+    for img in g.map_or(&[][..], |g| g.images()).iter().filter(|i| shown(&i.layer)) {
         d.layer(Some(&img.layer));
         d.item(Some(img.id));
         if img.angle == 0.0 {
@@ -230,13 +252,13 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             d.poly(&graphics::image_corners(img), true, SYMBOL_W, Ink::Selected, false);
         }
     }
-    for s in drawing.map_or(&[][..], |g| g.shapes()).iter().filter(|s| shown(&s.layer)) {
+    for s in g.map_or(&[][..], |g| g.shapes()).iter().filter(|s| shown(&s.layer)) {
         d.layer(Some(&s.layer));
         d.item(Some(s.id));
         let look = graphics::Look::of(prj, &s.layer);
         draw_shape_on_layer(d, s, item_ink(s.id, s.color, &s.layer, Ink::Line), look);
     }
-    for dm in drawing.map_or(&[][..], |g| g.dimensions()).iter().filter(|x| shown(&x.layer)) {
+    for dm in g.map_or(&[][..], |g| g.dimensions()).iter().filter(|x| shown(&x.layer)) {
         d.layer(Some(&dm.layer));
         d.item(Some(dm.id));
         let look = graphics::Look::of(prj, &dm.layer);
@@ -373,17 +395,39 @@ pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
     draw_shape_on_layer(d, s, ink, graphics::Look::NONE);
 }
 
-/// A shape with the line weight and line type of its layer where it has none of its own.
-fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
-    let width = match look.weight(s.width) {
+/// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
+pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
+    match look.weight(s.width) {
         w if w > 0.0 => w,
         _ => SYMBOL_W,
-    };
+    }
+}
+
+/// A shape with the line weight and line type of its layer where it has none of its own.
+fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
+    let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
     if pts.len() < 2 {
         return;
     }
-    let pieces = graphics::spline_pieces(s);
+    // Closed and filled arrow heads: the line stops at their base (a spline then runs
+    // along its points).
+    let (pts, pieces) = match graphics::arrow_cut(s, width) {
+        Some(cut) => (cut, Vec::new()),
+        None => (pts, graphics::spline_pieces(s)),
+    };
+    for h in graphics::arrows(s, width) {
+        let corners = h.points();
+        match h.end {
+            LineEnd::Open => d.poly(&corners, false, width, ink, false),
+            _ => {
+                if h.end == LineEnd::Filled && ink != Ink::Ghost {
+                    d.poly(&corners, true, 0.0, ink, true);
+                }
+                d.poly(&corners, true, width, ink, false);
+            }
+        }
+    }
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
@@ -395,9 +439,9 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
     }
     let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
     let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;
-    if (dashed || dotted) && !pieces.is_empty() {
+    if (dashed || dotted) && graphics::is_spline(s) {
         // The points of a curve lie close together: the pattern runs on along the whole
-        // curve instead of starting again at each of them.
+        // curve instead of starting again at each of them (also when it stops at a head).
         let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
         patterned(d, &pts, closed, width, ink, if dotted { 8.8 } else { 2.5 }, marks);
     } else if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {

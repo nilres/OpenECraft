@@ -391,7 +391,6 @@ impl Cached {
     }
 }
 
-#[allow(clippy::too_many_arguments)]
 /// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
 /// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
 /// and a rename. Returns whether it was written: not when a section names an embedded file
@@ -399,6 +398,7 @@ impl Cached {
 /// the project the sections encode, none for sections of the files as they stand) are
 /// written after the sections. Once `stop` says so (checked before every section and
 /// before the rename), the write ends with [`STOPPED`] and the cache before stays.
+#[allow(clippy::too_many_arguments)]
 pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
     // A document the folder does not hold under the name of the section: the cache would
     // look for it.
@@ -413,8 +413,9 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32,
 }
 
 /// Writes the cache of the files `files` and the sections `sections` in `codec`: this one
-/// with the files changed since applied (plan 3.27, section 3), followed by the indexes none
-/// of them feeds (`storage::indexes::kept`); `stop` as for [`write`].
+/// with the files changed since applied (plan 3.27, section 3), followed by the indexes none of
+/// them feeds (`storage::indexes::kept`); the others are derived again at each open until the
+/// cache is written whole. `stop` as for [`write`].
 #[allow(clippy::too_many_arguments)]
 pub fn write_sections(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: &[(String, Vec<u8>)], stop: &dyn Fn() -> bool) -> Result<(), String> {
     let sections: Vec<(&str, &[u8])> = sections.iter().map(|(name, bytes)| (name.as_str(), bytes.as_slice())).collect();
