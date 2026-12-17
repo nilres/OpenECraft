@@ -135,7 +135,7 @@ fn a_host_counts_the_requests_of_guests_of_this_program_it_has_not_answered() {
     let dir = folder("awaited");
     let first = host(&dir);
     let Ok(Join::Joined(client)) = Client::join(&Native, &dir) else { panic!("joins the host") };
-    assert_eq!(client.host.pid, std::process::id());
+    assert_eq!(PROGRAM.get(), Some(&client.host.pid));
     assert_eq!(first.awaited(), 0);
     let (a, b) = (Awaited::new(&client.host.key), Awaited::new(&client.host.key));
     let elsewhere = Awaited::new("another host");
