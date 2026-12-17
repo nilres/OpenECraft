@@ -89,7 +89,7 @@ fn until_host(editor: &mut Editor) {
 /// The lines of the journal and the history of the folder `plant`, by their numbers.
 fn all_lines(plant: &Path) -> Vec<openecraft_core::engine::journal::Line> {
     let segments = journal::segments(&Native, plant).unwrap();
-    let history = openecraft_core::store::history::read(&Native, plant);
+    let history = openecraft_core::store::journal_history::read(&Native, plant);
     let mut lines: Vec<_> = segments.segments.iter().flat_map(|s| s.lines.clone()).chain(history.iter().flat_map(|s| s.lines.clone())).collect();
     lines.sort_by_key(|l| l.seq);
     lines

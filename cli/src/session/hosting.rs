@@ -267,7 +267,12 @@ impl Session {
         let mut store = ProjectFolderStore::open(&path)?;
         let stale = !checked && store.pages_stale(&base)?;
         let changes = store.changes(Some(&base), prj, stale)?;
-        let saved = store.commit_folded(&changes, Some(seq), &fold::Retry::default())?;
+        // The line names the last step that changed library items.
+        if let Some(history) = &self.history {
+            self.writer.follow(history.log(), self.origin);
+        }
+        self.writer.client = prj.client;
+        let saved = store.commit_folded(&changes, Some(seq), &fold::Retry::default(), Some(&mut self.writer)).map_err(|stopped| stopped.error)?;
         self.saved = self.project.clone();
         self.rows_checked = true;
         if let Some((_, registered)) = &mut self.working {
