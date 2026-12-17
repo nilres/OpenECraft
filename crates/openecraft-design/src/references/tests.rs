@@ -416,7 +416,7 @@ fn a_function_that_shows_no_references_lists_no_placements() {
 #[test]
 fn each_function_of_a_strip_finds_its_placements_among_many() {
     let mut prj = drawn_again();
-    let terminal = |id: u64, n: u64, function: u64| SymbolInst { id, sym: "terminal".into(), tag: "-X1".into(), pos: p(10. + n as f32 * 5., 200.), function, ..Default::default() };
+    let terminal = |id: u64, n: u64, function: u64| SymbolInst { id, sym: "term".into(), tag: "-X1".into(), pos: p(10. + n as f32 * 5., 200.), function, ..Default::default() };
     prj.pages[0].symbols.extend((0..40).map(|n| terminal(1000 + n, n, 0)));
     for (page, first) in [(1, 2000), (2, 3000)] {
         // Right to left, so the order is not that of the list.

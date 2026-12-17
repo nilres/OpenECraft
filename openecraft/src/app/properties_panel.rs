@@ -1148,10 +1148,11 @@ fn pin_ends_field(ui: &mut egui::Ui, id: u64, pins: &[String], ends: &mut std::c
 }
 
 /// What names a function in the list of its device: its label (of a further placement the one of its function), else
-/// its connection points.
+/// its connection points (of a further placement those it shows, else those of its function).
 fn function_name(prj: &Project, s: &SymbolInst) -> String {
     let f = prj.function_of(s);
-    if f.label.is_empty() { f.pins.join("-") } else { f.label.clone() }
+    let pins = if s.pins.iter().all(String::is_empty) { &f.pins } else { &s.pins };
+    if f.label.is_empty() { pins.join("-") } else { f.label.clone() }
 }
 
 #[cfg(test)]
