@@ -484,7 +484,6 @@ Delivery date	Leveringsdato
 Delta	Trekant
 Demand (diversity factor {})	Behov (samtidighedsfaktor {})
 Demand {} A above the usable {} A of the supply	Behovet {} A er over forsyningens anvendelige {} A
-Density	Densitet
 Description (since last revision)	Beskrivelse (siden seneste revision)
 Description and part	Beskrivelse og artikel
 Description of the last revision	Beskrivelse af den seneste revision
@@ -1334,6 +1333,7 @@ Not connected	Ikke tilsluttet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
+Not undone: {} changed {} since this step	Ikke fortrudt: {} har ændret {} siden dette trin
 Nothing required	Intet krævet
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter

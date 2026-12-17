@@ -484,7 +484,6 @@ Delivery date	Termín dodání
 Delta	Trojúhelník
 Demand (diversity factor {})	Odběr (součinitel soudobosti {})
 Demand {} A above the usable {} A of the supply	Odběr {} A nad využitelnými {} A napájení
-Density	Hustota
 Description (since last revision)	Popis (od poslední revize)
 Description and part	Popis a artikl
 Description of the last revision	Popis poslední revize
@@ -1334,6 +1333,7 @@ Not connected	Nepřipojeno
 Not in the single-line diagram	Není v jednopólovém schématu
 Not of the form the reader takes: {}	Nemá tvar, který čtečka přijímá: {}
 Not reached	Nedosaženo
+Not undone: {} changed {} since this step	Nevráceno: {} od tohoto kroku změnil {}
 Nothing required	Nic nepožadováno
 Number of NC contacts	Počet rozpínacích kontaktů
 Number of NO contacts	Počet spínacích kontaktů

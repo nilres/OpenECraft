@@ -484,7 +484,6 @@ Delivery date	Дата поставки
 Delta	Треугольник
 Demand (diversity factor {})	Расчётная (коэффициент одновременности {})
 Demand {} A above the usable {} A of the supply	Потребность {} A выше допустимых {} A питания
-Density	Плотность
 Description (since last revision)	Описание (с последней ревизии)
 Description and part	Описание и изделие
 Description of the last revision	Описание последней ревизии
@@ -1334,6 +1333,7 @@ Not connected	Не подключён
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
+Not undone: {} changed {} since this step	Не отменено: {} изменил {} после этого шага
 Nothing required	Ничего не требуется
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов

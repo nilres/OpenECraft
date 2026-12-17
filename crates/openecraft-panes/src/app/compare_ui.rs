@@ -50,7 +50,7 @@ pub fn kind_color(k: ChangeKind) -> Color32 {
     match k {
         ChangeKind::Added => crate::style::ok(),
         ChangeKind::Removed => crate::style::error(),
-        ChangeKind::Modified => Color32::from_rgb(70, 130, 220),
+        ChangeKind::Modified => crate::style::changed(),
     }
 }
 

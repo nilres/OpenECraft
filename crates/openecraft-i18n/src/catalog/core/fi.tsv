@@ -484,7 +484,6 @@ Delivery date	Toimituspäivä
 Delta	Kolmio
 Demand (diversity factor {})	Tarve (samanaikaisuuskerroin {})
 Demand {} A above the usable {} A of the supply	Tarve {} A yli syötön käytettävissä olevan {} A
-Density	Tiheys
 Description (since last revision)	Kuvaus (edellisen revision jälkeen)
 Description and part	Kuvaus ja osa
 Description of the last revision	Viimeisimmän revision kuvaus
@@ -1334,6 +1333,7 @@ Not connected	Ei kytketty
 Not in the single-line diagram	Ei yksinapaisessa kaaviossa
 Not of the form the reader takes: {}	Ei lukijan hyväksymässä muodossa: {}
 Not reached	Ei saavutettu
+Not undone: {} changed {} since this step	Ei kumottu: {} muutti kohdetta {} tämän vaiheen jälkeen
 Nothing required	Ei vaadittu
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
