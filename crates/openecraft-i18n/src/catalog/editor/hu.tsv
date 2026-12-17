@@ -1302,7 +1302,7 @@ Imported {} page templates	{} oldalsablon importálva
 Imported {} parts into the database	{} alkatrész importálva az adatbázisba
 Imported {} rule sets	{} szabálykészlet importálva
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importálva: {} állomás, {} modul, {} buszrendszer, {} kapcsolat; {} cím és {} szöveg módosítva
-Imported {} title blocks and {} report schemes	{} szövegmező és {} kimutatásséma importálva
+Imported {} title blocks, {} report schemes and {} report definitions	{} szövegmező, {} kimutatásséma és {} kimutatásdefiníció importálva
 Imported {}. Not imported: {}	{} importálva. Nem importálva: {}
 Importing {} from the parts server…	{} importálása az alkatrészkiszolgálóról…
 Import…	Importálás…

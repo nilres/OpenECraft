@@ -418,13 +418,13 @@ impl App {
         self.export_bytes(ctx, name, filter, content.as_bytes());
     }
 
-    /// Adds title blocks, report schemes and plot frames of a form library (file or
+    /// Adds title blocks, report schemes, report definitions and plot frames of a form library (file or
     /// the company library of the parts server).
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => match step(&mut self.session, "import_forms", |prj| Ok(openecraft_core::forms::merge(prj, lib))) {
                 Ok(n) => {
-                    self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
+                    self.notify(ctx, tr_fmt!("Imported {} title blocks, {} report schemes and {} report definitions", n.title_blocks, n.schemes, n.report_defs));
                     self.notify_shadowed(ctx, &n.shadowed);
                 }
                 Err(e) => self.notify_error(ctx, e),

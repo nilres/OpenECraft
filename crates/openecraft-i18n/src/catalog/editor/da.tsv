@@ -1302,7 +1302,7 @@ Imported {} page templates	{} sideskabeloner importeret
 Imported {} parts into the database	{} artikler importeret til databasen
 Imported {} rule sets	{} regelsæt importeret
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} stationer, {} moduler, {} bussystemer, {} forbindelser importeret; {} adresser og {} tekster ændret
-Imported {} title blocks and {} report schemes	{} tegningshoveder og {} rapportskemaer importeret
+Imported {} title blocks, {} report schemes and {} report definitions	{} tegningshoveder, {} rapportskemaer og {} rapportdefinitioner importeret
 Imported {}. Not imported: {}	{} importeret. Ikke importeret: {}
 Importing {} from the parts server…	Importerer {} fra artikelserveren…
 Import…	Importér…

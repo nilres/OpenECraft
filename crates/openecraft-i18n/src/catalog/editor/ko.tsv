@@ -1282,7 +1282,7 @@ Imported {} page templates	페이지 템플릿 {}개 가져옴
 Imported {} parts into the database	부품 {}개를 데이터베이스로 가져옴
 Imported {} rule sets	규칙 세트 {}개 가져옴
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	스테이션 {}개, 모듈 {}개, 버스 시스템 {}개, 연결 {}개 가져옴. 주소 {}개 및 텍스트 {}개 변경됨
-Imported {} title blocks and {} report schemes	표제란 {}개 및 보고서 스키마 {}개 가져옴
+Imported {} title blocks, {} report schemes and {} report definitions	표제란 {}개, 보고서 스키마 {}개 및 보고서 정의 {}개 가져옴
 Imported {}. Not imported: {}	{} 가져옴. 가져오지 않음: {}
 Importing {} from the parts server…	부품 서버에서 {} 가져오는 중…
 Import…	가져오기…

@@ -1302,7 +1302,7 @@ Imported {} page templates	Importováno šablon stránek: {}
 Imported {} parts into the database	Do databáze importováno artiklů: {}
 Imported {} rule sets	Importováno sad pravidel: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Importováno stanic: {}, modulů: {}, sběrnicových systémů: {}, spojení: {}; změněno adres: {} a textů: {}
-Imported {} title blocks and {} report schemes	Importováno rohových razítek: {} a schémat výkazů: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Importováno rohových razítek: {}, schémat výkazů: {} a definic výkazů: {}
 Imported {}. Not imported: {}	Importováno: {}. Neimportováno: {}
 Importing {} from the parts server…	Import {} ze serveru artiklů…
 Import…	Importovat…

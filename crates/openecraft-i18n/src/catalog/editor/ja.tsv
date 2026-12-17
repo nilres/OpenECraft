@@ -1284,7 +1284,7 @@ Imported {} page templates	{} 個のページテンプレートをインポー�
 Imported {} parts into the database	{} 個の部品をデータベースにインポートしました
 Imported {} rule sets	{} 個のルールセットをインポートしました
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	ステーション {} 個、モジュール {} 個、バスシステム {} 個、接続 {} 件をインポートしました。アドレス {} 個とテキスト {} 個を変更しました
-Imported {} title blocks and {} report schemes	{} 個の表題欄と {} 個のレポートスキームをインポートしました
+Imported {} title blocks, {} report schemes and {} report definitions	{} 個の表題欄、{} 個のレポートスキーム、{} 個のレポート定義をインポートしました
 Imported {}. Not imported: {}	{} をインポートしました。インポートされなかったもの: {}
 Importing {} from the parts server…	部品サーバーから {} をインポートしています…
 Import…	インポート…

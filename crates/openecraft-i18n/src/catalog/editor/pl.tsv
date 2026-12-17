@@ -1303,7 +1303,7 @@ Imported {} page templates	Zaimportowano szablony stron: {}
 Imported {} parts into the database	Zaimportowano artykuły do bazy danych: {}
 Imported {} rule sets	Zaimportowano zestawy reguł: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Zaimportowano stacje: {}, moduły: {}, systemy magistral: {}, połączenia: {}; zmienione adresy: {}, teksty: {}
-Imported {} title blocks and {} report schemes	Zaimportowano tabliczki rysunkowe: {} i wzorce raportów: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Zaimportowano tabliczki rysunkowe: {}, wzorce raportów: {} i definicje raportów: {}
 Imported {}. Not imported: {}	Zaimportowano {}. Nie zaimportowano: {}
 Importing {} from the parts server…	Importowanie {} z serwera artykułów…
 Import…	Importuj…

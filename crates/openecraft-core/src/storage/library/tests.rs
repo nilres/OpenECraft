@@ -971,7 +971,7 @@ fn a_record_item_that_leaves_out_fields_at_their_defaults_is_the_item_of_its_fil
 /// the library files (a folder of layout 9 or 10) and with `edit` applied to the records.
 fn read_unmarked(prj: &Project, edit: impl FnOnce(&mut Files)) -> Result<Project, String> {
     read_with_records(prj, |files| {
-        let index = storage::index_unmarked(&files[storage::INDEX]).unwrap();
+        let index = storage::index_unmarked(&files[storage::INDEX], 0).unwrap();
         files.insert(storage::INDEX.into(), index);
         edit(files);
     })
@@ -992,6 +992,30 @@ fn a_single_item_the_record_holds_otherwise_beside_an_unmarked_index_takes_its_f
     // A translation both hold is that of the file; one the record holds beyond it is taken, as for a list.
     assert_eq!(read.languages.dictionary["Motor"], prj.languages.dictionary["Motor"]);
     assert_eq!(read.languages.dictionary["Pump"]["de"], "Pumpe");
+}
+
+#[test]
+fn beside_an_index_of_layout_12_only_a_report_definition_of_the_record_gives_way_to_its_file() {
+    // The first save of layout 13 stopped after the library files: the index still names version 1.
+    let prj = with_every_kind();
+    let read = |edit: &dyn Fn(&mut Files)| {
+        read_with_records(&prj, |files| {
+            let index = storage::index_unmarked(&files[storage::INDEX], 1).unwrap();
+            files.insert(storage::INDEX.into(), index);
+            edit(files);
+        })
+    };
+    let old = r#"[{"name": "page_names", "title": "Before the edit"}, {"name": "record_only"}]"#;
+    let kept = read(&|files| set_field(files, "data/forms.json", "report_defs", old)).unwrap();
+    let names: Vec<&str> = kept.forms.report_defs.iter().map(|d| d.name.as_str()).collect();
+    assert_eq!(names, ["page_names", "parts_by_number", "record_only"]);
+    assert_eq!(kept.forms.report_defs[..2], prj.forms.report_defs[..]);
+    // The kinds that were files before are compared as in layout 11 and 12.
+    let err = read(&|files| set_field(files, "data/electrical.json", "rule_sets", r#"[{"name": "Plant rules", "description": "Old"}]"#)).unwrap_err();
+    assert!(err.contains("data/electrical.json: rule_sets[Plant rules] differs from library/general/rule_set/"), "{err}");
+    // Beside an index of layout 13 the definition is a conflict too.
+    let err = read_with_records(&prj, |files| set_field(files, "data/forms.json", "report_defs", old)).unwrap_err();
+    assert!(err.contains("data/forms.json: report_defs[page_names] differs from library/general/report_definition/"), "{err}");
 }
 
 #[test]

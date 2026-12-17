@@ -1302,7 +1302,7 @@ Imported {} page templates	{} sayfa şablonu içe aktarıldı
 Imported {} parts into the database	{} parça veritabanına aktarıldı
 Imported {} rule sets	{} kural seti içe aktarıldı
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	{} istasyon, {} modül, {} bus sistemi, {} bağlantı içe aktarıldı; {} adres ve {} metin değiştirildi
-Imported {} title blocks and {} report schemes	{} antet ve {} rapor düzeni içe aktarıldı
+Imported {} title blocks, {} report schemes and {} report definitions	{} antet, {} rapor düzeni ve {} rapor tanımı içe aktarıldı
 Imported {}. Not imported: {}	{} içe aktarıldı. İçe aktarılmayan: {}
 Importing {} from the parts server…	{} parça sunucusundan içe aktarılıyor…
 Import…	İçe aktar…

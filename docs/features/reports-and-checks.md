@@ -173,7 +173,7 @@ column and row at the text.
 **Stamp**: a large text across every page that follows the revision workflow, e.g.
 DRAFT while a revision is prepared, FOR APPROVAL in review, nothing (or AS BUILT) when
 released (*Forms › Title blocks › Stamp*, `set_stamp`).
-**Company library**: the project's own title blocks, report schemes and plot frames are
+**Company library**: the project's own title blocks, report schemes, report definitions and plot frames are
 published to the parts server and loaded into other projects (*Title blocks › Company
 library*, `parts_company_forms` (`publish`); publishing needs the
 right to edit catalogs); plot frames a standard of the project has are left out of a load

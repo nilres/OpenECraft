@@ -195,7 +195,7 @@ textes d'un dessin de cadre remplissent tous les champs des cartouches et prenne
 des révisions, par exemple BROUILLON pendant qu'une révision est préparée, POUR
 APPROBATION en relecture, rien (ou TEL QUE CONSTRUIT) une fois validée (*Formulaires ›
 Cartouches › Tampon*, `set_stamp`).
-**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport et cadres propres
+**Bibliothèque de l'entreprise** : les cartouches, schémas de rapport, définitions de rapport et cadres propres
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
 publication demande le droit de modifier les catalogues) ; les cadres qu'une norme du

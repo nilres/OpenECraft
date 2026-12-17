@@ -1301,7 +1301,7 @@ Imported {} page templates	Імпортовано шаблонів сторін�
 Imported {} parts into the database	Імпортовано виробів до бази даних: {}
 Imported {} rule sets	Імпортовано наборів правил: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Імпортовано станцій: {}, модулів: {}, шинних систем: {}, з’єднань: {}; змінено адрес: {} і текстів: {}
-Imported {} title blocks and {} report schemes	Імпортовано основних написів: {} і схем звітів: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Імпортовано основних написів: {}, схем звітів: {} і визначень звітів: {}
 Imported {}. Not imported: {}	Імпортовано: {}. Не імпортовано: {}
 Importing {} from the parts server…	Імпорт {} із сервера виробів…
 Import…	Імпортувати…

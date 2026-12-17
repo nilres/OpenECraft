@@ -2598,6 +2598,17 @@ fn a_folder_of_layout_12_loads_and_its_first_save_or_commit_writes_the_files_of_
 }
 
 #[test]
+fn an_index_that_is_not_complete_keeps_the_version_of_the_library_files_it_had() {
+    let index = serde_json::to_vec(&serde_json::json!({ "layout": 6, "library": library::INDEX_LIBRARY, "pages": [], "project": {} })).unwrap();
+    for before in [0, 1] {
+        let written = index_as_written(storage::INDEX, &index, before, false).unwrap().unwrap();
+        assert_eq!(storage::index_library(&written).unwrap(), before);
+        assert!(index_as_written(storage::INDEX, &index, before, true).unwrap().is_none());
+    }
+    assert!(index_as_written(storage::INDEX, &index, library::INDEX_LIBRARY, false).unwrap().is_none());
+}
+
+#[test]
 fn a_saved_folder_with_report_definitions_gives_the_same_files_under_a_second_save() {
     let prj = with_report_definitions();
     let dir = temp_dir("report-definitions-resave").join("plant");

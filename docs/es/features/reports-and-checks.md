@@ -197,7 +197,7 @@ la fila en el texto.
 revisiones, p. ej. BORRADOR mientras se prepara una revisión, PARA APROBACIÓN en
 revisión, nada (o SEGÚN CONSTRUCCIÓN) cuando está liberada (*Formularios › Cajetines ›
 Sello*, `set_stamp`).
-**Biblioteca de la empresa**: los cajetines, los esquemas de informe y los marcos
+**Biblioteca de la empresa**: los cajetines, los esquemas de informe, las definiciones de informe y los marcos
 propios del proyecto se publican en el servidor de artículos y se cargan en otros
 proyectos (*Cajetines › Biblioteca de la empresa*, `parts_company_forms` (`publish`);
 publicar requiere el derecho a editar catálogos); los marcos que tiene una norma del

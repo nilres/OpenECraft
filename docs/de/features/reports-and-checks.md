@@ -202,7 +202,7 @@ nehmen außerdem `{frame.column}` und `{frame.row}`, die Spalte und Zeile am Tex
 ENTWURF, während eine Revision vorbereitet wird, ZUR FREIGABE in der Prüfung, nichts
 (oder WIE GEBAUT) nach der
 Freigabe (*Formulare › Schriftfelder › Stempel*, `set_stamp`).
-**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata und Plotrahmen des
+**Firmenbibliothek**: Die eigenen Schriftfelder, Berichtsschemata, Auswertungsdefinitionen und Plotrahmen des
 Projekts werden
 auf dem Artikelserver veröffentlicht und in andere Projekte geladen (*Schriftfelder ›
 Firmenbibliothek*, `parts_company_forms` (`publish`); das Veröffentlichen braucht das

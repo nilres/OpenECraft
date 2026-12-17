@@ -1301,7 +1301,7 @@ Imported {} page templates	Импортировано шаблонов лист�
 Imported {} parts into the database	Импортировано изделий в базу данных: {}
 Imported {} rule sets	Импортировано наборов правил: {}
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Импортировано станций: {}, модулей: {}, шинных систем: {}, соединений: {}; изменено адресов: {} и текстов: {}
-Imported {} title blocks and {} report schemes	Импортировано основных надписей: {} и схем отчётов: {}
+Imported {} title blocks, {} report schemes and {} report definitions	Импортировано основных надписей: {}, схем отчётов: {} и определений отчётов: {}
 Imported {}. Not imported: {}	Импортировано: {}. Не импортировано: {}
 Importing {} from the parts server…	Импорт {} с сервера изделий…
 Import…	Импортировать…

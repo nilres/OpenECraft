@@ -1313,7 +1313,7 @@ Imported {} page templates	Tuotu {} sivumallia
 Imported {} parts into the database	Tuotu {} osaa tietokantaan
 Imported {} rule sets	Tuotu {} sääntökokoelmaa
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	Tuotu {} asemaa, {} moduulia, {} väyläjärjestelmää, {} yhteyttä; {} osoitetta ja {} tekstiä muutettu
-Imported {} title blocks and {} report schemes	Tuotu {} nimiötä ja {} raporttimallia
+Imported {} title blocks, {} report schemes and {} report definitions	Tuotu {} nimiötä, {} raporttimallia ja {} raporttimääritystä
 Imported {}. Not imported: {}	{} tuotu. Ei tuotu: {}
 Importing {} from the parts server…	Tuodaan {} osapalvelimelta…
 Import…	Tuo…

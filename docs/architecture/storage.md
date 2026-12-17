@@ -146,7 +146,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   item or a single value that the record holds otherwise than its file (a translation both changed, an item both
   branches added under one key) refuses to open, naming both files. Items are compared as the model reads them, so
   a field written out at its default is no difference; and a differing item refuses only beside an index this
-  version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
+  version wrote (`"library"`, `library::INDEX_LIBRARY`: at least the version the kind is in files from, 1 for these kinds) whose record keys are unique and not empty, the keys it
   would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
   files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
   write marks the index only if the folder's index was marked before or the write covers every record of
@@ -184,7 +184,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   `library/general/report_definition/<stem>.json` with the order in `library/general/report_definition.order.json`.
   They leave `data/forms.json`, which keeps the rest of the forms. Folders of layout 12 and before keep the
   definitions in `data/forms.json`; they are read as before and the first save or commit moves them, with the IDs
-  derived from their names. A write of layout 13 marks the index `"library": 2` (it was 1 from layout 11). Unlike
+  derived from their names. A write of layout 13 marks the index `"library": 2` (it was 1 from layout 11): beside an index of 1
+  a definition of `data/forms.json` gives way to its file, the other kinds are compared as before. The forms library
+  (`forms::FormLibrary`, also the company library of the parts server) carries the definitions. Unlike
   the labeling schemes, the report definitions are not traced in the index: their record is `data/forms.json`, as
   for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
   earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of

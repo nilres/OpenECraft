@@ -1285,7 +1285,7 @@ Imported {} page templates	已导入 {} 个页模板
 Imported {} parts into the database	已将 {} 个部件导入数据库
 Imported {} rule sets	已导入 {} 个规则集
 Imported {} stations, {} modules, {} bus systems, {} connections; {} addresses and {} texts changed	已导入 {} 个站、{} 个模块、{} 个总线系统、{} 个连接；已更改 {} 个地址和 {} 个文本
-Imported {} title blocks and {} report schemes	已导入 {} 个标题栏和 {} 个报表方案
+Imported {} title blocks, {} report schemes and {} report definitions	已导入 {} 个标题栏、{} 个报表方案和 {} 个报表定义
 Imported {}. Not imported: {}	已导入 {}。未导入：{}
 Importing {} from the parts server…	正在从部件服务器导入 {}…
 Import…	导入…

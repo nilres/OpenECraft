@@ -1726,20 +1726,21 @@ fn write_order<'a>(files: impl Iterator<Item = (&'a String, &'a Vec<u8>)>) -> Ve
     files
 }
 
-/// Whether the index of the folder names the version of the library files (`library::restore`).
-fn index_marked(fs: &dyn FileSystem, dir: &Path) -> bool {
-    fs.read(&dir.join(INDEX_FILE)).ok().and_then(|index| storage::index_library(&index).ok()).is_some_and(|library| library >= library::INDEX_LIBRARY)
+/// The version of the library files the index of the folder names (`library::restore`); none: 0.
+fn index_marked(fs: &dyn FileSystem, dir: &Path) -> u32 {
+    fs.read(&dir.join(INDEX_FILE)).ok().and_then(|index| storage::index_library(&index).ok()).unwrap_or_default()
 }
 
 /// The file `name` with `content` as a write leaves it, if otherwise: the index names the version
 /// of the library files only if it named it before (`marked`) or the write left no record of an
 /// older layout with items of the library (`complete`: every one written, none another program
-/// changed). Otherwise reading takes such a record for that of an interrupted save, the files win.
-fn index_as_written(name: &str, content: &[u8], marked: bool, complete: bool) -> Result<Option<Vec<u8>>, String> {
-    if name != storage::INDEX || marked || complete {
+/// changed); otherwise it keeps the version it had, and reading takes such a record of a kind filed
+/// since for that of an interrupted save, the files win.
+fn index_as_written(name: &str, content: &[u8], marked: u32, complete: bool) -> Result<Option<Vec<u8>>, String> {
+    if name != storage::INDEX || marked >= library::INDEX_LIBRARY || complete {
         return Ok(None);
     }
-    storage::index_unmarked(content).map(Some)
+    storage::index_unmarked(content, marked).map(Some)
 }
 
 /// A link whose target is gone: another program's, as in the split format; a write would make

@@ -53,9 +53,19 @@ pub const VERSION: u32 = 1;
 /// The version of the library files the index of a project folder names (its field `library`): 1
 /// from folder layout 11, whose labeling schemes are files; 2 from layout 13, whose report
 /// definitions are files; none before. Reading takes a record item
-/// that differs from the file of its key for a conflict only beside such an index: beside an older one
-/// the record is that of an upgrade save that stopped after the library files, and the files win.
+/// that differs from the file of its key for a conflict only beside an index of the version the kind is
+/// in files from ([`filed_from`]): beside an older one the record is that of an upgrade save that
+/// stopped after the library files, and the files win.
 pub const INDEX_LIBRARY: u32 = 2;
+
+/// The first [`INDEX_LIBRARY`] whose folders hold the items of `kind` in files.
+fn filed_from(kind: &Kind) -> u32 {
+    if kind.name == "report_definition" {
+        2
+    } else {
+        1
+    }
+}
 
 /// The field of the index that holds the IDs of the items (`Project::library_ids`).
 const IDS: &str = "library_ids";
@@ -644,11 +654,12 @@ fn record_names(file: &str, field: &str) -> (String, String) {
 pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
     let mut records = Records::default();
     let mut ids = ids_of(records.get(files, INDEX)?.0.get(IDS).map(|raw| &**raw))?;
-    // The index was written by a version that keeps these library files (layout 11 and later).
-    let marked = files.get(INDEX).map(|index| crate::storage::index_library(index)).transpose()?.is_some_and(|library| library >= INDEX_LIBRARY);
+    // The version of the library files the index was written with (layout 11 and later).
+    let written = files.get(INDEX).map(|index| crate::storage::index_library(index)).transpose()?.unwrap_or_default();
     // The IDs the envelopes name: kind, key, ID and whether the file is that of the key.
     let mut claims: Vec<(&'static str, String, String, bool)> = Vec::new();
     for kind in &KINDS {
+        let marked = written >= filed_from(kind);
         let dir = item_dir(kind);
         let mut items: Vec<(String, Envelope)> = Vec::new();
         for (path, content) in library.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {

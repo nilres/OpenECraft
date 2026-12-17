@@ -44,7 +44,7 @@ pub fn page_type(kind: PageKind) -> &'static str {
     crate::model::page_types::key_of(kind)
 }
 
-/// File format for exchanging title blocks, report schemes and plot frames (also the
+/// File format for exchanging title blocks, report schemes, report definitions and plot frames (also the
 /// company's form library on the parts server, `openecraft_parts::api::FORMS_LIBRARY`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -52,6 +52,8 @@ pub struct FormLibrary {
     pub title_blocks: Vec<Form>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub schemes: Vec<ReportScheme>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub report_defs: Vec<ReportDef>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub frames: Vec<crate::model::frame::PlotFrame>,
 }
@@ -61,32 +63,33 @@ impl FormLibrary {
         serde_json::from_str(text).map_err(|e| e.to_string())
     }
 
-    /// The project's own title blocks, report schemes and plot frames.
+    /// The project's own title blocks, report schemes, report definitions and plot frames.
     pub fn of(prj: &Project) -> FormLibrary {
-        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), frames: prj.forms.frames.clone() }
+        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), report_defs: prj.forms.report_defs.clone(), frames: prj.forms.frames.clone() }
     }
 
     pub fn is_empty(&self) -> bool {
-        self.title_blocks.is_empty() && self.schemes.is_empty() && self.frames.is_empty()
+        self.title_blocks.is_empty() && self.schemes.is_empty() && self.report_defs.is_empty() && self.frames.is_empty()
     }
 }
 
-/// What [`merge`] took: the numbers of title blocks, report schemes and plot frames, and the
+/// What [`merge`] took: the numbers of title blocks, report schemes, report definitions and plot frames, and the
 /// names of the plot frames it left out because a standard of the project shadows them
 /// ([`Project::shadowed`]).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Merged {
     pub title_blocks: usize,
     pub schemes: usize,
+    pub report_defs: usize,
     pub frames: usize,
     pub shadowed: Vec<String>,
 }
 
-/// Adds the title blocks, report schemes and plot frames of a library to the
+/// Adds the title blocks, report schemes, report definitions and plot frames of a library to the
 /// project; ones with the same name (schemes: of the same report) are replaced. A plot frame
 /// a standard of the project shadows is left out (and named), the rest is taken.
 pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
-    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), ..Default::default() };
+    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), report_defs: lib.report_defs.len(), ..Default::default() };
     for f in lib.frames {
         if prj.shadowed("plot_frame", &f.name).is_some() {
             n.shadowed.push(f.name);
@@ -104,6 +107,12 @@ pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
         match prj.forms.schemes.iter_mut().find(|x| x.name == s.name && x.kind == s.kind) {
             Some(x) => *x = s,
             None => prj.forms.schemes.push(s),
+        }
+    }
+    for d in lib.report_defs {
+        match prj.forms.report_defs.iter_mut().find(|x| x.name == d.name) {
+            Some(x) => *x = d,
+            None => prj.forms.report_defs.push(d),
         }
     }
     n
