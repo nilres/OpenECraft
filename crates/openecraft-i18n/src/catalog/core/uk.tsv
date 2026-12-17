@@ -317,6 +317,9 @@ Coils / Relays	Котушки / реле
 Coils and contacts	Котушки та контакти
 Coils, valves, lamps, heaters and motors	Котушки, клапани, лампи, нагрівачі та двигуни
 Collision	Колізія
+Colour of highlighted objects	Колір виділених об'єктів
+Colour of new objects being placed	Колір нових об'єктів під час розміщення
+Colour of selected objects	Колір вибраних об'єктів
 Column Segment is missing	Відсутній стовпець Segment
 Column of the main function	Стовпець головної функції
 Column {} cannot be changed	Стовпець {} не можна змінити
@@ -531,6 +534,7 @@ Disconnector 3-pole, lockable	Роз’єднувач, 3-полюсний, із 
 Disconnector 4-pole	Роз’єднувач, 4-полюсний
 Disconnector 4-pole, lockable	Роз’єднувач, 4-полюсний, із замком
 Displacement	Робочий об’єм
+Distance at which the pointer snaps to a key point	Відстань, на якій вказівник прив'язується до ключової точки
 Distribution board	Розподільчий щит
 Distribution board (IEC 61439)	Розподільчий щит (IEC 61439)
 Division by zero in the formula	Ділення на нуль у формулі
@@ -845,6 +849,7 @@ Heating element three-phase	Нагрівальний елемент трифаз
 Heating, ventilation and air conditioning	Опалення, вентиляція та кондиціонування
 Height of the room	Висота приміщення
 Hertz	Герц
+Hide the axis triad of the 3D view	Приховати осі координат 3D-виду
 High-risk task area	Зона зорової задачі підвищеної небезпеки
 Higher-level product (-)	Виріб вищого рівня (-)
 Higher-level product of the page	Виріб вищого рівня сторінки
@@ -1959,6 +1964,7 @@ Single-pole switching devices in the line conductors	Однополюсні ко
 Siren	Сирена
 Site address	Адреса місця встановлення
 Size (mm)	Розмір (мм)
+Size of the grips of a selected item	Розмір ручок вибраного елемента
 Skipped	Пропущено
 Slats	Ламелі
 Slats are above 0 and at most 500 mm wide and apart	Ламелі мають ширину та відстань понад 0 і не більше 500 mm
@@ -2301,6 +2307,7 @@ Through-beam transmitter	Однопроменевий датчик, переда
 Thyristor	Тиристор
 Tightening torque	Момент затягування
 Tilted on a flat roof	З нахилом на плоскому даху
+Time a key point stays marked after the pointer left it	Час, протягом якого ключова точка залишається позначеною після відходу вказівника
 Time function	Функція часу
 Time range	Діапазон часу
 Time relay coil KT (GB)	Котушка реле часу KT (GB)
@@ -2734,6 +2741,7 @@ yellow	жовтий
 {} single part assignments converted to part lists	Окремих призначень виробів, перетворених на списки виробів: {}
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
+{} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
 {} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
