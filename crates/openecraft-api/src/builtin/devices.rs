@@ -106,6 +106,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: add_accessory,
     },
     CtxSpec {
+        name: "select_part",
+        help: tr_const!("Device selection: makes a part the main part of a device and fills its placed functions from the part's function templates; lists the templates paired with functions, the open ones and the functions no template provides"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("part", Kind::Str, tr_const!("Part number")),
+        ],
+        run: select_part,
+    },
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -272,6 +281,20 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let main = parts::add_accessory(prj, &accessory_db(), tag, number, count)?;
     let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
     Ok(json!({ "tag": tag, "accessory": number, "fits": main, "parts": assigned }))
+    })
+}
+
+fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let (tag, number) = (a.req("tag").trim(), a.req("part").trim());
+    check_tag(prj, tag)?;
+    let db = accessory_db();
+    if parts::find_part(prj, Some(&db), number).is_none() {
+        return Err(unknown_part(Some(prj), number, None));
+    }
+    let pairing = parts::select_part(prj, &db, tag, number)?;
+    let pairs: Vec<Value> = pairing.pairs.iter().map(|(id, t)| json!({ "id": id, "template": t })).collect();
+    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": pairing.unpaired }))
     })
 }
 

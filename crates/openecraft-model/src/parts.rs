@@ -163,6 +163,10 @@ pub fn ensure_in_project(prj: &mut Project, db: &PartsDb, number: &str) {
                 }
             }
         }
+        // So do the parts of an assembly, nested ones too (a part already there ends a cycle).
+        for c in p.components.clone() {
+            ensure_in_project(prj, db, &c.number);
+        }
     }
 }
 
@@ -526,25 +530,84 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
     v
 }
 
-/// Template functions not used by any placed function (shown as reserve contacts).
+/// Template functions not used by any placed function (shown as reserve contacts): the
+/// open templates of [`pair_templates`].
 pub fn reserve_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<FunctionTemplate> {
-    let mut avail = available_functions(prj, db, tag);
-    let placed = placed_functions(prj, tag);
-    // First match by kind and designations, then by kind only.
-    let mut rest = Vec::new();
-    for (k, pins, _) in &placed {
-        if let Some(i) = avail.iter().position(|f| f.kind == *k && &f.pin_list() == pins) {
-            avail.remove(i);
-        } else {
-            rest.push(*k);
+    pair_templates(prj, db, tag).open
+}
+
+/// How the function templates of a device's parts fill its functions (device selection).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Pairing {
+    /// Each paired function (symbol id, see [`placed_functions`]) with its template.
+    pub pairs: Vec<(u64, FunctionTemplate)>,
+    /// Templates no function fills: spare functions the device can still place.
+    pub open: Vec<FunctionTemplate>,
+    /// Functions no template provides, by symbol id.
+    pub unpaired: Vec<u64>,
+}
+
+/// A placed function of a device for [`pair_templates`].
+struct Placed {
+    kind: FnKind,
+    pins: Vec<String>,
+    id: u64,
+    /// Connection points of its symbol, for a template without designations of its own.
+    points: usize,
+    /// Where it sits: page, then x and y (order of pairing and of designations).
+    at: (usize, f32, f32),
+}
+
+fn placed_in_order(prj: &Project, tag: &str) -> Vec<Placed> {
+    let mut at: BTreeMap<u64, (usize, f32, f32, Option<usize>)> = BTreeMap::new();
+    for (pi, pg) in prj.pages.iter().enumerate() {
+        for s in pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()) {
+            // A PLC channel of a card counts its own connection points, not the card's.
+            let points = kind_of_symbol(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
+            at.entry(s.id).or_insert((pi, s.pos.x, s.pos.y, points));
         }
     }
-    for k in rest {
-        if let Some(i) = avail.iter().position(|f| f.kind == k) {
-            avail.remove(i);
+    let mut v: Vec<Placed> = placed_functions(prj, tag)
+        .into_iter()
+        .map(|(kind, pins, id)| {
+            let (page, x, y, points) = at.get(&id).copied().unwrap_or((usize::MAX, 0.0, 0.0, None));
+            let points = points.unwrap_or(pins.len());
+            Placed { kind, pins, id, points, at: (page, x, y) }
+        })
+        .collect();
+    v.sort_by(|a, b| a.at.0.cmp(&b.at.0).then(a.at.1.total_cmp(&b.at.1)).then(a.at.2.total_cmp(&b.at.2)));
+    v
+}
+
+/// Pairs the function templates of a device's parts with its placed functions (further
+/// placements of a function are not functions of their own). A function keeps the
+/// template whose connection point designations it already has; the others take, in
+/// the order of their places, the first template of their kind with as many designations
+/// as their symbol has connection points, then any of their kind.
+pub fn pair_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Pairing {
+    let mut open = available_functions(prj, db, tag);
+    let placed = placed_in_order(prj, tag);
+    let mut paired: Vec<Option<FunctionTemplate>> = vec![None; placed.len()];
+    let passes: [&dyn Fn(&Placed, &FunctionTemplate) -> bool; 3] = [
+        &|f, t| !f.pins.is_empty() && t.pin_list() == f.pins,
+        &|f, t| t.pin_list().len() == f.points,
+        &|_, _| true,
+    ];
+    for fits in passes {
+        for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
+            if let Some(i) = open.iter().position(|t| t.kind == f.kind && fits(f, t)) {
+                *slot = Some(open.remove(i));
+            }
         }
     }
-    avail
+    let mut out = Pairing { open, ..Default::default() };
+    for (f, slot) in placed.iter().zip(paired) {
+        match slot {
+            Some(t) => out.pairs.push((f.id, t)),
+            None => out.unpaired.push(f.id),
+        }
+    }
+    out
 }
 
 /// Per function kind: (placed, available) for devices that have parts assigned.
@@ -596,36 +659,43 @@ fn usage_with(prj: &Project, db: Option<&PartsDb>, tag: &str, placed: &[(FnKind,
 }
 
 /// Assigns connection designations from the function templates to the placed
-/// functions of a device (in page / position order). Returns how many changed.
+/// functions of a device ([`pair_templates`]). Returns how many changed.
 pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) -> usize {
-    let mut avail = available_functions(prj, db, tag);
-    let mut placed: Vec<(usize, usize)> = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate() {
-        for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == tag && !s.is_placement() {
-                placed.push((pi, si));
-            }
-        }
-    }
-    placed.sort_by(|a, b| {
-        let (sa, sb) = (&prj.pages[a.0].symbols[a.1], &prj.pages[b.0].symbols[b.1]);
-        a.0.cmp(&b.0).then(sa.pos.x.total_cmp(&sb.pos.x)).then(sa.pos.y.total_cmp(&sb.pos.y))
-    });
-    let mut changed = 0;
+    let pairs = pair_templates(prj, db, tag).pairs;
     let symbols = prj.symbol_table();
-    for (pi, si) in placed {
-        let s = &mut prj.pages[pi].symbols[si];
-        let Some(kind) = kind_of_symbol(&s.sym) else { continue };
-        let n_pins = symbols.get(&s.sym).map(|d| d.pins.len()).unwrap_or(0);
-        if let Some(i) = avail.iter().position(|f| f.kind == kind && f.pin_list().len() == n_pins) {
-            let pins = avail.remove(i).pin_list();
-            if s.pins != pins {
-                s.pins = pins;
+    let mut changed = 0;
+    for (id, t) in pairs {
+        let pins = t.pin_list();
+        for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.id == id && s.tag == tag && !s.is_placement()) {
+            // PLC channels of a card take their designations from the card.
+            let n_pins = symbols.get(&s.sym).map(|d| d.pins.len()).unwrap_or(0);
+            if kind_of_symbol(&s.sym).is_some() && n_pins == pins.len() && s.pins != pins {
+                s.pins.clone_from(&pins);
                 changed += 1;
             }
         }
     }
     changed
+}
+
+/// Device selection: makes `number` the main part of device `tag` (in place of its first
+/// part that is not an accessory, else first) and fills its functions from the part's
+/// function templates ([`apply_designations`]). The part is copied into the project.
+pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> Result<Pairing, String> {
+    let part = find_part(prj, Some(db), number).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
+    if part.accessory {
+        return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", number));
+    }
+    ensure_in_project(prj, db, number);
+    let accessories: Vec<String> = prj.parts.iter().filter(|p| p.accessory).map(|p| p.number.clone()).collect();
+    let dev = prj.devices.entry(tag.to_string()).or_default();
+    // The replaced part keeps its place and quantity.
+    match dev.parts.iter_mut().find(|r| !r.total && !accessories.contains(&r.number)) {
+        Some(r) => r.number = number.into(),
+        None => dev.parts.insert(0, PartRef { number: number.into(), count: 1, total: false }),
+    }
+    apply_designations(prj, Some(db), tag);
+    Ok(pair_templates(prj, Some(db), tag))
 }
 
 /// Device selection: does the part fit a device with these placed functions?
@@ -676,3 +746,6 @@ pub fn assembly_components(prj: &Project, number: &str, qty: f32) -> Vec<(String
     walk(prj, number, qty, 0, &mut Vec::new(), &mut out);
     out
 }
+
+#[cfg(test)]
+mod tests;
