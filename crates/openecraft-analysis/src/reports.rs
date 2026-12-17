@@ -85,7 +85,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
-        k @ (ReportKind::PlcAssignment | ReportKind::TubingList | ReportKind::PctLoops) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_default(),
+        k @ (ReportKind::PlcAssignment | ReportKind::TubingList | ReportKind::PctLoops) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
     }
 }
 

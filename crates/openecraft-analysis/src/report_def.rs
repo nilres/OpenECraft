@@ -115,7 +115,7 @@ pub fn reports(prj: &Project, steps: &ReportSteps) -> Vec<Report> {
 }
 
 /// The table of a definition that does not run.
-fn error_table(error: String) -> Table {
+pub(crate) fn error_table(error: String) -> Table {
     let mut t = Table::new([tr_const!("Error")]);
     t.push(vec![error], None);
     t.failed = true;

@@ -586,6 +586,44 @@ fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
     }
 }
 
+/// The reports that run from a definition shipped with the program (`report_def::shipped`).
+const SHIPPED: [ReportKind; 3] = [ReportKind::PlcAssignment, ReportKind::TubingList, ReportKind::PctLoops];
+
+#[test]
+fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_they_read() {
+    let reports = builtin();
+    for k in SHIPPED {
+        let mut prj = example_with_rows(k);
+        let mut cache = QueryDb::default();
+        let first = analysis(&prj, &mut cache, &reports);
+        let before = first.report(&prj, k).unwrap();
+        assert!(!before.failed && first.reports_computed() == 1, "{k:?}");
+        same_as_the_function(&prj, &first, &reports, &[k], "its example");
+
+        // The revisions, the report blocks and the counter of ids are not read.
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, k).unwrap()), "{k:?}");
+        assert_eq!(an.reports_computed(), 1, "{k:?}");
+
+        match k {
+            ReportKind::PlcAssignment => {
+                let (page, id) = before.targets[0].unwrap();
+                prj.pages[page].symbols.iter_mut().find(|s| s.id == id).unwrap().tag.push('9');
+            }
+            ReportKind::TubingList => prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into()),
+            _ => prj.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() }),
+        }
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        assert_ne!(before.rows, after.rows, "{k:?}");
+        assert_eq!(an.reports_computed(), 2, "{k:?}");
+        same_as_the_function(&prj, &an, &reports, &[k], "its edited example");
+    }
+}
+
 #[test]
 fn the_potential_list_follows_the_wires() {
     let reports = builtin();
