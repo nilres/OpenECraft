@@ -736,7 +736,15 @@ fn discarded_changes_go_but_the_steps_of_other_programs_stay() {
 fn the_undo_of_a_page_a_guest_deleted_has_its_drawing() {
     use openecraft_core::engine::object::Object;
     use openecraft_core::model::page_graphics::GraphicsSource;
-    let (_dir, manifest) = project_folder("guest-deletes");
+    // A folder whose first page has a drawing, so that the page has a graphics file to remove.
+    let dir = std::env::temp_dir().join(format!("openecraft-session-local-guest-deletes-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut drawn = demo_project();
+    let shape = drawn.new_id();
+    drawn.pages[0].graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id: shape, ..Default::default() });
+    ProjectFolder::create(&dir.join("plant"), &drawn).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let _dir = dir;
     let dir = manifest.parent().unwrap().to_path_buf();
     // No session: one of this process would load the drawing itself before it removes the file.
     let host = local::Host::start(openecraft_core::fsys::native(), &dir, 9, "a1b2", 5, "editor", Arc::new(|| {})).unwrap().unwrap();
