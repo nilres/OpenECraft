@@ -97,7 +97,7 @@ fn the_point(prj: &Project, id: u64) -> &ConnDef {
 /// connection that carries the point `id` has `number`, read from the point alone.
 fn read(prj: &Project, q: &mut NetQueries, id: u64, number: &str, step: &str) -> Vec<Connection> {
     let c = the_point(prj, id);
-    assert!(c.on_line(&prj.pages[0].wires), "{step}: {c:?}");
+    assert!(prj.pages[0].wires.iter().any(|w| w.id == c.line && c.lies_on(w)), "{step}: {c:?}");
     let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
     let full = connections(prj, &nl, &open);
     q.sync(prj);

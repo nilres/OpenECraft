@@ -340,7 +340,7 @@ fn a_definition_point_follows_the_wire_of_a_scaled_symbol() {
     openecraft_core::ops::set_symbol_scale(&mut prj, 0, 1, 2.0).unwrap();
     let pg = &prj.pages[0];
     let cd = &pg.conn_defs[0];
-    assert!(cd.on_line(&pg.wires), "{cd:?}");
+    assert!(pg.wires.iter().any(|w| w.id == cd.line && cd.lies_on(w)), "{cd:?}");
     assert_eq!((cd.line, cd.t), (2, t));
     let open = openecraft_core::netlist::Netlist::build(&prj, false);
     assert_eq!(openecraft_core::wirenum::number_of(&prj, &open.nets[open.wire_net[&2]]), "W7");

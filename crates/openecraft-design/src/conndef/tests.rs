@@ -145,7 +145,7 @@ fn a_point_on_a_crossing_belongs_to_its_line() {
     assert_eq!((cd.line, cd.t, cd.color.as_str()), (12, 0.5, ""));
     (cd.id, cd.color) = (1, "RD".into());
     prj.pages[0].conn_defs.push(cd);
-    assert_eq!(apply(&mut prj, &open, 0, 1), 1);
+    assert_eq!(apply(&mut prj, &open, 0, 1, true), 1);
     let color = |id: u64| prj.pages[0].wires.iter().find(|w| w.id == id).unwrap().color.clone();
     assert_eq!((color(12).as_str(), color(13).as_str()), ("RD", "BK"));
 }

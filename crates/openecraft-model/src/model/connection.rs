@@ -2,7 +2,7 @@
 //! drawing, never stored with the connection itself; and the values its definition
 //! points give, read through one funnel ([`effective`]).
 
-use super::{ConnDef, Project, Wire, ON_WIRE};
+use super::{ConnDef, Project, Wire};
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::collections::{BTreeSet, HashMap};
 use std::fmt;
@@ -76,7 +76,7 @@ impl<'a> Index<'a> {
         for pi in pages.into_iter().collect::<BTreeSet<_>>() {
             let Some(pg) = prj.pages.get(pi).filter(|pg| !pg.conn_defs.is_empty()) else { continue };
             let wires: HashMap<u64, &Wire> = pg.wires.iter().map(|w| (w.id, w)).collect();
-            for cd in pg.conn_defs.iter().filter(|c| c.line != 0 && wires.get(&c.line).is_some_and(|w| w.distance_to(c.pos) < ON_WIRE)) {
+            for cd in pg.conn_defs.iter().filter(|c| c.line != 0 && wires.get(&c.line).is_some_and(|w| c.lies_on(w))) {
                 map.entry((pi, cd.line)).or_default().push(cd);
             }
         }
@@ -157,8 +157,8 @@ pub fn set_number(prj: &mut Project, wires: &[(usize, u64)], number: &str) -> us
     let mut n = 0;
     for &(pi, line) in wires {
         let pg = &mut prj.pages[pi];
-        let on: Vec<u64> = pg.conn_defs.iter().filter(|c| c.line == line && !c.number.is_empty() && c.number != number && c.on_line(&pg.wires)).map(|c| c.id).collect();
-        for c in pg.conn_defs.iter_mut().filter(|c| on.contains(&c.id)) {
+        let Some(w) = pg.wires.iter().find(|w| w.id == line) else { continue };
+        for c in pg.conn_defs.iter_mut().filter(|c| c.line == line && !c.number.is_empty() && c.number != number && c.lies_on(w)) {
             c.number = number.to_string();
             n += 1;
         }
