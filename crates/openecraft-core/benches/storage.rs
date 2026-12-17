@@ -457,7 +457,7 @@ fn fold_edits(store: &mut ProjectFolderStore, dir: &Path, journal: &mut journal:
         assert!(page_files.len() <= pages, "the fold names the pages of the edits, not {} pages", page_files.len());
     }
     let start = Instant::now();
-    let saved = store.commit_folded(&changes, Some(seq), &fold::Retry::default()).expect("fold");
+    let saved = store.commit_folded(&changes, Some(seq), &fold::Retry::default(), None).expect("fold");
     out.write = ms(start);
     assert_eq!(saved.foreign, 0, "no other program wrote");
     out.files = saved.changed;
