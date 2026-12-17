@@ -4,7 +4,7 @@
 //! order and vocabulary; the groups hold the commands of `crate::commands`.
 
 use crate::commands::{self, Cmd};
-use openecraft_i18n::tr_const;
+use openecraft_i18n::{tr, tr_const};
 use serde::{Deserialize, Serialize};
 
 /// Storage key of the ribbon customisation.
@@ -97,7 +97,7 @@ pub static TABS: &[Tab] = &[
                 tr_const!("Page"),
                 &[L(C::NewSchematicPage), S(C::NewPage), S(C::NewSubPage), S(C::NewSection), S(C::PageProperties), S(C::RenumberPages), S(C::SortPages), S(C::DuplicatePage), S(C::CopyPages), S(C::PastePages), S(C::DeletePage), S(C::MovePageUp), S(C::MovePageDown)],
             ),
-            g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
+            g("edit", tr_const!("Edit"), &[L(C::SelectTool), S(C::Undo), S(C::Redo), S(C::Delete), S(C::DeleteCompletely), S(C::Rotate), S(C::Mirror), S(C::BringToFront), S(C::SendToBack), S(C::Align), S(C::Distribute), S(C::MoveBy)]),
             g("find", tr_const!("Find"), &[L(C::Find), S(C::CommandSearch), S(C::CommandLine), S(C::SelectAll)]),
             g("navigators", tr_const!("Navigators"), &[S(C::PagesPane), S(C::DevicesPane), S(C::MessagesPane)]),
         ],
@@ -115,13 +115,13 @@ pub static TABS: &[Tab] = &[
                 tr_const!("Connections"),
                 &[L(C::WireTool), S(C::JunctionTool), S(C::CornerTool), S(C::CrossingTool), S(C::BridgeTool), S(C::ConnDefTool), S(C::CableDefTool), S(C::InterruptionPoint), S(C::PotentialPoint)],
             ),
-            g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool)]),
+            g("structure", tr_const!("Structure"), &[L(C::StructureBoxTool), S(C::RegionTool)]),
             g("macros", tr_const!("Macros"), &[L(C::InsertMacro), S(C::SaveSelectionAsMacro), S(C::SavePageAsMacro)]),
             g("text", tr_const!("Text"), &[L(C::TextTool), S(C::PathFunctionText), S(C::SpecialText)]),
             g(
                 "graphics",
                 tr_const!("Graphics"),
-                &[S(C::LineTool), S(C::RectTool), S(C::CircleTool), S(C::EllipseTool), S(C::ArcTool), S(C::SectorTool), S(C::PolylineTool), S(C::PolygonTool), S(C::InsertImage)],
+                &[S(C::LineTool), S(C::RectTool), S(C::CircleTool), S(C::EllipseTool), S(C::ArcTool), S(C::SectorTool), S(C::SplineTool), S(C::PolylineTool), S(C::PolygonTool), S(C::InsertImage)],
             ),
             g("dimensions", tr_const!("Dimension"), &[S(C::DimAligned), S(C::DimHorizontal), S(C::DimVertical)]),
             g("review", tr_const!("Review"), &[L(C::CommentTool), S(C::Markup)]),
@@ -141,7 +141,7 @@ pub static TABS: &[Tab] = &[
                 &[S(C::AutoConnect), S(C::KeepConnections), S(C::Route), S(C::AutoConnectSelection), S(C::JoinCollinear), S(C::ApplyConnDefs)],
             ),
             g("object_snap", tr_const!("Object snap"), &[S(C::SnapEndpoint), S(C::SnapMidpoint), S(C::SnapIntersection), S(C::SnapPerpendicular), S(C::SnapTangent), S(C::SnapCentre)]),
-            g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits)]),
+            g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits), S(C::KeyboardCursor)]),
             g("layer", tr_const!("Layer"), &[L(C::ActiveLayer), S(C::LayersPane)]),
             g("properties", tr_const!("Properties"), &[L(C::Properties), S(C::PropertiesPane)]),
         ],
@@ -223,7 +223,7 @@ pub static TABS: &[Tab] = &[
         context: false,
         groups: &[
             g("check", tr_const!("Check"), &[L(C::MessagesPane), S(C::CheckSettings), S(C::CheckAgain)]),
-            g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks)]),
+            g("reports", tr_const!("Reports"), &[L(C::ReportsPane), S(C::ReportBlocks), S(C::UpdateReportBlocks), S(C::ReportDesigner)]),
             g("revisions", tr_const!("Revisions"), &[L(C::Revisions), S(C::Compare), S(C::ChangeRequests)]),
             g("review", tr_const!("Review"), &[L(C::ReviewPane)]),
             g("languages", tr_const!("Languages"), &[L(C::ProjectLanguages), S(C::PdfInLanguage)]),
@@ -260,6 +260,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("symbols", tr_const!("Symbols"), &[L(C::SymbolEditor), S(C::ImportSymbols)]),
             g("forms", tr_const!("Forms"), &[L(C::Forms), S(C::ImportPageTemplates)]),
+            g("library", tr_const!("Library"), &[L(C::LibraryItems)]),
             g("macros", tr_const!("Macros"), &[L(C::Macros), S(C::ImportMacros)]),
             g("parts", tr_const!("Parts"), &[L(C::PartsManagement), S(C::DataPortal), S(C::ImportParts)]),
             g("properties", tr_const!("Properties"), &[L(C::PropertyDatabase), S(C::EditFormat)]),
@@ -272,7 +273,7 @@ pub static TABS: &[Tab] = &[
         title: tr_const!("Plugins"),
         key_tip: 'G',
         context: false,
-        groups: &[g("plugin_commands", tr_const!("Plugins"), &[L(C::Assistant), L(C::PluginCommands), L(C::ManagePlugins)])],
+        groups: &[g("plugin_commands", tr_const!("Plugins"), &[L(C::Assistant), L(C::PluginCommands), L(C::PluginPanes), L(C::AddPluginSymbols), L(C::ManagePlugins)])],
     },
     Tab {
         id: TabId::Help,
@@ -475,11 +476,11 @@ impl Page {
             Page::Start => &[C::NewProject, C::ProjectWizard, C::Open, C::OpenDemo, C::NewFromTemplateFile, C::OpenExample, C::StartPage],
             Page::New => &[C::NewProject, C::ProjectWizard, C::NewFromTemplateFile, C::OpenDemo, C::OpenExample],
             Page::Open => &[C::Open, C::OpenInNewWindow, C::ProjectServer, C::Vault, C::ProjectManagement],
-            Page::Import => &[C::ImportProject, C::ImportInto, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates],
-            Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault],
+            Page::Import => &[C::ImportProject, C::ImportInto, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates, C::ImportWorkspaces],
+            Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault, C::ExportWorkspaces],
             Page::Print => &[C::PrintAll, C::PrintPage],
             Page::Info => &[C::ProjectProperties, C::ProjectMaintenance, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId],
-            Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate, C::DownloadUpdate, C::SkipUpdate, C::PostponeUpdate],
+            Page::Help => &[C::Help, C::Tutorial, C::Shortcuts, C::CommandSearch, C::CustomizeRibbon, C::ManageWorkspaces, C::About, C::VersionHistory, C::Legal, C::ReportBug, C::CheckForUpdates, C::InstallUpdate, C::DownloadUpdate, C::SkipUpdate, C::PostponeUpdate],
         }
     }
 
@@ -543,6 +544,34 @@ pub fn key_tips(titles: &[String], taken: &[char]) -> Vec<char> {
     out
 }
 
+/// The entries of the backstage's left column that can be chosen: all but the separators.
+pub fn backstage_entries() -> Vec<Entry> {
+    BACKSTAGE.iter().copied().filter(|e| *e != Entry::Separator).collect()
+}
+
+/// The access characters of [`backstage_entries`], from their titles in the language
+/// of the UI: unique, and the same while the language stays (the title of Save, which
+/// names where the project goes, does not change them).
+pub fn backstage_keys() -> Vec<char> {
+    let titles: Vec<String> = backstage_entries()
+        .iter()
+        .map(|e| match e {
+            Entry::Page(p) => tr(p.title()).to_string(),
+            Entry::Command(c) => tr(commands::def(*c).title).to_string(),
+            Entry::Separator => String::new(),
+        })
+        .collect();
+    key_tips(&titles, &[])
+}
+
+/// The entry of the backstage Up (`step` -1) or Down (+1) highlights from `from` (the
+/// entry of the page shown when none is highlighted), skipping the disabled ones and
+/// going round at the ends; `None` while all are disabled.
+pub fn backstage_step(enabled: &[bool], from: usize, step: i32) -> Option<usize> {
+    let n = enabled.len() as i32;
+    (1..=n).map(|k| (from as i32 + step.signum() * k).rem_euclid(n) as usize).find(|&i| enabled[i])
+}
+
 // ------------------------------------------------------------------ customisation
 
 /// The user's changes of the ribbon: hidden groups and own groups of commands.
@@ -596,7 +625,8 @@ impl Custom {
         let mut c: Custom = serde_json::from_str(text).map_err(|e| e.to_string())?;
         c.groups.retain(|g| TABS.iter().any(|t| t.key == g.tab));
         for g in &mut c.groups {
-            g.commands.retain(|id| commands::by_id(id).is_some());
+            // A former id of a command is kept under its current one.
+            g.commands = g.commands.iter().filter_map(|id| commands::by_id(id)).map(|d| d.id.to_string()).collect();
         }
         c.hidden.retain(|h| TABS.iter().any(|t| t.groups.iter().any(|g| *h == format!("{}/{}", t.key, g.id))));
         Ok(c)

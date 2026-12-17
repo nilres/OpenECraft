@@ -44,6 +44,7 @@ At rest	În repaus
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
+Average	Medie
 Average illuminance	Iluminare medie
 Barrier	Barieră
 Below	Dedesubt
@@ -187,6 +188,7 @@ Diode	Diodă
 Direction	Direcție
 Discard	Renunțare
 Discard changes	Renunță la modificări
+Discard the unsaved changes of {}?	Renunțați la modificările nesalvate din {}?
 Disconnector, main switch	Separator, întrerupător principal
 Display	Afișare
 Document	Document
@@ -340,6 +342,7 @@ Length	Lungime
 Letter-code class	Clasa codului de litere
 Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of the symbols	Litere de la A la Z, alte coduri acceptate după | (QA|FC); gol: literele simbolurilor
 Level	Nivel
+Library items	Elemente de bibliotecă
 Lifecycle	Ciclu de viață
 Light	Luminos
 Light distribution	Distribuția luminoasă
@@ -378,6 +381,7 @@ Maintenance factor	Factor de mentenanță
 Manufacturer	Producător
 Manufacturers	Producători
 Manufacturing	Fabricație
+Markers	Marcaje
 Marking	Marcare
 Match case	Potrivire litere mari și mici
 Material	Material
@@ -407,6 +411,7 @@ NO contact	Contact normal deschis
 Name	Nume
 Name (default: the name of the file)	Nume (implicit: numele fișierului)
 Name of the block	Numele blocului
+Name of the copy	Numele copiei
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
 Name of the scheme	Numele schemei
@@ -471,6 +476,7 @@ No title block named {}	Niciun cartuș numit {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
 No user defined property {}	Nu există proprietatea definită de utilizator {}
 No wire with id {}	Niciun conductor cu ID-ul {}
+No workspace named {}	Niciun spațiu de lucru numit {}
 Nominal size	Diametru nominal
 None	Niciuna
 Not OK	Nu este OK
@@ -498,7 +504,9 @@ OK	OK
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
+Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
+Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
 Operating pressure	Presiune de lucru
@@ -521,6 +529,7 @@ PLC	PLC
 PLC address {} used on several cards: {}	Adresa PLC {} este folosită pe mai multe carduri: {}
 PLC address {} used {} times on card {}	Adresa PLC {} este folosită de {} ori pe cardul {}
 PLC card	Card PLC
+PLC channels	Canale PLC
 PV array	Câmp fotovoltaic
 PVC (70 °C)	PVC (70 °C)
 Packaging quantity	Unitate de ambalare
@@ -806,6 +815,7 @@ Texts	Texte
 The PLC plugin is switched off	Pluginul PLC este dezactivat
 The change could not be made an undo step and was not made	Modificarea nu a putut deveni un pas de anulare și nu a fost făcută
 The doors shown closed (otherwise they are left out and the inside shows)	Ușile afișate închise (altfel sunt omise și se vede interiorul)
+The first {} of {} rows	Primele {} din {} rânduri
 The freestanding PV array {} stands outside the plot boundary	Câmpul PV la sol {} se află în afara limitei terenului
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	Orbirea este evaluată la locuri presupuse: pe o grilă, așezat, privind de-a lungul ambelor axe ale încăperii
 The glare rating UGR {} is above its limit of {}	Indicele de orbire UGR {} depășește limita sa de {}
@@ -839,6 +849,7 @@ To check	De verificat
 Tools	Scule
 Top	Sus
 Total	Total
+Total weight	Greutate totală
 Transformer	Transformator
 Tutorial	Tutorial
 Type	Tip
@@ -859,6 +870,7 @@ Unknown face: {}	Față necunoscută: {}
 Unknown field: {}	Câmp necunoscut: {}
 Unknown format: {}	Format necunoscut: {}
 Unknown function definition: {}	Definiție de funcție necunoscută: {}
+Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown language: {}	Limbă necunoscută: {}
 Unknown macro box	Casetă macro necunoscută
 Unknown node: {}	Nod necunoscut: {}
@@ -931,6 +943,7 @@ page {}	pagina {}
 pcs	buc.
 portrait	portret
 rejected	respins
+removed	eliminat
 right	spre dreapta
 spare	rezervă
 strip {} mm, {}	dezizolare {} mm, {}
@@ -949,6 +962,7 @@ yes	da
 {} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} is not defined	{} nu este definit
+{} is used by: {}	{} este folosit de: {}
 {} lx	{} lx
 {} lx, uniformity {}	{} lx, uniformitate {}
 {} mm	{} mm

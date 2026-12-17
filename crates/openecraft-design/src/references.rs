@@ -196,7 +196,7 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
         if loc.sym_id != symbol.id { refs.push(Reference { text: loc.reference_from(prj, page_i), page: Some(loc.page) }); }
     };
     let device = idx.devices.get(&symbol.tag);
-    match def.func {
+    match symbol.func(def) {
         Func::Aux(_) | Func::Auxiliary => {
             if let Some(device) = device.filter(|d| !d.mains.is_empty()) {
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
@@ -218,7 +218,7 @@ pub fn of_symbol(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, sym
         }
         _ => {}
     }
-    if matches!(def.func, Func::Main { .. }) && !symbol.tag.is_empty() {
+    if matches!(symbol.func(def), Func::Main { .. }) && !symbol.tag.is_empty() {
         refs.extend(fluid(prj, idx, page_i, &symbol.tag).into_iter().map(|(text, page)| Reference { text, page }));
     }
     refs
@@ -267,7 +267,7 @@ pub fn interruption_text(prj: &Project, idx: &Index, page_i: usize, symbol: &Sym
         Some(match name {
             "ref" => reference(),
             "page" => prj.pages[loc.page].name.clone(),
-            "column" => crate::frame::of_page(prj, loc.page).column_at(loc.pos).unwrap_or_default(),
+            "column" => crate::frame::column_at(prj, loc.page, loc.pos).unwrap_or_default(),
             "label" => prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id).map(|s| s.label.clone()).unwrap_or_default(),
             "device" => device().unwrap_or_default(),
             "device.short" => device().map(|tag| crate::structure::relative_at(&prj.pages[page_i], symbol.pos, &tag)).unwrap_or_default(),
@@ -293,7 +293,7 @@ pub fn landing(prj: &Project, idx: &Index, loc: &Loc) -> Option<PinRef> {
 fn pin_text(prj: &Project, pin: PinRef) -> String {
     let s = &prj.pages[pin.page].symbols[pin.sym];
     let designation = s.pins.get(pin.pin).map(String::as_str).unwrap_or("");
-    let point = match prj.symbol(&s.sym).map(|d| (d.func, d.plc_channel.is_none() && d.plc_channels.is_empty())) {
+    let point = match prj.symbol(&s.sym).map(|d| (s.func(&d), d.plc_channel.is_none() && d.plc_channels.is_empty())) {
         Some((Func::Terminal, _)) => s.terminal_key(),
         Some((Func::Plug(_), _)) | Some((Func::Plc, true)) => s.label.clone(),
         _ => return designation.to_string(),

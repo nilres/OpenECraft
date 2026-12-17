@@ -29,8 +29,13 @@ pasos siguientes se pueden probar en él.
   muestran en los cajetines (nombre, cliente, autor) y el marco y el cajetín
   predeterminados.
 - El proyecto se guarda como un único archivo `.oec` (*Archivo › Guardar*, Ctrl+S). En el
-  navegador, el proyecto se conserva en el almacenamiento del navegador y se descarga con
-  *Archivo › Descargar proyecto*. Para el control de versiones (git), la versión de
+  navegador, el proyecto se conserva como carpeta de proyecto en el sistema de archivos
+  privado del navegador, escrita archivo por archivo (un proyecto que una versión anterior
+  guardaba en el almacenamiento del navegador se traslada allí), y se descarga con
+  *Archivo › Descargar proyecto*. Una carpeta de proyecto (`.oecproj`) abierta allí se copia
+  en ese sistema de archivos y se guarda con cada cambio (*Archivo › Guardar* no descarga nada
+  para ella); *Archivo › Abrir proyecto* la
+  lista. Para el control de versiones (git), la versión de
   escritorio lo guarda también como proyecto dividido (*Archivo › Guardar como proyecto
   dividido…*): una carpeta con el índice `<name>.oecp` y un archivo pequeño por página,
   dispositivo y artículo, de modo que un cambio solo toca los archivos a los que afecta.
@@ -45,7 +50,7 @@ pasos siguientes se pueden probar en él.
   en mitad del guardado puede dejar una mezcla de archivos antiguos y nuevos; conserve
   una copia o use git. Antes del primer cambio de un día la carpeta guarda una copia de
   seguridad de sus archivos de proyecto, `backup.oecz` (se abre como cualquier archivo
-  comprimido; la hecha por otra versión se guarda siete días). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio lee los archivos y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
+  comprimido; la hecha por otra versión se guarda siete días). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio, como la que sigue a un git checkout o pull, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
   fusión de git dejó un archivo con las dos versiones, o un archivo que no es JSON
   válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si hay
   archivos cambiados desde la última escritura de la aplicación (una fusión, un pull) y

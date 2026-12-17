@@ -12,8 +12,9 @@ fn circuit() -> Project {
             prims: vec![Prim::PropertyBlock(PropertyBlock { rows: vec![BlockRow::Field(FieldKind::Tag), BlockRow::Property(PROPERTY.into())],
                 pos:p(0.,0.),step:p(0.,3.),size:2.,anchor:Anchor::Left,angle:0.,align:BlockAlign::Start,color:None })], ..Default::default() },
     ]);
-    prj.pages = vec![Page { name: "11".into(), symbols: vec![SymbolInst { id: 1, sym: "user:main".into(), tag: "-K1".into(), pos: p(40., 40.), ..Default::default() }], ..Default::default() },
-        Page { name: "12".into(), symbols: vec![SymbolInst { id: 2, sym: "user:aux".into(), tag: "-K1".into(), pos: p(80., 40.), ..Default::default() }], ..Default::default() }];
+    prj.pages = vec![Page::new(0, "11", "", crate::model::PageKind::Schematic), Page::new(0, "12", "", crate::model::PageKind::Schematic)];
+    prj.pages[0].symbols = vec![SymbolInst { id: 1, sym: "user:main".into(), tag: "-K1".into(), pos: p(40., 40.), ..Default::default() }];
+    prj.pages[1].symbols = vec![SymbolInst { id: 2, sym: "user:aux".into(), tag: "-K1".into(), pos: p(80., 40.), ..Default::default() }];
     prj
 }
 
@@ -88,7 +89,7 @@ fn interruption_points_name_the_device_their_conductor_lands_on() {
     assert_eq!(shown(&prj), format!("=SUP+C1-XD1:1:a {reference}"));
     prj.xref.interruption_text = "{device.short}:{pin}".into();
     assert_eq!(shown(&prj), "-XD1:1:a");
-    let column = crate::frame::of_page(&prj, 1).column_of(p(20., 100.));
+    let column = crate::frame::column_of(&prj, 1, p(20., 100.));
     prj.pages[0].symbols[0].values.insert(TEXT_PROPERTY.into(), "{label} {page}.{column}".into());
     assert_eq!(shown(&prj), format!("L+ 3.{column}"));
     prj.pages[0].symbols[0].values.clear();
@@ -158,8 +159,11 @@ fn plc_points_and_the_main_function_of_their_card_refer_to_each_other() {
 
 /// Main function `-K1` on page 1, its contacts (symbol key, designations, x) on page 2.
 fn contactor(contacts: &[(&str, &[&str], f32)]) -> Project {
-    let pages = vec![Page { name: "1".into(), symbols: vec![SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), pos: p(40., 60.), ..Default::default() }], ..Default::default() },
-        Page { name: "2".into(), ..Default::default() }];
+    // A page has private drawn fields: set the rest on a default one.
+    let (mut first, mut second) = (Page::default(), Page::default());
+    (first.name, second.name) = ("1".into(), "2".into());
+    first.symbols = vec![SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), pos: p(40., 60.), ..Default::default() }];
+    let pages = vec![first, second];
     let mut prj = Project { pages, ..Default::default() };
     for (i, (sym, pins, x)) in contacts.iter().enumerate() {
         prj.pages[1].symbols.push(SymbolInst { id: 10 + i as u64, sym: (*sym).into(), tag: "-K1".into(), pos: p(*x, 60.), pins: pins.iter().map(|p| p.to_string()).collect(), ..Default::default() });
@@ -242,7 +246,7 @@ fn an_interruption_point_outside_the_plot_frame_has_no_column() {
     prj.xref.interruption_text = "{page}.{column}".into();
     assert_eq!(shown(&prj), "3");
     prj.pages[1].symbols[0].pos = p(20., 100.);
-    let column = crate::frame::of_page(&prj, 1).column_at(p(20., 100.)).unwrap();
+    let column = crate::frame::column_at(&prj, 1, p(20., 100.)).unwrap();
     assert_eq!(shown(&prj), format!("3.{column}"));
 }
 
@@ -315,4 +319,17 @@ fn projects_saved_before_load_with_every_reference_shown() {
     assert_eq!(display(&old, &old.pages[1].symbols[0]), Display::Automatic);
     prj.xref.first_only = true;
     assert!(Project::from_json(&prj.to_json()).unwrap().xref.first_only);
+}
+
+#[test]
+fn the_column_of_an_interruption_point_follows_the_column_numbering_of_its_frame() {
+    use crate::frame::{ColumnNumbering, PlotFrame};
+    let mut prj = interrupted();
+    crate::frame::set(&mut prj, PlotFrame { name: "Paths".into(), column_numbering: ColumnNumbering::Project, ..Default::default() }).unwrap();
+    prj.forms.default_frame = "Paths".into();
+    prj.xref.interruption_text = "{page}.{column}".into();
+    // The counterpart in the first column of the second page: the strip there shows 11.
+    assert_eq!(shown(&prj), "3.11");
+    prj.xref.interruption_text = "{ref}".into();
+    assert!(shown(&prj).ends_with(&format!("3{}11", prj.xref.separator)), "{}", shown(&prj));
 }

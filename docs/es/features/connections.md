@@ -159,9 +159,14 @@ hilo/conductor.
 Un punto de definición de conexión sobre un hilo fija
 el número, el color y la sección de toda la conexión y el conductor de su hilo; una
 línea de definición de cable trazada sobre hilos los convierte en conductores de un
-cable (un cable nuevo con conductores numerados, o uno elegido). La comprobación
-notifica los puntos situados junto a los hilos, los puntos contradictorios o no
-aplicados, y las líneas de cables desconocidos.
+cable (un cable nuevo con conductores numerados, o uno elegido). Un punto se queda en su
+tramo del hilo cuando el hilo se mueve, se estira, se curva, se vuelve a trazar, se divide por un
+símbolo insertado o se une con un hilo alineado. El número se lee del punto, así que se
+mantiene con estos cambios; un número escrito para la conexión pasa también al punto, y los
+números automáticos que sustituyen a los puestos a mano los quitan de los puntos. La
+comprobación notifica los puntos contradictorios y las líneas de cables desconocidos; la
+comprobación *Puntos de definición sin línea* (`orphan_definition_point`) notifica los
+puntos situados junto a los hilos.
 
 ## Símbolos de conexión: piezas en T, esquinas, cruces y puentes
 
@@ -322,7 +327,8 @@ recibe sus letras de código y el número siguiente de su estructura (`-K1`, `-K
 *Designar los nuevos dispositivos según un formato*, la designación sigue un formato
 que puede nombrar el lugar del dispositivo: `{letter}{page:2}.{column}{row}` da
 `-Q09.2B` a un interruptor automático en la página 9, columna 2, fila B (`{page:2}`
-escribe al menos dos dígitos). Se puede fijar un formato por letra de código, un
+escribe al menos dos dígitos; `{column}` es la columna que muestra la franja, continuada
+por el proyecto o la estructura cuando el marco numera así sus columnas). Se puede fijar un formato por letra de código, un
 segundo dispositivo en el mismo lugar recibe `.2`, y con `{n}` el contador cuenta por
 lugar. Los contactos y demás funciones de un dispositivo conservan su designación;
 mover un dispositivo nunca la cambia, *Numeración de dispositivos…* parte del mismo

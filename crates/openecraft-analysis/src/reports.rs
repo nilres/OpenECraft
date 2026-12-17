@@ -5,7 +5,7 @@
 use openecraft_core::production::SheetExt;
 use openecraft_core::manufacturing::bars::CopperBarExt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
-use openecraft_core::ext::{ReadsFn, Report};
+use openecraft_core::ext::{ReadsFn, Report, StampFn};
 use openecraft_core::report_queries::{Area, Reader};
 use openecraft_core::index::Index;
 use openecraft_core::panel::{self, OpenWire, RoutedWire};
@@ -17,8 +17,6 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 pub(crate) use fluid_reports::tubing_cells;
-use crate::report_def::text_value;
-use openecraft_core::format_lang::Value;
 
 mod diagrams;
 mod electrical_reports;
@@ -83,7 +81,13 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
-        k @ (ReportKind::PlcAssignment | ReportKind::TubingList | ReportKind::PctLoops | ReportKind::TerminalConnections | ReportKind::PinConnections | ReportKind::DeviceConnections | ReportKind::CableConnections) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_default(),
+        k @ (ReportKind::PlcAssignment
+        | ReportKind::TubingList
+        | ReportKind::PctLoops
+        | ReportKind::TerminalConnections
+        | ReportKind::PinConnections
+        | ReportKind::DeviceConnections
+        | ReportKind::CableConnections) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
     }
 }
 
@@ -115,8 +119,9 @@ pub fn builtin() -> Vec<Report> {
                 keywords: keywords(k).iter().map(|w| (*w).to_string()).collect(),
                 run: Arc::new(move |prj, an| Ok(table(prj, an, k))),
                 reads,
+                // A property a report shows with the project information can show a setting through its format.
+                stamp: areas.contains(&Area::Info).then(|| Arc::new(openecraft_core::settings::stamp) as Arc<StampFn>),
                 areas,
-                stamp: None,
                 key,
             }
         })
@@ -140,7 +145,15 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
         ReportKind::PotentialList => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(potential_list(&rd.view(&project), rd.netlist()))))),
-        ReportKind::ConnectionList => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(connection_list(&rd.view(&project), rd.connections()))))),
+        // The scope of the caller is that of the project: the view needs its own, or every row adds up the columns of the
+        // pages before it.
+        ReportKind::ConnectionList => Some((
+            vec![Pages, Rest, Connections],
+            Arc::new(move |rd: &Reader| {
+                let prj = rd.view(&project);
+                Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.connections())))
+            }),
+        )),
         ReportKind::TerminalLineup => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(diagrams::terminal_lineup(&rd.view(&project)))))),
         // The property columns read the project information when a format shows it (`project.name`).
         ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),
@@ -271,10 +284,8 @@ fn hose_list(prj: &Project, open: &Netlist) -> Table {
     ]);
     let mut total = 0.0;
     for h in openecraft_core::fluid::hoses(prj, open) {
-        let length = h.effective_length();
-        total += length;
-        let cells = hose_cells(prj, &h).map(|(k, v)| if k == "length" { openecraft_core::fluid::length_text(length) } else { v.text() });
-        t.push(cells.into(), Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)));
+        total += h.effective_length();
+        t.push(hose_cells(prj, &h).into(), Some((h.a.page, prj.pages[h.a.page].symbols[h.a.sym].id)));
     }
     if total > 0.0 {
         let mut last = vec![String::new(); 8];
@@ -285,21 +296,11 @@ fn hose_list(prj: &Project, open: &Netlist) -> Table {
     t
 }
 
-/// The cells of a hose in the hose list, each with its property name in a report definition;
-/// `length` is a number in metres, empty when it is not set.
-pub(crate) fn hose_cells(prj: &Project, h: &openecraft_core::fluid::Hose) -> [(&'static str, Value); 8] {
-    let length = h.effective_length();
-    let s = &prj.pages[h.a.page].symbols[h.a.sym];
-    [
-        ("number", text_value(&h.number)),
-        ("from", text_value(&h.from)),
-        ("to", text_value(&h.to)),
-        ("medium", text_value(h.medium.title())),
-        ("size", text_value(&h.size)),
-        ("color", text_value(&h.color)),
-        ("length", if length > 0.0 { Value::Num(f64::from(length)) } else { Value::Empty }),
-        ("page", text_value(&loc_str(prj, h.a.page, s.pos))),
-    ]
+/// The cells of a hose in the hose list, the first properties of a hose in a report definition.
+pub(crate) fn hose_cells(prj: &Project, h: &openecraft_core::fluid::Hose) -> [String; 8] {
+    let length = openecraft_core::fluid::length_text(h.effective_length());
+    let page = loc_str(prj, h.a.page, prj.pages[h.a.page].symbols[h.a.sym].pos);
+    [h.number.clone(), h.from.clone(), h.to.clone(), h.medium.title().into(), h.size.clone(), h.color.clone(), length, page]
 }
 
 /// Routing list: every routed wire, cable and tube with its ends, class, enclosures,
@@ -540,18 +541,17 @@ fn bundle_list(r: &openecraft_core::routing3d::Routing) -> Table {
     t
 }
 
-/// The cells of a PCT loop in the PCT loop list, each with its property name in a report
-/// definition.
-pub(crate) fn pct_loop_cells(l: &openecraft_core::process::LoopInfo) -> [(&'static str, Value); 7] {
+/// The cells of a PCT loop in the PCT loop list, the first properties of a PCT loop in a report definition.
+pub(crate) fn pct_loop_cells(l: &openecraft_core::process::LoopInfo) -> [String; 7] {
     let first = l.functions.first().map(String::as_str).unwrap_or("");
     [
-        ("name", text_value(&l.name)),
-        ("description", text_value(&l.description)),
-        ("functions", text_value(&l.functions.join(", "))),
-        ("variable", text_value(openecraft_core::process::variable(first))),
-        ("range", text_value(&l.range)),
-        ("devices", text_value(&l.devices.join(", "))),
-        ("status", text_value(l.status.title())),
+        l.name.clone(),
+        l.description.clone(),
+        l.functions.join(", "),
+        openecraft_core::process::variable(first).into(),
+        l.range.clone(),
+        l.devices.join(", "),
+        l.status.title().into(),
     ]
 }
 
@@ -612,21 +612,15 @@ fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::View
         t.headers.push(c.name.clone().into());
         t.widths.push(1.2);
     }
+    let _kept = (!props.is_empty()).then(|| openecraft_core::properties::keep_device_symbols(prj));
     for tag in idx.sorted_tags() {
         let dev = &idx.devices[tag];
         let first = dev.mains.first().or(dev.others.first()).or(dev.auxs.first()).or(dev.overviews.first()).copied();
         let Some(loc) = first else { continue };
         let inst = prj.pages[loc.page].symbols.iter().find(|s| s.id == loc.sym_id);
         let (name, ftext) = inst
-            .map(|s| (prj.symbol(&s.sym).map(|d| tr(d.name)).unwrap_or("?").to_string(), openecraft_core::text::function_text(prj, loc.page, s).to_string()))
+            .map(|s| (openecraft_core::properties::main_function_text(prj, s, dev.mains.len(), dev.others.len()), openecraft_core::text::function_text(prj, loc.page, s).to_string()))
             .unwrap_or_default();
-        let name = if dev.mains.is_empty() && !dev.others.is_empty() {
-            format!("{name} ×{}", dev.others.len())
-        } else if dev.mains.is_empty() {
-            "(missing main function)".into()
-        } else {
-            name
-        };
         let data = prj.devices.get(tag).cloned().unwrap_or_default();
         // One row per part: the device's own values in the first, the tag in every row
         // (forms leave it blank in the further rows with `blank_repeats`).
@@ -669,15 +663,6 @@ pub(crate) const PART_COLUMNS: [PartColumn; 3] = [
     (tr_const!("Order number"), 1.4, |p| &p.order_number),
 ];
 
-fn undrawn_panel_terminals(prj:&Project,tag:&str,number:&str,layout:&[openecraft_core::strips::Element])->usize {
-    // A terminal placed by hand is named by its block, also one without a terminal on level 1.
-    let blocks=layout.iter().filter_map(|e|match &e.kind {openecraft_core::strips::ElementKind::Terminal(l)|openecraft_core::strips::ElementKind::Spare(l)=>Some(l.as_str()),_=>None});
-    let drawn:std::collections::BTreeSet<_>=layout.iter().flat_map(|e|e.designations()).chain(blocks).collect();
-    prj.layout.enclosures.iter().flat_map(|e|&e.items)
-        .filter(|i|i.kind==panel::ItemKind::Device && i.tag==tag && i.part==number && !i.terminal.is_empty() && !drawn.contains(i.terminal.as_str()))
-        .map(|i|i.terminal.as_str()).collect::<std::collections::BTreeSet<_>>().len()
-}
-
 fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> {
     let mut groups: BTreeMap<String, (f32, Vec<String>)> = BTreeMap::new();
     let physical_parts:std::collections::BTreeSet<_>=prj.layout.enclosures.iter().flat_map(|e| {
@@ -711,43 +696,9 @@ fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> 
             })
             .count();
         let strip = dev.mains.is_empty() && terminals > 0;
-        let layout = if strip { openecraft_core::strips::strip_layout(prj, tag) } else { Vec::new() };
-        let jumpers = if strip { openecraft_core::strips::strip_jumpers(prj, tag) } else { Vec::new() };
-        // End brackets, end plates and jumpers of the strip.
-        let mut accessories: Vec<&str> = layout
-            .iter()
-            .filter(|e| matches!(e.kind, openecraft_core::strips::ElementKind::EndBracket | openecraft_core::strips::ElementKind::EndPlate))
-            .map(|e| e.part.as_str())
-            .collect();
-        accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty() && j.kind != openecraft_core::model::JumperKind::Busbar).map(|j| j.part.as_str()));
-        // Busbars by their length (metres).
-        for j in jumpers.iter().filter(|j| !j.part.is_empty() && j.kind == openecraft_core::model::JumperKind::Busbar) {
-            let g = groups.entry(j.part.clone()).or_default();
-            g.0 += j.length / 1000.0;
-            if !g.1.contains(tag) {
-                g.1.push(tag.clone());
-            }
-        }
-        for part in &accessories {
-            let g = groups.entry(part.to_string()).or_default();
-            g.0 += 1.0;
-            if !g.1.contains(tag) {
-                g.1.push(tag.clone());
-            }
-        }
-        for r in data.parts.iter().filter(|r| r.quantity()>0 && (r.total || !accessories.contains(&r.number.as_str()))) {
-            if !r.total && physical_parts.contains(&(tag.as_str(),r.number.as_str())) {continue;}
-            // Terminal parts as often as the strip layout uses them (PE terminals their
-            // own part), other parts once.
-            let used = layout.iter().filter(|e| matches!(e.kind, openecraft_core::strips::ElementKind::Terminal(_) | openecraft_core::strips::ElementKind::Spare(_)) && e.part == r.number).count()
-                + undrawn_panel_terminals(prj,tag,&r.number,&layout);
-            let terminal_part = !layout.is_empty() && prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.number == r.number && openecraft_core::strips::is_terminal_part(p));
-            let per_device = if r.total {1} else if used > 0 || terminal_part { used } else { 1 };
-            if per_device == 0 {
-                continue;
-            }
-            let g = groups.entry(r.number.clone()).or_default();
-            g.0 += (per_device * r.quantity() as usize) as f32;
+        for (part, qty) in openecraft_core::strips::device_parts(prj, tag, strip, &|n| physical_parts.contains(&(tag.as_str(), n))) {
+            let g = groups.entry(part).or_default();
+            g.0 += qty;
             if !g.1.contains(tag) {
                 g.1.push(tag.clone());
             }
@@ -947,22 +898,14 @@ fn marking_report(markers: &[openecraft_core::marking::Marker]) -> Table {
         (tr_const!("Belongs to"), 1.6),
     ]);
     for m in markers {
-        t.push(marking_cells(m).map(|(_, v)| v.text()).into(), None);
+        t.push(marking_cells(m).into(), None);
     }
     t
 }
 
-/// The cells of a marker in the marking report, each with its property name in a report
-/// definition; `count` is a number.
-pub(crate) fn marking_cells(m: &openecraft_core::marking::Marker) -> [(&'static str, Value); 6] {
-    [
-        ("material", text_value(&m.material)),
-        ("category", text_value(m.category.title())),
-        ("text", text_value(&m.text)),
-        ("count", Value::Num(f64::from(m.count))),
-        ("enclosure", text_value(&m.enclosure)),
-        ("group", text_value(&m.group)),
-    ]
+/// The cells of a marker in the marking report, the first properties of a marker in a report definition.
+pub(crate) fn marking_cells(m: &openecraft_core::marking::Marker) -> [String; 6] {
+    [m.material.clone(), m.category.title().into(), m.text.clone(), m.count.to_string(), m.enclosure.clone(), m.group.clone()]
 }
 
 /// Middle of the fullest stretch of a duct, on its centre line (plate coordinates).
@@ -1143,32 +1086,35 @@ fn connection_list(prj: &Project, conns: &[Connection]) -> Table {
         (tr_const!("Wire type"), 1.0),
     ]);
     for c in conns {
-        t.push(connection_cells(prj, c).map(|(_, v)| v.text()).into(), connection_target(prj, c));
+        t.push(connection_cells(prj, c).into(), connection_target(prj, c));
     }
     t
 }
 
-/// The cells of a connection in the connection list, each with its property name in a report
-/// definition.
-pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [(&'static str, Value); 10] {
-    let s = &prj.pages[c.a.page].symbols[c.a.sym];
+/// The cells of a connection in the connection list.
+pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [String; 10] {
     [
-        ("number", text_value(&c.number)),
-        ("potential", text_value(&c.net)),
-        ("from", text_value(&pin_designation(prj, c.a))),
-        ("to", text_value(&pin_designation(prj, c.b))),
-        ("page", text_value(&loc_str(prj, c.a.page, s.pos))),
-        ("color", text_value(&c.color)),
-        ("cross_section", text_value(&c.cross_section)),
-        ("cable", text_value(&c.cable)),
-        ("core", text_value(&c.core)),
-        ("wire_type", text_value(&c.wire_type)),
+        c.number.clone(),
+        c.net.clone(),
+        pin_designation(prj, c.a),
+        pin_designation(prj, c.b),
+        pin_place(prj, c.a),
+        c.color.clone(),
+        c.cross_section.clone(),
+        c.cable.clone(),
+        c.core.clone(),
+        c.wire_type.clone(),
     ]
 }
 
-/// Where a row of a connection leads: the symbol at its source end.
+/// Where a connection leads: the symbol at its source end.
 pub(crate) fn connection_target(prj: &Project, c: &Connection) -> Option<(usize, u64)> {
     Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id))
+}
+
+/// Where a connection end is drawn: its page, column and row as a cross reference shows them.
+pub(crate) fn pin_place(prj: &Project, pin: PinRef) -> String {
+    loc_str(prj, pin.page, prj.pages[pin.page].symbols[pin.sym].pos)
 }
 
 /// Device of a connection end (`-X1:3` → `-X1`).
@@ -1301,17 +1247,9 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
     t
 }
 
-/// The cells of a PLC point in the PLC assignment, each with its property name in a report
-/// definition.
-pub(crate) fn plc_cells(p: &openecraft_core::plc::Point) -> [(&'static str, String); 6] {
-    [
-        ("card", p.card.clone()),
-        ("address", p.address.clone()),
-        ("type", p.io_kind().into()),
-        ("function_text", p.function_text.clone()),
-        ("connected", p.connected.clone()),
-        ("location", p.location.clone()),
-    ]
+/// The cells of a PLC point in the PLC assignment, the first properties of a PLC channel in a report definition.
+pub(crate) fn plc_cells(p: &openecraft_core::plc::Point) -> [String; 6] {
+    [p.card.clone(), p.address.clone(), p.io_kind().into(), p.function_text.clone(), p.connected.clone(), p.location.clone()]
 }
 
 fn revision_overview(prj: &Project) -> Table {
@@ -1380,9 +1318,16 @@ fn potential_list(prj: &Project, nl: &Netlist) -> Table {
         let (pins, pages) = potential_cells(prj, net);
         let def = prj.potential(&net.name).cloned().unwrap_or_default();
         let kind = if prj.potential(&net.name).is_some() { def.kind.title().to_string() } else { String::new() };
-        t.push(vec![net.name.clone(), kind, def.voltage, def.color, def.cross_section, pins, pages], None);
+        t.push(vec![net.name.clone(), kind, def.voltage, def.color, def.cross_section, pins, pages], net_place(prj, net));
     }
     t
+}
+
+/// Where a net is shown: at the potential or interruption point that names it, else at its first connection point or wire.
+pub(crate) fn net_place(prj: &Project, net: &Net) -> Option<(usize, u64)> {
+    let symbol = |p: &PinRef| &prj.pages[p.page].symbols[p.sym];
+    let naming = net.pins.iter().find(|p| prj.symbol(&symbol(p).sym).is_some_and(|d| matches!(d.func, Func::Potential | Func::Interruption)));
+    naming.or(net.pins.first()).map(|p| (p.page, symbol(p).id)).or(net.wires.first().copied())
 }
 
 /// The connection points (tagged pins) and the pages of a net, as the potential list shows them.
@@ -1392,7 +1337,7 @@ pub(crate) fn potential_cells(prj: &Project, net: &Net) -> (String, String) {
         .iter()
         .filter(|p| {
             let s = &prj.pages[p.page].symbols[p.sym];
-            prj.symbol(&s.sym).map(|d| d.func.has_tag()).unwrap_or(false)
+            prj.symbol(&s.sym).map(|d| s.func(&d).has_tag()).unwrap_or(false)
         })
         .map(|p| pin_designation(prj, *p))
         .collect();

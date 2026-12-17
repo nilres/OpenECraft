@@ -46,6 +46,7 @@ pub const KINDS: [&str; 19] = [
     "plot_style_table",
     "dictionary",
     "labeling_scheme",
+    "page_type",
     "report_definition",
     "view_definition",
 ];

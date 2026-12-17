@@ -161,9 +161,14 @@ ordonnés.
 Un point de définition de liaison sur un fil fixe
 le numéro, la couleur et la section de toute la liaison et le conducteur de son fil ; une
 ligne de définition de câble tracée à travers des fils en fait des conducteurs d'un câble
-(nouveau câble à conducteurs numérotés, ou un câble choisi). La vérification signale les
-points à côté des fils, les points contradictoires ou non appliqués, et les lignes de
-câbles inconnus.
+(nouveau câble à conducteurs numérotés, ou un câble choisi). Un point reste sur son
+morceau de fil quand le fil est déplacé, étiré, courbé, retracé, coupé par un symbole inséré ou
+joint à un fil aligné. Le numéro est lu sur le point et tient donc à travers ces
+modifications ; un numéro saisi pour la liaison devient aussi celui du point, et les
+numéros automatiques qui remplacent ceux saisis à la main les retirent des points. La
+vérification signale les points contradictoires et les lignes de câbles inconnus ; la
+vérification *Points de définition sur aucun fil* (`orphan_definition_point`) signale
+les points à côté des fils.
 
 ## Symboles de liaison : pièces en T, coins, croisements et ponts
 
@@ -322,7 +327,8 @@ comment un appareil reçoit son repère quand il est placé. Par défaut, il re�
 lettres repères et le numéro suivant de sa structure (`-K1`, `-K2`). Avec *Repérer les
 nouveaux appareils selon un format*, le repère suit un format qui peut nommer
 l'emplacement de l'appareil : `{letter}{page:2}.{column}{row}` donne `-Q09.2B` à un
-disjoncteur en page 9, colonne 2, ligne B (`{page:2}` écrit au moins deux chiffres).
+disjoncteur en page 9, colonne 2, ligne B (`{page:2}` écrit au moins deux chiffres ; `{column}` est la colonne que montre la bande,
+poursuivie sur le projet ou la structure quand le cadre numérote ainsi ses colonnes).
 Un format peut être fixé par lettre repère, un deuxième appareil au même emplacement
 reçoit `.2`, et avec `{n}` le compteur compte par emplacement. Les contacts et autres
 fonctions d'un appareil gardent son repère ; déplacer un appareil ne le change jamais,

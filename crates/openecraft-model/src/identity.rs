@@ -141,6 +141,7 @@ impl Project {
             ("plot_style_table", self.plot_table.iter().map(|_| "project").collect()),
             ("dictionary", (!self.languages.dictionary.is_empty()).then_some("project").into_iter().collect()),
             ("labeling_scheme", names(&self.marking.schemes, |s| &s.name)),
+            ("page_type", names(&self.page_types, |t| &t.key)),
             ("report_definition", names(&forms.report_defs, |r| &r.name)),
             ("view_definition", names(&forms.view_defs, |v| &v.name)),
         ]

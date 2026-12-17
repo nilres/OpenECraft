@@ -44,21 +44,10 @@ pub const PAGE_TYPES: [(&str, &str); 10] = [
 
 /// Key of the page type of a page kind (`PAGE_TYPES`).
 pub fn page_type(kind: PageKind) -> &'static str {
-    match kind {
-        PageKind::Schematic => "schematic",
-        PageKind::Cover => "cover",
-        PageKind::Report(_) => "report",
-        PageKind::Mounting(_) => "mounting",
-        PageKind::Drilling(_) => "drilling",
-        PageKind::Overview => "overview",
-        PageKind::Graphic => "graphic",
-        PageKind::Document => "document",
-        PageKind::InstallationPlan(_) => "installation_plan",
-        PageKind::Model(_) => "model_view",
-    }
+    crate::model::page_types::key_of(kind)
 }
 
-/// File format for exchanging title blocks, report schemes and plot frames (also the
+/// File format for exchanging title blocks, report schemes, report definitions and plot frames (also the
 /// company's form library on the parts server, `openecraft_parts::api::FORMS_LIBRARY`).
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -66,6 +55,8 @@ pub struct FormLibrary {
     pub title_blocks: Vec<Form>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub schemes: Vec<ReportScheme>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub report_defs: Vec<ReportDef>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub frames: Vec<crate::model::frame::PlotFrame>,
 }
@@ -75,32 +66,33 @@ impl FormLibrary {
         serde_json::from_str(text).map_err(|e| e.to_string())
     }
 
-    /// The project's own title blocks, report schemes and plot frames.
+    /// The project's own title blocks, report schemes, report definitions and plot frames.
     pub fn of(prj: &Project) -> FormLibrary {
-        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), frames: prj.forms.frames.clone() }
+        FormLibrary { title_blocks: prj.forms.title_blocks.clone(), schemes: prj.forms.schemes.clone(), report_defs: prj.forms.report_defs.clone(), frames: prj.forms.frames.clone() }
     }
 
     pub fn is_empty(&self) -> bool {
-        self.title_blocks.is_empty() && self.schemes.is_empty() && self.frames.is_empty()
+        self.title_blocks.is_empty() && self.schemes.is_empty() && self.report_defs.is_empty() && self.frames.is_empty()
     }
 }
 
-/// What [`merge`] took: the numbers of title blocks, report schemes and plot frames, and the
+/// What [`merge`] took: the numbers of title blocks, report schemes, report definitions and plot frames, and the
 /// names of the plot frames it left out because a standard of the project shadows them
 /// ([`Project::shadowed`]).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Merged {
     pub title_blocks: usize,
     pub schemes: usize,
+    pub report_defs: usize,
     pub frames: usize,
     pub shadowed: Vec<String>,
 }
 
-/// Adds the title blocks, report schemes and plot frames of a library to the
+/// Adds the title blocks, report schemes, report definitions and plot frames of a library to the
 /// project; ones with the same name (schemes: of the same report) are replaced. A plot frame
 /// a standard of the project shadows is left out (and named), the rest is taken.
 pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
-    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), ..Default::default() };
+    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), report_defs: lib.report_defs.len(), ..Default::default() };
     for f in lib.frames {
         if prj.shadowed("plot_frame", &f.name).is_some() {
             n.shadowed.push(f.name);
@@ -118,6 +110,12 @@ pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
         match prj.forms.schemes.iter_mut().find(|x| x.name == s.name && x.kind == s.kind) {
             Some(x) => *x = s,
             None => prj.forms.schemes.push(s),
+        }
+    }
+    for d in lib.report_defs {
+        match prj.forms.report_defs.iter_mut().find(|x| x.name == d.name) {
+            Some(x) => *x = d,
+            None => prj.forms.report_defs.push(d),
         }
     }
     n
@@ -392,6 +390,13 @@ pub fn placeholder(prj: &Project, page_i: usize, name: &str) -> Option<String> {
             PageKind::Model(_) => tr("Model view"),
         }
         .into(),
+        "frame" => crate::frame::display_name(crate::frame::page_frame_name(prj, page_i)),
+        "frame.paper" => crate::frame::of_page(prj, page_i).paper.name().into(),
+        "frame.size" => crate::frame::of_page(prj, page_i).summary(),
+        "frame.columns" => crate::frame::of_page(prj, page_i).columns.to_string(),
+        "frame.rows" => crate::frame::of_page(prj, page_i).rows.to_string(),
+        "frame.column.first" => crate::frame::column_range(prj, page_i).0,
+        "frame.column.last" => crate::frame::column_range(prj, page_i).1,
         "sheet" => (page_i + 1).to_string(),
         "sheets" => prj.pages.len().to_string(),
         "page.previous" => page_i.checked_sub(1).map(|i| crate::structure::page_full_name(&prj.pages[i])).unwrap_or_default(),
@@ -508,7 +513,7 @@ fn prop_placeholder(prj: &Project, page: &crate::model::Page, key: &str) -> Stri
 }
 
 /// Placeholders offered in the title block editor: (placeholder, meaning).
-pub const PLACEHOLDERS: [(&str, &str); 41] = [
+pub const PLACEHOLDERS: [(&str, &str); 48] = [
     ("{project}", tr_const!("Project name")),
     ("{project.description}", tr_const!("Project description")),
     ("{project.description.line}", tr_const!("Project description on one line")),
@@ -531,6 +536,13 @@ pub const PLACEHOLDERS: [(&str, &str); 41] = [
     ("{page.document.description}", tr_const!("Description of the page's document kind (structure management)")),
     ("{page.designation}", tr_const!("Page designation (=A1+CAB1&EFS)")),
     ("{page.type}", tr_const!("Page type")),
+    ("{frame}", tr_const!("Plot frame of the page")),
+    ("{frame.paper}", tr_const!("Paper format of the plot frame")),
+    ("{frame.size}", tr_const!("Paper format, orientation and size of the plot frame")),
+    ("{frame.columns}", tr_const!("Number of columns of the plot frame")),
+    ("{frame.rows}", tr_const!("Number of rows of the plot frame")),
+    ("{frame.column.first}", tr_const!("First column of the page (continues over the project or the structure)")),
+    ("{frame.column.last}", tr_const!("Last column of the page")),
     ("{sheet}", tr_const!("Sheet number")),
     ("{sheets}", tr_const!("Number of sheets")),
     ("{page.previous}", tr_const!("Previous page")),
@@ -554,6 +566,11 @@ pub const PLACEHOLDERS: [(&str, &str); 41] = [
 
 /// Replaces the placeholders of a text; unknown ones stay as they are.
 pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
+    fill_with(text, prj, page_i, &|_| None)
+}
+
+/// [`fill`] with further placeholders: `extra` is asked first.
+fn fill_with(text: &str, prj: &Project, page_i: usize, extra: &dyn Fn(&str) -> Option<String>) -> String {
     let mut out = String::new();
     let mut i = 0;
     while i < text.len() {
@@ -564,7 +581,8 @@ pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
             continue;
         }
         if let (true, Some(end)) = (rest.starts_with('{'), rest.find('}')) {
-            match placeholder(prj, page_i, rest[1..end].trim()) {
+            let name = rest[1..end].trim();
+            match extra(name).or_else(|| placeholder(prj, page_i, name)) {
                 Some(v) => out.push_str(&v),
                 None => out.push_str(&rest[..=end]),
             }
@@ -576,6 +594,18 @@ pub fn fill(text: &str, prj: &Project, page_i: usize) -> String {
         i += c.len_utf8();
     }
     out
+}
+
+/// A text of the drawing of a frame `f` at `pos`: `{frame.column}` and `{frame.row}` give the
+/// column and row there (the columns of the page start after `offset` others; empty on
+/// pages without strips), the other placeholders are filled as in title blocks.
+pub fn fill_frame_text(text: &str, prj: &Project, page_i: usize, f: &crate::frame::PlotFrame, offset: usize, pos: P) -> String {
+    let strips = crate::frame::has_strips(prj.pages[page_i].kind);
+    fill_with(text, prj, page_i, &|name| match name {
+        "frame.column" => Some(if strips { f.column_label(f.column_index(pos), offset) } else { String::new() }),
+        "frame.row" => Some(if strips { f.row_of(pos) } else { String::new() }),
+        _ => None,
+    })
 }
 
 /// Width of a text as the exports draw it ([`crate::text::drawn_width`]).

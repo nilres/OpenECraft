@@ -656,6 +656,86 @@ fn a_command_of_an_external_plugin_is_one_step_with_exact_undo_also_where_page_i
 }
 
 #[test]
+fn ribbon_buttons_are_read_from_describe() {
+    let info = Info { id: "ribbon".into(), name: Text::Owned("Ribbon".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let describe = |ribbon: Value| {
+        External::new(info.clone(), Arc::new(move |_: &Value| Ok(json!({ "commands": [{ "name": "count_pages" }], "ribbon": ribbon }))))
+    };
+    let mut p = Plugins::default();
+    p.add(&describe(json!([{ "command": "count_pages", "title": "Count", "group": "Pages" }, { "command": "count_pages" }])), Origin::External("ribbon".into())).unwrap();
+    let ribbon = &p.list()[0].registry.ribbon;
+    assert_eq!(ribbon.len(), 2);
+    assert_eq!((crate::params::text(&ribbon[0].title), crate::params::text(&ribbon[0].group)), ("Count", "Pages"));
+    assert_eq!((crate::params::text(&ribbon[1].title), crate::params::text(&ribbon[1].group)), ("count_pages", ""), "the title defaults to the command");
+    // A button for a command the plugin does not describe is refused with the plugin.
+    let mut p = Plugins::default();
+    assert!(p.add(&describe(json!([{ "command": "other" }])), Origin::External("ribbon".into())).is_err());
+}
+
+#[test]
+fn panes_are_read_from_describe_and_answered_by_pane() {
+    let info = Info { id: "panes".into(), name: Text::Owned("Panes".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "panes": [{ "name": "page_count", "title": "Pages", "help": "How many pages" }] })),
+        Some("pane") => {
+            assert_eq!(req["name"], "page_count");
+            Ok(json!({ "headers": ["Pages"], "rows": [[req["project"]["pages"].as_array().unwrap().len().to_string()]] }))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("panes".into())).unwrap();
+    let pane = p.pane("page_count").unwrap();
+    assert_eq!((crate::params::text(&pane.title), crate::params::text(&pane.help)), ("Pages", "How many pages"));
+    let prj = openecraft_core::sample::demo_project();
+    let t = (pane.run)(&prj).unwrap();
+    assert_eq!(t.rows, vec![vec![prj.pages.len().to_string()]]);
+}
+
+#[test]
+fn symbols_are_read_from_describe() {
+    let info = Info { id: "symbols".into(), name: Text::Owned("Symbols".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(info, Arc::new(|_: &Value| Ok(json!({ "symbols": [{ "key": "user:ext_lamp", "name": "Lamp", "library": "Ext", "letter": "P" }] }))));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("symbols".into())).unwrap();
+    let s: Vec<_> = p.symbols().collect();
+    assert_eq!((s.len(), s[0].key.as_str(), s[0].library.as_str()), (1, "user:ext_lamp", "Ext"));
+}
+
+#[test]
+fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
+    let info = Info { id: "events".into(), name: Text::Owned("Events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info.clone(), Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": ["changed"] })),
+        Some("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let handler = &p.list()[0].registry.events[0];
+    let event = crate::ProjectEvent { revision: 3, pages: vec![7], areas: vec!["layout".into()], ..Default::default() };
+    (handler.run)(&openecraft_core::sample::demo_project(), &event).unwrap();
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!((req["event"].clone(), req["revision"].clone(), req["pages"].clone(), req["areas"].clone()), (json!("changed"), json!(3), json!([7]), json!(["layout"])));
+    assert!(req.get("project").is_none());
+    // An event the host does not know refuses the plugin.
+    let unknown = External::new(info, Arc::new(|_: &Value| Ok(json!({ "events": ["saved"] }))));
+    assert!(Plugins::default().add(&unknown, Origin::External("events".into())).unwrap_err().contains("saved"));
+}
+
+#[test]
+fn an_event_gets_less_time_than_a_command() {
+    assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
+    assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);
+    assert_eq!(time_for(&json!({ "method": "event" }), Duration::from_secs(1)), Duration::from_secs(1));
+}
+
+#[test]
 fn hosts_advertise_cross_section_wire_labels() {
     assert!(PROJECT_FEATURES.contains(&"wire_cross_section_labels"));
 }
@@ -753,6 +833,28 @@ fn project_reporter() -> External {
 }
 
 #[test]
+fn a_report_run_asks_the_plugin_once_for_the_reports_of_the_project() {
+    let asked = Arc::new(std::sync::atomic::AtomicUsize::new(0));
+    let (n, inner) = (asked.clone(), project_reporter().transport);
+    let counting = External::new(
+        project_reporter().info,
+        Arc::new(move |req: &Value| {
+            if req["method"] == "list_reports" {
+                n.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+            }
+            inner(req)
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&counting, Origin::External("per_project".into())).unwrap();
+    let mut prj = Project::default();
+    prj.info.name = "line".into();
+    let args = json!({ "kind": "of_line" });
+    (crate::output::find("report").unwrap().run)(&p, Some(&prj), &Args(args.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    assert_eq!(asked.load(std::sync::atomic::Ordering::Relaxed), 1);
+}
+
+#[test]
 fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
     let mut p = Plugins::default();
     p.add(&project_reporter(), Origin::External("per_project".into())).unwrap();
@@ -768,6 +870,24 @@ fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
     assert_eq!(crate::params::text(&p.report_of(&prj, "fixed").unwrap().title), "Fixed", "the fixed report wins");
     prj.info.name = "broken".into();
     assert_eq!(names(&prj), ["fixed"], "a plugin that fails to list them lists none");
+}
+
+/// A folder whose graphics files cannot be read.
+struct Damaged;
+
+impl openecraft_core::model::page_graphics::GraphicsSource for Damaged {
+    fn load(&self, _page: u64, _hash: &str) -> Result<(openecraft_core::model::page_graphics::Drawing, String), String> {
+        Err("damaged".into())
+    }
+}
+
+#[test]
+fn a_plugin_is_not_sent_a_project_with_a_drawing_that_cannot_be_read() {
+    let mut prj = demo_project();
+    assert!(project_value(&prj).unwrap().is_object());
+    let summary = prj.pages[0].graphics().summary();
+    prj.pages[0].put_on_disk(Arc::new(Damaged), "h".into(), summary);
+    assert!(project_value(&prj).is_err_and(|e| e.contains("damaged")), "it would get null");
 }
 
 #[test]
@@ -809,6 +929,49 @@ fn a_report_step_of_a_plugin_gets_the_table_of_a_definition_and_answers_the_tabl
     assert_eq!(table.targets, plain.targets, "the targets go to the plugin and back");
     let req = asked.lock().unwrap()[0].clone();
     assert_eq!((req["name"].as_str(), req["headers"].clone()), (Some("upper"), json!(["Page"])));
+}
+
+#[test]
+fn the_answer_of_a_report_step_keeps_the_total_row_and_the_widths_unless_it_says_otherwise() {
+    let mut sent = Table::new(["Part", "Qty"]);
+    sent.widths = vec![3.0, 1.0];
+    sent.push(vec!["A".into(), "2".into()], None);
+    sent.push(vec![String::new(), "2".into()], None);
+    (sent.sum_rows, sent.not_summed) = (1, vec![0]);
+    (sent.tag_columns, sent.device_link_columns) = (vec![0], vec![0]);
+    let answer = |more: Value| {
+        let mut a = json!({ "headers": ["Part", "Qty"], "rows": [["A", "2"], ["", "2"]] });
+        a.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        step_table(&sent, a, 1)
+    };
+    let t = answer(json!({ "tag_columns": [1] })).unwrap();
+    assert_eq!((t.tag_columns, t.device_link_columns), (vec![1], vec![0]), "the links of the tags stay");
+    let t = answer(json!({})).unwrap();
+    assert_eq!((t.sum_rows, t.widths, t.not_summed), (1, vec![3.0, 1.0], vec![0]), "a form would add the total to its own");
+    let t = answer(json!({ "sum_rows": 0, "widths": [1, 2], "not_summed": [] })).unwrap();
+    assert_eq!((t.sum_rows, t.widths, t.not_summed), (0, vec![1.0, 2.0], Vec::new()));
+    let t = answer(json!({ "headers": ["Part", "Price"] })).unwrap();
+    assert_eq!((t.sum_rows, t.widths), (0, vec![1.0, 1.0]), "other columns: a table of its own");
+    assert!(t.tag_columns.is_empty() && t.device_link_columns.is_empty());
+    assert!(answer(json!({ "sum_rows": "one" })).is_err());
+}
+
+#[test]
+fn a_report_step_that_fails_gives_its_reason_as_a_failed_table() {
+    let info = Info { id: "stepper".into(), name: Text::Owned("Stepper".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| match req["method"].as_str().unwrap() {
+            "describe" => Ok(json!({ "report_steps": [{ "name": "broken" }] })),
+            _ => Err("no answer".to_string()),
+        }),
+    );
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("stepper".into())).unwrap();
+    let mut prj = demo_project();
+    prj.forms.report_defs.push(openecraft_core::forms::ReportDef { name: "pages".into(), code: "broken".into(), ..Default::default() });
+    let t = (p.report_of(&prj, "pages").unwrap().run)(&prj, &Analysis::build(&prj)).unwrap();
+    assert!(t.failed && t.rows == [["no answer"]], "{:?}", t.rows);
 }
 
 #[test]
@@ -864,6 +1027,7 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     let req = asked.lock().unwrap()[0].clone();
     let sent_symbols: usize = req["project"]["pages"].as_array().into_iter().flatten().map(|p| p["symbols"].as_array().map_or(0, Vec::len)).sum();
     assert_eq!(sent_symbols, 0, "the plugin gets the project with only the parts, not the pages");
+    assert!(["widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"].iter().all(|f| !req[*f].is_null()), "{req}");
     assert!(first.reports_undeclared().is_empty(), "{:?}", first.reports_undeclared());
 
     prj.revisions.push(Default::default());

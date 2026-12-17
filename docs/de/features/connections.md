@@ -168,8 +168,15 @@ Leitungs-/Ader-Kandidaten.
 Ein Verbindungsdefinitionspunkt auf einer Leitung legt
 Nummer, Farbe und Querschnitt der ganzen Verbindung und die Ader seiner Leitung fest; eine
 Kabeldefinitionslinie, die über Leitungen gezeichnet wird, macht sie zu Adern eines Kabels
-(neues Kabel mit nummerierten Adern oder ein gewähltes). Die Prüfung meldet Punkte neben
-Leitungen, widersprüchliche oder nicht angewendete Punkte und Linien unbekannter Kabel.
+(neues Kabel mit nummerierten Adern oder ein gewähltes). Ein Punkt bleibt auf seinem Stück
+der Leitung, wenn die Leitung verschoben, gestreckt, gebogen, neu geführt, durch ein eingefügtes
+Symbol geteilt oder mit einer Leitung in einer Flucht verbunden wird. Die Nummer wird vom
+Punkt gelesen und bleibt so bei diesen Änderungen erhalten; eine für die Verbindung
+eingegebene Nummer erhält auch der Punkt, und automatische Nummern, die von Hand gesetzte
+überschreiben, nehmen diese von den Punkten. Die Prüfung meldet widersprüchliche Punkte und
+Linien unbekannter Kabel; die Prüfung *Definitionspunkte auf keiner Verbindung*
+(`orphan_definition_point`) meldet Punkte neben
+Leitungen.
 
 ## Verbindungssymbole: T-Stücke, Ecken, Kreuzungen und Brücken
 
@@ -351,7 +358,9 @@ Standardmäßig erhält es seine Kennbuchstaben und die nächste Nummer seiner S
 (`-K1`, `-K2`). Mit *Neue Betriebsmittel nach Format kennzeichnen* folgt das
 Kennzeichen einem Format, das den Platz des Betriebsmittels nennen kann:
 `{letter}{page:2}.{column}{row}` ergibt `-Q09.2B` für einen Schutzschalter auf Seite 9
-in Spalte 2, Zeile B (`{page:2}` schreibt mindestens zwei Stellen). Ein Format lässt
+in Spalte 2, Zeile B (`{page:2}` schreibt mindestens zwei Stellen; `{column}` ist die Spalte, die die Leiste
+zeigt, über das Projekt oder die Struktur weitergezählt, wenn der Plotrahmen seine
+Spalten so nummeriert). Ein Format lässt
 sich je Kennbuchstabe festlegen, ein zweites Betriebsmittel am selben Ort erhält `.2`,
 und mit `{n}` zählt der Zähler je Ort. Kontakte und andere Funktionen eines
 Betriebsmittels behalten sein Kennzeichen; das Verschieben eines Betriebsmittels ändert

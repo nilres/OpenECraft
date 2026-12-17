@@ -143,6 +143,26 @@ fn install_changes_says_whether_install_would_change_the_definitions() {
 }
 
 #[test]
+fn a_symbol_moved_in_its_library_is_still_refreshed_and_keeps_its_place() {
+    let vs = decode(&two_channel_card()).unwrap();
+    let mut older: Vec<UserSymbol> = Vec::new();
+    install(&mut older, &vs);
+    older[0].name.push_str(" (older)");
+    restamp(&mut older[0]);
+    older[0].sort_key = "V".into();
+    let mut prj = openecraft_core::model::Project::new_default();
+    prj.symbols.extend(older.clone());
+    assert!(install_changes(&older, &vs), "a place is no edit");
+    install(&mut older, &vs);
+    import_project(&mut prj, &vs);
+    for list in [&older[..], &prj.symbols[..]] {
+        assert!(!list[0].name.ends_with("(older)"));
+        assert_eq!(list[0].sort_key, "V");
+    }
+    assert!(!install_changes(&older, &vs));
+}
+
+#[test]
 fn analog_pair_is_one_symbolic_channel_even_when_the_reference_comes_first() {
     use openecraft_core::{model::Project, netlist::Netlist, ops, plc};
     let source = r#"<EplanPxfRoot Name="Analog" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">

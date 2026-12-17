@@ -586,6 +586,53 @@ fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
     }
 }
 
+/// The reports that run from a definition shipped with the program (`report_def::shipped`).
+const SHIPPED: [ReportKind; 7] = [
+    ReportKind::PlcAssignment,
+    ReportKind::TubingList,
+    ReportKind::PctLoops,
+    ReportKind::TerminalConnections,
+    ReportKind::PinConnections,
+    ReportKind::DeviceConnections,
+    ReportKind::CableConnections,
+];
+
+#[test]
+fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_they_read() {
+    let reports = builtin();
+    for k in SHIPPED {
+        let mut prj = example_with_rows(k);
+        let mut cache = QueryDb::default();
+        let first = analysis(&prj, &mut cache, &reports);
+        let before = first.report(&prj, k).unwrap();
+        assert!(!before.failed && first.reports_computed() == 1, "{k:?}");
+        same_as_the_function(&prj, &first, &reports, &[k], "its example");
+
+        // The revisions, the report blocks and the counter of ids are not read.
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, k).unwrap()), "{k:?}");
+        assert_eq!(an.reports_computed(), 1, "{k:?}");
+
+        match k {
+            ReportKind::PlcAssignment | ReportKind::TerminalConnections | ReportKind::PinConnections | ReportKind::DeviceConnections => {
+                let (page, id) = before.targets[0].unwrap();
+                prj.pages[page].symbols.iter_mut().find(|s| s.id == id).unwrap().tag.push('9');
+            }
+            ReportKind::TubingList => prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into()),
+            ReportKind::CableConnections => prj.cables.iter_mut().for_each(|c| c.length += 1.5),
+            _ => prj.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() }),
+        }
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        assert_ne!(before.rows, after.rows, "{k:?}");
+        assert_eq!(an.reports_computed(), 2, "{k:?}");
+        same_as_the_function(&prj, &an, &reports, &[k], "its edited example");
+    }
+}
+
 #[test]
 fn the_potential_list_follows_the_wires() {
     let reports = builtin();
@@ -664,6 +711,59 @@ fn the_device_list_follows_the_project_info_a_property_of_the_devices_shows() {
     same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant B");
 }
 
+/// Compares the derived device properties with the columns of the device list; the number of devices compared.
+fn same_as_the_device_list(prj: &Project, name: &str) -> usize {
+    use openecraft_core::properties::{get, Object};
+    let keys = ["device.main_function", "device.shown_function_text", "device.main_reference", "device.aux_functions"];
+    let an = openecraft_analysis::builtin_analysis(prj);
+    let t = openecraft_analysis::reports::device_list_in(prj, &an, &openecraft_core::tables::ViewUnits::new());
+    let mut compared = 0;
+    // The first row of a device holds its own values; the further ones (one per part) leave them empty.
+    for row in t.rows.iter().filter(|r| !r[1].is_empty()) {
+        let dev = Object::Device(row[0].clone());
+        let derived: Vec<String> = keys.iter().map(|k| get(prj, &dev, k)).collect();
+        assert_eq!(derived, row[1..5].to_vec(), "{name}: {}", row[0]);
+        compared += 1;
+    }
+    compared
+}
+
+#[test]
+fn the_derived_device_properties_are_what_the_device_list_shows() {
+    let compared: usize = openecraft_core::sample::EXAMPLES.iter().map(|ex| same_as_the_device_list(&(ex.build)(), ex.key)).sum();
+    assert!(compared > 50, "{compared}");
+}
+
+#[test]
+fn the_derived_properties_of_a_device_without_a_main_function_are_those_of_the_device_list() {
+    use openecraft_core::geom::p;
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::properties::{get, Object};
+    let mut prj = Project::default();
+    let symbol = |id: u64, sym: &str, tag: &str, x: f32, text: &str| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos: p(x, 100.0), function_text: text.into(), ..Default::default() };
+    // The right contact is drawn first: the index sorts the auxiliary functions by place.
+    prj.pages[0].symbols = vec![
+        symbol(1, "no", "-K1", 200.0, "Right"),
+        symbol(2, "no", "-K1", 60.0, "Left"),
+        symbol(3, "term", "-X1", 200.0, "Second"),
+        symbol(4, "term", "-X1", 60.0, "First"),
+        symbol(5, "no", "-X1", 20.0, "Contact"),
+    ];
+    let (contacts, strip) = (Object::Device("-K1".into()), Object::Device("-X1".into()));
+    with_lang(Lang::En, || {
+        assert_eq!(same_as_the_device_list(&prj, "English"), 2);
+        assert_eq!(get(&prj, &contacts, "device.main_function"), "(missing main function)");
+        assert_eq!(get(&prj, &contacts, "device.shown_function_text"), "Left");
+        assert_eq!(get(&prj, &contacts, "device.aux_functions"), "2");
+        assert!(get(&prj, &strip, "device.main_function").ends_with(" ×2"));
+        assert_eq!(get(&prj, &strip, "device.shown_function_text"), "Second");
+    });
+    with_lang(Lang::De, || {
+        assert_eq!(same_as_the_device_list(&prj, "German"), 2);
+        assert_eq!(get(&prj, &contacts, "device.main_function"), "(Hauptfunktion fehlt)");
+    });
+}
+
 /// The analysis with the built-in reports and the definitions of `prj`, the reports made anew for
 /// every analysis as the session makes them (so the functions of a definition have new addresses).
 fn with_defs(prj: &Project, cache: &mut QueryDb) -> Analysis {
@@ -694,10 +794,10 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("tubing", ReportRoot::Tubing, &["type", "part", "pieces"]),
         def("loops", ReportRoot::PctLoop, &["name", "devices"]),
         def("markers", ReportRoot::Marker, &["text", "count", "group"]),
-        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section"]),
+        def("connections", ReportRoot::Connection, &["key", "from", "to_device", "cross_section", "page", "to_page"]),
         def("terminals", ReportRoot::Terminal, &["strip", "side", "target", "page"]),
-        def("plug_pins", ReportRoot::PlugPin, &["plug", "pin", "target"]),
-        def("points", ReportRoot::ConnectionPoint, &["device", "point", "function", "target"]),
+        def("plug_pins", ReportRoot::PlugPin, &["plug", "pin", "target", "page"]),
+        def("points", ReportRoot::ConnectionPoint, &["device", "point", "function", "target", "page"]),
         def("cores", ReportRoot::CableCore, &["cable", "core", "source", "potential", "reserve"]),
     ]
 }
@@ -716,6 +816,7 @@ fn with_definitions(mut prj: Project) -> Project {
 fn definition_projects() -> Vec<(String, Project)> {
     let mut projects = vec![("demo".to_string(), openecraft_core::sample::demo_project()), ("bench".to_string(), openecraft_core::sample::bench_project(60, 2026))];
     projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    projects.push(("frames".to_string(), with_frames()));
     projects.into_iter().map(|(on, prj)| (on, with_definitions(prj))).collect()
 }
 
@@ -748,7 +849,7 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
     let mut seen = std::collections::BTreeSet::new();
     for (on, prj) in &definition_projects() {
         for d in defs().iter().filter(|d| !d.root.analysed()) {
-            let objects: Vec<Object> = match d.root {
+            let objects: Vec<Object> = match &d.root {
                 ReportRoot::Page => prj.pages.iter().map(|p| Object::Page(p.id)).collect(),
                 ReportRoot::Function => prj.pages.iter().flat_map(|p| &p.symbols).map(|s| Object::Function(s.id)).collect(),
                 ReportRoot::Device => prj.all_tags().into_iter().map(Object::Device).collect(),
@@ -764,17 +865,17 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                         let mut wanted: Vec<Area> = match class {
                             "project" => vec![Area::Info],
                             "device" | "function" | "page" | "cable" | "pin" | "part" => vec![Area::Pages, Area::Rest],
-                            "net" => root_areas(ReportRoot::Net).to_vec(),
-                            "plc" => root_areas(ReportRoot::PlcChannel).to_vec(),
-                            "hose" => root_areas(ReportRoot::Hose).to_vec(),
-                            "tubing" => root_areas(ReportRoot::Tubing).to_vec(),
-                            "loop" => root_areas(ReportRoot::PctLoop).to_vec(),
-                            "marker" => root_areas(ReportRoot::Marker).to_vec(),
-                            "connection" => root_areas(ReportRoot::Connection).to_vec(),
-                            "terminal" => root_areas(ReportRoot::Terminal).to_vec(),
-                            "plug_pin" => root_areas(ReportRoot::PlugPin).to_vec(),
-                            "connection_point" => root_areas(ReportRoot::ConnectionPoint).to_vec(),
-                            "cable_core" => root_areas(ReportRoot::CableCore).to_vec(),
+                            "net" => root_areas(&ReportRoot::Net).to_vec(),
+                            "plc" => root_areas(&ReportRoot::PlcChannel).to_vec(),
+                            "hose" => root_areas(&ReportRoot::Hose).to_vec(),
+                            "tubing" => root_areas(&ReportRoot::Tubing).to_vec(),
+                            "loop" => root_areas(&ReportRoot::PctLoop).to_vec(),
+                            "marker" => root_areas(&ReportRoot::Marker).to_vec(),
+                            "connection" => root_areas(&ReportRoot::Connection).to_vec(),
+                            "terminal" => root_areas(&ReportRoot::Terminal).to_vec(),
+                            "plug_pin" => root_areas(&ReportRoot::PlugPin).to_vec(),
+                            "connection_point" => root_areas(&ReportRoot::ConnectionPoint).to_vec(),
+                            "cable_core" => root_areas(&ReportRoot::CableCore).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {
@@ -844,6 +945,124 @@ fn a_definition_is_kept_by_an_unrelated_edit_and_computed_again_by_its_own() {
 }
 
 #[test]
+fn a_kept_table_is_that_of_a_fresh_run_after_every_kind_of_edit() {
+    use openecraft_analysis::report_def::run;
+    use openecraft_core::forms::{ReportColumn, ReportDef, ReportRoot};
+    use openecraft_core::model::PartRef;
+    let mut prj = with_definitions(openecraft_core::sample::demo_project());
+    let of_sets = |name: &str, root: ReportRoot, each: &str, formats: &[&str]| ReportDef {
+        name: name.into(),
+        root,
+        each: each.into(),
+        columns: formats.iter().map(|f| ReportColumn { header: f.to_string().into(), format: f.to_string(), ..Default::default() }).collect(),
+        ..Default::default()
+    };
+    prj.forms.report_defs.extend([
+        of_sets("def_places", ReportRoot::Device, "", &["device.tag", "device.main_function", "device.main_reference", "device.manufacturers"]),
+        of_sets("def_part_rows", ReportRoot::Device, "device_parts", &["device.tag", "part.number", "quantity", "part.manufacturer"]),
+        of_sets("def_pins", ReportRoot::Function, "connection_points", &["device.tag", "kind"]),
+    ]);
+    let tag = prj.all_tags()[0].clone();
+    prj.devices.entry(tag).or_default().parts.push(PartRef { number: "NEW.1".into(), count: 2, ..Default::default() });
+    let edits: [Edit; 13] = [
+        ("a part that was missing", |p| p.parts.push(openecraft_core::parts::Part { number: "NEW.1".into(), manufacturer: "Maker E5".into(), ..Default::default() })),
+        ("the order of the symbols", |p| p.pages.iter_mut().for_each(|pg| pg.symbols.reverse())),
+        ("a page name", |p| p.pages[0].name = "E5".into()),
+        ("the order of the pages", |p| p.pages.swap(0, 1)),
+        ("the format of the cross references", |p| p.xref.prefix = "//".into()),
+        ("a plot frame", |p| {
+            p.forms.frames.push(openecraft_core::frame::PlotFrame { name: "Wide".into(), columns: 20, ..Default::default() });
+            p.forms.default_frame = "Wide".into();
+        }),
+        ("the format of a property of the user", |p| {
+            p.info.creator = "Creator E5".into();
+            p.property_db.properties.iter_mut().find(|d| d.key == "user.plant").unwrap().format.text = "project.creator".into();
+        }),
+        ("the text of the wire markers", |p| p.marking.wire_text = openecraft_core::marking::WireText::Destination),
+        ("a marker material", |p| p.marking.device_material = "E5.MARK".into()),
+        ("a planned loop", |p| p.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() })),
+        ("a device description", |p| p.devices.values_mut().for_each(|d| d.description.push('x'))),
+        ("the wires", |p| p.pages.iter_mut().for_each(|pg| pg.wires.clear())),
+        ("a page less", |p| p.pages.truncate(1)),
+    ];
+    let mut cache = QueryDb::default();
+    let names: Vec<ReportId> = prj.forms.report_defs.iter().map(|d| ReportId::new(&d.name)).collect();
+    let tables = |prj: &Project, cache: &mut QueryDb, what: &str| -> Vec<_> {
+        let an = with_defs(prj, cache);
+        let made: Vec<_> = names.iter().zip(&prj.forms.report_defs).map(|(id, def)| {
+            let kept = an.report(prj, *id).unwrap();
+            assert_eq!(*kept, run(prj, &an, def).unwrap(), "{} after {what}", def.name);
+            kept
+        }).collect();
+        assert!(an.reports_undeclared().is_empty(), "{what}: {:?}", an.reports_undeclared());
+        made
+    };
+    let mut before = tables(&prj, &mut cache, "nothing");
+    let mut changed = 0;
+    for (what, edit) in edits {
+        edit(&mut prj);
+        let after = tables(&prj, &mut cache, what);
+        changed += usize::from(before.iter().zip(&after).any(|(a, b)| a != b));
+        before = after;
+    }
+    assert!(changed > 6, "the edits change tables: {changed}");
+}
+
+#[test]
+fn a_definition_and_the_device_list_follow_the_settings_of_this_computer_a_format_shows() {
+    use openecraft_core::forms::{ReportColumn, ReportDef};
+    use openecraft_core::settings::{with_levels, Levels, UNDO_STEPS};
+    let mut prj = with_definitions(openecraft_core::sample::demo_project());
+    prj.property_db.properties.iter_mut().find(|d| d.key == "user.plant").unwrap().format.text = "project.undo_steps".into();
+    prj.forms.report_defs = vec![ReportDef { name: "def_steps".into(), columns: vec![ReportColumn { header: "Steps".into(), format: "project.undo_steps".into(), ..Default::default() }], ..Default::default() }];
+    let an = with_defs(&prj, &mut QueryDb::default());
+    let with = |steps: &str, id: ReportId| with_levels(Levels { user: [(UNDO_STEPS.to_string(), steps.to_string())].into(), ..Default::default() }, || an.report(&prj, id).unwrap());
+    for id in [ReportId::new("def_steps"), ReportId::from(ReportKind::DeviceList)] {
+        let (first, again, other) = (with("4321", id), with("4321", id), with("4322", id));
+        assert!(Arc::ptr_eq(&first, &again), "kept while the settings stay");
+        let shows = |t: &openecraft_core::table::Table, text: &str| t.rows.iter().any(|r| r.iter().any(|c| c == text));
+        assert!(shows(&first, "4321") && shows(&other, "4322") && !shows(&other, "4321"), "{id:?}");
+    }
+}
+
+#[test]
+fn the_connection_list_shows_the_columns_numbered_over_the_project_as_its_function() {
+    let reports = builtin();
+    let k = ReportKind::ConnectionList;
+    let mut prj = with_frames();
+    let each = analysis(&prj, &mut QueryDb::default(), &reports).report(&prj, k).unwrap();
+    prj.forms.frames.last_mut().unwrap().column_numbering = openecraft_core::frame::ColumnNumbering::Project;
+    let an = analysis(&prj, &mut QueryDb::default(), &reports);
+    same_as_the_function(&prj, &an, &reports, &[k], "columns over the project");
+    assert_ne!(each.rows, an.report(&prj, k).unwrap().rows);
+}
+
+#[test]
+fn a_connection_definition_follows_the_connections() {
+    use openecraft_analysis::report_def::run;
+    let mut prj = openecraft_core::sample::bench_project(30, 1);
+    prj.forms.report_defs = defs();
+    let def = prj.forms.report_defs.iter().find(|d| d.name == "def_connections").unwrap().clone();
+    let id = ReportId::new("def_connections");
+    let mut cache = QueryDb::default();
+    let before = with_defs(&prj, &mut cache).report(&prj, id).unwrap();
+    assert!(!before.rows.is_empty());
+    prj.revisions.push(Default::default());
+    let an = with_defs(&prj, &mut cache);
+    assert!(Arc::ptr_eq(&before, &an.report(&prj, id).unwrap()));
+    assert_eq!(an.reports_computed(), 1);
+    for p in prj.pages.iter_mut() {
+        p.wires.clear();
+    }
+    let an = with_defs(&prj, &mut cache);
+    let after = an.report(&prj, id).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+    assert!(after.rows.len() < before.rows.len());
+    assert_eq!(*after, run(&prj, &an, &def).unwrap());
+    assert!(an.reports_undeclared().is_empty());
+}
+
+#[test]
 fn a_net_definition_follows_the_netlist() {
     use openecraft_analysis::report_def::run;
     let mut prj = openecraft_core::sample::bench_project(30, 1);
@@ -864,25 +1083,4 @@ fn a_net_definition_follows_the_netlist() {
     assert_ne!(before.rows, after.rows);
     assert_eq!(*after, run(&prj, &an, &prj.forms.report_defs[5]).unwrap());
     assert!(an.reports_undeclared().is_empty());
-}
-
-#[test]
-fn the_derived_device_properties_are_what_the_device_list_shows() {
-    use openecraft_core::properties::Object;
-    use openecraft_core::properties::get;
-    let keys = ["device.main_function", "device.shown_function_text", "device.main_reference", "device.aux_functions"];
-    let mut compared = 0;
-    for ex in openecraft_core::sample::EXAMPLES {
-        let prj = (ex.build)();
-        let an = openecraft_analysis::builtin_analysis(&prj);
-        let t = openecraft_analysis::reports::device_list_in(&prj, &an, &openecraft_core::tables::ViewUnits::new());
-        // The first row of a device holds its own values; the further ones (one per part) leave them empty.
-        for row in t.rows.iter().filter(|r| !r[1].is_empty()) {
-            let dev = Object::Device(row[0].clone());
-            let derived: Vec<String> = keys.iter().map(|k| get(&prj, &dev, k)).collect();
-            assert_eq!(derived, row[1..5].to_vec(), "{}: {}", ex.key, row[0]);
-            compared += 1;
-        }
-    }
-    assert!(compared > 50, "{compared}");
 }

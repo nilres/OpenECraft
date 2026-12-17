@@ -87,6 +87,12 @@ pub fn kind_of_symbol(key: &str) -> Option<FnKind> {
     })
 }
 
+/// A symbol with a residual current release: a residual current device or a circuit
+/// breaker with one (RCBO, whose function kind is that of the circuit breaker).
+pub fn residual_release(key: &str) -> bool {
+    kind_of_symbol(key) == Some(FnKind::ResidualCurrent) || symbols::iec::rcbo(symbols::iec_equivalent(key).unwrap_or(key))
+}
+
 // ---------------------------------------------------------------------- project
 
 /// Takes a part imported again into the project's copy of it: what the import brings
@@ -486,7 +492,7 @@ pub fn placed_functions(prj: &Project, tag: &str) -> Vec<(FnKind, Vec<String>, u
 fn all_placed_functions<'a>(prj:&'a Project,tag:Option<&str>)->Vec<(&'a str,FnKind,Vec<String>,u64)> {
     let mut v=Vec::new();
     for pg in &prj.pages {
-        for s in pg.symbols.iter().filter(|s|tag.is_none_or(|tag|s.tag==tag)) {
+        for s in pg.symbols.iter().filter(|s|!s.is_placement() && tag.is_none_or(|tag|s.tag==tag)) {
             if prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {continue;}
             if let Some(k) = placed_kind(prj, &s.sym) {
                 v.push((s.tag.as_str(),k, s.pins.clone(), s.id));
@@ -596,7 +602,7 @@ pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) ->
     let mut placed: Vec<(usize, usize)> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == tag {
+            if s.tag == tag && !s.is_placement() {
                 placed.push((pi, si));
             }
         }
@@ -640,7 +646,7 @@ pub fn main_kind(prj: &Project, tag: &str) -> Option<FnKind> {
         .iter()
         .flat_map(|pg| pg.symbols.iter())
         .filter(|s| s.tag == tag)
-        .find(|s| prj.symbol(&s.sym).map(|d| matches!(d.func, Func::Main { .. })).unwrap_or(false))
+        .find(|s| prj.symbol(&s.sym).map(|d| matches!(s.func(&d), Func::Main { .. })).unwrap_or(false))
         .and_then(|s| kind_of_symbol(&s.sym))
 }
 

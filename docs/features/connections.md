@@ -140,8 +140,13 @@ including counts, free cores, conflicts and ordered wire/core candidates.
 A connection definition point on a wire sets
 number, colour and cross-section of the whole connection and the core of its wire; a
 cable definition line drawn across wires makes them cores of a cable (new cable with
-numbered cores, or a chosen one). The check reports points beside wires, contradicting
-or not applied points, and lines of unknown cables.
+numbered cores, or a chosen one). A point stays on its piece of the wire when the wire
+is moved, stretched, bent, rerouted, split by an inserted symbol or joined with a wire in line.
+The number is read from the point, so it holds through these edits; a number typed for
+the connection is the point's too, and automatic numbers written over those set by hand
+take them off the points. The check reports contradicting points and lines of
+unknown cables; the check *Definition points on no line* (`orphan_definition_point`)
+reports points beside wires.
 
 ## Connection symbols: T-junctions, corners, crossings and bridges
 
@@ -286,7 +291,8 @@ it is placed. By default it gets its identifying letters and the next number of 
 structure (`-K1`, `-K2`). With *Tag new devices by format* the tag follows a format
 that may name where the device is placed: `{letter}{page:2}.{column}{row}` gives
 `-Q09.2B` to a breaker on page 9 in column 2, row B (`{page:2}` writes at least two
-digits). A format can be set per identifying letter, a second device in the same
+digits; `{column}` is the column the strip shows, continued over the project or the
+structure when the plot frame numbers its columns so). A format can be set per identifying letter, a second device in the same
 place gets `.2`, and with `{n}` the counter counts per place. Contacts and other
 functions of a device keep its tag; moving a device never changes it, *Device
 numbering…* starts from the same format and brings the tags in line with their places

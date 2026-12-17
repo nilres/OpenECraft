@@ -44,8 +44,9 @@ pub fn builtin() -> Vec<Check> {
         entry("duct_fill", tr_const!("Duct fill levels"), |prj, an| check_duct_fill(prj, &an.duct_fill)),
         entry("climate", tr_const!("Enclosure climate"), |prj, _| check_climate(prj)).local(),
         reading("temperature_rise", tr_const!("Temperature-rise verification (IEC 61439-1)"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::climate::rise::problems(prj)),
-        Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page { kind: *k, ..Default::default() }).collect(), ..Project::default() })).local(),
+        Check::declared("enclosure_models", tr_const!("Maker's enclosure models"), |prj| (prj.layout.enclosures.clone(), prj.parts.clone(), prj.pages.iter().map(|pg| pg.kind).collect::<Vec<_>>()), |(enclosures, parts, kinds)| check_enclosure_models(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, parts: parts.clone(), pages: kinds.iter().map(|k| openecraft_core::model::Page::new(0, "1", "", *k)).collect(), ..Project::default() })).local(),
         entry("connection_definitions", tr_const!("Connection definitions"), |prj, an| openecraft_core::conndef::problems(prj, &an.open)),
+        reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
@@ -95,7 +96,7 @@ pub fn builtin() -> Vec<Check> {
         reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
         reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
-        entry("translations", tr_const!("Project languages"), |prj, _| check_translations(prj)),
+        Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
         reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
@@ -175,7 +176,7 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
             i
         })
     });
-    let mut issues = openecraft_core::checks::apply_settings(prj, found.collect());
+    let mut issues = openecraft_core::checks::apply_settings(prj, openecraft_core::frame::with_column_offsets(prj, || found.collect()));
     issues.sort_by_key(|i| i.severity);
     issues
 }
@@ -212,13 +213,15 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
         // first of items sharing an id is the one named (collected backwards, it is kept).
         let symbols: HashMap<u64, &SymbolInst> = page.symbols.iter().rev().map(|s| (s.id, s)).collect();
         let wires: HashMap<u64, &Wire> = page.wires.iter().rev().map(|w| (w.id, w)).collect();
+        let numbers = openecraft_core::wirenum::wire_numbers(prj, open, Some(page_i));
+        let number_of = |w: &Wire| numbers.get(&w.id).cloned().unwrap_or_default();
         let first_text: HashMap<(u64, bool), usize> = d.texts.iter().enumerate().rev().map(|(i, t)| ((t.owner, t.symbol), i)).collect();
         let wire = |(owner, symbol): (u64, bool)| if symbol { None } else { wires.get(&owner).copied() };
         // A symbol by its tag (an interruption point by its name), a wire by its number, any
         // other item by the text it draws; one without any by where the text is.
         let name = |(owner, symbol): (u64, bool), text: Option<usize>, at: P| {
             let tag = symbols.get(&owner).filter(|_| symbol).map(|s| if s.tag.is_empty() { s.label.clone() } else { s.tag.clone() });
-            let number = wire((owner, symbol)).map(|w| w.number.clone());
+            let number = wire((owner, symbol)).map(number_of);
             let drawn_text = text.or_else(|| first_text.get(&(owner, symbol)).copied()).map(|i| quoted(&d.texts[i].text));
             tag.into_iter().chain(number).chain(drawn_text).find(|n| !n.is_empty()).unwrap_or_else(|| openecraft_core::frame::reference(prj, page_i, at))
         };
@@ -231,7 +234,7 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
             let i = match f.clash {
                 Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, name(f.other, f.other_text, t.at)),
                 Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on the symbol {}", this, name(f.other, None, t.at)),
-                Clash::Line => match wire(f.other).map(|w| w.number.as_str()) {
+                Clash::Line => match wire(f.other).map(number_of).as_deref() {
                     Some("") => issue!(Severity::Warning, at, "A text of {} lies on a wire at {}", this, place),
                     Some(number) => issue!(Severity::Warning, at, "A text of {} lies on wire {}", this, number),
                     None => issue!(Severity::Warning, at, "A text of {} lies on a line at {}", this, place),
@@ -319,16 +322,22 @@ fn check_foreign_keys(keys: &[(String, String, u64)]) -> Vec<Issue> {
     keys.iter().map(|(system, foreign, _)| openecraft_core::issue!(Severity::Info, None, "The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it", foreign, system)).collect()
 }
 
+/// The number of project text lines without a translation, for each target language: all the
+/// `translations` check reads, so that an edit that changes none of them leaves its issues. The source
+/// language misses nothing, also when it is still among the targets (`translation::missing`).
+fn untranslated(prj: &Project) -> Vec<(String, usize)> {
+    let lines = openecraft_core::translation::source_lines(prj);
+    let targets = prj.languages.targets.iter().filter(|l| **l != prj.languages.source);
+    targets.map(|l| (l.clone(), lines.iter().filter(|line| prj.languages.lookup(line, l).is_none()).count())).collect()
+}
+
 /// Project texts without a translation into a target language.
-fn check_translations(prj: &Project) -> Vec<Issue> {
-    let mut v = Vec::new();
-    for lang in &prj.languages.targets {
-        let n = openecraft_core::translation::missing(prj, lang).len();
-        if n > 0 {
-            v.push(openecraft_core::issue!(Severity::Info, None, "{} texts are not translated into {}", n, openecraft_core::translation::language_name(lang)));
-        }
-    }
-    v
+fn check_translations(counts: &[(String, usize)]) -> Vec<Issue> {
+    counts
+        .iter()
+        .filter(|(_, n)| *n > 0)
+        .map(|(lang, n)| openecraft_core::issue!(Severity::Info, None, "{} texts are not translated into {}", n, openecraft_core::translation::language_name(lang)))
+        .collect()
 }
 
 /// Project check ("Prüfläufe"): finds typical engineering mistakes.
@@ -358,7 +367,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             let mut pins: Option<Vec<String>> = None;
             for l in &dev.others {
                 let s = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id);
-                let func = s.and_then(|s| prj.symbol(&s.sym)).map(|d| d.func);
+                let func = s.and_then(|s| prj.symbol(&s.sym).map(|d| s.func(&d)));
                 if let Some(s) = s.filter(|_| !matches!(func, Some(Func::Plug(_)))) {
                     // Terminals by their key: the levels of one block are terminals of their own.
                     let designation = match func {
@@ -441,7 +450,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 continue; // reported by the fluid check
             }
             // A free clamp beside a wired one on the same side of a terminal is no open end.
-            if let Some(def) = prj.symbol(&s.sym).filter(|d| d.func == Func::Terminal && pin < d.pins.len()) {
+            if let Some(def) = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len()) {
                 if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
                     continue;
                 }
@@ -463,7 +472,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
 fn check_function_parts(prj: &Project) -> Vec<Issue> {
     let mut issues = Vec::new();
     for (pi, page) in prj.pages.iter().enumerate() {
-        for s in &page.symbols {
+        for s in page.symbols.iter().filter(|s| !s.is_placement()) {
             if let Some(number) = s.values.get("function.part_number") {
                 if s.selected_part_number(prj).is_none() {
                     issues.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: selected part {} is no longer assigned to this device", s.tag, number));
@@ -550,7 +559,7 @@ fn check_layout(prj: &Project) -> Vec<Issue> {
 fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
     const EDGE: f32 = 12.0;
     let mut v = Vec::new();
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| pg.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         let area = openecraft_core::frame::of_page(prj, pi).area();
         let at_edge = |x: f32| x - area.min.x <= EDGE || area.max.x - x <= EDGE;
         for (id, q) in openecraft_core::netlist::open_wire_ends(prj, pg).into_iter().filter(|(_, q)| !at_edge(q.x)) {
@@ -636,15 +645,17 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     // Wire numbers: one per connection (or wire), not shared by different potentials.
     let mut by_number: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
+    let points = openecraft_core::conndef::Index::all(prj);
     for net in openecraft_core::wirenum::units(prj, open) {
-        let numbers = openecraft_core::wirenum::numbers_of(prj, &net);
+        let numbers = openecraft_core::wirenum::numbers_in(prj, &points, &net);
         let at = net.wires.first().copied();
         if numbers.len() > 1 {
             v.push(openecraft_core::issue!(Severity::Warning, at, "Different wire numbers in one connection: {}", numbers.join(", ")));
         }
         let potential = net.pins.first().and_then(|p| nl.pin_net.get(&(prj.pages[p.page].symbols[p.sym].id, p.pin)).copied());
-        if let (Some(n), Some(pot)) = (numbers.first(), potential) {
-            by_number.entry(n.clone()).or_default().insert(pot);
+        let number = openecraft_core::wirenum::number_in(prj, &points, &net);
+        if let Some(pot) = potential.filter(|_| !number.is_empty()) {
+            by_number.entry(number).or_default().insert(pot);
         }
     }
     for (number, pots) in by_number.iter().filter(|(_, p)| p.len() > 1) {
@@ -674,9 +685,9 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     }
     if !prj.potentials.is_empty() {
         let mut undefined: BTreeMap<String, (usize, u64)> = BTreeMap::new();
-        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for s in &pg.symbols {
-                let pot = prj.symbol(&s.sym).map(|d| d.func == Func::Potential).unwrap_or(false);
+                let pot = prj.symbol(&s.sym).map(|d| s.func(&d) == Func::Potential).unwrap_or(false);
                 if pot && !s.label.is_empty() && prj.potential(&s.label).is_none() {
                     undefined.entry(s.label.clone()).or_insert((pi, s.id));
                 }
@@ -990,7 +1001,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
     for c in conns {
         for (end, far) in [(c.a, c.b), (c.b, c.a)] {
             let s = &prj.pages[end.page].symbols[end.sym];
-            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| d.func) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
+            if s.tag.is_empty() || prj.symbol(&s.sym).map(|d| s.func(&d)) != Some(Func::Terminal) || clamp_at(prj, end).is_some() {
                 continue;
             }
             wires.entry((end.page, end.sym, end.pin)).or_default().push(pin_designation(prj, far));

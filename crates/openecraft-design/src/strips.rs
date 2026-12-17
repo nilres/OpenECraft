@@ -24,7 +24,7 @@ pub struct Terminal {
 }
 
 fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
-    prj.symbol(&s.sym).map(|d| d.func) == Some(Func::Terminal)
+    prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal)
 }
 
 /// The most spare terminals a strip can have.
@@ -58,19 +58,24 @@ pub fn strip_tags(prj: &Project) -> Vec<String> {
     v
 }
 
-/// Terminals of a strip in strip order: the stored order, a terminal not listed in it
+/// The terminal a symbol is, on any page; none for another symbol.
+pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
+    let s = prj.pages.get(page)?.symbols.get(sym).filter(|s| is_terminal(prj, s))?;
+    let level = s.own_level().or_else(|| prj.strips.get(&s.tag).and_then(|d| d.levels.get(&s.label)).copied()).unwrap_or(1).max(1);
+    Some(Terminal { page, sym, id: s.id, label: s.label.clone(), level, key: s.terminal_key() })
+}
+
+/// Terminals of a strip on the analysed pages in strip order: the stored order, a terminal not listed in it
 /// placed by designation among the listed ones ([`manual_rank`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     let mut v = Vec::new();
-    let data = prj.strips.get(strip);
     for (pi, pg) in prj.pages.iter().enumerate() {
-        if pg.kind != PageKind::Schematic {
+        if !prj.analysed(pg) {
             continue;
         }
         for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == strip && is_terminal(prj, s) {
-                let level = s.own_level().or_else(|| data.and_then(|d| d.levels.get(&s.label)).copied()).unwrap_or(1).max(1);
-                v.push(Terminal { page: pi, sym: si, id: s.id, label: s.label.clone(), level, key: s.terminal_key() });
+            if s.tag == strip {
+                v.extend(terminal_at(prj, pi, si));
             }
         }
     }
@@ -1094,4 +1099,56 @@ pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
         }
     }
     v
+}
+
+/// A device is a terminal strip: it has terminals and no main function.
+pub fn is_strip(prj: &Project, tag: &str) -> bool {
+    let funcs = || prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).filter_map(|s| prj.symbol(&s.sym).map(|d| (s.func(&d), s.box_role)));
+    !funcs().any(|(f, role)| matches!(f, Func::Main { .. }) && role == DeviceBoxRole::Device) && funcs().any(|(f, _)| matches!(f, Func::Terminal))
+}
+
+/// Terminals of `number` placed one by one in the panel layout that the strip layout does not draw.
+fn undrawn_panel_terminals(prj: &Project, tag: &str, number: &str, layout: &[Element]) -> usize {
+    // A terminal placed by hand is named by its block, also one without a terminal on level 1.
+    let blocks = layout.iter().filter_map(|e| match &e.kind {
+        ElementKind::Terminal(l) | ElementKind::Spare(l) => Some(l.as_str()),
+        _ => None,
+    });
+    let drawn: std::collections::BTreeSet<_> = layout.iter().flat_map(|e| e.designations()).chain(blocks).collect();
+    prj.layout.enclosures.iter().flat_map(|e| &e.items)
+        .filter(|i| i.kind == crate::model::panel::ItemKind::Device && i.tag == tag && i.part == number && !i.terminal.is_empty() && !drawn.contains(i.terminal.as_str()))
+        .map(|i| i.terminal.as_str())
+        .collect::<std::collections::BTreeSet<_>>()
+        .len()
+}
+
+/// The parts a device is made of and how many of each, as the bill of materials counts
+/// them: a terminal strip (`strip`, see [`is_strip`]) its terminal parts as often as its
+/// layout uses them, its end brackets, end plates and jumpers (busbars in metres), other
+/// devices each part once, times its count. `physical` names the parts an item or an
+/// enclosure stands for already (left out unless the count is for the whole device).
+pub fn device_parts(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&str) -> bool) -> Vec<(String, f32)> {
+    let Some(data) = prj.devices.get(tag) else { return Vec::new() };
+    let mut out: Vec<(String, f32)> = Vec::new();
+    let layout = if strip { strip_layout(prj, tag) } else { Vec::new() };
+    let jumpers = if strip { strip_jumpers(prj, tag) } else { Vec::new() };
+    let mut accessories: Vec<&str> = layout.iter().filter(|e| matches!(e.kind, ElementKind::EndBracket | ElementKind::EndPlate)).map(|e| e.part.as_str()).collect();
+    accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty() && j.kind != JumperKind::Busbar).map(|j| j.part.as_str()));
+    for j in jumpers.iter().filter(|j| !j.part.is_empty() && j.kind == JumperKind::Busbar) {
+        out.push((j.part.clone(), j.length / 1000.0));
+    }
+    out.extend(accessories.iter().map(|p| (p.to_string(), 1.0)));
+    for r in data.parts.iter().filter(|r| r.quantity() > 0 && (r.total || !accessories.contains(&r.number.as_str()))) {
+        if !r.total && physical(&r.number) {
+            continue;
+        }
+        // Terminal parts as often as the strip layout uses them (PE terminals their own part), other parts once.
+        let used = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.part == r.number).count() + undrawn_panel_terminals(prj, tag, &r.number, &layout);
+        let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(is_terminal_part);
+        let per_device = if r.total { 1 } else if used > 0 || terminal_part { used } else { 1 };
+        if per_device > 0 {
+            out.push((r.number.clone(), (per_device * r.quantity() as usize) as f32));
+        }
+    }
+    out
 }

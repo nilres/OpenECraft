@@ -41,6 +41,25 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   y lo que sigue a un cambio (las páginas de informe que siguen al proyecto, los archivos de una
   carpeta de proyecto, en el editor el análisis y el dibujo) sigue una vez, tras el último comando.
   Si un comando falla, se revierte todo el lote y el error indica el paso, contado desde 0.
+- **Ejecuciones sin supervisión:** `run_script` ejecuta los mismos pasos en varios proyectos
+  uno tras otro: `--files "a.oec;b.oecproj"` o `--folder <carpeta>` (con sus subcarpetas) los
+  elige, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
+  o `--script <archivo>.json` (una lista de pasos, o un objeto con `steps`) da los pasos. Un
+  paso puede ser cualquier comando o herramienta de esta lista, también `save_project` y
+  `export`; `{project}` en un valor es el nombre de archivo del proyecto sin su extensión
+  (`"path": "out/{project}.pdf"`). Cada proyecto se abre en una sesión propia, los pasos se
+  ejecutan en él y se vuelve a escribir; `--dry_run` no escribe ningún proyecto (tampoco una
+  carpeta de proyecto) y rechaza `save_project`. La respuesta tiene un resultado por proyecto
+  (`ok`, las respuestas de los pasos y, en caso de fallo, el error, su `code` y el `step`,
+  contado desde 0, `write` para la escritura del proyecto, o ninguno si el proyecto no se abrió)
+  y su registro, que `--output <carpeta>` también escribe como `<archivo de proyecto>.log`, bajo
+  su ruta en `--folder`. Tras un paso que falla el proyecto no se vuelve a escribir; lo que un
+  paso anterior escribió por sí mismo, como `save_project`, se queda. Una carpeta omite los
+  archivos comprimidos, las carpetas ocultas y los originales conservados de proyectos
+  actualizados (`.bak`). La ejecución se detiene en el primer proyecto que falla y lista los
+  demás como `skipped`, salvo con `--on_error continue`. Si un proyecto falló, la línea de
+  comandos termina con el código de salida 1 y escribe la respuesta, tras una línea que cuenta
+  los fallos, en stderr.
 - **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior se
   abre y se lee como cualquier otro, convertido en memoria; no se escribe nada. Solo se
   sobrescribe con consentimiento: `open_project --upgrade`, o `save_project --upgrade`,
@@ -90,6 +109,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   el nombre de una incluida ocupa su lugar. `new_project --edit` abre una plantilla en
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
+- **Ajustes del usuario**: `project.identity` es el nombre escrito como creador de un
+  proyecto nuevo, como autor de una revisión nueva y de los comentarios, marcas y
+  aprobaciones, y el nombre que se compara con los aprobadores, mientras no se conozca
+  ningún nombre del servidor de proyectos: un nombre que el servidor conoce (el usuario del proyecto compartido abierto, el llamante
+  que nombra un servidor detrás de Cloudflare Access, el usuario con la sesión iniciada,
+  un nombre de usuario escrito para el servidor) firma primero, luego `project.identity`,
+  luego el nombre de la cuenta o el creador del proyecto. Una plantilla abierta para
+  editarla no la firma nadie. `project.undo_steps` son los pasos de deshacer que se
+  guardan (200 sin valor, de 1 a 10.000, también por proyecto): un límite nuevo se
+  aplica en el cambio siguiente y cuando se cambia el ajuste, deshacer y rehacer no
+  descartan ningún paso. `project.recent_projects` son las entradas no fijadas de la
+  lista de proyectos recientes (12 sin valor, de 0 a 100); mientras un archivo de
+  ajustes no se pueda leer, la lista no se acorta. Los valores fuera del rango se
+  rechazan al fijarlos (también en `import_settings`); en un archivo de ajustes se
+  llevan al rango, con una nota, y un número entero escrito como `50.0` se lee como
+  `50`. Son ajustes de los niveles de abajo: `set_setting_level --level user --key
+  identity --value "J. Doe"` guarda uno para cada proyecto, y *Ajustes › General* del
+  editor escribe el mismo archivo. `project.identity` y `project.recent_projects` son
+  ajustes de este equipo: `set_setting` los rechaza para el proyecto y
+  `set_project_defaults` los nombra en `skipped` con el motivo. `project.identity` solo
+  se lee del archivo de ajustes del usuario: un archivo de la empresa o del puesto de
+  trabajo que lo contenga recibe una nota, y `set_setting_level` lo rechaza allí. El
+  editor muestra al iniciar las notas de la lectura de los archivos de ajustes.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que
@@ -100,14 +142,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` en la carpeta de datos del usuario, `settings/workstation.json` en su
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
-  proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos);
-  `project.reopen_last_project` y `project.reopen_last_page` hacen que el editor vuelva
-  a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
+  proyecto nunca los guarda. Los ajustes son `project.warn_moved` (un aviso
+  por línea en lugar de reconectar los dispositivos movidos),
+  `project.reopen_last_project`, `project.reopen_last_page` y `project.reopen_dialogs`, que
+  hacen que el editor vuelva a abrir al iniciar el proyecto de la última sesión, en la
+  última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
-  abierto, y `set_setting` los rechaza); otros del cuadro de ajustes
-  seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
+  cuadro de ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
+- **Espacios de trabajo**: los espacios de trabajo guardados del editor van a un archivo
+  con *Ver › Espacios de trabajo › Exportar espacios de trabajo…* y vuelven en otro
+  equipo con *Importar espacios de trabajo…* (un nombre en uso recibe un número). La
+  línea de comandos trabaja sobre un archivo así sin proyecto: `list_workspaces --path
+  ws.json` los lista con su espacio de trabajo integrado y su descripción,
+  `workspace_save --path ws.json --name PLC --builtin panel --description "PLC work"`
+  guarda un espacio de trabajo con la disposición de uno integrado (también sobre uno
+  del archivo, cuya descripción se conserva), `copy_workspace`, `delete_workspace`,
+  `import_workspaces --workspaces other.json --conflict refuse|rename` y `export_workspaces
+  --output out.json --names "PLC, Review"` los copian, quitan, combinan y eligen, y
+  `workspace_open --path ws.json --name PLC` entrega uno al editor de este equipo, que lo
+  abre en su próximo inicio y lo conserva como espacio de trabajo guardado. En el
+  editor, `workspace_open` y `workspace_save` también son comandos de la línea de
+  comandos de la barra de estado.
 - **Números de elemento**: cada elemento de biblioteca suministrado tiene un número según
   el esquema de numeración de su tipo (disciplina, zona, categoría, grupo, puntos de conexión,
   definición, símbolo y variante en un símbolo, `1.10.20.10.2.0.1.A` para el contacto
@@ -142,11 +199,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
-  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos, al diccionario y a los archivos de orden de los tipos en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos, del diccionario y de los archivos de orden (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) y conserva sus demás líneas. Un `.gitignore` que ya esté en la carpeta recibe las de `/journal/` y `/backup.oecz` que le falten y conserva sus demás líneas; `.cache/` contiene un `.gitignore` propio que deja fuera todo lo que hay en ella. Límites: los archivos de un cambio se escriben
+  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos, al diccionario y a los archivos de orden de los tipos en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos, del diccionario y de los archivos de orden (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) y conserva sus demás líneas. Un `.gitignore` que ya esté en la carpeta recibe las de `/journal/` y `/backup.oecz` que le falten y conserva sus demás líneas; `.cache/` contiene un `.gitignore` propio que deja fuera todo lo que hay en ella. Un cambio que añade, cambia, renombra o elimina un elemento de biblioteca añade una línea de revisión a `history/<client>/<date>-<copy>-<session>.jsonl` (se versiona): el ID, la clave y el nuevo hash del elemento, el hash que sustituyó (`prev`; al eliminar, el nuevo hash es `null`), la hora (UTC), el autor (el ajuste `project.identity`, si no el nombre de inicio de sesión; `--author` para una llamada), la interfaz y el comando. `<copy>` es un nombre aleatorio de la copia de trabajo, guardado en el registro de este ordenador por proyecto y carpeta con el número de su última línea; el editor escribe un segmento por sesión, la línea de comandos y MCP uno por copia de trabajo, día y rama de git (`cli-<branch>`, leída en cada escritura, de modo que un servidor que sigue abierto sigue un `git switch`), de modo que las fusiones de `history/` nunca tienen conflictos. Los archivos de los elementos quedan como están. Una carpeta nueva de `save_project --path` y de `convert_project` empieza sin historial. `library_history` muestra cada elemento de biblioteca con su hash, su fecha de cambio (la hora de su última revisión con su hash actual) y su número de revisiones, o con `--kind` y `--key` las revisiones de un elemento, en el orden de su cadena (los hashes anteriores, luego el número dentro de una copia de trabajo, la hora solo entre revisiones no enlazadas de dos copias de trabajo); un elemento cuyo hash no es el de ninguna de sus revisiones se indica como cambiado fuera del historial (por una versión anterior, el controlador de fusión o a mano) hasta que su próximo cambio lo vuelve a enlazar, y `check` de una carpeta de proyecto avisa de tales elementos y de las líneas de `history/` que no se pudieron leer o proceden de una versión más reciente, que se omiten. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
-  hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
+  hashes de los archivos en `journal/folded.json` (fuera de git, como `journal/history.lock`, que se mantiene mientras se escribe una línea de revisión; un bloqueo de más de 30 s lo dejó un programa que se detuvo y se toma, lo que la respuesta indica en su `warning`). `open_project` comprueba
   los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
   versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Lo mismo
   ocurre con un elemento que una fusión con una rama de una versión anterior dejó en dos
@@ -164,7 +221,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivos de proyecto, `backup.oecz`, sustituida en el primer cambio de un día posterior;
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
-  recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio lee los archivos y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+  recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio, como la que sigue a un git checkout o pull, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
 - **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
   artículos que nada nombra, identificadores de estructura y códigos de página que
   nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
@@ -505,7 +562,13 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene; no lee ni escribe archivos para el agente. Las herramientas que deja al
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene; no lee ni escribe archivos para el agente. También dirige el editor:
+`open_page` abre una página por nombre, por equipo (la página de su función principal) o por
+posición, `set_selection` selecciona elementos o las funciones de un equipo en ella en lugar de la selección (nada: ninguno),
+`get_selection` y `show_items` dicen y muestran lo que mira el usuario, y `preview` dibuja la
+página como SVG con las opciones `black_white`, `centre_view` (alrededor de la selección),
+`invisible_objects` (capas que no se imprimen) y `cross_references` (`false` las omite); el
+servidor sobre un archivo de proyecto también ofrece `preview`, con `page`. Las herramientas que deja al
 servidor sobre un archivo de proyecto (`new_project`, `open_project`, `save_project`, las
 herramientas `parts_…` y `vault_…` y las que leen archivos) las nombran `find_tools` y
 `describe_tool` con el motivo: el proyecto se abre y se guarda en el editor.

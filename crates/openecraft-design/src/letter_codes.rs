@@ -113,7 +113,7 @@ pub static SYMBOLS: &[(&str, &[&str])] = &[
     ("relay", &["coil", "coil_on", "coil_off", "coil_on_off", "coil_clock", "counter_preset", "counter_pulse", "counter_reset", "nfpa_coil", "nfpa_tr_coil", "relay_grid_protection", "temp_controller"]),
     ("contactor", &["sl_contactor"]),
     ("circuit_breaker", &["cb3", "cb4", "nfpa_cb1", "nfpa_cb3", "sl_cb", "coil_motor_operator"]),
-    ("miniature_circuit_breaker", &["cb1", "cb2"]),
+    ("miniature_circuit_breaker", &["cb1", "cb2", "rcbo1n", "rcbo2", "rcbo3n", "rcbo4"]),
     ("motor_protection", &["mps3", "sl_mps"]),
     ("overload_relay", &["ol3", "sl_ol", "nfpa_ol"]),
     ("fuse", &["fuse", "fuse2", "fuse3", "nfpa_fuse", "sl_fuse"]),
@@ -565,10 +565,10 @@ fn classify(prj: &Project, only: Option<&str>) -> BTreeMap<String, Classified> {
         for s in pg.symbols.iter().filter(|s| wanted(&s.tag)) {
             first.entry(&s.tag).or_insert((pi, s.id));
             let Some(def) = prj.symbol(&s.sym) else { continue };
-            if def.func == Func::Aux(ContactKind::MainNo) {
+            if s.func(&def) == Func::Aux(ContactKind::MainNo) {
                 main_contacts.insert(&s.tag);
             }
-            let rank = match def.func {
+            let rank = match s.func(&def) {
                 Func::Main { .. } => 0,
                 Func::Plc | Func::Terminal | Func::Plug(_) => 1,
                 Func::Overview => 2,

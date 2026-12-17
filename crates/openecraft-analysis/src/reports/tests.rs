@@ -498,6 +498,21 @@ fn board_overview_lists_the_devices_of_each_board() {
     assert!(keywords(ReportKind::BoardOverview).contains(&"Panel schedule"));
 }
 
+/// An RCBO drawn with its own symbol is one without a residual current function in
+/// its part; it protects its own circuit, so no other device is named for it.
+#[test]
+fn board_overview_names_an_rcbo_by_its_symbol() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym("rcbo1n", 100.0, 40.0, "+UV1-F1", "");
+    k.wire((l1, ""), (f1, "1"));
+    k.part("+UV1-F1", FnKind::Breaker2, "1 N 2 N'", |p| p.current = "16 A".into());
+    let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+    let row = t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap();
+    assert_eq!((row[2].as_str(), row[5].as_str()), ("RCBO", ""));
+}
+
 /// The part says what the board overview shows: its tech data `Arc fault detection: yes`
 /// (or its description for parts without it) and `Distribution board overview: Show |
 /// Hide`, which the device property overrides.
@@ -653,4 +668,27 @@ fn the_bom_shows_the_part_data_its_forms_name() {
     assert_eq!(forms::unknown_columns(&form, &bom), ["Lagerort"]);
     // "Artikelnummer" is the German name of its own part number column.
     assert_eq!(forms::find_column(&bom.headers, "Artikelnummer"), Some(3));
+}
+
+/// The number of a definition point on a second potential is found although no wire has it.
+#[test]
+fn a_number_of_a_point_is_checked_against_the_other_potentials() {
+    let mut prj = demo_project();
+    let (open, bridged) = (Netlist::build(&prj, false), Netlist::build(&prj, true));
+    let pot = |n: &openecraft_core::netlist::Net| {
+        let p = n.pins[0];
+        bridged.pin_net[&(prj.pages[p.page].symbols[p.sym].id, p.pin)]
+    };
+    let mut nets = open.nets.iter().filter(|n| !n.wires.is_empty() && !n.pins.is_empty());
+    let first = nets.next().unwrap().clone();
+    let other = nets.find(|n| pot(n) != pot(&first)).unwrap().clone();
+    let (pi, line) = other.wires[0];
+    openecraft_core::wirenum::set(&mut prj, &first, "Q77", true);
+    assert!(find(&messages(&prj), "Wire number Q77 is used").is_none());
+    let w = prj.pages[pi].wires.iter().find(|w| w.id == line).unwrap();
+    let (pos, id) = (w.point_at(0.5), prj.next_id + 1);
+    let mut cd = openecraft_core::model::ConnDef { id, pos, line, number: "Q77".into(), ..Default::default() };
+    cd.bind(&prj.pages[pi].wires);
+    prj.pages[pi].conn_defs.push(cd);
+    assert!(find(&messages(&prj), "Wire number Q77 is used for 2 different potentials").is_some());
 }

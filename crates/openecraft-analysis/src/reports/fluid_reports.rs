@@ -1,7 +1,7 @@
 //! Fluid reports: fluid netlist, hose configuration, tubing / piping list, fluid
 //! device groups and the electro-fluid cross reference.
 
-use super::{text_value, Table, Value};
+use super::Table;
 use openecraft_core::electrofluid;
 use openecraft_core::fluid::{self, length_text};
 use openecraft_core::index::Index;
@@ -73,19 +73,18 @@ pub(super) fn configuration(prj: &Project, open: &Netlist) -> Table {
     t
 }
 
-/// The cells of a row of the tubing list, each with its property name in a report definition;
-/// `pieces`, `bends` and `length` (cut lengths in metres, empty when none is set) are numbers.
-pub(crate) fn tubing_cells(m: &fluid::Tubing) -> [(&'static str, Value); 8] {
+/// The cells of a row of the tubing list, the first properties of its row in a report definition.
+pub(crate) fn tubing_cells(m: &fluid::Tubing) -> [String; 8] {
     let fittings: Vec<String> = m.fittings.iter().map(|(f, n)| format!("{n}× {f}")).collect();
     [
-        ("type", text_value(m.line.title())),
-        ("size", text_value(&m.size)),
-        ("medium", text_value(m.medium.title())),
-        ("part", text_value(&m.part)),
-        ("pieces", Value::Num(m.pieces as f64)),
-        ("length", if m.length > 0.0 { Value::Num(f64::from(m.length)) } else { Value::Empty }),
-        ("bends", Value::Num(m.bends as f64)),
-        ("fittings", text_value(&fittings.join(", "))),
+        m.line.title().into(),
+        m.size.clone(),
+        m.medium.title().into(),
+        m.part.clone(),
+        m.pieces.to_string(),
+        length_text(m.length),
+        m.bends.to_string(),
+        fittings.join(", "),
     ]
 }
 

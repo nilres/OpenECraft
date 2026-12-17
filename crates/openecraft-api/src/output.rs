@@ -4,7 +4,7 @@
 //! of the editor alike. Where a result goes to a file the
 //! front end writes it ([`Files`]): the command line to disk, the editor not at all.
 
-use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, section_id};
+use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, report_named, section_id};
 use crate::builtin::tables::{kind, KIND};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
@@ -151,6 +151,21 @@ pub static TOOLS: &[Tool] = &[
         needs_project: true,
         effect: Effect::Change,
         run: export,
+    },
+    Tool {
+        name: "preview",
+        help: tr_const!("Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)"),
+        params: &[
+            optional("page", Kind::Str, tr_const!("Page (in the editor: default the page shown)")),
+            optional("ids", Kind::Ids, tr_const!("Items drawn selected, which centre_view shows (in the editor: default the selection)")),
+            optional("black_white", Kind::Bool, tr_const!("Black on white, as printed in black and white")),
+            optional("centre_view", Kind::Bool, tr_const!("Only the area around the items, in the middle")),
+            optional("invisible_objects", Kind::Bool, tr_const!("Also the items of layers that are not printed")),
+            optional("cross_references", Kind::Bool, tr_const!("The cross references (default: shown)")),
+        ],
+        needs_project: true,
+        effect: Effect::Read,
+        run: preview,
     },
     Tool {
         name: "add_page",
@@ -605,11 +620,15 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
 
 fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let id = report_id(plugins, Some(prj), a.req("kind"))?;
+    let reports = plugins.reports_of(prj);
+    let r = report_named(&reports, a.req("kind"))?;
+    let (id, title) = (openecraft_core::model::ReportId::new(&r.name), text(&r.title).to_string());
     let mut an = Analysis::build(prj);
-    an.set_reports(plugins.reports_of(prj));
-    let title = plugins.report_of(prj, id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title());
+    an.set_reports(reports);
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
+    if table.failed {
+        return Err(table.rows.into_iter().flatten().collect::<Vec<_>>().join(" "));
+    }
     let mut unknown: Vec<String> = Vec::new();
     let form = a.str("scheme").map(|name| prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).map(|s| &s.form).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))).transpose()?;
     // Without a scheme: the report's columns, without the part data only schemes show.
@@ -713,6 +732,27 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
         }
     }
     Ok(out.into_iter().map(|(k, v)| (k, v.trim().to_string())).collect())
+}
+
+fn preview(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn Files) -> Result<Value, String> {
+    let prj = need(prj)?;
+    let page = page_index(prj, a.str("page").ok_or_else(|| tr_fmt!("Missing parameter: {}", "page"))?)?;
+    Ok(preview_page(plugins, prj, page, a))
+}
+
+/// The page `page` as SVG as the `preview` tool draws it with the options of `a`; a host
+/// that knows the page shown gives it by its index.
+pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> Value {
+    let shown = openecraft_core::svg::Preview {
+        black_white: a.flag("black_white"),
+        centre_view: a.flag("centre_view"),
+        invisible_objects: a.flag("invisible_objects"),
+        cross_references: a.0.get("cross_references").and_then(Value::as_bool).unwrap_or(true),
+        selected: a.ids("ids"),
+    };
+    let mut an = Analysis::build(prj);
+    an.set_reports(plugins.reports_of(prj));
+    Value::String(openecraft_core::svg::page_preview(prj, &an, page, &shown))
 }
 
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
