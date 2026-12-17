@@ -171,13 +171,19 @@ impl App {
                 }
                 self.activate(before);
             }
-            Some(Some(false)) => {
-                if let Some(r) = self.discard.discard() {
-                    self.perform(ctx, r);
-                }
-            }
+            Some(Some(false)) => self.discard_changes(ctx, close),
             Some(None) => self.discard_cancelled(ctx),
             None => {}
+        }
+    }
+
+    /// Discard changes in the question about unsaved changes; `close`: of every project.
+    pub(super) fn discard_changes(&mut self, ctx: &egui::Context, close: bool) {
+        for n in self.unsaved_projects(close) {
+            self.with_project(n, |app| app.session.discard_unfolded());
+        }
+        if let Some(r) = self.discard.discard() {
+            self.perform(ctx, r);
         }
     }
 
