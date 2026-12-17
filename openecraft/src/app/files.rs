@@ -328,16 +328,17 @@ impl App {
                 let folder = openecraft_core::store::layout::is_manifest(std::path::Path::new(&path));
                 let new = self.session.file_name.as_deref() != Some(path.as_str());
                 self.session.file_name = Some(path.clone());
-                // A file this session wrote first is no older project: nothing to ask or keep.
-                if new {
-                    self.session.agree_raise();
-                }
                 // Other copies of a folder may be edited from now on: this one creates its
                 // objects as the computer's client number.
                 self.session.work_on_copy();
                 self.session.mark_saved();
                 // A project folder takes every change from now on.
                 self.session.attach_store();
+                // A file this session wrote first is no older project: nothing to ask or keep. Agreed only
+                // now: attaching still folds into the folder before, whose question may be open.
+                if new {
+                    self.session.agree_raise();
+                }
                 // Saved elsewhere: the folder kept in the browser is no longer the project's, its lock goes.
                 if self.current == crate::projects::MAIN && !self.session.on_own_file_system() {
                     self.browser_read_only = false;

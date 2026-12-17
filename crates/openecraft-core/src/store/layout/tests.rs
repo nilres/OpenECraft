@@ -2839,7 +2839,7 @@ fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
     standards.standards.order = vec!["iec".into()];
     store.commit_folded(&crate::store::Changeset::between(Some(&loaded), &standards).unwrap(), Some(3), &fold::Retry::default(), None).unwrap();
     let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
-    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format, crate::model::STANDARDS_FORMAT);
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format, crate::model::NEWEST_FORMAT);
     assert!(fs.is_file(&dir.join(BACKUP)), "the backup of the day");
     let written = std::mem::take(&mut *recording.written.lock().unwrap());
     assert!(!written.is_empty());

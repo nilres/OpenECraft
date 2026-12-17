@@ -750,7 +750,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
   at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
-  `take_replayed`), and a project restored with unsaved changes does not replay.
+  `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
+  discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
+  replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
+  never those of another client, nor the steps of other programs the session had confirmed (PR 5).
   Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
   (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
   each line, in the order of their numbers; a line at or below the highest number of its segment is there already
@@ -845,7 +848,7 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   once its heartbeat or a check of the lease finds the higher number, answers the requests it holds nothing (the
   guests send them to the new host), closes its listener, drops its journal and follows the new host, sending it
   its steps journaled after the cut, or without a cut all those after the folded number
-  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale). An editor that can neither
+  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale), also one that closes before it noticed. An editor that can neither
   host nor join a folder on a share (the share fails for a moment) writes nothing to it, neither journal nor fold,
   says so and tries again every 2 s (`session::local::Unhosted`): without a lease nothing fences its writes. The
   session file names the lease of its host (`SessionFile::lease`), and `lease::claim` and `lease::holder` wait for

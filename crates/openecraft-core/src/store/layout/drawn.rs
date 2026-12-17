@@ -263,7 +263,8 @@ impl GraphicsSource for FolderGraphics {
         storage::graphics_file(g).ok().map(|file| stamps::hash(&file))
     }
 
-    // The folder's record of the file: what it last read or wrote of it.
+    // The folder's record of the file: what it last read or wrote of it. The host of the folder in
+    // another program may have removed the file since (a deleted page brought back by an undo here).
     fn holds(&self, page: u64, hash: &str) -> bool {
         if self.stopped.load(Ordering::SeqCst) {
             return false;
@@ -272,11 +273,12 @@ impl GraphicsSource for FolderGraphics {
         if stepping(&self.key) {
             return false;
         }
-        with_seen(&self.key, |seen| match seen.stamps.get(&graphics::path(page)) {
-            Some(stamp) => stamp.hash == hash,
+        let rel = graphics::path(page);
+        let Some(stamp) = with_seen(&self.key, |seen| seen.stamps.get(&rel).map(|stamp| stamp.hash.clone())) else { return true };
+        match stamp {
+            Some(stamp) => stamp == hash && self.fs.is_file(&self.dir.join(rel)),
             None => hash.is_empty(),
-        })
-        .unwrap_or(true)
+        }
     }
 
     fn register(&self, cell: Arc<DiskCell>) -> Arc<DiskCell> {
