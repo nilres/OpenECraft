@@ -1213,7 +1213,7 @@ pub fn keep_device_symbols(prj: &Project) -> KeptDeviceSymbols<'_> {
 }
 
 /// The symbols of a device, main functions first.
-pub fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
+fn device_symbols<'a>(prj: &'a Project, tag: &str) -> Vec<(usize, &'a SymbolInst)> {
     if let Some(places) = kept_symbols(prj, |k| k.places.get(tag).cloned().unwrap_or_default()) {
         return places.into_iter().map(|(pi, i)| (pi, &prj.pages[pi].symbols[i])).collect();
     }
@@ -2040,6 +2040,14 @@ pub fn main_function_text(prj: &Project, s: &SymbolInst, mains: usize, others: u
         (0, n) => format!("{name} ×{n}"),
         _ => name.to_string(),
     }
+}
+
+/// Where a row about a device leads (page index, symbol): the function the device list and `device.main_function`
+/// show, else its first symbol.
+pub fn device_place(prj: &Project, tag: &str) -> Option<(usize, u64)> {
+    let symbols = device_symbols(prj, tag);
+    let listed = listed_functions(prj, &symbols).first().map(|(_, page, s)| (*page, s.id));
+    listed.or_else(|| symbols.first().map(|(page, s)| (*page, s.id)))
 }
 
 /// The functions the device list counts among the `symbols` of a device, as the project index sorts them (rank,

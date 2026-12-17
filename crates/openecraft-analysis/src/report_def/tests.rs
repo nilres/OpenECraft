@@ -334,9 +334,6 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
         let (page, id) = target.unwrap_or_else(|| panic!("{} has a target", row[0]));
         let s = prj.pages[page].symbols.iter().find(|s| s.id == id).expect("a symbol");
         assert_eq!(s.tag, row[0]);
-        let main = |s: &openecraft_core::model::SymbolInst| matches!(prj.symbol(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. }));
-        let has_main = prj.pages.iter().flat_map(|p| &p.symbols).any(|x| x.tag == row[0] && main(x));
-        assert_eq!(main(s), has_main, "{}: the main function when there is one", row[0]);
     }
     let mut prj = prj;
     let tag = prj.cables[0].tag.clone();
@@ -351,4 +348,42 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
         assert_eq!(*target, defined, "{}", row[0]);
     }
     assert!(cables.targets.contains(&Some((last, id))));
+}
+
+#[test]
+fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
+    let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
+    for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
+        let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
+        let t = run(&prj, &def).unwrap();
+        let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
+        assert!(!list.rows.is_empty());
+        for (row, target) in list.rows.iter().zip(&list.targets) {
+            assert_eq!(places.get(row[0].as_str()), Some(target), "{}", row[0]);
+        }
+    }
+}
+
+#[test]
+fn a_header_of_the_catalog_is_translated_and_the_same_text_of_a_user_is_not() {
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = demo_project();
+    let shipped = ReportDef { name: "pages".into(), columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
+    prj.forms.report_defs = vec![shipped.clone()];
+    let read = Project::from_json(&prj.to_json()).unwrap();
+    with_lang(Lang::De, || {
+        assert_eq!(run(&prj, &shipped).unwrap().header_texts(), ["Seite"]);
+        assert_eq!(run(&read, &read.forms.report_defs[0]).unwrap().header_texts(), ["Page"]);
+    });
+}
+
+#[test]
+fn the_target_moves_with_its_row_and_a_group_leads_to_its_first_object() {
+    let mut prj = Project::default();
+    prj.pages = ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect();
+    let sorts = vec![ReportSort { format: "page.name".into(), descending: false }];
+    let def = ReportDef { sorts, columns: vec![col("Page", "page.name", 1.0)], total: true, ..ReportDef::default() };
+    assert_eq!(run(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
+    let grouped = ReportDef { groups: vec!["page.description".into()], ..def };
+    assert_eq!(run(&prj, &grouped).unwrap().targets, [Some((1, 0)), Some((0, 0)), None]);
 }
