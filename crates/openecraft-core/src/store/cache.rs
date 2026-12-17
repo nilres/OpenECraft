@@ -68,7 +68,7 @@ pub const DIR: &str = ".cache";
 pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
-pub const FORMAT: u32 = 1;
+pub const FORMAT: u32 = 2;
 /// The codec this build writes.
 pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
@@ -280,16 +280,14 @@ impl Cached {
     }
 }
 
-/// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
-/// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
-/// Returns whether it was written: a project whose pages share an id has none, nor one with
-/// an embedded file the files hold under another name than its content gives. Once `stop`
-/// says so (checked before every section and before the rename), the write ends with
-/// [`STOPPED`] and the cache before stays.
-pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
-    let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
-    // A document read from a file of another name than its content gives
-    // (`storage::embedded_path`), which the cache would look for: none.
+/// Writes the cache of the sections `encoded` (in [`CODEC`]) of the files `files` of the folder
+/// `dir` (stamps and SHA-256 hashes; the embedded files are added), through a temporary file
+/// and a rename. Returns whether it was written: not when a section names an embedded file
+/// that is not among the files. Once `stop` says so (checked before every section and
+/// before the rename), the write ends with [`STOPPED`] and the cache before stays.
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, encoded: sections::Encoded, files: Files, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+    // A document the folder does not hold under the name of the section: the cache would
+    // look for it.
     let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
     if !encoded.documents.iter().all(read) {
         return Ok(false);

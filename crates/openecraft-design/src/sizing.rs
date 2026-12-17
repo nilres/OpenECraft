@@ -331,7 +331,7 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
 pub fn overloads(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Overload> {
     let mut out = Vec::new();
     let turned = fed_at_even(prj, nl);
-    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic) {
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for (si, s) in pg.symbols.iter().enumerate() {
             if !is_protective(&s.sym) || s.tag.is_empty() {
                 continue;

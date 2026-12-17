@@ -633,6 +633,7 @@ Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Entire project	Hela projektet
 Entire project without reports	Hela projektet utan rapporter
+Entries in the list of recent projects	Poster i listan över senaste projekt
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
@@ -1227,6 +1228,7 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Name written as creator and editor	Namn som skrivs som skapare och redigerare
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
@@ -1269,6 +1271,7 @@ No subproject {}	Inget delprojekt {}
 No such page or level	Ingen sådan sida eller våning
 No such reference drawing on the page	Ingen sådan referensritning på sidan
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
+No symbol {} in the project	Ingen symbol {} i projektet
 No template of the user is named {}	Ingen av användarens mallar heter {}
 No terminal {}	Ingen plint {}
 No window {}	Inget fönster {}
@@ -1321,6 +1324,7 @@ Number of rows of the plot frame	Antal rader i ritningsramen
 Number of sheets	Antal blad
 Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
+Number of undo steps	Antal ångra-steg
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
@@ -1441,6 +1445,7 @@ Page numbers used more than once	Sidnummer som används mer än en gång
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
 Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
+Page types	Sidtyper
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
@@ -1699,7 +1704,6 @@ Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
 Reflected light in the average	Reflekterat ljus i medelvärdet
-Region	Område
 Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
 Region {} on page {} encloses no area	Området {} på sidan {} omsluter ingen yta
 Region {} on page {} has a corner more than {} mm from the origin	Området {} på sidan {} har ett hörn mer än {} mm från origo
@@ -1879,6 +1883,8 @@ Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regula
 Setpoint	Börvärde
 Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
+Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
+Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2623,7 +2629,8 @@ yellow	gul
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a colour code of IEC 60757	{} är en färgkod enligt IEC 60757
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
-{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
+{} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
@@ -2646,6 +2653,7 @@ yellow	gul
 {} is not a variable for whole numbers	{} är ingen variabel för heltal
 {} is not an approver of this project	{} är inte godkännare för det här projektet
 {} is not connected to the mains: place it without a protective device	{} ansluts inte till nätet: placera den utan skyddsdon
+{} is not in the library {} of {}	{} finns inte i biblioteket {} för {}
 {} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan
@@ -2685,6 +2693,7 @@ yellow	gul
 {} single part assignments converted to part lists	{} enskilda artikeltilldelningar konverterade till artikellistor
 {} stands outside the plot boundary	{} står utanför tomtgränsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledningar, {} texter / grafik
+{} takes a whole number from {} to {}	{} tar ett heltal från {} till {}
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna

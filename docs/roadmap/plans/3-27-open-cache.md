@@ -161,7 +161,9 @@ Plant A/
    `Loaded::changed` names them as today. *As built (PR 3):* PR 2 keeps everything but the pages in one section
    (`sections::REST`), so a changed file other than a page or graphics file reads all files but the pages into that
    section (`storage::join_rest`); a changed page file is its section as it stands (the files and the sections share
-   the store form in JSON), and the index always gives the page order. A section per record, area or library file
+   the store form in JSON), and the index always gives the page order. The cache written after an open takes its
+   sections from the files the same way (`sections::of_files`), not from the normalised project, which lacks what
+   nothing used at that moment. A section per record, area or library file
    is left for later.
 4. A changed file that cannot be applied alone (an older layout, one that needs `archive::convert`) reads every file.
 5. The model is assembled and its identifiers resolved; the indexes of unchanged inputs are taken and the others

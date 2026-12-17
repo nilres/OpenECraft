@@ -231,6 +231,11 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
             None => prj.parts.push(p.clone()),
         }
     }
+    for key in sub.pages.iter().map(|p| &p.type_key).filter(|k| !k.is_empty()) {
+        if !prj.page_types.iter().any(|t| t.key == *key) {
+            prj.page_types.extend(sub.page_types.iter().find(|t| t.key == *key).cloned());
+        }
+    }
     // The symbols first: the function definitions are checked against them.
     crate::symlib::merge(&mut prj.symbols, crate::symlib::SymbolLibrary { symbols: sub.symbols.to_vec() });
     crate::properties::merge_library(prj, sub.property_db.clone());
