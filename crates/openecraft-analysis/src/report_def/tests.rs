@@ -263,8 +263,7 @@ fn an_aggregate_gives_what_the_function_of_the_format_language_gives() {
 
 /// Three pages whose names are the same power twice and another one.
 fn powers() -> Project {
-    let mut prj = Project::default();
-    prj.pages = ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let prj = Project { pages: ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect(), ..Default::default() };
     prj
 }
 
@@ -318,8 +317,7 @@ fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
 
 #[test]
 fn a_sort_compares_all_rows_the_same_way() {
-    let mut prj = Project::default();
-    prj.pages = ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let prj = Project { pages: ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect(), ..Default::default() };
     let def = ReportDef { sorts: vec![ReportSort { format: "page.name".into(), descending: false }], columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
     let names: Vec<String> = run_alone(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
     assert_eq!(names, ["-3", "-4x", "-5", "1.9", "1.10", "2a", "9", "10"]);
@@ -394,8 +392,7 @@ fn a_header_of_the_catalog_is_translated_and_the_same_text_of_a_user_is_not() {
 
 #[test]
 fn the_target_moves_with_its_row_and_a_group_leads_to_its_first_object() {
-    let mut prj = Project::default();
-    prj.pages = ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect();
+    let prj = Project { pages: ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect(), ..Default::default() };
     let sorts = vec![ReportSort { format: "page.name".into(), descending: false }];
     let def = ReportDef { sorts, columns: vec![col("Page", "page.name", 1.0)], total: true, ..ReportDef::default() };
     assert_eq!(run_alone(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
