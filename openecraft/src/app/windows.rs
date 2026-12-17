@@ -42,6 +42,7 @@ impl App {
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         self.discard_window(ctx);
         self.upgrade_window(ctx);
+        self.raised_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
@@ -184,6 +185,43 @@ impl App {
             (Some(true), Some(up)) => self.agree_upgrade(ctx, up),
             (Some(false), Some(up)) => (up.decline)(self),
             _ => {}
+        }
+    }
+
+    /// Asks before a save raises the file or folder of a project to the newest file format
+    /// (D-R5); Cancel leaves the project unsaved.
+    fn raised_window(&mut self, ctx: &egui::Context) {
+        // Its window was closed meanwhile.
+        while self.raised.first().is_some_and(|r| self.session_of(r.project).is_none()) {
+            self.raised.remove(0);
+        }
+        let Some(question) = self.raised.first().map(|r| r.question.clone()) else { return };
+        let mut answer = None;
+        egui::Modal::new(egui::Id::unique("confirm_raised")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(question);
+            ui.label(tr("The project now holds data the older file format cannot keep: connection numbers, planned connections, or further placements or auxiliary functions of a device."));
+            ui.label(tr("Earlier versions of OpenECraft cannot open the upgraded project."));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Upgrade")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                    answer = Some(false);
+                }
+            });
+        });
+        match answer {
+            Some(true) => {
+                let r = self.raised.remove(0);
+                self.agree_raised(ctx, r);
+            }
+            Some(false) => {
+                self.raised.remove(0);
+                self.notify_warning(ctx, tr("The project was not saved."));
+            }
+            None => {}
         }
     }
 
