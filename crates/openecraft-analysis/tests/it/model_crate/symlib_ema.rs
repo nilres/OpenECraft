@@ -459,6 +459,19 @@ fn explicit_logic_and_mirrored_contacts_use_the_master_direction() {
 }
 
 #[test]
+fn device_connection_points_391_and_392_are_single_pins_named_by_their_plug() {
+    // As in Festo's servo drive macros of EPLAN 2025: the plug in A194 or in P11/P20406.
+    let up = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0">"#, r#"A185="5" A186="L1" A194="X9A" A1261="0" A1262="391" A1263="0">"#);
+    let v = decode(&up).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 4.), label: "X9A.5".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/391")), "{:?}", v[0].unresolved);
+    let down = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#, r#"A185="1" A186="BR-CH" A194="" A1261="0" A1262="392" A1263="2"><S61x183 A1061="1"/><P11 P20406="X9B"/>"#);
+    let v = decode(&down).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 12.), label: "X9B.1".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/392")), "{:?}", v[0].unresolved);
+}
+
+#[test]
 fn repeated_two_sided_designations_remain_two_independent_endpoints() {
     let text = MACRO.replace("A185=\"1\"", "A185=\"L1;L1\"").replace("A1262=\"13\"", "A1262=\"22\"");
     let v = decode(&text).unwrap();

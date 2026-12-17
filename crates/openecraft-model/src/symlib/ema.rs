@@ -648,7 +648,7 @@ impl Reader<'_> {
             "O17" => {
                 self.function(el, f);
                 let static_contact = el.attribute("A1261").and_then(|id| self.libraries.get(id)).copied() == Some("SPECIAL")
-                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40"));
+                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40" | "391" | "392"));
                 self.logic.collect(el, &self.result.symbol, initial_pins, static_contact);
             }
             "O42" | "O59" | "O93" | "O33" | "O70" | "O106" => {
