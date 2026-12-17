@@ -28,7 +28,7 @@ pub const GENERAL: &str = "general";
 pub const ONE: &str = "project";
 
 /// The kinds of library items, as `Project::library_keys` and the library files name them.
-pub const KINDS: [&str; 18] = [
+pub const KINDS: [&str; 19] = [
     "part",
     "symbol",
     "title_block",
@@ -46,6 +46,7 @@ pub const KINDS: [&str; 18] = [
     "plot_style_table",
     "dictionary",
     "labeling_scheme",
+    "page_type",
     "report_definition",
 ];
 
