@@ -335,18 +335,19 @@ fn a_channel_drawn_by_two_symbols_marks_its_row_from_both() {
     let def = openecraft_core::symlib::UserSymbol {
         key: "user:io2".into(),
         func: openecraft_core::symbols::Func::Plc,
-        plc_channels: (0..2).map(|i| openecraft_core::symbols::PlcChannelDef { key: format!("c{i}"), input: Some(true), pins: vec![i], signal_pin: Some(i), ..Default::default() }).collect(),
+        plc_channels: (0..2).map(|i| openecraft_core::symbols::PlcChannelDef { key: format!("c{i}"), index: i as u16, input: Some(true), data_type: "Bool".into(), designation: i.to_string(), pins: vec![i], signal_pin: Some(i), ..Default::default() }).collect(),
         pins: (0..2).map(|i| openecraft_core::symlib::UserPin { pos: at(0.0, i as f32 * 5.0), label: format!("{}", i + 1), internal: false }).collect(),
         ..Default::default()
     };
     v.prj.symbols.push(def);
+    let page = v.prj.pages.iter().position(|pg| v.prj.analysed(pg)).unwrap();
     let binding = |group: &str, primary| openecraft_core::model::plc_hw::ChannelBinding { group: group.into(), primary, ..Default::default() };
     let mut symbol = |groups: [&str; 2], primary| {
         let id = v.prj.new_id();
         let mut s = openecraft_core::model::SymbolInst { id, sym: "user:io2".into(), pos: at(30.0, 30.0), pins: vec!["1".into(), "2".into()], ..Default::default() };
         s.set_tag("-A77");
         s.plc_bindings = groups.iter().enumerate().map(|(i, g)| (i, binding(g, primary))).collect();
-        v.prj.pages[0].symbols.push(s);
+        v.prj.pages[page].symbols.push(s);
         id
     };
     // One channel in common.
