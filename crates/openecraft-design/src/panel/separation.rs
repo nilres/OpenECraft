@@ -325,7 +325,7 @@ pub enum Role {
 fn terminal_tags(prj: &Project) -> BTreeSet<&str> {
     let mut all: BTreeMap<&str, bool> = BTreeMap::new();
     for s in prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| !s.tag.is_empty()) {
-        let terminal = prj.symbol(&s.sym).is_some_and(|d| d.func == Func::Terminal);
+        let terminal = prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal);
         *all.entry(s.tag.as_str()).or_insert(true) &= terminal;
     }
     all.into_iter().filter(|(_, t)| *t).map(|(tag, _)| tag).collect()

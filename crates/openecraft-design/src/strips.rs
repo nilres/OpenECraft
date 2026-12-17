@@ -24,7 +24,7 @@ pub struct Terminal {
 }
 
 fn is_terminal(prj: &Project, s: &SymbolInst) -> bool {
-    prj.symbol(&s.sym).map(|d| d.func) == Some(Func::Terminal)
+    prj.symbol(&s.sym).map(|d| s.func(&d)) == Some(Func::Terminal)
 }
 
 /// The most spare terminals a strip can have.
@@ -1103,7 +1103,7 @@ pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
 
 /// A device is a terminal strip: it has terminals and no main function.
 pub fn is_strip(prj: &Project, tag: &str) -> bool {
-    let funcs = || prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).filter_map(|s| prj.symbol(&s.sym).map(|d| (d.func, s.box_role)));
+    let funcs = || prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).filter_map(|s| prj.symbol(&s.sym).map(|d| (s.func(&d), s.box_role)));
     !funcs().any(|(f, role)| matches!(f, Func::Main { .. }) && role == DeviceBoxRole::Device) && funcs().any(|(f, _)| matches!(f, Func::Terminal))
 }
 
