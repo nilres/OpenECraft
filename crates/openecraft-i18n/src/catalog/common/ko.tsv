@@ -42,6 +42,7 @@ At rest	초기 상태
 Automatic	자동
 Automation	자동화
 Aux	보조
+Average	평균
 Average illuminance	평균 조도
 Below	아래
 Bill of materials	자재 명세서
@@ -180,6 +181,7 @@ Diode	다이오드
 Direction	방향
 Discard	폐기
 Discard changes	변경 내용 취소
+Discard the unsaved changes of {}?	{}의 저장되지 않은 변경 내용을 취소하시겠습니까?
 Disconnector, main switch	단로기, 주 스위치
 Display	표시
 Document	문서
@@ -802,6 +804,7 @@ Texts	텍스트
 The PLC plugin is switched off	PLC 플러그인이 꺼져 있습니다
 The change could not be made an undo step and was not made	이 변경을 실행 취소 단계로 만들 수 없어 적용하지 않았습니다
 The doors shown closed (otherwise they are left out and the inside shows)	문을 닫힌 상태로 표시(그렇지 않으면 생략되어 내부가 보임)
+The first {} of {} rows	처음 {}개 행 (전체 {}개)
 The freestanding PV array {} stands outside the plot boundary	지상형 태양광 어레이 {}이(가) 부지 경계 밖에 있습니다
 The glare is rated at assumed seats: on a grid, seated, looking along both axes of the room	눈부심은 가정한 좌석에서 평가됩니다: 그리드상에서 앉은 자세로 방의 두 축을 바라봅니다
 The glare rating UGR {} is above its limit of {}	눈부심 등급 UGR {}이(가) 한계 {}을(를) 넘습니다

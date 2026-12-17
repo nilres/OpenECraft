@@ -22,8 +22,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
 /// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
 /// (folder layout 11), which version 5 would read without them; 7 those of the page types (folder
-/// layout 12), which version 6 would read without them.
-pub const ARCHIVE_VERSION: u32 = 7;
+/// layout 12), which version 6 would read without them; 8 those of
+/// the report definitions (folder layout 13), which version 7 would read without them.
+pub const ARCHIVE_VERSION: u32 = 8;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.

@@ -1238,6 +1238,7 @@ Lines of the type {} are drawn dashed.	Linien vom Typ {} werden gestrichelt geze
 Link {} joins two building entries of the same room	Verbindung {} verbindet zwei Gebäudeeinführungen desselben Raums	La liaison {} relie deux entrées de bâtiment de la même pièce	El enlace {} une dos entradas de edificio de la misma sala
 Link {}: a building entry it joins no longer exists	Verbindung {}: eine verbundene Gebäudeeinführung existiert nicht mehr	Liaison {} : une entrée de bâtiment qu'elle relie n'existe plus	Enlace {}: una entrada de edificio que une ya no existe
 Liquid level	Füllstand	Niveau	Nivel
+List of values	Liste der Werte	Liste des valeurs	Lista de valores
 Literal braces	Geschweifte Klammern (wörtlich)	Accolades littérales	Llaves literales
 Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
@@ -1322,6 +1323,7 @@ Mass	Masse	Masse	Masa
 Matches nothing in the project	Passt zu nichts im Projekt	Ne correspond à rien dans le projet	No coincide con nada del proyecto
 Mating faces	Steckseiten	Faces d'accouplement	Caras de acoplamiento
 Max. pressure (bar)	Max. Druck (bar)	Pression max. (bar)	Presión máx. (bar)
+Maximum	Maximum	Maximum	Máximo
 Maximum ambient temperature	Maximale Umgebungstemperatur	Température ambiante maximale	Temperatura ambiente máxima
 Maximum conductor cross-section	Maximaler Leiterquerschnitt	Section de conducteur maximale	Sección máxima del conductor
 Maximum installation altitude	Maximale Aufstellhöhe	Altitude d'installation maximale	Altitud de instalación máxima
@@ -1360,6 +1362,7 @@ Millibar	Millibar	Millibar	Milibar
 Millimetre	Millimeter	Millimètre	Milímetro
 Millisecond	Millisekunde	Milliseconde	Milisegundo
 Millivolt	Millivolt	Millivolt	Milivoltio
+Minimum	Minimum	Minimum	Mínimo
 Minimum ambient temperature	Minimale Umgebungstemperatur	Température ambiante minimale	Temperatura ambiente mínima
 Minimum bending radius	Minimaler Biegeradius	Rayon de courbure minimal	Radio de curvatura mínimo
 Minimum clearance	Mindestabstand	Distance minimale	Distancia mínima
@@ -2655,6 +2658,8 @@ The relay circuit of level 2 built into a cabinet on two mounting levels: circui
 The released state before the changes	Der freigegebene Stand vor den Änderungen	L'état libéré avant les modifications	El estado liberado antes de los cambios
 The replacement table {} is used by the format of {}	Die Ersetzungstabelle {} wird vom Format von {} verwendet	La table de remplacement {} est utilisée par le format de {}	La tabla de sustitución {} la usa el formato de {}
 The replacement {} must be one of the accepted characters	Der Ersatz {} muss eines der angenommenen Zeichen sein	Le remplacement {} doit être l'un des caractères acceptés	El sustituto {} debe ser uno de los caracteres aceptados
+The report definition uses {}, which this version of OpenECraft does not know: it may need a newer version	Die Auswertungsdefinition verwendet {}, das diese Version von OpenECraft nicht kennt: Sie benötigt möglicherweise eine neuere Version	La définition de rapport utilise {}, que cette version d'OpenECraft ne connaît pas : elle a peut-être besoin d'une version plus récente	La definición de informe usa {}, que esta versión de OpenECraft no conoce: puede que necesite una versión más reciente
+The report step {} gave a row with {} values for {} columns	Der Auswertungsschritt {} lieferte eine Zeile mit {} Werten für {} Spalten	L'étape de rapport {} a donné une ligne de {} valeurs pour {} colonnes	El paso de informe {} dio una fila con {} valores para {} columnas
 The required illuminance cannot be negative, the uniformity lies between 0 and 1	Die geforderte Beleuchtungsstärke kann nicht negativ sein, die Gleichmäßigkeit liegt zwischen 0 und 1	L'éclairement requis ne peut pas être négatif, l'uniformité est comprise entre 0 et 1	La iluminancia requerida no puede ser negativa, la uniformidad está entre 0 y 1
 The result of a format needs at least one part	Das Ergebnis eines Formats braucht mindestens einen Teil	Le résultat d'un format a besoin d'au moins une partie	El resultado de un formato necesita al menos una parte
 The revision is already released	Die Revision ist bereits freigegeben	La révision est déjà diffusée	La revisión ya está liberada
@@ -2831,6 +2836,7 @@ Unknown output mode {}, use colour, grey or bw	Unbekannter Ausgabemodus {}, verw
 Unknown override level: {}	Unbekannte Ebene für Werte: {}	Niveau de valeur inconnu : {}	Nivel de valores desconocido: {}
 Unknown property {} in the format	Unbekannte Eigenschaft {} im Format	Propriété inconnue {} dans le format	Propiedad desconocida {} en el formato
 Unknown replacement table {} in the format	Unbekannte Ersetzungstabelle {} im Format	Table de remplacement {} inconnue dans le format	Tabla de sustitución {} desconocida en el formato
+Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown revision	Unbekannte Revision	Révision inconnue	Revisión desconocida
 Unknown settings level: {}	Unbekannte Einstellungsebene: {}	Niveau de réglages inconnu : {}	Nivel de ajustes desconocido: {}
 Unknown symbol	Unbekanntes Symbol	Symbole inconnu	Símbolo desconocido

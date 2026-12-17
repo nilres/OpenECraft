@@ -310,6 +310,14 @@ fn a_definition_that_a_report_block_or_page_uses_is_not_deleted() {
     let error = delete(&used).unwrap_err();
     assert!(error.contains("Parts") && error.contains("S77"), "{error}");
     assert!(delete(&stored).is_ok());
+    // Nor does it get another name, which would leave the block and the page without it; a new title is no matter.
+    let mut def = stored.forms.report_defs[0].clone();
+    def.name = "parts".into();
+    assert_eq!(store_definition(&mut used, "parts_by_number", def.clone()).unwrap_err(), error);
+    store_definition(&mut stored.clone(), "parts_by_number", def.clone()).unwrap();
+    (def.name, def.title) = ("parts_by_number".into(), "Other".into());
+    store_definition(&mut used, "parts_by_number", def).unwrap();
+    assert_eq!(used.forms.report_defs[0].title, "Other");
 }
 
 #[test]
@@ -339,4 +347,64 @@ fn a_definition_is_replaced_by_its_name_deleted_and_refused_when_it_cannot_run()
     let gone = step(&p, &twice, "delete_report", json!({ "name": "parts_by_number" }), true, &[]);
     assert!(gone.forms.report_defs.is_empty());
     assert!(crate::builtin::step_testing::attempt(&p, &gone, "delete_report", json!({ "name": "parts_by_number" })).0.is_err());
+}
+
+/// A plugin with a code step that adds a row counting the rows of the table it gets.
+struct Stepper;
+
+impl crate::Plugin for Stepper {
+    fn info(&self) -> crate::Info {
+        crate::Info { id: "stepper".into(), name: crate::Text::Borrowed("Stepper"), version: "1".into(), description: crate::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+        reg.report_step("count_rows", "Count rows", |_, _, mut t| {
+            let n = t.rows.len();
+            t.push(vec!["Rows".into(), n.to_string()], None);
+            Ok(t)
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_code_step_of_a_plugin_changes_the_table_of_a_definition_everywhere_it_runs() {
+    use openecraft_core::model::ReportId;
+    let (mut p, prj) = setup();
+    p.add(&Stepper, crate::Origin::BuiltIn).unwrap();
+    let tool = crate::output::find("list_report_steps").unwrap();
+    let listed = (tool.run)(&p, None, &crate::Args(&serde_json::Map::new()), &mut crate::output::NoFiles).unwrap();
+    assert_eq!(listed, json!([{ "name": "count_rows", "title": "Count rows" }]));
+    let mut def = parts_by_number();
+    def["code"] = json!("count_rows");
+    let stored = step(&p, &prj, "define_report", json!({ "definition": def.to_string() }), true, &[]);
+    assert_eq!(stored.forms.report_defs[0].code, "count_rows");
+    let plain = openecraft_analysis::report_def::run(&stored, &stored.forms.report_defs[0]).unwrap();
+    let mut an = openecraft_core::analysis::Analysis::build(&stored);
+    an.set_reports(p.reports_of(&stored));
+    let table = an.report(&stored, ReportId::new("parts_by_number")).expect("a table");
+    assert_eq!(table.rows.len(), plain.rows.len() + 1);
+    assert_eq!(table.rows.last().unwrap(), &vec!["Rows".to_string(), plain.rows.len().to_string()]);
+    let r = p.report_of(&stored, "parts_by_number").unwrap();
+    assert_eq!((r.run)(&stored, &an).unwrap().rows, table.rows);
+    // Without the plugin, and in the analysis without plugins, the report names the missing step: never the table without it.
+    let (bare, _) = setup();
+    for reports in [bare.reports_of(&stored), openecraft_analysis::builtin_reports(&stored)] {
+        let r = reports.iter().find(|r| r.name == "parts_by_number").expect("listed");
+        let t = (r.run)(&stored, &an).unwrap();
+        assert!(t.failed && t.rows.len() == 1 && t.rows[0][0].contains("count_rows"), "{:?}", t.rows);
+    }
+    let report = crate::output::find("report").unwrap();
+    let asked = serde_json::Map::from_iter([("kind".to_string(), json!("parts_by_number"))]);
+    let error = (report.run)(&bare, Some(&mut stored.clone()), &crate::Args(&asked), &mut crate::output::NoFiles).unwrap_err();
+    assert!(error.contains("count_rows"), "{error}");
+    def["code"] = json!("Not a name");
+    assert!(crate::builtin::step_testing::attempt(&p, &prj, "define_report", json!({ "definition": def.to_string() })).0.is_err());
+    // A command that generates report blocks without the plugins keeps the pages of such a block.
+    let mut placed = stored.clone();
+    placed.report_blocks.push(ReportBlock { name: "Parts".into(), kind: ReportId::new("parts_by_number"), ..Default::default() });
+    let reports = p.reports_of(&placed);
+    report_blocks::generate_all_with(&mut placed, reports).unwrap();
+    let done = read_answer(&p, &placed, "update_report_level", json!({}));
+    assert_eq!(done["skipped"], json!(["Parts"]), "{done}");
 }
