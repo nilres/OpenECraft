@@ -291,7 +291,7 @@ fn the_startup_setting_is_stored_with_the_shell() {
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
     assert_eq!(stored.startup, startup);
     let old: ShellState = serde_json::from_str("{}").unwrap();
-    assert_eq!(old.startup, Startup::ProjectManager, "the editor starts on File › Start");
+    assert_eq!(old.startup, Startup::ProjectManager, "the editor starts on the welcome page");
 }
 
 #[test]
@@ -471,7 +471,7 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_stay_after_the_start_up() {
     storage.set_string("file_name", file_name.clone());
     let mut cc = eframe::CreationContext::_new_kittest(egui::Context::default());
     cc.storage = Some(&storage);
-    // The default start-up (File › Start) closes the project: no change of the user.
+    // The default start-up (the welcome page) closes the project: no change of the user.
     let mut app = App::new(&cc).start(false, false, None);
     eframe::App::save(&mut app, &mut storage);
     assert_eq!((storage.get_string("project_packed"), storage.get_string("file_name")), (Some(packed), Some(file_name)));

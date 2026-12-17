@@ -4,6 +4,7 @@
 1: the upper / left end of the line goes across to the right / lower arm · 2: to the left / upper arm (default 2)	1：直线的上 / 左端横向通往右 / 下分支 · 2：通往左 / 上分支（默认 2）
 A cable definition needs a start and an end point	电缆定义需要起点和终点
 A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80	常见的遮阳帘：screen、roller_blind、blackout、venetian_25 或 louvres_80
+A connection needs two different connection points	连接需要两个不同的连接点
 A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
@@ -329,6 +330,7 @@ Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
 Draws a circuit from a description on a new page	根据描述在新页上绘制回路
+Draws a function of a device once more, e.g. in single-line or on an overview page: the new symbol shows its data. A function drawn only in single-line takes its multi-line symbol this way. The representation type follows from the page and the symbol. With enclosure instead of page and symbol it places the device of a main function in the panel layout	再次绘制设备的某个功能，例如以单线方式或在概览页上：新符号显示该功能的数据。仅以单线方式绘制的功能可由此获得其多线符号。表示类型由页和符号决定。如果指定 enclosure 而不是 page 和 symbol，则将主功能的设备放置到安装板布局中
 Draws a page as SVG as its preview shows it; options: in black and white, centred on items, with the items of layers that are not printed, without cross references (each off by default)	按预览显示的方式将页面绘制为 SVG；选项：黑白、以对象为中心、包含不打印图层的对象、不含交叉引用（默认均关闭）
 Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	绘制任意形状轮廓的区域：主功能位于其中的设备获得它的结构标识，而不是页的
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	在两个连接点之间绘制导线，例如从 -K1:A1 到 -S1:14（不明确的使用 #id:pin，电位使用名称，无标识的连接点使用 1、2…）
@@ -365,6 +367,7 @@ End holes from the bar end as a multiple of the width	端孔距铜排端部的�
 End: device tag and connection point, e.g. -S1:14	终点：设备标识符和连接点，例如 -S1:14
 Escape route: its id as calculate_emergency_lighting shows it	疏散路线：其 id，如 calculate_emergency_lighting 所示
 Exchanges source and target of a connection in one step; the terminations and the other data of each end stay with its connection point	一步交换连接的来源和目标；每一端的端接和其他数据保留在其连接点上
+Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number	将放置的符号更换为连接点数量相同的符号；数据和导线保持不变。update_symbol 也接受连接点数量不同的符号
 Explain a page	解释页
 Explains the circuits and devices of a page	解释页中的回路和设备
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	以 list_exports 中的格式导出项目；二进制格式（dwg、jt）需要输出文件
@@ -531,8 +534,12 @@ Invalid title block elements: {}	无效的标题栏元素：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
+Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
+Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
+Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)
 Item ids	元素 ID
 Item numbers	条目编号
+Item {} is in the panel layout: change it with set_panel_item or place_panel_device	元素 {} 位于柜体布局中：请使用 set_panel_item 或 place_panel_device 更改
 Items drawn selected, which centre_view shows (in the editor: default the selection)	以选中状态绘制的对象，centre_view 显示它们（在编辑器中：默认为选择）
 Its name	其名称
 Jumper number	跳线编号
@@ -696,6 +703,7 @@ Machine of the copper bars	铜排的机器
 Machine of the sheet metal faces	钣金面的机器
 Machine {} is in use	机器 {} 正在使用中
 Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)	维护系数：灯具老化和表面脏污后剩余的光线占比，大于 0 至 1（默认 0.8）
+Makes a function the main function of its device: its other symbols of a main function become auxiliary	将一个功能设为其设备的主功能：该设备的其他主功能符号变为辅助功能
 Makes pages or page items content of a project option	将页或页元素设为项目选项的内容
 Makes the wires at the pins of a plug cores of a flat (ribbon) cable: pin n takes core n, as on IDC connectors	将插头引脚上的导线设为扁平电缆（排线）的芯线：引脚 n 对应芯线 n，与 IDC 连接器相同
 Manufacturer to prefer	优先制造商
@@ -728,6 +736,7 @@ Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the
 Moves a pin of a plug before another pin; nothing is renumbered	将插头的一个引脚移到另一个引脚之前；不重新编号
 Moves a shown column of a report form before another shown column; hidden columns stay hidden	将报表表单中显示的一列移到另一显示列之前；隐藏的列保持隐藏
 Moves a structure identifier among the identifiers of its level, or a code of a page aspect among the codes; nothing is renumbered	在其层级的标识符之间移动结构标识符，或在代码之间移动页方面的代码；不重新编号
+Moves a symbol of a device, also to another page: it keeps its id, its tag and its links; wires of the page it leaves stay there. On the same page move_items moves several items	移动设备的符号，也可移到另一页：其 ID、标识符和链接保持不变；原页上的导线留在原页。在同一页上，move_items 可移动多个元素
 Moves a symbol of the project library before another symbol of its library in the Insert center; only sort keys change	在插入中心将项目库的一个符号移到其库中另一个符号之前；只改变排序键
 Moves a terminal before another terminal of its strip; in a strip with levels on its symbols the whole block moves; nothing is renumbered	将端子移到其端子排中另一个端子之前；在符号上带有层的端子排中整个块一起移动；不重新编号
 Moves an air-termination rod, changes its height, renames or removes it	移动接闪杆，更改其高度，重命名或删除
@@ -929,6 +938,7 @@ Page macro that generates its schematic	生成其原理图的页宏
 Page name (default: all pages)	页面名称（默认：所有页面）
 Page name (default: next number)	页名（默认：下一个编号）
 Page template (list_page_templates) instead of kind	页模板 (list_page_templates)，代替 kind
+Page to move it to (default: its page)	要移到的页（默认：符号所在的页）
 Page {} cannot take the page type {}: it is not based on the type of its kind ({})	页 {0} 不能使用页类型 {1}：它不基于其类型的类型 ({2})
 Page {} holds functions, which a graphic page type does not take: {}	页 {} 含有图形页类型不接受的功能：{}
 Page {} is generated and cannot be edited	页 {} 是生成的页，无法编辑
@@ -938,6 +948,7 @@ Panel manufacturing	机柜制造
 Panel of a field grid: with its plastic cover (false: taken off)	分区网格中的面板：带塑料盖板（false：已拆下）
 Paper height in mm (custom paper)	纸张高度 (mm)（自定义纸张）
 Paper width in mm (custom paper)	纸张宽度 (mm)（自定义纸张）
+Parameter {} does not go with {}	参数 {} 不能与 {} 一起使用
 Parameters of the prompt	提示词参数
 Part lifecycle	部件生命周期
 Part number of a luminaire for the ceiling	天花板灯具的部件号
@@ -977,7 +988,7 @@ Places a corner: two wires meet there at a right angle, and connection points fa
 Places a directed T-junction where three wires meet: it names the device the two wires of the connection start from (the source) and the order of their targets, instead of the schematic order	在三条连接线相交处放置有向T型节点：它指定连接的两条导线从哪个设备出发（源）以及目标的顺序，而不是按原理图顺序
 Places a directed crossing where two wires cross: it connects them, and each end of its line is wired straight on first and to one arm across second	在两条连接线交叉处放置有向交叉：它连接二者，其直线的每一端先直通再横向接到一个分支
 Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)	在页面上放置部件：以其主功能的符号及连接点标识作为新设备放置，并为其分配该部件（项目部件和示例目录）
-Places a symbol on a page. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	在页上放置符号。不指定标识符时使用下一个空闲标识符；辅助触点获得其设备的下一个空闲触点编号
+Places a symbol on a page as a function of its own; place_function draws an existing one once more. Without a tag the next free one is used; auxiliary contacts get the next free contact numbers of their device	在页上放置符号，作为独立的功能；place_function 则再次绘制已有的功能。不指定标识符时使用下一个空闲标识符；辅助触点获得其设备的下一个空闲触点编号
 Places an enclosure (+CAB1), a device (-M1) or a machine location (+M1) at a node of the field route network	将机柜 (+CAB1)、设备 (-M1) 或机器位置 (+M1) 放置在布线网络的节点上
 Places an enclosure accessory (fan, filter, cable gland, light, handle, PE bar) on a face	在某个面上放置机柜附件（风扇、过滤器、电缆密封接头、照明灯、把手、PE 排）
 Places of the group (0 = not limited)	组的位置数（0 = 不限）
@@ -1099,6 +1110,7 @@ Removes a report block; the pages it generated stay	移除报表块；其生成�
 Removes a routing path or reservation	移除布线路径或预留
 Removes a segment with everything below it	删除规划段及其下的所有内容
 Removes a station; its cards stay unassigned, its bus connections are removed	移除站；其卡件保持未分配，其总线连接将被移除
+Removes a symbol of a device. Where it holds the data of its function, a further placement takes it over; the only placement of a main function is not removed (delete_device deletes the device). It also takes a device out of the panel layout	删除设备的一个符号。如果该符号保存着其功能的数据，则由一个附加放置接管这些数据；主功能仅有的一个放置不会被删除（delete_device 删除设备）。也可以从安装板布局中移除设备
 Removes a user property with all its values and placements	删除用户属性及其所有值和放置
 Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
@@ -1573,6 +1585,8 @@ Wire numbering and wiring marks	导线编号和接线标记
 Wire type, e.g. H07V-K	导线类型，例如 H07V-K
 Wires crossing without connection: none, arc, bridge or gap	无连接交叉的导线：none、arc、bridge 或 gap
 Wires too thin for their protective device and the voltage drop of the cables (IEC 60204-1)	对其保护设备而言过细的导线以及电缆的电压降 (IEC 60204-1)
+With line 0: the connection point the connection leads to, <symbol id>:<pin index>	line 为 0 时：连接通往的连接点，<符号 ID>:<引脚索引>
+With line 0: the connection point the connection starts from, <symbol id>:<pin index>	line 为 0 时：连接起始的连接点，<符号 ID>:<引脚索引>
 With the daylight factor of every point of the grid	含网格每个点的采光系数
 Words to find in the titles, names and search terms (standards such as VDE 0100-600) of the reports	在报表的标题、名称和搜索词（如 VDE 0100-600 等标准）中查找的词
 Working area in x, mm	x 方向加工区域，mm
