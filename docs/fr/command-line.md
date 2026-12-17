@@ -67,11 +67,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`warning`). La première écriture conserve l'original sous `<file>.format<N>.bak`
   (`<folder>.format<N>.bak`, une copie du dossier entier sans `.git`, pour un dossier de
   projet ou un projet fractionné) puis écrit le format actuel. `--project` le lit mais
-  refuse de l'écrire : convertissez-le avec `convert_project`, qui conserve l'original de
+  refuse de l'écrire sans `--upgrade` (`run_script` aussi) : passez cette option ou
+  convertissez-le avec `convert_project`, qui conserve l'original de
   la même façon et convertit un dossier de projet sur place. `vault_open --path` demande
   `upgrade` quand le projet local à `path` est d'un ancien format, et le conserve de la
   même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
   le convertir (`upgrade` ; une simulation liste ses modifications).
+  Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
+  format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
+  auxiliaires d'un appareil), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
+  pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
 - **Copier des projets** : `copy_project --folder <dossier> --files "a.oec;b.oecproj"`
   copie plusieurs projets (fichiers de projet, dossiers de projet, projets fractionnés ou
   archives) dans un dossier, chacun enregistré comme son original ; sans `--files` il
@@ -131,6 +136,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   un fichier de l'entreprise ou du poste de travail qui le contient reçoit une remarque,
   et `set_setting_level` l'y refuse. L'éditeur affiche au démarrage les remarques de la
   lecture des fichiers de réglages.
+- **Environnement de l'utilisateur** : `project.handle_size` est la taille des poignées
+  d'un élément sélectionné dans les vues planes et des points de passage de la vue 3D
+  (7 px sans valeur, de 3 à 30), `project.key_point_radius` la distance à laquelle le
+  pointeur s'accroche à un point clé de l'accrochage aux objets (10 px, de 2 à 50) et
+  `project.key_point_time` la durée pendant laquelle son repère reste après le départ du
+  pointeur (0 ms, de 0 à 10 000). `project.selection_color`, `project.highlight_color`
+  et `project.new_object_color` (écrits `#rrggbb`) colorent ce qui est sélectionné, ce
+  qui est mis en évidence et l'aperçu de ce qui est placé dans l'éditeur de pages,
+  l'implantation d'armoire et la vue 3D à la place des couleurs du thème ;
+  `project.hide_axis_triad` masque le trièdre des axes de la vue 3D. Ce sont des
+  réglages de cet ordinateur, comme `project.recent_projects` : `set_setting_level
+  --level user --key handle_size --value 12` en garde un, et *Paramètres ›
+  Environnement 2D et 3D* de l'éditeur écrit le même fichier.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont
@@ -225,7 +243,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un jour suivant ; la sauvegarde prise quand une autre version (une mise à niveau ou un
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
-  archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification, comme celle après un git checkout ou pull, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+  archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. L'éditeur le garde à côté de sa fenêtre, si bien que ni l'ouverture ni une modification ne l'attendent : après les modifications écrites dans le dossier au plus une fois par minute et à sa fermeture, toujours le projet tel que les fichiers le contiennent, jamais une modification pas encore écrite ; il lit aussi un dossier à côté de sa fenêtre. La première ouverture après un git checkout ou pull, ou après des modifications que l'éditeur n'a pas gardées, ne lit que les fichiers modifiés depuis (tous les fichiers sauf les pages quand l'un des autres fichiers a changé) et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que

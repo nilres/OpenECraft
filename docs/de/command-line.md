@@ -70,12 +70,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`warning`). Das erste Schreiben bewahrt das Original als `<file>.format<N>.bak` auf
   (`<folder>.format<N>.bak`, eine Kopie des ganzen Ordners ohne `.git`, bei einem
   Projektordner oder geteilten Projekt) und schreibt danach das aktuelle Format.
-  `--project` liest es, schreibt es aber nicht: Konvertieren Sie es mit `convert_project`,
-  das das Original ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
+  `--project` liest es, schreibt es aber ohne `--upgrade` nicht (`run_script` ebenso):
+  Geben Sie das an oder konvertieren Sie es mit `convert_project`, das das Original
+  ebenso aufbewahrt und einen Projektordner an Ort und Stelle konvertiert.
   `vault_open --path` verlangt `upgrade`, wenn das lokale Projekt unter `path` ein älteres
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
+  Dieselbe Zustimmung ist nötig, wenn ein Projekt der Dateiformate 8 bis 10 das Format 11
+  braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
+  Hilfsfunktionen eines Betriebsmittels), das OpenECraft 0.1.6 und älter nicht öffnen
+  kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
@@ -134,6 +139,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Benutzers gelesen: eine Firmen- oder Arbeitsplatzdatei, die sie enthält, bekommt einen
   Hinweis, und `set_setting_level` lehnt sie dort ab. Die Hinweise beim Lesen der
   Einstellungsdateien zeigt der Editor beim Start.
+- **Umgebung des Benutzers**: `project.handle_size` ist die Größe der Griffe eines
+  ausgewählten Elements in den flachen Ansichten und der Stützpunkte der 3D-Ansicht (7 px
+  ohne Wert, 3 bis 30), `project.key_point_radius` der Abstand, ab dem der Zeiger auf
+  einen Fangpunkt des Objektfangs springt (10 px, 2 bis 50), und `project.key_point_time`
+  die Dauer, die seine Markierung bleibt, nachdem der Zeiger ihn verlassen hat (0 ms, 0
+  bis 10.000). `project.selection_color`, `project.highlight_color` und
+  `project.new_object_color` (geschrieben `#rrggbb`) färben das Ausgewählte, das
+  Hervorgehobene und die Vorschau dessen, was platziert wird, im Seiteneditor, im
+  Schaltschrankaufbau und in der 3D-Ansicht anstelle der Farben des Designs;
+  `project.hide_axis_triad` blendet das Achsenkreuz der 3D-Ansicht aus. Es sind
+  Einstellungen dieses Computers wie `project.recent_projects`: `set_setting_level
+  --level user --key handle_size --value 12` hält einen Wert, und *Einstellungen › 2D-
+  und 3D-Umgebung* des Editors schreibt dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
@@ -225,7 +243,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `backup.oecz`, die bei der ersten Änderung eines späteren Tages ersetzt wird; die
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
-  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest, wie eines nach einem git checkout oder pull, nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Der Editor legt es neben seinem Fenster ab, sodass weder das Öffnen noch eine Änderung darauf wartet: nach den in den Ordner geschriebenen Änderungen höchstens einmal pro Minute und beim Schließen, immer das Projekt, wie die Dateien es enthalten, nie eine noch nicht geschriebene Änderung; auch einen Ordner liest er neben seinem Fenster. Das erste Öffnen nach einem git checkout oder pull oder nach Änderungen, die der Editor nicht abgelegt hat, liest nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
 - **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
   Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
   verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,

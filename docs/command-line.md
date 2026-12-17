@@ -65,11 +65,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   a change of a project folder that is not written says so too (`warning`). The first
   write keeps the original as `<file>.format<N>.bak` (`<folder>.format<N>.bak`, a copy of
   the whole folder without `.git`, for a project folder or split project) and then writes
-  the current format. `--project` reads it but refuses to write it: upgrade it with
-  `convert_project`, which keeps the original the same way and converts a project folder
+  the current format. `--project` reads it but refuses to write it without `--upgrade`
+  (`run_script` too): pass that, or upgrade it with `convert_project`, which keeps the original the same way and converts a project folder
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
+  The same consent is needed when a project of the file formats 8 to 10 comes to need
+  format 11 (connection numbers, planned connections, further placements or auxiliary
+  functions of a device), which OpenECraft 0.1.6 and older cannot open. A project this
+  session saved first is written without it.
 - **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
   several projects (project files, project folders, split projects or archives) into a
   folder, each stored as its original; without `--files` it copies the open project
@@ -124,6 +128,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   settings file of the user alone: a company or workstation file that holds it gets a
   note, and `set_setting_level` refuses it there. The notes of reading the settings files
   are shown by the editor at start.
+- **Environment of the user**: `project.handle_size` is the size of the grips of a
+  selected item in the flat views and of the control points of the 3D view (7 px without
+  a value, 3 to 30), `project.key_point_radius` how near the pointer snaps to a key point
+  of the object snap (10 px, 2 to 50) and `project.key_point_time` how long its marker
+  stays after the pointer left it (0 ms, 0 to 10,000). `project.selection_color`,
+  `project.highlight_color` and `project.new_object_color` (written `#rrggbb`) paint
+  what is selected, what is highlighted and the preview of what is placed in the page
+  editor, the panel layout and the 3D view in place of the colours of the theme;
+  `project.hide_axis_triad` hides the axis triad of the 3D view. They are settings of
+  this computer, like `project.recent_projects`: `set_setting_level --level user --key
+  handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
+  writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),
@@ -206,7 +222,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   files, `backup.oecz`, replaced at the first change of a later day; the backup taken when
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
-  like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. A change made in the editor does not update it yet: the first open after a change, like one after a git checkout or pull, reads only the files changed since (all files but the pages when one of the other files changed) and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup.
+  like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. The editor keeps it beside its window, so that neither the open nor a change waits for it: after the changes written to the folder at most once a minute and when it closes, always the project as the files hold it, never a change not written yet; it also reads a folder beside its window. The first open after a git checkout or pull, or after changes the editor did not keep, reads only the files changed since (all files but the pages when one of the other files changed) and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup.
 - **Project maintenance:** `compress_project` lists what the project no longer uses:
   parts nothing names, structure identifiers and page codes nothing uses, dictionary
   entries of texts that are gone, property arrangements nothing takes and property values
