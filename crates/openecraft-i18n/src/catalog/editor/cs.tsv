@@ -3806,14 +3806,11 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 ○ Circle	○ Kružnice
 ☐ Rect	☐ Obdélník
 ⚠ Conflicts: changed in the project and in the other system since the last export; checked conflicts are overwritten	⚠ Konflikty: od posledního exportu změněno v projektu i v jiném systému; zaškrtnuté konflikty se přepíšou
-⚠ Problem	⚠ Problém
 ⚠ conflict	⚠ konflikt
 ✔ All items are mounted.	✔ Všechny prvky jsou namontovány.
 ✔ All wires are wired.	✔ Všechny vodiče jsou zapojeny.
-✔ Mounted	✔ Namontováno
 ✔ No problems found.	✔ Nebyly nalezeny žádné problémy.
 ✔ The project data is consistent.	✔ Data projektu jsou konzistentní.
-✔ Wired	✔ Zapojeno
 ➕ Default value	➕ Výchozí hodnota
 ➕ Image	➕ Obrázek
 ➕ Insert (click into the page)	➕ Vložit (klikněte do stránky)

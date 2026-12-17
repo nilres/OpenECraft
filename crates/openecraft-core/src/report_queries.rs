@@ -79,7 +79,6 @@ fn rest(prj: &Project) -> Project {
     r.template = Default::default();
     r.page_templates.clear();
     r.layers.clear();
-    r.line_types.clear();
     r.default_layers = Default::default();
     r.plot_table = None;
     r.subprojects = Default::default();

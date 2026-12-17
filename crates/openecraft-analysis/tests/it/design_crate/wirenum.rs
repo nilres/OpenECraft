@@ -267,7 +267,9 @@ fn wire_numbers_by_column_follow_the_column_numbering_of_the_frame() {
 #[test]
 fn per_wire_split_skips_pins_of_symbols_removed_since_the_netlist_was_built() {
     let mut prj = Project::new_default();
-    prj.pages.push(Page { kind: PageKind::Schematic, ..Default::default() });
+    let mut page = Page::default();
+    page.kind = PageKind::Schematic;
+    prj.pages.push(page);
     let mut add = |key: &str, x: f32, y: f32, tag: &str| {
         let def = prj.symbol(key).unwrap();
         let id = prj.new_id();

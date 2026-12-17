@@ -29,6 +29,16 @@ pub fn card<R>(ui: &mut Ui, body: impl FnOnce(&mut Ui) -> R) -> R {
         .inner
 }
 
+/// A [`card`] `width` wide, for cards side by side: in a row a card alone takes the whole width
+/// and lays its contents out as the row does.
+pub fn card_column<R>(ui: &mut Ui, width: f32, body: impl FnOnce(&mut Ui) -> R) -> R {
+    ui.vertical(|ui| {
+        ui.set_width(width);
+        card(ui, body)
+    })
+    .inner
+}
+
 /// Bold section title at the top of a tonal card.
 pub fn card_header(ui: &mut Ui, title: &str) {
     ui.label(RichText::new(title).strong());
