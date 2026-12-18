@@ -87,11 +87,9 @@ impl Project {
 
     /// Gives every device without one an id and drops the ids of devices that are
     /// gone. A renamed device brings its id along ([`crate::ops::rename_device`]). The
-    /// levels of the structure identifiers get theirs too ([`Project::sync_structure_ids`]), and the counters kept
-    /// under the text of a structure move to the ids of its rows ([`crate::model::allocation::Numbering::key_by_ids`]).
+    /// levels of the structure identifiers get theirs too ([`Project::sync_structure_ids`]).
     pub fn sync_device_ids(&mut self) {
         self.sync_structure_ids();
-        self.numbering.key_by_ids(&self.structures);
         let tags: BTreeSet<String> = self.device_tags().into_iter().map(String::from).collect();
         // The id of a name whose structure row the file lacks stays (`verify` lists it): its values stay with it.
         self.names.retain(|t, _| tags.contains(t) || !crate::model::names::lost_rows(t).is_empty());

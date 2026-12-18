@@ -1341,8 +1341,8 @@ fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
 fn renaming_a_location_keeps_its_counter_and_no_deleted_tag_is_given_again() {
     // The example of #1062: `=A1-K7` deleted, `=A1` renamed `=PUMP`, a new contactor gets `-K8`.
     let mut prj = Project::default();
+    // No sync in between: the counter is given before `=A1` has a row.
     prj.pages[0].function = "A1".into();
-    prj.sync_device_ids();
     let coil = prj.symbol("coil").unwrap();
     for i in 0..7 {
         let k = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, p(40.0 + 20.0 * i as f32, 40.0), 0, false);
@@ -1351,7 +1351,6 @@ fn renaming_a_location_keeps_its_counter_and_no_deleted_tag_is_given_again() {
     assert_eq!(prj.pages[0].symbols.last().unwrap().tag, "=A1-K7");
     prj.pages[0].symbols.retain(|s| s.tag != "=A1-K7");
     rename_level(&mut prj, Aspect::Function, "A1", "PUMP").unwrap();
-    prj.sync_device_ids();
     let k = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, p(40.0, 120.0), 0, false);
     assert_eq!(k.tag, "=PUMP-K8");
 }

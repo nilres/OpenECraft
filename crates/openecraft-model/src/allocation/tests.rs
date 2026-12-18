@@ -249,9 +249,9 @@ fn a_counter_given_before_its_structure_has_rows_moves_to_their_ids() {
     assert_eq!(prj.numbering.counters[DEVICE], BTreeMap::from([(format!("@={new}-K{{n}}"), 2)]));
     // A row that came without the counter moving yet: the counter under the text still counts.
     let mut late = project("1");
-    late.numbering.set_counter(DEVICE, "=A1-K{n}", Some(9));
     late.pages[0].function = "A1".into();
     late.sync_structure_ids();
+    late.numbering.set_counter(DEVICE, "=A1-K{n}", Some(9));
     assert_eq!(late.next_tag("=A1", "K"), "=A1-K9");
 }
 
