@@ -408,7 +408,8 @@ messages; tool `check`) run a local check with an entry for some pages only on t
 scope, in one call: `Check::on_pages(run)` or `.check_pages(|prj, analysis, pages| …)` after `reg.check(…)`
 give that entry, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` runs a scope.
 Every other check runs whole, and only its issues on the pages or objects of the scope are
-kept; an issue without a page lies in no scope but the whole project.
+kept: an issue lies in the scope by its page or by any of its objects (its item and `objects`);
+an issue without a page or objects lies in no scope but the whole project.
 
 `describe` is asked once when the plugin is loaded; checks run after every change of
 the project in the editor, so they should answer quickly. The project's check settings

@@ -140,8 +140,8 @@ fn a_device_scope_holds_the_symbols_of_the_tag() {
     assert_eq!(run.scope, RunScope::Items(mine.clone()));
     let other = prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.symbols.iter().filter(|s| s.tag != tag).map(move |s| (i, s.id))).next().unwrap();
     let issue = |target| openecraft_core::issue::Issue::plain(Severity::Warning, "x", Some(target));
-    assert!(run.covers(&issue(mine[0])));
-    assert!(!run.covers(&issue(other)));
+    assert!(run.covers(&prj, &issue(mine[0])));
+    assert!(!run.covers(&prj, &issue(other)));
     let none = json!({ "device": "-NOPE" }).as_object().unwrap().clone();
     assert!(check_run_of(&prj, &Args(&none)).is_err());
 }
@@ -170,7 +170,7 @@ fn a_failed_check_resolves_none_of_its_accepted_messages() {
 }
 
 /// A finding about several objects is resolved by a run of a part of the project only when every one of
-/// its objects lies in it: the run covers it by the object it points at.
+/// its objects lies in it: the run covers it by any one of them.
 #[test]
 fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
     struct Nothing;
