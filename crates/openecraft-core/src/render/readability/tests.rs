@@ -67,8 +67,12 @@ fn a_text_on_the_graphics_of_a_symbol_is_found_with_the_symbol() {
 }
 
 fn faults_of(prj: &Project, min_height: f32) -> Vec<(FaultKind, u64)> {
+    faults_with(prj, min_height, 0.0)
+}
+
+fn faults_with(prj: &Project, min_height: f32, floor: f32) -> Vec<(FaultKind, u64)> {
     let an = crate::analysis::Analysis::build(prj);
-    faults(&drawn(prj, &an.index, &an.netlist, &an.open, 0), &sheet(prj, 0), min_height).iter().map(|f| (f.kind, f.item.0)).collect()
+    faults(&drawn(prj, &an.index, &an.netlist, &an.open, 0), &sheet(prj, 0), min_height, floor).iter().map(|f| (f.kind, f.item.0)).collect()
 }
 
 /// A page with the built-in A3 frame: border 10 to 410 and 10 to 287, strips 5 wide, title
@@ -83,8 +87,8 @@ fn page_with(kind: PageKind, at: P) -> Project {
 #[test]
 fn texts_closer_than_the_clearance_are_found_and_those_farther_apart_are_not() {
     let mut prj = Project::default();
-    // The capitals of the size 3 are 2.7 high: 0.8 between the two texts.
-    prj.pages[0].texts = vec![text(1, p(50., 50.), "Feed 24 V"), text(2, p(50., 53.5), "Feed 24 V DC")];
+    // The capitals of the size 3 are 3 high: 0.8 between the two texts.
+    prj.pages[0].texts = vec![text(1, p(50., 50.), "Feed 24 V"), text(2, p(50., 53.8), "Feed 24 V DC")];
     let near = |prj: &Project, clearance: f32| {
         let an = crate::analysis::Analysis::build(prj);
         let f = findings(&drawn(prj, &an.index, &an.netlist, &an.open, 0), clearance);
@@ -148,10 +152,54 @@ fn texts_below_the_minimum_are_found_once_per_item_with_the_smallest() {
     assert!(faults_of(&prj, 2.0).is_empty(), "as high as the minimum");
     assert!(faults_of(&prj, 0.0).is_empty(), "no minimum");
     assert_eq!(faults_of(&prj, 2.5), [(FaultKind::Small, 1)]);
-    let one = |size: f32| DrawnText { owner: 1, symbol: true, text: "1".into(), at: p(100., 100.), angle: 0., size, local: R::from_points(p(0., -1.), p(1., 0.)) };
+    let one = |size: f32| DrawnText { owner: 1, symbol: true, graphic: false, text: "1".into(), at: p(100., 100.), angle: 0., size, local: R::from_points(p(0., -1.), p(1., 0.)) };
     let d = Drawn { texts: vec![one(1.4), one(1.0), one(1.2)], lines: Vec::new() };
     let area = Sheet { area: R::from_points(p(0., 0.), p(200., 200.)), title_block: None };
-    assert_eq!(faults(&d, &area, 1.5), [Fault { kind: FaultKind::Small, item: (1, true), text: 1 }]);
+    assert_eq!(faults(&d, &area, 1.5, 0.0), [Fault { kind: FaultKind::Small, item: (1, true), text: 1 }]);
+}
+
+#[test]
+fn a_text_below_the_floor_is_an_error_and_never_also_a_warning() {
+    let mut prj = page_with(PageKind::Schematic, p(50., 50.));
+    prj.pages[0].texts[0].size = 0.9;
+    assert_eq!(faults_with(&prj, 1.8, 1.0), [(FaultKind::BelowFloor, 1)]);
+    assert_eq!(faults_with(&prj, 1.8, 0.0), [(FaultKind::Small, 1)], "no floor");
+    assert!(faults_with(&prj, 0.0, 0.0).is_empty());
+    prj.pages[0].texts[0].size = 1.5;
+    assert_eq!(faults_with(&prj, 1.8, 1.0), [(FaultKind::Small, 1)]);
+    // A floor above the minimum wins.
+    assert_eq!(faults_with(&prj, 1.2, 2.0), [(FaultKind::BelowFloor, 1)]);
+    // Of the texts of one item the one under the floor is found, not a smaller warning.
+    let one = |size: f32, graphic: bool| DrawnText { owner: 1, symbol: true, graphic, text: "1".into(), at: p(100., 100.), angle: 0., size, local: R::from_points(p(0., -1.), p(1., 0.)) };
+    let area = Sheet { area: R::from_points(p(0., 0.), p(200., 200.)), title_block: None };
+    let d = Drawn { texts: vec![one(1.5, false), one(0.8, true), one(0.6, false)], lines: Vec::new() };
+    assert_eq!(faults(&d, &area, 1.8, 1.0), [Fault { kind: FaultKind::BelowFloor, item: (1, true), text: 2 }]);
+}
+
+#[test]
+fn the_texts_of_the_graphics_of_a_symbol_are_held_to_the_floor_alone() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols = vec![SymbolInst { id: 1, sym: "sl_mps".into(), tag: "-Q1".into(), pos: p(100., 100.), ..Default::default() }];
+    let an = crate::analysis::Analysis::build(&prj);
+    let d = drawn(&prj, &an.index, &an.netlist, &an.open, 0);
+    let flag = |s: &str| d.texts.iter().find(|t| t.text == s).map(|t| t.graphic);
+    assert_eq!((flag("I> θ>"), flag("-Q1")), (Some(true), Some(false)), "{:?}", d.texts);
+    // Its qualifier is 1.4 high: under the minimum, over the floor.
+    assert!(faults_with(&prj, 1.8, 1.0).is_empty(), "{:?}", faults_with(&prj, 1.8, 1.0));
+    assert_eq!(faults_with(&prj, 1.8, 1.5), [(FaultKind::BelowFloor, 1)]);
+}
+
+#[test]
+fn the_sizes_of_a_project_of_em_sizes_are_checked_as_the_height_of_their_capitals() {
+    let mut prj = page_with(PageKind::Schematic, p(50., 50.));
+    prj.pages[0].texts[0].size = 2.4;
+    assert!(faults_with(&prj, 1.8, 1.0).is_empty());
+    crate::settings::set(&mut prj, crate::settings::TEXT_BASIS, "em").unwrap();
+    // 2.4 as em: capitals of 1.72.
+    assert_eq!(faults_with(&prj, 1.8, 1.0), [(FaultKind::Small, 1)]);
+    let an = crate::analysis::Analysis::build(&prj);
+    let d = drawn(&prj, &an.index, &an.netlist, &an.open, 0);
+    assert!((d.texts[0].size - 2.4 * crate::text_height::HELVETICA_CAP).abs() < 1e-4);
 }
 
 #[test]
@@ -194,7 +242,7 @@ fn the_box_of_a_text_is_as_wide_as_the_pdf_export_draws_it() {
     assert!((width(0) - text::drawn_width("WWWW", 3.0, false)).abs() < 1e-4);
     assert!(width(0) > 3.0 * width(1), "{} {}", width(0), width(1));
     // Anchored in the middle: from the baseline up to the capitals.
-    assert!((d.texts[0].local.height() - 3.0 * CAP).abs() < 1e-4);
+    assert!((d.texts[0].local.height() - 3.0 * CAP_HEIGHT).abs() < 1e-4);
 }
 
 #[test]
@@ -211,11 +259,13 @@ fn the_drawing_of_a_page_is_not_read() {
 }
 
 #[test]
-fn the_texts_of_the_built_in_symbols_are_not_below_the_default_minimum() {
+fn the_texts_of_the_built_in_symbols_are_not_below_the_default_floor() {
+    // Sizes are heights of the capitals (ISO 3098); the qualifiers are part of the graphics of
+    // their symbols (IEC 60617), held to the floor, not to the minimum.
     let small: Vec<(&str, &str, f32)> = crate::symbols::library()
         .iter()
         .flat_map(|d| d.prims.iter().filter_map(move |p| match p {
-            Prim::Text { text, size, .. } if *size < crate::settings::MIN_TEXT_HEIGHT_DEFAULT => Some((d.key, text.as_str(), *size)),
+            Prim::Text { text, size, .. } if *size < crate::settings::MIN_TEXT_HEIGHT_FLOOR_DEFAULT => Some((d.key, text.as_str(), *size)),
             _ => None,
         }))
         .collect();

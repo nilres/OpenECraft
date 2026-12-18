@@ -309,8 +309,27 @@ cartouche, jusqu'au cadre sur une page sans cartouche. Sur une page dont le cadr
 est masqué, c'est toute la feuille ; dans un cadre avec son propre dessin, tout ce qui est à
 l'intérieur des marges. Les textes du cadre et du cartouche ne sont jamais signalés. Un
 texte plus petit que la hauteur minimale est signalé aussi, une fois par élément avec son
-plus petit texte. Deux réglages contiennent les limites, pour le projet ou un niveau
-supérieur ([niveaux de réglages](../command-line.md)) : `project.min_text_height` (la
-taille du texte en mm, 1,5 sans valeur, 0 la désactive) et `project.text_clearance`
-(l'espace en mm que les textes de deux éléments doivent garder, 0 sans valeur : seuls les
-chevauchements sont signalés). Ils font partie des propriétés du projet.
+plus petit texte : sous la hauteur la plus petite comme erreur, sous la hauteur minimale
+comme avertissement. Les textes qui font partie du graphisme d'un symbole (qualificatifs
+comme `I>` ou les lettres d'un appareil de mesure, CEI 60617) ne doivent respecter que la
+hauteur la plus petite. Trois réglages contiennent les limites, pour le projet ou un niveau
+supérieur ([niveaux de réglages](../command-line.md)) : `project.min_text_height_floor` (la
+hauteur la plus petite en mm, 1 sans valeur), `project.min_text_height` (la hauteur minimale
+en mm, 1,8 sans valeur : la plus petite hauteur nominale de l'ISO 3098 ; 0 désactive l'une ou
+l'autre ; une hauteur la plus petite au-dessus du minimum l'emporte) et
+`project.text_clearance` (l'espace en mm que les textes de deux éléments doivent garder, 0
+sans valeur : seuls les chevauchements sont signalés). Ils font partie des propriétés du
+projet.
+
+La taille d'un texte est sa hauteur nominale h de l'ISO 3098 : la hauteur de ses majuscules
+en mm sur le papier. L'éditeur et les exports SVG, PDF et DXF dessinent chaque police de sorte
+que ses majuscules aient cette hauteur (Helvetica, Arial et Ubuntu d'egui à environ 1,39 fois
+la taille comme taille de police). Le réglage `project.text_basis` prend `em` à la place : une
+taille est alors la taille de police (le cadratin) d'Helvetica, ses majuscules 0,718 de
+celle-ci. Un projet créé avant que les tailles des textes soient des hauteurs des majuscules
+demande une fois à l'ouverture ce que deviennent ses tailles : mises à l'échelle pour que les
+textes s'impriment aussi hauts qu'avant (chaque taille fois 0,8975, 1,25 × 0,718), mises à
+l'échelle et arrondies à 0,1 mm, ou gardées (les textes s'impriment alors environ 11 % plus
+grands). La réponse est une étape de l'historique d'annulation ; la ligne de commande nomme
+la commande `upgrade_text_heights` (`mode` `scale`, `scale_round` ou `keep`) au lieu de
+demander.

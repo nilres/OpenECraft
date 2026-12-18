@@ -861,10 +861,16 @@ fn readability_warns_of_texts_off_the_drawing_area_too_small_or_too_close() {
         check_readability(prj, &an.index, &an.netlist, &an.open).iter().map(|i| i.message()).collect::<Vec<_>>()
     };
     let placed = ["A text of \"Low\" runs into the title block", "A text of \"High\" leaves the drawing area"];
-    assert_eq!(messages(&prj), [placed[0], placed[1], "A text of \"Tiny\" is 1.2 mm high, less than 1.5 mm"]);
+    assert_eq!(messages(&prj), [placed[0], placed[1], "A text of \"Tiny\" is 1.2 mm high, less than 1.8 mm"]);
     settings::set(&mut prj, settings::MIN_TEXT_HEIGHT, "0").unwrap();
     settings::set(&mut prj, settings::TEXT_CLEARANCE, "1").unwrap();
     assert_eq!(messages(&prj), ["A text of \"Below\" is closer than 1 mm to a text of \"Read\"", placed[0], placed[1]]);
+    // Below the least height an error, with the minimum switched off too.
+    prj.pages[0].texts.iter_mut().find(|t| t.text == "Tiny").unwrap().size = 0.8;
+    let an = Analysis::build(&prj);
+    let tiny: Vec<Issue> = check_readability(&prj, &an.index, &an.netlist, &an.open).into_iter().filter(|i| i.message().contains("Tiny")).collect();
+    assert_eq!(tiny.len(), 1, "{tiny:?}");
+    assert_eq!((tiny[0].severity, tiny[0].message()), (Severity::Error, "A text of \"Tiny\" is 0.8 mm high, less than the least height of 1 mm".to_string()));
 }
 
 /// A check with an entry per page finds on each page what its whole run finds there (roadmap

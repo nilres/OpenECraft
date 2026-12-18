@@ -328,8 +328,25 @@ das Innere des Rahmens und der Spalten- und Zeilenleisten, oberhalb des Schriftf
 einer Seite ohne Schriftfeld bis zum Rahmen. Auf einer Seite mit ausgeblendetem Plotrahmen
 ist es das ganze Blatt, in einem Rahmen mit eigener Zeichnung alles innerhalb der Ränder.
 Die Texte des Plotrahmens und des Schriftfelds werden nie gemeldet. Auch ein Text unter der
-Mindesthöhe wird gemeldet, einmal je Element mit seinem kleinsten Text. Zwei Einstellungen
-halten die Grenzen, für das Projekt oder eine Ebene darüber ([Einstellungsebenen](../command-line.md)): `project.min_text_height` (die Textgröße in mm, 1,5 ohne Wert, 0
-schaltet sie ab) und `project.text_clearance` (der Abstand in mm, den die Texte zweier
+Mindesthöhe wird gemeldet, einmal je Element mit seinem kleinsten Text: unter der kleinsten
+Höhe als Fehler, unter der Mindesthöhe als Warnung. Die Texte, die Teil der Grafik eines
+Symbols sind (Kennzeichen wie `I>` oder die Buchstaben eines Messgeräts, IEC 60617), halten
+nur die kleinste Höhe ein. Drei Einstellungen halten die Grenzen, für das Projekt oder eine
+Ebene darüber ([Einstellungsebenen](../command-line.md)): `project.min_text_height_floor`
+(die kleinste Höhe in mm, 1 ohne Wert), `project.min_text_height` (die Mindesthöhe in mm, 1,8
+ohne Wert: die kleinste Nennhöhe der ISO 3098; 0 schaltet jede ab; eine kleinste Höhe über
+der Mindesthöhe gewinnt) und `project.text_clearance` (der Abstand in mm, den die Texte zweier
 Elemente halten müssen, 0 ohne Wert: nur Überdeckungen werden gemeldet). Sie stehen unter
 den Eigenschaften des Projekts.
+
+Die Größe eines Texts ist seine Nennhöhe h nach ISO 3098: die Höhe seiner Großbuchstaben in
+mm auf dem Papier. Der Editor und die SVG-, PDF- und DXF-Exporte zeichnen jede Schrift so,
+dass ihre Großbuchstaben so hoch sind (Helvetica, Arial und Ubuntu von egui mit etwa dem
+1,39-fachen der Größe als Schriftgröße). Die Einstellung `project.text_basis` nimmt stattdessen
+`em`: Eine Größe ist dann die Schriftgröße (das Geviert) der Helvetica, ihre Großbuchstaben
+0,718 davon. Ein Projekt, das angelegt wurde, bevor Textgrößen Höhen der Großbuchstaben waren,
+fragt beim Öffnen einmal, was mit seinen Größen geschieht: skaliert, so dass die Texte so hoch
+gedruckt werden wie vorher (jede Größe mal 0,8975, 1,25 × 0,718), skaliert und auf 0,1 mm
+gerundet oder behalten (die Texte werden dann etwa 11 % größer gedruckt). Die Antwort ist ein
+Schritt der Rückgängig-Liste; die Befehlszeile nennt statt zu fragen den Befehl
+`upgrade_text_heights` (`mode` `scale`, `scale_round` oder `keep`).

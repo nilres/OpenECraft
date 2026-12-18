@@ -1,7 +1,8 @@
 //! What the items of a page draw, as far as reading it goes ([`drawn`]): every text with
 //! the box its letters cover and the item it belongs to, and every line; and where a text
 //! of one item overlaps a text of another or lies on a line of another ([`findings`]), or is
-//! too small or not in the drawing area ([`faults`]), for the check `readability`. The page
+//! too small or not in the drawing area ([`faults`]), for the check `readability`. Sizes are
+//! heights of the capitals (ISO 3098), whatever the basis of the project's sizes. The page
 //! is drawn through [`draw_sheet`], the path of the canvas and the exports, so what is
 //! checked is what is printed.
 
@@ -12,9 +13,6 @@ use rstar::{RTree, RTreeObject, AABB};
 /// How deep two boxes, or a box and a line, have to overlap to count (mm): letters that
 /// only touch are still read.
 const TOUCH: f32 = 0.1;
-/// Height of the capitals of Helvetica (718/1000 em) at the 1.25 rendering scale, in
-/// text sizes; descenders are left out, so a wire number just above its wire is clear.
-const CAP: f32 = 0.9;
 /// How far a size may be below the limit and still count as equal (mm): sizes are scaled.
 const SIZE_STEP: f32 = 0.01;
 /// Corners of the polygon a circle is checked as.
@@ -27,14 +25,18 @@ pub struct DrawnText {
     pub owner: u64,
     /// The owner is a placed symbol.
     pub symbol: bool,
+    /// Part of the graphics of the symbol (a qualifier, IEC 60617), not a text it shows: held
+    /// to the least height only.
+    pub graphic: bool,
     pub text: String,
     /// The anchor point and the turn of the text (degrees, counter-clockwise).
     pub at: P,
     pub angle: f32,
-    /// The height it is drawn with, mm on paper.
+    /// The height of its capitals, mm on paper.
     pub size: f32,
     /// The box of the letters around `at` before the turn: from the baseline up to the
-    /// height of the capitals, as wide as the PDF export draws it.
+    /// height of the capitals (descenders left out, so a wire number just above its wire is
+    /// clear), as wide as the PDF export draws it.
     pub local: R,
 }
 
@@ -113,6 +115,7 @@ struct Recorder {
     drawn: Drawn,
     item: Option<u64>,
     symbol: Option<u64>,
+    graphic: bool,
 }
 
 impl Recorder {
@@ -173,13 +176,10 @@ impl Draw for Recorder {
             Anchor::Right => -w,
         };
         // The baseline as the PDF and SVG exports place it.
-        let base = match style.v {
-            VAnchor::Top => s * 0.95,
-            VAnchor::Middle => s * 0.35,
-            VAnchor::Bottom => -s * 0.1,
-        };
-        let local = R::from_points(p(x, base - s * CAP), p(x + w, base));
-        self.drawn.texts.push(DrawnText { owner, symbol, text: shown.to_string(), at: pos, angle: style.angle, size: s, local });
+        let base = s * baseline(style.v);
+        let local = R::from_points(p(x, base - s * CAP_HEIGHT), p(x + w, base));
+        let graphic = symbol && self.graphic;
+        self.drawn.texts.push(DrawnText { owner, symbol, graphic, text: shown.to_string(), at: pos, angle: style.angle, size: s, local });
     }
 
     fn image(&mut self, _: &ImageItem) {}
@@ -196,6 +196,10 @@ impl Draw for Recorder {
 
     fn item(&mut self, id: Option<u64>) {
         self.item = id;
+    }
+
+    fn graphic(&mut self, on: bool) {
+        self.graphic = on;
     }
 }
 
@@ -345,8 +349,10 @@ pub enum FaultKind {
     TitleBlock,
     /// It leaves the drawing area.
     Outside,
-    /// It is smaller than the minimum.
+    /// It is smaller than the minimum (a warning).
     Small,
+    /// It is smaller than the least height (an error).
+    BelowFloor,
 }
 
 /// A text of `item` that is too small or not in the drawing area; one per item and kind.
@@ -359,12 +365,16 @@ pub struct Fault {
 }
 
 /// The texts that run into the title block or leave the drawing area of `sheet`, and of every
-/// item with texts below `min_height` (mm) the smallest one. The texts of the plot frame and
-/// the title block are not among those [`drawn`] gives.
-pub fn faults(drawn: &Drawn, sheet: &Sheet, min_height: f32) -> Vec<Fault> {
+/// item with texts too small its worst one: below `floor` (mm, any text) a
+/// [`FaultKind::BelowFloor`], else below `min_height` (mm, not the graphics of a symbol) a
+/// [`FaultKind::Small`]; 0 leaves the limit out. A text gets one of them at most. The texts of
+/// the plot frame and the title block are not among those [`drawn`] gives.
+pub fn faults(drawn: &Drawn, sheet: &Sheet, min_height: f32, floor: f32) -> Vec<Fault> {
     let mut found = Vec::new();
     let mut seen = BTreeSet::new();
-    let mut small: BTreeMap<(u64, bool), usize> = BTreeMap::new();
+    // Of every item the text that is too small: under the floor first, then the smallest.
+    let mut small: BTreeMap<(u64, bool), (FaultKind, usize)> = BTreeMap::new();
+    let below = |t: &DrawnText, limit: f32| t.size < limit - SIZE_STEP;
     for (i, t) in drawn.texts.iter().enumerate() {
         let (item, r) = ((t.owner, t.symbol), t.bounds());
         let kind = if sheet.title_block.is_some_and(|b| b.expand(-TOUCH).overlaps(&r)) {
@@ -375,11 +385,19 @@ pub fn faults(drawn: &Drawn, sheet: &Sheet, min_height: f32) -> Vec<Fault> {
         if let Some(kind) = kind.filter(|k| seen.insert((*k as u8, item))) {
             found.push(Fault { kind, item, text: i });
         }
-        if t.size < min_height - SIZE_STEP && small.get(&item).is_none_or(|s| t.size < drawn.texts[*s].size) {
-            small.insert(item, i);
+        let kind = if below(t, floor) {
+            FaultKind::BelowFloor
+        } else if !t.graphic && below(t, min_height) {
+            FaultKind::Small
+        } else {
+            continue;
+        };
+        let worse = |(k, s): &(FaultKind, usize)| (kind == FaultKind::BelowFloor) > (*k == FaultKind::BelowFloor) || (kind == *k && t.size < drawn.texts[*s].size);
+        if small.get(&item).is_none_or(worse) {
+            small.insert(item, (kind, i));
         }
     }
-    found.extend(small.into_iter().map(|(item, text)| Fault { kind: FaultKind::Small, item, text }));
+    found.extend(small.into_iter().map(|(item, (kind, text))| Fault { kind, item, text }));
     found
 }
 
