@@ -35,7 +35,7 @@ fn lines(dir: &Path) -> Vec<(String, Line)> {
     let mut found = Vec::new();
     for client in std::fs::read_dir(dir.join("history")).into_iter().flatten().flatten() {
         for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
-            for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+            for text in std::fs::read_to_string(segment.path()).unwrap().lines().filter(|t| serde_json::from_str::<serde_json::Value>(t).is_ok_and(|v| v.get("library").is_some())) {
                 found.push((segment.file_name().to_string_lossy().into_owned(), serde_json::from_str::<Line>(text).unwrap()));
             }
         }
