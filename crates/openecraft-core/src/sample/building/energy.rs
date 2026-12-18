@@ -20,15 +20,16 @@ pub(super) fn pv(prj: &mut Project, section: u64) {
         g.sym("fuse", x0 + 60.0, 60.0, 0, &fuse, "", "gPV 15 A").pins(&["1", "2"]);
         g.sym("fuse", x0 + 76.0, 60.0, 0, &fuse, "", "").pins(&["3", "4"]);
         g.w(x0 + 60.0, 64.0, x0 + 60.0, 116.0).w(x0 + 76.0, 64.0, x0 + 76.0, 116.0);
-        // Surge arrester behind the fuses, its earth to the equipotential bonding.
+        // Surge arrester behind the fuses (its text clear of them), its earth to the
+        // equipotential bonding.
         let spd = format!("-F{}", n + 2);
-        g.path(&[(x0 + 60.0, 80.0), (x0 + 100.0, 80.0), (x0 + 100.0, 92.0)]);
-        g.path(&[(x0 + 76.0, 88.0), (x0 + 116.0, 88.0), (x0 + 116.0, 92.0)]);
-        g.sym("spd", x0 + 100.0, 96.0, 0, &spd, "", "Surge protection\ntype 2").pins(&["L+", "PE"]);
-        g.sym("spd", x0 + 116.0, 96.0, 0, &spd, "", "").pins(&["L-", "PE"]);
+        g.path(&[(x0 + 60.0, 80.0), (x0 + 104.0, 80.0), (x0 + 104.0, 92.0)]);
+        g.path(&[(x0 + 76.0, 88.0), (x0 + 120.0, 88.0), (x0 + 120.0, 92.0)]);
+        g.sym("spd", x0 + 104.0, 96.0, 0, &spd, "", "Surge protection\ntype 2").pins(&["L+", "PE"]);
+        g.sym("spd", x0 + 120.0, 96.0, 0, &spd, "", "").pins(&["L-", "PE"]);
         // In two at the second pole, so that the wire number is not on its conductor.
-        g.path(&[(x0 + 100.0, 100.0), (x0 + 100.0, 108.0), (x0 + 116.0, 108.0), (x0 + 132.0, 108.0)]).w(x0 + 116.0, 100.0, x0 + 116.0, 108.0);
-        g.sym("pot_pe", x0 + 132.0, 104.0, 0, "", "", "");
+        g.path(&[(x0 + 104.0, 100.0), (x0 + 104.0, 108.0), (x0 + 120.0, 108.0), (x0 + 136.0, 108.0)]).w(x0 + 120.0, 100.0, x0 + 120.0, 108.0);
+        g.sym("pot_pe", x0 + 136.0, 104.0, 0, "", "", "");
         let base = 2 * k;
         g.sym("term", x0 + 60.0, 120.0, 0, "-X1", &(base + 1).to_string(), "");
         g.sym("term", x0 + 76.0, 120.0, 0, "-X1", &(base + 2).to_string(), "");
@@ -111,7 +112,8 @@ pub(super) fn ac_input(prj: &mut Project, section: u64) {
         g.w(x + 8.0, 104.0, x + 8.0, 156.0).w(x + 16.0, 112.0, x + 16.0, 156.0);
         g.sym("inverter_charger", x, 160.0, 0, &format!("+TR-T{n}"), "", &format!("MultiPlus-II {n}\nL{n}"));
         g.w(x, 176.0, x, 200.0).link(x, 200.0, &format!("MP{n}-L"));
-        g.path(&[(x + 8.0, 176.0), (x + 8.0, 188.0), (x + 16.0, 188.0), (x + 16.0, 200.0)]).link(x + 16.0, 200.0, &format!("MP{n}-N"));
+        // Lower than the L: the number of its conductor beside its cross reference, not its name.
+        g.path(&[(x + 8.0, 176.0), (x + 8.0, 188.0), (x + 16.0, 188.0), (x + 16.0, 212.0)]).link(x + 16.0, 212.0, &format!("MP{n}-N"));
         g.w(x + 24.0, 176.0, x + 24.0, 212.0).link(x + 24.0, 212.0, &format!("MP{n}+"));
         g.w(x + 32.0, 176.0, x + 32.0, 220.0).link(x + 32.0, 220.0, &format!("MP{n}-"));
     }
@@ -128,7 +130,8 @@ pub(super) fn backup(prj: &mut Project, section: u64) {
     g.link(60.0, 24.0, "MP1-L").flat().w(60.0, 24.0, 60.0, 56.0);
     // In two at x 76, so that the wire number is not on the N crossing at x 84.
     g.link(100.0, 24.0, "MP2-L").flat().path(&[(100.0, 24.0), (100.0, 40.0), (76.0, 40.0), (68.0, 40.0), (68.0, 56.0)]);
-    g.link(140.0, 24.0, "MP3-L").flat().path(&[(140.0, 24.0), (140.0, 48.0), (76.0, 48.0), (76.0, 56.0)]);
+    // Its cross reference a little higher, clear of the number of its conductor.
+    g.link(140.0, 24.0, "MP3-L").flat().xref_at(2.5, 4.3).path(&[(140.0, 24.0), (140.0, 48.0), (76.0, 48.0), (76.0, 56.0)]);
     g.w(84.0, 32.0, 220.0, 32.0).w(84.0, 32.0, 84.0, 56.0);
     for (k, x) in [180.0, 200.0, 220.0].into_iter().enumerate() {
         g.link(x, 24.0, &format!("MP{}-N", k + 1)).flat().w(x, 24.0, x, 32.0);
@@ -153,7 +156,7 @@ pub(super) fn backup(prj: &mut Project, section: u64) {
         g.core(x, 160.0, x, 196.0, "=ESS-W22", core);
         let x = 230.0 + 8.0 * i as f32;
         // Long enough for the texts of the points along them.
-        g.core(x, 160.0, x, 208.0, "=ESS-W23", core).link(x, 208.0, ["W23-L", "W23-N", "W23-PE"][i]);
+        g.core(x, 160.0, x, 214.0, "=ESS-W23", core).link(x, 214.0, ["W23-L", "W23-N", "W23-PE"][i]);
         // GNYE is too wide for the 8 mm left of it: it stays right, above the texts.
         if i == 2 {
             g.prj.pages[g.page].wires.iter_mut().rev().find(|w| w.core == "GNYE").expect("core").core_offset = None;

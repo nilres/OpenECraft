@@ -59,15 +59,16 @@ pub(super) fn control(prj: &mut Project, section: u64) {
 pub(super) fn pid(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "3", "Compressed air P&ID", PageKind::Schematic, "AIR", "TR");
     let mut g = Pg { prj, page };
-    g.sym("fl_silencer", 40.0, 224.0, 0, "-RN1", "", "Intake filter").pins(&["1"]).w(40.0, 208.0, 40.0, 220.0);
-    g.sym("fl_compressor", 40.0, 200.0, 0, "-GQ1", "", "Compressor 450 l/min").tag_at(5.7, -3.0);
-    g.w(40.0, 192.0, 40.0, 176.0);
-    g.sym("fl_receiver", 40.0, 168.0, 0, "-CM1", "", "Air receiver 270 l");
-    g.sym("pid_instrument", 64.0, 160.0, 0, "-BP1", "PT 1", "");
-    g.w(40.0, 160.0, 40.0, 140.0);
-    g.sym("fl_dryer", 40.0, 136.0, 2, "-HQ1", "", "Refrigeration dryer").tag_at(5.0, -3.0);
+    // Far enough from the edge for the texts left of the receiver.
+    g.sym("fl_silencer", 44.0, 224.0, 0, "-RN1", "", "Intake filter").pins(&["1"]).w(44.0, 208.0, 44.0, 220.0);
+    g.sym("fl_compressor", 44.0, 200.0, 0, "-GQ1", "", "Compressor 450 l/min").tag_at(5.7, -3.0);
+    g.w(44.0, 192.0, 44.0, 176.0);
+    g.sym("fl_receiver", 44.0, 168.0, 0, "-CM1", "", "Air receiver 270 l");
+    g.sym("pid_instrument", 68.0, 160.0, 0, "-BP1", "PT 1", "");
+    g.w(44.0, 160.0, 44.0, 140.0);
+    g.sym("fl_dryer", 44.0, 136.0, 2, "-HQ1", "", "Refrigeration dryer").tag_at(5.0, -3.0);
     // The distribution line along the wall, the outlets hanging from it.
-    g.w(40.0, 132.0, 40.0, 60.0).w(40.0, 60.0, 340.0, 60.0);
+    g.w(44.0, 132.0, 44.0, 60.0).w(44.0, 60.0, 340.0, 60.0);
     for (k, (devices, text)) in OUTLETS.iter().enumerate() {
         let x = 100.0 + 80.0 * k as f32;
         g.w(x, 60.0, x, 76.0);

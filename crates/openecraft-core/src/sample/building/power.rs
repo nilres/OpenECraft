@@ -20,9 +20,9 @@ pub(super) fn single_line(prj: &mut Project, section: u64) {
     }
     // Inverter / chargers on the feeder to the battery storage, the Inverter RS with
     // their PV generators; all of them on the 48 V battery.
-    // 32 mm apart, wide enough for their tags and cross references.
-    g.path(&[(160.0, 132.0), (160.0, 140.0)]).w(128.0, 140.0, 192.0, 140.0);
-    for (x, tag) in [(128.0, "=ESS+TR-T1"), (160.0, "=ESS+TR-T2"), (192.0, "=ESS+TR-T3"), (300.0, "=PV+TR-T1"), (340.0, "=PV+TR-T2")] {
+    // 36 mm apart, wide enough for their tags and cross references.
+    g.path(&[(160.0, 132.0), (160.0, 140.0)]).w(124.0, 140.0, 196.0, 140.0);
+    for (x, tag) in [(124.0, "=ESS+TR-T1"), (160.0, "=ESS+TR-T2"), (196.0, "=ESS+TR-T3"), (300.0, "=PV+TR-T1"), (340.0, "=PV+TR-T2")] {
         g.sym("sl_inverter", x, 160.0, 0, tag, "", "").w(x, 168.0, x, 184.0);
         if x < 200.0 {
             g.w(x, 140.0, x, 152.0);
@@ -32,7 +32,7 @@ pub(super) fn single_line(prj: &mut Project, section: u64) {
     for (x, tag) in [(300.0, "=PV+ROOF-G1"), (340.0, "=PV+ROOF-G2")] {
         g.sym("sl_pv", x, 136.0, 0, tag, "", "").w(x, 144.0, x, 152.0);
     }
-    g.w(128.0, 184.0, 340.0, 184.0).w(220.0, 184.0, 220.0, 196.0);
+    g.w(124.0, 184.0, 340.0, 184.0).w(220.0, 184.0, 220.0, 196.0);
     g.sym("sl_battery", 220.0, 204.0, 0, "=ESS+RACK-G1", "", "4 x Pylontech US5000");
     g.text(230.0, 190.0, "48 V DC", 2.5);
 }
@@ -145,13 +145,14 @@ fn feeder(g: &mut Pg, x: f32, q: &str, text: &str, meter: &str, cable: &str, pe:
     }
     g.w(x + 24.0, 160.0, x + 24.0, 184.0);
     let cable = format!("=MD-{cable}");
+    // The points low enough for their texts along the cores below the meter.
     for (i, core) in ["BN", "BK", "GY", "BU"].into_iter().enumerate() {
         let xi = x + 8.0 * i as f32;
         let name = format!("{}-{}", &cable[4..], ["L1", "L2", "L3", "N"][i]);
-        g.core(xi, 204.0, xi, 236.0, &cable, core).link(xi, 236.0, &name);
+        g.core(xi, 204.0, xi, 240.0, &cable, core).link(xi, 240.0, &name);
     }
     g.sym("term_pe", x + 48.0, 196.0, 0, "=MD+MD-X2", &format!("PE{pe}"), "").w(x + 48.0, 168.0, x + 48.0, 192.0);
-    g.core(x + 48.0, 200.0, x + 48.0, 236.0, &cable, "GNYE").link(x + 48.0, 236.0, &format!("{}-PE", &cable[4..]));
+    g.core(x + 48.0, 200.0, x + 48.0, 240.0, &cable, "GNYE").link(x + 48.0, 240.0, &format!("{}-PE", &cable[4..]));
 }
 
 /// Feeder Q3 with transformer-operated metering, the surge arrester of the main
@@ -168,14 +169,14 @@ pub(super) fn feeder_q3(prj: &mut Project, section: u64) {
     }
     // Surge arrester type 1 + 2 between the conductors and PE, with remote signalling.
     // Clear of the cross references of the interruption points at the left edge.
-    for (i, (x, l)) in [(64.0, "L1"), (72.0, "L2"), (80.0, "L3"), (88.0, "N")].into_iter().enumerate() {
+    for (i, (x, l)) in [(68.0, "L1"), (76.0, "L2"), (84.0, "L3"), (92.0, "N")].into_iter().enumerate() {
         let text = if i == 0 { "Surge protection" } else { "" };
         g.sym("spd", x, 80.0, 0, "-F10", "", text).pins(&[l, "PE"]).w(x, rails[i].0, x, 76.0);
         tap(&mut g, "35 mm²");
         g.w(x, 84.0, x, 92.0);
         tap(&mut g, "16 mm²");
     }
-    g.w(64.0, 92.0, 96.0, 92.0);
+    g.w(68.0, 92.0, 96.0, 92.0);
     tap(&mut g, "16 mm²");
     g.w(96.0, 56.0, 96.0, 92.0);
     tap(&mut g, "16 mm²");
