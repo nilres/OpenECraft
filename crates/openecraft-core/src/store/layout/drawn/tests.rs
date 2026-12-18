@@ -189,6 +189,27 @@ fn a_new_shape_never_takes_the_id_of_an_unloaded_one() {
     assert_eq!(graphics_of(&store).loaded(), 0);
 }
 
+/// Review of PR 11: a drawing another program wrote after the open, with IDs above the counter,
+/// is loaded through a clone of the project (an undo step, a query input): no new ID of the
+/// project, nor of a clone or an undo, is one of them.
+#[test]
+fn a_new_id_after_loading_a_drawing_changed_since_the_open_is_none_of_its_ids() {
+    let prj = drawn_project();
+    let (fs, manifest, _store, mut loaded) = opened(&prj);
+    loaded.normalize();
+    let mut theirs = prj.clone();
+    theirs.next_id += 500;
+    let id = theirs.new_id();
+    theirs.pages[1].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    fs.write(&file(&manifest, prj.pages[1].id), &crate::storage::graphics_file(theirs.pages[1].graphics()).unwrap()).unwrap();
+    let history = crate::history::History::new(&loaded);
+    let (mut clone, mut undone) = (loaded.clone(), loaded.clone());
+    assert!(loaded.clone().pages[1].graphics().shapes().iter().any(|s| s.id == id), "the page takes the file");
+    history.revert(&mut undone);
+    let given = [loaded.new_id(), clone.new_id(), undone.new_id()];
+    assert!(given.iter().all(|new| crate::objectid::counter_of(*new) > crate::objectid::counter_of(id)), "{given:?} after {id}");
+}
+
 #[test]
 fn a_save_as_into_another_folder_writes_every_drawing() {
     let prj = drawn_project();
@@ -277,6 +298,42 @@ fn a_source_nothing_holds_goes_with_its_file_system() {
     drop((loaded, store));
     assert!(source.upgrade().is_none(), "the process keeps no folder it no longer reads");
     assert_eq!(Arc::strong_count(&fs), 1, "nor its file system");
+}
+
+/// Plan 3.27 / 3.3 PR 11, done-when 1 and 3 together: a project of 5,000 pages opened from its
+/// cache reads no graphics file, and showing one page loads the graphics of that page only.
+#[test]
+fn five_thousand_pages_open_from_the_cache_and_showing_one_loads_one_drawing() {
+    let mut prj = bench_project(5_000, 1);
+    for i in 0..prj.pages.len() {
+        let id = prj.new_id();
+        prj.pages[i].graphics_mut().shapes_mut().push(Shape { id, ..Default::default() });
+    }
+    let mem = fsys::MemoryFs::shared();
+    let fs: Fs = mem.clone();
+    let manifest = PathBuf::from("/mem/drawn/cached/Plant.oecproj");
+    let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+    folder.cache = super::super::CacheFor::Given(crate::store::cache::Context::new(b"a user", "a build"));
+    folder.load().unwrap();
+    // The clock past the resolution of the times (a microsecond a write), and an open that
+    // stamps the files anew, as a person's next open: no file is racily clean any more.
+    for _ in 0..3_000 {
+        fs.write(Path::new("/mem/tick"), b"").unwrap();
+    }
+    folder.open_project(true).unwrap();
+    let before = mem.reads();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, super::super::Opened::Cache);
+    let read = mem.reads() - before;
+    assert!(read < 50, "{read} files read: the cache and the manifest, no page or graphics file");
+    let mut loaded = loaded.project;
+    loaded.normalize();
+    let source = folder.graphics();
+    assert_eq!(source.loaded(), 0, "the open and the IDs load no drawing");
+    let shown = &loaded.pages[2_500];
+    assert_eq!(shown.graphics().shapes().len(), 1);
+    assert_eq!(source.loaded(), 1);
+    assert_eq!(loaded.pages.iter().filter(|pg| pg.graphics_if_loaded().is_some()).count(), 1, "one page in memory with its drawing");
 }
 
 /// Removes every file of the folder of `manifest` (deleted, or another branch checked out).
