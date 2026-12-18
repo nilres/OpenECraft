@@ -271,3 +271,12 @@ fn the_texts_of_the_built_in_symbols_are_not_below_the_default_floor() {
         .collect();
     assert!(small.is_empty(), "{small:?}");
 }
+
+#[test]
+fn a_mono_text_is_as_wide_as_courier_prints_it() {
+    let plain = TextStyle::plain(2.0, Anchor::Left, VAnchor::Middle);
+    let mono = TextStyle { font: crate::model::PropFont::Mono, ..plain };
+    // Courier: 0.6 em a letter, the em 2 / 0.562 mm.
+    assert!((line_width("ABCDE", &mono) - 5.0 * 0.6 * 2.0 / 0.562).abs() < 1e-4);
+    assert!(line_width("ABCDE", &mono) > line_width("ABCDE", &plain));
+}

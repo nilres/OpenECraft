@@ -65,6 +65,10 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             let mode = a.req("mode");
             let how = Upgrade::parse(mode).ok_or_else(|| openecraft_i18n::tr_fmt!("{} takes one of {}, not {}", "mode", Upgrade::KEYS.join(", "), mode))?;
             let was = text_sizes::is_iso(c.project());
+            // A marked project is left as it is: a second scale would shrink every text again.
+            if was {
+                return Ok(json!({ "mode": Upgrade::KEYS[how as usize], "already_iso": true }));
+            }
             c.edit(|p| {
                 text_sizes::upgrade(p, how);
                 Ok(())

@@ -73,6 +73,10 @@ fn upgrade_text_heights_is_one_undoable_step_that_marks_the_project() {
     assert!(is_iso(&prj));
     assert_eq!(prj.pages[0].texts.last().unwrap().size, 1.8);
     assert_eq!(h.undo_steps(), 1);
+    // Run again on the marked project: nothing is scaled a second time.
+    let again = go(&mut prj, &mut h, "scale").unwrap();
+    assert_eq!(again["already_iso"].as_bool(), Some(true));
+    assert_eq!((prj.pages[0].texts.last().unwrap().size, h.undo_steps()), (1.8, 1));
     h.undo(&mut prj);
     assert_eq!(prj, before);
     assert!(!is_iso(&prj));

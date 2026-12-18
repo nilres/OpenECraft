@@ -42,8 +42,24 @@ fn every_kind() -> Project {
     let layout = FormLayout { header: vec![form_text()], row: vec![form_text()], ..Default::default() };
     prj.forms.reports.insert(crate::model::ReportId::new("parts"), ReportForm { layout: Some(layout), ..Default::default() });
     prj.forms.schemes.push(crate::model::forms::ReportScheme { name: "S".into(), kind: crate::model::ReportId::new("parts"), form: ReportForm::default() });
-    prj.forms.frames.push(crate::frame::PlotFrame { artwork: vec![text], ..Default::default() });
+    prj.forms.frames.push(crate::frame::PlotFrame { artwork: vec![text.clone()], ..Default::default() });
     prj.layers.push(crate::model::graphics::Layer::default());
+    let mut content = crate::model::ops::Clip::default();
+    content.texts.push(TextItem::default());
+    content.symbols.push(SymbolInst { props: vec![PlacedProp::default()], ..Default::default() });
+    content.wires.push(Wire { labels: vec![WireLabel::default()], ..Default::default() });
+    content.symbol_defs.push(crate::symlib::UserSymbol { key: "def".into(), prims: vec![text.clone()], ..Default::default() });
+    let template = crate::model::page_templates::PageTemplate { name: "T".into(), content, ..Default::default() };
+    prj.page_templates.push(template.clone());
+    prj.property_db.schemes.push(crate::model::props::Scheme {
+        name: "P".into(),
+        entries: vec![PlacedProp::default()],
+        pin_labels: Some(ArrangedText::default()),
+        contact_image: Some(ArrangedText::default()),
+        ..Default::default()
+    });
+    let lib = crate::model::standards::Library { plot_frame: vec![crate::frame::PlotFrame { artwork: vec![text.clone()], ..Default::default() }], page_template: vec![template], ..Default::default() };
+    prj.standards.libraries.insert("acme".into(), lib);
     each(&mut prj, &mut |s| *s = 2.0);
     if let Item::Text(t) = &mut prj.model_options.options[0].parked[1].item {
         t.size = 0.0;
@@ -62,8 +78,10 @@ fn sizes(prj: &mut Project) -> Vec<f32> {
 fn every_kind_of_text_size_is_visited() {
     // Page: text, property, two arranged texts, wire label, frozen table; parked: page text,
     // text, property, wire label; own symbol: text, field, property block; title block; report
-    // form: size, header, row; scheme; frame; stamp; layer.
-    assert_eq!(sizes(&mut every_kind()).len(), 21);
+    // form: size, header, row; scheme; frame; stamp; layer; page template: text, property, wire
+    // label, symbol definition; placement scheme: entry, pin labels, contact image; standard:
+    // frame, page template (4).
+    assert_eq!(sizes(&mut every_kind()).len(), 33);
 }
 
 #[test]
@@ -100,6 +118,9 @@ fn a_new_project_is_marked_and_a_file_without_the_mark_is_not() {
     assert!(!is_iso(&read));
     let read: Project = serde_json::from_str(&serde_json::to_string(&Project::default()).unwrap()).unwrap();
     assert!(is_iso(&read));
+    // Only "true" marks a project: a property set to anything else does not.
+    old.info.properties.insert(ISO_TEXT_HEIGHTS.into(), "false".into());
+    assert!(!is_iso(&old));
     assert_eq!(Upgrade::KEYS.map(Upgrade::parse), [Some(Upgrade::Scale), Some(Upgrade::ScaleRound), Some(Upgrade::Keep)]);
     assert_eq!(Upgrade::parse("shrink"), None);
 }

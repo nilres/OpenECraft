@@ -246,8 +246,9 @@ impl Walk<'_> {
 /// A title block from the DXF drawing `text`: what the block `block` (else the drawing
 /// itself) draws inside `area` (`x1,y1,x2,y2` in drawing units; else everything) with
 /// the placeholders of `map` for attribute tags and texts. An area lower or narrower
-/// than the title block area of the frames sits at its bottom and right edges.
-pub fn read(text: &str, block: Option<&str>, map: &HashMap<String, String>, area: Option<[f32; 4]>) -> Result<TitleBlock, String> {
+/// than the title block area of the frames sits at its bottom and right edges. A text height
+/// becomes a size times `per_height` (1 / the scale of the project's `text_basis`).
+pub fn read(text: &str, block: Option<&str>, map: &HashMap<String, String>, area: Option<[f32; 4]>, per_height: f32) -> Result<TitleBlock, String> {
     let d = parse(text)?;
     let widths = styles(text);
     let ents = match block {
@@ -298,7 +299,7 @@ pub fn read(text: &str, block: Option<&str>, map: &HashMap<String, String>, area
             Piece::Text { pos, text, height, angle, anchor, width, fit } if inside(pos) => items.push(FormItem::Text {
                 pos: at(pos),
                 text,
-                size: height,
+                size: height * per_height,
                 anchor,
                 label: false,
                 max_width: fit,

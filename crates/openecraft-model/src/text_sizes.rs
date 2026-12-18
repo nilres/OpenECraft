@@ -4,6 +4,7 @@
 //! keeps them, and marks it.
 
 use crate::model::forms::FormItem;
+use crate::model::ops::Clip;
 use crate::model::{Page, Project, SymbolInst, Wire};
 use crate::model::options::Item;
 use crate::symbols::Prim;
@@ -43,7 +44,7 @@ impl Upgrade {
 
 /// Whether the text sizes of `prj` are heights of the capitals (it is marked).
 pub fn is_iso(prj: &Project) -> bool {
-    prj.info.properties.contains_key(ISO_TEXT_HEIGHTS)
+    prj.info.properties.get(ISO_TEXT_HEIGHTS).is_some_and(|v| v == "true")
 }
 
 /// Marks the text sizes of `prj` as heights of the capitals.
@@ -79,7 +80,8 @@ pub fn upgrade(prj: &mut Project, how: Upgrade) {
 /// Calls `f` with every text size `prj` stores: the texts, placed properties, arranged texts and
 /// wire labels of the pages (and of the pages and items parked by model options), the frozen
 /// report tables, the project's own symbols, title blocks, report forms, plot frames and stamp,
-/// and the layers.
+/// the layers, the content of the page templates, the placement schemes and the plot frames and
+/// page templates of the standards.
 pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     for pg in &mut prj.pages {
         page(pg, f);
@@ -116,6 +118,24 @@ pub fn each(prj: &mut Project, f: &mut dyn FnMut(&mut f32)) {
     for layer in &mut prj.layers {
         f(&mut layer.text_size);
     }
+    for t in &mut prj.page_templates {
+        clip(&mut t.content, f);
+    }
+    for s in &mut prj.property_db.schemes {
+        s.entries.iter_mut().for_each(|p| f(&mut p.size));
+        s.pin_labels.iter_mut().chain(s.contact_image.iter_mut()).for_each(|t| f(&mut t.size));
+    }
+    for lib in prj.standards.libraries.values_mut() {
+        lib.plot_frame.iter_mut().for_each(|fr| prims(&mut fr.artwork, f));
+        lib.page_template.iter_mut().for_each(|t| clip(&mut t.content, f));
+    }
+}
+
+fn clip(c: &mut Clip, f: &mut dyn FnMut(&mut f32)) {
+    c.texts.iter_mut().for_each(|t| f(&mut t.size));
+    c.symbols.iter_mut().for_each(|s| symbol(s, f));
+    c.wires.iter_mut().for_each(|w| wire(w, f));
+    c.symbol_defs.iter_mut().for_each(|s| prims(&mut s.prims, f));
 }
 
 fn page(pg: &mut Page, f: &mut dyn FnMut(&mut f32)) {

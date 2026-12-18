@@ -18,6 +18,16 @@ const SIZE_STEP: f32 = 0.01;
 /// Corners of the polygon a circle is checked as.
 const CIRCLE_STEPS: usize = 16;
 
+/// Width of a line of a text as the PDF export draws it: a mono text in Courier, whose letters
+/// are 0.6 of its em wide, the em that makes its capitals the size high.
+fn line_width(line: &str, style: &TextStyle) -> f32 {
+    use crate::text_height::{em, COURIER_CAP};
+    match style.font {
+        crate::model::PropFont::Mono => line.chars().count() as f32 * 0.6 * em(style.size, COURIER_CAP),
+        crate::model::PropFont::Default => text::drawn_width(line, style.size, style.bold),
+    }
+}
+
 /// A text as drawn.
 #[derive(Clone, Debug, PartialEq)]
 pub struct DrawnText {
@@ -169,7 +179,7 @@ impl Draw for Recorder {
             return;
         }
         let s = style.size;
-        let w = shown.lines().map(|l| text::drawn_width(l, s, style.bold)).fold(0.0, f32::max) * style.width;
+        let w = shown.lines().map(|l| line_width(l, style)).fold(0.0, f32::max) * style.width;
         let x = match style.h {
             Anchor::Left => 0.0,
             Anchor::Center => -w / 2.0,

@@ -7,7 +7,12 @@ impl App {
     /// Asks what becomes of the text sizes of a project made before they were heights of the
     /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
     fn text_heights_window(&mut self, ctx: &egui::Context) {
-        if self.text_heights != Some(self.current) || self.upgrade.pending().is_some() {
+        if !self.text_heights.contains(&self.current) || self.upgrade.pending().is_some() {
+            return;
+        }
+        // Only who may edit the project is asked: a viewer of a shared one is not.
+        if self.view_only() {
+            self.text_heights.remove(&self.current);
             return;
         }
         let mut mode = None;
@@ -26,7 +31,7 @@ impl App {
             }
         });
         let Some(mode) = mode else { return };
-        self.text_heights = None;
+        self.text_heights.remove(&self.current);
         let Some(c) = self.plugins.command("upgrade_text_heights").cloned() else { return };
         let mut args = serde_json::Map::new();
         args.insert("mode".into(), mode.into());
