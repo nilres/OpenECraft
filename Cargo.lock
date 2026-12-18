@@ -3817,6 +3817,7 @@ name = "openecraft-core"
 version = "0.1.6"
 dependencies = [
  "blake3",
+ "getrandom 0.4.3",
  "miniz_oxide 0.8.9",
  "openecraft-base",
  "openecraft-design",

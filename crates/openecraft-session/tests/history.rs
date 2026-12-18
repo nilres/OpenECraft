@@ -35,7 +35,8 @@ fn lines(dir: &Path) -> Vec<(String, Line)> {
     let mut found = Vec::new();
     for client in std::fs::read_dir(dir.join("history")).into_iter().flatten().flatten() {
         for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
-            for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+            // The lines of the operation journal's history (`journal_history`) share the folder.
+            for text in std::fs::read_to_string(segment.path()).unwrap().lines().filter(|text| serde_json::from_str::<serde_json::Value>(text).is_ok_and(|v| v.get("library").is_some())) {
                 found.push((segment.file_name().to_string_lossy().into_owned(), serde_json::from_str::<Line>(text).unwrap()));
             }
         }
@@ -87,7 +88,8 @@ fn the_edits_of_a_session_write_lines_of_their_front_end_and_another_open_a_segm
     let found = lines(&dir);
     assert_eq!(found.len(), 4);
     assert_eq!((found[3].1.front_end.as_str(), found[3].1.command.as_str()), ("editor-agent", "describe_symbol"));
-    // The project opened again: a writer of its own, a segment of its own.
+    // The project closed and opened again: a writer of its own, a segment of its own.
+    drop(s);
     let mut again = open(&manifest);
     rename_symbol(&mut again, Origin::Editor, "X 3");
     let found = lines(&dir);
