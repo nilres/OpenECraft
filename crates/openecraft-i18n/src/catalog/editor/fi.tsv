@@ -10,8 +10,6 @@
 (included)	(sisältyy)
 (no cable highlighted)	(ei korostettua kaapelia)
 (no category)	(ei luokkaa)
-(no part)	(ei osaa)
-(none)	(ei mitään)
 (project default)	(projektin oletus)
 (repairable)	(korjattavissa)
 (set, type to replace)	(asetettu, kirjoita korvataksesi)
@@ -203,6 +201,7 @@ Align	Tasaa
 Aligned	Kohdistettu
 Alignment	Tasaus
 All	Kaikki
+All bodies	Kaikki kappaleet
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
@@ -554,6 +553,7 @@ Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Karkea
 Code step	Koodivaihe
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
@@ -1091,6 +1091,7 @@ Find and replace in the whole project	Etsi ja korvaa koko projektissa
 Find results	Hakutulokset
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Etsii projektin osien Vault-nimikkeet nimikenumeron tai ominaisuuden Part Number perusteella ja näyttää nimikkeen ID:n, revision ja elinkaaren tilan muutokset tarkistettaviksi
 Find…	Etsi…
+Fine	Tarkka
 Finish a wire, polyline, polygon or wall	Lopeta johdin, murtoviiva, monikulmio tai seinä
 Finish or cancel the drawing, then back to selecting	Lopeta tai peruuta piirtäminen ja palaa valintaan
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Projektipalvelimelta avatun projektin valmiit muutokset tallentuvat sinne itsestään; kesken oleva syöttö tallennetaan, kun se on valmis. Lukitukset säilyvät. Tallenna (Ctrl+S) tallentaa edelleen heti.
@@ -1316,6 +1317,7 @@ Import favorites…	Tuo suosikit…
 Import into the parts database	Tuo osatietokantaan
 Import library…	Tuo kirjasto…
 Import macros…	Tuo makroja…
+Import of 3D data	3D-tietojen tuonti
 Import page templates…	Tuo sivumalleja…
 Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
@@ -1840,6 +1842,7 @@ None – editing a page or the project data locks it.	Ei mitään – sivun tai 
 None: it stays dark	Ei mitään: se pysyy pimeänä
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
+Normal	Normaali
 Not a page template file: {}	Ei sivumallitiedosto: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Ei piste: kirjoita x y, @dx dy, @pituus<kulma tai !x y
 Not a symbol library: {}	Ei symbolikirjasto: {}
@@ -1912,6 +1915,7 @@ Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
+Only the largest body	Vain suurin kappale
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Open a specific project	Avaa tietty projekti
@@ -3462,7 +3466,9 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
 Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
+X axis	X-akseli
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-akseli
 YYYY-MM-DD	VVVV-KK-PP
 Year	Vuosi
 Year of weather of {} read	Säävuosi {} luettu
@@ -3475,6 +3481,7 @@ Your unsaved changes of it are taken back	Siihen tekemäsi tallentamattomat muut
 Your version of {}	Versiosi ajalta {}
 Your version taken over: {}. Save to store it on the project server.	Versiosi otettu käyttöön: {}. Tallenna se projektipalvelimelle.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Versiosi muutoksista, jotka korvattiin projektipalvelimen versiolla. Ne säilyvät täällä, kunnes hylkäät ne.
+Z axis	Z-akseli
 Zoom	Zoomaus
 Zoom in in the 3D view (held)	Lähennä 3D-näkymää (pidä painettuna)
 Zoom out in the 3D view (held)	Loitonna 3D-näkymää (pidä painettuna)

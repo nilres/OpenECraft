@@ -10,8 +10,6 @@
 (included)	(incluído)
 (no cable highlighted)	(nenhum cabo realçado)
 (no category)	(sem categoria)
-(no part)	(sem peça)
-(none)	(nenhum)
 (project default)	(padrão do projeto)
 (repairable)	(reparável)
 (set, type to replace)	(definida, digite para substituir)
@@ -203,6 +201,7 @@ Align	Alinhar
 Aligned	Alinhada
 Alignment	Alinhamento
 All	Todos
+All bodies	Todos os corpos
 All connections take the values of their connection definition points	Todas as conexões recebem os valores de seus pontos de definição de conexão
 All devices are numbered already.	Todos os dispositivos já estão numerados.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Todos os dispositivos entre estas alturas (11.2.1); 0 … 0 desativa a verificação
@@ -550,6 +549,7 @@ Closed {} on the project server	{} fechado no servidor de projetos
 Closes OpenECraft, installs the downloaded update and starts it again	Fecha o OpenECraft, instala a atualização baixada e o inicia novamente
 Closes the project, asking to save unsaved changes, and shows the welcome page	Fecha o projeto, perguntando se deseja salvar as alterações não salvas, e mostra a página inicial
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Grossa
 Code step	Etapa de código
 Codes of the classes	Códigos das classes
 Codes of the structure management	Códigos do gerenciamento de estruturas
@@ -1080,6 +1080,7 @@ Find and replace in the whole project	Localizar e substituir em todo o projeto
 Find results	Resultados da pesquisa
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Localiza os itens do Vault das peças do projeto pelo número do item ou pela propriedade Part Number e mostra as alterações de ID do item, revisão e estado do ciclo de vida para revisão
 Find…	Localizar…
+Fine	Fina
 Finish a wire, polyline, polygon or wall	Concluir um fio, polilinha, polígono ou parede
 Finish or cancel the drawing, then back to selecting	Concluir ou cancelar o desenho e voltar a selecionar
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	As alterações concluídas de um projeto aberto do servidor de projetos são salvas nele automaticamente; uma entrada em andamento é salva assim que é concluída. Os bloqueios são mantidos. Salvar (Ctrl+S) continua salvando imediatamente.
@@ -1305,6 +1306,7 @@ Import favorites…	Importar favoritos…
 Import into the parts database	Importar para o banco de dados de peças
 Import library…	Importar biblioteca…
 Import macros…	Importar macros…
+Import of 3D data	Importação de dados 3D
 Import page templates…	Importar modelos de página…
 Import parts (CSV / JSON)…	Importar peças (CSV / JSON)…
 Import parts…	Importar peças…
@@ -1826,6 +1828,7 @@ None – editing a page or the project data locks it.	Nenhum – editar uma pág
 None: it stays dark	Nenhuma: permanece apagada
 None: no daylight comes into the room	Nenhuma: nenhuma luz do dia entra na sala
 None: the room is calculated empty	Nenhuma: a sala é calculada vazia
+Normal	Normal
 Not a page template file: {}	Não é um arquivo de modelos de página: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Não é um ponto: digite x y, @dx dy, @comprimento<ângulo ou !x y
 Not a symbol library: {}	Não é uma biblioteca de símbolos: {}
@@ -1895,6 +1898,7 @@ Only messages of the current page	Somente mensagens da página atual
 Only on pages of these types (none ticked: on all)	Somente em páginas destes tipos (nenhum marcado: em todas)
 Only parts whose function template provides the device's main function	Apenas peças cujo modelo de função oferece a função principal do dispositivo
 Only rows that pass all filters are shown	Apenas as linhas que passam por todos os filtros são exibidas
+Only the largest body	Somente o maior corpo
 Only when filled	Somente se preenchido
 Only while the messages are of an earlier state and the project as it is now is analysed	Somente enquanto as mensagens forem de um estado anterior e o projeto como está agora estiver analisado
 Open a specific project	Abrir um projeto específico
@@ -3420,7 +3424,9 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Grava os espaços de trabalho salvos em um arquivo para outro computador
 Writing the cache of the project folder	Gravando o cache da pasta do projeto
 Writing…	Escrevendo…
+X axis	Eixo X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Eixo Y
 YYYY-MM-DD	AAAA-MM-DD
 Year	Ano
 Year of weather of {} read	Ano de clima de {} lido
@@ -3432,6 +3438,7 @@ Your unsaved changes of it are taken back	Suas alterações não salvas nele sã
 Your version of {}	Sua versão de {}
 Your version taken over: {}. Save to store it on the project server.	Sua versão adotada: {}. Salve para armazená-la no servidor de projetos.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Suas versões de alterações que foram substituídas pela versão do servidor de projetos. Ficam aqui até você descartá-las.
+Z axis	Eixo Z
 Zoom	Zoom
 Zoom in in the 3D view (held)	Aproximar a vista 3D (manter pressionado)
 Zoom out in the 3D view (held)	Afastar a vista 3D (manter pressionado)

@@ -10,8 +10,6 @@
 (included)	(obsaženo)
 (no cable highlighted)	(žádný kabel není zvýrazněn)
 (no category)	(bez kategorie)
-(no part)	(bez artiklu)
-(none)	(žádný)
 (project default)	(výchozí nastavení projektu)
 (repairable)	(opravitelné)
 (set, type to replace)	(nastaven, pište pro nahrazení)
@@ -203,6 +201,7 @@ Align	Zarovnat
 Aligned	Zarovnaná
 Alignment	Zarovnání
 All	Vše
+All bodies	Všechna tělesa
 All connections take the values of their connection definition points	Všechna spojení převezmou hodnoty svých bodů definice spojení
 All devices are numbered already.	Všechny přístroje jsou již očíslovány.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Všechny přístroje mezi těmito výškami (11.2.1); 0 … 0 kontrolu vypne
@@ -550,6 +549,7 @@ Closed {} on the project server	{} na projektovém serveru zavřen
 Closes OpenECraft, installs the downloaded update and starts it again	Zavře OpenECraft, nainstaluje staženou aktualizaci a znovu jej spustí
 Closes the project, asking to save unsaved changes, and shows the welcome page	Zavře projekt, zeptá se na uložení neuložených změn a zobrazí úvodní stránku
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Hrubá
 Code step	Krok kódu
 Codes of the classes	Kódy tříd
 Codes of the structure management	Kódy správy struktury
@@ -1080,6 +1080,7 @@ Find and replace in the whole project	Najít a nahradit v celém projektu
 Find results	Výsledky hledání
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Najde položky Vault artiklů projektu podle čísla položky nebo vlastnosti Part Number a zobrazí změny ID položky, revize a stavu životního cyklu ke kontrole
 Find…	Najít…
+Fine	Jemná
 Finish a wire, polyline, polygon or wall	Dokončit vodič, lomenou čáru, mnohoúhelník nebo stěnu
 Finish or cancel the drawing, then back to selecting	Dokončit nebo zrušit kreslení, pak zpět k výběru
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Dokončené změny projektu otevřeného z projektového serveru se na něj ukládají samy; probíhající zadávání se uloží, jakmile je dokončeno. Zámky zůstávají. Uložit (Ctrl+S) nadále ukládá ihned.
@@ -1305,6 +1306,7 @@ Import favorites…	Importovat oblíbené…
 Import into the parts database	Importovat do databáze artiklů
 Import library…	Importovat knihovnu…
 Import macros…	Importovat makra…
+Import of 3D data	Import 3D dat
 Import page templates…	Importovat šablony stránek…
 Import parts (CSV / JSON)…	Importovat artikly (CSV / JSON)…
 Import parts…	Importovat artikly…
@@ -1826,6 +1828,7 @@ None – editing a page or the project data locks it.	Žádné – úprava strá
 None: it stays dark	Žádný: zůstává tmavé
 None: no daylight comes into the room	Žádné: do místnosti nepřichází žádné denní světlo
 None: the room is calculated empty	Žádný: místnost se počítá prázdná
+Normal	Normální
 Not a page template file: {}	Nejde o soubor šablon stránek: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Není bod: zadejte x y, @dx dy, @délka<úhel nebo !x y
 Not a symbol library: {}	Nejde o knihovnu symbolů: {}
@@ -1895,6 +1898,7 @@ Only messages of the current page	Pouze hlášení aktuální stránky
 Only on pages of these types (none ticked: on all)	Jen na stránkách těchto typů (nic nezaškrtnuto: na všech)
 Only parts whose function template provides the device's main function	Jen artikly, jejichž šablona funkce poskytuje hlavní funkci přístroje
 Only rows that pass all filters are shown	Zobrazí se jen řádky, které splňují všechny filtry
+Only the largest body	Jen největší těleso
 Only when filled	Jen když je vyplněno
 Only while the messages are of an earlier state and the project as it is now is analysed	Jen dokud jsou hlášení z dřívějšího stavu a projekt v nynější podobě je analyzován
 Open a specific project	Otevřít určitý projekt
@@ -3420,7 +3424,9 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Zapíše uložené pracovní prostory do souboru pro jiný počítač
 Writing the cache of the project folder	Zápis mezipaměti složky projektu
 Writing…	Píše…
+X axis	Osa X
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Osa Y
 YYYY-MM-DD	RRRR-MM-DD
 Year	Rok
 Year of weather of {} read	Meteorologický rok {} načten
@@ -3432,6 +3438,7 @@ Your unsaved changes of it are taken back	Vaše neuložené změny v něm budou 
 Your version of {}	Vaše verze z {}
 Your version taken over: {}. Save to store it on the project server.	Vaše verze převzata: {}. Uložte ji na projektový server.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Vaše verze změn, které byly nahrazeny verzí z projektového serveru. Zůstanou zde, dokud je nezahodíte.
+Z axis	Osa Z
 Zoom	Lupa
 Zoom in in the 3D view (held)	Přiblížit 3D pohled (držet)
 Zoom out in the 3D view (held)	Oddálit 3D pohled (držet)
