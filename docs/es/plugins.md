@@ -439,7 +439,8 @@ solo los mensajes aceptados; herramienta `check`) ejecutan una comprobación loc
 solo en las páginas del alcance, en una llamada: `Check::on_pages(run)` o `.check_pages(|prj, analysis, pages| …)` después de
 `reg.check(…)` dan esa entrada, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` comprueba un alcance.
 Cualquier otra comprobación se ejecuta entera, y solo se guardan sus mensajes en las páginas u objetos del
-alcance; un mensaje sin página no pertenece a ningún alcance salvo al proyecto entero.
+alcance: un mensaje está en el alcance por su página o por cualquiera de sus objetos (su elemento y `objects`);
+un mensaje sin página ni objetos no pertenece a ningún alcance salvo al proyecto entero.
 
 `describe` se pide una vez cuando se carga el plugin; las comprobaciones se ejecutan tras
 cada cambio del proyecto en el editor, por lo que deben responder con rapidez. Los ajustes
@@ -1184,7 +1185,7 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `view_definition`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`; otro
 nombre es un error que los enumera.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una

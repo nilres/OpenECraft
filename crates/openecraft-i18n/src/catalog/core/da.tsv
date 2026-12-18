@@ -53,6 +53,7 @@ A room needs at least four walls	Et rum skal have mindst fire vægge
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En gemning af projektet blev afbrudt, før den var færdig. Åbn projektet én gang i skrivebordsprogrammet, som fuldfører gemningen, og åbn det derefter her igen.
 A section number consists of letters and digits and does not start with 0	Et afsnitsnummer består af bogstaver og cifre og begynder ikke med 0
 A section number must not be empty or contain a dot	Et afsnitsnummer må ikke være tomt eller indeholde et punktum
+A segment of the operation journal cannot be read and stays: {}	Et segment af operationsjournalen kan ikke læses og bevares: {}
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasemotor i begge omløbsretninger med forriglede kontaktorer: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrie rapportsider
@@ -115,6 +116,7 @@ An option cannot hide all pages	En option kan ikke skjule alle sider
 Analog input module	Analogt indgangsmodul
 Analog output module	Analogt udgangsmodul
 Analysis	Analyse
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Et andet program, der har projektet åbent, har ændringer i operationsjournalen, som endnu ikke er i filerne: de overlades til det
 Another section here has this number	Et andet afsnit her har allerede dette nummer
 Antenna outlet	Antennestik
 Anticlockwise	Mod uret
@@ -144,6 +146,7 @@ Auxiliary function: changeover	Hjælpefunktion: skiftekontakt
 Auxiliary function: main contact	Hjælpefunktion: hovedkontakt
 Auxiliary relay coil R (JIS)	Hjælperelæspole R (JIS)
 Average (lx)	Middel (lx)
+Axis of imported 3D models that points up	Akse i importerede 3D-modeller, der peger opad
 B10d	B10d
 Ball valve	Kugleventil
 Bar	Bar
@@ -172,6 +175,7 @@ Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / PLC-bokse
 Blackout blind	Mørklægningsgardin
 Blinds are lowered at {} of the {} windows to the sky	Solafskærmningen er sænket ved {} af de {} vinduer mod himlen
+Bodies kept of imported 3D models with several	Bevarede legemer i importerede 3D-modeller med flere
 Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} henviser til det ukendte udligningspunkt {}
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
@@ -258,9 +262,9 @@ Capacitive sensor, 2-wire	Kapacitiv sensor, 2-leder
 Capacitive sensor, 3-wire	Kapacitiv sensor, 3-leder
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariseret
+Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
-Centimetre	Centimeter
 Centre horizontally	Centrer vandret
 Centre vertically	Centrer lodret
 Centrifugal pump	Centrifugalpumpe
@@ -471,6 +475,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Dagslys {} lx med sol, {} lx
 Daylight {} lx, {} lx at the darkest point	Dagslys {} lx, {} lx i det mørkeste punkt
 Daylight: no window to the sky	Dagslys: intet vindue mod himlen
 Daylight: the room has no window to the sky, asked for {}	Dagslys: rummet har intet vindue mod himlen, krævet {}
+Default folder of libraries	Standardmappe til biblioteker
+Default folder of projects	Standardmappe til projekter
+Default folder of templates	Standardmappe til skabeloner
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter uden ledning
@@ -483,7 +490,6 @@ Delivery date	Leveringsdato
 Delta	Trekant
 Demand (diversity factor {})	Behov (samtidighedsfaktor {})
 Demand {} A above the usable {} A of the supply	Behovet {} A er over forsyningens anvendelige {} A
-Density	Densitet
 Description (since last revision)	Beskrivelse (siden seneste revision)
 Description and part	Beskrivelse og artikel
 Description of the last revision	Beskrivelse af den seneste revision
@@ -921,7 +927,6 @@ In engineering	Under projektering
 In production	I produktion
 In the ceiling, along the walls	I loftet, langs væggene
 In the floor, along the walls	I gulvet, langs væggene
-Inch	Tomme
 Incoming supply	Indgående forsyning
 Indicator lamp	Signallampe
 Indicator lamp HL (GB)	Signallampe HL (GB)
@@ -993,6 +998,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
 Junction box	Samledåse
+Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
 Kelvin	Kelvin
 Key switch NC	Nøgleafbryder, bryde
@@ -1157,11 +1163,9 @@ Message levels	Meddelelsesniveauer
 Metal cable carrier	Metallisk kabelbærer
 Meter	Måler
 Meters, current transformers and drives in the main circuit	Målere, strømtransformere og drev i hovedkredsen
-Metre	Meter
 Metric horsepower	Hestekraft (metrisk)
 Milliampere	Milliampere
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Millisekund
 Millivolt	Millivolt
 Minimum	Minimum
@@ -1279,7 +1283,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Intet møbel og intet synsopgaveområde {}
 No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkningen.
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
-No layer {}	Intet lag {}
 No level {}	Intet niveau {}
 No light	Intet lys
 No luminaire of the room shines	Ingen armatur i rummet lyser
@@ -1334,6 +1337,8 @@ Not connected	Ikke tilsluttet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
+Not redone: {} changed {} since the undo	Ikke gentaget: {} har ændret {} siden fortrydelsen
+Not undone: {} changed {} since this step	Ikke fortrudt: {} har ændret {} siden dette trin
 Nothing required	Intet krævet
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
@@ -2140,6 +2145,7 @@ Terminal {}	Klemme {}
 Terminal, square (CH)	Klemme, kvadratisk (CH)
 Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
+Tessellation quality of imported 3D models	Tesselleringskvalitet for importerede 3D-modeller
 Text file	Tekstfil
 Texts of further placements dropped, as their functions have others: {}	Tekster fra yderligere placeringer kasseret, da deres funktioner har andre: {}
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
@@ -2399,6 +2405,7 @@ UV resistant	UV-bestandig
 Unbalance {} %	Ubalance {} %
 Undervoltage relay	Underspændingsrelæ
 Unexpected {}	Uventet: {}
+Unit of length of imported 3D models that name none	Længdeenhed for importerede 3D-modeller, der ikke angiver nogen
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
@@ -2645,6 +2652,10 @@ yellow	gul
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} ændringer i operationsjournalen er i konflikt med ændringer, der i mellemtiden er foretaget i filerne: filerne beholder deres værdier
+{} changes of the operation journal were not in the files yet: they were replayed	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} ændringer i operationsjournalen var endnu ikke i filerne: de er anvendt igen på de filer, som et andet program har ændret siden
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} ændringer af hele felter i operationsjournalen kan ikke anvendes igen: journalen indeholder ikke deres værdier
 {} differences taken over	{} forskelle overtaget
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}

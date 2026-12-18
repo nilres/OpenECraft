@@ -53,6 +53,7 @@ A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Projektin tallennus keskeytyi ennen kuin se valmistui. Avaa projekti kerran työpöytäohjelmassa, joka viimeistelee tallennuksen, ja avaa se sitten uudelleen täällä.
 A section number consists of letters and digits and does not start with 0	Osion numero koostuu kirjaimista ja numeroista eikä ala numerolla 0
 A section number must not be empty or contain a dot	Osion numero ei saa olla tyhjä eikä sisältää pistettä
+A segment of the operation journal cannot be read and stays: {}	Toimintolokin segmenttiä ei voi lukea, ja se säilytetään: {}
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori molempiin pyörimissuuntiin lukituilla kontaktoreilla: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
@@ -115,6 +116,7 @@ An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
 Analog input module	Analogiatulomoduuli
 Analog output module	Analogialähtömoduuli
 Analysis	Analyysi
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Toisella ohjelmalla, jossa projekti on auki, on toimintolokissa muutoksia, jotka eivät ole vielä tiedostoissa: ne jätetään sille
 Another section here has this number	Toisella osiolla tässä on jo tämä numero
 Antenna outlet	Antennirasia
 Anticlockwise	Vastapäivään
@@ -144,6 +146,7 @@ Auxiliary function: changeover	Aputoiminto: vaihtokosketin
 Auxiliary function: main contact	Aputoiminto: pääkosketin
 Auxiliary relay coil R (JIS)	Apureleen kela R (JIS)
 Average (lx)	Keskiarvo (lx)
+Axis of imported 3D models that points up	Tuotujen 3D-mallien ylöspäin osoittava akseli
 B10d	B10d
 Ball valve	Palloventtiili
 Bar	Baari
@@ -172,6 +175,7 @@ Black boxes	Mustat laatikot
 Black boxes / PLC boxes	Mustat laatikot / PLC-laatikot
 Blackout blind	Pimennyskaihdin
 Blinds are lowered at {} of the {} windows to the sky	Kaihtimet on laskettu {} ikkunasta {}, jotka avautuvat taivaalle
+Bodies kept of imported 3D models with several	Säilytettävät kappaleet tuoduissa monikappaleisissa 3D-malleissa
 Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjohdin {} viittaa tuntemattomaan liitäntäpisteeseen {}
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
@@ -258,9 +262,9 @@ Capacitive sensor, 2-wire	Kapasitiivinen anturi, 2-johtiminen
 Capacitive sensor, 3-wire	Kapasitiivinen anturi, 3-johtiminen
 Capacitor	Kondensaattori
 Capacitor, polarized	Kondensaattori, polarisoitu
+Category tree of the part browser	Osaselaimen luokkapuu
 Ceiling	Katto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Kennolämpötilat: {} °C (U maks.), {} °C (U keski), {} °C (U min.)
-Centimetre	Senttimetri
 Centre horizontally	Keskitä vaakasuunnassa
 Centre vertically	Keskitä pystysuunnassa
 Centrifugal pump	Keskipakopumppu
@@ -471,6 +475,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Päivänvalo {} lx auringon 
 Daylight {} lx, {} lx at the darkest point	Päivänvalo {} lx, {} lx tummimmassa pisteessä
 Daylight: no window to the sky	Päivänvalo: ei ikkunaa taivaalle
 Daylight: the room has no window to the sky, asked for {}	Päivänvalo: tilassa ei ole ikkunaa taivaalle, vaadittu {}
+Default folder of libraries	Kirjastojen oletuskansio
+Default folder of projects	Projektien oletuskansio
+Default folder of templates	Mallien oletuskansio
 Default {} ({})	Oletus {} ({})
 Definition	Määritelmä
 Definition points on no line	Määrityspisteet ilman johtoa
@@ -483,7 +490,6 @@ Delivery date	Toimituspäivä
 Delta	Kolmio
 Demand (diversity factor {})	Tarve (samanaikaisuuskerroin {})
 Demand {} A above the usable {} A of the supply	Tarve {} A yli syötön käytettävissä olevan {} A
-Density	Tiheys
 Description (since last revision)	Kuvaus (edellisen revision jälkeen)
 Description and part	Kuvaus ja osa
 Description of the last revision	Viimeisimmän revision kuvaus
@@ -921,7 +927,6 @@ In engineering	Suunnittelussa
 In production	Tuotannossa
 In the ceiling, along the walls	Katossa, seinien vierellä
 In the floor, along the walls	Lattiassa, seinien vierellä
-Inch	Tuuma
 Incoming supply	Syöttö
 Indicator lamp	Merkkivalo
 Indicator lamp HL (GB)	Merkkivalo HL (GB)
@@ -993,6 +998,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Sillat
 Junction box	Jakorasia
+Keep a backup of a project file when it is saved	Säilytä projektitiedoston varmuuskopio tallennettaessa
 Keep free	Pidä vapaana
 Kelvin	Kelvin
 Key switch NC	Avainkytkin, avautuva
@@ -1157,11 +1163,9 @@ Message levels	Ilmoitustasot
 Metal cable carrier	Metallinen kaapelinkannatin
 Meter	Mittari
 Meters, current transformers and drives in the main circuit	Mittarit, virtamuuntajat ja käytöt pääpiirissä
-Metre	Metri
 Metric horsepower	Hevosvoima (metrinen)
 Milliampere	Milliampeeri
 Millibar	Millibaari
-Millimetre	Millimetri
 Millisecond	Millisekunti
 Millivolt	Millivoltti
 Minimum	Minimi
@@ -1279,7 +1283,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Ei kalustetta eikä tehtäväaluetta {}
 No identifying letter for the device tag.	Laitetunnukselle ei ole tunnuskirjainta.
 No known column in the header row	Otsikkorivillä ei ole tunnettua saraketta
-No layer {}	Ei tasoa {}
 No level {}	Ei kerrosta {}
 No light	Ei valoa
 No luminaire of the room shines	Tilan mikään valaisin ei pala
@@ -1334,6 +1337,8 @@ Not connected	Ei kytketty
 Not in the single-line diagram	Ei yksinapaisessa kaaviossa
 Not of the form the reader takes: {}	Ei lukijan hyväksymässä muodossa: {}
 Not reached	Ei saavutettu
+Not redone: {} changed {} since the undo	Ei tehty uudelleen: {} muutti kohdetta {} kumoamisen jälkeen
+Not undone: {} changed {} since this step	Ei kumottu: {} muutti kohdetta {} tämän vaiheen jälkeen
 Nothing required	Ei vaadittu
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
@@ -2140,6 +2145,7 @@ Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
 Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
+Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Text file	Tekstitiedosto
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
@@ -2402,6 +2408,7 @@ UV resistant	UV-kestävä
 Unbalance {} %	Epäsymmetria {} %
 Undervoltage relay	Alijänniterele
 Unexpected {}	Odottamaton: {}
+Unit of length of imported 3D models that name none	Tuotujen 3D-mallien pituusyksikkö, kun mallissa ei ole yksikköä
 Unit of measurement	Mittayksikkö
 Unit price	Yksikköhinta
 Unknown cable {}	Tuntematon kaapeli {}
@@ -2648,6 +2655,10 @@ yellow	keltainen
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Toimintolokin muutoksia on ristiriidassa tiedostoihin sillä välin tehtyjen muutosten kanssa: {}; tiedostot säilyttävät arvonsa
+{} changes of the operation journal were not in the files yet: they were replayed	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen: {}
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Toimintolokin muutoksia, joita ei vielä ollut tiedostoissa, sovellettiin uudelleen tiedostoihin, joita toinen ohjelma on sillä välin muuttanut: {}
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Toimintolokin kokonaisten kenttien muutoksia ei voi soveltaa uudelleen, koska loki ei sisällä niiden arvoja: {}
 {} differences taken over	{} eroa otettu käyttöön
 {} does not take these values	{} ei hyväksy näitä arvoja
 {} does not take {} and {}	{} ei hyväksy arvoja {} ja {}

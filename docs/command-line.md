@@ -140,6 +140,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   this computer, like `project.recent_projects`: `set_setting_level --level user --key
   handle_size --value 12` keeps one, and *Settings › 2D and 3D environment* of the editor
   writes the same file.
+- **Paths, category tree and backup of the user**: `project.projects_folder`,
+  `project.templates_folder` and `project.libraries_folder` are the folders the editor's
+  dialogs start in: projects (open, Save as, compare, subprojects), templates (project,
+  page and structure templates, title blocks) and libraries (parts, macros, symbols, rule
+  sets, property libraries). `project.part_categories` is the category tree of the part
+  browser: top groups, manufacturers, suppliers, product groups or subgroups, one a line
+  or separated by `;`, that the part trees show first, in this order.
+  `project.auto_backup` keeps a project file as `<file>.bak` before Save writes over it
+  (not project folders or split projects). They are settings of this computer:
+  `set_setting_level --level user --key auto_backup --value true` keeps one, and
+  *Settings › Paths, categories and backup* of the editor writes the same file.
+- **Import of 3D data of the user**: `project.import_tessellation` (`coarse`, `normal`,
+  `fine`) sets how finely the curved faces of STEP, IGES, Parasolid and SolidCraft models
+  are divided into triangles; `project.import_unit` (`mm`, `cm`, `m`, `in`) is the unit
+  of STEP files without a length unit and of STL and OBJ files;
+  `project.import_bodies` (`all`, `largest`) keeps every body of a model or only its
+  largest one (the parts that do not touch it are left out); `project.import_up_axis`
+  (`z`, `y`, `x`) names the axis the file points up and turns the model to stand on Z.
+  They apply to the 3D models of parts and EDZ archives read afterwards. They are
+  settings of this computer: `set_setting_level --level user --key import_up_axis
+  --value y` keeps one, and *Settings › Import of 3D data* of the editor writes the same
+  file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

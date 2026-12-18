@@ -226,8 +226,13 @@ note, off) or to switch its check off; the settings (⚙) list the checks, chang
 levels and accepted messages (with note, user, date and whether they are still
 reported). The tab filters by level, page and text and exports the messages as CSV.
 The settings are stored with the project; the checks switched off and the changed
-levels are exchanged as a **check scheme** file (JSON) between projects. Commands:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
+levels are exchanged as a **check scheme** file (JSON) between projects. A check scheme
+is a library item of the project: per check whether it runs, the level of its messages and
+its category, per kind of message its level; the project uses one of them, and the settings
+change that one. The checks switched off and the levels of a project of an earlier version
+become its scheme `project`, and a scheme file imports into a scheme. Commands:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 

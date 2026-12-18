@@ -88,8 +88,8 @@ Left to other items: a designer pane, user-level storage (3.23), criteria lines 
 
 ## Risks
 
-- **Unknown variants.** A build that does not know a `LevelKey` or `ReportRoot` cannot read the definition. Once a release has folder layout 14, each PR that adds a variant raises the layout.
-- **Layout number.** `master` has layout 13 (12 page types, 13 report definitions); PR 1 takes 14 and archive version 9.
+- **Unknown variants.** A build that does not know a `LevelKey` or `ReportRoot` cannot read the definition. Once a release has folder layout 15, each PR that adds a variant raises the layout.
+- **Layout number.** `master` has layout 14 (12 page types, 13 report definitions, 14 check schemes); PR 1 takes 15 and archive version 10.
 - **Order of further designations.** They come after a group's own devices (VIEW:108-126). A test pins it.
 - **Slow formats until PR 9.** A view with formats of its own walks all symbols per device property. Only `run_view` and `define_view` reach it before PR 10.
 - **Virtual rows need one height.** PR 3 must keep scrolling to the selected device working.

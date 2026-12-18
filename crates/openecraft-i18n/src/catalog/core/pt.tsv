@@ -53,6 +53,7 @@ A room needs at least four walls	Uma sala precisa de pelo menos quatro paredes
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Um salvamento deste projeto foi interrompido antes de terminar. Abra o projeto uma vez no programa de desktop, que conclui o salvamento, e depois abra-o aqui novamente.
 A section number consists of letters and digits and does not start with 0	Um número de seção consiste em letras e dígitos e não começa com 0
 A section number must not be empty or contain a dot	Um número de seção não pode estar vazio nem conter um ponto
+A segment of the operation journal cannot be read and stays: {}	Um segmento do diário de operações não pode ser lido e é mantido: {}
 A task area is at least 100 mm wide and deep	Uma área de tarefa tem pelo menos 100 mm de largura e profundidade
 A task area lies between the floor and the ceiling at {} mm	Uma área de tarefa fica entre o piso e o teto, a {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Um motor trifásico nos dois sentidos de rotação com contatores intertravados: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
@@ -115,6 +116,7 @@ An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
 Analog input module	Módulo de entrada analógica
 Analog output module	Módulo de saída analógica
 Analysis	Análise
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Outro programa que tem o projeto aberto tem alterações no diário de operações que ainda não estão nos arquivos: elas ficam a cargo dele
 Another section here has this number	Outra seção aqui já tem este número
 Antenna outlet	Tomada de antena
 Anticlockwise	Sentido anti-horário
@@ -144,6 +146,7 @@ Auxiliary function: changeover	Função auxiliar: contato reversor
 Auxiliary function: main contact	Função auxiliar: contato principal
 Auxiliary relay coil R (JIS)	Bobina de relé auxiliar R (JIS)
 Average (lx)	Média (lx)
+Axis of imported 3D models that points up	Eixo dos modelos 3D importados que aponta para cima
 B10d	B10d
 Ball valve	Válvula de esfera
 Bar	Bar
@@ -172,6 +175,7 @@ Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / caixas de CLP
 Blackout blind	Persiana blackout
 Blinds are lowered at {} of the {} windows to the sky	As persianas estão abaixadas em {} das {} janelas voltadas para o céu
+Bodies kept of imported 3D models with several	Corpos mantidos dos modelos 3D importados com vários
 Bonding conductor {} refers to the unknown bonding point {}	O condutor de equipotencialização {} faz referência ao ponto de equipotencialização desconhecido {}
 Bonding conductor {} – {} has no cross-section	O condutor de equipotencialização {} – {} não tem seção transversal
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	O condutor de equipotencialização {} – {} tem {} mm², são necessários pelo menos {} mm²
@@ -258,9 +262,9 @@ Capacitive sensor, 2-wire	Sensor capacitivo, 2 fios
 Capacitive sensor, 3-wire	Sensor capacitivo, 3 fios
 Capacitor	Capacitor
 Capacitor, polarized	Capacitor, polarizado
+Category tree of the part browser	Árvore de categorias do navegador de peças
 Ceiling	Teto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturas de célula: {} °C (U máx.), {} °C (U média), {} °C (U mín.)
-Centimetre	Centímetro
 Centre horizontally	Centralizar horizontalmente
 Centre vertically	Centralizar verticalmente
 Centrifugal pump	Bomba centrífuga
@@ -471,6 +475,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Luz do dia {} lx com sol, {}
 Daylight {} lx, {} lx at the darkest point	Luz do dia {} lx, {} lx no ponto mais escuro
 Daylight: no window to the sky	Luz do dia: nenhuma janela para o céu
 Daylight: the room has no window to the sky, asked for {}	Luz do dia: a sala não tem janela para o céu, exigido {}
+Default folder of libraries	Pasta padrão de bibliotecas
+Default folder of projects	Pasta padrão de projetos
+Default folder of templates	Pasta padrão de modelos
 Default {} ({})	Padrão {} ({})
 Definition	Definição
 Definition points on no line	Pontos de definição fora de uma linha
@@ -483,7 +490,6 @@ Delivery date	Data de entrega
 Delta	Triângulo
 Demand (diversity factor {})	Demanda (fator de simultaneidade {})
 Demand {} A above the usable {} A of the supply	Demanda {} A acima dos {} A utilizáveis da alimentação
-Density	Densidade
 Description (since last revision)	Descrição (desde a última revisão)
 Description and part	Descrição e peça
 Description of the last revision	Descrição da última revisão
@@ -921,7 +927,6 @@ In engineering	Em projeto
 In production	Em produção
 In the ceiling, along the walls	No teto, ao longo das paredes
 In the floor, along the walls	No piso, ao longo das paredes
-Inch	Polegada
 Incoming supply	Alimentação de entrada
 Indicator lamp	Lâmpada de sinalização
 Indicator lamp HL (GB)	Sinaleiro HL (GB)
@@ -993,6 +998,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
 Junction box	Caixa de derivação
+Keep a backup of a project file when it is saved	Manter um backup do arquivo de projeto ao salvá-lo
 Keep free	Manter livre
 Kelvin	Kelvin
 Key switch NC	Chave com fechadura NF
@@ -1157,11 +1163,9 @@ Message levels	Níveis de mensagem
 Metal cable carrier	Suporte metálico de cabos
 Meter	Medidor
 Meters, current transformers and drives in the main circuit	Medidores, transformadores de corrente e acionamentos no circuito de potência
-Metre	Metro
 Metric horsepower	Cavalo-vapor (métrico)
 Milliampere	Miliampère
 Millibar	Milibar
-Millimetre	Milímetro
 Millisecond	Milissegundo
 Millivolt	Milivolt
 Minimum	Mínimo
@@ -1279,7 +1283,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Nenhuma mobília e nenhuma área de tarefa {}
 No identifying letter for the device tag.	Nenhuma letra de identificação para o identificador de dispositivo.
 No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalho
-No layer {}	Nenhuma camada {}
 No level {}	Nenhum nível {}
 No light	Sem luz
 No luminaire of the room shines	Nenhuma luminária da sala brilha
@@ -1334,6 +1337,8 @@ Not connected	Não conectado
 Not in the single-line diagram	Fora do diagrama unifilar
 Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Not reached	Não atingido
+Not redone: {} changed {} since the undo	Não refeito: {} alterou {} desde que foi desfeito
+Not undone: {} changed {} since this step	Não desfeito: {} alterou {} desde esta etapa
 Nothing required	Nada exigido
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA
@@ -2140,6 +2145,7 @@ Terminal {}	Borne {}
 Terminal, square (CH)	Borne, quadrado (CH)
 Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
+Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
@@ -2400,6 +2406,7 @@ UV resistant	Resistente a UV
 Unbalance {} %	Desequilíbrio {} %
 Undervoltage relay	Relé de subtensão
 Unexpected {}	Inesperado: {}
+Unit of length of imported 3D models that name none	Unidade de comprimento dos modelos 3D importados que não indicam nenhuma
 Unit of measurement	Unidade de medida
 Unit price	Preço unitário
 Unknown cable {}	Cabo desconhecido {}
@@ -2646,6 +2653,10 @@ yellow	amarelo
 {} cannot be changed	{} não pode ser alterado
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} alterações do diário de operações entram em conflito com alterações feitas entretanto aos ficheiros: os ficheiros mantêm os seus valores
+{} changes of the operation journal were not in the files yet: they were replayed	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} alterações do diário de operações ainda não estavam nos ficheiros: foram aplicadas de novo sobre os ficheiros que outro programa alterou entretanto
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} alterações de campos inteiros no diário de operações não podem ser aplicadas de novo: o diário não guarda os seus valores
 {} differences taken over	{} diferenças aplicadas
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}

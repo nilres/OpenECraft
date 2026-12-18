@@ -80,6 +80,7 @@ Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
+Centimetre	Centimeter
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -166,6 +167,7 @@ Daylight factor	Daglichtfactor
 Default value	Standaardwaarde
 Degree of protection	Beschermingsgraad
 Delete	Verwijderen
+Density	Dichtheid
 Deny	Weigeren
 Depth	Diepte
 Descending	Aflopend
@@ -291,6 +293,7 @@ Illuminance of the walls	Verlichtingssterkte van de wanden
 Image	Afbeelding
 Import	Importeren
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importeert een PLC-hardwareconfiguratie uit AutomationML (bijv. geëxporteerd uit TIA Portal): stations, modules, adressen, subnetten, poortverbindingen en variabelecommentaren
+Inch	Inch
 Incomplete	Onvolledig
 Input	Ingang
 Insert after this page (default: at the end)	Invoegen na deze pagina (standaard: aan het einde)
@@ -389,6 +392,8 @@ Measured at the origin	Gemeten bij de oorsprong
 Median {} %	Mediaan {} %
 Medium	Medium
 Metal carriers meeting at a node are connected	Metalen kabeldragers die bij een knooppunt samenkomen, zijn verbonden
+Metre	Meter
+Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Minimumaantal cijfers van de teller (voorloopnullen)
 Missing parameter: {}	Ontbrekende parameter: {}
 Missing value for --{}	Ontbrekende waarde voor --{}
@@ -439,6 +444,7 @@ No item with id {}	Geen element met id {}
 No item {}	Geen element {}
 No items to save in {}	Geen elementen om op te slaan in {}
 No labeling scheme named {}	Geen markeringsschema met de naam {}
+No layer {}	Geen laag {}
 No machine {}	Geen machine {}
 No macro named {}	Geen macro met de naam {}
 No observer {}	Geen waarnemer {}

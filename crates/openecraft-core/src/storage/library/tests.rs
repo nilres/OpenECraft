@@ -90,6 +90,7 @@ fn with_every_kind() -> Project {
     with_further_kinds(&mut prj);
     with_labeling_schemes(&mut prj);
     with_report_definitions(&mut prj);
+    with_check_schemes(&mut prj);
     with_view_definitions(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
@@ -107,6 +108,14 @@ fn with_further_kinds(prj: &mut Project) {
 }
 
 /// Gives `prj` two report definitions, the kind of folder layout 13 (roadmap 3.20).
+fn with_check_schemes(prj: &mut Project) {
+    use crate::model::checks::{CheckEntry, CheckScheme, Level};
+    let entry = CheckEntry { enabled: false, severity: Some(Level::Info), category: "Cables".into() };
+    prj.check_settings.schemes.push(CheckScheme { name: "strict".into(), checks: [("cables".to_string(), entry)].into(), ..Default::default() });
+    prj.check_settings.schemes.push(CheckScheme { name: "loose".into(), ..Default::default() });
+    prj.check_settings.scheme = "strict".into();
+}
+
 fn with_report_definitions(prj: &mut Project) {
     use crate::model::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
     let col = |header: &'static str, format: &str| ReportColumn { header: header.into(), format: format.into(), ..Default::default() };
@@ -122,7 +131,7 @@ fn with_report_definitions(prj: &mut Project) {
     });
 }
 
-/// Gives `prj` two view definitions, the kind of folder layout 14 (roadmap 2.41).
+/// Gives `prj` two view definitions, the kind of folder layout 15 (roadmap 2.41).
 fn with_view_definitions(prj: &mut Project) {
     use crate::model::forms::{LevelKey, ReportRoot, ViewDef, ViewInput, ViewLevel};
     prj.forms.view_defs.push(ViewDef {
@@ -756,6 +765,28 @@ fn no_schemes_in_the_index(files: &Files) -> bool {
 }
 
 #[test]
+fn a_check_scheme_is_a_file_of_its_own_that_leaves_the_check_settings() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("check_scheme", "strict")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("check_scheme", "strict"));
+    assert_eq!(envelope.id, prj.library_id("check_scheme", "strict"));
+    assert!(envelope.item.get().contains("Cables"), "{}", envelope.item.get());
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/check_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["strict", "loose"].map(storage::file_stem));
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    let settings = &index["project"]["check_settings"];
+    assert_eq!(settings["scheme"], "strict", "the project names its scheme in the index");
+    assert!(settings.get("schemes").is_none(), "{settings}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.check_settings, prj.check_settings);
+    assert_eq!(read.library_ids["check_scheme"], prj.library_ids["check_scheme"]);
+}
+
+#[test]
 fn a_report_definition_is_a_file_of_its_own_that_leaves_the_forms() {
     let prj = with_every_kind();
     let mut files = storage::split(&prj).unwrap();
@@ -891,10 +922,11 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
     let mut without = prj.clone();
-    // The report and view definitions of layouts 13 and 14 are in the forms of these files, without IDs too.
+    // The report and view definitions of layouts 13 and 15 are in the forms of these files, without IDs too.
     without.library_ids.remove("labeling_scheme");
     without.library_ids.remove("page_type");
     without.library_ids.remove("report_definition");
+    without.library_ids.remove("check_scheme");
     without.library_ids.remove("view_definition");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();

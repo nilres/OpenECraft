@@ -1337,7 +1337,7 @@ Suggest parts	Alkatrészek javaslása
 Suggests parts for the devices that have none	Alkatrészt javasol azoknak a készülékeknek, amelyeknek nincs
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Betáplálás (feszültség, földelési rendszer, zárlati áramok) és a vezetők fektetési feltételei; módosítja a megadott értékeket
 Switch checks off, change message levels, accept messages as checked	Ellenőrzések kikapcsolása, üzenetszintek módosítása, üzenetek elfogadása ellenőrzöttként
-Switches a check on or off (names as shown by list_checks)	Be- vagy kikapcsol egy ellenőrzést (nevek a list_checks szerint)
+Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Be- vagy kikapcsol egy ellenőrzést, beállítja üzeneteinek szintjét vagy kategóriáját a projekt által használt ellenőrzési sémában (nevek a list_checks szerint)
 Switches the project options with a condition by the configurator options	A feltétellel rendelkező projektopciókat a konfigurátoropciók szerint kapcsolja
 Symbol id	Szimbólumazonosító
 Symbol ids	Szimbólumazonosítók

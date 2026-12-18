@@ -80,6 +80,7 @@ Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
+Centimetre	Сантиметр
 Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
@@ -166,6 +167,7 @@ Daylight factor	Коэффициент естественной освещённ
 Default value	Значение по умолчанию
 Degree of protection	Степень защиты
 Delete	Удалить
+Density	Плотность
 Deny	Запретить
 Depth	Глубина
 Descending	По убыванию
@@ -291,6 +293,7 @@ Illuminance of the walls	Освещённость стен
 Image	Изображение
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
+Inch	Дюйм
 Incomplete	Не завершено
 Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
@@ -389,6 +392,8 @@ Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
+Metre	Метр
+Millimetre	Миллиметр
 Minimum digits of the counter (leading zeros)	Минимальное число разрядов счётчика (ведущие нули)
 Missing parameter: {}	Отсутствует параметр: {}
 Missing value for --{}	Отсутствует значение для --{}
@@ -439,6 +444,7 @@ No item with id {}	Нет элемента с ID {}
 No item {}	Нет элемента {}
 No items to save in {}	Нет элементов для сохранения в {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
+No layer {}	Нет слоя {}
 No machine {}	Нет станка {}
 No macro named {}	Нет макроса с именем {}
 No observer {}	Нет наблюдателя {}

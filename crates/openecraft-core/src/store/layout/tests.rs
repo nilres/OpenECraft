@@ -2529,6 +2529,39 @@ fn report_definition_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
     files.keys().filter(|rel| rel.starts_with("library/general/report_definition")).collect()
 }
 
+#[test]
+fn the_check_settings_of_a_folder_of_layout_13_become_a_check_scheme_in_its_files() {
+    // Builds of folder layout 13 read archives up to version 8, and would read both without the check schemes.
+    const { assert!(FOLDER_LAYOUT >= 14 && archive::ARCHIVE_VERSION >= 9) };
+    let base = temp_dir("layout-13-check-schemes");
+    let dir = base.join("plant");
+    let mut prj = demo_project();
+    // The check settings as builds of layout 13 wrote them: checks switched off and message levels.
+    prj.check_settings.disabled = vec!["cables".into()];
+    prj.check_settings.levels.insert("devices.3f9a1c".into(), crate::model::checks::Level::Info);
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    std::fs::write(&manifest, r#"{"layout": 13}"#).unwrap();
+    let index = std::fs::read_to_string(dir.join(disk_name(storage::INDEX))).unwrap();
+    assert!(index.contains("\"disabled\"") && !index.contains("\"schemes\""), "{index}");
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    let read = folder.load().unwrap().project;
+    let cs = &read.check_settings;
+    assert_eq!((cs.scheme.as_str(), cs.disabled_checks(), cs.level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
+    assert!(cs.disabled.is_empty() && cs.levels.is_empty());
+    assert!(!cs.is_enabled("cables"));
+    // Its next save writes the scheme as a library file and raises the layout.
+    folder.save(&read).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, FOLDER_LAYOUT);
+    assert!(disk(&dir).keys().any(|rel| rel.starts_with("library/general/check_scheme/")), "{:?}", disk(&dir).keys().collect::<Vec<_>>());
+    let again = folder.load().unwrap().project;
+    assert_eq!(again.check_settings, read.check_settings);
+    let bytes = folder.archive_with(&again, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    assert_eq!(archive::restore(&bytes).unwrap().0.check_settings, read.check_settings);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// A folder of layout 12 of `prj` in `dir`: the report definitions in `data/forms.json`.
 /// Returns its manifest and the files this layout writes of `prj`.
 fn layout_12_folder(dir: &Path, prj: &Project) -> (PathBuf, BTreeMap<String, Vec<u8>>) {
@@ -2645,7 +2678,7 @@ fn an_archive_of_a_folder_with_report_definitions_needs_archive_version_8() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
-/// `prj` with two view definitions, the kind folder layout 14 added.
+/// `prj` with two view definitions, the kind folder layout 15 added.
 fn with_view_definitions(mut prj: Project) -> Project {
     use crate::model::forms::{LevelKey, ReportRoot, ViewDef, ViewLevel};
     let was = prj.clone();
@@ -2655,30 +2688,30 @@ fn with_view_definitions(mut prj: Project) -> Project {
     prj
 }
 
-/// The library files of the kind folder layout 14 added.
+/// The library files of the kind folder layout 15 added.
 fn view_definition_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
     files.keys().filter(|rel| rel.starts_with("library/general/view_definition")).collect()
 }
 
-/// A folder of layout 13 of `prj` in `dir`, which has no view definitions: its files are those of
-/// layout 14. Returns its manifest.
-fn layout_13_folder(dir: &Path, prj: &Project) -> PathBuf {
+/// A folder of layout 14 of `prj` in `dir`, which has no view definitions: its files are those of
+/// layout 15. Returns its manifest.
+fn layout_14_folder(dir: &Path, prj: &Project) -> PathBuf {
     assert!(prj.forms.view_defs.is_empty());
     let manifest = ProjectFolder::create(dir, prj).unwrap().manifest_path;
-    std::fs::write(&manifest, r#"{"layout": 13}"#).unwrap();
+    std::fs::write(&manifest, r#"{"layout": 14}"#).unwrap();
     manifest
 }
 
 #[test]
-fn a_folder_of_layout_13_opens_and_its_first_save_or_commit_raises_the_layout() {
+fn a_folder_of_layout_14_opens_and_its_first_save_or_commit_raises_the_layout() {
     use crate::store::ProjectStore;
     let prj = with_report_definitions();
     let with_views = with_view_definitions(prj.clone());
-    let dir = temp_dir("layout-13-save").join("plant");
-    let manifest = layout_13_folder(&dir, &prj);
+    let dir = temp_dir("layout-14-save").join("plant");
+    let manifest = layout_14_folder(&dir, &prj);
     let before = disk(&dir);
     let folder = ProjectFolder::open(&manifest).unwrap();
-    assert_eq!(folder.manifest.layout, 13);
+    assert_eq!(folder.manifest.layout, 14);
     assert!(folder.load().unwrap().project == prj);
     folder.save(&prj).unwrap();
     assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
@@ -2688,8 +2721,8 @@ fn a_folder_of_layout_13_opens_and_its_first_save_or_commit_raises_the_layout() 
     assert!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project == with_views);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
     // So does the first commit, here of the views themselves.
-    let dir = temp_dir("layout-13-commit").join("plant");
-    let manifest = layout_13_folder(&dir, &prj);
+    let dir = temp_dir("layout-14-commit").join("plant");
+    let manifest = layout_14_folder(&dir, &prj);
     let mut store = ProjectFolderStore::open(&manifest).unwrap();
     let base = store.load().unwrap().project;
     assert!(base == prj);
@@ -2733,10 +2766,10 @@ fn a_renamed_view_definition_keeps_its_id() {
 }
 
 #[test]
-fn an_archive_of_a_folder_with_view_definitions_needs_archive_version_9() {
-    // Builds of folder layout 13 read archives up to version 8, and would read this one without the views.
-    const { assert!(archive::ARCHIVE_VERSION >= 9) };
-    let base = temp_dir("layout-14-oecz");
+fn an_archive_of_a_folder_with_view_definitions_needs_archive_version_10() {
+    // Builds of folder layout 14 read archives up to version 9, and would read this one without the views.
+    const { assert!(FOLDER_LAYOUT >= 15 && archive::ARCHIVE_VERSION >= 10) };
+    let base = temp_dir("layout-15-oecz");
     let prj = with_view_definitions(demo_project());
     let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
     let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
