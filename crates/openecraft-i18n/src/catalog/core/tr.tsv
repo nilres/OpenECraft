@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Kapasitif sensör, 2 telli
 Capacitive sensor, 3-wire	Kapasitif sensör, 3 telli
 Capacitor	Kondansatör
 Capacitor, polarized	Kondansatör, polarize
+Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
 Centimetre	Santimetre
@@ -470,6 +471,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Gün ışığı güneşli {}
 Daylight {} lx, {} lx at the darkest point	Gün ışığı {} lx, en karanlık noktada {} lx
 Daylight: no window to the sky	Gün ışığı: gökyüzüne bakan pencere yok
 Daylight: the room has no window to the sky, asked for {}	Gün ışığı: odanın gökyüzüne bakan penceresi yok, istenen {}
+Default folder of libraries	Kütüphanelerin varsayılan klasörü
+Default folder of projects	Projelerin varsayılan klasörü
+Default folder of templates	Şablonların varsayılan klasörü
 Default {} ({})	Varsayılan {} ({})
 Definition	Tanım
 Definition points on no line	Hiçbir hat üzerinde olmayan tanım noktaları
@@ -482,7 +486,6 @@ Delivery date	Teslim tarihi
 Delta	Üçgen
 Demand (diversity factor {})	Talep (eş zamanlılık faktörü {})
 Demand {} A above the usable {} A of the supply	Talep {} A, beslemenin kullanılabilir {} A değerinin üzerinde
-Density	Yoğunluk
 Description (since last revision)	Açıklama (son revizyondan bu yana)
 Description and part	Açıklama ve parça
 Description of the last revision	Son revizyonun açıklaması
@@ -990,6 +993,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
 Junction box	Buat
+Keep a backup of a project file when it is saved	Kaydederken proje dosyasının yedeğini sakla
 Keep free	Boş tut
 Kelvin	Kelvin
 Key switch NC	Anahtarlı şalter NK
@@ -1276,7 +1280,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Mobilya ve görev alanı {} yok
 No identifying letter for the device tag.	Cihaz etiketi için tanıtıcı harf yok.
 No known column in the header row	Başlık satırında bilinen sütun yok
-No layer {}	{} katmanı yok
 No level {}	Seviye {} yok
 No light	Işık yok
 No luminaire of the room shines	Odanın hiçbir armatürü yanmıyor
@@ -1331,6 +1334,7 @@ Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
+Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
 Nothing required	Gerekli bir şey yok
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
