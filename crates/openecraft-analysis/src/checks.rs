@@ -786,7 +786,7 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut seen: BTreeSet<(&str, &str)> = BTreeSet::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
-        for s in pg.symbols.iter().filter(|s| !s.function_def.is_empty() && !s.is_placement()) {
+        for s in pg.symbols.iter().filter(|s| !s.is_placement() && !prj.function_of(s).function_def.is_empty()) {
             let protective = |k: FnKind| passes_potential_by_default(k) && !passes_through(k) && k != FnKind::CurrentTransformer;
             let Some(d) = of_symbol(prj, s).filter(|d| protective(d.kind) && d.passes_potential()) else { continue };
             let Some(def) = prj.symbol(&s.sym).filter(|def| def.pins.len() > 1 && def.category != openecraft_core::symbols::Category::SingleLine) else { continue };
