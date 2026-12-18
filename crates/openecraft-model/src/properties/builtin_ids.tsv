@@ -503,3 +503,7 @@
 503	project.libraries_folder
 504	project.part_categories
 505	project.auto_backup
+506	project.import_tessellation
+507	project.import_unit
+508	project.import_bodies
+509	project.import_up_axis

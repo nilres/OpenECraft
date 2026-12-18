@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Электрощитовая
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Жалюзи опущены на долю от 0 до 1 высоты окна
+A column of a view has only a header, a format and a width	У столбца представления есть только заголовок, формат и ширина
 A corner of the region is no finite number	Угол области не является конечным числом
 A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Коэффициент естественной освещённости лежит между 0 и 100 %; 0 берёт значение назначения
@@ -33,6 +34,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Т�
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
+A level, a sort and an input of a view need a format	Уровню, сортировке и полю ввода представления нужен формат
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Предел оценки блескости лежит между 10 и 40; 0 берёт значение назначения
 A luminaire turns in steps of 90°	Светильник поворачивается шагами по 90°
 A name expected at the end of the program	В конце программы ожидается имя
@@ -61,6 +63,7 @@ A title block needs a name	Основной надписи нужно имя
 A value expected at the end of the program	В конце программы ожидается значение
 A value expected instead of {}	Вместо {} ожидается значение
 A variable needs a name	Переменной нужно имя
+A view cannot list this kind of object yet	Представление пока не может показывать объекты этого вида
 A whole number expected instead of {}	Вместо {} ожидается целое число
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Провод, символ кабеля, определение соединения или определение кабеля показывает обозначение, отличное от имени своего кабеля
 A0 landscape	A0 альбомная
@@ -143,6 +146,7 @@ Auxiliary function: changeover	Вспомогательная функция: п
 Auxiliary function: main contact	Вспомогательная функция: главный контакт
 Auxiliary relay coil R (JIS)	Катушка вспомогательного реле R (JIS)
 Average (lx)	Среднее (lx)
+Axis of imported 3D models that points up	Ось импортированных 3D-моделей, направленная вверх
 B10d	B10d
 Ball valve	Шаровой кран
 Bar	Бар
@@ -171,6 +175,7 @@ Black boxes	«Чёрные ящики»
 Black boxes / PLC boxes	«Чёрные ящики» / блоки ПЛК
 Blackout blind	Затемняющие жалюзи
 Blinds are lowered at {} of the {} windows to the sky	Жалюзи опущены у {} из {} окон, выходящих на небо
+Bodies kept of imported 3D models with several	Сохраняемые тела импортированных 3D-моделей с несколькими телами
 Bonding conductor {} refers to the unknown bonding point {}	Проводник уравнивания потенциалов {} ссылается на неизвестную точку подключения {}
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
@@ -260,7 +265,6 @@ Capacitor, polarized	Конденсатор, полярный
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
-Centimetre	Сантиметр
 Centre horizontally	Центрировать по горизонтали
 Centre vertically	Центрировать по вертикали
 Centrifugal pump	Центробежный насос
@@ -511,6 +515,8 @@ Device tag {} must start with -, =, + or #	Обозначение {} должн�
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
 Devices and connection points	Устройства и точки подключения
+Devices by structure	Устройства по структуре
+Devices by type	Устройства по типу
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Устройствам должно быть назначено изделие (IEC 60204-1, 17.2: перечень элементов)
 Devices without power loss	Устройства без потерь мощности
 Dew point (°C)	Точка росы (°C)
@@ -921,7 +927,6 @@ In engineering	В проектировании
 In production	В производстве
 In the ceiling, along the walls	В потолке, вдоль стен
 In the floor, along the walls	В полу, вдоль стен
-Inch	Дюйм
 Incoming supply	Ввод питания
 Indicator lamp	Сигнальная лампа
 Indicator lamp HL (GB)	Сигнальная лампа HL (GB)
@@ -1158,11 +1163,9 @@ Message levels	Уровни сообщений
 Metal cable carrier	Металлическая кабельная конструкция
 Meter	Счётчик
 Meters, current transformers and drives in the main circuit	Измерительные приборы, трансформаторы тока и приводы в силовой цепи
-Metre	Метр
 Metric horsepower	Лошадиная сила (метрическая)
 Milliampere	Миллиампер
 Millibar	Миллибар
-Millimetre	Миллиметр
 Millisecond	Миллисекунда
 Millivolt	Милливольт
 Minimum	Минимум
@@ -1334,6 +1337,7 @@ Not connected	Не подключён
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
+Not redone: {} changed {} since the undo	Не повторено: {} изменил {} после отмены
 Not undone: {} changed {} since this step	Не отменено: {} изменил {} после этого шага
 Nothing required	Ничего не требуется
 Number of NC contacts	Число размыкающих контактов
@@ -2141,6 +2145,7 @@ Terminal {}	Клемма {}
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
+Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2198,6 +2203,7 @@ The function shown by {} is not in the project	Функции, показанн�
 The glare from the windows at the seat with the most: DGP {}, {}	Блескость от окон на месте с наибольшим значением: DGP {}, {}
 The illuminance outside is above 0	Освещённость снаружи больше 0
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
+The inputs of a view need names of their own	Полям ввода представления нужны собственные имена
 The item is no frame in an opening of a side wall	Элемент не является рамкой в проёме боковой стенки
 The key {} is no ID of the form client.counter	Ключ {} не является ID вида client.counter
 The key {} is written more than once	Ключ {} записан более одного раза
@@ -2278,6 +2284,7 @@ The symbol has no connection points.	У символа нет точек под�
 The symbol has no name.	У символа нет имени.
 The time of day is 0 to 24 hours	Время суток от 0 до 24 часов
 The time zone is -12 to 14 hours from UTC	Часовой пояс от -12 до 14 часов относительно UTC
+The view {} has no input named {}	В представлении {} нет поля ввода с именем {}
 The wall zone and the distance of the points cannot be negative	Зона у стен и расстояние между точками не могут быть отрицательными
 The weather file has {} of the 8760 hours of a year	В файле погоды {} из 8760 часов года
 The weather file states no latitude and longitude	В файле погоды не указаны широта и долгота
@@ -2399,6 +2406,7 @@ UV resistant	Стойкий к УФ
 Unbalance {} %	Несимметрия {} %
 Undervoltage relay	Реле минимального напряжения
 Unexpected {}	Не ожидалось: {}
+Unit of length of imported 3D models that name none	Единица длины импортированных 3D-моделей, в которых она не указана
 Unit of measurement	Единица измерения
 Unit price	Цена за единицу
 Unknown cable {}	Неизвестный кабель {}

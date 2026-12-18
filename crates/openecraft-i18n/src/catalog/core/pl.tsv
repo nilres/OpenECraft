@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Pomieszczenie elektryczne
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Osłona jest opuszczona o 0 do 1 wysokości okna
+A column of a view has only a header, a format and a width	Kolumna widoku ma tylko nagłówek, format i szerokość
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Współczynnik światła dziennego mieści się między 0 a 100 %; 0 przyjmuje wartość dla przeznaczenia
@@ -33,6 +34,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Tka
 A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
+A level, a sort and an input of a view need a format	Poziom, sortowanie i pole widoku wymagają formatu
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Wartość graniczna wskaźnika olśnienia mieści się między 10 a 40; 0 przyjmuje wartość dla przeznaczenia
 A luminaire turns in steps of 90°	Oprawa obraca się co 90°
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
@@ -61,6 +63,7 @@ A title block needs a name	Tabliczka rysunkowa musi mieć nazwę
 A value expected at the end of the program	Na końcu programu oczekiwano wartości
 A value expected instead of {}	Oczekiwano wartości zamiast {}
 A variable needs a name	Zmienna wymaga nazwy
+A view cannot list this kind of object yet	Widok nie może jeszcze wyświetlać obiektów tego rodzaju
 A whole number expected instead of {}	Oczekiwano liczby całkowitej zamiast {}
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Przewód, symbol kabla, definicja połączenia lub definicja kabla pokazuje oznaczenie inne niż nazwa jego kabla
 A0 landscape	A0 poziomo
@@ -143,6 +146,7 @@ Auxiliary function: changeover	Funkcja pomocnicza: styk przełączny
 Auxiliary function: main contact	Funkcja pomocnicza: styk główny
 Auxiliary relay coil R (JIS)	Cewka przekaźnika pomocniczego R (JIS)
 Average (lx)	Średnia (lx)
+Axis of imported 3D models that points up	Oś importowanych modeli 3D skierowana do góry
 B10d	B10d
 Ball valve	Zawór kulowy
 Bar	Bar
@@ -172,6 +176,7 @@ Black boxes	Black Box
 Black boxes / PLC boxes	Black Box / skrzynki PLC
 Blackout blind	Roleta zaciemniająca
 Blinds are lowered at {} of the {} windows to the sky	Osłony są opuszczone w {} z {} okien skierowanych na niebo
+Bodies kept of imported 3D models with several	Zachowane bryły importowanych modeli 3D z wieloma bryłami
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
@@ -262,7 +267,6 @@ Capacitor, polarized	Kondensator, spolaryzowany
 Category tree of the part browser	Drzewo kategorii przeglądarki artykułów
 Ceiling	Sufit
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperatury ogniw: {} °C (U maks.), {} °C (U śr.), {} °C (U min.)
-Centimetre	Centymetr
 Centre horizontally	Wyśrodkuj w poziomie
 Centre vertically	Wyśrodkuj w pionie
 Centrifugal pump	Pompa odśrodkowa
@@ -518,6 +522,8 @@ Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od 
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
 Devices and connection points	Urządzenia i punkty połączeń
+Devices by structure	Urządzenia według struktury
+Devices by type	Urządzenia według typu
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Urządzenia powinny mieć artykuł (IEC 60204-1, 17.2: wykaz części)
 Devices without power loss	Urządzenia bez strat mocy
 Dew point (°C)	Punkt rosy (°C)
@@ -931,7 +937,6 @@ In engineering	W opracowaniu
 In production	W produkcji
 In the ceiling, along the walls	W suficie, wzdłuż ścian
 In the floor, along the walls	W podłodze, wzdłuż ścian
-Inch	Cal
 Incoming supply	Zasilanie
 Indicator lamp	Lampka sygnalizacyjna
 Indicator lamp HL (GB)	Lampka sygnalizacyjna HL (GB)
@@ -1168,11 +1173,9 @@ Message levels	Poziomy komunikatów
 Metal cable carrier	Metalowy nośnik kabli
 Meter	Miernik
 Meters, current transformers and drives in the main circuit	Mierniki, przekładniki prądowe i napędy w obwodzie głównym
-Metre	Metr
 Metric horsepower	Koń mechaniczny (metryczny)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetr
 Millisecond	Milisekunda
 Millivolt	Miliwolt
 Minimum	Minimum
@@ -1345,6 +1348,7 @@ Not connected	Niepodłączony
 Not in the single-line diagram	Brak na schemacie jednokreskowym
 Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Not reached	Nieosiągnięte
+Not redone: {} changed {} since the undo	Nie ponowiono: {} zmienił {} od cofnięcia
 Not undone: {} changed {} since this step	Nie cofnięto: {} zmienił {} od tego kroku
 Nothing required	Nic nie jest wymagane
 Number of NC contacts	Liczba styków rozwiernych
@@ -2156,6 +2160,7 @@ Terminal {}	Zacisk {}
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
 Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
+Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
 Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
@@ -2215,6 +2220,7 @@ The function shown by {} is not in the project	Funkcji pokazanej przez {} nie ma
 The glare from the windows at the seat with the most: DGP {}, {}	Olśnienie od okien na miejscu z największym: DGP {}, {}
 The illuminance outside is above 0	Natężenie oświetlenia na zewnątrz jest powyżej 0
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
+The inputs of a view need names of their own	Pola widoku wymagają własnych nazw
 The item is no frame in an opening of a side wall	Element nie jest ramką w otworze ściany bocznej
 The key {} is no ID of the form client.counter	Klucz {} nie jest ID w postaci client.counter
 The key {} is written more than once	Klucz {} występuje więcej niż raz
@@ -2295,6 +2301,7 @@ The symbol has no connection points.	Symbol nie ma punktów połączeń.
 The symbol has no name.	Symbol nie ma nazwy.
 The time of day is 0 to 24 hours	Godzina doby to 0 do 24 godzin
 The time zone is -12 to 14 hours from UTC	Strefa czasowa to -12 do 14 godzin względem UTC
+The view {} has no input named {}	Widok {} nie ma pola o nazwie {}
 The wall zone and the distance of the points cannot be negative	Strefa przyścienna i odstęp między punktami nie mogą być ujemne
 The weather file has {} of the 8760 hours of a year	Plik pogodowy ma {} z 8760 godzin roku
 The weather file states no latitude and longitude	Plik pogodowy nie podaje szerokości ani długości geograficznej
@@ -2417,6 +2424,7 @@ UV resistant	Odporny na UV
 Unbalance {} %	Asymetria {} %
 Undervoltage relay	Przekaźnik podnapięciowy
 Unexpected {}	Nieoczekiwane: {}
+Unit of length of imported 3D models that name none	Jednostka długości importowanych modeli 3D, które jej nie podają
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
