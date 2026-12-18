@@ -741,9 +741,26 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
-  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. Limits until PR 3: the lines of
-  an earlier session that stopped are not replayed (a kill loses at most the last 10 s in the files, though the
-  lines are in the journal), and the times are no settings of the editor yet.
+  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. The times are no settings of the
+  editor yet.
+  Built (3.26 PR 3): opening a project folder replays the lines of `journal/` after the folded number
+  (`store::replay`, `engine::replay`), in the order of their numbers, over the project of the files. An op whose target
+  holds its new value counts as applied (an object that exists for a create, one that is gone for a delete, the place
+  taken for a move or reorder, a value equal to the new one), one that holds its old value is applied, and a stale one
+  that sets an object, a device row or a setting whole is merged with the files where the two changed different
+  properties (a three-way merge of the values as JSON, by key at any depth); anything else is a conflict: the files'
+  value stays, the conflict is kept with the op that takes the journal's value (`Session::replay_conflicts`,
+  `Session::take_replayed`, one undo step), and a note tells how many. A line therefore replays twice to the same
+  project. The hash check (`ProjectFolder::changed_since_fold`: the files as read against `journal/folded.json`)
+  tells whether the replay went over foreign changes (a `git pull`, another program). The session folds the replayed
+  project at once and then drops the replayed segments; a kill before that replays them again. A run of the command
+  line replays the same in memory and writes the changes with its next write, recording the number and dropping the
+  segments then. The lines of a session that runs now (another editor, the editor beside a command line run) are
+  left to it: a session holds the lock of the operating system on `journal/<client>-<session>.live` while its
+  journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
+  at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
+  damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
+  `take_replayed`), and a project restored with unsaved changes does not replay.
 
 ## Speed of the storage layer
 
