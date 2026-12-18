@@ -76,3 +76,26 @@ fn a_finding_state_stays_while_its_object_exists() {
     assert_eq!(follow(&mut prj, &before, None), 1);
     assert!(prj.check_settings.accepted.is_empty());
 }
+
+/// A message accepted by the key it had before its check named its objects stays accepted and is not stale; following
+/// the former keys rewrites it to the new key once, and drops it where the new key is accepted already.
+#[test]
+fn a_finding_accepted_by_its_former_key_stays_accepted_and_gets_its_new_key() {
+    let (mut prj, [p1, _, m1, m2]) = two_pages();
+    let found = |id: u64, pin: &str| {
+        let mut i = crate::issue!(Severity::Warning, Some((0, id)), "Open connection point {} ({})", format!("-M:{pin}"), "1.A").discriminated(pin).about([p1]);
+        i.check = "devices".into();
+        i
+    };
+    let (a, b) = (found(m1, "1"), found(m2, "2"));
+    let (former_a, former_b) = (a.former_key().unwrap(), b.former_key().unwrap());
+    accepted(&mut prj, &[former_a.clone(), former_b, b.finding_key()]);
+    let issues = apply_settings(&prj, vec![a.clone(), b.clone()]);
+    assert!(issues.iter().all(|i| i.accepted));
+    assert!(stale_accepted(&prj, &issues).is_empty());
+    assert_eq!(follow_former_keys(&mut prj, &issues), 2);
+    assert_eq!(kept(&prj), [a.finding_key(), b.finding_key()]);
+    assert_eq!(follow_former_keys(&mut prj, &issues), 0, "once");
+    assert!(apply_settings(&prj, vec![a.clone(), b]).iter().all(|i| i.accepted));
+    assert!(!kept(&prj).contains(&former_a.as_str()));
+}

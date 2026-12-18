@@ -872,3 +872,52 @@ fn the_entries_per_page_find_what_the_whole_checks_find_on_each_page() {
         assert!(!whole.is_empty() || c.name != "readability");
     }
 }
+
+/// Roadmap 2.34 PR 2: the findings about a device name it by its object and a discriminator of their own, so a
+/// finding accepted stays accepted after the device is renamed and moved, though its message names the new tag and place.
+#[test]
+fn an_accepted_finding_stays_accepted_after_its_device_is_renamed_and_moved() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let about = |prj: &Project| run_builtin(prj, &Analysis::build(prj)).into_iter().filter(|i| i.target.is_some_and(|t| t.1 == id)).collect::<Vec<_>>();
+    let found = about(&prj);
+    assert!(found.iter().any(|i| i.key() == Some("Open connection point {} ({})")) && found.iter().any(|i| i.key() == Some("{}: no part assigned")), "{found:?}");
+    for i in &found {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    let s = &mut prj.pages[0].symbols[0];
+    (s.tag, s.pos) = ("-K2".into(), openecraft_core::geom::P { x: 160.0, y: 120.0 });
+    let after = about(&prj);
+    assert_eq!(after.len(), found.len());
+    assert!(after.iter().all(|i| i.accepted), "{:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    assert!(after.iter().any(|i| i.message().contains("-K2")), "the messages name the device as it is now");
+}
+
+/// Roadmap 2.34 PR 2: every finding whose key changed with its discriminator or its objects is still accepted by the key
+/// earlier versions stored, is not listed as stale, and gets its new key once; on every example, the demo and the demo
+/// with what no example has.
+#[test]
+fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys() {
+    let mut changed = 0;
+    for (name, mut prj) in projects().into_iter().filter(|(name, _)| name != "benchmark") {
+        // The accepted messages are no part of the analysis: one build serves every run.
+        let an = Analysis::build(&prj);
+        let issues = run_builtin(&prj, &an);
+        let former: Vec<String> = issues.iter().filter_map(Issue::former_key).collect();
+        changed += former.len();
+        prj.check_settings.accepted = former.iter().map(|id| openecraft_core::model::checks::Accepted { id: id.clone(), ..Default::default() }).collect();
+        let issues = run_builtin(&prj, &an);
+        let missed: Vec<String> = issues.iter().filter(|i| i.former_key().is_some() && !i.accepted).map(Issue::message).collect();
+        assert!(missed.is_empty(), "{name}: {missed:?}");
+        assert!(stale_accepted(&prj, &issues).is_empty(), "{name}");
+        follow_former_keys(&mut prj, &issues);
+        let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
+        let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
+        assert_eq!(stored, keys, "{name}");
+        let again = run_builtin(&prj, &an);
+        assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
+        assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
+    }
+    assert!(changed > 10, "the projects have findings whose key changed: {changed}");
+}

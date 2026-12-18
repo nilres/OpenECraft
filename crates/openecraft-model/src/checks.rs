@@ -22,8 +22,8 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
                 None => {}
             }
             if !s.accepted.is_empty() {
-                let id = i.finding_key();
-                i.accepted = s.accepted.iter().any(|a| a.id == id);
+                let (id, former) = (i.finding_key(), i.former_key());
+                i.accepted = s.accepted.iter().any(|a| a.id == id || former.as_ref() == Some(&a.id));
             }
             Some(i)
         })
@@ -88,8 +88,33 @@ const SCHEME_KEYS: [&str; 3] = ["disabled", "levels", "accepted"];
 /// Accepted messages that no check reports any more (the object changed or the
 /// problem was solved).
 pub fn stale_accepted<'a>(prj: &'a Project, issues: &[Issue]) -> Vec<&'a crate::model::checks::Accepted> {
-    let live: std::collections::HashSet<String> = issues.iter().map(Issue::finding_key).collect();
+    // One stored by the key a finding had before its check named its objects is not stale: it is rewritten.
+    let live: std::collections::HashSet<String> = issues.iter().flat_map(|i| std::iter::once(i.finding_key()).chain(i.former_key())).collect();
     prj.check_settings.accepted.iter().filter(|a| !live.contains(&a.id)).collect()
+}
+
+/// Rewrites the accepted messages stored by the key a finding had before its check named its
+/// objects and gave a discriminator of its own ([`Issue::former_key`], roadmap 2.34) to the key
+/// it has now, so that the acceptance stays when the object is renamed or moved later; one
+/// whose new key is accepted already goes. Gives how many it changed.
+pub fn follow_former_keys(prj: &mut Project, issues: &[Issue]) -> usize {
+    let accepted = &mut prj.check_settings.accepted;
+    if accepted.is_empty() {
+        return 0;
+    }
+    let mut changed = 0;
+    for i in issues {
+        let Some(former) = i.former_key() else { continue };
+        let Some(at) = accepted.iter().position(|a| a.id == former) else { continue };
+        let key = i.finding_key();
+        if accepted.iter().any(|a| a.id == key) {
+            accepted.remove(at);
+        } else {
+            accepted[at].id = key;
+        }
+        changed += 1;
+    }
+    changed
 }
 
 /// The messages as CSV (`Severity;Code;Message;Page;Item;Accepted`).

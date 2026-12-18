@@ -1924,6 +1924,7 @@ impl Session {
         self.take_rebuilt(plugins);
         self.take_checked(plugins);
         self.take_reports();
+        self.follow_former_keys();
         let lang = openecraft_i18n::lang();
         if self.opening.is_none() && !self.awaiting && self.analysis_outdated(lang) {
             if self.replaced {
@@ -2282,6 +2283,42 @@ impl Session {
         }
     }
 
+    /// Accepted messages stored by the key their finding had before its check named its objects
+    /// ([`openecraft_core::issue::Issue::former_key`], roadmap 2.34) get the key it has now, once the
+    /// issues of the project as it is are known, in the undo step before (as the pages of report blocks
+    /// do): a step of their own would come back after every undo.
+    fn follow_former_keys(&mut self) {
+        if self.prj.check_settings.accepted.is_empty() || !self.issues_current() || self.analysis_rev != self.history.rev {
+            return;
+        }
+        let former: std::collections::HashSet<String> = self.analysis.issues.iter().filter_map(|i| i.former_key()).collect();
+        if !self.prj.check_settings.accepted.iter().any(|a| former.contains(&a.id)) {
+            return;
+        }
+        openecraft_core::engine::stats::cloned_project();
+        let mut next = Project::clone(&self.prj);
+        if openecraft_core::checks::follow_former_keys(&mut next, &self.analysis.issues) == 0 {
+            return;
+        }
+        let ops: Vec<Op> = openecraft_core::engine::diff(&self.prj, &next).into_iter().map(Op::Typed).collect();
+        // An edit still open takes them in its step.
+        if ops.is_empty() || !self.prj.open.is_empty() || self.prj.writes() != self.committed_writes {
+            if !ops.is_empty() {
+                _ = self.apply_ops(ops);
+            }
+            return;
+        }
+        self.prj.changed();
+        if self.prj.project.apply_step(&ops).is_err() {
+            return;
+        }
+        match self.history.try_track_ops(&self.prj, ops, "follow_former_keys") {
+            Ok(true) => self.history.join_last(),
+            Ok(false) => {}
+            Err(_) => self.history.drop_uncommitted(&mut self.prj.project),
+        }
+    }
+
     /// The checks run beside the window ([`Session::set_runner`]): the front end tells it
     /// by `runner`; without one they run in `refresh`.
     pub fn set_runner(&mut self, runner: Option<Runner>) {
@@ -2380,6 +2417,7 @@ impl Session {
                 issues.sort_by_key(|i| i.severity);
                 self.analysis.issues = issues;
                 self.issues_of = Some((rev, lang));
+                self.follow_former_keys();
             }
             Ok(_) => self.drop_misplaced(self.shown_shape),
             Err(error) => {
