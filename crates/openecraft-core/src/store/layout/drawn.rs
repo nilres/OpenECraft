@@ -22,7 +22,7 @@
 
 use super::{cache, cannot_read, Key, ProjectFolder, DOCUMENTS, INDEX_FILE, SEEN};
 use crate::fsys::Fs;
-use crate::model::page_graphics::{DiskCell, Drawing, DrawnIds, GraphicsSource, Summary};
+use crate::model::page_graphics::{DiskCell, Drawing, DrawnIds, GraphicsSource};
 use crate::model::{Page, PageGraphics, Project};
 use crate::storage::{self, graphics, stamps, Files, EMBEDDED};
 use std::collections::{BTreeMap, BTreeSet};
