@@ -531,16 +531,6 @@ pub fn residual_release(prj: &Project, s: &SymbolInst) -> bool {
     }
 }
 
-/// Tells a 4-pole main switch from a 3-pole one by the connection points of the definition,
-/// else of its symbol: both are stored under one name ([`FnKind::for_points`]).
-pub(crate) fn settle_kind(symbols: &crate::symlib::Symbols, d: &mut FunctionDef) {
-    let symbol = if d.pins.trim().is_empty() { symbols.get(&d.symbol) } else { None };
-    d.kind = match symbol {
-        Some(sym) => d.kind.for_points(sym.pins.iter().map(|p| p.label)),
-        None => d.kind.for_points(d.pins.split_whitespace()),
-    };
-}
-
 /// Definitions a symbol can take: those for the same kind of function (built-in
 /// ones of its symbol family and the project's ones with the same kind or symbol).
 /// A symbol of no known kind (a user symbol, a copy of a built-in one) can take every
@@ -584,7 +574,7 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
-    settle_kind(&prj.symbol_table(), &mut d);
+    d.settle_kind(&prj.symbol_table());
     // Pairs that no longer fit stay as written, marked where shown; the command refuses an
     // edit that sets or moves them (`define_function`).
     if let Ok(t) = refit_through(&d, &through_points(prj, &d)) {

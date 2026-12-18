@@ -4039,7 +4039,7 @@ impl Project {
             });
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));
-            self.property_db.functions.iter_mut().for_each(|d| crate::functions::settle_kind(&symbols, d));
+            self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
                 self.refresh_rail_mounts();
