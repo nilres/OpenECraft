@@ -290,9 +290,7 @@ without a value: only overlaps are reported). They are among the properties of t
 The size of a text is its nominal height h of ISO 3098: the height of its capitals in mm on
 paper. The editor, the SVG, PDF and DXF exports draw every font so that its capitals are that
 high (Helvetica and Arial at about 1.39 times the size as their font size, egui's Ubuntu at
-about 1.44 times). The
-setting `project.text_basis` takes `em` instead: a size is then the font size (the em) of
-Helvetica, its capitals 0.718 of it. A project made before text sizes were heights of the
+about 1.44 times). A project made before text sizes were heights of the
 capitals asks once on opening what becomes of its sizes: scaled so that the texts print as
 high as before (each size times 0.8975, 1.25 × 0.718), scaled and rounded to 0.1 mm, or kept
 (the texts then print about 11 % larger). The answer is one step of the undo history; the

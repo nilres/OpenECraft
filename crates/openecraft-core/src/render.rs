@@ -18,7 +18,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{baseline, image_placeholder, scaled_texts, Draw, Ink, CAP_HEIGHT};
+pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 
@@ -130,18 +130,13 @@ pub struct Opts {
 /// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
     let labels = core_labels_with_index(prj, idx, page_i);
-    scaled_texts(d, text_scale(prj), |d| prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g))));
-}
-
-/// The height of the capitals of a text per size of the texts of `prj` ([`crate::settings::text_basis`]).
-pub fn text_scale(prj: &Project) -> f32 {
-    crate::settings::text_basis(prj).scale()
+    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g)));
 }
 
 /// The editor shares one page layout between drawing, hit testing and dragging. The page shown
 /// keeps its drawing loaded (`Page::graphics`).
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    scaled_texts(d, text_scale(prj), |d| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics())));
+    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics()));
 }
 
 /// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
@@ -203,12 +198,10 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
 /// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
 /// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
 pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    scaled_texts(d, text_scale(prj), |d| {
-        if opts.hide_drawing {
-            return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
-        }
-        prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)))
-    });
+    if opts.hide_drawing {
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+    }
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)))
 }
 
 /// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves

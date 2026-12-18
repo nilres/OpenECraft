@@ -184,8 +184,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   les limites de la vérification `readability` en mm (de 0 à 20) : la hauteur la plus petite
   des majuscules (1 sans valeur, en dessous une erreur), la hauteur minimale (1,8 sans valeur,
   en dessous un avertissement) et l'espace entre les textes de deux éléments (0) ;
-  `project.text_basis` dit ce qu'est une taille de texte (`iso3098`, la hauteur des
-  majuscules, sans valeur ; `em`, la taille de police) ; `check_settings` les montre.
+  `check_settings` les montre.
   `upgrade_text_heights` reprend les tailles des textes d'un projet créé avant qu'elles
   soient des hauteurs des majuscules (`open_project` le dit). `project.active_representation_types` liste les types de représentation
   que le projet utilise, leurs clés séparées par des virgules (`multi_line,single_line` ;

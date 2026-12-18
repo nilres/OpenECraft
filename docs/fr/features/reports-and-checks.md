@@ -324,9 +324,7 @@ projet.
 La taille d'un texte est sa hauteur nominale h de l'ISO 3098 : la hauteur de ses majuscules
 en mm sur le papier. L'éditeur et les exports SVG, PDF et DXF dessinent chaque police de sorte
 que ses majuscules aient cette hauteur (Helvetica et Arial à environ 1,39 fois la taille
-comme taille de police, Ubuntu d'egui à environ 1,44 fois). Le réglage `project.text_basis` prend `em` à la place : une
-taille est alors la taille de police (le cadratin) d'Helvetica, ses majuscules 0,718 de
-celle-ci. Un projet créé avant que les tailles des textes soient des hauteurs des majuscules
+comme taille de police, Ubuntu d'egui à environ 1,44 fois). Un projet créé avant que les tailles des textes soient des hauteurs des majuscules
 demande une fois à l'ouverture ce que deviennent ses tailles : mises à l'échelle pour que les
 textes s'impriment aussi hauts qu'avant (chaque taille fois 0,8975, 1,25 × 0,718), mises à
 l'échelle et arrondies à 0,1 mm, ou gardées (les textes s'impriment alors environ 11 % plus

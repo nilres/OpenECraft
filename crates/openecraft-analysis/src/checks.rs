@@ -111,7 +111,7 @@ pub fn builtin() -> Vec<Check> {
             let limits = readability_limits(prj);
             Ok(pages.iter().flat_map(|p| readability_on(prj, &an.index, &an.netlist, &an.open, *p, limits)).collect())
         })
-        .comparing(|prj| (readability_limits(prj), openecraft_core::render::text_scale(prj))),
+        .comparing(readability_limits),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),

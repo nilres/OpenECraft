@@ -183,8 +183,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `project.text_clearance` son los límites de la comprobación `readability` en mm (de 0 a
   20): la altura más pequeña de las mayúsculas (1 sin valor, por debajo un error), la mínima
   (1,8 sin valor, por debajo un aviso) y el espacio entre los textos de dos elementos (0);
-  `project.text_basis` dice qué es un tamaño de texto (`iso3098`, la altura de las
-  mayúsculas, sin valor; `em`, el tamaño de fuente); `check_settings` los muestra.
+  `check_settings` los muestra.
   `upgrade_text_heights` adopta los tamaños de los textos de un proyecto creado antes de que
   fueran alturas de las mayúsculas (`open_project` lo dice). `project.active_representation_types` enumera los tipos de representación que
   usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):

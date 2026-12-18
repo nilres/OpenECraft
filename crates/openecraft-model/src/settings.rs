@@ -300,9 +300,6 @@ pub const RECENT_PROJECTS: &str = "project.recent_projects";
 /// The entries of the list of recent projects without a setting.
 pub const RECENT_PROJECTS_DEFAULT: usize = 12;
 
-/// What the size of a text means ([`crate::text_height::Basis`]): `iso3098` (none) the height of
-/// its capitals, `em` the em size of the reference font.
-pub const TEXT_BASIS: &str = "project.text_basis";
 /// The height of the capitals below which the check `readability` warns of a text (the texts
 /// of the graphics of a symbol excepted), mm; none: [`MIN_TEXT_HEIGHT_DEFAULT`], 0: any height.
 pub const MIN_TEXT_HEIGHT: &str = "project.min_text_height";
@@ -478,9 +475,6 @@ pub fn check_range(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) && !value.trim().is_empty() && parse_color(value).is_none() {
         return Err(tr_fmt!("{} takes a colour written #rrggbb, not {}", key, value.trim()));
     }
-    if key == TEXT_BASIS && !value.trim().is_empty() && !crate::text_height::Basis::KEYS.contains(&value.trim()) {
-        return Err(tr_fmt!("{} takes one of {}, not {}", key, crate::text_height::Basis::KEYS.join(", "), value.trim()));
-    }
     if matches!(key, MIN_TEXT_HEIGHT | MIN_TEXT_HEIGHT_FLOOR | TEXT_CLEARANCE) {
         let (least, most) = TEXT_LIMIT_RANGE;
         return match value.trim().parse::<f32>() {
@@ -535,11 +529,6 @@ pub fn sign_new(prj: &mut Project, known: &[&str]) {
     if prj.info.creator.trim().is_empty() {
         prj.info.creator = signer(known, &account_name());
     }
-}
-
-/// What the sizes of the texts of the project mean ([`TEXT_BASIS`]).
-pub fn text_basis(prj: &Project) -> crate::text_height::Basis {
-    crate::text_height::Basis::parse(&resolve(prj, TEXT_BASIS).0)
 }
 
 /// The height of the capitals below which the check `readability` warns ([`MIN_TEXT_HEIGHT`]), mm.

@@ -62,7 +62,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
-    use openecraft_core::settings::{min_text_height, min_text_height_floor, text_basis, text_clearance};
+    use openecraft_core::settings::{min_text_height, min_text_height_floor, text_clearance};
     let s = &prj.check_settings;
     let mm = |v: f32| (f64::from(v) * 1000.0).round() / 1000.0;
     Ok(json!({
@@ -73,7 +73,6 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
             "min_text_height": mm(min_text_height(prj)),
             "min_text_height_floor": mm(min_text_height_floor(prj)),
             "text_clearance": mm(text_clearance(prj)),
-            "text_basis": openecraft_core::text_height::Basis::KEYS[text_basis(prj) as usize],
         },
     }))
 }

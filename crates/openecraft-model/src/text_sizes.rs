@@ -53,15 +53,13 @@ pub fn mark(prj: &mut Project) {
 }
 
 /// The factor that keeps the printed height of a size from before ([`OLD_EM`] times the size
-/// in Helvetica) in a project of the basis it has now.
-pub fn keep_factor(prj: &Project) -> f32 {
-    OLD_EM * HELVETICA_CAP / crate::settings::text_basis(prj).scale()
-}
+/// in Helvetica).
+pub const KEEP_FACTOR: f32 = OLD_EM * HELVETICA_CAP;
 
 /// Scales, rounds or keeps every text size of `prj` that is set (0 means a size of the program)
 /// and marks it.
 pub fn upgrade(prj: &mut Project, how: Upgrade) {
-    let k = keep_factor(prj);
+    let k = KEEP_FACTOR;
     let new = |s: f32| match how {
         Upgrade::Scale => s * k,
         Upgrade::ScaleRound => ((s * k * 10.0).round() / 10.0).max(0.1),

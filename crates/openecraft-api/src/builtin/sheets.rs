@@ -481,7 +481,7 @@ pub fn add_title_block_image(prj: &mut Project, a: &Args, picture: Option<forms:
 pub fn title_block_from_dxf(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let area = a.str("area").filter(|x| !x.trim().is_empty()).map(title_block::area).transpose()?;
     let block = a.str("block").filter(|b| !b.trim().is_empty());
-    let tb = title_block::read(a.req("content"), block, &title_block::mapping(a.str("map").unwrap_or_default()), area, 1.0 / openecraft_core::settings::text_basis(prj).scale())?;
+    let tb = title_block::read(a.req("content"), block, &title_block::mapping(a.str("map").unwrap_or_default()), area)?;
     let args = json!({ "name": a.req("name"), "items": { "items": tb.items } });
     let mut v = set_title_block_in(prj, &Args(args.as_object().expect("an object")))?;
     v["width"] = json!(tb.width);

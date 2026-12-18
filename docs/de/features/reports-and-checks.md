@@ -342,9 +342,7 @@ den Eigenschaften des Projekts.
 Die Größe eines Texts ist seine Nennhöhe h nach ISO 3098: die Höhe seiner Großbuchstaben in
 mm auf dem Papier. Der Editor und die SVG-, PDF- und DXF-Exporte zeichnen jede Schrift so,
 dass ihre Großbuchstaben so hoch sind (Helvetica und Arial mit etwa dem 1,39-fachen der
-Größe als Schriftgröße, Ubuntu von egui mit etwa dem 1,44-fachen). Die Einstellung `project.text_basis` nimmt stattdessen
-`em`: Eine Größe ist dann die Schriftgröße (das Geviert) der Helvetica, ihre Großbuchstaben
-0,718 davon. Ein Projekt, das angelegt wurde, bevor Textgrößen Höhen der Großbuchstaben waren,
+Größe als Schriftgröße, Ubuntu von egui mit etwa dem 1,44-fachen). Ein Projekt, das angelegt wurde, bevor Textgrößen Höhen der Großbuchstaben waren,
 fragt beim Öffnen einmal, was mit seinen Größen geschieht: skaliert, so dass die Texte so hoch
 gedruckt werden wie vorher (jede Größe mal 0,8975, 1,25 × 0,718), skaliert und auf 0,1 mm
 gerundet oder behalten (die Texte werden dann etwa 11 % größer gedruckt). Die Antwort ist ein

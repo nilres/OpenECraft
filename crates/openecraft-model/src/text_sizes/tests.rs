@@ -102,11 +102,6 @@ fn each_mode_scales_rounds_or_keeps_the_sizes_and_marks_the_project() {
     each(&mut prj, &mut |s| *s = 0.02);
     upgrade(&mut prj, Upgrade::ScaleRound);
     assert!(sizes(&mut prj).iter().all(|s| *s == 0.1));
-    // In a project of em sizes the em is kept: 1.25 times the size.
-    let mut prj = every_kind();
-    crate::settings::set(&mut prj, crate::settings::TEXT_BASIS, "em").unwrap();
-    upgrade(&mut prj, Upgrade::Scale);
-    assert!((sizes(&mut prj)[0] - 2.5).abs() < 1e-5);
 }
 
 #[test]

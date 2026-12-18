@@ -164,7 +164,7 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
             }
             Geo::Text { pos, text, height, angle, align } => {
                 // The height of a CAD text is that of its capitals, as a size of ISO 3098.
-                let size = (height * scale / openecraft_core::settings::text_basis(prj).scale()).max(1.0);
+                let size = (height * scale).max(1.0);
                 prj.pages[at].texts.push(TextItem { id, pos: to_page(pos), text, size, angle: angle.rem_euclid(360.0), align, layer, ..Default::default() });
                 texts += 1;
                 continue;

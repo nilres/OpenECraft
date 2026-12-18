@@ -600,7 +600,6 @@ pub(super) const ROWS: &[Row] = &[
     r("project.auto_backup", tr_const!("Keep a backup of a project file when it is saved"), Project, General, Bool, "").setting(),
     r("project.min_text_height", tr_const!("Minimum height of the texts on the pages"), Project, General, Real, "mm").setting(),
     r("project.text_clearance", tr_const!("Clearance between the texts on the pages"), Project, General, Real, "mm").setting(),
-    r("project.text_basis", tr_const!("Text sizes are given as"), Project, General, Choice, "").of(&crate::text_height::Basis::KEYS).setting(),
     r("project.min_text_height_floor", tr_const!("Least height of the texts on the pages"), Project, General, Real, "mm").setting(),
     r("project.iso_text_heights", tr_const!("Text sizes are heights of the capitals (ISO 3098)"), Project, General, Bool, "").ro(),
 ];

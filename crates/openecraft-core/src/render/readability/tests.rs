@@ -190,19 +190,6 @@ fn the_texts_of_the_graphics_of_a_symbol_are_held_to_the_floor_alone() {
 }
 
 #[test]
-fn the_sizes_of_a_project_of_em_sizes_are_checked_as_the_height_of_their_capitals() {
-    let mut prj = page_with(PageKind::Schematic, p(50., 50.));
-    prj.pages[0].texts[0].size = 2.4;
-    assert!(faults_with(&prj, 1.8, 1.0).is_empty());
-    crate::settings::set(&mut prj, crate::settings::TEXT_BASIS, "em").unwrap();
-    // 2.4 as em: capitals of 1.72.
-    assert_eq!(faults_with(&prj, 1.8, 1.0), [(FaultKind::Small, 1)]);
-    let an = crate::analysis::Analysis::build(&prj);
-    let d = drawn(&prj, &an.index, &an.netlist, &an.open, 0);
-    assert!((d.texts[0].size - 2.4 * crate::text_height::HELVETICA_CAP).abs() < 1e-4);
-}
-
-#[test]
 fn the_texts_of_one_item_never_count_against_it() {
     // A symbol's texts belong to it, its lines too.
     let mut prj = Project::default();

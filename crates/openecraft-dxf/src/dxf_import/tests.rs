@@ -441,16 +441,11 @@ fn values_that_are_no_finite_number_become_no_coordinates() {
 }
 
 #[test]
-fn a_text_keeps_the_height_of_its_capitals_through_export_and_import_under_both_bases() {
-    use openecraft_core::settings::{set, TEXT_BASIS};
+fn a_text_keeps_the_height_of_its_capitals_through_export_and_import() {
     let text = dxf("", "", "0 TEXT\n10 0\n20 40\n40 3.5\n1 HEIGHT");
     let (prj, r) = import(&text, false);
     assert!((prj.pages[r.page].texts[0].size - 3.5).abs() < 1e-4, "the height of a CAD text is that of its capitals");
-    let mut em = Project::default();
-    set(&mut em, TEXT_BASIS, "em").unwrap();
-    let r = import_page(&mut em, &text, "x", 0, DxfOptions::default()).unwrap();
-    assert!((em.pages[r.page].texts[0].size - 3.5 / openecraft_core::text_height::HELVETICA_CAP).abs() < 1e-3);
-    // Exported: the height of the capitals, 2.5 as a height, 2.5 × 0.718 as an em size.
+    // Exported: the height of the capitals.
     let mut prj = Project::default();
     prj.pages[0].kind = PageKind::Graphic;
     prj.pages[0].texts.push(TextItem { id: 9, pos: P { x: 50.0, y: 50.0 }, text: "HEIGHT".into(), size: 2.5, ..Default::default() });
@@ -462,6 +457,4 @@ fn a_text_keeps_the_height_of_its_capitals_through_export_and_import_under_both_
         before[h + 4..].lines().next().unwrap().trim().parse::<f32>().unwrap()
     };
     assert!((height(&prj) - 2.5).abs() < 1e-3, "{}", height(&prj));
-    set(&mut prj, TEXT_BASIS, "em").unwrap();
-    assert!((height(&prj) - 2.5 * openecraft_core::text_height::HELVETICA_CAP).abs() < 1e-3, "{}", height(&prj));
 }

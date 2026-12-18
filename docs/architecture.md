@@ -164,8 +164,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    subsetter for PDF fonts), `params` (typed parameters and
    `Text`), `table` (report tables), `parallel` (work spread over the threads), `phases` (the time an open takes in each of its
    phases, measured only when a caller asks: plan 3.27 PR 5), `text_height` (text sizes as
-   ISO 3098 heights of the capitals: the height of the capitals per em of each font drawn and
-   the basis `iso3098` / `em` of a project's sizes), `sort_key` (keys of a
+   ISO 3098 heights of the capitals: the height of the capitals per em of each font drawn), `sort_key` (keys of a
    manual order: base-62 texts, a key between two others), `item_number` (structured item numbers of
    library items: segments, compared segment by segment, numerically where both are digits), `format_lang`
    (the format language of block properties: lexer, parser, printer, values with units,

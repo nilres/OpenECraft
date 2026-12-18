@@ -2546,6 +2546,7 @@ z of the foot of the rod in the floor plan of the building, mm	z des Fußes der 
 {} names several reference drawings; give its id	{} benennt mehrere Referenzzeichnungen; ihre ID angeben	{} désigne plusieurs dessins de référence ; indiquez son id	{} nombra varios dibujos de referencia; indique su id
 {} of job {} changed since the hand-off	{} von Auftrag {} hat sich seit der Übergabe geändert	{} de l'ordre {} a changé depuis le transfert	{} de la orden {} ha cambiado desde la entrega
 {} segments need {} bends	{} Abschnitte brauchen {} Biegungen	{} segments nécessitent {} pliages	{} tramos necesitan {} dobleces
+{} takes one of {}, not {}	{} nimmt einen von {}, nicht {}	{} prend l’un de {}, pas {}	{} admite uno de {}, no {}
 {} would stand outside the room {}	{} würde außerhalb des Raums {} stehen	{} se trouverait hors de la salle {}	{} quedaría fuera de la sala {}
 {}: part {} is being phased out	{}: Artikel {} läuft aus	{} : l'article {} est en fin de série	{}: el artículo {} está en retirada
 {}: part {} is being phased out, successor {}	{}: Artikel {} läuft aus, Nachfolger {}	{} : l'article {} est en fin de série, successeur {}	{}: el artículo {} está en retirada, sucesor {}

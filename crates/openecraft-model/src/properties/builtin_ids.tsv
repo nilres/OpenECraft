@@ -505,6 +505,5 @@
 505	project.auto_backup
 506	project.min_text_height
 507	project.text_clearance
-508	project.text_basis
-509	project.min_text_height_floor
-510	project.iso_text_heights
+508	project.min_text_height_floor
+509	project.iso_text_heights

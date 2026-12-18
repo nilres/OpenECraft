@@ -324,8 +324,7 @@ superposiciones). Están entre las propiedades del proyecto.
 El tamaño de un texto es su altura nominal h de la ISO 3098: la altura de sus mayúsculas en mm
 sobre el papel. El editor y las exportaciones SVG, PDF y DXF dibujan cada fuente de modo que
 sus mayúsculas tengan esa altura (Helvetica y Arial a unas 1,39 veces el tamaño como tamaño
-de fuente, Ubuntu de egui a unas 1,44 veces). El ajuste `project.text_basis` toma `em` en su lugar: un tamaño
-es entonces el tamaño de fuente (el cuadratín) de Helvetica, sus mayúsculas 0,718 de él. Un
+de fuente, Ubuntu de egui a unas 1,44 veces). Un
 proyecto creado antes de que los tamaños de los textos fueran alturas de las mayúsculas
 pregunta una vez al abrirlo qué pasa con sus tamaños: escalados para que los textos se
 impriman tan altos como antes (cada tamaño por 0,8975, 1,25 × 0,718), escalados y redondeados
