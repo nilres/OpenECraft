@@ -46,7 +46,7 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 pub mod guest;
 
@@ -181,7 +181,7 @@ struct Published {
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
     /// The last [`Request::Since`] of a guest.
-    seen: Option<Instant>,
+    seen: Option<Duration>,
 }
 
 type Shared = Arc<(Mutex<Published>, Condvar)>;
@@ -190,14 +190,14 @@ type Shared = Arc<(Mutex<Published>, Condvar)>;
 fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let (lock, published) = &**shared;
     let Ok(mut p) = lock.lock() else { return Answer::Refused(String::new()) };
-    p.seen = Some(Instant::now());
-    let deadline = Instant::now() + wait;
+    p.seen = Some(uptime());
+    let deadline = uptime() + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
             return Answer::Gap { epoch: p.epoch, floor: p.floor };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = deadline.saturating_sub(uptime());
         if !txns.is_empty() || left.is_zero() {
             return Answer::Since { epoch, txns };
         }
@@ -330,8 +330,15 @@ pub(crate) struct Listening {
 }
 
 /// The number of this process; only where there are programs (the host listens on a socket).
-fn process_id() -> u32 {
+pub(crate) fn process_id() -> u32 {
     std::process::id()
+}
+
+/// The time since this program first asked, from std's monotonic clock; only where there are
+/// threads (the waits of the host and the guests it saw), never in the browser.
+pub(crate) fn uptime() -> Duration {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START.get_or_init(std::time::Instant::now).elapsed()
 }
 
 impl Host {
@@ -442,7 +449,7 @@ impl Host {
     /// Whether a guest follows the host now: its transactions then reach the disk before it
     /// publishes them, since the guests act on them.
     pub fn has_guests(&self) -> bool {
-        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| at.elapsed() < GUEST_SEEN))
+        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| uptime().saturating_sub(at) < GUEST_SEEN))
     }
 
     pub fn port(&self) -> u16 {
@@ -537,7 +544,7 @@ fn listen(listener: &TcpListener, mode: &Listening, tx: &Sender<Incoming>, wake:
         let shaking = if mode.network {
             let (Ok(from), Ok(peer)) = (stream.peer_addr(), stream.try_clone()) else { continue };
             let cutting = Arc::clone(&cut);
-            let started = Shaking::start(&handshakes, from.ip(), Instant::now(), move || {
+            let started = Shaking::start(&handshakes, from.ip(), uptime(), move || {
                 cutting.store(true, Ordering::SeqCst);
                 _ = peer.shutdown(Shutdown::Both);
             });
@@ -571,7 +578,7 @@ type Cut = Box<dyn Fn() + Send>;
 struct Entry {
     id: u64,
     address: IpAddr,
-    since: Instant,
+    since: Duration,
     cut: Option<Cut>,
 }
 
@@ -613,7 +620,7 @@ impl Shaking {
     /// of all past it goes: a connection that has not proved the key by then is a slow one, and
     /// a guest tries again ([`Client`]). None when there is no such one, or when the address or
     /// all of them have twice as many counted with those cut off whose thread has not ended yet.
-    fn start(handshakes: &Handshakes, from: IpAddr, now: Instant, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
+    fn start(handshakes: &Handshakes, from: IpAddr, now: Duration, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
         let mut pending = handshakes.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let address = address_of(from);
         let of_address = |e: &Entry| e.address == address;
@@ -621,7 +628,7 @@ impl Shaking {
             return None;
         }
         let going = |e: &Entry| e.cut.is_some();
-        let past_grace = |e: &Entry| going(e) && now.saturating_duration_since(e.since) >= HANDSHAKE_GRACE;
+        let past_grace = |e: &Entry| going(e) && now.saturating_sub(e.since) >= HANDSHAKE_GRACE;
         let oldest = if pending.shaking.iter().filter(|e| going(e) && of_address(e)).count() >= HANDSHAKES_PER_ADDRESS {
             Some(pending.shaking.iter().position(|e| of_address(e) && past_grace(e))?)
         } else if pending.shaking.iter().filter(|e| going(e)).count() >= MAX_HANDSHAKES {

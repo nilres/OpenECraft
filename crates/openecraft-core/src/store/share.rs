@@ -35,7 +35,7 @@ use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 use std::thread::JoinHandle;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The clock of a program in milliseconds since 1970 (`uuid::now_ms`; tests give their own).
 pub type Clock = Arc<dyn Fn() -> u64 + Send + Sync>;
@@ -131,7 +131,7 @@ pub fn open(fs: Fs, project_dir: &Path, me: &Me, options: &Options, clock: Clock
         version: env!("CARGO_PKG_VERSION").to_string(),
         key: secret.to_hex(),
         app: me.app.to_string(),
-        pid: std::process::id(),
+        pid: local::process_id(),
         ..Default::default()
     };
     let now = clock();
@@ -259,7 +259,7 @@ fn commitment(secret: &wire::Secret) -> String {
 pub struct Admit {
     fs: Fs,
     dir: PathBuf,
-    known: Arc<Mutex<BTreeMap<String, (String, Instant)>>>,
+    known: Arc<Mutex<BTreeMap<String, (String, Duration)>>>,
     ttl: Duration,
 }
 
@@ -288,7 +288,7 @@ impl Admit {
         let Some(secret) = wire::Secret::from_hex(secret) else { return Some(false) };
         let shown = commitment(&secret);
         let mut known = self.known.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
-        if let Some((held, _)) = known.get(id).filter(|(_, read)| read.elapsed() < self.ttl) {
+        if let Some((held, _)) = known.get(id).filter(|(_, read)| local::uptime().saturating_sub(*read) < self.ttl) {
             return Some(*held == shown);
         }
         let held = match self.fs.read(&self.dir.join(id)) {
@@ -301,7 +301,7 @@ impl Admit {
         };
         let admitted = held == shown;
         if admitted {
-            known.insert(id.to_string(), (held, Instant::now()));
+            known.insert(id.to_string(), (held, local::uptime()));
         } else {
             known.remove(id);
         }
