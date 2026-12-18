@@ -382,8 +382,12 @@ impl History {
     }
 
     /// Takes the last step back; gives the reason when that would change a protected object or device
-    /// (roadmap 2.36), and then the project stays as it was.
+    /// (roadmap 2.36) or what another client changed since (2.40), and then the project stays as it was.
     pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
+        let conflicts = if self.can_undo() { self.engine.undo_conflicts(self.client) } else { Vec::new() };
+        if !conflicts.is_empty() {
+            return Some(crate::engine::writes::notice(&conflicts, self.engine.project()));
+        }
         let before = self.protected_before();
         if !self.step_back(prj) {
             return None;
