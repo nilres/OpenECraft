@@ -164,6 +164,7 @@ Daylight factor	Коефіцієнт денного світла
 Default value	Значення за замовчуванням
 Degree of protection	Ступінь захисту
 Delete	Видалити
+Density	Густина
 Deny	Заборонити
 Depth	Глибина
 Descending	За спаданням
@@ -437,6 +438,7 @@ No item with id {}	Немає елемента з ідентифікатором
 No item {}	Немає елемента {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
+No layer {}	Немає шару {}
 No machine {}	Немає верстата {}
 No macro named {}	Немає макросу з назвою {}
 No observer {}	Немає спостерігача {}
