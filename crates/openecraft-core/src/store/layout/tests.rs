@@ -2678,6 +2678,108 @@ fn an_archive_of_a_folder_with_report_definitions_needs_archive_version_8() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// `prj` with two view definitions, the kind folder layout 15 added.
+fn with_view_definitions(mut prj: Project) -> Project {
+    use crate::model::forms::{LevelKey, ReportRoot, ViewDef, ViewLevel};
+    let was = prj.clone();
+    prj.forms.view_defs.push(ViewDef { name: "devices_by_place".into(), title: "By place".into(), root: ReportRoot::Device, levels: vec![ViewLevel { by: LevelKey::Structure }], ..Default::default() });
+    prj.forms.view_defs.push(ViewDef { name: "all_devices".into(), root: ReportRoot::Device, ..Default::default() });
+    prj.sync_library_ids(&was);
+    prj
+}
+
+/// The library files of the kind folder layout 15 added.
+fn view_definition_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.starts_with("library/general/view_definition")).collect()
+}
+
+/// A folder of layout 14 of `prj` in `dir`, which has no view definitions: its files are those of
+/// layout 15. Returns its manifest.
+fn layout_14_folder(dir: &Path, prj: &Project) -> PathBuf {
+    assert!(prj.forms.view_defs.is_empty());
+    let manifest = ProjectFolder::create(dir, prj).unwrap().manifest_path;
+    std::fs::write(&manifest, r#"{"layout": 14}"#).unwrap();
+    manifest
+}
+
+#[test]
+fn a_folder_of_layout_14_opens_and_its_first_save_or_commit_raises_the_layout() {
+    use crate::store::ProjectStore;
+    let prj = with_report_definitions();
+    let with_views = with_view_definitions(prj.clone());
+    let dir = temp_dir("layout-14-save").join("plant");
+    let manifest = layout_14_folder(&dir, &prj);
+    let before = disk(&dir);
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, 14);
+    assert!(folder.load().unwrap().project == prj);
+    folder.save(&prj).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(json_files(&disk(&dir)), json_files(&before));
+    ProjectFolder::open(&manifest).unwrap().save(&with_views).unwrap();
+    assert_eq!(view_definition_files(&disk(&dir)).len(), 3, "{:?}", view_definition_files(&disk(&dir)));
+    assert!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project == with_views);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, here of the views themselves.
+    let dir = temp_dir("layout-14-commit").join("plant");
+    let manifest = layout_14_folder(&dir, &prj);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    let stale = store.pages_stale(&base).unwrap();
+    assert!(stale, "files of an older layout");
+    let set = store.changes(Some(&base), &with_views, stale).unwrap();
+    store.commit(&set).unwrap();
+    assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    assert_eq!(view_definition_files(&disk(&dir)).len(), 3);
+    assert!(store.load().unwrap().project == with_views);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_renamed_view_definition_keeps_its_id() {
+    use crate::store::ProjectStore;
+    let prj = with_view_definitions(demo_project());
+    let dir = temp_dir("view-definition-rename").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut renamed = base.clone();
+    renamed.forms.view_defs[0].name = "devices_by_site".into();
+    renamed.sync_library_ids(&base);
+    let set = store.changes(Some(&base), &renamed, false).unwrap();
+    store.commit(&set).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read == renamed);
+    let id = base.library_id("view_definition", "devices_by_place");
+    assert!(crate::uuid::is_v7(&id), "{id}");
+    assert_eq!(read.library_id("view_definition", "devices_by_site"), id);
+    // The last one removed takes its file and the order along.
+    let mut fewer = renamed.clone();
+    fewer.forms.view_defs.clear();
+    fewer.sync_library_ids(&renamed);
+    let set = store.changes(Some(&renamed), &fewer, false).unwrap();
+    store.commit(&set).unwrap();
+    assert!(view_definition_files(&disk(&dir)).is_empty(), "{:?}", view_definition_files(&disk(&dir)));
+    assert!(store.load().unwrap().project == fewer);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_view_definitions_needs_archive_version_10() {
+    // Builds of folder layout 14 read archives up to version 9, and would read this one without the views.
+    const { assert!(FOLDER_LAYOUT >= 15 && archive::ARCHIVE_VERSION >= 10) };
+    let base = temp_dir("layout-15-oecz");
+    let prj = with_view_definitions(demo_project());
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert!(names.iter().any(|n| n.starts_with("library/general/view_definition/")), "{names:?}");
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();

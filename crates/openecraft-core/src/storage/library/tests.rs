@@ -91,6 +91,7 @@ fn with_every_kind() -> Project {
     with_labeling_schemes(&mut prj);
     with_report_definitions(&mut prj);
     with_check_schemes(&mut prj);
+    with_view_definitions(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -128,6 +129,20 @@ fn with_report_definitions(prj: &mut Project) {
         total: true,
         ..Default::default()
     });
+}
+
+/// Gives `prj` two view definitions, the kind of folder layout 15 (roadmap 2.41).
+fn with_view_definitions(prj: &mut Project) {
+    use crate::model::forms::{LevelKey, ReportRoot, ViewDef, ViewInput, ViewLevel};
+    prj.forms.view_defs.push(ViewDef {
+        name: "devices_by_place".into(),
+        title: "Devices by place".into(),
+        root: ReportRoot::Device,
+        levels: vec![ViewLevel { by: LevelKey::Structure }, ViewLevel { by: LevelKey::Format("device.location".into()) }],
+        inputs: vec![ViewInput { name: "text".into(), label: "Filter".into(), of: vec!["device.tag".into()] }],
+        ..Default::default()
+    });
+    prj.forms.view_defs.push(ViewDef { name: "all_devices".into(), root: ReportRoot::Device, ..Default::default() });
 }
 
 /// Gives `prj` two labeling schemes, the kind the third slice of 3.4 added.
@@ -793,6 +808,23 @@ fn a_report_definition_is_a_file_of_its_own_that_leaves_the_forms() {
 }
 
 #[test]
+fn a_view_definition_is_a_file_of_its_own_that_leaves_the_forms() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("devices_by_place", "device.location"), ("all_devices", "\"device\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("view_definition", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("view_definition", key));
+        assert_eq!(envelope.id, prj.library_id("view_definition", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/view_definition.order.json"]).unwrap();
+    assert_eq!(order, ["devices_by_place", "all_devices"].map(storage::file_stem));
+    let forms = String::from_utf8_lossy(&files["data/forms.json"]);
+    assert!(!forms.contains("view_defs"), "{forms}");
+}
+
+#[test]
 fn a_labeling_scheme_is_a_file_of_its_own_that_leaves_the_marking_settings() {
     let mut prj = with_every_kind();
     prj.marking.device_material = "OWN.MARK".into();
@@ -890,11 +922,12 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
     let mut without = prj.clone();
-    // The report definitions of layout 13 are in the forms of these files, without IDs too.
+    // The report and view definitions of layouts 13 and 15 are in the forms of these files, without IDs too.
     without.library_ids.remove("labeling_scheme");
     without.library_ids.remove("page_type");
     without.library_ids.remove("report_definition");
     without.library_ids.remove("check_scheme");
+    without.library_ids.remove("view_definition");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();

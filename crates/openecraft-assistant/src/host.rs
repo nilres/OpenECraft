@@ -388,6 +388,12 @@ pub trait Workspace {
         None
     }
 
+    /// Writes the committed changes the project folder lacks yet into it, before a tool reads its
+    /// history; an error, told to the agent, when the folder still lacks some.
+    fn fold(&mut self) -> Result<(), String> {
+        Ok(())
+    }
+
     /// Leaves the notes of a library sync on the writer of the revision lines of the open project
     /// (`Writer::note_sync`) before the take is made: the save of the take records them.
     fn note_sync(&mut self, _notes: Vec<Synced>) {}
@@ -799,6 +805,7 @@ impl Host for EditorHost<'_> {
             params::check(tool.params, args)?;
             let a = Args(args);
             let work = &mut *self.project.work;
+            work.fold()?;
             if tool.name == library_tools::HISTORY.name {
                 return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
             }

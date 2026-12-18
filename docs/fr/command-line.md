@@ -149,6 +149,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   réglages de cet ordinateur, comme `project.recent_projects` : `set_setting_level
   --level user --key handle_size --value 12` en garde un, et *Paramètres ›
   Environnement 2D et 3D* de l'éditeur écrit le même fichier.
+- **Chemins, arborescence des catégories et sauvegarde de l'utilisateur** :
+  `project.projects_folder`, `project.templates_folder` et `project.libraries_folder` sont
+  les dossiers où commencent les dialogues de l'éditeur : projets (ouvrir, enregistrer
+  sous, comparer, sous-projets), modèles (modèles de projet, de page et de structure,
+  cartouches) et bibliothèques (articles, macros, symboles, jeux de règles, bibliothèques
+  de propriétés). `project.part_categories` est l'arborescence des catégories de
+  l'explorateur d'articles : groupes principaux, fabricants, fournisseurs, groupes de
+  produits ou sous-groupes, un par ligne ou séparés par `;`, que les arbres d'articles
+  montrent en premier, dans cet ordre. `project.auto_backup` conserve un fichier de projet
+  sous `<file>.bak` avant que l'enregistrement l'écrase (pas les dossiers de projet ni les
+  projets fractionnés). Ce sont des réglages de cet ordinateur : `set_setting_level
+  --level user --key auto_backup --value true` en garde un, et *Paramètres › Chemins,
+  catégories et sauvegarde* de l'éditeur écrit le même fichier.
+- **Import de données 3D de l'utilisateur** : `project.import_tessellation` (`coarse`,
+  `normal`, `fine`) fixe la finesse avec laquelle les faces courbes des modèles STEP,
+  IGES, Parasolid et SolidCraft sont divisées en triangles ; `project.import_unit` (`mm`,
+  `cm`, `m`, `in`) est l'unité des fichiers STEP sans unité de longueur et des fichiers
+  STL et OBJ ; `project.import_bodies` (`all`, `largest`) garde tous les corps d'un
+  modèle ou seulement le plus grand (les parties qui ne le touchent pas sont laissées de
+  côté) ; `project.import_up_axis` (`z`, `y`, `x`) nomme l'axe que le fichier oriente
+  vers le haut et tourne le modèle pour qu'il repose sur Z. Ils s'appliquent aux
+  modèles 3D des articles et des archives EDZ lus ensuite. Ce sont des réglages de cet
+  ordinateur : `set_setting_level --level user --key import_up_axis --value y` en garde
+  un, et *Paramètres › Import de données 3D* de l'éditeur écrit le même fichier.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont
