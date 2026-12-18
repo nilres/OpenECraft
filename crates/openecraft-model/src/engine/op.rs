@@ -228,6 +228,7 @@ project_fields!(
     page_templates: Vec<page_templates::PageTemplate>,
     page_types: Vec<crate::model::page_types::PageType>,
     layers: Vec<graphics::Layer>,
+    line_types: Vec<graphics::LineTypeDef>,
     plot_table: Option<graphics::PlotTable>,
     default_layers: graphics::DefaultLayers,
     workflow: revision::Workflow,
