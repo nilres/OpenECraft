@@ -1332,6 +1332,7 @@ Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
+Not redone: {} changed {} since the undo	Yinelenmedi: {} geri almadan sonra {} öğesini değiştirdi
 Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
 Nothing required	Gerekli bir şey yok
 Number of NC contacts	NK kontak sayısı

@@ -1343,6 +1343,7 @@ Not connected	Niepodłączony
 Not in the single-line diagram	Brak na schemacie jednokreskowym
 Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Not reached	Nieosiągnięte
+Not redone: {} changed {} since the undo	Nie ponowiono: {} zmienił {} od cofnięcia
 Not undone: {} changed {} since this step	Nie cofnięto: {} zmienił {} od tego kroku
 Nothing required	Nic nie jest wymagane
 Number of NC contacts	Liczba styków rozwiernych
