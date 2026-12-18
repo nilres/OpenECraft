@@ -64,8 +64,9 @@ fn undo_and_redo_are_per_client() {
     assert_eq!(e.project().next_id, 1);
     assert_eq!(e.log().entries()[3].txn.time_ms, 22);
     e.redo(A, 23).unwrap();
-    e.redo(B, 24).unwrap();
-    assert_eq!(e.project().next_id, 3);
+    // A wrote the field again after B's undo: B's redo would overwrite it and is refused.
+    assert_eq!(e.redo(B, 24), Err(EngineError::Stale("next_id".into())));
+    assert_eq!(e.project().next_id, 2);
     assert_eq!(e.undo(ClientId(9), 25).unwrap(), None);
     assert_eq!(e.redo(ClientId(9), 25).unwrap(), None);
 }
