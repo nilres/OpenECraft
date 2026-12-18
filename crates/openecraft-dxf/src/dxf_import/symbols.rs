@@ -109,8 +109,10 @@ pub(super) fn split(d: &Drawing, map: &AttMap) -> (Vec<Entity>, Vec<Insert>) {
     (rest, inserts)
 }
 
-/// The symbol of a block: its geometry around the base point, `scale` as on the page.
-fn definition(d: &Drawing, name: &str, scale: f32) -> UserSymbol {
+/// The symbol of a block: its geometry around the base point, `scale` as on the page; the height
+/// of a text (that of its capitals) is a size `per_height` times as large (the basis of the
+/// project's sizes).
+fn definition(d: &Drawing, name: &str, scale: f32, per_height: f32) -> UserSymbol {
     let (base, ents) = &d.blocks[name];
     let tf = Tf { at: p(-base.x, -base.y), ..Tf::ID }.then(&Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0)));
     let mut geo = Vec::new();
@@ -126,7 +128,7 @@ fn definition(d: &Drawing, name: &str, scale: f32) -> UserSymbol {
             Geo::Arc(c, r, start, sweep, _) => Prim::Poly { pts: super::arc_points(c, r, start, start + sweep).into_iter().map(local).collect(), closed: false, fill: false },
             Geo::Ellipse(c, m, ratio, _) => Prim::Poly { pts: super::ellipse_points(c, m, ratio, 0.0, std::f32::consts::TAU).into_iter().map(local).collect(), closed: true, fill: false },
             Geo::Text { pos, text, height, angle, align } => {
-                Prim::Text { pos: local(pos), text, size: (height * scale).max(1.0), anchor: align, angle: Some(-angle).filter(|a| *a != 0.0), color: None }
+                Prim::Text { pos: local(pos), text, size: (height * scale * per_height).max(1.0), anchor: align, angle: Some(-angle).filter(|a| *a != 0.0), color: None }
             }
         })
         .collect();
@@ -149,7 +151,7 @@ pub(super) fn place(prj: &mut Project, at: usize, d: &Drawing, inserts: &[Insert
         let key = match keys.get(ins.name.as_str()) {
             Some(k) => k.clone(),
             None => {
-                let k = crate::ops::merge_symbol_definitions(prj, &[definition(d, &ins.name, scale)]).remove(0);
+                let k = crate::ops::merge_symbol_definitions(prj, &[definition(d, &ins.name, scale, 1.0 / openecraft_core::settings::text_basis(prj).scale())]).remove(0);
                 keys.insert(&ins.name, k.clone());
                 k
             }
