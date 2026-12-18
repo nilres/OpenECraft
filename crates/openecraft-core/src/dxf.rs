@@ -17,7 +17,7 @@ use std::collections::{HashMap, HashSet};
 use std::fmt::Write;
 
 /// Layers: name and AutoCAD colour index.
-const LAYERS: [(&str, u8); 7] = [
+const LAYERS: [(&str, u8); 8] = [
     ("OEC_LINES", 7),
     ("OEC_WIRES", 5),
     ("OEC_TEXT", 7),
@@ -25,12 +25,14 @@ const LAYERS: [(&str, u8); 7] = [
     ("OEC_XREF", 4),
     ("OEC_ERROR", 1),
     ("OEC_FILL", 9),
+    (HIDDEN_LAYER, 8),
 ];
 
-pub use crate::dxf_header::{header, TEXT_STYLE};
+pub use crate::dxf_header::{header, HIDDEN_LAYER, TEXT_STYLE};
 use crate::dxf_header::header_with;
 
-/// Invisible attributes of every symbol block: the full device tag and the symbol.
+/// Invisible attributes of every symbol block, on [`HIDDEN_LAYER`]: the full device tag and
+/// the symbol.
 pub const TAG_ATTRIBUTE: &str = "OEC_TAG";
 pub const SYMBOL_ATTRIBUTE: &str = "OEC_SYMBOL";
 
@@ -222,6 +224,22 @@ pub fn exported_layers(prj: &Project) -> HashMap<String, String> {
     out
 }
 
+/// Where the baseline of a text placed at `pos` starts, for programs that do not heed its
+/// alignment: the others place it by that.
+fn text_start(pos: P, text: &str, st: &TextStyle) -> P {
+    let width = st.width * if st.font == crate::model::PropFont::Mono {
+        text.chars().count() as f32 * 0.75 * st.size
+    } else {
+        crate::text::drawn_width(text, st.size, false)
+    };
+    let left = width * match st.h {
+        Anchor::Left => 0.0,
+        Anchor::Center => 0.5,
+        Anchor::Right => 1.0,
+    };
+    pos + crate::text::rotate(P { x: -left, y: st.size * crate::render::baseline(st.v) }, st.angle)
+}
+
 impl DxfDraw {
     fn new(user_layers: HashMap<String, String>, h: f32, blocks: bool) -> DxfDraw {
         DxfDraw { out: String::new(), dx: 0.0, h, user_layer: None, user_layers, dashed_layers: HashSet::new(), blocks, defs: Vec::new(), symbol: None, sink: Sink::Out, field: None, place: None }
@@ -283,8 +301,13 @@ impl DxfDraw {
             (Some(_), Sink::Def) => "ATTDEF",
             (Some(_), _) => "ATTRIB",
         };
-        self.entity(kind, ink, false);
-        self.pt(10, pos);
+        if attribute.is_some_and(|(_, flags)| flags & 1 != 0) {
+            let _ = write!(self.target(), "0\n{kind}\n8\n{HIDDEN_LAYER}\n");
+        } else {
+            self.entity(kind, ink, false);
+        }
+        // Equal symbols share a definition whatever the values of their attributes.
+        self.pt(10, text_start(pos, if kind == "ATTDEF" { "" } else { text }, st));
         // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
         let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
         let (k, turn) = self.placed();
