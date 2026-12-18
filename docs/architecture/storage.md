@@ -616,7 +616,10 @@ the program default and the project. Commands `list_settings`, `get_setting`, `s
 `set_setting_level`. The first setting is `project.warn_moved` (1.25); its old field `wire_settings.warn_moved`
 is read while the project has no value and cleared when the setting is written, nothing is written when a project
 is opened. The other settings move by the same recipe: a row of `properties/builtin.rs` marked `.setting()`, a line
-in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`.
+in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`. Still plain
+fields of the project, to move by it: the page separator of `Structures` (`page_separator`,
+[#854](https://github.com/nilres/OpenECraft/issues/854)) and the row separator of `CrossRefs` (`row_separator`,
+[#1025](https://github.com/nilres/OpenECraft/issues/1025)).
 
 - **Schemes.** A settings scheme is a `schemes/settings` item holding values for a set of settings; applying one is a
   batch that sets those properties. Comparison schemes for settings ([queries.md](queries.md#comparison)) read the
