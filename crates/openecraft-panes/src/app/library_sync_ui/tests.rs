@@ -61,6 +61,8 @@ fn the_dialog_shows_the_cases_proposes_the_newer_date_and_takes_only_the_chosen_
     // w: changed in the copy first, then in the original (the project is newer).
     let mut c = open(&copy, || 1_000_000);
     rename(&mut c, "user:w", "W theirs");
+    // A revision is dated when the journal is folded into the folder.
+    c.fold_now();
     let mut o = open(&original, || 2_000_000);
     rename(&mut o, "user:z", "Z ours");
     rename(&mut o, "user:w", "W ours");
@@ -81,7 +83,7 @@ fn the_dialog_shows_the_cases_proposes_the_newer_date_and_takes_only_the_chosen_
     .unwrap();
     drop(c);
 
-    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &o, copy.parent().unwrap()).unwrap();
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, copy.parent().unwrap()).unwrap();
     assert_eq!(d.source, copy.parent().unwrap());
     let cases: Vec<(&str, Case, bool)> = ["user:x", "user:y", "user:z", "user:w", "user:v"].iter().map(|k| (*k, row(&d, k).case, d.is_chosen(row(&d, k)))).collect();
     assert_eq!(
@@ -127,7 +129,7 @@ fn a_plan_made_before_a_change_is_made_again_and_nothing_is_taken() {
     rename(&mut c, "user:x", "X 2");
     drop(c);
     let mut o = open(&original, || 2_000_000);
-    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &o, &copy).unwrap();
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
     assert_eq!(row(&d, "user:x").case, Case::SourceNewer);
     d.choose("symbol:user:x", false);
     rename(&mut o, "user:z", "Z ours");
@@ -146,10 +148,10 @@ fn a_plan_made_before_a_change_is_made_again_and_nothing_is_taken() {
 
 #[test]
 fn a_folder_without_library_is_refused() {
-    let o = Session::new(demo_project(), None);
+    let mut o = Session::new(demo_project(), None);
     let dir = std::env::temp_dir().join(format!("openecraft-library-sync-empty-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
-    assert!(SyncDialog::read(openecraft_core::fsys::native(), &o, &dir).is_err());
+    assert!(SyncDialog::read(openecraft_core::fsys::native(), &mut o, &dir).is_err());
     let _ = std::fs::remove_dir_all(dir);
 }
 
@@ -161,7 +163,7 @@ fn a_project_outside_a_folder_takes_the_rows_but_leaves_no_notes_for_a_later_sav
     drop(c);
     // The project of the original, not in its folder (as opened from a file).
     let mut o = Session::new(ProjectFolder::open(&original).unwrap().load().unwrap().project, None);
-    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &o, &copy).unwrap();
+    let mut d = SyncDialog::read(openecraft_core::fsys::native(), &mut o, &copy).unwrap();
     assert!(d.folder.is_none());
     assert!(d.is_chosen(row(&d, "user:x")));
     assert_eq!(d.apply(&mut o), Ok(1));
