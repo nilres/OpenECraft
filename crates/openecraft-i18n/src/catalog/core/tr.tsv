@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Elektrik odası
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Bir güneşlik penceresinin 0 ila 1'i kadar indirilir
+A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Gün ışığı faktörü 0 ile 100 % arasındadır; 0 kullanımınkini alır
@@ -33,6 +34,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Bir
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
+A level, a sort and an input of a view need a format	Bir görünümün düzeyi, sıralaması ve girişi için biçim gerekir
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kamaşma değerlendirmesinin sınır değeri 10 ile 40 arasındadır; 0 kullanımınkini alır
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
@@ -61,6 +63,7 @@ A title block needs a name	Bir antetin adı olmalıdır
 A value expected at the end of the program	Programın sonunda bir değer bekleniyor
 A value expected instead of {}	{} yerine bir değer bekleniyor
 A variable needs a name	Bir değişkenin bir adı olmalıdır
+A view cannot list this kind of object yet	Bir görünüm bu tür nesneleri henüz listeleyemez
 A whole number expected instead of {}	{} yerine bir tam sayı bekleniyor
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Bir tel, kablo sembolü, bağlantı tanımı veya kablo tanımı kablosunun adından farklı bir etiket gösteriyor
 A0 landscape	A0 yatay
@@ -143,6 +146,7 @@ Auxiliary function: changeover	Yardımcı fonksiyon: değiştirici kontak
 Auxiliary function: main contact	Yardımcı fonksiyon: ana kontak
 Auxiliary relay coil R (JIS)	Yardımcı röle bobini R (JIS)
 Average (lx)	Ortalama (lx)
+Axis of imported 3D models that points up	İçe aktarılan 3B modellerin yukarı bakan ekseni
 B10d	B10d
 Ball valve	Küresel vana
 Bar	Bar
@@ -171,6 +175,7 @@ Black boxes	Kara kutular
 Black boxes / PLC boxes	Kara kutular / PLC kutuları
 Blackout blind	Karartma storu
 Blinds are lowered at {} of the {} windows to the sky	Güneşlikler gökyüzüne bakan {} pencerenin {} tanesinde indirilmiştir
+Bodies kept of imported 3D models with several	Birden çok gövdeli içe aktarılan 3B modellerde tutulan gövdeler
 Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni {}, bilinmeyen {} kuşaklama noktasına başvuruyor
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
@@ -260,7 +265,6 @@ Capacitor, polarized	Kondansatör, polarize
 Category tree of the part browser	Parça tarayıcısının kategori ağacı
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Hücre sıcaklıkları: {} °C (U maks.), {} °C (U ort.), {} °C (U min.)
-Centimetre	Santimetre
 Centre horizontally	Yatay ortala
 Centre vertically	Dikey ortala
 Centrifugal pump	Santrifüj pompa
@@ -511,6 +515,8 @@ Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlam
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil
 Devices and connection points	Cihazlar ve bağlantı noktaları
+Devices by structure	Yapıya göre cihazlar
+Devices by type	Türe göre cihazlar
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Cihazların bir parçası olmalıdır (IEC 60204-1, 17.2: parça listesi)
 Devices without power loss	Güç kaybı olmayan cihazlar
 Dew point (°C)	Çiğ noktası (°C)
@@ -921,7 +927,6 @@ In engineering	Projelendiriliyor
 In production	Üretimde
 In the ceiling, along the walls	Tavanda, duvarlar boyunca
 In the floor, along the walls	Zeminde, duvarlar boyunca
-Inch	İnç
 Incoming supply	Besleme girişi
 Indicator lamp	Sinyal lambası
 Indicator lamp HL (GB)	Sinyal lambası HL (GB)
@@ -1158,11 +1163,9 @@ Message levels	Mesaj seviyeleri
 Metal cable carrier	Metal kablo taşıyıcı
 Meter	Sayaç
 Meters, current transformers and drives in the main circuit	Ana akım devresindeki ölçü aletleri, akım trafoları ve sürücüler
-Metre	Metre
 Metric horsepower	Beygir gücü (metrik)
 Milliampere	Miliamper
 Millibar	Milibar
-Millimetre	Milimetre
 Millisecond	Milisaniye
 Millivolt	Milivolt
 Minimum	Minimum
@@ -1334,6 +1337,7 @@ Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
 Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Not reached	Ulaşılmadı
+Not redone: {} changed {} since the undo	Yinelenmedi: {} geri almadan sonra {} öğesini değiştirdi
 Not undone: {} changed {} since this step	Geri alınmadı: {} bu adımdan sonra {} öğesini değiştirdi
 Nothing required	Gerekli bir şey yok
 Number of NC contacts	NK kontak sayısı
@@ -2140,6 +2144,7 @@ Terminal {}	Klemens {}
 Terminal, square (CH)	Klemens, kare (CH)
 Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
+Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaikleme kalitesi
 Text file	Metin dosyası
 Texts of further placements dropped, as their functions have others: {}	Fonksiyonlarında başka metinler olduğundan ek yerleştirmelerin metinleri silindi: {}
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
@@ -2197,6 +2202,7 @@ The function shown by {} is not in the project	{} ile gösterilen fonksiyon proj
 The glare from the windows at the seat with the most: DGP {}, {}	En yüksek değerli oturma yerinde pencerelerden kamaşma: DGP {}, {}
 The illuminance outside is above 0	Dış aydınlık şiddeti 0'ın üzerindedir
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
+The inputs of a view need names of their own	Bir görünümün girişlerinin kendi adları olmalıdır
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
 The key {} is no ID of the form client.counter	{} anahtarı client.counter biçiminde bir kimlik değil
 The key {} is written more than once	{} anahtarı birden fazla kez yazılmış
@@ -2277,6 +2283,7 @@ The symbol has no connection points.	Sembolün bağlantı noktası yok.
 The symbol has no name.	Sembolün adı yok.
 The time of day is 0 to 24 hours	Günün saati 0 ila 24 saattir
 The time zone is -12 to 14 hours from UTC	Saat dilimi UTC'den -12 ila 14 saat farklıdır
+The view {} has no input named {}	{} görünümünde {} adlı bir giriş yok
 The wall zone and the distance of the points cannot be negative	Duvar bölgesi ve noktaların aralığı negatif olamaz
 The weather file has {} of the 8760 hours of a year	Hava durumu dosyasında bir yılın 8760 saatinden {} tanesi var
 The weather file states no latitude and longitude	Hava durumu dosyası enlem ve boylam belirtmiyor
@@ -2398,6 +2405,7 @@ UV resistant	UV dayanımlı
 Unbalance {} %	Dengesizlik %{}
 Undervoltage relay	Düşük gerilim rölesi
 Unexpected {}	Beklenmeyen: {}
+Unit of length of imported 3D models that name none	Birim belirtmeyen içe aktarılan 3B modellerin uzunluk birimi
 Unit of measurement	Ölçü birimi
 Unit price	Birim fiyat
 Unknown cable {}	Bilinmeyen kablo {}

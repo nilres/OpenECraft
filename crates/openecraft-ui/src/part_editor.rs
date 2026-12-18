@@ -13,6 +13,7 @@ use openecraft_parts::{
 };
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
+use openecraft_step::Missing;
 use std::collections::BTreeMap;
 
 /// A part dragged from a part list (parts management, data portal) to be dropped
@@ -61,18 +62,28 @@ impl FileKind for ModelKind {
     }
 }
 
-/// Reads a 3D model by file name extension.
-pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<Mesh3d, String> {
+/// Reads a 3D model by file name extension, with the import settings of 3D data of the
+/// user (roadmap F27B.9) and what it lacks of the file.
+pub fn parse_model_3d(file: &str, bytes: &[u8]) -> Result<(Mesh3d, Missing), String> {
+    parse_model_3d_with(file, bytes, &openecraft_step::import_options())
+}
+
+/// Reads a 3D model by file name extension with `options`: STL and OBJ files, which name
+/// no unit, are read in the unit of the options.
+pub fn parse_model_3d_with(file: &str, bytes: &[u8], options: &openecraft_step::ImportOptions) -> Result<(Mesh3d, Missing), String> {
     let lower = file.to_lowercase();
     let ext = lower.rsplit('.').next().unwrap_or_default();
-    match ext {
-        "step" | "stp" => openecraft_step::parse_step(bytes),
-        "igs" | "iges" => openecraft_step::parse_iges(bytes),
-        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid(bytes),
-        "jt" => openecraft_jt::parse_jt(bytes),
-        "sc" => openecraft_step::parse_solidcraft(bytes),
-        _ => parse_mesh(file, bytes),
-    }
+    let mesh = match ext {
+        "step" | "stp" => return openecraft_step::parse_step_reported(bytes, &|_| false, options),
+        "igs" | "iges" => openecraft_step::parse_iges_with(bytes, options),
+        "x_t" | "x_b" | "xmt_txt" | "xmt_bin" => openecraft_step::parse_parasolid_with(bytes, options),
+        "jt" => openecraft_jt::parse_jt(bytes).map(|mesh| options.finish(mesh)),
+        "sc" => openecraft_step::parse_solidcraft_with(bytes, options),
+        "stl" => openecraft_parts::parse_stl_in(bytes, options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
+        "obj" => openecraft_parts::parse_obj_in(&String::from_utf8_lossy(bytes), options.unit.mm() as f32).map(|mesh| options.finish(mesh)),
+        _ => parse_mesh(file, bytes).map(|mesh| options.finish(mesh)),
+    };
+    mesh.map(|mesh| (mesh, Missing::default()))
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1268,8 +1279,8 @@ pub fn apply_model(part: &mut Part, kind: ModelKind, name: &str, bytes: &[u8]) -
 /// a light distribution.
 pub enum Model {
     Front2d(Model2d),
-    Mesh3d(Mesh3d),
-    MountingPlate(Mesh3d),
+    Mesh3d(Mesh3d, Missing),
+    MountingPlate(Mesh3d, Missing),
     Photometry(Photometry),
 }
 
@@ -1278,9 +1289,23 @@ pub enum Model {
 pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, String> {
     match kind {
         ModelKind::Front2d => Ok(Model::Front2d(parse_svg(&String::from_utf8_lossy(bytes))?)),
-        ModelKind::Mesh3d => Ok(Model::Mesh3d(parse_model_3d(short_name(name), bytes)?)),
-        ModelKind::MountingPlate => Ok(Model::MountingPlate(parse_model_3d(short_name(name), bytes)?)),
+        ModelKind::Mesh3d => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::Mesh3d(mesh, missing)),
+        ModelKind::MountingPlate => parse_model_3d(short_name(name), bytes).map(|(mesh, missing)| Model::MountingPlate(mesh, missing)),
         ModelKind::Photometry => Ok(Model::Photometry(parse_photometry(short_name(name), bytes)?)),
+    }
+}
+
+/// The number of faces a model lacks and the types of their entities, some of them if many.
+fn left_out(missing: &Missing) -> Option<String> {
+    const SHOWN: usize = 5;
+    let mut types: Vec<&str> = missing.types.iter().map(String::as_str).take(SHOWN).collect();
+    if missing.types.len() > SHOWN {
+        types.push("…");
+    }
+    match missing.faces {
+        0 => None,
+        n if types.is_empty() => Some(n.to_string()),
+        n => Some(format!("{n} ({})", types.join(", "))),
     }
 }
 
@@ -1288,13 +1313,17 @@ pub fn read_model(kind: ModelKind, name: &str, bytes: &[u8]) -> Result<Model, St
 pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
     let file = short_name(name);
     let number = &part.number;
-    match model {
+    let left_out = match &model {
+        Model::Mesh3d(_, missing) | Model::MountingPlate(_, missing) => left_out(missing),
+        _ => None,
+    };
+    let msg = match model {
         Model::Front2d(m) => {
             let msg = tr_fmt!("{}: 2D front view with {} elements assigned to {}", file, m.prims.len(), number);
             part.model_2d = Some(m.into());
             msg
         }
-        Model::Mesh3d(m) => {
+        Model::Mesh3d(m, _) => {
             let s = m.size();
             let msg = tr_fmt!("{}: 3D model with {} triangles ({} × {} × {} mm) assigned to {}", file, m.triangles.len(), format!("{:.1}", s[0]), format!("{:.1}", s[1]), format!("{:.1}", s[2]), number);
             // Parts without mounting data take the model size.
@@ -1306,7 +1335,7 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.model_3d = Some(m.into());
             msg
         }
-        Model::MountingPlate(m) => {
+        Model::MountingPlate(m, _) => {
             let (s, number) = (m.size(), part.number.clone());
             match openecraft_parts::set_mounting_plate(part, s) {
                 Some([w, h]) => tr_fmt!("{}: mounting plate of {} × {} mm for {}", file, w, h, number),
@@ -1318,6 +1347,10 @@ pub fn assign_model(part: &mut Part, name: &str, model: Model) -> String {
             part.photometry = Some(p.into());
             msg
         }
+    };
+    match left_out {
+        Some(faces) => tr_fmt!("{} – unreadable faces left out: {}", msg, faces),
+        None => msg,
     }
 }
 
