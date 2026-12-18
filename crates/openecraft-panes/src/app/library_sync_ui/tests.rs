@@ -61,25 +61,21 @@ fn the_dialog_shows_the_cases_proposes_the_newer_date_and_takes_only_the_chosen_
     // w: changed in the copy first, then in the original (the project is newer).
     let mut c = open(&copy, || 1_000_000);
     rename(&mut c, "user:w", "W theirs");
-    // The fold writes the revision line with the time of the moment: one per step here.
+    // A revision is dated when the journal is folded into the folder.
     c.fold_now();
     let mut o = open(&original, || 2_000_000);
     rename(&mut o, "user:z", "Z ours");
     rename(&mut o, "user:w", "W ours");
-    // The steps of o wait for their fold: reading the plan folds them.
-    assert!(o.fold_due_in().is_some());
     // x newer in the copy, z changed later in the copy, y new, v removed.
     c.writer.now_ms = || 3_000_000;
     rename(&mut c, "user:x", "X 2");
     rename(&mut c, "user:z", "Z theirs");
-    c.fold_now();
     // Two steps: in one, the edit would take the removal and the addition for a rename.
     super::super::edit_copy(&mut c, "delete_symbol", |p| {
         p.symbols.retain(|s| s.key != "user:v");
         Ok(())
     })
     .unwrap();
-    c.fold_now();
     super::super::edit_copy(&mut c, "add_symbol", |p| {
         p.symbols.push(UserSymbol { key: "user:y".into(), name: "Y".into(), ..Default::default() });
         Ok(())
@@ -110,7 +106,6 @@ fn the_dialog_shows_the_cases_proposes_the_newer_date_and_takes_only_the_chosen_
     d.choose("symbol:user:y", false);
     o.writer.now_ms = || 4_000_000;
     assert_eq!(d.apply(&mut o), Ok(2));
-    o.fold_now();
     assert_eq!((name(&o.prj, "user:x"), name(&o.prj, "user:z"), name(&o.prj, "user:w")), (Some("X 2".into()), Some("Z theirs".into()), Some("W ours".into())));
     assert_eq!((name(&o.prj, "user:y"), name(&o.prj, "user:v")), (None, Some("user:v".into())));
     // Written to the folder with the sync's entries.

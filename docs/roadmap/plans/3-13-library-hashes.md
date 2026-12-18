@@ -422,7 +422,8 @@ the editor has a file system) picks the folder and opens a dialog; its model is 
 part of `sync` that reads both folders, shared now). A row is first chosen when the rule takes it by default or,
 changed on both sides, when the source's date is newer and no other item holds its key; *Proposal* sets the choices
 back. *Synchronize* leaves the notes on the session's writer and makes the take one undo step through `edit_copy`
-(typed ops), as the editor's host does. A plan made before the project changed is made again (the choices of its
+(typed ops), as the editor's host does, and folds the session's journal into the folder, so that the notes are
+written with the take; the dialog folds it before it reads the dates too. A plan made before the project changed is made again (the choices of its
 rows kept) and nothing is taken until the user confirms again. The tests run on two project folders in the
 temporary folder, edited through sessions, since the editor's session writes its folder on the disk.
 
