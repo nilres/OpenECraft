@@ -87,8 +87,8 @@ fn every_click_is_one_step() {
         one_step(&mut session, |s| step(s, click)).unwrap();
     }
     let s = &session.prj.check_settings;
-    assert_eq!(s.disabled, ["wires"]);
-    assert!(s.levels.is_empty() && s.accepted.is_empty());
+    assert_eq!(s.disabled_checks(), ["wires"]);
+    assert!(s.message_levels().is_empty() && s.accepted.is_empty());
 }
 
 #[test]
@@ -133,7 +133,7 @@ fn a_click_commits_the_typing_before_it_as_a_step_of_its_own() {
     assert_eq!(session.history.rev, rev + 2);
     session.undo();
     assert_eq!(session.prj.check_settings.accepted[0].note, "spare");
-    assert!(session.prj.check_settings.disabled.is_empty());
+    assert!(session.prj.check_settings.disabled_checks().is_empty());
 }
 
 #[test]
@@ -168,8 +168,8 @@ fn importing_a_check_scheme_is_one_step_and_a_bad_file_changes_nothing() {
     let mut session = session();
     let scheme = r#"{ "disabled": ["wires"], "levels": { "devices.3f9a1c": "Off" } }"#;
     one_step(&mut session, |s| step(s, Step::ApplyScheme(scheme.into()))).unwrap();
-    assert_eq!(session.prj.check_settings.disabled, ["wires"]);
-    assert_eq!(session.prj.check_settings.levels.get("devices.3f9a1c"), Some(&Level::Off));
+    assert_eq!(session.prj.check_settings.disabled_checks(), ["wires"]);
+    assert_eq!(session.prj.check_settings.level("devices.3f9a1c"), Some(Level::Off));
     let (before, rev) = (project(&session), session.history.rev);
     assert!(step(&mut session, Step::ApplyScheme("[1]".into())).is_err());
     assert_eq!(project(&session), before);
@@ -188,7 +188,7 @@ fn entries_a_scheme_holds_with_codes_the_commands_refuse_are_removed_by_their_st
     for code in ["Wires.3F9A1C", " wires.3f9a1c", "my-check"] {
         one_step(&mut session, |s| step(s, Step::RemoveLevel(code.into()))).unwrap();
     }
-    assert!(session.prj.check_settings.levels.is_empty());
+    assert!(session.prj.check_settings.message_levels().is_empty());
     one_step(&mut session, |s| step(s, Step::Unaccept(" odd id".into()))).unwrap();
     assert!(session.prj.check_settings.accepted.is_empty());
 }
