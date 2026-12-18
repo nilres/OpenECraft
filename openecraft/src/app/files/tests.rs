@@ -769,6 +769,38 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
 }
 
 #[test]
+fn save_as_onto_the_project_folder_of_another_window_is_refused() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-save-as-taken-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.file_loaded(&ctx, load(&manifest, Purpose::Project));
+    app.finish_reading(&ctx);
+    assert!(app.session.is_host());
+    let before = std::fs::read(&manifest).unwrap();
+    let mut other = Project::new_default();
+    other.info.name = "Other".into();
+    app.open_project_window(other, None);
+    let second = *app.projects.ids().last().unwrap();
+    app.bring_to_front(second);
+    assert_ne!(app.current, crate::projects::MAIN);
+    let result = app.write_project_as(manifest.display().to_string());
+    assert!(result.as_ref().is_err_and(|e| e.contains("is open in another window")), "{result:?}");
+    app.saved(&ctx, result.map(Some));
+    assert!(errors(&app).last().is_some_and(|e| e.contains("is open in another window")));
+    assert!(!app.session.follows_host() && !app.session.is_host() && app.session.file_name.is_none(), "the second window has no session of the folder");
+    assert_eq!(std::fs::read(&manifest).unwrap(), before, "the files of the first window are not written over");
+    // Its own folder it may save again.
+    app.bring_to_front(crate::projects::MAIN);
+    assert!(app.write_project_as(manifest.display().to_string()).is_ok());
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
 fn a_folder_opened_in_a_project_window_replaces_that_project_after_the_read() {
     use crate::projects::MAIN;
     let dir = std::env::temp_dir().join(format!("openecraft-open-window-{}", std::process::id()));
@@ -959,5 +991,57 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     // Saved again without a question.
     app.save(&ctx, false);
     assert!(app.raised.is_empty());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Discard changes takes those that wait for the newest file format out of the journal of the
+/// folder: the next open does not replay them.
+#[test]
+fn discard_changes_takes_them_out_of_the_journal() {
+    use openecraft_core::model::{Project, SymbolInst};
+    use openecraft_core::store::{journal, ProjectFolderStore};
+    let (mut app, ctx) = app();
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &Project::default()).unwrap();
+    let project = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    app.replace_project_in(Some(fs.clone()), false, project, Some(manifest.display().to_string()));
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    let segments = || journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.len();
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(Project::new_default()), None));
+    assert!(app.discard.pending().is_some() && segments() == 1);
+    app.discard_changes(&ctx, false);
+    assert!(app.discard.pending().is_none() && segments() == 0);
+}
+
+/// Save as of a project whose folder waits for the answer about the newest file format leaves that
+/// folder in its format: the consent to write the new one first is none for it.
+#[test]
+fn save_as_leaves_the_folder_that_was_not_to_be_raised_as_it_is() {
+    use openecraft_core::fsys::Native;
+    use openecraft_core::model::{Project, SymbolInst, FORMAT, NEWEST_FORMAT};
+    use openecraft_core::store::{layout, ProjectFolderStore};
+    let dir = std::env::temp_dir().join(format!("openecraft-raise-save-as-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let [before, copy] = ["plant", "copy"].map(|name| dir.join(name).join(format!("{name}.oecproj")));
+    ProjectFolderStore::create(&before, &Project::default()).unwrap();
+    let (mut app, ctx) = app();
+    app.replace_project(ProjectFolderStore::open(&before).unwrap().load().unwrap().project, Some(before.display().to_string()));
+    assert!(app.session.is_host());
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    assert!(!app.session.fold_committed() && app.session.take_raise(), "asked; the user cancels");
+    ProjectFolderStore::create(&copy, &app.session.prj).unwrap();
+    app.saved(&ctx, Ok(Some((copy.display().to_string(), 0))));
+    let formats = || [&before, &copy].map(|manifest| layout::format_on_disk(&Native, manifest));
+    assert_eq!(formats(), [Some(FORMAT), Some(NEWEST_FORMAT)]);
+    // The new folder asks nothing.
+    app.session.prj.test_edit().info.name = "Edited".into();
+    app.session.commit(true);
+    app.session.fold_now();
+    assert!(!app.session.take_raise() && !app.session.dirty());
+    assert_eq!(formats()[0], Some(FORMAT));
+    drop(app);
     let _ = std::fs::remove_dir_all(&dir);
 }

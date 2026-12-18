@@ -767,7 +767,121 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
   at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
-  `take_replayed`), and a project restored with unsaved changes does not replay.
+  `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
+  discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
+  replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
+  never those of another client, nor the steps of other programs the session had confirmed (PR 5).
+  Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
+  (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
+  each line, in the order of their numbers; a line at or below the highest number of its segment is there already
+  (a repeat after a crash), and a torn last line is cut before the next lines. Each history segment is flushed
+  before the journal segment goes; a history that cannot be written keeps the journal segment. The first line of a
+  segment is its header: the segments of the same client it follows, those with lines no other segment follows
+  (one, several after a merge of branches), each with the length of its whole lines then and their BLAKE3 hash, so
+  a segment may grow after another followed it and the segments form a graph, as commits do. `history::check`
+  names a followed segment that is missing or changed (also by converted line ends), a header or a line that
+  cannot be read; `history::ordered` rebuilds the order of the lines of all clients (a segment after the lines it
+  saw of those it follows, others by their numbers). A run of the command line keeps the steps it wrote in one
+  segment per client, day and branch of git (`cli-<branch>`, `history::run_session`, the branch read from
+  `.git/HEAD`), numbered after the journal and that segment, and records the number as folded when no journal
+  line waits. Limits: the newest segment of a branch is covered by the chain only once a later one follows it; a
+  new segment reads the headers of all segments of its client; library revisions are no entries of their own yet,
+  and nothing shows the history or its check yet (3.15).
+  Built (3.26 PR 5a): the editor's session hosts its project folder for the other programs of the computer
+  (`store::local`): it holds `.lock` (`FileSystem::try_hold`) and names a port on 127.0.0.1 and a key in
+  `.session/local.json`; a request is a line of JSON (`Request::Fold`, `Request::Apply` with a transaction) and so
+  is its answer, which the session gives on its own thread (`Session::serve_clients`, while no edit is open). A run
+  of the command line or MCP that opens the folder asks for the fold, reads the files, and sends each step instead
+  of writing them; the editor applies it as a step of its history from the run's origin and flushes its journal
+  before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
+  refuses makes the run read the project again; a host that does not answer leaves the run without writes, and a
+  request it does not take within a minute (`Reply::take`) is withdrawn and never done. A run whose host went
+  writes the folder alone from then on, one whose host opened the folder again joins it anew (another port and
+  key). The editor answers from `App::logic` too (also minimised) and for every session, those of the projects in
+  windows of their own included. The
+  pre-commit hook calls `fold_journal` (`local::fold_before_commit`), which refuses the commit while journal lines
+  wait unfolded. The session flushes and folds when the window loses the focus (`Session::window_focused`).
+  Built (3.26 PR 5b): a second editor that opens the folder follows the first as a guest
+  (`local::guest::Guest`, two threads, so its window never waits): it sends its transactions and takes those the
+  host publishes (`Host::publish`, on the disk before a guest sees them; `Request::Since`, answered by the
+  listener with a wait of up to a second) as changes no undo takes back (`History::rebase`); a refused one, or a
+  gap (another epoch, a change of whole fields, more than 4,096 behind), reads the files again after a fold.
+  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder, replays the lines
+  the old host left, numbers its lines after every number it saw (`Journal::go_on_after`) and journals what
+  the old host never confirmed; a run of the command line whose host was killed replays those lines too before
+  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  exclusive create, heartbeat, the fences `.save/<n>/`).
+  Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,
+  `Session::host_under_lease`, `lease::Held`: the lease shared by the saves and the heartbeat) stages every commit
+  in the fence of its session (`fold::apply_staged`): the files are written into `.save/<n>/` as `w0`, `w1`, …,
+  the save journal is written there and renamed to `.save/staged.json` (naming the session and the BLAKE3 hash of
+  every file), the files are renamed into place from the fence, a file to remove is moved into the fence and
+  removed there, and the journal is moved back into the fence at the end. Every rename needs the fence, which the
+  host never makes again: a host that stalled while a new host moved its fence to `.save/stale/` changes no file
+  more and fails with the reason (`LeaseError::Lost`). A commit starts only while the last renewal is younger than
+  half the lease (`Held::may_save`); the session's folds renew it first when the heartbeat is due. A step stopped
+  by a crash is finished by its own host at its next commit, or by the new host from `.save/stale/<n>/` with the
+  files that still hold the journal's hashes (`fold::recover_as`) when it takes over (`lease::claim`), before it or
+  anyone reads the files; a file whose staged bytes lost their hash stays as it was and is counted with the files
+  another program changed (`Saved::foreign`). The repair needs the fence of the host that repairs as its own steps
+  do: a file to remove and the journal are moved into the fence and removed there, so a host that lost the lease in
+  the middle of a repair removes nothing of the host after it. A commit that finishes a step of its own host sees
+  the files the step put in place as they are now, and its record of hashes names them. The journal has another
+  name than `.save/fold.json`, which programs before staged saves finish as a step beside its places. A program that only reads
+  (`fold::recover`: every load, peek or page read, a guest, a tool, an old host that lost the lease) never
+  finishes a staged step, whether its fence is there or moved aside. The daily backup, the manifest (a raised
+  layout, a change of format) and the `.gitattributes` and `.gitignore` a commit writes are files of the staged
+  step too, so nothing of a commit is written outside the fence. After its first commit a host removes the session
+  files and the fences moved aside of the hosts before it (`Held::clean_once`; never while a save journal waits to
+  be finished, never fences of its own number or above). A takeover moves a fence that a stalled host still holds a
+  file open in (Windows, SMB) again after a growing wait (`fold::Retry`). On a local disk, under the lock of the
+  operating system, the steps stay beside their places: staging needs the session number of a lease and adds a
+  rename per removed file.
+  Limits: a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
+  needs is made before the step (a host that lost the lease meanwhile may leave an empty folder behind).
+  Built (3.26 PR 5d, guests on a share): an editor that opens a folder on a network share (`share::on_share`: a
+  `\\server\share` path, which the canonical path of a mapped drive is too, or a network mount of
+  `/proc/self/mounts`; `Session::set_share` says so for any folder) claims the lease instead of `.lock`
+  (`share::open`). The first hosts: it listens on every address of its computer and writes the one guests reach
+  it at, a new key of 32 bytes, its program and process into `.session/<n>.json` (`SessionFile::address`, `key`,
+  `app`, `pid`), and a thread renews the heartbeat while it runs (`share::Hosting`), also when nobody edits. The
+  next finds the address there and joins it with the requests of one computer (`Request`, `Answer`), sealed
+  (`share::wire`: both sides prove the key with a keyed BLAKE3 hash of two random numbers, then every message is
+  encrypted with a key stream of BLAKE3 and carries a keyed hash; the key never crosses the network). The host
+  flushes every transaction to the share before it publishes it to a guest or confirms it, and checks the lease
+  before it applies a guest's transaction and after the flush (`Host::confirm`, `share::confirmed`, which the
+  session's `apply_for_client` uses): a check that fails, also for a moment (the share), answers nothing, so the
+  guest sends the transaction again instead of taking its step back. A guest whose
+  host closed takes over at once (the lease is handed over); one whose host stopped answering takes over once the
+  heartbeat is older than the lease, replaying the old host's lines though its program may still hold them as live
+  (`replay::pending_taken_over`); so does a program that opens the folder and takes it over
+  (`Session::replay_taken_over`). The new host records how far it read them in `journal/<client>-<session>.cut`
+  (`journal::write_cut`): `journal::segments` reads no line of that session after the cut, `replay::drop_replayed`
+  drops its segments once a fold holds the cut and `journal::live_floor` leaves the session to the new host. The
+  cut stays when its segments go (a few bytes per takeover): a share is not trusted to show the lock of a program
+  asleep on another computer, which may still write its segment again. A new host that cannot read the old host's
+  journal or write the cut does not host (`Session::give_up_share`), and `lease::claim` takes over no host whose
+  session file the share fails to give (read again; only one that does not parse counts as gone). The old host,
+  once its heartbeat or a check of the lease finds the higher number, answers the requests it holds nothing (the
+  guests send them to the new host), closes its listener, drops its journal and follows the new host, sending it
+  its steps journaled after the cut, or without a cut all those after the folded number
+  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale), also one that closes before it noticed. An editor that can neither
+  host nor join a folder on a share (the share fails for a moment) writes nothing to it, neither journal nor fold,
+  says so and tries again every 2 s (`session::local::Unhosted`): without a lease nothing fences its writes. The
+  session file names the lease of its host (`SessionFile::lease`), and `lease::claim` and `lease::holder` wait for
+  the longer of it and their own. A guest on a share waits for the handshake 10 s and for an answer what the host
+  may take for it and a margin (6 s for `Since`, 80 s for `Apply`), and a closing window waits for its guest's
+  sender at most 5 s (`Guest`), since a host whose computer went sends no reset over a network. The listener of a
+  share takes at most 8 connections of one address that have not proved the key yet
+  (`local::HANDSHAKES_PER_ADDRESS`). The guards exclude each other: `Host::start` hosts no folder whose lease a host
+  holds (`lease::holder`), which `Client::join` joins instead, and `share::open` joins a program that holds `.lock`;
+  each looks again after it took its own. Limits: a key in the session file instead of the certificate of ADR 0008
+  (no crate of the workspace makes one; the connection has no forward secrecy); the claim and the connection run on
+  the session's thread (only a host that has not written its address yet is asked again, `share::Unopened`); a line
+  the old host writes between the new host's read of its journal and the cut is neither replayed nor sent again; no
+  TCP keepalive (std has none, so the timeouts above bound the waits).
+  Limits: only the editor hosts a share (a long-lived MCP server hosts on a local disk only); the hook installed for
+  the user (3.29) and the browser's tabs come later.
 
 ## Speed of the storage layer
 

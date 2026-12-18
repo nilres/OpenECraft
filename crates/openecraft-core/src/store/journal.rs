@@ -26,7 +26,9 @@
 //! Limit: one writer per folder is assumed. Two programs that open one folder at once (the
 //! editor and the command line, two editors) each count from the same number; [`segments`]
 //! keeps the lines of both and lists the numbers of more than one session
-//! ([`Segments::shared`]). Local clients that join the first program are plan 3.26 PR 5.
+//! ([`Segments::shared`]). A command line run that finds an editor hosting the folder
+//! joins it and writes no journal ([`crate::store::local`]), and so does a second editor,
+//! which takes over the journal when the host goes ([`Journal::go_on_after`]).
 //! A session of [`Journal::open`] holds the lock of the operating system on its file
 //! `<client>-<session>.live` in `journal/` while it runs ([`is_live`]): a replay by another
 //! program leaves its lines to it.
@@ -35,7 +37,7 @@
 //! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
 //! with the files and then drops the folded segments of its session ([`drop_folded`]).
 //! Opening the folder replays the lines after the folded number ([`crate::store::replay`]).
-//! shortcut: no history yet, plan 3.26 PR 4
+//! The lines of a segment that goes are kept in the history first ([`crate::store::history`]).
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
@@ -60,6 +62,9 @@ pub const SEGMENT_EXT: &str = "jsonl";
 pub const SEQ_FILE: &str = "seq.json";
 /// The extension of the file a running session holds locked ([`live_name`]).
 pub const LIVE_EXT: &str = "live";
+/// The extension of the file that says how far the new host of a share read the lines of a
+/// session it took over ([`cut_name`]).
+pub const CUT_EXT: &str = "cut";
 
 /// Where the segments go.
 pub trait Sink: Send + 'static {
@@ -269,7 +274,12 @@ pub fn segments(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Segments>
     for (name, bytes) in segment_files(fs, project_dir)? {
         match bytes {
             Ok(bytes) => {
-                let read = lines::lines(&bytes);
+                let mut read = lines::lines(&bytes);
+                // A host that lost the folder of a share wrote these after the new host read its segment.
+                if let Some(cut) = cut_of(fs, project_dir, &name) {
+                    read.lines.retain(|l| l.seq <= cut);
+                    read.max_seq = read.max_seq.min(cut);
+                }
                 out.segments.push(Segment { name, lines: read.lines, error: read.error, max_seq: read.max_seq });
             }
             Err(e) => out.unreadable.push((name, e)),
@@ -336,16 +346,53 @@ pub fn seq_json(seq: u64) -> Vec<u8> {
 
 /// Removes the segments of `session` of `client` whose lines are all folded (their numbers
 /// are `seq` or lower), once the fold that holds them is on the disk with its number
-/// ([`SEQ_FILE`]). The segments of other sessions stay. Returns how many went; a segment
-/// that cannot be read or removed stays.
+/// ([`SEQ_FILE`]); their lines go to the history first ([`super::journal_history::keep`]). The
+/// segments of other sessions stay. Returns how many went; a segment that cannot be read or
+/// removed stays, and all stay when the history cannot be written.
 pub fn drop_folded(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, seq: u64) -> usize {
     let Ok(files) = segment_files(fs, project_dir) else { return 0 };
     let ours = |name: &str| {
         let (other, number, _, named, _, _) = segment_key(name);
         !other && number == client && named == session
     };
-    let folded = files.into_iter().filter(|(name, bytes)| ours(name) && bytes.as_ref().is_ok_and(|b| lines::max_seq(b) <= seq));
-    folded.filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
+    let folded: Vec<(String, Vec<u8>)> = files.into_iter().filter(|(name, _)| ours(name)).filter_map(|(name, bytes)| Some((name, bytes.ok()?))).filter(|(_, b)| lines::max_seq(b) <= seq).collect();
+    remove_kept(fs, project_dir, &folded)
+}
+
+/// Keeps the lines of the folded segments `folded` (name and bytes) in the history, then
+/// removes them; none goes when the history cannot be written. Returns how many went.
+pub(crate) fn remove_kept(fs: &dyn FileSystem, project_dir: &Path, folded: &[(String, Vec<u8>)]) -> usize {
+    let kept: Vec<Line> = folded.iter().flat_map(|(_, bytes)| lines::lines(bytes).lines).collect();
+    if super::journal_history::keep(fs, project_dir, &kept).is_err() {
+        return 0;
+    }
+    folded.iter().filter(|(name, _)| fs.remove_file(&project_dir.join(DIR).join(name)).is_ok()).count()
+}
+
+/// Removes the segments `goes` takes by name whose lines are all above `after`: the user
+/// discarded them, so they are not replayed. One with lines of other programs (`theirs`) keeps
+/// these alone. A segment with an earlier line or one that cannot be read in full stays.
+/// Returns the names of those that went.
+pub fn discard(fs: &dyn FileSystem, project_dir: &Path, after: u64, goes: impl Fn(&str) -> bool, theirs: impl Fn(&Line) -> bool) -> Vec<String> {
+    let mut gone = Vec::new();
+    for (name, bytes) in segment_files(fs, project_dir).unwrap_or_default() {
+        let Some(bytes) = bytes.ok().filter(|_| goes(&name)) else { continue };
+        let read = lines::lines(&bytes);
+        if read.error.is_some() || read.lines.iter().any(|l| l.seq <= after) {
+            continue;
+        }
+        let path = project_dir.join(DIR).join(&name);
+        match read.lines.iter().filter(|l| theirs(l)).map(Line::encode).collect::<Result<String, String>>() {
+            Ok(left) if left.is_empty() => {
+                if fs.remove_file(&path).is_ok() {
+                    gone.push(name);
+                }
+            }
+            Ok(left) => _ = fs.write_atomic(&path, left.as_bytes()),
+            Err(_) => {}
+        }
+    }
+    gone
 }
 
 /// The highest sequence number of the journal of `project_dir`: of its segments (every line
@@ -656,7 +703,46 @@ pub fn live_floor(fs: &dyn FileSystem, project_dir: &Path, own: Option<(u16, &st
     let entries = fs.list(&project_dir.join(DIR)).ok()?;
     let segments = entries.into_iter().filter(|e| !e.stat.is_dir && Path::new(&e.name).extension().is_some_and(|x| x == SEGMENT_EXT) && other_live(&e.name));
     let first = |bytes: Vec<u8>| lines::lines(&bytes).lines.into_iter().map(|l| l.seq).filter(|&seq| seq > folded).min();
-    segments.filter_map(|e| first(fs.read(&e.path).ok()?)).min()
+    // A session of a host that lost the folder of a share (its cut): the new host folds its lines
+    // up to the cut, and those after it are nobody's.
+    segments.filter(|e| cut_of(fs, project_dir, &e.name).is_none()).filter_map(|e| first(fs.read(&e.path).ok()?)).min()
+}
+
+/// The file that says how far the new host of a share read the lines of `session` of `client`
+/// when it took the folder over from it ([`write_cut`]).
+pub fn cut_name(client: u16, session: &str) -> String {
+    format!("{client}-{session}.{CUT_EXT}")
+}
+
+/// Records that the new host of a share read the lines of `session` of `client` up to the
+/// number `seq` when it took the folder over (ADR 0008, "file lease"): the lines that host
+/// writes later, before it notices that it lost the folder, are never read ([`segments`],
+/// [`live_floor`], [`crate::store::replay::drop_replayed`]); it sends them to the new host instead.
+pub fn write_cut(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str, seq: u64) -> io::Result<()> {
+    let dir = project_dir.join(DIR);
+    fs.create_dir_all(&dir)?;
+    fs.write_atomic(&dir.join(cut_name(client, session)), &seq_json(seq))
+}
+
+/// How far the new host of a share read the lines of `session` of `client` ([`write_cut`]); none without a cut.
+pub fn cut(fs: &dyn FileSystem, project_dir: &Path, client: u16, session: &str) -> Option<u64> {
+    let bytes = fs.read(&project_dir.join(DIR).join(cut_name(client, session))).ok()?;
+    serde_json::from_slice::<FoldedSeq>(&bytes).ok().map(|f| f.seq)
+}
+
+/// The cut of the session of the segment `name` ([`write_cut`]).
+fn cut_of(fs: &dyn FileSystem, project_dir: &Path, name: &str) -> Option<u64> {
+    let (other, client, _, session, _, _) = segment_key(name);
+    if other {
+        return None;
+    }
+    cut(fs, project_dir, client, &session)
+}
+
+/// The highest number of the lines of the segment `name` with `bytes` that count: those up to its cut ([`write_cut`]).
+pub(crate) fn counted_max_seq(fs: &dyn FileSystem, project_dir: &Path, name: &str, bytes: &[u8]) -> u64 {
+    let max = lines::max_seq(bytes);
+    cut_of(fs, project_dir, name).map_or(max, |cut| max.min(cut))
 }
 
 impl Journal {
@@ -846,6 +932,12 @@ impl Journal {
     /// Lines could not be written or flushed: the editor takes no edits until they are.
     pub fn is_read_only(&self) -> bool {
         self.error().is_some()
+    }
+
+    /// Numbers the lines that follow after `seq` too (a takeover: the guests saw numbers of
+    /// the old host up to `seq`, which its journal may have lost). Numbers are skipped, never reused.
+    pub fn go_on_after(&mut self, seq: u64) {
+        self.seq = self.seq.max(seq);
     }
 
     /// The sequence number of the last line recorded.
