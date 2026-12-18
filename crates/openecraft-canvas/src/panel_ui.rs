@@ -640,6 +640,8 @@ pub struct PanelUi {
     /// The door is seen from the inside (mirrored).
     pub door_inside: bool,
     pub selection: BTreeSet<u64>,
+    /// Items of the function selected in any view, drawn highlighted.
+    pub linked: BTreeSet<u64>,
     /// Selected wire of the virtual wiring (from, to).
     pub selected_wire: Option<(String, String)>,
     pub show_wires: bool,
@@ -948,6 +950,7 @@ impl Default for PanelUi {
             face: Face::Plate,
             door_inside: false,
             selection: BTreeSet::new(),
+            linked: BTreeSet::new(),
             selected_wire: None,
             show_wires: true,
             done_wires: HashSet::new(),
@@ -4728,6 +4731,10 @@ impl PanelUi {
         let mut d = EguiDraw { painter: &painter, origin, zoom: self.zoom, pal: &pal, force: None, mirror, textures: None, links: Vec::new() };
         render::draw_enclosure(&mut d, e, self.face, self.door_inside, p(0.0, 0.0), 1.0, &self.selection, &problems, prj);
         let to_screen = |q: P| origin + vec2(mirror.map(|m| m - (q.x + fm.x)).unwrap_or(q.x + fm.x), q.y + fm.y) * self.zoom;
+        for it in e.items.iter().filter(|i| i.face == self.face && self.linked.contains(&i.id) && !self.selection.contains(&i.id) && !self.hidden(i)) {
+            let r = Rect::from_two_pos(to_screen(p(it.x, it.y)), to_screen(p(it.x + it.w, it.y + it.h)));
+            painter.rect_stroke(r.expand(2.0), 2.0, Stroke::new(2.5, pal.highlight), egui::StrokeKind::Outside);
+        }
         if self.show_heat && self.face == Face::Plate {
             let map = panel::thermal::heat_map(prj, e);
             let (pw, ph) = e.plate_size();
