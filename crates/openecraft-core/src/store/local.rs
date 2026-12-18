@@ -544,7 +544,7 @@ fn listen(listener: &TcpListener, mode: &Listening, tx: &Sender<Incoming>, wake:
         let shaking = if mode.network {
             let (Ok(from), Ok(peer)) = (stream.peer_addr(), stream.try_clone()) else { continue };
             let cutting = Arc::clone(&cut);
-            let started = Shaking::start(&handshakes, from.ip(), Instant::now(), move || {
+            let started = Shaking::start(&handshakes, from.ip(), uptime(), move || {
                 cutting.store(true, Ordering::SeqCst);
                 _ = peer.shutdown(Shutdown::Both);
             });
@@ -578,7 +578,7 @@ type Cut = Box<dyn Fn() + Send>;
 struct Entry {
     id: u64,
     address: IpAddr,
-    since: Instant,
+    since: Duration,
     cut: Option<Cut>,
 }
 
@@ -620,7 +620,7 @@ impl Shaking {
     /// of all past it goes: a connection that has not proved the key by then is a slow one, and
     /// a guest tries again ([`Client`]). None when there is no such one, or when the address or
     /// all of them have twice as many counted with those cut off whose thread has not ended yet.
-    fn start(handshakes: &Handshakes, from: IpAddr, now: Instant, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
+    fn start(handshakes: &Handshakes, from: IpAddr, now: Duration, cut: impl Fn() + Send + 'static) -> Option<Shaking> {
         let mut pending = handshakes.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         let address = address_of(from);
         let of_address = |e: &Entry| e.address == address;
@@ -628,7 +628,7 @@ impl Shaking {
             return None;
         }
         let going = |e: &Entry| e.cut.is_some();
-        let past_grace = |e: &Entry| going(e) && now.saturating_duration_since(e.since) >= HANDSHAKE_GRACE;
+        let past_grace = |e: &Entry| going(e) && now.saturating_sub(e.since) >= HANDSHAKE_GRACE;
         let oldest = if pending.shaking.iter().filter(|e| going(e) && of_address(e)).count() >= HANDSHAKES_PER_ADDRESS {
             Some(pending.shaking.iter().position(|e| of_address(e) && past_grace(e))?)
         } else if pending.shaking.iter().filter(|e| going(e)).count() >= MAX_HANDSHAKES {

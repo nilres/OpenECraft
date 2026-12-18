@@ -26,7 +26,8 @@
 use std::io::{self, Read, Write};
 use std::net::TcpStream;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use super::super::local::uptime;
+use std::time::Duration;
 
 /// What a guest sends first: the protocol and its version.
 pub const MAGIC: &[u8; 12] = b"OECSHARE/2\r\n";
@@ -206,13 +207,13 @@ fn refused() -> io::Error {
 /// Reads all of `buf` from `stream` by `deadline`: an error when it has not come by then,
 /// however it trickles in, or once `cut` is set (on the host; looked at every [`CUT_CHECK`]: a read that
 /// waits is not woken by a shutdown of the connection on every system).
-fn read_by(stream: &mut TcpStream, buf: &mut [u8], deadline: Instant, cut: Option<&AtomicBool>) -> io::Result<()> {
+fn read_by(stream: &mut TcpStream, buf: &mut [u8], deadline: Duration, cut: Option<&AtomicBool>) -> io::Result<()> {
     let mut filled = 0;
     while filled < buf.len() {
         if cut.is_some_and(|cut| cut.load(Ordering::SeqCst)) {
             return Err(io::Error::new(io::ErrorKind::ConnectionAborted, "the handshake was cut off"));
         }
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = deadline.saturating_sub(uptime());
         if left.is_zero() {
             return Err(io::Error::new(io::ErrorKind::TimedOut, "the handshake took too long"));
         }
@@ -237,7 +238,7 @@ pub fn connect(stream: TcpStream, secret: &Secret) -> io::Result<Sealed> {
 }
 
 fn connect_within(mut stream: TcpStream, secret: &Secret, limit: Duration) -> io::Result<Sealed> {
-    let deadline = Instant::now() + limit;
+    let deadline = uptime() + limit;
     stream.set_write_timeout(Some(limit))?;
     stream.write_all(MAGIC)?;
     stream.flush()?;
@@ -269,7 +270,7 @@ pub(crate) fn accept_unless(stream: TcpStream, secret: &Secret, cut: &AtomicBool
 }
 
 fn accept_within(mut stream: TcpStream, secret: &Secret, limit: Duration, cut: &AtomicBool) -> io::Result<Sealed> {
-    let deadline = Instant::now() + limit;
+    let deadline = uptime() + limit;
     stream.set_write_timeout(Some(limit))?;
     let mut hello = [0u8; 12];
     read_by(&mut stream, &mut hello, deadline, Some(cut))?;
