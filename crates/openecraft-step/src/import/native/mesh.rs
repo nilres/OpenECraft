@@ -113,19 +113,30 @@ fn faces(shell: &StepCompressedTrimmedShell, relative: f64) -> Vec<Option<Polygo
     out
 }
 
-/// The shell of some of the faces, with the edges they use.
+/// The shell of some of the faces, with the edges they use and their vertices only: the
+/// tessellation makes a vertex of every one, and the faces of a large shell may be meshed one
+/// at a time.
 fn part(shell: &StepCompressedTrimmedShell, faces: &[usize]) -> StepCompressedTrimmedShell {
-    let mut index = HashMap::new();
-    let mut edges = Vec::new();
+    let (mut index, mut corners) = (HashMap::new(), HashMap::new());
+    let (mut vertices, mut edges) = (Vec::new(), Vec::new());
     let mut faces: Vec<_> = faces.iter().map(|&i| shell.faces[i].clone()).collect();
     for used in faces.iter_mut().flat_map(|f| &mut f.boundaries).flatten() {
         used.index = *index.entry(used.index).or_insert_with(|| {
-            edges.push(shell.edges[used.index].clone());
+            let mut edge = shell.edges[used.index].clone();
+            let mut corner = |v: usize| {
+                *corners.entry(v).or_insert_with(|| {
+                    vertices.push(shell.vertices[v]);
+                    vertices.len() - 1
+                })
+            };
+            let front = corner(edge.vertices.0);
+            edge.vertices = (front, corner(edge.vertices.1));
+            edges.push(edge);
             edges.len() - 1
         });
     }
     StepCompressedTrimmedShell {
-        vertices: shell.vertices.clone(),
+        vertices,
         edges,
         faces,
     }
@@ -295,3 +306,6 @@ fn straighten(shell: &mut StepCompressedTrimmedShell, relative: f64) {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
