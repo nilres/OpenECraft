@@ -165,6 +165,7 @@ Daylight factor	Współczynnik światła dziennego
 Default value	Wartość domyślna
 Degree of protection	Stopień ochrony
 Delete	Usuń
+Density	Gęstość
 Deny	Odmów
 Depth	Głębokość
 Descending	Malejąco
@@ -441,6 +442,7 @@ No item with id {}	Brak elementu o identyfikatorze {}
 No item {}	Brak elementu {}
 No items to save in {}	Brak elementów do zapisania w {}
 No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
+No layer {}	Brak warstwy {}
 No machine {}	Brak maszyny {}
 No macro named {}	Brak makra o nazwie {}
 No observer {}	Brak obserwatora {}
