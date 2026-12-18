@@ -20,7 +20,7 @@
 //!   puts the pages on disk with the same source. The read of a refresh of the open cache, held
 //!   only while it writes, has a source of its own ([`ProjectFolder::refresh_cache`]).
 
-use super::{cache, cannot_read, Key, ProjectFolder, DOCUMENTS, INDEX_FILE, SEEN};
+use super::{cache, cannot_read, stepping, with_seen, Key, ProjectFolder, DOCUMENTS, INDEX_FILE};
 use crate::fsys::Fs;
 use crate::model::page_graphics::{DiskCell, Drawing, DrawnIds, GraphicsSource};
 use crate::model::{Page, PageGraphics, Project};
@@ -199,14 +199,15 @@ impl FolderGraphics {
 
     /// The hash of the graphics file of each page as this folder last read or wrote it.
     fn stamps(&self) -> BTreeMap<u64, String> {
-        let Ok(all) = SEEN.lock() else { return BTreeMap::new() };
-        let Some(seen) = all.get(&self.key) else { return BTreeMap::new() };
         let pages = format!("{}/", storage::PAGES);
-        seen.stamps
-            .range(pages.clone()..)
-            .take_while(|(rel, _)| rel.starts_with(&pages))
-            .filter_map(|(rel, stamp)| Some((rel.strip_prefix(&pages)?.strip_suffix(graphics::EXT)?.parse().ok()?, stamp.hash.clone())))
-            .collect()
+        let hashes = with_seen(&self.key, |seen| {
+            seen.stamps
+                .range(pages.clone()..)
+                .take_while(|(rel, _)| rel.starts_with(&pages))
+                .filter_map(|(rel, stamp)| Some((rel.strip_prefix(&pages)?.strip_suffix(graphics::EXT)?.parse().ok()?, stamp.hash.clone())))
+                .collect()
+        });
+        hashes.unwrap_or_default()
     }
 
     /// After `prj` was saved into this folder from another (Save as): every drawing on disk of
@@ -278,9 +279,7 @@ impl FolderGraphics {
 
     /// Notes what the folder now holds of `rel` (read by a load): the save takes it as read.
     fn seen(&self, rel: &str, content: Option<&[u8]>) {
-        let Ok(mut all) = SEEN.lock() else { return };
-        let Some(seen) = all.get_mut(&self.key) else { return };
-        match content {
+        with_seen(&self.key, |seen| match content {
             Some(content) => {
                 let path = self.dir.join(rel);
                 if let Ok(stat) = self.fs.stat(&path) {
@@ -288,7 +287,7 @@ impl FolderGraphics {
                 }
             }
             None => seen.remove(rel),
-        }
+        });
     }
 }
 
@@ -311,9 +310,7 @@ impl GraphicsSource for FolderGraphics {
                     let name = &named[EMBEDDED.len()..];
                     if let Ok(bytes) = self.fs.read(&self.dir.join(DOCUMENTS).join(name)) {
                         embedded.insert(named.clone(), bytes);
-                        if let Some(seen) = SEEN.lock().ok().as_mut().and_then(|all| all.get_mut(&self.key)) {
-                            seen.name(format!("{DOCUMENTS}/{name}"));
-                        }
+                        with_seen(&self.key, |seen| seen.name(format!("{DOCUMENTS}/{name}")));
                     }
                 }
                 storage::read_drawing(content, &embedded).map_err(|e| format!("{rel}: {e}"))?
@@ -334,15 +331,20 @@ impl GraphicsSource for FolderGraphics {
         storage::graphics_file(g).ok().map(|file| stamps::hash(&file))
     }
 
-    // The folder's record of the file: what it last read or wrote of it.
+    // The folder's record of the file: what it last read or wrote of it. The host of the folder in
+    // another program may have removed the file since (a deleted page brought back by an undo here).
     fn holds(&self, page: u64, hash: &str) -> bool {
         if self.stopped.load(Ordering::SeqCst) {
             return false;
         }
-        let Ok(all) = SEEN.lock() else { return true };
-        let Some(seen) = all.get(&self.key) else { return true };
-        match seen.stamps.get(&graphics::path(page)) {
-            Some(stamp) => stamp.hash == hash,
+        // A commit of this thread changes the files: the drawing stays.
+        if stepping(&self.key) {
+            return false;
+        }
+        let rel = graphics::path(page);
+        let Some(stamp) = with_seen(&self.key, |seen| seen.stamps.get(&rel).map(|stamp| stamp.hash.clone())) else { return true };
+        match stamp {
+            Some(stamp) => stamp == hash && self.fs.is_file(&self.dir.join(rel)),
             None => hash.is_empty(),
         }
     }

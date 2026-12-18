@@ -4,7 +4,7 @@
 //! [`History::track_ops`], which makes them one transaction with the derived state the fixups
 //! wrote beside them (`docs/roadmap/plans/2-3-operations.md`).
 
-use crate::changes::ChangeSet;
+use crate::changes::{ChangeSet, TouchedRows};
 use crate::engine::{ClientId, Engine, Log, Op, Origin, Txn};
 use crate::model::Project;
 
@@ -30,8 +30,9 @@ pub struct History {
     next_state: u64,
     /// Incremented on every change; used to invalidate caches.
     pub rev: u64,
-    /// What each revision after the first changed, oldest first, and the log entry last looked at.
-    changes: Vec<(u64, ChangeSet)>,
+    /// What each revision after the first changed (the inputs and the rows of the keyed tables),
+    /// oldest first, and the log entry last looked at.
+    changes: Vec<(u64, ChangeSet, TouchedRows)>,
     seen: u64,
     /// Recorded with the next steps in the log; the front end sets them.
     pub client: ClientId,
@@ -178,26 +179,31 @@ impl History {
         self.rev += 1;
         // A new project: everything changed, and the log was cleared.
         self.seen = self.engine.log().entries().last().map_or(0, |e| e.seq);
-        self.push_changes(ChangeSet::all());
+        self.push_changes(ChangeSet::all(), TouchedRows::all());
     }
 
     /// Keeps what the newest log entry changed under the new revision.
     fn record(&mut self) {
         let last = self.engine.log().entries().last();
-        let set = match last {
-            Some(e) if e.seq != self.seen => ChangeSet::of_ops_in(&e.txn.ops, self.engine.project()),
-            _ => ChangeSet::default(),
+        let (set, rows) = match last {
+            Some(e) if e.seq != self.seen => (ChangeSet::of_ops_in(&e.txn.ops, self.engine.project()), TouchedRows::of_ops(&e.txn.ops)),
+            _ => Default::default(),
         };
         self.seen = last.map_or(0, |e| e.seq);
-        self.push_changes(set);
+        self.push_changes(set, rows);
     }
 
-    /// Keeps `set` as what the current revision changed.
-    fn push_changes(&mut self, set: ChangeSet) {
-        self.changes.push((self.rev, set));
+    /// Keeps `set` and `rows` as what the current revision changed.
+    fn push_changes(&mut self, set: ChangeSet, rows: TouchedRows) {
+        self.changes.push((self.rev, set, rows));
         if self.changes.len() > MAX_CHANGES {
             self.changes.remove(0);
         }
+    }
+
+    /// Whether the history still holds what changed after revision `rev`.
+    fn holds_since(&self, rev: u64) -> bool {
+        self.changes.first().is_some_and(|(first, ..)| *first <= rev + 1)
     }
 
     /// The inputs changed since revision `rev` (by `track_ops`, undo, redo and rebase): none when
@@ -206,12 +212,26 @@ impl History {
         if rev >= self.rev {
             return ChangeSet::default();
         }
-        if self.changes.first().is_none_or(|(first, _)| *first > rev + 1) {
+        if !self.holds_since(rev) {
             return ChangeSet::all();
         }
         let mut set = ChangeSet::default();
-        self.changes.iter().filter(|(r, _)| *r > rev).for_each(|(_, c)| set.extend(c));
+        self.changes.iter().filter(|(r, ..)| *r > rev).for_each(|(_, c, _)| set.extend(c));
         set
+    }
+
+    /// The rows of the keyed tables changed since revision `rev`, by the window of
+    /// [`History::changes_since`]: every table whole when the history no longer holds that far back.
+    pub fn rows_since(&self, rev: u64) -> TouchedRows {
+        if rev >= self.rev {
+            return TouchedRows::default();
+        }
+        if !self.holds_since(rev) {
+            return TouchedRows::all();
+        }
+        let mut rows = TouchedRows::default();
+        self.changes.iter().filter(|(r, ..)| *r > rev).for_each(|(.., t)| rows.extend(t));
+        rows
     }
 
     /// Joins the newest undo step into the one before it, so that undo takes both back at once: a change that follows
@@ -239,8 +259,9 @@ impl History {
             return;
         }
         self.join_last();
-        if let [.., (_, before), (_, last)] = self.changes.as_mut_slice() {
+        if let [.., (_, before, rows_before), (_, last, rows_last)] = self.changes.as_mut_slice() {
             before.extend(last);
+            rows_before.extend(rows_last);
             self.changes.pop();
         }
     }
@@ -452,9 +473,11 @@ impl History {
     /// committed project under a new revision whose change set names what came back, so that
     /// caches built from the dropped changes are built again.
     pub fn drop_uncommitted(&mut self, prj: &mut Project) {
-        let set = crate::engine::Patch::between(self.engine.project(), prj).map_or_else(ChangeSet::default, |p| ChangeSet::of_patch(&p));
+        let patch = crate::engine::Patch::between(self.engine.project(), prj);
+        let set = patch.as_ref().map_or_else(ChangeSet::default, ChangeSet::of_patch);
+        let rows = patch.as_ref().map_or_else(TouchedRows::default, TouchedRows::of_patch);
         self.revert_to_committed(prj);
-        self.push_changes(set);
+        self.push_changes(set, rows);
     }
 
     /// Puts `prj` back to the committed project, dropping what was changed since.
@@ -487,3 +510,6 @@ impl History {
         self.rev += 1;
     }
 }
+
+#[cfg(test)]
+mod tests;

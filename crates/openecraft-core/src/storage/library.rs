@@ -323,25 +323,66 @@ fn put_fields(files: &mut Files, file: &str, mut fields: Fields) -> Result<(), S
 }
 
 /// The records of the whole-file kinds and the index, each read once and written once
-/// when it changed.
+/// when it changed. The index is read once whole: its fields of the project are those of
+/// `files`, the rest is kept in `index` until it is written.
 #[derive(Default)]
-struct Records(BTreeMap<&'static str, (Fields, bool)>);
+struct Records {
+    files: BTreeMap<&'static str, (Fields, bool)>,
+    index: Option<crate::storage::Index>,
+}
 
 impl Records {
     fn get(&mut self, files: &Files, file: &'static str) -> Result<&mut (Fields, bool), String> {
-        Ok(match self.0.entry(file) {
+        Ok(match self.files.entry(file) {
             std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),
-            std::collections::btree_map::Entry::Vacant(e) => e.insert((fields_of(files, file)?, false)),
+            std::collections::btree_map::Entry::Vacant(e) => {
+                let fields = match files.get(INDEX).filter(|_| file == INDEX) {
+                    Some(content) => {
+                        let mut index: crate::storage::Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+                        let fields = std::mem::take(&mut index.project);
+                        self.index = Some(index);
+                        fields
+                    }
+                    None => fields_of(files, file)?,
+                };
+                e.insert((fields, false))
+            }
         })
     }
 
     fn write(self, files: &mut Files) -> Result<(), String> {
-        for (file, (fields, changed)) in self.0 {
+        self.write_marked(files, None).map(|_| ())
+    }
+
+    /// [`Records::write`]; with `mark`, the index names that version of the library files and
+    /// those items filed (written when it named others). Returns `mark` when there was no index
+    /// to name them.
+    fn write_marked(mut self, files: &mut Files, mut mark: Option<(u32, Filed)>) -> Result<Option<(u32, Filed)>, String> {
+        if mark.is_some() && files.contains_key(INDEX) {
+            self.get(files, INDEX)?;
+        }
+        let Records { files: records, mut index } = self;
+        for (file, (fields, changed)) in records {
+            if let Some(mut index) = (file == INDEX).then(|| index.take()).flatten() {
+                index.project = fields;
+                let mut changed = changed;
+                if let Some((library, filed)) = mark.take() {
+                    if index.library != library || index.filed != filed {
+                        index.library = library;
+                        index.filed = filed;
+                        changed = true;
+                    }
+                }
+                if changed {
+                    files.insert(INDEX.into(), canonical(&index)?);
+                }
+                continue;
+            }
             if changed {
                 put_fields(files, file, fields)?;
             }
         }
-        Ok(())
+        Ok(mark)
     }
 }
 
@@ -452,17 +493,13 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
 /// holds library files of a kind (by its folder) whose record `files` lack, so that the
 /// IDs of a kind whose items stay in their record stay in the index.
 pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
-    let mut filed = Filed::new();
-    let moved = extract_kinds(files, &KINDS, on_disk, &mut filed)?;
-    if let Some(marked) = files.get(INDEX).map(|index| crate::storage::index_with_library(index, INDEX_LIBRARY, filed)).transpose()?.flatten() {
-        files.insert(INDEX.into(), marked);
-    }
-    Ok(moved)
+    extract_kinds(files, &KINDS, on_disk, &mut Filed::new(), Some(INDEX_LIBRARY))
 }
 
 /// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped. The keys of the items
-/// of a traced kind moved into files are put into `filed`.
-fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool, filed: &mut Filed) -> Result<Vec<String>, String> {
+/// of a traced kind moved into files are put into `filed`; with `mark`, the index names that
+/// version of the library files and the items filed (the index read and written once).
+fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool, filed: &mut Filed, mark: Option<u32>) -> Result<Vec<String>, String> {
     let mut moved = Vec::new();
     let mut records = Records::default();
     let mut ids = {
@@ -578,7 +615,12 @@ fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bo
         index.insert(IDS.into(), to_raw(&left)?);
         *changed = true;
     }
-    records.write(files)?;
+    // Without an index read, it is named as a separate step (an index the records wrote).
+    if let Some((library, filed)) = records.write_marked(files, mark.map(|library| (library, std::mem::take(filed))))? {
+        if let Some(marked) = files.get(INDEX).map(|index| crate::storage::index_with_library(index, library, filed)).transpose()?.flatten() {
+            files.insert(INDEX.into(), marked);
+        }
+    }
     Ok(moved)
 }
 
@@ -628,18 +670,29 @@ pub fn removals(removed: &BTreeSet<String>) -> BTreeSet<String> {
 /// that `changed` holds (before [`extract`]) or `removed` names (a record without items
 /// is not written at all), or of a list kind whose records `changed` or `removed` name
 /// (a list is written whole: a file of an older name goes), which the new `files` (after
-/// it) no longer hold.
-pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, known: impl Iterator<Item = &'a String>) -> BTreeSet<String> {
+/// it) no longer hold. Only the paths of those kinds are looked up in `known`, by their range.
+pub fn stale<V>(files: &Files, changed: &Files, removed: &BTreeSet<String>, known: &BTreeMap<String, V>) -> BTreeSet<String> {
+    let mut out = BTreeSet::new();
+    for kind in stale_kinds(changed, removed) {
+        let dir = item_dir(kind);
+        out.extend(known.range(dir.clone()..).map(|(rel, _)| rel).take_while(|rel| rel.starts_with(&dir)).filter(|rel| !files.contains_key(*rel)).cloned());
+        let order = order_path(kind);
+        if known.contains_key(&order) && !files.contains_key(&order) {
+            out.insert(order);
+        }
+    }
+    out
+}
+
+/// The kinds whose library files [`stale`] looks at: those of the records `changed` holds or
+/// `removed` names.
+fn stale_kinds<'a>(changed: &'a Files, removed: &'a BTreeSet<String>) -> impl Iterator<Item = &'static Kind> + 'a {
     let named = |name: &String, folder: &str| name.strip_prefix("data/").and_then(|n| n.strip_prefix(folder)).is_some_and(|end| end == ".json" || end.starts_with('/'));
-    let written = |folder: &str| changed.keys().chain(removed).any(|name| named(name, folder));
-    let forms: Vec<&Kind> = KINDS
-        .iter()
-        .filter(|k| match k.source {
-            Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => changed.contains_key(file) || removed.contains(file),
-            Source::List { folder, .. } => written(folder),
-        })
-        .collect();
-    known.filter(|rel| !files.contains_key(*rel) && forms.iter().any(|k| rel.starts_with(&item_dir(k)) || **rel == order_path(k))).cloned().collect()
+    let written = move |folder: &str| changed.keys().chain(removed).any(|name| named(name, folder));
+    KINDS.iter().filter(move |k| match k.source {
+        Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => changed.contains_key(file) || removed.contains(file),
+        Source::List { folder, .. } => written(folder),
+    })
 }
 
 /// The record file `file` and the field `field` of an item as the folder names them: the index is
@@ -1096,7 +1149,7 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
 #[cfg(test)]
 pub(crate) fn layout_8_files(prj: &Project) -> Files {
     let mut files = crate::storage::layout_5_files(prj);
-    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new()).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new(), None).unwrap();
     let dir = item_dir(&KINDS[0]);
     let nested: Vec<String> = files.keys().filter(|p| p.strip_prefix(dir.as_str()).is_some_and(|rest| rest.contains('/'))).cloned().collect();
     for path in nested {
@@ -1112,7 +1165,7 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
 #[cfg(test)]
 pub(crate) fn layout_9_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
-    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new()).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new(), None).unwrap();
     files
 }
 
@@ -1121,7 +1174,7 @@ pub(crate) fn layout_9_files(prj: &Project) -> Files {
 #[cfg(test)]
 pub(crate) fn layout_10_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
-    extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true, &mut Filed::new()).unwrap();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true, &mut Filed::new(), None).unwrap();
     files
 }
 
@@ -1131,7 +1184,7 @@ pub(crate) fn layout_10_files(prj: &Project) -> Files {
 pub(crate) fn layout_12_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
     let mut filed = Filed::new();
-    extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed).unwrap();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_12_KINDS], |_| true, &mut filed, None).unwrap();
     let index = crate::storage::index_with_library(&files[INDEX], 1, filed).unwrap().unwrap();
     files.insert(INDEX.into(), index);
     files

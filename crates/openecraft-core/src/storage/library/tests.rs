@@ -482,7 +482,7 @@ fn library_files_of_parts_by_their_older_names_are_read() {
     let mut new = storage::split(&prj).unwrap();
     let changed = new.clone();
     extract(&mut new).unwrap();
-    let gone = stale(&new, &changed, &BTreeSet::new(), old.keys());
+    let gone = stale(&new, &changed, &BTreeSet::new(), &old);
     assert!(gone.contains(&format!("library/general/part/{name}")) && gone.iter().all(|p| p.starts_with("library/general/part/")), "{gone:?}");
     assert_eq!(gone.len(), prj.parts.len());
     // Removed records name the library file of their part.
@@ -1316,4 +1316,38 @@ fn the_normal_form_writes_numbers_in_the_documented_form() {
     }
     // -0.0 keeps its sign, so its hash is not that of 0.
     assert_ne!(item_hash(&serde_json::from_str("[-0.0]").unwrap()), item_hash(&serde_json::from_str("[0]").unwrap()));
+}
+
+/// [`stale`] as it was before it looked the kinds up by their range: every known path against
+/// every kind written.
+fn stale_by_walk(files: &Files, changed: &Files, removed: &BTreeSet<String>, known: &Files) -> BTreeSet<String> {
+    let forms: Vec<&Kind> = stale_kinds(changed, removed).collect();
+    known.keys().filter(|rel| !files.contains_key(*rel) && forms.iter().any(|k| rel.starts_with(&item_dir(k)) || **rel == order_path(k))).cloned().collect()
+}
+
+#[test]
+fn the_stale_library_files_by_their_range_are_those_of_a_walk_of_every_path() {
+    // A folder with library files of every kind, files of older names, a nested folder and others.
+    let full = with_every_kind();
+    let mut known = storage::split(&full).unwrap();
+    extract(&mut known).unwrap();
+    known.extend(layout_8_files(&storage::with_odd_parts(demo_project())));
+    for extra in ["library/general/part/x/y.json", "library/general/partx.json", "library/general/zzz/a.json", "library/other/part/a.json", "pages/1.json"] {
+        known.insert(extra.into(), b"{}".to_vec());
+    }
+    let records = storage::split(&full).unwrap();
+    let mut new = storage::split(&demo_project()).unwrap();
+    extract(&mut new).unwrap();
+    let mut cases: Vec<(Files, BTreeSet<String>)> = vec![(Files::new(), BTreeSet::new()), (records.clone(), BTreeSet::new())];
+    for (path, content) in &records {
+        cases.push((Files::from([(path.clone(), content.clone())]), BTreeSet::new()));
+        cases.push((Files::new(), BTreeSet::from([path.clone()])));
+    }
+    let mut seen_some = false;
+    for (changed, removed) in &cases {
+        let gone = stale(&new, changed, removed, &known);
+        assert_eq!(gone, stale_by_walk(&new, changed, removed, &known), "{:?} {removed:?}", changed.keys().collect::<Vec<_>>());
+        seen_some |= !gone.is_empty();
+    }
+    assert!(seen_some);
 }

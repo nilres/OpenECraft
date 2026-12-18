@@ -1032,15 +1032,15 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
 fn an_unchanged_record_is_not_written_again() {
     let dir = temp_dir("record-same").join("plant");
     let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();
-    let seen = hash_disk(&crate::fsys::Native, &dir);
-    folder.record(&seen).unwrap();
+    let mut seen = hash_disk(&crate::fsys::Native, &dir);
+    folder.record(&mut seen).unwrap();
     let path = dir.join(integrity::HASHES);
     std::fs::write(&path, "kept").unwrap();
-    folder.record(&seen).unwrap();
+    folder.record(&mut seen).unwrap();
     assert_eq!(std::fs::read_to_string(&path).unwrap(), "kept");
     let mut other = seen.clone();
     other.insert("pages/x.json".into(), Stamp { hash: "h".into(), ..Stamp::default() }, b"x", None);
-    folder.record(&other).unwrap();
+    folder.record(&mut other).unwrap();
     assert!(std::fs::read_to_string(&path).unwrap().contains("pages/x.json"));
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -2045,12 +2045,12 @@ fn a_linked_library_file_whose_target_changes_is_found() {
     fs.remove_file(&item).unwrap();
     memory.link(&item, &target).unwrap();
     assert!(store.load().unwrap().changed.is_empty(), "the link holds what the folder held");
-    let stamp = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].clone();
+    let stamp = seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps[&rel].clone();
     assert_eq!(stamp.len, fs.stat(&target).unwrap().len, "stamped as its target");
     // The shared file changes; the link in the folder does not.
     rewrite(&*fs, &target);
     assert_eq!(store.load().unwrap().changed, std::slice::from_ref(&rel));
-    assert_ne!(SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps[&rel].hash, stamp.hash);
+    assert_ne!(seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps[&rel].hash, stamp.hash);
 }
 
 #[test]
@@ -2062,7 +2062,7 @@ fn a_project_folder_keeps_the_stamps_of_the_shared_table() {
     let store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
     memory.advance(std::time::Duration::from_secs(10));
     store.load().unwrap();
-    let seen = SEEN.lock().unwrap()[&(fs.id(), manifest.clone())].stamps.clone();
+    let seen = seen_copy(&(fs.id(), manifest.clone())).unwrap().stamps.clone();
     // The files as a check of the shared stamps lists them: an unchanged folder reads none.
     let mut listed = vec![stamps::Listed { name: INDEX_FILE.into(), path: dir.join(INDEX_FILE), stat: fs.stat(&dir.join(INDEX_FILE)).unwrap() }];
     for top in ["pages", "data", LIBRARY] {
@@ -2147,11 +2147,11 @@ fn a_save_keeps_the_stamps_of_the_files_it_did_not_write() {
     let store = ProjectFolderStore::create_in(&fs, &manifest, &prj).unwrap();
     let loaded = store.load().unwrap().project;
     let key = (fs.id(), manifest.clone());
-    let before = SEEN.lock().unwrap()[&key].stamps.clone();
+    let before = seen_copy(&key).unwrap().stamps.clone();
     let mut edited = loaded.clone();
     edited.pages[0].name.push_str(" (edited)");
     store.folder.save(&edited).unwrap();
-    let after = SEEN.lock().unwrap()[&key].stamps.clone();
+    let after = seen_copy(&key).unwrap().stamps.clone();
     let page = format!("pages/{}.json", prj.pages[0].id);
     assert!(after[&page].taken.is_some() && after[&page].hash != before[&page].hash, "the file written is stamped as written");
     assert!(after.iter().filter(|(rel, _)| **rel != page && before.contains_key(*rel)).all(|(rel, s)| before[rel] == *s), "the others keep theirs");
@@ -2845,6 +2845,417 @@ fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
     let read = read_files("plant.oecp", &files).unwrap();
     assert_eq!(read.pages.len(), prj.pages.len());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// A folder in memory hosted under the lease of a share by session 1, with the clock of the lease.
+fn leased_folder(name: &str) -> (Fs, PathBuf, ProjectFolderStore, std::sync::Arc<std::sync::atomic::AtomicU64>) {
+    leased_folder_in(fsys::MemoryFs::shared(), name)
+}
+
+/// [`leased_folder`] on the file system `fs`.
+fn leased_folder_in(fs: Fs, name: &str) -> (Fs, PathBuf, ProjectFolderStore, std::sync::Arc<std::sync::atomic::AtomicU64>) {
+    use super::super::lease;
+    let manifest = PathBuf::from(format!("/share/{name}/plant/Plant.oecproj"));
+    let mut store = ProjectFolderStore::create_in(&fs, &manifest, &demo_project()).unwrap();
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let lease::Claim::Host(lease) = lease::claim(fs.clone(), &dir, lease::SessionFile::default(), 0, lease::Times::default()).unwrap() else { panic!("hosts") };
+    let clock = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(1_000));
+    let time = clock.clone();
+    store.stage_under(lease::Held::with_clock(lease, move || time.load(std::sync::atomic::Ordering::Relaxed)));
+    (fs, dir, store, clock)
+}
+
+fn renamed(store: &mut ProjectFolderStore, name: &str) -> Result<Saved, String> {
+    let loaded = store.load().unwrap().project;
+    let mut edited = loaded.clone();
+    edited.pages[0].name = name.into();
+    store.commit_folded(&Changeset::between(Some(&loaded), &edited).unwrap(), Some(7), &fold::Retry::default(), None).map_err(|s| s.error)
+}
+
+fn first_page_name(fs: &Fs, dir: &Path) -> String {
+    let manifest = walk(&**fs, dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    ProjectFolder::open_in(fs, &manifest).unwrap().peek().unwrap().project.pages[0].name.clone()
+}
+
+#[test]
+fn a_commit_under_a_lease_is_staged_in_its_fence_and_stops_after_a_takeover() {
+    use super::super::lease;
+    let (fs, dir, mut store, clock) = leased_folder("staged");
+    renamed(&mut store, "Staged").unwrap();
+    assert_eq!(first_page_name(&fs, &dir), "Staged");
+    let fence = lease::fence(&dir, 1);
+    assert!(fs.is_dir(&fence) && fs.list(&fence).unwrap().is_empty(), "staged in the fence, which stays");
+    assert!(!fs.exists(&dir.join(fold::STAGED)));
+    assert!(walk(&*fs, &dir).iter().all(|p| !p.to_string_lossy().ends_with(".tmp")), "nothing written beside its place");
+    // Another program takes over (this host's heartbeat stopped): this one writes nothing more.
+    let lease::Claim::Host(_) = lease::claim(fs.clone(), &dir, lease::SessionFile::default(), 10 * 60_000, lease::Times::default()).unwrap() else { panic!("takes over") };
+    clock.store(2_000, std::sync::atomic::Ordering::Relaxed);
+    assert_eq!(renamed(&mut store, "Too late").unwrap_err(), lease::LeaseError::Lost { by: 2 }.to_string());
+    assert_eq!(first_page_name(&fs, &dir), "Staged");
+    assert!(!fs.exists(&fence), "no fence is made again");
+}
+
+#[test]
+fn a_host_whose_renewal_is_older_than_half_the_lease_starts_no_save() {
+    use super::super::lease;
+    let (fs, dir, mut store, clock) = leased_folder("stale-renewal");
+    let half = lease::Times::default().lease / 2;
+    clock.store(half, std::sync::atomic::Ordering::Relaxed);
+    assert_eq!(renamed(&mut store, "Late").unwrap_err(), lease::LeaseError::Stale.to_string());
+    assert_ne!(first_page_name(&fs, &dir), "Late");
+    assert!(!fs.exists(&dir.join(fold::STAGED)) && fs.list(&lease::fence(&dir, 1)).unwrap().is_empty(), "nothing begun");
+    // Renewed, it saves again.
+    assert!(store.lease().unwrap().renew_if_due(0).unwrap());
+    renamed(&mut store, "Renewed").unwrap();
+    assert_eq!(first_page_name(&fs, &dir), "Renewed");
+}
+
+/// A memory file system that records the files it writes.
+#[derive(Debug)]
+struct Recording {
+    fs: Fs,
+    written: std::sync::Mutex<Vec<PathBuf>>,
+}
+
+impl FileSystem for Recording {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.written.lock().unwrap().push(path.to_path_buf());
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.written.lock().unwrap().push(path.to_path_buf());
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.fs.id()
+    }
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.fs.link_target(path)
+    }
+}
+
+#[test]
+fn a_commit_under_a_lease_writes_its_backup_and_manifest_in_the_fence_only() {
+    let recording = std::sync::Arc::new(Recording { fs: fsys::MemoryFs::shared(), written: std::sync::Mutex::new(Vec::new()) });
+    let (fs, dir, mut store, _clock) = leased_folder_in(recording.clone(), "fenced-manifest");
+    let _ = fs.remove_file(&dir.join(BACKUP));
+    let loaded = store.load().unwrap().project;
+    recording.written.lock().unwrap().clear();
+    // The first commit of the day takes the backup, and a change of the standards changes the manifest's format.
+    let mut standards = loaded.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
+    standards.standards.order = vec!["iec".into()];
+    store.commit_folded(&crate::store::Changeset::between(Some(&loaded), &standards).unwrap(), Some(3), &fold::Retry::default(), None).unwrap();
+    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    assert_eq!(ProjectFolder::open_in(&fs, &manifest).unwrap().manifest.format, crate::model::NEWEST_FORMAT);
+    assert!(fs.is_file(&dir.join(BACKUP)), "the backup of the day");
+    let written = std::mem::take(&mut *recording.written.lock().unwrap());
+    assert!(!written.is_empty());
+    let outside: Vec<&PathBuf> = written.iter().filter(|p| !p.starts_with(dir.join(fold::DIR))).collect();
+    assert!(outside.is_empty(), "written outside the fence: {outside:?}");
+}
+
+#[test]
+fn a_new_host_removes_the_fences_and_sessions_of_the_hosts_before_after_its_first_commit() {
+    use super::super::lease;
+    let (fs, dir, _store, _clock) = leased_folder("clean");
+    // Session 1 left a staged file in its fence.
+    fs.write(&lease::fence(&dir, 1).join("w0"), b"left").unwrap();
+    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    let mut store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let lease::Claim::Host(taken) = lease::claim(fs.clone(), &dir, lease::SessionFile::default(), 10 * 60_000, lease::Times::default()).unwrap() else { panic!("takes over") };
+    store.stage_under(lease::Held::with_clock(taken, || 10 * 60_000 + 1_000));
+    assert!(fs.is_dir(&dir.join(".save/stale/1")));
+    renamed(&mut store, "Cleaned").unwrap();
+    assert_eq!(first_page_name(&fs, &dir), "Cleaned");
+    assert!(!fs.exists(&dir.join(".save/stale")), "the fence of session 1 goes");
+    assert_eq!(lease::numbers(&*fs, &dir).unwrap(), [2], "and its session file");
+    assert!(fs.is_dir(&lease::fence(&dir, 2)));
+}
+
+/// A memory file system whose renames fail once `renames_left` is used up (a crash in the
+/// middle of a step).
+#[derive(Debug)]
+struct Crashing {
+    fs: Fs,
+    renames_left: std::sync::Mutex<Option<usize>>,
+}
+
+impl FileSystem for Crashing {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        if let Some(left) = self.renames_left.lock().unwrap().as_mut() {
+            if *left == 0 {
+                return Err(std::io::Error::other("the program was killed"));
+            }
+            *left -= 1;
+        }
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.fs.id()
+    }
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.fs.link_target(path)
+    }
+}
+
+/// A folder hosted under a lease whose commit dies once its save journal took its place.
+fn crashed_commit(name: &str) -> (Fs, PathBuf, ProjectFolderStore, Project) {
+    let crashing = std::sync::Arc::new(Crashing { fs: fsys::MemoryFs::shared(), renames_left: std::sync::Mutex::new(None) });
+    let (fs, dir, mut store, _clock) = leased_folder_in(crashing.clone(), name);
+    let loaded = store.load().unwrap().project;
+    let mut edited = loaded.clone();
+    edited.pages[0].name = "Crashed".into();
+    *crashing.renames_left.lock().unwrap() = Some(1);
+    assert!(store.commit_folded(&Changeset::between(Some(&loaded), &edited).unwrap(), Some(7), &fold::Retry::default(), None).is_err());
+    *crashing.renames_left.lock().unwrap() = None;
+    (fs, dir, store, loaded)
+}
+
+#[test]
+fn a_new_host_finishes_the_step_the_host_before_left_before_it_opens_the_folder() {
+    use super::super::lease;
+    let (fs, dir, _store, _) = crashed_commit("takeover-repair");
+    let lease::Claim::Host(_) = lease::claim(fs.clone(), &dir, lease::SessionFile::default(), 10 * 60_000, lease::Times::default()).unwrap() else { panic!("takes over") };
+    assert!(!fs.exists(&dir.join(fold::STAGED)), "finished by the takeover");
+    // Readers see the whole step, and the new host's open finds the files as their record has them.
+    assert_eq!(first_page_name(&fs, &dir), "Crashed");
+    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    let store = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    assert_eq!(store.load().unwrap().project.pages[0].name, "Crashed");
+    assert_eq!(store.changed_since_fold(), Some(Vec::new()));
+}
+
+#[test]
+fn a_commit_that_finishes_a_step_of_its_own_records_the_files_the_step_put_in_place() {
+    let (fs, dir, mut store, loaded) = crashed_commit("own-repair");
+    // The next commit of the same host, of another page, finishes the step first.
+    let mut edited = loaded.clone();
+    edited.pages[1].name = "Next".into();
+    let saved = store.commit_folded(&Changeset::between(Some(&loaded), &edited).unwrap(), Some(8), &fold::Retry::default(), None).unwrap();
+    assert_eq!(saved.foreign, 0, "the files of its own step are no other program's");
+    let manifest = walk(&*fs, &dir).into_iter().find(|p| is_manifest(p)).unwrap();
+    let reopened = ProjectFolderStore::open_in(&fs, &manifest).unwrap();
+    let project = reopened.load().unwrap().project;
+    assert_eq!((project.pages[0].name.as_str(), project.pages[1].name.as_str()), ("Crashed", "Next"));
+    assert_eq!(reopened.changed_since_fold(), Some(Vec::new()), "the record holds the files as they are");
+}
+
+#[test]
+fn a_commit_reads_again_an_index_another_program_changed_after_the_last_commit() {
+    use crate::store::ProjectStore;
+    let prj = with_further_kinds();
+    let dir = temp_dir("index-changed-between-commits").join("plant");
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let manifest = folder.manifest_path.clone();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.marking.device_material = "FIRST".into();
+    let set = store.changes(Some(&base), &edited, false).unwrap();
+    store.commit(&set).unwrap();
+    let index = dir.join(INDEX_FILE);
+    assert_eq!(storage::index_library(&std::fs::read(&index).unwrap()).unwrap(), library::INDEX_LIBRARY);
+    // Another program puts back a record of layout 9 and an index that does not name the library files;
+    // read again, every commit of the index alone leaves it unmarked, also one after a commit.
+    let old = library::layout_9_files(&prj);
+    std::fs::write(dir.join("data/electrical.json"), &old["data/electrical.json"]).unwrap();
+    std::fs::write(&index, storage::index_unmarked(&std::fs::read(&index).unwrap(), 0).unwrap()).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let mut later = store.load().unwrap().project;
+    for material in ["SECOND", "THIRD"] {
+        let mut next = later.clone();
+        next.marking.device_material = material.into();
+        let set = store.changes(Some(&later), &next, false).unwrap();
+        assert!(set.records.contains_key(storage::INDEX) && !set.records.contains_key("data/electrical.json"));
+        store.commit(&set).unwrap();
+        assert_eq!(storage::index_library(&std::fs::read(&index).unwrap()).unwrap(), 0, "{material}");
+        later = next;
+    }
+    // Another program writes an index of a newer format: the next commit refuses it.
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let mut last = later.clone();
+    last.marking.device_material = "FOURTH".into();
+    let set = store.changes(Some(&later), &last, false).unwrap();
+    assert!(store.commit(&set).unwrap_err().contains("newer version"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn a_commit_after_a_commit_refuses_an_index_of_a_newer_format() {
+    let dir = temp_dir("newer-index-between-commits").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    folder.load().unwrap();
+    let mut edited = prj.clone();
+    edited.pages[0].description = "Ours".into();
+    folder.commit(&crate::store::Changeset::between(Some(&prj), &edited).unwrap()).unwrap();
+    let mut again = edited.clone();
+    again.pages[0].description = "Ours again".into();
+    folder.commit(&crate::store::Changeset::between(Some(&edited), &again).unwrap()).unwrap();
+    let index = dir.join(INDEX_FILE);
+    let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
+    std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
+    let mut last = again.clone();
+    last.pages[0].description = "Theirs lost".into();
+    assert!(folder.commit(&crate::store::Changeset::between(Some(&again), &last).unwrap()).unwrap_err().contains("newer version"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+/// A memory file system whose writes into `pages/` fail or panic while `fault` is set (1: an
+/// error, 2: a panic): inside the step of a commit, after `Seen` was changed for it.
+#[derive(Debug)]
+struct Flaky {
+    fs: Arc<fsys::MemoryFs>,
+    fault: std::sync::atomic::AtomicU8,
+}
+
+impl FileSystem for Flaky {
+    fn read(&self, path: &Path) -> std::io::Result<Vec<u8>> {
+        self.fs.read(path)
+    }
+    fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        if path.components().any(|c| c.as_os_str() == "pages") {
+            match self.fault.load(std::sync::atomic::Ordering::Relaxed) {
+                1 => return Err(std::io::Error::new(std::io::ErrorKind::StorageFull, "disk full")),
+                2 => panic!("the write of a page panicked"),
+                _ => {}
+            }
+        }
+        self.fs.write(path, bytes)
+    }
+    fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.fs.create_new(path, bytes)
+    }
+    fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
+        self.fs.rename(from, to)
+    }
+    fn remove_file(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_file(path)
+    }
+    fn remove_dir(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.remove_dir(path)
+    }
+    fn create_dir_all(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.create_dir_all(path)
+    }
+    fn list(&self, dir: &Path) -> std::io::Result<Vec<fsys::Entry>> {
+        self.fs.list(dir)
+    }
+    fn stat(&self, path: &Path) -> std::io::Result<Stat> {
+        self.fs.stat(path)
+    }
+    fn flush(&self, path: &Path) -> std::io::Result<()> {
+        self.fs.flush(path)
+    }
+    fn canonicalize(&self, path: &Path) -> std::io::Result<PathBuf> {
+        self.fs.canonicalize(path)
+    }
+    fn id(&self) -> u64 {
+        self.fs.id()
+    }
+}
+
+#[test]
+fn a_commit_that_fails_or_panics_in_its_step_leaves_the_files_seen_as_they_were() {
+    use std::sync::atomic::Ordering;
+    for fault in [1, 2] {
+        let flaky = Arc::new(Flaky { fs: fsys::MemoryFs::shared(), fault: Default::default() });
+        let (fs, twin_fs): (Fs, Arc<fsys::MemoryFs>) = (flaky.clone(), fsys::MemoryFs::shared());
+        let twin_dyn: Fs = twin_fs.clone();
+        let manifest = PathBuf::from(format!("/mem/flaky-{fault}/plant/Plant.oecproj"));
+        let prj = with_document();
+        let folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+        let twin = ProjectFolder::create_at_in(&twin_dyn, &manifest, &prj).unwrap();
+        folder.load().unwrap();
+        twin.load().unwrap();
+        let before = seen_copy(&folder.key()).unwrap();
+        let mut edited = prj.clone();
+        edited.pages[0].description = "Edited".into();
+        edited.pages.remove(1);
+        let changes = Changeset::between(Some(&prj), &edited).unwrap();
+        assert!(!changes.removed.is_empty() && !changes.pages.is_empty());
+        flaky.fault.store(fault, Ordering::Relaxed);
+        if fault == 1 {
+            assert!(folder.commit(&changes).is_err());
+        } else {
+            assert!(std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| folder.commit(&changes))).is_err());
+        }
+        flaky.fault.store(0, Ordering::Relaxed);
+        let after = seen_copy(&folder.key()).unwrap();
+        assert!(after.stamps == before.stamps && after.sha256 == before.sha256, "{fault}");
+        assert_eq!((after.recorded, after.index, after.undo.is_none()), (before.recorded, before.index, true), "{fault}");
+        // The commit again writes what a folder without the failure writes (the manifests differ in their ids),
+        // nothing taken for another program's.
+        let (ours, theirs) = (folder.commit(&changes).unwrap(), twin.commit(&changes).unwrap());
+        assert_eq!((ours.foreign, ours.changed), (0, theirs.changed), "{fault}");
+        let files = |fs: &fsys::MemoryFs| -> Vec<(PathBuf, Vec<u8>)> {
+            fs.files().into_iter().filter(|p| !p.ends_with(BACKUP) && !is_manifest(p)).map(|p| (p.clone(), fs.read(&p).unwrap())).collect()
+        };
+        let (a, b) = (files(&flaky.fs), files(&twin_fs));
+        let differ: Vec<&PathBuf> = a.iter().chain(&b).filter(|f| !(a.contains(f) && b.contains(f))).map(|(p, _)| p).collect();
+        assert!(differ.is_empty(), "{fault} {differ:?}");
+    }
 }
 
 /// Review of PR 9: an archive written beside the window takes the files beside the project as

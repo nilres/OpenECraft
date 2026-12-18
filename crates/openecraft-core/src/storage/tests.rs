@@ -1132,3 +1132,75 @@ fn foreign_keys_are_kept_in_the_index() {
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
 }
+
+/// A fold names the fields with a rule by the names of the operations (`store::named_fields`).
+#[test]
+fn every_rule_field_is_a_field_ops_name() {
+    for field in rule_fields() {
+        assert!(crate::engine::FieldValue::NAMES.contains(&field), "{field} is a field of the project");
+    }
+    for keyed in KEYED {
+        assert_eq!(RULES.iter().find(|(field, _)| field == keyed).map(|(_, rule)| rule), Some(&Rule::Map), "{keyed} is split by key");
+    }
+}
+
+#[test]
+fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
+    let projects: Vec<Project> = std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())).filter(|p| !p.devices.is_empty()).collect();
+    assert!(!projects.is_empty());
+    for prj in &projects {
+        let whole = split(prj).unwrap();
+        for tag in prj.devices.keys() {
+            let scope = Scope { fields: Some(Vec::new()), rows: BTreeMap::from([("devices", BTreeSet::from([tag.clone()]))]), ..Default::default() };
+            let (files, kept) = split_touched_in(prj, prj, &scope, &nothing_present).unwrap();
+            let path = row_path("devices", tag);
+            let rows: Vec<&String> = files.keys().filter(|name| name.starts_with("data/devices")).collect();
+            assert_eq!(rows, vec![&path], "{}: {tag} alone", prj.info.name);
+            assert_eq!(files[&path], whole[&path], "{}: {tag} as the whole split writes it", prj.info.name);
+            assert!(!kept.covers(&path) && kept.covers(&row_path("devices", "-not-touched")));
+            // The split of the store's side for the same scope names the same file.
+            let (before, _) = split_scope(prj, &scope, &nothing_present).unwrap();
+            assert_eq!(before.keys().filter(|name| name.starts_with("data/")).collect::<Vec<_>>(), vec![&path]);
+        }
+        // A tag without a row (one removed) has no file.
+        let scope = Scope { fields: Some(Vec::new()), rows: BTreeMap::from([("devices", BTreeSet::from(["-gone".to_string()]))]), ..Default::default() };
+        let (files, kept) = split_touched_in(prj, prj, &scope, &nothing_present).unwrap();
+        assert!(!files.keys().any(|name| name.starts_with("data/")));
+        assert!(!kept.covers(&row_path("devices", "-gone")), "its file goes");
+    }
+}
+
+#[test]
+fn the_group_files_of_a_kind_go_with_its_order_only() {
+    let held: Vec<String> = ["data/cables/0-1.json", "data/cables/2-3.json", "data/cables/order.json", "data/devices/0-1.json"].map(String::from).to_vec();
+    let order = BTreeSet::from(["data/cables/order.json".to_string()]);
+    assert_eq!(groups_of_emptied_kinds(&held, &order, &Files::new()), BTreeSet::from(["data/cables/0-1.json".to_string(), "data/cables/2-3.json".to_string()]));
+    // The order written again, or none removed: nothing goes.
+    let written = Files::from([("data/cables/order.json".to_string(), b"[]".to_vec())]);
+    assert!(groups_of_emptied_kinds(&held, &order, &written).is_empty());
+    assert!(groups_of_emptied_kinds(&held, &BTreeSet::from(["data/cables/0-1.json".to_string()]), &Files::new()).is_empty());
+}
+
+#[test]
+fn the_store_side_of_a_fold_is_the_split_without_the_index() {
+    let projects: Vec<Project> = std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())).collect();
+    for prj in &projects {
+        let pages: BTreeSet<u64> = prj.pages.iter().take(2).map(|pg| pg.id).collect();
+        let tags: BTreeSet<String> = prj.devices.keys().take(3).cloned().collect();
+        for scope in [
+            Scope { pages: pages.clone(), ..Default::default() },
+            Scope { pages: pages.clone(), fields: Some(vec!["cables", "parts"]), ..Default::default() },
+            Scope { pages, fields: Some(Vec::new()), rows: BTreeMap::from([("devices", tags)]) },
+        ] {
+            let all: Vec<&str> = rule_fields().collect();
+            let only = scope.fields.as_deref().unwrap_or(&all);
+            let (mut with_index, kept) = crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only), Some(&scope), true)).unwrap();
+            let (without, kept_without) = split_scope(prj, &scope, &nothing_present).unwrap();
+            assert!(with_index.remove(INDEX).is_some() && !without.contains_key(INDEX), "{}", prj.info.name);
+            // Embedded files of the fields of the index may be left out: every fold keeps them.
+            with_index.retain(|name, _| !name.starts_with(EMBEDDED) || without.contains_key(name));
+            assert!(with_index == without, "{}: {:?}", prj.info.name, with_index.keys().filter(|n| !without.contains_key(*n)).collect::<Vec<_>>());
+            assert_eq!(kept, kept_without, "{}", prj.info.name);
+        }
+    }
+}

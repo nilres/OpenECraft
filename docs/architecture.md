@@ -301,7 +301,14 @@ Layers, bottom up (a module may use its own layer and the layers below):
    write in memory; one writer per folder; the session of a project folder feeds it and
    folds it into the files of the pages the transactions touched, `Changeset::touched_in`,
    writing `journal/seq.json` with them, roadmap 3.26 PR 2; `store/replay` replays the lines
-   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3);
+   the files lack on opening, through `engine::replay`, roadmap 3.26 PR 3; `store/journal_history` keeps
+   the folded lines in `history/<client>/<date>-<session>.jsonl` before their segments go, each
+   segment headed by the hashes of the segments it follows, roadmap 3.26 PR 4; `store/local`
+   lets the other programs of the computer join the program that hosts a project folder
+   (`.lock`, `.session/local.json`, requests to fold and to apply a transaction over
+   127.0.0.1) and refuses a commit of git while journal lines wait, roadmap 3.26 PR 5, and
+   `store/local/guest` lets a second editor follow the host until it takes over; `store/lease`
+   holds the lease of a host on a network share, `.session/<n>.json`, roadmap 3.26 PR 5b);
    `store/history` writes the
    revision lines of the library items, roadmap 3.13: a save or commit with a `Writer` (one per open
    project, kept by the editor's and the command line's sessions) appends the entries of the item files
@@ -666,7 +673,10 @@ of 1, 16, 64 and 256 records, each saved, opened, saved after a macro and, with 
 (`git gc`), cloned and its `git status` taken. It writes up to 70,000 files per form into the temporary folder, or into
 `OEC_STORAGE_DIR` (a network share), removes them afterwards and takes over an hour at all three sizes; it only
 prints and has no limits, and CI does not run it. Results and what follows from them:
-[storage.md](architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6).
+[storage.md](architecture/storage.md#the-line-format-and-kind-blocks-plan-325-pr-6). It also saves a project folder
+one edit at a time, as before the operation journal (the whole project compared) and with it (a line per transaction,
+its flush and the fold): [storage.md](architecture/storage.md#the-operation-journal-plan-326-pr-6). The word `journal`
+runs only that part, `forms` only the forms.
 
 ## Decisions
 
