@@ -550,6 +550,52 @@ Test: `renamed_and_namesake_revisions_and_baselines_keep_their_own_drawings` (mo
 from the cache; the benchmark opens 5,000 pages from the cache, shows one page and reports loaded pages and memory.
 Done-when 1 and 3 together.
 
+As built (PR 11): the cache's part of the files (`cache::Files`) gains `drawings`, by page a `cache::Drawn`: the
+hash of the graphics file, its `Summary` (drawn IDs, counts, layers, document) and the embedded files it names. An
+open that keeps the drawings on disk (`load`, a refresh) takes the record of a file whose stamp has its hash and
+reads no graphics file at all, only checking that the embedded files named are there (one gone is a miss, as
+before); a file without a record or of another hash (changed since: a patched open) is read alone for its record.
+The records come from what the open read: the read of the files (`Drawn::of` of each file), the cache, and for the
+writes after a save from the project (`FolderGraphics::drawings`: a page on disk not loaded gives what the open knew
+of its file, the folder source keeping the embedded names; a loaded page the canonical file of its drawing when that
+has the stamp's hash; any other page none, so the next open reads its file). A cache of the build before (no
+records) reads the drawings once and is written again with them (a restamp). The highest drawn ID of the records
+passes the ID counter at `put_on_disk`, as `fix_next_id` does for a whole read (a graphics file another program
+changed may bring a higher ID). Deviation: the stamps table itself is unchanged; the records sit beside it in the
+same part. A read-only open (`peek`, `load_to_save`) still joins the drawings and reads their files. The speed
+benchmark opens the folder from its cache, shows one page (loads its drawing) and prints the drawings loaded, the
+pages still on disk and the bytes of the open project (a counting global allocator in `speed.rs`); it asserts one
+drawing loaded. Tests: the 5,000-page project opened from its cache reads fewer than 50 files (no page or graphics file)
+and showing one page loads one drawing (done-when 1 and 3 together, `drawn::tests`); an open from the cache reads no
+graphics or embedded file, a drawing changed since is the only one read and the patched cache knows it, an embedded
+file of a drawing gone is a miss, a cache without records learns them.
+
+As built (PR 11, after review): the benchmark project draws nothing, so the step found no page on disk and failed at
+every run; it now opens a copy with a line drawn on every page (a folder of its own, opened twice first so that its
+cache is written and its stamps clean), through a file system that counts the page and graphics
+files read and asserts none read by the open and one by the page shown (a miss, or records the cache lost, read
+them all and fail it), with one load; it runs as many times as the other folder steps and reports the median. The
+counting allocator counts only while the open project is dropped (the bytes it frees: what it held, without the
+stamps the process keeps for the folder's saves), so the other budgets pay one read of a flag per allocation.
+`FolderGraphics::drawings` gives the record the open made for every page still holding the file it read, loaded or
+not, a damaged file's too: the open after a save no longer writes the cache again for it. Tests: a save records a
+damaged drawing and one shown as the next open makes them; a drawn ID known only from the cache (another program's,
+after the patched open and from the cache) is never handed out again. The two 5,000-page tests are in the slow list
+of the `quick` nextest profile.
+
+As built (PR 11, second review): a graphics file another program changed after the open reaches the ID counter when
+its page is loaded, not only when the change came before the open: `FolderGraphics::load` notes the drawn IDs of a
+file whose hash is not the stamp's in a `DrawnIds` of the source (counters by client), which `put_on_disk` shares
+with the project (`Project::share_drawn_ids`, kept in `IdFloor` beside the counter: never compared, cloned with the
+project, kept by an undo); `new_id` passes it, whichever clone loaded the page. The read of a refresh of the cache
+(`refresh_cache`, held while it writes) puts its pages on disk with a source of its own, so that a save meanwhile
+(`FolderGraphics::keep`) loads only the pages of the session and `loaded()` counts only those. The benchmark draws
+200 lines on three layers on every page (as many drawn IDs and layers in the cache as a real project), and waits a
+time step of the file system (`stamps::resolution`, 2 s on FAT or a share of whole seconds) before the open that
+takes the stamps anew, instead of a fixed 50 ms. Tests: a new ID after loading a drawing changed since the open, from
+the project, a clone or an undo, is none of its IDs; a save while a refresh writes the cache loads no drawing of the
+refresh's project.
+
 **PR 12 (S). Browser.** After the OPFS implementation of 3.30: the cache and the graphics source in the OPFS worker,
 `graphics_ready` answered from it. Tests in the web build: a reopen from OPFS uses the cache, a page shown loads one
 graphics file without blocking the frame.

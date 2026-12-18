@@ -186,6 +186,36 @@ los dispositivos las reciben como las integradas, por la clase asignada a ellos
 productos de su pieza; la comprobación notifica un dispositivo de una clase que el
 proyecto no conoce.
 
+Una **vista** es un navegador o una lista de objetos como definición: los objetos de un
+tipo (`root`, por ahora dispositivos) que `filter` conserva, agrupados nivel por nivel, con
+un texto por columna. Solo contiene datos; el host la evalúa:
+
+```rust
+use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef, ViewLevel};
+
+reg.view(ViewDef {
+    name: "devices_by_location".into(),
+    title: "Devices by location".into(),
+    root: ReportRoot::Device,
+    levels: vec![ViewLevel { by: LevelKey::Format("device.location".into()) }],
+    ..Default::default()
+});
+```
+
+Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
+`{"by": "structure"}`), por el tipo (`{"by": "type"}`) o por el valor de un formato
+(`{"by": {"format": "…"}}`); sin niveles, la vista es una lista. `leaf` es el título de un
+objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
+conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
+`project_views` aporta `devices_by_structure` y `devices_by_type`; un proyecto guarda vistas
+propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
+`Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
+(`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
+`list_views` las lista y `run_view` muestra un grupo de una vista: los grupos que contiene,
+cada uno con su `path` y su número de objetos, y los objetos directamente en él (desde
+`offset`, como máximo `limit`). Un `path` indicado como `group` muestra ese grupo. Un plugin
+externo las declara con `views` en su respuesta a `describe`.
+
 Un **modelo de dispositivo** dice a la simulación qué es un símbolo colocado en el
 circuito: las rutas entre sus puntos de conexión (contactos, cargas, fuentes) y qué mueve
 su dispositivo. Es una función del símbolo colocado a su `Shape`, `None` para un símbolo
@@ -262,7 +292,7 @@ editor más antiguo.
 
 | Petición | Respuesta |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"], "graphics"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras son solo datos, no sigue ninguna petición; `graphics` de un comando, una comprobación, un informe, un exportador o un prompt es `false` para uno que no lee ningún dibujo, ver más abajo) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"], "graphics"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: el plugin responde a `list_reports`; `report_steps`: pasos de código de definiciones de informe, a los que responde `report_step`; un host que no los conoce los ignora) (todas las listas son opcionales, también `params` de los exportadores, `keywords` de los informes y `scope` de las comprobaciones: `"local"` cuando los hallazgos dependen solo de los objetos consultados y sus vecinos, `"global"` (por defecto) cuando dependen de todo el proyecto, como los nombres duplicados; un host que no conoce `scope` lo ignora; `notes` de un importador es `true` cuando el plugin responde a `import_notes`; los esquemas de códigos de letras y las vistas son solo datos, no sigue ninguna petición; `graphics` de un comando, una comprobación, un informe, un exportador o un prompt es `false` para uno que no lee ningún dibujo, ver más abajo; una vista que el host no puede evaluar, por ejemplo con un formato incorrecto, hace que se rechace el plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` solo si el comando lo modificó |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator"}]}` – `page` / `item` / `objects` / `discriminator` opcionales; `page` sola señala la página, una página que el proyecto no tiene no señala nada. `objects` nombra otros objetos del mensaje y `discriminator` distingue los mensajes sobre los mismos objetos: ambos forman su clave, por la que se reconoce un mensaje aceptado (sin `discriminator`, el texto los distingue). Una comprobación que declara `"pages": true` en `describe` es local y una ejecución sobre algunas páginas la consulta en una petición con `"pages": [<page index>, …]`: responde con los mensajes de esas páginas (el host solo guarda esos) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` opcional, uno por fila (`null`: ninguno): adónde lleva la fila, un enlace en la página de informe y en el PDF; `item` opcional, una página que el proyecto no tiene no lleva a ninguna parte |
@@ -1155,7 +1185,7 @@ El plugin integrado `standards` tiene los comandos `list_standards`, `set_standa
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
 proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
-`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`; otro
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`; otro
 nombre es un error que los enumera.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una

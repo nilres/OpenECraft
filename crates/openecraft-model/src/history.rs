@@ -399,8 +399,38 @@ impl History {
         reason
     }
 
-    /// Does the last undone step again; gives the reason when that would change a protected object or device.
+    /// Undo the rest (AG-23 step 4, after [`History::undo`] was refused for changes of others):
+    /// takes back what of the last step no other client changed since. Gives the notice when
+    /// they changed all of it, or the reason of a protection, and then the project stays as it was.
+    pub fn undo_rest(&mut self, prj: &mut Project) -> Option<String> {
+        if !self.can_undo() {
+            return None;
+        }
+        let conflicts = self.engine.undo_conflicts(self.client);
+        let before = self.protected_before();
+        // Fails without changes of others only when the engine's project was changed behind its back, as in `step_back`.
+        let Ok(Some(_)) = self.engine.undo_rest(self.client, self.time_ms) else {
+            return (!conflicts.is_empty()).then(|| crate::engine::writes::notice(&conflicts, self.engine.project()));
+        };
+        // The project is no state of the history: the changes of others stay.
+        self.undo.pop();
+        let state = self.new_state();
+        self.redo.push(std::mem::replace(&mut self.state, state));
+        self.restore(prj);
+        let reason = before.and_then(|b| crate::model::protection::refused(&b, prj, crate::model::protection::SET_PROTECTION));
+        if reason.is_some() {
+            self.step_forward(prj);
+        }
+        reason
+    }
+
+    /// Does the last undone step again; gives the reason when that would change a protected object or device
+    /// or what another client changed since the undo (roadmap 2.40), and then the project stays as it was.
     pub fn redo(&mut self, prj: &mut Project) -> Option<String> {
+        let conflicts = if self.can_redo() { self.engine.redo_conflicts(self.client) } else { Vec::new() };
+        if !conflicts.is_empty() {
+            return Some(crate::engine::writes::redo_notice(&conflicts, self.engine.project()));
+        }
         let before = self.protected_before();
         if !self.step_forward(prj) {
             return None;
@@ -453,7 +483,7 @@ impl History {
     /// Puts `prj` back to the committed project, dropping what was changed since.
     pub fn revert(&self, prj: &mut Project) {
         // Undo takes objects away, not their ids: the counter goes on after them.
-        let floor = crate::model::IdFloor(prj.id_floor.0.max(prj.next_id));
+        let floor = crate::model::IdFloor(prj.id_floor.0.max(prj.next_id), prj.id_floor.1.clone());
         let (cache, client, clients) = (prj.symbol_cache.clone(), prj.client, std::mem::take(&mut prj.clients));
         *prj = self.engine.project().clone();
         (prj.id_floor, prj.symbol_cache, prj.client) = (floor, cache, client);
