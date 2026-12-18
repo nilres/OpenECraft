@@ -51,11 +51,12 @@ pub enum Node {
     General,
     Environment,
     Paths,
+    Import,
 }
 
 impl Node {
     pub const PROJECT: [Node; 8] = [Node::WireNumbering, Node::DeviceTags, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
-    pub const USER: [Node; 10] = [Node::General, Node::Environment, Node::Paths, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
+    pub const USER: [Node; 11] = [Node::General, Node::Environment, Node::Paths, Node::Import, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
     /// is open), the dialog shows the appearance instead.
@@ -84,6 +85,7 @@ impl Node {
             Node::General => "general",
             Node::Environment => "environment",
             Node::Paths => "paths",
+            Node::Import => "import",
         }
     }
 
@@ -112,6 +114,7 @@ impl Node {
             Node::General => tr("General"),
             Node::Environment => tr("2D and 3D environment"),
             Node::Paths => tr("Paths, categories and backup"),
+            Node::Import => tr("Import of 3D data"),
         }
     }
 }

@@ -158,6 +158,48 @@ fn equal_symbols_share_a_block() {
     assert!(p[at..at + 8].contains(&(10, "40.000")) && p[at..at + 8].contains(&(20, "197.000")), "{:?}", &p[at..at + 8]);
 }
 
+/// #1023: nanoCAD draws invisible attributes unless their layer is off, and heeds no alignment.
+#[test]
+fn hidden_attributes_are_on_a_layer_that_is_off() {
+    let prj = demo_project();
+    let page = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-K1")).unwrap();
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[page], true);
+    let p = pairs(&dxf);
+    let layers: Vec<_> = p.windows(4).filter(|w| w[0] == (0, "LAYER") && w[1].0 == 2).map(|w| (w[1].1, w[3].1)).collect();
+    assert!(layers.contains(&(HIDDEN_LAYER, "-8")), "{layers:?}");
+    assert!(layers.iter().all(|(name, color)| color.starts_with('-') == (*name == HIDDEN_LAYER)), "{layers:?}");
+    let mut hidden = 0;
+    for entity in p.chunk_by(|_, b| b.0 != 0) {
+        if ["ATTDEF", "ATTRIB"].contains(&entity[0].1) {
+            assert_eq!(entity.contains(&(8, HIDDEN_LAYER)), entity.contains(&(70, "1")), "{entity:?}");
+            hidden += entity.contains(&(70, "1")) as usize;
+        } else {
+            assert!(!entity.contains(&(8, HIDDEN_LAYER)), "{entity:?}");
+        }
+    }
+    assert!(hidden > 0);
+}
+
+#[test]
+fn texts_start_where_their_alignment_puts_them() {
+    let start = |h, v, angle| {
+        let st = TextStyle { angle, ..TextStyle::plain(2.0, h, v) };
+        let dxf = drawing_dxf(100.0, |d| d.styled_text(P { x: 50.0, y: 40.0 }, "A2", &st, Ink::Text));
+        let p = pairs(&dxf);
+        let text = p.iter().position(|x| *x == (0, "TEXT")).unwrap();
+        let value = |code| p[text..].iter().find(|x| x.0 == code).unwrap().1.parse::<f32>().unwrap();
+        assert_eq!((value(11), value(21)), (50.0, 60.0), "the aligned point stays");
+        (value(10) - 50.0, value(20) - 60.0)
+    };
+    let near = |a: (f32, f32), b: (f32, f32)| assert!((a.0 - b.0).abs() < 0.002 && (a.1 - b.1).abs() < 0.002, "{a:?} {b:?}");
+    let width = crate::text::drawn_width("A2", 2.0, false);
+    near(start(Anchor::Left, VAnchor::Middle, 0.0), (0.0, -0.7));
+    near(start(Anchor::Center, VAnchor::Top, 0.0), (-width / 2.0, -1.9));
+    near(start(Anchor::Right, VAnchor::Bottom, 0.0), (-width, 0.2));
+    // Upwards: the text ends at the point, its capitals are to the left of the baseline.
+    near(start(Anchor::Right, VAnchor::Middle, 90.0), (0.7, -width));
+}
+
 #[test]
 fn exploded_symbols_keep_their_texts() {
     let prj = demo_project();

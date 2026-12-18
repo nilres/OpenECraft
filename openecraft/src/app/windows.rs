@@ -59,6 +59,7 @@ impl App {
         self.whats_new_window(ctx);
         self.template_windows(ctx);
         self.wizard_window(ctx);
+        self.library_sync_window(ctx);
     }
 
     /// What is done while a project opens (its analysis is built in the background):
@@ -391,7 +392,7 @@ impl App {
                         // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
                         let is_bom = kind == ReportKind::BillOfMaterials.into() && self.session.report_current(kind);
                         let bom = if is_bom { openecraft_integration::integration::bom(&self.session.prj, &self.session.analysis) } else { Vec::new() };
-                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, &bom, &[]);
+                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &bom, &[]);
                         // `integration::bom` leaves out the rows without a part: count the lines it keeps.
                         let mut line = 0;
                         for (row, target) in table.rows.iter().zip(&table.targets) {

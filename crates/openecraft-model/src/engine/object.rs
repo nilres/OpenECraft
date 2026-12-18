@@ -597,6 +597,12 @@ impl TypedOp {
             TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| p.adopt_device_id(tag)),
             TypedOp::ForeignKey { system, foreign, before, after } => super::tables::set_foreign_key(&mut p.foreign_keys, system, foreign, *before, *after),
             TypedOp::Allocate { group, scope, before, after, .. } => {
+                // An op written while the counter was kept under the text of its structure names it so; the
+                // counter may be under the ids of the rows now.
+                let scope = &match crate::model::allocation::scope_by_ids(&p.structures, scope) {
+                    Some(by_id) if p.numbering.counter(group, scope) != *before => by_id,
+                    _ => scope.clone(),
+                };
                 if p.numbering.counter(group, scope) != *before {
                     return Err(EngineError::Stale(format!("counter {scope} of {group}")));
                 }

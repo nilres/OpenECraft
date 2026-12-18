@@ -14,7 +14,7 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
     issues
         .into_iter()
         .filter_map(|mut i| {
-            match s.levels.get(&i.code()) {
+            match s.level(&i.code()) {
                 Some(Level::Off) => return None,
                 Some(Level::Error) => i.severity = Severity::Error,
                 Some(Level::Warning) => i.severity = Severity::Warning,
@@ -32,7 +32,7 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
 
 /// The check runs (not switched off in the project's check settings).
 pub fn is_enabled(prj: &Project, check: &str) -> bool {
-    !prj.check_settings.disabled.iter().any(|d| d == check)
+    prj.check_settings.is_enabled(check)
 }
 
 /// Accepts a message as checked (or takes the acceptance back with `accept` false).
@@ -45,16 +45,25 @@ pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: 
 }
 
 /// The check scheme of the project as a file: checks switched off and changed message
-/// levels (the accepted messages belong to the project and stay out).
+/// levels (the accepted messages belong to the project and stay out), the form every
+/// version reads.
 pub fn scheme_json(prj: &Project) -> String {
     let s = &prj.check_settings;
-    let scheme = crate::model::checks::CheckSettings { disabled: s.disabled.clone(), levels: s.levels.clone(), accepted: Vec::new() };
+    let scheme = crate::model::checks::CheckSettings { disabled: s.disabled_checks(), levels: s.message_levels(), ..Default::default() };
     serde_json::to_string_pretty(&scheme).unwrap_or_default()
 }
 
-/// Takes the checks switched off and the message levels of a scheme file; the
-/// accepted messages of the project stay.
+/// Takes the checks switched off and the message levels of a scheme file into the scheme the
+/// project uses (made when it has none); the accepted messages of the project stay.
 pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
+    let name = prj.check_settings.active_mut().name.clone();
+    import_scheme(prj, &name, json)
+}
+
+/// Makes the check scheme `name` (a library item) from a scheme file, or gives the one of that
+/// name its checks switched off and its message levels (categories and severities stay), and
+/// lets the project use it.
+pub fn import_scheme(prj: &mut Project, name: &str, json: &str) -> Result<(), String> {
     let not_scheme = |e: String| openecraft_i18n::tr_fmt!("Not a check scheme: {}", e);
     let value: serde_json::Value = serde_json::from_str(json).map_err(|e| not_scheme(e.to_string()))?;
     // Any other JSON object (a project, a settings scheme) would pass as an empty scheme.
@@ -65,8 +74,11 @@ pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
         return Err(not_scheme(format!("unknown field `{key}`")));
     }
     let scheme: crate::model::checks::CheckSettings = serde_json::from_value(value).map_err(|e| not_scheme(e.to_string()))?;
-    prj.check_settings.disabled = scheme.disabled;
-    prj.check_settings.levels = scheme.levels;
+    let s = &mut prj.check_settings;
+    s.upgrade();
+    s.scheme = name.to_string();
+    s.set_disabled(&scheme.disabled);
+    s.set_levels(scheme.levels);
     Ok(())
 }
 
@@ -111,7 +123,8 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> usi
     }
     // An object not on the pages compared is looked for in the whole project (a plugin may name an enclosure or an item of
     // the layout too), only for a message about an object gone from them.
-    let exists = |id: u64| is.contains(&id) || prj.pages.iter().any(|pg| pg.id == id || crate::options::item_ids(pg).contains(&id)) || prj.ids_off_pages().contains(&id);
+    let off = prj.ids_off_pages();
+    let exists = |id: u64| is.contains(&id) || prj.pages.iter().any(|pg| pg.id == id || crate::options::item_ids(pg).contains(&id)) || off.contains(&id);
     let gone = |key: &str| {
         let ids = crate::issue::parse_key(key).map(|(_, _, ids)| ids).unwrap_or_default();
         ids.iter().any(|id| was.contains(id) && !is.contains(id)) && !ids.iter().any(|id| exists(*id))

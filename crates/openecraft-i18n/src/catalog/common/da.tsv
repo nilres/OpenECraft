@@ -1,7 +1,9 @@
 # English<TAB>Dansk – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alle)
 (no entries)	(ingen poster)
+(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
+(none)	(ingen)
 (optional)	(valgfri)
 --json needs a JSON object	--json kræver et JSON-objekt
 3D	3D
@@ -78,6 +80,7 @@ Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" adskiller dens niveauer, f.eks. Motorer / Stjerne-trekant
+Centimetre	Centimeter
 Centre point	Centrum
 Centred	Centreret
 Certificates	Certifikater
@@ -290,6 +293,7 @@ Illuminance of the walls	Væggenes belysningsstyrke
 Image	Billede
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerer en PLC-hardwarekonfiguration fra AutomationML (f.eks. eksporteret fra TIA Portal): stationer, moduler, adresser, undernet, portforbindelser og variabelkommentarer
+Inch	Tomme
 Incomplete	Ufuldstændig
 Input	Indgang
 Insert after this page (default: at the end)	Indsæt efter denne side (standard: til sidst)
@@ -388,6 +392,8 @@ Measured at the origin	Målt ved forsyningspunktet
 Median {} %	Median {} %
 Medium	Medie
 Metal carriers meeting at a node are connected	Metalliske kabelbærere, der mødes ved en knude, er forbundet
+Metre	Meter
+Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Mindste antal cifre i tælleren (foranstillede nuller)
 Missing parameter: {}	Manglende parameter: {}
 Missing value for --{}	Manglende værdi for --{}
