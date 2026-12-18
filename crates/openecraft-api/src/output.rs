@@ -376,7 +376,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "message": i.message(),
                 "check": i.check,
                 "code": i.code(),
-                "fingerprint": i.fingerprint(),
+                "fingerprint": i.finding_key(),
                 "accepted": i.accepted,
                 "key": i.key(),
                 "args": i.args(),
@@ -403,15 +403,16 @@ pub fn resolved<'a>(plugins: &Plugins, prj: &'a Project, run: &CheckRun, issues:
     let ran = |id: &str| {
         let check = crate::accepted_check(id);
         let code = id.split(':').next().unwrap_or_default();
-        plugins.checks().any(|c| c.name == check) && openecraft_core::checks::is_enabled(prj, check) && !failed.contains(check) && prj.check_settings.levels.get(code) != Some(&Level::Off)
+        plugins.checks().any(|c| c.name == check) && openecraft_core::checks::is_enabled(prj, check) && !failed.contains(check) && prj.check_settings.level(code) != Some(Level::Off)
     };
-    let item = |id: &str| id.rsplit(':').next().and_then(|i| i.parse::<u64>().ok()).filter(|i| *i != 0);
-    let in_scope = |id: &str| match (run.scope(), item(id)) {
-        (RunScope::Project, _) => true,
-        (_, None) => false,
-        (RunScope::Pages(pages), Some(item)) => pages.iter().filter_map(|p| prj.pages.get(*p)).any(|pg| openecraft_core::options::item_ids(pg).contains(&item)),
-        (RunScope::Items(items), Some(item)) => items.iter().any(|(_, id)| *id == item),
-    };
+    let objects = |id: &str| openecraft_core::issue::parse_key(id).map(|(_, _, ids)| ids).unwrap_or_default();
+    let scope = run.object_ids(prj);
+    // Every object in the scope: a run of a part covers a finding by any of its objects, but only one that holds them
+    // all checked every object the finding is about.
+    let in_scope = |id: &str| scope.as_ref().is_none_or(|scope| {
+        let ids = objects(id);
+        !ids.is_empty() && ids.iter().all(|id| scope.contains(id))
+    });
     openecraft_core::checks::stale_accepted(prj, issues).into_iter().filter(|a| ran(&a.id) && in_scope(&a.id)).collect()
 }
 

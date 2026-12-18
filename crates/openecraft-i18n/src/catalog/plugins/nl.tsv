@@ -898,6 +898,7 @@ Only schematic, overview and graphics pages keep a grid size	Alleen schema-, ove
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
 Only the area around the items, in the middle	Alleen het gebied rond de elementen, in het midden
+Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only the items whose number starts with these segments, e.g. 1.10	Alleen de items waarvan het nummer met deze segmenten begint, bijv. 1.10
 Only the pages of this structure node, e.g. =A1, +L1 or =A1+L1	Alleen de pagina's van dit structuurknooppunt, bijv. =A1, +L1 of =A1+L1
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
@@ -1322,7 +1323,7 @@ Suggest parts	Artikelen voorstellen
 Suggests parts for the devices that have none	Stelt artikelen voor voor de apparaten die er geen hebben
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Voeding (spanning, aardingsstelsel, kortsluitstromen) en installatieomstandigheden van de geleiders; wijzigt de opgegeven waarden
 Switch checks off, change message levels, accept messages as checked	Controles uitschakelen, meldingsniveaus wijzigen, meldingen als gecontroleerd accepteren
-Switches a check on or off (names as shown by list_checks)	Schakelt een controle in of uit (namen zoals weergegeven door list_checks)
+Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Schakelt een controle in of uit, stelt het niveau van haar meldingen of haar categorie in het controleschema in dat het project gebruikt (namen zoals weergegeven door list_checks)
 Switches the project options with a condition by the configurator options	Schakelt de projectopties met een voorwaarde volgens de configuratoropties
 Symbol id	Symbool-ID
 Symbol ids	Symbool-ID's

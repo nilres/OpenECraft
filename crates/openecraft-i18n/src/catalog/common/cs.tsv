@@ -78,6 +78,7 @@ Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
+Centimetre	Centimetr
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -164,6 +165,7 @@ Daylight factor	Činitel denní osvětlenosti
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
 Delete	Odstranit
+Density	Hustota
 Deny	Odepřít
 Depth	Hloubka
 Descending	Sestupně
@@ -289,6 +291,7 @@ Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
+Inch	Palec
 Incomplete	Neúplné
 Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
@@ -387,6 +390,8 @@ Measured at the origin	Měřeno v předávacím místě
 Median {} %	Medián {} %
 Medium	Médium
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
+Metre	Metr
+Millimetre	Milimetr
 Minimum digits of the counter (leading zeros)	Minimální počet číslic čítače (úvodní nuly)
 Missing parameter: {}	Chybí parametr: {}
 Missing value for --{}	Chybí hodnota pro --{}
@@ -437,6 +442,7 @@ No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
 No items to save in {}	Žádné prvky k uložení v {}
 No labeling scheme named {}	Žádné schéma popisování s názvem {}
+No layer {}	Žádná vrstva {}
 No machine {}	Žádný stroj {}
 No macro named {}	Žádné makro s názvem {}
 No observer {}	Žádný pozorovatel {}
@@ -502,7 +508,6 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
-Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
@@ -603,6 +608,7 @@ Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
 Privacy	Ochrana soukromí
+Problem	Problém
 Problems	Problémy
 Process engineering	Procesní technika
 Product	Produkt
@@ -876,6 +882,7 @@ Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
 Unknown report scheme: {}	Neznámé schéma výkazu: {}
+Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
 Unknown segment	Neznámý segment

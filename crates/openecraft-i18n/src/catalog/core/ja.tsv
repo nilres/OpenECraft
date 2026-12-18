@@ -246,7 +246,6 @@ Capacitor	コンデンサー
 Capacitor, polarized	有極性コンデンサー
 Ceiling	天井
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	セル温度：{} °C（U 最大）、{} °C（U 平均）、{} °C（U 最小）
-Centimetre	センチメートル
 Centre horizontally	左右中央揃え
 Centre vertically	上下中央揃え
 Centrifugal pump	遠心ポンプ
@@ -303,6 +302,9 @@ Coils / Relays	コイル / リレー
 Coils and contacts	コイルと接点
 Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
 Collision	干渉
+Colour of highlighted objects	強調表示されたオブジェクトの色
+Colour of new objects being placed	配置中の新しいオブジェクトの色
+Colour of selected objects	選択したオブジェクトの色
 Column Segment is missing	列 Segment がありません
 Column of the main function	主機能の列
 Column {} cannot be changed	列 {} は変更できません
@@ -463,7 +465,6 @@ Delivery date	納期
 Delta	デルタ
 Demand (diversity factor {})	需要 (分散率 {})
 Demand {} A above the usable {} A of the supply	需要 {} A が電源供給の使用可能な {} A を超えています
-Density	密度
 Description (since last revision)	説明 (最終リビジョン以降)
 Description and part	説明と部品
 Description of the last revision	最終リビジョンの説明
@@ -518,6 +519,7 @@ Disconnector 3-pole, lockable	断路器 3 極 (施錠可能)
 Disconnector 4-pole	断路器 4 極
 Disconnector 4-pole, lockable	断路器 4 極 (施錠可能)
 Displacement	押しのけ容積
+Distance at which the pointer snaps to a key point	ポインターがキーポイントにスナップする距離
 Distribution board	分電盤
 Distribution board (IEC 61439)	分電盤 (IEC 61439)
 Division by zero in the formula	数式でゼロ除算が発生しました
@@ -825,6 +827,7 @@ Heating element three-phase	三相ヒーター素子
 Heating, ventilation and air conditioning	暖房、換気、空調
 Height of the room	部屋の高さ
 Hertz	ヘルツ
+Hide the axis triad of the 3D view	3D ビューの座標軸を隠す
 High-risk task area	高リスク作業領域
 Higher-level product (-)	上位製品 (-)
 Higher-level product of the page	ページの上位製品
@@ -889,7 +892,6 @@ In engineering	設計中
 In production	製造中
 In the ceiling, along the walls	天井内、壁沿い
 In the floor, along the walls	床内、壁沿い
-Inch	インチ
 Incoming supply	受電
 Indicator lamp	表示灯
 Indicator lamp HL (GB)	表示灯 HL (GB)
@@ -1119,10 +1121,8 @@ Message levels	メッセージレベル
 Metal cable carrier	金属製ケーブル支持材
 Meter	メーター
 Meters, current transformers and drives in the main circuit	主回路の計測器、変流器、ドライブ
-Metre	メートル
 Milliampere	ミリアンペア
 Millibar	ミリバール
-Millimetre	ミリメートル
 Millisecond	ミリ秒
 Millivolt	ミリボルト
 Minimum	最小
@@ -1238,7 +1238,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	家具も作業領域 {} もありません
 No identifying letter for the device tag.	デバイスタグの識別文字がありません。
 No known column in the header row	ヘッダー行に既知の列がありません
-No layer {}	レイヤー {} はありません
 No level {}	レベル {} はありません
 No light	光なし
 No luminaire of the room shines	部屋の照明器具は点灯していません
@@ -1287,6 +1286,8 @@ Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
 Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Not reached	未達
+Not redone: {} changed {} since the undo	やり直せません: {} が元に戻した後に {} を変更しました
+Not undone: {} changed {} since this step	元に戻せません: {} がこの手順の後に {} を変更しました
 Nothing required	必要値なし
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
@@ -1583,7 +1584,6 @@ Pressure switch NC	圧力スイッチ b接点
 Pressure switch NO	圧力スイッチ a接点
 Pressure switch NO (NFPA)	圧力スイッチ a接点 (NFPA)
 Primary voltage	一次電圧
-Problem	問題
 Process component	プロセスコンポーネント
 Process connection	プロセス接続
 Process function	プロセス機能
@@ -1919,6 +1919,7 @@ Single-pole switching devices in the line conductors	相導体の単極開閉器
 Siren	サイレン
 Site address	設置場所の住所
 Size (mm)	サイズ (mm)
+Size of the grips of a selected item	選択した項目のグリップのサイズ
 Skipped	スキップ
 Slats	スラット
 Slats are above 0 and at most 500 mm wide and apart	スラットの幅と間隔は0より大きく500 mm以下です
@@ -2243,6 +2244,7 @@ Through-beam transmitter	透過形投光器
 Thyristor	サイリスター
 Tightening torque	締付トルク
 Tilted on a flat roof	陸屋根に傾斜設置
+Time a key point stays marked after the pointer left it	ポインターが離れた後もキーポイントがマークされたままの時間
 Time function	時間機能
 Time range	時間範囲
 Time relay coil KT (GB)	タイマーリレーコイル KT (GB)
@@ -2339,7 +2341,6 @@ Unknown letter-code class: {}	不明な英字コードのクラス: {}
 Unknown macro	不明なマクロ
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
-Unknown report step: {}	不明なレポートステップ: {}
 Unknown representation type: {}	不明な表現タイプ: {}
 Unknown revision	不明なリビジョン
 Unknown settings level: {}	不明な設定レベル: {}
@@ -2673,6 +2674,7 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
 {} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
