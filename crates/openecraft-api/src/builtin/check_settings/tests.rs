@@ -115,3 +115,31 @@ fn accepted_messages_of_an_old_file_are_taken_as_keys() {
     assert!(openecraft_core::checks::stale_accepted(&prj, &found).is_empty());
     assert_eq!(prj.check_settings.accepted[0].id, first.finding_key());
 }
+
+/// Roadmap 2.34: the accepted message of an object goes in the step that deletes the object, so that undo brings it back
+/// (`step` checks undo and redo); one whose message is no longer found but whose object is still there stays, in the
+/// project and after a reload.
+#[test]
+fn an_accepted_finding_goes_with_its_object() {
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(openecraft_core::sample::demo_project());
+    c.prepare("place_symbol", json!({ "page": "2", "symbol": "coil", "x": 380, "y": 240, "tag": "-K99" }));
+    let found = c.plugins.check(&c.prj, &Analysis::build(&c.prj));
+    let coil = c.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.tag == "-K99").unwrap().id;
+    let mine = found.iter().find(|i| i.check == "devices" && i.target.is_some_and(|t| t.1 == coil)).expect("a finding of the coil").clone();
+    openecraft_core::checks::accept(&mut c.prj, &mine, true, "spare", "", "");
+    // A message no check reports any more, about an object that is still there.
+    let other = c.prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id != coil).unwrap().id;
+    let resolved = format!("devices.3f9a1c:0000abcd:{other}");
+    c.prj.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: resolved.clone(), ..Default::default() });
+    let before = c.prj.check_settings.accepted.clone();
+    assert_eq!(before.len(), 2);
+
+    c.prepare("place_symbol", json!({ "page": "2", "symbol": "coil", "x": 60, "y": 60, "tag": "-K98" }));
+    assert_eq!(c.prj.check_settings.accepted, before, "a step that deletes nothing keeps every state");
+    c.step("delete_items", json!({ "page": "2", "ids": [coil] }));
+    let ids: Vec<&str> = c.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect();
+    assert_eq!(ids, [resolved.as_str()]);
+    let reloaded = Project::from_json(&c.prj.to_json()).unwrap();
+    assert_eq!(reloaded.check_settings.accepted, c.prj.check_settings.accepted);
+}
