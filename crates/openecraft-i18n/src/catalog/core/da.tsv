@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Kapacitiv sensor, 2-leder
 Capacitive sensor, 3-wire	Kapacitiv sensor, 3-leder
 Capacitor	Kondensator
 Capacitor, polarized	Kondensator, polariseret
+Category tree of the part browser	Kategoritræ i artikelbrowseren
 Ceiling	Loft
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celletemperaturer: {} °C (U maks.), {} °C (U middel), {} °C (U min.)
 Centimetre	Centimeter
@@ -470,6 +471,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Dagslys {} lx med sol, {} lx
 Daylight {} lx, {} lx at the darkest point	Dagslys {} lx, {} lx i det mørkeste punkt
 Daylight: no window to the sky	Dagslys: intet vindue mod himlen
 Daylight: the room has no window to the sky, asked for {}	Dagslys: rummet har intet vindue mod himlen, krævet {}
+Default folder of libraries	Standardmappe til biblioteker
+Default folder of projects	Standardmappe til projekter
+Default folder of templates	Standardmappe til skabeloner
 Default {} ({})	Standard {} ({})
 Definition	Definition
 Definition points on no line	Definitionspunkter uden ledning
@@ -482,7 +486,6 @@ Delivery date	Leveringsdato
 Delta	Trekant
 Demand (diversity factor {})	Behov (samtidighedsfaktor {})
 Demand {} A above the usable {} A of the supply	Behovet {} A er over forsyningens anvendelige {} A
-Density	Densitet
 Description (since last revision)	Beskrivelse (siden seneste revision)
 Description and part	Beskrivelse og artikel
 Description of the last revision	Beskrivelse af den seneste revision
@@ -990,6 +993,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
 Junction box	Samledåse
+Keep a backup of a project file when it is saved	Behold en sikkerhedskopi af projektfilen, når den gemmes
 Keep free	Hold fri
 Kelvin	Kelvin
 Key switch NC	Nøgleafbryder, bryde
@@ -1276,7 +1280,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Intet møbel og intet synsopgaveområde {}
 No identifying letter for the device tag.	Intet kendebogstav til enhedsmærkningen.
 No known column in the header row	Ingen kendt kolonne i overskriftsrækken
-No layer {}	Intet lag {}
 No level {}	Intet niveau {}
 No light	Intet lys
 No luminaire of the room shines	Ingen armatur i rummet lyser
@@ -1331,6 +1334,7 @@ Not connected	Ikke tilsluttet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
 Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Not reached	Ikke nået
+Not undone: {} changed {} since this step	Ikke fortrudt: {} har ændret {} siden dette trin
 Nothing required	Intet krævet
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter

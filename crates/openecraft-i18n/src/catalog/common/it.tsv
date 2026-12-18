@@ -164,6 +164,7 @@ Daylight factor	Fattore di luce diurna
 Default value	Valore predefinito
 Degree of protection	Grado di protezione
 Delete	Elimina
+Density	Densità
 Deny	Nega
 Depth	Profondità
 Descending	Decrescente
@@ -437,6 +438,7 @@ No item with id {}	Nessun elemento con ID {}
 No item {}	Nessun elemento {}
 No items to save in {}	Nessun elemento da salvare in {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
+No layer {}	Nessun livello {}
 No machine {}	Nessuna macchina {}
 No macro named {}	Nessuna macro denominata {}
 No observer {}	Nessun osservatore {}
