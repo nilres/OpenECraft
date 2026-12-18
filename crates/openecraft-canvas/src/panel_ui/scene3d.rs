@@ -1159,6 +1159,7 @@ impl PanelUi {
             pose.angle.to_bits().hash(&mut h);
         }
         self.selection.hash(&mut h);
+        self.linked.hash(&mut h);
         // The colours of the user (`crate::env`): a change shows at once.
         (crate::env::selection(Color32::TRANSPARENT), wire_highlight()).hash(&mut h);
         self.wire_index(an).hash(&mut h);
@@ -1501,11 +1502,11 @@ impl PanelUi {
                 on_plates.push(seen(up_box(([lo[0], lo[1], lo[2].min(plate_z)], hi))));
             }
             for it in &e.items {
-                // Selected, at the end of the selected wire, with a problem or mounted:
+                // Selected, of the function selected, at the end of the selected wire, with a problem or mounted:
                 // the whole item in that colour, its model's own colours otherwise.
                 let highlight = if self.selection.contains(&it.id) && k == ei {
                     Some(crate::env::selection(Color32::from_rgb(255, 150, 40)))
-                } else if wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
+                } else if self.linked.contains(&it.id) || wire_ends.map(|(a, b)| a == it.id || b == it.id).unwrap_or(false) {
                     Some(wire_highlight())
                 } else if problems.contains(&it.id) {
                     Some(Color32::from_rgb(230, 70, 70))

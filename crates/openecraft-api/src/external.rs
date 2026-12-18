@@ -71,6 +71,8 @@ struct Description {
     mergers: Vec<ImporterDesc>,
     /// Data only: the codes of the object classes, no requests.
     letter_schemes: Vec<LetterScheme>,
+    /// Data only: navigators and lists of objects the host evaluates, no requests.
+    views: Vec<openecraft_core::forms::ViewDef>,
     prompts: Vec<PromptDesc>,
     /// Data only: what symbols are in the simulation, no requests.
     device_models: Vec<crate::DeclaredDeviceModel>,
@@ -771,6 +773,10 @@ impl Plugin for External {
         }
         for s in desc.letter_schemes {
             reg.letter_scheme(s);
+        }
+        for v in desc.views {
+            openecraft_view::check(&v)?;
+            reg.view(v);
         }
         for m in desc.device_models {
             reg.device_model(m.model()?);
