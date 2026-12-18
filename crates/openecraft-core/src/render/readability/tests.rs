@@ -209,3 +209,18 @@ fn the_drawing_of_a_page_is_not_read() {
     assert!(d.lines.iter().all(|l| l.owner != 1), "{:?}", d.lines);
     assert!(clashes(&prj).is_empty());
 }
+
+#[test]
+fn the_texts_of_the_built_in_symbols_are_not_below_the_default_minimum() {
+    // The second line of these meters fills the circle at 1.1 mm: larger, it would leave it.
+    let tight = ["ammeter_reactive", "voltmeter_diff"];
+    let small: Vec<(&str, &str, f32)> = crate::symbols::library()
+        .iter()
+        .filter(|d| !tight.contains(&d.key))
+        .flat_map(|d| d.prims.iter().filter_map(move |p| match p {
+            Prim::Text { text, size, .. } if *size < crate::settings::MIN_TEXT_HEIGHT_DEFAULT => Some((d.key, text.as_str(), *size)),
+            _ => None,
+        }))
+        .collect();
+    assert!(small.is_empty(), "{small:?}");
+}

@@ -1264,7 +1264,7 @@ fn measuring(lib: &mut Lib) {
             b.l(-4.0, -2.75, 4.0, -2.75);
         }),
         ("wh_excess", "Watt-hour meter, excess energy", |b| {
-            b.text(0.0, 2.9, "P>", 1.3, Center);
+            b.text(0.0, 2.9, "P>", 1.5, Center);
         }),
         ("wh_tx", "Watt-hour meter with transmitter", |b| {
             b.l(4.0, -2.75, 6.6, -2.75).arrow_head(7.4, -2.75, 1.0, 0.0, 0.9);
@@ -1276,10 +1276,10 @@ fn measuring(lib: &mut Lib) {
             b.l(-7.0, -2.75, -4.8, -2.75).arrow_head(-4.0, -2.75, 1.0, 0.0, 0.9).l(-3.0, 3.0, 3.0, 3.0);
         }),
         ("wh_maxdem", "Watt-hour meter with maximum demand indicator", |b| {
-            b.text(0.0, 2.9, "Pmax", 1.3, Center);
+            b.text(0.0, 2.9, "Pmax", 1.5, Center);
         }),
         ("wh_maxrec", "Watt-hour meter with maximum demand recorder", |b| {
-            b.text(0.0, 2.9, "Pmax", 1.3, Center).l(-3.0, 3.8, 3.0, 3.8);
+            b.text(0.0, 2.9, "Pmax", 1.5, Center).l(-3.0, 3.8, 3.0, 3.8);
         }),
     ];
     for (key, name, mark) in variants {

@@ -97,7 +97,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     let mut g = Pg { prj, page };
     // Heating circuit: heat pump, buffer tank, circulating pump.
     g.sym("pid_heat_pump", 60.0, 120.0, 0, "-EQ1", "", "Heat pump 12 kW");
-    g.sym("pid_instrument", 40.0, 92.0, 0, "-BT4", "TI 5", "");
+    g.sym("pid_instrument", 44.0, 92.0, 0, "-BT4", "TI 5", "");
     // Tags of the tank and the instrument right of them, of valves above, clear of pipes.
     g.sym("pid_buffer", 160.0, 120.0, 0, "-CM1", "", "Buffer tank 500 l").tag_at(10.0, -4.0);
     g.w(68.0, 116.0, 152.0, 116.0);

@@ -1619,7 +1619,7 @@ fn build_library() -> Vec<SymbolDef> {
 
     // NTC thermistor: resistor with the non-linear stroke and the sign of the coefficient.
     b.l(0.0, -4.0, 0.0, -3.0).rect(-1.2, -3.0, 1.2, 3.0, false).l(0.0, 3.0, 0.0, 4.0);
-    b.l(-3.2, 2.6, -2.2, 2.6).l(-2.2, 2.6, 2.2, -2.6).text(2.0, 2.4, "-t°", 1.4, Left);
+    b.l(-3.2, 2.6, -2.2, 2.6).l(-2.2, 2.6, 2.2, -2.6).text(2.0, 2.4, "-t°", 1.6, Left);
     b.pin(0.0, -4.0, "1").pin(0.0, 4.0, "2");
     v.push(def("ntc", "Thermistor NTC", C::Passive, "R", MAIN).build(&mut b));
 
@@ -1942,7 +1942,7 @@ fn build_library() -> Vec<SymbolDef> {
     v.push(def("sl_disc", "Switch-disconnector (single-line)", C::SingleLine, "Q", OVERVIEW).build(&mut b));
 
     b.l(0.0, -8.0, 0.0, -2.0).l(0.0, 2.0, 0.0, 8.0).l(0.0, 2.0, -2.0, -2.4).breaker_x(0.0);
-    b.dl(-1.0, 0.0, -4.0, 0.0).rect(-11.0, -1.5, -4.0, 1.5, false).text(-7.5, 0.0, "I> θ>", 1.4, Center);
+    b.dl(-1.0, 0.0, -4.0, 0.0).rect(-11.0, -1.5, -4.0, 1.5, false).text(-7.5, 0.0, "I> θ>", 1.6, Center);
     three(&mut b);
     b.pin(0.0, -8.0, "").pin(0.0, 8.0, "");
     v.push(def("sl_mps", "Motor protection switch (single-line)", C::SingleLine, "Q", OVERVIEW).build(&mut b));
@@ -2037,12 +2037,12 @@ fn build_library() -> Vec<SymbolDef> {
 
     // Timed contacts: NOTC (normally open, timed closed) and NCTO (normally closed, timed open).
     b.l(0.0, -4.0, 0.0, -1.0).l(-2.2, -1.0, 2.2, -1.0).l(-2.2, 1.0, 2.2, 1.0).l(0.0, 1.0, 0.0, 4.0);
-    b.text(3.0, 0.0, "TC", 1.4, Left);
+    b.text(3.0, 0.0, "TC", 1.6, Left);
     b.pin(0.0, -4.0, "17").pin(0.0, 4.0, "18");
     v.push(def("nfpa_notc", "NO contact, timed closing (NFPA)", C::Nfpa, "K", Func::Aux(ContactKind::NoOnDelay)).auto().build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -1.0).l(-2.2, -1.0, 2.2, -1.0).l(-2.2, 1.0, 2.2, 1.0).l(0.0, 1.0, 0.0, 4.0);
-    b.l(-2.4, 2.4, 2.4, -2.4).text(3.0, 0.0, "TO", 1.4, Left);
+    b.l(-2.4, 2.4, 2.4, -2.4).text(3.0, 0.0, "TO", 1.6, Left);
     b.pin(0.0, -4.0, "15").pin(0.0, 4.0, "16");
     v.push(def("nfpa_ncto", "NC contact, timed opening (NFPA)", C::Nfpa, "K", Func::Aux(ContactKind::NcOnDelay)).auto().build(&mut b));
 
@@ -2159,7 +2159,7 @@ fn build_library() -> Vec<SymbolDef> {
     v.push(def("nfpa_cb1", "Circuit breaker 1-pole (NFPA)", C::Nfpa, "Q", MAIN).build(&mut b));
 
     b.l(0.0, -4.0, 0.0, -1.0).l(-2.2, -1.0, 2.2, -1.0).l(-2.2, 1.0, 2.2, 1.0).l(0.0, 1.0, 0.0, 4.0);
-    b.l(-2.4, 2.4, 2.4, -2.4).text(3.0, 0.0, "OL", 1.4, Left);
+    b.l(-2.4, 2.4, 2.4, -2.4).text(3.0, 0.0, "OL", 1.6, Left);
     b.pin(0.0, -4.0, "95").pin(0.0, 4.0, "96");
     v.push(def("nfpa_ol_nc", "Overload contact NC (NFPA)", C::Nfpa, "F", Func::Aux(ContactKind::Nc)).build(&mut b));
 

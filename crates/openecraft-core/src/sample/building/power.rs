@@ -83,7 +83,8 @@ pub(super) fn house_connection(prj: &mut Project, section: u64) {
 pub(super) fn earthing(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "2", "Earthing and equipotential bonding", PageKind::Schematic, "GRID", "HR");
     let mut g = Pg { prj, page };
-    g.link(60.0, 40.0, "MD-PE").w(60.0, 40.0, 60.0, 56.0);
+    // Its two cross references across, clear of the column strip.
+    g.link(60.0, 40.0, "MD-PE").xref_at(4.0, -10.0).w(60.0, 40.0, 60.0, 56.0);
     g.text(72.0, 41.0, "PE busbar of the main distribution", 2.5);
     g.sym("term_pe", 60.0, 60.0, 0, "=MD+MD-X2", "PA", "");
     g.core(60.0, 64.0, 60.0, 116.0, "=GRID-W3", "GNYE");
@@ -224,14 +225,20 @@ pub(super) fn feeder_q3(prj: &mut Project, section: u64) {
 /// points of `cable`; feeds the rails L1 80, L2 88, L3 96, N 104, PE 112 through the
 /// switch `q` (key `switch`) or directly.
 pub(super) fn incoming(g: &mut Pg, strip: &str, cable: &str, switch: &str, q: &str, text: &str) {
+    // The names along the conductors, low enough to stay below the column strip; their
+    // cross references in a column right of them.
+    let xref = |x: f32, i: f32| (100.0 - x, -10.0 + 4.0 * i);
     for (i, (x, n)) in [(60.0, "L1"), (68.0, "L2"), (76.0, "L3")].into_iter().enumerate() {
-        g.link(x, 20.0, &format!("{cable}-{n}")).w(x, 20.0, x, 32.0);
-        g.sym("term", x, 36.0, 0, strip, &(i + 1).to_string(), "").w(x, 40.0, x, 56.0);
+        let (dx, dy) = xref(x, i as f32);
+        g.link(x, 28.0, &format!("{cable}-{n}")).xref_at(dx, dy).w(x, 28.0, x, 40.0);
+        g.sym("term", x, 44.0, 0, strip, &(i + 1).to_string(), "").w(x, 48.0, x, 56.0);
     }
-    g.link(84.0, 20.0, &format!("{cable}-N")).w(84.0, 20.0, 84.0, 32.0);
-    g.sym("term_n", 84.0, 36.0, 0, strip, "N", "").path(&[(84.0, 40.0), (84.0, 104.0), (400.0, 104.0)]);
-    g.link(92.0, 20.0, &format!("{cable}-PE")).w(92.0, 20.0, 92.0, 32.0);
-    g.sym("term_pe", 92.0, 36.0, 0, strip, "PE", "").path(&[(92.0, 40.0), (92.0, 112.0), (400.0, 112.0)]);
+    let (dx, dy) = xref(84.0, 3.0);
+    g.link(84.0, 28.0, &format!("{cable}-N")).xref_at(dx, dy).w(84.0, 28.0, 84.0, 40.0);
+    g.sym("term_n", 84.0, 44.0, 0, strip, "N", "").path(&[(84.0, 48.0), (84.0, 104.0), (400.0, 104.0)]);
+    let (dx, dy) = xref(92.0, 4.0);
+    g.link(92.0, 28.0, &format!("{cable}-PE")).xref_at(dx, dy).w(92.0, 28.0, 92.0, 40.0);
+    g.sym("term_pe", 92.0, 44.0, 0, strip, "PE", "").path(&[(92.0, 48.0), (92.0, 112.0), (400.0, 112.0)]);
     g.sym(switch, 60.0, 60.0, 0, q, "", text);
     for (x, y) in [(60.0, 80.0), (68.0, 88.0), (76.0, 96.0)] {
         g.path(&[(x, 64.0), (x, y), (400.0, y)]);
@@ -290,7 +297,7 @@ pub(super) fn plc(prj: &mut Project, section: u64) {
     let mut g = Pg { prj: g.prj, page };
     g.dc_rails();
     for (x, tag, pins, addr, text) in [
-        (40.0, "=WAT+HR-MA1", ["S1", "S2"], "I0.0", "Valve open"),
+        (44.0, "=WAT+HR-MA1", ["S1", "S2"], "I0.0", "Valve open"),
         (80.0, "=WAT+HR-MA1", ["S3", "S4"], "I0.1", "Valve closed"),
     ] {
         g.sym("no", x, 60.0, 0, tag, "", "").pins(&pins).w(x, 24.0, x, 56.0).w(x, 64.0, x, 68.0);
@@ -356,7 +363,7 @@ pub(super) fn pump_power(prj: &mut Project, section: u64) {
     incoming(&mut g, "-X0", "W13", "fuse_swdisc3", "-Q1", "Incoming\nNH00 3 x 50 A");
     // The wires to the incoming fuses carry their rated current: they are protected
     // against overload by them (IEC 60364-4-43, 433.2.2).
-    for w in g.prj.pages[g.page].wires.iter_mut().filter(|w| w.a.y == 40.0 && w.b.y == 56.0) {
+    for w in g.prj.pages[g.page].wires.iter_mut().filter(|w| w.a.y == 48.0 && w.b.y == 56.0) {
         w.cross_section = "16 mm²".into();
     }
     // The rails go on to the compressor and the heat pump (5.1, 6.1).

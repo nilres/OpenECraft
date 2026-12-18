@@ -124,13 +124,14 @@ pub(super) fn ac_input(prj: &mut Project, section: u64) {
 pub(super) fn backup(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "3", "Backup distribution", PageKind::Schematic, "ESS", "ACD");
     let mut g = Pg { prj, page };
-    g.link(60.0, 24.0, "MP1-L").w(60.0, 24.0, 60.0, 56.0);
+    // The texts of the points beside them: along the conductors they would reach the column strip.
+    g.link(60.0, 24.0, "MP1-L").flat().w(60.0, 24.0, 60.0, 56.0);
     // In two at x 76, so that the wire number is not on the N crossing at x 84.
-    g.link(100.0, 24.0, "MP2-L").path(&[(100.0, 24.0), (100.0, 40.0), (76.0, 40.0), (68.0, 40.0), (68.0, 56.0)]);
-    g.link(140.0, 24.0, "MP3-L").path(&[(140.0, 24.0), (140.0, 48.0), (76.0, 48.0), (76.0, 56.0)]);
+    g.link(100.0, 24.0, "MP2-L").flat().path(&[(100.0, 24.0), (100.0, 40.0), (76.0, 40.0), (68.0, 40.0), (68.0, 56.0)]);
+    g.link(140.0, 24.0, "MP3-L").flat().path(&[(140.0, 24.0), (140.0, 48.0), (76.0, 48.0), (76.0, 56.0)]);
     g.w(84.0, 32.0, 220.0, 32.0).w(84.0, 32.0, 84.0, 56.0);
     for (k, x) in [180.0, 200.0, 220.0].into_iter().enumerate() {
-        g.link(x, 24.0, &format!("MP{}-N", k + 1)).w(x, 24.0, x, 32.0);
+        g.link(x, 24.0, &format!("MP{}-N", k + 1)).flat().w(x, 24.0, x, 32.0);
     }
     g.sym("rcd4", 60.0, 60.0, 0, "-F10", "", "Backup outputs");
     for (x, y) in [(60.0, 80.0), (68.0, 88.0), (76.0, 96.0), (84.0, 104.0)] {

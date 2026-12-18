@@ -687,6 +687,7 @@ fn na_control(prj: &mut Project, section: u64) {
     g.w(44.0, 164.0, 44.0, 236.0);
     // 230 V: after the delay the motor operator closes the open coupling switch.
     link(&mut g, 260.0, 24.0, "NA-L");
+    g.xref_at(4.0, -5.0);
     g.w(260.0, 24.0, 280.0, 24.0).w(280.0, 24.0, 280.0, 56.0);
     g.sym("co", 280.0, 60.0, 2, "-K32", "", "").pins(&["15", "16", "18"]);
     g.path(&[(276.0, 64.0), (276.0, 72.0), (232.0, 72.0), (232.0, 156.0)]);
