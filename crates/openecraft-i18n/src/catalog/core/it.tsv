@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Locale elettrico
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Una schermatura solare è abbassata da 0 a 1 della sua finestra
+A column of a view has only a header, a format and a width	Una colonna di una vista ha solo un'intestazione, un formato e una larghezza
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
 A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Un fattore di luce diurna è compreso tra 0 e 100 %; 0 prende quello dell'uso
@@ -33,6 +34,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Un 
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
 A letter code has the letters A to Z only: {}	Un codice letterale contiene solo le lettere dalla A alla Z: {}
+A level, a sort and an input of a view need a format	Un livello, un ordinamento e un input di una vista richiedono un formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Un limite dell'indice di abbagliamento è compreso tra 10 e 40; 0 prende quello dell'uso
 A luminaire turns in steps of 90°	Un apparecchio di illuminazione ruota a passi di 90°
 A name expected at the end of the program	È atteso un nome alla fine del programma
@@ -61,6 +63,7 @@ A title block needs a name	Un cartiglio richiede un nome
 A value expected at the end of the program	È atteso un valore alla fine del programma
 A value expected instead of {}	È atteso un valore al posto di {}
 A variable needs a name	Una variabile richiede un nome
+A view cannot list this kind of object yet	Una vista non può ancora elencare questo tipo di oggetto
 A whole number expected instead of {}	È atteso un numero intero al posto di {}
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Un conduttore, simbolo di cavo, definizione di collegamento o definizione di cavo mostra una sigla diversa dal nome del suo cavo
 A0 landscape	A0 orizzontale
@@ -143,6 +146,7 @@ Auxiliary function: changeover	Funzione ausiliaria: contatto di scambio
 Auxiliary function: main contact	Funzione ausiliaria: contatto principale
 Auxiliary relay coil R (JIS)	Bobina relè ausiliario R (JIS)
 Average (lx)	Media (lx)
+Axis of imported 3D models that points up	Asse dei modelli 3D importati rivolto verso l'alto
 B10d	B10d
 Ball valve	Valvola a sfera
 Bar	Bar
@@ -171,6 +175,7 @@ Black boxes	Black box
 Black boxes / PLC boxes	Black box / box PLC
 Blackout blind	Tenda oscurante
 Blinds are lowered at {} of the {} windows to the sky	Le schermature solari sono abbassate a {} delle {} finestre verso il cielo
+Bodies kept of imported 3D models with several	Corpi mantenuti dei modelli 3D importati con più corpi
 Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipotenziale {} fa riferimento al punto di collegamento equipotenziale sconosciuto {}
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
@@ -260,7 +265,6 @@ Capacitor, polarized	Condensatore, polarizzato
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
-Centimetre	Centimetro
 Centre horizontally	Centra orizzontalmente
 Centre vertically	Centra verticalmente
 Centrifugal pump	Pompa centrifuga
@@ -511,6 +515,8 @@ Device tag {} must start with -, =, + or #	La sigla {} deve iniziare con -, =, +
 Device {} already exists	Il dispositivo {} esiste già
 Device {} does not exist	Il dispositivo {} non esiste
 Devices and connection points	Dispositivi e punti di connessione
+Devices by structure	Dispositivi per struttura
+Devices by type	Dispositivi per tipo
 Devices should have a part (IEC 60204-1, 17.2: parts list)	I dispositivi dovrebbero avere un articolo (IEC 60204-1, 17.2: elenco dei componenti)
 Devices without power loss	Dispositivi senza potenza dissipata
 Dew point (°C)	Punto di rugiada (°C)
@@ -921,7 +927,6 @@ In engineering	In progettazione
 In production	In produzione
 In the ceiling, along the walls	Nel soffitto, lungo le pareti
 In the floor, along the walls	Nel pavimento, lungo le pareti
-Inch	Pollice
 Incoming supply	Alimentazione in ingresso
 Indicator lamp	Spia luminosa
 Indicator lamp HL (GB)	Lampada di segnalazione HL (GB)
@@ -1158,11 +1163,9 @@ Message levels	Livelli dei messaggi
 Metal cable carrier	Supporto portacavi metallico
 Meter	Strumento di misura
 Meters, current transformers and drives in the main circuit	Strumenti di misura, trasformatori di corrente e azionamenti nel circuito di potenza
-Metre	Metro
 Metric horsepower	Cavallo vapore (metrico)
 Milliampere	Milliampere
 Millibar	Millibar
-Millimetre	Millimetro
 Millisecond	Millisecondo
 Millivolt	Millivolt
 Minimum	Minimo
@@ -2142,6 +2145,7 @@ Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
+Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli 3D importati
 Text file	File di testo
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
@@ -2199,6 +2203,7 @@ The function shown by {} is not in the project	La funzione mostrata da {} non è
 The glare from the windows at the seat with the most: DGP {}, {}	L'abbagliamento dalle finestre nel posto con il valore più alto: DGP {}, {}
 The illuminance outside is above 0	L'illuminamento esterno è superiore a 0
 The index of the project names no file layout: it was not written by OpenECraft	L'indice del progetto non indica alcuna struttura dei file: non è stato scritto da OpenECraft
+The inputs of a view need names of their own	Gli input di una vista devono avere nomi propri
 The item is no frame in an opening of a side wall	L'elemento non è un telaio in un'apertura di una parete laterale
 The key {} is no ID of the form client.counter	La chiave {} non è un ID della forma client.counter
 The key {} is written more than once	La chiave {} è scritta più di una volta
@@ -2279,6 +2284,7 @@ The symbol has no connection points.	Il simbolo non ha punti di connessione.
 The symbol has no name.	Il simbolo non ha un nome.
 The time of day is 0 to 24 hours	L'ora del giorno va da 0 a 24 ore
 The time zone is -12 to 14 hours from UTC	Il fuso orario va da -12 a 14 ore rispetto a UTC
+The view {} has no input named {}	La vista {} non ha nessun input di nome {}
 The wall zone and the distance of the points cannot be negative	La zona perimetrale e la distanza dei punti non possono essere negative
 The weather file has {} of the 8760 hours of a year	Il file meteo contiene {} delle 8760 ore di un anno
 The weather file states no latitude and longitude	Il file meteo non indica latitudine e longitudine
@@ -2400,6 +2406,7 @@ UV resistant	Resistente ai raggi UV
 Unbalance {} %	Squilibrio {} %
 Undervoltage relay	Relè di minima tensione
 Unexpected {}	Inatteso: {}
+Unit of length of imported 3D models that name none	Unità di lunghezza dei modelli 3D importati che non ne indicano
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}

@@ -4031,6 +4031,8 @@ impl Project {
                         a.id = id;
                     }
                 }
+                // The checks switched off and the message levels of earlier versions become a check scheme (plan 2.34, PR 4).
+                cs.upgrade();
                 if self.clients.get(0).is_none() {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }

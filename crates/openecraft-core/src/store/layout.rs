@@ -1844,9 +1844,10 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// number, `library/general/part/<prefix>/<rest>.json` (split layout 6); 10 the library files
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
 /// (roadmap 3.4); 11 the library files of the labeling schemes (roadmap 3.4); 12 those of the page
-/// types (roadmap 2.38); 13 those of the report definitions (roadmap 3.20). A save or commit of an
+/// types (roadmap 2.38); 13 those of the report definitions (roadmap 3.20); 14 those of the check
+/// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41). A save or commit of an
 /// older folder raises it and writes every file: the versions before do not take the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 13;
+pub(crate) const FOLDER_LAYOUT: u32 = 15;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

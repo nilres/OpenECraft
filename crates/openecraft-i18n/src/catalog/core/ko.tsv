@@ -22,6 +22,7 @@
 9 · Electrical room	9 · 전기실
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	블라인드는 창문의 0~1만큼 내려집니다
+A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	주광률은 0~100 % 사이입니다. 0은 용도의 값을 따릅니다
@@ -30,6 +31,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	직
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
+A level, a sort and an input of a view need a format	보기의 수준, 정렬 및 입력에는 형식이 필요합니다
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	눈부심 등급 한계는 10~40 사이입니다. 0은 용도의 값을 따릅니다
 A luminaire turns in steps of 90°	조명기구는 90° 단위로 회전합니다
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
@@ -56,6 +58,7 @@ A title block needs a name	표제란에는 이름이 필요합니다
 A value expected at the end of the program	프로그램 끝에 값이 필요합니다
 A value expected instead of {}	{} 대신 값이 필요합니다
 A variable needs a name	변수에는 이름이 필요합니다
+A view cannot list this kind of object yet	보기는 아직 이 종류의 객체를 나열할 수 없습니다
 A whole number expected instead of {}	{} 대신 정수가 필요합니다
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	전선, 케이블 심볼, 연결 정의 또는 케이블 정의가 케이블 이름과 다른 태그를 표시합니다
 A0 landscape	A0 가로
@@ -487,6 +490,8 @@ Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또�
 Device {} already exists	장치 {}이(가) 이미 있습니다
 Device {} does not exist	장치 {}이(가) 없습니다
 Devices and connection points	장치 및 연결점
+Devices by structure	구조별 장치
+Devices by type	유형별 장치
 Devices should have a part (IEC 60204-1, 17.2: parts list)	장치에는 부품이 있어야 합니다(IEC 60204-1, 17.2: 부품 목록)
 Devices without power loss	전력 손실 없는 장치
 Dew point (°C)	이슬점(°C)
@@ -890,7 +895,6 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
-Inch	인치
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -1107,11 +1111,9 @@ Message levels	메시지 수준
 Metal cable carrier	금속 케이블 지지대
 Meter	계량기
 Meters, current transformers and drives in the main circuit	주회로의 계측기, 변류기 및 드라이브
-Metre	미터
 Metric horsepower	미터법 마력
 Milliampere	밀리암페어
 Millibar	밀리바
-Millimetre	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
 Minimum	최소
@@ -2119,6 +2121,7 @@ The function shown by {} is in an inactive option or outside this subproject	{}�
 The function shown by {} is not in the project	{}이(가) 표시하는 기능이 프로젝트에 없습니다
 The glare from the windows at the seat with the most: DGP {}, {}	눈부심이 가장 심한 좌석의 창문 눈부심: DGP {}, {}
 The illuminance outside is above 0	바깥 조도는 0보다 큽니다
+The inputs of a view need names of their own	보기의 입력에는 고유한 이름이 필요합니다
 The item is no frame in an opening of a side wall	이 항목은 측벽 개구부에 있는 프레임이 아닙니다
 The key {} is no ID of the form client.counter	키 {}은(는) client.counter 형식의 ID가 아닙니다
 The key {} is written more than once	키 {}이(가) 두 번 이상 있습니다
@@ -2194,6 +2197,7 @@ The symbol has no connection points.	심볼에 연결 지점이 없습니다.
 The symbol has no name.	심볼에 이름이 없습니다.
 The time of day is 0 to 24 hours	시각은 0~24시간입니다
 The time zone is -12 to 14 hours from UTC	시간대는 UTC 기준 -12~14시간입니다
+The view {} has no input named {}	보기 {}에 이름이 {}인 입력이 없습니다
 The wall zone and the distance of the points cannot be negative	벽 구역과 점 간격은 음수일 수 없습니다
 The weather file has {} of the 8760 hours of a year	기상 파일에는 한 해 8760시간 중 {}시간이 있습니다
 The weather file states no latitude and longitude	기상 파일에 위도와 경도가 없습니다
