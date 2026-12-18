@@ -1344,3 +1344,42 @@ fn a_report_step_of_a_plugin_that_declares_its_reads_gets_only_those_and_keeps_t
     assert_eq!(asked.lock().unwrap().len(), 2);
     assert_eq!(after.rows.last().unwrap(), &vec!["Parts".to_string(), prj.parts.len().to_string()]);
 }
+
+/// Plugin that declares the view `cabinets` with `filter`.
+fn viewer(filter: &'static str) -> External {
+    let info = Info { id: "viewer".into(), name: Text::Owned("Viewer".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    External::new(
+        info,
+        Arc::new(move |req: &Value| {
+            assert_eq!(req["method"], "describe", "a view is data only");
+            Ok(json!({ "views": [{
+                "name": "cabinets",
+                "title": "Cabinets",
+                "root": "device",
+                "filter": filter,
+                "levels": [{ "by": "structure" }, { "by": { "format": "device.tag" } }],
+                "inputs": [{ "name": "text", "label": "Search", "of": ["device.tag"] }]
+            }] }))
+        }),
+    )
+}
+
+#[test]
+fn an_external_plugin_declares_a_view() {
+    let mut p = Plugins::default();
+    p.add(&viewer(""), Origin::External("viewer".into())).unwrap();
+    let prj = demo_project();
+    let def = p.view_of(&prj, "cabinets").unwrap();
+    assert_eq!((def.title.as_ref(), def.levels.len(), p.views_of(&prj).len()), ("Cabinets", 2, 1));
+    let idx = openecraft_core::index::Index::build(&prj);
+    let rows = openecraft_view::rows(&prj, &idx, &def).unwrap();
+    assert_eq!((rows.rows.len(), rows.error), (idx.sorted_tags().len(), None));
+}
+
+#[test]
+fn an_external_plugin_with_a_broken_view_is_refused() {
+    let mut p = Plugins::default();
+    let e = p.add(&viewer("device.tag &"), Origin::External("viewer".into())).unwrap_err();
+    assert!(e.contains("viewer") && e.contains("The formula ends too early"), "{e}");
+    assert!(p.list().is_empty() && p.views().next().is_none());
+}

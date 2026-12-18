@@ -22,7 +22,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
-openecraft-core ─► openecraft-view (read-only project views) ─► editor, project-server
+openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, editor, project-server
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
@@ -71,7 +71,10 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
   project server's web page both show: the pages grouped by structure, the devices
   grouped by structure with their places, the icons of the page kinds and the
   serializable `ProjectView` the web page reads. The editor's navigator draws them with
-  egui; nothing in it depends on a window.
+  egui; nothing in it depends on a window. It also evaluates view definitions
+  (`forms::ViewDef`: built-in, of plugins, of the project) to rows and trees and holds the
+  built-in ones (`shipped`); `openecraft-api` registers these and runs views for the
+  command line and the MCP server.
 - `openecraft-web` holds what the web pages of the two servers share: `common.js`
   (texts, requests, language, sign-in, the rights of the session), `access.js` (the
   administration of roles, grants, directories and the grants on one scope),
@@ -234,8 +237,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    entries), `exporters` (the built-in exports as `Exporter` entries), `importers` (the
    built-in importers of project files of other programs as `Importer` entries), `ext`
    (the registry kinds), `cross_select` (what a selection on a page is in the panel layout
-   and back: cross-select mode, Show in schematic; `cross_select::placements`: the
-   placements of a device, roadmap 2.19).
+   and back: cross-select mode, Show in schematic; `cross_select::probe`: the function
+   selected in any view, found in the others by its hidden ID and its placements;
+   `cross_select::placements`: the placements of a device, roadmap 2.19).
 7. Output and exchange formats: `render`, `svg`, `dxf`, `dxf_import`,
    `ref_drawing` (reference drawings: a DXF of another trade under a page or a level,
    its embedded copy, its decoded geometry cached per copy, its placement; drawn by
@@ -282,10 +286,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types and report definitions, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 13, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes and view definitions, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 15, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 8, versions 1 to 7 still read; the files of
+   folder as an `.oecz` archive of version 10, versions 1 to 9 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
    (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
    is not journaled across files yet, unlike the split project's `.oecp-save`);
@@ -596,7 +600,10 @@ on every machine.
 `crates/openecraft-analysis/benches/speed.rs` (no benchmark crate: the median of a few runs of a
 closure) measures opening (read the JSON, build the analysis; and a project folder of the
 project opened as the published builds open it, with the open cache: from its files, which
-writes the cache, from the cache, and saved whole, which writes it again; the benchmark is
+writes the cache, from the cache, a copy with a line drawn on every page from the cache with one page shown, which asserts that the open
+reads no page or graphics file and the page shown one, and prints the memory the open project holds (a
+global allocator that counts only while the project is dropped), and saved whole, which writes it
+again; the benchmark is
 built without a build ID and gives the cache with `store::layout::with_open_cache`), an edit of a symbol with the
 analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end) and
 all built-in checks. Each result has a *target*, the budget above, which is only reported,

@@ -1,7 +1,9 @@
 # English<TAB>Українська – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(усі)
 (no entries)	(немає записів)
+(no part)	(без виробу)
 (no structure)	(без структури)
+(none)	(немає)
 (optional)	(необов’язково)
 --json needs a JSON object	--json потребує об’єкта JSON
 3D	3D
@@ -78,6 +80,7 @@ Catalog	Каталог
 Catalog id	Ідентифікатор каталогу
 Category	Категорія
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категорія; \" / \" розділяє її рівні, напр. Двигуни / Зірка-трикутник
+Centimetre	Сантиметр
 Centre point	Центр
 Centred	По центру
 Certificates	Сертифікати
@@ -290,6 +293,7 @@ Illuminance of the walls	Освітленість стін
 Image	Зображення
 Import	Імпорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Імпортує апаратну конфігурацію ПЛК з AutomationML (напр. експортовану з TIA Portal): станції, модулі, адреси, підмережі, з’єднання портів і коментарі змінних
+Inch	Дюйм
 Incomplete	Не завершено
 Input	Вхід
 Insert after this page (default: at the end)	Вставити після цієї сторінки (за замовчуванням: у кінці)
@@ -388,6 +392,8 @@ Measured at the origin	Виміряно на вводі
 Median {} %	Медіана {} %
 Medium	Середовище
 Metal carriers meeting at a node are connected	Металеві кабельні конструкції, що сходяться у вузлі, з’єднані
+Metre	Метр
+Millimetre	Міліметр
 Minimum digits of the counter (leading zeros)	Мінімальна кількість цифр лічильника (нулі на початку)
 Missing parameter: {}	Відсутній параметр: {}
 Missing value for --{}	Відсутнє значення для --{}
