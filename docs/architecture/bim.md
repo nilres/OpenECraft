@@ -5,7 +5,19 @@ How OpenECraft works with BIM ([ADR 0019](../adr/0019-electrical-discipline-of-b
 
 **In short:** BIM owns the building, OpenECraft owns the electrical logic and the inside of the cabinets. They are
 linked object by object by stable IFC ids and read each other's files instead of exporting and importing copies.
-OpenECraft's own model is shaped so that it maps onto IFC without translation tables. EPLAN exchange is unaffected.
+Each program works alone when the other is not needed; linked, they are as integrated as the job needs. OpenECraft's
+model is not reshaped for IFC: a mapping beside it does the translation. EPLAN exchange is unaffected.
+
+## Alone or together
+
+| Who | Uses | What happens |
+| --- | --- | --- |
+| Panel shop, machine builder | OpenECraft only | No BIM model, no mapping, nothing changes: the project, its rooms and cabinets are OpenECraft's |
+| Building designer | BIM only | Cabinets are placed as generic BIM objects or space reservations (size, clearance, tag); no OpenECraft project is needed |
+| Building project with electrical design | Both, linked | The reservations are filled by OpenECraft cabinets, cables get routed lengths, locations are mapped |
+
+A project links to BIM later without rework: the mapping is added beside the existing model. A BIM model takes an
+OpenECraft cabinet later the same way: the reservation is matched to it.
 
 ## Who owns what
 
@@ -60,9 +72,9 @@ panel replaced in an existing control house).
 
 - **Ids.** Each device, cable, connection, connection point and cabinet has a stable IFC `GlobalId` derived from the
   project identity (#1060) and its object id. Retags and renames (#1132) never change it.
-- **Locations.** Location designations (`+CH1`) are the IFC spatial structure: a location is an `IfcSite`,
-  `IfcBuilding`, `IfcBuildingStorey` or `IfcSpace`, and with a referenced building the location refers to that element
-  by its GlobalId.
+- **Locations.** Location designations (`+CH1`) are made in OpenECraft as in EPLAN and then mapped to the spatial
+  elements of the building (`IfcSite`, `IfcBuilding`, `IfcBuildingStorey`, `IfcSpace`, `IfcZone`) by GlobalId; see
+  the example below.
 - **Properties.** Properties of the schema (2.6) map onto IFC property sets, classified through bSDD.
 
 ## Reading each other's files
@@ -88,24 +100,33 @@ panel replaced in an existing control house).
 | 5 | OpenECraft | Voltage drop, cable schedule and BOM recompute; 3×2.5 mm² fails voltage drop and the check reports it |
 | 6 | BIM moves the tray | The next read updates the length; the change shows as a comparison (2.25) |
 
-## Changes on the OpenECraft side
+## The mapping on the OpenECraft side
 
-So that OpenECraft's model maps onto IFC natively, the foundation items it rests on keep these shapes. Each item's
-plan names the mapping it builds.
+OpenECraft's model keeps the shape that makes it fast for circuits and wiring: EPLAN's structure identifiers,
+functions, definition points and connections. It is not reshaped to fit IFC. The link is a **mapping** beside the
+model: optional fields and tables that are empty in a project without BIM, cost nothing in editing, and are never
+needed to draw a circuit. Where IFC and the electrical model differ, the mapping translates; the model does not
+change. Each foundation item's plan leaves room for its part of the mapping:
 
-| Item | Keeps this shape | IFC counterpart |
+| Item | Mapping it leaves room for | IFC counterpart |
 | --- | --- | --- |
 | #1060 project identity | One project UUID, renewed on Save As | The base of every GlobalId |
-| [2.2](../roadmap/phase-2-object-model.md#2-2) structure identifiers | The location aspect is a tree of site, building, storey, space (and below) | `IfcSite`, `IfcBuilding`, `IfcBuildingStorey`, `IfcSpace` |
-| [2.6](../roadmap/phase-2-object-model.md#2-6) property schema | Each property definition may name its property set, IFC name and bSDD id; units are SI with a display unit | Property sets, `IfcPropertySingleValue`, bSDD |
-| [2.14](../roadmap/phase-2-object-model.md#2-14) overrides | A value's source can be external (a referenced file) and read-only unless overridden on purpose | Values read from the building layer |
-| 2.17 function definitions | Each definition names its IFC entity and predefined type, beside its IEC 81346-2 class | `IfcSwitchingDevice` `CIRCUITBREAKER`, `IfcElectricMotor`, … |
-| [2.43](../roadmap/phase-2-object-model.md#2-43) connection points | The logic attributes direction, signal type and potential type use values that map onto ports | `IfcDistributionPort` (`FlowDirection`, `SystemType`) |
-| F06.12 potentials and signals | A potential or signal can be a system or circuit | `IfcDistributionSystem`, `IfcDistributionCircuit` |
+| [2.2](../roadmap/phase-2-object-model.md#2-2) structure identifiers | Location designations stay OpenECraft's own, made as in EPLAN; each may be mapped to a BIM spatial element by its GlobalId, many to one or one to many | `IfcSite`, `IfcBuilding`, `IfcBuildingStorey`, `IfcSpace`, `IfcZone` |
+| [2.6](../roadmap/phase-2-object-model.md#2-6) property schema | A property definition may name its property set, IFC name and bSDD id | Property sets, `IfcPropertySingleValue`, bSDD |
+| [2.14](../roadmap/phase-2-object-model.md#2-14) overrides | A value's source can be external (a referenced file), read-only unless overridden on purpose | Values read from the building layer |
+| 2.17 function definitions | A definition may name its IFC entity and predefined type, beside its IEC 81346-2 class | `IfcSwitchingDevice` `CIRCUITBREAKER`, `IfcElectricMotor`, … |
+| [2.43](../roadmap/phase-2-object-model.md#2-43) connection points | Direction, signal type and potential type translate to port attributes | `IfcDistributionPort` (`FlowDirection`, `SystemType`) |
+| F06.12 potentials and signals | A potential or signal may be published as a system or circuit | `IfcDistributionSystem`, `IfcDistributionCircuit` |
 | [2.27](../roadmap/phase-2-object-model.md#2-27) routing networks | A network may be read from a referenced file, read-only, instead of drawn | `IfcCableCarrierSegment`, `IfcCableCarrierFitting` |
-| [2.29](../roadmap/phase-2-object-model.md#2-29) lines | Cables, conduits and busbars are segments between ports | `IfcCableSegment`, `IfcRelConnectsPorts` |
+| [2.29](../roadmap/phase-2-object-model.md#2-29) lines | Cables, conduits and busbars publish as segments between ports | `IfcCableSegment`, `IfcRelConnectsPorts` |
 | 2.34 check findings | A finding converts to and from an issue | BCF topics and viewpoints |
-| Parts and 3D layout | A part's model has an envelope and clearance zones (door swing, working space) beside its detailed model | Representations by level of detail |
+| Parts and 3D layout | A part's model may have an envelope and clearance zones (door swing, working space) beside its detailed model | Representations by level of detail |
+
+**Example: locations.** The electrical designer makes `+CH1` (control house) and `+CH1.RR` (relay room) as in EPLAN,
+named for the electrical job. The building model has storey "Level 1" and spaces "101 Relay Room" and
+"102 Battery Room". The mapping says `+CH1.RR` is space 101 and `+CH1` is spaces 101 and 102 together. Renaming
+space 101 in BIM changes nothing in OpenECraft; deleting it shows the mapping of `+CH1.RR` as broken until it is
+mapped again.
 
 ## Asks for the BIM side
 

@@ -44,13 +44,17 @@ EPLAN couples to one BIM tool through its pre-planning interface by exchanging p
 5. **One module for the alpha formats.** The IFCX and IFCCAD reader and writer live in one module of
    `openecraft-formats`, pinned to a profile version, so a change of the alpha formats touches one place.
 6. **EPLAN is unaffected.** The model keeps EPLAN's concepts; the BIM link is an extra layer of ids and read values.
+7. **Each works alone; no compromise.** A panel shop uses OpenECraft without BIM, a building designer places
+   cabinets in BIM without an OpenECraft project; linked, they integrate as far as the job needs. OpenECraft's model
+   is not reshaped for IFC: the link is a mapping beside it, empty without BIM and never needed to draw a circuit.
+   Extra mapping is accepted; slower circuit and wiring design is not.
 
 ## Consequences
 
 - Cable lengths, positions and locations come from BIM where a BIM model exists; buildings drawn in OpenECraft
   ([6.20](../roadmap/phase-6-beyond.md#6-20)) stay for projects without one.
-- Location designations (`+`) map onto the spatial structure of IFC (`IfcBuildingStorey`, `IfcSpace`), so 2.2's
-  structure identifiers are the join on the location side.
+- Location designations (`+`) stay OpenECraft's own, made as in EPLAN, and are mapped to the spatial elements of the
+  building (`IfcBuildingStorey`, `IfcSpace`, `IfcZone`) by GlobalId, many to one or one to many.
 - Graphic objects follow EPLAN's behaviour and the DXF / DWG and IFCCAD fields together
   ([drawing-output.md](../architecture/drawing-output.md#graphic-objects-specified-after-ifccad)), so drawings publish
   to IFCCAD without a second drawing model.
