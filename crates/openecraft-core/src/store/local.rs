@@ -46,7 +46,7 @@ use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::collections::{BTreeMap, VecDeque};
 use std::sync::{Arc, Condvar, Mutex};
 use std::thread::JoinHandle;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 pub mod guest;
 
@@ -181,7 +181,7 @@ struct Published {
     floor: u64,
     txns: VecDeque<(u64, Txn)>,
     /// The last [`Request::Since`] of a guest.
-    seen: Option<Instant>,
+    seen: Option<Duration>,
 }
 
 type Shared = Arc<(Mutex<Published>, Condvar)>;
@@ -190,14 +190,14 @@ type Shared = Arc<(Mutex<Published>, Condvar)>;
 fn since(shared: &Shared, after: u64, epoch: u64, wait: Duration) -> Answer {
     let (lock, published) = &**shared;
     let Ok(mut p) = lock.lock() else { return Answer::Refused(String::new()) };
-    p.seen = Some(Instant::now());
-    let deadline = Instant::now() + wait;
+    p.seen = Some(uptime());
+    let deadline = uptime() + wait;
     loop {
         if p.epoch != epoch || after < p.floor {
             return Answer::Gap { epoch: p.epoch, floor: p.floor };
         }
         let txns: Vec<(u64, Txn)> = p.txns.iter().filter(|(seq, _)| *seq > after).cloned().collect();
-        let left = deadline.saturating_duration_since(Instant::now());
+        let left = deadline.saturating_sub(uptime());
         if !txns.is_empty() || left.is_zero() {
             return Answer::Since { epoch, txns };
         }
@@ -330,8 +330,15 @@ pub(crate) struct Listening {
 }
 
 /// The number of this process; only where there are programs (the host listens on a socket).
-fn process_id() -> u32 {
+pub(crate) fn process_id() -> u32 {
     std::process::id()
+}
+
+/// The time since this program first asked, from std's monotonic clock; only where there are
+/// threads (the waits of the host and the guests it saw), never in the browser.
+pub(crate) fn uptime() -> Duration {
+    static START: std::sync::OnceLock<std::time::Instant> = std::sync::OnceLock::new();
+    START.get_or_init(std::time::Instant::now).elapsed()
 }
 
 impl Host {
@@ -442,7 +449,7 @@ impl Host {
     /// Whether a guest follows the host now: its transactions then reach the disk before it
     /// publishes them, since the guests act on them.
     pub fn has_guests(&self) -> bool {
-        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| at.elapsed() < GUEST_SEEN))
+        self.published.0.lock().is_ok_and(|p| p.seen.is_some_and(|at| uptime().saturating_sub(at) < GUEST_SEEN))
     }
 
     pub fn port(&self) -> u16 {
