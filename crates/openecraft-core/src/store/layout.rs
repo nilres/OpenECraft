@@ -432,6 +432,9 @@ pub struct ProjectFolder {
     pub(crate) cache: CacheFor,
     /// Who writes the open cache: none, the writer of the process (`cache::submit`).
     pub(crate) writer: Option<cache::Writer>,
+    /// The source of the drawings of a read that is not kept (a refresh): its own, so that its
+    /// pages on disk are never loaded by a save of the folder ([`ProjectFolder::graphics`]).
+    graphics: Option<std::sync::Arc<FolderGraphics>>,
     /// Takes the daily backup ([`ProjectFolderStore::without_copies`]).
     backup: bool,
 }
@@ -529,7 +532,7 @@ impl ProjectFolder {
         make_dir(&**fs, dir)?;
         // A project of its own: a new ID, and nothing of the working copy it was.
         let manifest = Manifest { id: new_id(&**fs, dir, &prj.info.name), standards: vec!["general".into()], ..Default::default() };
-        let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, writer: None };
+        let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, writer: None, graphics: None };
         folder.save(&prj.as_new_project())?;
         ProjectFolder::open_in(fs, manifest_path)
     }
@@ -554,7 +557,7 @@ impl ProjectFolder {
         if data.layout > FOLDER_LAYOUT || data.layout == DB_LAYOUT {
             return Err(crate::error_kind::coded(crate::error_kind::ErrorKind::NeedsUpgrade, tr_fmt!("The project was written by a newer version (file layout {})", data.layout)));
         }
-        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: CacheFor::opened(), backup: true, writer: None })
+        Ok(ProjectFolder { fs: fs.clone(), manifest_path: manifest.to_path_buf(), manifest: data, cache: CacheFor::opened(), backup: true, writer: None, graphics: None })
     }
 
     /// The manifest on disk: none when there is none, an error when it is damaged or
@@ -696,7 +699,7 @@ impl ProjectFolder {
         // Handed to the writer (none: written at once, with this result).
         let written = match (clock, encoded) {
             // Sections of the files as they stand, which need not be normalised: no index.
-            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, Vec::new(), &seen, made),
+            (Some((_, made)), Some(encoded)) if !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, encoded, Vec::new(), loaded.project.clone(), &seen, made),
             _ => {
                 unmake();
                 Some(Ok(false))
@@ -736,10 +739,12 @@ impl ProjectFolder {
         // time taken, or without a time, hashed at every open) is not written again.
         let resolution = stamps::resolution(listed.iter().map(|file| &file.stat));
         let helps = |old: &Stamp, new: &Stamp| Stamp { taken: None, ..old.clone() } != Stamp { taken: None, ..new.clone() } || (old.racy(resolution) && !new.racy(resolution));
-        if taken.is_some() && before.iter().any(|(rel, stamp)| now.get(*rel).is_some_and(|new| helps(stamp, new))) {
+        // A cache of a build before this one does not know the drawings: written again with them.
+        let learned = write && drawn != cached.files.drawings;
+        if taken.is_some() && (learned || before.iter().any(|(rel, stamp)| now.get(*rel).is_some_and(|new| helps(stamp, new)))) {
             let mut stamps = now.clone();
             stamps.extend(cached.files.stamps.iter().filter(|(rel, _)| rel.starts_with(&documents)).map(|(rel, s)| (rel.clone(), s.clone())));
-            let files = cache::Files { stamps, sha256: cached.files.sha256.clone(), documents: BTreeSet::new() };
+            let files = cache::Files { stamps, sha256: cached.files.sha256.clone(), documents: BTreeSet::new(), drawings: drawn.clone() };
             let (fs, dir, ctx) = (self.fs.clone(), dir.to_path_buf(), ctx.clone());
             self.hand_over(move |stop| {
                 let restamped = cached.restamp(&*fs, &dir, &ctx, FOLDER_LAYOUT, files, stop);
@@ -768,7 +773,8 @@ impl ProjectFolder {
     /// (another layout or format, a page file with its graphics or not named by its page, an
     /// embedded file of another name), is an error: the files are read as without a cache,
     /// which refuses the markers as before. With the time `taken` (`write`) the cache is
-    /// written anew with the sections taken. `on_disk`: the drawings stay on disk (`drawn`).
+    /// written anew with the sections taken. `on_disk`: the drawings stay on disk
+    /// ([`ProjectFolder::put_on_disk`]).
     fn patched(&self, ctx: &Context, cached: &cache::Cached, now: Table, changed: &BTreeSet<String>, taken: Option<std::time::SystemTime>, on_disk: bool) -> Result<(Loaded, Seen), String> {
         const PAGES: &str = "pages/";
         let (dir, fs) = (self.dir(), &*self.fs);
@@ -859,7 +865,7 @@ impl ProjectFolder {
             seen.name(format!("{DOCUMENTS}/{name}"));
         }
         if taken.is_some() {
-            let files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents };
+            let files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents, drawings: drawn };
             // The indexes none of the changed files feeds hold still.
             let fed: BTreeSet<String> = changed.iter().map(|rel| (*rel).clone()).collect();
             let kept = storage::indexes::kept(cached.indexes(), &fed);
@@ -889,11 +895,12 @@ impl ProjectFolder {
     }
 
     /// Writes the open cache of the sections `encoded` of the files `seen`, read with stamps of a
-    /// time, with the open-time indexes `built`; `made`: `.cache/` was made for it and goes again when no cache is written.
-    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, seen: &Seen, made: bool) -> Option<Result<bool, String>> {
-        let files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new() };
-        let (fs, dir, ctx) = (self.fs.clone(), self.dir().to_path_buf(), ctx.clone());
+    /// time, with the open-time indexes `built` and the drawings of `prj`; `made`: `.cache/` was made for it and goes again when no cache is written.
+    fn write_cache(&self, ctx: &Context, encoded: sections::Encoded, built: Vec<(String, Vec<u8>)>, prj: Project, seen: &Seen, made: bool) -> Option<Result<bool, String>> {
+        let mut files = cache::Files { stamps: seen.stamps.clone(), sha256: seen.sha256.clone(), documents: BTreeSet::new(), drawings: BTreeMap::new() };
+        let (fs, dir, ctx, source) = (self.fs.clone(), self.dir().to_path_buf(), ctx.clone(), self.graphics());
         self.hand_over(move |stop| {
+            files.drawings = source.drawings(&prj, &files.stamps);
             let written = cache::write(&*fs, &dir, &ctx, FOLDER_LAYOUT, encoded, built, files, stop);
             cache::log(&dir, &format!("written: {written:?}"));
             // A write that stopped leaves `.cache/` to the newer one, which may have begun in it.
@@ -925,6 +932,9 @@ impl ProjectFolder {
         // whether to stop: a newer write of the folder handed out meanwhile still wins.
         let kept = cache::Writer::within();
         folder.writer = Some(kept.clone());
+        // The project it reads is held while its cache is written, never kept: its pages on
+        // disk are not those a save of the folder loads first (`FolderGraphics::keep`).
+        folder.graphics = Some(folder.new_graphics());
         Some(cache::Write::new(&*self.fs, self.dir(), move |stop| {
             if stop() {
                 return Err(cache::STOPPED.into());
@@ -1024,7 +1034,7 @@ impl ProjectFolder {
             }
             (project, conversion) = storage::join(&files).map_err(name_damaged)?;
         }
-        let drawn: BTreeMap<u64, (String, Vec<u8>)> = drawn.into_iter().map(|(id, content)| (id, (seen.stamps.get(&storage::graphics::path(id)).map(|s| s.hash.clone()).unwrap_or_default(), content))).collect();
+        let drawn = cache::Drawn::all_of(drawn.into_iter().map(|(id, content)| (id, (seen.stamps.get(&storage::graphics::path(id)).map(|s| s.hash.clone()).unwrap_or_default(), content))).collect());
         self.put_on_disk(&mut project, &drawn);
         let encoded = if taken.is_some() && named_as_now { sections::of_files(files, &project) } else { None };
         Ok(((Loaded { project, conversion, changed }, seen), encoded))
@@ -1299,8 +1309,8 @@ impl ProjectFolder {
         // The open cache shows the folder as this save left it: not when files of another
         // program stayed, nor a file of the project that could not be removed.
         if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
-            let (fs, dir, seen) = (self.fs.clone(), dir.to_path_buf(), seen.clone());
-            self.hand_over(move |stop| write_saved(&*fs, &dir, &ctx, prj, seen, stop));
+            let (fs, dir, seen, source) = (self.fs.clone(), dir.to_path_buf(), seen.clone(), self.graphics());
+            self.hand_over(move |stop| write_saved(&*fs, &dir, &ctx, prj, seen, &source, stop));
         }
         remember(self.key(), seen);
         Ok(saved)
@@ -2050,12 +2060,13 @@ fn remember(manifest: Key, seen: Seen) {
 /// stamped again with it ([`restamp`]), so that a file another program changed since keeps
 /// the stamp of the save and is read by the next open. `.cache/` made for it goes again when
 /// no cache is written.
-fn write_saved(fs: &dyn FileSystem, dir: &Path, ctx: &Context, mut prj: Project, mut seen: Seen, stop: &dyn Fn() -> bool) -> Result<bool, String> {
+fn write_saved(fs: &dyn FileSystem, dir: &Path, ctx: &Context, mut prj: Project, mut seen: Seen, source: &std::sync::Arc<FolderGraphics>, stop: &dyn Fn() -> bool) -> Result<bool, String> {
     let clock = cache::clock(fs, dir);
     if let Some((taken, _)) = clock {
         restamp(fs, dir, &mut seen, taken);
     }
-    let files = cache::Files { stamps: seen.stamps, sha256: seen.sha256, documents: BTreeSet::new() };
+    let drawings = source.drawings(&prj, &seen.stamps);
+    let files = cache::Files { stamps: seen.stamps, sha256: seen.sha256, documents: BTreeSet::new(), drawings };
     // The files were written from this project: its sections are theirs, and so are its
     // open-time indexes.
     let written = sections::encode(&mut prj, cache::CODEC).and_then(|encoded| encoded.map_or(Ok(false), |encoded| cache::write(fs, dir, ctx, FOLDER_LAYOUT, encoded, storage::indexes::build(&prj), files, stop)));
