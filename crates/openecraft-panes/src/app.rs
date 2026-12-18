@@ -59,6 +59,7 @@ pub mod compare_ui;
 pub mod import_preview_ui;
 pub mod library_items_ui;
 pub mod replay_ui;
+pub mod library_sync_ui;
 pub mod engineering;
 pub mod field_ui;
 pub mod form_layout_ui;

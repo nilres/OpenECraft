@@ -10,8 +10,6 @@
 (included)	(sisältyy)
 (no cable highlighted)	(ei korostettua kaapelia)
 (no category)	(ei luokkaa)
-(no part)	(ei osaa)
-(none)	(ei mitään)
 (project default)	(projektin oletus)
 (repairable)	(korjattavissa)
 (set, type to replace)	(asetettu, kirjoita korvataksesi)
@@ -203,6 +201,7 @@ Align	Tasaa
 Aligned	Kohdistettu
 Alignment	Tasaus
 All	Kaikki
+All bodies	Kaikki kappaleet
 All connections take the values of their connection definition points	Kaikki yhteydet saavat yhteyden määrityspisteidensä arvot
 All devices are numbered already.	Kaikki laitteet on jo numeroitu.
 All devices between these heights (11.2.1); 0 … 0 switches the check off	Kaikki laitteet näiden korkeuksien välillä (11.2.1); 0 … 0 poistaa tarkistuksen käytöstä
@@ -554,6 +553,7 @@ Closed {} on the project server	{} suljettu projektipalvelimella
 Closes OpenECraft, installs the downloaded update and starts it again	Sulkee OpenECraftin, asentaa ladatun päivityksen ja käynnistää sen uudelleen
 Closes the project, asking to save unsaved changes, and shows the welcome page	Sulkee projektin, kysyy tallennetaanko tallentamattomat muutokset ja näyttää aloitussivun
 Cloudflare Access: {}	Cloudflare Access: {}
+Coarse	Karkea
 Code step	Koodivaihe
 Codes of the classes	Luokkien tunnukset
 Codes of the structure management	Rakennetunnusten hallinnan koodit
@@ -634,6 +634,7 @@ Control points: {}	Ohjauspisteet: {}
 Cooling estimate (IEC 60890)	Jäähdytysarvio (IEC 60890)
 Coordinate reference system	Koordinaattijärjestelmä
 Coordinates	Koordinaatit
+Coordinates from the base point of the page	Koordinaatit sivun peruspisteestä
 Coordinates in grid units	Koordinaatit ruudukon yksiköissä
 Copied project folder	Kopioitu projektikansio
 Copied the project to {}	Projekti kopioitiin kohteeseen {}
@@ -663,6 +664,7 @@ Copy…	Kopioi…
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
+Corner {}	Kulma {}
 Corner: two wires at a right angle; with Auto-connect on, connection points facing its arms are wired to it	Kulma: kaksi johdinta suorassa kulmassa; automaattisen kytkennän ollessa päällä sen haaroja vastapäätä olevat liitäntäpisteet johdotetaan siihen
 Correct the element in its field, or switch to the Text tab to drop it.	Korjaa elementti sen kentässä tai hylkää se siirtymällä Teksti-välilehdelle.
 Could not save the sign-in preference on this device.	Kirjautumisasetusta ei voitu tallentaa tälle laitteelle.
@@ -994,7 +996,10 @@ Enclosures (+CAB1), devices (-M1) and machine locations (+M1) at the nodes	Kotel
 Enclosures and rooms	Kotelot ja tilat
 Enclosures, devices to place and placed devices	Kaapit, sijoitettavat ja sijoitetut laitteet
 End	Loppu
+End angle	Loppukulma
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Päätypidikkeet ja päätylevyt riviliitinosien teknisistä tiedoista (End bracket, End plate)
+End of the arc	Kaaren loppu
+End point	Loppupiste
 Ends the shared session; the project with your changes stays open as a local recovery copy, Save saves it to a file	Päättää jaetun istunnon; projekti muutoksineen jää auki paikallisena palautuskopiona, Tallenna tallentaa sen tiedostoon
 Enter a user name and a valid HTTP or HTTPS server address to remember this sign-in.	Anna käyttäjänimi ja kelvollinen HTTP- tai HTTPS-palvelinosoite, jotta kirjautuminen voidaan muistaa.
 Enter a user name: other users see it on your locks.	Kirjoita käyttäjänimi: muut käyttäjät näkevät sen lukituksissasi.
@@ -1088,6 +1093,7 @@ Find and replace in the whole project	Etsi ja korvaa koko projektissa
 Find results	Hakutulokset
 Finds the Vault items of the project parts by item number or Part Number property and shows the changes of item ID, revision and lifecycle state for review	Etsii projektin osien Vault-nimikkeet nimikenumeron tai ominaisuuden Part Number perusteella ja näyttää nimikkeen ID:n, revision ja elinkaaren tilan muutokset tarkistettaviksi
 Find…	Etsi…
+Fine	Tarkka
 Finish a wire, polyline, polygon or wall	Lopeta johdin, murtoviiva, monikulmio tai seinä
 Finish or cancel the drawing, then back to selecting	Lopeta tai peruuta piirtäminen ja palaa valintaan
 Finished changes of a project opened from the project server are saved to it by themselves; input under way is saved once it is finished. Locks are kept. Save (Ctrl+S) still saves at once.	Projektipalvelimelta avatun projektin valmiit muutokset tallentuvat sinne itsestään; kesken oleva syöttö tallennetaan, kun se on valmis. Lukitukset säilyvät. Tallenna (Ctrl+S) tallentaa edelleen heti.
@@ -1313,6 +1319,7 @@ Import favorites…	Tuo suosikit…
 Import into the parts database	Tuo osatietokantaan
 Import library…	Tuo kirjasto…
 Import macros…	Tuo makroja…
+Import of 3D data	3D-tietojen tuonti
 Import page templates…	Tuo sivumalleja…
 Import parts (CSV / JSON)…	Tuo osia (CSV / JSON)…
 Import parts…	Tuo osia…
@@ -1367,6 +1374,7 @@ Insert page	Lisää sivu
 Insert placeholder…	Lisää paikkamerkki…
 Insert with	Lisää käyttäen
 Inserted {}	Liitetty {}
+Inserts a point in the middle of the segment	Lisää pisteen segmentin keskelle
 Inside temperature	Sisälämpötila
 Inside without cooling	Sisällä ilman jäähdytystä
 Install OpenECraft {}	Asenna OpenECraft {}
@@ -1836,6 +1844,7 @@ None – editing a page or the project data locks it.	Ei mitään – sivun tai 
 None: it stays dark	Ei mitään: se pysyy pimeänä
 None: no daylight comes into the room	Ei mitään: tilaan ei tule päivänvaloa
 None: the room is calculated empty	Ei mitään: tila lasketaan tyhjänä
+Normal	Normaali
 Not a page template file: {}	Ei sivumallitiedosto: {}
 Not a point: type x y, @dx dy, @length<angle or !x y	Ei piste: kirjoita x y, @dx dy, @pituus<kulma tai !x y
 Not a symbol library: {}	Ei symbolikirjasto: {}
@@ -1908,6 +1917,7 @@ Only messages of the current page	Vain nykyisen sivun ilmoitukset
 Only on pages of these types (none ticked: on all)	Vain näiden tyyppien sivuilla (ei valintaa: kaikilla)
 Only parts whose function template provides the device's main function	Vain osat, joiden toimintomalli tarjoaa laitteen päätoiminnon
 Only rows that pass all filters are shown	Vain rivit, jotka läpäisevät kaikki suodattimet, näytetään
+Only the largest body	Vain suurin kappale
 Only when filled	Vain kun täytetty
 Only while the messages are of an earlier state and the project as it is now is analysed	Vain kun ilmoitukset ovat aiemmasta tilasta ja projekti nykyisessä muodossaan on analysoitu
 Open a specific project	Avaa tietty projekti
@@ -2172,6 +2182,8 @@ Plugin commands	Laajennusten komennot
 Plugin panes	Laajennusten ruudut
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Laajennukset lisäävät komentoja, tarkistuksia, raportteja ja vientejä. Ulkoiset laajennukset ladataan ympäristömuuttujan {} kansioista (yksi alikansio, jossa plugin.json, kutakin laajennusta kohden).
 Plus and minus leads from the modules to the inverter	Plus- ja miinusjohtimet moduuleilta vaihtosuuntaajalle
+Point	Piste
+Point {}	Piste {}
 Points	Pisteet
 Points of the centre line	Keskilinjan pisteet
 Polygon	Monikulmio
@@ -2362,6 +2374,7 @@ Remove {} old marks	Poista {} vanhaa merkintää
 Removes the definitions no page or device uses	Poistaa määritykset, joita mikään sivu tai laite ei käytä
 Removes the mounting plane with everything mounted on it	Poistaa asennustason ja kaiken siihen asennetun
 Removes the option; its content stays in the project	Poistaa vaihtoehdon; sen sisältö jää projektiin
+Removes the point	Poistaa pisteen
 Removing the saved sign-in…	Poistetaan tallennettua kirjautumista…
 Rename	Nimeä uudelleen
 Rename device	Nimeä laite uudelleen
@@ -2597,6 +2610,7 @@ Section, exploded view and dimensions below belong to view 1.	Alla oleva leikkau
 Sector	Sektori
 See-through PV modules	Läpinäkyvät aurinkopaneelit
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Nähtynä liitinpinnoilta; värit ovat nastojen johtimien ja kaapelijohtimien värit.
+Segment table	Segmenttitaulukko
 Segment {}	Segmentti {}
 Segment {} shares its id with another segment and cannot be changed here	Segmentillä {} on sama tunnus kuin toisella segmentillä, eikä sitä voi muuttaa tässä
 Segments	Osuudet
@@ -2807,9 +2821,12 @@ Standoff height	Välikekorkeus
 Star a command in Plugin commands to pin it here	Kiinnitä komento tähän tähdellä kohdassa Laajennusten komennot
 Star: the first point refers to all, the others to it	Tähti: ensimmäinen kohta viittaa kaikkiin, muut siihen
 Start again when the page structure changes	Aloita alusta, kun sivun rakenne muuttuu
+Start angle	Alkukulma
 Start at	Aloita kohdasta
 Start byte	Aloitustavu
 Start of a move: Keep connections the other way round	Siirron alku: Säilytä liitännät päinvastoin
+Start of the arc	Kaaren alku
+Start point	Alkupiste
 Starts the simulation of the project at rest, again ends it; while it runs the pages cannot be edited	Käynnistää projektin simulaation lepotilasta, uudelleen valittuna lopettaa sen; kun se on käynnissä, sivuja ei voi muokata
 Station	Asema
 Stations and racks	Asemat ja telineet
@@ -3451,7 +3468,9 @@ Writes the program into the project; a running simulation starts at rest with it
 Writes the saved workspaces to a file for another computer	Kirjoittaa tallennetut työtilat tiedostoon toista tietokonetta varten
 Writing the cache of the project folder	Kirjoitetaan projektikansion välimuistia
 Writing…	Kirjoittaa…
+X axis	X-akseli
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
+Y axis	Y-akseli
 YYYY-MM-DD	VVVV-KK-PP
 Year	Vuosi
 Year of weather of {} read	Säävuosi {} luettu
@@ -3464,6 +3483,7 @@ Your unsaved changes of it are taken back	Siihen tekemäsi tallentamattomat muut
 Your version of {}	Versiosi ajalta {}
 Your version taken over: {}. Save to store it on the project server.	Versiosi otettu käyttöön: {}. Tallenna se projektipalvelimelle.
 Your versions of changes that were replaced by the version on the project server. They stay here until you discard them.	Versiosi muutoksista, jotka korvattiin projektipalvelimen versiolla. Ne säilyvät täällä, kunnes hylkäät ne.
+Z axis	Z-akseli
 Zoom	Zoomaus
 Zoom in in the 3D view (held)	Lähennä 3D-näkymää (pidä painettuna)
 Zoom out in the 3D view (held)	Loitonna 3D-näkymää (pidä painettuna)
