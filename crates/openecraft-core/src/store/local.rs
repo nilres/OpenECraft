@@ -243,6 +243,11 @@ pub struct Host {
     key: String,
 }
 
+/// The number of this process; only where there are programs (the host listens on a socket).
+fn process_id() -> u32 {
+    std::process::id()
+}
+
 impl Host {
     /// Hosts the project folder `project_dir` for the journal of `client` and `session`,
     /// whose last line has the number `seq`; none when another program hosts it (holds
@@ -261,7 +266,7 @@ impl Host {
         let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0))?;
         let port = listener.local_addr()?.port();
         let key = format!("{:016x}{:016x}", uuid::random(), uuid::random());
-        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: std::process::id() };
+        let announced = Announcement { v: VERSION, port, key: key.clone(), client, session: session.to_string(), app: app.to_string(), pid: process_id() };
         let dir = project_dir.join(SESSION_DIR);
         fs.create_dir_all(&dir)?;
         let file = dir.join(LOCAL_FILE);
