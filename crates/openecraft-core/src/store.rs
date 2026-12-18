@@ -7,7 +7,8 @@
 //! [`conformance`] suite.
 
 use crate::archive::Conversion;
-use crate::changes::{ChangeSet, Input};
+use crate::changes::{ChangeSet, Input, TouchedRows};
+use crate::engine::FieldValue;
 use crate::fsys::{self, Fs};
 use crate::model::{Page, Project, FORMAT, NEWEST_FORMAT};
 use crate::storage::{self, folder, Files};
@@ -19,12 +20,16 @@ pub mod cache;
 pub mod conformance;
 pub mod fold;
 pub mod history;
+pub mod journal_history;
 pub mod integrity;
 pub mod journal;
 pub mod layout;
+pub mod lease;
 pub mod library_sync;
+pub mod local;
 pub mod parts_index;
 pub mod replay;
+pub mod share;
 
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
@@ -182,16 +187,46 @@ impl Changeset {
         Ok(Changeset::assemble(old, new, changed, &kept, before, present))
     }
 
-    /// [`Changeset::between_in`] after operations that changed the inputs `set` since the store
-    /// held `old` (a fold of the operation journal, plan 3.26 PR 2): only the pages they touched
-    /// are compared and written, and only those pages and the fields that differ of `old` are
-    /// split to find the files that go, so the cost follows what changed, not the project. The
-    /// whole project is compared when `set` does not name the pages ([`touched_pages`]).
-    pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, present: storage::Present) -> Result<Changeset, String> {
-        let Some(pages) = touched_pages(old, new, set) else { return Changeset::between_in(Some(old), new, false, present) };
-        let (changed, kept) = storage::split_touched_in(new, old, &pages, present)?;
-        let fields = storage::other_fields(new, old);
-        let before = storage::split_scope(old, &pages, &fields, present)?;
+    /// [`Changeset::between_in`] after operations that changed the inputs `set` and the rows
+    /// `rows` since the store held `old` (a fold of the operation journal, plan 3.26 PR 2 and
+    /// PR 6): only the pages they touched, the fields they named and the device rows they named
+    /// are compared and written, and only those of `old` are split to find the files that go,
+    /// so the cost follows what changed, not the project. The whole project is compared when
+    /// `set` does not name the pages ([`touched_pages`]) or a project lacks ids of its devices;
+    /// every field when `set` names something that is no field ([`named_fields`]); the device
+    /// table whole when `rows` does not name its rows or a file of a row is not its own
+    /// ([`device_rows`]).
+    pub fn touched_in(old: &Project, new: &Project, set: &ChangeSet, rows: &TouchedRows, present: storage::Present) -> Result<Changeset, String> {
+        let between = || Changeset::between_in(Some(old), new, false, present);
+        let Some(mut pages) = touched_pages(old, new, set) else { return between() };
+        // A device or a cable that got another name settles the texts bound to it at the end of the
+        // step (`Project::settle_device_refs`): on pages and in fields that no op names.
+        let retagged = retagged(old, new, set);
+        if retagged {
+            let was: std::collections::HashMap<u64, &Page> = old.pages.iter().map(|pg| (pg.id, pg)).collect();
+            pages.extend(new.pages.iter().filter(|pg| was.get(&pg.id).is_none_or(|was| *was != *pg)).map(|pg| pg.id));
+        }
+        let mut scope = storage::Scope { pages, ..Default::default() };
+        scope.fields = Some(match named_fields(set).map(|named| if retagged { storage::rule_fields().collect() } else { named }) {
+            Some(mut named) => {
+                // The device table not split by its rows is compared whole (cheap beside its files):
+                // a row changed beside the ops is written all the same.
+                if !named.contains(&"devices") {
+                    named.push("devices");
+                }
+                if let Some(tags) = device_rows(old, new, rows, present).filter(|tags| !tags.is_empty()) {
+                    scope.rows.insert("devices", tags);
+                }
+                named.into_iter().filter(|field| !scope.rows.contains_key(field) && !storage::same_field(new, old, field)).collect()
+            }
+            None => storage::other_fields(new, old),
+        });
+        let (changed, kept) = storage::split_touched_in(new, old, &scope, present)?;
+        let (before, old_kept) = storage::split_scope(old, &scope, present)?;
+        // Ids given for the files change rows and fields that no operation named.
+        if kept.ids_given() || old_kept.ids_given() {
+            return between();
+        }
         Ok(Changeset::assemble(Some(old), new, changed, &kept, before, present))
     }
 
@@ -256,6 +291,73 @@ pub fn touched_pages(old: &Project, new: &Project, set: &ChangeSet) -> Option<BT
     Some(pages)
 }
 
+/// The fields with a rule (`storage`) that operations which changed `set` may have changed: the
+/// panel layout for its inputs, the fields its areas name. The pages are not among them, nor the
+/// fields kept in the index, which every changeset writes. None when an area names no field of
+/// the project: every field is compared then.
+pub fn named_fields(set: &ChangeSet) -> Option<Vec<&'static str>> {
+    let mut fields = BTreeSet::new();
+    for input in set.iter() {
+        match input {
+            Input::Page(_) | Input::Pages => {}
+            Input::Layout | Input::Enclosure(_) => {
+                fields.insert("layout");
+            }
+            Input::Area(area) => match storage::rule_fields().find(|field| *field == area) {
+                Some(field) => {
+                    fields.insert(field);
+                }
+                None if FieldValue::NAMES.contains(&area) => {}
+                None => return None,
+            },
+            Input::All => return None,
+        }
+    }
+    Some(fields.into_iter().collect())
+}
+
+/// Whether a device (`Project::names`) or a cable that both projects hold under one id has another
+/// tag in `new`, as far as `set` names the tables: the texts bound to it follow without an op.
+fn retagged(old: &Project, new: &Project, set: &ChangeSet) -> bool {
+    let names = set.contains(Input::Area("names")) && new.names.values().any(|id| old.names.tag_of(*id).is_some_and(|was| Some(was) != new.names.tag_of(*id)));
+    let cables = set.contains(Input::Area("cables")) && {
+        let was: std::collections::HashSet<(u64, &str)> = old.cables.iter().map(|c| (c.id, c.tag.as_str())).collect();
+        let ids: BTreeSet<u64> = old.cables.iter().map(|c| c.id).collect();
+        new.cables.iter().any(|c| ids.contains(&c.id) && !was.contains(&(c.id, c.tag.as_str())))
+    };
+    names || cables
+}
+
+/// The device rows the operations that changed `rows` touched between `old` and `new`, which a
+/// fold splits alone; none when the table is to be split whole: the rows are not known, a row they
+/// do not name differs, the store
+/// holds the table as one file, or a row touched would not get a file of its own (two tags of one
+/// file name, `storage::row_path`).
+fn device_rows(old: &Project, new: &Project, rows: &TouchedRows, present: storage::Present) -> Option<BTreeSet<String>> {
+    let tags = rows.keys("devices")?;
+    if tags.is_empty() {
+        return Some(BTreeSet::new());
+    }
+    // The rows no operation named are those of `old` (a row changed beside the ops: the table whole).
+    let untouched = |(tag, _): &(&String, &crate::model::DeviceData)| !tags.contains(*tag);
+    if !old.devices.iter().filter(untouched).eq(new.devices.iter().filter(untouched)) {
+        return None;
+    }
+    if present("data/devices.json") {
+        return None;
+    }
+    let mut paths = BTreeSet::new();
+    for tag in tags {
+        let path = storage::row_path("devices", tag);
+        // A tag added whose file another tag has already, or two tags touched of one file.
+        let added = new.devices.contains_key(tag.as_str()) && !old.devices.contains_key(tag.as_str());
+        if !paths.insert(path.clone()) || (added && present(&path)) {
+            return None;
+        }
+    }
+    Some(tags.clone())
+}
+
 pub trait ProjectStore {
     /// The stored project.
     fn load(&self) -> Result<Loaded, String>;
@@ -289,9 +391,9 @@ pub trait ProjectStore {
     }
 
     /// [`Changeset::touched_in`] for this store: the changes of operations that changed the
-    /// inputs `set` since the store held `old`.
-    fn touched(&self, old: &Project, new: &Project, set: &ChangeSet) -> Result<Changeset, String> {
-        Changeset::touched_in(old, new, set, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
+    /// inputs `set` and the rows `rows` since the store held `old`.
+    fn touched(&self, old: &Project, new: &Project, set: &ChangeSet, rows: &TouchedRows) -> Result<Changeset, String> {
+        Changeset::touched_in(old, new, set, rows, &|path| self.read_file(path).is_ok_and(|file| file.is_some()))
     }
 
     /// Whether the files of the store are of an older layout or format, or name other rows than `base`

@@ -3,7 +3,7 @@
 //! top-level fields of the project as coarse areas. Found from the patch of the
 //! transaction, the one diff of the engine; no analysis reads it yet.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use openecraft_query::Key;
 
@@ -247,3 +247,89 @@ fn layout(a: &Layout, b: &Layout, out: &mut BTreeSet<Input>) {
         out.insert(Input::Layout);
     }
 }
+
+/// The tables whose rows a store splits and writes by key (`storage`, plan 3.26 PR 6).
+const KEYED: &[&str] = &["devices"];
+
+/// The rows of keyed tables that operations changed, by key, beside a [`ChangeSet`]: a store
+/// splits and writes those rows only. A table changed whole (a field set, a patch, a project
+/// replaced) has no keys.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct TouchedRows {
+    /// By table: the keys of the rows changed, `None` when the table changed whole.
+    rows: BTreeMap<&'static str, Option<BTreeSet<String>>>,
+    /// Every table changed whole.
+    all: bool,
+}
+
+impl TouchedRows {
+    /// Every table changed whole: the rows are not known.
+    pub fn all() -> TouchedRows {
+        TouchedRows { all: true, ..Default::default() }
+    }
+
+    /// The rows `ops` changed.
+    pub fn of_ops(ops: &[Op]) -> TouchedRows {
+        let mut rows = TouchedRows::default();
+        for op in ops {
+            match op {
+                Op::Rebase(p) => rows.extend(&TouchedRows::of_patch(p)),
+                Op::ReplaceProject => return TouchedRows::all(),
+                Op::Typed(TypedOp::Device { tag, .. } | TypedOp::DeviceId { tag, .. }) => rows.key("devices", tag),
+                Op::Typed(TypedOp::RenameDevice { before, after, .. }) => {
+                    rows.key("devices", before);
+                    rows.key("devices", after);
+                }
+                Op::Typed(TypedOp::SetField { after, .. }) => rows.whole(after.name()),
+                Op::Typed(_) => {}
+            }
+        }
+        rows
+    }
+
+    /// The tables `patch` changed, whole.
+    pub fn of_patch(patch: &Patch) -> TouchedRows {
+        let mut rows = TouchedRows::default();
+        patch.changes.iter().for_each(|c| rows.whole(c.field()));
+        rows
+    }
+
+    fn key(&mut self, table: &'static str, key: &str) {
+        if let Some(keys) = self.rows.entry(table).or_insert_with(|| Some(BTreeSet::new())) {
+            keys.insert(key.to_string());
+        }
+    }
+
+    fn whole(&mut self, field: &str) {
+        if let Some(table) = KEYED.iter().find(|t| **t == field) {
+            self.rows.insert(*table, None);
+        }
+    }
+
+    /// Adds the rows of `other`; a table changed whole stays so.
+    pub fn extend(&mut self, other: &TouchedRows) {
+        self.all |= other.all;
+        for (table, keys) in &other.rows {
+            match (self.rows.entry(*table).or_insert_with(|| Some(BTreeSet::new())), keys) {
+                (Some(mine), Some(theirs)) => mine.extend(theirs.iter().cloned()),
+                (mine, _) => *mine = None,
+            }
+        }
+    }
+
+    /// The keys of the rows of the keyed `table` that changed when keyed operations alone changed it
+    /// (empty: none changed); `None` when it changed whole, its rows are not known or it is no keyed table.
+    pub fn keys(&self, table: &str) -> Option<&BTreeSet<String>> {
+        static NONE: BTreeSet<String> = BTreeSet::new();
+        if self.all || !KEYED.contains(&table) {
+            return None;
+        }
+        match self.rows.get(table) {
+            Some(keys) => keys.as_ref(),
+            None => Some(&NONE),
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -43,8 +43,22 @@ pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<Folded> {
 /// The JSON of [`HASHES`] for the files `seen` (files known by name only, without a hash,
 /// left out).
 pub fn hashes_json(seen: &Folded) -> String {
-    let known = |hashes: &BTreeMap<String, String>| hashes.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
-    serde_json::to_string_pretty(&Folded { hashes: known(&seen.hashes), blake3: known(&seen.blake3) }).unwrap_or_default() + "\n"
+    hashes_json_of(&seen.hashes, &seen.blake3)
+}
+
+/// [`hashes_json`] of the hashes `sha256` and `blake3` as they are held, without a copy of them: the same bytes.
+pub fn hashes_json_of<'a>(sha256: impl IntoIterator<Item = (&'a String, &'a String)>, blake3: impl IntoIterator<Item = (&'a String, &'a String)>) -> String {
+    /// [`Folded`] borrowed: the same fields in the same order.
+    #[derive(Serialize)]
+    struct FoldedRef<'a> {
+        hashes: BTreeMap<&'a str, &'a str>,
+        #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+        blake3: BTreeMap<&'a str, &'a str>,
+    }
+    fn known<'a>(hashes: impl IntoIterator<Item = (&'a String, &'a String)>) -> BTreeMap<&'a str, &'a str> {
+        hashes.into_iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.as_str(), h.as_str())).collect()
+    }
+    serde_json::to_string_pretty(&FoldedRef { hashes: known(sha256), blake3: known(blake3) }).unwrap_or_default() + "\n"
 }
 
 /// The files of `read` whose hash is not the recorded one, and recorded files that are

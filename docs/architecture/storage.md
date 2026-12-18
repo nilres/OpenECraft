@@ -767,7 +767,121 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
   at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
-  `take_replayed`), and a project restored with unsaved changes does not replay.
+  `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
+  discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
+  replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
+  never those of another client, nor the steps of other programs the session had confirmed (PR 5).
+  Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
+  (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
+  each line, in the order of their numbers; a line at or below the highest number of its segment is there already
+  (a repeat after a crash), and a torn last line is cut before the next lines. Each history segment is flushed
+  before the journal segment goes; a history that cannot be written keeps the journal segment. The first line of a
+  segment is its header: the segments of the same client it follows, those with lines no other segment follows
+  (one, several after a merge of branches), each with the length of its whole lines then and their BLAKE3 hash, so
+  a segment may grow after another followed it and the segments form a graph, as commits do. `history::check`
+  names a followed segment that is missing or changed (also by converted line ends), a header or a line that
+  cannot be read; `history::ordered` rebuilds the order of the lines of all clients (a segment after the lines it
+  saw of those it follows, others by their numbers). A run of the command line keeps the steps it wrote in one
+  segment per client, day and branch of git (`cli-<branch>`, `history::run_session`, the branch read from
+  `.git/HEAD`), numbered after the journal and that segment, and records the number as folded when no journal
+  line waits. Limits: the newest segment of a branch is covered by the chain only once a later one follows it; a
+  new segment reads the headers of all segments of its client; library revisions are no entries of their own yet,
+  and nothing shows the history or its check yet (3.15).
+  Built (3.26 PR 5a): the editor's session hosts its project folder for the other programs of the computer
+  (`store::local`): it holds `.lock` (`FileSystem::try_hold`) and names a port on 127.0.0.1 and a key in
+  `.session/local.json`; a request is a line of JSON (`Request::Fold`, `Request::Apply` with a transaction) and so
+  is its answer, which the session gives on its own thread (`Session::serve_clients`, while no edit is open). A run
+  of the command line or MCP that opens the folder asks for the fold, reads the files, and sends each step instead
+  of writing them; the editor applies it as a step of its history from the run's origin and flushes its journal
+  before it answers, so the folder has one journal and the run writes no history of its own. A step the editor
+  refuses makes the run read the project again; a host that does not answer leaves the run without writes, and a
+  request it does not take within a minute (`Reply::take`) is withdrawn and never done. A run whose host went
+  writes the folder alone from then on, one whose host opened the folder again joins it anew (another port and
+  key). The editor answers from `App::logic` too (also minimised) and for every session, those of the projects in
+  windows of their own included. The
+  pre-commit hook calls `fold_journal` (`local::fold_before_commit`), which refuses the commit while journal lines
+  wait unfolded. The session flushes and folds when the window loses the focus (`Session::window_focused`).
+  Built (3.26 PR 5b): a second editor that opens the folder follows the first as a guest
+  (`local::guest::Guest`, two threads, so its window never waits): it sends its transactions and takes those the
+  host publishes (`Host::publish`, on the disk before a guest sees them; `Request::Since`, answered by the
+  listener with a wait of up to a second) as changes no undo takes back (`History::rebase`); a refused one, or a
+  gap (another epoch, a change of whole fields, more than 4,096 behind), reads the files again after a fold.
+  When the host goes the guest takes over (`Session::take_over_host`): it hosts the folder, replays the lines
+  the old host left, numbers its lines after every number it saw (`Journal::go_on_after`) and journals what
+  the old host never confirmed; a run of the command line whose host was killed replays those lines too before
+  it writes alone. `store::lease` holds the lease of a host on a network share (`.session/<n>.json` made by an
+  exclusive create, heartbeat, the fences `.save/<n>/`).
+  Built (3.26 PR 5c, staged saves): a folder written under a lease (`ProjectFolderStore::stage_under`,
+  `Session::host_under_lease`, `lease::Held`: the lease shared by the saves and the heartbeat) stages every commit
+  in the fence of its session (`fold::apply_staged`): the files are written into `.save/<n>/` as `w0`, `w1`, …,
+  the save journal is written there and renamed to `.save/staged.json` (naming the session and the BLAKE3 hash of
+  every file), the files are renamed into place from the fence, a file to remove is moved into the fence and
+  removed there, and the journal is moved back into the fence at the end. Every rename needs the fence, which the
+  host never makes again: a host that stalled while a new host moved its fence to `.save/stale/` changes no file
+  more and fails with the reason (`LeaseError::Lost`). A commit starts only while the last renewal is younger than
+  half the lease (`Held::may_save`); the session's folds renew it first when the heartbeat is due. A step stopped
+  by a crash is finished by its own host at its next commit, or by the new host from `.save/stale/<n>/` with the
+  files that still hold the journal's hashes (`fold::recover_as`) when it takes over (`lease::claim`), before it or
+  anyone reads the files; a file whose staged bytes lost their hash stays as it was and is counted with the files
+  another program changed (`Saved::foreign`). The repair needs the fence of the host that repairs as its own steps
+  do: a file to remove and the journal are moved into the fence and removed there, so a host that lost the lease in
+  the middle of a repair removes nothing of the host after it. A commit that finishes a step of its own host sees
+  the files the step put in place as they are now, and its record of hashes names them. The journal has another
+  name than `.save/fold.json`, which programs before staged saves finish as a step beside its places. A program that only reads
+  (`fold::recover`: every load, peek or page read, a guest, a tool, an old host that lost the lease) never
+  finishes a staged step, whether its fence is there or moved aside. The daily backup, the manifest (a raised
+  layout, a change of format) and the `.gitattributes` and `.gitignore` a commit writes are files of the staged
+  step too, so nothing of a commit is written outside the fence. After its first commit a host removes the session
+  files and the fences moved aside of the hosts before it (`Held::clean_once`; never while a save journal waits to
+  be finished, never fences of its own number or above). A takeover moves a fence that a stalled host still holds a
+  file open in (Windows, SMB) again after a growing wait (`fold::Retry`). On a local disk, under the lock of the
+  operating system, the steps stay beside their places: staging needs the session number of a lease and adds a
+  rename per removed file.
+  Limits: a whole save (`ProjectFolder::save`) checks the lease but is not staged, and a folder a staged step
+  needs is made before the step (a host that lost the lease meanwhile may leave an empty folder behind).
+  Built (3.26 PR 5d, guests on a share): an editor that opens a folder on a network share (`share::on_share`: a
+  `\\server\share` path, which the canonical path of a mapped drive is too, or a network mount of
+  `/proc/self/mounts`; `Session::set_share` says so for any folder) claims the lease instead of `.lock`
+  (`share::open`). The first hosts: it listens on every address of its computer and writes the one guests reach
+  it at, a new key of 32 bytes, its program and process into `.session/<n>.json` (`SessionFile::address`, `key`,
+  `app`, `pid`), and a thread renews the heartbeat while it runs (`share::Hosting`), also when nobody edits. The
+  next finds the address there and joins it with the requests of one computer (`Request`, `Answer`), sealed
+  (`share::wire`: both sides prove the key with a keyed BLAKE3 hash of two random numbers, then every message is
+  encrypted with a key stream of BLAKE3 and carries a keyed hash; the key never crosses the network). The host
+  flushes every transaction to the share before it publishes it to a guest or confirms it, and checks the lease
+  before it applies a guest's transaction and after the flush (`Host::confirm`, `share::confirmed`, which the
+  session's `apply_for_client` uses): a check that fails, also for a moment (the share), answers nothing, so the
+  guest sends the transaction again instead of taking its step back. A guest whose
+  host closed takes over at once (the lease is handed over); one whose host stopped answering takes over once the
+  heartbeat is older than the lease, replaying the old host's lines though its program may still hold them as live
+  (`replay::pending_taken_over`); so does a program that opens the folder and takes it over
+  (`Session::replay_taken_over`). The new host records how far it read them in `journal/<client>-<session>.cut`
+  (`journal::write_cut`): `journal::segments` reads no line of that session after the cut, `replay::drop_replayed`
+  drops its segments once a fold holds the cut and `journal::live_floor` leaves the session to the new host. The
+  cut stays when its segments go (a few bytes per takeover): a share is not trusted to show the lock of a program
+  asleep on another computer, which may still write its segment again. A new host that cannot read the old host's
+  journal or write the cut does not host (`Session::give_up_share`), and `lease::claim` takes over no host whose
+  session file the share fails to give (read again; only one that does not parse counts as gone). The old host,
+  once its heartbeat or a check of the lease finds the higher number, answers the requests it holds nothing (the
+  guests send them to the new host), closes its listener, drops its journal and follows the new host, sending it
+  its steps journaled after the cut, or without a cut all those after the folded number
+  (`Session::leave_lost_host`; sent again, one the new host read is refused as stale), also one that closes before it noticed. An editor that can neither
+  host nor join a folder on a share (the share fails for a moment) writes nothing to it, neither journal nor fold,
+  says so and tries again every 2 s (`session::local::Unhosted`): without a lease nothing fences its writes. The
+  session file names the lease of its host (`SessionFile::lease`), and `lease::claim` and `lease::holder` wait for
+  the longer of it and their own. A guest on a share waits for the handshake 10 s and for an answer what the host
+  may take for it and a margin (6 s for `Since`, 80 s for `Apply`), and a closing window waits for its guest's
+  sender at most 5 s (`Guest`), since a host whose computer went sends no reset over a network. The listener of a
+  share takes at most 8 connections of one address that have not proved the key yet
+  (`local::HANDSHAKES_PER_ADDRESS`). The guards exclude each other: `Host::start` hosts no folder whose lease a host
+  holds (`lease::holder`), which `Client::join` joins instead, and `share::open` joins a program that holds `.lock`;
+  each looks again after it took its own. Limits: a key in the session file instead of the certificate of ADR 0008
+  (no crate of the workspace makes one; the connection has no forward secrecy); the claim and the connection run on
+  the session's thread (only a host that has not written its address yet is asked again, `share::Unopened`); a line
+  the old host writes between the new host's read of its journal and the cut is neither replayed nor sent again; no
+  TCP keepalive (std has none, so the timeouts above bound the waits).
+  Limits: only the editor hosts a share (a long-lived MCP server hosts on a local disk only); the hook installed for
+  the user (3.29) and the browser's tabs come later.
 
 ## Speed of the storage layer
 
@@ -781,8 +895,9 @@ magnitude, not budgets:
 | 500 pages, 20,000 devices | 22,561 | 0.7–2.5 s | 99–141 ms | 191–295 ms | 104–114 ms | 1.3–1.9 s / 0.45–0.66 s | 10–11 ms | 0.35–0.6 s |
 | 2,000 pages, 80,000 devices | 84,065 | 7–28 s | 471–546 ms | 871–1,113 ms | 415–538 ms | 2.3–6.5 s / 0.64–0.72 s | 45–74 ms | 6.1–6.3 s |
 
-- A save still compares the whole project to find what changed, so even a save with nothing changed grows with the
-  project; the operation journal (3.26) and grouped files (3.25) make it depend only on what changed.
+- These saves compare the whole project to find what changed, so even a save with nothing changed grows with the
+  project. The fold of the operation journal (3.26) compares only the pages its operations touched, but still grows
+  with the project wherever an operation changes a device: see "The operation journal" below.
 - Opening reads every file: the split files cost about 20 to 70 µs each over the single file at 2,000 pages.
 - Full analysis is the steepest curve (4 times the pages, about 10 times the time, and the cache of a one-page change
   barely helps): incremental analysis (2.4) matters more for speed than anything in storage.
@@ -871,7 +986,7 @@ A new run fills the *gc* column and corrects these numbers:
 | --- | --- |
 | Operation journal | An operation is applied in memory first, so the screen shows it at once; a writer thread appends it to the journal within milliseconds. The UI never waits for the disk |
 | Batched folds | The changed files are written after 2 s without an edit, at most every 10 s, and at once on Save, close, a branch switch and before a commit, all in one save; a burst of edits writes each file once |
-| Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else |
+| Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else. Measured in plan 3.26 PR 6 (see "The operation journal" below): it writes only those files, but an operation that changes a device still names every device file to the write, which compares each with the disk |
 | Bulk operations in one save | Inserting a macro or renaming a thousand devices is one journal entry and one save |
 | Open cache | Planned: the cache holds the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed. Built so far (3.27 PR 1): the stamps, one table for the split project's tracking (`Tracked`) and the project folder (`storage::stamps`): size, change time (on Unix also the inode's change time and number), BLAKE3 hash and the time of the file system at which the stamp was taken: the change time of the file a save wrote or of the file `.oecclock.tmp` a save writes into the folder and removes before it lists it, never the clock; reading a project writes nothing, so the stamps of a read have no time and the next check hashes their files. The racily clean rule is per stamp: a file whose change time is not older than its stamp's time minus the resolution (2 s when every listed time is a whole second, otherwise the coarsest of 100, 10 and 1 ms the times show) is hashed at every check until a later stamp of it is older, so a table written later cannot make it look clean. A link is stat'ed through to its target and hashed at every check (its target may lie on another file system, with another clock and resolution); one whose target is gone gets the hash `gone`, so a save counts it as changed by another program and keeps it; saves write into the target of a link. A `Tracked` keeps its stamps under `stamps`: those of a version before (SHA-256, under `files`) are compared once by SHA-256 at the next save, and a version before finds no `files` in the new form, so to it every file is unknown, never falsely its own. The project folder records its stamps in the same table. Built in 3.27 PR 2 (see "The open cache" below): JSON sections of the store form in `.cache/open-<key>.bin`; an open with every file at its stamp decodes them and still reads the graphics files and the embedded files; since 3.27 PR 3 the files changed since are read alone and replace their sections (a changed file other than a page's reads all of those files, never the pages), and since PR 4 the cache is written beside the window, also after the editor's commits (see "The open cache" below). Left open: Windows lists no inode, so a file restored with the size and time of its stamp is missed until its next change |
 | Results cache | The same cache layer as the open cache, with the same staleness check: per-page results (the page's scan, its index entries, the findings of local checks) keyed by the BLAKE3 hashes of every input the query read (the page's engineering file and the records, parts, library items and standards it looked up, as the incremental queries record them), the engine version and the language, in `.cache/results/`; a reopen recomputes only changed pages, and project-wide results are rebuilt from the cached per-page ones |
@@ -889,6 +1004,115 @@ A new run fills the *gc* column and corrects these numbers:
 - Computed values live in the results cache.
 - Files are decoded once into the in-memory model, so an edit is one update in memory and one journal line.
 - Children are objects of their own, not arrays inside a line; geometry is separate; CI warns when a value exceeds its size budget.
+
+### The operation journal (plan 3.26 PR 6)
+
+`cargo bench -p openecraft-core --bench storage -- journal 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`;
+the word `journal` runs only this part, `forms` only the one of plan 3.25 above, neither both) writes the benchmark
+plant (`sample::bench_project`) as a project folder (`.oecproj`, `ProjectFolderStore::create`), reads it once
+(`load`, so that the folder knows the stamps of its files) and saves it one edit at a time, in the same process with a
+warm cache, into the temporary folder or `OEC_STORAGE_DIR`:
+
+- *Before* is the save of the editor before the journal: the whole project compared with the stored one
+  (`ProjectStore::changes`, which splits all of the old project) and committed (`commit_counted`).
+- *After* is the session's path (`feed_journal`, `fold`): each edit's typed operations (`engine::diff`, asserted to
+  be no whole-field `SetField`, `TypedOp::is_whole_objects`) recorded as a line (`Journal::record`, a send to the
+  writer thread), the durable flush of that one transaction (`Journal::flush`: what a host pays before it confirms a
+  transaction), then the fold: a new segment and a flush, the changeset of the inputs the history saw changed
+  (`ProjectStore::touched`), the write with the folded number (`commit_folded`) and the folded segments moved to
+  `history/` (`journal::drop_folded`).
+- The edits: nothing changed (before only: the session folds only after a transaction), one symbol moved (one
+  page), the macro of the forms above (8 symbols moved, 10 devices changed, 10 added) and a burst of 10 macros on 10
+  pages folded at once. Each is the median of 3 runs (1 above 2,000 pages), each run on another page and with new tags. One untimed commit first writes the daily backup of the
+  folder (`backup.oecz`, written by the first commit of a day).
+
+Runs on 2026-12-15 (500 and 2,000 pages in one run, 5,000 alone with `-- journal 5000`), Windows 11 on NTFS with
+Defender on, 24 threads, release build; the segment of the fold took under 0.1 ms. *Files* are those written or
+removed; *named* those the changeset hands to the write, which reads each from the disk to compare it:
+
+| Pages | Files | First save | Before: nothing / one symbol / macro | Journal line | Flush of one transaction | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | 6,890 | 13 s | 87 ms / 100 ms / 4.3 s (0 / 1 / 23 files) | 0.11 ms | 3.4 ms | 108 ms (51 + 49 + 8), 1 file of 3 named | 4.2 s (100 + 4,042 + 12), 23 files of 6,414 named | 4.8 s, 212 files of 6,523 named |
+| 2,000 | 27,513 | 56 s | 369 ms / 378 ms / 15.7 s (0 / 1 / 23 files) | 0.12 ms | 3.7 ms | 322 ms (185 + 131 + 6), 1 file of 3 named | 15.5 s (414 + 15,050 + 10), 23 files of 25,515 named | 16.2 s, 212 files of 25,624 named |
+| 5,000 | 68,769 | 137 s | 1.8 s / 1.9 s / 108 s (0 / 1 / 23 files) | 0.32 ms | 6.6 ms | 867 ms (537 + 315 + 15), 1 file of 3 named | 106 s (1,172 + 104,386 + 11), 23 files of 63,686 named | 107 s, 212 files of 63,795 named |
+
+What follows:
+
+- A fold writes only the files the operations touched (1 for a symbol, 23 for a macro, the same as the whole save,
+  and 212 for ten macros instead of 230), but **its time grows with the project**: the fold of a macro took 3.7 times
+  as long at 2,000 pages as at 500 (4 times the pages) and 6.8 times as long at 5,000 as at 2,000 (2.5 times the
+  pages), so done-when 3 of the plan is not met yet. The cause is the device rows: a field of the project that changed
+  is split whole (`storage::split_touched_in`), so an operation on one device hands every device file to the write
+  (63,686 at 5,000 pages), and `commit_folded` reads each of them to compare it (about 0.6 ms a file at 500 and 2,000
+  pages, 1.6 ms at 5,000). A fold that touches only pages names 3 files.
+- The changeset itself still grows too (51, 185 and 537 ms for one symbol, 100, 414 and 1,172 ms for a macro):
+  `storage::other_fields` compares every field beside the pages, the devices among them, and `touched_pages` compares
+  the whole project when the rows of the structures change. The write also keeps a copy of the stamps of every file
+  (`SEEN`) and rewrites the record of their hashes (`journal/folded.json`: 1.5 MB at 500 pages, 6.1 MB at 2,000,
+  15.2 MB at 5,000) at every fold.
+- Next steps, in this order: split and name only the records a changed field's operations touched (the device rows
+  above all), compare beside the pages only the fields the operations named, and write the record of the hashes
+  without serialising every file's hash at every fold. Until then a fold costs what the whole save of the same edit
+  cost, without the compare of the whole project for pages alone.
+- A batched fold writes each file once: ten macros in one fold took 4.8 s against 4.2 s for one at 500 pages
+  (107 s against 106 s at 5,000), not ten times as much (decision 2).
+- The flush cost per transaction (Risks of the plan): 3 to 4 ms for one line on Windows with Defender at 500 and
+  2,000 pages, 6.6 ms at 5,000 (measured in a run of its own). A host that flushes before it confirms each
+  transaction can confirm about 150 to 250 a second; recording a line without waiting costs 0.1 to 0.3 ms. A network share is not measured yet.
+
+#### A fold by the touched rows and fields (follow-up of PR 6)
+
+The first two next steps above, and the copies of the record of the hashes:
+
+- The history keeps beside each revision's inputs the device rows its operations changed (`changes::TouchedRows`:
+  `TypedOp::Device`, `DeviceId` and both tags of `RenameDevice`; a `SetField` of the devices, a rebase patch or a
+  project replaced make them unknown), `History::rows_since` joins them as `changes_since` joins the inputs.
+- `Changeset::touched_in` splits with a `storage::Scope`: the pages touched, the fields with a rule that the inputs
+  name (`store::named_fields`; the panel layout for its inputs, the fields of the index are written by every
+  changeset anyway) and that differ, and the device rows by tag. A row is split alone into the file the split of
+  the whole table writes of it (`storage::row_path`, a test compares them byte for byte for every device of the demo
+  and the examples). The table is split whole when its rows are unknown, the store holds `data/devices.json` or a
+  touched tag would share a file name with another; the whole project is compared when a side lacks the ids of its
+  devices (`Project::complete` would change rows no operation named), every field when an input names no field.
+- What changes beside the operations is still written. A device or a cable that got another tag (`store::retagged`:
+  its id kept, compared only when the inputs name `names` or `cables`) settles the texts bound to it at the end of
+  the step (`Project::settle_device_refs`), on pages and in fields (layout, harnesses, field) that no operation
+  names: every page is then compared by `==` and every field with a rule. The device rows the operations do not
+  name are compared with those of the store, and the table is compared whole when it is not split by its rows; a
+  row that differs beside the operations splits the table whole.
+- The record of the hashes is serialised from the maps of the stamps as they are held
+  (`integrity::hashes_json_of`, the same bytes), no longer from two copies of them.
+- The benchmark's macro now gives its new devices their ids in the same step, as the session does (before, every
+  fold and save also paid `Project::complete` on a copy of the project).
+
+Runs on 2026-12-15 with `-- journal 500 2000`, the same machine, each while another worktree ran `cargo test` (the
+times are high rather than low); 5,000 pages not measured yet. *Before this change* is the run of PR 6 above; the
+first run of the follow-up was taken before the texts a rename settles and the rows changed beside the operations
+were compared (`store::retagged`, the compare of the rows the operations do not name), the second with them:
+
+| Pages | Run | Before: macro | Fold, one symbol (changes + write + history) | Fold, macro (changes + write + history) | Fold of 10 macros |
+| --- | --- | --- | --- | --- | --- |
+| 500 | Before this change (PR 6) | 4.3 s (23 files) | 108 ms (51 + 49 + 8), 1 file of 3 named | 4.2 s (100 + 4,042 + 12), 23 files of 6,414 named | 4.8 s, 212 files of 6,523 named |
+| 500 | Follow-up, first run | 4.9 s (23 files) | 63 ms (13 + 41 + 8), 1 file of 2 named | 146 ms (14 + 122 + 10), 23 files of 23 named | 719 ms, 212 files of 212 named |
+| 500 | Follow-up, with the rename and the rows beside the operations | 4.0 s (23 files) | 74 ms (16 + 51 + 7), 1 file of 2 named | 158 ms (15 + 135 + 8), 23 files of 23 named | 639 ms, 212 files of 212 named |
+| 2,000 | Before this change (PR 6) | 15.7 s (23 files) | 322 ms (185 + 131 + 6), 1 file of 3 named | 15.5 s (414 + 15,050 + 10), 23 files of 25,515 named | 16.2 s, 212 files of 25,624 named |
+| 2,000 | Follow-up, first run | 16.3 s (23 files) | 193 ms (74 + 113 + 6), 1 file of 2 named | 296 ms (66 + 219 + 10), 23 files of 23 named | 765 ms, 212 files of 212 named |
+| 2,000 | Follow-up, with the rename and the rows beside the operations | 15.8 s (23 files) | 212 ms (89 + 118 + 5), 1 file of 2 named | 313 ms (108 + 195 + 10), 23 files of 23 named | 656 ms, 212 files of 212 named |
+
+- A fold now names only the files it writes (23 for a macro instead of 6,414 and 25,515): the fold of a macro went
+  from 4.2 s to 158 ms at 500 pages and from 15.5 s to 313 ms at 2,000 (27 and 50 times faster), the changeset from
+  100 and 414 ms to 15 and 108 ms. Comparing the rows and texts beside the operations costs little: 12 and 17 ms
+  more for a macro than the first run, within the noise of the loaded machine (the burst of ten was faster).
+- It still grows with the project: the fold of a macro took 2.0 times as long at 2,000 pages as at 500 (313 against
+  158 ms at 4 times the pages; the benchmark's own verdict, which allows the square root of the page ratio, calls
+  1.98 flat only by a hair), one symbol 2.9 times. The burst of ten macros stayed flat (656 against 639 ms), so what
+  grows is a fixed cost per fold, not the cost per file written. Done-when 3 is still not met.
+- What remains in proportion to the project, the next steps in this order: the changeset (15 against 108 ms for a
+  macro: `touched_pages` and `device_ids_current` walk the pages, the rows the operations do not name are compared
+  with the store's, and the index is serialised with the names of every device); the record of the hashes written
+  at every fold (`journal/folded.json`, 1.5 MB at 500 pages, 6.1 MB at 2,000; writing only a delta changes its
+  format, which the builds before BLAKE3 read: a decision of plan 3.27, question 8); and the copy of the stamps of
+  every file taken at every commit (`SEEN.lock().cloned()`). Then 5,000 pages measured again.
 
 ### The open cache (plan 3.27 PR 2 to 4)
 

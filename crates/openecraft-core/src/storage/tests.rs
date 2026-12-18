@@ -1132,3 +1132,40 @@ fn foreign_keys_are_kept_in_the_index() {
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
 }
+
+/// A fold names the fields with a rule by the names of the operations (`store::named_fields`).
+#[test]
+fn every_rule_field_is_a_field_ops_name() {
+    for field in rule_fields() {
+        assert!(crate::engine::FieldValue::NAMES.contains(&field), "{field} is a field of the project");
+    }
+    for keyed in KEYED {
+        assert_eq!(RULES.iter().find(|(field, _)| field == keyed).map(|(_, rule)| rule), Some(&Rule::Map), "{keyed} is split by key");
+    }
+}
+
+#[test]
+fn a_device_row_split_alone_is_the_bytes_of_the_whole_split() {
+    let projects: Vec<Project> = std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())).filter(|p| !p.devices.is_empty()).collect();
+    assert!(!projects.is_empty());
+    for prj in &projects {
+        let whole = split(prj).unwrap();
+        for tag in prj.devices.keys() {
+            let scope = Scope { fields: Some(Vec::new()), rows: BTreeMap::from([("devices", BTreeSet::from([tag.clone()]))]), ..Default::default() };
+            let (files, kept) = split_touched_in(prj, prj, &scope, &nothing_present).unwrap();
+            let path = row_path("devices", tag);
+            let rows: Vec<&String> = files.keys().filter(|name| name.starts_with("data/devices")).collect();
+            assert_eq!(rows, vec![&path], "{}: {tag} alone", prj.info.name);
+            assert_eq!(files[&path], whole[&path], "{}: {tag} as the whole split writes it", prj.info.name);
+            assert!(!kept.covers(&path) && kept.covers(&row_path("devices", "-not-touched")));
+            // The split of the store's side for the same scope names the same file.
+            let (before, _) = split_scope(prj, &scope, &nothing_present).unwrap();
+            assert_eq!(before.keys().filter(|name| name.starts_with("data/")).collect::<Vec<_>>(), vec![&path]);
+        }
+        // A tag without a row (one removed) has no file.
+        let scope = Scope { fields: Some(Vec::new()), rows: BTreeMap::from([("devices", BTreeSet::from(["-gone".to_string()]))]), ..Default::default() };
+        let (files, kept) = split_touched_in(prj, prj, &scope, &nothing_present).unwrap();
+        assert!(!files.keys().any(|name| name.starts_with("data/")));
+        assert!(!kept.covers(&row_path("devices", "-gone")), "its file goes");
+    }
+}

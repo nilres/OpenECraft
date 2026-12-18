@@ -3199,6 +3199,12 @@ fn a_commit_goes_to_the_journal_at_once_and_to_the_files_after_the_idle_time() {
     assert!(journaled(&manifest).is_empty(), "the folded lines are dropped");
     let dir = manifest.parent().unwrap();
     assert_eq!(openecraft_core::store::journal::last_seq(&openecraft_core::fsys::Native, dir).unwrap(), 3, "with their number kept");
+    // … and kept in the history, in the segment of this session.
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, dir);
+    let session = s.journal.as_ref().unwrap().session().to_string();
+    assert!(history.len() == 1 && history[0].name.ends_with(&format!("-{session}.jsonl")), "{history:?}");
+    assert_eq!(history[0].lines.iter().map(|l| l.command.as_str()).collect::<Vec<_>>(), ["rename", "undo", "redo"]);
+    assert!(openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, dir).is_empty());
 }
 
 #[test]
@@ -3382,11 +3388,13 @@ fn the_first_job_of_a_project_opened_says_so_once() {
 }
 
 /// Ends the session as a kill would: its journal has its lines on the disk, the files wait
-/// for a fold that never comes (no fold on close).
+/// for a fold that never comes (no fold on close), and it no longer hosts the folder: a
+/// program that ends closes its socket and its lock.
 fn kill(mut s: Session) {
     let journal = s.journal.as_mut().unwrap();
     journal.flush().unwrap();
     journal.release_live();
+    s.host = None;
     std::mem::forget(s);
 }
 
@@ -3434,9 +3442,10 @@ fn a_kill_before_the_fold_of_a_replay_replays_the_same_again() {
     let _clock = test_clock(&mut s);
     rename_page(&mut s, 0, "Once");
     kill(s);
-    let s = open_folder_timed(&manifest);
+    let mut s = open_folder_timed(&manifest);
     let first = s.prj.clone();
     // Ended again before the fold of the replay.
+    s.host = None;
     std::mem::forget(s);
     let s = open_folder_timed(&manifest);
     assert!(s.prj.pages == first.pages && s.prj.pages[0].name == "Once");
@@ -3499,6 +3508,36 @@ fn a_second_session_leaves_the_lines_of_a_running_one_to_it() {
     kill(first);
     let s = open_folder_timed(&manifest);
     assert_eq!(s.prj.pages[0].name, "Running");
+}
+
+#[test]
+fn a_session_hosting_under_a_lease_stages_its_folds_and_writes_nothing_after_a_takeover() {
+    use openecraft_core::store::lease::{self, Claim, Held, SessionFile, Times};
+    let (_dir, manifest) = project_folder("leased");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let fs = openecraft_core::fsys::native();
+    let Claim::Host(held) = lease::claim(fs.clone(), &dir, SessionFile::default(), 0, Times::default()).unwrap() else { panic!("hosts") };
+    let clock = std::sync::Arc::new(std::sync::atomic::AtomicU64::new(1_000));
+    let time = clock.clone();
+    let mut s = open_folder(&manifest);
+    s.host_under_lease(Some(Held::with_clock(held, move || time.load(std::sync::atomic::Ordering::Relaxed))));
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Staged".into());
+    assert_eq!(stored_name(&manifest), "Staged");
+    assert!(s.take_save_error().is_none());
+    let fence = lease::fence(&dir, 1);
+    assert!(fence.is_dir() && std::fs::read_dir(&fence).unwrap().next().is_none(), "staged in the fence, which stays");
+    // Past the heartbeat the fold renews the lease first.
+    clock.store(50_000, std::sync::atomic::Ordering::Relaxed);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Renewed".into());
+    assert_eq!(stored_name(&manifest), "Renewed");
+    assert_eq!(lease::current(&*fs, &dir).unwrap().and_then(|(_, f)| f).map(|f| f.heartbeat), Some(50_000));
+    // Another program takes over: this session writes nothing more and says why.
+    let Claim::Host(_) = lease::claim(fs.clone(), &dir, SessionFile::default(), 10 * 60_000, Times::default()).unwrap() else { panic!("takes over") };
+    clock.store(51_000, std::sync::atomic::Ordering::Relaxed);
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Too late".into());
+    assert_eq!(stored_name(&manifest), "Renewed");
+    assert_eq!(s.take_save_error(), Some(lease::LeaseError::Lost { by: 2 }.to_string()));
+    assert!(s.lease_lost());
 }
 
 #[test]
@@ -4086,6 +4125,69 @@ fn a_batch_is_one_undo_step_written_once_and_a_failing_one_changes_nothing() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+/// The project files of a folder by their path in it, without those of the app (journal, cache,
+/// manifest, backup, lock, local state, history).
+fn folder_files(dir: &std::path::Path) -> std::collections::BTreeMap<String, Vec<u8>> {
+    fn walk(dir: &std::path::Path, root: &std::path::Path, out: &mut std::collections::BTreeMap<String, Vec<u8>>) {
+        for entry in std::fs::read_dir(dir).unwrap().flatten() {
+            let path = entry.path();
+            if path.is_dir() {
+                walk(&path, root, out);
+            } else {
+                let rel = path.strip_prefix(root).unwrap().to_string_lossy().replace('\\', "/");
+                let own = rel.starts_with("journal/") || rel.starts_with(".cache/") || rel.ends_with(".oecproj") || rel == "backup.oecz" || rel == ".lock" || rel.starts_with(".session/") || rel.starts_with("history/");
+                if !own {
+                    out.insert(rel, std::fs::read(&path).unwrap());
+                }
+            }
+        }
+    }
+    let mut out = std::collections::BTreeMap::new();
+    walk(dir, dir, &mut out);
+    out
+}
+
+#[test]
+fn a_fold_of_a_macro_writes_the_files_a_whole_save_writes() {
+    let (dir, manifest) = project_folder("fold-macro");
+    let folder = manifest.parent().unwrap().to_path_buf();
+    let mut s = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut s);
+    // The first fold after opening compares the whole project; the next ones only what was touched.
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name.push_str(" (edited)"));
+    s.fold_now();
+    let before = folder_files(&folder);
+    let tags: Vec<String> = s.prj.devices.keys().take(3).cloned().collect();
+    assert_eq!(tags.len(), 3, "a project with devices");
+    s.edit(openecraft_core::engine::Origin::Editor, "macro", |p| {
+        for pg in p.pages.iter_mut().filter(|pg| !pg.symbols.is_empty()).take(2) {
+            pg.symbols.iter_mut().take(3).for_each(|sym| sym.pos.x += 4.0);
+        }
+        p.devices.get_mut(&tags[0]).unwrap().description.push_str(" (macro)");
+        p.devices.get_mut(&tags[1]).unwrap().description.push_str(" (macro)");
+        p.devices.insert("-M1".into(), openecraft_core::model::DeviceData { description: "Macro".into(), ..Default::default() });
+    });
+    s.edit(openecraft_core::engine::Origin::Editor, "remove", |p| {
+        p.devices.remove(&tags[2]);
+    });
+    s.fold_now();
+    assert!(!s.dirty() && s.take_save_error().is_none());
+    let folded = folder_files(&folder);
+    // The same project saved whole into a new folder.
+    let whole = dir.join("whole").join(manifest.file_name().unwrap());
+    openecraft_core::store::ProjectFolderStore::create(&whole, &s.prj.project).unwrap();
+    let saved = folder_files(whole.parent().unwrap());
+    assert_eq!(folded.keys().collect::<Vec<_>>(), saved.keys().collect::<Vec<_>>(), "the same files");
+    let differ: Vec<&String> = folded.iter().filter(|(name, content)| saved.get(*name) != Some(content)).map(|(name, _)| name).collect();
+    assert!(differ.is_empty(), "the same bytes, not {differ:?}");
+    // The device files written are those of the rows the edits touched.
+    let device_path = |tag: &str| openecraft_core::storage::row_path("devices", tag);
+    let written: std::collections::BTreeSet<&String> = folded.keys().chain(before.keys()).filter(|name| name.starts_with("data/devices/") && before.get(*name) != folded.get(*name)).collect();
+    let touched = [device_path(&tags[0]), device_path(&tags[1]), device_path("-M1"), device_path(&tags[2])];
+    assert_eq!(written, touched.iter().collect(), "the rows touched");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// -K1 (id 100) with its further placements 200 and 300 on two other pages.
 fn placed_thrice() -> Session {
     use openecraft_core::model::{Page, PageKind, SymbolInst};
@@ -4477,5 +4579,83 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     s.fold_now();
     assert!(!s.dirty());
     assert_eq!((on_disk(), s.raised_from()), (Some(NEWEST_FORMAT), None));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Changes that wait for the newest file format and were discarded are not replayed on the next
+/// open, nor those of an ended run of this client; those of another client are.
+#[test]
+fn discarded_changes_that_wait_for_the_newest_format_do_not_come_back() {
+    use openecraft_core::model::{SymbolInst, FORMAT};
+    let dir = std::env::temp_dir().join(format!("openecraft-session-discard-raise-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("plant").join("plant.oecproj");
+    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
+    let killed = || {
+        let mut s = open_folder(&manifest);
+        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+        s.commit(true);
+        assert!(s.dirty() && s.raise.held);
+        kill(s);
+    };
+    let discarded = || {
+        let mut s = open_folder(&manifest);
+        assert_eq!(s.prj.pages[0].symbols.len(), 2, "replayed");
+        s.prj.test_edit().info.name = "Discarded".into();
+        s.commit(true);
+        assert!(s.dirty() && s.raise.held);
+        s.discard_unfolded();
+    };
+    killed();
+    discarded();
+    assert!(journaled(&manifest).is_empty());
+    let mut s = open_folder(&manifest);
+    s.commit(true);
+    assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded" && !s.dirty());
+    assert_eq!(layout::format_on_disk(&openecraft_core::fsys::Native, &manifest), Some(FORMAT));
+    drop(s);
+    // The same lines of another client stay.
+    killed();
+    let journal = manifest.parent().unwrap().join("journal");
+    let segment = std::fs::read_dir(&journal).unwrap().flatten().map(|e| e.file_name().into_string().unwrap()).find(|n| n.ends_with(".jsonl")).unwrap();
+    std::fs::rename(journal.join(&segment), journal.join(format!("9-{}", segment.split_once('-').unwrap().1))).unwrap();
+    discarded();
+    assert_eq!(journaled(&manifest).len(), 1);
+    let s = open_folder(&manifest);
+    assert!(s.prj.pages[0].symbols.len() == 2 && s.prj.info.name != "Discarded");
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn discarded_changes_of_a_failed_fold_do_not_come_back() {
+    let (dir, manifest) = project_folder("discard-failed");
+    let before = stored_name(&manifest);
+    let kept = std::fs::read(&manifest).unwrap();
+    let failed = || {
+        let mut s = open_folder(&manifest);
+        // The manifest cannot be opened: the write fails.
+        std::fs::remove_file(&manifest).unwrap();
+        s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Discarded".into());
+        assert!(s.dirty() && s.take_save_error().is_some());
+        std::fs::write(&manifest, &kept).unwrap();
+        s.discard_unfolded();
+        assert!(!s.fold_committed() && s.fold_due_in().is_none(), "not tried again");
+        s
+    };
+    drop(failed());
+    assert!(journaled(&manifest).is_empty());
+    // The same folder opened again.
+    let mut s = failed();
+    s.replace(ProjectFolder::open(&manifest).unwrap().load().unwrap().project, Some(manifest.display().to_string()), None);
+    assert_eq!(s.prj.info.name, before);
+    assert!(journaled(&manifest).is_empty() && stored_name(&manifest) == before);
+    drop(s);
+    // The user goes on after all: the next edit keeps them.
+    let mut s = failed();
+    rename_page(&mut s, 0, "Kept");
+    assert!(!s.dirty());
+    drop(s);
+    assert_eq!((stored_name(&manifest).as_str(), stored_page_name(&manifest, 0).as_str()), ("Discarded", "Kept"));
     let _ = std::fs::remove_dir_all(&dir);
 }

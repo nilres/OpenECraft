@@ -269,21 +269,33 @@ fn the_original_is_kept_under_a_name_of_its_own() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// The project after `edit` and what the history found it changed.
-fn edited(old: &Project, edit: impl FnOnce(&mut Project)) -> (Project, ChangeSet) {
+/// The project after `edit` and what the history found it changed: the inputs and the device rows.
+fn edited(old: &Project, edit: impl FnOnce(&mut Project)) -> (Project, ChangeSet, TouchedRows) {
     let mut history = crate::history::History::new(old);
     let rev = history.rev;
     let mut new = old.clone();
     edit(&mut new);
     let ops = crate::engine::diff(history.committed(), &new).into_iter().map(crate::engine::Op::Typed).collect();
     assert!(history.track_ops(&new, ops, ""), "the edit changes the project");
-    (history.committed().clone(), history.changes_since(rev))
+    (history.committed().clone(), history.changes_since(rev), history.rows_since(rev))
 }
 
 type Edit = Box<dyn Fn(&mut Project)>;
 
+/// The tag of the `n`th device row.
+fn tag(p: &Project, n: usize) -> String {
+    p.devices.keys().nth(n).expect("a device").clone()
+}
+
+/// A device row added with its id, as the session gives it.
+fn add_device(p: &mut Project, tag: &str) {
+    p.devices.insert(tag.into(), crate::model::DeviceData { description: format!("{tag} (new)"), ..Default::default() });
+    p.sync_device_ids();
+}
+
 /// Edits of every kind a fold meets: a page, a page added, one removed, the order of the
-/// pages, a field beside them, a cable in its group file.
+/// pages, a field beside them, a cable in its group file, device rows changed, added,
+/// removed and renamed, a cable and a device in one step.
 fn edits() -> Vec<(&'static str, Edit)> {
     vec![
         ("page", Box::new(|p: &mut Project| p.pages[1].name.push_str(" (edited)"))),
@@ -303,6 +315,28 @@ fn edits() -> Vec<(&'static str, Edit)> {
         ("order", Box::new(|p: &mut Project| p.pages.swap(0, 1))),
         ("field", Box::new(|p: &mut Project| p.info.name.push_str(" (renamed)"))),
         ("cable", Box::new(|p: &mut Project| p.cables[0].description = "changed".into())),
+        ("device", Box::new(|p: &mut Project| p.devices.get_mut(&tag(p, 0)).unwrap().description.push_str(" (edited)"))),
+        ("device added", Box::new(|p: &mut Project| add_device(p, "-K900"))),
+        (
+            "device removed",
+            Box::new(|p: &mut Project| {
+                p.devices.remove(&tag(p, 1));
+            }),
+        ),
+        (
+            "device renamed",
+            Box::new(|p: &mut Project| {
+                let from = tag(p, 2);
+                crate::ops::rename_device(p, &from, "-K901");
+            }),
+        ),
+        (
+            "cable and device",
+            Box::new(|p: &mut Project| {
+                p.cables[0].description = "changed".into();
+                p.devices.get_mut(&tag(p, 0)).unwrap().description.push_str(" (edited)");
+            }),
+        ),
     ]
 }
 
@@ -312,24 +346,121 @@ fn with_cables() -> Project {
         let id = prj.new_id();
         prj.cables.push(crate::model::Cable { id, tag: tag.into(), ..Default::default() });
     }
+    prj.sync_device_ids();
     prj
+}
+
+/// The changeset without the files that hold what the store of `old` has already: what a commit of
+/// it changes. The whole comparison names every file of a field that differs.
+fn effect(set: &Changeset, old: &Project) -> Changeset {
+    let held = storage::split(old).unwrap();
+    let mut out = set.clone();
+    for files in [&mut out.pages, &mut out.records, &mut out.files] {
+        files.retain(|name, content| held.get(name) != Some(content));
+    }
+    out
+}
+
+/// The device files a changeset writes or removes.
+fn device_files(set: &Changeset) -> BTreeSet<String> {
+    set.records.keys().chain(&set.removed).filter(|name| name.starts_with("data/devices/")).cloned().collect()
 }
 
 #[test]
 fn the_changes_of_the_pages_touched_are_those_of_a_whole_comparison() {
     let old = with_cables();
+    assert!(old.device_ids_current() && old.devices.len() > 3, "a project with devices and their ids");
     for (name, edit) in edits() {
-        let (new, set) = edited(&old, edit);
+        let (new, set, rows) = edited(&old, edit);
         assert!(touched_pages(&old, &new, &set).is_some(), "{name}: the operations name the pages");
-        let touched = Changeset::touched_in(&old, &new, &set, &storage::nothing_present).unwrap();
+        let touched = Changeset::touched_in(&old, &new, &set, &rows, &storage::nothing_present).unwrap();
         let whole = Changeset::between(Some(&old), &new).unwrap();
-        assert!(touched == whole, "{name}");
+        assert!(effect(&touched, &old) == effect(&whole, &old), "{name}");
+        if rows.keys("devices").is_some_and(BTreeSet::is_empty) {
+            assert!(touched == whole, "{name}: no device rows touched, the same files");
+        }
+        // The device files named are those of the rows touched at most.
+        let named: BTreeSet<String> = rows.keys("devices").expect("rows by key").iter().map(|tag| storage::row_path("devices", tag)).collect();
+        assert!(device_files(&touched).is_subset(&named), "{name}: {:?} beyond {named:?}", device_files(&touched));
     }
     // Without knowing what changed, the project is compared whole.
-    let (new, _) = edited(&old, |p| p.pages[0].name.push('!'));
+    let (new, ..) = edited(&old, |p| p.pages[0].name.push('!'));
     assert_eq!(touched_pages(&old, &new, &ChangeSet::all()), None);
 }
 
+/// A project of many device rows, their ids given.
+fn many_devices() -> Project {
+    let mut prj = with_cables();
+    for n in 0..300 {
+        prj.devices.insert(format!("-X{n:03}"), crate::model::DeviceData { description: format!("row {n}"), ..Default::default() });
+    }
+    prj.sync_device_ids();
+    prj
+}
+
+#[test]
+fn a_fold_of_one_device_names_only_its_file() {
+    let old = many_devices();
+    let (new, set, rows) = edited(&old, |p| p.devices.get_mut("-X150").unwrap().description = "edited".into());
+    let touched = Changeset::touched_in(&old, &new, &set, &rows, &storage::nothing_present).unwrap();
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    assert!(effect(&touched, &old) == effect(&whole, &old), "the same change as the whole comparison");
+    assert_eq!(device_files(&touched), BTreeSet::from([storage::row_path("devices", "-X150")]));
+    let names: Vec<&String> = touched.records.keys().collect();
+    assert_eq!(names, vec![&storage::row_path("devices", "-X150"), &storage::INDEX.to_string()], "the row and the index, nothing else");
+    assert!(touched.pages.is_empty() && touched.removed.is_empty());
+}
+
+#[test]
+fn device_rows_fall_back_to_the_whole_table() {
+    let old = many_devices();
+    let all_files = |set: &Changeset| set.records.keys().filter(|name| name.starts_with("data/devices/")).count();
+    let edit = |p: &mut Project| p.devices.get_mut("-X150").unwrap().description = "edited".into();
+    let (new, set, rows) = edited(&old, edit);
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    assert_eq!(all_files(&whole), new.devices.len(), "the whole comparison names every device file");
+
+    // The rows not known (a table set whole, a patch, the history's window exceeded).
+    let touched = Changeset::touched_in(&old, &new, &set, &TouchedRows::all(), &storage::nothing_present).unwrap();
+    assert!(touched == whole, "rows not known");
+    assert_eq!(all_files(&touched), new.devices.len(), "rows not known: the table whole");
+
+    // The store holds the table as one file (two tags of one file name).
+    let one_file = |path: &str| path == "data/devices.json";
+    let touched = Changeset::touched_in(&old, &new, &set, &rows, &one_file).unwrap();
+    assert!(touched == Changeset::between_in(Some(&old), &new, false, &one_file).unwrap(), "one file");
+    assert_eq!(all_files(&touched), new.devices.len(), "one file: the table whole");
+
+    // A tag added whose file the store has already.
+    let (added, set_added, rows_added) = edited(&old, |p| add_device(p, "-K900"));
+    let taken = storage::row_path("devices", "-K900");
+    let clash = |path: &str| path == taken;
+    let touched = Changeset::touched_in(&old, &added, &set_added, &rows_added, &clash).unwrap();
+    assert!(touched == Changeset::between_in(Some(&old), &added, false, &clash).unwrap(), "a file taken");
+    assert_eq!(all_files(&touched), added.devices.len(), "a file taken: the table whole");
+
+    // A project that lacks ids of its devices: compared whole.
+    let (unsynced, set_unsynced, rows_unsynced) = edited(&old, |p| {
+        p.devices.insert("-K901".into(), crate::model::DeviceData::default());
+    });
+    assert!(!unsynced.device_ids_current());
+    let touched = Changeset::touched_in(&old, &unsynced, &set_unsynced, &rows_unsynced, &storage::nothing_present).unwrap();
+    assert!(touched == Changeset::between(Some(&old), &unsynced).unwrap(), "ids not current");
+
+    // An input that names no field of the project: every field compared.
+    let mut unknown = set.clone();
+    unknown.0.insert(Input::Area("not a field"));
+    assert_eq!(named_fields(&unknown), None);
+    let touched = Changeset::touched_in(&old, &new, &unknown, &rows, &storage::nothing_present).unwrap();
+    assert!(touched == whole, "an unknown area");
+}
+
+#[test]
+fn the_fields_named_are_those_of_the_inputs() {
+    let set = ChangeSet([Input::Page(3), Input::Pages, Input::Enclosure(4), Input::Area("cables"), Input::Area("names"), Input::Area("info")].into_iter().collect());
+    assert_eq!(named_fields(&set), Some(vec!["cables", "layout"]), "the fields with a rule, not those of the index");
+    assert_eq!(named_fields(&ChangeSet::all()), None);
+}
 /// The files of a folder on a memory file system by their path in it, without those of the
 /// app that are no project files.
 fn project_files(fs: &fsys::MemoryFs, dir: &Path) -> Files {
@@ -353,8 +484,8 @@ fn a_fold_writes_only_the_files_the_operations_touched() {
     let old = store.load().unwrap().project;
     let before = project_files(&fs, dir);
     let id = old.pages[1].id;
-    let (new, set) = edited(&old, |p| p.pages[1].name.push_str(" (edited)"));
-    let changes = store.touched(&old, &new, &set).unwrap();
+    let (new, set, rows) = edited(&old, |p| p.pages[1].name.push_str(" (edited)"));
+    let changes = store.touched(&old, &new, &set, &rows).unwrap();
     let page = format!("pages/{id}.json");
     assert_eq!(changes.pages.keys().collect::<Vec<_>>(), vec![&page], "the page touched, not the others");
     assert!(changes.removed.is_empty());
@@ -381,8 +512,8 @@ fn a_fold_leaves_the_files_a_full_save_writes() {
         ProjectFolderStore::create_in(&mem, &saved, &old).unwrap();
         let mut store = ProjectFolderStore::open_in(&mem, &folded).unwrap();
         let base = store.load().unwrap().project;
-        let (new, set) = edited(&base, edit);
-        let changes = store.touched(&base, &new, &set).unwrap();
+        let (new, set, rows) = edited(&base, edit);
+        let changes = store.touched(&base, &new, &set, &rows).unwrap();
         store.commit_folded(&changes, Some(1), &fold::Retry::default(), None).unwrap();
         let mut full = ProjectFolderStore::open_in(&mem, &saved).unwrap();
         full.load().unwrap();
@@ -410,8 +541,8 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     assert_eq!(group, storage::group_path("data/cables", old.cables[first].id), "one group file");
     fs.write(&dir.join(&group), &storage::split(&theirs).unwrap()[&group]).unwrap();
     // The fold changes the first one.
-    let (new, set) = edited(&old, |p| p.cables[first].description = "ours".into());
-    let changes = store.touched(&old, &new, &set).unwrap();
+    let (new, set, rows) = edited(&old, |p| p.cables[first].description = "ours".into());
+    let changes = store.touched(&old, &new, &set, &rows).unwrap();
     let saved = store.commit_folded(&changes, Some(3), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 0, "merged record by record");
     let read = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project;
@@ -421,11 +552,179 @@ fn a_file_another_program_changed_is_merged_by_a_fold_not_overwritten() {
     let id = old.pages[1].id;
     fs.write(&dir.join(format!("pages/{id}.json")), b"{\"theirs\":true}").unwrap();
     let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
-    let (newer, set) = edited(&new, |p| p.pages[1].name.push('!'));
-    let changes = store.touched(&new, &newer, &set).unwrap();
+    let (newer, set, rows) = edited(&new, |p| p.pages[1].name.push('!'));
+    let changes = store.touched(&new, &newer, &set, &rows).unwrap();
     let saved = store.commit_folded(&changes, Some(4), &fold::Retry::default(), None).unwrap();
     assert_eq!(saved.foreign, 1);
     assert_eq!(fs.read(&dir.join(format!("pages/{id}.json"))).unwrap(), b"{\"theirs\":true}");
+}
+
+/// Two folders of one project: one takes the folds of the history's steps, the other a whole save.
+struct Twins {
+    fs: std::sync::Arc<fsys::MemoryFs>,
+    folded: ProjectFolderStore,
+    saved: ProjectFolderStore,
+    dirs: (PathBuf, PathBuf),
+    /// The project the folded folder holds and the revision of the history it was folded at.
+    base: Project,
+    rev: u64,
+}
+
+impl Twins {
+    fn new(prj: &Project) -> Twins {
+        let fs = fsys::MemoryFs::shared();
+        let mem: Fs = fs.clone();
+        let (a, b) = (PathBuf::from("/run/folded/Plant.oecproj"), PathBuf::from("/run/saved/Plant.oecproj"));
+        ProjectFolderStore::create_in(&mem, &a, prj).unwrap();
+        ProjectFolderStore::create_in(&mem, &b, prj).unwrap();
+        let folded = ProjectFolderStore::open_in(&mem, &a).unwrap();
+        let saved = ProjectFolderStore::open_in(&mem, &b).unwrap();
+        let base = folded.load().unwrap().project;
+        saved.load().unwrap();
+        let dirs = (a.parent().unwrap().to_path_buf(), b.parent().unwrap().to_path_buf());
+        Twins { fs, folded, saved, dirs, base, rev: 0 }
+    }
+
+    /// Folds what the history committed since the last fold and saves it whole beside; gives the changes of the fold.
+    fn fold(&mut self, history: &crate::history::History, label: &str) -> Changeset {
+        let committed = history.committed();
+        let changes = self.folded.touched(&self.base, committed, &history.changes_since(self.rev), &history.rows_since(self.rev)).unwrap();
+        let done = self.folded.commit_folded(&changes, None, &fold::Retry::default(), None).unwrap();
+        assert_eq!(done.foreign, 0, "{label}");
+        self.saved.save(committed).unwrap();
+        let (a, b) = (project_files(&self.fs, &self.dirs.0), project_files(&self.fs, &self.dirs.1));
+        assert_eq!(a.keys().collect::<Vec<_>>(), b.keys().collect::<Vec<_>>(), "{label}: the same files");
+        let differ: Vec<&String> = a.iter().filter(|(name, content)| b.get(*name) != Some(content)).map(|(name, _)| name).collect();
+        assert!(differ.is_empty(), "{label}: the same bytes, not {differ:?}");
+        assert!(self.folded.load().unwrap().project == *committed, "{label}: the folded folder reads back as the project");
+        self.base = committed.clone();
+        self.rev = history.rev;
+        changes
+    }
+}
+
+/// Commits `edit` of the working project `prj` as one step of `history`.
+fn step(history: &mut crate::history::History, prj: &mut Project, edit: impl FnOnce(&mut Project)) {
+    edit(prj);
+    let ops = crate::engine::diff(history.committed(), prj).into_iter().map(crate::engine::Op::Typed).collect();
+    assert!(history.track_ops(prj, ops, "edit"), "the edit changes the project");
+}
+
+#[test]
+fn a_folded_folder_equals_a_whole_saved_folder() {
+    let mut twins = Twins::new(&many_devices());
+    let mut prj = twins.base.clone();
+    let history = &mut crate::history::History::new(&prj);
+    twins.rev = history.rev;
+
+    // A macro: symbols moved, rows changed, added, removed and renamed.
+    step(history, &mut prj, |p| {
+        for pg in p.pages.iter_mut().filter(|pg| !pg.symbols.is_empty()).take(2) {
+            pg.symbols.iter_mut().take(3).for_each(|s| s.pos.x += 4.0);
+        }
+        for n in [0, 7, 14] {
+            p.devices.get_mut(&format!("-X{n:03}")).unwrap().description.push_str(" (macro)");
+        }
+        for n in 0..3 {
+            p.devices.insert(format!("-M{n}"), crate::model::DeviceData { description: "Macro".into(), ..Default::default() });
+        }
+        p.devices.remove("-X100");
+        crate::ops::rename_device(p, "-X200", "-Y200");
+        p.sync_device_ids();
+    });
+    let changes = twins.fold(history, "macro");
+    assert!(!changes.pages.is_empty(), "the pages of the symbols moved");
+    let named = device_files(&changes);
+    assert_eq!(named.len(), 9, "the rows touched, not the table: {named:?}");
+
+    step(history, &mut prj, |p| p.info.name.push_str(" (renamed)"));
+    twins.fold(history, "field");
+    step(history, &mut prj, |p| p.cables[0].description = "changed".into());
+    twins.fold(history, "cable");
+    step(history, &mut prj, |p| p.devices.get_mut("-X001").unwrap().description = "undone".into());
+    assert!(history.undo(&mut prj).is_none());
+    twins.fold(history, "a step and its undo");
+    assert!(history.undo(&mut prj).is_none());
+    let undone = twins.fold(history, "undo of the cable");
+    assert!(device_files(&undone).is_empty());
+
+    // A batch of several steps, folded once.
+    step(history, &mut prj, |p| p.pages[1].name.push_str(" (batch)"));
+    step(history, &mut prj, |p| add_device(p, "-B1"));
+    history.join_batch();
+    step(history, &mut prj, |p| {
+        p.devices.remove("-X002");
+        p.sync_device_ids();
+    });
+    twins.fold(history, "batch");
+}
+
+/// Ops that give a tag or a cable another name (here applied as the session applies a view's ops:
+/// the project first, the step at the commit) settle the texts of what is bound to it at the end of
+/// the step: the symbols and wires of the pages and the panel layout change without an op that names
+/// them. A fold must write them all the same.
+#[test]
+fn a_fold_writes_the_texts_a_rename_settles_beside_its_ops() {
+    let mut start = many_devices();
+    let (on, symbol) = start.pages.iter().enumerate().find_map(|(n, pg)| pg.symbols.iter().find(|s| !s.is_cable_symbol() && start.names.contains_key(s.tag.as_str())).map(|s| (n, s.tag.clone()))).expect("a symbol of a device");
+    let id = start.new_id();
+    start.layout.enclosures.push(crate::panel::Enclosure { id, ..Default::default() });
+    let item = start.new_id();
+    start.layout.enclosures.last_mut().unwrap().items.push(crate::panel::PanelItem { id: item, kind: crate::panel::ItemKind::Device, tag: symbol.clone(), ..Default::default() });
+    let wired = start.pages.iter().position(|pg| !pg.wires.is_empty()).expect("a page with wires");
+    start.pages[wired].wires[0].set_cable("-W901");
+    start.bind_devices();
+    let mut twins = Twins::new(&start);
+    let mut prj = twins.base.clone();
+    let history = &mut crate::history::History::new(&prj);
+    twins.rev = history.rev;
+
+    // A device renamed: its symbols and its panel item follow the row.
+    let device = prj.names.get(symbol.as_str()).copied().expect("an id");
+    let ops = vec![crate::engine::Op::Typed(crate::engine::TypedOp::RenameDevice { id: device, before: symbol.clone(), after: "-Z010".into() })];
+    prj.apply_step(&ops).unwrap();
+    assert_eq!(prj.layout.enclosures.last().unwrap().items[0].tag, "-Z010", "the layout follows the row");
+    assert!(prj.pages[on].symbols.iter().any(|s| s.tag == "-Z010"), "the symbol follows the row");
+    assert!(history.track_ops(&prj, ops, "rename"));
+    let set = history.changes_since(twins.rev);
+    assert!(!set.contains(Input::Layout) && !set.contains(Input::Page(prj.pages[on].id)), "no op names the layout or the page: {set:?}");
+    twins.fold(history, "device renamed");
+
+    // A cable renamed: its wires follow it.
+    let mut cables = prj.cables.clone();
+    cables.iter_mut().find(|c| c.tag == "-W901").unwrap().tag = "-W911".into();
+    let ops = vec![crate::engine::Op::Typed(crate::engine::TypedOp::set_field(crate::engine::FieldValue::cables(prj.cables.clone()), crate::engine::FieldValue::cables(cables)))];
+    prj.apply_step(&ops).unwrap();
+    assert!(prj.pages[wired].wires[0].cable.starts_with("-W911"), "the wire follows the cable");
+    assert!(history.track_ops(&prj, ops, "rename cable"));
+    assert!(!history.changes_since(twins.rev).contains(Input::Page(prj.pages[wired].id)), "no op names the page");
+    twins.fold(history, "cable renamed");
+}
+
+/// Device rows that changed beside the ops (rows the ops do not name, or no device op at all) are
+/// written all the same: the rows not named are compared, and the table whole when one differs.
+#[test]
+fn device_rows_changed_beside_the_ops_are_written() {
+    let old = many_devices();
+    let (new, set, _) = edited(&old, |p| {
+        p.devices.get_mut("-X150").unwrap().description = "named".into();
+        p.devices.get_mut("-X151").unwrap().description = "beside".into();
+    });
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    let (.., only_one) = edited(&old, |p| p.devices.get_mut("-X150").unwrap().description = "named".into());
+    assert_eq!(only_one.keys("devices").map(|keys| keys.len()), Some(1));
+    let touched = Changeset::touched_in(&old, &new, &set, &only_one, &storage::nothing_present).unwrap();
+    assert!(effect(&touched, &old) == effect(&whole, &old), "a row not named");
+
+    let (_, cable_set, no_rows) = edited(&old, |p| p.cables[0].description = "changed".into());
+    assert_eq!(no_rows.keys("devices").map(BTreeSet::len), Some(0));
+    let (new, ..) = edited(&old, |p| {
+        p.cables[0].description = "changed".into();
+        p.devices.get_mut("-X151").unwrap().description = "beside".into();
+    });
+    let whole = Changeset::between(Some(&old), &new).unwrap();
+    let touched = Changeset::touched_in(&old, &new, &cable_set, &no_rows, &storage::nothing_present).unwrap();
+    assert!(effect(&touched, &old) == effect(&whole, &old), "no device op");
 }
 
 /// The files of a fold that stopped right after its save journal was written: the page `id`
