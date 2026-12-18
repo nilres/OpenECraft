@@ -71,6 +71,22 @@ is derived from the operation log, so there is no second source of truth.
   and logged. Delivery is at least once and ordered; a subscriber that was away asks for the events since its last
   sequence number, which the log answers.
 
+## Extension tiers
+
+Code that is not part of OpenECraft runs in one of three tiers ([ADR 0018](../adr/0018-extension-tiers.md), proposed).
+All three call the command registry, so a command written once is available to every tier and to the editor, the
+command line and MCP, with typed operations, undo and the caller's rights checked per command. General features go
+into OpenECraft itself; the tiers are for what does not belong upstream.
+
+| Tier | For | Runs on | Trust |
+| --- | --- | --- | --- |
+| Process plugin (exists, [plugins.md](../plugins.md)) | Integrations that need the machine: other programs over .NET or COM, databases, ERP clients, vendor SDKs; existing scripts in any language | Desktop, command line, servers | The rights of the user |
+| WASM plugin ([2.51](../roadmap/phase-2-object-model.md#2-51)) | Rust mods and shared extensions, report code steps, plugins in the web editor | Desktop and browser, one file | Sandboxed: the commands and permissions granted |
+| Code mode script ([2.50](../roadmap/phase-2-object-model.md#2-50), [below](#code-mode)) | Programs agents or users write and run at once | Desktop and browser | Sandboxed, step budget |
+
+Formats stay declarative ([ADR 0007](../adr/0007-format-language.md)): a report that needs code names a registered step
+of a process or WASM plugin, never inline script.
+
 ## Extension points
 
 Every kind of extension is a registry entry of a plugin ([plugins.md](../plugins.md)) with a protocol and a version.
@@ -100,6 +116,19 @@ is compatible and does not change `API_VERSION`; a plugin that declares an exten
 loaded with that part off and a message. A change that breaks a protocol raises `API_VERSION`, and the rules of
 [versions.md](versions.md#schema-evolution-and-versions) apply to the library items a plugin ships. `docs/plugins.md`
 is updated with every change, and the new `events`, `call` and `when` items need their entries there when built.
+
+## Distribution, rollout, trust and compatibility
+
+What every plugin tier gets ([2.52](../roadmap/phase-2-object-model.md#2-52), [2.53](../roadmap/phase-2-object-model.md#2-53)):
+
+- **Distribution.** Install from a folder, a URL or a Git repository (`openecraft plugin install <repo>[/folder]`), with
+  a version, an update check and uninstall, in the editor and on the command line. An index of public plugins can follow.
+- **Company rollout.** A company plugin set (plugins and versions at the company settings level) that every
+  workstation loads, so a team gets the same tools without installing them one by one.
+- **Trust.** Before a plugin first loads, the editor shows its author and what it may do; plugins of the company set,
+  or signed by a key the company trusts, load without the question.
+- **Compatibility.** `plugin.json` names the supported range of `API_VERSION`; a plugin outside it is refused at load
+  with a message, not at its first call (see **Versions** above).
 
 ## Stored scripts
 
