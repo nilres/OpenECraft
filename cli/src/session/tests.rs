@@ -320,7 +320,7 @@ fn a_command_on_a_project_folder_writes_a_revision_line_of_the_library_items_it_
         let mut found = Vec::new();
         for client in std::fs::read_dir(dir.join("plant/history")).into_iter().flatten().flatten() {
             for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
-                for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+                for text in std::fs::read_to_string(segment.path()).unwrap().lines().filter(|t| serde_json::from_str::<serde_json::Value>(t).is_ok_and(|v| v.get("library").is_some())) {
                     found.push((segment.file_name().to_string_lossy().into_owned(), serde_json::from_str(text).unwrap()));
                 }
             }
