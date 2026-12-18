@@ -674,6 +674,7 @@ Create baseline	Creare versiune de referință
 Create bus cables	Creare cabluri de magistrală
 Create draft	Creare ciornă
 Create revision	Creare revizie
+Created	Creat
 Created on the server	Creat pe server
 Created {}	Creat la {}
 Created {} as a copy of {} and opened it	{} a fost creat ca o copie a {} și deschis
@@ -769,6 +770,7 @@ Delete the property and all its values	Ștergerea proprietății și a tuturor v
 Delete this workspace	Ștergerea acestui spațiu de lucru
 Delete variant	Ștergere variantă
 Delete zone	Ștergeți zona
+Deleted	Șters
 Deleted completely: {} items of the layout, {} functions on the pages	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini
 Deleted completely: {} items of the layout, {} functions on the pages; {} functions stay on pages that cannot be edited	Șters complet: {} elemente ale dispunerii, {} funcții pe pagini; {} funcții rămân pe pagini care nu pot fi editate
 Deletes the report blocks at and below this level with the pages they generated	Șterge blocurile de raport de pe acest nivel și de sub el, împreună cu paginile generate de ele

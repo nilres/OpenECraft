@@ -317,9 +317,18 @@ pub struct Session {
     /// The segments of the journal of other sessions replayed on opening the folder: they go
     /// once a fold holds their lines ([`replay::drop_replayed`]).
     replayed: Vec<String>,
+    /// The number of the journal at the last fold: its later lines are not in the files.
+    folded_line: u64,
+    /// The numbers of the steps of other programs this host confirmed, and of those a host it
+    /// took over from left: never discarded.
+    confirmed: BTreeSet<u64>,
+    /// The user discards what the folder lacks ([`Session::discard_unfolded`]).
+    discarded: bool,
     /// The changes of the replay the project kept its own values for, with the ops that take
     /// the journal's ([`Session::take_replayed`]).
     replay_conflicts: Vec<Conflict>,
+    /// Counts the changes of `replay_conflicts` ([`Session::replay_list`]).
+    replay_list: u64,
     /// What the replay did, to show once ([`Session::take_notes`]).
     replay_notes: Vec<String>,
     /// When the first transaction the files lack and the last transaction were committed
@@ -330,6 +339,18 @@ pub struct Session {
     /// After a failed fold: when it is tried again (0: at the next commit, a new transaction
     /// came) and how many failed in a row. The error is shown once per transaction.
     fold_retry: Option<(u64, u32)>,
+    /// The host of the folder for the other programs on this computer that open it
+    /// ([`local`]): their requests are answered by [`Session::serve_clients`].
+    host: Option<openecraft_core::store::local::Host>,
+    /// Requests of other programs waiting for the end of an edit.
+    requests: Vec<openecraft_core::store::local::Incoming>,
+    /// The host this session follows when another program hosts its folder ([`local`]): it
+    /// sends its transactions there instead of journaling them.
+    guest: Option<local::Joined>,
+    /// Wakes the front end for a request of another program ([`Session::set_wake`]).
+    wake: Arc<Mutex<Option<openecraft_core::store::local::Wake>>>,
+    /// The window had the focus in the last frame ([`Session::window_focused`]).
+    focused: bool,
     /// Milliseconds since 1970 (`openecraft_core::uuid::now_ms`; tests set their own).
     clock: Box<dyn Fn() -> u64 + Send + Sync>,
     /// How many times the project was written to its folder ([`Session::store_writes`]).
@@ -461,9 +482,11 @@ fn ms(time: std::time::Duration) -> u64 {
 }
 
 impl Drop for Session {
-    /// Closing the project folds what its folder lacks.
+    /// Closing the project folds what its folder lacks, after the transactions guests of
+    /// this program sent that it has not taken yet.
     fn drop(&mut self) {
-        self.fold_committed();
+        self.leave_host();
+        self.leave_folder();
     }
 }
 
@@ -635,12 +658,21 @@ impl Session {
             journal: None,
             journaled: 0,
             replayed: Vec::new(),
+            folded_line: 0,
+            confirmed: BTreeSet::new(),
+            discarded: false,
             replay_conflicts: Vec::new(),
+            replay_list: 0,
             replay_notes: Vec::new(),
             unfolded_since: None,
             last_edit: 0,
             fold_times: FoldTimes::default(),
             fold_retry: None,
+            host: None,
+            requests: Vec::new(),
+            guest: None,
+            wake: Arc::default(),
+            focused: false,
             clock: Box::new(openecraft_core::uuid::now_ms),
             store_writes: 0,
             bound_writes: None,
@@ -704,11 +736,16 @@ impl Session {
     /// folder first. A project folder replays the transactions of its journal that its files
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
-        // What the folder of the project before lacks goes there first. The same folder opened
-        // again was read without it: it is read once more.
+        // What the folder of the project before lacks goes there first, with the last steps of its
+        // guests. The same folder opened again is read once more: it was read beside the window,
+        // while this session still took steps of other programs and folded them.
+        self.leave_host();
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
         let same = file_name.is_some() && here(&self.fs) == here(&fs) && self.stored_at.as_deref() == file_name.as_deref().map(std::path::Path::new);
-        if self.fold_committed() && same {
+        self.leave_folder();
+        // Ended, so that lines no fold could take are replayed below.
+        self.journal = None;
+        if same {
             if let Some(loaded) = self.stored_at.as_deref().and_then(|m| self.folder(m).and_then(|f| f.load()).ok()) {
                 prj = loaded.project;
             }
@@ -743,6 +780,7 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.mark_saved();
         self.replay_conflicts.clear();
+        self.replay_list += 1;
         if let Some((base, replayed)) = replayed.filter(|_| self.stored.is_some()) {
             // The files lack the replayed changes: the next fold writes them and drops the segments.
             if let Some(base) = base {
@@ -922,20 +960,26 @@ impl Session {
         let fs = self.file_system();
         let folder = self.file_name.as_deref().map(std::path::Path::new).filter(|f| layout::is_manifest(f) && fs.is_file(f)).map(std::path::Path::to_path_buf);
         self.drawings = folder.as_deref().and_then(|f| self.folder(f).ok()).map(|f| f.graphics());
-        self.take_drawings(from.as_ref());
-        self.stored = folder.as_ref().map(|_| {
-            let mut base = self.prj.clone();
+        // The folder holds the project as it is now, without the last steps of the guests
+        // of the host before: the next fold writes them.
+        let mut base = folder.as_ref().map(|_| self.prj.clone());
+        let rev = self.history.rev;
+        self.leave_host();
+        if let (Some(base), Some((_, true))) = (&mut base, &self.working) {
             // The client number registered on opening is not in the folder yet.
-            if let Some((_, true)) = self.working {
-                base.clients.0.retain(|c| c.number != base.client);
-            }
-            base
-        });
+            base.clients.0.retain(|c| c.number != base.client);
+        }
+        self.stored = base;
+        // After the host folded the last steps into the folder before, with its drawings.
+        self.take_drawings(from.as_ref());
         if folder.is_none() {
             // Saved elsewhere (a download in the browser): the folder takes no more steps.
             self.fs = None;
         }
         self.attach_journal(folder);
+        if self.stored.is_some() && self.history.rev != rev {
+            self.unfolded_since = Some(0);
+        }
     }
 
     /// The folder is not written (another tab of the browser edits it): the project is shown
@@ -981,9 +1025,17 @@ impl Session {
     /// a file system of its own (the browser has no threads).
     fn attach_journal(&mut self, manifest: Option<std::path::PathBuf>) {
         // The journal before writes what waits before the new one counts on.
+        self.leave_host();
+        self.guest = None;
         self.journal = None;
         let open = if self.fs.is_some() { Journal::open_inline } else { Journal::open };
         self.journal = manifest.as_deref().and_then(|m| m.parent()).and_then(|dir| open(self.file_system(), dir, self.prj.client).ok());
+        // Another program hosts the folder: this session follows it instead of journaling beside it.
+        // The programs of the computer join a folder on its disk, not one of the browser.
+        self.guest = manifest.as_deref().filter(|_| self.fs.is_none()).and_then(|m| self.host_or_join(m, Vec::new()));
+        if self.guest.is_some() {
+            self.journal = None;
+        }
         self.stored_at = manifest;
         self.journaled = self.history.log().entries().last().map_or(0, |e| e.seq);
         self.folded_rev = None;
@@ -991,6 +1043,9 @@ impl Session {
         self.fold_retry = None;
         self.unfolded_since = None;
         self.replayed.clear();
+        self.folded_line = 0;
+        self.confirmed.clear();
+        self.discarded = false;
         self.unconfirmed = None;
         self.lost = false;
         self.settle_cache();
@@ -1087,6 +1142,7 @@ impl Session {
     /// is the folder as it is on disk; the project and its unsaved state stay, so that the
     /// next commit writes the recovered changes.
     pub fn attach_store_to(&mut self, base: Project) {
+        self.leave_host();
         self.drawings = self.file_name.as_deref().and_then(|f| self.folder(std::path::Path::new(f)).ok()).map(|f| f.graphics());
         self.stored = Some(base);
         let folder = self.file_name.as_deref().map(std::path::PathBuf::from).filter(|f| layout::is_manifest(f));
@@ -1227,35 +1283,39 @@ impl Session {
         if last < self.journaled {
             self.journaled = 0;
         }
-        let fresh: Vec<&openecraft_core::engine::log::Entry> = entries.iter().filter(|e| e.seq > self.journaled).collect();
+        let fresh: Vec<(u64, openecraft_core::engine::Txn)> = entries.iter().filter(|e| e.seq > self.journaled).map(|e| (e.seq, local::step_txn(e))).collect();
         if fresh.is_empty() {
             return;
         }
         // The log keeps few entries (twice the undo steps): those it dropped since the last time
         // have no line, so a fold keeps them at once.
-        if fresh[0].seq > self.journaled + 1 {
-            self.unfolded_since = Some(0);
-        }
-        if let Some(journal) = &mut self.journal {
-            for entry in fresh {
-                let command = match entry.kind {
-                    openecraft_core::engine::log::Kind::Do => None,
-                    openecraft_core::engine::log::Kind::Undo => Some("undo"),
-                    openecraft_core::engine::log::Kind::Redo => Some("redo"),
-                };
-                let recorded = match command {
-                    None => journal.record(&entry.txn),
-                    Some(command) => journal.record(&openecraft_core::engine::Txn { command: command.into(), ..entry.txn.clone() }),
-                };
-                // A line the journal refuses (a number that is no finite number) is kept by a fold at once.
-                if recorded.is_err() {
-                    self.unfolded_since = Some(0);
-                }
-            }
-        }
+        let dropped = fresh[0].0 > self.journaled + 1;
         self.journaled = last;
         // An undo may have taken back what needs the newest file format.
         self.raise.held = false;
+        // The user went on with the project after all.
+        self.discarded = false;
+        // A session that follows a host sends them there: one journal per folder.
+        if self.guest.is_some() {
+            return self.send_to_host(&fresh);
+        }
+        if dropped {
+            self.unfolded_since = Some(0);
+        }
+        let (mut recorded, mut refused) = (Vec::new(), false);
+        if let Some(journal) = &mut self.journal {
+            for (_, txn) in fresh {
+                match journal.record(&txn) {
+                    Ok(seq) => recorded.push((seq, txn)),
+                    // A line the journal refuses (a number that is no finite number) is kept by a fold at once.
+                    Err(_) => {
+                        self.unfolded_since = Some(0);
+                        refused = true;
+                    }
+                }
+            }
+        }
+        self.publish(recorded, refused);
         let now = (self.clock)();
         self.unfolded_since.get_or_insert(now);
         self.last_edit = now;
@@ -1267,8 +1327,9 @@ impl Session {
 
     /// Whether the folder lacks something of the project: changes not folded, or changes the
     /// journal does not have (a project restored with unsaved changes, a client number registered).
+    /// Never while the session follows a host, which folds.
     fn unfolded(&self) -> bool {
-        self.stored.is_some() && !self.lost && !self.raise.held && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
+        self.stored.is_some() && self.guest.is_none() && !self.lost && !self.raise.held && !self.discarded && (self.in_folder() != Some(self.history.state()) || self.unfolded_since.is_some())
     }
 
     /// The history state the folder holds, confirmed by its file system or not yet.
@@ -1321,22 +1382,70 @@ impl Session {
             return false;
         }
         self.feed_journal();
-        if self.unfolded_since.is_none() {
+        if self.unfolded_since.is_none() || self.discarded {
             return false;
         }
         self.fold();
         self.unfolded_since.is_none()
     }
 
+    /// The user discards the changes the folder lacks (they wait for the newest file format, or
+    /// a fold failed): nothing folds them, and closing or replacing the project takes their lines
+    /// out of the journal, so that the next open does not replay them. Another edit or Save keeps them after all.
+    /// Nothing for a session that follows a host: the host has its steps and writes them.
+    pub fn discard_unfolded(&mut self) {
+        if self.stored.is_some() && self.guest.is_none() {
+            self.feed_journal();
+            self.discarded = true;
+        }
+    }
+
+    /// The project leaves its folder: folds what the folder lacks ([`Session::fold_committed`]),
+    /// or drops it once discarded.
+    fn leave_folder(&mut self) {
+        self.fold_committed();
+        if self.discarded {
+            self.drop_discarded();
+        }
+    }
+
+    /// Removes the lines not in the files from the journal: those of this session, and those of
+    /// this client replayed on opening. The lines of other clients and the steps of other programs
+    /// this host confirmed stay, and those of a fold that stopped half-way, which the next open finishes.
+    fn drop_discarded(&mut self) {
+        self.discarded = false;
+        let Some(dir) = self.stored_at.as_deref().and_then(|m| m.parent()).map(std::path::Path::to_path_buf) else { return };
+        let fs = self.file_system();
+        if let Some(journal) = self.journal.take() {
+            let (client, session) = (journal.client(), journal.session().to_string());
+            // Writes what waits, before its segments go.
+            drop(journal);
+            let own = |name: &str| {
+                let (other, number, _, named, _, _) = journal::segment_key(name);
+                !other && number == client && named == session
+            };
+            journal::discard(&*fs, &dir, self.folded_line, own, |l| self.confirmed.contains(&l.seq));
+        }
+        replay::discard_replayed(&*fs, &dir, &std::mem::take(&mut self.replayed), self.prj.client, &self.confirmed);
+        self.unfolded_since = None;
+    }
+
     /// Folds what the folder lacks into its files now (Save), also changes that are no
     /// transaction of this session (a project restored with unsaved changes).
     pub fn fold_now(&mut self) {
+        // Save asks again about the newest file format.
+        (self.raise.held, self.raise.told) = (false, false);
+        self.discarded = false;
+        self.fold_rest();
+    }
+
+    /// [`Session::fold_now`] without the user's Save: a fold that waits for the answer about the
+    /// newest file format waits on, and nothing is asked again.
+    fn fold_rest(&mut self) {
         if self.stored.is_none() {
             return;
         }
         self.feed_journal();
-        // Save asks again about the newest file format.
-        (self.raise.held, self.raise.told) = (false, false);
         if self.unfolded() {
             self.fold();
         }
@@ -1364,17 +1473,24 @@ impl Session {
         &self.replay_conflicts
     }
 
+    /// A number that changes whenever [`Session::replay_conflicts`] is set or emptied.
+    pub fn replay_list(&self) -> u64 {
+        self.replay_list
+    }
+
     /// Takes the journal's values of the replay conflicts `picked` (indices of
-    /// [`Session::replay_conflicts`]) as one undo step; the other conflicts keep the files'
-    /// values. The list is empty afterwards. An error, changing nothing, when one of them no
+    /// [`Session::replay_conflicts`]) as one undo step ([`crate::conflicts::take_ops`]); the
+    /// other conflicts keep the files' values. The list is empty afterwards. An error, changing
+    /// nothing and keeping the list, for an index that is not there or a conflict that no
     /// longer fits the project (it was edited since).
-    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), EngineError> {
-        let ops: Vec<Op> = picked.iter().filter_map(|&i| self.replay_conflicts.get(i)?.ours.clone()).map(Op::Typed).collect();
-        self.replay_conflicts.clear();
-        if ops.is_empty() {
-            return Ok(());
+    pub fn take_replayed(&mut self, picked: &[usize]) -> Result<(), String> {
+        let ops = crate::conflicts::take_ops(&self.prj, &self.replay_conflicts, picked)?;
+        if !ops.is_empty() {
+            self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())?;
         }
-        self.edit_ops(openecraft_core::engine::Origin::Editor, "replay_conflicts", ops)
+        self.replay_conflicts.clear();
+        self.replay_list += 1;
+        Ok(())
     }
 
     /// Writes the files of the transactions since the last fold, with the last folded
@@ -1425,6 +1541,7 @@ impl Session {
                 }
                 self.fold_retry = None;
                 self.unfolded_since = None;
+                self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 self.store_foreign += saved.foreign;
                 // On a file system that confirms later (the browser's) the folder is saved once it did.
                 let fs = self.file_system();
@@ -1443,6 +1560,7 @@ impl Session {
                     self.stored = Some(committed.clone());
                     self.folded_rev = Some(self.history.rev);
                     self.stored_checked = true;
+                    self.folded_line = self.journal.as_ref().map_or(0, Journal::seq);
                 }
                 let (at, failed) = self.fold_retry.unwrap_or((0, 0));
                 // Shown once per transaction, not at every try.
@@ -2940,6 +3058,8 @@ impl<A> Guard<A> {
 fn first_schematic(prj: &Project) -> usize {
     prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap_or(0)
 }
+
+mod local;
 
 /// The author the revision lines of library items name: the identity the user set
 /// (`settings::IDENTITY`, Settings › General), else the login name.

@@ -19,6 +19,14 @@ fn text(id: u64, text: &str, size: f32) -> TextItem {
     TextItem { id, text: text.into(), size, ..Default::default() }
 }
 
+/// The page `id` with the symbols `symbols`.
+fn page(id: u64, symbols: Vec<SymbolInst>) -> Page {
+    let mut page = Page::default();
+    page.id = id;
+    page.symbols = symbols;
+    page
+}
+
 fn project() -> Project {
     let mut page = Page::default();
     page.id = PAGE;
@@ -154,6 +162,28 @@ fn an_object_another_program_deleted_is_a_conflict_without_an_op() {
 }
 
 #[test]
+fn an_object_placed_elsewhere_meanwhile_is_a_conflict_with_the_op_that_takes_it_to_the_lines_place() {
+    // The line puts 13 first; the project moved it to the middle meanwhile.
+    let mut p = project();
+    let s = p.pages[0].symbols.remove(2);
+    p.pages[0].symbols.insert(1, s);
+    let report = replay_all(&mut p, &[line(1, vec![TypedOp::Reorder { object: 13, parent: PAGE, from: 2, to: 0 }])]);
+    assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [11, 13, 12], "the project keeps its own");
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut p).unwrap();
+    assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [13, 11, 12]);
+    // The line moves 11 to another page; the project moved it to a third one meanwhile.
+    let mut p = project();
+    p.pages.extend([page(200, Vec::new()), page(300, Vec::new())]);
+    let s = p.pages[0].symbols.remove(0);
+    p.pages[2].symbols.push(s);
+    let moved = TypedOp::Move { object: 11, from: Place { parent: PAGE, index: 0 }, to: Place { parent: 200, index: 0 } };
+    let report = replay_all(&mut p, &[line(1, vec![moved])]);
+    assert_eq!(report.conflicts.len(), 1);
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut p).unwrap();
+    assert_eq!((p.pages[1].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), p.pages[2].symbols.len()), (vec![11], 0));
+}
+
+#[test]
 fn a_setting_is_merged_by_its_properties() {
     let mut before = project();
     before.pages[0].name = "1".into();
@@ -182,6 +212,138 @@ fn merge_takes_the_change_of_each_side() {
     let Err((paths, ours)) = merge(&base, &text(7, "b", 1.0), &text(7, "c", 2.0)) else { panic!("a conflict") };
     assert_eq!(paths, ["/text"]);
     assert_eq!(ours, Some(text(7, "b", 2.0)));
+}
+
+#[test]
+fn a_move_or_reorder_to_a_place_that_is_not_there_is_a_conflict_without_an_op() {
+    // The line moves 11 to the fourth place of page 200, which holds one symbol; 11 is on page 300 meanwhile.
+    let mut p = project();
+    p.pages.extend([page(200, vec![symbol(21, 0.0)]), page(300, Vec::new())]);
+    let s = p.pages[0].symbols.remove(0);
+    p.pages[2].symbols.push(s);
+    let moved = TypedOp::Move { object: 11, from: Place { parent: PAGE, index: 0 }, to: Place { parent: 200, index: 3 } };
+    let report = replay_all(&mut p, &[line(1, vec![moved])]);
+    assert_eq!(report.conflicts.len(), 1);
+    assert!(report.conflicts[0].ours.is_none(), "no op that cannot be put");
+    // The line moves 11 to a page that is gone.
+    let gone = TypedOp::Move { object: 11, from: Place { parent: PAGE, index: 0 }, to: Place { parent: 400, index: 0 } };
+    let report = replay_all(&mut p, &[line(2, vec![gone])]);
+    assert!(report.conflicts[0].ours.is_none());
+    // The line reorders 13 to the fifth place of a list of three.
+    let mut p = project();
+    let s = p.pages[0].symbols.remove(2);
+    p.pages[0].symbols.insert(1, s);
+    let report = replay_all(&mut p, &[line(3, vec![TypedOp::Reorder { object: 13, parent: PAGE, from: 2, to: 4 }])]);
+    assert!(report.conflicts[0].ours.is_none());
+    assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [11, 13, 12], "the project is as it was");
+}
+
+#[test]
+fn a_create_past_the_end_of_a_shorter_list_is_a_conflict_with_the_create_at_its_end() {
+    let mut p = project();
+    let created = TypedOp::Create { at: Place { parent: PAGE, index: 5 }, object: Object::Symbol(Box::new(symbol(14, 40.0))) };
+    let report = replay_all(&mut p, &[line(1, vec![created])]);
+    assert_eq!(p.pages[0].symbols.len(), 3, "the project keeps its own");
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut p).unwrap();
+    assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [11, 12, 13, 14]);
+}
+
+#[test]
+fn replayed_as_theirs_a_conflict_takes_the_lines_value_before_the_next_op_of_the_line() {
+    // The line: 13 first, then 12 second (11, 12, 13 -> 13, 11, 12 -> 13, 12, 11); the project has 11, 13, 12.
+    let mut p = project();
+    let s = p.pages[0].symbols.remove(2);
+    p.pages[0].symbols.insert(1, s);
+    let ops = vec![TypedOp::Reorder { object: 13, parent: PAGE, from: 2, to: 0 }, TypedOp::Reorder { object: 12, parent: PAGE, from: 2, to: 1 }];
+    let mut report = Report::default();
+    replay_theirs(&mut p, &line(1, ops), &mut report);
+    assert_eq!(p.pages[0].symbols.iter().map(|s| s.id).collect::<Vec<_>>(), [13, 12, 11]);
+    assert!(report.changed());
+}
+
+#[test]
+fn a_conflict_gives_the_files_value_and_the_journals_value_of_its_property() {
+    use serde_json::json;
+    // A property of its own: the values as they are.
+    let mut p = project();
+    let rename = TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text("1".into()), after: Value::Text("Ours".into()) };
+    p.pages[0].name = "Theirs".into();
+    let report = replay_all(&mut p, &[line(1, vec![rename])]);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("Theirs")), Some(json!("Ours"))));
+    // An object changed whole: the values of the paths that differ.
+    let before = project();
+    let mut ours = before.clone();
+    ours.pages[0].texts[0].text = "Pump 2".into();
+    ours.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let report = replay_all(&mut p, &[line_between(1, &before, &ours)]);
+    assert_eq!(report.conflicts[0].values(&p), (Some(json!("Valve")), Some(json!("Pump 2"))));
+    // An object another program deleted: no value of the files, and no op to take the journal's.
+    let mut ours = before.clone();
+    ours.pages[0].symbols[2].pos = P { x: 31.0, y: 0.0 };
+    let mut p = before.clone();
+    p.pages[0].symbols.pop();
+    let report = replay_all(&mut p, &[line_between(1, &before, &ours)]);
+    let (files, journal) = report.conflicts[0].values(&p);
+    assert!(files.is_none() && report.conflicts[0].ours.is_none());
+    assert_eq!(journal.and_then(|j| j.pointer("/x").cloned()), Some(json!(31.0)));
+    // A delete of an object changed meanwhile: the journal's value is none.
+    let mut p = project();
+    let deleted = TypedOp::delete(&p, 17).unwrap();
+    p.pages[0].texts[0].text = "Valve".into();
+    let report = replay_all(&mut p, &[line(1, vec![deleted])]);
+    let (files, journal) = report.conflicts[0].values(&p);
+    assert!(files.is_some() && journal.is_none(), "{files:?} {journal:?}");
+}
+
+#[test]
+fn settled_conflicts_are_one_per_property_with_ops_over_the_project_after_the_replay() {
+    // Two lines rename the page, a pull renamed it otherwise: one conflict, the last line's value.
+    let mut p = project();
+    let rename = |before: &str, after: &str| TypedOp::SetProp { object: PAGE, page: PROJECT, prop: PropRef::PageName, before: Value::Text(before.into()), after: Value::Text(after.into()) };
+    p.pages[0].name = "T".into();
+    let mut report = replay_all(&mut p, &[line(1, vec![rename("", "A")]), line(2, vec![rename("A", "B")])]);
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 1, "{:?}", report.conflicts);
+    assert_eq!(report.conflicts[0].seq, 2);
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut p.clone()).unwrap();
+    // A line conflicts on the text, a later one changes the size of the same text: the op of the first fits the project after both.
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    assert_eq!(p.pages[0].texts[0], text(17, "Valve", 4.0));
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 1);
+    let mut taken = p.clone();
+    report.conflicts[0].ours.as_ref().unwrap().apply(&mut taken).unwrap();
+    assert_eq!(taken.pages[0].texts[0], text(17, "A", 4.0));
+}
+
+#[test]
+fn a_conflict_taken_after_another_of_its_object_is_built_over_the_project_then() {
+    let before = project();
+    let mut first = before.clone();
+    first.pages[0].texts[0].text = "A".into();
+    let mut second = first.clone();
+    second.pages[0].texts[0].size = 4.0;
+    let mut p = before.clone();
+    p.pages[0].texts[0].text = "Valve".into();
+    p.pages[0].texts[0].size = 5.0;
+    let mut report = replay_all(&mut p, &[line_between(1, &before, &first), line_between(2, &first, &second)]);
+    report.settle(&p);
+    assert_eq!(report.conflicts.len(), 2, "{:?}", report.conflicts);
+    let mut taken = p.clone();
+    for c in &report.conflicts {
+        assert!(matches!(c.take(&mut taken), Retaken::Put(_)));
+    }
+    assert_eq!(taken.pages[0].texts[0], text(17, "A", 4.0));
+    assert!(matches!(report.conflicts[0].take(&mut taken), Retaken::Already));
 }
 
 #[test]

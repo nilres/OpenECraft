@@ -255,7 +255,7 @@ fn store_modules_read_no_clock_or_process_of_std() {
             continue;
         }
         let mut text = std::fs::read_to_string(&file).unwrap();
-        if let Some((_, function)) = STD_CLOCK_CALLERS.iter().find(|(pinned, _)| *pinned == name) {
+        for (_, function) in STD_CLOCK_CALLERS.iter().filter(|(pinned, _)| *pinned == name) {
             text = outside_function(&text, function);
         }
         found.extend(std_clock_calls(&text).into_iter().map(|c| format!("{name}: {c}")));

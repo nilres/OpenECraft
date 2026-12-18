@@ -67,6 +67,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod replay_ui;
 mod library_sync_ui;
 mod engineering;
 mod field_ui;
@@ -350,6 +351,8 @@ pub struct App {
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
+    /// The conflicts of the replay of the operation journal (plan 3.26).
+    replay_ui: replay_ui::ReplayUi,
     library_items: library_items_ui::LibraryItemsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
     requests_ui: requests_ui::RequestsUi,
@@ -761,6 +764,7 @@ impl App {
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
             import_preview: Default::default(),
+            replay_ui: Default::default(),
             library_items: Default::default(),
             library_sync: Default::default(),
             requests_ui: Default::default(),
@@ -1247,6 +1251,10 @@ impl App {
         for note in self.session.take_notes() {
             self.notify_warning(ctx, note);
         }
+        // An opening that replayed the journal with conflicts asks which values win.
+        if self.replay_ui.notice(&self.session) {
+            self.show_pane(Pane::Tool(ToolPane::ReplayConflicts));
+        }
         if let Some(e) = self.session.take_save_error() {
             self.notify_error(ctx, tr_fmt!("The changes could not be saved: {}", e));
         }
@@ -1518,6 +1526,10 @@ impl App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
+        // Requests that waited for the end of an edit; also from `logic`.
+        self.serve_other_programs(ctx);
+        // In the background the system may end the app without notice: the journal is flushed and folded.
+        self.session.window_focused(ctx.input(|i| i.focused));
         // The journal's transactions are folded into the project folders when it is time, also
         // those of projects in other windows and while a text field has the focus.
         if !can_commit {
@@ -1963,6 +1975,7 @@ impl App {
             (&mut self.templates_ui.open, Pane::Tool(T::ProjectTemplate)),
             (&mut self.compare_ui.open, Pane::Tool(T::Compare)),
             (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
+            (&mut self.replay_ui.open, Pane::Tool(T::ReplayConflicts)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
@@ -2030,6 +2043,7 @@ impl eframe::App for App {
     /// Runs also while the main window is minimized, `ui` does not.
     fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
         self.main_window.watch(ctx);
+        self.serve_other_programs(ctx);
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
