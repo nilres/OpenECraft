@@ -84,6 +84,7 @@ A symbol shows a tag other than the name of its device	Ein Symbol zeigt ein ande
 A task area is at least 100 mm wide and deep	Ein Bereich der Sehaufgabe ist mindestens 100 mm breit und tief	Une zone de travail a au moins 100 mm de largeur et de profondeur	Un área de tarea tiene al menos 100 mm de ancho y de profundidad
 A task area lies between the floor and the ceiling at {} mm	Ein Bereich der Sehaufgabe liegt zwischen dem Boden und der Decke in {} mm Höhe	Une zone de travail se trouve entre le sol et le plafond à {} mm	Un área de tarea está entre el suelo y el techo a {} mm
 A text of {} is closer than {} mm to a text of {}	Ein Text von {} ist näher als {} mm an einem Text von {}	Un texte de {} est à moins de {} mm d'un texte de {}	Un texto de {} está a menos de {} mm de un texto de {}
+A text of {} is {} mm high, less than the least height of {} mm	Ein Text von {} ist {} mm hoch, weniger als die kleinste Höhe von {} mm	Un texte de {} a {} mm de haut, moins que la hauteur la plus petite de {} mm	Un texto de {} mide {} mm de alto, menos que la altura más pequeña de {} mm
 A text of {} is {} mm high, less than {} mm	Ein Text von {} ist {} mm hoch, weniger als {} mm	Un texte de {} a une hauteur de {} mm, moins de {} mm	Un texto de {} tiene {} mm de altura, menos de {} mm
 A text of {} leaves the drawing area	Ein Text von {} verlässt die Zeichenfläche	Un texte de {} sort de la zone de dessin	Un texto de {} sale del área de dibujo
 A text of {} lies on a line at {}	Ein Text von {} liegt auf einer Linie bei {}	Un texte de {} se trouve sur une ligne en {}	Un texto de {} está sobre una línea en {}
@@ -1227,6 +1228,7 @@ Layers a viewer can switch (one per drawing layer or kind of line)	Ebenen, die e
 Lead time (days)	Lieferzeit (Tage)	Délai de livraison (jours)	Plazo de entrega (días)
 Leakage current	Ableitstrom	Courant de fuite	Corriente de fuga
 Leakage line	Leckölleitung	Conduite de fuite	Línea de fugas
+Least height of the texts on the pages	Kleinste Höhe der Texte auf den Seiten	Hauteur la plus petite des textes sur les pages	Altura más pequeña de los textos en las páginas
 Left door leaf	Linker Türflügel	Vantail gauche de la porte	Hoja izquierda de la puerta
 Left door leaf (front view)	Linker Türflügel (Frontansicht)	Vantail gauche de la porte (vue de face)	Hoja izquierda de la puerta (vista frontal)
 Left side panel	Linke Seitenwand	Paroi latérale gauche	Panel lateral izquierdo
@@ -2507,6 +2509,8 @@ Termination (from)	Abschluss (von)	Terminaison (de)	Terminación (desde)
 Termination (to)	Abschluss (nach)	Terminaison (à)	Terminación (hasta)
 Test or derivation (10.10.2, 10.10.3)	Prüfung oder Ableitung (10.10.2, 10.10.3)	Essai ou dérivation (10.10.2, 10.10.3)	Ensayo o derivación (10.10.2, 10.10.3)
 Text file	Textdatei	Fichier texte	Archivo de texto
+Text sizes are given as	Textgrößen angegeben als	Tailles des textes données en	Tamaños de los textos dados como
+Text sizes are heights of the capitals (ISO 3098)	Textgrößen sind Höhen der Großbuchstaben (ISO 3098)	Les tailles des textes sont des hauteurs des majuscules (ISO 3098)	Los tamaños de los textos son alturas de las mayúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texte weiterer Platzierungen verworfen, da ihre Funktionen andere haben: {}	Textes de placements supplémentaires supprimés, car leurs fonctions en ont d'autres : {}	Textos de colocaciones adicionales descartados, porque sus funciones tienen otros: {}
 Texts of symbols that show a parameter of the placed symbol	Texte von Symbolen, die einen Parameter des gesetzten Symbols zeigen	Textes de symboles qui montrent un paramètre du symbole placé	Textos de símbolos que muestran un parámetro del símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Das 3D-Makro {} kommt aus der Norm {}: Um das des Projekts zu ändern, entfernen Sie es aus der Norm oder nehmen Sie die Norm aus der Liste	La macro 3D {} vient de la norme {} : pour modifier celle du projet, retirez-la de la norme ou retirez la norme de la liste	La macro 3D {} viene de la norma {}: para cambiar la del proyecto, quítela de la norma o quite la norma de la lista

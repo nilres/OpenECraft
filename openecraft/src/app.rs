@@ -361,6 +361,9 @@ pub struct App {
     browser: Option<crate::browser_projects::BrowserProjects>,
     /// The project is a folder of the browser's file system another tab edits: shown, not saved.
     browser_read_only: bool,
+    /// The project (its number) asked what becomes of its text sizes: made before they were
+    /// heights of the capitals (ISO 3098, `text_heights_window`).
+    text_heights: Option<u32>,
     /// The project kept in the browser the user is asked about before it is removed.
     browser_remove: Option<crate::browser_projects::Kept>,
     /// The timer of the automatic save to the project server.
@@ -767,6 +770,7 @@ impl App {
             autosave,
             browser,
             browser_read_only: false,
+            text_heights: None,
             browser_remove: None,
             server_auto: crate::server_save::Auto::default(),
             ribbon,
@@ -1478,6 +1482,8 @@ impl App {
                 Ok(())
             });
         }
+        // Asked once, by whoever may edit it (a shared project too: the answer is an edit).
+        self.text_heights = (!read_only && !openecraft_core::text_sizes::is_iso(&self.session.prj)).then_some(self.current);
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();

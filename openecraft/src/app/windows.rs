@@ -4,6 +4,37 @@ use openecraft_core::analysis::{Progress, Step};
 pub(crate) use openecraft_panes::app::windows::*;
 
 impl App {
+    /// Asks what becomes of the text sizes of a project made before they were heights of the
+    /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
+    fn text_heights_window(&mut self, ctx: &egui::Context) {
+        if self.text_heights != Some(self.current) || self.upgrade.pending().is_some() {
+            return;
+        }
+        let mut mode = None;
+        egui::Modal::new(egui::Id::unique("text_heights")).show(ctx, |ui| {
+            ui.set_width(420.0);
+            ui.label(tr("This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?"));
+            ui.add_space(8.0);
+            if ui.button(tr("Scale to keep the printed height")).clicked() {
+                mode = Some("scale");
+            }
+            if ui.button(tr("Scale and round to 0.1 mm")).clicked() {
+                mode = Some("scale_round");
+            }
+            if ui.button(tr("Keep the values")).clicked() {
+                mode = Some("keep");
+            }
+        });
+        let Some(mode) = mode else { return };
+        self.text_heights = None;
+        let Some(c) = self.plugins.command("upgrade_text_heights").cloned() else { return };
+        let mut args = serde_json::Map::new();
+        args.insert("mode".into(), mode.into());
+        if let Err(e) = self.session.run_command(&self.plugins, &c, openecraft_core::engine::Origin::Editor, &args) {
+            self.notify_error(ctx, e);
+        }
+    }
+
     pub(super) fn closing_window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.remote.poll_credentials();
@@ -42,6 +73,7 @@ impl App {
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         self.discard_window(ctx);
         self.upgrade_window(ctx);
+        self.text_heights_window(ctx);
         self.raised_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);

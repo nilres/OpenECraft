@@ -1052,6 +1052,7 @@ yes	ja	oui	sí
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} parts	{} Artikel	{} articles	{} artículos
 {} symbols	{} Symbole	{} symboles	{} símbolos
+{} takes one of {}, not {}	{} nimmt einen von {}, nicht {}	{} prend l’un de {}, pas {}	{} admite uno de {}, no {}
 {} users	{} Benutzer	{} utilisateurs	{} usuarios
 {} wires	{} Leitungen	{} fils	{} hilos
 {} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm	{} × {} × {} mm

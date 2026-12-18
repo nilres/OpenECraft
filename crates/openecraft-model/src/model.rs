@@ -16,6 +16,11 @@ use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 use std::sync::{Mutex, OnceLock};
 
+/// The project property that marks the text sizes of a project as heights of the capitals
+/// (ISO 3098): set in every new project, missing in a file of an older version
+/// (`text_sizes`).
+pub const ISO_TEXT_HEIGHTS: &str = "project.iso_text_heights";
+
 /// Version of the project file format written by this program (see
 /// [`crate::archive::convert`]).
 pub mod allocation;
@@ -525,7 +530,8 @@ pub struct ProjectInfo {
     pub revision: String,
     /// Project property values ([`crate::properties`]) and free project properties,
     /// shown in title blocks as `{prop:Name}`.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    /// Empty when a file has none, without the mark of a new project's [`ISO_TEXT_HEIGHTS`].
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub properties: BTreeMap<String, String>,
     /// Logo of the project (e.g. the customer's): shown on the cover page and by the
     /// image elements of title blocks and report forms that have no picture.
@@ -557,7 +563,8 @@ impl Default for ProjectInfo {
             creator: String::new(),
             date: String::new(),
             revision: "A".into(),
-            properties: BTreeMap::new(),
+            // New: its text sizes are heights of the capitals (`text_sizes`).
+            properties: BTreeMap::from([(ISO_TEXT_HEIGHTS.to_string(), "true".to_string())]),
             logo: None,
             cover_logo: None,
         }
