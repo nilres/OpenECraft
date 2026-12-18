@@ -109,6 +109,15 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
+die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der
+Verbindungen erhalten die Leitungen auf beiden Seiten einer Klemme eine Nummer, die der
+ersten von ihnen; eine von Hand gesetzte Nummer einer Seite übernehmen die anderen. Mit
+*Eine Nummer je Leitung (zwischen zwei Anschlüssen)* behält eine Seite, die zu einer
+weiteren Leitung weitergeführt wird, ihre eigenen Nummern. Die Prüfung *Kabel und
+Leitungsnummern* warnt, wenn die Seiten verschiedene Nummern tragen, etwa nachdem die
+Option eingeschaltet und bevor die Verbindungen neu nummeriert wurden.
+
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
 Enden ihrer Zuleitungen gezeichnet, platziert wie die anderer Symbole; Berichte und

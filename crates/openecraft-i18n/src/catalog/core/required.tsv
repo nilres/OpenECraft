@@ -644,6 +644,7 @@ Diagnostic coverage (DC)	Diagnosedeckungsgrad (DC)	Couverture du diagnostic (DC)
 Diagnostics	Diagnose	Diagnostic	Diagnóstico
 Diagrams, warning notices and similar information present	Schaltpläne, Warnhinweise und ähnliche Informationen vorhanden	Schémas, avertissements et informations similaires présents	Esquemas, avisos de advertencia e información similar presentes
 Different wire numbers in one connection: {}	Unterschiedliche Leitungsnummern in einer Verbindung: {}	Numéros de fil différents dans une liaison : {}	Números de hilo distintos en una conexión: {}
+Different wire numbers through the terminals of {}: {}	Unterschiedliche Leitungsnummern durch die Klemmen von {}: {}	Numéros de fil différents à travers les bornes de {} : {}	Números de hilo distintos a través de los bornes de {}: {}
 Digital input / output module	Digitalein-/-ausgabebaugruppe	Module d'entrées / sorties TOR	Módulo de entradas / salidas digitales
 Digital input module	Digitaleingabebaugruppe	Module d'entrées TOR	Módulo de entradas digitales
 Digital output module	Digitalausgabebaugruppe	Module de sorties TOR	Módulo de salidas digitales

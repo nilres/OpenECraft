@@ -81,6 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("automatic_accessories", Kind::Bool, tr_const!("End brackets and end plates from the tech data of the terminal parts")),
             optional("order", Kind::Str, tr_const!("Terminal designations in strip order, separated by commas")),
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
+            optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
         ],
         run: set_strip,
     },
@@ -187,7 +188,8 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         .collect();
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail }))
+    let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -276,6 +278,9 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(rail) = a.value("pe_rail").and_then(Value::as_bool) {
             data.pe_rail = rail;
+        }
+        if let Some(same) = a.value("same_number").and_then(Value::as_bool) {
+            data.same_number = same;
         }
         if let Some(order) = order {
             panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);

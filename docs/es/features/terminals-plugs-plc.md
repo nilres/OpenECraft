@@ -107,6 +107,14 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
+los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
+conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
+ellos; un número puesto a mano en un lado lo toman los demás. Con *Un número por hilo
+(entre dos puntos de conexión)* un lado que continúa hacia otro hilo conserva sus propios
+números. La verificación *Cables y números de hilo* avisa cuando los lados llevan números
+distintos, p. ej. tras activar la opción y antes de volver a numerar las conexiones.
+
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
 y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los

@@ -108,6 +108,15 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
+les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
+numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,
+celui du premier d'entre eux ; un numéro saisi à la main d'un côté est repris par les
+autres. Avec *Un numéro par fil (entre deux points de raccordement)*, un côté prolongé
+vers un autre fil garde ses propres numéros. La vérification *Câbles et numéros de fils*
+avertit lorsque les côtés portent des numéros différents, p. ex. après l'activation de
+l'option et avant une nouvelle numérotation des liaisons.
+
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
 et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres

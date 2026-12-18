@@ -2461,6 +2461,10 @@ pub struct StripData {
     /// each other and with the PE terminals of the other such strips of the same board.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub pe_rail: bool,
+    /// Feed-through terminals for the wire numbers: the connections on both sides of a terminal
+    /// of the strip carry one number (`wirenum::units`).
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub same_number: bool,
 }
 
 /// Rank of designation `label` in the manual order `order` of a strip or a plug: a listed
