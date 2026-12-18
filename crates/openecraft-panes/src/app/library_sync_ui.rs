@@ -35,10 +35,11 @@ pub struct SyncDialog {
 }
 
 impl SyncDialog {
-    /// The plan of a sync of the session's project from `source` (a folder or a file in it). The
-    /// steps its folder lacks are folded first: the history tells which side is newer.
+    /// The plan of a sync of the session's project from `source` (a folder or a file in it).
+    /// What the journal holds is folded into the folder first: the dates of the project's items
+    /// are those of its history.
     pub fn read(fs: Fs, session: &mut Session, source: &Path) -> Result<SyncDialog, String> {
-        session.fold_committed();
+        session.fold_now();
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
         let plan = library_sync::plan(&ours, &theirs);
@@ -116,6 +117,8 @@ impl SyncDialog {
             }
             return Err(e);
         }
+        // Folded now, so that the sync's notes are written with its take.
+        session.fold_now();
         Ok(n)
     }
 }

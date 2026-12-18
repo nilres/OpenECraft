@@ -406,13 +406,13 @@ pub fn resolved<'a>(plugins: &Plugins, prj: &'a Project, run: &CheckRun, issues:
         plugins.checks().any(|c| c.name == check) && openecraft_core::checks::is_enabled(prj, check) && !failed.contains(check) && prj.check_settings.levels.get(code) != Some(&Level::Off)
     };
     let objects = |id: &str| openecraft_core::issue::parse_key(id).map(|(_, _, ids)| ids).unwrap_or_default();
-    let in_scope = |id: &str| match (run.scope(), objects(id)) {
-        (RunScope::Project, _) => true,
-        (_, ids) if ids.is_empty() => false,
-        // Every object in the scope: the run covered the finding then, whichever object it points at.
-        (RunScope::Pages(pages), ids) => ids.iter().all(|id| pages.iter().filter_map(|p| prj.pages.get(*p)).any(|pg| openecraft_core::options::item_ids(pg).contains(id))),
-        (RunScope::Items(items), ids) => ids.iter().all(|id| items.iter().any(|(_, item)| item == id)),
-    };
+    let scope = run.object_ids(prj);
+    // Every object in the scope: a run of a part covers a finding by any of its objects, but only one that holds them
+    // all checked every object the finding is about.
+    let in_scope = |id: &str| scope.as_ref().is_none_or(|scope| {
+        let ids = objects(id);
+        !ids.is_empty() && ids.iter().all(|id| scope.contains(id))
+    });
     openecraft_core::checks::stale_accepted(prj, issues).into_iter().filter(|a| ran(&a.id) && in_scope(&a.id)).collect()
 }
 
