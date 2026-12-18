@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Senzor capacitiv, 2 fire
 Capacitive sensor, 3-wire	Senzor capacitiv, 3 fire
 Capacitor	Condensator
 Capacitor, polarized	Condensator, polarizat
+Category tree of the part browser	Arborele de categorii al browserului de piese
 Ceiling	Tavan
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperaturile celulelor: {} °C (U max.), {} °C (U medie), {} °C (U min.)
 Centimetre	Centimetru
@@ -470,6 +471,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Lumină naturală {} lx cu s
 Daylight {} lx, {} lx at the darkest point	Lumină naturală {} lx, {} lx în cel mai întunecat punct
 Daylight: no window to the sky	Lumină naturală: nicio fereastră către cer
 Daylight: the room has no window to the sky, asked for {}	Lumină naturală: încăperea nu are nicio fereastră către cer, cerut {}
+Default folder of libraries	Folderul implicit al bibliotecilor
+Default folder of projects	Folderul implicit al proiectelor
+Default folder of templates	Folderul implicit al șabloanelor
 Default {} ({})	Implicit {} ({})
 Definition	Definiție
 Definition points on no line	Puncte de definire în afara unei linii
@@ -482,7 +486,6 @@ Delivery date	Data livrării
 Delta	Triunghi
 Demand (diversity factor {})	Necesar (factor de simultaneitate {})
 Demand {} A above the usable {} A of the supply	Necesar {} A peste cei {} A utilizabili ai alimentării
-Density	Densitate
 Description (since last revision)	Descriere (de la ultima revizie)
 Description and part	Descriere și articol
 Description of the last revision	Descrierea ultimei revizii
@@ -990,6 +993,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
 Junction box	Doză de derivație
+Keep a backup of a project file when it is saved	Păstrează o copie de rezervă a fișierului de proiect la salvare
 Keep free	Păstrare liber
 Kelvin	Kelvin
 Key switch NC	Comutator cu cheie NÎ
@@ -1276,7 +1280,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Nicio piesă de mobilier și nicio zonă de lucru {}
 No identifying letter for the device tag.	Nicio literă de identificare pentru identificatorul de dispozitiv.
 No known column in the header row	Nicio coloană cunoscută în rândul de antet
-No layer {}	Niciun strat {}
 No level {}	Niciun nivel {}
 No light	Fără lumină
 No luminaire of the room shines	Niciun corp de iluminat al încăperii nu luminează
@@ -1331,6 +1334,7 @@ Not connected	Neconectat
 Not in the single-line diagram	Nu este în schema monofilară
 Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Not reached	Neatins
+Not undone: {} changed {} since this step	Nu s-a anulat: {} a modificat {} după acest pas
 Nothing required	Nimic necesar
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND

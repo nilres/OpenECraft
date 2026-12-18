@@ -411,7 +411,8 @@ les messages acceptés ; outil `check`) n'exécutent un contrôle local doté d'
 pages de la portée, en un appel : `Check::on_pages(run)` ou `.check_pages(|prj, analysis, pages| …)` après `reg.check(…)`
 donnent cette entrée, `Plugins::check_run(prj, analysis, &CheckRun { … }, previous)` vérifie une portée.
 Tout autre contrôle s'exécute en entier, et seuls ses messages sur les pages ou objets de la portée sont
-gardés ; un message sans page n'appartient à aucune portée sauf au projet entier.
+gardés : un message est dans la portée par sa page ou par chacun de ses objets (son élément et `objects`) ;
+un message sans page ni objets n'appartient à aucune portée sauf au projet entier.
 
 `describe` est demandé une fois au chargement du plugin ; les contrôles s'exécutent après
 chaque modification du projet dans l'éditeur, ils doivent donc répondre vite. Les paramètres
