@@ -1076,6 +1076,7 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "labeling_scheme" => out.marking.schemes = from.marking.schemes.clone(),
         "page_type" => out.page_types = from.page_types.clone(),
         "report_definition" => out.forms.report_defs = from.forms.report_defs.clone(),
+        "view_definition" => out.forms.view_defs = from.forms.view_defs.clone(),
         _ => {
             debug_assert!(false, "a library sync does not take the kind {kind}");
             return;
