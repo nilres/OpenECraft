@@ -7,16 +7,18 @@ use crate::model::{ImageItem, SymbolInst, VAnchor};
 use crate::symbols::{Anchor, SymbolDef};
 use crate::text::TextStyle;
 
-/// Height of capitals in sizes of a text, as the SVG and PDF exports draw them (Arial).
-pub const CAP_HEIGHT: f32 = 0.9;
+/// Height of capitals in sizes of a text: a size is the height of the capitals (ISO 3098,
+/// [`crate::text_height`]).
+pub const CAP_HEIGHT: f32 = 1.0;
 
 /// Offset of the baseline of a text below its anchor point, in sizes of the text, as
-/// the SVG and PDF exports draw it.
+/// the SVG and PDF exports draw it (in ems of the reference font).
 pub const fn baseline(v: VAnchor) -> f32 {
+    use crate::text_height::EM;
     match v {
-        VAnchor::Top => 0.95,
-        VAnchor::Middle => 0.35,
-        VAnchor::Bottom => -0.1,
+        VAnchor::Top => 0.76 * EM,
+        VAnchor::Middle => 0.28 * EM,
+        VAnchor::Bottom => -0.08 * EM,
     }
 }
 
@@ -124,6 +126,97 @@ pub trait Draw {
     /// The following texts show the field `name` of the symbol, such as `TAG` or
     /// `PIN_1` (DXF / DWG: attributes); None = plain texts.
     fn field(&mut self, _name: Option<&str>) {}
+    /// The following texts up to `graphic(false)` are part of the graphics of a symbol (its
+    /// qualifiers, IEC 60617), not texts it shows (tag, properties, connection points).
+    fn graphic(&mut self, _on: bool) {}
+}
+
+/// A [`Draw`] that draws the texts of `d` `k` times their size: the sizes of a project whose
+/// sizes are em sizes ([`crate::text_height::Basis::Em`]) as heights of the capitals.
+pub struct TextScale<'a> {
+    pub d: &'a mut dyn Draw,
+    pub k: f32,
+}
+
+impl Draw for TextScale<'_> {
+    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
+        self.d.line(a, b, width, ink, dashed);
+    }
+    fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool) {
+        self.d.poly(pts, closed, width, ink, fill);
+    }
+    fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
+        self.d.circle(c, r, width, ink, fill);
+    }
+    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
+        self.d.text(pos, text, size * self.k, h, v, ink);
+    }
+    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
+        self.d.styled_text(pos, text, &TextStyle { size: style.size * self.k, ..*style }, ink);
+    }
+    fn fan(&mut self, c: P, pts: &[P], ink: Ink) {
+        self.d.fan(c, pts, ink);
+    }
+    fn curve(&mut self, pieces: &[Cubic], closed: bool, width: f32, ink: Ink, fill: bool) {
+        self.d.curve(pieces, closed, width, ink, fill);
+    }
+    fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
+        self.d.rect(a, b, width, ink, fill);
+    }
+    fn view(&self) -> Option<(R, f32)> {
+        self.d.view()
+    }
+    fn link(&mut self, min: P, max: P, page: usize) {
+        self.d.link(min, max, page);
+    }
+    fn link_at(&mut self, min: P, max: P, page: usize, at: P) {
+        self.d.link_at(min, max, page, at);
+    }
+    fn link_symbol(&mut self, id: u64) {
+        self.d.link_symbol(id);
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        self.d.measure(part, text, size * self.k)
+    }
+    fn link_url(&mut self, min: P, max: P, url: &str) {
+        self.d.link_url(min, max, url);
+    }
+    fn image(&mut self, img: &ImageItem) {
+        self.d.image(img);
+    }
+    fn image_quad(&mut self, img: &ImageItem, corners: &[P; 4]) {
+        self.d.image_quad(img, corners);
+    }
+    fn group(&mut self, ink: Ink) {
+        self.d.group(ink);
+    }
+    fn layer(&mut self, name: Option<&str>) {
+        self.d.layer(name);
+    }
+    fn begin_symbol(&mut self, def: &SymbolDef, s: &SymbolInst) {
+        self.d.begin_symbol(def, s);
+    }
+    fn end_symbol(&mut self) {
+        self.d.end_symbol();
+    }
+    fn item(&mut self, id: Option<u64>) {
+        self.d.item(id);
+    }
+    fn field(&mut self, name: Option<&str>) {
+        self.d.field(name);
+    }
+    fn graphic(&mut self, on: bool) {
+        self.d.graphic(on);
+    }
+}
+
+/// Runs `f` on `d`, its texts drawn `k` times their size (none when `k` is 1).
+pub fn scaled_texts(d: &mut dyn Draw, k: f32, f: impl FnOnce(&mut dyn Draw)) {
+    if k == 1.0 {
+        f(d)
+    } else {
+        f(&mut TextScale { d, k })
+    }
 }
 
 /// Frame with crossed diagonals and the file name in place of a bitmap.

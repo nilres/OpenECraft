@@ -18,7 +18,7 @@ use crate::symbols::{Anchor, BlockRow, ContactKind, FieldKind, Func, PictureSour
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
 
-pub use crate::draw::{baseline, image_placeholder, Draw, Ink, CAP_HEIGHT};
+pub use crate::draw::{baseline, image_placeholder, scaled_texts, Draw, Ink, CAP_HEIGHT};
 pub use crate::model::VAnchor;
 pub use crate::text::TextStyle;
 
@@ -42,9 +42,13 @@ fn field_name(kind: FieldKind) -> String {
 }
 
 
+/// Width of a letter of a report table in text heights: wider than [`text::LETTER`] (on screen
+/// letters are wider), so that no line runs into the next column.
+const CELL_LETTER: f32 = 0.576 * crate::text_height::EM;
+
 /// Estimated width of a text.
 fn text_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.62
+    text::est_width(text, size)
 }
 
 /// The page and the symbol a cross reference leads to (0: only the page is known).
@@ -126,13 +130,18 @@ pub struct Opts {
 /// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
     let labels = core_labels_with_index(prj, idx, page_i);
-    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g)));
+    scaled_texts(d, text_scale(prj), |d| prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g))));
+}
+
+/// The height of the capitals of a text per size of the texts of `prj` ([`crate::settings::text_basis`]).
+pub fn text_scale(prj: &Project) -> f32 {
+    crate::settings::text_basis(prj).scale()
 }
 
 /// The editor shares one page layout between drawing, hit testing and dragging. The page shown
 /// keeps its drawing loaded (`Page::graphics`).
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics()));
+    scaled_texts(d, text_scale(prj), |d| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics())));
 }
 
 /// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
@@ -194,10 +203,12 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
 /// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
 /// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
 pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    if opts.hide_drawing {
-        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
-    }
-    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)));
+    scaled_texts(d, text_scale(prj), |d| {
+        if opts.hide_drawing {
+            return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+        }
+        prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)))
+    });
 }
 
 /// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
@@ -914,7 +925,9 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Text { pos, text, size, anchor, angle, color } => {
                 let text_ink = own(color, text_ink);
+                d.graphic(true);
                 draw_symbol_text(d, s, *pos, text, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
+                d.graphic(false);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
                 let name = match kind {
@@ -1006,7 +1019,7 @@ fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain:
         let style = symbol_text_style(s, *plain, angle);
         let (sin, cos) = angle.to_radians().sin_cos();
         for (i, line) in text.lines().enumerate() {
-            let offset = p(sin, cos) * (i as f32 * style.size * 1.25);
+            let offset = p(sin, cos) * (i as f32 * style.size * text::LINE);
             d.styled_text(tf(pos + offset), line, &style, ink);
         }
     } else {
@@ -1492,7 +1505,7 @@ pub fn pin_label_at(def: &SymbolDef, s: &SymbolInst, i: usize) -> (P, Anchor, VA
 pub fn pin_label_bounds(def: &SymbolDef, s: &SymbolInst) -> Option<R> {
     let label = s.pins.first().filter(|l| !l.is_empty() && def.show_pin_labels && !def.pins.is_empty())?;
     let (q, h, v) = pin_label_at(def, s, 0);
-    let (w, ht) = (label.chars().count().max(1) as f32 * SMALL_SIZE * 0.62, SMALL_SIZE * 1.25);
+    let (w, ht) = (text::est_width(label, SMALL_SIZE), SMALL_SIZE * crate::text_height::EM);
     let x0 = match h {
         Anchor::Left => q.x,
         Anchor::Center => q.x - w / 2.0,
@@ -1708,7 +1721,7 @@ pub fn props_bounds(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&S
         .map(|(pp, pl)| match pl {
             Some(pl) => pl.bounds,
             None => {
-                let w = 3.0 * pp.size * 0.62;
+                let w = 3.0 * pp.size * text::LETTER;
                 let q = s.pos + pp.offset;
                 let x0 = match pp.anchor {
                     Anchor::Left => q.x,
@@ -1987,7 +2000,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
                 link_text(d, p(rx, c.y), r, size, Anchor::Left, *page);
                 d.layer(None);
             }
-            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size * 0.9, Anchor::Left, VAnchor::Middle, Ink::FrameText),
+            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size, Anchor::Left, VAnchor::Middle, Ink::FrameText),
         }
     }
 }
@@ -2266,7 +2279,7 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let size = if t.text_size > 0.0 { t.text_size.min(row_h * 0.8) } else { 2.2 * row_h / 5.0 };
     let mut y = table_top;
     // Headers wrapped at their words (two lines at most) when their column is too narrow.
-    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * 0.72)) as usize).max(2), 2)).collect();
+    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * CELL_LETTER)) as usize).max(2), 2)).collect();
     let head_lines = heads.iter().map(Vec::len).max().unwrap_or(1).max(1);
     let head_h = 5.0 + 2.8 * (head_lines - 1) as f32;
     for (i, lines) in heads.iter().enumerate() {
@@ -2279,15 +2292,15 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     // Indent of each level of the tree column and the room of its symbol.
     const INDENT: f32 = 3.2;
     let text_x = |i: usize, depth: u8| xs[i] + 1.2 + if t.tree == Some(i) { depth as f32 * INDENT + if depth > 0 { 0.6 } else { 0.0 } } else { 0.0 };
-    // A character is about 0.62 of the size wide (`text_width`), on screen wider; more, so that
+    // A character is about half an em wide (`text_width`), on screen wider; more, so that
     // no line runs into the next column.
-    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * 0.72)) as usize).max(2);
+    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * CELL_LETTER)) as usize).max(2);
     // Every cell wrapped at its words (at most three lines); rows as high as their
     // highest cell, all of them lower if the page would overflow.
     let depth_of = |ri: usize| t.depth.get(ri).copied().unwrap_or(0);
     let wrapped: Vec<Vec<Vec<String>>> =
         t.rows.iter().enumerate().map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), chars(i, depth_of(ri)), 3)).collect()).collect();
-    let line_h = size * 1.25;
+    let line_h = size * text::LINE;
     let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
@@ -2484,7 +2497,7 @@ fn draw_lineup(d: &mut dyn Draw, boxes: &[crate::report_blocks::LineupBox], orig
             d.rect(a, c, 0.25, Ink::Line, false);
         }
         if !b.label.is_empty() {
-            let size = (w * 0.8 / (b.label.chars().count() as f32 * 0.62)).min(2.5);
+            let size = (w * 0.8 / (b.label.chars().count() as f32 * text::LETTER)).min(2.5);
             if size >= 0.8 {
                 d.text(p(x + w / 2.0, y0 + 5.0), &b.label, size, Anchor::Center, VAnchor::Middle, Ink::Text);
             }

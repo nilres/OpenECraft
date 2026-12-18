@@ -285,13 +285,13 @@ impl DxfDraw {
         };
         self.entity(kind, ink, false);
         self.pt(10, pos);
-        // Cap height of the SVG / screen text (font size 1.25 × size); `%%u` underlines.
+        // The height of a CAD text is that of its capitals, as the size of a text; `%%u` underlines.
         let shown = if kind == "ATTDEF" { String::new() } else { format!("{}{}", if st.underline { "%%u" } else { "" }, dxf_text(text)) };
         let (k, turn) = self.placed();
         let angle = st.angle + turn;
         let out = self.target();
         let style = if st.font == crate::model::PropFont::Mono { "MONO" } else { TEXT_STYLE };
-        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * 0.9 * k, shown);
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * crate::render::CAP_HEIGHT * k, shown);
         if let Some((tag, flags)) = attribute {
             if kind == "ATTDEF" {
                 let _ = write!(out, "3\n{tag}\n");

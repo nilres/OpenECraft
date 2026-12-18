@@ -580,7 +580,7 @@ pub fn prim_distance(prim: &Prim, q: P) -> f32 {
 }
 
 fn text_distance(pos: P, text: &str, size: f32, anchor: Anchor, q: P) -> f32 {
-    let w = text.chars().count().max(1) as f32 * size * 0.62;
+    let w = text.chars().count().max(1) as f32 * size * crate::text::LETTER;
     let x0 = match anchor {
         Anchor::Left => pos.x,
         Anchor::Center => pos.x - w / 2.0,

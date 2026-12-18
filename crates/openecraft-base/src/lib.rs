@@ -22,6 +22,7 @@ pub mod raster;
 pub mod sexpr;
 pub mod sort_key;
 pub mod table;
+pub mod text_height;
 pub mod ttf;
 pub mod units;
 pub mod uuid;
