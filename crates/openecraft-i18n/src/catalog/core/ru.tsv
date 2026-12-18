@@ -257,6 +257,7 @@ Capacitive sensor, 2-wire	Ёмкостный датчик, 2-проводный
 Capacitive sensor, 3-wire	Ёмкостный датчик, 3-проводный
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярный
+Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
 Centimetre	Сантиметр
@@ -470,6 +471,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Дневной свет {} l
 Daylight {} lx, {} lx at the darkest point	Дневной свет {} lx, {} lx в самой тёмной точке
 Daylight: no window to the sky	Дневной свет: нет окна на небо
 Daylight: the room has no window to the sky, asked for {}	Дневной свет: у помещения нет окна на небо, требуется {}
+Default folder of libraries	Папка библиотек по умолчанию
+Default folder of projects	Папка проектов по умолчанию
+Default folder of templates	Папка шаблонов по умолчанию
 Default {} ({})	По умолчанию {} ({})
 Definition	Определение
 Definition points on no line	Точки определения вне линии
@@ -482,7 +486,6 @@ Delivery date	Дата поставки
 Delta	Треугольник
 Demand (diversity factor {})	Расчётная (коэффициент одновременности {})
 Demand {} A above the usable {} A of the supply	Потребность {} A выше допустимых {} A питания
-Density	Плотность
 Description (since last revision)	Описание (с последней ревизии)
 Description and part	Описание и изделие
 Description of the last revision	Описание последней ревизии
@@ -990,6 +993,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
 Junction box	Распределительная коробка
+Keep a backup of a project file when it is saved	Сохранять резервную копию файла проекта при сохранении
 Keep free	Оставить свободным
 Kelvin	Кельвин
 Key switch NC	Переключатель с ключом, размыкающий контакт
@@ -1276,7 +1280,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Нет мебели и рабочей зоны {}
 No identifying letter for the device tag.	Нет буквенного кода для обозначения устройства.
 No known column in the header row	В строке заголовка нет известных столбцов
-No layer {}	Нет слоя {}
 No level {}	Нет уровня {}
 No light	Нет света
 No luminaire of the room shines	Ни один светильник помещения не светит
@@ -1331,6 +1334,7 @@ Not connected	Не подключён
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
+Not undone: {} changed {} since this step	Не отменено: {} изменил {} после этого шага
 Nothing required	Ничего не требуется
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов
