@@ -350,6 +350,40 @@ fn a_project_folder_open_in_one_window_is_not_opened_in_a_second_one() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
+#[test]
+fn a_project_folder_still_read_for_one_window_is_not_opened_in_a_second_one() {
+    use openecraft_core::store::{layout, ProjectFolder};
+    let dir = std::env::temp_dir().join(format!("openecraft-app-reading-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    ProjectFolder::create(&dir.join("plant"), &openecraft_core::sample::demo_project()).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let load = |purpose| Loaded { purpose, name: manifest.display().to_string(), bytes: std::fs::read(&manifest).unwrap(), folder: None, handle: None };
+    let (mut app, ctx) = app();
+    let other = second(&mut app, "Second");
+    app.bring_to_front(MAIN);
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // The folder is taken while it is read: no second window starts to read it, and Save as refuses it.
+    let windows = app.projects.ids().len();
+    app.file_loaded(&ctx, load(Purpose::ProjectInWindow));
+    assert_eq!(app.projects.ids().len(), windows);
+    assert!(app.messages.last().unwrap().text.contains("is being opened in another window already"));
+    app.bring_to_front(other);
+    app.messages.clear();
+    app.file_loaded(&ctx, load(Purpose::Project));
+    assert!(app.messages.last().unwrap().text.contains("is being opened in another window already"));
+    assert!(app.write_project_as(manifest.display().to_string()).is_err());
+    // The window the read is for may open it again.
+    app.bring_to_front(MAIN);
+    assert!(!app.folder_being_read_for_another(&manifest.display().to_string(), Some(MAIN)));
+    // A read that fails lets the folder go.
+    std::fs::remove_file(&manifest).unwrap();
+    app.finish_reading(&ctx);
+    assert!(!app.folder_being_read_for_another(&manifest.display().to_string(), Some(other)));
+    drop(app);
+    let _ = std::fs::remove_dir_all(dir);
+}
+
 /// The report designer has a draft for each project, which goes with it.
 #[test]
 fn a_draft_of_the_report_designer_does_not_come_into_another_project() {

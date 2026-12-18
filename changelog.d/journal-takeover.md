@@ -5,3 +5,5 @@
   the first holds and keeps the changes the first never confirmed.
 - A run of the command line whose editor was ended before it wrote its journal into the
   files replays what the journal holds before it writes the files alone.
+- A project folder still being read for one window is not opened in a second window
+  either, and Save as refuses it, as for a folder that is open.
