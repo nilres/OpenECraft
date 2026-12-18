@@ -1674,6 +1674,8 @@ Name the inspector in the report data first.	Indicați mai întâi inspectorul �
 Name, parameters, formulas and page conditions of the project as a template	Numele, parametrii, formulele și condițiile de pagină ale proiectului ca șablon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Name; Data Type; Logical Address; Comment – pentru instrumentele de programare PLC
 Named copy of this form, for report blocks	Copie denumită a acestui formular, pentru blocuri de raport
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nume: letter (litere de identificare), n (contor), page, column și row (unde este plasat dispozitivul), unite cu &; pad_digits(page, 2) scrie pagina 9 ca 09. Fără n, un al doilea dispozitiv în același loc primește .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nume: letter (litere de identificare), n (contor), page, column și row (unde se află funcția principală), unite cu &
 Navigators	Navigatoare
 Neutral exchange file…	Fișier de schimb neutru…
 New	Nou
@@ -2123,7 +2125,6 @@ Placed: not connected to the mains, so not into the schematic	Plasat: nu se cone
 Placeholders	Substituenți
 Placeholders are filled, e.g. a link with {project} and {page}	Substituenții sunt completați, de ex. un link cu {project} și {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Substituenții precum {MOTOR} din identificatori, texte și texte de funcție se completează la inserare.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Substituenți: {letter} literă de identificare, {n} contor, {page} pagină, {column} / {row} locul funcției principale
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Substituenți: {n} contor (numărat pentru fiecare valoare a restului), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Fără {n}, conexiunile cu același text au același număr.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Substituenți: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Scheme de plasare
@@ -3503,6 +3504,7 @@ not translated into {}	netradus în {}
 only here: taking over removes it	doar aici: preluarea îl elimină
 only there: taking over adds it	doar acolo: preluarea îl adaugă
 own class	clasă proprie
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) scrie pagina 9 ca 09, pad(n, 3) contorul cu trei cifre.
 part number	număr de articol
 part {} not found	articolul {} nu a fost găsit
 per designation (&EFS/1 and &EMA/1)	pe denumire (&EFS/1 și &EMA/1)

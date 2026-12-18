@@ -403,6 +403,8 @@ Fixes the errors of the project check one after the other	Retter projektkontroll
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flag adskilt med kommaer: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; standard er projektets betegnelsesformat (device_tags), ellers letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; f.eks. giver letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Format for enhedsnavnet: {letter}, {n} (tæller), {page}, {column}, {row}; standard {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Format for skemaet format: {n} (tæller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Formel: tal, \"tekster\", navne, + - * / ^, sammenligninger, & og sqrt, abs, round, ceil, floor, min, max, if, step
@@ -1335,6 +1337,7 @@ Symbol {} has no connection point {}	Symbolet {} har intet tilslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, forbindelser, tekster, kabel- og forbindelsesdefinitioner på diagramsider
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
+Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage

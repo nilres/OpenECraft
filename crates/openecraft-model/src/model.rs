@@ -114,7 +114,8 @@ pub const REGIONS_FORMAT: u32 = 10;
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections and take a further placement for a function of its own, so they
-/// refuse the file. A project without them is still written in
+/// refuse the file. Settings of device tags of their own ([`allocation::DeviceTags`]) need it too: their formats are
+/// expressions of the format language, which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
@@ -3958,7 +3959,7 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too), else [`REGIONS_FORMAT`] while a page (parked
+    /// templates too) or settings of device tags of its own (formats of the format language), else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
@@ -3972,7 +3973,9 @@ impl Project {
             _ => false,
         });
         let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
-        if self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
+        let tags = !self.device_tags.is_default();
+        if tags || self.pages.iter().any(newest) || parked_newest || kept() || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
