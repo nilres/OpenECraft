@@ -51,6 +51,7 @@ A room needs at least four walls	Помещению нужны минимум ч
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Сохранение этого проекта было прервано до завершения. Откройте проект один раз в настольной программе, которая завершит сохранение, а затем снова откройте его здесь.
 A section number consists of letters and digits and does not start with 0	Номер раздела состоит из букв и цифр и не начинается с 0
 A section number must not be empty or contain a dot	Номер раздела не может быть пустым или содержать точку
+A segment of the operation journal cannot be read and stays: {}	Сегмент журнала операций не удаётся прочитать, он сохраняется: {}
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
@@ -112,6 +113,7 @@ An option cannot hide all pages	Опция не может скрыть все �
 Analog input module	Модуль аналоговых входов
 Analog output module	Модуль аналоговых выходов
 Analysis	Анализ
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Другая программа, в которой открыт проект, имеет в журнале операций изменения, которых ещё нет в файлах: они оставлены ей
 Another section here has this number	Другой раздел здесь уже имеет этот номер
 Antenna outlet	Антенная розетка
 Anticlockwise	Вращение влево
@@ -141,6 +143,7 @@ Auxiliary function: changeover	Вспомогательная функция: п
 Auxiliary function: main contact	Вспомогательная функция: главный контакт
 Auxiliary relay coil R (JIS)	Катушка вспомогательного реле R (JIS)
 Average (lx)	Среднее (lx)
+Axis of imported 3D models that points up	Ось импортированных 3D-моделей, направленная вверх
 B10d	B10d
 Ball valve	Шаровой кран
 Bar	Бар
@@ -169,6 +172,7 @@ Black boxes	«Чёрные ящики»
 Black boxes / PLC boxes	«Чёрные ящики» / блоки ПЛК
 Blackout blind	Затемняющие жалюзи
 Blinds are lowered at {} of the {} windows to the sky	Жалюзи опущены у {} из {} окон, выходящих на небо
+Bodies kept of imported 3D models with several	Сохраняемые тела импортированных 3D-моделей с несколькими телами
 Bonding conductor {} refers to the unknown bonding point {}	Проводник уравнивания потенциалов {} ссылается на неизвестную точку подключения {}
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
@@ -258,7 +262,6 @@ Capacitor, polarized	Конденсатор, полярный
 Category tree of the part browser	Дерево категорий обозревателя изделий
 Ceiling	Потолок
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температуры элементов: {} °C (U макс.), {} °C (U средн.), {} °C (U мин.)
-Centimetre	Сантиметр
 Centre horizontally	Центрировать по горизонтали
 Centre vertically	Центрировать по вертикали
 Centrifugal pump	Центробежный насос
@@ -919,7 +922,6 @@ In engineering	В проектировании
 In production	В производстве
 In the ceiling, along the walls	В потолке, вдоль стен
 In the floor, along the walls	В полу, вдоль стен
-Inch	Дюйм
 Incoming supply	Ввод питания
 Indicator lamp	Сигнальная лампа
 Indicator lamp HL (GB)	Сигнальная лампа HL (GB)
@@ -1156,11 +1158,9 @@ Message levels	Уровни сообщений
 Metal cable carrier	Металлическая кабельная конструкция
 Meter	Счётчик
 Meters, current transformers and drives in the main circuit	Измерительные приборы, трансформаторы тока и приводы в силовой цепи
-Metre	Метр
 Metric horsepower	Лошадиная сила (метрическая)
 Milliampere	Миллиампер
 Millibar	Миллибар
-Millimetre	Миллиметр
 Millisecond	Миллисекунда
 Millivolt	Милливольт
 Minimum	Минимум
@@ -1332,6 +1332,7 @@ Not connected	Не подключён
 Not in the single-line diagram	Нет на однолинейной схеме
 Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Not reached	Не достигнуто
+Not redone: {} changed {} since the undo	Не повторено: {} изменил {} после отмены
 Not undone: {} changed {} since this step	Не отменено: {} изменил {} после этого шага
 Nothing required	Ничего не требуется
 Number of NC contacts	Число размыкающих контактов
@@ -2139,6 +2140,7 @@ Terminal {}	Клемма {}
 Terminal, square (CH)	Клемма, квадратная (CH)
 Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
+Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
@@ -2397,6 +2399,7 @@ UV resistant	Стойкий к УФ
 Unbalance {} %	Несимметрия {} %
 Undervoltage relay	Реле минимального напряжения
 Unexpected {}	Не ожидалось: {}
+Unit of length of imported 3D models that name none	Единица длины импортированных 3D-моделей, в которых она не указана
 Unit of measurement	Единица измерения
 Unit price	Цена за единицу
 Unknown cable {}	Неизвестный кабель {}
@@ -2643,6 +2646,10 @@ yellow	жёлтый
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
 {} cannot be renamed	{} нельзя переименовать
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Изменения журнала операций, противоречащие изменениям, внесённым тем временем в файлы: {}; файлы сохраняют свои значения
+{} changes of the operation journal were not in the files yet: they were replayed	Изменения журнала операций, которых ещё не было в файлах, применены повторно: {}
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Изменения журнала операций, которых ещё не было в файлах, применены повторно к файлам, которые тем временем изменила другая программа: {}
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Изменения целых полей в журнале операций нельзя применить повторно, журнал не содержит их значений: {}
 {} differences taken over	Перенесено различий: {}
 {} does not take these values	{} не принимает такие значения
 {} does not take {} and {}	{} не принимает {} и {}

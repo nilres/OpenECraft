@@ -51,6 +51,7 @@ A room needs at least four walls	Egy helyiségnek legalább négy fal kell
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	A projekt mentése befejezés előtt megszakadt. Nyissa meg egyszer a projektet az asztali programban, amely befejezi a mentést, majd nyissa meg itt újra.
 A section number consists of letters and digits and does not start with 0	A szakaszszám betűkből és számjegyekből áll, és nem kezdődik 0-val
 A section number must not be empty or contain a dot	A szakaszszám nem lehet üres, és nem tartalmazhat pontot
+A segment of the operation journal cannot be read and stays: {}	A műveletnapló egy szegmense nem olvasható, és megmarad: {}
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Háromfázisú motor mindkét forgásirányban, reteszelt mágneskapcsolókkal: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
@@ -112,6 +113,7 @@ An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
 Analog input module	Analóg bemeneti modul
 Analog output module	Analóg kimeneti modul
 Analysis	Analízis
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Egy másik programnak, amelyben a projekt meg van nyitva, vannak a műveletnaplóban olyan módosításai, amelyek még nincsenek a fájlokban: azokat rá hagyjuk
 Another section here has this number	Egy másik szakasznak itt már ez a száma
 Antenna outlet	Antennaaljzat
 Anticlockwise	Balra forgás
@@ -141,6 +143,7 @@ Auxiliary function: changeover	Segédfunkció: váltóérintkező
 Auxiliary function: main contact	Segédfunkció: főérintkező
 Auxiliary relay coil R (JIS)	Segédrelé tekercse R (JIS)
 Average (lx)	Átlag (lx)
+Axis of imported 3D models that points up	Importált 3D-modellek felfelé mutató tengelye
 B10d	B10d
 Ball valve	Golyóscsap
 Bar	Bar
@@ -169,6 +172,7 @@ Black boxes	Fekete dobozok
 Black boxes / PLC boxes	Fekete dobozok / PLC-dobozok
 Blackout blind	Sötétítő roló
 Blinds are lowered at {} of the {} windows to the sky	Az árnyékolók le vannak engedve a(z) {} ablakból {} égre néző ablaknál
+Bodies kept of imported 3D models with several	Több testből álló importált 3D-modellek megtartott testei
 Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálkiegyenlítő vezető az ismeretlen {} potenciálkiegyenlítési pontra hivatkozik
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
@@ -258,7 +262,6 @@ Capacitor, polarized	Kondenzátor, polarizált
 Category tree of the part browser	Az alkatrészböngésző kategóriafája
 Ceiling	Mennyezet
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Cellahőmérsékletek: {} °C (U max.), {} °C (U átl.), {} °C (U min.)
-Centimetre	Centiméter
 Centre horizontally	Vízszintes középre igazítás
 Centre vertically	Függőleges középre igazítás
 Centrifugal pump	Centrifugálszivattyú
@@ -919,7 +922,6 @@ In engineering	Tervezés alatt
 In production	Gyártás alatt
 In the ceiling, along the walls	A mennyezetben, a falak mentén
 In the floor, along the walls	A padlóban, a falak mentén
-Inch	Hüvelyk
 Incoming supply	Betáp
 Indicator lamp	Jelzőlámpa
 Indicator lamp HL (GB)	Jelzőlámpa HL (GB)
@@ -1156,11 +1158,9 @@ Message levels	Üzenetszintek
 Metal cable carrier	Fém kábeltartó
 Meter	Mérő
 Meters, current transformers and drives in the main circuit	Mérőműszerek, áramváltók és hajtások a főáramkörben
-Metre	Méter
 Metric horsepower	Lóerő (metrikus)
 Milliampere	Milliamper
 Millibar	Millibar
-Millimetre	Milliméter
 Millisecond	Milliszekundum
 Millivolt	Millivolt
 Minimum	Minimum
@@ -1332,6 +1332,7 @@ Not connected	Nincs bekötve
 Not in the single-line diagram	Nincs az egyvonalas rajzon
 Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Not reached	Nincs elérve
+Not redone: {} changed {} since the undo	Nincs újra végrehajtva: {} módosította ezt: {} a visszavonás óta
 Not undone: {} changed {} since this step	Nincs visszavonva: {} módosította ezt: {} e lépés óta
 Nothing required	Semmi sincs előírva
 Number of NC contacts	Nyitóérintkezők száma
@@ -2139,6 +2140,7 @@ Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
 Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
+Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
@@ -2397,6 +2399,7 @@ UV resistant	UV-álló
 Unbalance {} %	Aszimmetria: {} %
 Undervoltage relay	Feszültségcsökkenési relé
 Unexpected {}	Váratlan: {}
+Unit of length of imported 3D models that name none	Mértékegységet nem megadó importált 3D-modellek hosszegysége
 Unit of measurement	Mértékegység
 Unit price	Egységár
 Unknown cable {}	Ismeretlen kábel: {}
@@ -2643,6 +2646,10 @@ yellow	sárga
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	A műveletnapló {} módosítása ütközik a fájlokon időközben végzett módosításokkal: a fájlok megtartják értékeiket
+{} changes of the operation journal were not in the files yet: they were replayed	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	A műveletnapló {} módosítása még nem volt a fájlokban: újra alkalmazva azokra a fájlokra, amelyeket egy másik program időközben módosított
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	A műveletnapló egész mezőkre vonatkozó {} módosítása nem alkalmazható újra: a napló nem tartalmazza az értékeiket
 {} differences taken over	{} különbség átvéve
 {} does not take these values	A(z) {} nem fogadja el ezeket az értékeket
 {} does not take {} and {}	A(z) {} nem fogadja el ezeket: {} és {}

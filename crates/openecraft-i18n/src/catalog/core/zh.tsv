@@ -887,7 +887,6 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
-Inch	英寸
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -1100,10 +1099,8 @@ Message levels	消息级别
 Metal cable carrier	金属电缆桥架
 Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
-Metre	米
 Metric horsepower	公制马力
 Milliampere	毫安
-Millimetre	毫米
 Millisecond	毫秒
 Millivolt	毫伏
 Minimum	最小值
@@ -1267,6 +1264,7 @@ Not connected	未连接
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
+Not redone: {} changed {} since the undo	未重做：{} 在撤销之后更改了 {}
 Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
 Nothing required	无要求
 Number of NC contacts	常闭触点数

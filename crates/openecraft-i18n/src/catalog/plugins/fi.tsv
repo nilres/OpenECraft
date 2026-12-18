@@ -1323,7 +1323,7 @@ Suggest parts	Ehdota osia
 Suggests parts for the devices that have none	Ehdottaa osia laitteille, joilla ei ole osaa
 Supply (voltage, earthing system, short-circuit currents) and installation conditions of the conductors; changes the given values	Syöttö (jännite, maadoitusjärjestelmä, oikosulkuvirrat) ja johtimien asennusolosuhteet; muuttaa annetut arvot
 Switch checks off, change message levels, accept messages as checked	Poista tarkistuksia käytöstä, muuta ilmoitusten tasoja, hyväksy ilmoituksia tarkistetuiksi
-Switches a check on or off (names as shown by list_checks)	Ottaa tarkistuksen käyttöön tai poistaa sen käytöstä (nimet sellaisina kuin list_checks ne näyttää)
+Switches a check on or off, sets the level of its messages or its category in the check scheme the project uses (names as shown by list_checks)	Ottaa tarkistuksen käyttöön tai poistaa sen käytöstä, asettaa sen ilmoitusten tason tai sen luokan projektin käyttämässä tarkistusskeemassa (nimet sellaisina kuin list_checks ne näyttää)
 Switches the project options with a condition by the configurator options	Kytkee ehdolliset projektivaihtoehdot konfiguraattorin vaihtoehtojen mukaan
 Symbol id	Symbolin ID
 Symbol ids	Symbolien ID:t

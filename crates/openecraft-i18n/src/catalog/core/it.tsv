@@ -51,6 +51,7 @@ A room needs at least four walls	Un locale richiede almeno quattro pareti
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Un salvataggio di questo progetto è stato interrotto prima di essere completato. Apri il progetto una volta nel programma desktop, che completa il salvataggio, poi riaprilo qui.
 A section number consists of letters and digits and does not start with 0	Un numero di sezione è composto da lettere e cifre e non inizia con 0
 A section number must not be empty or contain a dot	Un numero di sezione non può essere vuoto né contenere un punto
+A segment of the operation journal cannot be read and stays: {}	Un segmento del giornale delle operazioni non può essere letto e viene mantenuto: {}
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motore trifase nei due sensi di rotazione con contattori interbloccati: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
@@ -112,6 +113,7 @@ An option cannot hide all pages	Un'opzione non può nascondere tutte le pagine
 Analog input module	Modulo di ingressi analogici
 Analog output module	Modulo di uscite analogiche
 Analysis	Analisi
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Un altro programma che ha aperto il progetto ha modifiche nel giornale delle operazioni che non sono ancora nei file: vengono lasciate a esso
 Another section here has this number	Un'altra sezione qui ha già questo numero
 Antenna outlet	Presa d'antenna
 Anticlockwise	Rotazione antioraria
@@ -141,6 +143,7 @@ Auxiliary function: changeover	Funzione ausiliaria: contatto di scambio
 Auxiliary function: main contact	Funzione ausiliaria: contatto principale
 Auxiliary relay coil R (JIS)	Bobina relè ausiliario R (JIS)
 Average (lx)	Media (lx)
+Axis of imported 3D models that points up	Asse dei modelli 3D importati rivolto verso l'alto
 B10d	B10d
 Ball valve	Valvola a sfera
 Bar	Bar
@@ -169,6 +172,7 @@ Black boxes	Black box
 Black boxes / PLC boxes	Black box / box PLC
 Blackout blind	Tenda oscurante
 Blinds are lowered at {} of the {} windows to the sky	Le schermature solari sono abbassate a {} delle {} finestre verso il cielo
+Bodies kept of imported 3D models with several	Corpi mantenuti dei modelli 3D importati con più corpi
 Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipotenziale {} fa riferimento al punto di collegamento equipotenziale sconosciuto {}
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
@@ -258,7 +262,6 @@ Capacitor, polarized	Condensatore, polarizzato
 Category tree of the part browser	Albero delle categorie del browser degli articoli
 Ceiling	Soffitto
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Temperature di cella: {} °C (U max), {} °C (U media), {} °C (U min)
-Centimetre	Centimetro
 Centre horizontally	Centra orizzontalmente
 Centre vertically	Centra verticalmente
 Centrifugal pump	Pompa centrifuga
@@ -919,7 +922,6 @@ In engineering	In progettazione
 In production	In produzione
 In the ceiling, along the walls	Nel soffitto, lungo le pareti
 In the floor, along the walls	Nel pavimento, lungo le pareti
-Inch	Pollice
 Incoming supply	Alimentazione in ingresso
 Indicator lamp	Spia luminosa
 Indicator lamp HL (GB)	Lampada di segnalazione HL (GB)
@@ -1156,11 +1158,9 @@ Message levels	Livelli dei messaggi
 Metal cable carrier	Supporto portacavi metallico
 Meter	Strumento di misura
 Meters, current transformers and drives in the main circuit	Strumenti di misura, trasformatori di corrente e azionamenti nel circuito di potenza
-Metre	Metro
 Metric horsepower	Cavallo vapore (metrico)
 Milliampere	Milliampere
 Millibar	Millibar
-Millimetre	Millimetro
 Millisecond	Millisecondo
 Millivolt	Millivolt
 Minimum	Minimo
@@ -1332,6 +1332,7 @@ Not connected	Non collegato
 Not in the single-line diagram	Non nello schema unifilare
 Not of the form the reader takes: {}	Non ha la forma che il lettore accetta: {}
 Not reached	Non raggiunto
+Not redone: {} changed {} since the undo	Non ripristinato: {} ha modificato {} dopo l'annullamento
 Not undone: {} changed {} since this step	Non annullato: {} ha modificato {} dopo questo passo
 Nothing required	Nulla di richiesto
 Number of NC contacts	Numero di contatti NC
@@ -2139,6 +2140,7 @@ Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
 Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
+Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli 3D importati
 Text file	File di testo
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
@@ -2397,6 +2399,7 @@ UV resistant	Resistente ai raggi UV
 Unbalance {} %	Squilibrio {} %
 Undervoltage relay	Relè di minima tensione
 Unexpected {}	Inatteso: {}
+Unit of length of imported 3D models that name none	Unità di lunghezza dei modelli 3D importati che non ne indicano
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
@@ -2643,6 +2646,10 @@ yellow	giallo
 {} cannot be changed	{} non può essere modificato
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} modifiche del giornale delle operazioni sono in conflitto con modifiche apportate nel frattempo ai file: i file mantengono i loro valori
+{} changes of the operation journal were not in the files yet: they were replayed	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} modifiche del giornale delle operazioni non erano ancora nei file: sono state riapplicate sui file che un altro programma ha modificato nel frattempo
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} modifiche di campi interi nel giornale delle operazioni non possono essere riapplicate: il giornale non contiene i loro valori
 {} differences taken over	{} differenze acquisite
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}

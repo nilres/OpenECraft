@@ -890,7 +890,6 @@ In engineering	설계 중
 In production	생산 중
 In the ceiling, along the walls	천장 안, 벽을 따라
 In the floor, along the walls	바닥 안, 벽을 따라
-Inch	인치
 Incoming supply	인입 전원
 Indicator lamp	표시등
 Indicator lamp HL (GB)	표시등 HL(GB)
@@ -1107,11 +1106,9 @@ Message levels	메시지 수준
 Metal cable carrier	금속 케이블 지지대
 Meter	계량기
 Meters, current transformers and drives in the main circuit	주회로의 계측기, 변류기 및 드라이브
-Metre	미터
 Metric horsepower	미터법 마력
 Milliampere	밀리암페어
 Millibar	밀리바
-Millimetre	밀리미터
 Millisecond	밀리초
 Millivolt	밀리볼트
 Minimum	최소
@@ -1275,6 +1272,7 @@ Not connected	연결되지 않음
 Not in the single-line diagram	단선도에 없음
 Not of the form the reader takes: {}	읽기가 받아들이는 형식이 아닙니다: {}
 Not reached	도달하지 못함
+Not redone: {} changed {} since the undo	다시 실행되지 않음: {}이(가) 실행 취소 이후 {}을(를) 변경했습니다
 Not undone: {} changed {} since this step	실행 취소되지 않음: {}이(가) 이 단계 이후 {}을(를) 변경했습니다
 Nothing required	요구 없음
 Number of NC contacts	b접점 수

@@ -243,8 +243,13 @@ messages acceptés (avec note, utilisateur, date et s'ils sont encore signalés)
 filtre par niveau, page et texte et exporte les messages en CSV.
 Les réglages sont enregistrés avec le projet ; les vérifications désactivées et les
 niveaux modifiés s'échangent sous forme de fichier de **schéma de vérification** (JSON)
-entre projets. Commandes :
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message` ;
+entre projets. Un schéma de vérification est un élément de bibliothèque du projet : pour chaque
+vérification, si elle s'exécute, le niveau de ses messages et sa catégorie, pour chaque type de
+message son niveau ; le projet en utilise un, et les réglages modifient celui-ci. Les
+vérifications désactivées et les niveaux d'un projet d'une version antérieure deviennent son
+schéma `project`, et un fichier de schéma s'importe dans un schéma. Commandes :
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
 

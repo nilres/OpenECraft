@@ -2529,6 +2529,39 @@ fn report_definition_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
     files.keys().filter(|rel| rel.starts_with("library/general/report_definition")).collect()
 }
 
+#[test]
+fn the_check_settings_of_a_folder_of_layout_13_become_a_check_scheme_in_its_files() {
+    // Builds of folder layout 13 read archives up to version 8, and would read both without the check schemes.
+    const { assert!(FOLDER_LAYOUT >= 14 && archive::ARCHIVE_VERSION >= 9) };
+    let base = temp_dir("layout-13-check-schemes");
+    let dir = base.join("plant");
+    let mut prj = demo_project();
+    // The check settings as builds of layout 13 wrote them: checks switched off and message levels.
+    prj.check_settings.disabled = vec!["cables".into()];
+    prj.check_settings.levels.insert("devices.3f9a1c".into(), crate::model::checks::Level::Info);
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    std::fs::write(&manifest, r#"{"layout": 13}"#).unwrap();
+    let index = std::fs::read_to_string(dir.join(disk_name(storage::INDEX))).unwrap();
+    assert!(index.contains("\"disabled\"") && !index.contains("\"schemes\""), "{index}");
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    let read = folder.load().unwrap().project;
+    let cs = &read.check_settings;
+    assert_eq!((cs.scheme.as_str(), cs.disabled_checks(), cs.level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
+    assert!(cs.disabled.is_empty() && cs.levels.is_empty());
+    assert!(!cs.is_enabled("cables"));
+    // Its next save writes the scheme as a library file and raises the layout.
+    folder.save(&read).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    assert_eq!(folder.manifest.layout, FOLDER_LAYOUT);
+    assert!(disk(&dir).keys().any(|rel| rel.starts_with("library/general/check_scheme/")), "{:?}", disk(&dir).keys().collect::<Vec<_>>());
+    let again = folder.load().unwrap().project;
+    assert_eq!(again.check_settings, read.check_settings);
+    let bytes = folder.archive_with(&again, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    assert_eq!(archive::restore(&bytes).unwrap().0.check_settings, read.check_settings);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// A folder of layout 12 of `prj` in `dir`: the report definitions in `data/forms.json`.
 /// Returns its manifest and the files this layout writes of `prj`.
 fn layout_12_folder(dir: &Path, prj: &Project) -> (PathBuf, BTreeMap<String, Vec<u8>>) {
