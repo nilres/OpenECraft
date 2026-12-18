@@ -149,6 +149,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   de ejes de la vista 3D. Son ajustes de este equipo, como `project.recent_projects`:
   `set_setting_level --level user --key handle_size --value 12` guarda uno, y *Ajustes ›
   Entorno 2D y 3D* del editor escribe el mismo archivo.
+- **Rutas, árbol de categorías y copia de seguridad del usuario**:
+  `project.projects_folder`, `project.templates_folder` y `project.libraries_folder` son
+  las carpetas en las que empiezan los diálogos del editor: proyectos (abrir, guardar
+  como, comparar, subproyectos), plantillas (plantillas de proyecto, de página y de
+  estructura, cajetines) y bibliotecas (artículos, macros, símbolos, conjuntos de reglas,
+  bibliotecas de propiedades). `project.part_categories` es el árbol de categorías del
+  explorador de artículos: grupos principales, fabricantes, proveedores, grupos de
+  productos o subgrupos, uno por línea o separados por `;`, que los árboles de artículos
+  muestran primero, en este orden. `project.auto_backup` guarda un archivo de proyecto
+  como `<file>.bak` antes de que Guardar lo sobrescriba (no las carpetas de proyecto ni
+  los proyectos divididos). Son ajustes de este equipo: `set_setting_level --level user
+  --key auto_backup --value true` guarda uno, y *Ajustes › Rutas, categorías y copia de
+  seguridad* del editor escribe el mismo archivo.
+- **Importación de datos 3D del usuario**: `project.import_tessellation` (`coarse`,
+  `normal`, `fine`) fija con qué finura se dividen en triángulos las caras curvas de los
+  modelos STEP, IGES, Parasolid y SolidCraft; `project.import_unit` (`mm`, `cm`, `m`,
+  `in`) es la unidad de los archivos STEP sin unidad de longitud y de los archivos STL y
+  OBJ; `project.import_bodies` (`all`, `largest`) conserva todos los cuerpos de un modelo
+  o solo el más grande (las partes que no lo tocan se dejan fuera);
+  `project.import_up_axis` (`z`, `y`, `x`) nombra el eje que el archivo orienta hacia
+  arriba y gira el modelo para que se apoye en Z. Se aplican a los modelos 3D de
+  artículos y archivos EDZ leídos después. Son ajustes de este equipo:
+  `set_setting_level --level user --key import_up_axis --value y` guarda uno, y *Ajustes ›
+  Importación de datos 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que

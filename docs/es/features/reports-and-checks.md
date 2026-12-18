@@ -245,8 +245,13 @@ usuario, fecha y si aún se notifican). La pestaña filtra por nivel, página y 
 exporta los mensajes como CSV.
 Los ajustes se guardan con el proyecto; las comprobaciones desactivadas y los niveles
 cambiados se intercambian como archivo de **esquema de comprobación** (JSON) entre
-proyectos. Comandos:
-`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
+proyectos. Un esquema de comprobación es un elemento de biblioteca del proyecto: por
+comprobación, si se ejecuta, el nivel de sus mensajes y su categoría, por tipo de mensaje su
+nivel; el proyecto usa uno de ellos, y los ajustes cambian ese. Las comprobaciones
+desactivadas y los niveles de un proyecto de una versión anterior se convierten en su esquema
+`project`, y un archivo de esquema se importa en un esquema. Comandos:
+`list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
+`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
 

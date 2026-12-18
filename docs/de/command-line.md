@@ -152,6 +152,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Einstellungen dieses Computers wie `project.recent_projects`: `set_setting_level
   --level user --key handle_size --value 12` hält einen Wert, und *Einstellungen › 2D-
   und 3D-Umgebung* des Editors schreibt dieselbe Datei.
+- **Pfade, Kategoriebaum und Sicherung des Benutzers**: `project.projects_folder`,
+  `project.templates_folder` und `project.libraries_folder` sind die Ordner, in denen die
+  Dialoge des Editors beginnen: Projekte (Öffnen, Speichern unter, Vergleichen,
+  Teilprojekte), Vorlagen (Projekt-, Seiten- und Strukturvorlagen, Schriftfelder) und
+  Bibliotheken (Artikel, Makros, Symbole, Regelsätze, Eigenschaftsbibliotheken).
+  `project.part_categories` ist der Kategoriebaum der Artikelauswahl: Hauptgruppen,
+  Hersteller, Lieferanten, Produktgruppen oder Untergruppen, eine pro Zeile oder durch `;`
+  getrennt, die die Artikelbäume zuerst zeigen, in dieser Reihenfolge.
+  `project.auto_backup` behält eine Projektdatei als `<file>.bak`, bevor Speichern sie
+  überschreibt (keine Projektordner oder geteilten Projekte). Es sind Einstellungen dieses
+  Computers: `set_setting_level --level user --key auto_backup --value true` hält einen
+  Wert, und *Einstellungen › Pfade, Kategorien und Sicherung* des Editors schreibt
+  dieselbe Datei.
+- **Import von 3D-Daten des Benutzers**: `project.import_tessellation` (`coarse`,
+  `normal`, `fine`) bestimmt, wie fein die gekrümmten Flächen von STEP-, IGES-,
+  Parasolid- und SolidCraft-Modellen in Dreiecke geteilt werden; `project.import_unit`
+  (`mm`, `cm`, `m`, `in`) ist die Einheit von STEP-Dateien ohne Längeneinheit und von
+  STL- und OBJ-Dateien; `project.import_bodies` (`all`, `largest`) behält alle Körper
+  eines Modells oder nur den größten (die Teile, die ihn nicht berühren, entfallen);
+  `project.import_up_axis` (`z`, `y`, `x`) nennt die Achse, die in der Datei nach oben
+  zeigt, und dreht das Modell so, dass es auf Z steht. Sie gelten für die 3D-Modelle von
+  Artikeln und EDZ-Archiven, die danach gelesen werden. Es sind Einstellungen dieses
+  Computers: `set_setting_level --level user --key import_up_axis --value y` hält einen
+  Wert, und *Einstellungen › Import von 3D-Daten* des Editors schreibt dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt

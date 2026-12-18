@@ -51,6 +51,7 @@ A room needs at least four walls	Приміщенню потрібні щона�
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
 A section number consists of letters and digits and does not start with 0	Номер розділу складається з літер і цифр і не починається з 0
 A section number must not be empty or contain a dot	Номер розділу не може бути порожнім або містити крапку
+A segment of the operation journal cannot be read and stays: {}	Сегмент журналу операцій не вдається прочитати, його збережено: {}
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
@@ -112,6 +113,7 @@ An option cannot hide all pages	Опція не може приховати вс
 Analog input module	Модуль аналогових входів
 Analog output module	Модуль аналогових виходів
 Analysis	Аналіз
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Інша програма, у якій відкрито проєкт, має в журналі операцій зміни, яких ще немає у файлах: їх залишено їй
 Another section here has this number	Інший розділ тут уже має цей номер
 Antenna outlet	Антенна розетка
 Anticlockwise	Обертання вліво
@@ -141,6 +143,7 @@ Auxiliary function: changeover	Допоміжна функція: перемик
 Auxiliary function: main contact	Допоміжна функція: головний контакт
 Auxiliary relay coil R (JIS)	Котушка допоміжного реле R (JIS)
 Average (lx)	Середнє (lx)
+Axis of imported 3D models that points up	Вісь імпортованих 3D-моделей, спрямована вгору
 B10d	B10d
 Ball valve	Кульовий кран
 Bar	Бар
@@ -169,6 +172,7 @@ Black boxes	Чорні ящики
 Black boxes / PLC boxes	Чорні ящики / блоки ПЛК
 Blackout blind	Світлонепроникний сонцезахист
 Blinds are lowered at {} of the {} windows to the sky	Сонцезахист опущено на {} із {} вікон, що виходять на небо
+Bodies kept of imported 3D models with several	Збережені тіла імпортованих 3D-моделей з кількома тілами
 Bonding conductor {} refers to the unknown bonding point {}	Провідник вирівнювання потенціалів {} посилається на невідому точку підключення {}
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
@@ -255,9 +259,9 @@ Capacitive sensor, 2-wire	Ємнісний датчик, 2-провідний
 Capacitive sensor, 3-wire	Ємнісний датчик, 3-провідний
 Capacitor	Конденсатор
 Capacitor, polarized	Конденсатор, полярний
+Category tree of the part browser	Дерево категорій оглядача виробів
 Ceiling	Стеля
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Температури елементів: {} °C (U макс.), {} °C (U середн.), {} °C (U мін.)
-Centimetre	Сантиметр
 Centre horizontally	Центрувати по горизонталі
 Centre vertically	Центрувати по вертикалі
 Centrifugal pump	Відцентровий насос
@@ -468,6 +472,9 @@ Daylight {} lx with sun, {} lx at the darkest point	Денне світло {} l
 Daylight {} lx, {} lx at the darkest point	Денне світло {} lx, {} lx у найтемнішій точці
 Daylight: no window to the sky	Денне світло: немає вікна, що виходить на небо
 Daylight: the room has no window to the sky, asked for {}	Денне світло: приміщення не має вікна, що виходить на небо, потрібно {}
+Default folder of libraries	Тека бібліотек за замовчуванням
+Default folder of projects	Тека проєктів за замовчуванням
+Default folder of templates	Тека шаблонів за замовчуванням
 Default {} ({})	Типово {} ({})
 Definition	Визначення
 Definition points on no line	Точки визначення поза лінією
@@ -480,7 +487,6 @@ Delivery date	Дата поставки
 Delta	Трикутник
 Demand (diversity factor {})	Потреба (коефіцієнт одночасності {})
 Demand {} A above the usable {} A of the supply	Потреба {} A перевищує допустимі {} A живлення
-Density	Густина
 Description (since last revision)	Опис (після останньої ревізії)
 Description and part	Опис і виріб
 Description of the last revision	Опис останньої ревізії
@@ -916,7 +922,6 @@ In engineering	У проєктуванні
 In production	У виробництві
 In the ceiling, along the walls	У стелі, вздовж стін
 In the floor, along the walls	У підлозі, вздовж стін
-Inch	Дюйм
 Incoming supply	Ввід живлення
 Indicator lamp	Сигнальна лампа
 Indicator lamp HL (GB)	Сигнальна лампа HL (GB)
@@ -988,6 +993,7 @@ JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
 Junction box	Відгалужувальна коробка
+Keep a backup of a project file when it is saved	Зберігати резервну копію файлу проєкту під час збереження
 Keep free	Залишати вільним
 Kelvin	Кельвін
 Key switch NC	Перемикач із ключем, розмикальний
@@ -1152,11 +1158,9 @@ Message levels	Рівні повідомлень
 Metal cable carrier	Металева кабельна конструкція
 Meter	Лічильник
 Meters, current transformers and drives in the main circuit	Вимірювальні прилади, трансформатори струму та приводи в силовому колі
-Metre	Метр
 Metric horsepower	Кінська сила (метрична)
 Milliampere	Міліампер
 Millibar	Мілібар
-Millimetre	Міліметр
 Millisecond	Мілісекунда
 Millivolt	Мілівольт
 Minimum	Мінімум
@@ -1274,7 +1278,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	Немає ні меблів, ні зони зорової задачі {}
 No identifying letter for the device tag.	Немає літерного коду для позначення пристрою.
 No known column in the header row	У рядку заголовка немає відомих стовпців
-No layer {}	Немає шару {}
 No level {}	Немає рівня {}
 No light	Немає світла
 No luminaire of the room shines	Жоден світильник приміщення не світить
@@ -1329,6 +1332,8 @@ Not connected	Не підключено
 Not in the single-line diagram	Немає в однолінійній схемі
 Not of the form the reader takes: {}	Не тієї форми, яку приймає читання: {}
 Not reached	Не досягнуто
+Not redone: {} changed {} since the undo	Не повторено: {} змінив {} після скасування
+Not undone: {} changed {} since this step	Не скасовано: {} змінив {} після цього кроку
 Nothing required	Нічого не потрібно
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
@@ -2135,6 +2140,7 @@ Terminal {}	Клема {}
 Terminal, square (CH)	Клема, квадратна (CH)
 Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
+Tessellation quality of imported 3D models	Якість тесселяції імпортованих 3D-моделей
 Text file	Текстовий файл
 Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
@@ -2393,6 +2399,7 @@ UV resistant	Стійкий до УФ
 Unbalance {} %	Несиметрія {} %
 Undervoltage relay	Реле мінімальної напруги
 Unexpected {}	Не очікувалося: {}
+Unit of length of imported 3D models that name none	Одиниця довжини імпортованих 3D-моделей, у яких її не вказано
 Unit of measurement	Одиниця вимірювання
 Unit price	Ціна за одиницю
 Unknown cable {}	Невідомий кабель {}
@@ -2639,6 +2646,10 @@ yellow	жовтий
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	Зміни журналу операцій, що суперечать змінам, внесеним тим часом у файли: {}; файли зберігають свої значення
+{} changes of the operation journal were not in the files yet: they were replayed	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно: {}
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	Зміни журналу операцій, яких ще не було у файлах, застосовано повторно до файлів, які тим часом змінила інша програма: {}
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	Зміни цілих полів у журналі операцій не можна застосувати повторно, журнал не містить їхніх значень: {}
 {} differences taken over	Перенесено відмінностей: {}
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}

@@ -78,6 +78,7 @@ Catalog	Katalog
 Catalog id	Katalog-ID
 Category	Kategori
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" skiljer dess nivåer åt, t.ex. Motorer / Stjärna-triangel
+Centimetre	Centimeter
 Centre point	Centrum
 Centred	Centrerad
 Certificates	Certifikat
@@ -164,6 +165,7 @@ Daylight factor	Dagsljusfaktor
 Default value	Standardvärde
 Degree of protection	Kapslingsklass
 Delete	Ta bort
+Density	Densitet
 Deny	Neka
 Depth	Djup
 Descending	Fallande
@@ -289,6 +291,7 @@ Illuminance of the walls	Belysningsstyrka på väggarna
 Image	Bild
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importerar en PLC-hårdvarukonfiguration från AutomationML (t.ex. exporterad från TIA Portal): stationer, moduler, adresser, subnät, portanslutningar och variabelkommentarer
+Inch	Tum
 Incomplete	Ofullständig
 Input	Ingång
 Insert after this page (default: at the end)	Infoga efter den här sidan (standard: i slutet)
@@ -387,6 +390,8 @@ Measured at the origin	Uppmätt vid matningspunkten
 Median {} %	Median {} %
 Medium	Medium
 Metal carriers meeting at a node are connected	Metalliska kabelbärare som möts vid en nod är förbundna
+Metre	Meter
+Millimetre	Millimeter
 Minimum digits of the counter (leading zeros)	Minsta antal siffror i räknaren (inledande nollor)
 Missing parameter: {}	Parameter saknas: {}
 Missing value for --{}	Värde saknas för --{}
@@ -437,6 +442,7 @@ No item with id {}	Inget objekt med ID {}
 No item {}	Inget objekt {}
 No items to save in {}	Inga objekt att spara i {}
 No labeling scheme named {}	Inget märkningsschema med namnet {}
+No layer {}	Inget lager {}
 No machine {}	Ingen maskin {}
 No macro named {}	Inget makro med namnet {}
 No observer {}	Ingen observatör {}

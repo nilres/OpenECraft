@@ -17,7 +17,7 @@ fn polyline_edges_are_read() {
     );
     assert_ne!(source, CUBOID);
     size(
-        &read(source.as_bytes(), &|_| false).unwrap().0,
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0,
         [10., 20., 30.],
     );
 }
@@ -47,7 +47,7 @@ ENDSEC;
 END-ISO-10303-21;
 "#
     );
-    let mesh = read(source.as_bytes(), &|_| false).unwrap().0;
+    let mesh = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0;
     size(&mesh, [20., 10., 0.]);
     assert!(mesh.triangles.len() > 12);
 }
@@ -59,7 +59,7 @@ fn inch_conversion_based_units_are_read() {
         "#12 = ( CONVERSION_BASED_UNIT('inch',#990) LENGTH_UNIT() NAMED_UNIT(#992) );\n#990 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(25.4),#991);\n#991 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );\n#992 = DIMENSIONAL_EXPONENTS(1.,0.,0.,0.,0.,0.,0.);",
     );
     size(
-        &read(source.as_bytes(), &|_| false).unwrap().0,
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0,
         [254., 508., 762.],
     );
 }
@@ -68,7 +68,7 @@ fn inch_conversion_based_units_are_read() {
 fn missing_face_is_reported() {
     let source = CUBOID.replace("#18 = ADVANCED_FACE('', (#19), #80, .T.);", "");
     assert_ne!(source, CUBOID);
-    let (mesh, missing) = read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!(mesh.triangles.len(), 10);
     assert_eq!(missing, one("#18"));
 }
@@ -85,7 +85,7 @@ fn cyclic_units_are_refused() {
 #[ignore = "requires OPENECRAFT_WAGO_STEP with the manufacturer's model"]
 fn wago_pfc200_elliptical_edges_are_read() {
     let path = std::env::var("OPENECRAFT_WAGO_STEP").unwrap();
-    let mesh = read(&std::fs::read(path).unwrap(), &|_| false).unwrap().0;
+    let mesh = read(&std::fs::read(path).unwrap(), &|_| false, &ImportOptions::default()).unwrap().0;
     size(&mesh, [100., 71.9, 78.5]);
     assert!(mesh.triangles.len() > 1000);
     assert_eq!(mesh.colors.len(), mesh.triangles.len());
@@ -106,7 +106,7 @@ fn mapped_representations_keep_the_existing_reader() {
         "#10 = SHAPE_REPRESENTATION('', (#995), #11);\n#990 = AXIS2_PLACEMENT_3D('',#993,#994,#997);\n#991 = REPRESENTATION_MAP(#990,#992);\n#992 = SHAPE_REPRESENTATION('body',(#16),#11);\n#993 = CARTESIAN_POINT('',(0.,0.,0.));\n#994 = DIRECTION('',(0.,0.,1.));\n#995 = MAPPED_ITEM('',#991,#990);\n#997 = DIRECTION('',(1.,0.,0.));",
     );
     size(
-        &read(source.as_bytes(), &|_| false).unwrap().0,
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0,
         [10., 20., 30.],
     );
 }
@@ -167,7 +167,7 @@ fn files_the_native_reader_refuses_fall_back_to_the_existing_reader() {
     assert_ne!(source, CUBOID);
     assert!(read_native(source.as_bytes(), &|_| false).is_err());
     size(
-        &read(source.as_bytes(), &|_| false).unwrap().0,
+        &read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0,
         [10., 20., 30.],
     );
 }
@@ -235,7 +235,7 @@ fn with_offset_surface() -> String {
 fn a_face_on_an_unread_surface_is_left_out_and_named() {
     let source = with_offset_surface();
     assert_ne!(source, CUBOID);
-    let (mesh, missing) = read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     size(&mesh, [10., 20., 30.]);
     assert_eq!(mesh.triangles.len(), 10);
     assert_eq!(missing, one("OFFSET_SURFACE"));
@@ -249,7 +249,7 @@ fn an_unread_surface_leaves_the_neighbours_of_its_face() {
         "#80 = RECTANGULAR_TRIMMED_SURFACE('',#990,-100.,100.,-100.,100.,.T.,.T.);\n#990 = PLANE('', #81);",
     );
     assert_ne!(source, CUBOID);
-    let (mesh, missing) = read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!(mesh.triangles.len(), 10);
     assert_eq!(missing, one("RECTANGULAR_TRIMMED_SURFACE"));
 }
@@ -293,11 +293,11 @@ fn with_second_body() -> String {
 #[test]
 fn a_body_with_an_unread_face_stays_beside_the_others() {
     let source = with_second_body();
-    let (mesh, missing) = read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!(mesh.triangles.len(), 22);
     assert_eq!(missing, one("OFFSET_SURFACE"));
     // The cadmpeg reader leaves the whole body out, and tells it.
-    let (mesh, missing) = legacy::read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = legacy::read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!((mesh.triangles.len(), missing.faces), (12, 6));
 }
 
@@ -311,7 +311,7 @@ fn the_reader_that_lacks_fewer_faces_is_taken() {
     let (_, missing) = read_native(source.as_bytes(), &|_| false).unwrap().unwrap();
     assert_eq!(missing.faces, 2);
     assert!(missing.types.contains("TRIMMED_CURVE"));
-    let (mesh, missing) = read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!(mesh.triangles.len(), 12);
     assert_eq!(missing, Missing::default());
 }
@@ -583,7 +583,7 @@ fn huge_revolutions_of_an_arc_are_tessellated_or_named() {
             assert!(area.abs() < 1.0, "{r}: {area}");
             assert_eq!(missing, one("SURFACE_OF_REVOLUTION"), "{r}");
         }
-        read(source.as_bytes(), &|_| false).unwrap();
+        read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     }
 }
 
@@ -722,7 +722,7 @@ fn huge_circles_and_surfaces_are_tessellated() {
             let mut read = vec![native];
             // The cadmpeg reader takes an arc of 1e-9 radians for a circle, and the sphere has one.
             if r < 1e10 {
-                read.push(legacy::read(source.as_bytes(), &|_| false).unwrap());
+                read.push(legacy::read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap());
             }
             for (mesh, missing) in read {
                 let area = area(&mesh);
@@ -772,7 +772,7 @@ END-ISO-10303-21;
 
 #[test]
 fn a_whole_torus_stays_one_in_the_cadmpeg_reader() {
-    let (mesh, missing) = legacy::read(ring().as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = legacy::read(ring().as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     size(&mesh, [50., 50., 10.]);
     assert_eq!(missing, Missing::default());
 }
@@ -797,10 +797,10 @@ fn the_faces_of_every_shell_are_counted() {
         assert_eq!(missing, one("OFFSET_SURFACE"));
     }
     let source = with_second_shell(SHEETS);
-    let (mesh, missing) = legacy::read(source.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = legacy::read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!((mesh.triangles.len(), missing.faces), (12, 6));
     let whole = source.replace("#990, .T.);", "#2080, .T.);");
-    let (mesh, missing) = legacy::read(whole.as_bytes(), &|_| false).unwrap();
+    let (mesh, missing) = legacy::read(whole.as_bytes(), &|_| false, &ImportOptions::default()).unwrap();
     assert_eq!((mesh.triangles.len(), missing.faces), (24, 0));
 }
 
@@ -809,7 +809,7 @@ fn the_faces_of_every_shell_are_counted() {
 fn a_shell_against_its_orientation_is_turned() {
     let source = with_second_shell(VOID).replace("#990, .T.);", "#2080, .T.);");
     let volume = |source: &str| {
-        let mesh = read(source.as_bytes(), &|_| false).unwrap().0;
+        let mesh = read(source.as_bytes(), &|_| false, &ImportOptions::default()).unwrap().0;
         let part = |t: &[u32; 3]| {
             let [a, b, c] = t.map(|i| mesh.vertices[i as usize]);
             let x = b[1] * c[2] - b[2] * c[1];

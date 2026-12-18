@@ -593,4 +593,13 @@ pub(super) const ROWS: &[Row] = &[
     r("project.highlight_color", tr_const!("Colour of highlighted objects"), Project, General, Text, "").setting(),
     r("project.new_object_color", tr_const!("Colour of new objects being placed"), Project, General, Text, "").setting(),
     r("project.hide_axis_triad", tr_const!("Hide the axis triad of the 3D view"), Project, General, Bool, "").setting(),
+    r("project.projects_folder", tr_const!("Default folder of projects"), Project, General, Text, "").setting(),
+    r("project.templates_folder", tr_const!("Default folder of templates"), Project, General, Text, "").setting(),
+    r("project.libraries_folder", tr_const!("Default folder of libraries"), Project, General, Text, "").setting(),
+    r("project.part_categories", tr_const!("Category tree of the part browser"), Project, General, Text, "").setting(),
+    r("project.auto_backup", tr_const!("Keep a backup of a project file when it is saved"), Project, General, Bool, "").setting(),
+    r("project.import_tessellation", tr_const!("Tessellation quality of imported 3D models"), Project, General, Choice, "").of(openecraft_parts::import3d::Tessellation::KEYS).setting(),
+    r("project.import_unit", tr_const!("Unit of length of imported 3D models that name none"), Project, General, Choice, "").of(openecraft_parts::import3d::ModelUnit::KEYS).setting(),
+    r("project.import_bodies", tr_const!("Bodies kept of imported 3D models with several"), Project, General, Choice, "").of(openecraft_parts::import3d::Bodies::KEYS).setting(),
+    r("project.import_up_axis", tr_const!("Axis of imported 3D models that points up"), Project, General, Choice, "").of(openecraft_parts::import3d::UpAxis::KEYS).setting(),
 ];

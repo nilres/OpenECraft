@@ -460,7 +460,6 @@ Delivery date	交货日期
 Delta	三角形
 Demand (diversity factor {})	需求（同时系数 {}）
 Demand {} A above the usable {} A of the supply	需求 {} A 超过电源进线可用的 {} A
-Density	密度
 Description (since last revision)	描述（自上次修订以来）
 Description and part	描述和部件
 Description of the last revision	最新修订的描述
@@ -888,7 +887,6 @@ In engineering	设计中
 In production	生产中
 In the ceiling, along the walls	顶棚内，沿墙
 In the floor, along the walls	地面内，沿墙
-Inch	英寸
 Incoming supply	进线电源
 Indicator lamp	指示灯
 Indicator lamp HL (GB)	指示灯 HL (GB)
@@ -1101,10 +1099,8 @@ Message levels	消息级别
 Metal cable carrier	金属电缆桥架
 Meter	电表
 Meters, current transformers and drives in the main circuit	主电路中的测量仪表、电流互感器和驱动器
-Metre	米
 Metric horsepower	公制马力
 Milliampere	毫安
-Millimetre	毫米
 Millisecond	毫秒
 Millivolt	毫伏
 Minimum	最小值
@@ -1220,7 +1216,6 @@ No free place for a cable gland on the faces the cable can leave through: make r
 No furniture and no task area {}	没有家具和任务区 {}
 No identifying letter for the device tag.	设备标识符没有标识字母。
 No known column in the header row	标题行中没有已知列
-No layer {}	没有图层 {}
 No level {}	没有楼层 {}
 No light	无光
 No luminaire of the room shines	房间的灯具均不发光
@@ -1269,6 +1264,8 @@ Not connected	未连接
 Not in the single-line diagram	不在单线图中
 Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Not reached	未达到
+Not redone: {} changed {} since the undo	未重做：{} 在撤销之后更改了 {}
+Not undone: {} changed {} since this step	未撤销：{} 在此步骤之后更改了 {}
 Nothing required	无要求
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数

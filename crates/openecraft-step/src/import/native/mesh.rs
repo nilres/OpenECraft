@@ -7,12 +7,14 @@ use monstertruck_io::step::load::step_geometry::{
 };
 use monstertruck_modeling::{Line, Plane};
 
-/// Tessellates the placed shells. Faces that cannot be are left out and counted.
+/// Tessellates the placed shells (`factor`: of the tessellation quality). Faces that cannot
+/// be are left out and counted.
 pub(super) fn mesh(
     bodies: &[(Vec<PaintedShell>, Vec<Matrix4>)],
+    factor: f64,
 ) -> Result<(Mesh3d, Missing), String> {
     let mut last = String::new();
-    for relative in TOLERANCES {
+    for relative in tolerances(factor) {
         match tessellate(bodies, relative) {
             Err(e) if e.contains(&MAX_TRIANGLES.to_string()) => last = e,
             result => return result,
@@ -84,7 +86,7 @@ fn kind(surface: &Surface) -> &'static str {
 /// The mesh of each face, `None` for one that cannot be tessellated.
 fn faces(shell: &StepCompressedTrimmedShell, relative: f64) -> Vec<Option<PolygonMesh>> {
     let mut shell = shell.clone();
-    straighten(&mut shell);
+    straighten(&mut shell, relative);
     let tolerance = shell.relative_tolerance(relative).max(large::FLOOR);
     let kept = resolvable(&mut shell, tolerance, tolerance / relative);
     let all: Vec<usize> = (0..kept.len()).filter(|&i| kept[i]).collect();
@@ -249,9 +251,10 @@ fn leader(mut curve: &Curve3D) -> &Curve3D {
 }
 
 /// Arcs of a radius over 100 times the size of the shell as lines where they depart from these
-/// by less than the tolerance; the parameters of their ends are inexact. The size is that of
-/// the vertices, which a long arc exceeds: an open ring may have them all at its gap.
-fn straighten(shell: &mut StepCompressedTrimmedShell) {
+/// by less than the tolerance (`relative` to the size); the parameters of their ends are
+/// inexact. The size is that of the vertices, which a long arc exceeds: an open ring may have
+/// them all at its gap.
+fn straighten(shell: &mut StepCompressedTrimmedShell, relative: f64) {
     let vertices: BoundingBox<Point3> = shell.vertices.iter().collect();
     let size = vertices.diameter();
     let mut straight = HashSet::new();
@@ -272,7 +275,7 @@ fn straighten(shell: &mut StepCompressedTrimmedShell) {
         let (start, end) = circle.range_tuple();
         let [p, middle, q] = [start, (start + end) / 2.0, end].map(|t| circle.evaluate(t));
         // An ellipse departs most from its chord in the middle of its parameters.
-        let short = middle.distance(p.midpoint(q)) <= TOLERANCES[0] * size;
+        let short = middle.distance(p.midpoint(q)) <= relative * size;
         // monstertruck adds a turn to an arc of less than TOLERANCE radians. The arc of an open
         // ring is less than a turn, and the ends of a closed one coincide.
         let turned = end - start > std::f64::consts::TAU - 1e-9 && !a.near(&b);

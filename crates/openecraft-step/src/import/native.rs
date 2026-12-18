@@ -31,6 +31,8 @@ struct Source<'a> {
     usages: HashMap<u64, Vec<u64>>,
     /// The first `CONTEXT_DEPENDENT_SHAPE_REPRESENTATION` relation of each usage.
     placements: HashMap<u64, u64>,
+    /// Millimetres per model unit of a file that names no length unit.
+    unitless: f64,
     /// Shape representations related without a transformation, both ways.
     links: HashMap<u64, Vec<u64>>,
 }
@@ -82,6 +84,7 @@ impl<'a> Source<'a> {
             usages: HashMap::new(),
             placements: HashMap::new(),
             links: HashMap::new(),
+            unitless: 1.0,
         };
         let mut usages: HashMap<u64, Vec<u64>> = HashMap::new();
         for (id, p) in source.all("NEXT_ASSEMBLY_USAGE_OCCURRENCE") {
@@ -242,7 +245,7 @@ impl<'a> Source<'a> {
             .find(|&id| self.part(id, "LENGTH_UNIT").is_some());
         match unit.or_else(|| self.all("LENGTH_UNIT").next().map(|(id, _)| id)) {
             Some(id) => self.unit(id, &mut HashSet::new()),
-            None => Ok(1.0),
+            None => Ok(self.unitless),
         }
     }
     fn products(&self) -> BTreeMap<u64, u64> {
@@ -535,12 +538,12 @@ impl Reader<'_, '_> {
 /// Reads with the native reader. Files it cannot read, or not all faces of, go to the cadmpeg
 /// reader too, which read them before; its mesh is taken when it lacks fewer faces. The
 /// native error is kept when both fail.
-pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<(Mesh3d, Missing), String> {
-    let native = match read_native(bytes, skip) {
+pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool, options: &ImportOptions) -> Result<(Mesh3d, Missing), String> {
+    let native = match read_native_with(bytes, skip, options) {
         Ok(Some(read)) if read.1.faces == 0 => return Ok(read),
         native => native,
     };
-    let other = caught(|| super::legacy::read(bytes, skip))
+    let other = caught(|| super::legacy::read(bytes, skip, options))
         .unwrap_or_else(|| Err("the STEP file cannot be tessellated".into()));
     match (native, other) {
         (Ok(Some(native)), Ok(other)) if other.1.faces < native.1.faces => Ok(other),
@@ -550,11 +553,18 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<(Mesh3d,
     }
 }
 
+/// [`read_native_with`] with the default options.
+#[cfg(test)]
+pub(super) fn read_native(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Option<(Mesh3d, Missing)>, String> {
+    read_native_with(bytes, skip, &ImportOptions::default())
+}
+
 /// The native reader; `None` for files with representation maps, which it leaves to
 /// the cadmpeg reader.
-pub(super) fn read_native(
+pub(super) fn read_native_with(
     bytes: &[u8],
     skip: &dyn Fn(&str) -> bool,
+    options: &ImportOptions,
 ) -> Result<Option<(Mesh3d, Missing)>, String> {
     let text = match std::str::from_utf8(bytes) {
         Ok(s) => Cow::Borrowed(s),
@@ -568,13 +578,20 @@ pub(super) fn read_native(
     let mut exchange =
         step_p21::parser::parse(&text).map_err(|e| format!("not a readable STEP file: {e}"))?;
     torus::spindles_as_revolutions(&mut exchange);
-    read_exchange(&exchange, skip).map(Some)
+    read_exchange_with(&exchange, skip, options).map(Some)
+}
+
+/// [`read_exchange_with`] with the default options.
+#[cfg(test)]
+fn read_exchange(exchange: &Exchange, skip: &dyn Fn(&str) -> bool) -> Result<(Mesh3d, Missing), String> {
+    read_exchange_with(exchange, skip, &ImportOptions::default())
 }
 
 /// The native reader on a parsed file.
-fn read_exchange(
+fn read_exchange_with(
     exchange: &Exchange,
     skip: &dyn Fn(&str) -> bool,
+    options: &ImportOptions,
 ) -> Result<(Mesh3d, Missing), String> {
     let mut table = Table::from_iter(exchange.data.iter().flat_map(|d| &d.entities));
     use_space_curves(&mut table);
@@ -582,7 +599,8 @@ fn read_exchange(
         .entity_report
         .require_empty()
         .map_err(|e| e.to_string())?;
-    let source = Source::new(exchange.data.iter().flat_map(|d| &d.entities));
+    let mut source = Source::new(exchange.data.iter().flat_map(|d| &d.entities));
+    source.unitless = options.unit.mm();
     let products = source.products();
     let owned: HashSet<_> = products
         .values()
@@ -652,7 +670,7 @@ fn read_exchange(
     for id in loose {
         reader.add(id, Matrix4::identity(), source.scale(None)?, None)?;
     }
-    mesh::mesh(&reader.bodies)
+    mesh::mesh(&reader.bodies, options.tessellation.factor())
 }
 
 #[cfg(test)]
