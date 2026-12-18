@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Elektrische ruimte
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Een zonwering wordt 0 tot 1 van zijn raam neergelaten
+A column of a view has only a header, a format and a width	Een kolom van een weergave heeft alleen een kop, een formaat en een breedte
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A daylight factor lies between 0 and 100 %; 0 takes that of the use	Een daglichtfactor ligt tussen 0 en 100 %; 0 neemt die van het gebruik
@@ -33,6 +34,7 @@ A fabric lets 0 to 1 of the light through, and its openings are at most that	Een
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
+A level, a sort and an input of a view need a format	Een niveau, een sortering en een invoer van een weergave hebben een formaat nodig
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een verblindingswaarde-limiet ligt tussen 10 en 40; 0 neemt die van het gebruik
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
@@ -51,6 +53,7 @@ A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
 A section number consists of letters and digits and does not start with 0	Een sectienummer bestaat uit letters en cijfers en begint niet met 0
 A section number must not be empty or contain a dot	Een sectienummer mag niet leeg zijn of een punt bevatten
+A segment of the operation journal cannot be read and stays: {}	Een segment van het bewerkingsjournaal kan niet worden gelezen en blijft bewaard: {}
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
@@ -60,6 +63,7 @@ A title block needs a name	Een titelblok heeft een naam nodig
 A value expected at the end of the program	Aan het einde van het programma wordt een waarde verwacht
 A value expected instead of {}	In plaats van {} wordt een waarde verwacht
 A variable needs a name	Een variabele heeft een naam nodig
+A view cannot list this kind of object yet	Een weergave kan dit soort objecten nog niet tonen
 A whole number expected instead of {}	In plaats van {} wordt een geheel getal verwacht
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Een draad, kabelsymbool, verbindingsdefinitie of kabeldefinitie toont een andere aanduiding dan de naam van zijn kabel
 A0 landscape	A0 liggend
@@ -112,6 +116,7 @@ An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
 Analog input module	Analoge ingangsmodule
 Analog output module	Analoge uitgangsmodule
 Analysis	Analyse
+Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it	Een ander programma dat het project geopend heeft, heeft wijzigingen in het bewerkingsjournaal die nog niet in de bestanden staan: die worden aan dat programma overgelaten
 Another section here has this number	Een andere sectie hier heeft dit nummer al
 Antenna outlet	Antennecontactdoos
 Anticlockwise	Linksom
@@ -141,6 +146,7 @@ Auxiliary function: changeover	Hulpfunctie: wisselcontact
 Auxiliary function: main contact	Hulpfunctie: hoofdcontact
 Auxiliary relay coil R (JIS)	Spoel hulprelais R (JIS)
 Average (lx)	Gemiddeld (lx)
+Axis of imported 3D models that points up	As van geïmporteerde 3D-modellen die omhoog wijst
 B10d	B10d
 Ball valve	Kogelkraan
 Bar	Bar
@@ -169,6 +175,7 @@ Black boxes	Black boxes
 Black boxes / PLC boxes	Black boxes / PLC-boxen
 Blackout blind	Verduisterende zonwering
 Blinds are lowered at {} of the {} windows to the sky	Zonwering wordt neergelaten bij {} van de {} ramen naar de hemel
+Bodies kept of imported 3D models with several	Behouden lichamen van geïmporteerde 3D-modellen met meerdere
 Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {} verwijst naar het onbekende aansluitpunt {}
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
@@ -258,7 +265,6 @@ Capacitor, polarized	Condensator, gepolariseerd
 Category tree of the part browser	Categorieboom van de artikelbrowser
 Ceiling	Plafond
 Cell temperatures: {} °C (U max), {} °C (U mean), {} °C (U min)	Celtemperaturen: {} °C (U max), {} °C (U gem.), {} °C (U min)
-Centimetre	Centimeter
 Centre horizontally	Horizontaal centreren
 Centre vertically	Verticaal centreren
 Centrifugal pump	Centrifugaalpomp
@@ -509,6 +515,8 @@ Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, 
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
 Devices and connection points	Apparaten en aansluitpunten
+Devices by structure	Apparaten op structuur
+Devices by type	Apparaten op type
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Apparaten moeten een artikel hebben (IEC 60204-1, 17.2: onderdelenlijst)
 Devices without power loss	Apparaten zonder vermogensverlies
 Dew point (°C)	Dauwpunt (°C)
@@ -919,7 +927,6 @@ In engineering	In engineering
 In production	In productie
 In the ceiling, along the walls	In het plafond, langs de wanden
 In the floor, along the walls	In de vloer, langs de wanden
-Inch	Inch
 Incoming supply	Voeding
 Indicator lamp	Signaallamp
 Indicator lamp HL (GB)	Signaallamp HL (GB)
@@ -1155,11 +1162,9 @@ Megawatt-hour	Megawattuur
 Message levels	Meldingsniveaus
 Metal cable carrier	Metalen kabeldrager
 Meters, current transformers and drives in the main circuit	Meetinstrumenten, stroomtransformatoren en aandrijvingen in de hoofdstroomkring
-Metre	Meter
 Metric horsepower	Paardenkracht (metrisch)
 Milliampere	Milliampère
 Millibar	Millibar
-Millimetre	Millimeter
 Millisecond	Milliseconde
 Millivolt	Millivolt
 Minimum	Minimum
@@ -1333,6 +1338,7 @@ Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
 Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Not reached	Niet gehaald
+Not redone: {} changed {} since the undo	Niet opnieuw uitgevoerd: {} heeft {} sinds het ongedaan maken gewijzigd
 Not undone: {} changed {} since this step	Niet ongedaan gemaakt: {} heeft {} sinds deze stap gewijzigd
 Nothing required	Niets vereist
 Number of NC contacts	Aantal verbreekcontacten
@@ -2140,6 +2146,7 @@ Terminal {}	Klem {}
 Terminal, square (CH)	Klem, vierkant (CH)
 Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
+Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
 Texts of further placements dropped, as their functions have others: {}	Teksten van extra plaatsingen verwijderd, omdat hun functies andere hebben: {}
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
@@ -2197,6 +2204,7 @@ The function shown by {} is not in the project	De functie die {} toont staat nie
 The glare from the windows at the seat with the most: DGP {}, {}	De verblinding door de ramen op de zitplaats met de meeste: DGP {}, {}
 The illuminance outside is above 0	De verlichtingssterkte buiten is boven 0
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
+The inputs of a view need names of their own	De invoeren van een weergave hebben eigen namen nodig
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
 The key {} is no ID of the form client.counter	De sleutel {} is geen ID van de vorm client.counter
 The key {} is written more than once	De sleutel {} staat er meer dan eens
@@ -2277,6 +2285,7 @@ The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
 The symbol has no name.	Het symbool heeft geen naam.
 The time of day is 0 to 24 hours	De tijd van de dag is 0 tot 24 uur
 The time zone is -12 to 14 hours from UTC	De tijdzone is -12 tot 14 uur ten opzichte van UTC
+The view {} has no input named {}	De weergave {} heeft geen invoer met de naam {}
 The wall zone and the distance of the points cannot be negative	De wandstrook en de afstand van de punten kunnen niet negatief zijn
 The weather file has {} of the 8760 hours of a year	Het weerbestand heeft {} van de 8760 uren van een jaar
 The weather file states no latitude and longitude	Het weerbestand vermeldt geen breedtegraad en lengtegraad
@@ -2398,6 +2407,7 @@ UV resistant	UV-bestendig
 Unbalance {} %	Onbalans {} %
 Undervoltage relay	Onderspanningsrelais
 Unexpected {}	Onverwacht: {}
+Unit of length of imported 3D models that name none	Lengte-eenheid van geïmporteerde 3D-modellen zonder eigen eenheid
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
@@ -2644,6 +2654,10 @@ yellow	geel
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
+{} changes of the operation journal conflict with changes made to the files meanwhile: the files keep their values	{} wijzigingen van het bewerkingsjournaal zijn in strijd met wijzigingen die intussen in de bestanden zijn gemaakt: de bestanden behouden hun waarden
+{} changes of the operation journal were not in the files yet: they were replayed	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast
+{} changes of the operation journal were not in the files yet: they were replayed over the files another program changed since	{} wijzigingen van het bewerkingsjournaal stonden nog niet in de bestanden: ze zijn opnieuw toegepast op de bestanden die een ander programma intussen heeft gewijzigd
+{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values	{} wijzigingen van hele velden in het bewerkingsjournaal kunnen niet opnieuw worden toegepast: het journaal bevat hun waarden niet
 {} differences taken over	{} verschillen overgenomen
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet

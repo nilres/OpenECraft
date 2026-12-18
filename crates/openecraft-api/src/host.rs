@@ -5,6 +5,7 @@ use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Impor
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
+use openecraft_core::forms::ViewDef;
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -376,6 +377,28 @@ impl Plugins {
 
     pub fn letter_scheme(&self, name: &str) -> Option<&LetterScheme> {
         self.letter_schemes().find(|s| s.name == name)
+    }
+
+    /// The views the plugins register (the built-in ones first).
+    pub fn views(&self) -> impl Iterator<Item = &ViewDef> {
+        self.enabled().flat_map(|r| &r.views)
+    }
+
+    /// The views for a project: the registered ones, then its own. A name already listed is left
+    /// out, so a project's view never hides a registered one; so is a view without a name.
+    pub fn views_of(&self, prj: &Project) -> Vec<ViewDef> {
+        let mut out: Vec<ViewDef> = self.views().cloned().collect();
+        for v in &prj.forms.view_defs {
+            if !v.name.is_empty() && !out.iter().any(|o| o.name == v.name) {
+                out.push(v.clone());
+            }
+        }
+        out
+    }
+
+    /// A view of [`Plugins::views_of`] by its name.
+    pub fn view_of(&self, prj: &Project, name: &str) -> Option<ViewDef> {
+        self.views().chain(&prj.forms.view_defs).find(|v| !v.name.is_empty() && v.name == name).cloned()
     }
 
     /// The device models of the simulation, the built-in ones first; the simulation
