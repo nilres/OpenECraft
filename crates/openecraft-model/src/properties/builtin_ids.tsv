@@ -503,7 +503,11 @@
 503	project.libraries_folder
 504	project.part_categories
 505	project.auto_backup
-506	project.min_text_height
-507	project.text_clearance
-508	project.min_text_height_floor
-509	project.iso_text_heights
+506	project.import_tessellation
+507	project.import_unit
+508	project.import_bodies
+509	project.import_up_axis
+510	project.min_text_height
+511	project.text_clearance
+512	project.min_text_height_floor
+513	project.iso_text_heights

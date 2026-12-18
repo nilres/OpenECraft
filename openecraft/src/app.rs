@@ -67,6 +67,7 @@ mod wires_ui;
 mod compare_ui;
 mod import_preview_ui;
 mod library_items_ui;
+mod library_sync_ui;
 mod engineering;
 mod field_ui;
 mod forms_ui;
@@ -350,6 +351,7 @@ pub struct App {
     compare_ui: compare_ui::CompareUi,
     import_preview: import_preview_ui::ImportPreviewUi,
     library_items: library_items_ui::LibraryItemsUi,
+    library_sync: library_sync_ui::LibrarySyncUi,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -763,6 +765,7 @@ impl App {
             compare_ui: Default::default(),
             import_preview: Default::default(),
             library_items: Default::default(),
+            library_sync: Default::default(),
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),

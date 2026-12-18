@@ -1391,7 +1391,7 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     let tag = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
     let i = an.connections.iter().position(|c| !c.harness.is_empty() && tag(c.a) != tag(c.b)).unwrap();
     let (c, at) = (&an.connections[i], Object::Derived(DerivedKind::Connection, i as u32));
-    assert_eq!((read(&at, "key").text(), read(&at, "potential").text()), (c.key.to_string(), c.net.clone()));
+    assert_eq!((read(&at, "key").text(), read(&at, "potential").text()), (c.key.to_string(), c.potential.clone()));
     assert_eq!((read(&at, "from_device").text(), read(&at, "to_device").text(), read(&at, "harness").text()), (tag(c.a), tag(c.b), c.harness.clone()));
     assert_eq!(read(&at, "to_page").text(), crate::reports::loc_str(&prj, c.b.page, prj.pages[c.b.page].symbols[c.b.sym].pos), "the place of the target end");
     assert_eq!(read(&at, "connection.from"), read(&at, "from"));
