@@ -128,7 +128,7 @@ impl Section {
             Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::PageTypes => a.page_types == b.page_types,
-            Section::Layers => a.layers == b.layers && a.default_layers == b.default_layers,
+            Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
         }
@@ -190,6 +190,7 @@ impl Section {
             Section::PageTypes => to.page_types = from.page_types.clone(),
             Section::Layers => {
                 to.layers = from.layers.clone();
+                to.line_types = from.line_types.clone();
                 to.default_layers = from.default_layers.clone();
             }
             Section::Workflow => to.workflow = from.workflow.clone(),
