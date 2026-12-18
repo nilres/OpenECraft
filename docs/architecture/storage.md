@@ -351,9 +351,13 @@ folder opened by a session (`ProjectFolder::load`, from the files or the open ca
 drawing of every page whose page file holds the engineering only on disk: `Page::put_on_disk` gives the page a
 `DiskCell` (the page's graphics file through the folder's `FolderGraphics`, the BLAKE3 hash of its stamp and a
 `Summary`: the drawn IDs and counts, the layers of the drawn items and whether it holds a document; a file that
-cannot be parsed at the open is `Summary::unread`, not empty), shared by every clone of the page. The open
-still reads each graphics file once, for its stamp and the summary, but parses no drawing and reads no embedded file
-it names. `graphics()` loads (once, for all clones; `FolderGraphics::loaded` counts the loads), `graphics_mut()` takes
+cannot be parsed at the open is `Summary::unread`, not empty), shared by every clone of the page. An open of the
+files still reads each graphics file once, for its stamp and the summary, but parses no drawing and reads no embedded
+file it names; an open from the open cache reads none (PR 11): the cache keeps, by page, the hash, the summary and the
+embedded files named of each graphics file (`cache::Drawn`), taken for a file whose stamp has that hash (one
+changed since is read alone), and only the presence of those embedded files is checked. The highest drawn ID of
+the summaries passes the ID counter as `fix_next_id` does for a project read whole.
+`graphics()` loads (once, for all clones; `FolderGraphics::loaded` counts the loads), `graphics_mut()` takes
 the drawing into the page, `with_graphics` loads for one call, `graphics_if_loaded`, `has_graphics`, `drawn_ids`,
 `drawn_counts`, `drawn_layers` and `may_hold_drawn` never load; the layer lists (`layer_names`, `layer_count`,
 `item_layer`, the renames) read `drawn_layers` and load only a page whose layers a rename changes. Two clones of a page on disk are equal without loading; the engine's
@@ -403,7 +407,8 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   `GraphicsSource::cells`) whose drawing the new folder's
   file holds (same hash, or read once and hashed) reads that file from now on, unloaded; one the new folder lacks
   (an undo step of a deleted page) is loaded, so the old folder may go. Drawings held in memory go on disk where the
-  new files hold them (`binder`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
+  new files hold them (`binder`). The drawn IDs of a file another program changes in the new folder reach the
+  ID counter of the project as those of the folder it was read from (`FolderGraphics::share_ids`). Saved as `.oec` or `.oecp`, the drawings on disk are loaded
   (`layout::hold_drawings`): the file holds them all; a project detached from its folder keeps them on disk. A read
   that keeps nothing (`with_graphics`, on a job) and the load of a cell before a save writes its file take a lock of
   the cell in turn: the job reads the file as it was. Equality of a page on disk not loaded and one in memory
@@ -865,7 +870,9 @@ and converting its files:
   split and folder layout, model format, codec, the canonical path of the folder, the names and lengths of the
   parts), then the parts: the stamps of the files read (size, times, BLAKE3 and SHA-256 hash, the embedded files
   named), the rest of the project and one section per page in the store form (`storage::sections`: the engineering of
-  the page; the drawing stays in its graphics file and is read with the sections, as are the embedded files). One file
+  the page; the drawing stays in its graphics file, of which the cache keeps the hash, the drawn IDs and the embedded
+  files named for an open that keeps the drawings on disk, PR 11, and which a read-only open reads with the sections,
+  as it reads the embedded files). One file
   per user, named by a hash of the key, so users of a folder on a share keep a cache each; another build of the same
   user writes over it. A write removes the cache files of other keys (other users, other computers, records made
   anew) and the temporary files of writes that failed, when they were not written for 30 days by the time of the file
@@ -977,3 +984,36 @@ MessagePack decodes only about 7 % faster, far from the twice as fast the plan a
 `rmp-serde` stays a dependency of the tests. Most of the decode is building the model (strings, maps, the store form),
 not the codec. The cache decodes about 3.5 times faster than the files convert, before counting the 68,765 reads it
 saves on disk.
+
+### Open from the files and from the cache (plan 3.27 PR 6)
+
+The speed benchmark (`cargo bench -p openecraft-analysis --bench speed`, `-- 5000`) writes the benchmark plant as a
+project folder in the temporary folder and opens it as the published builds do (`folder_budgets`). Measured on
+Windows 11 (release, 24 threads, NTFS, 2026-12-14), the median of 3 runs at 1,000 pages and one run at 5,000; Linux
+was not run:
+
+| Step | 1,000 pages | 5,000 pages |
+| --- | --- | --- |
+| Open from the files, the cache written at once (`open folder, cache written`) | 8.4 s | 117 s |
+| Open from the files, the write handed to the writer (`open folder from its files`) | 8.1 s | 127 s |
+| Open from the cache, with the index of normalising (`open folder from its cache`) | 188 ms | 966 ms |
+| Open from the cache, one page shown (200 lines on every page, `open from cache, page shown`) | 186 ms | 1,046 ms |
+| Save whole, the cache written (`save folder, cache written`) | 11.9 s | 266 s |
+| Open project from the files / from the cache | 39.2 / 39.3 MB | 202.0 / 202.1 MB |
+| Open project with 200 lines on every page from the files / from the cache, one page shown | 39.2 / 41.8 MB | 202.0 / 214.2 MB |
+
+- The cache opens 43 times faster than the files at 1,000 pages and 130 times at 5,000. Most of the open of the files is
+  reading them from NTFS (68,765 files at 5,000 pages): the same open took about 0.65 s at 1,000 pages on the memory
+  file system ("The open in phases"), 8 s here. The second row is what the editor waits for (its writer runs the write
+  beside the window); at 5,000 pages one run each, so the two open rows differ by noise.
+- The open from the cache at 1,000 pages in phases: read and check the cache 16 ms, list 28 ms, check the stamps 8 ms,
+  decode 18 ms, resolve 23 ms, the index of normalising taken 10 ms (normalising was 58 ms), the store 159 ms; the
+  session then normalises once more (40 ms, 96 ms at 5,000 pages). At 5,000 pages the store took 831 ms (list
+  168 ms, cache 115 ms, decode 97 ms, resolve 97 ms, index 56 ms).
+- Memory is what dropping the open project frees (a counting allocator in the benchmark), without the stamps the
+  process keeps for the folder's saves: about 40 KB a page, the same from the files and from the cache, as both give
+  the same model with the drawings on disk. Of the drawn copy, the open from the cache with one
+  page shown holds 2.6 MB (1,000 pages) and 12 MB (5,000 pages) more than the open of the files: one drawing loaded
+  and what the open from the cache keeps of the drawings on disk; not yet broken down.
+- The CI limits of these steps are the time above plus half, times 4 for the four cores of the Linux runners, rounded
+  up (`speed.rs`). Not measured yet: a folder on a share (SMB), and Linux.

@@ -709,6 +709,15 @@ fn a_read_on_a_job_and_the_load_before_a_write_take_turns() {
 }
 
 #[test]
+fn ids_passed_after_the_open_raise_the_counter_of_their_client_only() {
+    let mut prj = super::super::Project { next_id: 10, ..Default::default() };
+    prj.pass_ids([4, 41, crate::objectid::make(3, 900)]);
+    assert_eq!(prj.next_id, 42, "the drawn id 41 of a page put on disk is never given again");
+    prj.pass_ids([]);
+    assert_eq!(prj.next_id, 42);
+}
+
+#[test]
 fn a_drawing_that_could_not_be_read_is_tried_again_unless_the_page_was_edited() {
     let source = Arc::new(Counted { damaged: true, ..Default::default() });
     let mut pg = on_disk(&source);

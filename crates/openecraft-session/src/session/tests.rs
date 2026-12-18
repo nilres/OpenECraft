@@ -3583,6 +3583,48 @@ fn save_as_takes_over_the_drawings_only_the_history_holds() {
     assert!(s.history.committed().pages.iter().all(|pg| pg.graphics().shapes().len() == 1), "the history keeps every drawing");
 }
 
+/// A project whose pages a folder holds without having been read from it (Save as from another
+/// folder or from a project file, restored with unsaved changes): the IDs of a drawing another
+/// program changed there are never given again once its page is shown.
+#[test]
+fn a_new_id_after_save_as_is_none_of_a_drawing_changed_in_the_new_folder() {
+    let (dir, manifest, saved_as) = drawn_folder("drawn-ids");
+    let json = saved_as.prj.to_json();
+    let last = saved_as.prj.pages.len() - 1;
+    let save_into = |mut s: Session, folder: &str| {
+        ProjectFolder::create(&dir.join(folder), &s.prj).unwrap();
+        let copy = manifest_in(&dir.join(folder));
+        s.file_name = Some(copy.display().to_string());
+        let next_id = s.prj.next_id;
+        s.attach_store();
+        assert_eq!(s.prj.next_id, next_id, "the project does not change");
+        (s, copy)
+    };
+    let from_folder = save_into(saved_as, "b");
+    let from_file = save_into(Session::new(Project::from_json(&json).unwrap(), None), "c");
+    let base = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let mut restored = Session::new(Project::from_json(&json).unwrap(), Some(manifest.display().to_string()));
+    restored.mark_unsaved();
+    restored.attach_store_to(base);
+    // The drawings not shown go on disk as the first page leaves the list.
+    show(&mut restored, 0..=openecraft_core::model::RecentPages::DESKTOP);
+    for (what, (mut s, manifest)) in [("from a folder", from_folder), ("from a project file", from_file), ("restored", (restored, manifest))] {
+        assert!(s.prj.pages[last].graphics_on_disk().is_some_and(|cell| !cell.is_loaded()), "{what}");
+        let counter = openecraft_core::objectid::counter_of(Project::clone(&s.prj).new_id()) + 1_000;
+        let id = openecraft_core::objectid::make(s.prj.client, counter);
+        let mut theirs = Page::default();
+        theirs.graphics_mut().shapes_mut().push(openecraft_core::model::Shape { id, ..Default::default() });
+        let file = manifest.parent().unwrap().join(openecraft_core::storage::graphics::path(s.prj.pages[last].id));
+        std::fs::write(file, openecraft_core::storage::graphics_file(theirs.graphics()).unwrap()).unwrap();
+        show(&mut s, [last]);
+        assert_eq!(s.prj.pages[last].graphics().shapes()[0].id, id, "{what}: the page takes the file");
+        for prj in [&*s.prj, s.history.committed()] {
+            let new = prj.clone().new_id();
+            assert!(openecraft_core::objectid::counter_of(new) > counter, "{what}: {new} after {id}");
+        }
+    }
+}
+
 /// Review of PR 9: a project detached from its folder (an upgrade declined) loads no drawing:
 /// nothing was saved elsewhere, the folder stays.
 #[test]
