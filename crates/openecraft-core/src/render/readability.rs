@@ -392,7 +392,7 @@ pub fn faults(drawn: &Drawn, sheet: &Sheet, min_height: f32, floor: f32) -> Vec<
         } else {
             continue;
         };
-        let worse = |(k, s): &(FaultKind, usize)| (kind == FaultKind::BelowFloor) > (*k == FaultKind::BelowFloor) || (kind == *k && t.size < drawn.texts[*s].size);
+        let worse = |(k, s): &(FaultKind, usize)| (kind == FaultKind::BelowFloor && *k != FaultKind::BelowFloor) || (kind == *k && t.size < drawn.texts[*s].size);
         if small.get(&item).is_none_or(worse) {
             small.insert(item, (kind, i));
         }

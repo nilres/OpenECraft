@@ -78,7 +78,8 @@ fn the_settings_are_saved_and_read_again() {
 fn font_draws_the_mono_family() {
     assert_eq!(one(|_| {}), vec![PLAIN.to_string()]);
     let mono = one(|pp| pp.text.font = PropFont::Mono);
-    assert!(mono[0].contains("font-family=\"monospace\""), "{mono:?}");
+    // Courier New: capitals 1170/2048 em, so the em of a 2 mm text is 3.5 mm.
+    assert!(mono[0].contains("font-family=\"Courier New, Courier, monospace\"") && mono[0].contains("font-size=\"3.50\""), "{mono:?}");
 }
 
 #[test]

@@ -72,10 +72,10 @@ fn bounds_cover_the_rotated_text() {
 
     let centred = TextItem { align: Anchor::Center, ..t.clone() };
     let b = bounds(&centred, &centred.text);
-    assert!(close(b.min, p(96.28, 47.9)) && close(b.max, p(103.72, 52.1)), "{b:?}");
+    assert!(close(b.min, p(95.86, 47.9)) && close(b.max, p(104.14, 52.1)), "{b:?}");
 
     let c = corners(&t, &t.text, 0.25);
-    assert!(close(c[0], p(99.25, 47.15)) && close(c[2], p(108.19, 52.85)), "{c:?}");
+    assert!(close(c[0], p(99.25, 47.15)) && close(c[2], p(109.04, 52.85)), "{c:?}");
 }
 
 #[test]
