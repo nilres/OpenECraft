@@ -1,7 +1,9 @@
 # English<TAB>Русский – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(все)
 (no entries)	(нет записей)
+(no part)	(без изделия)
 (no structure)	(без структуры)
+(none)	(нет)
 (optional)	(необязательно)
 --json needs a JSON object	--json требует объект JSON
 3D	3D
@@ -78,6 +80,7 @@ Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
+Centimetre	Сантиметр
 Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
@@ -290,6 +293,7 @@ Illuminance of the walls	Освещённость стен
 Image	Изображение
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
+Inch	Дюйм
 Incomplete	Не завершено
 Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
@@ -388,6 +392,8 @@ Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
+Metre	Метр
+Millimetre	Миллиметр
 Minimum digits of the counter (leading zeros)	Минимальное число разрядов счётчика (ведущие нули)
 Missing parameter: {}	Отсутствует параметр: {}
 Missing value for --{}	Отсутствует значение для --{}
