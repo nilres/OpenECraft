@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	Um segmento do d
 A task area is at least 100 mm wide and deep	Uma área de tarefa tem pelo menos 100 mm de largura e profundidade
 A task area lies between the floor and the ceiling at {} mm	Uma área de tarefa fica entre o piso e o teto, a {} mm
 A text of {} is closer than {} mm to a text of {}	Um texto de {} está a menos de {} mm de um texto de {}
+A text of {} is {} mm high, less than the least height of {} mm	Um texto de {} tem {} mm de altura, menos que a menor altura de {} mm
 A text of {} is {} mm high, less than {} mm	Um texto de {} tem {} mm de altura, menos de {} mm
 A text of {} leaves the drawing area	Um texto de {} sai da área de desenho
 A text of {} runs into the title block	Um texto de {} invade o selo
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	A latitude fica dentro de
 Lead time (days)	Prazo de entrega (dias)
 Leakage current	Corrente de fuga
 Leakage line	Linha de dreno
+Least height of the texts on the pages	Menor altura dos textos nas páginas
 Left door leaf	Folha esquerda da porta
 Left door leaf (front view)	Folha esquerda da porta (vista frontal)
 Left side panel	Painel lateral esquerdo
@@ -2153,6 +2155,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
+Text sizes are heights of the capitals (ISO 3098)	Os tamanhos dos textos são alturas das maiúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista

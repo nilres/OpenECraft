@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	Сегмент �
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
 A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
+A text of {} is {} mm high, less than the least height of {} mm	Высота текста {} равна {} мм, меньше наименьшей высоты {} мм
 A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
 A text of {} leaves the drawing area	Текст {} выходит за область чертежа
 A text of {} runs into the title block	Текст {} заходит на основную надпись
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	Широта лежит �
 Lead time (days)	Срок поставки (дни)
 Leakage current	Ток утечки
 Leakage line	Дренажная линия
+Least height of the texts on the pages	Наименьшая высота текстов на страницах
 Left door leaf	Левая створка двери
 Left door leaf (front view)	Левая створка двери (вид спереди)
 Left side panel	Левая боковая стенка
@@ -2153,6 +2155,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка

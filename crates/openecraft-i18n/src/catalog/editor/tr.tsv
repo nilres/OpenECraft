@@ -1415,6 +1415,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
 Keep the luminaires on the ceiling	Armatürleri tavanda tut
+Keep the values	Değerleri koru
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
@@ -2554,6 +2555,8 @@ Saving the project access…	Proje erişimi kaydediliyor…
 Saving the properties of {}…	{} özellikleri kaydediliyor…
 Saving to the project server…	Proje sunucusuna kaydediliyor…
 Scale 1 :	Ölçek 1 :
+Scale and round to 0.1 mm	Ölçekle ve 0,1 mm'ye yuvarla
+Scale to keep the printed height	Basılı yüksekliği korumak için ölçekle
 Schematic crosshair	Şematik artı işareti
 Scheme	Düzen
 Scheme name	Düzen adı
@@ -3176,6 +3179,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Simüle edilen durumdaki bu sayfa (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Bu proje klasörü {} klasörünün bir kopyası gibi görünüyor. Yeni bir proje kimliği verilsin mi?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Bu proje, {1} projesinin {0} alt projesidir ({2} tarihinde dışarı alındı). İş bittiğinde kaydedin ve ana projeye ekleyin.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Bu proje, metin boyutları büyük harf yükseklikleri olmadan önce oluşturuldu (ISO 3098): metinleri artık yaklaşık %11 daha büyük basılıyor. Metin boyutlarına ne olsun?
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın

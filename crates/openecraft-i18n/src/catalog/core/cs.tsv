@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	Segment deníku 
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
 A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
+A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
 A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
 A text of {} leaves the drawing area	Text prvku {} přesahuje kreslicí plochu
 A text of {} runs into the title block	Text prvku {} zasahuje do rohového razítka
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	Zeměpisná šířka je v
 Lead time (days)	Dodací lhůta (dny)
 Leakage current	Unikající proud
 Leakage line	Vedení prosakujícího oleje
+Least height of the texts on the pages	Nejmenší výška textů na stránkách
 Left door leaf	Levé křídlo dveří
 Left door leaf (front view)	Levé křídlo dveří (čelní pohled)
 Left side panel	Levá boční stěna
@@ -2153,6 +2155,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu

@@ -1427,6 +1427,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Pidä alasivut (3.a, 3.1) edellis
 Keep the degree of protection	Säilytä kotelointiluokka
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Säilytä avain järjestelmän tunnistetietojen säilössä; muuten se on voimassa, kunnes editori suljetaan
 Keep the luminaires on the ceiling	Pidä valaisimet katossa
+Keep the values	Säilytä arvot
 Keep this route when recalculating, as long as it is still possible	Säilytä tämä reitti uudelleenlaskennassa niin kauan kuin se on mahdollista
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
@@ -2576,6 +2577,8 @@ Saving the properties of {}…	Tallennetaan projektin {} ominaisuuksia…
 Saving the sign-in on this device…	Tallennetaan kirjautumista tälle laitteelle…
 Saving to the project server…	Tallennetaan projektipalvelimelle…
 Scale 1 :	Mittakaava 1 :
+Scale and round to 0.1 mm	Skaalaa ja pyöristä 0,1 mm:iin
+Scale to keep the printed height	Skaalaa niin, että tulostettu korkeus säilyy
 Schematic crosshair	Kaavion ristikkokohdistin
 Scheme	Malli
 Scheme name	Mallin nimi
@@ -3213,6 +3216,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Tämä sivu simuloidussa tilassa (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Tämä projektikansio näyttää kopiolta kohteesta {}. Annetaanko sille uusi projektitunnus?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Tämä projekti on projektin {1} aliprojekti {0} (irrotettu {2}). Tallenna se ja liitä se pääprojektiin, kun työ on valmis.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Tämä projekti on tehty ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat nyt noin 11 % suurempina. Mitä sen tekstikoille tehdään?
 This server cannot validate a saved sign-in. Sign in with your password.	Tämä palvelin ei voi tarkistaa tallennettua kirjautumista. Kirjaudu salasanalla.
 This value is no longer followed	Tätä arvoa ei enää seurata
 This value is set by hand	Tämä arvo on asetettu käsin

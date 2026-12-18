@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	Ett segment av o
 A task area is at least 100 mm wide and deep	Ett synuppgiftsområde är minst 100 mm brett och djupt
 A task area lies between the floor and the ceiling at {} mm	Ett synuppgiftsområde ligger mellan golvet och taket på {} mm
 A text of {} is closer than {} mm to a text of {}	En text från {} är närmare än {} mm från en text från {}
+A text of {} is {} mm high, less than the least height of {} mm	En text från {} är {} mm hög, mindre än den lägsta höjden {} mm
 A text of {} is {} mm high, less than {} mm	En text från {} är {} mm hög, mindre än {} mm
 A text of {} leaves the drawing area	En text från {} går utanför ritområdet
 A text of {} runs into the title block	En text från {} går in i namnrutan
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	Latituden ligger inom ±9
 Lead time (days)	Ledtid (dagar)
 Leakage current	Läckström
 Leakage line	Läckledning
+Least height of the texts on the pages	Lägsta höjd på texterna på sidorna
 Left door leaf	Vänster dörrblad
 Left door leaf (front view)	Vänster dörrblad (frontvy)
 Left side panel	Vänster sidovägg
@@ -2153,6 +2155,7 @@ Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
 Tessellation quality of imported 3D models	Tessellationskvalitet för importerade 3D-modeller
 Text file	Textfil
+Text sizes are heights of the capitals (ISO 3098)	Textstorlekar är versalhöjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texter från ytterligare placeringar togs bort, eftersom deras funktioner har andra: {}
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan

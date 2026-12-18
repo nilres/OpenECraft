@@ -1415,6 +1415,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med
 Keep the degree of protection	Behåll kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep the luminaires on the ceiling	Behåll armaturerna i taket
+Keep the values	Behåll värdena
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
@@ -2552,6 +2553,8 @@ Saving the project access…	Sparar projektåtkomsten…
 Saving the properties of {}…	Sparar egenskaperna för {}…
 Saving to the project server…	Sparar på projektservern…
 Scale 1 :	Skala 1 :
+Scale and round to 0.1 mm	Skala och avrunda till 0,1 mm
+Scale to keep the printed height	Skala för att behålla den utskrivna höjden
 Schematic crosshair	Hårkors i schemat
 Scheme	Schema
 Scheme name	Schemanamn
@@ -3174,6 +3177,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Den här sidan i simulerat tillstånd (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Den här projektmappen ser ut som en kopia av {}. Ge den ett nytt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Det här projektet är delprojekt {} av {} (utlyft {}). Spara det och infoga det i huvudprojektet när arbetet är klart.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Det här projektet gjordes innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs nu ut cirka 11 % större. Vad ska hända med dess textstorlekar?
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster

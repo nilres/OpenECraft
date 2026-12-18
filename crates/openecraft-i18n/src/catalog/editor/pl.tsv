@@ -1416,6 +1416,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Zachowaj podstrony (3.a, 3.1) prz
 Keep the degree of protection	Zachowaj stopień ochrony
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Przechowuj klucz w magazynie poświadczeń systemu; w przeciwnym razie obowiązuje do zamknięcia edytora
 Keep the luminaires on the ceiling	Zachowaj oprawy na suficie
+Keep the values	Zachowaj wartości
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Kept changes	Zachowane zmiany
@@ -2553,6 +2554,8 @@ Saving the project access…	Zapisywanie dostępu do projektu…
 Saving the properties of {}…	Zapisywanie właściwości {}…
 Saving to the project server…	Zapisywanie na serwerze projektów…
 Scale 1 :	Skala 1 :
+Scale and round to 0.1 mm	Skaluj i zaokrąglij do 0,1 mm
+Scale to keep the printed height	Skaluj, aby zachować wysokość wydruku
 Schematic crosshair	Celownik schematu
 Scheme	Wzorzec
 Scheme name	Nazwa wzorca
@@ -3175,6 +3178,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Ta strona w stanie symulowanym (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Ten folder projektu wygląda na kopię {}. Nadać mu nowy identyfikator projektu?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ten projekt jest podprojektem {} projektu {} (wydzielonym {}). Zapisz go i wstaw do projektu głównego po zakończeniu pracy.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Ten projekt powstał, zanim rozmiary tekstów stały się wysokościami wielkich liter (ISO 3098): jego teksty drukują się teraz o około 11 % większe. Co ma się stać z rozmiarami jego tekstów?
 This value is no longer followed	Ta wartość nie jest już śledzona
 This value is set by hand	Ta wartość jest ustawiona ręcznie
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	To okno pokazuje panele kilku projektów: upuść projekt na okno główne lub na okno projektu

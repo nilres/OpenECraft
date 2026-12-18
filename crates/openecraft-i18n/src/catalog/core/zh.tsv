@@ -51,6 +51,7 @@ A section number must not be empty or contain a dot	分节号不能为空，也�
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
 A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
+A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
 A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
 A text of {} leaves the drawing area	{} 的文本超出绘图区域
 A text of {} runs into the title block	{} 的文本进入标题栏
@@ -986,6 +987,7 @@ Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内�
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
+Least height of the texts on the pages	页面上文本的高度下限
 Left door leaf	左门扇
 Left door leaf (front view)	左门扇（正视图）
 Left side panel	左侧板
@@ -2074,6 +2076,7 @@ Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表

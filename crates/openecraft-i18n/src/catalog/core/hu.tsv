@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	A műveletnapló
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
 A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
+A text of {} is {} mm high, less than the least height of {} mm	{} egyik szövege {} mm magas, kevesebb mint a {} mm-es alsó magassághatár
 A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
 A text of {} leaves the drawing area	{} egyik szövege kilóg a rajzterületről
 A text of {} runs into the title block	{} egyik szövege belelóg a szövegmezőbe
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	A szélesség ±90°, a h
 Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
+Least height of the texts on the pages	Az oldalak szövegeinek alsó magassághatára
 Left door leaf	Bal ajtószárny
 Left door leaf (front view)	Bal ajtószárny (elölnézet)
 Left side panel	Bal oldalfal
@@ -2153,6 +2155,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából

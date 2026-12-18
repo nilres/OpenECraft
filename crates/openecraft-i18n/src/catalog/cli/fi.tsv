@@ -328,6 +328,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	Taul
 The value; empty removes the value of the level	Arvo; tyhjä poistaa tason arvon
 This command needs a project: --project <file>	Tämä komento vaatii projektin: --project <tiedosto>
 This computer keeps no record of its working copies	Tämä tietokone ei pidä kirjaa työkopioistaan
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Tämä projekti on ajalta ennen kuin tekstikoot olivat versaalikorkeuksia (ISO 3098): sen tekstit tulostuvat noin 11 % suurempina. upgrade_text_heights --mode scale säilyttää niiden tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lyhentää osapalvelimen kaikkien osien historiaa, poistaa tiedostot, joita mikään ei enää käytä, ja tiivistää tietokannan (vain järjestelmänvalvojat)
 Unknown command: {}. Run openecraft-cli help for a list.	Tuntematon komento: {}. Saat luettelon komennolla openecraft-cli help.
 Unknown example {}: see list_examples	Tuntematon esimerkki {}: katso list_examples

@@ -1383,6 +1383,7 @@ Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
+Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
@@ -2488,6 +2489,8 @@ Saving the project access…	프로젝트 액세스를 저장하는 중…
 Saving the properties of {}…	{}의 속성을 저장하는 중…
 Saving to the project server…	프로젝트 서버에 저장 중…
 Scale 1 :	배율 1 :
+Scale and round to 0.1 mm	배율 조정 후 0.1 mm로 반올림
+Scale to keep the printed height	인쇄 높이를 유지하도록 배율 조정
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -3089,6 +3092,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전에 만든 것입니다. 이제 텍스트가 약 11 % 더 크게 인쇄됩니다. 텍스트 크기 처리 방법을 선택하십시오.
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	이 창에는 여러 프로젝트의 창이 표시됩니다: 프로젝트를 기본 창이나 프로젝트의 창에 놓으세요

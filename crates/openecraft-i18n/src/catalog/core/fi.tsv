@@ -57,6 +57,7 @@ A segment of the operation journal cannot be read and stays: {}	Toimintolokin se
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
 A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
+A text of {} is {} mm high, less than the least height of {} mm	Kohteen {} teksti on {} mm korkea, alle pienimmän korkeuden {} mm
 A text of {} is {} mm high, less than {} mm	Kohteen {} teksti on {} mm korkea, alle {} mm
 A text of {} leaves the drawing area	Kohteen {} teksti menee piirustusalueen ulkopuolelle
 A text of {} runs into the title block	Kohteen {} teksti ulottuu nimiöön
@@ -1039,6 +1040,7 @@ Latitude is within ±90° and longitude within ±180°	Leveysaste on välillä �
 Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
+Least height of the texts on the pages	Sivujen tekstien pienin korkeus
 Left door leaf	Vasen ovilehti
 Left door leaf (front view)	Vasen ovilehti (etunäkymä)
 Left side panel	Vasen sivuseinä
@@ -2153,6 +2155,7 @@ Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Text file	Tekstitiedosto
+Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta

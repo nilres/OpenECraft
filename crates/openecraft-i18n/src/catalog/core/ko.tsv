@@ -52,6 +52,7 @@ A section number must not be empty or contain a dot	구역 번호는 비어 있�
 A task area is at least 100 mm wide and deep	작업 영역의 너비와 깊이는 최소 100 mm입니다
 A task area lies between the floor and the ceiling at {} mm	작업 영역은 바닥과 천장 사이 {} mm에 있습니다
 A text of {} is closer than {} mm to a text of {}	{}의 텍스트가 {} mm보다 가깝습니다: {}의 텍스트
+A text of {} is {} mm high, less than the least height of {} mm	{}의 텍스트 높이가 {} mm로 하한 높이 {} mm보다 작습니다
 A text of {} is {} mm high, less than {} mm	{}의 텍스트 높이가 {} mm로 {} mm보다 작습니다
 A text of {} leaves the drawing area	{}의 텍스트가 도면 영역을 벗어납니다
 A text of {} runs into the title block	{}의 텍스트가 표제란에 들어갑니다
@@ -989,6 +990,7 @@ Latitude is within ±90° and longitude within ±180°	위도는 ±90°, 경도�
 Lead time (days)	리드 타임(일)
 Leakage current	누설 전류
 Leakage line	누유 라인
+Least height of the texts on the pages	페이지 텍스트의 하한 높이
 Left door leaf	왼쪽 도어 날개
 Left door leaf (front view)	왼쪽 도어 날개(정면도)
 Left side panel	왼쪽 측면 패널
@@ -2081,6 +2083,7 @@ Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)
 Text file	텍스트 파일
+Text sizes are heights of the capitals (ISO 3098)	텍스트 크기는 대문자 높이입니다 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	기능에 다른 텍스트가 있어 추가 배치의 텍스트를 삭제했습니다: {}
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오

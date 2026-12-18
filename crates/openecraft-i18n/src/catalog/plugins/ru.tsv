@@ -1363,6 +1363,7 @@ Takes an observer out of its room	Убирает наблюдателя из е�
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Принимает корпус, сконфигурированный в конфигураторе производителя корпусов (JSON): система, размер, компоненты, принадлежности и вырезы
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Принимает обратную связь от производства (CSV или JSON): задание, программа, операция, элемент, статус, отклонения, время, сообщение
 Takes pages or page items out of their project option (hidden content is shown again)	Исключает листы или элементы листов из их опции проекта (скрытое содержимое снова отображается)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводит размеры текстов проекта, созданного до того, как они стали высотами прописных букв (ISO 3098): scale сохраняет высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа (тексты печатаются примерно на 11 % крупнее)
 Target language code	Код целевого языка
 Target languages separated by commas or blanks, e.g. de, fr	Целевые языки через запятую или пробел, например de, fr
 Task area: its id as list_lighting shows it	Рабочая зона: её id, как его показывает list_lighting
@@ -1682,6 +1683,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable или part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<имя>, device:<обозначение>, function:<ID символа>, cable:<обозначение> или part:<номер>
 pvc or xlpe	pvc или xlpe
+scale, scale_round or keep	scale, scale_round или keep
 sequential, page_column, potential or format	sequential, page_column, potential или format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium или plastic
 source, target or none	source (источник), target (цель) или none (нет)
@@ -1726,6 +1728,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id
 {} of job {} changed since the hand-off	{} задания {} изменилось после передачи
 {} segments need {} bends	Для участков ({}) требуется гибов: {}
+{} takes one of {}, not {}	{} принимает одно из значений {}, а не {}
 {} would stand outside the room {}	{} оказался бы за пределами помещения {}
 {}: part {} is being phased out	{}: изделие {} снимается с производства
 {}: part {} is being phased out, successor {}	{}: изделие {} снимается с производства, преемник {}

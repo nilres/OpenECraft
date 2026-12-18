@@ -1414,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторі
 Keep the degree of protection	Зберігати ступінь захисту
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
 Keep the luminaires on the ceiling	Залишити світильники на стелі
+Keep the values	Залишити значення
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Kept changes	Збережені зміни
@@ -2551,6 +2552,8 @@ Saving the project access…	Збереження доступу до проєк
 Saving the properties of {}…	Збереження властивостей {}…
 Saving to the project server…	Збереження на сервері проєктів…
 Scale 1 :	Масштаб 1 :
+Scale and round to 0.1 mm	Масштабувати й округлити до 0,1 мм
+Scale to keep the printed height	Масштабувати, зберігши висоту під час друку
 Schematic crosshair	Перехрестя курсора схеми
 Scheme	Схема
 Scheme name	Назва схеми
@@ -3173,6 +3176,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Ця сторінка зі станом симуляції (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Ця папка проєкту схожа на копію {}. Призначити їй новий ID проєкту?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Цей проєкт є підпроєктом {} проєкту {} (винесено {}). Після завершення роботи збережіть його та вставте в основний проєкт.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Цей проєкт створено до того, як розміри текстів стали висотами великих літер (ISO 3098): його тексти тепер друкуються приблизно на 11 % більшими. Що зробити з розмірами його текстів?
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту

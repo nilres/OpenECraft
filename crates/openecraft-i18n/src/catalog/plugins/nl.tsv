@@ -1363,6 +1363,7 @@ Takes an observer out of its room	Haalt een waarnemer uit zijn ruimte
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Neemt de tekstgrootten over van een project dat is gemaakt voordat ze hoogten van de hoofdletters waren (ISO 3098): scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan (de teksten worden ongeveer 11 % groter afgedrukt)
 Target language code	Code van de doeltaal
 Target languages separated by commas or blanks, e.g. de, fr	Doeltalen gescheiden door komma's of spaties, bijv. de, fr
 Task area: its id as list_lighting shows it	Taakgebied: zijn id zoals list_lighting het toont
@@ -1682,6 +1683,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable of part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<naam>, device:<apparaataanduiding>, function:<symbool-ID>, cable:<apparaataanduiding> of part:<nummer>
 pvc or xlpe	pvc of xlpe
+scale, scale_round or keep	scale, scale_round of keep
 sequential, page_column, potential or format	sequential, page_column, potential of format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium of plastic
 source, target or none	source (bron), target (doel) of none (geen)
@@ -1726,6 +1728,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} names several reference drawings; give its id	{} noemt meerdere referentietekeningen; geef zijn id op
 {} of job {} changed since the hand-off	{} van opdracht {} is gewijzigd sinds de overdracht
 {} segments need {} bends	{} segmenten hebben {} buigingen nodig
+{} takes one of {}, not {}	{} neemt een van {}, niet {}
 {} would stand outside the room {}	{} zou buiten ruimte {} staan
 {}: part {} is being phased out	{}: artikel {} loopt uit
 {}: part {} is being phased out, successor {}	{}: artikel {} loopt uit, opvolger {}

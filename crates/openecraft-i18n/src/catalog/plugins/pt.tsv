@@ -1363,6 +1363,7 @@ Takes an observer out of its room	Remove um observador de sua sala
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Adota um gabinete configurado no configurador do fabricante de gabinetes (JSON): sistema, tamanho, componentes, acessórios e recortes
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Adota o retorno da produção (CSV ou JSON): ordem, programa, operação, item, status, desvios, tempo, mensagem
 Takes pages or page items out of their project option (hidden content is shown again)	Retira páginas ou itens de página de sua opção de projeto (o conteúdo oculto é mostrado novamente)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Adota os tamanhos dos textos de um projeto criado antes de serem alturas das maiúsculas (ISO 3098): scale mantém a altura impressa, scale_round arredonda-a para 0,1 mm, keep deixa os números (os textos são impressos cerca de 11 % maiores)
 Target language code	Código do idioma de destino
 Target languages separated by commas or blanks, e.g. de, fr	Idiomas de destino separados por vírgulas ou espaços, por exemplo, de, fr
 Task area: its id as list_lighting shows it	Área de tarefa: seu id como list_lighting o mostra
@@ -1682,6 +1683,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable ou part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<nome>, device:<identificador>, function:<ID do símbolo>, cable:<identificador> ou part:<número>
 pvc or xlpe	pvc ou xlpe
+scale, scale_round or keep	scale, scale_round ou keep
 sequential, page_column, potential or format	sequential, page_column, potential ou format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium ou plastic
 source, target or none	source (origem), target (destino) ou none (nenhum)
@@ -1726,6 +1728,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} names several reference drawings; give its id	{} nomeia vários desenhos de referência; informe o seu id
 {} of job {} changed since the hand-off	{} da ordem {} foi alterado desde a entrega
 {} segments need {} bends	{} trechos precisam de {} dobras
+{} takes one of {}, not {}	{} aceita um de {}, não {}
 {} would stand outside the room {}	{} ficaria fora da sala {}
 {}: part {} is being phased out	{}: a peça {} está em descontinuação
 {}: part {} is being phased out, successor {}	{}: a peça {} está em descontinuação, sucessora {}

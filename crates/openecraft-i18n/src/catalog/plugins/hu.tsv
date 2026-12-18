@@ -1363,6 +1363,7 @@ Takes an observer out of its room	Kiveszi a megfigyelőt a helyiségéből
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Átveszi egy olyan projekt szövegméreteit, amely azelőtt készült, hogy ezek a nagybetűk magasságai lettek volna (ISO 3098): a scale megtartja a nyomtatott magasságot, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat (a szövegek kb. 11 %-kal nagyobban nyomtatódnak)
 Target language code	Célnyelv kódja
 Target languages separated by commas or blanks, e.g. de, fr	Célnyelvek vesszővel vagy szóközzel elválasztva, pl. de, fr
 Task area: its id as list_lighting shows it	Látási feladat területe: azonosítója, ahogy a list_lighting mutatja
@@ -1682,6 +1683,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable vagy part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<név>, device:<azonosító>, function:<szimbólumazonosító>, cable:<azonosító> vagy part:<szám>
 pvc or xlpe	pvc vagy xlpe
+scale, scale_round or keep	scale, scale_round vagy keep
 sequential, page_column, potential or format	sequential, page_column, potential vagy format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium vagy plastic
 source, target or none	source (forrás), target (cél) vagy none (nincs)
@@ -1726,6 +1728,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} names several reference drawings; give its id	{} több referenciarajzot jelöl; adja meg az azonosítóját
 {} of job {} changed since the hand-off	A(z) {1} megbízás {0} eleme módosult az átadás óta
 {} segments need {} bends	{} szakaszhoz {} hajlítás szükséges
+{} takes one of {}, not {}	{} a(z) {} egyikét fogadja el, nem {}
 {} would stand outside the room {}	A(z) {} a(z) {} helyiségen kívül állna
 {}: part {} is being phased out	{}: a(z) {} alkatrész kifutó
 {}: part {} is being phased out, successor {}	{}: a(z) {} alkatrész kifutó, utódja: {}

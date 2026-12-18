@@ -308,6 +308,7 @@ The state of the running simulation: devices with voltage, current and power, po
 The table a pane of a plugin shows of the open project (the panes: plugins)	플러그인의 창이 열린 프로젝트에 대해 보여 주는 표(창: plugins)
 The value; empty removes the value of the level	값. 비워 두면 수준의 값을 제거합니다
 This command needs a project: --project <file>	이 명령에는 프로젝트가 필요합니다: --project <파일>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전의 것입니다. 텍스트가 약 11 % 더 크게 인쇄됩니다. upgrade_text_heights --mode scale은 인쇄 높이를 유지하고, scale_round는 0.1 mm로 반올림하며, keep은 숫자를 그대로 둡니다
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	부품 서버의 모든 부품 기록을 줄이고, 더 이상 사용하지 않는 파일을 제거하고, 데이터베이스를 압축합니다(관리자만)
 Unknown command: {}. Run openecraft-cli help for a list.	알 수 없는 명령: {}. 목록을 보려면 openecraft-cli help를 실행하세요.
 Unknown example {}: see list_examples	알 수 없는 예제 {}: list_examples 참조

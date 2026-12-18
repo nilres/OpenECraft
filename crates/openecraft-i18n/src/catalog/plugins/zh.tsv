@@ -1353,6 +1353,7 @@ Takes an observer out of its room	将观察者从其房间中移除
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	采用在机柜制造商配置器中配置的机柜 (JSON)：系统、尺寸、组件、附件和开孔
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
 Takes pages or page items out of their project option (hidden content is shown again)	将页或页元素从其项目选项中移出（隐藏的内容将重新显示）
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	接管在文本尺寸采用大写字母高度 (ISO 3098) 之前创建的项目的文本尺寸：scale 保持打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值（文本打印时约大 11 %）
 Target language code	目标语言代码
 Target languages separated by commas or blanks, e.g. de, fr	目标语言，以逗号或空格分隔，例如 de, fr
 Task area: its id as list_lighting shows it	任务区：其 id，如 list_lighting 所示
@@ -1667,6 +1668,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable 或 part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<名称>, device:<标识符>, function:<符号 ID>, cable:<标识符> 或 part:<编号>
 pvc or xlpe	pvc 或 xlpe
+scale, scale_round or keep	scale、scale_round 或 keep
 sequential, page_column, potential or format	sequential, page_column, potential 或 format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium 或 plastic
 source, target or none	source（来源）、target（目标）或 none（无）
@@ -1711,6 +1713,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} names several reference drawings; give its id	{} 对应多个参考图纸；请指定其 ID
 {} of job {} changed since the hand-off	自移交以来，作业 {1} 的 {0} 已更改
 {} segments need {} bends	{} 个段需要 {} 个折弯
+{} takes one of {}, not {}	{} 接受 {} 之一，而不是 {}
 {} would stand outside the room {}	{} 将位于房间 {} 之外
 {}: part {} is being phased out	{}：部件 {} 即将停产
 {}: part {} is being phased out, successor {}	{}：部件 {} 即将停产，后续产品 {}

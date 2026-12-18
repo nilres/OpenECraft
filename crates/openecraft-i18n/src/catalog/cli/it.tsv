@@ -327,6 +327,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	La t
 The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
 This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Questo progetto è di prima che le dimensioni dei testi fossero altezze delle maiuscole (ISO 3098): i suoi testi vengono stampati circa l'11 % più grandi. upgrade_text_heights --mode scale mantiene la loro altezza stampata, scale_round la arrotonda a 0,1 mm, keep lascia i numeri
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Riduce la cronologia di tutti gli articoli sul server degli articoli, rimuove i file non più usati e compatta il database (solo amministratori)
 Unknown command: {}. Run openecraft-cli help for a list.	Comando sconosciuto: {}. Esegui openecraft-cli help per un elenco.
 Unknown example {}: see list_examples	Esempio sconosciuto {}: vedere list_examples
