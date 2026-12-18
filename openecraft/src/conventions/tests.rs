@@ -199,8 +199,13 @@ fn store_modules_call_files_only_through_the_file_system_layer() {
 /// operation journal (its batching and flush timers), which runs only where there are
 /// threads (not in the browser, where the journal writes inline). The rest of the file is
 /// checked, its imports too. The host of a project folder shared by two programs
-/// (`store/local.rs`) announces the number of its process, which only a desktop has.
-const STD_CLOCK_CALLERS: &[(&str, &str)] = &[("crates/openecraft-core/src/store/journal.rs", "fn run("), ("crates/openecraft-core/src/store/local.rs", "fn process_id(")];
+/// (`store/local.rs`) announces the number of its process and waits for its guests by the
+/// monotonic clock, which only a desktop has; the rest of the store asks these two functions.
+const STD_CLOCK_CALLERS: &[(&str, &str)] = &[
+    ("crates/openecraft-core/src/store/journal.rs", "fn run("),
+    ("crates/openecraft-core/src/store/local.rs", "pub(crate) fn process_id("),
+    ("crates/openecraft-core/src/store/local.rs", "pub(crate) fn uptime("),
+];
 
 /// Modules outside the store that it calls and that must not read the clock of std either:
 /// the record of the computer the working copy keeps (its temporary file).
@@ -256,7 +261,7 @@ fn store_modules_read_no_clock_or_process_of_std() {
             continue;
         }
         let mut text = std::fs::read_to_string(&file).unwrap();
-        if let Some((_, function)) = STD_CLOCK_CALLERS.iter().find(|(pinned, _)| *pinned == name) {
+        for (_, function) in STD_CLOCK_CALLERS.iter().filter(|(pinned, _)| *pinned == name) {
             text = outside_function(&text, function);
         }
         found.extend(std_clock_calls(&text).into_iter().map(|c| format!("{name}: {c}")));
