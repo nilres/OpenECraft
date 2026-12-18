@@ -111,7 +111,8 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> usi
     }
     // An object not on the pages compared is looked for in the whole project (a plugin may name an enclosure or an item of
     // the layout too), only for a message about an object gone from them.
-    let exists = |id: u64| is.contains(&id) || prj.pages.iter().any(|pg| pg.id == id || crate::options::item_ids(pg).contains(&id)) || prj.ids_off_pages().contains(&id);
+    let off = prj.ids_off_pages();
+    let exists = |id: u64| is.contains(&id) || prj.pages.iter().any(|pg| pg.id == id || crate::options::item_ids(pg).contains(&id)) || off.contains(&id);
     let gone = |key: &str| {
         let ids = crate::issue::parse_key(key).map(|(_, _, ids)| ids).unwrap_or_default();
         ids.iter().any(|id| was.contains(id) && !is.contains(id)) && !ids.iter().any(|id| exists(*id))
