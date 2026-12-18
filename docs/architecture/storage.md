@@ -114,7 +114,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
   (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
-  (`page_type`) and the report definitions (`report_definition`)
+  (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`) and the view
+  definitions (`view_definition`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -191,6 +192,19 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   for the report forms, so the known limit of the kinds of `data/forms.json` applies (a removal on a branch of an
   earlier layout while the other branch moved the item into a file brings it back). Older builds refuse a folder of
   layout 13 by its layout and an archive of it by the archive version 8 (versions 1 to 7 are still read).
+- Fifth slice (folder layout 14): the check schemes (`check_settings.schemes`, roadmap 2.34) are the kind
+  `check_scheme`, keyed by their name, taken out of the check settings of the index (`check_settings/schemes`, as the
+  labeling schemes are out of `marking/schemes`); the index keeps the name of the scheme the project uses. They are
+  new, so no record of an earlier layout holds them: the checks switched off and the message levels of an earlier
+  project become the scheme `project` on load. Older builds refuse a folder of layout 14 by its layout and an archive
+  of it by the archive version 9.
+- Sixth slice (folder layout 15): the view definitions of the project (`forms.view_defs`, its navigators, trees and
+  lists, roadmap 2.41) are a kind of their own, `view_definition`, keyed by their name, as one file each in
+  `library/general/view_definition/<stem>.json` with the order in `library/general/view_definition.order.json`. No
+  earlier version knew them, so a folder of layout 14 has nothing to move: the first save or commit only raises its
+  layout, and the mark of the index stays `"library": 2`. Like the report definitions they are not traced in the
+  index. Older builds refuse a folder of layout 15 by its layout and an archive of it by the archive version 10
+  (versions 1 to 9 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -201,8 +215,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not library items: views (navigator, tree, list filter, property
-  overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
+- Not library items: stored scripts, which the model has no kind for yet (their files come with the feature that makes
   them); the project template (`Project::template`), which is what makes this project a template (its name,
   parameters and formulas), one per project and part of no library a project could share.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
@@ -351,9 +364,13 @@ folder opened by a session (`ProjectFolder::load`, from the files or the open ca
 drawing of every page whose page file holds the engineering only on disk: `Page::put_on_disk` gives the page a
 `DiskCell` (the page's graphics file through the folder's `FolderGraphics`, the BLAKE3 hash of its stamp and a
 `Summary`: the drawn IDs and counts, the layers of the drawn items and whether it holds a document; a file that
-cannot be parsed at the open is `Summary::unread`, not empty), shared by every clone of the page. The open
-still reads each graphics file once, for its stamp and the summary, but parses no drawing and reads no embedded file
-it names. `graphics()` loads (once, for all clones; `FolderGraphics::loaded` counts the loads), `graphics_mut()` takes
+cannot be parsed at the open is `Summary::unread`, not empty), shared by every clone of the page. An open of the
+files still reads each graphics file once, for its stamp and the summary, but parses no drawing and reads no embedded
+file it names; an open from the open cache reads none (PR 11): the cache keeps, by page, the hash, the summary and the
+embedded files named of each graphics file (`cache::Drawn`), taken for a file whose stamp has that hash (one
+changed since is read alone), and only the presence of those embedded files is checked. The highest drawn ID of
+the summaries passes the ID counter as `fix_next_id` does for a project read whole.
+`graphics()` loads (once, for all clones; `FolderGraphics::loaded` counts the loads), `graphics_mut()` takes
 the drawing into the page, `with_graphics` loads for one call, `graphics_if_loaded`, `has_graphics`, `drawn_ids`,
 `drawn_counts`, `drawn_layers` and `may_hold_drawn` never load; the layer lists (`layer_names`, `layer_count`,
 `item_layer`, the renames) read `drawn_layers` and load only a page whose layers a rename changes. Two clones of a page on disk are equal without loading; the engine's
@@ -734,9 +751,26 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   and the folded number stays with it, so the lines do not count as folded. Then the folded segments of the session go. The first fold after the folder was
   attached compares the whole project, as the commits before did. A journal that cannot be opened or written
   makes every commit fold at once, which keeps the changes instead of turning the editor read-only. A failed fold
-  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. Limits until PR 3: the lines of
-  an earlier session that stopped are not replayed (a kill loses at most the last 10 s in the files, though the
-  lines are in the journal), and the times are no settings of the editor yet.
+  is tried again after 1 s, doubled up to 30 s, and at once after the next commit. The times are no settings of the
+  editor yet.
+  Built (3.26 PR 3): opening a project folder replays the lines of `journal/` after the folded number
+  (`store::replay`, `engine::replay`), in the order of their numbers, over the project of the files. An op whose target
+  holds its new value counts as applied (an object that exists for a create, one that is gone for a delete, the place
+  taken for a move or reorder, a value equal to the new one), one that holds its old value is applied, and a stale one
+  that sets an object, a device row or a setting whole is merged with the files where the two changed different
+  properties (a three-way merge of the values as JSON, by key at any depth); anything else is a conflict: the files'
+  value stays, the conflict is kept with the op that takes the journal's value (`Session::replay_conflicts`,
+  `Session::take_replayed`, one undo step), and a note tells how many. A line therefore replays twice to the same
+  project. The hash check (`ProjectFolder::changed_since_fold`: the files as read against `journal/folded.json`)
+  tells whether the replay went over foreign changes (a `git pull`, another program). The session folds the replayed
+  project at once and then drops the replayed segments; a kill before that replays them again. A run of the command
+  line replays the same in memory and writes the changes with its next write, recording the number and dropping the
+  segments then. The lines of a session that runs now (another editor, the editor beside a command line run) are
+  left to it: a session holds the lock of the operating system on `journal/<client>-<session>.live` while its
+  journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
+  at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
+  damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
+  `take_replayed`), and a project restored with unsaved changes does not replay.
 
 ## Speed of the storage layer
 
@@ -868,7 +902,9 @@ and converting its files:
   split and folder layout, model format, codec, the canonical path of the folder, the names and lengths of the
   parts), then the parts: the stamps of the files read (size, times, BLAKE3 and SHA-256 hash, the embedded files
   named), the rest of the project and one section per page in the store form (`storage::sections`: the engineering of
-  the page; the drawing stays in its graphics file and is read with the sections, as are the embedded files). One file
+  the page; the drawing stays in its graphics file, of which the cache keeps the hash, the drawn IDs and the embedded
+  files named for an open that keeps the drawings on disk, PR 11, and which a read-only open reads with the sections,
+  as it reads the embedded files). One file
   per user, named by a hash of the key, so users of a folder on a share keep a cache each; another build of the same
   user writes over it. A write removes the cache files of other keys (other users, other computers, records made
   anew) and the temporary files of writes that failed, when they were not written for 30 days by the time of the file
