@@ -1334,6 +1334,7 @@ Not connected	Ei kytketty
 Not in the single-line diagram	Ei yksinapaisessa kaaviossa
 Not of the form the reader takes: {}	Ei lukijan hyväksymässä muodossa: {}
 Not reached	Ei saavutettu
+Not redone: {} changed {} since the undo	Ei tehty uudelleen: {} muutti kohdetta {} kumoamisen jälkeen
 Not undone: {} changed {} since this step	Ei kumottu: {} muutti kohdetta {} tämän vaiheen jälkeen
 Nothing required	Ei vaadittu
 Number of NC contacts	Avautuvien koskettimien määrä
