@@ -118,7 +118,9 @@ state of its counters is project data.
 synchronised and logged like data. The scope key names the structure of the value by the hidden IDs of its rows
 (`@=12+15-K{n}` for `=A1+CAB1-K{n}`), not by their text, so renaming a level keeps its counters
 ([#1062](https://github.com/nilres/OpenECraft/issues/1062)); a structure without rows yet is keyed by its text until
-its rows are given, and keys of older files are converted when they are read.
+its rows are given, and keys of older files are converted when they are read. A row stays while a counter is kept
+under it, also when nothing uses the identifier any more, and a level renamed onto one that exists brings its counters
+along (the higher counts).
 
 **Allocating.** An operation that needs a value carries a placeholder (`auto`, group). The host, which puts
 operations in order ([collaboration.md](collaboration.md)), replaces it in the same transaction: it takes

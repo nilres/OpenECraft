@@ -126,6 +126,29 @@ impl Numbering {
         }
     }
 
+    /// The ids of the structure rows the counters are kept under: the rows stay while a counter names them, so that
+    /// an identifier no longer used keeps its counter when it comes back.
+    pub fn row_ids(&self) -> BTreeSet<u64> {
+        self.counters.values().flat_map(|scopes| scopes.keys()).flat_map(|k| scope_ids(k)).collect()
+    }
+
+    /// Moves the counters of the rows that went into another one (`joined`: the row that went, the one it joined, as
+    /// [`Structures::rename_rows`] gives them) to that one, keeping the further of two that meet.
+    pub fn join_rows(&mut self, joined: &[(u64, u64)]) {
+        if joined.is_empty() {
+            return;
+        }
+        let to = |id: u64| joined.iter().find(|(gone, _)| *gone == id).map_or(id, |(_, kept)| *kept);
+        for scopes in self.counters.values_mut() {
+            let moved: Vec<(String, String)> = scopes.keys().filter_map(|k| Some((k.clone(), map_ids(k, to)?))).filter(|(a, b)| a != b).collect();
+            for (old, new) in moved {
+                let Some(next) = scopes.remove(&old) else { continue };
+                let n = scopes.entry(new).or_insert(next);
+                *n = (*n).max(next);
+            }
+        }
+    }
+
     /// Gives the next value of `counter` ([`Numbering::preview`]) and marks it as given automatically.
     pub fn allocate<'n>(&mut self, counter: &Counter, names: impl IntoIterator<Item = &'n str>) -> String {
         let n = self.preview(counter, names);
@@ -163,6 +186,39 @@ pub fn scope_by_ids(structures: &Structures, pattern: &str) -> Option<String> {
         key.push_str(&a.format(&id.to_string()));
     }
     Some(key + rest)
+}
+
+/// The structure of a scope key by ids (`=12+15` of `@=12+15-K{n}`); none for a key of text.
+fn id_structure(key: &str) -> Option<&str> {
+    let rest = key.strip_prefix(BY_ID)?;
+    let head = rest.split("{n}").next()?;
+    Some(&rest[..head.rfind('-')?])
+}
+
+/// The ids of the rows a scope key names (12 and 15 of `@=12+15-K{n}`).
+pub fn scope_ids(key: &str) -> Vec<u64> {
+    id_structure(key).map_or_else(Vec::new, |s| s.split(|c: char| !c.is_ascii_digit()).filter_map(|d| d.parse().ok()).collect())
+}
+
+/// `key` with each id of its structure replaced by `f` of it; none for a key of text.
+fn map_ids(key: &str, f: impl Fn(u64) -> u64) -> Option<String> {
+    let structure = id_structure(key)?;
+    let mut out = String::from(BY_ID);
+    let mut digits = String::new();
+    for c in structure.chars().chain([' ']) {
+        if c.is_ascii_digit() {
+            digits.push(c);
+            continue;
+        }
+        if !digits.is_empty() {
+            out.push_str(&digits.parse().map_or(digits.clone(), |id| f(id).to_string()));
+            digits.clear();
+        }
+        if c != ' ' {
+            out.push(c);
+        }
+    }
+    Some(out + &key[1 + structure.len()..])
 }
 
 /// A counter of a group: the values `prefix`, number, `suffix`, counted per scope key.

@@ -119,6 +119,13 @@ impl Project {
         for s in self.structures.segments.iter().filter(|s| s.defined) {
             add(&mut needed, s.aspect, &s.identifier);
         }
+        // A counter keeps the row it is kept under, so that a number is not given again when the identifier comes back.
+        let counted = self.numbering.row_ids();
+        if !counted.is_empty() {
+            for s in self.structures.segments.iter().filter(|s| counted.contains(&s.id)) {
+                add(&mut needed, s.aspect, &s.identifier);
+            }
+        }
         needed
     }
 

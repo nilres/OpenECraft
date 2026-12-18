@@ -295,3 +295,39 @@ fn undo_takes_back_a_value_of_a_counter_kept_by_ids_also_by_an_op_of_its_text() 
     old.inverse().apply(&mut done).unwrap();
     assert_eq!(done.numbering, prj.numbering);
 }
+
+#[test]
+fn an_identifier_no_longer_used_keeps_its_counter_when_it_comes_back() {
+    use crate::model::structure::Aspect;
+    let mut prj = seven_in_a1();
+    let a1 = row(&prj, Aspect::Function, "A1");
+    // Every device of `=A1` is deleted and its page moves away: the row stays for the counter.
+    prj.pages[0].symbols.clear();
+    prj.pages[0].function = "B1".into();
+    prj.sync_device_ids();
+    assert!(prj.structure_ids_current());
+    assert_eq!(row(&prj, Aspect::Function, "A1"), a1);
+    // Back in `=A1`, the next contactor is `-K8`: the numbers on old labels are not given again.
+    prj.pages[0].function = "A1".into();
+    prj.sync_device_ids();
+    assert_eq!(row(&prj, Aspect::Function, "A1"), a1);
+    assert_eq!(prj.allocate_tag("=A1", "K"), "=A1-K8");
+    // Without a counter the row goes as before.
+    prj.numbering.counters.clear();
+    prj.pages[0].function = String::new();
+    prj.sync_device_ids();
+    assert!(prj.structures.segment(Aspect::Function, "A1").is_none());
+}
+
+#[test]
+fn rows_joined_by_a_rename_bring_their_counters_along() {
+    let mut n = Numbering::default();
+    n.set_counter(DEVICE, "@=5-K{n}", Some(8));
+    n.set_counter(DEVICE, "@=6-K{n}", Some(3));
+    n.set_counter(DEVICE, "@=5+9-Q{n}", Some(2));
+    n.set_counter(DEVICE, "-K{n}", Some(4));
+    n.join_rows(&[(5, 6)]);
+    let want = BTreeMap::from([("@=6-K{n}".to_string(), 8), ("@=6+9-Q{n}".to_string(), 2), ("-K{n}".to_string(), 4)]);
+    assert_eq!(n.counters[DEVICE], want);
+    assert_eq!(n.row_ids(), BTreeSet::from([6, 9]));
+}
