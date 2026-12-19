@@ -1453,7 +1453,7 @@ impl App {
         let bytes = data.to_vec();
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
-        let master = self.master_data.clone();
+        let master = self.master_data.as_ref().map(|(_, m)| m.clone());
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
             let mut found = openecraft_edz::master_data::Found::default();
             let source = openecraft_edz::report::Source::read(&path, &bytes);

@@ -757,6 +757,8 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
         return Err(too_large());
     }
     let (job, path) = uploads.begin(&name, &user.name);
+    // Removes the file and fails the job unless it is queued, also when the request is dropped.
+    let arriving = crate::uploads::Arriving::new(uploads.clone(), job.id, path.clone());
     let result: Result<u64> = async {
         let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(&path).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?);
         let mut body = body;
@@ -783,12 +785,13 @@ async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Que
         Ok(written) => {
             uploads.received(job.id, written);
             log::info!("upload {} ({name}, {written} bytes) by {} queued for import", job.id, user.name);
+            arriving.keep();
             uploads.queue(job.id, path, token);
             Ok(Json(uploads.job(job.id).unwrap_or(job)))
         }
         Err(e) => {
-            let _ = tokio::fs::remove_file(&path).await;
             uploads.failed(job.id, &e.message);
+            drop(arriving);
             Err(e)
         }
     }

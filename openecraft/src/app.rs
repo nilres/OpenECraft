@@ -192,8 +192,9 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
-    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop).
-    master_data: Option<std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>>,
+    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
+    /// index, locked by an import for as long as it reads.
+    master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
     structure_ui: structure_ui::StructureUi,
@@ -670,7 +671,7 @@ impl App {
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
-            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d)))),
+            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
