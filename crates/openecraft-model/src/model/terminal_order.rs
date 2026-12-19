@@ -44,12 +44,12 @@ pub fn keys_after_move(keys: &[String], moved: &[bool]) -> Vec<String> {
     }
     let mut out = keys.to_vec();
     let mut last = String::new();
-    for i in 0..keys.len() {
+    for (i, key) in out.iter_mut().enumerate() {
         if !kept(i) {
             let next = (i + 1..keys.len()).find(|&j| kept(j)).map_or(String::new(), |j| keys[j].clone());
-            out[i] = sort_key::between(&last, &next);
+            *key = sort_key::between(&last, &next);
         }
-        last = out[i].clone();
+        last = key.clone();
     }
     out
 }

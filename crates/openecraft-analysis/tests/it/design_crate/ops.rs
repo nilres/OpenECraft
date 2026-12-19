@@ -1090,9 +1090,7 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
     for id in 1..=3 {
         place(&mut src, id, "plug_pair", "-X10", &id.to_string(), None);
     }
-    for (pin, before) in [("3", Some("1"))] {
-        openecraft_core::plugs::move_pin(&mut src, "-X10", pin, before).unwrap();
-    }
+    openecraft_core::plugs::move_pin(&mut src, "-X10", "3", Some("1")).unwrap();
     src.devices.insert("-X10".into(), DeviceData { description: "Motor connector".into(), ..Default::default() });
     let clip = copy_all(&src);
 
