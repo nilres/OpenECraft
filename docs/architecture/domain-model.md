@@ -118,7 +118,7 @@ A function has **connection points**. A point is a row with a permanent ID, so t
 | `termination` | standards list | How a conductor ends here (screw, spring, plug and so on) |
 | `max_targets` | int, null | How many connections the point accepts; null for any |
 | `jumper_kinds` | list of text | Jumper kinds the point accepts ([Compound devices](#compound-devices)) |
-| `potential_transfer` | bool | The point passes its potential to the neighbouring point |
+| `potential_transfer` | point | The point of the same function the potential continues to (EPLAN's "Transfer potential to", 1 to 2 on a pole); empty: it ends here. Replaces the pairs (`through`) and the switch (`pass_potential`) of the function definition |
 | `fluid_port_type` | standards list | Kind of port, for `type = fluid` |
 
 **Operations:** `set_property(point, attribute, value)` and `reset_property(point, attribute)` (drops the override), like any property edit.
@@ -159,29 +159,30 @@ Resolves [AG-02](../roadmap/decisions.md#d-ag02): as in EPLAN, a connection is g
 
 Resolves [AG-03](coverage.md#ag-03-compound-devices-terminal-strips-multi-level-and-distributed-terminals-jumpers-plugs).
 
-A **terminal** is a device made of functions; a **strip** and a **plug** are devices that gather other devices or pins ([E-08-001](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/08-terminals-plugs.md): each exists without the other).
+A **strip** and a **plug** are devices; a **terminal** is a function of its strip device and a **pin** a function of its plug device, as in EPLAN ([E-08-030](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/08-terminals-plugs.md)). A strip exists without terminals ([E-08-001](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/08-terminals-plugs.md)). A terminal block (EPLAN's terminal device, E-08-035) is a group of level functions, not a device row of its own (plan 2.21, decision A).
 
-**`devices`** gets a `class`: `terminal`, `strip`, `plug`, `cable` ([Bundles of connections](#bundles-of-connections)), `plc_card` ([PLC structure](#plc-structure)) and so on; the class decides which of the columns below apply.
+**`devices`** gets a `class`: `strip`, `plug`, `cable` ([Bundles of connections](#bundles-of-connections)), `plc_card` ([PLC structure](#plc-structure)) and so on; the class decides which of the columns below apply.
 
 | Kind (class) | Extra columns | Children |
 | --- | --- | --- |
-| `strip` | `definition` properties: orientation, label rules, forms | Terminals, by `strip_id` and `sort_key` |
-| `terminal` | `strip_id` (null), `role` (`main`, `accessory`), `area_start` (bool) | One function per level |
+| `strip` | `definition` properties: orientation, label rules, forms | Terminals: functions of the strip device, by `sort_key` |
 | `plug` | `mate_id` (null, the counterpart plug) | Pins: functions of the plug device, by `sort_key` |
 
-**Names.** A strip's name is its tag (`-X1`). A terminal's name is the tag of its strip plus its designation (`-X1:3`); with no strip, the designation alone. Renaming a strip renames its terminals' tags in one operation. A pin's name is the plug's tag plus the pin designation.
+A terminal function has `level` (1 to n), `block` (the function its block stands on; null: it starts a block or stands alone), `role` (`main`, `accessory`) and `area_start` (bool).
 
-**Multi-level terminals.** One terminal device with one function per level. Each function has `level` (1 to n) and its own connection points with their own `potential_type`. A level is part of the terminal, not a separate device.
+**Names.** A strip's name is its tag (`-X1`). A terminal is named by the tag of its strip plus its designation (`-X1:3`). Renaming a strip renames its terminals' tags in one operation. A pin's name is the plug's tag plus the pin designation.
+
+**Multi-level terminals.** A block of terminal functions of the strip, one per level, joined by `block`. Each has its own connection points with their own `potential_type`. A level is part of the block, not a separate device.
 
 **Distributed terminals.** One function with several placements in a `repeatable` type and a `piece` index per placement ([Functions, placements and representations](#functions-placements-and-representations)), for example one piece per page. The pieces share the function's connection points; a check compares the pieces' points with the definition ([E-18-024](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/18-preplanning.md) allows several placements of one function).
 
-**Accessory terminals.** A terminal with `role = accessory` and a link `accessory_of` to the terminal it belongs to (end covers, partitions, bridges built in). It is ordered with the strip's terminals by `sort_key`.
+**Accessory terminals.** A terminal function with `role = accessory` and a link `accessory_of` to the terminal it belongs to (end covers, partitions, bridges built in). It is ordered with the strip's terminals by `sort_key`.
 
 **Jumpers.** A row of `links` with `kind = jumper`.
 
 | `props` field | Type | Meaning |
 | --- | --- | --- |
-| `jumper_kind` | text | `fixed`, `plug_in`, `wire`, or a company kind from a standards list |
+| `jumper_kind` | text | `plug_in`, `saddle`, `wire`, `busbar` (`JumperKind`; plan 2.21, decision 3) |
 | `part_ref_id` | ID, null | The jumper part ([Part references and function templates](#part-references-and-function-templates)) |
 
 `a` and `b` are connection point IDs. A jumper over several terminals is a chain of two-point jumpers, so the pieces can be removed one by one; the chain is a query. Both points must accept the kind (`jumper_kinds`, [Connection points](#connection-points)) and lie in one strip.
@@ -192,18 +193,19 @@ A **terminal** is a device made of functions; a **strip** and a **plug** are dev
 
 | Operation | Effect |
 | --- | --- |
-| `create_strip(name)`, `delete_strip(strip)` | Deleting keeps the terminals and clears `strip_id` |
-| `add_to_strip(terminal, strip, before)` | Sets `strip_id` and a `sort_key` between the neighbours |
+| `create_strip(name)`, `delete_strip(strip)` | Deleting a strip deletes its terminal functions |
+| `add_to_strip(terminal, strip, before)` | Makes the terminal a function of the strip with a `sort_key` between the neighbours |
 | `move_in_strip(terminal, before)` | Changes only `sort_key` ([manual order](object-model.md#manual-order)) |
 | `set_area_start(terminal, bool)` | Cuts or joins areas |
 | `add_level(terminal)`, `remove_level(terminal, level)` | Adds or removes the function of a level |
 | `add_jumper(a, b, kind)`, `remove_jumper(jumper)` | Adds or removes the link |
+| `delete(terminal)` | Deletes its jumper links in the same step; in a chain `a-b`, `b-c`, deleting `b` leaves `a-c` |
 | `couple_plugs(plug, mate)`, `uncouple_plugs(plug)` | Sets or clears `mate_id` on both |
 | `sort_strip(strip, rule)` | Applies a sort rule once, as new sort keys; an automatic order stays a rule |
 
 **Invariants**
 
-- *Checked:* the levels of a terminal are numbered 1 to n with no gap; a multi-level terminal has the same designation on every level.
+- *Checked:* the levels of a block are numbered 1 to n with no gap; a member stands in the strip next to its block. The levels need not share a designation ([E-08-043](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/08-terminals-plugs.md)).
 - *Checked:* a jumper joins points of one strip; a chain has no cycle.
 - *Checked:* the pieces of a distributed terminal number 0 to n without gap.
 - *Rejected:* `mate_id` pairs two plugs of different classes of mating (the counterpart must be a plug).
