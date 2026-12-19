@@ -125,6 +125,7 @@ Connection class {} already exists	Förbindelseklassen {} finns redan
 Connection point	Anslutningspunkt
 Connection point {}	Anslutningspunkt {}
 Connection points	Anslutningspunkter
+Connection points: {}	Anslutningspunkter: {}
 Connections	Förbindelser
 Connector	Kontaktdon
 Contact voltage UB (V)	Beröringsspänning UB (V)
@@ -459,6 +460,7 @@ No protection {}	Inget skydd {}
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
 No report block {}	Inget rapportblock {}
+No revision {}	Ingen revision {}
 No room named {}	Inget rum med namnet {}
 No routed wire {} – {}	Ingen dragen ledning {} – {}
 No rule {}	Ingen regel {}

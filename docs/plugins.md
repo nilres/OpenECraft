@@ -4,7 +4,7 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 
 | Extension | What it is | Editor | Command line / MCP |
 | --- | --- | --- | --- |
-| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
+| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters, whose required `page`, `id` and `ids` the page shown and its selection fill in; the properties of a symbol show its item id) and the command search | a command / tool of its own |
 | Check | adds issues to the project check | *Messages* pane | `check` |
 | Report | table generated from the project, or one that depends on the project (`reg.report_source(…)`), or a code step of report definitions (`reg.report_step(…)`) | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
@@ -122,6 +122,17 @@ parameters as text and the characters the target accepts. `export` takes it as `
 (the other parameters given win); an exporter with `accepts` then gets those characters
 as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) and writes
 its names in them instead of its own.
+
+The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
+`style` (a revision style of the project by its name; empty: the built-in one) and `since`
+(the revision the changes are marked since; empty: the last released one), the parameters
+`openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. An exporter of a Rust plugin
+that draws pages adds the two to its parameters and draws through `exporters::marked`, which
+gives it a copy of the project with that marking (`revision::set_marking`, which refuses a
+name the project does not have) and an analysis with the changes of the copy
+(`Analysis::with_changes`); without them it gets the project and the analysis as they are.
+The project and the screen never change. The additions are backwards compatible;
+`API_VERSION` is unchanged.
 
 `keywords` are further search terms of the report added last, not translated: the
 standards it follows and other names. The *Reports* pane, `list_reports` (`search`)

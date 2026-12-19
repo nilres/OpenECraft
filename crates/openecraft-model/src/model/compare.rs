@@ -20,8 +20,8 @@ pub struct Baseline {
     #[serde(skip_serializing_if = "Stored::is_default")]
     pub project: Stored,
     /// The name of the revision whose release stored it (plan 3.19 PR 2); empty for one made by
-    /// hand. In a project folder the records of the released revision and of the baseline name
-    /// the same snapshot, of the project.
+    /// hand and in files before. In a project folder of layout 18 the records of the released
+    /// revision and of the baseline name the same snapshot, of the project.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub revision: String,
     /// The snapshot of a project folder that holds the project (`revisions/<snapshot>.json`, plan
@@ -90,7 +90,8 @@ impl Project {
             if let Some(i) = release {
                 let r = &mut self.revisions[i];
                 if b.project.is_default() && (b.snapshot.is_empty() || b.snapshot == r.snapshot) {
-                    // Layout 18: the snapshot the revision names is the one of the whole project.
+                    // Layout 18: the snapshot the revision names is the one of the whole project
+                    // (named by the record of the baseline too, or by neither in its first form).
                     r.project_snapshot = std::mem::take(&mut r.snapshot);
                 } else {
                     (r.project, r.project_snapshot) = (b.project, b.snapshot);

@@ -268,6 +268,7 @@ Arrow at the end	Sonda ok
 Arrow at the start	Başta ok
 As a click on the page: a switch changes over, a push button is pressed for a moment	Sayfadaki bir tıklama gibi: şalter konum değiştirir, butona kısa süre basılır
 As defined by the check	Kontrolün tanımladığı gibi
+As in the project	Projedeki gibi
 As set all year	Yıl boyunca ayarlandığı gibi
 As set for the device	Cihaz için ayarlandığı gibi
 As set for the project	Projede ayarlandığı gibi
@@ -582,7 +583,7 @@ Company library	Şirket kütüphanesi
 Compare	Karşılaştır
 Compare and checkpoints	Karşılaştırma ve kontrol noktaları
 Compare with	Karşılaştır
-Compare with a baseline, a revision or another project file and take differences over	Bir referans sürümle, bir revizyonla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compare with a revision, a checkpoint or another project file and take differences over	Bir revizyonla, bir kontrol noktasıyla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
 Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
 Concrete base	Beton taban
@@ -1487,6 +1488,7 @@ Level {} added to building {}; new rooms go onto it	{1} binasına {0} katı ekle
 Level {} of building {}	{1} binasının {0} katı
 Levels	Katlar
 Library	Kütüphane
+Library files changed by another program were applied ({}): {}	Başka bir program tarafından değiştirilen kütüphane dosyaları uygulandı ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Aydınlatma hesaplaması: bir seviyenin odaları, armatürleri ve hesaplanan aydınlık şiddeti harita olarak
 Lighting data	Aydınlatma verileri
 Lighting results	Aydınlatma sonuçları

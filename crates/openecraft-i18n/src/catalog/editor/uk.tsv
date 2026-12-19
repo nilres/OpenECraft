@@ -268,6 +268,7 @@ Arrow at the end	Стрілка в кінці
 Arrow at the start	Стрілка на початку
 As a click on the page: a switch changes over, a push button is pressed for a moment	Як клацання на сторінці: вимикач перемикається, кнопка натискається на мить
 As defined by the check	Як визначено перевіркою
+As in the project	Як у проєкті
 As set all year	Як задано протягом усього року
 As set for the device	Як задано для пристрою
 As set for the project	Як задано для проєкту
@@ -581,7 +582,7 @@ Company library	Бібліотека компанії
 Compare	Порівняти
 Compare and checkpoints	Порівняння та контрольні точки
 Compare with	Порівняти з
-Compare with a baseline, a revision or another project file and take differences over	Порівняти з базовою версією, ревізією або іншим файлом проєкту та перенести відмінності
+Compare with a revision, a checkpoint or another project file and take differences over	Порівняти з ревізією, контрольною точкою або іншим файлом проєкту та перенести відмінності
 Compartments: {}	Відсіки: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Повне позначення: {}\nАспекти, яких тут бракує, беруться зі сторінки (=функція +розташування) або з рамки структури, у якій лежить символ.
 Concrete base	Бетонна основа
@@ -1485,6 +1486,7 @@ Level {} added to building {}; new rooms go onto it	Поверх {} додано
 Level {} of building {}	Поверх {} будівлі {}
 Levels	Поверхи
 Library	Бібліотека
+Library files changed by another program were applied ({}): {}	Застосовано файли бібліотеки, змінені іншою програмою ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Розрахунок освітлення: приміщення рівня з їхніми світильниками та розрахована освітленість у вигляді карти
 Lighting data	Дані освітлення
 Lighting results	Результати освітлення

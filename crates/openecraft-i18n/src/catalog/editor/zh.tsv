@@ -261,6 +261,7 @@ Arrange	排列
 Array	阵列
 As a click on the page: a switch changes over, a push button is pressed for a moment	如同在页上单击：开关切换，按钮被短时按下
 As defined by the check	按检查的定义
+As in the project	与项目相同
 As set all year	全年按设定
 As set for the device	按设备设置
 As set for the project	按项目设置
@@ -569,7 +570,7 @@ Company library	公司库
 Compare	比较
 Compare and checkpoints	比较和检查点
 Compare with	比较对象
-Compare with a baseline, a revision or another project file and take differences over	与基线、修订或其他项目文件进行比较，并采用差异
+Compare with a revision, a checkpoint or another project file and take differences over	与修订、检查点或其他项目文件进行比较，并采用差异
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
 Concrete base	混凝土底座
 Condition	条件

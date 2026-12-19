@@ -269,6 +269,8 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     EditSymbol,
+    ReplaceSymbol,
+    CopySymbolToProject,
     Forms,
     LibraryItems,
     SyncLibrary,
@@ -470,6 +472,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
         cmd,
         Cmd::Cut
             | Cmd::Paste
+            | Cmd::ReplaceSymbol
+            | Cmd::CopySymbolToProject
             | Cmd::Delete
             | Cmd::Rotate
             | Cmd::Mirror
@@ -950,7 +954,7 @@ pub static ALL: &[Def] = &[
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
     d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
-        .tip(tr_const!("Compare with a baseline, a revision or another project file and take differences over")),
+        .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
     d(C::Preplanning, "preplanning", tr_const!("Pre-planning"), I::Preplanning)
         .tool(ToolPane::Preplanning)
@@ -985,6 +989,10 @@ pub static ALL: &[Def] = &[
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::EditSymbol, "edit_symbol", tr_const!("Edit symbol"), I::SymbolEditor)
         .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
+    d(C::ReplaceSymbol, "replace_symbol", tr_const!("Replace symbol…"), I::ReplaceSymbol)
+        .tip(tr_const!("Draws the selected symbols with another symbol: their data stay and their wires follow the connection points")),
+    d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
+        .tip(tr_const!("Copies the built-in symbol of the selection into the symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
         .tool(ToolPane::LibraryItems)

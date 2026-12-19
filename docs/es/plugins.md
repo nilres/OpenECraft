@@ -4,7 +4,7 @@ OpenECraft se amplía mediante el crate `openecraft-api`. Un plugin añade
 
 | Extensión | Qué es | Editor | Línea de comandos / MCP |
 | --- | --- | --- | --- |
-| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros) y la búsqueda de comandos | un comando / una herramienta propios |
+| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros, cuyos parámetros obligatorios `page`, `id` e `ids` rellenan la página mostrada y su selección; las propiedades de un símbolo muestran su id de elemento) y la búsqueda de comandos | un comando / una herramienta propios |
 | Comprobación | añade incidencias a la comprobación del proyecto | panel *Mensajes* | `check` |
 | Informe | tabla generada a partir del proyecto, o una que depende del proyecto (`reg.report_source(…)`), o un paso de código de definiciones de informe (`reg.report_step(…)`) | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
 | Exportador | archivo generado a partir del proyecto | *Archivo › Exportación* | `export --format <name>` |
@@ -127,6 +127,16 @@ sus parámetros como texto y los caracteres que acepta el destino. `export` lo t
 `profile` (los demás parámetros indicados tienen prioridad); un exportador con `accepts`
 recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
 `interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos.
+
+Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
+`style` (un estilo de revisión del proyecto por su nombre; vacío: el integrado) y `since` (la
+revisión desde la que se marcan los cambios; vacío: la última liberada), los parámetros
+`openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Un exportador de un plugin de
+Rust que dibuja páginas añade ambos a sus parámetros y dibuja mediante `exporters::marked`, que
+le da una copia del proyecto con ese marcado (`revision::set_marking`, que rechaza un nombre que
+el proyecto no tiene) y un análisis con los cambios de la copia (`Analysis::with_changes`); sin
+ellos recibe el proyecto y el análisis tal como son. El proyecto y la pantalla nunca cambian.
+Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 `keywords` son términos de búsqueda adicionales del informe añadido en último lugar, sin
 traducir: las normas que sigue y otros nombres. El panel *Informes*, `list_reports`

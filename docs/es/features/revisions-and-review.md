@@ -24,7 +24,9 @@ estilos de revisión del proyecto (*Estilo integrado*: solo el triángulo de rev
 desde* la revisión desde la que se marcan los cambios, de la lista de revisiones (por defecto
 *Última revisión liberada*). Las páginas en pantalla, el resumen de revisiones y cada
 exportación siguen la elección; el comando `set_revision_marking` ajusta ambos en la línea de
-comandos y en MCP.
+comandos y en MCP. Una exportación puede marcar los cambios de otro modo sin cambiar el proyecto:
+las exportaciones PDF, SVG, HTML, DXF y DWG toman un *Estilo de revisión* y unas *Marcas desde*
+propios (parámetros `style` y `since`; por defecto *Como en el proyecto*).
 
 Un cambio que modificaría páginas liberadas (renombrar un dispositivo o un cable, un
 identificador de la estructura, una celda de una tabla, un símbolo en una página, los códigos

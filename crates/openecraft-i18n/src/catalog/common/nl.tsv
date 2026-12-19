@@ -125,6 +125,7 @@ Connection class {} already exists	Verbindingsklasse {} bestaat al
 Connection point	Aansluitpunt
 Connection point {}	Aansluitpunt {}
 Connection points	Aansluitpunten
+Connection points: {}	Aansluitpunten: {}
 Connections	Verbindingen
 Connector	Connector
 Contact voltage UB (V)	Aanraakspanning UB (V)
@@ -459,6 +460,7 @@ No protection {}	Geen beveiliging {}
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
 No report block {}	Geen rapportblok {}
+No revision {}	Geen revisie {}
 No room named {}	Geen ruimte met de naam {}
 No routed wire {} – {}	Geen gerouteerde draad {} – {}
 No rule {}	Geen regel {}
