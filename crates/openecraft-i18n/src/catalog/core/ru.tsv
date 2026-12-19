@@ -1,6 +1,7 @@
 # English<TAB>Русский – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
+(no part)	(без изделия)
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная

@@ -1,6 +1,7 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – openecraft-core: project model, checks, reports, exports. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas

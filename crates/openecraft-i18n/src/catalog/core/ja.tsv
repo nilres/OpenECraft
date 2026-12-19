@@ -1,6 +1,7 @@
 # English<TAB>日本語 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(任意)
 (missing main function)	(主機能なし)
+(no part)	(部品なし)
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
 10 · Pump room	10 · ポンプ室
