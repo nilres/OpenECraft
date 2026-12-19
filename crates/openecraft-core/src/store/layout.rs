@@ -27,7 +27,7 @@ use crate::phases;
 use crate::model::{Page, Project};
 use crate::storage::sections::{self, Codec};
 use crate::storage::stamps::{self, Stamp, Table};
-use crate::storage::{self, graphics, library, Files, EMBEDDED};
+use crate::storage::{self, graphics, library, snapshots, Files, EMBEDDED};
 use crate::working_copy::{self, Place};
 use crate::zip::{self, ZipWriter};
 use openecraft_i18n::{io_error, tr, tr_fmt};
@@ -47,15 +47,16 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nlibrary/*/*.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nlibrary/*/*.order.json merge=openecraft\nrevisions/** -text\nhistory/** -text\n*.jsonl -text\n";
 /// The lines of [`ATTRIBUTES`] a folder of an older layout lacks, with the folder layout that
 /// added them (9 the part files, 10 the dictionary, 11 the order of every kind, the parts' too, which
-/// layout 9 and 10 named in a line of their own that stays): the first save or commit of this version
+/// layout 9 and 10 named in a line of their own that stays, 16 the snapshots): the first save or commit of this version
 /// adds those of the layouts after the folder's to the `.gitattributes` it has (`attribute_own_files`).
-const LATER_ATTRIBUTES: [(u32, &str); 3] = [
+const LATER_ATTRIBUTES: [(u32, &str); 4] = [
     (9, "library/*/part/**/*.json merge=openecraft"),
     (10, "library/*/dictionary/*.json merge=openecraft"),
     (11, "library/*/*.order.json merge=openecraft"),
+    (16, "revisions/** -text"),
 ];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
 const NON_PROJECT_DIRS: [&str; 5] = ["journal", CACHE, ".session", ".save", "output"];
@@ -671,6 +672,15 @@ impl ProjectFolder {
     /// `stop`: the read is part of a write of the cache that is to stop (a refresh,
     /// [`ProjectFolder::refresh_cache`]).
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
+        let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
+        // The revisions and baselines whose records name their snapshots get their pages and projects.
+        let (dir, fs) = (self.dir(), &*self.fs);
+        snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files))?;
+        Ok(((loaded, seen), opened))
+    }
+
+    /// [`ProjectFolder::read_cached`] with the records of the revisions and baselines as the files have them.
+    fn read_cached_records(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         // A fold a crash stopped is finished before the files are read.
         self.finish_step(&fold::Retry::default())?;
@@ -1094,7 +1104,7 @@ impl ProjectFolder {
         let (dir, fs) = (self.dir(), &*self.fs);
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
         let mut paths: Vec<PathBuf> = [manifest_name.as_str(), INDEX_FILE, ".gitattributes", ".gitignore"].iter().map(|n| dir.join(n)).filter(|p| fs.is_file(p)).collect();
-        for sub in ["pages", "data", DOCUMENTS, MODELS, LIBRARY, "history"] {
+        for sub in ["pages", "data", DOCUMENTS, MODELS, LIBRARY, "history", snapshots::DIR] {
             paths.extend(walk(fs, &dir.join(sub)));
         }
         let (mut entries, mut size) = (Vec::new(), 0);
@@ -1219,6 +1229,8 @@ impl ProjectFolder {
         let stay_drawn: BTreeSet<String> = prj.pages.iter().filter(|pg| drawn::stays(pg, &source)).map(|pg| storage::graphics::path(pg.id)).collect();
         let mut files = graphics_left_on(&source, || storage::split_in(&prj, &|name| fs.is_file(&dir.join(disk_name(name)))))?;
         library::extract(&mut files)?;
+        // The revisions and baselines name their snapshots (`storage::snapshots`).
+        let snapshots = snapshots::fold(&prj, &mut files, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now(&*self.fs));
         make_dir(fs, &dir.join(MODELS))?;
@@ -1239,6 +1251,11 @@ impl ProjectFolder {
         let marked = index_marked(fs, dir);
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
+        }
+        // The snapshots before the records that name them; named by their content, never changed.
+        for (name, content) in &snapshots {
+            write_atomic(fs, &dir.join(name), content)?;
+            saved.changed += 1;
         }
         // The library files first (the record files lose their items), the index last.
         for (name, content) in write_order(files.iter()) {
@@ -1398,6 +1415,11 @@ impl ProjectFolder {
         }
         let drawing = self.graphics();
         let mut staged = Staged { writes: Vec::new(), written: Vec::new(), touched };
+        // The snapshots before the records that name them; named by their content, never changed.
+        for (name, content) in changes.snapshots.iter().filter(|(name, _)| !fs.is_file(&dir.join(name))) {
+            staged.writes.push((name.clone(), content.clone()));
+            saved.changed += 1;
+        }
         for (name, content) in write_order(all.iter().flat_map(|set| set.iter())) {
             drawing.before_change(name);
             if beside_their_page(fs, dir, name, &seen, |page| changes.pages.get(page)) {
@@ -1740,7 +1762,7 @@ fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
 
 /// Files of an archive that belong into a project folder.
 fn in_folder(name: &str) -> bool {
-    let top = ["pages/", "data/", "documents/", "models/", "library/", "history/"].iter().any(|t| name.starts_with(t));
+    let top = ["pages/", "data/", "documents/", "models/", "library/", "history/", "revisions/"].iter().any(|t| name.starts_with(t));
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
 }
 
@@ -1773,11 +1795,11 @@ pub fn archive_copy(prj: &Project, bytes: &[u8], history: bool, opts: &ArchiveOp
 }
 
 /// A file of a project folder (path in the folder) that a copy of the project takes beside
-/// the project itself: below `models/`, below `library/` if no record and, with
+/// the project itself: below `models/` and `revisions/`, below `library/` if no record and, with
 /// `history`, below `history/`.
 fn is_beside_project(rel: &str, history: bool) -> bool {
     let below = |top: &str| rel.strip_prefix(top).is_some_and(|r| r.starts_with('/') && r.len() > 1);
-    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
+    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || below(snapshots::DIR) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
 }
 
 /// Files that are no part of a project: locks, files of a save in progress, journals and
@@ -1821,7 +1843,8 @@ pub(crate) enum Opened {
 }
 
 /// The files of the project folder of `manifest` as its reader lists them (the index as
-/// [`storage::INDEX`], the pages, the data and the items of the library, [`listed_files`]),
+/// [`storage::INDEX`], the pages, the data and the items of the library, [`listed_files`], and the
+/// lists of the snapshots),
 /// read without the checks of the reader: for tools that check the files themselves.
 pub fn files_of(manifest: &Path) -> Result<Files, String> {
     let fs = fsys::native();
@@ -1830,6 +1853,13 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
     for file in listed_files(&*fs, dir)? {
         let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
         files.insert(if file.name == INDEX_FILE { storage::INDEX.to_string() } else { file.name }, content);
+    }
+    // The lists of the snapshots the records name (`storage::snapshots`).
+    for path in walk(&*fs, &dir.join(snapshots::DIR)) {
+        let rel = rel_path(dir, &path);
+        if snapshots::is_list(&rel) {
+            files.insert(rel, fs.read(&path).map_err(|e| cannot_read(&path, &e))?);
+        }
     }
     Ok(files)
 }
@@ -1845,9 +1875,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
 /// (roadmap 3.4); 11 the library files of the labeling schemes (roadmap 3.4); 12 those of the page
 /// types (roadmap 2.38); 13 those of the report definitions (roadmap 3.20); 14 those of the check
-/// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41). A save or commit of an
-/// older folder raises it and writes every file: the versions before do not take the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 15;
+/// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41); 16 the snapshots of the
+/// revisions and baselines in `revisions/`, their records naming them (`storage::snapshots`, plan
+/// 3.19). A save or commit of an older folder raises it and writes every file: the versions before
+/// do not take the files of this one.
+pub(crate) const FOLDER_LAYOUT: u32 = 16;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -2112,6 +2144,12 @@ fn hash_disk(fs: &dyn FileSystem, dir: &Path) -> Seen {
     seen
 }
 
+/// The files below `models/` by their paths in the folder: they go into every snapshot taken
+/// (`storage::snapshots`).
+fn models_of(fs: &dyn FileSystem, dir: &Path) -> Files {
+    walk(fs, &dir.join(MODELS)).into_iter().filter_map(|path| Some((rel_path(dir, &path), fs.read(&path).ok()?))).filter(|(rel, _)| !volatile(rel)).collect()
+}
+
 /// All files below `dir`, without the temporary files of a save.
 fn walk(fs: &dyn FileSystem, dir: &Path) -> Vec<PathBuf> {
     walk_listed(fs, dir).into_iter().map(|(path, _)| path).collect()
@@ -2338,6 +2376,14 @@ impl ProjectFolderStore {
         parts_index::open(&*self.folder.fs, self.folder.dir())
     }
 
+    /// `set` of `new` with the records of the revisions and baselines naming their snapshots, and
+    /// the files of the snapshots the folder lacks (`storage::snapshots`).
+    fn with_snapshots(&self, new: &Project, mut set: Changeset) -> Result<Changeset, String> {
+        let (fs, dir) = (&*self.folder.fs, self.folder.dir());
+        set.snapshots = snapshots::fold(new, &mut set.records, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
+        Ok(set)
+    }
+
     /// A save or commit that kept files of another program is refused as the trait says:
     /// the other files are written, the caller reads the project again and saves what is left.
     fn finished(&mut self) -> Result<Revision, String> {
@@ -2370,11 +2416,13 @@ impl ProjectStore for ProjectFolderStore {
     // The graphics of the pages on disk of this folder stay as their files are (`drawn`).
     fn changes(&self, old: Option<&Project>, new: &Project, upgrade: bool) -> Result<Changeset, String> {
         let source: std::sync::Arc<dyn GraphicsSource> = self.folder.graphics();
-        graphics_left_on(&source, || Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))
+        let set = graphics_left_on(&source, || Changeset::between_in(old, new, upgrade, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))?;
+        self.with_snapshots(new, set)
     }
     fn touched(&self, old: &Project, new: &Project, set: &ChangeSet) -> Result<Changeset, String> {
         let source: std::sync::Arc<dyn GraphicsSource> = self.folder.graphics();
-        graphics_left_on(&source, || Changeset::touched_in(old, new, set, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))
+        let set = graphics_left_on(&source, || Changeset::touched_in(old, new, set, &|path| self.read_file(path).is_ok_and(|file| file.is_some())))?;
+        self.with_snapshots(new, set)
     }
     // A folder of an older layout gets the files of this one with the first commit.
     fn pages_stale(&self, base: &Project) -> Result<bool, String> {

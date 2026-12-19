@@ -24,12 +24,18 @@ pub struct Revision {
     pub date: String,
     pub author: String,
     pub description: String,
+    /// Left out when empty: the record of a revision in a project folder names its snapshot instead.
+    #[serde(skip_serializing_if = "Snapshot::is_empty")]
     pub pages: Snapshot,
     #[serde(skip_serializing_if = "is_released")]
     pub state: State,
     /// Review round: counts the submissions; approvals of earlier rounds are void.
     #[serde(skip_serializing_if = "is_zero")]
     pub round: u32,
+    /// The snapshot of a project folder that holds the pages (`revisions/<snapshot>.json`, plan 3.19):
+    /// its record on disk has no pages then. Empty until a save of a folder takes it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub snapshot: String,
 }
 
 pub(crate) fn is_released(s: &State) -> bool {
@@ -73,6 +79,12 @@ impl Workflow {
     pub fn is_approver(&self, user: &str) -> bool {
         let user = user.trim();
         !user.is_empty() && self.approvers.iter().any(|a| a.trim().eq_ignore_ascii_case(user))
+    }
+}
+
+impl Snapshot {
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
     }
 }
 

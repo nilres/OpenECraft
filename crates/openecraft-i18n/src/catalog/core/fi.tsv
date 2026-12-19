@@ -1262,6 +1262,7 @@ Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota
 Names enclosure {}, which the files do not have	Viittaa koteloon {}, jota tiedostoissa ei ole
 Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota tiedostoissa ei ole
 Names section {}, which the files do not have	Viittaa osioon {}, jota tiedostoissa ei ole
+Names snapshot {}, which the files do not have	Viittaa tilannevedokseen {}, jota tiedostoissa ei ole
 Names structure identifier row {}, which the files do not have	Viittaa rakennetunnusten riviin {}, jota tiedostoissa ei ole
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
 Net {}	Verkko {}
