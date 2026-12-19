@@ -93,6 +93,10 @@ pub enum FnKind {
     SwitchNo,
     SwitchNc,
     Disconnector3,
+    /// Written as `Disconnector3`, the name the versions before 4-pole main switches know, and
+    /// told from it by the connection points when read ([`FnKind::for_points`]).
+    #[serde(rename(serialize = "Disconnector3"))]
+    Disconnector4,
     Sensor,
     SensorNc,
     Transmitter,
@@ -139,7 +143,7 @@ pub enum FnKind {
 }
 
 impl FnKind {
-    pub const ALL: [FnKind; 58] = [
+    pub const ALL: [FnKind; 59] = [
         FnKind::Coil,
         FnKind::MainContacts3,
         FnKind::MainContacts4,
@@ -156,6 +160,7 @@ impl FnKind {
         FnKind::SwitchNo,
         FnKind::SwitchNc,
         FnKind::Disconnector3,
+        FnKind::Disconnector4,
         FnKind::Sensor,
         FnKind::SensorNc,
         FnKind::Transmitter,
@@ -218,6 +223,7 @@ impl FnKind {
             FnKind::SwitchNo => "Switch NO",
             FnKind::SwitchNc => "Switch NC",
             FnKind::Disconnector3 => "Main switch 3-pole",
+            FnKind::Disconnector4 => "Main switch 4-pole",
             FnKind::Sensor => "Sensor",
             FnKind::SensorNc => "Sensor NC",
             FnKind::Transmitter => "Measuring transducer",
@@ -280,7 +286,8 @@ impl FnKind {
             FnKind::PushbuttonNc => "PBNC",
             FnKind::SwitchNo => "SWNO",
             FnKind::SwitchNc => "SWNC",
-            FnKind::Disconnector3 => "DISC3",
+            // One name for both, as in JSON: the connection points tell them apart.
+            FnKind::Disconnector3 | FnKind::Disconnector4 => "DISC3",
             FnKind::Sensor => "Sensor",
             FnKind::SensorNc => "SensorNC",
             FnKind::Transmitter => "TX",
@@ -329,11 +336,22 @@ impl FnKind {
     pub(crate) fn from_short(s: &str) -> Option<FnKind> {
         FnKind::ALL.into_iter().find(|k| k.short().eq_ignore_ascii_case(s.trim()))
     }
+
+    /// The kind of a stored function with these connection points: a main switch with eight is
+    /// a 4-pole one. Designations of two digits are auxiliary contacts (13, 14), not poles.
+    pub fn for_points<'a>(self, points: impl Iterator<Item = &'a str>) -> FnKind {
+        if self != FnKind::Disconnector3 {
+            return self;
+        }
+        let points: Vec<&str> = points.collect();
+        let auxiliary = points.iter().any(|p| p.parse::<u32>().is_ok_and(|d| d > 9));
+        if points.len() == 8 && !auxiliary { FnKind::Disconnector4 } else { self }
+    }
 }
 
 /// One function of a function template.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-#[serde(default)]
+#[serde(from = "StoredTemplate")]
 pub struct FunctionTemplate {
     pub kind: FnKind,
     /// Connection point designations in symbol order, separated by blanks ("13 14").
@@ -343,11 +361,26 @@ pub struct FunctionTemplate {
 
 impl FunctionTemplate {
     pub fn new(kind: FnKind, pins: &str) -> FunctionTemplate {
-        FunctionTemplate { kind, pins: pins.into(), description: String::new() }
+        FunctionTemplate { kind: kind.for_points(pins.split_whitespace()), pins: pins.into(), description: String::new() }
     }
 
     pub fn pin_list(&self) -> Vec<String> {
         self.pins.split_whitespace().map(String::from).collect()
+    }
+}
+
+/// A [`FunctionTemplate`] as it is written ([`FnKind::for_points`]).
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct StoredTemplate {
+    kind: FnKind,
+    pins: String,
+    description: String,
+}
+
+impl From<StoredTemplate> for FunctionTemplate {
+    fn from(t: StoredTemplate) -> FunctionTemplate {
+        FunctionTemplate { description: t.description, ..FunctionTemplate::new(t.kind, &t.pins) }
     }
 }
 

@@ -229,10 +229,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Skapar eller ändrar en parameter i mallen: ett värde som efterfrågas när ett projekt startas från den och fyller i {NAME} i projektets texter
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Skapar eller ändrar en ritningsram i projektet (inbyggda ramar kopieras under ett nytt namn)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Skapar eller ändrar en potentialdefinition; dess ledningar får färgen och tvärsnittet om inget anges på ledningen
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Skapar eller ändrar ett rapportblock (rapportsidor som genereras tillsammans, t.ex. ett plintschema per plintrad)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Skapar eller ändrar ett simuleringsscenario: steg som manövrerar apparater, låter tid gå och anger vad som förväntas; projektkontrollen spelar upp scenarierna och rapporterar det de inte förväntade sig
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Skapar eller ändrar en namnruta i projektet (inbyggda kopieras under ett nytt namn)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Skapar eller ändrar en ledarfärgskod för projektet utöver koderna i IEC 60757, t.ex. LBU ljusblå; godtas överallt där en ledarfärg anges
 Creates or changes a work area: only the pages and devices of its structure are shown	Skapar eller ändrar ett arbetsområde: endast sidorna och apparaterna i dess struktur visas
+Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 Creator	Skapare
 Cross reference placed by hand: X offset from the insertion point in mm	Korsreferens placerad manuellt: X-förskjutning från insättningspunkten i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Korsreferens placerad manuellt: Y-förskjutning från insättningspunkten i mm
@@ -405,6 +407,7 @@ Fixes the errors of the project check one after the other	Åtgärdar felen från
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flaggor åtskilda med kommatecken: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Platta tak och markmonterat: riktning som modulerna vetter mot i grader, moturs sett ovanifrån (0: mot +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Glömmer den manuella ordningen för stiften i ett kontaktdon: de följer sina beteckningar
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format för enhetens namn, ett uttryck i formatspråket: letter, n (räknare, ensam eller som pad(n, width)), page, column och row sammanfogade med &; standard är projektets beteckningsformat (device_tags), annars letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Format för enhetens namn, ett uttryck i formatspråket: letter, n (räknare, ensam eller som pad(n, width)), page, column och row sammanfogade med &; t.ex. ger letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Format för apparatnamnet: {letter}, {n} (räknare), {page}, {column}, {row}; standard {letter}{n}
@@ -421,6 +424,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Frekvens i Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Vanliga uppgifter för AI-assistenter: granska projektet, åtgärda dess fel, förklara en sida, rita en krets
 Function (= without the sign; empty: the parent's)	Funktion (= utan tecknet; tomt: det överordnades)
+Function (=) of the generated pages	Funktion (=) för de genererade sidorna
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Nivåns funktion (=), t.ex. A1; dess nivåer under (A1.P2) hör till den; tomt: valfri
 Function (=) the region gives; empty = inherited	Funktion (=) som området ger; tomt = ärvs
 Function aspect (=) of the page; the devices on the page move along	Sidans funktionsaspekt (=); apparaterna på sidan följer med
@@ -441,6 +445,7 @@ Generates a report as table	Genererar en rapport som tabell
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererar ett enlinjeschema för de kraftapparater i kretsschemat som ännu saknar ett, på en ny översiktssida efter en sida
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genererar CNC-programmet för en yta för dess maskin (ISO G-kod, Heidenhain, stanskod eller CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererar flerlinjeschemat (kraftsymboler, ledare, kontaktorspolar) för enlinjesymbolerna på en sida, på en ny sida efter den
+Generates the pages of the report blocks again (replacing the pages they generated before)	Genererar sidorna för rapportblocken på nytt (ersätter de sidor de genererade tidigare)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererar sidorna för rapportblocken på och under en strukturnivå på nytt; de andra blocken och fasta sidor förblir som de är
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererar programmet för skenbearbetningsmaskinen: kapningar, stansade hål och bockningar
 Give a device tag or a part number	Ange en enhetsbeteckning eller ett artikelnummer
@@ -465,6 +470,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Största avstånd 
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sidans rutnätsstorlek i mm, en av redigerarens rutnätsstorlekar (Visa › Rutnätsstorlek), som redigeraren fäster mot på sidan (endast kretsschema-, översikts- och grafiksidor); 0: ingen egen, användarens rutnätsstorlek gäller
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperar objekt till en byggrupp som markeras och flyttas tillsammans; utan namn lämnar objekten sina byggrupper
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Lämnar över programmen för en kapsling till produktionen som en order: manifest och program för alla dess ytor och kopparskenor
 Has a divider between power and signal cables	Har en skiljevägg mellan kraft- och signalkablar
 Height above the floor in metres	Höjd över golvet i meter
@@ -534,6 +540,7 @@ Integration profiles and status	Integrationsprofiler och status
 Interruption point {} is not vertical: its texts already run along the conductor	Avbrottspunkt {} är inte lodrät: dess texter löper redan längs ledaren
 Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkter hänvisar till: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
+Invalid form: {}	Ogiltigt formulär: {}
 Invalid item number: {}	Ogiltigt objektnummer: {}
 Invalid region type: {}	Ogiltig områdestyp: {}
 Invalid report definition: {}	Ogiltig rapportdefinition: {}
@@ -692,6 +699,7 @@ Load losses of the transformer in W (0: typical)	Transformatorns belastningsför
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Nätets laster, last för varje skyddsdon, behov med sammanlagringsfaktor, fasbalans och lastbudgetar för nätaggregat
 Loads the potential definitions of a standard (replaces those of the same name)	Läser in potentialdefinitionerna för en standard (ersätter de med samma namn)
 Location (+ without the sign; empty: the parent's)	Placering (+ utan tecknet; tomt: det överordnades)
+Location (+) of the generated pages	Placering (+) för de genererade sidorna
 Location (+) of the level, e.g. CAB1; empty: any	Nivåns plats (+), t.ex. CAB1; tomt: valfri
 Location (+) the region gives; empty = inherited	Placering (+) som området ger; tomt = ärvs
 Location aspect (+) of the page; the devices on the page move along	Sidans placeringsaspekt (+); apparaterna på sidan följer med
@@ -773,6 +781,7 @@ Name in the list of templates	Namn i listan över mallar
 Name of a scenario of the project to play	Namn på ett scenario i projektet som ska spelas upp
 Name of the assembly	Byggruppens namn
 Name of the bar, e.g. L1 -Q1	Skenans namn, t.ex. L1 -Q1
+Name of the block	Blockets namn
 Name of the check	Kontrollens namn
 Name of the customer rule set to remove	Namn på kundregelverket som ska tas bort
 Name of the file with its extension (.ldt or .ies)	Filens namn med filändelse (.ldt eller .ies)
@@ -789,6 +798,7 @@ Name of the report definition	Rapportdefinitionens namn
 Name of the report scheme (empty: the standard form of the report)	Rapportschemats namn (tomt: rapportens standardformulär)
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
+Name of the scheme	Schemats namn
 Name of the scheme (empty: the selected one)	Schemats namn (tomt: det valda)
 Name of the segment	Segmentets namn
 Name of the title block	Namnrutans namn
@@ -810,7 +820,9 @@ New identifier	Ny beteckning
 New name (the wires of the class keep it)	Nytt namn (klassens ledningar behåller den)
 New name of the title block	Nytt namn på namnrutan
 New page name	Nytt sidnamn
+New pages for every value of the group column (default true)	Nya sidor för varje värde i grupperingskolumnen (standard true)
 New parent segment (empty: top level)	Nytt överordnat segment (tomt: översta nivån)
+New report block {} needs a kind	Nytt rapportblock {} kräver en kind
 New value	Nytt värde
 No PCT loop {}	Ingen instrumentslinga {}
 No air-termination rod {} on building {}	Ingen spetsledare {} på byggnad {}
@@ -922,6 +934,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Endast de här typerna, åtskilda med kommatecken: page, function_text, text, description
 Only these objects (ids of page items)	Endast dessa objekt (ID:n för sidobjekt)
 Only these pages (names separated by commas)	Endast de här sidorna (namn åtskilda med kommatecken)
+Only this block	Endast det här blocket
 Only this part number	Endast det här artikelnumret
 Only those of this page	Bara de på den här sidan
 Only wire, cable or tube	Endast wire, cable eller tube
@@ -1155,6 +1168,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	Rapportblock och rapportscheman
 Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
+Report scheme; empty: the form of the report	Rapportschema; tomt: rapportens formulär
+Report the scheme belongs to	Rapport som schemat hör till
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, t.ex. terminal_diagram, terminal_lineup, cable_connections (krävs för ett nytt block)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krävd belysningsstyrka på synuppgiftsområdet i lx; 0: den för dess användning eller rummet
 Required illuminance on the working plane in lx; 0: that of the use	Krävd belysningsstyrka på arbetsplanet i lx; 0: den för användningen
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Krävd jämnhet (minsta genom medelbelysningsstyrka), 0 till 1; 0: den för användningen
@@ -1405,8 +1421,8 @@ The counting step must be at least 1	Räknesteget måste vara minst 1
 The cross references (default: shown)	Korsreferenserna (standard: visas)
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
 The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med namn (snake_case) och titel: root (device), filter, levels (by: structure, type eller {\"format\": \"…\"}), leaf (ett objekts titel som format), sorts (format, descending), columns (header, format, width) och inputs (name, label, of: formaten som genomsöks)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dess namn (snake_case) och titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (ett steg från list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dess namn (snake_case) och titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable eller bonding), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (ett steg från list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable eller bonding), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
 The drawing as DXF text	Ritningen som DXF-text
 The end: from or to	Änden: from eller to
@@ -1448,6 +1464,7 @@ The reference drawing {} has no layer {}	Referensritningen {} har inget lager {}
 The reference point of the plot has no latitude and longitude: give both	Tomtens referenspunkt saknar latitud och longitud: ange båda
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områdena som innehåller en punkt eller en symbol, det innersta först, och strukturen som gäller där
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
+The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel av dagsljuset som smutsen lämnar på fönstrens glas, över 0 upp till 1 (standard 0,9)
 The share of the wire's length must be from 0 to 1	Andelen av ledningens längd måste vara mellan 0 och 1
 The standard to copy it from (default: the one it resolves from)	Standarden att kopiera från (standard: den den löses från)
@@ -1557,6 +1574,7 @@ Unknown potential kind: {}	Okänd potentialtyp: {}
 Unknown preset: {}	Okänd förinställning: {}
 Unknown program format {}	Okänt programformat {}
 Unknown prompt: {}	Okänd prompt: {}
+Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown segment kind: {}	Okänd avsnittstyp: {}
 Unknown separator: {}	Okänd avgränsare: {}
 Unknown shield ends: {}	Okända skärmändar: {}
@@ -1570,7 +1588,6 @@ Unknown table: {}	Okänd tabell: {}
 Unknown termination: {}	Okänd avslutning: {}
 Unknown value for per: {} (connection or wire)	Okänt värde för per: {} (connection eller wire)
 Unknown vertical anchor: {}	Okänd lodrät förankring: {}
-Unknown view: {}	Okänd vy: {}
 Unknown way of opening: {}	Okänt sätt att öppna: {}
 Unknown wire colour {} (IEC 60757: {})	Okänd ledarfärg {} (IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	Okänd ledarfärg {} (IEC 60757: {}; projekt: {})

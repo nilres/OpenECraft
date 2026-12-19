@@ -226,10 +226,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	创建或更改模板的参数：从模板新建项目时询问的值，用于填入项目文本中的 {NAME}
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	创建或更改项目的图框（内置图框以新名称复制）
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	创建或更改电位定义；除非在导线上另行设置，其导线将采用该颜色和截面积
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	创建或更改报表块（一起生成的报表页，例如每个端子排一个端子图）
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	创建或更改仿真场景：操作设备、等待时间经过并说明预期结果的步骤；项目检查会运行这些场景并报告不符合预期的情况
 Creates or changes a title block of the project (built-in ones are copied under a new name)	创建或修改项目的标题栏（内置标题栏以新名称复制）
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	在 IEC 60757 代码之外创建或更改项目的导线颜色代码，例如 LBU 浅蓝色；凡可填写导线颜色之处均可使用
 Creates or changes a work area: only the pages and devices of its structure are shown	创建或更改工作区：只显示其结构中的页和设备
+Creates or replaces a report scheme	创建或替换报表方案
 Creator	创建者
 Cross reference placed by hand: X offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 X 偏移（mm）
 Cross reference placed by hand: Y offset from the insertion point in mm	手动放置的交叉引用：相对于插入点的 Y 偏移（mm）
@@ -402,6 +404,7 @@ Fixes the errors of the project check one after the other	逐个修复项目检�
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	以逗号分隔的标志：analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	平屋顶和地面安装：组件朝向的方向，单位为度，从上方看逆时针（0：朝向 +z）
 Forgets the manual order of the pins of a plug: they follow their designations	清除插头引脚的手动顺序：引脚按其标识排列
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；默认为项目的标识格式（device_tags），否则为 letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	设备名称的格式，格式语言的表达式：letter、n（计数器，单独或写为 pad(n, width)）、page、column 和 row 用 & 连接；例如 letter & pad_digits(page, 2) & \".\" & column & row 得到 -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	设备名称格式：{letter}、{n}（计数器）、{page}、{column}、{row}；默认 {letter}{n}
@@ -418,6 +421,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	频率 (Hz)
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	AI 助手的常见任务：审查项目、修复错误、解释页、绘制回路
 Function (= without the sign; empty: the parent's)	功能（不含 = 号；留空：使用上级规划段的功能）
+Function (=) of the generated pages	生成页的功能 (=)
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	层级的功能 (=)，例如 A1；其下层 (A1.P2) 属于该层级；空：任意
 Function (=) the region gives; empty = inherited	区域给出的功能 (=)；空 = 继承
 Function aspect (=) of the page; the devices on the page move along	页的功能面 (=)；页上的设备随之移动
@@ -438,6 +442,7 @@ Generates a report as table	以表格形式生成报表
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	为面的机器生成其 CNC 程序（ISO G 代码、Heidenhain、冲压代码或 CSV）
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	为某页的单线符号生成多线原理图（动力符号、导线、接触器线圈），放在该页之后的新页上
+Generates the pages of the report blocks again (replacing the pages they generated before)	重新生成报表块的页（替换之前生成的页）
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	重新生成某一结构层级及其下层的报表块页面；其他报表块和固定页面保持不变
 Generates the program of the busbar machine: cuts, punched holes and bends	生成母线加工机的程序：切割、冲孔和折弯
 Give a device tag or a part number	请给出设备标识或部件号
@@ -462,6 +467,7 @@ Greatest distance of the conductor holders, mm (default 1000)	导体支架的最
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器在此页上捕捉到它（仅原理图页、概览页和图形页）；0：无自身栅格，使用用户的栅格大小
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	将机柜的程序作为作业移交生产：所有面和铜排的清单和程序
 Has a divider between power and signal cables	动力电缆与信号电缆之间有隔板
 Height above the floor in metres	离地高度，单位为米
@@ -531,6 +537,7 @@ Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
+Invalid form: {}	无效表单：{}
 Invalid item number: {}	无效的条目编号：{}
 Invalid region type: {}	无效的区域类型：{}
 Invalid report definition: {}	无效的报表定义：{}
@@ -684,6 +691,7 @@ Load losses of the transformer in W (0: typical)	变压器负载损耗，单位 
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	电网的负载、每个保护设备的负载、按同时系数计算的需求、相平衡以及电源装置的负载预算
 Loads the potential definitions of a standard (replaces those of the same name)	加载某一标准的电位定义（替换同名定义）
 Location (+ without the sign; empty: the parent's)	位置（不含 + 号；留空：使用上级规划段的位置）
+Location (+) of the generated pages	生成页的位置 (+)
 Location (+) of the level, e.g. CAB1; empty: any	层级的位置 (+)，例如 CAB1；空：任意
 Location (+) the region gives; empty = inherited	区域给出的位置 (+)；空 = 继承
 Location aspect (+) of the page; the devices on the page move along	页的位置面 (+)；页上的设备随之移动
@@ -765,6 +773,7 @@ Name in the list of templates	模板列表中的名称
 Name of a scenario of the project to play	要运行的项目场景的名称
 Name of the assembly	组件名称
 Name of the bar, e.g. L1 -Q1	铜排名称，例如 L1 -Q1
+Name of the block	块名称
 Name of the check	检查的名称
 Name of the customer rule set to remove	要移除的客户规则集的名称
 Name of the file with its extension (.ldt or .ies)	文件名，含扩展名（.ldt 或 .ies）
@@ -781,6 +790,7 @@ Name of the report definition	报表定义的名称
 Name of the report scheme (empty: the standard form of the report)	报表方案名称（空：报表的标准表单）
 Name of the safety function to remove	要移除的安全功能的名称
 Name of the scenario	场景名称
+Name of the scheme	方案名称
 Name of the scheme (empty: the selected one)	方案名称（空：所选方案）
 Name of the segment	规划段名称
 Name of the title block	标题栏名称
@@ -802,7 +812,9 @@ New identifier	新标识符
 New name (the wires of the class keep it)	新名称（该类别的导线保留它）
 New name of the title block	标题栏的新名称
 New page name	新页名
+New pages for every value of the group column (default true)	为分组列的每个值新建页（默认 true）
 New parent segment (empty: top level)	新的上级规划段（留空：顶层）
+New report block {} needs a kind	新报表块 {} 需要指定报表 (kind)
 New value	新值
 No PCT loop {}	没有 PCT 回路 {}
 No air-termination rod {} on building {}	建筑物 {1} 上没有接闪杆 {0}
@@ -914,6 +926,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	仅限这些类型，以逗号分隔：page, function_text, text, description
 Only these objects (ids of page items)	仅这些对象（页元素的 ID）
 Only these pages (names separated by commas)	仅限这些页（名称以逗号分隔）
+Only this block	仅此块
 Only this part number	仅限此部件编号
 Only those of this page	仅此页的
 Only wire, cable or tube	仅 wire、cable 或 tube
@@ -1146,6 +1159,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	报表块和报表方案
 Report name as shown by list_reports	list_reports 显示的报表名称
 Report scheme: its filter, sort order and columns	报表方案：其筛选、排序顺序和列
+Report scheme; empty: the form of the report	报表方案；空：报表的表单
+Report the scheme belongs to	方案所属的报表
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
 Required illuminance on the task area in lx; 0: that of its use or of the room	任务区上的要求照度，单位 lx；0：采用其用途或房间的值
 Required illuminance on the working plane in lx; 0: that of the use	工作面上的要求照度，单位 lx；0：采用用途的值
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	要求均匀度（最小与平均照度之比），0 到 1；0：采用用途的值
@@ -1393,8 +1409,8 @@ The counting step must be at least 1	计数步长必须至少为 1
 The cross references (default: shown)	交叉引用（默认：显示）
 The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 10000 ms 之间
 The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	JSON 格式的定义，包含名称 (snake_case) 和标题：root (device)、filter、levels (by: structure、type 或 {\"format\": \"…\"})、leaf (对象标题的格式)、sorts (format, descending)、columns (header, format, width) 和 inputs (name, label, of: 搜索的格式)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point 或 cable_core), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point 或 cable_core), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable 或 bonding), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable 或 bonding), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	设备无法放入导轨 {}
 The drawing as DXF text	DXF 文本形式的图纸
 The end: from or to	端点：from 或 to
@@ -1433,6 +1449,7 @@ The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	包含某点或某符号的区域（最内层在前）以及那里有效的结构
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
+The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	窗玻璃上污垢留下的日光占比，大于 0 至 1（默认 0.9）
 The share of the wire's length must be from 0 to 1	导线长度比例必须在 0 到 1 之间
 The standard to copy it from (default: the one it resolves from)	从哪个标准复制（默认：其解析来源的标准）
@@ -1542,6 +1559,7 @@ Unknown potential kind: {}	未知电位类型：{}
 Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
+Unknown report scheme: {}	未知报表方案：{}
 Unknown segment kind: {}	未知布线段类型：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shield ends: {}	未知屏蔽端：{}
@@ -1555,7 +1573,6 @@ Unknown table: {}	未知表格：{}
 Unknown termination: {}	未知的端接方式：{}
 Unknown value for per: {} (connection or wire)	per 的未知值：{}（connection 或 wire）
 Unknown vertical anchor: {}	未知垂直锚点：{}
-Unknown view: {}	未知视图：{}
 Unknown way of opening: {}	未知的开启方式：{}
 Unknown wire colour {} (IEC 60757: {})	未知导线颜色 {}（IEC 60757：{}）
 Unknown wire colour {} (IEC 60757: {}; project: {})	未知导线颜色 {}（IEC 60757：{}；项目：{}）

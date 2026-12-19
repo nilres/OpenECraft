@@ -209,7 +209,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements or auxiliary functions format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is

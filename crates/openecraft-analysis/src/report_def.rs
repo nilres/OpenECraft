@@ -28,6 +28,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
 mod points;
+mod routes;
 mod shipped;
 pub use shipped::shipped;
 
@@ -37,7 +38,10 @@ const PROJECT: [Area; 3] = [Area::Pages, Area::Rest, Area::Info];
 /// The areas of the analysis the rows of `root` come from.
 pub fn root_areas(root: &ReportRoot) -> &'static [Area] {
     match root.derived() {
-        None => &[],
+        // The bonding reads the field and the layout, which are in the rest of the project.
+        None | Some(DerivedKind::Bonding) => &[],
+        Some(DerivedKind::Route | DerivedKind::Bundle) => &[Area::Routing],
+        Some(DerivedKind::FieldCable) => &[Area::Field],
         Some(DerivedKind::Net | DerivedKind::PlcChannel) => &[Area::Netlist],
         Some(DerivedKind::Hose | DerivedKind::Tubing) => &[Area::Open],
         Some(DerivedKind::Loop) => &[Area::Index],
@@ -222,7 +226,8 @@ pub fn check(prj: &Project, def: &ReportDef) -> Result<(), String> {
 /// the project and the language are the same.
 pub fn run_until(prj: &Project, derived: Option<&DerivedRows>, def: &ReportDef, cancelled: &dyn Fn() -> bool) -> Result<Table, String> {
     check(prj, def)?;
-    let _kept = keep_device_symbols(prj);
+    // The rows of an analysis reach no device.
+    let _kept = (!def.root.analysed()).then(|| keep_device_symbols(prj));
     // A format that only names a property of a row is its value: most columns of the shipped definitions, for which the
     // evaluator would run at every row.
     let plain: HashMap<&str, &'static str> = derived
@@ -449,6 +454,10 @@ impl DerivedRows {
             DerivedKind::PlugPin => points::plug_pins(prj, rd.connections()),
             DerivedKind::ConnectionPoint => points::connection_points(prj, rd.connections()),
             DerivedKind::CableCore => points::cores(prj, rd.connections()),
+            DerivedKind::Route => routes::routes(prj, rd.routing()),
+            DerivedKind::Bundle => routes::bundles(rd.routing()),
+            DerivedKind::FieldCable => routes::field_cables(prj, rd.field()),
+            DerivedKind::Bonding => routes::bonding(prj),
         })
     }
 

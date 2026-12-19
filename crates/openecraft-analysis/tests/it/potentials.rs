@@ -184,3 +184,35 @@ fn the_connection_list_shows_the_potential_passed_on() {
     let table = an.report(&prj, ReportKind::ConnectionList).unwrap();
     assert!(table.rows.iter().any(|r| r[1] == "L1" && r[5] == "BK" && (r[2] == "-F3:2" || r[3] == "-F3:2")), "{:?}", table.rows);
 }
+
+/// Issue #1141: the columns of the potential show the one passed on through the poles of a
+/// breaker labelled L1 / T1, not the generated name of the net behind it.
+#[test]
+fn the_potential_columns_show_the_potential_passed_on() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    sym(&mut prj, "cb1", 100.0, 120.0, "-F3", "");
+    prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().pins = vec!["L1".into(), "T1".into()];
+    let behind = wire(&mut prj, 100.0, 124.0, 100.0, 136.0);
+    sym(&mut prj, "term", 100.0, 140.0, "-X1", "1");
+    wire(&mut prj, 100.0, 144.0, 100.0, 156.0);
+    sym(&mut prj, "coil", 100.0, 160.0, "-K1", "");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let c = an.connections.iter().find(|c| c.wires.iter().any(|w| w.1 == behind)).unwrap();
+    assert_eq!(c.potential, "L1");
+    assert_ne!(c.net, "L1", "still a net of its own");
+    // The wire properties, the status line and the connections of a symbol in the editor.
+    assert_eq!(name_at(&prj, &an.netlist, an.netlist.wire_net[&behind]), "L1");
+    let strip = openecraft_core::strips::rows(&prj, "-X1", &an.netlist, &an.open);
+    assert_eq!(strip.iter().map(|r| r.potential.as_str()).collect::<Vec<_>>(), ["L1"]);
+    let diagram = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    assert!(diagram.rows.iter().any(|r| r[1] == "1" && r[6] == "L1"), "{:?}", diagram.rows);
+    let wire_list = openecraft_core::exporters::wire_list::production_wire_list(&prj, &an);
+    assert!(wire_list.rows.iter().any(|r| r.last().is_some_and(|p| p == "L1")), "{:?}", wire_list.rows);
+    let rows = openecraft_core::tables::rows(&prj, &an.netlist, &an.open, openecraft_core::tables::TableKind::Connections);
+    assert!(rows.iter().any(|r| r.cells[2] == "L1"), "{:?}", rows.iter().map(|r| &r.cells).collect::<Vec<_>>());
+    let items = openecraft_core::rules::items(&prj, &an.connections, openecraft_core::rules::Scope::Connection);
+    assert!(items.iter().any(|i| i.get("potential") == "L1" && i.get("kind") == "L"), "{:?}", items.iter().map(|i| &i.fields).collect::<Vec<_>>());
+    assert!(!items.iter().any(|i| i.get("potential").starts_with('N')));
+}

@@ -167,6 +167,7 @@ Blinds are lowered at {} of the {} windows to the sky	{} 个通向天空的窗�
 Bonding conductor {} refers to the unknown bonding point {}	等电位联结导体 {} 引用了未知联结点 {}
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
+Bonding {}	等电位联结 {}
 Both ends	两端
 Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
@@ -187,6 +188,7 @@ Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
 Bundle	线缆束
 Bundle list	线缆束列表
+Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm
 Buried	直埋
 Bus address	总线地址
@@ -667,6 +669,7 @@ Ferrule from	起点端冷压端子
 Ferrule to	终点端冷压端子
 Ferrule {} mm² {}	管型端子 {} mm² {}
 Field cable routing	现场电缆布线
+Field cable {}	现场电缆 {}
 Field cable {} cannot be routed from {} to {}	现场电缆 {} 无法从 {} 敷设到 {}
 Field cable {}: {} is not placed in the plant layout	现场电缆 {}：{} 未放置在工厂布局中
 Field devices	现场设备
@@ -1758,6 +1761,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房�
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
 Round punch	圆形冲头
+Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}

@@ -229,10 +229,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Vytvoří nebo změní parametr šablony: hodnotu zadávanou při zakládání projektu ze šablony, která vyplní {NAME} v textech projektu
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Vytvoří nebo změní rámeček výkresu projektu (vestavěné rámečky se zkopírují pod novým názvem)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Vytvoří nebo změní definici potenciálu; jeho vodiče převezmou barvu a průřez, pokud nejsou nastaveny na vodiči
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Vytvoří nebo změní scénář simulace: kroky, které ovládají přístroje, nechávají plynout čas a říkají, co se očekává; kontrola projektu scénáře přehraje a hlásí, co neočekávaly
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Vytvoří nebo změní rohové razítko projektu (vestavěná se zkopírují pod novým názvem)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Vytvoří nebo změní kód barvy vodiče projektu vedle kódů IEC 60757, např. LBU světle modrá; platí všude, kde se zadává barva vodiče
 Creates or changes a work area: only the pages and devices of its structure are shown	Vytvoří nebo změní pracovní oblast: zobrazí se jen stránky a přístroje její struktury
+Creates or replaces a report scheme	Vytvoří nebo nahradí schéma výkazu
 Creator	Autor
 Cross reference placed by hand: X offset from the insertion point in mm	Křížový odkaz umístěný ručně: posun X od bodu vložení v mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Křížový odkaz umístěný ručně: posun Y od bodu vložení v mm
@@ -405,6 +407,7 @@ Fixes the errors of the project check one after the other	Opraví chyby kontroly
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Příznaky oddělené čárkami: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Ploché střechy a pozemní pole: směr, kterým moduly hledí, ve stupních, proti směru hodinových ručiček při pohledu shora (0: směrem k +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Zapomene ruční pořadí pinů konektoru: řídí se jejich označením
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; výchozí je formát označení projektu (device_tags), jinak letter & n
 Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Formát názvu zařízení, výraz jazyka formátů: letter, n (čítač, samostatně nebo jako pad(n, width)), page, column a row spojené znakem &; např. letter & pad_digits(page, 2) & \".\" & column & row dá -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Formát názvu přístroje: {letter}, {n} (čítač), {page}, {column}, {row}; výchozí {letter}{n}
@@ -421,6 +424,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Kmitočet v Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Časté úlohy pro asistenty AI: zkontrolovat projekt, opravit jeho chyby, vysvětlit stránku, nakreslit obvod
 Function (= without the sign; empty: the parent's)	Funkce (= bez znaménka; prázdné: funkce nadřazeného segmentu)
+Function (=) of the generated pages	Funkce (=) vytvořených stránek
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Funkce (=) úrovně, např. A1; její nižší úrovně (A1.P2) k ní patří; prázdné: libovolná
 Function (=) the region gives; empty = inherited	Funkce (=), kterou oblast dává; prázdné = zděděno
 Function aspect (=) of the page; the devices on the page move along	Funkční aspekt (=) stránky; přístroje na stránce se přesunou s ním
@@ -441,6 +445,7 @@ Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Vygeneruje program CNC plochy pro její stroj (ISO G-kód, Heidenhain, kód pro děrování nebo CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Vygeneruje vícepólové schéma zapojení (silové symboly, vodiče, cívky stykačů) pro jednopólové symboly stránky na nové stránce za ní
+Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Znovu vygeneruje stránky bloků výkazů na úrovni struktury a pod ní; ostatní bloky a pevné stránky zůstanou beze změny
 Generates the program of the busbar machine: cuts, punched holes and bends	Vygeneruje program stroje na zpracování přípojnic: řezy, děrované otvory a ohyby
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
@@ -465,6 +470,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Největší vzdál
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm, jedna z velikostí mřížky editoru (Zobrazení › Velikost mřížky), ke které editor na ní přichytává (jen stránky schématu, přehledu a grafiky); 0: žádná vlastní, platí velikost mřížky uživatele
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Předá programy skříně do výroby jako zakázku: manifest a programy všech jejích ploch a měděných přípojnic
 Has a divider between power and signal cables	Má přepážku mezi silovými a signálními kabely
 Height above the floor in metres	Výška nad podlahou v metrech
@@ -534,6 +540,7 @@ Integration profiles and status	Integrační profily a stav
 Interruption point {} is not vertical: its texts already run along the conductor	Bod přerušení {} není svislý: jeho texty už vedou podél vodiče
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
+Invalid form: {}	Neplatný formulář: {}
 Invalid item number: {}	Neplatné číslo položky: {}
 Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid report definition: {}	Neplatná definice sestavy: {}
@@ -692,6 +699,7 @@ Load losses of the transformer in W (0: typical)	Ztráty nakrátko transformáto
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Spotřebiče sítě, zatížení každého ochranného přístroje, odběr se součinitelem soudobosti, symetrie fází a bilance zatížení napájecích zdrojů
 Loads the potential definitions of a standard (replaces those of the same name)	Načte definice potenciálů podle normy (nahradí stejnojmenné)
 Location (+ without the sign; empty: the parent's)	Umístění (+ bez znaménka; prázdné: umístění nadřazeného segmentu)
+Location (+) of the generated pages	Umístění (+) vytvořených stránek
 Location (+) of the level, e.g. CAB1; empty: any	Umístění (+) úrovně, např. CAB1; prázdné: libovolné
 Location (+) the region gives; empty = inherited	Umístění (+), které oblast dává; prázdné = zděděno
 Location aspect (+) of the page; the devices on the page move along	Aspekt umístění (+) stránky; přístroje na stránce se přesunou s ním
@@ -773,6 +781,7 @@ Name in the list of templates	Název v seznamu šablon
 Name of a scenario of the project to play	Název scénáře projektu, který se má přehrát
 Name of the assembly	Název sestavy
 Name of the bar, e.g. L1 -Q1	Název přípojnice, např. L1 -Q1
+Name of the block	Název bloku
 Name of the check	Název kontroly
 Name of the customer rule set to remove	Název zákaznické sady pravidel k odebrání
 Name of the file with its extension (.ldt or .ies)	Název souboru s příponou (.ldt nebo .ies)
@@ -789,6 +798,7 @@ Name of the report definition	Název definice výkazu
 Name of the report scheme (empty: the standard form of the report)	Název schématu výkazu (prázdné: standardní formulář výkazu)
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
 Name of the scenario	Název scénáře
+Name of the scheme	Název schématu
 Name of the scheme (empty: the selected one)	Název schématu (prázdné: vybrané)
 Name of the segment	Název segmentu
 Name of the title block	Název rohového razítka
@@ -810,7 +820,9 @@ New identifier	Nový identifikátor
 New name (the wires of the class keep it)	Nový název (vodiče třídy si ji ponechají)
 New name of the title block	Nový název rohového razítka
 New page name	Nový název stránky
+New pages for every value of the group column (default true)	Nové stránky pro každou hodnotu sloupce seskupení (výchozí true)
 New parent segment (empty: top level)	Nový nadřazený segment (prázdné: nejvyšší úroveň)
+New report block {} needs a kind	Nový blok výkazů {} vyžaduje druh výkazu (kind)
 New value	Nová hodnota
 No PCT loop {}	Žádná smyčka MaR {}
 No air-termination rod {} on building {}	Žádná jímací tyč {} na budově {}
@@ -922,6 +934,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Pouze tyto druhy, oddělené čárkami: page, function_text, text, description
 Only these objects (ids of page items)	Jen tyto objekty (ID prvků stránky)
 Only these pages (names separated by commas)	Pouze tyto stránky (názvy oddělené čárkami)
+Only this block	Jen tento blok
 Only this part number	Pouze toto číslo artiklu
 Only those of this page	Pouze ty z této stránky
 Only wire, cable or tube	Jen wire, cable nebo tube
@@ -1155,6 +1168,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
+Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
+Report the scheme belongs to	Výkaz, ke kterému schéma patří
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Požadovaná osvětlenost na oblasti zrakového úkolu v lx; 0: hodnota jejího využití nebo místnosti
 Required illuminance on the working plane in lx; 0: that of the use	Požadovaná osvětlenost na pracovní rovině v lx; 0: hodnota využití
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Požadovaná rovnoměrnost (nejmenší ku průměrné osvětlenosti), 0 až 1; 0: hodnota využití
@@ -1405,8 +1421,8 @@ The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
 The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device), filter, levels (by: structure, type nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point nebo cable_core), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point nebo cable_core), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable nebo bonding), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable or bonding), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable nebo bonding), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
 The drawing as DXF text	Výkres jako text DXF
 The end: from or to	Konec: from nebo to
@@ -1448,6 +1464,7 @@ The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}
 The reference point of the plot has no latitude and longitude: give both	Vztažný bod pozemku nemá zeměpisnou šířku a délku: zadejte obě
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Oblasti, které obsahují bod nebo symbol, nejvnitřnější první, a struktura, která tam platí
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
+The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Podíl denního světla, který znečištění ponechá na skle oken, nad 0 až po 1 (výchozí 0,9)
 The share of the wire's length must be from 0 to 1	Podíl délky vodiče musí být od 0 do 1
 The standard to copy it from (default: the one it resolves from)	Norma, ze které kopírovat (výchozí: ta, ze které se řeší)
@@ -1557,6 +1574,7 @@ Unknown potential kind: {}	Neznámý druh potenciálu: {}
 Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
+Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}
@@ -1570,7 +1588,6 @@ Unknown table: {}	Neznámá tabulka: {}
 Unknown termination: {}	Neznámé zakončení: {}
 Unknown value for per: {} (connection or wire)	Neznámá hodnota pro per: {} (connection nebo wire)
 Unknown vertical anchor: {}	Neznámé svislé ukotvení: {}
-Unknown view: {}	Neznámý pohled: {}
 Unknown way of opening: {}	Neznámý způsob otevírání: {}
 Unknown wire colour {} (IEC 60757: {})	Neznámá barva vodiče {} (IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	Neznámá barva vodiče {} (IEC 60757: {}; projekt: {})

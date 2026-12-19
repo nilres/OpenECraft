@@ -36,3 +36,15 @@ fn big_page_has_its_entities() {
     assert_eq!(pg.symbols.len() + pg.wires.len() + pg.texts.len() + drawn, BIG_PAGE_ENTITIES);
     assert!(crate::frame::of_page(&prj, 0).size().0 > 1000.0, "an A0 page");
 }
+
+#[test]
+fn the_structured_project_has_the_same_devices_with_structure() {
+    let (plain, structured) = (bench_project(120, 1), structured_bench_project(120, 1));
+    assert_eq!(plain.devices.len(), structured.devices.len());
+    assert!(structured.devices.keys().all(|t| t.starts_with("=P") && t.contains("+C")), "every tag has a plant and a cabinet");
+    let further: Vec<Vec<String>> = structured.devices.keys().map(|t| crate::structure::further_designations(&structured, t)).filter(|f| !f.is_empty()).collect();
+    assert_eq!(further.len(), 10, "pages 10, 20, … but not the reports 50 and 100");
+    assert!(further.iter().flatten().all(|d| crate::structure::is_designation(d)));
+    let tags: std::collections::BTreeSet<&String> = structured.pages.iter().flat_map(|p| &p.symbols).map(|s| &s.tag).filter(|t| !t.is_empty()).collect();
+    assert!(tags.iter().all(|t| structured.devices.get(t.as_str()).is_some()), "the symbols name the devices");
+}

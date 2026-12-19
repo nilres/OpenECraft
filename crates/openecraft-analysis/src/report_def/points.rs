@@ -181,7 +181,7 @@ pub(super) fn cores(prj: &Project, conns: &[Connection]) -> DerivedRows {
             for c in used.iter().filter(|c| c.core == core) {
                 reserve = false;
                 let leads = Some((c.a.page, prj.pages[c.a.page].symbols[c.a.sym].id));
-                push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.net, &c.cross_section, false, leads);
+                push(&pin_designation(prj, c.a), &pin_designation(prj, c.b), &c.number, &c.potential, &c.cross_section, false, leads);
             }
             if reserve {
                 push("", "", "", tr("Reserve"), "", true, None);

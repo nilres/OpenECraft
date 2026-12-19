@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Säilytettävät kappaleet tuodui
 Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjohdin {} viittaa tuntemattomaan liitäntäpisteeseen {}
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
+Bonding {}	Potentiaalintasaus {}
 Both ends	Molemmat päät
 Bounce time	Värähtelyaika
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
@@ -200,6 +201,7 @@ Building 1	Rakennus 1
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
 Bundle	Nippu
 Bundle list	Nippuluettelo
+Bundle {}	Nippu {}
 Bundle Ø {} mm	Nipun Ø {} mm
 Buried	Maahan asennettu
 Bus address	Väyläosoite
@@ -696,6 +698,7 @@ Ferrule from	Pääteholkki alkaen
 Ferrule to	Pääteholkki päättyen
 Ferrule {} mm² {}	Pääteholkki {} mm² {}
 Field cable routing	Kenttäkaapelien reititys
+Field cable {}	Kenttäkaapeli {}
 Field cable {} cannot be routed from {} to {}	Kenttäkaapelia {} ei voi reitittää kohteesta {} kohteeseen {}
 Field cable {}: {} is not placed in the plant layout	Kenttäkaapeli {}: {} ei ole sijoitettu laitoksen sijoituskuvaan
 Field devices	Kenttälaitteet
@@ -1834,6 +1837,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Tilat ja valaisimet DIALuxia ja 
 Rooms and luminaires for DIALux and Relux (STF)	Tilat ja valaisimet DIALuxia ja Reluxia varten (STF)
 Rooms without a level	Tilat ilman kerrosta
 Round punch	Pyöreä lävistin
+Route {}	Reitti {}
 Route {} has no control point {}	Reitillä {} ei ole ohjauspistettä {}
 Routing list (3D)	Reititysluettelo (3D)
 Row {} not found	Riviä {} ei löytynyt

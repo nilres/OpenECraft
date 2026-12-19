@@ -8,7 +8,8 @@ use crate::panel::EnclosureExt;
 use super::{collisions, item_box, outside, part_by_number, Enclosure, Face, ItemKind, PanelItem};
 use crate::geom::R;
 use crate::model::Project;
-use crate::parts::{kind_of_symbol, FnKind, Part};
+use crate::functions::kind_of;
+use crate::parts::{FnKind, Part};
 use crate::issue::Severity;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use std::collections::{BTreeSet, HashMap};
@@ -41,7 +42,7 @@ pub fn class_title(key: &str) -> String {
 pub fn device_kinds(prj: &Project) -> HashMap<&str, BTreeSet<FnKind>> {
     let mut m: HashMap<&str, BTreeSet<FnKind>> = HashMap::new();
     for s in prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.tag.is_empty()) {
-        if let Some(k) = kind_of_symbol(&s.sym) {
+        if let Some(k) = kind_of(prj, s) {
             m.entry(s.tag.as_str()).or_default().insert(k);
         }
     }
@@ -60,7 +61,7 @@ pub fn device_class(kinds: &BTreeSet<FnKind>) -> &'static str {
         "terminal"
     } else if any(&[
         MainContacts3, MainContacts4, MainContact, Breaker1, Breaker2, Breaker3, Breaker4, ResidualCurrent, MotorProtection, Overload, Fuse, Fuse3,
-        Disconnector3, SurgeProtection, PowerSupply, Transformer,
+        Disconnector3, Disconnector4, SurgeProtection, PowerSupply, Transformer,
     ]) {
         "power"
     } else {
@@ -504,7 +505,7 @@ fn height_checks(e: &Enclosure, kinds: &HashMap<&str, BTreeSet<FnKind>>, rules: 
             }
             continue;
         }
-        let actuator = it.face == Face::Door && ks.iter().any(|k| matches!(k, PushbuttonNo | PushbuttonNc | SwitchNo | SwitchNc | Disconnector3));
+        let actuator = it.face == Face::Door && ks.iter().any(|k| matches!(k, PushbuttonNo | PushbuttonNc | SwitchNo | SwitchNc | Disconnector3 | Disconnector4));
         if actuator && rules.actuator_max > 0.0 {
             let c = (bottom + top) / 2.0;
             if c < rules.actuator_min - 0.01 || c > rules.actuator_max + 0.01 {
