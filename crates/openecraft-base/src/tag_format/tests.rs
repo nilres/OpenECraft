@@ -21,6 +21,16 @@ fn old_formats_become_expressions() {
 }
 
 #[test]
+fn an_expression_with_blocks_of_one_name_is_not_taken_for_the_old_syntax() {
+    let expr = "if row = \"A\" {letter} else {row}";
+    assert_eq!(upgrade(expr), None);
+    let f = TagFormat::parse(expr).unwrap();
+    assert_eq!((f.fill("K", "1", "1", "A").head, f.fill("K", "1", "1", "B").head), ("K".to_string(), "B".to_string()));
+    // An old format that is an expression too, one that cannot give tags, is still converted.
+    assert_eq!(upgrade("{letter}/{n}").as_deref(), Some("letter & \"/\" & n"));
+}
+
+#[test]
 fn converted_formats_give_the_tags_of_the_old_syntax() {
     let places = [("Q", "9", "2", "B"), ("K", "3.a", "12", "A"), ("XF", "A", "1", "C"), ("M", "123", "4", "D")];
     // (old, the tags the old syntax gave at the places above, the counter at 7)

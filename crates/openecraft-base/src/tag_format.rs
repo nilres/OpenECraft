@@ -238,7 +238,12 @@ pub fn upgrade(s: &str) -> Option<String> {
         return None;
     }
     text(rest, &mut terms);
-    Some(terms.join(" & "))
+    let expr = terms.join(" & ");
+    // `{name}` is a block of the format language too: an expression that can be read as it is stays so.
+    if TagFormat::read(&expr).is_err() && TagFormat::read(s).is_ok() {
+        return None;
+    }
+    Some(expr)
 }
 
 #[cfg(test)]
