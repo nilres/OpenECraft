@@ -227,8 +227,10 @@ speichert eine Ansicht im Projekt (eine gleichen Namens wird ersetzt, der Name e
 abgelehnt), und `delete_view` löscht eine; der Projektordner hält jede in einer eigenen Datei. `list_views` listet
 alle Ansichten auf, und `run_view` zeigt eine Gruppe einer Ansicht, auch einer als JSON angegebenen, ohne sie zu
 speichern: die Gruppen darunter mit der Anzahl ihrer Objekte und die Objekte direkt darin. Der `path` einer Gruppe,
-als `group` angegeben, zeigt diese Gruppe; `inputs` und `work_area` schränken die Ansicht ein. Die Navigatoren des
-Editors verwenden diese Definitionen noch nicht.
+als `group` angegeben, zeigt diese Gruppe; `inputs` und `work_area` schränken die Ansicht ein. Der Reiter *Seiten*
+zeichnet die eingebauten Ansichten `pages` und `pages_by_structure`, die die Seiten nach `section`,
+`page_tree` und `panel_layout` gruppieren; die anderen Navigatoren des Editors verwenden diese Definitionen noch
+nicht.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern
@@ -271,7 +273,13 @@ und nicht gezählt, bis sie sich ändert), ändert die Stufe ihrer Art (Fehler, 
 Hinweis, aus) oder schaltet ihre Prüfung ab; die Einstellungen (⚙) listen die Prüfungen,
 geänderten
 Stufen und akzeptierten Meldungen (mit Notiz, Benutzer, Datum und ob sie noch
-gemeldet werden). Die Registerkarte filtert nach Stufe, Seite und Text und exportiert die
+gemeldet werden). *Mit Begründung akzeptieren* im selben Menü hält fest, warum; der Tooltip
+einer akzeptierten Meldung sagt, wer sie wann und warum akzeptiert hat. Eine akzeptierte
+Meldung bleibt akzeptiert, solange ihre Prüfung sie zu denselben Objekten findet, auch nach
+einer Umbenennung; mit *Akzeptierte Meldungen wieder zeigen, wenn sich ihr Text ändert* in den
+Einstellungen ist sie wieder offen, sobald sie etwas anderes sagt (ein Gerät oder Pin
+umbenannt, ein Wert geändert), und ihr Tooltip sagt, wie sie lautete.
+Die Registerkarte filtert nach Stufe, Seite und Text und exportiert die
 Meldungen als CSV.
 Die Einstellungen werden mit dem Projekt gespeichert; die abgeschalteten Prüfungen und die
 geänderten
@@ -284,7 +292,7 @@ importiert. Das Projekt nennt das verwendete Schema über seine ID, sodass eine 
 nichts ändert; ein aus einer Stammbibliothek kopiertes Schema behält seine ID und die Ebene, aus
 der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es über diese ID zu. Befehle:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
-`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 

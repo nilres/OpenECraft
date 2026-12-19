@@ -39,6 +39,7 @@ pub mod mounting;
 pub mod preplanning;
 pub mod macro_box;
 pub mod plugs;
+pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod harness;
 pub mod config;
@@ -1703,9 +1704,9 @@ pub struct SymbolInst {
     /// are turned along it (read from bottom to top), as they are on a horizontal one.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub text_along: bool,
-    /// Terminals: level of this terminal of a multi-level block (1 = bottom), set on the
-    /// symbol itself, so that terminals with the same designation on several levels
-    /// differ. Missing: the level of the designation in the strip (`StripData::levels`).
+    /// Terminals: level of this terminal of a multi-level block (1 = bottom; missing: 1). Files
+    /// before roadmap 2.21 PR 2 could give it by the designation in the strip
+    /// (`StripData::levels`), which the load moves here ([`terminal_blocks`]).
     #[serde(default, skip_serializing_if = "level_not_saved", deserialize_with = "terminal_level")]
     pub level: Option<u8>,
     /// Terminals and plug pins: place among the terminals of the strip or the pins of the plug,
@@ -1713,6 +1714,11 @@ pub struct SymbolInst {
     /// ([`terminal_order`], roadmap 2.21).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub sort_key: String,
+    /// Terminals on an upper level: the hidden ID of the terminal whose block they stand on (0:
+    /// it starts a block or stands alone), so that a sort, a renumbering or a new designation
+    /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
+    #[serde(skip_serializing_if = "stored_default")]
+    pub block: u64,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1940,6 +1946,7 @@ impl Default for SymbolInst {
             text_along: false,
             level: None,
             sort_key: String::new(),
+            block: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -1975,8 +1982,10 @@ impl SymbolInst {
         }
     }
 
-    /// Key of a terminal in the strip's jumpers and in references: its designation, and
-    /// for a terminal on an upper level set on the symbol `designation@level` (`3@2`).
+    /// Key of a terminal in the strip's jumpers and in references as the symbol alone gives
+    /// it: its designation, and for a terminal on an upper level `designation@level` (`3@2`).
+    /// One on the block of a terminal with another designation is called by its designation
+    /// alone ([`Project::terminal_key`]).
     pub fn terminal_key(&self) -> String {
         match self.own_level() {
             Some(l) => format!("{}@{}", self.label, l),
@@ -2498,8 +2507,10 @@ pub struct StripData {
     /// End brackets and end plates are not placed automatically.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub manual_accessories: bool,
-    /// Terminal designation -> level of a multi-level terminal (missing = 1). A terminal
-    /// on level 2 or higher sits on the block of the terminal before it in strip order.
+    /// Terminal designation -> level of a multi-level terminal of an older file or clip (a
+    /// terminal on level 2 or higher sat on the block of the terminal before it in strip
+    /// order): turned into the levels and blocks of the terminals on load
+    /// ([`terminal_blocks::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, u8>,
     /// Jumper number -> kind of jumper (missing = plug-in jumper).
@@ -4104,6 +4115,7 @@ impl Project {
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));
             self.upgrade_terminal_order(&symbols);
+            self.upgrade_terminal_blocks(&symbols);
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
@@ -4160,6 +4172,48 @@ impl Project {
                 terminal_order::follow(&mut pg.symbols, &keys);
             }
         }
+    }
+
+    /// Turns the levels by designation of the strips of older files into levels and blocks on
+    /// their terminals ([`terminal_blocks::upgrade`], roadmap 2.21 PR 2), after their order
+    /// became keys; revisions, parked options and baselines as [`Project::upgrade_terminal_order`].
+    fn upgrade_terminal_blocks(&mut self, symbols: &crate::symlib::Symbols) {
+        for b in self.baselines.iter_mut() {
+            if terminal_blocks::pending(&b.project.0) {
+                std::sync::Arc::make_mut(&mut b.project.0).upgrade_terminal_blocks(symbols);
+            }
+        }
+        if !terminal_blocks::pending(self) {
+            return;
+        }
+        let analysed: Vec<bool> = self.pages.iter().map(|p| self.analysed(p)).collect();
+        let mut all: Vec<(bool, &mut SymbolInst)> = self.pages.iter_mut().zip(&analysed).flat_map(|(p, a)| p.symbols.iter_mut().map(move |s| (*a, s))).collect();
+        let blocks = terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s));
+        for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
+            match &mut p.item {
+                options::Item::Page(pg) => {
+                    terminal_blocks::follow(&mut pg.symbols, &blocks);
+                }
+                options::Item::Symbol(s) => {
+                    terminal_blocks::follow(std::slice::from_mut(&mut **s), &blocks);
+                }
+                _ => {}
+            }
+        }
+        for r in self.revisions.iter_mut().filter(|r| r.pages.0.iter().any(|pg| terminal_blocks::follows(&pg.symbols, &blocks))) {
+            for pg in std::sync::Arc::make_mut(&mut r.pages.0).iter_mut() {
+                terminal_blocks::follow(&mut pg.symbols, &blocks);
+            }
+        }
+    }
+
+    /// The key of terminal symbol `s` in the jumpers of its strip and in references
+    /// ([`SymbolInst::terminal_key`]): `designation@level` on an upper level, but the
+    /// designation alone for one on the block of a terminal with another designation
+    /// (`1`, `1+`, `1-`), which it names alone.
+    pub fn terminal_key(&self, s: &SymbolInst) -> String {
+        let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
+        terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }
 
     /// Makes `next_id` larger than the counter of every id of `ids` of this client: ids in use
@@ -4309,7 +4363,9 @@ impl Project {
 
     /// Device tags in use apart from the placed symbols, cables and harnesses: devices
     /// of the device list, items of the cabinet layouts, terminal strips, plugs and PLC
-    /// cards without placed functions and the symbols of inactive options.
+    /// cards without placed functions and the symbols of inactive options. The row of a plug
+    /// that holds only its counterpart (`PlugData::mate`) names no device: it is left when the
+    /// plug is deleted, and the counterpart reports the plug as gone (`plugs::problems`).
     pub fn unplaced_tags(&self) -> impl Iterator<Item = &str> {
         let parked = self.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
             options::Item::Symbol(s) => vec![s.tag.as_str()],
@@ -4319,7 +4375,7 @@ impl Project {
         self.devices
             .keys()
             .chain(self.strips.keys())
-            .chain(self.plugs.keys())
+            .chain(self.plugs.iter().filter(|(_, d)| !d.order.is_empty()).map(|(t, _)| t))
             .chain(self.plc_cards.keys())
             .map(String::as_str)
             .chain(self.layout.enclosures.iter().flat_map(|e| e.items.iter()).map(|i| i.tag.as_str()))

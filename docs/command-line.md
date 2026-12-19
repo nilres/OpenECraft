@@ -573,14 +573,17 @@ own steps in the editor's history (never over a step of the user or an edit stil
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
 `add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
+`close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
+instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*
+does once you allow it (a project without a file you save first with *Save as*),
 `set_selection` selects items or the functions of a device on it instead of the selection (nothing: none), `get_selection` and `show_items`
 tell and show what the user looks at, and `preview` draws the page as SVG with the options
 `black_white`, `centre_view` (around the selection), `invisible_objects` (layers that are not
 printed) and `cross_references` (`false` leaves them out); the server on a project file offers
 `preview` too, with `page`. The tools it leaves to the
-server on a project file (`new_project`, `open_project`, `save_project`, the `parts_…` and
+server on a project file (`new_project`, `open_project`, the `parts_…` and
 `vault_…` tools and those that read files) are named by `find_tools` and `describe_tool` with
-why: the project is opened and saved in the editor. `mcp --attach` passes the messages of
+why: the project is opened in the editor. `mcp --attach` passes the messages of
 an agent that starts a program (Claude Desktop) on to the editor;
 `OPENECRAFT_EDITOR_URL` and `OPENECRAFT_EDITOR_TOKEN` can replace its options.
 

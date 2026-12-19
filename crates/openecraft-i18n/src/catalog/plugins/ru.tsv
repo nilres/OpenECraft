@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Проверить весь п�
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Проверяет компоновку шкафа: коллизии, зазоры (монтажные, вентиляционные, ЭМС), зону обслуживания, высоты над полом, классы коллизий, температуры и технологичность
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Проверяет проект (ошибки, предупреждения, подсказки) или его часть: листы, узел структуры, устройство или объекты
 Checks the project and explains its errors and warnings	Проверяет проект и объясняет его ошибки и предупреждения
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Выбирает, как изменения с момента ревизии отмечаются на страницах и в экспорте: стиль ревизии по имени (пусто: встроенный стиль) и ревизию, с которой они отмечаются (пусто: последняя выпущенная). Без параметров только сообщает настройку
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Выбирает оконцевание проводов: зачищенный конец, наконечник-гильза или опрессованный наконечник; в точке подключения, во всех точках подключения устройства или только для одного провода
 Chosen value	Выбранное значение
 Class name	Имя класса
@@ -796,6 +797,8 @@ Name of the prompt	Имя промпта
 Name of the region	Имя области
 Name of the report definition	Имя определения отчёта
 Name of the report scheme (empty: the standard form of the report)	Имя схемы отчёта (пусто: стандартная форма отчёта)
+Name of the revision style; empty: the built-in style	Имя стиля ревизии; пусто: встроенный стиль
+Name of the revision the changes are marked since; empty: the last released one	Имя ревизии, с которой отмечаются изменения; пусто: последняя выпущенная
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
 Name of the scheme	Имя схемы
@@ -856,6 +859,7 @@ No project function definition {}	Нет определения функции �
 No reference drawing {}	Нет опорного чертежа {}
 No region with id {}	Нет области с id {}
 No report definition named {}	Нет определения отчёта с именем {}
+No revision style {}	Нет стиля ревизии {}
 No routed item {}	Нет проложенного элемента {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
 No rule for {} and {}	Нет правила для {} и {}
@@ -1421,7 +1425,7 @@ The counters this computer kept for the project, by client number	Счётчик
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cross references (default: shown)	Перекрёстные ссылки (по умолчанию: показаны)
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device), filter, levels (by: structure, type или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
+The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip или strip_element), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip или strip_element), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
@@ -1625,7 +1629,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Ку
 Which line the position is on: top (first), middle or bottom (last)	На какой строке находится позиция: top (первая), middle или bottom (последняя)
 Who accepted it	Кто принял сообщение
 Whole words only	Только слова целиком
-Why the message is accepted	Причина принятия сообщения
 Width in mm	Ширина в мм
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина букв относительно их обычной ширины, 0,1 … 10 (0,8: узкий шрифт; по умолчанию 1)
 Width of the path in mm (default 50)	Ширина пути в мм (по умолчанию 50)

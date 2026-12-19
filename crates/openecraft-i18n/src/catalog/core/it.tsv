@@ -1,6 +1,7 @@
 # English<TAB>Italiano – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(qualsiasi)
 (missing main function)	(funzione principale mancante)
+(no part)	(nessun articolo)
 // branch not to scale	// diramazione non in scala
 1 · First circuit: push buttons and lamps	1 · Primo circuito: pulsanti e spie
 10 · Pump room	10 · Locale pompe
@@ -2819,6 +2820,7 @@ yellow	giallo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: l'attuatore {} è a {} mm dal pavimento, consigliati {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: l'asta di captazione {} è fuori dai tetti
 {}: auxiliary function(s) without main function	{}: funzioni ausiliarie senza funzione principale
+{}: block {} has no terminal on level {}	{}: il blocco {} non ha morsetti al livello {}
 {}: block {} has two terminals on level {}	{}: il blocco {} ha due morsetti al livello {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: potere di interruzione {} kA inferiore alla corrente di cortocircuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canalina a {} mm riempita al {} % (limite {} %)
@@ -2913,12 +2915,14 @@ yellow	giallo
 {}: symbol {} draws no main function; exchange the symbol first	{}: il simbolo {} non disegna una funzione principale; sostituire prima il simbolo
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: il simbolo {} ha {} punti di connessione, il simbolo disegnato ne ha {}
 {}: symbol {} is no function of this device	{}: il simbolo {} non è una funzione di questo dispositivo
+{}: terminal {} does not stand next to its block {}	{}: il morsetto {} non è accanto al suo blocco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: il morsetto {} esiste già; un secondo simbolo su quel livello sarebbe lo stesso morsetto
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: il morsetto {} ha nel file del progetto un livello che non è da 1 a 9; conta come nessun livello
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: il morsetto {} prende il livello dalla morsettiera; cambialo lì (set_terminal senza id) o prima mettilo a 1
 {}: terminal {} has its levels on its symbols; change them there	{}: il morsetto {} ha i livelli sui suoi simboli; cambiali lì
 {}: terminal {} has levels both from the strip and on its symbols	{}: il morsetto {} ha livelli sia dalla morsettiera sia sui suoi simboli
 {}: terminal {} is on level {}, but no terminal block is before it	{}: il morsetto {} è sul livello {}, ma prima di esso non c'è alcun blocco morsetti
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: il morsetto {} è sul blocco di un morsetto che non è nella morsettiera
 {}: terminal {} uses {} levels, its part {} has {}	{}: il morsetto {} usa {} livelli, il suo articolo {} ne ha {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: i morsetti {} sono a {} mm dal pavimento, sono richiesti almeno {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: il modello 3D di {} misura {} mm, l'armadio {} mm: non viene usato, la vista 3D mostra pareti semplici

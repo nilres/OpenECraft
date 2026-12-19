@@ -1,6 +1,7 @@
 # English<TAB>Русский – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(любой)
 (missing main function)	(отсутствует главная функция)
+(no part)	(без изделия)
 // branch not to scale	// ответвление не в масштабе
 1 · First circuit: push buttons and lamps	1 · Первая цепь: кнопки и лампы
 10 · Pump room	10 · Насосная
@@ -2819,6 +2820,7 @@ yellow	жёлтый
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: орган управления {} находится на высоте {} мм над полом, рекомендуется {} … {} мм
 {}: air-termination rod {} stands off the roofs	{}: молниеприёмный стержень {} стоит вне крыш
 {}: auxiliary function(s) without main function	{}: вспомогательные функции без главной функции
+{}: block {} has no terminal on level {}	{}: в блоке {} нет клеммы на ярусе {}
 {}: block {} has two terminals on level {}	{}: в блоке {} две клеммы на ярусе {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: отключающая способность {} kA ниже тока короткого замыкания {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: кабельный канал на {} мм заполнен на {} % (предел {} %)
@@ -2913,12 +2915,14 @@ yellow	жёлтый
 {}: symbol {} draws no main function; exchange the symbol first	{}: символ {} не изображает главную функцию; сначала замените символ
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: число точек подключения у символа {} — {}, у начерченного символа — {}
 {}: symbol {} is no function of this device	{}: символ {} не является функцией этого устройства
+{}: terminal {} does not stand next to its block {}	{}: клемма {} стоит не рядом со своим блоком {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: клемма {} уже есть; второй символ на этом ярусе был бы той же клеммой
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: у клеммы {} в файле проекта ярус не от 1 до 9; он считается отсутствующим
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: ярус клеммы {} задан колодкой; измените его там (set_terminal без id) или сначала поставьте 1
 {}: terminal {} has its levels on its symbols; change them there	{}: ярусы клеммы {} заданы на её символах; измените их там
 {}: terminal {} has levels both from the strip and on its symbols	{}: у клеммы {} ярусы заданы и колодкой, и на её символах
 {}: terminal {} is on level {}, but no terminal block is before it	{}: клемма {} находится на ярусе {}, но перед ней нет клеммного блока
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: клемма {} стоит на блоке клеммы, которой нет на колодке
 {}: terminal {} uses {} levels, its part {} has {}	{}: клемма {} занимает ярусов: {}, а у её изделия {}: {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: клеммы {} находятся на высоте {} мм над полом, требуется не менее {} мм
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-модель {} имеет размер {} мм, корпус {} мм: она не используется, 3D-вид показывает простые стенки

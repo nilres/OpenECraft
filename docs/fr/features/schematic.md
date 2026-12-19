@@ -433,7 +433,9 @@ bornier), alignement à gauche / centré / à droite, un ancrage vertical, retou
 à une largeur fixée, un facteur de largeur des lettres (0,8 : écriture étroite ; dessinée
 ainsi à l'écran et dans les exports SVG, PDF et DXF / DWG), gras / italique / souligné,
 une bordure et un arrière-plan opaque, et un hyperlien
-(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Les **textes spéciaux**
+(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un double-clic sur un texte
+libre le modifie sur la page : Entrée ou un clic à côté garde le texte (une étape
+d'annulation), Maj + Entrée coupe la ligne, Échap le laisse tel qu'il était. Les **textes spéciaux**
 montrent des propriétés du projet et de la page n'importe où sur une page : les
 espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes que dans les
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un

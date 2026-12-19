@@ -634,14 +634,17 @@ Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
 `add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
-nach Position, `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
+nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
+schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das
+Projekt in seine eigene Datei wie *Datei › Speichern*, sobald Sie es erlauben (ein Projekt ohne Datei
+speichern Sie zuerst mit *Speichern unter*), `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
 `get_selection` und `show_items` sagen und zeigen, was der Benutzer ansieht, und `preview` zeichnet
 die Seite als SVG mit den Optionen `black_white`, `centre_view` (um die Auswahl),
 `invisible_objects` (Ebenen, die nicht gedruckt werden) und `cross_references` (`false` lässt sie
 weg); der Server an einer Projektdatei bietet `preview` auch, mit `page`. Die Werkzeuge, die
-er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, `save_project`, die
+er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, die
 Werkzeuge `parts_…` und `vault_…` und die, die Dateien lesen), nennen `find_tools` und
-`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet und gespeichert. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
+`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
 Programm startet (Claude Desktop), an den Editor weiter; `OPENECRAFT_EDITOR_URL` und
 `OPENECRAFT_EDITOR_TOKEN` können seine Optionen ersetzen.
 

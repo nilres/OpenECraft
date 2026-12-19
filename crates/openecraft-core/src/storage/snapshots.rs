@@ -10,10 +10,18 @@
 //! instead of holding the project ([`fold`]); reading fills them again ([`fill`]). In memory
 //! nothing changes. A split project, an archive and the project server keep the pages and
 //! projects in the records.
+//!
+//! A released revision and the baseline its release stored ([`Baseline::revision`]) keep one
+//! snapshot, of the whole project (plan 3.19, PR 2): the records of both name it, and reading
+//! gives the revision the pages of that project ([`pages_with_rows`]). Each record names its
+//! snapshot, so a commit that writes one of them only never leaves the other without its own.
+//! They part when the pages differ (a page added by `revision::start_next`): the revision takes a
+//! snapshot of its pages then.
 
 use super::canonical::{written, Node};
 use super::{file_stem, list_path as record_list_path, stamps, Files};
-use crate::model::compare::Stored;
+use crate::model::compare::{Baseline, Stored};
+use crate::properties::pages_with_rows;
 use crate::model::revision::Snapshot;
 use crate::model::{Page, Project};
 use openecraft_i18n::tr_fmt;
@@ -106,6 +114,42 @@ fn remember<T>(cache: &Mutex<Vec<(Weak<T>, String)>>, of: &Arc<T>, id: &str) {
     }
 }
 
+/// Pages of revisions and projects of baselines found to agree ([`paired`]), while both live.
+type Pair = (Weak<Vec<Page>>, Weak<Project>);
+static PAIRED: Mutex<Vec<Pair>> = Mutex::new(Vec::new());
+
+/// Whether the revision `r` and its release baseline `b` keep the same pages.
+fn agree(r: &Snapshot, b: &Stored) -> bool {
+    let held = |pairs: &Vec<Pair>| pairs.iter().any(|(p, q)| p.upgrade().is_some_and(|p| Arc::ptr_eq(&p, &r.0)) && q.upgrade().is_some_and(|q| Arc::ptr_eq(&q, &b.0)));
+    if PAIRED.lock().is_ok_and(|pairs| held(&pairs)) {
+        return true;
+    }
+    let same = *pages_with_rows(&b.0) == **r.0;
+    if same {
+        if let Ok(mut pairs) = PAIRED.lock() {
+            pairs.retain(|(p, q)| p.strong_count() > 0 && q.strong_count() > 0);
+            pairs.push((Arc::downgrade(&r.0), Arc::downgrade(&b.0)));
+        }
+    }
+    same
+}
+
+/// The released revisions of `prj` kept as one snapshot with the baseline their release stored:
+/// revision index → baseline index. Names are matched once each.
+fn paired(prj: &Project) -> BTreeMap<usize, usize> {
+    let once = |n: usize| n == 1;
+    prj.revisions
+        .iter()
+        .enumerate()
+        .filter(|(_, r)| r.state == crate::model::revision::State::Released && once(prj.revisions.iter().filter(|o| o.name == r.name).count()))
+        .filter_map(|(i, r)| {
+            let mut found = prj.baselines.iter().enumerate().filter(|(_, b)| !r.name.is_empty() && b.revision == r.name);
+            let (bi, b) = found.next().filter(|_| found.next().is_none())?;
+            agree(&r.pages, &b.project).then_some((i, bi))
+        })
+        .collect()
+}
+
 /// The project a revision's snapshot keeps: its pages.
 fn pages_project(pages: &[Page]) -> Project {
     Project { pages: pages.to_vec(), ..Default::default() }
@@ -140,6 +184,7 @@ fn name_snapshot(node: &mut Node, field: &str, id: &str) {
 /// every snapshot taken: a snapshot holds what the project needs.
 pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, present: &dyn Fn(&str) -> bool) -> Result<Files, String> {
     let mut out = Files::new();
+    let pairs = paired(prj);
     // Read once, and only for a snapshot that is taken.
     let read = std::cell::OnceCell::new();
     let beside = || read.get_or_init(beside).clone();
@@ -148,9 +193,15 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
         let mut node: Node = serde_json::from_slice(content).map_err(|e| e.to_string())?;
         if let Node::List(records) = &mut node {
             if records.len() == prj.revisions.len() {
-                for (record, r) in records.iter_mut().zip(&prj.revisions) {
+                for (i, (record, r)) in records.iter_mut().zip(&prj.revisions).enumerate() {
                     // A record whose snapshot could not be read keeps naming it.
-                    let id = if r.pages.is_empty() && is_id(&r.snapshot) { r.snapshot.clone() } else { snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)? };
+                    let id = if r.pages.is_empty() && is_id(&r.snapshot) {
+                        r.snapshot.clone()
+                    } else if let Some(b) = pairs.get(&i).map(|bi| &prj.baselines[*bi]) {
+                        snapshot_of(&PROJECTS, &b.project.0, || (*b.project.0).clone(), beside, present, &mut out)?
+                    } else {
+                        snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)?
+                    };
                     name_snapshot(record, "pages", &id);
                 }
                 files.insert(REVISIONS.into(), written(&node));
@@ -158,7 +209,8 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
         }
     }
     let whole = format!("{BASELINES}.json");
-    let baseline = |b: &crate::model::compare::Baseline, node: &mut Node, out: &mut Files| -> Result<(), String> {
+    // The snapshot of a release baseline is the one its revision names (`snapshot_of` knows it).
+    let baseline = |b: &Baseline, node: &mut Node, out: &mut Files| -> Result<(), String> {
         let id = if b.project.is_default() && is_id(&b.snapshot) { b.snapshot.clone() } else { snapshot_of(&PROJECTS, &b.project.0, || (*b.project.0).clone(), beside, present, out)? };
         name_snapshot(node, "project", &id);
         Ok(())
@@ -188,8 +240,9 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
 /// Fills the revisions and baselines of `prj` read from a project folder whose records name
 /// their snapshots: each snapshot is read from the files `read` gives (paths in the folder) by
 /// `open` (`store::layout::read_files`). A revision keeps the pages of its snapshot, a baseline
-/// its project. A record whose snapshot is missing or damaged keeps what it holds and names the
-/// snapshot still, so that a save keeps the name (the file check names a missing list).
+/// its project (a released revision and its baseline name the same one, read once). A record whose
+/// snapshot is missing or damaged keeps what it holds and names the snapshot still, so that a save
+/// keeps the name (the file check names a missing list).
 pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dyn Fn(&Files) -> Result<Project, String>) {
     let mut read_ids: BTreeMap<String, Arc<Project>> = BTreeMap::new();
     let mut project = |id: &str| -> Option<Arc<Project>> {
@@ -203,8 +256,9 @@ pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dy
     };
     for r in prj.revisions.iter_mut().filter(|r| !r.snapshot.is_empty() && r.pages.0.is_empty()) {
         if let Some(kept) = project(&r.snapshot) {
-            // Taken of pages with their rows as values (`properties::pages_with_rows`), so read back alike.
-            r.pages = Snapshot(Arc::new(kept.pages.clone()));
+            // Taken of pages with their rows as values (`properties::pages_with_rows`), or of the
+            // whole project at release, whose pages read with their rows: read back alike.
+            r.pages = Snapshot(Arc::new(pages_with_rows(&kept).into_owned()));
             remember(&PAGES, &r.pages.0, &r.snapshot);
         }
     }
@@ -213,6 +267,15 @@ pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dy
         if let Some(kept) = project(&b.snapshot) {
             b.project = Stored(kept);
             remember(&PROJECTS, &b.project.0, &b.snapshot);
+        }
+    }
+    // A released revision and its baseline read from one snapshot keep the same pages ([`agree`]).
+    if let Ok(mut pairs) = PAIRED.lock() {
+        pairs.retain(|(p, q)| p.strong_count() > 0 && q.strong_count() > 0);
+        for b in prj.baselines.iter().filter(|b| !b.revision.is_empty() && !b.snapshot.is_empty() && !b.project.is_default()) {
+            if let Some(r) = prj.revisions.iter().find(|r| r.name == b.revision && r.snapshot == b.snapshot && !r.pages.0.is_empty()) {
+                pairs.push((Arc::downgrade(&r.pages.0), Arc::downgrade(&b.project.0)));
+            }
         }
     }
 }

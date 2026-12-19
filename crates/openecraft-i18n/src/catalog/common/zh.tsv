@@ -1,7 +1,6 @@
 # English<TAB>简体中文 – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	（全部）
 (no entries)	（无条目）
-(no part)	（无部件）
 (no structure)	（无结构）
 (none)	（无）
 (optional)	（可选）
@@ -906,6 +905,7 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	气象文件 (EPW)
 Weight	重量
+Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0
 Window	窗

@@ -1,7 +1,6 @@
 # English<TAB>Suomi – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(kaikki)
 (no entries)	(ei merkintöjä)
-(no part)	(ei osaa)
 (no structure)	(ei rakennetta)
 (none)	(ei mitään)
 (optional)	(valinnainen)
@@ -914,6 +913,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
 Window	Ikkuna

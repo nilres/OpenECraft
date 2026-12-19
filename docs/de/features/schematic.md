@@ -435,7 +435,10 @@ Zeilenumbruch bei einer festgelegten Breite, einem Breitenfaktor der Buchstaben 
 Engschrift; so gezeichnet auf dem Bildschirm und in den SVG-, PDF- und DXF- /
 DWG-Exporten), fett / kursiv / unterstrichen, einer Umrandung und einem deckenden
 Hintergrund sowie einem Hyperlink
-(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). **Sondertexte** zeigen
+(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). Ein Doppelklick auf einen
+freien Text bearbeitet ihn auf der Seite: Eingabe oder ein Klick daneben übernimmt den Text
+(ein Rückgängig-Schritt), Umschalt + Eingabe bricht die Zeile um, Esc lässt ihn, wie er war.
+**Sondertexte** zeigen
 Projekt- und Seiteneigenschaften an beliebiger Stelle einer Seite: Platzhalter wie
 `{page}`, `{project}` oder `{prop:Name}` (dieselben wie in Schriftfeldern, Einfügen ›
 Sondertext) werden ausgefüllt, wenn die Seite gezeichnet wird. Ein

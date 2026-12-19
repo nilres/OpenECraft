@@ -126,6 +126,17 @@ impl Issue {
         key_of(&self.code(), hash(&what), &self.object_ids())
     }
 
+    /// What the message says, the same in every language: the hash of its arguments (or of its
+    /// text), as hex. An acceptance records it, so that a message whose text changed comes back when
+    /// the project asks for it (`CheckSettings::reopen_changed`, #1150).
+    pub fn content_key(&self) -> String {
+        let what = match &self.text {
+            IssueText::Template { args, .. } => args.join("|"),
+            IssueText::Plain(text) => text.clone(),
+        };
+        format!("{:08x}", hash(&what))
+    }
+
     /// The key the finding had before its check named its objects and gave a discriminator of its
     /// own: the arguments (or the text) and the item of its target. `None` while it is
     /// [`Issue::finding_key`]. A state stored by it is taken once and rewritten

@@ -1,7 +1,6 @@
 # English<TAB>Română – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(toate)
 (no entries)	(nicio intrare)
-(no part)	(fără articol)
 (no structure)	(fără structură)
 (none)	(niciunul)
 (optional)	(opțional)
@@ -913,6 +912,7 @@ Warning	Avertisment
 Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
+Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Window	Fereastră

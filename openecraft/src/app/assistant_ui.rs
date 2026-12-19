@@ -90,6 +90,11 @@ impl Workspace for Tools<'_> {
         self.1
     }
 
+    fn saving(&self) -> Result<Value, String> {
+        let file = self.0.file_name.as_ref().ok_or_else(|| openecraft_assistant::host::NO_FILE.to_string())?;
+        Ok(json!({ "file": file, "unsaved": self.0.dirty() }))
+    }
+
     fn about(&self) -> Map<String, Value> {
         let s = &self.0;
         [("file", json!(s.file_name)), ("unsaved", json!(s.dirty())), ("can_undo", json!(s.can_undo())), ("can_redo", json!(s.history.can_redo()))].into_iter().map(|(k, v)| (k.to_string(), v)).collect()
@@ -141,6 +146,21 @@ struct Changed {
     undone: bool,
 }
 
+/// What the tools of the editor asked of the window: a page and items to show, page tabs to
+/// close, a save of the project.
+#[derive(Default)]
+struct Wanted {
+    show: Option<(usize, Vec<u64>)>,
+    closed: Vec<u64>,
+    save: bool,
+}
+
+/// What the calls on `host` did and asked of the window.
+fn outcome(host: &mut EditorHost) -> (Changed, Wanted) {
+    let changed = Changed { project: host.project.changed, undone: host.project.undone };
+    (changed, Wanted { show: host.show.take(), closed: std::mem::take(&mut host.closed), save: std::mem::take(&mut host.save) })
+}
+
 impl App {
     /// Every frame: the answers of the model, the tool calls, the next request and the
     /// messages of agents through the endpoint.
@@ -151,10 +171,11 @@ impl App {
         self.assistant.follow_endpoint(ctx);
         let (page, selection) = self.agent_view();
         let busy = self.input_busy(ctx);
+        let tabs = self.ordered_page_tabs();
         let a = &mut self.assistant;
-        let (changed, show) = {
+        let (changed, wanted) = {
             let mut work = Tools(&mut self.session, busy);
-            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
+            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection).with_tabs(tabs);
             let offer = editor_offer();
             a.agent.advance(&mut host, &offer, &a.settings.approvals);
             if a.agent.busy() && !a.agent.streaming() && a.agent.waiting().is_none() {
@@ -181,11 +202,11 @@ impl App {
                     }
                 }
             }
-            (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+            outcome(&mut host)
         };
         // What the tools showed is applied after this frame: the next calls see it already.
-        let shown = show.clone();
-        self.assistant_changed(ctx, changed, show);
+        let shown = wanted.show.clone();
+        self.assistant_changed(ctx, changed, wanted);
         let mut view = shown.unwrap_or_else(|| self.agent_view());
         let busy = self.assistant.agent.busy();
         if !busy && self.assistant.running {
@@ -197,8 +218,8 @@ impl App {
         self.program_frame(ctx, &mut view);
     }
 
-    /// The tools changed the project or want to show something.
-    fn assistant_changed(&mut self, ctx: &egui::Context, changed: Changed, show: Option<(usize, Vec<u64>)>) {
+    /// The tools changed the project or want to show something, close page tabs or save the project.
+    fn assistant_changed(&mut self, ctx: &egui::Context, changed: Changed, wanted: Wanted) {
         if changed.undone {
             // As the undo of the editor: no gesture goes on over steps taken back, no pane reads the analysis before.
             self.editor.cancel();
@@ -210,8 +231,19 @@ impl App {
             self.unplaced_cache = Default::default();
             ctx.request_repaint();
         }
-        if let Some((page, ids)) = show {
+        if !wanted.closed.is_empty() {
+            let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
+            self.page_tabs.retain(|t| !wanted.closed.contains(t));
+            // The page whose tab closed is left at once, before its tab would be opened again for it.
+            if let (Some((page, _)), true) = (&wanted.show, current.is_some_and(|c| wanted.closed.contains(&c))) {
+                self.turn_page(*page, 0);
+            }
+        }
+        if let Some((page, ids)) = wanted.show {
             self.deferred.push(Deferred::Select(page, ids));
+        }
+        if wanted.save {
+            self.save(ctx, false);
         }
     }
 
@@ -282,15 +314,17 @@ impl App {
     fn answer_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, view: &mut (usize, Vec<u64>)) {
         let busy = self.input_busy(ctx);
         let page_id = self.session.prj.pages.get(view.0).map(|p| p.id);
-        let (reply, changed, show) = {
+        let tabs = self.ordered_page_tabs();
+        let (reply, changed, wanted) = {
             let mut work = Tools(&mut self.session, busy);
-            let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone());
+            let mut host = EditorHost::new(&self.plugins, &mut work, view.0, view.1.clone()).with_tabs(tabs);
             let reply = mcp::handle(&mut host, &editor_offer(), &inc.message);
-            (reply, Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+            let (changed, wanted) = outcome(&mut host);
+            (reply, changed, wanted)
         };
         inc.answer(reply);
-        let shown = show.clone();
-        self.assistant_changed(ctx, changed, show);
+        let shown = wanted.show.clone();
+        self.assistant_changed(ctx, changed, wanted);
         self.follow_view(view, page_id, changed, shown);
     }
 
@@ -482,14 +516,15 @@ impl App {
         if let Some(allow) = decision {
             let (page, selection) = self.agent_view();
             let busy = self.input_busy(ui.ctx());
+            let tabs = self.ordered_page_tabs();
             let a = &mut self.assistant;
-            let (changed, show) = {
+            let (changed, wanted) = {
                 let mut work = Tools(&mut self.session, busy);
-                let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
+                let mut host = EditorHost::new(&self.plugins, &mut work, page, selection).with_tabs(tabs);
                 a.agent.decide(allow, &mut host, &editor_offer(), &mut a.settings.approvals);
-                (Changed { project: host.project.changed, undone: host.project.undone }, host.show.take())
+                outcome(&mut host)
             };
-            self.assistant_changed(&ui.ctx().clone(), changed, show);
+            self.assistant_changed(&ui.ctx().clone(), changed, wanted);
         }
         if let Some(allow) = external {
             self.decide_external(&ui.ctx().clone(), allow);

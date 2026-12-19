@@ -63,8 +63,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("note", Kind::Str, tr_const!("Why the message is accepted")),
             optional("user", Kind::Str, tr_const!("Who accepted it")),
             optional("date", Kind::Str, tr_const!("Date of the acceptance")),
+            optional("content", Kind::Str, tr_const!("What the message says as shown by check (content): with reopen_changed_messages the message comes back when it says something else")),
         ],
         run: accept,
+    },
+    CtxSpec {
+        name: "reopen_changed_messages",
+        help: tr_const!("Sets whether an accepted message comes back as open when its text changes (a device or pin renamed, a value changed) instead of staying accepted while its check finds it about the same objects"),
+        params: &[optional("enabled", Kind::Bool, tr_const!("Accepted messages come back when their text changes (default true)"))],
+        run: reopen_changed,
     },
 ];
 
@@ -77,7 +84,8 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
         "scheme_id": s.scheme_id,
         "disabled": s.disabled_checks(),
         "levels": s.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
-        "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date })).collect::<Vec<_>>(),
+        "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date, "content": a.content })).collect::<Vec<_>>(),
+        "reopen_changed": s.reopen_changed,
         "limits": {
             "min_text_height": mm(min_text_height(prj)),
             "min_text_height_floor": mm(min_text_height_floor(prj)),
@@ -162,8 +170,15 @@ fn accept(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if a.value("accept").and_then(Value::as_bool).unwrap_or(true) {
             let s = |n: &str| a.str(n).unwrap_or_default().to_string();
             // Whether the key is one of format 11 (`Accepted::keyed`) shows once the checks ran (`checks::follow_former_keys`).
-            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date"), keyed: false });
+            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date"), keyed: false, content: s("content").trim().to_string() });
         }
+        show(prj, a)
+    })
+}
+
+fn reopen_changed(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        prj.check_settings.reopen_changed = a.value("enabled").and_then(Value::as_bool).unwrap_or(true);
         show(prj, a)
     })
 }

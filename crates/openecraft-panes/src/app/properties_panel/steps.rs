@@ -471,12 +471,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             if prj.symbol(&s.sym).is_some_and(|d| s.func(&d) == Func::Terminal) {
                 strips::check_strip_change(prj, pi, si, &tag)?;
             }
-            let points = if device_boxes::is_box(&s) { device_boxes::points_of(prj, &prj.pages[pi], s.id) } else { Vec::new() };
-            prj.pages[pi].symbols[si].set_tag(tag.clone());
-            for p in prj.pages[pi].symbols.iter_mut().filter(|p| points.contains(&p.id)) {
-                p.tag.clone_from(&tag);
-            }
-            Ok(())
+            openecraft_core::placement_ops::retag(prj, symbol, &tag).map(|_| ())
         })
         .map(|()| None),
         Step::RenumberContact { page, symbol } => edit_copy(session, "renumber_contact", |prj| {
