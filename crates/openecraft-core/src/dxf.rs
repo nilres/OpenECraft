@@ -293,7 +293,7 @@ impl DxfDraw {
         let _ = write!(out, "0\n{kind}\n8\n{name}\n");
         // A colour of its own (a coloured wire, a revision mark): the nearest colour index and the true colour.
         if let (true, Ink::Color(rgb @ [r, g, b])) = (own_colors, ink) {
-            let _ = write!(out, "62\n{}\n420\n{}\n", crate::plotstyle::aci_of(rgb), (r as u32) << 16 | (g as u32) << 8 | b as u32);
+            let _ = write!(out, "62\n{}\n420\n{}\n", crate::graphics::aci_of(rgb), (r as u32) << 16 | (g as u32) << 8 | b as u32);
         }
         if dashed {
             out.push_str("6\nDASHED\n");
