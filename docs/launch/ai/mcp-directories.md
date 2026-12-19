@@ -1,6 +1,7 @@
 # Listing the MCP server in directories
 
-DRAFT – nothing has been submitted. Formats and rules were checked on 2026-11-18
+The official MCP Registry is entered by the release; the other directories below are
+not submitted yet. Formats and rules were checked on 2026-11-18
 against the repositories and pages linked below; check them again before you submit.
 
 The MCP server is a native program, `openecraft-cli mcp`. Directories built for npm and
@@ -13,7 +14,7 @@ one of three ways:
 
 | Where | What it needs from us | Status today | Effort |
 | --- | --- | --- | --- |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io) | `server.json`, published with `mcp-publisher` | In "preview"; feeds VS Code, GitHub, PulseMCP and others | Metadata only: 15 min. With packages: a release step |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io) | `server.json`, published by `mcp-registry.yml` | In "preview"; feeds VS Code, GitHub, PulseMCP and others | None: every release |
 | [Glama](https://glama.ai/mcp/servers) | The repo is added there; a Dockerfile in its build settings; `glama.json` to claim it | Open | 30 min plus a build that must pass |
 | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | One README line in a PR; in practice a Glama score badge | Open, very active | 15 min after Glama |
 | [mcp.so](https://mcp.so/submit) | Web form: repository URL, name | Open (free review slow; $39 fast track) | 5 min |
@@ -72,11 +73,43 @@ The release enters three `mcpb` packages (Windows x64, macOS universal, Linux x6
   - The schema has no field for the operating system of a package. How a client picks
     among three bundles is not documented; that is the open question of this format.
     The file names say the system.
-- **OCI**
+- **OCI** (not live: no image is built or pushed yet, so `server.json` has no `oci` package)
   - The image must carry the label `io.modelcontextprotocol.server.name=io.github.nilres/openecraft`
     (in [`Dockerfile`](../../../installer/mcp/Dockerfile)).
-  - It runs the server in a container. The `--mount` runtime argument binds the
-    projects folder to `/projects`, the only folder the server may use there.
+  - It runs the server in a container. Its package needs a `--mount` runtime argument
+    that binds the projects folder to `/projects`, the only folder the server may use
+    there. The entry to add to `packages` of `server.json` once the image exists:
+
+    ```json
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/nilres/openecraft-mcp:<version>",
+      "transport": { "type": "stdio" },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--mount",
+          "description": "The folder of your projects, mounted at /projects in the container",
+          "value": "type=bind,src={projects},dst=/projects",
+          "isRequired": true,
+          "variables": {
+            "projects": {
+              "description": "Folder of the OpenECraft projects on this computer",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "OPENECRAFT_MCP_TOOLS",
+          "description": "The tools the server offers: empty (core listed, the others through find_tools), core, * (all) or names separated by commas such as panel*,parts_*",
+          "isRequired": false
+        }
+      ]
+    }
+    ```
 - **cargo** (crates.io, also supported by the registry) would need every crate of the
   workspace published to crates.io, plus `mcp-name: io.github.nilres/openecraft` as
   visible text in the crate README. That is not worth it for this.
@@ -102,8 +135,8 @@ users keep the JSON configuration.
 #### The image
 
 ```bash
-docker build -f installer/mcp/Dockerfile -t ghcr.io/nilres/openecraft-mcp:0.1.3 .
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker run -i --rm ghcr.io/nilres/openecraft-mcp:0.1.3 | head -c 300
+docker build -f installer/mcp/Dockerfile -t ghcr.io/nilres/openecraft-mcp:<version> .
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker run -i --rm ghcr.io/nilres/openecraft-mcp:<version> | head -c 300
 ```
 
 For CI, add a target `mcp-server` to `installer/docker/Dockerfile` and a workflow like
