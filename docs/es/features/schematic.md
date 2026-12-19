@@ -430,7 +430,9 @@ regleta de bornes), alineación a la izquierda / centrada / a la derecha, un anc
 vertical, ajuste de línea a una anchura fijada, un factor de anchura de las letras
 (0,8: rotulación estrecha; se dibuja así en pantalla y en las exportaciones SVG, PDF y
 DXF / DWG), negrita / cursiva / subrayado, un borde y un fondo opaco, y un hipervínculo
-(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Los **textos
+(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Un doble clic en un
+texto libre lo edita en la página: Intro o un clic al lado conserva el texto (un paso de
+deshacer), Mayús + Intro parte la línea, Esc lo deja como estaba. Los **textos
 especiales** muestran propiedades del proyecto y de la página en cualquier lugar de una
 página: los marcadores de posición como `{page}`, `{project}` o `{prop:Name}` (los
 mismos que en los cajetines, Insertar › Texto especial) se rellenan cuando se dibuja la
