@@ -1552,7 +1552,6 @@ Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
-Unknown view: {}	알 수 없는 보기: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
 Unknown wire colour {} (IEC 60757: {})	알 수 없는 전선 색상 {}(IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	알 수 없는 전선 색상 {}(IEC 60757: {}; 프로젝트: {})

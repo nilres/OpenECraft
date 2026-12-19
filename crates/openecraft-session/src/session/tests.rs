@@ -1161,9 +1161,9 @@ mod queries {
         s.commit(true);
     }
 
-    fn counts(s: &Session) -> (usize, usize, usize, usize) {
+    fn counts(s: &Session) -> (usize, usize, usize) {
         let q = s.queries();
-        (q.recomputed("page_index"), q.recomputed("project_index"), q.recomputed("page_scan"), q.reports_recomputed())
+        (q.recomputed("page_index"), q.recomputed("page_scan"), q.reports_recomputed())
     }
 
     fn same_as_fresh(s: &Session) {
@@ -1230,13 +1230,13 @@ mod queries {
     #[test]
     fn an_edit_computes_only_what_it_touches() {
         let (mut s, plugins) = simple();
-        let (id, (pages, merged, scans, _)) = (s.analysis.id, counts(&s));
+        let (id, (pages, scans, _)) = (s.analysis.id, counts(&s));
         assert!(s.prj.pages.iter().filter(|p| !p.symbols.is_empty()).count() > 0);
         clear_page(&mut s);
         s.refresh(&plugins, false);
-        let (now_pages, now_merged, now_scans, _) = counts(&s);
+        let (now_pages, now_scans, _) = counts(&s);
         assert_ne!(s.analysis.id, id);
-        assert_eq!((now_pages - pages, now_merged - merged), (1, 1));
+        assert_eq!(now_pages - pages, 1, "the index reads the page again and patches its merge");
         assert!(now_scans - scans <= 2, "one page is scanned for each of the two netlists");
         same_as_fresh(&s);
     }
@@ -1256,13 +1256,13 @@ mod queries {
     fn a_language_switch_computes_the_reports_again_and_nothing_else() {
         let (mut s, plugins) = simple();
         s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-        let (pages, merged, scans, tables) = counts(&s);
+        let (pages, scans, tables) = counts(&s);
         assert!(tables > 0);
         let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
         openecraft_i18n::with_lang(other, || {
             s.refresh(&plugins, false);
             s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-            assert_eq!(counts(&s), (pages, merged, scans, tables + 1));
+            assert_eq!(counts(&s), (pages, scans, tables + 1));
         });
     }
 

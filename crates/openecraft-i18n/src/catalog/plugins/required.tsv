@@ -2354,7 +2354,6 @@ Unknown value for per: {} (connection or wire)	Unbekannter Wert für per: {} (co
 Unknown value for reuse: {} (never or fill_gaps)	Unbekannter Wert für reuse: {} (never oder fill_gaps)	Valeur inconnue pour reuse : {} (never ou fill_gaps)	Valor desconocido para reuse: {} (never o fill_gaps)
 Unknown value {} for {}	Unbekannter Wert {} für {}	Valeur inconnue {} pour {}	Valor desconocido {} para {}
 Unknown vertical anchor: {}	Unbekannter vertikaler Anker: {}	Ancrage vertical inconnu : {}	Anclaje vertical desconocido: {}
-Unknown view: {}	Unbekannte Ansicht: {}	Vue inconnue : {}	Vista desconocida: {}
 Unknown view: {} (front, back, left, right, top or iso)	Unbekannte Ansicht: {} (front, back, left, right, top oder iso)	Vue inconnue : {} (front, back, left, right, top ou iso)	Vista desconocida: {} (front, back, left, right, top o iso)
 Unknown way of opening: {}	Unbekannte Öffnungsart: {}	Mode d'ouverture inconnu : {}	Modo de apertura desconocido: {}
 Unknown wire colour {} (IEC 60757: {})	Unbekannte Aderfarbe {} (IEC 60757: {})	Couleur de fil inconnue {} (IEC 60757 : {})	Color de hilo desconocido {} (IEC 60757: {})

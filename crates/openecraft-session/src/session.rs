@@ -251,6 +251,8 @@ pub struct Session {
     index_db: openecraft_core::index::IndexDb,
     /// The revision and the count of writes the index was built at.
     index_rev: u64,
+    /// The views asked for, kept to be updated when asked again ([`Session::view`]).
+    views: crate::views::Views,
     /// What the event handlers of the plugins were last told of.
     told: Told,
     /// The event handlers running beside the window, one round at a time under the one key `()`: their errors.
@@ -613,6 +615,7 @@ impl Session {
             index: Index::default(),
             index_db: Default::default(),
             index_rev: 0,
+            views: Default::default(),
             told,
             telling: Slots::default(),
             index_writes: None,
@@ -1824,6 +1827,11 @@ impl Session {
         self.keep_shown_drawings();
         self.refresh_analysis(plugins);
         self.tell_plugins(plugins);
+        self.refresh_index(editing);
+    }
+
+    /// The device index of [`Session::refresh`]; the views kept learn the tags it changed.
+    pub(crate) fn refresh_index(&mut self, editing: bool) {
         let writes = self.prj.writes();
         // Writes not committed yet reach the index while `editing` only (a drag shows its devices as it goes).
         if self.index_rev == self.history.rev && (!editing || self.index_writes == Some(writes)) {
@@ -1832,8 +1840,28 @@ impl Session {
         // Committed changes are known by the history; writes not yet committed (a drag) are not: their pages are compared.
         let changes = (self.index_writes.is_some() && writes == self.committed_writes && self.prj.open.is_empty()).then(|| self.history.changes_since(self.index_rev));
         self.index = self.index_db.build_changed(&self.prj, changes.as_ref());
+        self.views.index_changed(self.index_db.changed_tags());
         self.index_rev = self.history.rev;
         self.index_writes = Some(writes);
+    }
+
+    /// The view `name` of the plugins or the project ([`Plugins::view_of`]) with what the user
+    /// chose: the groups it shows and the rows they index. Its rows are kept and brought up to date
+    /// here, not when the project changes: a view no pane shows costs nothing. The index is built
+    /// first if a committed change has not reached it ([`Session::refresh`]).
+    pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
+        self.refresh_index(false);
+        let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
+        let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
+        let history = &self.history;
+        let rows = self.views.rows(&self.prj, &self.index, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
+        Ok((tree, rows))
+    }
+
+    /// How many rows the views of [`Session::view`] have evaluated, for tests and benchmarks.
+    pub fn views_evaluated(&self) -> usize {
+        self.views.evaluated()
     }
 
     /// Keeps the drawings of the pages shown last loaded and drops those of the others that
