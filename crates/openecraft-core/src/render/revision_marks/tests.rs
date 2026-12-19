@@ -21,6 +21,17 @@ fn a_change_of_the_comparison_has_a_kind_of_change_and_of_object() {
     assert_eq!(classify(&change(ChangeKind::Added, "Page", &[])), (Change::Page, Object::Page));
 }
 
+#[test]
+fn a_changed_wire_number_marks_its_wire_as_a_wire() {
+    assert_eq!(classify(&change(ChangeKind::Modified, "Wire number", &["Wire number"])), (Change::Changed, Object::Wire));
+    let mut style = RevisionStyle::builtin();
+    style.rules.get_mut(&Change::Changed).unwrap().objects.insert(Object::Graphic, Mark { color: Some(RED), ..Mark::default() });
+    let changes = vec![change(ChangeKind::Modified, "Wire number", &["Wire number"])];
+    let mut an = Analysis::default();
+    an.changes = vec![revision::PageChanges { page_id: 1, page: Some(0), name: String::new(), changes }];
+    assert!(item_marks(&style, &an, 0).is_empty(), "a rule for graphics leaves the wire alone");
+}
+
 /// The demo released as revision A, then on page 1 a wire and a text added and a symbol changed.
 fn changed_demo() -> Project {
     let mut prj = crate::sample::demo_project();
@@ -148,6 +159,20 @@ impl Draw for Recorder {
             self.0.push(("layer", 0.0, Ink::Ghost));
         }
     }
+    fn graphic(&mut self, on: bool) {
+        self.0.push(("graphic", on as u8 as f32, Ink::Ghost));
+    }
+}
+
+#[test]
+fn the_wrapper_passes_the_graphics_of_a_symbol_on() {
+    let prj = crate::sample::demo_project();
+    let marks = HashMap::new();
+    let mut rec = Recorder::default();
+    let mut d = Restyled::new(&mut rec, &marks, &prj);
+    d.graphic(true);
+    d.graphic(false);
+    assert_eq!(rec.0, [("graphic", 1.0, Ink::Ghost), ("graphic", 0.0, Ink::Ghost)]);
 }
 
 #[test]

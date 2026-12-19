@@ -19,7 +19,8 @@ pub fn classify(c: &revision::Change) -> (Change, Object) {
     let object = match c.what {
         "Page" => return (Change::Page, Object::Page),
         "Symbol" | "Cable definition" => Object::Symbol,
-        "Wire" | "Connection definition point" | "T-junction" => Object::Wire,
+        // The number of a wire has the ID of its wire and is drawn with it.
+        "Wire" | "Wire number" | "Connection definition point" | "T-junction" => Object::Wire,
         "Text" => Object::Text,
         _ => Object::Graphic,
     };
@@ -268,6 +269,9 @@ impl Draw for Restyled<'_> {
         self.field = name.is_some();
         self.follow_layer();
         self.inner.field(name);
+    }
+    fn graphic(&mut self, on: bool) {
+        self.inner.graphic(on);
     }
 }
 
