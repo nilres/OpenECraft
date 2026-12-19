@@ -165,6 +165,7 @@ Check the entire project whatever the scope says	Kapsam ne olursa olsun tüm pro
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Pano yerleşimini kontrol eder: çakışmalar, mesafeler (montaj, havalandırma, EMC), servis alanı, zeminden yükseklikler, çakışma sınıfları, sıcaklıklar ve üretilebilirlik
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Projeyi (hatalar, uyarılar, ipuçları) veya bir bölümünü kontrol eder: sayfalar, bir yapı düğümü, bir cihaz veya nesneler
 Checks the project and explains its errors and warnings	Projeyi kontrol eder ve hatalarını ve uyarılarını açıklar
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Bir revizyondan bu yana yapılan değişikliklerin sayfalarda ve dışa aktarımlarda nasıl işaretleneceğini seçer: adıyla revizyon stili (boş: yerleşik stil) ve işaretlemenin başladığı revizyon (boş: son yayımlanan). Parametresiz yalnızca ayarı bildirir
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Tel uçlarının nasıl sonlandırılacağını seçer: çıplak, yüksüklü veya sıkma pabuçlu; bir bağlantı noktasında, bir cihazın tüm bağlantı noktalarında veya yalnızca bir tel için
 Chosen value	Seçilen değer
 Class name	Sınıf adı
@@ -798,6 +799,8 @@ Name of the prompt	İstemin adı
 Name of the region	Bölgenin adı
 Name of the report definition	Rapor tanımının adı
 Name of the report scheme (empty: the standard form of the report)	Rapor düzeninin adı (boş: raporun standart formu)
+Name of the revision style; empty: the built-in style	Revizyon stilinin adı; boş: yerleşik stil
+Name of the revision the changes are marked since; empty: the last released one	Değişikliklerin işaretlendiği revizyonun adı; boş: son yayımlanan
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
 Name of the scenario	Senaryonun adı
 Name of the scheme	Düzenin adı
@@ -858,6 +861,7 @@ No project function definition {}	{} proje fonksiyon tanımı yok
 No reference drawing {}	{} referans çizimi yok
 No region with id {}	{} kimlikli bölge yok
 No report definition named {}	{} adlı rapor tanımı yok
+No revision style {}	Revizyon stili yok: {}
 No routed item {}	{} yönlendirilmiş öğesi yok
 No routing path or reservation {}	{} yönlendirme yolu veya ayrılmış alanı yok
 No rule for {} and {}	{} ve {} için kural yok

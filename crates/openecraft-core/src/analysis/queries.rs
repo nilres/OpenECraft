@@ -360,7 +360,7 @@ impl PanelQueries {
 
     /// [`crate::revision::pending`] of the project last synced.
     pub fn changes(&self, prj: &Project) -> Vec<PageChanges> {
-        crate::revision::last_released_index(prj).map(|i| self.changes_since(prj, i)).unwrap_or_default()
+        crate::revision::marked_index(prj).map(|i| self.changes_since(prj, i)).unwrap_or_default()
     }
 
     /// [`crate::revision::pending_since`] revision `i` of the project last synced.

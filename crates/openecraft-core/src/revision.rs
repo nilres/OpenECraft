@@ -365,9 +365,17 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
     out
 }
 
-/// Changes since the last released revision (empty without one): [`pending_since`].
+/// Changes since the revision the project marks them since (empty without one): [`pending_since`]
+/// of [`marked_index`].
 pub fn pending(prj: &Project) -> Vec<PageChanges> {
-    last_released_index(prj).map(|i| pending_since(prj, i)).unwrap_or_default()
+    marked_index(prj).map(|i| pending_since(prj, i)).unwrap_or_default()
+}
+
+/// The index of the revision the changes are marked since: the one the project chooses
+/// (`revision_marking.since`), else (none chosen, or a name no revision has) the last released one.
+pub fn marked_index(prj: &Project) -> Option<usize> {
+    let since = prj.revision_marking.since.trim();
+    (!since.is_empty()).then(|| by_name(prj, since)).flatten().or_else(|| last_released_index(prj))
 }
 
 /// The changes of the pages since revision `i` (empty without it): the pages it keeps compared
@@ -683,9 +691,9 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
 /// Report row: page, kind, item, description and jump target.
 pub type OverviewRow = (String, String, String, String, Option<(usize, u64)>);
 
-/// Report rows of the changes since the last released revision.
+/// Report rows of the changes since the revision the project marks them since ([`marked_index`]).
 pub fn overview(prj: &Project) -> Vec<OverviewRow> {
-    last_released_index(prj).map(|i| overview_since(prj, i)).unwrap_or_default()
+    marked_index(prj).map(|i| overview_since(prj, i)).unwrap_or_default()
 }
 
 /// Report rows of the changes of the pages since revision `i`.
