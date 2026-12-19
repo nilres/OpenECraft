@@ -1398,6 +1398,10 @@ impl ProjectFolder {
         let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
+        // The baselines of an older layout went into the revisions (#1178): they go with the revisions written.
+        if records.contains_key("data/revisions.json") {
+            removed.extend(seen.stamps.keys().filter(|rel| rel.starts_with("data/baselines/")).cloned());
+        }
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
         // The empty group files of a kind that has no records left go with its order.
         removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
