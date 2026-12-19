@@ -114,8 +114,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
   (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
-  (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`) and the view
-  definitions (`view_definition`)
+  (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`), the view
+  definitions (`view_definition`) and the revision styles (`revision_style`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -205,6 +205,15 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   layout, and the mark of the index stays `"library": 2`. Like the report definitions they are not traced in the
   index. Older builds refuse a folder of layout 15 by its layout and an archive of it by the archive version 10
   (versions 1 to 9 are still read).
+- Seventh slice (folder layout 16): the revision styles (`revision_marking.styles`, roadmap 3.19: how the changes
+  since a revision are marked, one rule per kind of change and marks per kind of object) are the kind
+  `revision_style`, keyed by their name, taken out of the revision marking of the index (`revision_marking/styles`,
+  as the check schemes are out of `check_settings/schemes`). The index keeps the style the project uses by its
+  library ID (`revision_marking.style`, #1126), so that a rename keeps the choice; none, or an ID no style has, is the
+  built-in default, which is never stored and draws the marks as before. No earlier version knew them: the first
+  save or commit of a folder of layout 15 only raises its layout, and the mark of the index stays `"library": 2`.
+  Older builds refuse a folder of layout 16 by its layout and an archive of it by the archive version 11 (versions 1
+  to 10 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own

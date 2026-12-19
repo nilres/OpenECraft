@@ -84,6 +84,7 @@ fn rest(prj: &Project) -> Project {
     r.subprojects = Default::default();
     r.import_sources.clear();
     r.check_settings = Default::default();
+    r.revision_marking = Default::default();
     r.next_id = 0;
     r
 }
