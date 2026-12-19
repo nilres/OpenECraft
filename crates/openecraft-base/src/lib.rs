@@ -23,6 +23,7 @@ pub mod sexpr;
 pub mod sort_key;
 pub mod table;
 pub mod tag_format;
+pub mod text_height;
 pub mod ttf;
 pub mod units;
 pub mod uuid;

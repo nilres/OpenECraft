@@ -263,7 +263,7 @@ impl Clip {
                 });
             }
             if let (Some(data), false) = (project.plugs.get(tag), self.plugs.contains_key(tag)) {
-                plugs.insert(tag.to_string(), data.clone());
+                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { mate: None, ..data.clone() });
             }
         }
         let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();

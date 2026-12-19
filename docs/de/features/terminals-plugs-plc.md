@@ -132,7 +132,9 @@ Kennzeichen = Stecker (`-X10`),
 Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
-Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
+Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
+nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
+der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
 Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins

@@ -77,6 +77,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
   auxiliaires d'un appareil, messages acceptés par les objets de leur constat), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
   pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
+  Les formats après 11 portent la date de leur version : les réponses donnent un format
+  compté par son numéro et un format daté par sa date (`"from": "2026.12.18"`), et son
+  original est conservé sous `<file>.format2026.12.18.bak`.
 - **Copier des projets** : `copy_project --folder <dossier> --files "a.oec;b.oecproj"`
   copie plusieurs projets (fichiers de projet, dossiers de projet, projets fractionnés ou
   archives) dans un dossier, chacun enregistré comme son original ; sans `--files` il
@@ -192,7 +195,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   démarrage, sur la dernière page affichée avec les boîtes de dialogue alors ouvertes
   (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
   encore ouvert, et `set_setting` les refuse), et les réglages de l'utilisateur
-  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront. `project.active_representation_types` liste les types de représentation
+  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront.
+  `project.min_text_height_floor`, `project.min_text_height` et `project.text_clearance` sont
+  les limites de la vérification `readability` en mm (de 0 à 20) : la hauteur la plus petite
+  des majuscules (1 sans valeur, en dessous une erreur), la hauteur minimale (1,8 sans valeur,
+  en dessous un avertissement) et l'espace entre les textes de deux éléments (0) ;
+  `check_settings` les montre.
+  `upgrade_text_heights` reprend les tailles des textes d'un projet créé avant qu'elles
+  soient des hauteurs des majuscules (`open_project` le dit). `project.active_representation_types` liste les types de représentation
   que le projet utilise, leurs clés séparées par des virgules (`multi_line,single_line` ;
   vide : tous) : un symbole d'un autre type ne peut pas être placé avec `place_function` ou
   `move_placement`, et un contrôle signale ceux déjà dessinés. Dans le navigateur,

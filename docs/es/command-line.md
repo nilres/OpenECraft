@@ -76,8 +76,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
   El mismo consentimiento hace falta cuando un proyecto de los formatos de archivo 8 a 10
   necesita el formato 11 (números de conexión, conexiones planificadas, colocaciones adicionales
-  o funciones auxiliares de un dispositivo, mensajes aceptados por los objetos de su hallazgo), que OpenECraft 0.1.6 y anteriores no pueden
-  abrir. Un proyecto que esta sesión guardó primero se escribe sin él.
+  o funciones auxiliares de un dispositivo, mensajes aceptados por los objetos de su hallazgo),
+  que OpenECraft 0.1.6 y anteriores no pueden abrir. Un proyecto que esta sesión guardó primero
+  se escribe sin él. Los formatos posteriores al 11 llevan la fecha de su versión: las respuestas
+  dan un formato contado como número y uno fechado como su fecha (`"from": "2026.12.18"`), y su
+  original se conserva como `<file>.format2026.12.18.bak`.
 - **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
   varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
   archivos comprimidos) en una carpeta, cada uno guardado como su original; sin `--files`
@@ -192,7 +195,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
-  cuadro de ajustes seguirán. `project.active_representation_types` enumera los tipos de representación que
+  cuadro de ajustes seguirán. `project.min_text_height_floor`, `project.min_text_height` y
+  `project.text_clearance` son los límites de la comprobación `readability` en mm (de 0 a
+  20): la altura más pequeña de las mayúsculas (1 sin valor, por debajo un error), la mínima
+  (1,8 sin valor, por debajo un aviso) y el espacio entre los textos de dos elementos (0);
+  `check_settings` los muestra.
+  `upgrade_text_heights` adopta los tamaños de los textos de un proyecto creado antes de que
+  fueran alturas de las mayúsculas (`open_project` lo dice). `project.active_representation_types` enumera los tipos de representación que
   usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
   un símbolo de otro tipo no se puede colocar con `place_function` ni `move_placement`, y una
   comprobación avisa de los ya dibujados. En el navegador solo cuentan el valor predeterminado del programa y

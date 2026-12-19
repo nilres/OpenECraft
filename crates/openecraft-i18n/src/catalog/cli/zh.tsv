@@ -294,6 +294,7 @@ The state of the running simulation: devices with voltage, current and power, po
 The table a pane of a plugin shows of the open project (the panes: plugins)	插件窗格显示的打开项目的表格（窗格：plugins）
 The value; empty removes the value of the level	值；留空则删除该级别的值
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	此项目来自文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本打印时约大 11 %。upgrade_text_heights --mode scale 保持其打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	精简部件服务器上所有部件的历史记录，删除不再使用的文件并压缩数据库（仅限管理员）
 Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运行 openecraft-cli help 查看列表。
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples

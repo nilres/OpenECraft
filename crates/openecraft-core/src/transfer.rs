@@ -406,7 +406,8 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             to.strips.insert(t.clone(), s.clone());
         }
         if let Some(p) = stage.plugs.get(t) {
-            to.plugs.insert(t.clone(), p.clone());
+            // The counterpart is a device of the other project.
+            to.plugs.insert(t.clone(), crate::model::plugs::PlugData { mate: None, ..p.clone() });
         }
         if let Some(card) = stage.plc_cards.get(t) {
             let mut card = card.clone();

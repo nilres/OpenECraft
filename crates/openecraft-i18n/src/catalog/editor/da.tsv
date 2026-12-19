@@ -1414,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep the luminaires on the ceiling	Behold armaturerne på loftet
+Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
@@ -2552,6 +2553,8 @@ Saving the project access…	Gemmer projektadgangen…
 Saving the properties of {}…	Gemmer egenskaberne for {}…
 Saving to the project server…	Gemmer på projektserveren…
 Scale 1 :	Skala 1 :
+Scale and round to 0.1 mm	Skalér og afrund til 0,1 mm
+Scale to keep the printed height	Skalér for at beholde den udskrevne højde
 Schematic crosshair	Trådkors i skemaet
 Scheme	Skema
 Scheme name	Skemanavn
@@ -3174,6 +3177,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dette projekt blev lavet, før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives nu ca. 11 % større. Hvad skal der ske med dets tekststørrelser?
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue

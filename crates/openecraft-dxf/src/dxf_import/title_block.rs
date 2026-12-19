@@ -157,7 +157,7 @@ impl Walk<'_> {
             // further lines follow below the first one at the line pitch of the forms.
             let at = num(e, 71, 1.0) as i32;
             let anchor = [Anchor::Left, Anchor::Center, Anchor::Right][((at - 1).rem_euclid(3)) as usize];
-            let below = (shown.lines().count().max(1) - 1) as f32 * h / 0.9 * 1.4;
+            let below = (shown.lines().count().max(1) - 1) as f32 * h * openecraft_core::text::LINE;
             (point(e, 10), anchor, [-h / 2.0, below / 2.0, h / 2.0 + below][((at - 1) / 3).clamp(0, 2) as usize])
         } else {
             // Attributes keep their vertical alignment in 74 (73 is their field length).
@@ -294,12 +294,11 @@ pub fn read(text: &str, block: Option<&str>, map: &HashMap<String, String>, area
                 }
                 items.push(FormItem::Line { a, b, width, color: None, dashed, show: Show::default() });
             }
-            // The exports draw letters 1.25 times the size high, capitals 0.9 times:
-            // the height of a CAD text is that of its capitals.
+            // The height of a CAD text is that of its capitals, the size of a text (ISO 3098).
             Piece::Text { pos, text, height, angle, anchor, width, fit } if inside(pos) => items.push(FormItem::Text {
                 pos: at(pos),
                 text,
-                size: height / 0.9,
+                size: height,
                 anchor,
                 label: false,
                 max_width: fit,

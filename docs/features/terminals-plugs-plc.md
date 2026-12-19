@@ -121,7 +121,9 @@ one without as before (`-X1:3`) (#796).
 connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
-cables). Pins are numbered per plug when placed; the plug window and the *plug
+cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
+counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
+plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
 diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug

@@ -44,7 +44,7 @@ pub(super) enum AfterReading {
 /// the user agrees (D-R5).
 pub(super) struct Raised {
     pub(super) project: u32,
-    pub(super) from: u32,
+    pub(super) from: openecraft_core::model::FileFormat,
     pub(super) keep: Keep,
     pub(super) question: String,
 }
@@ -112,7 +112,7 @@ impl App {
 
     /// The file format of the file or folder Save writes to, when it raises that to the newest
     /// format and the user has not agreed yet.
-    fn raised_from(&self) -> Option<u32> {
+    fn raised_from(&self) -> Option<openecraft_core::model::FileFormat> {
         match &self.web_target {
             Some(target) => target.format().filter(|from| !self.session.raise_agreed() && openecraft_core::store::raises(*from, &self.session.prj)),
             None => self.session.raised_from(),

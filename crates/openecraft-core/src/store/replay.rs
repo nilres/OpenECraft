@@ -128,19 +128,43 @@ impl Replayed {
 }
 
 /// Removes the segments `names` of the journal of `project_dir` once a fold recorded `seq`
-/// or a higher number: those whose lines all have such a number. Returns how many went.
+/// or a higher number: those whose lines all have such a number. Their lines go to the
+/// history first ([`crate::store::journal_history::keep`]). Returns how many went.
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
-    let folded = |name: &String| fs.read(&dir.join(name)).is_ok_and(|bytes| crate::engine::journal::max_seq(&bytes) <= seq);
-    let dropped = |name: &&String| folded(name) && fs.remove_file(&dir.join(name)).is_ok();
-    let gone: Vec<&String> = names.iter().filter(dropped).collect();
+    let read = |name: &String| Some((name.clone(), fs.read(&dir.join(name)).ok()?));
+    let folded: Vec<(String, Vec<u8>)> = names.iter().filter_map(read).filter(|(_, bytes)| crate::engine::journal::max_seq(bytes) <= seq).collect();
+    if journal::remove_kept(fs, project_dir, &folded) == 0 {
+        return 0;
+    }
+    let gone: Vec<&String> = folded.iter().map(|(name, _)| name).filter(|name| !fs.exists(&dir.join(name))).collect();
     for name in &gone {
-        // The lock file a killed program left: no other holder has it.
-        let (other, client, _, session, _, _) = journal::segment_key(name);
-        let live = dir.join(journal::live_name(client, &session));
-        if !other && !fs.is_held(&live) {
-            _ = fs.remove_file(&live);
-        }
+        drop_lock(fs, &dir, name);
+    }
+    gone.len()
+}
+
+/// Removes the lock file a killed program left with the segment `name`: no other holder has it.
+fn drop_lock(fs: &dyn FileSystem, dir: &Path, name: &str) {
+    let (other, client, _, session, _, _) = journal::segment_key(name);
+    let live = dir.join(journal::live_name(client, &session));
+    if !other && !fs.is_held(&live) {
+        _ = fs.remove_file(&live);
+    }
+}
+
+/// Removes those of the replayed segments `names` that `client` wrote and no fold holds: the
+/// user discarded what they brought ([`journal::discard`]). The segments of other clients stay
+/// and are replayed again. Returns how many went.
+pub fn discard_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], client: u16) -> usize {
+    let Ok(folded) = journal::folded_seq(fs, project_dir) else { return 0 };
+    let own = |name: &str| {
+        let (other, number, ..) = journal::segment_key(name);
+        !other && number == client
+    };
+    let gone = journal::discard(fs, project_dir, folded, |name| own(name) && names.iter().any(|n| n == name));
+    for name in &gone {
+        drop_lock(fs, &project_dir.join(journal::DIR), name);
     }
     gone.len()
 }

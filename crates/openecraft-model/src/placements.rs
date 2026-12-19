@@ -207,6 +207,10 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.plc_bindings = from.plc_bindings.clone();
     to.level = from.level;
     to.auxiliary = from.auxiliary;
+    // The connection points are those of the function (roadmap 2.43).
+    to.point_ids = from.point_ids.clone();
+    to.point_max = from.point_max;
+    to.point_values = from.point_values.clone();
     to.values.retain(|k, _| is_own(k));
     to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
 }

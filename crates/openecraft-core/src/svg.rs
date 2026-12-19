@@ -95,8 +95,9 @@ impl Draw for SvgDraw {
         if st.underline {
             attrs.push_str(" text-decoration=\"underline\"");
         }
-        if st.font == crate::model::PropFont::Mono {
-            attrs.push_str(" font-family=\"monospace\"");
+        let mono = st.font == crate::model::PropFont::Mono;
+        if mono {
+            attrs.push_str(" font-family=\"Courier New, Courier, monospace\"");
         }
         // Narrow or wide letters: drawn at the origin, stretched, turned and moved there.
         let at = if st.width != 1.0 {
@@ -114,7 +115,7 @@ impl Draw for SvgDraw {
             "<text x=\"{:.2}\" y=\"{:.2}\" font-size=\"{:.2}\" text-anchor=\"{anchor}\" fill=\"{}\"{attrs}>{}</text>",
             at.x,
             at.y + dy,
-            st.size * 1.25,
+            crate::text_height::em(st.size, if mono { crate::text_height::COURIER_NEW_CAP } else { crate::text_height::ARIAL_CAP }),
             color(ink),
             esc(text)
         );

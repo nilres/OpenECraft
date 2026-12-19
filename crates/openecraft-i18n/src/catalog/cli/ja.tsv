@@ -294,6 +294,7 @@ The state of the running simulation: devices with voltage, current and power, po
 The table a pane of a plugin shows of the open project (the panes: plugins)	プラグインのペインが開いているプロジェクトについて表示する表（ペイン: plugins）
 The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	このプロジェクトは、テキストサイズが大文字の高さ (ISO 3098) になる前のものです。そのテキストは約 11 % 大きく印刷されます。upgrade_text_heights --mode scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	部品サーバーのすべての部品の履歴を削減し、使われなくなったファイルを削除して、データベースを圧縮します (管理者のみ)
 Unknown command: {}. Run openecraft-cli help for a list.	不明なコマンド: {}。一覧は openecraft-cli help で表示できます。
 Unknown example {}: see list_examples	不明なサンプル {}：list_examples を参照

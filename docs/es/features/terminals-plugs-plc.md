@@ -127,7 +127,9 @@ informes y las listas nombran un punto de conexión con designación tras el nú
 hembra (pareja acoplada, dos puntos de conexión), pin macho y hembra (uno cada uno);
 identificador = conector (`-X10`), designación = pin. Los pines macho y hembra de la
 misma designación están acoplados: el potencial pasa a través, los dos lados son
-conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
+conexiones distintas (números de hilo, cables). Un conector puede acoplarse a un conector complementario de otra identificación (`couple_plugs`, `uncouple_plugs`;
+`get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
+complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
 pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan

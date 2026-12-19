@@ -28,6 +28,18 @@ use std::collections::BTreeMap;
 use std::fmt::Write;
 use std::sync::OnceLock;
 
+/// The font size (PDF units) that draws the capitals of `font` (none: Helvetica, Courier for
+/// `mono`) as high as the size of the text, like every other output.
+fn font_size(st: &TextStyle, font: Option<&Font<'_>>, mono: bool) -> f32 {
+    use openecraft_core::text_height::{em, COURIER_CAP, HELVETICA_CAP};
+    let cap = match font {
+        Some(f) if f.cap_height > 0 => f.cap_height as f32 / f.units_per_em as f32,
+        _ if mono => COURIER_CAP,
+        _ => HELVETICA_CAP,
+    };
+    em(st.size, cap) * K
+}
+
 /// The embedded font for texts beyond WinAnsi.
 fn unicode_font() -> Option<&'static Font<'static>> {
     static FONT: OnceLock<Option<Font<'static>>> = OnceLock::new();
@@ -335,7 +347,7 @@ impl PdfDraw {
 
     /// Width in mm of `text` set in `font` (none: the standard fonts) with the style `st`.
     fn width(&self, text: &str, st: &TextStyle, font: Option<&'static Font<'static>>, mono: bool) -> f32 {
-        let fs = st.size * 1.25 * K;
+        let fs = font_size(st, font, mono);
         let w = match font {
             Some(f) => {
                 let fallbacks = fallbacks();
@@ -492,11 +504,10 @@ impl Draw for PdfDraw {
         if text.is_empty() {
             return;
         }
-        // Same metrics as the SVG export.
-        let fs = st.size * 1.25 * K;
         let font = self.font_for(text);
         // Courier (FM1 ..) for the mono font where no embedded font is used.
         let mono = st.font == openecraft_core::model::PropFont::Mono && font.is_none();
+        let fs = font_size(st, font, mono);
         let family = if mono { "FM" } else { "F" };
         let fallbacks = if font.is_some() { fallbacks() } else { Vec::new() };
         let w = self.width(text, st, font, mono);

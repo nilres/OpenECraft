@@ -143,7 +143,7 @@ const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
 pub struct Manifest {
     pub name: String,
     /// File format of the project (`Project::format`).
-    pub format: u32,
+    pub format: crate::model::FileFormat,
     /// Version of the folder format ([`FOLDER_LAYOUT`]).
     pub layout: u32,
     /// Identifies the project through copies and renames.
@@ -298,7 +298,7 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
 
 /// Keeps the folder of `manifest`, of the format `from`, as it is on the disk: a copy of it
 /// beside it ([`backup_path`]). Returns the copy.
-pub fn keep_original(manifest: &Path, from: u32) -> Result<PathBuf, String> {
+pub fn keep_original(manifest: &Path, from: crate::model::FileFormat) -> Result<PathBuf, String> {
     let backup = backup_path(manifest, from)?;
     let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
@@ -309,7 +309,7 @@ pub fn keep_original(manifest: &Path, from: u32) -> Result<PathBuf, String> {
 }
 
 /// The file format the index of the project folder of `manifest` names (none: it cannot be read).
-pub fn format_on_disk(fs: &dyn FileSystem, manifest: &Path) -> Option<u32> {
+pub fn format_on_disk(fs: &dyn FileSystem, manifest: &Path) -> Option<crate::model::FileFormat> {
     storage::index_format(&fs.read(&folder_of(manifest).join(INDEX_FILE)).ok()?)
 }
 
@@ -343,7 +343,7 @@ pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
 /// when that holds another original (an earlier copy stays; a copy of the same files is
 /// kept once). A folder at the root of a drive has no
 /// place beside it and is refused.
-pub fn backup_path(manifest: &Path, from: u32) -> Result<PathBuf, String> {
+pub fn backup_path(manifest: &Path, from: crate::model::FileFormat) -> Result<PathBuf, String> {
     let fs: &dyn FileSystem = &fsys::Native;
     let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
     let Some(name) = dir.file_name() else {
@@ -1880,9 +1880,9 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// types (roadmap 2.38); 13 those of the report definitions (roadmap 3.20); 14 those of the check
 /// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41); 16 the snapshots of the
 /// revisions and baselines in `revisions/`, their records naming them (`storage::snapshots`, plan
-/// 3.19). A save or commit of an older folder raises it and writes every file: the versions before
-/// do not take the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 16;
+/// 3.19); 17 the library files of the revision styles (roadmap 3.19). A save or commit of an older
+/// folder raises it and writes every file: the versions before do not take the files of this one.
+pub(crate) const FOLDER_LAYOUT: u32 = 17;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

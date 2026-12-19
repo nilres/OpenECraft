@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Номер раздела н
 A segment of the operation journal cannot be read and stays: {}	Сегмент журнала операций не удаётся прочитать, он сохраняется: {}
 A task area is at least 100 mm wide and deep	Рабочая зона имеет ширину и глубину не меньше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Рабочая зона лежит между полом и потолком на {} mm
+A text of {} is closer than {} mm to a text of {}	Текст {} находится ближе {} мм к тексту {}
+A text of {} is {} mm high, less than the least height of {} mm	Высота текста {} равна {} мм, меньше наименьшей высоты {} мм
+A text of {} is {} mm high, less than {} mm	Высота текста {} равна {} мм, меньше {} мм
+A text of {} leaves the drawing area	Текст {} выходит за область чертежа
+A text of {} runs into the title block	Текст {} заходит на основную надпись
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с вращением в обе стороны и взаимно заблокированными контакторами: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трёхфазный двигатель с пуском в звезде и работой в треугольнике: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору листы отчётов
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трёхфазный двигатель с прямым включением: силовая цепь и цепь управления, рассчитанные по мощности двигателя, по выбору схема клемм, список соединений, список устройств и спецификация
@@ -313,6 +318,7 @@ Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Учебный класс
 Clear sky	Ясное небо
+Clearance between the texts on the pages	Зазор между текстами на страницах
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клиента {} закреплён за компьютером {} на этой стороне и за компьютером {} на другой: копия одной из этих двух веток должна выполнить resolve_client_clash перед слиянием
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клиента {} этой рабочей копии был отдан при разрешении конфликта: откройте проект заново
 Clip / snap-on	Защёлка
@@ -1037,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	Широта лежит �
 Lead time (days)	Срок поставки (дни)
 Leakage current	Ток утечки
 Leakage line	Дренажная линия
+Least height of the texts on the pages	Наименьшая высота текстов на страницах
 Left door leaf	Левая створка двери
 Left door leaf (front view)	Левая створка двери (вид спереди)
 Left side panel	Левая боковая стенка
@@ -1176,6 +1183,7 @@ Minimum ambient temperature	Минимальная температура окр
 Minimum bending radius	Минимальный радиус изгиба
 Minimum clearance	Минимальное расстояние
 Minimum conductor cross-section	Минимальное сечение проводника
+Minimum height of the texts on the pages	Минимальная высота текстов на страницах
 Minimum operating temperature	Минимальная рабочая температура
 Minute	Минута
 Mirror contacts	Зеркальные контакты
@@ -1298,6 +1306,7 @@ No pin {} on plug {}	Нет контакта {} на штекере {}
 No plugs	Нет разъёмов
 No reference drawing {} on the page	Нет опорного чертежа {} на странице
 No report block at or below {}	Нет блока отчётов на уровне {} или ниже
+No revision style with the ID {}	Нет стиля ревизии с ID {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
@@ -2048,6 +2057,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Прям�
 Strain relief	Разгрузка от натяжения
 Stretched	Растянуто
 Strip (mm)	Зачистка (мм)
+Strip element {}	Элемент клеммной колодки {}
+Strip elements	Элементы клеммной колодки
 Strip {} already has {} spare terminals	У клеммной колодки {} уже {} резервных клемм
 Stripping from (mm)	Зачистка, начало (мм)
 Stripping to (mm)	Зачистка, конец (мм)
@@ -2145,6 +2156,7 @@ Terminal of the motor circuit	Клемма цепи двигателя
 Terminal parts	Артикулы наконечников
 Terminal strip data of {} without terminals	Данные клеммной колодки {} без клемм
 Terminal strip overview	Обзор клеммных колодок
+Terminal strip {}	Клеммная колодка {}
 Terminal strips and PLC addresses	Клеммники и адреса ПЛК
 Terminal {}	Клемма {}
 Terminal, square (CH)	Клемма, квадратная (CH)
@@ -2152,6 +2164,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Tessellation quality of imported 3D models	Качество тесселяции импортированных 3D-моделей
 Text file	Текстовый файл
+Text sizes are heights of the capitals (ISO 3098)	Размеры текстов являются высотами прописных букв (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексты дополнительных размещений удалены, так как у их функций другие: {}
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
@@ -2766,6 +2779,7 @@ yellow	жёлтый
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
 {} takes a colour written #rrggbb, not {}	{} принимает цвет в виде #rrggbb, а не {}
+{} takes a number from {} to {}	{} принимает число от {} до {}
 {} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}

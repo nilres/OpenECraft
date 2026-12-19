@@ -81,6 +81,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
   Hilfsfunktionen eines Betriebsmittels, nach den Objekten ihres Befunds akzeptierte Meldungen), das OpenECraft 0.1.6 und älter nicht öffnen
   kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
+  Die Formate nach 11 tragen das Datum ihrer Version: Antworten geben ein gezähltes Format
+  als Zahl und ein datiertes als sein Datum an (`"from": "2026.12.18"`), und sein Original
+  wird als `<file>.format2026.12.18.bak` aufbewahrt.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
@@ -194,7 +197,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   wieder öffnen lassen, auf der zuletzt gezeigten Seite mit den damals offenen Dialogen
   (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
-  oben; weitere des Einstellungsdialogs folgen. `project.active_representation_types` nennt die Darstellungsarten, die das
+  oben; weitere des Einstellungsdialogs folgen. `project.min_text_height_floor`,
+  `project.min_text_height` und `project.text_clearance` sind die Grenzen der Prüfung
+  `readability` in mm (0 bis 20): die kleinste Höhe der Großbuchstaben (1 ohne Wert, darunter
+  ein Fehler), die Mindesthöhe (1,8 ohne Wert, darunter eine Warnung) und der Abstand zwischen
+  den Texten zweier Elemente (0); `check_settings` zeigt sie. `upgrade_text_heights` übernimmt die Textgrößen eines Projekts,
+  das angelegt wurde, bevor sie Höhen der Großbuchstaben waren (`open_project` sagt es). `project.active_representation_types` nennt die Darstellungsarten, die das
   Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
   alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
   `move_placement` platzieren, und eine Prüfung meldet die schon gezeichneten. Im Browser zählen nur

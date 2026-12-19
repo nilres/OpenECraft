@@ -129,7 +129,9 @@ de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`) (#796).
 et douille (paire accouplée, deux points de connexion), broche mâle et douille femelle
 (un chacune) ; repère = connecteur (`-X10`), désignation = broche. Les broches mâles et
 femelles de même désignation sont accouplées : le potentiel passe, les deux côtés sont
-des liaisons distinctes (numéros de fils, câbles). Les broches sont numérotées par
+des liaisons distinctes (numéros de fils, câbles). Un connecteur peut être couplé à un contre-connecteur d'un autre repère (`couple_plugs`, `uncouple_plugs` ; `get_plug`
+nomme le contre-connecteur) : leurs broches de même désignation sont accouplées de la même façon, et la vérification
+signale un contre-connecteur qui n'est pas un connecteur, qui n'existe plus ou qui n'est pas couplé en retour. Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
 connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le
