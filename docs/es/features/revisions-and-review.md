@@ -12,6 +12,12 @@ las páginas con un triángulo de revisión y se recogen en el *Resumen de revis
 elementos modificados indican las propiedades modificadas con el valor antiguo y el nuevo
 (`Device tag: -K1 › -K2; Position`).
 
+El comando `revision_changes` (línea de comandos, MCP, la pestaña Plugins) enumera los
+cambios desde cualquier revisión, elegida por su nombre, no solo desde la última liberada: los
+elementos modificados de cada página y, para una revisión liberada por esta versión o una
+posterior, los dispositivos, regletas, conectores, cables, artículos y ajustes modificados,
+comparados con el proyecto que guardó su liberación.
+
 Un cambio que modificaría páginas liberadas (renombrar un dispositivo o un cable, un
 identificador de la estructura, una celda de una tabla, un símbolo en una página, los códigos
 de letras) no se rechaza sin más: el editor indica qué páginas están liberadas y ofrece iniciar

@@ -173,3 +173,19 @@ fn the_revision_marks_compare_drawings_by_hash() {
         assert_eq!(source.loads.load(Ordering::SeqCst), 1, "{name}: the changed drawing is loaded once");
     }
 }
+
+/// The changes since an older revision load no drawing that equals that revision's either.
+#[test]
+fn the_changes_since_an_older_revision_load_no_drawing_equal_to_it() {
+    for prj in released() {
+        let name = prj.info.name.clone();
+        let mut two = prj.clone();
+        let first = revision::last_released_index(&two).unwrap();
+        revision::create(&mut two, "ZZ", "2026-12-19", "ann", "later", false);
+        let source = Held::of(&two);
+        let same = on_disk(&two, source.clone());
+        assert!(revision::pending_since(&same, first).is_empty(), "{name}");
+        assert!(revision::pending_since(&same, revision::last_released_index(&same).unwrap()).is_empty(), "{name}");
+        assert_eq!(source.loads.load(Ordering::SeqCst), 0, "{name}");
+    }
+}

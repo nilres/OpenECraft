@@ -13,6 +13,12 @@ mit einem Revisionsdreieck markiert und in der *Revisionsübersicht* ausgewertet
 geänderte Elemente nennen die geänderten Eigenschaften mit altem und neuem Wert
 (`Device tag: -K1 › -K2; Position`).
 
+Der Befehl `revision_changes` (Kommandozeile, MCP, die Registerkarte Plugins) listet die
+Änderungen seit einer beliebigen, über ihren Namen gewählten Revision auf, nicht nur seit der
+letzten freigegebenen: die geänderten Elemente jeder Seite und, für eine Revision, die diese
+oder eine spätere Version freigegeben hat, die geänderten Geräte, Klemmleisten, Stecker, Kabel,
+Artikel und Einstellungen, verglichen mit dem Projekt, das ihre Freigabe gespeichert hat.
+
 Eine Änderung, die freigegebene Seiten ändern würde (Umbenennen eines Geräts oder Kabels, einer
 Kennung der Struktur, eine Tabellenzelle, ein Symbol auf einer Seite, die Buchstabencodes), wird
 nicht einfach abgelehnt: Der Editor nennt die freigegebenen Seiten und bietet an, die nächste

@@ -73,6 +73,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| compare_projects(c.project(), a),
     },
     CtxSpec {
+        name: "revision_changes",
+        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision whose release stored the project, the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
+        params: &[optional("revision", Kind::Str, tr_const!("Name of the revision; the last released one when left out"))],
+        run: |c, a| revision_changes(c.project(), a),
+    },
+    CtxSpec {
         name: "verify_incoming",
         help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
         params: &[
@@ -222,6 +228,23 @@ fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
     let mut out = changes_json(prj, &other, &changes(&other, prj));
     out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
     Ok(out)
+}
+
+fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let i = match a.str("revision").map(str::trim).filter(|r| !r.is_empty()) {
+        Some(name) => revision::by_name(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)))?,
+        None => revision::last_released_index(prj).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("No revision is released yet").to_string()))?,
+    };
+    let pages: Vec<Value> = revision::pending_since(prj, i)
+        .iter()
+        .flat_map(|pc| {
+            pc.changes.iter().map(|c| json!({ "page": pc.name, "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.what, "id": c.id, "label": c.label, "details": c.details_text() }))
+        })
+        .collect();
+    let whole = openecraft_core::compare::release_baseline(prj, i).map(|b| b.project.0.clone());
+    let objects = whole.as_ref().map(|old| changes_json(prj, old, &openecraft_core::compare::since_revision(prj, i)));
+    Ok(json!({ "revision": prj.revisions[i].name, "pages": pages, "objects": objects, "project_at_release": whole.is_some() }))
 }
 
 fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {

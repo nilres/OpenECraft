@@ -55,7 +55,8 @@ fn the_records_of_a_folder_name_their_snapshots_and_fill_again() {
     assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
     let baseline = files.iter().find(|(name, _)| name.starts_with("data/baselines/") && !name.ends_with("order.json")).unwrap().1;
     let baseline = String::from_utf8(baseline.clone()).unwrap();
-    assert!(baseline.contains("\"snapshot\"") && !baseline.contains("\"project\""), "{baseline}");
+    // The baseline of the release is the snapshot of its revision.
+    assert!(baseline.contains("\"revision\": \"A\"") && !baseline.contains("\"snapshot\"") && !baseline.contains("\"project\""), "{baseline}");
     // Folded again: the snapshots are known, nothing is taken.
     let mut again = super::super::split(&prj).unwrap();
     assert!(fold(&prj, &mut again, &Files::new, &|name| on_disk.contains_key(name)).unwrap().is_empty());
@@ -65,7 +66,26 @@ fn the_records_of_a_folder_name_their_snapshots_and_fill_again() {
     fill(&mut read, &reader(&on_disk), &join);
     assert_eq!(read.revisions[0].pages, prj.revisions[0].pages);
     assert!(*read.baselines[0].project.0 == *prj.baselines[0].project.0);
-    assert!(!read.revisions[0].snapshot.is_empty() && !read.baselines[0].snapshot.is_empty());
+    assert!(!read.revisions[0].snapshot.is_empty());
+}
+
+#[test]
+fn a_revision_and_its_release_baseline_part_when_their_pages_differ() {
+    let mut prj = released(demo_project());
+    let page = Page::new(prj.new_id(), "99", "added later", crate::model::PageKind::Schematic);
+    prj.pages.push(page.clone());
+    crate::revision::start_next(&mut prj, &[page.id], "2026-12-19", "ann").unwrap();
+    assert_eq!(prj.revisions[0].pages.0.len(), prj.baselines[0].project.0.pages.len() + 1);
+    let mut files = super::super::split(&prj).unwrap();
+    let taken = fold(&prj, &mut files, &Files::new, &|_| false).unwrap();
+    let baseline = files.iter().find(|(name, _)| name.starts_with("data/baselines/") && !name.ends_with("order.json")).unwrap().1;
+    assert!(String::from_utf8_lossy(baseline).contains("\"snapshot\""), "the baseline keeps a snapshot of its own");
+    let mut on_disk = files.clone();
+    on_disk.extend(taken);
+    let mut read = join(&files).unwrap();
+    fill(&mut read, &reader(&on_disk), &join);
+    assert_eq!(read.revisions[0].pages, prj.revisions[0].pages);
+    assert!(*read.baselines[0].project.0 == *prj.baselines[0].project.0);
 }
 
 #[test]
