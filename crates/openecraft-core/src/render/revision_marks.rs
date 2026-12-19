@@ -37,11 +37,6 @@ pub fn classify(c: &revision::Change) -> (Change, Object) {
     (change, object)
 }
 
-/// The style draws changes in a colour of their own.
-pub fn colours(style: &RevisionStyle) -> bool {
-    style.rules.values().any(|r| r.mark.color.is_some() || r.objects.values().any(|m| m.color.is_some()))
-}
-
 /// What a changed item is drawn with: the mark of its kind of object, and for a symbol that of
 /// its property texts.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -164,13 +159,16 @@ pub fn draw_deleted_and_clouds(d: &mut dyn Draw, prj: &Project, idx: &Index, an:
     if !deleted.is_empty() || !deleted_clouds.is_empty() {
         let page_id = prj.pages[page_i].id;
         if let Some(old) = revision::marked_index(prj).map(|i| &prj.revisions[i]).and_then(|r| r.pages.0.iter().find(|pg| pg.id == page_id)) {
-            // The page of the revision alone, without the device index (cross references) of today's pages.
+            // The page of the revision alone, without the device index (cross references) and the
+            // connections of today's pages: their page numbers are not those of `was`.
             let mut was = prj.without_pages();
             was.pages.push(old.clone());
             let mut ids: HashMap<u64, Mark> = deleted_clouds.clone();
             ids.extend(deleted.iter().map(|(id, m)| (*id, m.clone())));
             let mut pick = Pick::new(Some(d), &ids, style.deleted, &deleted);
-            draw_sheet(&mut pick, &was, &Index::default(), an, 0, opts);
+            let none = crate::netlist::Netlist::default();
+            let alone = Opts { hide_cross_references: true, ..plain(opts) };
+            draw_sheet(&mut pick, &was, &Index::default(), (&none, &none), 0, &alone);
             let bounds = pick.finish();
             if style.deleted == Deleted::StruckThrough {
                 for (id, mark) in &deleted {
@@ -185,17 +183,20 @@ pub fn draw_deleted_and_clouds(d: &mut dyn Draw, prj: &Project, idx: &Index, an:
     }
     if !clouds.is_empty() {
         let mut pick = Pick::new(None, &clouds, Deleted::Hidden, &clouds);
-        draw_sheet(&mut pick, prj, idx, an, page_i, opts);
+        draw_sheet(&mut pick, prj, idx, (&an.netlist, &an.open), page_i, &plain(opts));
         let bounds = pick.finish();
         draw_clouds(d, &clouds, &bounds);
     }
 }
 
-/// The sheet of page `page_i` of `prj` without the marks of the comparison, the selection and the
-/// highlights of the editor.
-fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
-    let plain = Opts { screen: opts.screen, hide_drawing: opts.hide_drawing, ..Opts::default() };
-    prj.pages[page_i].with_graphics(|g| super::draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, &plain, &[], (!plain.hide_drawing).then_some(g)));
+/// `opts` without the marks of the comparison, the selection and the highlights of the editor.
+fn plain(opts: &Opts) -> Opts {
+    Opts { screen: opts.screen, hide_drawing: opts.hide_drawing, ..Opts::default() }
+}
+
+/// The sheet of page `page_i` of `prj` drawn with the connections `nets` (all, open) as `opts` say.
+fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&crate::netlist::Netlist, &crate::netlist::Netlist), page_i: usize, opts: &Opts) {
+    prj.pages[page_i].with_graphics(|g| super::draw_sheet_drawn(d, prj, idx, nets, page_i, opts, &[], (!opts.hide_drawing).then_some(g)));
 }
 
 fn draw_clouds(d: &mut dyn Draw, marks: &HashMap<u64, Mark>, bounds: &HashMap<u64, R>) {

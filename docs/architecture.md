@@ -70,8 +70,9 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
 - `openecraft-view` holds the read-only views of a project that the editor and the
   project server's web page both show: the pages grouped by structure, the devices
   grouped by structure with their places, the icons of the page kinds and the
-  serializable `ProjectView` the web page reads. The editor's navigator draws them with
-  egui; nothing in it depends on a window. It also evaluates view definitions
+  serializable `ProjectView` the web page reads (its devices from the shipped view
+  `devices_by_structure`). The editor's navigator draws them with egui; nothing in it
+  depends on a window. It also evaluates view definitions
   (`forms::ViewDef`: built-in, of plugins, of the project) to rows and trees and holds the
   built-in ones (`shipped`); `openecraft-api` registers these and runs views for the
   command line and the MCP server.

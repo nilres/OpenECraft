@@ -193,7 +193,9 @@ the project (one of the same name is replaced, the name of a built-in view is re
 one; the project folder keeps each in a file of its own. `list_views` lists all views, and `run_view` shows one
 group of a view, also of one given as JSON without storing it: the groups below it with their number of objects and
 the objects directly in it. The `path` of a group, given as `group`, shows that group; `inputs` and `work_area`
-narrow the view. The navigators of the editor do not use these definitions yet.
+narrow the view. The Pages pane draws the built-in views `pages` and `pages_by_structure`, which group the
+pages by `section`, `page_tree` and `panel_layout`; the other navigators of the editor do not use these definitions
+yet.
 **Graphical forms**: a report form of the terminal, cable or plug diagram or the PLC
 assignment can switch to its graphical form – the strip drawn with a box per terminal (levels marked), end
 brackets and end plates, jumper bridges and the external and internal targets with

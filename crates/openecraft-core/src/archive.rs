@@ -28,8 +28,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// view definitions (folder layout 15), which version 9 would read without them; 11 the snapshots
 /// of the revisions and baselines in `revisions/` (folder layout 16), whose records version 10 would
 /// read without their pages and projects; 12 those of the revision styles (folder layout 17), which
-/// version 11 would read without them; 13 the release baselines kept as the snapshots of their
-/// revisions (folder layout 18), which version 12 would read without their projects.
+/// version 11 would read without them; 13 the released revisions naming the snapshot of the
+/// whole project at release (folder layout 18), whose pages version 12 would read without their
+/// property rows.
 pub const ARCHIVE_VERSION: u32 = 13;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;

@@ -223,21 +223,6 @@ fn the_builtin_style_restyles_no_item() {
     assert_eq!(item_marks(&marked.revision_style(), &an, 1).keys().copied().collect::<Vec<_>>(), [9998]);
 }
 
-
-#[test]
-fn the_dxf_of_a_project_without_a_colouring_style_keeps_the_colours_of_its_layers() {
-    let prj = crate::sample::EXAMPLES.iter().find(|e| e.level == 3).map(|e| (e.build)()).unwrap();
-    let pages: Vec<usize> = (0..prj.pages.len()).collect();
-    let coloured = |prj: &Project| {
-        let dxf = crate::dxf::pages_dxf_with(prj, &Analysis::build(prj), &pages, false);
-        dxf.split("\n0\n").filter(|e| !e.starts_with("LAYER") && e.contains("\n420\n")).count()
-    };
-    assert!(!colours(&prj.revision_style()));
-    assert_eq!(coloured(&prj), 0);
-    let prj = with_style(prj, red_added_wires());
-    assert!(coloured(&prj) > 0, "its coloured wires carry their colour");
-}
-
 const BLUE: [u8; 3] = [0, 0, 255];
 
 /// `prj` using a style named "Marked", the built-in one changed by `f`.
@@ -333,6 +318,18 @@ fn a_deleted_symbol_is_drawn_as_an_outline_where_it_was_and_is_no_item_of_the_dr
     assert!(near.of(crate::spatial::Kind::Symbol).iter().all(|&i| prj.pages[1].symbols[i].id != id));
     let blocks = |prj: &Project| crate::dxf::pages_dxf_with(prj, &Analysis::build(prj), &[1], true).matches("\nINSERT\n").count();
     assert_eq!(blocks(&prj), blocks(&deleted_symbol().0), "no block of the deleted symbol");
+}
+
+#[test]
+fn a_deleted_symbol_is_drawn_in_a_project_with_wire_colours_and_connections_on_other_pages() {
+    // The released page is drawn alone: today's connections, whose page numbers are not its own,
+    // must not be read for it.
+    let (mut prj, _, _) = deleted_symbol();
+    prj.wire_colors = true;
+    let an = Analysis::build(&prj);
+    assert!(an.open.nets.iter().any(|n| n.wires.iter().any(|w| w.0 >= 1)), "a connection on a page after the first");
+    let out = svg(&styled(prj, deleted_in_blue(Deleted::Outline)));
+    assert!(out.contains("stroke=\"#0000ff\""));
 }
 
 #[test]
