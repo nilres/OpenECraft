@@ -35,7 +35,7 @@ manager](docs/agents/parts-manager.md), [egui, wgpu and axum](docs/agents/depend
 
 ## Documents
 
-[docs/CONTEXT.md](docs/CONTEXT.md) says which documents to read for a task and which to skip. Keep its three kinds
+[docs/README.md](docs/README.md#for-agents) says which documents to read for a task and which to skip. Keep these
 apart: today's code (`docs/architecture.md`, `docs/code-structure.md`), the target design the code is moving to
 (`docs/architecture/`, `docs/adr/`: mostly not built yet, check the code before assuming anything it names exists)
 and the plan (`docs/roadmap/`). `docs/archive/` holds finished plans: do not read it for current work.
