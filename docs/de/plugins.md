@@ -130,6 +130,17 @@ Parameter als Text und die Zeichen, die das Ziel annimmt. `export` nimmt es als 
 Zeichen dann als Parameter `charset` (das JSON von `accepts`; `interchange::charset_of`) und
 schreibt seine Namen in ihnen statt in seinen eigenen.
 
+Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
+`style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`
+(die Revision, seit der die Änderungen markiert werden; leer: die letzte freigegebene), die
+Parameter `openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Ein Exporter eines
+Rust-Plugins, der Seiten zeichnet, nimmt beide in seine Parameter auf und zeichnet über
+`exporters::marked`, das ihm eine Kopie des Projekts mit dieser Markierung gibt
+(`revision::set_marking`, das einen Namen ablehnt, den das Projekt nicht hat) und eine Analyse
+mit den Änderungen der Kopie (`Analysis::with_changes`); ohne sie bekommt er das Projekt und
+die Analyse, wie sie sind. Das Projekt und der Bildschirm ändern sich nie. Die Ergänzungen sind
+abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 `keywords` sind weitere Suchbegriffe des zuletzt hinzugefügten Berichts, nicht
 übersetzt: die Normen, denen er folgt, und andere Namen. Der Bereich *Berichte*,
 `list_reports` (`search`) und die Website finden einen Bericht über jedes Wort der Suche
@@ -386,6 +397,8 @@ Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steh
 
 Die Brücken einer Klemmleiste sind Verbindungen zwischen ihren Klemmen, `strips[].links` (Roadmap 2.21): jede hat die Enden `a` und `b` (`symbol`, die ID des Symbols der Klemme, und `point`, die ID ihres Anschlusspunkts, weggelassen für die ganze Klemme) und `kind` (`PlugIn`, `Saddle`, `Wire` oder `Busbar`, weggelassen für `PlugIn`). Durch Verbindungen verbundene Klemmen sind eine Brücke; die Nummer, die `get_strip` zeigt, wird in der Reihenfolge der Leiste 1 … n gezählt und nicht gespeichert. `strips[].jumpers` und `strips[].jumper_kinds` (Brücken nach Nummer) werden aus älteren Projekten und aus der Antwort eines Plugins gelesen und in Verbindungen umgewandelt. `API_VERSION` bleibt 2.
 
+Eine Revision hält das ganze Projekt ihrer Freigabe in `revisions[].project` (ohne Revisionen und Kommentierung), und ein von Hand gehaltener Stand des Projekts ist eine Revision mit dem `state` `checkpoint`, die keine Seiten sperrt und keinen Revisionsindex bekommt (#1178). `baselines` gibt es nicht mehr: Ein Projekt, mit dem ein Plugin mit `baselines` antwortet, bekommt sie in Revisionen umgewandelt. `API_VERSION` bleibt 2.
+
 Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
 zeigt: `{"Report": "terminal_diagram"}` (eine Auswertung mit ihrem Namen in
@@ -429,15 +442,15 @@ wortlos verloren geht. Ein Plugin in Rust sagt es mit `.without_project()` nach 
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):
 seine Anfragen erhalten `project` dann in der Engineering-Form, jede Seite ohne diese fünf Felder, auch die Seiten von
-`revisions` und `baselines` und die von `model_options` geparkten, sodass ein Projektordner, der die Zeichnung einer
+`revisions` und ihres `project` und die von `model_options` geparkten, sodass ein Projektordner, der die Zeichnung einer
 Seite erst liest, wenn sie gebraucht wird, für ihn keine liest. `"graphics": false` in `plugin.json` ist die Vorgabe
 jedes Eintrags des Plugins, auch seiner Bereiche, Berichtsschritte und Berichtsquelle, die kein eigenes `graphics`
 haben; ohne beides erhält ein Eintrag wie bisher das ganze Projekt. Eine Seite des Projekts, mit
 dem ein Befehl antwortet, behält die Zeichnung der mit ihrer `id` gesendeten Seite (geparkt oder nicht); eine unter
 einer neuen `id` geantwortete Seite ist eine neue Seite und behält keine, während die Seite der alten `id` mit ihrer
-Zeichnung gelöscht wird. Eine geantwortete Revision oder Baseline steht für die mit ihrem `name` gesendete (in ihrer
+Zeichnung gelöscht wird. Eine geantwortete Revision steht für die mit ihrem `name` gesendete (in ihrer
 Reihenfolge, wo Namen sich wiederholen), sonst, wenn umbenannt, für die nächste gesendete, die kein Name genommen hat;
-ihre Seiten behalten nur die Zeichnungen der Seiten dieser einen. Die Seiten einer Revision oder Baseline, die der
+ihre Seiten und die ihres `project` behalten nur die Zeichnungen der Seiten dieser einen. Die Seiten einer Revision, die der
 Befehl hinzufügt, behalten die des Projekts. Mit `"graphics": false` antwortet der Befehl seine Seiten ohne
 Zeichnungen, und eine Zeichnung für eine ohne Zeichnung gesendete Seite ist ein Fehler, da sie eine Zeichnung ersetzen
 würde, die das Plugin nie gesehen hat: Jede Seite wird ohne gesendet, also kann ein solcher Befehl einer vorhandenen
