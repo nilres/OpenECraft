@@ -29,11 +29,6 @@ pub struct Baseline {
     /// Last, where a save of a folder writes it (the merge driver compares in this order).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub snapshot: String,
-    /// The name of the revision whose release stored it (plan 3.19 PR 2); empty for one made by
-    /// hand and in files before. In a project folder of layout 18 the released revision names the
-    /// snapshot of the project and the record of the baseline holds neither project nor snapshot.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub revision: String,
 }
 
 /// Stored project. Shared, so that undo snapshots stay cheap.
