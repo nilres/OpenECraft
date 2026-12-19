@@ -434,7 +434,6 @@ Change project properties of the selected projects	Modifica le proprietà di pro
 Change request	Richiesta di modifica
 Change requests	Richieste di modifica
 Change requests (CSV, JSON)	Richieste di modifica (CSV, JSON)
-Changed	Modificato
 Changed against the frozen routes:	Modificato rispetto ai percorsi congelati:
 Changed by another user before you got the lock	Modificato da un altro utente prima che tu ottenessi il blocco
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Modificato nel frattempo da un altro utente: {}. La tua versione resta nel pannello Server di progetto.
@@ -2102,7 +2101,6 @@ Orbit direction	Direzione di rotazione
 Orbit the 3D view	Ruotare la vista 3D
 Order	Ordine
 Ordinary cable	Cavo normale
-Origin	Origine
 Origin of the plant	Origine dell'impianto
 Origin x	Origine x
 Origin y	Origine y
@@ -3513,7 +3511,6 @@ Use for all pages	Usa per tutte le pagine
 Use key	Usa chiave
 Use the project's list	Usa l'elenco del progetto
 Use the title bar of the system	Usa la barra del titolo del sistema
-Used	Utilizzato
 Used by {} pages	Utilizzata da {} pagine
 Used on {} of {} pages	Utilizzato in {} di {} pagine
 User / group	Utente / gruppo

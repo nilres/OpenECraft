@@ -118,6 +118,7 @@ Centred	Keskitetty
 Certificates	Sertifikaatit
 Change	Muutos
 Change nothing: run the commands on a copy and answer with the changes they would make to each object	Älä muuta mitään: suorita komennot kopiolla ja vastaa muutoksilla, jotka ne tekisivät kullekin kohteelle
+Changed	Muutettu
 Changing the data or the results afterwards takes the signature away.	Tietojen tai tulosten muuttaminen jälkikäteen poistaa allekirjoituksen.
 Channel	Kanava
 Channel designation	Kanavan merkintä
@@ -263,6 +264,7 @@ Drive: device type	Taajuusmuuttaja: laitetyyppi
 Drives	Käytöt
 EMC clearance	EMC-etäisyys
 EPLAN macro	EPLAN-makro
+EPLAN symbol libraries	EPLAN-symbolikirjastot
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
 ERP number	ERP-numero
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
@@ -675,6 +677,7 @@ Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
 Orientation	Suunta
+Origin	Alkuperä
 Other	Muu
 Other aspect	Muu aspekti
 Out of date	Vanhentunut
@@ -1156,6 +1159,7 @@ Update	Päivitä
 Upload	Lataa palvelimelle
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
+Used	Käytetty
 User	Käyttäjä
 User name	Käyttäjänimi
 Users	Käyttäjät

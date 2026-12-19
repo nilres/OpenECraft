@@ -91,6 +91,7 @@ Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
 Change	Wijziging
+Changed	Gewijzigd
 Changing the data or the results afterwards takes the signature away.	Wijzigen van de gegevens of resultaten achteraf trekt de handtekening in.
 Channel	Kanaal
 Characteristic	Karakteristiek
@@ -572,6 +573,7 @@ Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
 Orientation	Oriëntatie
+Origin	Herkomst
 Other	Overig
 Other aspect	Ander aspect
 Outer diameter	Buitendiameter
@@ -991,6 +993,7 @@ Update	Bijwerken
 Upload	Uploaden
 Uploading {}…	{} uploaden…
 Use	Gebruik
+Used	Gebruikt
 User	Gebruiker
 User name	Gebruikersnaam
 Users	Gebruikers
