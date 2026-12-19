@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Вбудований звіт, наприклад device_list
 Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
+Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
 CNC operations	Операції ЧПК
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Перейменовує пристрі�
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
+Renames the bus system	Перейменовує шинну систему
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна

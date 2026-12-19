@@ -117,6 +117,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	組み込みのレポート (例: device_list)
 Bus system name	バスシステム名
 Bus system name, e.g. PN/IE_1	バスシステム名 (例: PN/IE_1)
+Bus system {} exists already	バスシステム {} は既に存在します
 Busbar machine program (CSV)	ブスバー加工機プログラム (CSV)
 CNC operations	CNC 工程
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	ドリル・フライス・パンチングマシン用 CNC プログラム、銅バーの曲げ加工、エンクロージャーコンフィギュレーター、製造への引き渡し、製造フィードバック
@@ -1155,6 +1156,7 @@ Renames a device with all its functions	デバイスの名前をすべての機�
 Renames a layer together with the layer of its items	レイヤーの名前を変更し、そのアイテムのレイヤーも変更します
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	プロジェクト全体で構造識別子の名前を変更します: ページ、デバイス、ケーブル、定義、作業領域
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	プロジェクトの表題欄の名前を変更します。それを選んだページ、ページテンプレート、図枠、ページタイプも変わります
+Renames the bus system	バスシステムの名前を変更します
 Renames the station	ステーションの名前を変更します
 Repair the repairable findings	修復可能な検出事項を修復
 Replacement	置換テキスト

@@ -147,7 +147,12 @@ impl App {
                         }
                     });
                     ui.label(tr("Bus system"));
-                    combo(ui, "plcnet", &mut st.network, &networks, 140.0);
+                    let mut net = self.session.prj.plc.bus_name(st.bus).to_string();
+                    combo(ui, "plcnet", &mut net, &networks, 140.0);
+                    if net != self.session.prj.plc.bus_name(st.bus) {
+                        st.bus = self.session.prj.plc.bus_id(&net);
+                        st.network_name.clear();
+                    }
                     ui.end_row();
                     ui.label(tr("IP / bus address"));
                     ui.add(egui::TextEdit::singleline(&mut st.address).desired_width(120.0));
@@ -312,7 +317,7 @@ impl App {
                     }
                     ui.end_row();
                     for (i, c) in self.session.prj.plc.connections.iter().enumerate() {
-                        ui.label(&c.network);
+                        ui.label(self.session.prj.plc.bus_name(c.bus));
                         ui.label(c.a.to_string());
                         ui.label(c.b.to_string());
                         ui.label(&c.cable);
@@ -356,8 +361,8 @@ impl App {
     fn plc_topology(&self, ui: &mut egui::Ui) {
         let hw = &self.session.prj.plc;
         let (box_w, box_h, gap, row_h) = (130.0, 54.0, 50.0, 110.0);
-        let mut rows: Vec<(String, Vec<&Station>)> = hw.networks.iter().map(|n| (format!("{} ({})", n.name, n.kind.title()), hw.stations.iter().filter(|s| s.network == n.name).collect())).collect();
-        let loose: Vec<&Station> = hw.stations.iter().filter(|s| hw.network(&s.network).is_none()).collect();
+        let mut rows: Vec<(String, Vec<&Station>)> = hw.networks.iter().map(|n| (format!("{} ({})", n.name, n.kind.title()), hw.stations.iter().filter(|s| s.bus == n.id).collect())).collect();
+        let loose: Vec<&Station> = hw.stations.iter().filter(|s| hw.bus(s.bus).is_none()).collect();
         if !loose.is_empty() {
             rows.push((tr("Without bus system").to_string(), loose));
         }
@@ -507,7 +512,13 @@ impl App {
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();
-                self.plc_step("set_bus_system", |hw, _| hw.networks.push(BusSystem { name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() }));
+                // The ID is taken in the same step, so that undo gives it back.
+                _ = self.session.edit_typed(Origin::Editor, "set_bus_system", |prj| {
+                    let (id, next) = prj.peek_id();
+                    let mut hw = prj.plc.clone();
+                    hw.networks.push(BusSystem { id, name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() });
+                    Ok(vec![TypedOp::set_field(FieldValue::next_id(prj.next_id), FieldValue::next_id(next)), plc_op(&prj.plc, hw)])
+                });
             }
             Action::RemoveNetwork(name) => self.plc_step("set_bus_system", |hw, _| hw.remove_network(&name)),
             Action::Connect => {

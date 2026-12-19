@@ -65,9 +65,17 @@ fn hardware_is_configured_and_changed() {
     let cable = hw["connections"][0]["cable"].as_str().unwrap().to_string();
     let bus = hw["bus_cables"].as_array().unwrap().iter().find(|c| c["cable"] == cable.as_str()).unwrap();
     assert_eq!((bus["bus"].as_str(), bus["connections"].as_u64()), (Some("profinet"), Some(1)));
+    // Stations and connections refer to the bus system by ID: a rename changes only its name.
+    let hw = run(&mut s, "set_bus_system", json!({ "name": "BUS_1", "new_name": "PN/IE_1" })).unwrap();
+    assert_eq!((hw["stations"][1]["network"].as_str(), hw["connections"][0]["network"].as_str()), (Some("PN/IE_1"), Some("PN/IE_1")));
+    assert_eq!(hw["problems"], json!([]));
+    run(&mut s, "set_bus_system", json!({ "name": "BUS_2" })).unwrap();
+    assert!(run(&mut s, "set_bus_system", json!({ "name": "BUS_2", "new_name": "PN/IE_1" })).unwrap_err().contains("exists already"));
+    assert!(run(&mut s, "set_station", json!({ "name": "ET1", "network": "NONE" })).unwrap_err().contains("No bus system"));
+    run(&mut s, "set_bus_system", json!({ "name": "BUS_2", "remove": true })).unwrap();
     run(&mut s, "disconnect_port", json!({ "port": "ET1:X1 P1" })).unwrap();
     assert!(run(&mut s, "disconnect_port", json!({ "port": "ET1:X1 P1" })).is_err());
-    let hw = run(&mut s, "set_bus_system", json!({ "name": "BUS_1", "remove": true })).unwrap();
+    let hw = run(&mut s, "set_bus_system", json!({ "name": "PN/IE_1", "remove": true })).unwrap();
     assert_eq!(hw["bus_systems"], json!([]));
     let hw = run(&mut s, "remove_station", json!({ "name": "ET1" })).unwrap();
     assert_eq!(hw["unassigned_cards"], json!(["-A2"]));

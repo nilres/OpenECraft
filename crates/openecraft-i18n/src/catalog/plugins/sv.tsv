@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Inbyggd rapport, t.ex. device_list
 Bus system name	Bussystemets namn
 Bus system name, e.g. PN/IE_1	Bussystemets namn, t.ex. PN/IE_1
+Bus system {} exists already	Bussystemet {} finns redan
 Busbar machine program (CSV)	Program för skenbearbetningsmaskin (CSV)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-program för borr-, fräs- och stansmaskiner, bockning av kopparskenor, kapslingskonfigurator, överlämning till produktionen och återkoppling från produktionen
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Byter namn på en apparat med alla dess 
 Renames a layer together with the layer of its items	Byter namn på ett lager tillsammans med lagret för dess objekt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den följer med
+Renames the bus system	Byter namn på bussystemet
 Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning

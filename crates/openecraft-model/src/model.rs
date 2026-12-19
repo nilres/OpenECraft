@@ -3954,10 +3954,16 @@ impl Project {
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
     /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
-        let id = crate::objectid::make(self.client, self.next_id);
-        self.next_id += 1;
+        let (id, next) = self.peek_id();
+        self.next_id = next;
         id
+    }
+
+    /// The ID [`Project::new_id`] gives next and the counter after it, for an edit that
+    /// builds its ops from the project without changing it.
+    pub fn peek_id(&self) -> (u64, u64) {
+        let n = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
+        (crate::objectid::make(self.client, n), n + 1)
     }
 
     /// In a project template, a text holding a placeholder `{NAME}` of its parameters
@@ -4042,7 +4048,9 @@ impl Project {
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        if tags || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
+        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
+        if tags || buses || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4109,6 +4117,7 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
+                self.upgrade_bus_ids();
                 let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
                 self.property_db.assign_ids_above(self.client, floor);
             });
@@ -4138,6 +4147,29 @@ impl Project {
             pg.bind_points();
             pg.symbols.iter_mut().for_each(migrate);
         }
+    }
+
+    /// Gives the bus systems of older files their hidden IDs and resolves the names that stations
+    /// and connections refer to them by (roadmap 2.30 PR 1); a baseline takes the IDs of the
+    /// bus systems of the same name here, so that it still equals what it was taken of.
+    fn upgrade_bus_ids(&mut self) {
+        for i in 0..self.plc.networks.len() {
+            if self.plc.networks[i].id == 0 {
+                self.plc.networks[i].id = self.new_id();
+            }
+        }
+        let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+        self.plc.resolve_bus_names(|name| ids.get(name).copied());
+        let mut baselines = std::mem::take(&mut self.baselines);
+        for b in baselines.iter_mut().filter(|b| b.project.0.plc.networks.iter().any(|n| n.id == 0)) {
+            let hw = &mut std::sync::Arc::make_mut(&mut b.project.0).plc;
+            for n in hw.networks.iter_mut().filter(|n| n.id == 0) {
+                n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            let own: BTreeMap<String, u64> = hw.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+            hw.resolve_bus_names(|name| own.get(name).copied());
+        }
+        self.baselines = baselines;
     }
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their
