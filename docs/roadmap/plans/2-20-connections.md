@@ -86,7 +86,7 @@ reconnected to another pin.
    whole open net. `NumberPer::Wire` splits stay as `wirenum::units` defines them. Per-pair targeting on untraced
    nets is F06.5 (open question 1).
 7. **Value precedence**, strongest first: definition point, legacy wire field (until PR 4 removes the writers),
-   cable definition line, connection class, potential, project setting. This prepends the point to
+   cable definition line, connection class, potential, project setting. *(Amended 2026-12-19, [D-W1](../decisions.md#d-w1): the class is a field of the point, referenced by ID, just below the point's own value; see decision 13.)* This prepends the point to
    `potentials::props_at`. With several points on one connection the point nearer the source end `a` wins, the
    lowest point ID on an untraced net, and `conflicting_definition_points` reports it.
 8. **One read funnel, proven equal before it flips.** All readers go through one function (`conndef::effective`,
@@ -108,6 +108,8 @@ reconnected to another pin.
     `connection_sources`, `frozen` / `controls` / `laying`) move to `ConnectionKey` in the items that own them
     (2.27, 2.29, 2.42). Hose numbers stay on `Wire` (open question 5). Removing the number fields from `Wire` is a
     later format change.
+
+13. **Drawn wires embed their point** (ADR 0009 amendment, [D-W1](../decisions.md#d-w1), [#643](https://github.com/nilres/OpenECraft/issues/643)). Autoconnect lines keep placed points. A drawn wire carries the point data as an embedded `ConnDef` read by `conndef::effective` and written by `conndef::set_values`; it never also gets a placed point. Several segments of one connection: the segment nearer the source wins, `conflicting_definition_points` reports differences. On load the hidden points of format 11 (PR 4, #1014) are copied into their wire and removed. The connection class and its overrides ride on the same point, by class ID. Opens before the class slice: #1059 (values from points), open question 1, and numbering per class as a rule of F25.3 (#1062).
 
 ## Pull requests
 

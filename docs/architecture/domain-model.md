@@ -157,6 +157,8 @@ Resolves [AG-02](../roadmap/decisions.md#d-ag02): as in EPLAN, a connection is g
 
 **Invariants.** *Rejected:* `t` outside 0 to 1; a point on a line that does not exist. *Checked:* a point beside no line, two points setting the same property on one connection, a bundle point with no connection below it.
 
+**Drawn wires and classes** ([ADR 0009 amendment](../adr/0009-connections-on-definition-points.md#amendment-2026-12-19-drawn-wires-embed-their-point), [D-W1](../roadmap/decisions.md#d-w1)). On pages whose type has `autoconnect` the data stays on a placed definition point. A drawn wire carries the same data as an embedded point and is read and written through the same functions, so it never has a placed point as well. A connection class (colour, cross-section, optional part, line look, numbering group) is referenced from a point by ID; the order is project < potential < signal < net < the point's class < the point's own value.
+
 ## Compound devices
 
 Resolves [AG-03](coverage.md#ag-03-compound-devices-terminal-strips-multi-level-and-distributed-terminals-jumpers-plugs).
