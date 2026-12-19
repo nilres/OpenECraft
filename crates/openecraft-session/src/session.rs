@@ -999,7 +999,7 @@ impl Session {
 
     /// The format the project's file or folder has on the disk when saving raises it to the newest
     /// file format, which the user has not agreed to yet ([`openecraft_core::store::raised_from`]).
-    pub fn raised_from(&self) -> Option<u32> {
+    pub fn raised_from(&self) -> Option<openecraft_core::model::FileFormat> {
         let path = self.file_name.as_deref().filter(|_| !self.raise.agreed)?;
         openecraft_core::store::raised_from(&*self.file_system(), std::path::Path::new(path), &self.prj)
     }

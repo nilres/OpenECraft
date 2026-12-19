@@ -45,7 +45,7 @@ use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
 use crate::model::structure_refs::{self, Rows};
-use crate::model::{Page, Project};
+use crate::model::{FileFormat, Page, Project};
 use crate::objectid;
 use graphics::Graphics;
 use openecraft_i18n::{tr, tr_fmt};
@@ -347,12 +347,13 @@ pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
 }
 
 /// The file format an index names (none: it cannot be read).
-pub fn index_format(index: &[u8]) -> Option<u32> {
+pub fn index_format(index: &[u8]) -> Option<FileFormat> {
     head(Some(index)).map(|(_, format)| format)
 }
 
-/// The layout and the format an index names (none: it cannot be read).
-fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
+/// The layout and the format an index names (none: it cannot be read). A `format` that
+/// names no format counts as newer than every one.
+fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
@@ -362,10 +363,11 @@ fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct HeadProject {
-        format: u32,
+        format: Option<serde_json::Value>,
     }
     let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
-    Some((head.layout, head.project.format))
+    let format = head.project.format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)));
+    Some((head.layout, format))
 }
 
 /// The files of the project.

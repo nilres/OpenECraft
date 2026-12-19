@@ -52,7 +52,7 @@ fn the_same_embedded_file_is_archived_once() {
 fn page_aspects_are_written_only_when_used() {
     let mut prj = demo_project();
     let plain = prj.to_json();
-    assert!(plain.contains(&format!("\"format\": {NEWEST_FORMAT},")));
+    assert!(plain.contains(&format!("\"format\": {},", NEWEST_FORMAT.number())));
     for key in ["designation", "page_aspects", "page_tree", "page_numbers"] {
         assert!(!plain.contains(&format!("\"{key}\"")), "{key} in a file without page aspects");
     }
@@ -60,7 +60,7 @@ fn page_aspects_are_written_only_when_used() {
     prj.structures.page_tree = vec!["document".into()];
     prj.structures.page_numbers = openecraft_core::structure::PageNumbers::PerDesignation;
     let text = prj.to_json();
-    assert!(text.starts_with(&format!("{{\n  \"format\": {NEWEST_FORMAT},")), "{}", &text[..40]);
+    assert!(text.starts_with(&format!("{{\n  \"format\": {},", NEWEST_FORMAT.number())), "{}", &text[..40]);
     let (back, conv) = convert(&text).unwrap();
     assert!(!conv.converted() && conv.message().is_none());
     assert_eq!((back.format, back.pages[1].designation["document"].as_str()), (NEWEST_FORMAT, "EFS"));

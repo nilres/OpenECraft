@@ -391,7 +391,7 @@ impl Session {
     }
 
     /// The format of the file of the project at `target` when writing it raises that to the newest one.
-    fn raised_from(&self, target: &Path) -> Option<u32> {
+    fn raised_from(&self, target: &Path) -> Option<openecraft_core::model::FileFormat> {
         self.path.as_deref().filter(|p| same_file(p, target))?;
         openecraft_core::store::raised_from(&openecraft_core::fsys::Native, target, self.project.as_ref()?)
     }
@@ -978,7 +978,7 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
 }
 
 /// Why the project at `path`, of the format `from`, is not written in the newest one.
-fn not_raised(path: &Path, from: u32) -> String {
+fn not_raised(path: &Path, from: openecraft_core::model::FileFormat) -> String {
     tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, openecraft_core::model::NEWEST_FORMAT)
 }
 

@@ -172,7 +172,7 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
     let conv = s.open_as(a.req("path"), if a.flag("upgrade") { Upgrade::Agreed } else { Upgrade::Ask })?;
     let mut out = summary(s)?;
-    out["format"] = json!(conv.from);
+    out["format"] = conv.from.shown();
     if let Some(note) = conv.message() {
         out["conversion"] = json!(note);
     }

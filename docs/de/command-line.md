@@ -81,6 +81,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
   Hilfsfunktionen eines Betriebsmittels), das OpenECraft 0.1.6 und älter nicht öffnen
   kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
+  Die Formate nach 11 tragen das Datum ihrer Version: Antworten geben ein gezähltes Format
+  als Zahl und ein datiertes als sein Datum an (`"from": "2026.12.18"`), und sein Original
+  wird als `<file>.format2026.12.18.bak` aufbewahrt.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert

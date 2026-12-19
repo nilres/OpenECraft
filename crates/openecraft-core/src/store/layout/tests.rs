@@ -1602,7 +1602,7 @@ fn a_backup_leaves_out_git_and_never_copies_into_itself() {
 
 #[test]
 fn a_folder_at_the_root_of_a_drive_gets_no_backup() {
-    let conv = Conversion { from: 0, steps: Vec::new() };
+    let conv = Conversion { from: 0.into(), steps: Vec::new() };
     let root = std::env::temp_dir().ancestors().last().unwrap().join("plant.oecp");
     let e = backup_original(&root, &conv).unwrap_err();
     assert!(e.contains("root of a drive"), "{e}");

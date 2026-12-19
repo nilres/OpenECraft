@@ -147,9 +147,12 @@ fn an_index_of_a_newer_layout_is_not_merged() {
 #[test]
 fn an_index_of_a_newer_format_is_not_merged() {
     use crate::model::{FORMAT, NEWEST_FORMAT};
-    let index = |format: u32, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let named = |format: &str, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let index = |format: crate::model::FileFormat, name: &str| named(&format.number().to_string(), name);
     let (base, ours) = (index(FORMAT, "A"), index(FORMAT, "B"));
     let newer = index(NEWEST_FORMAT + 1, "C");
+    // A dated format, by number or as a text, and a text that names no format.
+    let (dated, as_text, unknown) = (named("20990115", "D"), named(r#""2099.01.15""#, "E"), named(r#""soon""#, "F"));
     // The index of a split project and `project.json` of a project folder.
     for file in ["p.oecp", "project.json"] {
         assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), ours.as_bytes()).is_ok(), "{file}");
@@ -157,6 +160,11 @@ fn an_index_of_a_newer_format_is_not_merged() {
             let err = merge_file(file, base.as_bytes(), o.as_bytes(), t.as_bytes()).unwrap_err();
             assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{file}: {err}");
         }
+        for theirs in [&dated, &as_text] {
+            let err = merge_file(file, base.as_bytes(), ours.as_bytes(), theirs.as_bytes()).unwrap_err();
+            assert!(err.contains("format 2099.01.15") && err.contains("release of 2099.01.15"), "{file}: {err}");
+        }
+        assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), unknown.as_bytes()).is_err(), "{file}");
     }
     // The other files do not name the format of the project.
     assert!(merge_file("pages/1.json", b"{}", br#"{"project":{"format":99}}"#, br#"{"project":{"format":99},"a":1}"#).is_ok());

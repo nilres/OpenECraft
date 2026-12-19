@@ -88,6 +88,8 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod file_format;
+pub use file_format::FileFormat;
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
@@ -99,15 +101,15 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
 /// is written in a newer format instead ([`Project::file_format`], up to [`NEWEST_FORMAT`]);
 /// every other stays in this one.
-pub const FORMAT: u32 = 8;
+pub const FORMAT: FileFormat = FileFormat::counted(8);
 /// The file format 9: standards other than General ([`standards`]), which the builds of
 /// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
 /// regions is written in it, so that those builds refuse it and still open every other one.
-pub const STANDARDS_FORMAT: u32 = 9;
+pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// The file format 10: regions ([`region`]), whose identifiers are written by row, so that a
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
-pub const REGIONS_FORMAT: u32 = 10;
+pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// The newest file format this version reads and writes: 11 holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
@@ -116,7 +118,13 @@ pub const REGIONS_FORMAT: u32 = 10;
 /// of the planned connections and take a further placement for a function of its own, so they
 /// refuse the file. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
-pub const NEWEST_FORMAT: u32 = 11;
+///
+/// The one place that names the format of the unreleased work: 11, the last counted format,
+/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
+/// `docs/releasing.md`); a format raised after that release is named after the date of the
+/// change that raises it until its own release renames it. Development builds thus write a
+/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -128,8 +136,8 @@ impl PartialEq for IdFloor {
     }
 }
 
-fn legacy_format() -> u32 {
-    0
+fn legacy_format() -> FileFormat {
+    FileFormat::counted(0)
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -137,7 +145,7 @@ fn legacy_format() -> u32 {
 pub struct Project {
     /// File format version; files of older versions have none (0).
     #[serde(default = "legacy_format")]
-    pub format: u32,
+    pub format: FileFormat,
     pub info: ProjectInfo,
     #[serde(with = "structure_refs::pages")]
     pub pages: Vec<Page>,
@@ -3952,7 +3960,7 @@ impl Project {
     pub fn checked_json(&self) -> Result<String, String> {
         let prj = self.complete();
         let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
-        let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
+        let (stored, written) = (format!("\"format\": {},", prj.format.number()), format!("\"format\": {},", prj.file_format().number()));
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
@@ -3962,7 +3970,7 @@ impl Project {
     /// templates too), else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
-    pub fn file_format(&self) -> u32 {
+    pub fn file_format(&self) -> FileFormat {
         let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item);
         let holds = |points: &[ConnDef], symbols: &[SymbolInst]| points.iter().any(ConnDef::newest_format) || symbols.iter().any(SymbolInst::newest_format);
         let newest = |pg: &Page| holds(&pg.conn_defs, &pg.symbols);
