@@ -29,6 +29,11 @@ pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 /// ended.
 pub const REOPEN_DIALOGS: &str = "project.reopen_dialogs";
 
+/// Where a new terminal or a function without a tag of its own looks for the strip or tag it
+/// adopts (F08.10, F04.4): Left, Right, Up or Down; none joins the one placed last. A page's
+/// `page.search_direction` wins.
+pub const SEARCH_DIRECTION: &str = "project.search_direction";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 

@@ -553,6 +553,73 @@ fn a_terminal_without_a_last_strip_starts_the_next_free_one() {
     assert_eq!(place(&mut prj, &ctx, 200.0), is(&expected, "1"));
 }
 
+/// A page with a terminal of a strip on each side of (80, 80): `-X1` left, `-X2` right, `-X3`
+/// above and `-X4` below (F08.10, #1064).
+fn strips_around() -> Project {
+    let mut prj = Project::default();
+    for (tag, x, y) in [("-X1", 40.0, 80.0), ("-X2", 120.0, 80.0), ("-X3", 80.0, 40.0), ("-X4", 80.0, 120.0)] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: "1".into(), pos: p(x, y), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_terminal_adopts_the_strip_in_the_search_direction() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    // The strip placed last no longer counts once a direction is set.
+    let ctx = PlaceCtx { last_strip: Some("-X9".into()), ..Default::default() };
+    for (direction, strip) in [("left", "-X1"), ("Right", "-X2"), ("up", "-X3"), ("down", "-X4")] {
+        openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, direction).unwrap();
+        let s = new_symbol(&mut prj, 0, &ctx, &term, p(80.0, 80.0), 0, false);
+        assert_eq!((s.tag.as_str(), s.label.as_str()), (strip, "2"), "{direction}");
+        assert_eq!(preview_tag(&prj, 0, &term, p(80.0, 80.0)).as_deref(), Some(strip), "{direction}");
+    }
+    // Nothing that way: a new strip, and the preview says so.
+    let s = new_symbol(&mut prj, 0, &ctx, &term, p(200.0, 200.0), 0, false);
+    assert!(!["-X1", "-X2", "-X3", "-X4", "-X9"].contains(&s.tag.as_str()) && s.label == "1", "{}", s.tag);
+    assert_eq!(preview_tag(&prj, 0, &term, p(200.0, 200.0)).as_deref(), Some("-X?"));
+    // A strip given to the insert or the command wins over the direction.
+    let given = PlaceCtx { last_strip: Some("-X9".into()), tag_given: true, ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &given, &term, p(80.0, 80.0), 0, false).tag, "-X9");
+}
+
+#[test]
+fn the_search_direction_of_the_page_wins_over_the_project() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Up".into());
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &term, p(80.0, 80.0), 0, false).tag, "-X3");
+    // "As project": no value of its own.
+    prj.pages[0].values.remove(PAGE_SEARCH_DIRECTION);
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &term, p(80.0, 80.0), 0, false).tag, "-X1");
+}
+
+#[test]
+fn without_a_search_direction_a_terminal_joins_the_strip_placed_last() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    assert_eq!(search_direction(&prj, 0), None);
+    let ctx = PlaceCtx { last_strip: Some("-X2".into()), ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &term, p(10.0, 10.0), 0, false).tag, "-X2");
+    assert_eq!(preview_tag(&prj, 0, &term, p(80.0, 80.0)), None);
+}
+
+#[test]
+fn a_contact_adopts_the_device_in_the_search_direction() {
+    let mut prj = Project::default();
+    let (coil, no) = (prj.symbol("coil").unwrap(), prj.symbol("no").unwrap());
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "-K7".into(), pos: p(40.0, 80.0), ..Default::default() });
+    let ctx = PlaceCtx { last_main: HashMap::from([(coil.letter.to_string(), "-K1".to_string())]), ..Default::default() };
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Left".into());
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &no, p(100.0, 80.0), 0, false).tag, "-K7");
+    // A main function keeps a tag of its own.
+    assert_ne!(new_symbol(&mut prj, 0, &ctx, &coil, p(100.0, 80.0), 0, false).tag, "-K7");
+}
+
 #[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();

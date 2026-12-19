@@ -507,3 +507,5 @@
 507	project.import_unit
 508	project.import_bodies
 509	project.import_up_axis
+510	project.search_direction
+511	page.search_direction

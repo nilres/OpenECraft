@@ -54,3 +54,14 @@ fn a_setting_of_this_computer_is_not_set_for_the_project() {
     let resolved = openecraft_core::settings::with_levels(Default::default(), || openecraft_core::settings::resolve(prj, "project.reopen_last_project"));
     assert_ne!(resolved.1, openecraft_core::settings::SettingLevel::Project);
 }
+
+#[test]
+fn the_search_direction_of_the_project_and_of_a_page_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let set = step(&p, &prj, "set_setting", json!({ "key": "search_direction", "value": "up" }), true, &[]);
+    assert_eq!(openecraft_core::settings::resolve(&set, openecraft_core::settings::SEARCH_DIRECTION).0, "Up");
+    let page = step(&p, &set, "set_properties", json!({ "object": "page:1", "values": { "page.search_direction": "Left" } }), true, &[]);
+    assert_eq!(openecraft_core::ops::search_direction(&page, 0), Some(openecraft_core::geom::p(-1.0, 0.0)));
+    assert!(run(&mut demo_session(), "set_setting", json!({ "key": "search_direction", "value": "sideways" })).is_err());
+}
