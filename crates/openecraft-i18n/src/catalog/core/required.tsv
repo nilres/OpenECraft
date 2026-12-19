@@ -242,6 +242,7 @@ Bodies kept of imported 3D models with several	Behaltene Körper importierter 3D
 Bonding conductor {} refers to the unknown bonding point {}	Potentialausgleichsleiter {} verweist auf den unbekannten Anschlusspunkt {}	Le conducteur d'équipotentialité {} fait référence au point inconnu {}	El conductor equipotencial {} hace referencia al punto desconocido {}
 Bonding conductor {} – {} has no cross-section	Potentialausgleichsleiter {} – {} hat keinen Querschnitt	Le conducteur d'équipotentialité {} – {} n'a pas de section	El conductor equipotencial {} – {} no tiene sección
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialausgleichsleiter {} – {} hat {} mm², mindestens {} mm² sind erforderlich	Le conducteur d'équipotentialité {} – {} a {} mm², au moins {} mm² sont requis	El conductor equipotencial {} – {} tiene {} mm², se requieren al menos {} mm²
+Bonding {}	Potentialausgleich {}	Liaison équipotentielle {}	Conexión equipotencial {}
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
 Bounce time	Prellzeit	Temps de rebond	Tiempo de rebote
 Bracket	Halter	Support	Soporte
@@ -269,6 +270,7 @@ Building {} is defined more than once	Gebäude {} ist mehrfach definiert	Le bât
 Buildings, levels and shafts	Gebäude, Ebenen und Schächte	Bâtiments, niveaux et gaines	Edificios, niveles y patinillos
 Bundle	Bündel	Faisceau	Haz
 Bundle list	Bündelliste	Liste des faisceaux	Lista de haces
+Bundle {}	Bündel {}	Faisceau {}	Haz {}
 Bundle Ø {} mm	Bündel-Ø {} mm	Ø du faisceau {} mm	Ø del mazo {} mm
 Buried	Erdverlegt	Enterré	Enterrado
 Bus address	Busadresse	Adresse bus	Dirección de bus
@@ -827,6 +829,7 @@ Ferrule sizes	Aderendhülsengrößen	Tailles d'embouts	Tamaños de punteras
 Ferrule to	Aderendhülse nach	Embout fin	Puntera destino
 Ferrule {} mm² {}	Aderendhülse {} mm² {}	Embout {} mm² {}	Puntera {} mm² {}
 Field cable routing	Feldkabel-Trassierung	Cheminement des câbles de terrain	Recorrido de cables de campo
+Field cable {}	Feldkabel {}	Câble de terrain {}	Cable de campo {}
 Field cable {} cannot be routed from {} to {}	Feldkabel {} kann nicht von {} nach {} verlegt werden	Le câble de terrain {} ne peut pas être acheminé de {} à {}	El cable de campo {} no se puede tender de {} a {}
 Field cable {}: {} is not placed in the plant layout	Feldkabel {}: {} ist nicht im Anlagenlayout platziert	Câble de terrain {} : {} n'est pas placé dans le plan d'installation	Cable de campo {}: {} no está colocado en el plano de la instalación
 Field devices	Feldgeräte	Appareils de terrain	Dispositivos de campo
@@ -2155,6 +2158,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Räume und Leuchten für DIALux 
 Rooms and luminaires for DIALux and Relux (STF)	Räume und Leuchten für DIALux und Relux (STF)	Salles et luminaires pour DIALux et Relux (STF)	Salas y luminarias para DIALux y Relux (STF)
 Rooms without a level	Räume ohne Etage	Salles sans niveau	Salas sin nivel
 Round punch	Rundstempel	Poinçon rond	Punzón redondo
+Route {}	Route {}	Tracé {}	Ruta {}
 Route {} has no control point {}	Verlegung {} hat keinen Stützpunkt {}	Le tracé {} n'a pas de point de passage {}	El recorrido {} no tiene punto de paso {}
 Routing cables and pipes in 3D	Kabel und Rohre werden in 3D verlegt	Routage des câbles et tuyaux en 3D	Trazando cables y tuberías en 3D
 Routing list (3D)	Verlegeliste (3D)	Liste de routage (3D)	Lista de tendido (3D)
