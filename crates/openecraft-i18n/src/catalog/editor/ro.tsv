@@ -1490,6 +1490,7 @@ Level {} added to building {}; new rooms go onto it	Nivelul {} adăugat la clăd
 Level {} of building {}	Nivelul {} al clădirii {}
 Levels	Niveluri
 Library	Bibliotecă
+Library files changed by another program were applied ({}): {}	Au fost aplicate fișiere de bibliotecă modificate de alt program ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Calcul de iluminat: încăperile unui nivel cu corpurile lor de iluminat și iluminarea calculată sub formă de hartă
 Lighting data	Date de iluminat
 Lighting results	Rezultatele iluminatului

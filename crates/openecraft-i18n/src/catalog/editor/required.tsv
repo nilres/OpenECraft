@@ -1894,6 +1894,7 @@ Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinz
 Level {} of building {}	Ebene {} von Gebäude {}	Niveau {} du bâtiment {}	Nivel {} del edificio {}
 Levels	Ebenen	Niveaux	Niveles
 Library	Bibliothek	Bibliothèque	Biblioteca
+Library files changed by another program were applied ({}): {}	Von einem anderen Programm geänderte Bibliotheksdateien wurden übernommen ({}): {}	Des fichiers de bibliothèque modifiés par un autre programme ont été appliqués ({}) : {}	Se aplicaron archivos de biblioteca modificados por otro programa ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Beleuchtungsberechnung: die Räume einer Etage mit ihren Leuchten und der berechneten Beleuchtungsstärke als Karte	Calcul d'éclairage : les salles d'un niveau avec leurs luminaires et l'éclairement calculé sous forme de carte	Cálculo de iluminación: las salas de un nivel con sus luminarias y la iluminancia calculada como mapa
 Lighting data	Beleuchtungsdaten	Données d'éclairage	Datos de iluminación
 Lighting results	Beleuchtungsergebnisse	Résultats d'éclairage	Resultados de iluminación

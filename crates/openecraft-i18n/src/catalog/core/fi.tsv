@@ -2213,6 +2213,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
+The library files could not be applied: {}	Kirjastotiedostoja ei voitu ottaa käyttöön: {}
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The light transmittance of a glass is above 0 and at most 1	Lasin valonläpäisykerroin on yli 0 ja enintään 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Toimistokerroksen valaistus: avokonttori, käytävä ja kokoushuone käyttötarkoituksineen, LED-paneelit omalla valonjaollaan ja alasvalot kenttinä, jotka Valaistus-alue järjestää kunkin käyttötarkoituksen vaatimalle valaistusvoimakkuudelle; kerroksen luksikartta, tilojen raportti vaatimuksineen ja saavutettuine arvoineen, valaisimet asennuskaaviossa.
@@ -2709,6 +2710,7 @@ yellow	keltainen
 {} is no ID: an ID is a whole number of a client and a counter	{} ei ole tunnus: tunnus on asiakkaasta ja laskurista muodostuva kokonaisluku
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no luminaire for the ceiling	{} ei ole katon valaisin
+{} is no valid library item of the kind {}: it was not applied	{} ei ole kelvollinen tyypin {} kirjastokohde: sitä ei otettu käyttöön
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a busbar machine	{} ei ole kiskontyöstökone
 {} is not a column of the report	{} ei ole raportin sarake
@@ -2767,6 +2769,7 @@ yellow	keltainen
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin
+{} was not applied: {}	Kohdetta {} ei otettu käyttöön: {}
 {} wiring marks belong to wires that no longer exist	{} johdotusmerkintää kuuluu johtoihin, joita ei enää ole
 {} without device tag on page {}	{} ilman laitetunnusta sivulla {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} ei voi reitittää ohjauspisteensä {} kautta: ei reittiä, joka pitää puolet paksuudesta vapaana kaikesta ja taipuu säteellä {} mm. Se reititetään ilman ohjauspisteitään; siirrä ohjauspistettä.

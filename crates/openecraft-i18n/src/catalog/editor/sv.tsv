@@ -1490,6 +1490,7 @@ Level {} added to building {}; new rooms go onto it	Våning {} tillagd i byggnad
 Level {} of building {}	Plan {} i byggnad {}
 Levels	Våningar
 Library	Bibliotek
+Library files changed by another program were applied ({}): {}	Biblioteksfiler som ändrats av ett annat program har tillämpats ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Belysningsberäkning: rummen på en nivå med sina armaturer och den beräknade belysningsstyrkan som karta
 Lighting data	Belysningsdata
 Lighting results	Belysningsresultat

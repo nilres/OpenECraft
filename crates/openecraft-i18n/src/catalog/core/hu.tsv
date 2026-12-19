@@ -2211,6 +2211,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Az utolsó oldal nem törölhető
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
+The library files could not be applied: {}	A könyvtárfájlokat nem sikerült alkalmazni: {}
 The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
 The light transmittance of a glass is above 0 and at most 1	Az üveg fényáteresztési tényezője 0 fölött van és legfeljebb 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Egy irodaszint világítása: egy nyitott tér irodája, egy folyosó és egy tárgyaló a használatukkal, saját fényeloszlású LED-panelek és mélysugárzók mint a mezők, amelyeket a Világítás terület rendez el a megvilágításhoz, amelyet mindegyik használat kér; a szint lux-térképe, a helyiségek jelentése azzal, amit kérnek és elérnek, a lámpatestek az installációs tervben.
@@ -2707,6 +2708,7 @@ yellow	sárga
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
+{} is no valid library item of the kind {}: it was not applied	{} nem érvényes {} típusú könyvtárelem: nem lett alkalmazva
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
 {} is not a column of the report	{} nem oszlopa a jelentésnek
@@ -2765,6 +2767,7 @@ yellow	sárga
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}
 {} unused device data records removed	{} nem használt készülékadatrekord eltávolítva
+{} was not applied: {}	{} nem lett alkalmazva: {}
 {} wiring marks belong to wires that no longer exist	{} huzalozási jelölés már nem létező vezetékekhez tartozik
 {} without device tag on page {}	{0} készülékazonosító nélkül a(z) {1}. oldalon
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nem fektethető át a(z) {}. támpontján: nincs út, amely fél vastagságnyira marad mindentől és {} mm sugárral hajlik. A támpontjai nélkül lesz fektetve; helyezze át a támpontot.

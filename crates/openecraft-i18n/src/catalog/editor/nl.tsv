@@ -1490,6 +1490,7 @@ Level {} added to building {}; new rooms go onto it	Verdieping {} toegevoegd aan
 Level {} of building {}	Verdieping {} van gebouw {}
 Levels	Verdiepingen
 Library	Bibliotheek
+Library files changed by another program were applied ({}): {}	Door een ander programma gewijzigde bibliotheekbestanden zijn toegepast ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Verlichtingsberekening: de ruimtes van een niveau met hun armaturen en de berekende verlichtingssterkte als kaart
 Lighting data	Verlichtingsgegevens
 Lighting results	Verlichtingsresultaten

@@ -229,6 +229,11 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   can be undone, and the user sees a list of what changed. A file that is not valid is reported and not applied.
   File notifications are unreliable on network shares, so the engine also compares the hashes of the files when a
   project opens, every few minutes and on request.
+  Built so far (3.5 PR 1, [plan](../roadmap/plans/3-5-library-watcher.md)): the editor looks at `library/general/`
+  of the open folder every 2 seconds without file notifications (`store::library_watch`): a file whose size or
+  times changed is read and compared with the hash the process last read or wrote it with, so the editor's own
+  writes never count. The changes of one look are one undo step `library_files`; a file that is no valid item is
+  reported once and kept as it is. The browser's folder is not watched: only the app writes it.
 - In a shared session only the host writes the files; the others change items through operations, which the host
   writes.
 - **Master libraries.** A company keeps its standards in master libraries: folders of the same layout anywhere, on
