@@ -381,8 +381,7 @@ fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
 
 #[test]
 fn wires_carry_the_colours_of_their_colour_attribute() {
-    let mut prj = crate::model::Project::default();
-    prj.wire_colors = true;
+    let mut prj = crate::model::Project { wire_colors: true, ..Default::default() };
     for (y, color) in [(40.0, "BU"), (80.0, "GNYE")] {
         let id = prj.new_id();
         prj.pages[0].wires.push(crate::model::Wire { id, a: P { x: 20.0, y }, b: P { x: 80.0, y }, color: color.into(), ..Default::default() });
