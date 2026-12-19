@@ -67,17 +67,26 @@ pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
 /// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
 /// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
-    let mut v = Vec::new();
+    // The symbols of the strip by ID on any page, for the bases of the blocks: the key of a
+    // terminal ([`Project::terminal_key`]) without a search of every page for each.
+    let mut ids: std::collections::HashMap<u64, &SymbolInst> = std::collections::HashMap::new();
+    let mut found: Vec<(usize, usize, &SymbolInst)> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        if !prj.analysed(pg) {
-            continue;
-        }
-        for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == strip {
-                v.extend(terminal_at(prj, pi, si));
+        let analysed = prj.analysed(pg);
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == strip) {
+            ids.entry(s.id).or_insert(s);
+            if analysed && is_terminal(prj, s) {
+                found.push((pi, si, s));
             }
         }
     }
+    let mut v: Vec<Terminal> = found
+        .into_iter()
+        .map(|(page, sym, s)| {
+            let base = ids.get(&s.block).filter(|_| s.block != s.id).map(|b| b.label.as_str());
+            Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) }
+        })
+        .collect();
     sort_terminals(prj, &mut v);
     v
 }

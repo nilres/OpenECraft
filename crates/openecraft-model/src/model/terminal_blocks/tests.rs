@@ -32,6 +32,17 @@ fn a_level_of_the_strip_without_a_block_before_starts_one_and_its_jumper_follows
 }
 
 #[test]
+fn a_terminal_on_the_block_of_another_designation_is_called_by_its_own() {
+    let mut s = term(2, "1+", Some(2));
+    assert_eq!(key(&s, Some("1")), "1+@2", "no block: the key of the symbol");
+    s.block = 1;
+    assert_eq!(key(&s, Some("1")), "1+");
+    assert_eq!(key(&s, None), "1+@2", "a base not in the strip");
+    s.label = "1".into();
+    assert_eq!(key(&s, Some("1")), "1@2");
+}
+
+#[test]
 fn blocks_follow_their_bases_into_a_copy_or_stand_alone() {
     let mut symbols = [term(10, "1+", Some(2)), term(11, "2+", Some(2))];
     symbols[0].block = 1;

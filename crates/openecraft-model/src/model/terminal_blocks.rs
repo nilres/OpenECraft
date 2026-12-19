@@ -29,6 +29,15 @@ pub fn base<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a SymbolInst> {
     crate::properties::find_symbol(prj, s.block).map(|(_, b)| b).filter(|b| b.tag == s.tag)
 }
 
+/// The key of terminal `s` ([`Project::terminal_key`]) when the terminal its block names has
+/// designation `base` (`None`: there is none in its strip).
+pub fn key(s: &SymbolInst, base: Option<&str>) -> String {
+    if s.block != 0 && s.own_level().is_some() && base.is_some_and(|b| b != s.label) {
+        return s.label.clone();
+    }
+    s.terminal_key()
+}
+
 /// Turns the levels by designation of `strips` and the levels on symbols without a block into
 /// levels and blocks on the terminals among `symbols` (whether its page is analysed, the symbol;
 /// in schematic order; `member` tells a terminal), and empties the levels of the strips. The

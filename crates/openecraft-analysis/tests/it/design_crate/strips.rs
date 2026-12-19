@@ -1230,6 +1230,10 @@ fn opening_an_older_file_keeps_its_strip_layout() {
     assert_eq!(terminals(&prj, "-X1").into_iter().map(|t| (t.key, t.level)).collect::<Vec<_>>(), [("1".into(), 1), ("1+".into(), 2), ("1-".into(), 3), ("PE".into(), 1)]);
     assert_eq!(prj.strips["-X1"].jumpers.get("1+"), Some(&4));
     assert!(level_problems(&prj, "-X1").is_empty(), "{:?}", level_problems(&prj, "-X1"));
+    // The keys of the strip are those of the project, which looks the bases up itself.
+    for t in terminals(&prj, "-X1") {
+        assert_eq!(t.key, prj.terminal_key(&prj.pages[t.page].symbols[t.sym]));
+    }
 }
 
 #[test]

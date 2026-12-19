@@ -4212,10 +4212,8 @@ impl Project {
     /// designation alone for one on the block of a terminal with another designation
     /// (`1`, `1+`, `1-`), which it names alone.
     pub fn terminal_key(&self, s: &SymbolInst) -> String {
-        if s.block != 0 && s.own_level().is_some() && terminal_blocks::base(self, s).is_some_and(|b| b.label != s.label) {
-            return s.label.clone();
-        }
-        s.terminal_key()
+        let base = if s.block != 0 && s.own_level().is_some() { terminal_blocks::base(self, s) } else { None };
+        terminal_blocks::key(s, base.map(|b| b.label.as_str()))
     }
 
     /// Makes `next_id` larger than the counter of every id of `ids` of this client: ids in use
