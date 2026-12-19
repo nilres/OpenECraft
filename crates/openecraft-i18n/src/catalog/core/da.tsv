@@ -2819,6 +2819,7 @@ yellow	gul
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: betjeningselement {} er {} mm over gulvet, anbefalet {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: fangstang {} står uden for tagene
 {}: auxiliary function(s) without main function	{}: hjælpefunktion(er) uden hovedfunktion
+{}: block {} has no terminal on level {}	{}: blok {} har ingen klemme på etage {}
 {}: block {} has two terminals on level {}	{}: blok {} har to klemmer på etage {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: Brydeevnen {} kA er under kortslutningsstrømmen {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: Kabelkanal ved {} mm fyldt {} % (grænse {} %)
@@ -2913,12 +2914,14 @@ yellow	gul
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} tegner ingen hovedfunktion; udskift symbolet først
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} tilslutningspunkter, det tegnede symbol har {}
 {}: symbol {} is no function of this device	{}: symbol {} er ikke en funktion af denne enhed
+{}: terminal {} does not stand next to its block {}	{}: klemme {} står ikke ved siden af sin blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klemme {} findes allerede; et andet symbol på den etage ville være den samme klemme
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klemme {} har i projektfilen en etage, der ikke er 1 til 9; den regnes som ingen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klemme {} har sin etage fra rækken; ændr den der (set_terminal uden id) eller sæt den først til 1
 {}: terminal {} has its levels on its symbols; change them there	{}: klemme {} har sine etager på sine symboler; ændr dem der
 {}: terminal {} has levels both from the strip and on its symbols	{}: klemme {} har etager både fra rækken og på sine symboler
 {}: terminal {} is on level {}, but no terminal block is before it	{}: klemme {} er på etage {}, men der er ingen klemmeblok foran den
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: klemme {} står på blokken af en klemme, der ikke er i klemrækken
 {}: terminal {} uses {} levels, its part {} has {}	{}: klemme {} bruger {} etager, dens artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmer {} er {} mm over gulvet, mindst {} mm påkrævet
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen af {} er {} mm, kapslingen {} mm: den bruges ikke, 3D-visningen viser enkle vægge

@@ -16,6 +16,7 @@ fn jumper(prj: &mut Project, number: u32, labels: &[&str]) {
 fn two_levels(levels: u8) -> Project {
     let mut prj = demo_project();
     prj.strips.entry("-X1".into()).or_default().levels.insert("2".into(), 2);
+    prj.normalize();
     let p = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap();
     p.tech_data.push_str(&format!("\nLevels: {levels}"));
     prj
@@ -118,6 +119,7 @@ fn a_designation_drawn_only_on_upper_levels_is_a_block_of_its_own() {
     let mut legacy = demo_project();
     legacy.strips.entry("-X1".into()).or_default().levels.insert("3".into(), 2);
     on_levels(&mut legacy, "1", None, &[2]);
+    legacy.normalize();
     assert_eq!(blocks(&legacy), [vec!["1", "1@2"], vec!["2", "3"], vec!["PE"]]);
 }
 
@@ -246,8 +248,8 @@ fn multi_level_terminals_share_a_block() {
     assert_eq!(blocks, [vec!["1", "2"], vec!["3"], vec!["PE"]]);
     let first = layout.iter().find(|e| e.kind == ElementKind::Terminal("1".into())).unwrap();
     assert_eq!((first.at_level(1), first.at_level(2), first.at_level(3)), (Some("1"), Some("2"), None));
-    assert_eq!(level(&prj, "-X1", "2"), 2);
-    assert_eq!(level(&prj, "-X1", "1"), 1);
+    let level = |label: &str| terminals(&prj, "-X1").into_iter().find(|t| t.label == label).unwrap().level;
+    assert_eq!((level("2"), level("1")), (2, 1));
     assert!(level_problems(&prj, "-X1").is_empty());
 
     // One terminal part less in the bill of materials than before.
@@ -272,8 +274,10 @@ fn multi_level_terminals_share_a_block() {
     let mut prj = two_levels(2);
     let (terminal, before) = step(&prj, "-X1", 2, true).unwrap();
     move_before(&mut prj, "-X1", &terminal, before.as_deref()).unwrap();
+    let moved = terminals(&prj, "-X1")[2].id;
     renumber(&mut prj, "-X1");
-    assert_eq!(prj.strips["-X1"].levels.get("3"), Some(&2));
+    let t = terminals(&prj, "-X1").into_iter().find(|t| t.id == moved).unwrap();
+    assert_eq!((t.label.as_str(), t.level), ("3", 2));
 }
 
 #[test]

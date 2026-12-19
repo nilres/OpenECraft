@@ -180,6 +180,9 @@ pub struct RevisionMarking {
     /// The revision styles of the project (library kind [`KIND`]).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub styles: Vec<RevisionStyle>,
+    /// The name of the revision the changes are marked since; empty: the last released one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub since: String,
     #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
     pub extra: Extra,
 }
