@@ -1821,6 +1821,7 @@ No single-line symbols and no power devices in the schematic.	Nenhum símbolo un
 No stations: add one or use the automatic configuration.	Nenhuma estação: adicione uma ou use a configuração automática.
 No string yet: the modules are not connected.	Ainda sem string: os módulos não estão conectados.
 No subprojects were taken out of this project.	Nenhum subprojeto foi retirado deste projeto.
+No symbol found	Nenhum símbolo encontrado
 No terminal strips: place terminals in a schematic first.	Nenhuma régua de bornes: posicione primeiro bornes em um esquema elétrico.
 No user symbols yet. Create one or copy a built-in symbol.	Ainda não há símbolos do usuário. Crie um ou copie um símbolo integrado.
 No voltage: no source reaches this wire	Sem tensão: nenhuma fonte chega a este fio
