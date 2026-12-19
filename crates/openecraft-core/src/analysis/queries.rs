@@ -284,8 +284,8 @@ impl PanelQueries {
                 .collect();
             self.db.set_input("symbols", &(i as u64), symbols, low);
         }
-        // The pages the revision changes are compared on matter with a released revision only.
-        if crate::revision::last_released(prj).is_some() {
+        // The pages the revision changes are compared on matter with a revision to mark them since only.
+        if crate::revision::marked_index(prj).is_some() {
             for (i, p) in prj.pages.iter().enumerate() {
                 if self.pages.get(i).is_some() && known.is_some_and(|c| !c.page_may_differ(p.id)) {
                     continue;
