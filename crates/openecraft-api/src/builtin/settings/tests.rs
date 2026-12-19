@@ -54,3 +54,33 @@ fn a_setting_of_this_computer_is_not_set_for_the_project() {
     let resolved = openecraft_core::settings::with_levels(Default::default(), || openecraft_core::settings::resolve(prj, "project.reopen_last_project"));
     assert_ne!(resolved.1, openecraft_core::settings::SettingLevel::Project);
 }
+
+#[test]
+fn upgrade_text_heights_is_one_undoable_step_that_marks_the_project() {
+    use openecraft_core::history::History;
+    use openecraft_core::text_sizes::is_iso;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.properties.remove(openecraft_core::text_sizes::ISO_TEXT_HEIGHTS);
+    prj.pages[0].texts.push(openecraft_core::model::TextItem { id: 999_001, text: "Old".into(), size: 2.0, ..Default::default() });
+    let mut h = History::new(&prj);
+    let before = prj.clone();
+    let go = |prj: &mut Project, h: &mut History, mode: &str| p.run_txn(p.command("upgrade_text_heights").unwrap(), h, prj, openecraft_core::engine::Origin::Mcp, false, json!({ "mode": mode }).as_object().unwrap()).map(|(v, _)| v);
+    assert!(go(&mut prj, &mut h, "shrink").is_err());
+    assert_eq!(prj, before);
+    let done = go(&mut prj, &mut h, "scale_round").unwrap();
+    assert_eq!((done["mode"].as_str(), done["already_iso"].as_bool()), (Some("scale_round"), Some(false)));
+    assert!(is_iso(&prj));
+    assert_eq!(prj.pages[0].texts.last().unwrap().size, 1.8);
+    assert_eq!(h.undo_steps(), 1);
+    // Run again on the marked project: nothing is scaled a second time.
+    let again = go(&mut prj, &mut h, "scale").unwrap();
+    assert_eq!(again["already_iso"].as_bool(), Some(true));
+    assert_eq!((prj.pages[0].texts.last().unwrap().size, h.undo_steps()), (1.8, 1));
+    h.undo(&mut prj);
+    assert_eq!(prj, before);
+    assert!(!is_iso(&prj));
+    // Keep: the numbers stay, the mark is set.
+    go(&mut prj, &mut h, "keep").unwrap();
+    assert_eq!((prj.pages[0].texts.last().unwrap().size, is_iso(&prj)), (2.0, true));
+}

@@ -307,9 +307,12 @@ pub fn wire_ends(page: &Page) -> HashMap<(i64, i64), (P, usize)> {
 }
 
 /// Positions where a connection dot must be drawn (three or more connections; the
-/// point of a crossing or bridge counts as one).
+/// point of a crossing or bridge counts as one), in the order of their grid keys, so that
+/// an export draws them in the same order every time.
 pub fn junctions(prj: &Project, page: &Page) -> Vec<P> {
-    end_counts(prj, page).into_values().filter(|(_, n)| *n >= 3).map(|(q, _)| q).collect()
+    let mut dots: Vec<((i64, i64), P)> = end_counts(prj, page).into_iter().filter(|(_, (_, n))| *n >= 3).map(|(key, (q, _))| (key, q)).collect();
+    dots.sort_unstable_by_key(|(key, _)| *key);
+    dots.into_iter().map(|(_, q)| q).collect()
 }
 
 /// Wire ends that touch nothing: no other wire, no connection point (wire id, end).
@@ -409,13 +412,15 @@ impl Netlist {
             prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
-        Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails)
+        let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
+        Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails, &mates)
     }
 
     /// Joins the scans of the schematic pages (page index, scan) into the netlist.
     /// `page_at` gives the page of an index, `jumpers` the terminals of each strip that
-    /// are bridged (empty when the sides are kept apart).
-    fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>]) -> Netlist {
+    /// are bridged (empty when the sides are kept apart), `mates` the plugs coupled to a
+    /// counterpart ([`crate::model::plugs::coupled`]), whose pins of one designation mate.
+    fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>], mates: &[(String, String)]) -> Netlist {
         let mut uf = Uf { parent: Vec::new() };
         let mut named: HashMap<String, usize> = HashMap::new();
         // (page index, scan, first node of the page)
@@ -432,8 +437,10 @@ impl Netlist {
             for (key, n) in &scan.terminals {
                 terminals.insert(key.clone(), first + n);
             }
-            for (key, n) in &scan.plug_pins {
-                plug_pins.entry(key.clone()).or_default().push(first + n);
+            for ((plug, pin), n) in &scan.plug_pins {
+                // A counterpart's pins are kept under the tag of the plug it is coupled to.
+                let plug = mates.iter().find(|(_, b)| b == plug).map_or(plug, |(a, _)| a);
+                plug_pins.entry((plug.clone(), pin.clone())).or_default().push(first + n);
             }
             for (name, n) in &scan.named {
                 let node = match named.get(name) {
@@ -579,8 +586,12 @@ pub struct Connection {
     /// Identity: the two connection points, whichever end is the source
     /// ([`connection_key`]). Parallel cable cores between them have the same key.
     pub key: ConnectionKey,
-    /// Potential (from the netlist with bridged terminals).
+    /// Net (from the netlist with bridged terminals): the name of its potential, else a
+    /// generated one (`N14`).
     pub net: String,
+    /// Potential as shown: [`Connection::net`], or the potential passed on to it through the
+    /// poles of devices ([`crate::potentials::passed_potential`]).
+    pub potential: String,
     /// The source of the connection ([`ends`]).
     pub a: PinRef,
     /// The target of the connection ([`ends`]).
@@ -657,6 +668,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             let physical = scoped.as_ref().unwrap_or(net);
             let wires = crate::wirenum::wires_of(prj, physical);
             let props = crate::potentials::props_at(prj, nl, physical, pair);
+            let shown = if props.passed { props.potential } else { potential.clone() };
             let (color,cross_section) = (props.color,props.cross_section);
             let at_pin = |p: PinRef| -> Option<String> {
                 let s = &prj.pages[p.page].symbols[p.sym];
@@ -677,6 +689,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             out.push(Connection {
                 key: connection_key(prj, a, b),
                 net: potential.clone(),
+                potential: shown,
                 a,
                 b,
                 color: color.clone(),
@@ -709,9 +722,11 @@ fn planned(prj: &Project, nl: &Netlist, drawn: &[Connection]) -> Vec<Connection>
         if a == b || !seen.insert(key) {
             continue;
         }
+        let net = nl.pin_net.get(&(from.0, from.1)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default();
         out.push(Connection {
             key,
-            net: nl.pin_net.get(&(from.0, from.1)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default(),
+            potential: net.clone(),
+            net,
             a,
             b,
             color: cd.color.clone(),

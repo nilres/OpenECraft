@@ -98,32 +98,34 @@ fn rename_moves_indexed_keys_function_defaults_and_scheme_entries() {
 fn rename_follows_into_the_formats_of_report_definitions() {
     use crate::model::forms::{ReportColumn, ReportDef, ReportRoot, ReportSort};
     let mut prj = project();
-    define(&mut prj, user("user.tint_code", ObjectClass::Device)).unwrap();
-    let id = Schema::of(&prj).by_name("user.tint_code").unwrap().id;
+    define(&mut prj, user("user.colour_code", ObjectClass::Device)).unwrap();
+    let id = Schema::of(&prj).by_name("user.colour_code").unwrap().id;
     let column = |format: &str| ReportColumn { format: format.into(), ..Default::default() };
     prj.forms.report_defs = vec![
         ReportDef { name: "other".into(), root: ReportRoot::Device, columns: vec![column("device.description"), column("broken &")], ..Default::default() },
         ReportDef {
             name: "colours".into(),
             root: ReportRoot::Device,
-            filter: "user.tint_code <> \"\"".into(),
-            sorts: vec![ReportSort { format: "tint_code".into(), descending: true }],
-            groups: vec!["user.tint_code".into()],
-            columns: vec![column("\"user.tint_code: \" & user.tint_code"), column("device.description")],
+            filter: "user.colour_code <> \"\"".into(),
+            sorts: vec![ReportSort { format: "colour_code".into(), descending: true }],
+            groups: vec!["user.colour_code".into()],
+            columns: vec![column("\"user.colour_code: \" & user.colour_code"), column("device.description")],
             ..Default::default()
         },
     ];
     let other = prj.forms.report_defs[0].clone();
-    rename(&mut prj, id, "user.tint").unwrap();
+    rename(&mut prj, id, "user.colour").unwrap();
     assert_eq!(prj.forms.report_defs[0], other);
     let formats: Vec<&str> = prj.forms.report_defs[1].formats().map(String::as_str).collect();
-    assert_eq!(formats, ["user.tint <> \"\"", "", "tint", "user.tint", "\"user.tint_code: \" & user.tint", "device.description"]);
+    // `colour` alone is the built-in colour of a device there.
+    assert_eq!(formats, ["user.colour <> \"\"", "", "user.colour", "user.colour", "\"user.colour_code: \" & user.colour", "device.description"]);
 }
 
 #[test]
 fn rename_follows_into_the_set_of_a_report_definition_and_the_formats_at_its_elements() {
     use crate::model::forms::{ReportColumn, ReportDef, ReportRoot};
     let mut prj = project();
+    // Not `note`, which is also the built-in note of a function.
     define(&mut prj, user("user.memo", ObjectClass::Function)).unwrap();
     let id = Schema::of(&prj).by_name("user.memo").unwrap().id;
     let column = |format: &str| ReportColumn { format: format.into(), ..Default::default() };

@@ -90,6 +90,14 @@ function linkRows(links) {
   return (links || []).filter(l => webLink(l.url)).map(l => [key("link", l.kind || "Other"),
     '<a href="' + esc(l.url.trim()) + '" target="_blank" rel="noopener noreferrer" title="' + esc(l.url.trim()) + '">' + esc((l.title || "").trim() || site(l.url)) + "</a>"]);
 }
+/// A function of a part: its kind and connection points. A main switch of eight points, none of
+/// them an auxiliary contact (13, 14), is a 4-pole one, stored under the 3-pole name
+/// (`openecraft_parts::FnKind::for_points`).
+function functionText(f) {
+  const pins = String(f.pins || "").split(/\s+/).filter(Boolean);
+  const four = f.kind === "Disconnector3" && pins.length === 8 && !pins.some(p => /^\d+$/.test(p) && Number(p) > 9);
+  return key("fn", four ? "Disconnector4" : f.kind) + (f.pins ? " " + f.pins : "");
+}
 /// The datasheet field as the first datasheet link, then the links, each address once.
 function allLinks(p) {
   const out = webLink(p.datasheet) ? [{ kind: "Datasheet", url: p.datasheet.trim() }] : [];
@@ -319,7 +327,7 @@ async function showPart(number) {
   html += box(t("Technical data"), rows([
     ["Voltage", esc(p.voltage)], ["Current", esc(p.current)], ["Power", esc(p.power)], ["Technical data", esc(p.tech_data)], ["Certificates", esc(p.certificates)],
     ["Datasheet", webLink(p.datasheet) ? "" : esc(p.datasheet)],
-    ["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]]));
+    ["Functions", esc((p.functions || []).map(functionText).join("\n"))]]));
   html += box(t("Commercial data") + " / " + t("Mounting data"), rows([
     ["Price", money(p) + (p.price_unit > 1 ? " / " + p.price_unit + " " + esc(p.quantity_unit) : "")], ["Width", mm(p.width)], ["Height", mm(p.height)], ["Depth", mm(p.depth)],
     ["Weight", p.weight ? p.weight + " kg" : ""], ["Mounting", esc(p.mounting)],

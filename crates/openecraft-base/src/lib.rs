@@ -1,5 +1,5 @@
 //! Foundation modules of the OpenECraft project model: geometry, XML, ZIP, XLSX,
-//! parameters, tables, issues, formulas, fonts, QR codes, units, UUIDs, raster images, item numbers, the keys
+//! parameters, tables, issues, formulas, device tag formats, fonts, QR codes, units, UUIDs, raster images, item numbers, the keys
 //! of a manual order (`sort_key`) and the file system layer of the stores (`fsys`).
 //! They depend on nothing else of the model; `openecraft-core` re-exports them, so
 //! their paths stay `openecraft_core::<module>`. Contains no UI code.
@@ -16,11 +16,14 @@ pub mod item_number;
 pub mod keywords;
 pub mod parallel;
 pub mod params;
+pub mod phases;
 pub mod qr;
 pub mod raster;
 pub mod sexpr;
 pub mod sort_key;
 pub mod table;
+pub mod tag_format;
+pub mod text_height;
 pub mod ttf;
 pub mod units;
 pub mod uuid;

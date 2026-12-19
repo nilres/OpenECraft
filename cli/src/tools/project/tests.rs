@@ -72,11 +72,11 @@ fn templates_by_name_in_any_case_and_properties_of_any_scalar() {
     let err = run(&mut s, "new_project", json!({ "template": "nosuch", "discard": true })).unwrap_err();
     assert!(err.contains("give a built-in one (") && err.contains("Machine"), "{err}");
     let info = run(&mut s, "set_project_info", json!({ "properties": { "Customer": 5, "Rated": true, "Line": "3" } })).unwrap();
-    assert_eq!(info["properties"], json!({ "Customer": "5", "Line": "3", "Rated": "true" }));
+    assert_eq!(info["properties"], json!({ "Customer": "5", "Line": "3", "Rated": "true", "project.iso_text_heights": "true" }));
     let info = run(&mut s, "set_project_info", json!({ "properties": { "Customer": null, "Line": "" } })).unwrap();
-    assert_eq!(info["properties"], json!({ "Rated": "true" }));
+    assert_eq!(info["properties"], json!({ "Rated": "true", "project.iso_text_heights": "true" }));
     assert!(run(&mut s, "set_project_info", json!({ "properties": { "List": [1] } })).is_err());
-    assert_eq!(s.project().unwrap().info.properties.len(), 1, "nothing is changed by a refused call");
+    assert_eq!(s.project().unwrap().info.properties.len(), 2, "nothing is changed by a refused call");
 }
 
 /// The smallest project of Elektroplanung: a project chunk with a name and its end.
@@ -550,4 +550,22 @@ fn a_batch_with_a_failing_command_changes_nothing_and_names_it() {
     assert!(e.contains("Step 2 ") && e.contains("add_text"), "{e}");
     assert!(*s.project().unwrap() == before);
     assert_eq!((s.can_undo(), s.can_redo()), (can_undo, false));
+}
+
+#[test]
+fn a_project_from_before_iso_text_heights_names_the_command_that_takes_its_sizes_over() {
+    let dir = temp_dir("project-text-heights");
+    let file = dir.join("p.oec");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant", "path": file.to_str().unwrap() })).unwrap();
+    let opened = run(&mut s, "open_project", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert!(opened.get("text_heights").is_none(), "a new project is marked: {opened}");
+    let old = dir.join("old.oec");
+    std::fs::write(&old, r#"{ "format": 8, "info": { "name": "Old" }, "pages": [{ "id": 1, "name": "1", "texts": [{ "id": 2, "text": "A", "size": 2.0 }] }], "next_id": 3 }"#).unwrap();
+    let opened = run(&mut s, "open_project", json!({ "path": old.to_str().unwrap() })).unwrap();
+    assert!(opened["text_heights"].as_str().unwrap().contains("upgrade_text_heights"), "{opened}");
+    run(&mut s, "upgrade_text_heights", json!({ "mode": "scale" })).unwrap();
+    let size = s.project().unwrap().pages[0].texts[0].size;
+    assert!((size - 1.795).abs() < 1e-4, "{size}");
+    assert!(openecraft_core::text_sizes::is_iso(s.project().unwrap()));
 }

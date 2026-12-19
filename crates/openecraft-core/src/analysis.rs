@@ -59,9 +59,8 @@ pub struct Analysis {
     reports: Vec<Report>,
     /// The report tables as queries, kept with the [`QueryDb`] from analysis to analysis.
     report_db: ReportDb,
-    /// The tables [`Analysis::make_report`] made, by report name: this analysis gives them, whatever the queries
-    /// it shares with a later analysis computed since.
-    made: HashMap<String, Arc<Table>>,
+    /// The tables [`Analysis::make_report`] made, given before the queries, which hold those of later analyses.
+    made: Vec<(String, Arc<Table>)>,
     /// Findings of the layout checks per enclosure.
     layout: Mutex<HashMap<usize, Arc<Vec<panel::Finding>>>>,
 }
@@ -279,7 +278,7 @@ impl Analysis {
             field,
             reports: Vec::new(),
             report_db: kept_reports.share(),
-            made: HashMap::new(),
+            made: Vec::new(),
             layout: Mutex::default(),
         }
     }
@@ -304,7 +303,7 @@ impl Analysis {
     pub fn report(&self, prj: &Project, id: impl Into<ReportId>) -> Option<Arc<Table>> {
         let id = id.into();
         let r = self.reports.iter().find(|r| r.name == id.as_str())?;
-        if let Some(table) = self.made.get(id.as_str()) {
+        if let Some((_, table)) = self.made.iter().find(|(name, _)| *name == r.name) {
             return Some(table.clone());
         }
         crate::frame::with_column_offsets(prj, || Some(self.report_db.table(prj, self, r).unwrap_or_else(|| Arc::new((r.run)(prj, self).unwrap_or_default()))))
@@ -318,13 +317,14 @@ impl Analysis {
         let id = id.into();
         let Some(at) = self.reports.iter().position(|r| r.name == id.as_str() && r.reads.is_some()) else { return };
         let (table, every) = crate::frame::with_column_offsets(prj, || self.report_db.table_apart(prj, self, &self.reports[at]));
-        let r = &mut self.reports[at];
-        if r.key.is_none() || self.id == 0 {
+        if self.reports[at].key.is_none() || self.id == 0 {
             return;
         }
+        self.made.retain(|(name, _)| *name != id.as_str());
+        self.made.push((id.as_str().to_string(), table.clone()));
+        let r = &mut self.reports[at];
         let stamp = r.stamp.clone();
         let now = move || (openecraft_i18n::lang(), stamp.as_ref().map(|s| s()));
-        self.made.insert(r.name.clone(), table.clone());
         let (then, areas, given) = (now(), r.areas.clone(), table.clone());
         r.run = Arc::new(move |_: &Project, _: &Analysis| Ok(Table::clone(&given)));
         r.reads = Some(Arc::new(move |rd: &Reader| {

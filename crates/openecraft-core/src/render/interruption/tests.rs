@@ -121,8 +121,9 @@ fn hit_areas_follow_the_texts() {
 
 #[test]
 fn names_are_not_estimated_narrower_than_drawn() {
-    // Widths of the SVG export (Arial at 1.25 × size), measured in a browser.
-    for (text, size, drawn) in [("L1_OUT", 2.5, 11.82), ("PE_OUT", 2.5, 12.51), ("N_OUT", 2.5, 10.6), ("/2.2", SMALL_SIZE, 3.93), ("X9", 2.5, 4.02)] {
+    // Widths of the SVG export, measured in a browser with Arial at 1.25 × size and scaled
+    // to its font size now, the size over the height of its capitals (1.25 × 1.117).
+    for (text, size, drawn) in [("L1_OUT", 2.5, 13.2), ("PE_OUT", 2.5, 13.97), ("N_OUT", 2.5, 11.84), ("/2.2", SMALL_SIZE, 4.39), ("X9", 2.5, 4.49)] {
         assert!(name_width(text, size) >= drawn, "{text}: {} < {drawn}", name_width(text, size));
         assert!(name_width(text, size) < drawn * 1.3, "{text}: {} far wider than {drawn}", name_width(text, size));
     }
@@ -305,8 +306,8 @@ fn every_reference_is_linked_where_it_is_drawn() {
         let id = prj.new_id();
         prj.pages.push(Page::new(id, name, "", PageKind::Schematic));
     }
-    for (page, at) in prj.pages.iter_mut().enumerate() {
-        at.symbols.push(SymbolInst { id: 100 + page as u64, ..point(0, false) });
+    for (page, id) in prj.pages.iter_mut().zip(100..) {
+        page.symbols.push(SymbolInst { id, ..point(0, false) });
     }
     let def = prj.symbol("intr").unwrap();
     for anchor in [Anchor::Left, Anchor::Center, Anchor::Right] {

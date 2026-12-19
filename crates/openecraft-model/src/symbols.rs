@@ -854,28 +854,6 @@ impl Def {
     }
 }
 
-/// The graphics `prims` drawn `factor` times their size: lines, shapes and pictures
-/// scale, texts move with them and keep their size.
-pub fn scale_prims(prims: &[Prim], factor: f32) -> Vec<Prim> {
-    let q = |v: P| v * factor;
-    prims
-        .iter()
-        .map(|prim| match prim {
-            Prim::Image { name, data, corners } => Prim::Image { name: name.clone(), data: data.clone(), corners: corners.map(q) },
-            Prim::PartPicture { source, name, data, corners } => Prim::PartPicture { source: *source, name: name.clone(), data: data.clone(), corners: corners.map(q) },
-            Prim::Line { a, b, dashed } => Prim::Line { a: q(*a), b: q(*b), dashed: *dashed },
-            Prim::Poly { pts, closed, fill } => Prim::Poly { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill },
-            Prim::Path { pts, closed, fill, color, width, dashed } => {
-                Prim::Path { pts: pts.iter().copied().map(q).collect(), closed: *closed, fill: *fill, color: *color, width: *width, dashed: *dashed }
-            }
-            Prim::Circle { c, r, fill, color } => Prim::Circle { c: q(*c), r: r * factor, fill: *fill, color: *color },
-            Prim::Text { pos, text, size, anchor, angle, color } => Prim::Text { pos: q(*pos), text: text.clone(), size: *size, anchor: *anchor, angle: *angle, color: *color },
-            Prim::Field { kind, pos, size, anchor, angle } => Prim::Field { kind: *kind, pos: q(*pos), size: *size, anchor: *anchor, angle: *angle },
-            Prim::PropertyBlock(block) => Prim::PropertyBlock(PropertyBlock { pos: q(block.pos), ..block.clone() }),
-        })
-        .collect()
-}
-
 /// Bounding box of a symbol's graphics and pins (texts are not included).
 pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
     let mut bounds = R::nothing();

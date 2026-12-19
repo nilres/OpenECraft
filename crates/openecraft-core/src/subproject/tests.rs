@@ -176,7 +176,7 @@ fn a_subproject_of_a_working_copy_reserves_ids_of_client_0() {
     let mut prj = demo_project();
     prj.work_as(&crate::working_copy::Computer::new(|| 1), "p", 4);
     assert_ne!(prj.client, 0);
-    // Derived ids (the points of wire numbers) are not counted.
+    // Derived ids (the number points of wires) are not counted.
     let top = prj.object_ids().into_iter().filter(|id| client_of(*id) == 0).filter_map(given_counter).max().unwrap();
     let ids = select_pages(&prj, &["2".into(), "3".into()], "").unwrap();
     let mut sub = extract(&mut prj, "Drives", "", &ids, "2026-10-01").unwrap();

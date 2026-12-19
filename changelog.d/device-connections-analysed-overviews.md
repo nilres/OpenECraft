@@ -1,1 +1,0 @@
-- **Device connection report:** the devices on an overview page of a type that is analysed are listed too, as the terminal and plug pin reports already show their connections.

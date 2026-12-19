@@ -266,8 +266,22 @@ fn a_report_made_for_the_window_keeps_its_reads_and_leaves_the_queries_free() {
     let mut next = analysed(&prj, &mut cache, &counting_pages(1));
     next.make_report(&prj, id);
     assert_eq!(next.report(&prj, id).unwrap().rows, [[prj.pages.len().to_string()]]);
-    // The analysis shown before still gives the table made for it, although the queries it shares hold the newer one.
-    assert_eq!(*kept.report(&prj, id).unwrap(), *first);
+}
+
+#[test]
+fn a_made_table_stays_with_its_analysis_when_the_next_one_made_its_own() {
+    let mut prj = crate::sample::demo_project();
+    let mut cache = QueryDb::default();
+    let id = ReportId::new("pages");
+    let mut shown = analysed(&prj, &mut cache, &counting_pages(1));
+    shown.make_report(&prj, id);
+    let pages = prj.pages.len();
+    prj.pages.push(Default::default());
+    let mut next = analysed(&prj, &mut cache, &counting_pages(1));
+    next.make_report(&prj, id);
+    // The window still shows the first one, with the project as it is now.
+    assert_eq!(shown.report(&prj, id).unwrap().rows, [[pages.to_string()]]);
+    assert_eq!(next.report(&prj, id).unwrap().rows, [[(pages + 1).to_string()]]);
 }
 
 #[test]

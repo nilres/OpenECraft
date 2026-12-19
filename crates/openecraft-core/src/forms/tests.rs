@@ -629,9 +629,9 @@ fn narrow_lettering_and_widths_of_the_drawn_font() {
         }
         t
     };
-    // Capitals are measured as wide as the exports draw them (Helvetica): 15.7 mm,
-    // not 13 letters × 0.62 × 1.5 = 12.1 mm, so a limit of 13.5 mm shrinks the text.
-    assert!((text_width("DRAWING SCALE", 1.5, false) - 15.73).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, false));
+    // Capitals are measured as wide as the exports draw them (Helvetica): 17.5 mm,
+    // not 13 letters × 0.69 × 1.5 = 13.4 mm, so a limit of 13.5 mm shrinks the text.
+    assert!((text_width("DRAWING SCALE", 1.5, false) - 17.53).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, false));
     let mut d = Record::default();
     draw_at(&mut d, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 13.5, 1.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
     assert!(d.styled.is_empty());
@@ -647,25 +647,25 @@ fn narrow_lettering_and_widths_of_the_drawn_font() {
     let mut sizes = Sizes(Vec::new());
     draw_at(&mut sizes, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 13.5, 1.0)] }, &prj, 0, p(0.0, 0.0), 1.0);
     assert!(sizes.0[0] < 1.5 && text_width("DRAWING SCALE", sizes.0[0], false) <= 13.51, "{:?}", sizes.0);
-    // Bold texts are measured in Helvetica-Bold: 16.0 mm, so a limit of 15.8 mm that
+    // Bold texts are measured in Helvetica-Bold: 17.9 mm, so a limit of 17.7 mm that
     // the regular letters fit shrinks them.
-    assert!((text_width("DRAWING SCALE", 1.5, true) - 16.04).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, true));
-    let mut bold = text("DRAWING SCALE", 15.8, 1.0);
+    assert!((text_width("DRAWING SCALE", 1.5, true) - 17.87).abs() < 0.01, "{}", text_width("DRAWING SCALE", 1.5, true));
+    let mut bold = text("DRAWING SCALE", 17.7, 1.0);
     if let FormItem::Text { bold: b, .. } = &mut bold {
         *b = true;
     }
     let mut drawn = Record::default();
-    draw_at(&mut drawn, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 15.8, 1.0), bold.clone()] }, &prj, 0, p(0.0, 0.0), 1.0);
+    draw_at(&mut drawn, &Form { name: "x".into(), items: vec![text("DRAWING SCALE", 17.7, 1.0), bold.clone()] }, &prj, 0, p(0.0, 0.0), 1.0);
     let s = &drawn.styled[0].1;
-    assert!(s.bold && s.size < 1.5 && text_width("DRAWING SCALE", s.size, true) <= 15.81, "{s:?}");
-    assert!(items_bounds(&[bold]).unwrap().1.x > 15.9);
+    assert!(s.bold && s.size < 1.5 && text_width("DRAWING SCALE", s.size, true) <= 17.71, "{s:?}");
+    assert!(items_bounds(&[bold]).unwrap().1.x > 17.8);
     // Narrow lettering is drawn with its width factor and fits without shrinking.
-    let narrow = text("DRAWING SCALE", 13.5, 0.8);
+    let narrow = text("DRAWING SCALE", 13.5, 0.75);
     draw_at(&mut d, &Form { name: "x".into(), items: vec![narrow.clone()] }, &prj, 0, p(0.0, 0.0), 2.0);
     let s = &d.styled[0].1;
-    assert_eq!((s.width, s.size), (0.8, 3.0));
+    assert_eq!((s.width, s.size), (0.75, 3.0));
     // Saved only when it is not 1; old files load with 1.
-    assert!(serde_json::to_string(&narrow).unwrap().contains("\"width_factor\":0.8"));
+    assert!(serde_json::to_string(&narrow).unwrap().contains("\"width_factor\":0.75"));
     assert!(!serde_json::to_string(&text("A", 0.0, 1.0)).unwrap().contains("width_factor"));
     let old = r#"{"type":"Text","pos":{"x":1.0,"y":2.0},"text":"T","size":2.0,"anchor":"Left"}"#;
     assert!(matches!(serde_json::from_str::<FormItem>(old).unwrap(), FormItem::Text { width_factor: 1.0, .. }));

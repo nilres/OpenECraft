@@ -42,9 +42,13 @@ fn field_name(kind: FieldKind) -> String {
 }
 
 
+/// Width of a letter of a report table in text heights: wider than [`text::LETTER`] (on screen
+/// letters are wider), so that no line runs into the next column.
+const CELL_LETTER: f32 = 0.576 * crate::text_height::EM;
+
 /// Estimated width of a text.
 fn text_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.62
+    text::est_width(text, size)
 }
 
 /// The page and the symbol a cross reference leads to (0: only the page is known).
@@ -121,22 +125,27 @@ pub struct Opts {
     pub hide_drawing: bool,
 }
 
-/// Draws a complete page including frame and title block.
+/// Draws a complete page including frame and title block. An export of pages: a drawing on
+/// disk is read for the call and not kept loaded (`Page::with_graphics`, plan 3.27 / 3.3), so
+/// exporting every page of a project keeps no drawing in memory that was not there before.
 pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
     let labels = core_labels_with_index(prj, idx, page_i);
-    draw_page_with_core_labels(d, prj, idx, an, page_i, opts, &labels);
+    prj.pages[page_i].with_graphics(|g| crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, &labels, g)));
 }
 
-/// The editor shares one page layout between drawing, hit testing and dragging.
+/// The editor shares one page layout between drawing, hit testing and dragging. The page shown
+/// keeps its drawing loaded (`Page::graphics`).
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
-    crate::frame::with_column_offsets(prj, || draw_page_in(d, prj, idx, an, page_i, opts, labels));
+    crate::frame::with_column_offsets(prj, || draw_page_drawn(d, prj, idx, an, page_i, opts, labels, prj.pages[page_i].graphics()));
 }
 
-/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once.
-fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// [`draw_page_with_core_labels`] with the column offsets of the pages computed once and the
+/// drawn fields `g` of the page.
+#[allow(clippy::too_many_arguments)]
+fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel], g: PageGraphics<'_>) {
     let page = &prj.pages[page_i];
     if !opts.hide_ref_drawings {
-        for r in page.graphics().ref_drawings() {
+        for r in g.ref_drawings() {
             ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
         }
     }
@@ -161,10 +170,10 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
-        PageKind::Document => crate::document::draw(d, &frame, page.graphics().document()),
+        PageKind::Document => crate::document::draw(d, &frame, g.document()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
-    draw_sheet(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels);
+    draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
     if !opts.hide_revision_marks {
         draw_revision_marks(d, prj, an, page_i);
     }
@@ -186,8 +195,19 @@ fn draw_page_in(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pag
 /// The items of a page (pictures, shapes, wires with their numbers, symbols, free texts, …)
 /// without its frame, the content its kind generates, the revision marks and the review;
 /// each item announced with [`Draw::item`] or [`Draw::begin_symbol`]. Needs of the analysis
-/// only the two netlists (`nets`, `open`: wire colours and numbers).
-pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+/// only the two netlists (`nets`, `open`: wire colours and numbers). A drawing on disk is read
+/// for the call and not kept loaded, as by [`draw_page`]; none at all with [`Opts::hide_drawing`].
+pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
+    if opts.hide_drawing {
+        return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
+    }
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)))
+}
+
+/// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
+/// them out.
+#[allow(clippy::too_many_arguments)]
+fn draw_sheet_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&netlist::Netlist, &netlist::Netlist), page_i: usize, opts: &Opts, labels: &[CoreLabel], g: Option<PageGraphics<'_>>) {
     let page = &prj.pages[page_i];
     let shown = |layer: &str| graphics::shown(prj, layer, !opts.screen);
     let item_ink = |id: u64, own: Option<[u8; 3]>, layer: &str, normal: Ink| {
@@ -202,8 +222,7 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             _ => normal,
         }
     };
-    let drawing = (!opts.hide_drawing).then(|| page.graphics());
-    for img in drawing.map_or(&[][..], |g| g.images()).iter().filter(|i| shown(&i.layer)) {
+    for img in g.map_or(&[][..], |g| g.images()).iter().filter(|i| shown(&i.layer)) {
         d.layer(Some(&img.layer));
         d.item(Some(img.id));
         if img.angle == 0.0 {
@@ -215,17 +234,18 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, (nets, open): (&
             d.poly(&graphics::image_corners(img), true, SYMBOL_W, Ink::Selected, false);
         }
     }
-    for s in drawing.map_or(&[][..], |g| g.shapes()).iter().filter(|s| shown(&s.layer)) {
+    for s in g.map_or(&[][..], |g| g.shapes()).iter().filter(|s| shown(&s.layer)) {
         d.layer(Some(&s.layer));
         d.item(Some(s.id));
         let look = graphics::Look::of(prj, &s.layer);
-        draw_shape_on_layer(d, s, item_ink(s.id, s.color, &s.layer, Ink::Line), look);
+        let own = s.color.or_else(|| line_type_color(look.shape_line_type(s)));
+        draw_shape_on_layer(d, s, item_ink(s.id, own, &s.layer, Ink::Line), look);
     }
-    for dm in drawing.map_or(&[][..], |g| g.dimensions()).iter().filter(|x| shown(&x.layer)) {
+    for dm in g.map_or(&[][..], |g| g.dimensions()).iter().filter(|x| shown(&x.layer)) {
         d.layer(Some(&dm.layer));
         d.item(Some(dm.id));
         let look = graphics::Look::of(prj, &dm.layer);
-        draw_dimension_on_layer(d, dm, item_ink(dm.id, None, &dm.layer, Ink::Line), look);
+        draw_dimension_on_layer(d, dm, item_ink(dm.id, line_type_color(look.line_type()), &dm.layer, Ink::Line), look);
     }
     d.layer(None);
     for b in &page.structure_boxes {
@@ -354,21 +374,49 @@ fn draw_revision_marks(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: u
     }
 }
 
+/// The colour of the colour index of a line type, for the lines without a colour of their
+/// own; before the colour of the layer.
+pub fn line_type_color(lt: &graphics::LineTypeDef) -> Option<[u8; 3]> {
+    (lt.color_index > 0).then(|| graphics::aci_rgb(lt.color_index))
+}
+
 pub fn draw_shape(d: &mut dyn Draw, s: &Shape, ink: Ink) {
     draw_shape_on_layer(d, s, ink, graphics::Look::NONE);
 }
 
-/// A shape with the line weight and line type of its layer where it has none of its own.
-fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
-    let width = match look.weight(s.width) {
+/// The width a shape's lines are drawn with: its own, the layer's or the symbol line.
+pub fn shape_width(s: &Shape, look: graphics::Look) -> f32 {
+    match look.weight(s.width) {
         w if w > 0.0 => w,
         _ => SYMBOL_W,
-    };
+    }
+}
+
+/// A shape with the line weight and line type of its layer where it has none of its own.
+fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Look) {
+    let width = shape_width(s, look);
     let (pts, closed) = graphics::outline(s);
     if pts.len() < 2 {
         return;
     }
-    let pieces = graphics::spline_pieces(s);
+    // Closed and filled arrow heads: the line stops at their base (a spline then runs
+    // along its points).
+    let (pts, pieces) = match graphics::arrow_cut(s, width) {
+        Some(cut) => (cut, Vec::new()),
+        None => (pts, graphics::spline_pieces(s)),
+    };
+    for h in graphics::arrows(s, width) {
+        let corners = h.points();
+        match h.end {
+            LineEnd::Open => d.poly(&corners, false, width, ink, false),
+            _ => {
+                if h.end == LineEnd::Filled && ink != Ink::Ghost {
+                    d.poly(&corners, true, 0.0, ink, true);
+                }
+                d.poly(&corners, true, width, ink, false);
+            }
+        }
+    }
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
@@ -378,11 +426,28 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
             d.poly(&pts, true, 0.0, ink, true);
         }
     }
-    let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
-    let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;
-    if (dashed || dotted) && !pieces.is_empty() {
+    let lt = look.shape_line_type(s);
+    // The two patterns of the layers before the line-type table keep their drawing: the
+    // dashes of the back ends and the strokes of [`dash_dot`].
+    let legacy = s.pattern_length == 0.0 && matches!(lt.name.as_str(), "dashed" | "dash_dot");
+    let dotted = legacy && lt.name == "dash_dot";
+    let dashed = legacy && lt.name == "dashed";
+    let pattern = if legacy { None } else { lt.dashes(s.pattern_length, width) };
+    if let Some(pattern) = pattern {
+        // Curves and outlines of the projection "continuous" run the pattern on across
+        // their points; the corners of other outlines start it anew.
+        let curve = graphics::is_spline(s) || matches!(s.kind, ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Arc);
+        if curve || lt.projection == graphics::Projection::Continuous {
+            patterned(d, &pts, closed, width, ink, pattern.period, &pattern.marks);
+        } else {
+            let n = if closed { pts.len() } else { pts.len() - 1 };
+            for i in 0..n {
+                patterned(d, &[pts[i], pts[(i + 1) % pts.len()]], false, width, ink, pattern.period, &pattern.marks);
+            }
+        }
+    } else if (dashed || dotted) && graphics::is_spline(s) {
         // The points of a curve lie close together: the pattern runs on along the whole
-        // curve instead of starting again at each of them.
+        // curve instead of starting again at each of them (also when it stops at a head).
         let marks: &[(f64, f64)] = if dotted { &[(0.0, 6.0), (7.2, 0.4)] } else { &[(0.0, 1.5)] };
         patterned(d, &pts, closed, width, ink, if dotted { 8.8 } else { 2.5 }, marks);
     } else if dashed || dotted || matches!(s.kind, ShapeKind::Line | ShapeKind::Rect) {
@@ -537,10 +602,13 @@ fn draw_dimension_on_layer(d: &mut dyn Draw, dm: &Dimension, ink: Ink, look: gra
         w if w > 0.0 => w,
         _ => SYMBOL_W * 0.7,
     };
-    let line = |d: &mut dyn Draw, a: P, b: P| match look.line_type() {
-        graphics::LineType::Solid => d.line(a, b, w, ink, false),
-        graphics::LineType::Dashed => d.line(a, b, w, ink, true),
-        graphics::LineType::DashDot => dash_dot(d, a, b, w, ink),
+    let lt = look.line_type();
+    let pattern = lt.dashes(0.0, w);
+    let line = |d: &mut dyn Draw, a: P, b: P| match (lt.name.as_str(), &pattern) {
+        ("dashed", _) => d.line(a, b, w, ink, true),
+        ("dash_dot", _) => dash_dot(d, a, b, w, ink),
+        (_, Some(pt)) => patterned(d, &[a, b], false, w, ink, pt.period, &pt.marks),
+        (_, None) => d.line(a, b, w, ink, false),
     };
     line(d, g.line.0, g.line.1);
     for (a, b) in g.ext {
@@ -850,7 +918,9 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Text { pos, text, size, anchor, angle, color } => {
                 let text_ink = own(color, text_ink);
+                d.graphic(true);
                 draw_symbol_text(d, s, *pos, text, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
+                d.graphic(false);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
                 let name = match kind {
@@ -942,7 +1012,7 @@ fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain:
         let style = symbol_text_style(s, *plain, angle);
         let (sin, cos) = angle.to_radians().sin_cos();
         for (i, line) in text.lines().enumerate() {
-            let offset = p(sin, cos) * (i as f32 * style.size * 1.25);
+            let offset = p(sin, cos) * (i as f32 * style.size * text::LINE);
             d.styled_text(tf(pos + offset), line, &style, ink);
         }
     } else {
@@ -1428,7 +1498,7 @@ pub fn pin_label_at(def: &SymbolDef, s: &SymbolInst, i: usize) -> (P, Anchor, VA
 pub fn pin_label_bounds(def: &SymbolDef, s: &SymbolInst) -> Option<R> {
     let label = s.pins.first().filter(|l| !l.is_empty() && def.show_pin_labels && !def.pins.is_empty())?;
     let (q, h, v) = pin_label_at(def, s, 0);
-    let (w, ht) = (label.chars().count().max(1) as f32 * SMALL_SIZE * 0.62, SMALL_SIZE * 1.25);
+    let (w, ht) = (text::est_width(label, SMALL_SIZE), SMALL_SIZE * crate::text_height::EM);
     let x0 = match h {
         Anchor::Left => q.x,
         Anchor::Center => q.x - w / 2.0,
@@ -1644,7 +1714,7 @@ pub fn props_bounds(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&S
         .map(|(pp, pl)| match pl {
             Some(pl) => pl.bounds,
             None => {
-                let w = 3.0 * pp.size * 0.62;
+                let w = 3.0 * pp.size * text::LETTER;
                 let q = s.pos + pp.offset;
                 let x0 = match pp.anchor {
                     Anchor::Left => q.x,
@@ -1923,7 +1993,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
                 link_text(d, p(rx, c.y), r, size, Anchor::Left, *page);
                 d.layer(None);
             }
-            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size * 0.9, Anchor::Left, VAnchor::Middle, Ink::FrameText),
+            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size, Anchor::Left, VAnchor::Middle, Ink::FrameText),
         }
     }
 }
@@ -1936,12 +2006,12 @@ fn own_glyph(d: &mut dyn Draw, prj: &Project, c: P, key: &str, ink: Ink) {
     let mut prims: Vec<Prim> = def.iter().flat_map(|def| def.prims.iter()).filter(|prim| !matches!(prim, Prim::Text { .. } | Prim::Field { .. } | Prim::PropertyBlock(_) | Prim::Image { .. } | Prim::PartPicture { .. })).cloned().collect();
     let b = crate::symbols::bounds_of(&prims, std::iter::empty());
     let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
-    let (Some(_), true) = (def, !prims.is_empty() && w.max(h) > 0.0) else {
+    let (Some(def), true) = (def, !prims.is_empty() && w.max(h) > 0.0) else {
         return d.rect(c - p(3.0, 1.0), c + p(3.0, 1.0), 0.18, ink, false);
     };
     let rot = u8::from(h > w);
     let factor = (SIZE.x / w.max(h)).min(SIZE.y / w.min(h).max(0.01)).min(1.0);
-    prims = crate::symbols::scale_prims(&prims, factor);
+    prims = crate::symlib::scale_def(&SymbolDef { prims, ..SymbolDef::clone(&def) }, factor, key).prims;
     let at = SymbolInst { pos: c - (b.center() * factor).transform(rot, false), rot, ..Default::default() };
     draw_prims(d, &prims, &at, ink);
 }
@@ -2202,7 +2272,7 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let size = if t.text_size > 0.0 { t.text_size.min(row_h * 0.8) } else { 2.2 * row_h / 5.0 };
     let mut y = table_top;
     // Headers wrapped at their words (two lines at most) when their column is too narrow.
-    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * 0.72)) as usize).max(2), 2)).collect();
+    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * CELL_LETTER)) as usize).max(2), 2)).collect();
     let head_lines = heads.iter().map(Vec::len).max().unwrap_or(1).max(1);
     let head_h = 5.0 + 2.8 * (head_lines - 1) as f32;
     for (i, lines) in heads.iter().enumerate() {
@@ -2215,15 +2285,15 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     // Indent of each level of the tree column and the room of its symbol.
     const INDENT: f32 = 3.2;
     let text_x = |i: usize, depth: u8| xs[i] + 1.2 + if t.tree == Some(i) { depth as f32 * INDENT + if depth > 0 { 0.6 } else { 0.0 } } else { 0.0 };
-    // A character is about 0.62 of the size wide (`text_width`), on screen wider; more, so that
+    // A character is about half an em wide (`text_width`), on screen wider; more, so that
     // no line runs into the next column.
-    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * 0.72)) as usize).max(2);
+    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * CELL_LETTER)) as usize).max(2);
     // Every cell wrapped at its words (at most three lines); rows as high as their
     // highest cell, all of them lower if the page would overflow.
     let depth_of = |ri: usize| t.depth.get(ri).copied().unwrap_or(0);
     let wrapped: Vec<Vec<Vec<String>>> =
         t.rows.iter().enumerate().map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), chars(i, depth_of(ri)), 3)).collect()).collect();
-    let line_h = size * 1.25;
+    let line_h = size * text::LINE;
     let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
@@ -2420,7 +2490,7 @@ fn draw_lineup(d: &mut dyn Draw, boxes: &[crate::report_blocks::LineupBox], orig
             d.rect(a, c, 0.25, Ink::Line, false);
         }
         if !b.label.is_empty() {
-            let size = (w * 0.8 / (b.label.chars().count() as f32 * 0.62)).min(2.5);
+            let size = (w * 0.8 / (b.label.chars().count() as f32 * text::LETTER)).min(2.5);
             if size >= 0.8 {
                 d.text(p(x + w / 2.0, y0 + 5.0), &b.label, size, Anchor::Center, VAnchor::Middle, Ink::Text);
             }
