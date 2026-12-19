@@ -246,7 +246,8 @@ function check(what, ok, detail) { console.log(`${ok ? "ok  " : "FAIL"} ${what}$
     await idle();
     tabB.send({ lock: "/r" });
     await idle();
-    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 2 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
+    // Two locks and the unlock, which is answered too: still held.
+    check("two locks of one tab: both held", tabA.answers.filter(a => a.lock === "/r").length === 3 && tabA.answers.filter(a => a.lock === "/r").every(a => a.held === true), JSON.stringify(tabA.answers.filter(a => a.lock)));
     check("two locks of one tab: one unlock keeps it from the other tab", tabB.answers.filter(a => a.lock === "/r").length === 0, JSON.stringify(tabB.answers.filter(a => a.lock)));
     // A tab that opens a folder while the tab before it (a reload) is still ending waits
     // for its lock instead of opening the folder read-only.

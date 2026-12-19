@@ -108,13 +108,15 @@ pub struct Plugins {
     pub today: Option<fn() -> String>,
     /// The device models of the enabled plugins, for the built-in simulation.
     models: crate::builtin::simulation::Models,
+    /// The reports of the enabled plugins, for the built-in report blocks.
+    reports: crate::builtin::reports::Reports,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -184,14 +186,17 @@ impl Plugins {
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
         self.loaded.push(Loaded { info, origin, enabled: true, registry });
-        self.share_models();
+        self.share();
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation.
-    fn share_models(&self) {
+    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
+        }
+        if let Ok(mut reports) = self.reports.write() {
+            *reports = self.report_list();
         }
     }
 
@@ -236,7 +241,7 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
-        self.share_models();
+        self.share();
     }
 
     /// Ids of the disabled plugins (stored by the editor).
@@ -905,6 +910,8 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> cra
             Input::Pages => e.areas.push("pages".into()),
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
+            // Beside `Area("devices")`, which the event names.
+            Input::Device(_) => {}
             Input::All => e.everything = true,
         }
     }

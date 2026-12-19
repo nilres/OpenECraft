@@ -63,7 +63,26 @@ fn the_check_settings_commands_make_typed_steps_that_undo() {
     let (p, prj) = setup();
     let prj = step(&p, &prj, "set_check", json!({ "name": "wires", "enabled": false }), true, &[]);
     let prj = step(&p, &prj, "set_message_level", json!({ "code": "devices.3f9a1c", "level": "off" }), true, &[]);
-    step(&p, &prj, "accept_message", json!({ "fingerprint": "devices.3f9a1c:3f9a1c2b:7", "note": "spare" }), true, &[]);
+    let prj = step(&p, &prj, "accept_message", json!({ "fingerprint": "devices.3f9a1c:3f9a1c2b:7", "note": "spare" }), true, &[]);
+    step(&p, &prj, "reopen_changed_messages", json!({}), true, &[]);
+}
+
+/// #1150: an acceptance keeps what the message said (`content` of check), and with reopen_changed_messages a
+/// message that says something else now is open again; the setting is shown and switched off again.
+#[test]
+fn an_accepted_message_comes_back_when_it_says_something_else() {
+    let mut s = demo_session();
+    run(&mut s, "place_symbol", json!({ "page": "2", "symbol": "coil", "x": 380, "y": 240, "tag": "-K99" })).unwrap();
+    let first = issues(&s).into_iter().find(|i| i.check == "devices" && i.key().is_some()).unwrap();
+    let shown = run(&mut s, "accept_message", json!({ "fingerprint": first.finding_key(), "content": "0000abcd", "note": "spare" })).unwrap();
+    assert_eq!((shown["accepted"][0]["content"].clone(), shown["reopen_changed"].clone()), (json!("0000abcd"), json!(false)));
+    let accepted = |s: &Session| issues(s).iter().any(|i| i.finding_key() == first.finding_key() && i.accepted);
+    assert!(accepted(&s), "it holds while the setting is off");
+    assert_eq!(run(&mut s, "reopen_changed_messages", json!({})).unwrap()["reopen_changed"], json!(true));
+    assert!(!accepted(&s), "it said something else");
+    run(&mut s, "accept_message", json!({ "fingerprint": first.finding_key(), "content": first.content_key() })).unwrap();
+    assert!(accepted(&s), "accepted as it is now");
+    assert_eq!(run(&mut s, "reopen_changed_messages", json!({ "enabled": false })).unwrap()["reopen_changed"], json!(false));
 }
 
 /// The keys of the findings of `s`.
@@ -109,10 +128,14 @@ fn accepted_messages_of_an_old_file_are_taken_as_keys() {
     let old = format!("{}:{:08x}:{}", first.code(), fnv(&first.args().join("|")), first.target.unwrap().1);
     let mut file: Value = serde_json::from_str(&s.project().unwrap().to_json()).unwrap();
     file["check_settings"] = json!({ "accepted": [{ "id": old, "message": first.message(), "note": "spare", "user": "nils", "date": "2026-01-02" }] });
-    let prj = Project::from_json(&file.to_string()).unwrap();
+    let mut prj = Project::from_json(&file.to_string()).unwrap();
     let found = s.plugins.check(&prj, &Analysis::build(&prj));
     assert!(found.iter().any(|i| i.finding_key() == first.finding_key() && i.accepted));
     assert!(openecraft_core::checks::stale_accepted(&prj, &found).is_empty());
+    // The check names the object and tells the finding apart by a discriminator of its own (2.34 PR 2): the fingerprint is
+    // its former key, rewritten once.
+    assert_eq!(first.former_key().as_deref(), Some(old.as_str()));
+    assert_eq!(openecraft_core::checks::follow_former_keys(&mut prj, &found), 1);
     assert_eq!(prj.check_settings.accepted[0].id, first.finding_key());
 }
 

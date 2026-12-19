@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Bölüm numarası boş olama
 A segment of the operation journal cannot be read and stays: {}	İşlem günlüğünün bir bölümü okunamıyor ve korunuyor: {}
 A task area is at least 100 mm wide and deep	Bir görev alanı en az 100 mm genişlik ve derinliktedir
 A task area lies between the floor and the ceiling at {} mm	Bir görev alanı tabanla tavan arasında {} mm yükseklikte bulunur
+A text of {} is closer than {} mm to a text of {}	{} öğesinin bir metni {} mm'den daha yakın: {} öğesinin bir metni
+A text of {} is {} mm high, less than the least height of {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm olan alt sınır yüksekliğinden az
+A text of {} is {} mm high, less than {} mm	{} öğesinin bir metni {} mm yüksekliğinde, {} mm'den az
+A text of {} leaves the drawing area	{} öğesinin bir metni çizim alanının dışına çıkıyor
+A text of {} runs into the title block	{} öğesinin bir metni antete giriyor
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kilitlemeli kontaktörlerle iki yönde çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Yıldızda kalkış yapan ve üçgende çalışan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı rapor sayfaları
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Doğrudan devreye alınan üç fazlı motor: motor gücüne göre boyutlandırılmış güç ve kumanda devresi, isteğe bağlı klemens şeması, bağlantı listesi, cihaz listesi ve malzeme listesi
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Birden çok gövdeli içe aktarı
 Bonding conductor {} refers to the unknown bonding point {}	Kuşaklama iletkeni {}, bilinmeyen {} kuşaklama noktasına başvuruyor
 Bonding conductor {} – {} has no cross-section	Kuşaklama iletkeni {} – {} için kesit yok
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Kuşaklama iletkeni {} – {}: {} mm², en az {} mm² gerekli
+Bonding {}	Eşpotansiyel bağlantı {}
 Both ends	Her iki uç
 Bounce time	Sıçrama süresi
 Brake (electromagnetic)	Fren (elektromanyetik)
@@ -200,6 +206,7 @@ Building 1	Bina 1
 Buildings, levels and shafts	Binalar, katlar ve şaftlar
 Bundle	Demet
 Bundle list	Demet listesi
+Bundle {}	Demet {}
 Bundle Ø {} mm	Demet Ø {} mm
 Buried	Toprağa gömülü
 Bus address	Bus adresi
@@ -311,6 +318,7 @@ Circular milling	Dairesel frezeleme
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 baskısının doğal fonksiyona göre sınıfları: -KF1 röle, -QA1 kontaktör, -SJ1 buton
 Classroom	Sınıf
 Clear sky	Açık gökyüzü
+Clearance between the texts on the pages	Sayfalardaki metinler arasındaki boşluk
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	İstemci numarası {} bu tarafta {} bilgisayarına, diğer tarafta {} bilgisayarına kayıtlı: bu iki daldan birinin kopyası birleştirmeden önce resolve_client_clash çalıştırmalı
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Bu çalışma kopyasının istemci numarası {} bir çakışma çözülürken bırakıldı: projeyi yeniden açın
 Clip / snap-on	Klips / geçmeli
@@ -696,6 +704,7 @@ Ferrule from	Başlangıçta yüksük
 Ferrule to	Bitişte yüksük
 Ferrule {} mm² {}	Yüksük {} mm² {}
 Field cable routing	Saha kablosu güzergâhı
+Field cable {}	Saha kablosu {}
 Field cable {} cannot be routed from {} to {}	Saha kablosu {}, {} ile {} arasında döşenemiyor
 Field cable {}: {} is not placed in the plant layout	Saha kablosu {}: {} tesis yerleşiminde yerleştirilmemiş
 Field devices	Saha cihazları
@@ -1034,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	Enlem ±90° ve boylam ±
 Lead time (days)	Teslim süresi (gün)
 Leakage current	Kaçak akım
 Leakage line	Kaçak hattı
+Least height of the texts on the pages	Sayfalardaki metinlerin alt sınır yüksekliği
 Left door leaf	Sol kapı kanadı
 Left door leaf (front view)	Sol kapı kanadı (ön görünüm)
 Left side panel	Sol yan panel
@@ -1173,6 +1183,7 @@ Minimum ambient temperature	Minimum ortam sıcaklığı
 Minimum bending radius	Minimum bükülme yarıçapı
 Minimum clearance	Minimum mesafe
 Minimum conductor cross-section	Minimum iletken kesiti
+Minimum height of the texts on the pages	Sayfalardaki metinlerin en küçük yüksekliği
 Minimum operating temperature	Minimum çalışma sıcaklığı
 Minute	Dakika
 Mirror contacts	Ayna kontaklar
@@ -1262,6 +1273,7 @@ Names building level {}, which the files do not have	Dosyalarda olmayan {} katı
 Names enclosure {}, which the files do not have	Dosyalarda olmayan {} panosuna başvuruyor
 Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğesine başvuruyor
 Names section {}, which the files do not have	Dosyalarda olmayan {} bölümüne başvuruyor
+Names snapshot {}, which the files do not have	Dosyalarda olmayan {} anlık görüntüsüne başvuruyor
 Names structure identifier row {}, which the files do not have	Dosyalarda olmayan {} yapı tanımlayıcı satırına başvuruyor
 Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
 Net {}	Ağ {}
@@ -1294,6 +1306,7 @@ No pin {} on plug {}	{1} fişinde {0} pini yok
 No plugs	Konnektör yok
 No reference drawing {} on the page	Sayfada {} referans çizimi yok
 No report block at or below {}	{} seviyesinde veya altında rapor bloğu yok
+No revision style with the ID {}	{} kimlikli revizyon stili yok
 No room has luminaires or asks for light	Hiçbir odada armatür yok veya ışık istenmiyor
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
@@ -1834,6 +1847,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux ve Relux için odalar ve 
 Rooms and luminaires for DIALux and Relux (STF)	DIALux ve Relux için odalar ve armatürler (STF)
 Rooms without a level	Seviyesi olmayan odalar
 Round punch	Yuvarlak zımba
+Route {}	Güzergah {}
 Route {} has no control point {}	{} güzergâhında {} numaralı ara nokta yok
 Routing list (3D)	Yönlendirme listesi (3D)
 Row {} not found	{} satırı bulunamadı
@@ -2042,6 +2056,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Düz {} i
 Strain relief	Çekme kuvveti giderici
 Stretched	Uzatılmış
 Strip (mm)	Soyma (mm)
+Strip element {}	Klemens şeridi elemanı {}
+Strip elements	Klemens şeridi elemanları
 Strip {} already has {} spare terminals	{} klemens şeridinde zaten {} yedek klemens var
 Stripping from (mm)	Soyma başlangıç (mm)
 Stripping to (mm)	Soyma bitiş (mm)
@@ -2139,6 +2155,7 @@ Terminal of the motor circuit	Motor devresinin klemensi
 Terminal parts	Uç parçaları
 Terminal strip data of {} without terminals	Klemensi olmayan {} klemens şeridi verileri
 Terminal strip overview	Klemens şeridi genel bakışı
+Terminal strip {}	Klemens şeridi {}
 Terminal strips and PLC addresses	Klemens şeritleri ve PLC adresleri
 Terminal {}	Klemens {}
 Terminal, square (CH)	Klemens, kare (CH)
@@ -2146,6 +2163,7 @@ Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
 Tessellation quality of imported 3D models	İçe aktarılan 3B modellerin mozaikleme kalitesi
 Text file	Metin dosyası
+Text sizes are heights of the capitals (ISO 3098)	Metin boyutları büyük harf yükseklikleridir (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Fonksiyonlarında başka metinler olduğundan ek yerleştirmelerin metinleri silindi: {}
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
@@ -2760,6 +2778,7 @@ yellow	sarı
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
 {} takes a colour written #rrggbb, not {}	{} #rrggbb biçiminde bir renk alır, {} değil
+{} takes a number from {} to {}	{}, {} ile {} arasında bir sayı alır
 {} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi

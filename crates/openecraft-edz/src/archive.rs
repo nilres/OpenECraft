@@ -92,6 +92,17 @@ pub fn text(data: &[u8]) -> String {
     }
 }
 
+/// File extensions of EPLAN window macros: `.ema`, and `.ems` as EPLAN 2025 names the
+/// macros of the Data Portal.
+pub const MACRO_EXTENSIONS: [&str; 2] = ["ema", "ems"];
+
+/// The content is an EPLAN macro (`EplanPxfRoot`), not a project export, whatever the
+/// name of its file: only its beginning is looked at.
+pub fn is_macro(data: &[u8]) -> bool {
+    let head = text(&data[..data.len().min(4096)]);
+    head.contains("<EplanPxfRoot") && !openecraft_core::symlib::ema::definitions::is_project_export(&head)
+}
+
 pub(crate) fn file_name(path: &str) -> &str {
     path.rsplit(['/', '\\']).next().unwrap_or(path)
 }
@@ -154,6 +165,8 @@ pub(crate) fn read_with_library(bytes: &[u8], mappings: &[openecraft_core::symli
     }
     let packages = files.iter().find(|(p, _)| p.eq_ignore_ascii_case("manifest.xml")).and_then(|(_, d)| xml::parse(&text(d)).ok()).map(|m| manifest(&m)).unwrap_or_default();
     let mut out = Vec::new();
+    // The macro items (part, file name): one that is not a macro is reported, not skipped.
+    let mut macro_items = Vec::new();
     for (key, items) in &packages {
         if !parts.iter().any(|p| &p.number == key) {
             continue;
@@ -161,6 +174,9 @@ pub(crate) fn read_with_library(bytes: &[u8], mappings: &[openecraft_core::symli
         for (item_type, path) in items.iter().filter(|(t, _)| t != "partxml") {
             if let Some((_, data)) = files.iter().find(|(p, _)| p.eq_ignore_ascii_case(path)) {
                 add(&mut out, key, item_type, path, data);
+                if item_type == "macro" {
+                    macro_items.push((key.clone(), file_name(path).to_string()));
+                }
             }
         }
     }
@@ -169,25 +185,37 @@ pub(crate) fn read_with_library(bytes: &[u8], mappings: &[openecraft_core::symli
         for (path, data) in &files {
             if let Some(item_type) = path.strip_prefix("items/").and_then(|p| p.split_once('/')).map(|(t, _)| t).filter(|t| *t != "partxml") {
                 add(&mut out, &parts[0].number, item_type, path, data);
+                if item_type == "macro" {
+                    macro_items.push((parts[0].number.clone(), file_name(path).to_string()));
+                }
             }
         }
     }
     for file in &out {
-        if !file.name.to_ascii_lowercase().ends_with(".ema") { continue; }
+        if file.kind == AttachmentKind::Image {
+            continue;
+        }
+        let readable = is_macro(&file.data);
+        if !readable && !macro_items.iter().any(|(part, name)| *part == file.part && *name == file.name) {
+            continue;
+        }
+        let Some(part) = parts.iter_mut().find(|p| p.number == file.part) else { continue };
+        if !readable {
+            part.eplan_variants.push(serde_json::json!({"source": file.name, "unreadable": true, "error": "Expected an EPLAN window macro"}).into());
+            continue;
+        }
         let source = text(&file.data);
-        if let Some(part) = parts.iter_mut().find(|p| p.number == file.part) {
-            let reference = (file_name(&part.eplan_macro).eq_ignore_ascii_case(&file.name)).then_some(part.eplan_macro.as_str());
-            match openecraft_core::symlib::ema::decode_source(&source,reference,mappings) {
-                Ok(variants) => part.eplan_variants.extend(variants.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v)))),
+        let reference = (file_name(&part.eplan_macro).eq_ignore_ascii_case(&file.name)).then_some(part.eplan_macro.as_str());
+        match openecraft_core::symlib::ema::decode_source(&source,reference,mappings) {
+            Ok(variants) => part.eplan_variants.extend(variants.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v)))),
+            Err(error) => part.eplan_variants.push(serde_json::json!({"source": file.name, "error": error}).into()),
+        }
+        // The 3D macro of a device (x across its front, y up, z towards the front).
+        if part.model_3d.is_none() {
+            match crate::layout::model(&source) {
+                Ok(Some(mesh)) => part.model_3d = Some(mesh.into()),
+                Ok(None) => {}
                 Err(error) => part.eplan_variants.push(serde_json::json!({"source": file.name, "error": error}).into()),
-            }
-            // The 3D macro of a device (x across its front, y up, z towards the front).
-            if part.model_3d.is_none() {
-                match crate::layout::model(&source) {
-                    Ok(Some(mesh)) => part.model_3d = Some(mesh.into()),
-                    Ok(None) => {}
-                    Err(error) => part.eplan_variants.push(serde_json::json!({"source": file.name, "error": error}).into()),
-                }
             }
         }
     }

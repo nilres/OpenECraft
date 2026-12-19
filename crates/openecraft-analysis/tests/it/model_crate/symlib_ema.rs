@@ -460,6 +460,41 @@ fn explicit_logic_and_mirrored_contacts_use_the_master_direction() {
 }
 
 #[test]
+fn device_connection_points_391_and_392_are_single_pins_named_by_their_plug() {
+    // As in Festo's servo drive macros of EPLAN 2025: the plug in A194 or in P11/P20406.
+    let up = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0">"#, r#"A185="5" A186="L1" A194="X9A" A1261="0" A1262="391" A1263="0">"#);
+    let v = decode(&up).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 4.), label: "X9A.5".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/391")), "{:?}", v[0].unresolved);
+    let down = MACRO.replace(r#"A185="1" A186="24V" A1261="0" A1262="13" A1263="0"><S61x183 A1061="1"/>"#, r#"A185="1" A186="BR-CH" A194="" A1261="0" A1262="392" A1263="2"><S61x183 A1061="1"/><P11 P20406="X9B"/>"#);
+    let v = decode(&down).unwrap();
+    assert_eq!(v[0].symbol.pins, [UserPin { pos: p(8., 12.), label: "X9B.1".into(), internal: false }]);
+    assert!(v[0].unresolved.iter().all(|u| !u.master.starts_with("SPECIAL/392")), "{:?}", v[0].unresolved);
+}
+
+#[test]
+fn an_eplan_image_becomes_a_picture_of_the_symbol() {
+    let png = b"\x89PNG\r\n\x1a\nlogo";
+    let hex: String = png.iter().map(|b| format!("{b:02x}")).collect();
+    let image = |hidden: &str| {
+        format!(
+            r#"<O91 A1="91/1" A406="{hidden}" A1651="80/84" A1652="92/87" A1671="$(IMG)\Logo(1).png" A1674="1181" A1675="236"/><ExternalFile Path="$(IMG)\Logo(1).png" Coding="Hex">{hex}</ExternalFile>"#
+        )
+    };
+    let v = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("0")))).unwrap();
+    let pictures: Vec<_> = v[0].symbol.prims.iter().filter(|prim| matches!(prim, Prim::Image { .. })).collect();
+    let data = openecraft_core::document::Document::new("Logo(1).png", png).data;
+    // Top left, top right, bottom right, bottom left, y down from the reference point.
+    assert_eq!(pictures, [&Prim::Image { name: "Logo(1).png".into(), data, corners: [p(8., 5.), p(20., 5.), p(20., 8.), p(8., 8.)] }]);
+    assert!(!v[0].warnings.iter().any(|w| w.contains("O91") || w.contains("ExternalFile")), "{:?}", v[0].warnings);
+    // A hidden image is not drawn; one without its file is noted.
+    let hidden = decode(&MACRO.replace("<O4><O26>", &format!("<O4><O26>{}", image("1")))).unwrap();
+    assert!(!hidden[0].symbol.prims.iter().any(|prim| matches!(prim, Prim::Image { .. })));
+    let missing = decode(&MACRO.replace("<O4><O26>", r#"<O4><O26><O91 A1="91/1" A1651="80/84" A1652="92/87" A1671="$(IMG)\x.png"/>"#)).unwrap();
+    assert!(missing[0].warnings.contains("image $(IMG)\\x.png"), "{:?}", missing[0].warnings);
+}
+
+#[test]
 fn repeated_two_sided_designations_remain_two_independent_endpoints() {
     let text = MACRO.replace("A185=\"1\"", "A185=\"L1;L1\"").replace("A1262=\"13\"", "A1262=\"22\"");
     let v = decode(&text).unwrap();
@@ -507,8 +542,9 @@ fn texts_keep_their_justification() {
     assert_eq!(text("9", "6ES7"), (p(2., 2. - 0.7), Anchor::Right));
     assert_eq!(text("2", "X10"), (p(2., 2. + 1.1), Anchor::Center));
     assert_eq!(text("0", "X10"), (p(2., 2.), Anchor::Left));
-    // The last line of a bottom justified text stands on the point.
-    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.5));
+    // The last line of a bottom justified text stands on the point, a line (1.4 sizes) below
+    // the first.
+    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.8));
 }
 
 #[test]
@@ -584,6 +620,30 @@ fn reimport_preserves_placed_pin_overrides_when_new_contacts_precede_existing_on
     let moved = decode(&MACRO.replace("80/84", "84/84")).unwrap();
     import_project(&mut project, &moved);
     assert_eq!(project.symbols[0], expanded[0].symbol);
+}
+
+#[test]
+fn a_reimport_that_adds_pins_reaches_the_project_symbol() {
+    // An older import did not understand the contact: the definition has no pins.
+    let pinless = decode(&MACRO.replace(r#"A1262="13""#, r#"A1262="998""#)).unwrap();
+    let with_pins = decode(MACRO).unwrap();
+    assert!(pinless[0].symbol.pins.is_empty() && with_pins[0].symbol.pins.len() == 1);
+    let part = |variants: &[Variant]| openecraft_parts::Part { number: "EK1100".into(), eplan_variants: variants.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
+    let mut project = openecraft_core::model::Project::new_default();
+    let (key, pins) = part_symbol(&mut project, &part(&pinless), None).unwrap();
+    assert!(pins.is_empty());
+    project.pages[0].symbols.push(openecraft_core::model::SymbolInst { sym: key.into(), ..Default::default() });
+    assert_eq!(part_symbol_ready(&project, &part(&with_pins), None), Ready::NeedsInstall);
+    let (key, pins) = part_symbol(&mut project, &part(&with_pins), None).unwrap();
+    assert_eq!((key, pins), (with_pins[0].symbol.key.as_str(), vec!["1".to_string()]));
+    assert_eq!(project.symbols.iter().find(|s| s.key == key).unwrap().pins, with_pins[0].symbol.pins);
+    // An edited definition stays as it was.
+    let mut edited = openecraft_core::model::Project::new_default();
+    part_symbol(&mut edited, &part(&pinless), None).unwrap();
+    edited.symbols[0].name = "Local edit".into();
+    let (_, pins) = part_symbol(&mut edited, &part(&with_pins), None).unwrap();
+    assert!(pins.is_empty());
+    assert_eq!(edited.symbols[0].name, "Local edit");
 }
 
 #[test]

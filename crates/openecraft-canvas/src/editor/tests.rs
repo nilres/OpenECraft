@@ -3059,3 +3059,28 @@ fn the_colours_of_the_user_paint_the_selection_the_highlight_and_new_objects() {
     });
     assert_eq!(Palette::new(false).selected, theme.selected, "without a colour of the user: the theme's");
 }
+
+#[test]
+fn delete_key_takes_everything_on_a_page_and_the_frame_after_draws_it() {
+    // #1123 (and #1015): the key deletes in the middle of a frame, and the app draws with the
+    // analysis of before until it has analysed the change: every frame here keeps that one.
+    for (name, original) in [("demo", demo_project())] {
+        let (idx, an) = (Index::build(&original), Analysis::build(&original));
+        for page in (0..original.pages.len()).filter(|&pg| original.pages[pg].is_editable() && !ops::all_ids(&original.pages[pg]).is_empty()) {
+            let mut prj = original.clone();
+            let ctx = egui::Context::default();
+            let mut ed = Editor::default();
+            let run = |ed: &mut Editor, prj: &mut Project, events: Vec<Event>| {
+                let input = RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(1200.0, 800.0))), events, ..Default::default() };
+                ctx.run_ui(input, |ui| _ = ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an)).drop_without_applying_deltas();
+            };
+            run(&mut ed, &mut prj, vec![]);
+            run(&mut ed, &mut prj, vec![]);
+            ed.selection = ops::all_ids(&prj.pages[page]).into_iter().collect();
+            run(&mut ed, &mut prj, vec![key(Key::Delete)]);
+            assert!(ed.selection.is_empty(), "{name} page {page}");
+            assert!(prj.pages[page].symbols.is_empty() && prj.pages[page].wires.is_empty(), "{name} page {page}: deleted");
+            run(&mut ed, &mut prj, vec![]);
+        }
+    }
+}

@@ -605,7 +605,7 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     // The open project read from that file no longer writes over an older format.
     s.converted_on_disk(&output);
-    Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
+    Ok(json!({ "from": conv.from.shown(), "to": prj.format.shown(), "steps": conv.steps, "output": output.display().to_string() }))
 }
 
 fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -630,7 +630,7 @@ fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if open {
         s.open(&path.display().to_string())?;
     }
-    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": loaded.project.file_format(), "files_changed": saved.changed, "check": check }))
+    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from.shown(), "to": loaded.project.file_format().shown(), "files_changed": saved.changed, "check": check }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {

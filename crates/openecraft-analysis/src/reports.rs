@@ -36,8 +36,6 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::DeviceList => device_list(prj, idx, &openecraft_core::tables::ViewUnits::new()),
         ReportKind::BillOfMaterials => bom(prj, idx, &an.wiring, conns),
         ReportKind::TerminalDiagram => terminal_diagram(prj, netlist, open, conns),
-        ReportKind::TerminalLineup => diagrams::terminal_lineup(prj),
-        ReportKind::TerminalStripOverview => diagrams::strip_overview(prj, netlist, open),
         ReportKind::PlugDiagram => plug_diagram(prj, netlist, open),
         ReportKind::ConnectionList => connection_list(prj, conns),
         ReportKind::RevisionOverview => revision_overview(prj),
@@ -58,8 +56,6 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::HoseConfiguration => fluid_reports::configuration(prj, open),
         ReportKind::FluidDeviceGroups => fluid_reports::groups(prj, idx),
         ReportKind::ElectroFluid => fluid_reports::electro_fluid(prj, idx),
-        ReportKind::RoutingList => routing_list(prj, &an.routing),
-        ReportKind::BundleList => bundle_list(&an.routing),
         ReportKind::ShortCircuit => electrical_reports::short_circuit(prj, netlist, conns),
         ReportKind::Selectivity => electrical_reports::selectivity(prj, netlist, conns),
         ReportKind::LoadCalculation => electrical_reports::load_calculation(prj, netlist),
@@ -87,7 +83,11 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         | ReportKind::TerminalConnections
         | ReportKind::PinConnections
         | ReportKind::DeviceConnections
-        | ReportKind::CableConnections) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
+        | ReportKind::CableConnections
+        | ReportKind::TerminalStripOverview
+        | ReportKind::TerminalLineup
+        | ReportKind::RoutingList
+        | ReportKind::BundleList) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
     }
 }
 
@@ -141,7 +141,6 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::PvStrings => layout_and_parts(pv_strings),
         ReportKind::Lighting => layout_and_parts(openecraft_core::lighting::report::table),
         ReportKind::TerminalDiagram => Some((vec![Pages, Rest, Netlist, Open, Connections], Arc::new(move |rd: &Reader| Ok(terminal_diagram(&rd.view(&project), rd.netlist(), rd.open(), rd.connections()))))),
-        ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
         ReportKind::ElectroFluid => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::electro_fluid(&rd.view(&project), rd.index()))))),
         ReportKind::PotentialList => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(potential_list(&rd.view(&project), rd.netlist()))))),
@@ -154,10 +153,14 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
                 Ok(openecraft_core::frame::with_column_offsets(&prj, || connection_list(&prj, rd.connections())))
             }),
         )),
-        ReportKind::TerminalLineup => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(diagrams::terminal_lineup(&rd.view(&project)))))),
         // The property columns read the project information when a format shows it (`project.name`).
         ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),
         ReportKind::StructureOverview => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(structure_overview::structure_overview(&rd.view(&project)))))),
+        ReportKind::TableOfContents => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(toc(&rd.view(&project)))))),
+        ReportKind::CableTotals => Some((vec![Rest], Arc::new(|rd: &Reader| Ok(totals::cable_totals(&rd.view(&[Rest])))))),
+        ReportKind::FluidDeviceGroups => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::groups(&rd.view(&project), rd.index()))))),
+        ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open()))))),
+        ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
         _ => None,
     }
 }
@@ -301,46 +304,6 @@ pub(crate) fn hose_cells(prj: &Project, h: &openecraft_core::fluid::Hose) -> [St
     let length = openecraft_core::fluid::length_text(h.effective_length());
     let page = loc_str(prj, h.a.page, prj.pages[h.a.page].symbols[h.a.sym].pos);
     [h.number.clone(), h.from.clone(), h.to.clone(), h.medium.title().into(), h.size.clone(), h.color.clone(), length, page]
-}
-
-/// Routing list: every routed wire, cable and tube with its ends, class, enclosures,
-/// lengths and how it is routed (cut lengths for production).
-fn routing_list(prj: &Project, r: &openecraft_core::routing3d::Routing) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Kind"), 0.5),
-        (tr_const!("Designation"), 1.2),
-        (tr_const!("From"), 1.0),
-        (tr_const!("To"), 1.0),
-        (tr_const!("Class"), 0.6),
-        (tr_const!("Enclosures"), 0.9),
-        (tr_const!("Length (mm)"), 0.7),
-        (tr_const!("Cut length (mm)"), 0.7),
-        (tr_const!("Free air (mm)"), 0.6),
-        (tr_const!("Bundles"), 0.5),
-        (tr_const!("Status"), 1.2),
-    ]);
-    for (i, it) in r.items.iter().enumerate() {
-        let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
-        let routed = it.routed();
-        let mm = |v: f32| if routed { format!("{v:.0}") } else { "–".into() };
-        t.push(
-            vec![
-                it.kind.title().into(),
-                it.label.clone(),
-                it.ends[0].tag.clone(),
-                it.ends[1].tag.clone(),
-                it.class.title().into(),
-                names.join(" / "),
-                mm(it.length),
-                mm(it.cut),
-                mm(it.free),
-                r.bundles_of(i).len().to_string(),
-                it.status_text(),
-            ],
-            None,
-        );
-    }
-    t
 }
 
 /// Field cables: ends, route through the network, lengths and status.
@@ -511,32 +474,6 @@ fn bonding_list(prj: &Project) -> Table {
     for p in openecraft_core::field::bonding::points(prj) {
         let state = if p.bonded { tr("bonded") } else { tr("not bonded") };
         t.push(vec![p.name, String::new(), p.kind.title().into(), String::new(), String::new(), state.into()], None);
-    }
-    t
-}
-
-/// Bundles: stretches shared by several wires, cables and tubes, with their
-/// diameter, the branches at their ends and the cable ties that hold those which run
-/// freely.
-fn bundle_list(r: &openecraft_core::routing3d::Routing) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Bundle"), 0.5), (tr_const!("Items"), 0.5), (tr_const!("Diameter (mm)"), 0.7), (tr_const!("Length (mm)"), 0.7), (tr_const!("Classes"), 1.0), (tr_const!("Branches"), 0.6), (tr_const!("Cable ties"), 0.6), (tr_const!("Contents"), 3.0)]);
-    for (bi, b) in r.bundles.iter().enumerate() {
-        let classes: Vec<&str> = b.classes.iter().map(|c| c.title()).collect();
-        let branches = r.branches.iter().filter(|x| x.bundles.contains(&bi)).count();
-        let labels: Vec<&str> = b.items.iter().map(|&i| r.items[i].label.as_str()).collect();
-        t.push(
-            vec![
-                format!("B{}", bi + 1),
-                b.items.len().to_string(),
-                format!("{:.1}", b.diameter),
-                format!("{:.0}", b.length),
-                classes.join(", "),
-                branches.to_string(),
-                b.ties.len().to_string(),
-                labels.join(", "),
-            ],
-            None,
-        );
     }
     t
 }
@@ -972,7 +909,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
                 w.number.clone(),
                 w.from.clone(),
                 w.to.clone(),
-                w.net.clone(),
+                w.potential.clone(),
                 w.color.clone(),
                 w.cross_section.clone(),
                 format!("{:.0}", w.length),
@@ -989,7 +926,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
     }
     for w in open {
         t.push(
-            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.net.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
+            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.potential.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
             None,
         );
     }
@@ -1235,7 +1172,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                         core.clone(),
                         pin_designation(prj, c.a),
                         pin_designation(prj, c.b),
-                        c.net.clone(),
+                        c.potential.clone(),
                         c.number.clone(),
                         cs,
                     ],

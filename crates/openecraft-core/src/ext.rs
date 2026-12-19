@@ -329,6 +329,15 @@ impl Check {
         }
     }
 
+    /// Adds `read` to what a check of [`Check::reading`] is kept by: what its areas do not
+    /// hold (the settings of this computer). Its `run` reads the value itself.
+    pub fn comparing<V: PartialEq + Send + Sync + 'static>(mut self, read: impl Fn(&Project) -> V + Send + Sync + 'static) -> Check {
+        if let Reads::Declared(d) = &mut self.reads {
+            d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
+        }
+        self
+    }
+
     /// Marks the check as local.
     pub fn local(mut self) -> Check {
         self.scope = Scope::Local;

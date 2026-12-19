@@ -13,14 +13,21 @@ jobs of `ci.yml` ([jobs](#jobs)) and creates a draft GitHub release with them.
 3. Give the version's section in `CHANGELOG.md` the same date
    (`## [<version>] - <yyyy-mm-dd>`) and start a new `unreleased` section after the
    release.
-4. Commit, then tag and push:
+4. When the version writes a project file format no release wrote before (11, or one
+   named after the date of a change), name it after the release: set `NEWEST_FORMAT`
+   in `crates/openecraft-model/src/model.rs` to `FileFormat::dated(<yyyy>, <mm>, <dd>)` with
+   the changelog's date and give it the row `| <yyyy>.<mm>.<dd> | <version> … |` in the
+   table of [versions](architecture/versions.md#file-formats-and-releases); the row of the
+   format it renames says "development builds". The tests of a release tag fail while
+   `NEWEST_FORMAT` names a format no release has.
+5. Commit, then tag and push:
 
    ```bash
    git tag v0.1.0
    git push origin v0.1.0
    ```
 
-5. When the workflow is done, check the draft under *Releases*: the files, their
+6. When the workflow is done, check the draft under *Releases*: the files, their
    `SHA256SUMS` and the notes (the changelog section). Publish it.
 
 The workflow refuses a tag that does not match the version, a version without a

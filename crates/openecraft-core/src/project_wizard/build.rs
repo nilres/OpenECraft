@@ -184,7 +184,7 @@ fn supply_pages(prj: &mut Project, section: u64, w: &Wizard, plan: &Plan) {
         for (key, (_, y)) in ["pot_l1", "pot_l2", "pot_l3", "pot_n", "pot_pe"].into_iter().zip(RAILS) {
             g.sym(key, 20.0, y, 3, "", "", "").w(24.0, y, 400.0, y);
         }
-        g.text(30.0, 16.0, &tr_fmt!("From the house connection box, service fuse {} A, {}", w.service_fuse, grid::earthing_code(w.network)), 2.5);
+        g.text(30.0, 20.0, &tr_fmt!("From the house connection box, service fuse {} A, {}", w.service_fuse, grid::earthing_code(w.network)), 2.5);
         if pi == 0 && !plan.surge.is_empty() {
             let poles: &[(&str, f32)] = if w.network == Earthing::TnC { &RAILS[..3] } else { &RAILS[..4] };
             for (k, (name, y)) in poles.iter().enumerate() {

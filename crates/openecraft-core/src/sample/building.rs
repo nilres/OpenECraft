@@ -380,8 +380,8 @@ impl Pg<'_> {
 
     /// Rails +24V at the top and 0V at the bottom of a control page.
     fn dc_rails(&mut self) -> &mut Self {
-        // The texts of +24V above it: the circuits drop from the rail.
-        self.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 400.0, 24.0);
+        // The cross reference of +24V above its name: the circuits drop from the rail.
+        self.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
         self.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0)
     }
 

@@ -417,7 +417,7 @@ pub trait MarkupExt {
 impl MarkupExt for Markup {
     fn bounds(&self) -> R {
         if self.kind == MarkupKind::Text {
-            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * 0.62;
+            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * crate::text::LETTER;
             let h = self.text.lines().count().max(1) as f32 * TEXT_SIZE * 1.4;
             return R::from_points(self.a + p(0.0, -TEXT_SIZE * 0.7), self.a + p(w, h - TEXT_SIZE * 0.7));
         }

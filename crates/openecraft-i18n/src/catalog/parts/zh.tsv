@@ -534,6 +534,7 @@ Terminators, filters	终端器、滤波器
 Test	测试
 Test accessories	测试附件
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal 仅支持搜索和读取部件
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	部件的 EPLAN 宏 {} 在文件中，但不是此版本能读取的窗口宏
 The EPLAN macro {} of the part is not in the file	部件的 EPLAN 宏 {} 不在文件中
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP 压缩包不是机柜包：其中没有物料清单（bill-of-material.csv）
 The access settings would leave nobody who manages users	这些访问设置将导致没有人可以管理用户

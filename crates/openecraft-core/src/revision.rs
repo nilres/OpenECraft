@@ -448,7 +448,7 @@ fn snapshot(prj: &Project) -> Snapshot {
 pub fn create(prj: &mut Project, name: &str, date: &str, author: &str, description: &str, lock: bool) {
     let pages = snapshot(prj);
     let state = if prj.workflow.active() { State::Draft } else { State::Released };
-    prj.revisions.push(Revision { name: name.into(), date: date.into(), author: author.into(), description: description.into(), pages, state, round: 0 });
+    prj.revisions.push(Revision { name: name.into(), date: date.into(), author: author.into(), description: description.into(), pages, state, round: 0, snapshot: String::new() });
     if state == State::Released {
         finish_release(prj, prj.revisions.len() - 1, lock);
     }
@@ -475,10 +475,12 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
         }
         let name = next_name(prj);
         let (description, pages) = (tr("The released state before the changes").to_string(), snapshot(prj));
-        prj.revisions.push(Revision { name, date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0 });
+        prj.revisions.push(Revision { name, date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0, snapshot: String::new() });
         finish_release(prj, prj.revisions.len() - 1, false);
     } else if let Some(i) = prj.revisions.iter().rposition(|r| r.state == State::Released) {
         let missing: Vec<Page> = crate::properties::pages_with_rows(prj).iter().filter(|p| ids.contains(&p.id) && !holds(prj, p.id)).cloned().collect();
+        // The pages it keeps change: the next save of a folder takes a new snapshot.
+        prj.revisions[i].snapshot.clear();
         Arc::make_mut(&mut prj.revisions[i].pages.0).extend(missing);
     }
     let name = match open_revision(prj) {
@@ -486,7 +488,7 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
         None => {
             let name = next_name(prj);
             let (description, pages) = (tr("Changes of released pages").to_string(), snapshot(prj));
-            prj.revisions.push(Revision { name: name.clone(), date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0 });
+            prj.revisions.push(Revision { name: name.clone(), date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0, snapshot: String::new() });
             name
         }
     };
@@ -531,6 +533,7 @@ fn finish_release(prj: &mut Project, i: usize, lock: bool) {
     let r = &mut prj.revisions[i];
     r.state = State::Released;
     r.pages = pages;
+    r.snapshot.clear();
     let (name, date, author, description) = (r.name.clone(), r.date.clone(), r.author.clone(), r.description.clone());
     prj.info.revision = name.clone();
     crate::compare::add_baseline(prj, &tr_fmt!("Revision {}", name), &date, &author, &description);
@@ -577,6 +580,7 @@ pub fn submit(prj: &mut Project, i: usize) -> Result<(), String> {
     let pages = snapshot(prj);
     let r = &mut prj.revisions[i];
     r.pages = pages;
+    r.snapshot.clear();
     r.round += 1;
     r.state = State::InReview;
     Ok(())
