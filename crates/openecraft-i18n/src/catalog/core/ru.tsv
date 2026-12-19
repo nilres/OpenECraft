@@ -1308,6 +1308,7 @@ No plugs	Нет разъёмов
 No reference drawing {} on the page	Нет опорного чертежа {} на странице
 No report block at or below {}	Нет блока отчётов на уровне {} или ниже
 No revision style with the ID {}	Нет стиля ревизии с ID {}
+No revision style {}	Нет стиля ревизии {}
 No room has luminaires or asks for light	Ни у одного помещения нет светильников или требований к свету
 No routed wire, cable or tube {}	Нет проложенного провода, кабеля или трубки {}
 No segment template named {}	Нет шаблона сегмента с именем {}
@@ -1805,10 +1806,12 @@ Response time	Время отклика
 Results	Результаты
 Return / exhaust line	Линия возврата / выпуска
 Revision overview (changes)	Обзор ревизий (изменения)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Стиль ревизии, которым отмечаются изменения в этом экспорте, по имени; пусто: встроенный стиль (по умолчанию: выбор проекта)
 Revision table: author of the last revision (2: the one before …)	Таблица изменений: автор последнего изменения (2: предыдущего …)
 Revision table: date of the last revision (2: the one before …)	Таблица изменений: дата последнего изменения (2: предыдущего …)
 Revision table: description of the last revision (2: the one before …)	Таблица изменений: описание последнего изменения (2: предыдущего …)
 Revision table: index of the last revision (2: the one before …)	Таблица изменений: индекс последнего изменения (2: предыдущего …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Ревизия, с которой отмечаются изменения в этом экспорте, по имени; пусто: последняя выпущенная (по умолчанию: выбор проекта)
 Right door leaf	Правая створка двери
 Right door leaf (front view)	Правая створка двери (вид спереди)
 Right side panel	Правая боковая стенка

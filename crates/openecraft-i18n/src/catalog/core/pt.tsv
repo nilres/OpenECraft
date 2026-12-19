@@ -1308,6 +1308,7 @@ No plugs	Sem conectores
 No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No report block at or below {}	Nenhum bloco de relatório em ou abaixo de {}
 No revision style with the ID {}	Nenhum estilo de revisão com o ID {}
+No revision style {}	Nenhum estilo de revisão {}
 No room has luminaires or asks for light	Nenhuma sala tem luminárias ou exige luz
 No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
@@ -1805,10 +1806,12 @@ Response time	Tempo de resposta
 Results	Resultados
 Return / exhaust line	Linha de retorno / escape
 Revision overview (changes)	Visão geral de revisões (alterações)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Estilo de revisão com que as alterações são marcadas nesta exportação, pelo nome; vazio: o estilo integrado (padrão: a escolha do projeto)
 Revision table: author of the last revision (2: the one before …)	Tabela de revisões: autor da última revisão (2: a anterior …)
 Revision table: date of the last revision (2: the one before …)	Tabela de revisões: data da última revisão (2: a anterior …)
 Revision table: description of the last revision (2: the one before …)	Tabela de revisões: descrição da última revisão (2: a anterior …)
 Revision table: index of the last revision (2: the one before …)	Tabela de revisões: índice da última revisão (2: a anterior …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revisão desde a qual as alterações são marcadas nesta exportação, pelo nome; vazio: a última liberada (padrão: a escolha do projeto)
 Right door leaf	Folha direita da porta
 Right door leaf (front view)	Folha direita da porta (vista frontal)
 Right side panel	Painel lateral direito

@@ -1308,6 +1308,7 @@ No plugs	Немає роз'ємів
 No reference drawing {} on the page	Немає опорного креслення {} на сторінці
 No report block at or below {}	Немає блоку звітів на рівні {} або нижче
 No revision style with the ID {}	Немає стилю ревізії з ID {}
+No revision style {}	Немає стилю ревізії {}
 No room has luminaires or asks for light	Жодне приміщення не має світильників і не вимагає світла
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
@@ -1805,10 +1806,12 @@ Response time	Час реагування
 Results	Результати
 Return / exhaust line	Лінія зливу / випуску
 Revision overview (changes)	Огляд ревізій (зміни)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Стиль ревізії, яким позначаються зміни в цьому експорті, за назвою; порожньо: вбудований стиль (типово: вибір проєкту)
 Revision table: author of the last revision (2: the one before …)	Таблиця змін: автор останньої зміни (2: попередньої …)
 Revision table: date of the last revision (2: the one before …)	Таблиця змін: дата останньої зміни (2: попередньої …)
 Revision table: description of the last revision (2: the one before …)	Таблиця змін: опис останньої зміни (2: попередньої …)
 Revision table: index of the last revision (2: the one before …)	Таблиця змін: індекс останньої зміни (2: попередньої …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Ревізія, з якої позначаються зміни в цьому експорті, за назвою; порожньо: остання випущена (типово: вибір проєкту)
 Right door leaf	Права стулка дверей
 Right door leaf (front view)	Права стулка дверей (фронтальний вигляд)
 Right side panel	Права бічна стінка

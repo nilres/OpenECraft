@@ -24,7 +24,9 @@ der Revisionsstile des Projekts (*Eingebauter Stil*: nur das Revisionsdreieck) u
 *Markierungen seit* die Revision, seit der die Änderungen markiert werden, aus der Liste der
 Revisionen (vorgegeben: *Letzte freigegebene Revision*). Die Seiten am Bildschirm, die
 Revisionsübersicht und jeder Export folgen der Wahl; der Befehl `set_revision_marking` setzt
-beides auf der Kommandozeile und in MCP.
+beides auf der Kommandozeile und in MCP. Ein Export kann die Änderungen anders markieren, ohne das
+Projekt zu ändern: Die Exporte PDF, SVG, HTML, DXF und DWG nehmen einen eigenen *Revisionsstil* und
+eigene *Markierungen seit* (Parameter `style` und `since`; vorgegeben *Wie im Projekt*).
 
 Eine Änderung, die freigegebene Seiten ändern würde (Umbenennen eines Geräts oder Kabels, einer
 Kennung der Struktur, eine Tabellenzelle, ein Symbol auf einer Seite, die Buchstabencodes), wird
