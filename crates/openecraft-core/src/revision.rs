@@ -13,6 +13,7 @@ use crate::model::region::Region;
 use crate::model::{natural_cmp, CableDef, ConnDef, Dimension, ImageItem, Junction, Page, Project, Shape, SymbolInst, TextItem, Wire};
 use crate::model::page_graphics::DiskCell;
 use crate::model::PageGraphics;
+use crate::model::compare::Stored;
 use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex, Weak};
 pub use crate::model::revision::{Revision, Snapshot, State, Workflow};
@@ -25,6 +26,7 @@ pub enum Status {
     Approved,
     Rejected,
     Released,
+    Checkpoint,
 }
 
 impl Status {
@@ -35,6 +37,7 @@ impl Status {
             Status::Approved => tr("approved"),
             Status::Rejected => tr("rejected"),
             Status::Released => tr("released"),
+            Status::Checkpoint => tr("checkpoint"),
         }
     }
 }
@@ -407,7 +410,7 @@ pub fn by_name(prj: &Project, name: &str) -> Option<usize> {
 
 /// The revision being prepared (draft or in review), if any.
 pub fn open_revision(prj: &Project) -> Option<usize> {
-    prj.revisions.iter().rposition(|r| r.state != State::Released)
+    prj.revisions.iter().rposition(|r| matches!(r.state, State::Draft | State::InReview))
 }
 
 /// Name of the revision being prepared, or the suggested name of the next one:
@@ -417,7 +420,7 @@ pub fn next_name(prj: &Project) -> String {
     if let Some(i) = open_revision(prj) {
         return prj.revisions[i].name.clone();
     }
-    match prj.revisions.last() {
+    match prj.revisions.iter().rfind(|r| r.is_revision()) {
         Some(last) => successor(&last.name),
         None => first_name(prj),
     }
@@ -432,7 +435,7 @@ fn first_name(prj: &Project) -> String {
 /// The name of the revision that takes a change of released pages ([`start_next`]): the open one, otherwise the
 /// next. A project without any revision releases its first one (`A`) first, so the change goes into the one after (`B`).
 pub fn next_for_change(prj: &Project) -> String {
-    if prj.revisions.is_empty() {
+    if !prj.revisions.iter().any(Revision::is_revision) {
         return successor(&first_name(prj));
     }
     next_name(prj)
@@ -459,12 +462,12 @@ fn snapshot(prj: &Project) -> Snapshot {
 }
 
 /// Creates a revision from the current pages. Without approval workflow it is
-/// released at once (the project revision becomes its name, a baseline is stored;
-/// with `lock` all pages are locked), otherwise it starts as a draft.
+/// released at once (the project revision becomes its name, the revision keeps the whole
+/// project; with `lock` all pages are locked), otherwise it starts as a draft.
 pub fn create(prj: &mut Project, name: &str, date: &str, author: &str, description: &str, lock: bool) {
     let pages = snapshot(prj);
     let state = if prj.workflow.active() { State::Draft } else { State::Released };
-    prj.revisions.push(Revision { name: name.into(), date: date.into(), author: author.into(), description: description.into(), pages, state, round: 0, snapshot: String::new() });
+    prj.revisions.push(Revision { name: name.into(), date: date.into(), author: author.into(), description: description.into(), pages, state, ..Default::default() });
     if state == State::Released {
         finish_release(prj, prj.revisions.len() - 1, lock);
     }
@@ -491,7 +494,7 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
         }
         let name = next_name(prj);
         let (description, pages) = (tr("The released state before the changes").to_string(), snapshot(prj));
-        prj.revisions.push(Revision { name, date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0, snapshot: String::new() });
+        prj.revisions.push(Revision { name, date: date.into(), author: author.into(), description, pages, state: State::Draft, ..Default::default() });
         finish_release(prj, prj.revisions.len() - 1, false);
     } else if let Some(i) = prj.revisions.iter().rposition(|r| r.state == State::Released) {
         let missing: Vec<Page> = crate::properties::pages_with_rows(prj).iter().filter(|p| ids.contains(&p.id) && !holds(prj, p.id)).cloned().collect();
@@ -504,7 +507,7 @@ pub fn start_next(prj: &mut Project, ids: &[u64], date: &str, author: &str) -> R
         None => {
             let name = next_name(prj);
             let (description, pages) = (tr("Changes of released pages").to_string(), snapshot(prj));
-            prj.revisions.push(Revision { name: name.clone(), date: date.into(), author: author.into(), description, pages, state: State::Draft, round: 0, snapshot: String::new() });
+            prj.revisions.push(Revision { name: name.clone(), date: date.into(), author: author.into(), description, pages, state: State::Draft, ..Default::default() });
             name
         }
     };
@@ -545,19 +548,29 @@ fn finish_release(prj: &mut Project, i: usize, lock: bool) {
             pg.locked = true;
         }
     }
-    let pages = snapshot(prj);
+    prj.info.revision = prj.revisions[i].name.clone();
+    let (pages, project) = (snapshot(prj), Stored(Arc::new(crate::compare::stored_copy(prj))));
     let r = &mut prj.revisions[i];
     r.state = State::Released;
-    r.pages = pages;
+    (r.pages, r.project) = (pages, project);
     r.snapshot.clear();
-    let (name, date, author, description) = (r.name.clone(), r.date.clone(), r.author.clone(), r.description.clone());
-    prj.info.revision = name.clone();
-    crate::compare::add_baseline(prj, &tr_fmt!("Revision {}", name), &date, &author, &description);
-    // The baseline is the project of the release: a project folder keeps it as the snapshot of
-    // the revision (plan 3.19 PR 2).
-    if let Some(b) = prj.baselines.last_mut() {
-        b.revision = name;
+    r.project_snapshot.clear();
+}
+
+/// Keeps the project as it is now as a checkpoint (#1178): a revision that locks no pages and
+/// takes no revision index, listed and compared with the revisions. Its name must be new among
+/// them.
+pub fn add_checkpoint(prj: &mut Project, name: &str, date: &str, author: &str, description: &str) -> Result<(), String> {
+    let name = name.trim();
+    if name.is_empty() {
+        return Err(tr("A checkpoint needs a name").into());
     }
+    if prj.revisions.iter().any(|r| r.name.trim() == name) {
+        return Err(tr_fmt!("A revision or checkpoint {} exists already", name));
+    }
+    let (pages, project) = (snapshot(prj), Stored(Arc::new(crate::compare::stored_copy(prj))));
+    prj.revisions.push(Revision { name: name.into(), date: date.into(), author: author.into(), description: description.into(), pages, state: State::Checkpoint, project, ..Default::default() });
+    Ok(())
 }
 
 /// Decisions of the current review round of revision `i`, the latest per user.
@@ -577,6 +590,7 @@ pub fn status(prj: &Project, i: usize) -> Status {
     let Some(r) = prj.revisions.get(i) else { return Status::Draft };
     match r.state {
         State::Released => Status::Released,
+        State::Checkpoint => Status::Checkpoint,
         State::Draft => Status::Draft,
         State::InReview => {
             let d = decisions(prj, i);
@@ -614,7 +628,7 @@ pub fn withdraw(prj: &mut Project, i: usize) {
     }
 }
 
-/// Removes a revision that is not released.
+/// Removes a revision that is not released, or a checkpoint.
 pub fn discard(prj: &mut Project, i: usize) {
     if prj.revisions.get(i).is_some_and(|r| r.state != State::Released) {
         prj.revisions.remove(i);

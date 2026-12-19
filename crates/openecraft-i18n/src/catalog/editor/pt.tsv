@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Um DXF ou DWG de outra disciplina sob o desenho: vinculado ao seu arquivo, mantido como cópia incorporada, posicionado pela sua origem
-A baseline needs a name	Uma linha de base precisa de um nome
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Uma linha de base armazena o projeto inteiro (páginas, dispositivos, peças, configurações). A liberação de uma revisão armazena uma.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
 A box that shades the light and reflects it	Uma caixa que faz sombra à luz e a reflete
 A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
@@ -223,7 +221,6 @@ Allow	Permitir
 Allow in this chat	Permitir neste chat
 Allow until the editor closes	Permitir até o editor fechar
 Along:	Junto:
-Also copy revisions, baselines and review records	Copiar também revisões, linhas de base e registros de revisão
 Also for other devices with auxiliary contacts	Também para outros dispositivos com contatos auxiliares
 Also the groups that do not fit the function definition	Também os grupos que não correspondem à definição de função
 Alt+click follows this value in the timing diagram	Alt+clique acompanha este valor no diagrama de tempo
@@ -324,10 +321,6 @@ Ballast	Lastro
 Ballast per module	Lastro por módulo
 Base point: page origin	Ponto base: origem da página
 Base point: {} / {} mm	Ponto base: {} / {} mm
-Baseline {}	Linha de base {}
-Baseline {} created	Linha de base {} criada
-Baseline {} {}	Linha de base {} {}
-Baselines ({})	Linhas de base ({})
 Basement	Subsolo
 Bayed	Acoplado
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Acoplado ao gabinete vizinho: sem painel lateral, um kit de acoplamento no lugar
@@ -461,7 +454,6 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Opções
 Choices (separated by commas)	Opções (separadas por vírgulas)
 Choose	Escolher
-Choose a baseline, a revision or a project file to compare the project with.	Escolha uma linha de base, uma revisão ou um arquivo de projeto para comparar com o projeto.
 Choose a cabinet first: mounting planes divide its inside.	Escolha primeiro um armário: os planos de montagem dividem seu interior.
 Choose a model of the service	Escolha um modelo do serviço
 Choose a room first: floor-standing parts go on its floor.	Escolha primeiro uma sala: peças apoiadas no piso vão no piso dela.
@@ -584,7 +576,6 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Comentários e marcações
 Company library	Biblioteca da empresa
 Compare	Comparar
-Compare and baselines	Comparação e linhas de base
 Compare with	Comparar com
 Compare with a baseline, a revision or another project file and take differences over	Comparar com uma linha de base, uma revisão ou outro arquivo de projeto e aplicar as diferenças
 Compartments: {}	Compartimentos: {}
@@ -670,7 +661,6 @@ Create a building with rooms in the layout first.	Crie primeiro um edifício com
 Create an enclosure in the panel layout first.	Crie primeiro um gabinete no layout do painel.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	Crie um gabinete ou uma sala (Espaço de montagem › Novo gabinete, Nova sala) para começar o layout de montagem.
 Create and open	Criar e abrir
-Create baseline	Criar linha de base
 Create bus cables	Criar cabos de barramento
 Create draft	Criar rascunho
 Create revision	Criar revisão
@@ -2315,7 +2305,6 @@ Released on {}	Lançada em {}
 Released page – read only	Página liberada – somente leitura
 Released pages in it keep their names	As páginas liberadas nela mantêm seus nomes
 Released pages keep their name.	Páginas liberadas mantêm seu nome.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Revisões liberadas, linhas de base, comentários, marcações, aprovações e solicitações de alteração do original. Sem eles, a cópia começa como um projeto novo.
 Releases all locks; the project stays open as a local copy	Libera todos os bloqueios; o projeto permanece aberto como cópia local
 Releasing…	Liberando…
 Reload from…	Recarregar de…
@@ -2544,7 +2533,6 @@ Saves the layers with their settings as a settings scheme for other projects	Sal
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salva as páginas no estado simulado, o diagrama de tempo ou os valores registrados
 Saves the placed properties as a placement scheme of the project	Salva as propriedades posicionadas como esquema de posicionamento do projeto
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Salva o projeto sem revisões, linhas de base, análise e marcas de fiação como modelo para novos projetos
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Salva o projeto sem revisões, linhas de base, comentários e marcas de fiação como modelo para novos projetos, na pasta de modelos ao lado dos incluídos
 Saves the project's own properties, function definitions and schemes for other projects	Salva as propriedades, definições de função e esquemas próprios do projeto para outros projetos
 Saves the workspace, the arrangement of the panels and the open windows	Salva o espaço de trabalho, a disposição dos painéis e as janelas abertas
 Saves your version of the whole project as a project file	Salva a sua versão do projeto inteiro como arquivo de projeto
@@ -2936,7 +2924,6 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	O assistente usa o serviço de IA que você conectar, com sua própria chave. As chaves ficam no armazenamento de credenciais do sistema (Windows) ou apenas nesta sessão; nunca nas configurações ou no projeto.
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
 The band of 500 mm around the task area, as far as it lies in the room	A faixa de 500 mm ao redor da área de tarefa, na medida em que fica na sala
-The baselines changed meanwhile	As linhas de base mudaram entretanto
 The browser keeps no settings file: the environment keeps the program default.	O navegador não guarda arquivo de configurações: o ambiente mantém o padrão do programa.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	O navegador não guarda arquivo de configurações: o nome e os projetos recentes mantêm o padrão do programa; o número de etapas de desfazer vem do projeto ou do padrão do programa.
 The browser's file system cannot be used	O sistema de arquivos do navegador não pode ser usado

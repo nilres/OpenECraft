@@ -618,7 +618,7 @@ pub static ALL: &[Def] = &[
     d(C::SaveAsSplit, "save_as_split", tr_const!("Save as split project…"), I::SaveAs)
         .tip(tr_const!("A folder with one small file per page, device and part instead of one project file, for version control such as git")),
     d(C::SaveAsProjectTemplate, "save_as_project_template", tr_const!("Save as project template…"), I::Template)
-        .tip(tr_const!("Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
+        .tip(tr_const!("Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
     d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
@@ -948,7 +948,7 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::FieldWiring)
         .tip(tr_const!("Plant layout, route network, field cable planning, equipotential bonding and cable accessories")),
     d(C::Revisions, "revisions", tr_const!("Revisions"), I::Clock).tool(ToolPane::Revisions).tip(tr_const!("Revisions, approval and release")),
-    d(C::Compare, "compare", tr_const!("Compare and baselines"), I::Compare)
+    d(C::Compare, "compare", tr_const!("Compare and checkpoints"), I::Compare)
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a baseline, a revision or another project file and take differences over")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),

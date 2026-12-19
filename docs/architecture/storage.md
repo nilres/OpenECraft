@@ -53,7 +53,7 @@ Plant A/
     acme/                      a client's standard
   documents/                 embedded documents: datasheets, PDFs, pictures, DWG pages
   models/                    3D models of the parts, one folder per manufacturer
-  revisions/                 snapshots of the revisions and baselines: lists of file hashes, the files by hash
+  revisions/                 snapshots of the revisions: lists of file hashes, the files by hash
   output/                    exports made from the project: PDF, DXF, reports; can be deleted
   history/                   the full history: folded operations as JSON lines, one segment per client, editing
                              session and day (UTC); committed to git, like the rest of the project
@@ -240,6 +240,16 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   released revision) or the names do not pair once each; a baseline deleted leaves the revision a snapshot of its
   pages. Release baselines stored before name no revision and keep their own snapshots. Older builds refuse a folder
   of layout 18 by its layout and an archive of it by the archive version 13.
+- One system of revisions (folder layout 19, #1178): no baselines. A release keeps the whole project in its revision
+  (`Revision::project`), and a state kept by hand is a checkpoint, a revision of the state `checkpoint` that locks no
+  pages and takes no revision index. The record of a revision names the snapshot of its project
+  (`project_snapshot`) and, only where its pages differ from those of the project, one of its pages (`snapshot`).
+  Reading turns the baselines of an older folder (`data/baselines/`) or file into revisions
+  (`Project::take_baselines`, as part of `normalize`, before the snapshots are filled): the one a release stored
+  (named by `Baseline::revision`, before layout 18 the one of the date, author and description of a revision whose
+  name ends its own) becomes the project of its revision, one saved by hand a checkpoint placed by its date, its
+  name made unique. The first save writes no baseline. Older builds refuse a folder of layout 19 by its layout and
+  an archive of it by the archive version 14.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -467,11 +477,11 @@ save (`Page::graphics_checked`): no copy is written without the drawing.
   refresh loads them again only when a side changed.
 - **External plugins (PR 10):** an entry of an external plugin that declares `"graphics": false` (its own, or the
   plugin's in `plugin.json`) gets the project in the engineering form (`graphics_apart` around all of it: also the
-  pages of revisions and baselines, which share the cells of the pages they were taken of, and the pages parked by
+  pages of revisions and of their projects, which share the cells of the pages they were taken of, and the pages parked by
   model options), so nothing is loaded for it. The pages of a command's answer keep the drawing of the page sent
   with their ID (`Project::keep_drawings_of`, `Page::keep_drawing_of`; pages and parked pages across both, the pages
-  of a revision or baseline with those of the one sent it stands for, by name in order, a renamed one by place among
-  those no name took, and those of a revision or baseline the command adds with the pages): one answered without a drawing
+  of a revision or its project with those of the one sent it stands for, by name in order, a renamed one by place
+  among those no name took, and those of a revision the command adds with the pages): one answered without a drawing
   in the engineering form, or with the drawing of the page's graphics file by its hash (`DiskCell::hash_of`), takes
   the sent page's cell, so it stays on disk and is not written; a drawing answered in the engineering form for a page
   sent without one is refused. The engine's diff copies no drawn list of two pages of the same file (`copy_objects`).
@@ -698,7 +708,7 @@ Compress never touches what the checks or a released revision need; it refuses a
 **Built (3.23, #600).** `compress_project` and `remove_resolved_state` are undoable commands of the built-in plugin
 `management` (`openecraft_core::maintenance`); `compress_project` lists first (`dry_run`, default true) and removes
 parts nothing names, unused structure identifiers and page codes, dictionary entries, property arrangements and
-unknown property rows. What the pages of a revision show is kept and listed; baselines hold projects of their own.
+unknown property rows. What the pages of a revision show is kept and listed; the projects of revisions hold parts of their own.
 `remove_resolved_state` judges the built-in checks that ran: messages of checks switched off, of message levels
 switched off and of plugins stay. `reorganize_project` is a command line / MCP tool (it needs the folder): a copy of the
 folder beside it, then a full read and save (`store::layout::reorganize`) and the data check. Not built yet: the

@@ -35,6 +35,7 @@
 A blind is lowered by 0 to 1 of its window	Ein Sonnenschutz ist um 0 bis 1 seines Fensters heruntergelassen	Un store est descendu de 0 à 1 de sa fenêtre	Una persiana está bajada de 0 a 1 de su ventana
 A building keeps at least one level	Ein Gebäude behält mindestens eine Ebene	Un bâtiment garde au moins un niveau	Un edificio conserva al menos un nivel
 A building needs a name	Ein Gebäude braucht einen Namen	Un bâtiment a besoin d'un nom	Un edificio necesita un nombre
+A checkpoint needs a name	Ein Zwischenstand braucht einen Namen	Un point de contrôle a besoin d'un nom	Un punto de control necesita un nombre
 A column of a view has only a header, a format and a width	Eine Spalte einer Ansicht hat nur eine Überschrift, ein Format und eine Breite	Une colonne d'une vue n'a qu'un en-tête, un format et une largeur	Una columna de una vista solo tiene un encabezado, un formato y un ancho
 A compressed stream of the PDF file is damaged	Ein komprimierter Datenstrom der PDF-Datei ist beschädigt	Un flux compressé du fichier PDF est endommagé	Un flujo comprimido del archivo PDF está dañado
 A corner of the region is no finite number	Eine Ecke der Region ist keine endliche Zahl	Un sommet de la région n'est pas un nombre fini	Una esquina de la región no es un número finito
@@ -71,6 +72,7 @@ A reflectance lies between 0 and 1	Ein Reflexionsgrad liegt zwischen 0 und 1	Un 
 A region cannot belong to a model option	Eine Region kann nicht zu einer Modelloption gehören	Une région ne peut pas appartenir à une option de modèle	Una región no puede pertenecer a una opción de modelo
 A region has at most {} corners	Eine Region hat höchstens {} Ecken	Une région a au plus {} sommets	Una región tiene como máximo {} esquinas
 A region needs at least 3 corners	Eine Region braucht mindestens 3 Ecken	Une région a besoin d'au moins 3 sommets	Una región necesita al menos 3 esquinas
+A revision or checkpoint {} exists already	Eine Revision oder ein Zwischenstand {} existiert bereits	Une révision ou un point de contrôle {} existe déjà	Ya existe una revisión o un punto de control {}
 A room goes before or after another room	Ein Raum kommt vor oder hinter einen anderen Raum	Une salle se place avant ou après une autre salle	Una sala va antes o después de otra sala
 A room needs at least four walls	Ein Raum braucht mindestens vier Wände	Une salle doit avoir au moins quatre murs	Una sala necesita al menos cuatro paredes
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ein Speichern dieses Projekts wurde abgebrochen, bevor es fertig war. Öffnen Sie das Projekt einmal im Desktop-Programm, das das Speichern abschließt, und öffnen Sie es dann hier erneut.	Un enregistrement de ce projet a été interrompu avant d'être terminé. Ouvrez le projet une fois dans le programme de bureau, qui termine l'enregistrement, puis rouvrez-le ici.	Un guardado de este proyecto se interrumpió antes de terminar. Abra el proyecto una vez en el programa de escritorio, que termina el guardado, y vuelva a abrirlo aquí.
@@ -3067,6 +3069,7 @@ break off at {}	ausbrechen bei {}	à casser en {}	romper en {}
 brown	braun	marron	marrón
 by table 101	nach Tabelle 101	selon le tableau 101	según la tabla 101
 changed	geändert	modifié	cambiado
+checkpoint	Zwischenstand	point de contrôle	punto de control
 closed	geschlossen	clôturée	cerrada
 coding key	Kodiernase	détrompeur	clave de codificación
 contains	enthält	contient	contiene
