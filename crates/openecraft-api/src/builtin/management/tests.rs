@@ -187,3 +187,33 @@ fn revision_changes_lists_the_pages_and_the_objects_changed_since_a_revision() {
     none.revisions.clear();
     assert!(p.run(p.command("revision_changes").unwrap(), &mut none, json!({}).as_object().unwrap()).is_err());
 }
+
+#[test]
+fn set_revision_marking_chooses_the_style_and_the_revision_the_changes_are_marked_since() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::revision_style::RevisionStyle;
+    use openecraft_core::revision;
+    let (p, mut prj) = setup();
+    revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    prj.pages[0].name.push_str(" (changed)");
+    revision::create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    let was = prj.clone();
+    prj.revision_marking.styles.push(RevisionStyle { name: "Red".into(), ..RevisionStyle::builtin() });
+    prj.sync_library_ids(&was);
+    let run = |prj: &openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("set_revision_marking").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    // Without parameters: the setting, nothing changed.
+    let report = run(&prj, json!({})).unwrap();
+    assert_eq!(report, json!({ "style": "", "since": "B", "styles": ["Red"] }));
+    let styled = step(&p, &prj, "set_revision_marking", json!({ "style": "Red" }), true, &[]);
+    assert_eq!(styled.revision_style().name, "Red");
+    assert_eq!(step(&p, &styled, "set_revision_marking", json!({ "style": "" }), true, &[]).revision_style().name, "");
+    // Marked since A: the page renamed after A is a change; since B (the last released) it is not.
+    assert!(revision::pending(&prj).is_empty());
+    let since_a = step(&p, &prj, "set_revision_marking", json!({ "since": " A " }), true, &[]);
+    assert_eq!(revision::marked_index(&since_a), Some(0));
+    assert!(revision::pending(&since_a).iter().any(|pc| pc.changes.iter().any(|c| c.what == "Page")));
+    assert_eq!(run(&since_a, json!({}).clone()).unwrap()["since"], "A");
+    assert_eq!(revision::marked_index(&step(&p, &since_a, "set_revision_marking", json!({ "since": "" }), true, &[])), Some(1));
+    assert!(run(&prj, json!({ "style": "Blue" })).is_err());
+    assert!(run(&prj, json!({ "since": "Q" })).is_err());
+}

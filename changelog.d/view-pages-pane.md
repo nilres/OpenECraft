@@ -1,0 +1,1 @@
+- **Pages as a view:** the Pages pane draws the shipped views `pages` (by section) and `pages_by_structure` (by the page tree), so `list_views` and `run_view` of the command line and the MCP server list the pages as the pane does, and a view definition can group pages by `page_tree`, `section` and `panel_layout`.

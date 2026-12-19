@@ -4,7 +4,7 @@ OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hin
 
 | Erweiterung | Was sie ist | Editor | Kommandozeile / MCP |
 | --- | --- | --- | --- |
-| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
+| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter, dessen Pflichtparameter `page`, `id` und `ids` die angezeigte Seite und ihre Auswahl ausfüllen; die Eigenschaften eines Symbols zeigen seine Element-ID) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
 | Prüfung | fügt der Projektprüfung Meldungen hinzu | Bereich *Meldungen* | `check` |
 | Bericht | aus dem Projekt erzeugte Tabelle, oder eine, die vom Projekt abhängt (`reg.report_source(…)`) oder ein Code-Schritt von Auswertungsdefinitionen (`reg.report_step(…)`) | Bereich *Berichte*, Berichtsseiten und Auswertungsblöcke | `report --kind <name>` |
 | Exporter | aus dem Projekt erzeugte Datei | *Datei › Export* | `export --format <name>` |
@@ -208,7 +208,8 @@ Eine Ebene gruppiert nach der Struktur (`LevelKey::Structure`, als JSON
 (`{"by": {"format": "…"}}`); ohne Ebenen ist die Ansicht eine Liste. `leaf` ist der Titel
 eines Objekts als Format, `sorts` geben die Reihenfolge, und jede der `inputs` ist ein Text,
 der die Objekte behält, bei denen eines ihrer Formate (`of`) ihn enthält. Das eingebaute
-Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit; ein Projekt
+Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, für die Seiten
+`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`); ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
@@ -381,7 +382,7 @@ Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries
 
 Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_defs[].number` (und `fixed`), der Quelle. Für früher geschriebene Plugins setzt der Host sie im gesendeten Projekt auch an jede Leitung der Verbindung, `wires[].number` (und `number_fixed: true`, wo sie von Hand gesetzt ist): ein Spiegel, der nicht mit dem Projekt gespeichert wird. Eine Leitungsnummer, die ein Befehl so zurückgibt, wie er sie bekam, ändert nichts; eine geänderte wird die Nummer ihrer Verbindung, gleich an welcher ihrer Leitungen sie steht (von mehreren geänderten Leitungen einer Verbindung die letzte); eine leere nimmt keine Nummer weg. `API_VERSION` bleibt gleich.
 
-Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2.
+Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2. Die Etage einer Klemme eines Mehrstockklemmenblocks ist `pages[].symbols[].level` (2 bis 9; fehlt: 1), und `block` die versteckte ID der Klemme, auf deren Block sie steht (fehlt: keiner); `strips[].levels` gibt es ebenfalls nicht mehr und wird auf dieselbe Weise in Etagen und Blöcke umgewandelt.
 
 Eine Revision hält das ganze Projekt ihrer Freigabe in `revisions[].project` (ohne Revisionen und Kommentierung), und ein von Hand gehaltener Stand des Projekts ist eine Revision mit dem `state` `checkpoint`, die keine Seiten sperrt und keinen Revisionsindex bekommt (#1178). `baselines` gibt es nicht mehr: Ein Projekt, mit dem ein Plugin mit `baselines` antwortet, bekommt sie in Revisionen umgewandelt. `API_VERSION` bleibt 2.
 

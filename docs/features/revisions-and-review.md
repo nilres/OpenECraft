@@ -17,6 +17,12 @@ changed items of each page and, for a revision that keeps the whole project (rel
 version or a later one) and a checkpoint, the changed devices, terminal strips, plugs, cables,
 parts and settings, compared with that project.
 
+The *Revisions* pane chooses how the changes are marked: *Revision style* picks one of the
+project's revision styles (*Built-in style*: the revision triangle alone) and *Marks since* the
+revision the changes are marked since, from the list of revisions (*Last released revision* by
+default). The pages on screen, the revision overview and every export follow the choice; the
+command `set_revision_marking` sets both on the command line and in MCP.
+
 A change that would edit released pages (renaming a device or cable, an identifier of the
 structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
 editor says which pages are released and offers to start the next revision. Yes keeps what the

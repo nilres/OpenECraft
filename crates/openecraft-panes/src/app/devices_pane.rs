@@ -101,7 +101,7 @@ impl DevicesPane {
         self.asked = Some(self.stamp(session, area));
         let input = plugins.view_of(&session.prj, self.view_name()).and_then(|def| def.inputs.first().map(|i| i.name.clone()));
         let work = session.prj.structures.work_area(area).cloned();
-        let params = ViewParams { inputs: input.map(|i| (i, self.filter.clone())).into_iter().collect(), area: work.as_ref() };
+        let params = ViewParams { inputs: input.map(|i| (i, self.filter.clone())).into_iter().collect(), area: work.as_ref(), current: None };
         match session.view(plugins, self.view_name(), &params) {
             Ok((tree, rows)) => {
                 let tags = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();

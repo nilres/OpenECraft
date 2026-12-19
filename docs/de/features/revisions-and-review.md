@@ -20,6 +20,13 @@ für eine Revision, die das ganze Projekt hält (freigegeben von dieser oder ein
 Version), und einen Zwischenstand die geänderten Geräte, Klemmleisten, Stecker, Kabel, Artikel
 und Einstellungen, verglichen mit diesem Projekt.
 
+Der Bereich *Revisionen* wählt, wie die Änderungen markiert werden: *Revisionsstil* wählt einen
+der Revisionsstile des Projekts (*Eingebauter Stil*: nur das Revisionsdreieck) und
+*Markierungen seit* die Revision, seit der die Änderungen markiert werden, aus der Liste der
+Revisionen (vorgegeben: *Letzte freigegebene Revision*). Die Seiten am Bildschirm, die
+Revisionsübersicht und jeder Export folgen der Wahl; der Befehl `set_revision_marking` setzt
+beides auf der Kommandozeile und in MCP.
+
 Eine Änderung, die freigegebene Seiten ändern würde (Umbenennen eines Geräts oder Kabels, einer
 Kennung der Struktur, eine Tabellenzelle, ein Symbol auf einer Seite, die Buchstabencodes), wird
 nicht einfach abgelehnt: Der Editor nennt die freigegebenen Seiten und bietet an, die nächste

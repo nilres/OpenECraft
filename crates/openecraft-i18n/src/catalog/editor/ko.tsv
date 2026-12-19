@@ -359,6 +359,7 @@ Building {} at x {} m, z {} m	건물 {} 위치 x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	건물 {} 위치 x {} m, z {} m, {}° 회전
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	건물 {} 위치 x {} m, z {} m, {}° 회전: 부지 경계 밖에 있습니다
 Built-in frames cannot be changed; copy one to adapt it.	기본 제공 프레임은 변경할 수 없습니다. 수정하려면 복사하세요.
+Built-in style	기본 제공 스타일
 Built-in title blocks are read only – use “Copy as new” to make your own.	기본 제공 표제란은 읽기 전용입니다. 고유 표제란을 만들려면 “새로 복사”를 사용하세요.
 Bundle Ø	번들 Ø
 Bus	버스
@@ -1404,6 +1405,7 @@ Large dot	큰 점
 Larger texts and buttons for a touch screen at the workbench	작업대 터치스크린을 위한 더 큰 글자와 버튼
 Largest	최대
 Largest mesh	최대 메시
+Last released revision	마지막으로 릴리스된 리비전
 Last save confirmed by the project server: {}	프로젝트 서버가 확인한 마지막 저장: {}
 Last {} s	최근 {} s
 Later in the order of the pages	페이지 순서에서 뒤로
@@ -1535,6 +1537,7 @@ Marker material	마커 재질
 Marking…	마킹…
 Marks of items that no longer exist	더 이상 존재하지 않는 항목의 표시
 Marks of wires that no longer exist	더 이상 없는 전선의 표시
+Marks since	표시 기준
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	사용 중인 창을 여는 페이지가 가는 주 작업 창으로 표시합니다. 창의 창을 표시하면 새 창에서 페이지도 페이지를 그 창으로 보냅니다
 Markup	마크업
 Markup on this page	이 페이지의 마크업
@@ -1722,6 +1725,7 @@ No cable passage to {}: wires to it are not routed	{}(으)로의 케이블 통�
 No cables defined.	정의된 케이블이 없습니다.
 No cables yet. Draw a cable definition across wires or add a cable.	아직 케이블이 없습니다. 전선을 가로질러 케이블 정의를 그리거나 케이블을 추가하세요.
 No change requests yet.	아직 변경 요청이 없습니다.
+No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
 No changes since the last revision.	마지막 개정 이후 변경 내용이 없습니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
@@ -2355,6 +2359,7 @@ Review	검토
 Review ({})	검토({})
 Revision marks	개정 표시
 Revision overview	개정 개요
+Revision style	리비전 스타일
 Revision {} approved by {}	개정 {0}이(가) {1}에 의해 승인됨
 Revision {} created	개정 {} 만들어짐
 Revision {} rejected by {}	개정 {0}이(가) {1}에 의해 거부됨

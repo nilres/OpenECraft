@@ -35,7 +35,7 @@ fn texts(prj: &Project, idx: &Index, tags: &[String], lines: &[Line]) -> Vec<Str
 /// The lines of the pane for the view, the groups open and the devices open when `devices`.
 fn pane_lines(s: &mut Session, by_type: bool, filter: &str, devices: bool) -> Vec<String> {
     let pane = DevicesPane { by_type, ..Default::default() };
-    let params = ViewParams { inputs: [("text".to_string(), filter.to_string())].into(), area: None };
+    let params = ViewParams { inputs: [("text".to_string(), filter.to_string())].into(), area: None, current: None };
     let (tree, rows) = s.view(&plugins(), pane.view_name(), &params).unwrap();
     let tags: Vec<String> = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();
     let mut out = Vec::new();
@@ -216,8 +216,7 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     let mut s = Session::new(sample::demo_project(), None);
     let mut plugins = plugins();
     plugins.set_enabled("project_views", false);
-    let mut pane = DevicesPane::default();
-    pane.shown = true;
+    let mut pane = DevicesPane { shown: true, ..Default::default() };
     pane.update(&ctx, &mut s, &plugins, "");
     assert!(pane.kept.is_none() && pane.error.is_some());
     assert!(pane.is_current(&s, ""), "the error holds: no repaint and no new request every frame");

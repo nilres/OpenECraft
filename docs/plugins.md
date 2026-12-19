@@ -4,7 +4,7 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 
 | Extension | What it is | Editor | Command line / MCP |
 | --- | --- | --- | --- |
-| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters) and the command search | a command / tool of its own |
+| Command | function on the project with typed parameters, returns JSON | *Plugin commands* pane (*Plugins* tab: every command by plugin with a search; favorites, in the order *Move up* / *Move down* in the pane give them, recently used commands and a menu per external plugin on the tab; a form for the parameters, whose required `page`, `id` and `ids` the page shown and its selection fill in; the properties of a symbol show its item id) and the command search | a command / tool of its own |
 | Check | adds issues to the project check | *Messages* pane | `check` |
 | Report | table generated from the project, or one that depends on the project (`reg.report_source(…)`), or a code step of report definitions (`reg.report_step(…)`) | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
@@ -219,7 +219,8 @@ the type (`{"by": "type"}`) or by the value of a format (`{"by": {"format": "…
 levels the view is a list. `leaf` is the title of an object as a format, `sorts` give the
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
-`devices_by_type`; a project keeps views of its own (`forms.view_defs`), which `define_view`
+`devices_by_type`, and for the pages `pages` and `pages_by_structure` (levels `section`,
+`page_tree` and `panel_layout`); a project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
@@ -383,7 +384,7 @@ The structure identifiers are in the text form in `project.structures` (`entries
 
 The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
-The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on.
+The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on. The level of a terminal of a multi-level block is `pages[].symbols[].level` (2 to 9; missing: 1), and `block` the hidden ID of the terminal whose block it stands on (missing: none); `strips[].levels` is gone too and is turned into levels and blocks the same way.
 
 A revision keeps the whole project of its release in `revisions[].project` (without revisions and review), and a state of the project kept by hand is a revision with the `state` `checkpoint`, which locks no pages and takes no revision index (#1178). `baselines` is gone: a project a plugin answers with `baselines` has them turned into revisions. `API_VERSION` stays 2.
 

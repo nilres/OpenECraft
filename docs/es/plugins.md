@@ -4,7 +4,7 @@ OpenECraft se amplía mediante el crate `openecraft-api`. Un plugin añade
 
 | Extensión | Qué es | Editor | Línea de comandos / MCP |
 | --- | --- | --- | --- |
-| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros) y la búsqueda de comandos | un comando / una herramienta propios |
+| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros, cuyos parámetros obligatorios `page`, `id` e `ids` rellenan la página mostrada y su selección; las propiedades de un símbolo muestran su id de elemento) y la búsqueda de comandos | un comando / una herramienta propios |
 | Comprobación | añade incidencias a la comprobación del proyecto | panel *Mensajes* | `check` |
 | Informe | tabla generada a partir del proyecto, o una que depende del proyecto (`reg.report_source(…)`), o un paso de código de definiciones de informe (`reg.report_step(…)`) | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
 | Exportador | archivo generado a partir del proyecto | *Archivo › Exportación* | `export --format <name>` |
@@ -207,7 +207,8 @@ Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
 (`{"by": {"format": "…"}}`); sin niveles, la vista es una lista. `leaf` es el título de un
 objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
 conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
-`project_views` aporta `devices_by_structure` y `devices_by_type`; un proyecto guarda vistas
+`project_views` aporta `devices_by_structure` y `devices_by_type`, y para las páginas
+`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`); un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
@@ -380,7 +381,7 @@ Los identificadores de estructura están en forma de texto en `project.structure
 
 El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
 
-El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio.
+El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio. El nivel de un borne de un bloque de varios niveles es `pages[].symbols[].level` (2 a 9; si falta: 1), y `block` el id oculto del borne sobre cuyo bloque está (si falta: ninguno); `strips[].levels` tampoco existe ya y se convierte del mismo modo en niveles y bloques.
 
 Una revisión guarda el proyecto completo de su liberación en `revisions[].project` (sin revisiones ni comentarios), y un estado del proyecto guardado a mano es una revisión con el `state` `checkpoint`, que no bloquea páginas ni toma un índice de revisión (#1178). `baselines` ya no existe: un proyecto con el que un plugin responde con `baselines` los ve convertidos en revisiones. `API_VERSION` sigue siendo 2.
 

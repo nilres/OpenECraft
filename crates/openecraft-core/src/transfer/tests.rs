@@ -84,6 +84,25 @@ fn a_copied_page_gets_new_ids_and_the_targets_standard_and_the_source_is_unchang
 }
 
 #[test]
+fn a_copied_terminal_stands_on_the_copy_of_its_block_or_on_none() {
+    let (mut src, page) = source();
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    let other = src.pages.iter().position(|pg| pg.id != page && pg.kind == PageKind::Schematic).unwrap();
+    let (away, base, on_copied, on_away) = (src.new_id(), src.new_id(), src.new_id(), src.new_id());
+    let term = |id: u64, label: &str, level: Option<u8>, block: u64| SymbolInst { id, sym: "user:shared".into(), tag: "-X9".into(), label: label.into(), level, block, ..Default::default() };
+    src.pages[other].symbols.push(term(away, "1", None, 0));
+    src.pages[i].symbols.push(term(base, "2", None, 0));
+    src.pages[i].symbols.push(term(on_copied, "2+", Some(2), base));
+    src.pages[i].symbols.push(term(on_away, "1+", Some(2), away));
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|pg| pg.id == r.pages[0]).unwrap();
+    let by_label = |l: &str| pg.symbols.iter().find(|s| s.tag == "-X9" && s.label == l).unwrap();
+    assert_eq!(by_label("2+").block, by_label("2").id);
+    assert_eq!(by_label("1+").block, 0, "its block stayed in the source");
+}
+
+#[test]
 fn definitions_the_target_lacks_come_with_the_page() {
     let (mut src, page) = source();
     src.symbols.move_symbol("user:only_source", Some("user:shared")).unwrap();

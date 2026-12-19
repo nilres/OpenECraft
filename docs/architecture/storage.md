@@ -1074,7 +1074,10 @@ Windows, 2026-12-07; 68,765 files, 43 MB): converting the files read into memory
 | JSON | 34.1 MB | 171 ms | 552 / 562 ms |
 | Named MessagePack (`rmp_serde::to_vec_named`) | 23.9 MB | 187 ms | 514 / 550 ms |
 
-MessagePack decodes only about 7 % faster, far from the twice as fast the plan asked for, so the cache uses JSON and
-`rmp-serde` stays a dependency of the tests. Most of the decode is building the model (strings, maps, the store form),
-not the codec. The cache decodes about 3.5 times faster than the files convert, before counting the 68,765 reads it
-saves on disk.
+MessagePack decodes only about 7 % faster, far from the twice as fast the plan asked for, so the cache uses JSON.
+Most of the decode is building the model (strings, maps, the store form), not the codec. The cache decodes about 3.5
+times faster than the files convert, before counting the 68,765 reads it saves on disk.
+
+The MessagePack codec stays behind the feature `msgpack` of `openecraft-core`, off by default, to measure it again
+(`--features msgpack` on the command of `codecs_measured`): its copy of the project's serde code made core's tests
+compile minutes longer.

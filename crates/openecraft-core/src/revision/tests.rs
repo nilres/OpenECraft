@@ -548,3 +548,17 @@ fn a_checkpoint_takes_no_index_and_locks_nothing() {
     add_checkpoint(&mut fresh, "Start", "", "", "").unwrap();
     assert_eq!((next_name(&fresh), next_for_change(&fresh)), (first_name(&fresh), successor(&first_name(&fresh))));
 }
+
+#[test]
+fn the_changes_are_marked_since_the_chosen_revision_or_the_last_released_one() {
+    let mut prj = crate::sample::demo_project();
+    assert_eq!(marked_index(&prj), None);
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    assert_eq!(marked_index(&prj), Some(1));
+    prj.revision_marking.since = "A".into();
+    assert_eq!(marked_index(&prj), Some(0));
+    // A name no revision has: the last released one.
+    prj.revision_marking.since = "Q".into();
+    assert_eq!(marked_index(&prj), Some(1));
+}
