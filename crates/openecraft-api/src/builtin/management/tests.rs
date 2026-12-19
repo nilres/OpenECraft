@@ -65,12 +65,14 @@ fn the_management_reads_run_through_a_context_and_change_nothing() {
     c.prj.subprojects.children.push(Default::default());
     c.prj.subprojects.children[0].name = "Ctrl".into();
     openecraft_core::compare::add_baseline(&mut c.prj, "B1", "", "", "");
+    openecraft_core::revision::create(&mut c.prj, "A", "2026-12-18", "ann", "first", false);
     c.step("define_model_option", json!({ "name": "PLC", "description": "With PLC" }));
     let reads = [
         ("share_link", json!({ "editor": " https://example.org/editor/ " })),
         ("list_subprojects", json!({})),
         ("list_model_options", json!({})),
         ("compare_projects", json!({ "baseline": "B1" })),
+        ("revision_changes", json!({ "revision": "A" })),
         ("verify_incoming", json!({ "baseline": "B1" })),
     ];
     c.reads(super::CTX_COMMANDS, &reads);
@@ -161,4 +163,25 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     assert_eq!(verified["comparison"]["changes"], by_baseline["changes"]);
     assert!(verified["new_findings"].is_array() && verified["rules"].is_array() && verified["findings"].is_array());
     assert_eq!(run("verify_incoming", json!({ "reference": serde_json::to_value(&cur).unwrap() })).unwrap()["comparison"]["changes"], json!([]));
+}
+
+#[test]
+fn revision_changes_lists_the_pages_and_the_objects_changed_since_a_revision() {
+    use crate::builtin::step_testing::setup;
+    let (p, mut prj) = setup();
+    openecraft_core::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let tag = prj.devices.keys().next().unwrap().clone();
+    prj.devices.get_mut(&tag).unwrap().description = "changed since A".into();
+    prj.pages[0].name.push_str(" (changed)");
+    let run = |args: serde_json::Value| p.run(p.command("revision_changes").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    let out = run(json!({})).unwrap();
+    assert_eq!(out["revision"], "A");
+    assert_eq!(out["project_at_release"], true);
+    assert!(out["pages"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["kind"] == "modified"), "{out}");
+    assert!(out["objects"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Device" && c["name"] == tag), "{out}");
+    assert_eq!(run(json!({ "revision": " A " })).unwrap(), out);
+    assert!(run(json!({ "revision": "Q" })).is_err());
+    let mut none = prj.clone();
+    none.revisions.clear();
+    assert!(p.run(p.command("revision_changes").unwrap(), &mut none, json!({}).as_object().unwrap()).is_err());
 }

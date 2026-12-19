@@ -515,6 +515,25 @@ fn board_overview_names_an_rcbo_by_its_symbol() {
     assert_eq!((row[2].as_str(), row[5].as_str()), ("RCBO", ""));
 }
 
+/// So is a symbol of the user with the function definition of an RCBO.
+#[test]
+fn board_overview_names_an_rcbo_by_the_definition_of_a_user_symbol() {
+    use openecraft_core::parts::FnKind;
+    let mut k = openecraft_core::testkit::Kit::new();
+    let own = openecraft_core::symlib::from_def(&k.prj.symbol("rcbo2").unwrap(), &k.prj.symbols);
+    let key = own.key.clone();
+    k.prj.symbols.extend([own]);
+    let l1 = k.sym("pot_l1", 100.0, 20.0, "", "L1");
+    let f1 = k.sym(&key, 100.0, 40.0, "+UV1-F1", "");
+    k.wire((l1, ""), (f1, "1"));
+    k.part("+UV1-F1", FnKind::Breaker2, "1 3 2 4", |p| p.current = "16 A".into());
+    for (def, kind) in [("fn.cb2", "Circuit breaker"), ("fn.rcbo2", "RCBO")] {
+        openecraft_core::functions::assign(&mut k.prj, f1, def).unwrap();
+        let t = crate::checked_analysis(&k.prj).report(&k.prj, ReportKind::BoardOverview).unwrap();
+        assert_eq!(t.rows.iter().find(|r| r[1] == "+UV1-F1").unwrap()[2], kind, "{def}");
+    }
+}
+
 /// The part says what the board overview shows: its tech data `Arc fault detection: yes`
 /// (or its description for parts without it) and `Distribution board overview: Show |
 /// Hide`, which the device property overrides.

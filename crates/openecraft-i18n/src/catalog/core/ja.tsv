@@ -1,6 +1,7 @@
 # English<TAB>日本語 – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(任意)
 (missing main function)	(主機能なし)
+(no part)	(部品なし)
 // branch not to scale	// 分岐は縮尺どおりではありません
 1 · First circuit: push buttons and lamps	1 · 最初の回路：押しボタンと表示灯
 10 · Pump room	10 · ポンプ室
@@ -51,6 +52,11 @@ A section number consists of letters and digits and does not start with 0	セク
 A section number must not be empty or contain a dot	セクション番号は空にできず、ドットを含めることもできません
 A task area is at least 100 mm wide and deep	作業領域は幅と奥行きが100 mm以上です
 A task area lies between the floor and the ceiling at {} mm	作業領域は床と天井の間、{} mm の高さにあります
+A text of {} is closer than {} mm to a text of {}	{} のテキストが {} mm より近くにあります: {} のテキスト
+A text of {} is {} mm high, less than the least height of {} mm	{} のテキストの高さは {} mm で、下限の高さ {} mm 未満です
+A text of {} is {} mm high, less than {} mm	{} のテキストの高さは {} mm で、{} mm 未満です
+A text of {} leaves the drawing area	{} のテキストが作図領域の外に出ています
+A text of {} runs into the title block	{} のテキストが表題欄に入っています
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	インターロックした電磁接触器による正逆転の三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	スターで始動しデルタで運転する三相モーター: 動力回路と制御回路はモーター出力から選定、レポートページは任意
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直入れ始動の三相モーター: 動力回路と制御回路はモーター出力から選定、端子図、接続リスト、デバイスリスト、部品表は任意
@@ -169,6 +175,7 @@ Blinds are lowered at {} of the {} windows to the sky	空に面する {1} 枚の
 Bonding conductor {} refers to the unknown bonding point {}	ボンディング導体 {} が不明なボンディング点 {} を参照しています
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
+Bonding {}	等電位ボンディング {}
 Both ends	両端
 Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
@@ -189,6 +196,7 @@ Building (levels and rooms as locations)	建物 (階と部屋を取付場所と�
 Building 1	建物 1
 Bundle	束
 Bundle list	束リスト
+Bundle {}	束 {}
 Bundle Ø {} mm	束径 Ø {} mm
 Buried	地中埋設
 Bus address	バスアドレス
@@ -294,6 +302,7 @@ Circular milling	円弧フライス加工
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	固有機能による 2019 年版のクラス: -KF1 リレー、-QA1 電磁接触器、-SJ1 押しボタン
 Classroom	教室
 Clear sky	晴天
+Clearance between the texts on the pages	ページのテキストの間隔
 Clip / snap-on	クリップ / スナップオン
 Clockwise	時計回り
 Cloud	雲マーク
@@ -672,6 +681,7 @@ Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
 Field cable routing	フィールドケーブルのルーティング
+Field cable {}	フィールドケーブル {}
 Field cable {} cannot be routed from {} to {}	フィールドケーブル {} を {} から {} へ敷設できません
 Field cable {}: {} is not placed in the plant layout	フィールドケーブル {}: {} はプラントレイアウトに配置されていません
 Field devices	フィールド機器
@@ -998,6 +1008,7 @@ Latitude is within ±90° and longitude within ±180°	緯度は ±90°、経度
 Lead time (days)	リードタイム (日)
 Leakage current	漏れ電流
 Leakage line	ドレンライン
+Least height of the texts on the pages	ページのテキストの下限の高さ
 Left door leaf	左扉
 Left door leaf (front view)	左扉 (正面図)
 Left side panel	左側板
@@ -1135,6 +1146,7 @@ Minimum ambient temperature	最低周囲温度
 Minimum bending radius	最小曲げ半径
 Minimum clearance	最小離隔距離
 Minimum conductor cross-section	最小導体断面積
+Minimum height of the texts on the pages	ページのテキストの最小の高さ
 Minimum operating temperature	最低動作温度
 Minute	分
 Mirror contacts	ミラー接点
@@ -1254,6 +1266,7 @@ No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
+No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -1783,6 +1796,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux と Relux 用の部屋と
 Rooms and luminaires for DIALux and Relux (STF)	DIALux と Relux 用の部屋と照明器具 (STF)
 Rooms without a level	レベルのない部屋
 Round punch	丸パンチ
+Route {}	配線ルート {}
 Route {} has no control point {}	ルート {} に経由点 {} はありません
 Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません
@@ -1992,6 +2006,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直進：
 Strain relief	ストレインリリーフ
 Stretched	伸縮
 Strip (mm)	被覆剥き (mm)
+Strip element {}	端子台の要素 {}
+Strip elements	端子台の要素
 Strip {} already has {} spare terminals	端子台 {} には既に {} 個の予備端子があります
 Stripping from (mm)	接続元側の被覆剥き長 (mm)
 Stripping to (mm)	接続先側の被覆剥き長 (mm)
@@ -2088,12 +2104,14 @@ Terminal of the motor circuit	モーター回路の端子
 Terminal parts	端末部品
 Terminal strip data of {} without terminals	端子のない {} の端子台データ
 Terminal strip overview	端子台概要
+Terminal strip {}	端子台 {}
 Terminal strips and PLC addresses	端子台と PLC アドレス
 Terminal {}	端子 {}
 Terminal, square (CH)	角形端子 (CH)
 Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
+Text sizes are heights of the capitals (ISO 3098)	テキストサイズは大文字の高さです (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	機能に別のテキストがあるため、追加の配置のテキストを削除しました: {}
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
@@ -2682,6 +2700,7 @@ yellow	黄
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
 {} takes a colour written #rrggbb, not {}	{} は #rrggbb 形式の色を受け取ります。{} ではありません
+{} takes a number from {} to {}	{} は {} から {} までの数値を取ります
 {} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません

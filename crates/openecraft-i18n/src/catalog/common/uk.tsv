@@ -1,7 +1,6 @@
 # English<TAB>Українська – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(усі)
 (no entries)	(немає записів)
-(no part)	(без виробу)
 (no structure)	(без структури)
 (none)	(немає)
 (optional)	(необов’язково)
@@ -233,6 +232,7 @@ Face	Грань
 Failed	Збій
 Fastening	Кріплення
 Favorites	Вибране
+Field cables	Польові кабелі
 Field wiring	Польовий монтаж
 File	Файл
 Files	Файли
@@ -415,11 +415,9 @@ NC contact	Розмикальний контакт
 NO contact	Замикальний контакт
 Name	Назва
 Name (default: the name of the file)	Назва (типово: назва файлу)
-Name of the block	Назва блоку
 Name of the copy	Назва копії
 Name of the plot, e.g. the cadastral parcel	Назва ділянки, напр. кадастрова ділянка
 Name of the point, e.g. a survey point	Назва точки, напр. геодезичний пункт
-Name of the scheme	Назва схеми
 Name of the template	Назва шаблону
 Net	Мережа
 Never	Ніколи
@@ -839,7 +837,6 @@ The reference drawing {} has no linked file	В опорного кресленн
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Опорна точка ділянки не має широти та довготи: сонце неможливо розмістити
 The required values are not reached	Потрібні значення не досягаються
 The required values are reached	Потрібні значення досягаються
-The scheme names columns the report does not have: {}	Схема називає стовпці, яких немає у звіті: {}
 The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано
 The template has no parameter {}	Шаблон не має параметра {}
@@ -883,7 +880,6 @@ Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
 Unknown part: {}	Невідомий виріб: {}
 Unknown property: {}	Невідома властивість: {}
-Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report step: {}	Невідомий крок звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown scheme: {}	Невідома схема: {}
@@ -892,6 +888,7 @@ Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
+Unknown view: {}	Невідоме подання: {}
 Update	Оновити
 Uploading {}…	Вивантаження {}…
 Use	Призначення
@@ -915,6 +912,7 @@ Warning	Попередження
 Warnings	Попередження
 Weather file (EPW)	Файл погоди (EPW)
 Weight	Маса
+Why the message is accepted	Чому повідомлення прийнято
 Width	Ширина
 Width and height must be greater than 0	Ширина і висота мають бути більшими за 0
 Window	Вікно

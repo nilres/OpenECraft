@@ -295,3 +295,48 @@ fn per_wire_split_skips_pins_of_symbols_removed_since_the_netlist_was_built() {
     let parts = units(&prj, &open);
     assert!(parts.iter().any(|n| n.wires.contains(&(0, wid))));
 }
+
+#[test]
+fn feed_through_terminals_pass_the_number_on() {
+    // #998: a strip with `same_number` gives the wires on both sides of each terminal one number.
+    let mut prj = demo_project();
+    let strip = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| is_terminal(s, "1")).unwrap().tag.clone();
+    let terminal = |s: &SymbolInst| s.tag == strip && is_terminal(s, "1");
+    let (open, bridged) = nets(&prj);
+    let total = renumber(&mut prj, &open, &bridged, false);
+    assert_ne!(number_at(&prj, terminal, 0), number_at(&prj, terminal, 1));
+    let warned = |prj: &Project| {
+        openecraft_analysis::checks::check_wires(prj, &bridged, &open).iter().filter(|i| i.message().contains("through the terminals of")).count()
+    };
+    assert_eq!(warned(&prj), 0);
+
+    prj.strips.entry(strip.clone()).or_default().same_number = true;
+    assert!(warned(&prj) > 0, "the sides still carry their own numbers");
+    assert_eq!(renumber(&mut prj, &open, &bridged, false), total, "still one number per connection");
+    let top = number_at(&prj, terminal, 0);
+    assert!(!top.is_empty() && top == number_at(&prj, terminal, 1));
+    assert_eq!(warned(&prj), 0);
+    // Shared only through the terminals of the strip.
+    let mut by_number: HashMap<String, usize> = HashMap::new();
+    for net in numbered(&open) {
+        *by_number.entry(number_of(&prj, net)).or_default() += 1;
+    }
+    assert_eq!(by_number[&top], 2);
+    let joined: usize = through(&prj, &units(&prj, &open)).iter().map(|t| t.units.len()).sum();
+    assert_eq!(by_number.values().filter(|&&n| n > 1).sum::<usize>(), joined);
+
+    // A number set by hand on one side is taken by the other.
+    let bottom = open.pin_net[&(prj.pages.iter().flat_map(|p| &p.symbols).find(|s| terminal(s)).unwrap().id, 1)];
+    set(&mut prj, &open.nets[bottom], "X9", true);
+    renumber(&mut prj, &open, &bridged, false);
+    assert_eq!((number_at(&prj, terminal, 0).as_str(), number_at(&prj, terminal, 1).as_str()), ("X9", "X9"));
+
+    // Per wire too, and off again: the sides apart.
+    prj.wire_numbering.per = NumberPer::Wire;
+    renumber(&mut prj, &open, &bridged, true);
+    assert_eq!(wire_number(&prj, open.nets[bottom].wires[0].1), number_at(&prj, terminal, 0));
+    prj.strips.get_mut(&strip).unwrap().same_number = false;
+    prj.wire_numbering.per = NumberPer::Connection;
+    renumber(&mut prj, &open, &bridged, true);
+    assert_ne!(number_at(&prj, terminal, 0), number_at(&prj, terminal, 1));
+}

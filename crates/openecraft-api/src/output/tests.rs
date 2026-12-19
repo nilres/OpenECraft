@@ -270,7 +270,7 @@ fn run_view_refuses_unknown_views_inputs_areas_and_paths() {
     assert_eq!(refused(json!({})), "Give either view or definition");
     assert_eq!(refused(json!({ "view": view, "definition": "{}" })), "Give either view or definition");
     assert!(refused(json!({ "definition": "{" })).starts_with("Invalid view definition: "));
-    assert_eq!(refused(json!({ "definition": "{}" })), "A view cannot list this kind of object yet");
+    assert_eq!(refused(json!({ "definition": "{\"root\": \"cable\"}" })), "A view cannot list this kind of object yet");
     assert_eq!(refused(json!({ "view": view, "inputs": { "word": "K" } })), "The view devices_by_type has no input named word");
     assert_eq!(refused(json!({ "view": view, "inputs": { "text": 1 } })), "The value of the input text must be a text");
 }

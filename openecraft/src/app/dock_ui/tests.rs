@@ -127,3 +127,39 @@ fn the_frames_of_a_drag_in_the_application_copy_the_project_once() {
     app.session.redo();
     assert_eq!(app.session.prj, after);
 }
+
+/// #1123: objects copied, pasted twice and deleted by the key on the page, in whole frames of the application.
+#[test]
+fn objects_pasted_and_deleted_by_the_key_go_in_one_step() {
+    let (ctx, mut app) = app(openecraft_core::sample::demo_project());
+    app.session.wait_opened(&app.plugins);
+    let mut time = 0.0;
+    let mut next = |app: &mut App, events| {
+        time += 0.1;
+        app_frame(app, &ctx, events, time);
+    };
+    for _ in 0..3 {
+        next(&mut app, vec![]);
+    }
+    let page = app.session.page;
+    let all: std::collections::BTreeSet<u64> = openecraft_core::ops::all_ids(&app.session.prj.pages[page]).into_iter().collect();
+    let text = openecraft_core::ops::copy_with_data(&app.session.prj, page, &all).to_text();
+    let over = app.editor.to_screen(openecraft_core::geom::p(100.0, 100.0));
+    next(&mut app, vec![egui::Event::PointerMoved(over)]);
+    for _ in 0..2 {
+        next(&mut app, vec![egui::Event::Paste(text.clone())]);
+        next(&mut app, vec![]);
+    }
+    let pasted = app.editor.selection.clone();
+    assert!(pasted.len() > 10, "pasted: {}", pasted.len());
+    let rev = app.session.history.rev;
+    let delete = egui::Event::Key { key: egui::Key::Delete, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE };
+    next(&mut app, vec![delete]);
+    for _ in 0..3 {
+        next(&mut app, vec![]);
+    }
+    let left: Vec<u64> = openecraft_core::ops::all_ids(&app.session.prj.pages[page]);
+    assert!(pasted.iter().all(|id| !left.contains(id)), "the pasted objects are gone");
+    assert_eq!(left.len(), all.len() * 2, "the objects of before and of the first paste stay");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+}

@@ -1,7 +1,6 @@
 # English<TAB>Suomi – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(kaikki)
 (no entries)	(ei merkintöjä)
-(no part)	(ei osaa)
 (no structure)	(ei rakennetta)
 (none)	(ei mitään)
 (optional)	(valinnainen)
@@ -233,6 +232,7 @@ Face	Pinta
 Failed	Epäonnistui
 Fastening	Kiinnitys
 Favorites	Suosikit
+Field cables	Kenttäkaapelit
 Field wiring	Kenttäjohdotus
 File	Tiedosto
 Files	Tiedostot
@@ -415,11 +415,9 @@ NC contact	Avautuva kosketin
 NO contact	Sulkeutuva kosketin
 Name	Nimi
 Name (default: the name of the file)	Nimi (oletus: tiedoston nimi)
-Name of the block	Lohkon nimi
 Name of the copy	Kopion nimi
 Name of the plot, e.g. the cadastral parcel	Tontin nimi, esim. kiinteistötunnus
 Name of the point, e.g. a survey point	Pisteen nimi, esim. mittapiste
-Name of the scheme	Mallin nimi
 Name of the template	Mallin nimi
 Net	Verkko
 Never	Ei koskaan
@@ -839,7 +837,6 @@ The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkit
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Tontin vertailupisteellä ei ole leveys- ja pituusastetta: aurinkoa ei voi sijoittaa
 The required values are not reached	Vaadittuja arvoja ei saavuteta
 The required values are reached	Vaaditut arvot saavutetaan
-The scheme names columns the report does not have: {}	Malli nimeää sarakkeita, joita raportissa ei ole: {}
 The scheme needs a name	Skeema tarvitsee nimen
 The sign-in was cancelled	Kirjautuminen peruttiin
 The template has no parameter {}	Mallissa ei ole parametria {}
@@ -884,7 +881,6 @@ Unknown option {}	Tuntematon vaihtoehto {}
 Unknown parameter: {}	Tuntematon parametri: {}
 Unknown part: {}	Tuntematon osa: {}
 Unknown property: {}	Tuntematon ominaisuus: {}
-Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown report step: {}	Tuntematon raporttivaihe: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown scheme: {}	Tuntematon skeema: {}
@@ -893,6 +889,7 @@ Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
+Unknown view: {}	Tuntematon näkymä: {}
 Update	Päivitä
 Uploading {}…	Ladataan {} palvelimelle…
 Use	Käyttötarkoitus
@@ -916,6 +913,7 @@ Warning	Varoitus
 Warnings	Varoitukset
 Weather file (EPW)	Säätiedosto (EPW)
 Weight	Paino
+Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width	Leveys
 Width and height must be greater than 0	Leveyden ja korkeuden on oltava suurempia kuin 0
 Window	Ikkuna

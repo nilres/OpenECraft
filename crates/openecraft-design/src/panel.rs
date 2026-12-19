@@ -1730,6 +1730,8 @@ pub struct RoutedWire {
     pub from: String,
     pub to: String,
     pub net: String,
+    /// Potential as shown ([`Connection::potential`]).
+    pub potential: String,
     pub color: String,
     pub cross_section: String,
     /// Wire number of the connection.
@@ -1893,6 +1895,8 @@ pub struct OpenWire {
     pub from: String,
     pub to: String,
     pub net: String,
+    /// Potential as shown ([`Connection::potential`]).
+    pub potential: String,
     /// Wire number of the connection.
     pub number: String,
     pub reason: &'static str,
@@ -1945,7 +1949,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             continue;
         }
         let (Some((ea, ia)), Some((eb, ib))) = (locate_symbol(prj, sa), locate_symbol(prj, sb)) else {
-            open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason: "device not placed" });
+            open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason: "device not placed" });
             open_at.push(n);
             continue;
         };
@@ -1996,7 +2000,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
                     (r, plate + la + lb, (ra, rb), legs)
                 }
                 Err(reason) => {
-                    open.push(OpenWire { from, to, net: c.net.clone(), number: c.number.clone(), reason });
+                    open.push(OpenWire { from, to, net: c.net.clone(), potential: c.potential.clone(), number: c.number.clone(), reason });
                     open_at.push(n);
                     continue;
                 }
@@ -2010,6 +2014,7 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             from,
             to,
             net: c.net.clone(),
+            potential: c.potential.clone(),
             color: c.color.clone(),
             cross_section: c.cross_section.clone(),
             number: c.number.clone(),

@@ -507,3 +507,9 @@
 507	project.import_unit
 508	project.import_bodies
 509	project.import_up_axis
+510	project.min_text_height
+511	project.text_clearance
+512	project.min_text_height_floor
+513	project.iso_text_heights
+514	project.search_direction
+515	page.search_direction

@@ -157,8 +157,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
             if let Node::Map(fields) = side {
                 if let Some((_, Node::Map(project))) = fields.iter().find(|(key, _)| key == "project") {
-                    if let Some((_, Node::Value(Value::Number(format)))) = project.iter().find(|(key, _)| key == "format") {
-                        crate::archive::refuse_newer(format.as_u64().unwrap_or(0) as u32)?;
+                    if let Some((_, Node::Value(format))) = project.iter().find(|(key, _)| key == "format") {
+                        crate::archive::refuse_newer(crate::model::file_format::of_value(format).unwrap_or(crate::model::FileFormat::from(u32::MAX)))?;
                     }
                 }
             }
@@ -221,7 +221,7 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
             if let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") {
                 if let Some((_, value)) = project.iter_mut().find(|(key, _)| key == "format") {
-                    *value = Node::Value(format.into());
+                    *value = Node::Value(format.number().into());
                 }
             }
         }
@@ -409,11 +409,11 @@ fn to_keys(node: &mut Node) {
 }
 
 /// The file format an index names (`project.format`).
-fn format_of(index: &Node) -> Option<u32> {
+fn format_of(index: &Node) -> Option<crate::model::FileFormat> {
     let Node::Map(fields) = index else { return None };
     let Some(Node::Map(project)) = get(fields, "project") else { return None };
     match get(project, "format") {
-        Some(Node::Value(Value::Number(format))) => Some(format.as_u64().unwrap_or(0) as u32),
+        Some(Node::Value(format)) => crate::model::file_format::of_value(format),
         _ => None,
     }
 }

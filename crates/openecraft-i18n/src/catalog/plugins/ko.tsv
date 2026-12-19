@@ -226,10 +226,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	템플릿의 매개 변수를 만들거나 변경합니다: 템플릿에서 프로젝트를 시작할 때 입력을 요청하며 프로젝트 텍스트의 {NAME}을 채우는 값
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	프로젝트의 플롯 프레임을 만들거나 변경합니다(기본 제공 프레임은 새 이름으로 복사됨)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	전위 정의를 만들거나 변경합니다. 전선에 설정되지 않은 경우 해당 전선이 색상과 단면적을 상속합니다
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	보고서 블록(함께 생성되는 보고서 페이지, 예: 단자대별 단자 다이어그램 하나)을 만들거나 변경합니다
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	시뮬레이션 시나리오를 만들거나 변경합니다: 장치를 조작하고, 시간을 경과시키며, 예상 결과를 지정하는 단계. 프로젝트 검사는 시나리오를 실행하고 예상과 다른 결과를 보고합니다
 Creates or changes a title block of the project (built-in ones are copied under a new name)	프로젝트의 표제란을 만들거나 변경합니다(기본 제공 표제란은 새 이름으로 복사됨)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	IEC 60757 코드 외에 프로젝트의 전선 색상 코드를 만들거나 변경합니다. 예: LBU 하늘색. 전선 색상을 지정하는 모든 곳에서 사용됩니다
 Creates or changes a work area: only the pages and devices of its structure are shown	작업 영역을 만들거나 변경합니다: 해당 구조의 페이지와 장치만 표시됩니다
+Creates or replaces a report scheme	보고서 스키마를 만들거나 교체합니다
 Creator	작성자
 Cross reference placed by hand: X offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 X 오프셋(mm)
 Cross reference placed by hand: Y offset from the insertion point in mm	수동으로 배치된 상호 참조: 삽입점으로부터의 Y 오프셋(mm)
@@ -402,6 +404,9 @@ Fixes the errors of the project check one after the other	프로젝트 검사의
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	쉼표로 구분한 플래그: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	평지붕과 지상형: 모듈이 향하는 방향 (도), 위에서 보아 반시계 방향 (0: +z 방향)
 Forgets the manual order of the pins of a plug: they follow their designations	플러그 핀의 수동 순서를 지웁니다. 핀은 명칭 순서를 따릅니다
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	양식: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic(단자 및 케이블 다이어그램을 도면으로), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 기본값은 프로젝트의 태그 형식(device_tags), 없으면 letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	장치 이름의 형식, 형식 언어의 식: letter, n(카운터, 단독 또는 pad(n, width)), page, column 및 row를 &로 연결; 예: letter & pad_digits(page, 2) & \".\" & column & row는 -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	장치 이름 형식: {letter}, {n}(카운터), {page}, {column}, {row}. 기본값 {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format 체계의 형식: {n}(카운터), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	수식: 숫자, \"텍스트\", 이름, + - * / ^, 비교, & 및 sqrt, abs, round, ceil, floor, min, max, if, step
@@ -416,6 +421,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	주파수(Hz)
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	AI 어시스턴트가 자주 하는 작업: 프로젝트 검토, 오류 수정, 페이지 설명, 회로 그리기
 Function (= without the sign; empty: the parent's)	기능(= 기호 제외, 비워 두면 상위 세그먼트의 기능)
+Function (=) of the generated pages	생성된 페이지의 기능(=)
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	수준의 기능 (=), 예: A1. 하위 수준(A1.P2)도 포함됩니다. 비어 있음: 모두
 Function (=) the region gives; empty = inherited	영역이 주는 기능(=). 비우면 상속
 Function aspect (=) of the page; the devices on the page move along	페이지의 기능 측면(=). 페이지의 장치가 함께 이동합니다
@@ -436,6 +442,7 @@ Generates a report as table	보고서를 표로 생성합니다
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	아직 단선도가 없는 회로도의 전력 장치에 대해 지정한 페이지 다음의 새 개요 페이지에 단선도를 생성합니다
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	면의 기계용 CNC 프로그램(ISO G 코드, Heidenhain, 펀칭 코드 또는 CSV)을 생성합니다
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	페이지의 단선 심볼에 대해 그 다음의 새 페이지에 복선 회로도(전력 심볼, 도체, 접촉기 코일)를 생성합니다
+Generates the pages of the report blocks again (replacing the pages they generated before)	보고서 블록의 페이지를 다시 생성합니다(이전에 생성된 페이지를 교체)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	구조 수준과 그 하위의 보고서 블록 페이지를 다시 생성합니다. 다른 블록과 고정 페이지는 그대로 유지됩니다
 Generates the program of the busbar machine: cuts, punched holes and bends	부스바 가공기 프로그램(절단, 펀칭 구멍 및 굽힘)을 생성합니다
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
@@ -460,6 +467,7 @@ Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 �
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	페이지의 그리드 크기(mm), 편집기의 그리드 크기 중 하나(보기 › 그리드 크기), 편집기가 이 페이지에서 여기에 스냅합니다 (회로도, 개요 및 그래픽 페이지만). 0: 자체 크기 없음, 사용자의 그리드 크기 적용
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	항목을 함께 선택되고 이동되는 어셈블리로 그룹화합니다. 이름이 없으면 항목이 어셈블리에서 해제됩니다
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	생성할 그룹, 와일드카드 허용(-X*, -W1). 비우면 모두
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	외함의 프로그램을 작업으로 생산에 인계합니다: 모든 면과 동바의 매니페스트 및 프로그램
 Has a divider between power and signal cables	전력 케이블과 신호 케이블 사이에 구분판이 있음
 Height above the floor in metres	바닥으로부터의 높이(m)
@@ -529,6 +537,7 @@ Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
+Invalid form: {}	잘못된 양식: {}
 Invalid item number: {}	잘못된 항목 번호: {}
 Invalid region type: {}	잘못된 영역 유형: {}
 Invalid report definition: {}	잘못된 보고서 정의: {}
@@ -682,6 +691,7 @@ Load losses of the transformer in W (0: typical)	변압기의 부하 손실(W, 0
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	전원의 부하, 각 보호 장치의 부하, 부등률을 적용한 수요, 상 평형 및 전원 공급 장치 부하 예산
 Loads the potential definitions of a standard (replaces those of the same name)	표준의 전위 정의를 로드합니다(같은 이름의 정의를 교체)
 Location (+ without the sign; empty: the parent's)	위치(+ 기호 제외, 비워 두면 상위 세그먼트의 위치)
+Location (+) of the generated pages	생성된 페이지의 위치(+)
 Location (+) of the level, e.g. CAB1; empty: any	수준의 위치 (+), 예: CAB1. 비어 있음: 모두
 Location (+) the region gives; empty = inherited	영역이 주는 위치(+). 비우면 상속
 Location aspect (+) of the page; the devices on the page move along	페이지의 위치 측면(+). 페이지의 장치가 함께 이동합니다
@@ -763,6 +773,7 @@ Name in the list of templates	템플릿 목록의 이름
 Name of a scenario of the project to play	실행할 프로젝트 시나리오의 이름
 Name of the assembly	어셈블리 이름
 Name of the bar, e.g. L1 -Q1	바 이름(예: L1 -Q1)
+Name of the block	블록 이름
 Name of the check	검사 이름
 Name of the customer rule set to remove	제거할 고객 규칙 세트 이름
 Name of the file with its extension (.ldt or .ies)	파일 이름(확장자 포함) (.ldt 또는 .ies)
@@ -779,6 +790,7 @@ Name of the report definition	보고서 정의의 이름
 Name of the report scheme (empty: the standard form of the report)	보고서 스키마 이름(비우면: 보고서의 표준 양식)
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
+Name of the scheme	스키마 이름
 Name of the scheme (empty: the selected one)	스키마 이름(비우면: 선택된 스키마)
 Name of the segment	세그먼트 이름
 Name of the title block	표제란 이름
@@ -800,7 +812,9 @@ New identifier	새 식별자
 New name (the wires of the class keep it)	새 이름 (클래스의 전선은 클래스를 유지합니다)
 New name of the title block	표제란의 새 이름
 New page name	새 페이지 이름
+New pages for every value of the group column (default true)	그룹 열의 각 값마다 새 페이지(기본값 true)
 New parent segment (empty: top level)	새 상위 세그먼트(비워 두면 최상위 수준)
+New report block {} needs a kind	새 보고서 블록 {}에는 kind가 필요합니다
 New value	새 값
 No PCT loop {}	PCT 루프 {} 없음
 No air-termination rod {} on building {}	건물 {1}에 피뢰침 {0}이(가) 없습니다
@@ -912,6 +926,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	이 종류만(쉼표로 구분): page, function_text, text, description
 Only these objects (ids of page items)	이 개체만(페이지 항목의 ID)
 Only these pages (names separated by commas)	이 페이지만(이름은 쉼표로 구분)
+Only this block	이 블록만
 Only this part number	이 부품 번호만
 Only those of this page	이 페이지의 것만
 Only wire, cable or tube	wire, cable 또는 tube만
@@ -1144,6 +1159,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	보고서 블록 및 보고서 스키마
 Report name as shown by list_reports	list_reports에 표시되는 보고서 이름
 Report scheme: its filter, sort order and columns	보고서 스키마: 필터, 정렬 순서 및 열
+Report scheme; empty: the form of the report	보고서 스키마. 비우면 보고서의 양식
+Report the scheme belongs to	스키마가 속한 보고서
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	보고서(예: terminal_diagram, terminal_lineup, cable_connections, 새 블록에 필요)
 Required illuminance on the task area in lx; 0: that of its use or of the room	작업 영역의 필요 조도(lx); 0: 용도 또는 방의 값
 Required illuminance on the working plane in lx; 0: that of the use	작업면의 필요 조도(lx); 0: 용도의 값
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	필요 균제도(최소 조도 대 평균 조도), 0~1; 0: 용도의 값
@@ -1339,6 +1357,7 @@ Symbol {} has no connection point {}	심볼 {}에 연결 지점 {}이(가) 없�
 Symbols, wires, texts, cable and connection definitions on schematic pages	회로도 페이지의 심볼, 전선, 텍스트, 케이블 및 연결 정의
 T-connections: dot, large_dot or none	T 연결: dot, large_dot 또는 none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T분기점: 줄기의 방향. 브리지: 연결이 들어오는 쪽 (left, right, up 또는 down)
+Tag new devices by the format (default off: letter & n)	새 장치에 형식으로 태그 지정(기본값 끔: letter & n)
 Tag of the terminal strip, e.g. -X1	단자대의 태그(예: -X1)
 Tags of the devices that move it back	후진시키는 장치의 태그
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	켜져 있거나 동작하는 동안 전진시키는 장치의 태그(공백으로 구분). 역회전하는 모터는 후진시킵니다
@@ -1353,6 +1372,7 @@ Takes an observer out of its room	방에서 관찰자를 제거합니다
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	외함 제조업체 컨피규레이터에서 구성한 외함(JSON)을 적용합니다: 시스템, 크기, 구성 요소, 부속품 및 컷아웃
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	생산 피드백(CSV 또는 JSON)을 적용합니다: 작업, 프로그램, 공정, 항목, 상태, 편차, 시간, 메시지
 Takes pages or page items out of their project option (hidden content is shown again)	페이지 또는 페이지 항목을 프로젝트 옵션에서 제외합니다(숨겨진 내용이 다시 표시됨)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	텍스트 크기가 대문자 높이(ISO 3098)가 되기 전에 만든 프로젝트의 텍스트 크기를 넘겨받습니다. scale은 인쇄 높이를 유지하고, scale_round는 0.1 mm로 반올림하며, keep은 숫자를 그대로 둡니다(텍스트가 약 11 % 더 크게 인쇄됨)
 Target language code	대상 언어 코드
 Target languages separated by commas or blanks, e.g. de, fr	쉼표나 공백으로 구분된 대상 언어(예: de, fr)
 Task area: its id as list_lighting shows it	작업 영역: list_lighting이 표시하는 ID
@@ -1389,9 +1409,9 @@ The copies would leave the page	복사본이 페이지 밖으로 나갑니다
 The counting step must be at least 1	번호 증가 단계는 1 이상이어야 합니다
 The cross references (default: shown)	상호 참조(기본값: 표시)
 The cycle time has to be between 1 and 10000 ms	사이클 타임은 1에서 10000 ms 사이여야 합니다
-The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device), filter, levels (by: structure, type 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point 또는 cable_core), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point 또는 cable_core), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	이름 (snake_case)과 제목이 있는 JSON 정의: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout 또는 {\"format\": \"…\"}), leaf (객체 제목의 형식), sorts (format, descending), columns (header, format, width) 및 inputs (name, label, of: 검색할 형식)
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	이름(snake_case)과 제목을 가진 JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 또는 strip_element), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps의 단계)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 형식의 정의: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 또는 strip_element), filter, each, sorts (format, descending) 및 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	장치가 레일 {}에 맞지 않습니다
 The drawing as DXF text	DXF 텍스트로서의 도면
 The end: from or to	끝: from 또는 to
@@ -1430,6 +1450,7 @@ The reference drawing {} has no layer {}	참조 도면 {}에 레이어 {}이(가
 The reference point of the plot has no latitude and longitude: give both	부지의 기준점에 위도와 경도가 없습니다: 둘 다 지정하세요
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	점이나 기호를 포함하는 영역(가장 안쪽부터)과 그곳에서 유효한 구조
 The rotation must be 0, 90, 180 or 270	회전은 0, 90, 180 또는 270이어야 합니다
+The scheme names columns the report does not have: {}	스키마에 보고서에 없는 열이 지정되어 있습니다: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	창문 유리에 오염이 남기는 주광의 비율, 0 초과 1 이하 (기본값 0.9)
 The share of the wire's length must be from 0 to 1	전선 길이 비율은 0에서 1 사이여야 합니다
 The standard to copy it from (default: the one it resolves from)	복사할 원본 표준 (기본값: 찾아지는 표준)
@@ -1539,6 +1560,7 @@ Unknown potential kind: {}	알 수 없는 전위 종류: {}
 Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
+Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}
@@ -1552,7 +1574,6 @@ Unknown table: {}	알 수 없는 표: {}
 Unknown termination: {}	알 수 없는 마감 방식: {}
 Unknown value for per: {} (connection or wire)	per의 알 수 없는 값: {} (connection 또는 wire)
 Unknown vertical anchor: {}	알 수 없는 세로 앵커: {}
-Unknown view: {}	알 수 없는 보기: {}
 Unknown way of opening: {}	알 수 없는 열림 방식: {}
 Unknown wire colour {} (IEC 60757: {})	알 수 없는 전선 색상 {}(IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	알 수 없는 전선 색상 {}(IEC 60757: {}; 프로젝트: {})
@@ -1589,7 +1610,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	건�
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
-Why the message is accepted	메시지를 승인한 이유
 Width in mm	너비(mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)
@@ -1667,6 +1687,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable 또는 part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<이름>, device:<태그>, function:<심볼 ID>, cable:<태그> 또는 part:<번호>
 pvc or xlpe	pvc 또는 xlpe
+scale, scale_round or keep	scale, scale_round 또는 keep
 sequential, page_column, potential or format	sequential, page_column, potential 또는 format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium 또는 plastic
 source, target or none	source(원본), target(대상) 또는 none(없음)
@@ -1711,6 +1732,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} names several reference drawings; give its id	{}은(는) 여러 참조 도면을 가리킵니다. ID를 지정하세요
 {} of job {} changed since the hand-off	작업 {1}의 {0}이(가) 인계 이후 변경되었습니다
 {} segments need {} bends	구간 {}개에는 굽힘 {}개가 필요합니다
+{} takes one of {}, not {}	{}은(는) {} 중 하나를 받습니다. {}이(가) 아닙니다
 {} would stand outside the room {}	{}이(가) 방 {} 밖에 놓이게 됩니다
 {}: part {} is being phased out	{}: 부품 {}이(가) 단종 예정입니다
 {}: part {} is being phased out, successor {}	{}: 부품 {}이(가) 단종 예정입니다. 후속 제품 {}

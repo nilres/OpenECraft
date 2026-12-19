@@ -30,6 +30,14 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 opt-level = 2
 
+# The tests run the workspace crates optimised a little; debug assertions and overflow
+# checks stay. `cargo test --workspace`: 36 min instead of 94 min, the rebuild of the
+# tests after an edit of openecraft-model 125 s instead of 148 s (2026-12-18, 32 cores,
+# #1020); 17 min since `fsys::MemoryFs` lists, moves and appends without going through
+# every file (2026-12-19).
+[profile.test]
+opt-level = 1
+
 # Patched dependency without the future incompatibility of the released version,
 # see vendor/proc-macro-error2/PATCHED.md.
 [patch.crates-io]

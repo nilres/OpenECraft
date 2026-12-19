@@ -553,6 +553,86 @@ fn a_terminal_without_a_last_strip_starts_the_next_free_one() {
     assert_eq!(place(&mut prj, &ctx, 200.0), is(&expected, "1"));
 }
 
+/// A page with a terminal of a strip on each side of (80, 80): `-X1` left, `-X2` right, `-X3`
+/// above and `-X4` below (F08.10, #1064).
+fn strips_around() -> Project {
+    let mut prj = Project::default();
+    for (tag, x, y) in [("-X1", 40.0, 80.0), ("-X2", 120.0, 80.0), ("-X3", 80.0, 40.0), ("-X4", 80.0, 120.0)] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "term".into(), tag: tag.into(), label: "1".into(), pos: p(x, y), ..Default::default() });
+    }
+    prj
+}
+
+#[test]
+fn a_terminal_adopts_the_strip_in_the_search_direction() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    // The strip placed last no longer counts once a direction is set.
+    let ctx = PlaceCtx { last_strip: Some("-X9".into()), ..Default::default() };
+    for (direction, strip) in [("left", "-X1"), ("Right", "-X2"), ("up", "-X3"), ("down", "-X4")] {
+        openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, direction).unwrap();
+        let s = new_symbol(&mut prj, 0, &ctx, &term, p(80.0, 80.0), 0, false);
+        assert_eq!((s.tag.as_str(), s.label.as_str()), (strip, "2"), "{direction}");
+        assert_eq!(preview_tag(&prj, 0, &term, p(80.0, 80.0)).as_deref(), Some(strip), "{direction}");
+    }
+    // Nothing that way: a new strip, and the preview says so.
+    let s = new_symbol(&mut prj, 0, &ctx, &term, p(200.0, 200.0), 0, false);
+    assert!(!["-X1", "-X2", "-X3", "-X4", "-X9"].contains(&s.tag.as_str()) && s.label == "1", "{}", s.tag);
+    assert_eq!(preview_tag(&prj, 0, &term, p(200.0, 200.0)).as_deref(), Some("-X?"));
+    // A strip given to the insert or the command wins over the direction.
+    let given = PlaceCtx { last_strip: Some("-X9".into()), tag_given: true, ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &given, &term, p(80.0, 80.0), 0, false).tag, "-X9");
+}
+
+#[test]
+fn the_search_direction_of_the_page_wins_over_the_project() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    openecraft_core::settings::set(&mut prj, openecraft_core::settings::SEARCH_DIRECTION, "Left").unwrap();
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Up".into());
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &term, p(80.0, 80.0), 0, false).tag, "-X3");
+    // "As project": no value of its own.
+    prj.pages[0].values.remove(PAGE_SEARCH_DIRECTION);
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &term, p(80.0, 80.0), 0, false).tag, "-X1");
+}
+
+#[test]
+fn without_a_search_direction_a_terminal_joins_the_strip_placed_last() {
+    let mut prj = strips_around();
+    let term = prj.symbol("term").unwrap();
+    assert_eq!(search_direction(&prj, 0), None);
+    let ctx = PlaceCtx { last_strip: Some("-X2".into()), ..Default::default() };
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &term, p(10.0, 10.0), 0, false).tag, "-X2");
+    assert_eq!(preview_tag(&prj, 0, &term, p(80.0, 80.0)), None);
+}
+
+#[test]
+fn a_contact_adopts_the_device_in_the_search_direction() {
+    let mut prj = Project::default();
+    let (coil, no) = (prj.symbol("coil").unwrap(), prj.symbol("no").unwrap());
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "-K7".into(), pos: p(40.0, 80.0), ..Default::default() });
+    let ctx = PlaceCtx { last_main: HashMap::from([(coil.letter.to_string(), "-K1".to_string())]), ..Default::default() };
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Left".into());
+    assert_eq!(new_symbol(&mut prj, 0, &ctx, &no, p(100.0, 80.0), 0, false).tag, "-K7");
+    // A main function keeps a tag of its own.
+    assert_ne!(new_symbol(&mut prj, 0, &ctx, &coil, p(100.0, 80.0), 0, false).tag, "-K7");
+}
+
+#[test]
+fn a_connection_point_in_a_device_box_previews_the_device_of_the_box() {
+    let mut prj = Project::default();
+    let b = openecraft_core::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(80.0, 64.0), "", "").unwrap();
+    let tag = prj.pages[0].symbols.iter().find(|s| s.id == b).unwrap().tag.clone();
+    assert!(!tag.is_empty());
+    // Nothing lies to the right: without the box the point would start a new device.
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Right".into());
+    let point = prj.symbol(openecraft_core::symbols::DEVICE_POINT).unwrap();
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &point, p(48.0, 40.0), 0, false).tag, tag);
+    assert_eq!(preview_tag(&prj, 0, &point, p(48.0, 40.0)), Some(tag));
+}
+
 #[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();
@@ -998,6 +1078,16 @@ fn labels_of(prj: &Project, tag: &str) -> Vec<String> {
     prj.pages[0].symbols.iter().filter(|s| s.tag == tag).map(|s| s.terminal_key()).collect()
 }
 
+/// The keys of the terminals of a strip in strip order.
+fn strip_order(prj: &Project, tag: &str) -> Vec<String> {
+    openecraft_core::strips::terminals(prj, tag).into_iter().map(|t| t.key).collect()
+}
+
+/// The designations of the pins of a plug in plug order.
+fn plug_order(prj: &Project, tag: &str) -> Vec<String> {
+    openecraft_core::plugs::pins(prj, tag).into_iter().map(|p| p.label).collect()
+}
+
 #[test]
 fn a_pasted_strip_keeps_the_order_jumpers_and_spares_of_its_terminals() {
     let mut src = Project::default();
@@ -1005,15 +1095,14 @@ fn a_pasted_strip_keeps_the_order_jumpers_and_spares_of_its_terminals() {
         place(&mut src, id, "term", "-X1", label, level);
     }
     src.strips.insert("-X1".into(), StripData {
-        order: vec!["3".into(), "1".into(), "2".into(), "9".into()],
         // Jumper 2 also bridges terminal 9, which is not copied: it is left out.
         jumpers: BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("3".into(), 2), ("9".into(), 2)]),
         jumper_kinds: BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Wire)]),
         spares: 1,
         ..Default::default()
     });
+    openecraft_core::strips::set_order(&mut src, "-X1", &["3", "1", "2", "9"].map(String::from));
     let clip = copy_all(&src);
-    assert_eq!(clip.strips["-X1"].order, ["3", "1", "2"]);
     assert_eq!(clip.strips["-X1"].jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1)]));
     assert_eq!(clip.strips["-X1"].jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle)]));
     let clip = Clip::from_text(&clip.to_text()).unwrap();
@@ -1021,13 +1110,14 @@ fn a_pasted_strip_keeps_the_order_jumpers_and_spares_of_its_terminals() {
     let mut prj = Project::default();
     paste(&mut prj, 0, &clip, p(20., 40.));
     assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2"]);
+    assert_eq!(strip_order(&prj, "-X1"), ["3@2", "1", "2"]);
     assert_eq!(prj.strips["-X1"], clip.strips["-X1"]);
     // A second insert continues the strip: next numbers, the same order after the
     // terminals there, its jumper under a new number, no further spare terminal.
     paste(&mut prj, 0, &clip, p(20., 80.));
     assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2", "4", "5", "6@2"]);
+    assert_eq!(strip_order(&prj, "-X1"), ["3@2", "1", "2", "6@2", "4", "5"]);
     let strip = &prj.strips["-X1"];
-    assert_eq!(strip.order, ["3", "1", "2", "6", "4", "5"]);
     assert_eq!(strip.jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("4".into(), 2), ("5".into(), 2)]));
     assert_eq!(strip.jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Saddle)]));
     assert_eq!(strip.spares, 1);
@@ -1038,15 +1128,15 @@ fn a_pasted_strip_without_a_stored_order_keeps_the_terminals_before_it_first() {
     let mut src = Project::default();
     place(&mut src, 1, "term", "-X1", "1", None);
     place(&mut src, 2, "term", "-X1", "2", None);
-    src.strips.insert("-X1".into(), StripData { order: vec!["2".into(), "1".into()], ..Default::default() });
+    openecraft_core::strips::set_order(&mut src, "-X1", &["2", "1"].map(String::from));
     // Ids the paste does not hand out again.
     let mut prj = Project { next_id: 100, ..Default::default() };
     for id in 1..=3 {
         place(&mut prj, id, "term", "-X1", &id.to_string(), None);
     }
     paste(&mut prj, 0, &copy_all(&src), p(20., 80.));
-    assert_eq!(prj.strips["-X1"].order, ["1", "2", "3", "5", "4"]);
-    assert_eq!(prj.strips["-X1"].spares, 0);
+    assert_eq!(strip_order(&prj, "-X1"), ["1", "2", "3", "5", "4"]);
+    assert_eq!(prj.strips.get("-X1").map_or(0, |s| s.spares), 0);
 }
 
 #[test]
@@ -1080,19 +1170,44 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
     for id in 1..=3 {
         place(&mut src, id, "plug_pair", "-X10", &id.to_string(), None);
     }
-    src.plugs.insert("-X10".into(), openecraft_core::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()] });
+    openecraft_core::plugs::move_pin(&mut src, "-X10", "3", Some("1")).unwrap();
     src.devices.insert("-X10".into(), DeviceData { description: "Motor connector".into(), ..Default::default() });
     let clip = copy_all(&src);
 
     let mut prj = Project::default();
     paste(&mut prj, 0, &clip, p(20., 40.));
     assert_eq!(labels_of(&prj, "-X10"), ["1", "2", "3"]);
-    assert_eq!(prj.plugs["-X10"].order, ["3", "1", "2"]);
+    assert_eq!(plug_order(&prj, "-X10"), ["3", "1", "2"]);
     paste(&mut prj, 0, &clip, p(20., 80.));
     assert_eq!(labels_of(&prj, "-X10"), ["1", "2", "3"]);
     assert_eq!(labels_of(&prj, "-X11"), ["1", "2", "3"]);
-    assert_eq!(prj.plugs["-X11"].order, ["3", "1", "2"]);
+    assert_eq!(plug_order(&prj, "-X11"), ["3", "1", "2"]);
     assert_eq!(prj.devices["-X11"].description, "Motor connector");
+}
+
+/// An older macro holds the order of its strip and plug by designation: inserted twice, each
+/// copy keeps that order, the second after the first.
+#[test]
+fn an_old_macro_inserted_twice_keeps_the_order_of_each_copy() {
+    let mut src = Project::default();
+    for (id, label) in [(1, "1"), (2, "2"), (3, "3")] {
+        place(&mut src, id, "term", "-X1", label, None);
+        place(&mut src, id + 10, "plug_pair", "-X10", label, None);
+    }
+    let mut clip = copy_all(&src);
+    clip.strips.entry("-X1".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
+    clip.plugs.entry("-X10".into()).or_default().order = vec!["2".into(), "3".into(), "1".into()];
+    assert!(clip.symbols.iter().all(|s| s.sort_key.is_empty()));
+    let m = openecraft_core::macros::Macro { name: "Motor".into(), clip, ..Default::default() };
+    let m: openecraft_core::macros::Macro = serde_json::from_str(&serde_json::to_string(&m).unwrap()).unwrap();
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &m.resolve(&BTreeMap::new()), p(20., 40.));
+    assert_eq!(strip_order(&prj, "-X1"), ["3", "1", "2"]);
+    assert_eq!(plug_order(&prj, "-X10"), ["2", "3", "1"]);
+    paste(&mut prj, 0, &m.resolve(&BTreeMap::new()), p(20., 80.));
+    assert_eq!(strip_order(&prj, "-X1"), ["3", "1", "2", "6", "4", "5"]);
+    assert_eq!(plug_order(&prj, "-X11"), ["2", "3", "1"]);
+    assert_eq!(plug_order(&prj, "-X10"), ["2", "3", "1"]);
 }
 
 #[test]
@@ -1426,6 +1541,21 @@ fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
     cleanup_wires(&mut prj.pages[0]);
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
     assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}
+
+#[test]
+fn a_further_placement_given_another_symbol_drops_no_points_of_its_function() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), pos: p(60., 100.), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    // A further placement is drawn on an overview page.
+    prj.pages.push(Page::new(2, "2", "", PageKind::Overview));
+    prj.pages[1].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120., 100.), tag: "-K1".into(), function: 1, pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols[0].set_point_value(1, "direction", "out").unwrap();
+    prj.fix_next_id();
+    assert_eq!(replace_symbol(&mut prj, 1, 2, "plc_in").unwrap(), [], "the points are those of the function");
+    let (function, placement) = (&prj.pages[0].symbols[0], &prj.pages[1].symbols[0]);
+    assert_eq!((placement.sym.as_str(), placement.point_max, placement.point_ids.len()), ("plc_in", 0, 0));
+    assert_eq!((function.point_id(1), function.point_values.len()), (2, 1));
 }
 
 /// Regression: the wires left keep an automatic number when the wire that holds its point goes, but

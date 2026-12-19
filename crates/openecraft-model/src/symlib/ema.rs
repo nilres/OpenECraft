@@ -88,6 +88,15 @@ pub struct Reference {
     pub reason: String,
 }
 
+/// The bytes of a hex coded text (white space between them ignored).
+fn hex(text: &str) -> Option<Vec<u8>> {
+    let digits: Vec<u8> = text.bytes().filter(|b| !b.is_ascii_whitespace()).collect();
+    if !digits.len().is_multiple_of(2) {
+        return None;
+    }
+    digits.chunks(2).map(|pair| u8::from_str_radix(std::str::from_utf8(pair).ok()?, 16).ok()).collect()
+}
+
 fn plug(el: &Element) -> &str {
     el.child("P11").and_then(|p| p.attribute("P20406")).filter(|p| !p.trim().is_empty()).or_else(|| el.attribute("A194")).unwrap_or("")
 }
@@ -225,8 +234,13 @@ impl Frame {
     }
 }
 
+/// Most bytes of a picture a symbol takes from its macro: a larger one is left out.
+const MAX_IMAGE: usize = 1 << 20;
+
 struct Reader<'a> {
     definitions: BTreeMap<&'a str, &'a Element>,
+    /// The files the drawing embeds (`ExternalFile`) by their path.
+    files: BTreeMap<&'a str, &'a Element>,
     libraries: BTreeMap<&'a str, &'a str>,
     layers: BTreeMap<&'a str, &'a Element>,
     mappings: &'a [UserSymbol],
@@ -342,10 +356,10 @@ impl Reader<'_> {
                 let axis = f.x * angle.cos() + f.y * angle.sin();
                 let text = display_text(el.attribute("A511")?);
                 let (anchor, mut below) = justification(style);
-                // The lines below the first are drawn further down (1.25 heights each): a
+                // The lines below the first are drawn further down (`text::LINE` heights each): a
                 // middle or bottom justified text rises by half or all of them.
                 if let Some(n @ 4..=9) = style.and_then(|s| s.attribute("A966")).and_then(|s| s.parse::<u8>().ok()) {
-                    below -= (text.lines().count().max(1) - 1) as f32 * 1.25 * if n > 6 { 1. } else { 0.5 };
+                    below -= (text.lines().count().max(1) - 1) as f32 * crate::text::LINE * if n > 6 { 1. } else { 0.5 };
                 }
                 // Down along the glyphs: a quarter turn from the reading direction.
                 let down = p(-axis.y, axis.x) * (below * size / axis.len().max(f32::EPSILON));
@@ -384,6 +398,30 @@ impl Reader<'_> {
                 Some(Prim::Poly { pts, closed: false, fill: false })
             }
             _ => None,
+        }
+    }
+
+    /// An image (`O91`): its rectangle from `A1651` to `A1652`, its picture from the
+    /// embedded file of its path (hex coded).
+    fn image(&mut self, el: &Element, f: Frame) {
+        let path = el.attribute("A1671").unwrap_or("");
+        let corners = (|| {
+            let (a, b) = (xy(el.attribute("A1651")?)?, xy(el.attribute("A1652")?)?);
+            Some([p(a.x, b.y), b, p(b.x, a.y), a].map(|q| f.at(q)))
+        })();
+        let bytes = self.files.get(path).filter(|file| file.attribute("Coding") == Some("Hex")).and_then(|file| hex(&file.text));
+        match (corners, bytes) {
+            (Some(corners), Some(bytes)) if bytes.len() <= MAX_IMAGE => {
+                let name = path.rsplit(['\\', '/']).next().unwrap_or(path);
+                let data = openecraft_parts::base64::encode(&bytes).into();
+                self.result.symbol.prims.push(Prim::Image { name: name.into(), data, corners });
+            }
+            (Some(_), Some(_)) => {
+                self.result.warnings.insert(format!("image {path} larger than {} kB", MAX_IMAGE >> 10));
+            }
+            _ => {
+                self.result.warnings.insert(format!("image {path}"));
+            }
         }
     }
 
@@ -633,7 +671,13 @@ impl Reader<'_> {
         };
         let initial_pins = self.result.symbol.pins.len();
         match el.name.as_str() {
-            "O5" | "ESymLib" | "O76" | "O6" | "O14" => return Ok(()),
+            "O5" | "ESymLib" | "O76" | "O6" | "O14" | "ExternalFile" => return Ok(()),
+            "O91" => {
+                if el.attribute("A406") != Some("1") {
+                    self.image(el, f);
+                }
+                return Ok(());
+            }
             "O144" | "S144x5" => {
                 let id = el.attribute("R9").unwrap_or("");
                 if let Some(&def) = self.definitions.get(id) {
@@ -648,7 +692,7 @@ impl Reader<'_> {
             "O17" => {
                 self.function(el, f);
                 let static_contact = el.attribute("A1261").and_then(|id| self.libraries.get(id)).copied() == Some("SPECIAL")
-                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40"));
+                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40" | "391" | "392"));
                 self.logic.collect(el, &self.result.symbol, initial_pins, static_contact);
             }
             "O42" | "O59" | "O93" | "O33" | "O70" | "O106" => {
@@ -894,8 +938,11 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
         el.attribute("A1261").and_then(|id| libraries.get(id)) == Some(&"SPECIAL")
             && el.attribute("A1262").is_some_and(|n| connections::native(n) && connections::resolves(el, n, mappings))
     });
+    let mut files = Vec::new();
+    v.descendants("ExternalFile", &mut files);
     let mut r = Reader {
         definitions: defs.into_iter().filter_map(|e| Some((e.attribute("A1")?, e))).collect(),
+        files: files.into_iter().filter_map(|e| Some((e.attribute("Path")?, e))).collect(),
         libraries: libraries.clone(),
         layers: source.layers.clone(),
         mappings,
@@ -1266,8 +1313,11 @@ pub fn part_symbol_for_card(
     }
     let k = selected["symbol"]["key"].as_str()?;
     if !installed(project, selected) {
+        // A newer revision of a definition the project holds (a reimport that understood
+        // more pins) replaces it as an explicit reimport does: only an unedited one,
+        // and only when the wire ends of its placed instances stay.
         let v = Variant::deserialize(selected).ok()?;
-        install(&mut project.symbols, &[v]);
+        import_project(project, &[v]);
     }
     symbol_of(project, k)
 }

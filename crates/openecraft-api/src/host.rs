@@ -44,19 +44,33 @@ pub type Batch = Vec<(Command, Map<String, Value>)>;
 pub struct Told {
     rev: u64,
     state: u64,
+    /// The last log entry told of.
+    seq: u64,
 }
 
 impl Told {
     /// The project as `history` has it now.
     pub fn at(history: &History) -> Told {
-        Told { rev: history.rev, state: history.state() }
+        Told { rev: history.rev, state: history.state(), seq: last_seq(history) }
     }
 }
 
-/// Calls `handlers` ([`Plugins::event_handlers`]) with `event`, on the thread of the caller. Answers their errors, one
-/// per handler.
+fn last_seq(history: &History) -> u64 {
+    history.log().entries().last().map_or(0, |e| e.seq)
+}
+
+/// The steps of the log after `told`; all it holds when it was cleared since (a project opened).
+fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
+    let from = if last_seq(history) < told.seq { 0 } else { told.seq };
+    let entries = history.log().entries().iter().filter(|e| e.seq > from);
+    entries.map(|e| crate::EventStep { kind: e.kind, origin: e.txn.origin, command: e.txn.command.clone() }).collect()
+}
+
+/// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
+/// ([`crate::ProjectEvent::only`]), on the thread of the caller. Answers their errors, one per handler.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
-    handlers.iter().filter_map(|(id, h)| (h.run)(prj, event).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
+    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.areas).map(|e| (id, h, e)));
+    told.filter_map(|(id, h, e)| (h.run)(prj, &e).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
 }
 
 /// The reports of the enabled plugins ([`Plugins::report_list`]): a job asks them for those of its project
@@ -94,13 +108,15 @@ pub struct Plugins {
     pub today: Option<fn() -> String>,
     /// The device models of the enabled plugins, for the built-in simulation.
     models: crate::builtin::simulation::Models,
+    /// The reports of the enabled plugins, for the built-in report blocks.
+    reports: crate::builtin::reports::Reports,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -170,14 +186,17 @@ impl Plugins {
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
         self.loaded.push(Loaded { info, origin, enabled: true, registry });
-        self.share_models();
+        self.share();
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation.
-    fn share_models(&self) {
+    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
+        }
+        if let Ok(mut reports) = self.reports.write() {
+            *reports = self.report_list();
         }
     }
 
@@ -222,7 +241,7 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
-        self.share_models();
+        self.share();
     }
 
     /// Ids of the disabled plugins (stored by the editor).
@@ -288,7 +307,7 @@ impl Plugins {
             return None;
         }
         let changes = history.changes_since(told.rev);
-        (!changes.is_empty()).then(|| event_of(&changes, history.rev))
+        (!changes.is_empty()).then(|| crate::ProjectEvent { steps: steps_since(history, told), ..event_of(&changes, history.rev) })
     }
 
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
@@ -891,6 +910,8 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> cra
             Input::Pages => e.areas.push("pages".into()),
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
+            // Beside `Area("devices")`, which the event names.
+            Input::Device(_) => {}
             Input::All => e.everything = true,
         }
     }

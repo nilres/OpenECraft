@@ -6,6 +6,9 @@ fn a_level_is_written_as_its_name_or_its_format() {
     for (by, written) in [
         (LevelKey::Structure, json!({"by": "structure"})),
         (LevelKey::Type, json!({"by": "type"})),
+        (LevelKey::PageTree, json!({"by": "page_tree"})),
+        (LevelKey::Section, json!({"by": "section"})),
+        (LevelKey::PanelLayout, json!({"by": "panel_layout"})),
         (LevelKey::Format("device.location".into()), json!({"by": {"format": "device.location"}})),
     ] {
         let level = ViewLevel { by };
