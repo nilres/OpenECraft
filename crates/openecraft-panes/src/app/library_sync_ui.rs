@@ -43,7 +43,7 @@ impl SyncDialog {
         let folder = folder_of(session);
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
         let plan = library_sync::plan(&ours, &theirs);
-        let chosen = plan.rows.iter().filter(|r| r.case != Case::Same).map(|r| (r.name(), proposed(r))).collect();
+        let chosen = plan.rows.iter().filter(|r| r.case.takeable()).map(|r| (r.name(), proposed(r))).collect();
         Ok(SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session) })
     }
 
@@ -71,7 +71,7 @@ impl SyncDialog {
 
     /// The choices back at what the dialog proposed.
     pub fn reset(&mut self) {
-        for r in self.plan.rows.iter().filter(|r| r.case != Case::Same) {
+        for r in self.plan.rows.iter().filter(|r| r.case.takeable()) {
             self.chosen.insert(r.name(), proposed(r));
         }
     }
@@ -149,6 +149,7 @@ pub fn case_text(case: Case) -> &'static str {
         Case::RemovedInProject => tr("Removed in the project"),
         Case::New => tr("New in the source"),
         Case::RemovedInSource => tr("Removed in the source"),
+        Case::Pinned => tr("Pinned at the project's revision"),
     }
 }
 
@@ -156,6 +157,7 @@ pub fn case_text(case: Case) -> &'static str {
 pub fn choice_text(row: &Row) -> String {
     match row.case {
         Case::RemovedInSource => tr("Chosen: the item is removed from the project, as in the source").to_string(),
+        Case::Pinned => tr("The project keeps its revision of this item: unpin it to take the source's").to_string(),
         _ => match &row.held_by {
             Some(id) => tr_fmt!("Chosen: the source's item replaces the project's; another item of the project has its key ({}) and must be taken or removed too", id),
             None => tr("Chosen: the source's item replaces the project's (or is added)").to_string(),
@@ -217,7 +219,7 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
                 ui.end_row();
                 for r in &rows {
                     let mut take = d.is_chosen(r);
-                    if ui.checkbox(&mut take, "").on_hover_text(choice_text(r)).changed() {
+                    if ui.add_enabled(r.case.takeable(), egui::Checkbox::without_text(&mut take)).on_hover_text(choice_text(r)).on_disabled_hover_text(choice_text(r)).changed() {
                         d.choose(&r.name(), take);
                     }
                     ui.label(&r.kind);

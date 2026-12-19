@@ -1192,6 +1192,13 @@ tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno
 `key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; otro
 nombre es un error que los enumera.
 
+`pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la
+revisión del proyecto: `sync_library` y el diálogo *Sincronizar biblioteca* lo listan con el caso
+`pinned` y no lo sustituyen ni lo eliminan, aunque el origen sea más reciente, y un `take` de él
+se rechaza. Las fijaciones se guardan en `standards.revision_pins` (por tipo, los ID de los
+elementos, de modo que una fijación sigue a un cambio de nombre); `list_library_items` las da como
+`revision_pins`.
+
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
 forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
 ordenadas por sus bytes UTF-8. En las cadenas solo se escapan `"` y `\` (`\"`, `\\`) y los

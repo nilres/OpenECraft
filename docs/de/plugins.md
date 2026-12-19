@@ -1184,6 +1184,13 @@ Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschema
 `key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
 
+`pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
+auf dem Stand des Projekts an: `sync_library` und der Dialog *Bibliothek abgleichen* führen es
+mit dem Fall `pinned` auf und ersetzen oder entfernen es nicht, auch wenn die Quelle neuer ist,
+und ein `take` davon wird abgelehnt. Die Anheftungen stehen in `standards.revision_pins` (je Art
+die IDs der Elemente, sodass eine Anheftung einer Umbenennung folgt); `list_library_items` gibt
+sie als `revision_pins` aus.
+
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
 Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach
 ihren UTF-8-Bytes sortiert. In Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
