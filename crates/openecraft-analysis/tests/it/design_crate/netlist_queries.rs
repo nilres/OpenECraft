@@ -13,9 +13,12 @@ use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::sync::Arc;
 // uses of the module
-use openecraft_core::netlist::*;
-use openecraft_core::changes::ChangeSet;
-use openecraft_query::{Db, Durability, Error, Query};
+use openecraft_core::netlist::*;
+
+use openecraft_core::changes::ChangeSet;
+
+use openecraft_query::{Db, Durability, Error, Query};
+
 use openecraft_core::geom::p;
 
 /// What the queries give for `prj`.
@@ -298,7 +301,8 @@ fn bench_evict_removed_pages() {
     println!("1500 pages: netlist {:?}, index {:?}", q.entries(), idx.entries());
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
-
+
+
 fn keys(prj: &Project) -> Vec<ConnectionKey> {
     let mut keys: Vec<ConnectionKey> = legacy(prj).2.iter().map(|c| c.key).collect();
     keys.sort();
@@ -454,6 +458,8 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     let data = prj.strips.entry("-X1".into()).or_default();
     data.jumpers.insert("1+".into(), 4);
     data.jumpers.insert("PE".into(), 4);
+    // As a file holds them (a jumper by the keys of its terminals), read the way a file is.
+    prj.normalize();
     let node = |nl: &Netlist, label: &str| {
         let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == label).unwrap();
         nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0)).copied()
