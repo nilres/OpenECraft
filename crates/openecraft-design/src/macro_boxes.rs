@@ -110,13 +110,21 @@ pub struct Updated {
     /// Boxes on released pages (not changed).
     pub locked: usize,
     pub missing: Vec<String>,
+    /// Names of the pages whose boxes were updated, in page order.
+    pub pages: Vec<String>,
 }
 
 /// Replaces the items of every outdated box by the macro's new content (placeholders
 /// filled with the box's values) at the top left corner of its old area.
 pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
+    update_macro(prj, lib, None)
+}
+
+/// [`update`] for the boxes of the macro `name` only (`None`: of every macro).
+pub fn update_macro(prj: &mut Project, lib: &MacroLibrary, name: Option<&str>) -> Updated {
     let mut res = Updated::default();
-    let todo: Vec<(usize, u64)> = all(prj).into_iter().filter(|(_, b)| state(lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
+    let todo: Vec<(usize, u64)> =
+        all(prj).into_iter().filter(|(_, b)| name.is_none_or(|n| b.name == n) && state(lib, b) != State::Current).map(|(i, b)| (i, b.id)).collect();
     for (pi, id) in todo {
         let Some(b) = prj.pages[pi].macro_boxes.iter().find(|b| b.id == id).cloned() else { continue };
         let Some(m) = library_macro(lib, &b) else {
@@ -165,6 +173,9 @@ pub fn update(prj: &mut Project, lib: &MacroLibrary) -> Updated {
             x.source = fingerprint(&m.clip);
         }
         res.updated += 1;
+        if !res.pages.contains(&prj.pages[pi].name) {
+            res.pages.push(prj.pages[pi].name.clone());
+        }
     }
     res
 }

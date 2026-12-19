@@ -280,8 +280,8 @@ fn a_box_on_a_protected_page_goes_to_the_library_and_the_page_stays() {
 fn outdated_macro_boxes_are_updated_in_one_step() {
     let (mut session, lib, _) = boxed();
     let mut lib = lib;
-    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes)).unwrap();
-    assert_eq!(message.as_deref(), Some("1 macro boxes updated"));
+    let message = one_step(&mut session, "update_macro_boxes", |s| engineering_step(s, &plugins(), &PartsDb::default(), &mut lib, Step::UpdateBoxes(None))).unwrap();
+    assert!(message.as_deref().unwrap().starts_with("1 macro boxes updated\nPages: "), "{message:?}");
 }
 
 /// The demo project with its strip `-X1` tagged `-X1 `, as an old file or an import may keep a tag.

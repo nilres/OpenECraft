@@ -3023,3 +3023,48 @@ fn place_function_refuses_a_device_mounted_with_its_fluid_group_or_valve() {
     assert!(refused(&p, &member, "place_function", args.clone()).contains(placed));
     step(&p, &prj, "place_function", args, true, &[]);
 }
+
+/// Roadmap 3.9: updating a macro changes every placement of it in the project in one step
+/// and lists the pages touched; the device tags of the placements stay, and the boxes of
+/// another macro changed in the same library are left as they are.
+#[test]
+fn updating_a_macro_changes_every_placement_and_lists_the_pages_touched() {
+    use crate::builtin::testing::{run, with_project};
+    let (plugins, mut prj) = setup();
+    let free: Vec<usize> = (0..prj.pages.len()).filter(|&i| prj.pages[i].is_editable() && !prj.pages[i].locked).take(3).collect();
+    let src = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| !s.tag.is_empty())).unwrap();
+    let one = BTreeSet::from([prj.pages[src].symbols.iter().find(|s| !s.tag.is_empty()).unwrap().id]);
+    let motor = macros::from_selection(&prj.pages[src], &one, "Motor");
+    let other = macros::Macro { name: "Other".into(), ..motor.clone() };
+    for (i, m) in [(free[0], &motor), (free[1], &motor), (free[2], &other)] {
+        macro_boxes::place(&mut prj, i, m, &Default::default(), p(300.0, 200.0));
+    }
+    let tags = |prj: &Project, i: usize| -> Vec<String> {
+        let b = &prj.pages[i].macro_boxes[0];
+        prj.pages[i].symbols.iter().filter(|s| b.items.contains(&s.id)).map(|s| s.tag.clone()).collect()
+    };
+    let before: Vec<Vec<String>> = free.iter().map(|&i| tags(&prj, i)).collect();
+    let mut lib = MacroLibrary::default();
+    for m in [&motor, &other] {
+        let mut newer = m.clone();
+        // Inside the old area, so that the content does not move.
+        let pos = newer.clip.symbols[0].pos;
+        newer.clip.texts.push(TextItem { id: 1, pos, text: "NEW".into(), size: 3.0, ..Default::default() });
+        lib.upsert(newer);
+    }
+    let args = json!({"macro": lib.to_json(), "name": "Motor"});
+    let keys: Vec<u64> = free[..2].iter().map(|&i| prj.pages[i].id).collect();
+    let after = step(&plugins, &prj, "update_macro", args.clone(), true, &keys);
+    let new = |i: usize| after.pages[i].texts.iter().any(|t| t.text == "NEW");
+    assert_eq!(free.iter().map(|&i| new(i)).collect::<Vec<_>>(), [true, true, false]);
+    assert_eq!(free.iter().map(|&i| tags(&after, i)).collect::<Vec<_>>(), before);
+    assert_eq!(after.pages[free[2]].macro_boxes, prj.pages[free[2]].macro_boxes);
+
+    let mut s = with_project(prj.clone());
+    let out = run(&mut s, "update_macro", args).unwrap();
+    let names: Vec<&str> = free[..2].iter().map(|&i| prj.pages[i].name.as_str()).collect();
+    assert_eq!((out["updated"].clone(), out["pages"].clone()), (json!(2), json!(names)));
+    // Up to date now: nothing more to do.
+    assert_eq!(run(&mut s, "update_macro", json!({"macro": lib.to_json(), "name": "Motor"})).unwrap()["pages"], json!([]));
+    assert!(run(&mut s, "update_macro", json!({"macro": lib.to_json(), "name": "Pump"})).is_err());
+}

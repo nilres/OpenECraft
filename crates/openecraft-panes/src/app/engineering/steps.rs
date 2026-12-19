@@ -51,8 +51,9 @@ impl Material {
 /// A click of an engineering pane: one undo step each.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
-    /// The macro boxes whose macro changed in the library take its new content.
-    UpdateBoxes,
+    /// The macro boxes whose macro changed in the library take its new content: those of
+    /// the macro given, of every macro without one.
+    UpdateBoxes(Option<String>),
     /// The content of the box is saved as its macro in the library.
     SaveBox(BoxAt),
     /// The box is removed (its items stay).
@@ -208,13 +209,16 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
     let terminals = |plugins: &Plugins| if terminals_on(plugins) { Ok(()) } else { Err(terminals_off()) };
     let wiring = |plugins: &Plugins| if wiring_on(plugins) { Ok(()) } else { Err(wiring_off().to_string()) };
     match step {
-        Step::UpdateBoxes => {
+        Step::UpdateBoxes(name) => {
             let mut done = macro_boxes::Updated::default();
             edit_copy(session, "update_macro_boxes", |prj| {
-                done = macro_boxes::update(prj, lib);
+                done = macro_boxes::update_macro(prj, lib, name.as_deref());
                 Ok(())
             })?;
             let mut msg = tr_fmt!("{} macro boxes updated", done.updated);
+            if !done.pages.is_empty() {
+                msg = format!("{msg}\n{}", tr_fmt!("Pages: {}", done.pages.join(", ")));
+            }
             if done.locked > 0 {
                 msg = format!("{msg}\n{}", tr_fmt!("{} on released pages were left as they are", done.locked));
             }

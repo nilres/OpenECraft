@@ -214,7 +214,7 @@ impl App {
                     let outdated = boxes.iter().filter(|b| b.3 == macro_boxes::State::Outdated).count();
                     ui.menu_button(tr_fmt!("Macro boxes ({})", boxes.len()), |ui| {
                         if ui.add_enabled(outdated > 0, egui::Button::new(tr_fmt!("Update {} changed macros", outdated))).on_hover_text(tr("Replaces the content of the macro boxes whose macro changed in the library")).clicked() {
-                            action = Some(MacroAction::UpdateBoxes);
+                            action = Some(MacroAction::UpdateBoxes(None));
                             ui.close();
                         }
                         ui.separator();
@@ -235,6 +235,9 @@ impl App {
                                     }
                                     ui.label(tr_fmt!("Page {}: {}", page, name));
                                     ui.colored_label(color, state);
+                                    if *st == macro_boxes::State::Outdated && icons::button(ui, Icon::Download, tr("Update every placement of this macro")).clicked() {
+                                        action = Some(MacroAction::UpdateBoxes(Some(name.clone())));
+                                    }
                                     if icons::button(ui, Icon::Save, tr("Save the box content as the macro in the library")).clicked() {
                                         action = Some(MacroAction::SaveBox(at(*pi, *id)));
                                     }
@@ -412,7 +415,7 @@ impl App {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;
             }
-            Some(MacroAction::UpdateBoxes) => self.engineering_step(ctx, Step::UpdateBoxes),
+            Some(MacroAction::UpdateBoxes(name)) => self.engineering_step(ctx, Step::UpdateBoxes(name)),
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {
                     self.goto_page(pi, 0);
