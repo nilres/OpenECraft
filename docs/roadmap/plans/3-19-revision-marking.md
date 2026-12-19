@@ -49,54 +49,67 @@ drawn by a revision style, never stored on objects.
 
 ## Design decisions
 
-- **A snapshot is a list of file hashes.** `revisions/<snapshot>.json` maps each path of the project folder to the
-  BLAKE3 hash of the file as the folder store writes it. The files go to `revisions/files/<h2>/<hash>.json`, written
-  only when that hash is not there yet: the first snapshot stores every file, each later one only the files that
+- **A snapshot is a list of file hashes.** `revisions/<snapshot>.json` maps each path of what it keeps, as the split
+  format names them (`project.oecp`, `files/`, with `models/` beside them), to the BLAKE3 hash of the file. The files go
+  to `revisions/files/<h2>/<hash>.<ext>` (the extension of the file's name), written only when that hash is not there
+  yet: the first snapshot stores every file, each later one only the files that
   changed, once each. The snapshot's own name is the hash of its list, so taking the same state twice costs nothing.
   Left out: `journal/`, `.cache/`, `history/`, `output/`, `backup.oecz`, `revisions/` itself and the revision and
   baseline files. Hashes come from the stamps where a file is unchanged, so a release hashes only what it writes.
 - **What a snapshot holds** is what the revision keeps: for a released revision the whole project at release, which
   replaces both the inline pages and the release baseline; for a draft its pages until it is submitted or released.
-  The revision record in `data/revisions.json` keeps its fields and gains `snapshot`; operations.md's `revision` record
-  names a snapshot ID the same way.
+  Every baseline, released or hand-made, is held by a snapshot too. The records in `data/revisions.json` and
+  `data/baselines/` keep their fields and gain `snapshot` instead of the pages or the project; operations.md's
+  `revision` record names a snapshot ID the same way. PR 1 gives each revision and baseline its own snapshot (sharing
+  the files by hash); PR 2 drops the release baseline record and points the released revision at the whole-project
+  snapshot.
 - **Reading a snapshot** is `store::layout::read_files` over the stored files: no second loader. In memory
   `Revision.pages` stays as it is in the first PRs (the readers above keep working); a revision's drawings can later
   stay on disk like a page's (`DiskCell`), so `compare_drawn` compares graphics files by hash and loads none that equal
   the release's.
 - **Non-folder forms** keep the inline form: a project server project and a `.oecp` split project write
-  `Revision.pages` as today; a `.oecz` archive of a folder carries `revisions/` like any other folder. The browser
-  writes `revisions/` through the 3.30 file system layer, like every other file.
+  `Revision.pages` as today, and so does an archive written from memory; the daily backup `.oecz` of a folder carries
+  `revisions/` like any other folder file. The browser writes `revisions/` through the 3.30 file system layer, like
+  every other file.
 - **Changes since a revision: no second differ.** Pages and their items come from `revision::compare_drawn` (it has
   `Change::pos` for the marks); devices, strips, cables, parts and settings from steps 1 to 5 of `compare::changes`,
   run against the project read from the snapshot. The revision to mark against is chosen per output (last released by
   default, drawing-output.md); `pending` becomes `pending_since(prj, revision)`.
-- **A revision style** is a library kind, `revision_style`, following #1126: referenced by ID, copied into the
-  project, levels as in 3.6. One rule per kind of change (added, changed, deleted, moved, changed page) and, inside
-  it, rules per kind of object (symbols, wires, texts, property texts, graphics, page): colour, line type, line
-  weight, layer, cloud, revision marker, deleted objects as outline, struck through or hidden, moved as changed or
-  ignored, page marker in the title block or margin. A **built-in default style draws exactly today's triangle**, so no
-  SVG, PDF or test output changes until a project chooses another style.
+- **A revision style** is a library kind, `revision_style`, following #1126: keyed by its name, kept out of the
+  index field `revision_marking/styles` like the check schemes, and chosen by the project by its library ID
+  (`revision_marking.style`), so a rename keeps the choice; levels come with #1126's shared work (not in
+  `standards::HELD` yet). One rule per kind of change (added, changed, deleted, moved, changed page) and, inside it,
+  marks per kind of object (symbols, wires, texts, property texts, graphics, page): colour, line type, line weight,
+  layer, cloud, revision marker. `moved` is a change kind of its own: a style without a `moved` rule does not mark
+  moves. The style also says how deleted objects show (hidden, outline, struck through) and where the page marker
+  goes (none, title block, margin). A **built-in default style draws exactly today's triangle** and is never stored,
+  so no SVG, PDF or test output changes until a project chooses another style; no choice, or an ID no style has,
+  gives the default.
 - **Drawn through `Draw` in `render`**, so screen, SVG, PDF, print and DXF stay equal: colours by extending the
   `symbol_inks` / `wire_inks` override to the other kinds of item, line types through `patterned`, clouds through
   `review::cloud` around the item's bounds, deleted items drawn from the snapshot's page in the style's ink. `Change`
-  has only `pos`; the clouds need the bounds of an item, taken from the spatial index of the page (**assumption**:
-  `spatial::PageIndex` keeps a box per item) or computed for removed items from the snapshot's page.
+  has only `pos`; the clouds need the bounds of an item, taken from the spatial index of the page
+  (`spatial::PageIndex` keeps a box per item, kind and index) or computed for removed items from the snapshot's page.
 
 ## Pull requests
 
 1. **(M) Snapshots of file hashes.** `revisions/` with the hash lists and the files by hash; `snapshot` on the
-   revision record; release, submit and `start_next` write a snapshot, the store reads it back with `read_files`; an
-   inline `data/revisions.json` and the release baselines convert on the first save of the next folder layout. Tests:
+   revision and baseline records; release, submit and `start_next` clear the revision's snapshot and the next save or
+   commit writes a new one, the store reads it back with `read_files`; an inline `data/revisions.json` and the
+   baselines convert on the first save of the next folder layout. Tests:
    a second release stores only the files that changed; a snapshot read back equals the project at release; an old
    folder converts and opens with the same revisions; the merge driver and the file check know the new files.
 2. **(S) Changes since any revision.** `pending_since` with the revision chosen, the project-wide changes of
    `compare::changes` against the snapshot's project, the overview and the analysis query keyed by the revision; the
-   command `revision_changes` (management plugin) for the command line and MCP. Tests: changes since an older revision
+   command `revision_changes` (management plugin) for the command line and MCP; the release baseline record is
+   dropped and the released revision points at the whole-project snapshot. Tests: changes since an older revision
    include those since the last; a data-only change of a device is listed; graphics equal to the release's load
    nothing.
 3. **(S) Revision styles.** The library kind `revision_style` (`storage/library.rs`), the project's choice by ID, the
-   built-in default. Tests: the default draws today's marks byte for byte in SVG; a style survives save and reload.
-4. **(M) Colour, line type and marker by the rules** on screen and in the exports through `render`. Tests: a style
+   built-in default; a folder layout and archive version of its own (PRs 1 and 3 both raise them: the second to
+   merge takes the next numbers). Tests: the default draws today's marks byte for byte in SVG; a style survives save and reload.
+4. **(M) Colour, line type and marker by the rules** on screen and in the exports through `render`; a data-only
+   change marks the report pages that show it (Decision 4). Tests: a style
    that colours added wires red gives red wires in SVG and DXF and only for added ones; a rule for one kind of object
    leaves the others alone.
 5. **(M) Deleted outlines, clouds and page markers.** Tests: a deleted symbol is drawn as an outline where it was and
