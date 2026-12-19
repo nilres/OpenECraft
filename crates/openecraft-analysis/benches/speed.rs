@@ -455,7 +455,7 @@ fn view_budgets(pages: usize, size: usize, runs: impl Fn(usize) -> usize) -> boo
     let (mut k, evaluated) = (0, s.views_evaluated());
     ok &= report(pages, size, &VIEW_FILTER, median_ms(9, || {
         k += 1;
-        let typed = ViewParams { inputs: [("text".to_string(), format!("-k{k}"))].into(), area: None };
+        let typed = ViewParams { inputs: [("text".to_string(), format!("-k{k}"))].into(), area: None, current: None };
         s.view(&plugins, name, &typed).expect("view");
     }));
     assert_eq!(s.views_evaluated(), evaluated, "typing evaluates no row");

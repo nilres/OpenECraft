@@ -739,6 +739,13 @@ pub enum LevelKey {
     Structure,
     /// The type designation of a device.
     Type,
+    /// The page tree of the structure management (`Structures::page_tree`), the groups in the
+    /// order their first page occurs.
+    PageTree,
+    /// The sections of the pages, nested; the pages outside any first.
+    Section,
+    /// The pages of the panel layout gathered by enclosure, at the place of the first one.
+    PanelLayout,
     /// The text of a format.
     Format(String),
 }
