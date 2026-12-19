@@ -130,6 +130,16 @@ prend comme `profile` (les autres paramètres donnés l'emportent) ; un exportat
 `accepts` reçoit alors ces caractères comme paramètre `charset` (le JSON de `accepts` ;
 `interchange::charset_of`) et écrit ses noms avec eux au lieu des siens.
 
+Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
+`style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la
+révision depuis laquelle les modifications sont marquées ; vide : la dernière diffusée), les
+paramètres `openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Un exportateur d'un
+plugin Rust qui dessine des pages ajoute les deux à ses paramètres et dessine par
+`exporters::marked`, qui lui donne une copie du projet avec ce marquage (`revision::set_marking`,
+qui refuse un nom que le projet n'a pas) et une analyse avec les modifications de la copie
+(`Analysis::with_changes`) ; sans eux, il reçoit le projet et l'analyse tels quels. Le projet et
+l'écran ne changent jamais. Les ajouts sont rétrocompatibles ; `API_VERSION` reste inchangée.
+
 Les `keywords` sont des termes de recherche supplémentaires du rapport ajouté en dernier,
 non traduits : les normes qu'il suit et d'autres noms. Le volet *Rapports*, `list_reports`
 (`search`) et le site web trouvent un rapport par chaque mot de la recherche dans son titre

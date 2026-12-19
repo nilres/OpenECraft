@@ -1308,6 +1308,7 @@ No plugs	Žádné konektory
 No reference drawing {} on the page	Žádný referenční výkres {} na stránce
 No report block at or below {}	Žádný blok výkazů na úrovni {} ani pod ní
 No revision style with the ID {}	Žádný styl revize s ID {}
+No revision style {}	Žádný styl revize {}
 No room has luminaires or asks for light	Žádná místnost nemá svítidla ani nepožaduje světlo
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
@@ -1805,10 +1806,12 @@ Response time	Doba odezvy
 Results	Výsledky
 Return / exhaust line	Zpětné / odfukové vedení
 Revision overview (changes)	Přehled revizí (změny)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Styl revize, kterým se změny v tomto exportu označují, podle názvu; prázdné: vestavěný styl (výchozí: volba projektu)
 Revision table: author of the last revision (2: the one before …)	Tabulka revizí: autor poslední revize (2: předchozí …)
 Revision table: date of the last revision (2: the one before …)	Tabulka revizí: datum poslední revize (2: předchozí …)
 Revision table: description of the last revision (2: the one before …)	Tabulka revizí: popis poslední revize (2: předchozí …)
 Revision table: index of the last revision (2: the one before …)	Tabulka revizí: index poslední revize (2: předchozí …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revize, od které se změny v tomto exportu označují, podle názvu; prázdné: poslední uvolněná (výchozí: volba projektu)
 Right door leaf	Pravé křídlo dveří
 Right door leaf (front view)	Pravé křídlo dveří (čelní pohled)
 Right side panel	Pravá boční stěna

@@ -1308,6 +1308,7 @@ No plugs	Inga kontakter
 No reference drawing {} on the page	Ingen referensritning {} på sidan
 No report block at or below {}	Inget rapportblock på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
+No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Inget rum har armaturer eller kräver ljus
 No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
@@ -1805,10 +1806,12 @@ Response time	Reaktionstid
 Results	Resultat
 Return / exhaust line	Retur- / avluftsledning
 Revision overview (changes)	Revisionsöversikt (ändringar)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisionsstil som ändringarna markeras med i denna export, efter namn; tomt: den inbyggda stilen (standard: projektets val)
 Revision table: author of the last revision (2: the one before …)	Revisionstabell: författare till den senaste revisionen (2: den före …)
 Revision table: date of the last revision (2: the one before …)	Revisionstabell: datum för den senaste revisionen (2: den före …)
 Revision table: description of the last revision (2: the one before …)	Revisionstabell: beskrivning av den senaste revisionen (2: den före …)
 Revision table: index of the last revision (2: the one before …)	Revisionstabell: index för den senaste revisionen (2: den före …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revision som ändringarna markeras sedan i denna export, efter namn; tomt: den senast frisläppta (standard: projektets val)
 Right door leaf	Höger dörrblad
 Right door leaf (front view)	Höger dörrblad (frontvy)
 Right side panel	Höger sidovägg

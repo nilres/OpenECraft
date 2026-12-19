@@ -1308,6 +1308,7 @@ No plugs	Ei liittimiä
 No reference drawing {} on the page	Sivulla ei ole viitepiirustusta {}
 No report block at or below {}	Ei raporttilohkoa tasolla {} tai sen alapuolella
 No revision style with the ID {}	Ei revisiotyyliä tunnuksella {}
+No revision style {}	Ei revisiotyyliä {}
 No room has luminaires or asks for light	Yhdelläkään tilalla ei ole valaisimia eikä se vaadi valoa
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
@@ -1805,10 +1806,12 @@ Response time	Vasteaika
 Results	Tulokset
 Return / exhaust line	Paluu- / poistolinja
 Revision overview (changes)	Revisioiden yleiskatsaus (muutokset)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisiotyyli, jolla muutokset merkitään tässä viennissä, nimen mukaan; tyhjä: sisäänrakennettu tyyli (oletus: projektin valinta)
 Revision table: author of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision tekijä (2: sitä edellisen …)
 Revision table: date of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision päivämäärä (2: sitä edellisen …)
 Revision table: description of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision kuvaus (2: sitä edellisen …)
 Revision table: index of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision tunnus (2: sitä edellisen …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revisio, josta lähtien muutokset merkitään tässä viennissä, nimen mukaan; tyhjä: viimeisin julkaistu (oletus: projektin valinta)
 Right door leaf	Oikea ovilehti
 Right door leaf (front view)	Oikea ovilehti (etunäkymä)
 Right side panel	Oikea sivuseinä
