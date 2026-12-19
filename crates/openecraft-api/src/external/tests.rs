@@ -734,6 +734,39 @@ fn events_are_sent_with_the_ids_of_what_changed_and_without_the_project() {
 }
 
 #[test]
+fn an_external_plugin_is_told_only_of_the_areas_it_subscribed_to_with_the_steps() {
+    let info = Info { id: "layout_events".into(), name: Text::Owned("Layout events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let log = sent.clone();
+    let plugin = External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+        Some("describe") => Ok(json!({ "events": [{ "event": "changed", "areas": ["layout"] }] })),
+        Some("event") => {
+            log.lock().unwrap().push(req.clone());
+            Ok(json!({}))
+        }
+        m => Err(format!("unexpected {m:?}")),
+    }));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin, Origin::External("events".into())).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = openecraft_core::history::History::new(&prj);
+    let args = |v: Value| v.as_object().unwrap().clone();
+    let told = crate::Told::at(&h);
+    let origin = openecraft_core::engine::Origin::Cli;
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, origin, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap();
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(sent.lock().unwrap().is_empty(), "a page is no area of the layout");
+    let told = crate::Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, origin, false, &args(json!({ "name": "+E1" }))).unwrap();
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!(req["pages"], json!([]));
+    assert!(!req["enclosures"].as_array().unwrap().is_empty(), "{req}");
+    assert_eq!(req["steps"], json!([{ "kind": "do", "origin": "cli", "command": "add_enclosure" }]));
+}
+
+#[test]
 fn an_event_gets_less_time_than_a_command() {
     assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);
@@ -1169,6 +1202,31 @@ fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
     assert_eq!(crate::params::text(&p.report_of(&prj, "fixed").unwrap().title), "Fixed", "the fixed report wins");
     prj.info.name = "broken".into();
     assert_eq!(names(&prj), ["fixed"], "a plugin that fails to list them lists none");
+}
+
+#[test]
+fn report_blocks_take_the_reports_a_plugin_offers_for_the_project_while_it_is_on() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&project_reporter(), Origin::External("per_project".into())).unwrap();
+    let mut prj = demo_project();
+    prj.info.name = "line".into();
+    let run = |p: &Plugins, prj: &mut Project, name: &str, args: Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
+    let block = run(&p, &mut prj, "set_report_block", json!({ "name": "Line", "kind": "of_line" })).unwrap();
+    assert_eq!(block["kind"], "of_line");
+    let scheme = run(&p, &mut prj, "set_report_scheme", json!({ "name": "Own", "kind": "of_line", "form": { "columns": ["Report", "Nope"] } })).unwrap();
+    assert_eq!(scheme["unknown_columns"], json!(["Nope"]), "the columns of the plugin's table are known");
+    let pages = |prj: &Project| prj.pages.iter().filter(|pg| pg.report.as_ref().is_some_and(|r| r.block == "Line")).count();
+    for args in [json!({ "name": "Line" }), json!({})] {
+        let done = run(&p, &mut prj, "generate_report_blocks", args).unwrap();
+        assert!(pages(&prj) > 0);
+        assert_eq!(done["pages"], pages(&prj));
+    }
+    // Without the plugin its report is unknown, and the block keeps the pages it has.
+    p.set_enabled("per_project", false);
+    let before = prj.clone();
+    assert_eq!(run(&p, &mut prj, "set_report_block", json!({ "name": "B", "kind": "of_line" })).unwrap_err(), "Unknown report: of_line");
+    run(&p, &mut prj, "generate_report_blocks", json!({})).unwrap();
+    assert!(prj == before);
 }
 
 /// A folder whose graphics files cannot be read.

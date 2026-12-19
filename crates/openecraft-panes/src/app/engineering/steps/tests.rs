@@ -82,6 +82,8 @@ fn the_strip_clicks_run_the_commands_of_the_terminal_strips() {
     let rail = session.prj.strips.get("-X1").is_some_and(|d| d.pe_rail);
     one_step(&mut session, "set_strip", |s| step(s, Step::PeRail { strip: "-X1".into(), on: !rail })).unwrap();
     assert_eq!(session.prj.strips["-X1"].pe_rail, !rail);
+    one_step(&mut session, "set_strip", |s| step(s, Step::SameNumber { strip: "-X1".into(), on: true })).unwrap();
+    assert!(session.prj.strips["-X1"].same_number);
     one_step(&mut session, "set_jumper_kind", |s| step(s, Step::JumperKind { strip: "-X1".into(), jumper: 3, kind: JumperKind::Saddle })).unwrap();
     assert_eq!(session.prj.strips["-X1"].jumper_kinds.get(&3), Some(&JumperKind::Saddle));
     let order: Vec<String> = strips::terminals(&session.prj, "-X1").into_iter().map(|t| t.label).collect();

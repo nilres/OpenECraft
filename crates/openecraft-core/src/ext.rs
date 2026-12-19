@@ -329,6 +329,15 @@ impl Check {
         }
     }
 
+    /// Adds `read` to what a check of [`Check::reading`] is kept by: what its areas do not
+    /// hold (the settings of this computer). Its `run` reads the value itself.
+    pub fn comparing<V: PartialEq + Send + Sync + 'static>(mut self, read: impl Fn(&Project) -> V + Send + Sync + 'static) -> Check {
+        if let Reads::Declared(d) = &mut self.reads {
+            d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
+        }
+        self
+    }
+
     /// Marks the check as local.
     pub fn local(mut self) -> Check {
         self.scope = Scope::Local;
@@ -508,6 +517,38 @@ pub struct ProjectEvent {
     pub areas: Vec<String>,
     /// The front end no longer knows what changed (a long history): anything may have.
     pub everything: bool,
+    /// The steps that made the change, oldest first, as far as the log still holds them.
+    pub steps: Vec<EventStep>,
+}
+
+/// A step of the log behind an event: a transaction done, undone or redone.
+#[derive(Clone, Debug, PartialEq)]
+pub struct EventStep {
+    pub kind: crate::engine::Kind,
+    pub origin: crate::engine::Origin,
+    /// The command that made it; empty for a direct edit.
+    pub command: String,
+}
+
+impl ProjectEvent {
+    /// The part of the event that `areas` subscribe to ([`EventHandler::areas`]): `pages` takes the page ids and the
+    /// list of pages, `layout` the enclosure ids and the layout, any other name that area. No areas take it all.
+    /// `None` when nothing of it is left; an event of `everything` is left whole.
+    pub fn only(&self, areas: &[String]) -> Option<ProjectEvent> {
+        if areas.is_empty() || self.everything {
+            return Some(self.clone());
+        }
+        let has = |a: &str| areas.iter().any(|x| x == a);
+        let mut e = ProjectEvent { revision: self.revision, steps: self.steps.clone(), ..Default::default() };
+        if has("pages") {
+            e.pages = self.pages.clone();
+        }
+        if has("layout") {
+            e.enclosures = self.enclosures.clone();
+        }
+        e.areas = self.areas.iter().filter(|a| has(a)).cloned().collect();
+        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty()).then_some(e)
+    }
 }
 
 pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
@@ -516,6 +557,8 @@ pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send 
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
+    /// What it subscribes to ([`ProjectEvent::only`]); empty for every change.
+    pub areas: Vec<String>,
     pub run: Arc<EventFn>,
 }
 
@@ -790,7 +833,13 @@ impl Registry {
 
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.events.push(EventHandler { name: name.into(), run: Arc::new(run) });
+        self.on_change_of(name, &[], run)
+    }
+
+    /// [`Registry::on_change`] for the changes of `areas` only ([`ProjectEvent::only`]): the handler is called with
+    /// that part of an event, and not at all for an event without it.
+    pub fn on_change_of(&mut self, name: impl Into<String>, areas: &[&str], run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), areas: areas.iter().map(|a| a.to_string()).collect(), run: Arc::new(run) });
         self
     }
 

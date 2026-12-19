@@ -303,5 +303,5 @@ fn an_stl_file_is_read_in_the_unit_and_with_the_up_axis_of_the_import_settings()
     let read = |options: openecraft_step::ImportOptions| parse_model_3d_with("box.stl", stl.as_bytes(), &options).unwrap().0.size();
     assert_eq!(read(Default::default()), [1.0, 2.0, 3.0]);
     assert_eq!(read(openecraft_step::ImportOptions { unit: ModelUnit::Centimetre, ..Default::default() }), [10.0, 20.0, 30.0]);
-    assert_eq!(read(openecraft_step::ImportOptions { up: UpAxis::Y, ..Default::default() }), [1.0, 3.0, 2.0]);
+    assert_eq!(read(openecraft_step::ImportOptions { up: UpAxis::Z, ..Default::default() }), [1.0, 3.0, 2.0]);
 }

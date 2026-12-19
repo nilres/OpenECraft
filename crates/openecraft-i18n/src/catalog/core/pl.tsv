@@ -1,6 +1,7 @@
 # English<TAB>Polski – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(dowolna)
 (missing main function)	(brak funkcji głównej)
+(no part)	(brak artykułu)
 // branch not to scale	// odgałęzienie nie w skali
 1 · First circuit: push buttons and lamps	1 · Pierwszy obwód: przyciski i lampki
 10 · Pump room	10 · Pompownia
@@ -56,6 +57,11 @@ A section number must not be empty or contain a dot	Numer sekcji nie może być 
 A segment of the operation journal cannot be read and stays: {}	Segmentu dziennika operacji nie można odczytać i zostaje zachowany: {}
 A task area is at least 100 mm wide and deep	Obszar zadania wzrokowego ma co najmniej 100 mm szerokości i głębokości
 A task area lies between the floor and the ceiling at {} mm	Obszar zadania wzrokowego leży między podłogą a sufitem na wysokości {} mm
+A text of {} is closer than {} mm to a text of {}	Tekst elementu {} jest bliżej niż {} mm od tekstu elementu {}
+A text of {} is {} mm high, less than the least height of {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż najmniejsza wysokość {} mm
+A text of {} is {} mm high, less than {} mm	Tekst elementu {} ma wysokość {} mm, mniej niż {} mm
+A text of {} leaves the drawing area	Tekst elementu {} wychodzi poza obszar rysunku
+A text of {} runs into the title block	Tekst elementu {} zachodzi na tabliczkę rysunkową
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Silnik trójfazowy pracujący w obu kierunkach z wzajemnie blokowanymi stycznikami: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalne strony raportów
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Silnik trójfazowy uruchamiany w gwiazdę i pracujący w trójkąt: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalne strony raportów
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Silnik trójfazowy załączany bezpośrednio: obwód główny i sterowania dobrane na podstawie mocy silnika, opcjonalnie schemat zacisków, lista połączeń, lista urządzeń i zestawienie materiałów
@@ -180,6 +186,7 @@ Bodies kept of imported 3D models with several	Zachowane bryły importowanych mo
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
+Bonding {}	Połączenie wyrównawcze {}
 Both ends	Oba końce
 Bounce time	Czas drgań styków
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
@@ -201,6 +208,7 @@ Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
 Bundle	Wiązka
 Bundle list	Lista wiązek
+Bundle {}	Wiązka {}
 Bundle Ø {} mm	Ø wiązki {} mm
 Buried	W ziemi
 Bus address	Adres magistrali
@@ -314,6 +322,7 @@ Circular milling	Frezowanie po okręgu
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasy wydania z 2019 roku według funkcji właściwej: -KF1 przekaźnik, -QA1 stycznik, -SJ1 przycisk
 Classroom	Sala lekcyjna
 Clear sky	Niebo pogodne
+Clearance between the texts on the pages	Odstęp między tekstami na stronach
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Numer klienta {} jest przypisany do komputera {} po tej stronie i do komputera {} po drugiej: kopia jednej z tych dwóch gałęzi musi uruchomić resolve_client_clash przed scaleniem
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Numer klienta {} tej kopii roboczej został porzucony przy rozwiązywaniu kolizji: otwórz projekt ponownie
 Clip / snap-on	Zatrzask
@@ -703,6 +712,7 @@ Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
 Ferrule {} mm² {}	Tulejka {} mm² {}
 Field cable routing	Trasowanie kabli obiektowych
+Field cable {}	Kabel polowy {}
 Field cable {} cannot be routed from {} to {}	Nie można poprowadzić kabla obiektowego {} od {} do {}
 Field cable {}: {} is not placed in the plant layout	Kabel obiektowy {}: {} nie jest umieszczone na planie instalacji
 Field devices	Urządzenia obiektowe
@@ -1044,6 +1054,7 @@ Latitude is within ±90° and longitude within ±180°	Szerokość geograficzna 
 Lead time (days)	Czas dostawy (dni)
 Leakage current	Prąd upływu
 Leakage line	Przewód przecieku
+Least height of the texts on the pages	Najmniejsza wysokość tekstów na stronach
 Left door leaf	Lewe skrzydło drzwi
 Left door leaf (front view)	Lewe skrzydło drzwi (widok z przodu)
 Left side panel	Lewa ściana boczna
@@ -1183,6 +1194,7 @@ Minimum ambient temperature	Minimalna temperatura otoczenia
 Minimum bending radius	Minimalny promień gięcia
 Minimum clearance	Minimalny odstęp
 Minimum conductor cross-section	Minimalny przekrój przewodu
+Minimum height of the texts on the pages	Minimalna wysokość tekstów na stronach
 Minimum operating temperature	Minimalna temperatura pracy
 Minute	Minuta
 Mirror contacts	Styki lustrzane
@@ -1272,6 +1284,7 @@ Names building level {}, which the files do not have	Wskazuje kondygnację {}, k
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
 Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
 Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
+Names snapshot {}, which the files do not have	Wskazuje migawkę {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Net {}	Sieć {}
@@ -1305,6 +1318,7 @@ No pin {} on plug {}	Brak pinu {} we wtyku {}
 No plugs	Brak złączy
 No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
 No report block at or below {}	Brak bloku raportów na poziomie {} lub poniżej
+No revision style with the ID {}	Brak stylu rewizji o identyfikatorze {}
 No room has luminaires or asks for light	Żadne pomieszczenie nie ma opraw ani nie wymaga światła
 No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No segment template named {}	Brak szablonu segmentu o nazwie {}
@@ -1846,6 +1860,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Pomieszczenia i oprawy dla DIALu
 Rooms and luminaires for DIALux and Relux (STF)	Pomieszczenia i oprawy dla DIALux i Relux (STF)
 Rooms without a level	Pomieszczenia bez poziomu
 Round punch	Stempel okrągły
+Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nie ma punktu pośredniego {}
 Routing list (3D)	Lista prowadzenia (3D)
 Row {} not found	Nie znaleziono wiersza {}
@@ -2058,6 +2073,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Na wprost
 Strain relief	Odciążenie
 Stretched	Rozciągnięte
 Strip (mm)	Odizolowanie (mm)
+Strip element {}	Element listwy zaciskowej {}
+Strip elements	Elementy listwy zaciskowej
 Strip {} already has {} spare terminals	Listwa {} ma już {} zacisków rezerwowych
 Stripping from (mm)	Odizolowanie od (mm)
 Stripping to (mm)	Odizolowanie do (mm)
@@ -2155,6 +2172,7 @@ Terminal of the motor circuit	Zacisk obwodu silnika
 Terminal parts	Części końcówek
 Terminal strip data of {} without terminals	Dane listwy zaciskowej {} bez zacisków
 Terminal strip overview	Przegląd listew zaciskowych
+Terminal strip {}	Listwa zaciskowa {}
 Terminal strips and PLC addresses	Listwy zaciskowe i adresy PLC
 Terminal {}	Zacisk {}
 Terminal, square (CH)	Zacisk, kwadratowy (CH)
@@ -2162,6 +2180,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Tessellation quality of imported 3D models	Jakość teselacji importowanych modeli 3D
 Text file	Plik tekstowy
+Text sizes are heights of the capitals (ISO 3098)	Rozmiary tekstów są wysokościami wielkich liter (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksty dodatkowych umieszczeń odrzucone, bo ich funkcje mają inne: {}
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
@@ -2781,6 +2800,7 @@ yellow	żółty
 {} stands outside the plot boundary	{} stoi poza granicą działki
 {} symbols, {} wires, {} texts / graphics	Symbole: {}, przewody: {}, teksty / grafiki: {}
 {} takes a colour written #rrggbb, not {}	{} przyjmuje kolor zapisany jako #rrggbb, a nie {}
+{} takes a number from {} to {}	{} przyjmuje liczbę od {} do {}
 {} takes a whole number from {} to {}	{} przyjmuje liczbę całkowitą od {} do {}
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}

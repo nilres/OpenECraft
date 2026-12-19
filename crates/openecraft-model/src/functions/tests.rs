@@ -110,6 +110,68 @@ fn a_user_symbol_can_take_every_device_function() {
     assert!(!keys(&prj, 0).contains(&"fn.coil".to_string()));
 }
 
+/// The RCBOs of the library are RCBOs by their definition, a symbol of the user by the one
+/// assigned to it; a breaker definition on the symbol of an RCBO makes it a plain breaker.
+#[test]
+fn the_definition_says_what_is_an_rcbo() {
+    let mut prj = Project::default();
+    let residual = |prj: &Project, sym: &str, def: &str| residual_release(prj, &SymbolInst { id: 7, sym: sym.into(), function_def: def.into(), ..Default::default() });
+    for sym in symbols::library() {
+        let expected = ["rcbo1n", "rcbo2", "rcbo3n", "rcbo4"].contains(&sym.key) || crate::parts::kind_of_symbol(sym.key) == Some(FnKind::ResidualCurrent);
+        assert_eq!(residual(&prj, sym.key, ""), expected, "{}", sym.key);
+    }
+    let own = crate::symlib::from_def(&prj.symbol("rcbo2").unwrap(), &prj.symbols);
+    let key = own.key.clone();
+    prj.symbols.extend([own]);
+    assert!(!residual(&prj, &key, "") && !residual(&prj, &key, "fn.cb2"));
+    assert!(residual(&prj, &key, "fn.rcbo2") && residual(&prj, &key, "fn.rcd"));
+    assert!(!residual(&prj, "rcbo2", "fn.cb2") && residual(&prj, "cb2", "fn.rcbo2"));
+    // One derived from it, also as stored before the field, and one of another kind.
+    let d = derive(&prj, builtin_def("fn.rcbo2").unwrap());
+    let old = FunctionDef { key: "user.old".into(), residual_release: None, ..d.clone() };
+    let coil = FunctionDef { key: "user.coil".into(), kind: FnKind::Coil, ..d.clone() };
+    for d in [d, old, coil] {
+        define(&mut prj, d).unwrap();
+    }
+    assert!(residual(&prj, &key, "user.rcbo2") && residual(&prj, &key, "user.old") && !residual(&prj, &key, "user.coil"));
+}
+
+/// The 4-pole main switch has a kind of its own, stored under the name of the 3-pole one that
+/// older versions know; its symbol or connection points tell it when the project is read.
+#[test]
+fn the_4_pole_main_switch_has_4_poles() {
+    let four = builtin_def("fn.main_switch4").unwrap();
+    assert_eq!((four.kind, builtin_def("fn.main_switch").unwrap().kind), (FnKind::Disconnector4, FnKind::Disconnector3));
+    let mut prj = Project::default();
+    let d = derive(&prj, four);
+    define(&mut prj, d.clone()).unwrap();
+    define(&mut prj, FunctionDef { key: "user.points".into(), symbol: String::new(), pins: "1 3 5 7 2 4 6 8".into(), ..d }).unwrap();
+    let three = derive(&prj, builtin_def("fn.main_switch").unwrap());
+    define(&mut prj, three).unwrap();
+    let json = serde_json::to_string(&prj).unwrap();
+    assert!(!json.contains("Disconnector4"));
+    let mut back: Project = serde_json::from_str(&json).unwrap();
+    back.normalize();
+    let kinds: Vec<FnKind> = back.property_db.functions.iter().map(|d| d.kind).collect();
+    assert_eq!(kinds, [FnKind::Disconnector4, FnKind::Disconnector4, FnKind::Disconnector3]);
+}
+
+/// A placed symbol is a 4-pole main switch by its definition also in a project read without
+/// `normalize`, as the worker of a web page reads the project it checks.
+#[test]
+fn a_4_pole_main_switch_stays_one_in_a_project_read_as_written() {
+    let mut prj = Project::default();
+    let d = derive(&prj, builtin_def("fn.main_switch4").unwrap());
+    let key = d.key.clone();
+    define(&mut prj, d).unwrap();
+    let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
+    assert_eq!(back.property_db.functions[0].kind, FnKind::Disconnector3, "written under the 3-pole name");
+    let s = SymbolInst { id: 7, sym: "isol4".into(), function_def: key, ..Default::default() };
+    assert_eq!(kind_of(&back, &s), Some(FnKind::Disconnector4));
+    let three = SymbolInst { function_def: "fn.main_switch".into(), sym: "disc3".into(), ..s };
+    assert_eq!(kind_of(&back, &three), Some(FnKind::Disconnector3));
+}
+
 #[test]
 fn semiconductor_definitions_are_not_passive_components() {
     let category = |key: &str| builtin_def(key).unwrap().category;

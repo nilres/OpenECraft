@@ -262,7 +262,7 @@ pub fn protection(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shap
     use FnKind as K;
     let kind = main_kind(prj, s, def)?;
     match kind {
-        K::Disconnector3 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => Shape::new(kind, poles(def, true), Drive::Protection),
+        K::Disconnector3 | K::Disconnector4 | K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::MotorProtection | K::Fuse | K::Fuse3 | K::ResidualCurrent => Shape::new(kind, poles(def, true), Drive::Protection),
         K::Overload => Shape::new(kind, links(def), Drive::Overload),
         _ => return None,
     }

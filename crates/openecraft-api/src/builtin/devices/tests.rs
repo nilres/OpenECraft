@@ -138,7 +138,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -169,6 +169,21 @@ mod typed {
         let prj = demo_project();
         let after = step(&prj, "add_accessory", json!({ "tag": "-K1", "part": "GEN.AUX-1NO1NC" }), "devices");
         assert!(after.devices["-K1"].parts.iter().any(|r| r.number == "GEN.AUX-1NO1NC"));
+    }
+
+    #[test]
+    fn selecting_a_part_is_typed() {
+        let mut prj = demo_project();
+        // Scrambled designations, so that the part's templates fill them again.
+        for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-K1" && s.sym == "no") {
+            s.pins = vec!["x".into(), "y".into()];
+        }
+        let old = prj.devices["-K1"].parts[0].number.clone();
+        let coil = |p: &&parts::Part| !p.accessory && p.number != old && p.functions.iter().any(|f| f.kind == parts::FnKind::Coil) && p.functions.iter().filter(|f| f.kind == parts::FnKind::No).count() >= 3;
+        let number = parts::catalog().iter().find(coil).unwrap().number.clone();
+        let after = step(&prj, "select_part", json!({ "tag": "-K1", "part": number }), "devices");
+        assert_eq!(after.devices["-K1"].parts[0].number, number);
+        assert!(after.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == "-K1" && s.sym == "no" && s.pins != ["x", "y"]));
     }
 }
 
@@ -272,14 +287,19 @@ fn list_placements_names_the_representation_type_of_every_place_of_a_device() {
 #[test]
 fn new_devices_take_their_tags_by_the_format_of_the_project() {
     let mut s = new_session();
-    let set = run(&mut s, "device_tags", json!({ "by_format": true, "format": "{letter}{page:2}.{column}{row}" })).unwrap();
-    assert_eq!((set["by_format"].as_bool(), set["format"].as_str(), set["reuse"].as_str()), (Some(true), Some("{letter}{page:2}.{column}{row}"), Some("never")));
+    let by_place = "letter & pad_digits(page, 2) & \".\" & column & row";
+    let set = run(&mut s, "device_tags", json!({ "by_format": true, "format": by_place })).unwrap();
+    assert_eq!((set["by_format"].as_bool(), set["format"].as_str(), set["reuse"].as_str()), (Some(true), Some(by_place), Some("never")));
+    // A format of the syntax of older versions is stored as its expression.
+    let set = run(&mut s, "device_tags", json!({ "format": "{letter}{page:2}.{column}{row}" })).unwrap();
+    assert_eq!(set["format"].as_str(), Some(by_place));
     // Settings that cannot be read change nothing.
-    assert!(run(&mut s, "device_tags", json!({ "format": "{page}.{n}" })).is_err());
+    assert!(run(&mut s, "device_tags", json!({ "format": "page & \".\" & n" })).is_err());
     assert!(run(&mut s, "device_tags", json!({ "letter": "Q" })).is_err());
     assert!(run(&mut s, "device_tags", json!({ "reuse": "sometimes" })).is_err());
-    assert_eq!(s.project().unwrap().device_tags.format, "{letter}{page:2}.{column}{row}");
+    assert_eq!(s.project().unwrap().device_tags.format, by_place);
     run(&mut s, "device_tags", json!({ "letter": "Q", "letter_format": "{letter}{page}{n:2}" })).unwrap();
+    assert_eq!(s.project().unwrap().device_tags.letters["Q"], "letter & page & pad(n, 2)");
     let prj = s.project().unwrap();
     let page = prj.pages[0].name.clone();
     let f = openecraft_core::frame::of_page(prj, 0);
@@ -294,6 +314,173 @@ fn new_devices_take_their_tags_by_the_format_of_the_project() {
     let tags: Vec<String> = s.project().unwrap().pages[0].symbols.iter().map(|s| s.tag.clone()).collect();
     assert_eq!(tags[tags.len() - 2..], [format!("-K{padded}.2B"), format!("-K{padded}.2B.2")]);
     // The offline run takes the project's format when none is given, and widths in a format given.
-    run(&mut s, "renumber_devices", json!({ "format": "{letter}{page:3}{n}", "dry_run": true })).unwrap();
+    run(&mut s, "renumber_devices", json!({ "format": "letter & pad_digits(page, 3) & n", "dry_run": true })).unwrap();
     assert!(run(&mut s, "renumber_devices", json!({ "dry_run": true })).unwrap()["renamed"].as_array().unwrap().is_empty());
+}
+
+/// -Q1 of issue #1132: a 3-pole MCB with its main function on page 5 (part 5SY6316, placed in the panel layout) and an
+/// auxiliary contact 13/14 on page 8. Gives the project, the main function and the contact.
+fn mcb() -> (Project, u64, u64) {
+    use openecraft_core::model::{PageKind, SymbolInst};
+    use openecraft_core::panel::{self, Face};
+    let mut prj = Project::new_default();
+    for i in 0..8 {
+        ops::add_page(&mut prj, PageKind::Schematic, i);
+    }
+    let enclosure = panel::new_enclosure(&mut prj, "", "+CAB1");
+    prj.layout.enclosures.push(enclosure);
+    let (main, aux) = (prj.new_id(), prj.new_id());
+    prj.pages[4].symbols.push(SymbolInst { id: main, sym: "cb3".into(), tag: "-Q1".into(), pos: p(100.0, 100.0), ..Default::default() });
+    prj.pages[7].symbols.push(SymbolInst { id: aux, sym: "no".into(), tag: "-Q1".into(), pins: vec!["13".into(), "14".into()], pos: p(100.0, 100.0), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), Face::Plate).unwrap();
+    prj.normalize();
+    (prj, main, aux)
+}
+
+/// Runs `name` as one step checked by [`crate::builtin::step_testing::step`] (undo and redo restore the project and its
+/// ids exactly) and checks that undo also gives every device its id back.
+fn retag_step(p: &crate::Plugins, prj: &Project, name: &str, args: Value) -> Project {
+    use openecraft_core::engine::Origin;
+    let after = crate::builtin::step_testing::step(p, prj, name, args.clone(), true, &[]);
+    let mut work = prj.clone();
+    let mut h = openecraft_core::history::History::new(&work);
+    p.run_txn(p.command(name).unwrap(), &mut h, &mut work, Origin::Cli, true, args.as_object().unwrap()).unwrap();
+    h.undo(&mut work);
+    assert_eq!(work.names, prj.names, "{name}: undo gives the devices their ids back");
+    assert!(work == *prj);
+    after
+}
+
+fn page_of(prj: &Project, id: u64) -> String {
+    prj.pages.iter().find(|pg| pg.symbols.iter().any(|s| s.id == id)).unwrap().name.clone()
+}
+
+fn tag_of(prj: &Project, id: u64) -> &str {
+    &prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).unwrap().tag
+}
+
+fn part_numbers(prj: &Project, tag: &str) -> Vec<String> {
+    prj.devices.get(tag).map(|d| d.parts.iter().map(|p| p.number.clone()).collect()).unwrap_or_default()
+}
+
+fn panel_tags(prj: &Project) -> Vec<String> {
+    prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|it| it.tag.to_string()).collect()
+}
+
+#[test]
+fn retagging_a_placed_function_moves_that_function_only_and_back_again() {
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    // A: the contact leaves -Q1 for a new device -Q2; -Q1 keeps its main function, part and panel item.
+    let a = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, aux), "id": aux, "tag": "-Q2" }));
+    let q2 = a.device_id("-Q2").expect("a new device");
+    assert_ne!(q2, q1);
+    assert_eq!((a.device_id("-Q1"), tag_of(&a, main), tag_of(&a, aux)), (Some(q1), "-Q1", "-Q2"));
+    assert_eq!((part_numbers(&a, "-Q1"), part_numbers(&a, "-Q2")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&a), ["-Q1"]);
+    let idx = Index::build(&a);
+    assert_eq!((idx.devices["-Q2"].mains.len(), idx.devices["-Q2"].auxs.len()), (0, 1), "the check reports an auxiliary function without main function");
+    // B: back to -Q1, which it joins; -Q2 has no function left and is deleted.
+    let b = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q1" }));
+    assert_eq!((b.device_id("-Q1"), b.device_id("-Q2"), tag_of(&b, aux)), (Some(q1), None, "-Q1"));
+    assert!(!b.devices.contains_key("-Q2"));
+    assert_eq!(b.names, prj.names);
+    assert_eq!(part_numbers(&b, "-Q1"), ["5SY6316"]);
+}
+
+#[test]
+fn retagging_the_main_function_takes_its_part_and_panel_item_along() {
+    // C, and the regression of #1053: the panel item and the part list follow the function, not the old tag.
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    let c = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q3" }));
+    let q3 = c.device_id("-Q3").expect("a new device");
+    assert_ne!(q3, q1);
+    assert_eq!((c.device_id("-Q1"), tag_of(&c, main), tag_of(&c, aux)), (Some(q1), "-Q3", "-Q1"));
+    assert_eq!((part_numbers(&c, "-Q3"), part_numbers(&c, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&c), ["-Q3"]);
+    assert_eq!(c.layout.enclosures[0].items[0].device.id(), Some(q3), "the panel item is bound to the new device");
+    assert!(openecraft_core::panel::locate(&c, "-Q1").is_none());
+    let idx = Index::build(&c);
+    assert_eq!((idx.devices["-Q1"].mains.len(), idx.devices["-Q1"].auxs.len()), (0, 1), "the check reports an auxiliary function without main function");
+    assert_eq!(idx.devices["-Q3"].mains.len(), 1);
+}
+
+#[test]
+fn renaming_the_device_takes_every_function_part_and_panel_item_along() {
+    // D: the device keeps its id; nothing leaves it.
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    let d = retag_step(&p, &prj, "rename_device", json!({ "tag": "-Q1", "new_tag": "-Q4" }));
+    assert_eq!((d.device_id("-Q4"), d.device_id("-Q1")), (Some(q1), None));
+    assert_eq!((tag_of(&d, main), tag_of(&d, aux)), ("-Q4", "-Q4"));
+    assert_eq!(part_numbers(&d, "-Q4"), ["5SY6316"]);
+    assert_eq!(panel_tags(&d), ["-Q4"]);
+    // E (roadmap 2.17, not built yet): a rename onto a device that exists is refused.
+    let e = retag_step(&p, &d, "update_symbol", json!({ "page": page_of(&d, aux), "id": aux, "tag": "-Q2" }));
+    assert!(run(&mut with_project(e), "rename_device", json!({ "tag": "-Q4", "new_tag": "-Q2" })).is_err());
+}
+
+#[test]
+fn the_only_function_of_a_device_moved_to_a_free_tag_renames_the_device() {
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let a = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, aux), "id": aux, "tag": "-Q2" }));
+    let q2 = a.device_id("-Q2").unwrap();
+    let moved = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q5" }));
+    assert_eq!((moved.device_id("-Q5"), moved.device_id("-Q2"), tag_of(&moved, main)), (Some(q2), None, "-Q1"));
+}
+
+#[test]
+fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
+    use parts::{Component, FnKind, FunctionTemplate, Part};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let main = Part {
+        number: "T.K1".into(),
+        functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::No, "23 24"), FunctionTemplate::new(FnKind::Nc, "31 32")],
+        accessories: vec!["T.AUX".into()],
+        components: vec![Component { number: "T.BODY".into(), quantity: 1.0 }, Component { number: "T.SCREW".into(), quantity: 4.0 }],
+        ..Default::default()
+    };
+    let aux = Part { number: "T.AUX".into(), accessory: true, functions: vec![FunctionTemplate::new(FnKind::No, "53 54")], ..Default::default() };
+    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0 }], ..Default::default() };
+    let screw = Part { number: "T.SCREW".into(), ..Default::default() };
+    prj.parts.extend([main, aux, body, screw]);
+    let sym = |id: u64, sym: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: openecraft_core::geom::p(x, 50.0), ..Default::default() };
+    let id: Vec<u64> = (0..5).map(|_| prj.new_id()).collect();
+    prj.pages[0].symbols.extend([sym(id[0], "coil", 10.0), sym(id[1], "no", 30.0), sym(id[2], "no", 50.0), sym(id[3], "no", 70.0)]);
+    // A further placement of the second contact is not a function of its own.
+    prj.pages[0].symbols.push(SymbolInst { function: id[2], ..sym(id[4], "no", 90.0) });
+    prj.devices.entry("-K1".into()).or_default();
+
+    let r = run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap();
+    let paired: Vec<(u64, String)> = r["paired"].as_array().unwrap().iter().map(|p| (p["id"].as_u64().unwrap(), p["template"]["pins"].as_str().unwrap().to_string())).collect();
+    assert_eq!(paired, vec![(id[0], "A1 A2".into()), (id[1], "13 14".into()), (id[2], "23 24".into())]);
+    // The third contact has no template yet, the NC template no function.
+    assert_eq!(r["unpaired"], json!([{ "id": id[3] }]));
+    assert_eq!(r["open"].as_array().unwrap().len(), 1);
+    assert_eq!(r["open"][0]["pins"], "31 32");
+    assert_eq!(r["replaced"], json!([]));
+    let pins = |s: &Session, id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().pins.join(" ");
+    assert_eq!((pins(&s, id[0]), pins(&s, id[1]), pins(&s, id[2])), ("A1 A2".into(), "13 14".into(), "23 24".into()));
+    assert!(pins(&s, id[4]).is_empty());
+
+    // The accessory brings the template of the third contact.
+    run(&mut s, "add_accessory", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.as_str()), Some("T.K1"));
+    let pairing = parts::pair_templates(prj, None, "-K1");
+    assert!(pairing.unpaired.is_empty());
+    assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
+    // The main part is an assembly: its parts, nested ones too, go into the bill of materials.
+    assert_eq!(parts::assembly_components(prj, "T.K1", 1.0), vec![("T.BODY".to_string(), 1.0), ("T.SCREW".to_string(), 6.0)]);
+
+    // Selecting another part replaces the main part in its place; an accessory cannot be selected.
+    s.project_mut().unwrap().parts.push(Part { number: "T.K2".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2")], ..Default::default() });
+    run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K2" })).unwrap();
+    let numbers: Vec<&str> = s.project().unwrap().devices["-K1"].parts.iter().map(|r| r.number.as_str()).collect();
+    assert_eq!(numbers, vec!["T.K2", "T.AUX"]);
+    assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.AUX" })).is_err());
+    assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "NO.SUCH" })).is_err());
 }

@@ -1055,7 +1055,6 @@ Favorite	Favorit
 Favorites (JSON)	Favoriter (JSON)
 Field	Fält
 Field (name, description, company, creator, date, revision) or project property	Fält (name, description, company, creator, date, revision) eller projektegenskap
-Field cables	Fältkablar
 Field length	Fältlängd
 Field of luminaires	Armaturfält
 Field widths and rows of meter and distribution cabinets	Fältbredder och rader i mätar- och fördelningsskåp
@@ -1415,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med
 Keep the degree of protection	Behåll kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
 Keep the luminaires on the ceiling	Behåll armaturerna i taket
+Keep the values	Behåll värdena
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
@@ -1683,6 +1683,8 @@ Name the inspector in the report data first.	Ange först kontrollanten i rapport
 Name, parameters, formulas and page conditions of the project as a template	Projektets namn, parametrar, formler och sidvillkor som mall
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Namn; datatyp; logisk adress; kommentar – för PLC-programmeringsverktyg
 Named copy of this form, for report blocks	Namngiven kopia av det här formuläret, för rapportblock
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där enheten placeras), sammanfogade med &; pad_digits(page, 2) skriver sida 9 som 09. Utan n får en andra enhet på samma plats .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Namn: letter (identifieringsbokstäver), n (räknare), page, column och row (där huvudfunktionen står), sammanfogade med &
 Navigators	Navigatorer
 Neutral exchange file…	Neutral utbytesfil…
 New	Ny
@@ -2134,7 +2136,6 @@ Placed: not connected to the mains, so not into the schematic	Placerad: ansluts 
 Placeholders	Platshållare
 Placeholders are filled, e.g. a link with {project} and {page}	Platshållare fylls i, t.ex. en länk med {project} och {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Platshållare som {MOTOR} i beteckningar, texter och funktionstexter fylls i vid infogning.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Platshållare: {letter} kodbokstav, {n} räknare, {page} sida, {column} / {row} där huvudfunktionen står
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Platshållare: {n} räknare (räknas per värde av resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Utan {n} delar förbindelser med samma text på numret.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Platshållare: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Placeringsscheman
@@ -2553,6 +2554,8 @@ Saving the project access…	Sparar projektåtkomsten…
 Saving the properties of {}…	Sparar egenskaperna för {}…
 Saving to the project server…	Sparar på projektservern…
 Scale 1 :	Skala 1 :
+Scale and round to 0.1 mm	Skala och avrunda till 0,1 mm
+Scale to keep the printed height	Skala för att behålla den utskrivna höjden
 Schematic crosshair	Hårkors i schemat
 Scheme	Schema
 Scheme name	Schemanamn
@@ -3175,6 +3178,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Den här sidan i simulerat tillstånd (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Den här projektmappen ser ut som en kopia av {}. Ge den ett nytt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Det här projektet är delprojekt {} av {} (utlyft {}). Spara det och infoga det i huvudprojektet när arbetet är klart.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Det här projektet gjordes innan textstorlekar var versalhöjder (ISO 3098): dess texter skrivs nu ut cirka 11 % större. Vad ska hända med dess textstorlekar?
 This value is no longer followed	Det här värdet följs inte längre
 This value is set by hand	Det här värdet är manuellt satt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Det här fönstret visar paneler från flera projekt: släpp projektet på huvudfönstret eller på ett projekts fönster
@@ -3525,6 +3529,7 @@ not translated into {}	inte översatt till {}
 only here: taking over removes it	bara här: överföring tar bort det
 only there: taking over adds it	bara där: överföring lägger till det
 own class	egen klass
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) skriver sida 9 som 09, pad(n, 3) räknaren med tre siffror.
 part number	artikelnummer
 part {} not found	artikel {} hittades inte
 per designation (&EFS/1 and &EMA/1)	per beteckning (&EFS/1 och &EMA/1)

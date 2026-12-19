@@ -80,8 +80,9 @@ fn text_encoding_and_metrics() {
     assert_eq!(pdf_string("a(b)\\"), "a\\(b\\)\\\\");
     assert_eq!(pdf_string("1.5 mm² – x"), "1.5 mm\\262 \\226 x");
     assert_eq!(pdf_string("Ω"), "?");
-    // Helvetica at 1.25 times the size, other WinAnsi letters as wide as a digit.
-    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 6.67).abs() < 0.01);
+    // Helvetica with capitals as high as the size (8 / 0.718 em), other WinAnsi letters as
+    // wide as a digit.
+    assert!((openecraft_core::text::drawn_width("A", 8.0, false) - 7.43).abs() < 0.01);
     assert!((openecraft_core::text::drawn_width("1.5 mm² – x", 8.0, false) - openecraft_core::text::drawn_width("1.5 mm0 0 x", 8.0, false)).abs() < 1e-4);
     // Text strings (bookmarks, title, file names): literals for ASCII, else UTF-16BE.
     assert_eq!(text_string("=A1/1 (Main)"), "(=A1/1 \\(Main\\))");
@@ -550,9 +551,9 @@ fn bold_texts_are_aligned_by_the_widths_of_the_bold_font() {
         let td = ops.iter().position(|o| *o == "Td").unwrap();
         ops[td - 2].parse::<f32>().unwrap() / K
     };
-    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2.5 mm.
-    assert!((start(true) - (100.0 - 5.14)).abs() < 0.01, "{}", start(true));
-    assert!((start(false) - (100.0 - 4.445)).abs() < 0.01, "{}", start(false));
+    // Helvetica-Bold "little" is 2.056 em wide, Helvetica 1.778 em; at 2 / 0.718 = 2.79 mm.
+    assert!((start(true) - (100.0 - 5.727)).abs() < 0.01, "{}", start(true));
+    assert!((start(false) - (100.0 - 4.952)).abs() < 0.01, "{}", start(false));
 }
 
 #[test]
@@ -646,8 +647,8 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     let words: Vec<&str> = op.rsplit("BT ").next().unwrap().split(' ').collect();
     let (fs, x0): (f32, f32) = (words[words.len() - 4].parse().unwrap(), words[words.len() - 2].parse().unwrap());
     let prefix = &text[..text.find("-S1").unwrap()];
-    // Helvetica: the drawn width at 1.25 times the size.
-    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs / 1.25, false);
+    // Helvetica: the font size is the size over the height of its capitals.
+    let expected = x0 + openecraft_core::text::drawn_width(prefix, fs * openecraft_core::text_height::HELVETICA_CAP, false);
     let at = an.index.devices["-S1"].mains[0].pos;
     assert!((link_x(&pdf, &prj, at) - expected).abs() < 0.1, "{} != {expected} for {text}", link_x(&pdf, &prj, at));
 }

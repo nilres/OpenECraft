@@ -61,6 +61,7 @@ impl Row {
 const AC_DC: &[&str] = &["AC", "DC", "AC/DC"];
 const IP: &[&str] = &["IP00", "IP20", "IP40", "IP44", "IP54", "IP55", "IP65", "IP66", "IP67", "IP68", "IP69K"];
 const POLLUTION: &[&str] = &["1", "2", "3", "4"];
+const SEARCH_DIRECTIONS: &[&str] = &["Left", "Right", "Up", "Down"];
 const FIELDBUS: &[&str] = &["PROFINET", "PROFIBUS DP", "EtherCAT", "EtherNet/IP", "Modbus TCP", "Modbus RTU", "CANopen", "DeviceNet", "IO-Link", "AS-Interface"];
 
 pub(super) const ROWS: &[Row] = &[
@@ -602,4 +603,11 @@ pub(super) const ROWS: &[Row] = &[
     r("project.import_unit", tr_const!("Unit of length of imported 3D models that name none"), Project, General, Choice, "").of(openecraft_parts::import3d::ModelUnit::KEYS).setting(),
     r("project.import_bodies", tr_const!("Bodies kept of imported 3D models with several"), Project, General, Choice, "").of(openecraft_parts::import3d::Bodies::KEYS).setting(),
     r("project.import_up_axis", tr_const!("Axis of imported 3D models that points up"), Project, General, Choice, "").of(openecraft_parts::import3d::UpAxis::KEYS).setting(),
+    r("project.min_text_height", tr_const!("Minimum height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.text_clearance", tr_const!("Clearance between the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.min_text_height_floor", tr_const!("Least height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.iso_text_heights", tr_const!("Text sizes are heights of the capitals (ISO 3098)"), Project, General, Bool, "").ro(),
+    // Where a new terminal or a function without a tag of its own looks for the strip or tag it adopts (F08.10, F04.4).
+    r("project.search_direction", tr_const!("Search direction of strip and tag adoption"), Project, General, Choice, "").of(SEARCH_DIRECTIONS).setting(),
+    r("page.search_direction", tr_const!("Search direction of strip and tag adoption"), Page, General, Choice, "").of(SEARCH_DIRECTIONS),
 ];

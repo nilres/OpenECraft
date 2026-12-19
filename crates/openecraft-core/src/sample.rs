@@ -26,7 +26,7 @@ mod site;
 mod star_delta;
 mod workflow;
 
-pub use bench::{big_page_project, bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES};
+pub use bench::{big_page_project, bench_project, structured_bench_project, BENCH_SEED, BENCH_SIZES, BIG_PAGE_ENTITIES};
 
 /// An example project of the gallery.
 pub struct Example {
@@ -261,14 +261,6 @@ impl Pg<'_> {
         self
     }
 
-    /// The side of the texts of the interruption point placed last.
-    pub(crate) fn side(&mut self, side: TextSide) -> &mut Self {
-        if let Some(s) = self.prj.pages[self.page].symbols.last_mut() {
-            s.text_side = side;
-        }
-        self
-    }
-
     /// The tag block of the symbol placed last at `(dx, dy)` from it, placed by hand.
     pub(crate) fn tag_at(&mut self, dx: f32, dy: f32) -> &mut Self {
         if let Some(s) = self.prj.pages[self.page].symbols.last_mut() {
@@ -390,7 +382,7 @@ pub fn demo_project() -> Project {
     let mut g = Pg { prj: &mut prj, page };
     g.sym("intr", 20.0, 24.0, 1, "", "24V", "").w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
-    g.sym("estop", 40.0, 40.0, 0, "-S1", "", "Emergency stop").w(40.0, 24.0, 40.0, 36.0);
+    g.sym("estop", 40.0, 40.0, 0, "-S1", "", "Emergency stop").tag_at(4.0, -3.0).w(40.0, 24.0, 40.0, 36.0);
     g.sym("pb_nc", 40.0, 56.0, 0, "-S2", "", "Stop").w(40.0, 44.0, 40.0, 52.0);
     g.sym("pb_no", 40.0, 76.0, 0, "-S3", "", "Start").w(40.0, 60.0, 40.0, 72.0);
     g.sym("no", 64.0, 76.0, 0, "-K1", "", "").pins(&["13", "14"]);

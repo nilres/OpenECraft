@@ -1,6 +1,7 @@
 # English<TAB>Nederlands – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(willekeurig)
 (missing main function)	(hoofdfunctie ontbreekt)
+(no part)	(geen artikel)
 // branch not to scale	// aftakking niet op schaal
 1 · First circuit: push buttons and lamps	1 · Eerste stroomkring: drukknoppen en signaallampen
 10 · Pump room	10 · Pompruimte
@@ -56,6 +57,11 @@ A section number must not be empty or contain a dot	Een sectienummer mag niet le
 A segment of the operation journal cannot be read and stays: {}	Een segment van het bewerkingsjournaal kan niet worden gelezen en blijft bewaard: {}
 A task area is at least 100 mm wide and deep	Een taakgebied is minstens 100 mm breed en diep
 A task area lies between the floor and the ceiling at {} mm	Een taakgebied ligt op {} mm tussen de vloer en het plafond
+A text of {} is closer than {} mm to a text of {}	Een tekst van {} staat dichter dan {} mm bij een tekst van {}
+A text of {} is {} mm high, less than the least height of {} mm	Een tekst van {} is {} mm hoog, minder dan de kleinste hoogte van {} mm
+A text of {} is {} mm high, less than {} mm	Een tekst van {} is {} mm hoog, minder dan {} mm
+A text of {} leaves the drawing area	Een tekst van {} valt buiten het tekengebied
+A text of {} runs into the title block	Een tekst van {} loopt in het titelblok
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor in beide draairichtingen met vergrendelde magneetschakelaars: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Een draaistroommotor die in ster start en in driehoek draait: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optionele rapportpagina's
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Een direct ingeschakelde draaistroommotor: hoofd- en stuurstroomkring gedimensioneerd op basis van het motorvermogen, optioneel klemmenplan, verbindingslijst, apparatenlijst en stuklijst
@@ -179,6 +185,7 @@ Bodies kept of imported 3D models with several	Behouden lichamen van geïmportee
 Bonding conductor {} refers to the unknown bonding point {}	Vereffeningsleider {} verwijst naar het onbekende aansluitpunt {}
 Bonding conductor {} – {} has no cross-section	Vereffeningsleider {} – {} heeft geen doorsnede
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vereffeningsleider {} – {} heeft {} mm², minimaal {} mm² is vereist
+Bonding {}	Potentiaalvereffening {}
 Both ends	Beide uiteinden
 Bounce time	Dendertijd
 Brake (electromagnetic)	Rem (elektromagnetisch)
@@ -200,6 +207,7 @@ Building 1	Gebouw 1
 Buildings, levels and shafts	Gebouwen, verdiepingen en schachten
 Bundle	Bundel
 Bundle list	Bundellijst
+Bundle {}	Bundel {}
 Bundle Ø {} mm	Bundel-Ø {} mm
 Buried	Ondergronds
 Bus address	Busadres
@@ -311,6 +319,7 @@ Circular milling	Circulair frezen
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen van de uitgave van 2019 naar de inherente functie: -KF1 relais, -QA1 magneetschakelaar, -SJ1 drukknop
 Classroom	Klaslokaal
 Clear sky	Heldere hemel
+Clearance between the texts on the pages	Ruimte tussen de teksten op de pagina's
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Clientnummer {} staat aan deze kant op naam van computer {} en aan de andere kant op naam van computer {}: een kopie van een van die twee branches moet resolve_client_clash uitvoeren vóór de merge
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Clientnummer {} van deze werkkopie is opgegeven bij het oplossen van een conflict: open het project opnieuw
 Clip / snap-on	Klem / klik
@@ -696,6 +705,7 @@ Ferrule from	Adereindhuls van
 Ferrule to	Adereindhuls naar
 Ferrule {} mm² {}	Adereindhuls {} mm² {}
 Field cable routing	Tracering van veldkabels
+Field cable {}	Veldkabel {}
 Field cable {} cannot be routed from {} to {}	Veldkabel {} kan niet worden gelegd van {} naar {}
 Field cable {}: {} is not placed in the plant layout	Veldkabel {}: {} is niet geplaatst in de installatielay-out
 Field devices	Veldapparaten
@@ -1034,6 +1044,7 @@ Latitude is within ±90° and longitude within ±180°	De breedtegraad ligt binn
 Lead time (days)	Levertijd (dagen)
 Leakage current	Lekstroom
 Leakage line	Lekolieleiding
+Least height of the texts on the pages	Kleinste hoogte van de teksten op de pagina's
 Left door leaf	Linkerdeurvleugel
 Left door leaf (front view)	Linkerdeurvleugel (vooraanzicht)
 Left side panel	Linkerzijwand
@@ -1172,6 +1183,7 @@ Minimum ambient temperature	Minimale omgevingstemperatuur
 Minimum bending radius	Minimale buigradius
 Minimum clearance	Minimale afstand
 Minimum conductor cross-section	Minimale aderdoorsnede
+Minimum height of the texts on the pages	Minimale hoogte van de teksten op de pagina's
 Minimum operating temperature	Minimale bedrijfstemperatuur
 Minute	Minuut
 Mirror contacts	Spiegelcontacten
@@ -1261,6 +1273,7 @@ Names building level {}, which the files do not have	Noemt verdieping {}, die de
 Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
 Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
+Names snapshot {}, which the files do not have	Noemt snapshot {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
 Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Net {}	Net {}
@@ -1293,6 +1306,7 @@ No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
 No reference drawing {} on the page	Geen referentietekening {} op de pagina
 No report block at or below {}	Geen rapportblok op of onder {}
+No revision style with the ID {}	Geen revisiestijl met ID {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
@@ -1835,6 +1849,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Ruimtes en armaturen voor DIALux
 Rooms and luminaires for DIALux and Relux (STF)	Ruimtes en armaturen voor DIALux en Relux (STF)
 Rooms without a level	Ruimtes zonder niveau
 Round punch	Ronde stempel
+Route {}	Route {}
 Route {} has no control point {}	Route {} heeft geen steunpunt {}
 Routing list (3D)	Routeringslijst (3D)
 Row {} not found	Rij {} niet gevonden
@@ -2044,6 +2059,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Rechtdoor
 Strain relief	Trekontlasting
 Stretched	Uitgerekt
 Strip (mm)	Strippen (mm)
+Strip element {}	Klemmenstrookelement {}
+Strip elements	Klemmenstrookelementen
 Strip {} already has {} spare terminals	Klemmenstrook {} heeft al {} reserveklemmen
 Stripping from (mm)	Strippen van (mm)
 Stripping to (mm)	Strippen naar (mm)
@@ -2141,6 +2158,7 @@ Terminal of the motor circuit	Klem van de motorstroomkring
 Terminal parts	Artikelen draadeinden
 Terminal strip data of {} without terminals	Klemmenstrookgegevens van {} zonder klemmen
 Terminal strip overview	Overzicht klemmenstroken
+Terminal strip {}	Klemmenstrook {}
 Terminal strips and PLC addresses	Klemmenstroken en PLC-adressen
 Terminal {}	Klem {}
 Terminal, square (CH)	Klem, vierkant (CH)
@@ -2148,6 +2166,7 @@ Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Tessellation quality of imported 3D models	Tesselatiekwaliteit van geïmporteerde 3D-modellen
 Text file	Tekstbestand
+Text sizes are heights of the capitals (ISO 3098)	Tekstgrootten zijn hoogten van de hoofdletters (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Teksten van extra plaatsingen verwijderd, omdat hun functies andere hebben: {}
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
@@ -2764,6 +2783,7 @@ yellow	geel
 {} stands outside the plot boundary	{} staat buiten de perceelgrens
 {} symbols, {} wires, {} texts / graphics	{} symbolen, {} draden, {} teksten / grafieken
 {} takes a colour written #rrggbb, not {}	{} neemt een kleur geschreven als #rrggbb, niet {}
+{} takes a number from {} to {}	{} neemt een getal van {} tot {}
 {} takes a whole number from {} to {}	{} neemt een geheel getal van {} tot {}
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}

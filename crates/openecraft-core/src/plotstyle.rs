@@ -136,13 +136,7 @@ fn color_of(value: &str) -> Option<[u8; 3]> {
     }
 }
 
-pub use crate::graphics::aci_rgb;
-
-/// The AutoCAD colour index nearest to a colour (1 … 255).
-pub fn aci_of(rgb: [u8; 3]) -> u8 {
-    let d = |c: [u8; 3]| (0..3).map(|i| (c[i] as i32 - rgb[i] as i32).pow(2)).sum::<i32>();
-    (1..=255u8).min_by_key(|n| d(aci_rgb(*n))).unwrap_or(7)
-}
+pub use crate::graphics::{aci_of, aci_rgb};
 
 /// The colour an ink is drawn in.
 pub fn ink_rgb(ink: Ink) -> [u8; 3] {

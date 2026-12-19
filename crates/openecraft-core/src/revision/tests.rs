@@ -499,3 +499,28 @@ fn the_binding_of_a_definition_point_is_no_change() {
     assert!(compare(&old, &prj.pages).is_empty());
     release(&mut prj, 1, false).unwrap();
 }
+
+#[test]
+fn changes_since_an_older_revision_include_those_since_the_last() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    prj.pages[1].symbols[0].function_text = "since A".into();
+    create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    prj.pages[2].texts.push(crate::model::TextItem { id: 99_999, text: "since B".into(), ..Default::default() });
+    assert_eq!(by_name(&prj, "A"), Some(0));
+    assert_eq!(pending(&prj), pending_since(&prj, 1));
+    let since_b: Vec<(u64, u64)> = pending_since(&prj, 1).iter().flat_map(|pc| pc.changes.iter().map(|c| (pc.page_id, c.id))).collect();
+    let since_a: Vec<(u64, u64)> = pending_since(&prj, 0).iter().flat_map(|pc| pc.changes.iter().map(|c| (pc.page_id, c.id))).collect();
+    assert!(since_b.iter().all(|c| since_a.contains(c)), "{since_b:?} in {since_a:?}");
+    assert!(since_a.len() > since_b.len());
+    assert!(overview_since(&prj, 0).len() > overview(&prj).len());
+    assert!(pending_since(&prj, 9).is_empty());
+}
+
+#[test]
+fn a_release_names_its_baseline() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    assert_eq!(prj.baselines[0].revision, "A");
+    assert!(crate::compare::release_baseline(&prj, 0).is_some_and(|b| *crate::properties::pages_with_rows(&b.project.0) == *prj.revisions[0].pages.0));
+}

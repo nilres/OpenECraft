@@ -21,6 +21,9 @@ pub struct PlaceCtx {
     pub last_plc: HashMap<String, String>,
     pub plc_article: Option<String>,
     pub last_plug: Option<String>,
+    /// The tag was given (a tag typed for the insert, the command's `tag`): it wins over the
+    /// search direction.
+    pub tag_given: bool,
 }
 
 impl PlaceCtx {
@@ -221,6 +224,69 @@ pub fn letters(n: usize) -> String {
     String::from_utf8(out).unwrap_or_default()
 }
 
+/// The key of a page's own search direction; none: the project's setting `project.search_direction`.
+pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
+
+/// The direction in which a new terminal or a function without a tag of its own looks for the
+/// strip or tag it adopts (F08.10, F04.4): the page's, else the project's setting, as a step
+/// on the page (y down). `None` while neither names one: it joins the one placed last.
+pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
+    let own = prj.pages.get(page).and_then(|p| p.values.get(PAGE_SEARCH_DIRECTION)).filter(|v| !v.is_empty()).cloned();
+    // The setting resolved through its levels (`settings::SEARCH_DIRECTION`).
+    let value = own.unwrap_or_else(|| crate::properties::get(prj, &crate::properties::Object::Project, "project.search_direction"));
+    match value.to_ascii_lowercase().as_str() {
+        "left" => Some(crate::geom::p(-1.0, 0.0)),
+        "right" => Some(crate::geom::p(1.0, 0.0)),
+        "up" => Some(crate::geom::p(0.0, -1.0)),
+        "down" => Some(crate::geom::p(0.0, 1.0)),
+        _ => None,
+    }
+}
+
+/// Functions that adopt a strip or tag, grouped: terminals join strips, plug pins plugs,
+/// the others devices.
+fn adoption_group(f: Func) -> Option<u8> {
+    match f {
+        Func::Terminal => Some(0),
+        Func::Plug(_) => Some(1),
+        Func::Main { .. } | Func::Aux(_) | Func::Overview | Func::Auxiliary | Func::Connection => Some(2),
+        _ => None,
+    }
+}
+
+/// The tag a function of `def` placed at `pos` adopts: that of the nearest function of its
+/// group and letter on the page whose outline the search direction from `pos` meets. `None`
+/// without a search direction; `Some(None)` when none lies that way (a new strip or device).
+pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<Option<String>> {
+    let group = adoption_group(def.func).filter(|_| !matches!(def.func, Func::Main { .. }))?;
+    let dir = search_direction(prj, page)?;
+    let letter = crate::letter_codes::letter(prj, def);
+    let found = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).filter_map(|s| {
+        let d = prj.symbol(&s.sym)?;
+        let b = s.bounds(&d);
+        let distance = (s.pos.x - pos.x) * dir.x + (s.pos.y - pos.y) * dir.y;
+        let across = if dir.x != 0.0 { (b.min.y..=b.max.y).contains(&pos.y) } else { (b.min.x..=b.max.x).contains(&pos.x) };
+        (across && distance > 1e-3 && adoption_group(d.func) == Some(group) && crate::letter_codes::letter(prj, &d) == letter).then_some((distance, &s.tag))
+    });
+    Some(found.min_by(|a, b| a.0.total_cmp(&b.0)).map(|(_, tag)| tag.clone()))
+}
+
+/// The tag a function shows while it hangs on the cursor: the one it adopts in the search
+/// direction, or `-X?` (its letter) where it starts a new strip or device. `None` without a
+/// search direction or for a function that adopts nothing.
+pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
+    let adopted = adopted_tag(prj, page, def, pos)?;
+    // A connection point in a device box takes the device of the box, as `new_symbol` gives it.
+    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| def.func == Func::Connection) {
+        return Some(tag);
+    }
+    Some(adopted.unwrap_or_else(|| {
+        let letter = crate::letter_codes::letter(prj, def);
+        let letter = if letter.is_empty() && def.func == Func::Terminal { "X".to_string() } else { letter };
+        format!("{}-{letter}?", crate::structure::scope(&prj.pages[page], pos).structure())
+    }))
+}
+
 /// Placement defaults without allocating an ID or changing the project.
 pub fn symbol_preview(prj: &Project, def: &SymbolDef) -> SymbolInst {
     let mut s = SymbolInst {
@@ -243,6 +309,9 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     let letter = crate::letter_codes::letter(prj, def);
     let letter = letter.as_str();
     let new_tag = |prj: &mut Project| prj.allocate_device_tag(Some((page, pos)), &structure, letter);
+    // With a search direction the strip or device found that way, not the one placed last.
+    let adopted = if ctx.tag_given { None } else { adopted_tag(prj, page, def, pos) };
+    let last = |placed: Option<&String>| adopted.clone().unwrap_or_else(|| placed.cloned());
     let mut s = SymbolInst {
         id: prj.new_id(),
         pos,
@@ -256,22 +325,22 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
     }
     match def.func {
         Func::Main { .. } => s.set_tag(new_tag(prj)),
-        Func::Overview | Func::Auxiliary => s.set_tag(ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| new_tag(prj))),
+        Func::Overview | Func::Auxiliary => s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj))),
         Func::Aux(kind) => {
-            s.set_tag(ctx.last_main.get(def.letter).cloned().unwrap_or_else(|| new_tag(prj)));
+            s.set_tag(last(ctx.last_main.get(def.letter)).unwrap_or_else(|| new_tag(prj)));
             if def.auto_number {
                 s.pins = next_contact_pins(prj, &s.tag, kind, None);
             }
         }
         Func::Terminal => {
             let letter = if letter.is_empty() { "X" } else { letter };
-            s.set_tag(ctx.last_strip.clone().unwrap_or_else(|| prj.allocate_device_tag(Some((page, pos)), &structure, letter)));
+            s.set_tag(last(ctx.last_strip.as_ref()).unwrap_or_else(|| prj.allocate_device_tag(Some((page, pos)), &structure, letter)));
             if def.default_label.chars().all(|c| c.is_ascii_digit()) {
                 s.label = next_terminal(prj, &s.tag);
             }
         }
         Func::Plug(kind) => {
-            s.set_tag(ctx.last_plug.clone().unwrap_or_else(|| new_tag(prj)));
+            s.set_tag(last(ctx.last_plug.as_ref()).unwrap_or_else(|| new_tag(prj)));
             s.label = next_plug_pin(prj, &s.tag, kind);
         }
         Func::Plc => {
@@ -295,7 +364,7 @@ pub fn new_symbol(prj: &mut Project, page: usize, ctx: &PlaceCtx, def: &SymbolDe
         }
         Func::Connection => {
             s.set_tag(crate::device_boxes::tag_at(prj, page, pos)
-                .or_else(|| ctx.last_main.get(def.letter).cloned())
+                .or_else(|| last(ctx.last_main.get(def.letter)))
                 .unwrap_or_else(|| new_tag(prj)));
             if s.pins.len() == 1 {
                 s.pins[0] = crate::device_boxes::designation_at(prj, page, pos, &s.tag);
@@ -488,8 +557,10 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// the old one. A function definition the new symbol does not fit is cleared (an unknown
 /// one is kept). Potentials, interruption points, junctions and graphics are only
 /// exchanged with symbols of their own kind (their designation names nets); device
-/// boxes are drawn to their size and are not exchanged.
-pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<(), String> {
+/// boxes are drawn to their size and are not exchanged. The connection points keep their
+/// stable numbers and logic attributes with their designations (`openecraft_model::points`); returns
+/// the numbers and designations of the points the new symbol lacks.
+pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let symbols = prj.symbol_table();
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
@@ -498,7 +569,7 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         _ => crate::symlib::scaled_key(key, crate::symlib::scale_of(&s.sym).1),
     };
     if s.sym == key {
-        return Ok(());
+        return Ok(Vec::new());
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
@@ -517,14 +588,22 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         .collect();
     let pg = &mut prj.pages[page];
     follow_points(pg, &moves);
-    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(()) };
+    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(Vec::new()) };
     s.sym = key;
+    // A further placement has the points of its function, which keeps them.
+    let dropped: Vec<(u32, String)> = match s.is_placement() {
+        true => Vec::new(),
+        false => {
+            let designations: Vec<String> = (new.pins.len()..old.pins.len()).map(|pin| s.point_value(&old, pin, "designation").unwrap_or_default()).collect();
+            s.fit_points(new.pins.len()).into_iter().zip(designations).collect()
+        }
+    };
     s.pins.truncate(new.pins.len());
     s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
     s.pin_placements.truncate(new.pins.len());
     s.pin_ends.retain(|pin, _| *pin < new.pins.len());
     drop_misfits(prj, page, id);
-    Ok(())
+    Ok(dropped)
 }
 
 /// Drops what the symbol `id` of page `page` cannot hold of the data of the function it took: PLC channels it lacks, the
@@ -1078,38 +1157,13 @@ fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     crate::plc_hw::next_address(prj, card, input, analog.is_some())
 }
 
-/// Designations of the symbols of `tag` that were there before the paste.
-fn labels_before(prj: &Project, tag: &str, pasted: &BTreeSet<u64>) -> Vec<String> {
-    let mut v: Vec<String> = symbols_with_tag(prj, tag).filter(|s| !pasted.contains(&s.id)).map(|s| s.label.clone()).collect();
-    v.sort_by(|a, b| natural_cmp(a, b));
-    v.dedup();
-    v
-}
-
-/// The order of a strip or plug with pasted items `added` (in their order) after the
-/// ones it had: its stored order with the designations it did not list in the places
-/// they are shown at ([`manual_rank`]).
-fn merged_order(stored: &[String], before: Vec<String>, added: Vec<String>) -> Vec<String> {
-    let mut order = stored.to_vec();
-    order.extend(before.into_iter().filter(|l| !stored.contains(l)));
-    sort_manually(&mut order, stored, |l| l, |a, b| natural_cmp(a, b));
-    order.retain(|l| !added.contains(l));
-    order.extend(added);
-    order
-}
-
 /// Adds the data of a pasted strip: the order and levels of its terminals and its
 /// jumpers under new jumper numbers; spare terminals and accessories only to a new strip.
-fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool, pasted: &BTreeSet<u64>) {
-    let added: Vec<String> = data.order.iter().map(|l| label(l)).collect();
-    let before = labels_before(prj, tag, pasted);
+fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool) {
     let strip = prj.strips.entry(tag.to_string()).or_default();
     if new {
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
-    }
-    if !added.is_empty() {
-        strip.order = merged_order(&strip.order, before, added);
     }
     let last = strip.jumpers.values().chain(strip.jumper_kinds.keys()).copied().max().unwrap_or(0);
     let numbers: BTreeSet<u32> = data.jumpers.values().copied().collect();
@@ -1135,16 +1189,11 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
     let to = |tag: &str| pasted.tags.get(tag).cloned().unwrap_or_else(|| mapped(tag));
     for (tag, data) in &clip.strips {
         let to = to(tag);
-        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to), new_ids);
+        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to));
     }
-    for (tag, data) in &clip.plugs {
-        let added: Vec<String> = data.order.iter().map(|l| pasted.label(tag, l)).collect();
-        if !added.is_empty() {
-            let to = to(tag);
-            let before = labels_before(prj, &to, new_ids);
-            let plug = prj.plugs.entry(to).or_default();
-            plug.order = merged_order(&plug.order, before, added);
-        }
+    // The pasted terminals and pins come after those there, in the order of the clip.
+    for tag in pasted.tags.keys() {
+        crate::model::terminal_order::order_pasted(prj, &to(tag), new_ids);
     }
     for (tag, card) in &clip.plc_cards {
         let to = to(tag);
@@ -1187,6 +1236,16 @@ pub struct Pasted {
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     let clip = &*with_main_functions(prj, clip);
+    // An older clip or macro holds the order of its strips and plugs by designation.
+    let upgraded;
+    let clip = if clip.has_legacy_order() {
+        let mut c = clip.clone();
+        c.upgrade_terminal_order(prj);
+        upgraded = c;
+        &upgraded
+    } else {
+        clip
+    };
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
     let b = clip.bounds();
