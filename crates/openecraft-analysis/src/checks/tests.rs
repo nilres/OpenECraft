@@ -1084,3 +1084,19 @@ fn connection_points_used_by_two_functions_of_a_device_are_reported() {
     assert_eq!(found.iter().map(Issue::message).collect::<Vec<_>>(), ["-F1: main function placed 2 times"]);
     assert_eq!(found[0].fix.as_ref().map(|f| f.command.as_str()), Some("link_placement"), "the same quick fix");
 }
+
+#[test]
+fn two_kinds_of_contact_with_the_same_connection_points_get_no_quick_fix() {
+    let mut prj = demo_project();
+    let contact = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.sym == "no" && s.pins == ["13", "14"]).unwrap().clone();
+    let other = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && prj.analysed(p) && !p.symbols.iter().any(|s| s.tag == contact.tag)).unwrap();
+    // A normally closed contact with the designations of the normally open one: no pair cross-reference, no further placement.
+    let nc = SymbolInst { id: prj.new_id(), sym: "nc".into(), pos: openecraft_core::geom::p(380.0, 60.0), ..contact.clone() };
+    prj.pages[other].symbols.push(nc.clone());
+    let idx = openecraft_core::index::Index::build(&prj);
+    let nl = openecraft_core::netlist::Netlist::build(&prj, true);
+    let found: Vec<Issue> = check(&prj, &idx, &nl).into_iter().filter(|i| i.message().contains("connection points 13/14")).collect();
+    assert_eq!(found.len(), 1, "{:?}", found.iter().map(Issue::message).collect::<Vec<_>>());
+    assert!(found[0].fix.is_none(), "link_placement refuses it: {:?}", found[0].fix);
+    assert!(!openecraft_core::placements::can_link(&prj, nc.id, contact.id) && !openecraft_core::placements::can_link(&prj, contact.id, nc.id));
+}

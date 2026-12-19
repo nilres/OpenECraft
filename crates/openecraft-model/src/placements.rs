@@ -305,11 +305,9 @@ pub fn exchange(prj: &mut Project, from: u64, to: u64) {
 /// Makes the symbol `placement` a further placement of `function`, or with 0 a function of its
 /// own that keeps what it showed. A text the symbol has goes to a function without one.
 pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), String> {
-    let missing = |id: u64| tr_fmt!("No symbol with id {}", id);
     let (page, s) = prj.placed_symbol(placement).ok_or_else(|| missing(placement))?;
-    let released = |pages: &[usize]| Some(Refusal::of(prj, pages.iter().map(|i| prj.pages[*i].id))).filter(|r| !r.is_empty()).map(|r| r.refuse());
     if function == 0 {
-        if let Some(refusal) = released(&[page]) {
+        if let Some(refusal) = released(prj, &[page]) {
             return Err(refusal);
         }
         let Some(from) = prj.function_place(s).map(|(_, f)| f.clone()) else {
@@ -327,6 +325,37 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         }
         return Ok(());
     }
+    linkable(prj, placement, function)?;
+    let text = s.function_text.clone();
+    if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
+        f.function_text = text;
+    }
+    // Its own values would be hidden, and come back when it becomes a function again.
+    prj.property_rows.remove_where(|o| o == placement);
+    if let Some(s) = symbol_mut(prj, placement) {
+        take_data(s, &SymbolInst::default());
+        s.function = function;
+    }
+    Ok(())
+}
+
+/// Whether [`link`] makes the symbol `placement` a further placement of `function` (not 0) without a refusal.
+pub fn can_link(prj: &Project, placement: u64, function: u64) -> bool {
+    function != 0 && linkable(prj, placement, function).is_ok()
+}
+
+fn missing(id: u64) -> String {
+    tr_fmt!("No symbol with id {}", id)
+}
+
+/// The refusal of a change of the pages `pages` where one of them is released.
+fn released(prj: &Project, pages: &[usize]) -> Option<String> {
+    Some(Refusal::of(prj, pages.iter().map(|i| prj.pages[*i].id))).filter(|r| !r.is_empty()).map(|r| r.refuse())
+}
+
+/// Why [`link`] refuses to make `placement` a further placement of `function` (not 0).
+fn linkable(prj: &Project, placement: u64, function: u64) -> Result<(), String> {
+    let (page, s) = prj.placed_symbol(placement).ok_or_else(|| missing(placement))?;
     let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
     let pair = can_be_pair(prj, page, s, target_page, f);
     if !pair && !can_be_placement(prj, page, &s.sym) {
@@ -354,20 +383,7 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
     }
     // The function's page changes only when it takes the text.
     let takes_text = f.function_text.is_empty() && !s.function_text.is_empty();
-    if let Some(refusal) = released(&[page, if takes_text { target_page } else { page }]) {
-        return Err(refusal);
-    }
-    let text = s.function_text.clone();
-    if let Some(f) = symbol_mut(prj, function).filter(|f| f.function_text.is_empty()) {
-        f.function_text = text;
-    }
-    // Its own values would be hidden, and come back when it becomes a function again.
-    prj.property_rows.remove_where(|o| o == placement);
-    if let Some(s) = symbol_mut(prj, placement) {
-        take_data(s, &SymbolInst::default());
-        s.function = function;
-    }
-    Ok(())
+    released(prj, &[page, if takes_text { target_page } else { page }]).map_or(Ok(()), Err)
 }
 
 // --------------------------------------------- placements follow their function

@@ -604,19 +604,15 @@ fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]
 }
 
 /// The quick fix of a function drawn twice, `first` and `second` (page, id): the second drawing becomes a further
-/// placement of the first (`link_placement`), drawn in multi-line its pair cross-reference; the first when only the
-/// second is wired. None when both are wired: a pair cross-reference has no wires.
+/// placement of the first (`link_placement`), drawn in multi-line its pair cross-reference; the first when only that
+/// way round `link_placement` takes it (the second is wired). None when it takes neither, as for two kinds of contact
+/// with the same connection points or two wired drawings.
 fn link_fix(prj: &Project, first: (usize, u64), second: (usize, u64)) -> Option<openecraft_core::issue::Fix> {
-    use openecraft_core::placements::{can_be_pair, wired_points};
+    use openecraft_core::placements::{can_be_pair, can_link};
     let symbol = |(page, id): (usize, u64)| prj.pages[page].symbols.iter().find(|s| s.id == id);
     let (a, b) = (symbol(first)?, symbol(second)?);
     let pair = can_be_pair(prj, second.0, b, first.0, a);
-    let wired = |(page, _): (usize, u64), s: &SymbolInst| pair && !wired_points(prj, page, s).is_empty();
-    let ((page, id), (at, function)) = match (wired(first, a), wired(second, b)) {
-        (_, false) => (second, first),
-        (false, true) => (first, second),
-        (true, true) => return None,
-    };
+    let ((page, id), (at, function)) = [(second, first), (first, second)].into_iter().find(|((_, id), (_, f))| can_link(prj, *id, *f))?;
     let text = if pair { tr_const!("Make the drawing on page {} a pair cross-reference of the function on page {}") } else { tr_const!("Make the drawing on page {} a further placement of the function on page {}") };
     let text = openecraft_core::issue::IssueText::Template { key: text, args: vec![prj.pages[page].name.clone(), prj.pages[at].name.clone()] };
     Some(openecraft_core::issue::Fix::with_ids(text, "link_placement", &[("id", id), ("function", function)]))
