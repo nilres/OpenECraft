@@ -560,17 +560,14 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         .collect()
 }
 
-/// Several main functions of one device are its poles or channels drawn one by one
-/// (a fuse holder per pole, a surge arrester per conductor, the fuses of a fuse
-/// block): all of one kind, which its parts provide as often as they are placed.
-/// The main functions of a device without those its accessories provide: the
-/// undervoltage release and the motor operator of a circuit breaker are coils drawn
-/// on their own, not a second circuit breaker.
+/// A function of a device: page, symbol id and whether it is a main function.
+type FunctionAt = (usize, u64, bool);
+
 /// Connection point designations of a device that two or more of its functions drawn the same way
 /// (multi-line, single-line, …) use (EPLAN E-15-040): one message per set of functions, at the last of
 /// them. Functions that are all main functions are left to "main function placed {} times".
 fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc], auxs: &[openecraft_core::index::Loc]) -> Vec<Issue> {
-    let mut users: BTreeMap<(&str, &str), Vec<(usize, u64, bool)>> = BTreeMap::new();
+    let mut users: BTreeMap<(&str, &str), Vec<FunctionAt>> = BTreeMap::new();
     for (l, main) in mains.iter().map(|l| (l, true)).chain(auxs.iter().map(|l| (l, false))) {
         let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
         let ty = openecraft_core::representation::symbol_type(prj, l.page, &s.sym).key;
@@ -581,7 +578,7 @@ fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]
             }
         }
     }
-    let mut sets: BTreeMap<Vec<(usize, u64, bool)>, Vec<&str>> = BTreeMap::new();
+    let mut sets: BTreeMap<Vec<FunctionAt>, Vec<&str>> = BTreeMap::new();
     for ((_, pin), mut at) in users.into_iter().filter(|(_, at)| at.len() > 1) {
         at.sort();
         sets.entry(at).or_default().push(pin);
@@ -624,6 +621,12 @@ fn link_fix(prj: &Project, first: (usize, u64), second: (usize, u64)) -> Option<
     })
 }
 
+/// Several main functions of one device are its poles or channels drawn one by one
+/// (a fuse holder per pole, a surge arrester per conductor, the fuses of a fuse
+/// block): all of one kind, which its parts provide as often as they are placed.
+/// The main functions of a device without those its accessories provide: the
+/// undervoltage release and the motor operator of a circuit breaker are coils drawn
+/// on their own, not a second circuit breaker.
 fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]) -> Vec<openecraft_core::index::Loc> {
     let mut spare: HashMap<openecraft_core::parts::FnKind, usize> = HashMap::new();
     let refs = prj.devices.get(tag).map(|d| d.parts.as_slice()).unwrap_or_default();

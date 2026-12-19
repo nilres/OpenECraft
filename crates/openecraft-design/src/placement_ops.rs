@@ -159,7 +159,7 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
         return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", s.tag, prj.pages[page].name));
     }
     // A multi-line symbol is a placement on an overview page, or a pair cross-reference on a page the evaluation reads.
-    let pair = || prj.placed_symbol(function).is_some_and(|(at, f)| placements::can_be_pair(prj, page, s, at, f));
+    let pair = || drawn(prj, function).is_ok_and(|(at, f, _)| placements::can_be_pair(prj, page, s, at, f));
     if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) && !pair() {
         return Err(placements::no_placement(&s.tag));
     }
