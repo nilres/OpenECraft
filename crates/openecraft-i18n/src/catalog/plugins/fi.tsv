@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Mihi
 Which line the position is on: top (first), middle or bottom (last)	Millä rivillä sijainti on: top (ensimmäinen), middle tai bottom (viimeinen)
 Who accepted it	Kuka sen hyväksyi
 Whole words only	Vain kokonaiset sanat
-Why the message is accepted	Miksi ilmoitus on hyväksytty
 Width in mm	Leveys millimetreinä
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Kirjainten leveys suhteessa niiden tavalliseen leveyteen, 0,1 … 10 (0,8: kapea teksti; oletus 1)
 Width of the path in mm (default 50)	Polun leveys millimetreinä (oletus 50)

@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Hova
 Which line the position is on: top (first), middle or bottom (last)	Melyik sor van a pozíción: top (első), middle vagy bottom (utolsó)
 Who accepted it	Ki fogadta el
 Whole words only	Csak teljes szavak
-Why the message is accepted	Miért fogadták el az üzenetet
 Width in mm	Szélesség mm-ben
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	A betűk szélessége a szokásos szélességükhöz képest, 0,1 … 10 (0,8: keskeny írás; alapértelmezett 1)
 Width of the path in mm (default 50)	Az út szélessége mm-ben (alapértelmezés: 50)

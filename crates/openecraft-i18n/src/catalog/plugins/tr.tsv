@@ -1628,7 +1628,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Nokt
 Which line the position is on: top (first), middle or bottom (last)	Konumun hangi satırda olduğu: top (ilk), middle veya bottom (son)
 Who accepted it	Kabul eden kişi
 Whole words only	Yalnızca tam sözcükler
-Why the message is accepted	Mesajın neden kabul edildiği
 Width in mm	mm cinsinden genişlik
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Harflerin olağan genişliklerine göre genişliği, 0,1 … 10 (0,8: dar yazı; varsayılan 1)
 Width of the path in mm (default 50)	mm cinsinden yolun genişliği (varsayılan 50)

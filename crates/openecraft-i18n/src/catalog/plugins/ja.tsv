@@ -1610,7 +1610,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	点�
 Which line the position is on: top (first), middle or bottom (last)	位置に合わせる行: top (先頭行)、middle または bottom (最終行)
 Who accepted it	承認者
 Whole words only	単語単位のみ
-Why the message is accepted	メッセージを承認する理由
 Width in mm	幅 (mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	通常の幅に対する文字の幅、0.1 … 10（0.8：細い文字。既定 1）
 Width of the path in mm (default 50)	経路の幅 (mm、既定値 50)

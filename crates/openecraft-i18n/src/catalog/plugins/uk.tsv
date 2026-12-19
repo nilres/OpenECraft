@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Ку
 Which line the position is on: top (first), middle or bottom (last)	На якому рядку розташована позиція: top (перший), middle або bottom (останній)
 Who accepted it	Хто його прийняв
 Whole words only	Лише цілі слова
-Why the message is accepted	Чому повідомлення прийнято
 Width in mm	Ширина в мм
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Ширина літер відносно їхньої звичайної ширини, 0,1 … 10 (0,8: вузький шрифт; за замовчуванням 1)
 Width of the path in mm (default 50)	Ширина траси в мм (за замовчуванням 50)

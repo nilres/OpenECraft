@@ -225,7 +225,12 @@ occurrence. Right click a message in the Messages pane to accept it as checked (
 and not counted until it changes), to change the level of its kind (error, warning,
 note, off) or to switch its check off; the settings (⚙) list the checks, changed
 levels and accepted messages (with note, user, date and whether they are still
-reported). The tab filters by level, page and text and exports the messages as CSV.
+reported). *Accept with a reason* in the same menu records why; the hover of an accepted
+message tells who accepted it, when and why. An accepted message stays accepted while its
+check finds it about the same objects, also after a rename; with *Show accepted messages
+again when their text changes* in the settings it comes back as open once it says something
+else (a device or pin renamed, a value changed), and its hover tells what it said.
+The tab filters by level, page and text and exports the messages as CSV.
 The settings are stored with the project; the checks switched off and the changed
 levels are exchanged as a **check scheme** file (JSON) between projects. A check scheme
 is a library item of the project: per check whether it runs, the level of its messages and
@@ -236,7 +241,7 @@ scheme it uses by its ID, so a rename changes nothing else; a scheme copied from
 library keeps its ID and the level it came from (`company` or a standard), and a library sync
 matches it by that ID. Commands:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
-`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
 

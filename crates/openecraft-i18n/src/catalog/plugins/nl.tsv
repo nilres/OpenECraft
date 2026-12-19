@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Waar
 Which line the position is on: top (first), middle or bottom (last)	Op welke regel de positie ligt: top (eerste), middle of bottom (laatste)
 Who accepted it	Wie de melding heeft geaccepteerd
 Whole words only	Alleen hele woorden
-Why the message is accepted	Waarom de melding is geaccepteerd
 Width in mm	Breedte in mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Breedte van de letters ten opzichte van hun gewone breedte, 0,1 … 10 (0,8: smalle letters; standaard 1)
 Width of the path in mm (default 50)	Breedte van het pad in mm (standaard 50)

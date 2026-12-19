@@ -1628,7 +1628,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Dok�
 Which line the position is on: top (first), middle or bottom (last)	Wiersz, w którym znajduje się pozycja: top (pierwszy), middle lub bottom (ostatni)
 Who accepted it	Kto go zaakceptował
 Whole words only	Tylko całe wyrazy
-Why the message is accepted	Dlaczego komunikat został zaakceptowany
 Width in mm	Szerokość w mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Szerokość liter względem ich zwykłej szerokości, 0,1 … 10 (0,8: wąskie pismo; domyślnie 1)
 Width of the path in mm (default 50)	Szerokość ścieżki w mm (domyślnie 50)

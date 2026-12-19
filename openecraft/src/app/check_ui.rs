@@ -118,6 +118,7 @@ impl App {
             let csv = checks::issues_csv(&self.session.prj, &issues);
             self.export(ui.ctx(), "check.csv".into(), ("CSV", "csv"), csv);
         }
+        let mut reason = std::mem::take(&mut self.check_ui.reason);
         let st = &self.check_ui;
         let page = self.session.page;
         let filter = st.filter.to_lowercase();
@@ -198,7 +199,8 @@ impl App {
                         // The full text too: the column may be narrower than the message.
                         let layout = issue.target.is_none() && issue.check == "panel_layout";
                         let how = if issue.target.is_some() || layout { tr("Click to show, right click for more") } else { tr("Right click for more") };
-                        let r = r.on_hover_text(format!("{}\n\n{}", issue.message(), how));
+                        let accepted = acceptance_text(&prj.check_settings, issue).map(|t| format!("\n\n{t}")).unwrap_or_default();
+                        let r = r.on_hover_text(format!("{}{accepted}\n\n{}", issue.message(), how));
                         if r.clicked() {
                             if let Some((pg, id)) = issue.target {
                                 action = Some(Action::Jump(pg, id));
@@ -215,8 +217,19 @@ impl App {
                             }
                             let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
                             if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {
-                                action = Some(Action::Accept((*issue).clone(), !issue.accepted));
+                                action = Some(Action::Accept((*issue).clone(), !issue.accepted, String::new()));
                                 ui.close();
+                            }
+                            if !issue.accepted {
+                                ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Accept with a reason"), |ui| {
+                                    ui.add(egui::TextEdit::singleline(&mut reason).hint_text(tr("Why the message is accepted")).desired_width(240.0));
+                                    if ui.add_enabled(!reason.trim().is_empty(), egui::Button::new(tr("Accept as checked"))).clicked() {
+                                        action = Some(Action::Accept((*issue).clone(), true, reason.trim().to_string()));
+                                        ui.close();
+                                    }
+                                }))
+                                .response
+                                .on_disabled_hover_text(plugin_off());
                             }
                             ui.add_enabled_ui(on, |ui| ui.menu_button(tr("Level of this kind of message"), |ui| {
                                 for l in [Level::Error, Level::Warning, Level::Info, Level::Off] {
@@ -249,6 +262,7 @@ impl App {
                 ui.label(tr("✔ No problems found."));
             }
         });
+        self.check_ui.reason = std::mem::take(&mut reason);
         if let Some(c) = sort_by {
             let st = &mut self.check_ui;
             st.sort = if st.sort.0 == c { (c, !st.sort.1) } else { (c, false) };
@@ -257,9 +271,10 @@ impl App {
             Some(Action::Jump(pg, id)) => self.goto(pg, id),
             Some(Action::ShowLayout) => self.show_pane(crate::dock::Pane::LayoutView),
             Some(Action::Edit(step)) => self.check_edit(ui.ctx(), step),
-            Some(Action::Accept(issue, on)) => {
-                let step = Step::Accept { issue, on, user: self.user_name(), date: self.today() };
+            Some(Action::Accept(issue, on, note)) => {
+                let step = Step::Accept { issue, on, note, user: self.user_name(), date: self.today() };
                 self.check_edit(ui.ctx(), step);
+                self.check_ui.reason.clear();
             }
             Some(Action::Ask(issue)) => self.ask_about_issue(&issue),
             None => {}
@@ -326,6 +341,11 @@ impl App {
             });
             openecraft_ui::ui_kit::card(ui, |ui| {
                 egui::CollapsingHeader::new(RichText::new(tr_fmt!("Accepted messages ({})", s.accepted.len())).strong()).show(ui, |ui| {
+                    let mut reopen = s.reopen_changed;
+                    let hint = tr("Off: a message stays accepted while its check finds it about the same objects, also after a rename");
+                    if ui.add_enabled(commands, egui::Checkbox::new(&mut reopen, tr("Show accepted messages again when their text changes"))).on_hover_text(hint).on_disabled_hover_text(plugin_off()).changed() {
+                        step = Some(Step::ReopenChanged(reopen));
+                    }
                     let mut remove = None;
                     egui::ScrollArea::vertical().id_salt("accepted").max_height(220.0).show(ui, |ui| {
                         for (i, a) in s.accepted.iter_mut().enumerate() {

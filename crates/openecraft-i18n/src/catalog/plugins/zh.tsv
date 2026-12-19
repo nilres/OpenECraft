@@ -1610,7 +1610,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	点�
 Which line the position is on: top (first), middle or bottom (last)	位置所在的行：top（第一行）、middle 或 bottom（最后一行）
 Who accepted it	接受者
 Whole words only	仅全字匹配
-Why the message is accepted	接受该消息的原因
 Width in mm	宽度 (mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	字母宽度与常规宽度之比，0.1 … 10（0.8：紧凑字体；默认 1）
 Width of the path in mm (default 50)	路径宽度 (mm)（默认 50）

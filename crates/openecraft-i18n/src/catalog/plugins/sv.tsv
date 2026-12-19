@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Var 
 Which line the position is on: top (first), middle or bottom (last)	Vilken rad positionen gäller: top (första), middle eller bottom (sista)
 Who accepted it	Vem som godkände det
 Whole words only	Endast hela ord
-Why the message is accepted	Varför meddelandet godkänns
 Width in mm	Bredd i mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bokstävernas bredd i förhållande till deras vanliga bredd, 0,1 … 10 (0,8: smal text; standard 1)
 Width of the path in mm (default 50)	Vägens bredd i mm (standard 50)

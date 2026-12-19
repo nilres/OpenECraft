@@ -1610,7 +1610,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	건�
 Which line the position is on: top (first), middle or bottom (last)	위치가 놓이는 줄: top(첫 줄), middle 또는 bottom(마지막 줄)
 Who accepted it	승인한 사람
 Whole words only	단어 단위로만
-Why the message is accepted	메시지를 승인한 이유
 Width in mm	너비(mm)
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	평소 폭에 대한 글자의 폭, 0.1 … 10(0.8: 좁은 글자, 기본값 1)
 Width of the path in mm (default 50)	경로 너비(mm, 기본값 50)

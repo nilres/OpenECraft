@@ -919,6 +919,34 @@ fn an_accepted_finding_stays_accepted_after_its_device_is_renamed_and_moved() {
     assert!(after.iter().any(|i| i.message().contains("-K2")), "the messages name the device as it is now");
 }
 
+/// #1150: with `reopen_changed` an accepted message comes back as open once its text changes (the device renamed),
+/// and stays accepted while it says the same; switched off it stays accepted as before. The hover tells what it said.
+#[test]
+fn an_accepted_message_comes_back_when_its_text_changes_if_the_project_asks() {
+    let mut prj = Project::default();
+    prj.check_settings.reopen_changed = true;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let about = |prj: &Project| run_builtin(prj, &Analysis::build(prj)).into_iter().filter(|i| i.target.is_some_and(|t| t.1 == id) && i.key() == Some("{}: no part assigned")).collect::<Vec<_>>();
+    let found = about(&prj);
+    assert_eq!(found.len(), 1);
+    accept(&mut prj, &found[0], true, "fed from outside", "nils", "2026-12-19");
+    assert!(!prj.check_settings.accepted[0].content.is_empty(), "the acceptance records what the message said");
+    prj.pages[0].symbols[0].pos = openecraft_core::geom::P { x: 160.0, y: 120.0 };
+    assert!(about(&prj)[0].accepted, "moved: the message says the same");
+    prj.pages[0].symbols[0].tag = "-K2".into();
+    let renamed = about(&prj);
+    assert!(!renamed[0].accepted, "renamed: the message comes back");
+    let stored = prj.check_settings.acceptance_of(&renamed[0]).expect("the acceptance is still found by its key");
+    assert_eq!((stored.user.as_str(), stored.note.as_str()), ("nils", "fed from outside"));
+    prj.check_settings.reopen_changed = false;
+    assert!(about(&prj)[0].accepted, "switched off: the acceptance holds after the rename (2.34)");
+    // An acceptance of an earlier version knows no text: it holds.
+    prj.check_settings.reopen_changed = true;
+    prj.check_settings.accepted[0].content.clear();
+    assert!(about(&prj)[0].accepted);
+}
+
 /// The open ends of a wire are told apart by which end they are, not by their order: an accepted one stays accepted
 /// when the other end of its wire gets connected.
 #[test]

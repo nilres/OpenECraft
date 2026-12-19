@@ -1625,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Dove
 Which line the position is on: top (first), middle or bottom (last)	Riga su cui si trova la posizione: top (prima), middle o bottom (ultima)
 Who accepted it	Chi lo ha accettato
 Whole words only	Solo parole intere
-Why the message is accepted	Perché il messaggio viene accettato
 Width in mm	Larghezza in mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Larghezza delle lettere rispetto alla loro larghezza abituale, 0,1 … 10 (0,8: scrittura stretta; predefinito 1)
 Width of the path in mm (default 50)	Larghezza del percorso in mm (predefinito 50)

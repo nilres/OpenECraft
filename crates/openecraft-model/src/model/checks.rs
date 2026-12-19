@@ -55,6 +55,18 @@ pub struct Accepted {
     /// project is written in [`crate::model::NEWEST_FORMAT`].
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub keyed: bool,
+    /// What the message said when it was accepted (`Issue::content_key`); empty: not known. With
+    /// [`CheckSettings::reopen_changed`] a message that says something else now is open again.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub content: String,
+}
+
+impl Accepted {
+    /// The acceptance holds for `issue`, found with the key of this record: also when the message
+    /// says something else now, unless `reopen_changed` asks otherwise.
+    pub fn holds_for(&self, issue_content: &str, reopen_changed: bool) -> bool {
+        !reopen_changed || self.content.is_empty() || self.content == issue_content
+    }
 }
 
 /// The name of the scheme the checks switched off and the message levels of a project of an
@@ -160,11 +172,26 @@ pub struct CheckSettings {
     pub schemes: Vec<CheckScheme>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub accepted: Vec<Accepted>,
+    /// An accepted message comes back as open when its text changes (a device or pin renamed, a
+    /// value changed), instead of staying accepted while its check finds it about the same
+    /// objects (#1150). Builds without it keep such a message accepted.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub reopen_changed: bool,
 }
 
 impl CheckSettings {
     pub fn is_default(&self) -> bool {
-        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty()
+        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed
+    }
+
+    /// The acceptance stored for the finding `issue` (by its key or the key it had before), whether
+    /// it still holds or not.
+    pub fn acceptance_of(&self, issue: &crate::issue::Issue) -> Option<&Accepted> {
+        if self.accepted.is_empty() {
+            return None;
+        }
+        let (id, former) = (issue.finding_key(), issue.former_key());
+        self.accepted.iter().find(|a| a.id == id || former.as_ref() == Some(&a.id))
     }
 
     /// The scheme the project uses, none when it names none or one it lacks.

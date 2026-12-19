@@ -21,9 +21,8 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
                 Some(Level::Info) => i.severity = Severity::Info,
                 None => {}
             }
-            if !s.accepted.is_empty() {
-                let (id, former) = (i.finding_key(), i.former_key());
-                i.accepted = s.accepted.iter().any(|a| a.id == id || former.as_ref() == Some(&a.id));
+            if let Some(a) = s.acceptance_of(&i) {
+                i.accepted = a.holds_for(&i.content_key(), s.reopen_changed);
             }
             Some(i)
         })
@@ -41,7 +40,8 @@ pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: 
     prj.check_settings.accepted.retain(|a| a.id != id);
     if accept {
         let keyed = issue.former_key().is_some();
-        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into(), keyed });
+        let content = issue.content_key();
+        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into(), keyed, content });
     }
 }
 

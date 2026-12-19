@@ -271,7 +271,13 @@ und nicht gezählt, bis sie sich ändert), ändert die Stufe ihrer Art (Fehler, 
 Hinweis, aus) oder schaltet ihre Prüfung ab; die Einstellungen (⚙) listen die Prüfungen,
 geänderten
 Stufen und akzeptierten Meldungen (mit Notiz, Benutzer, Datum und ob sie noch
-gemeldet werden). Die Registerkarte filtert nach Stufe, Seite und Text und exportiert die
+gemeldet werden). *Mit Begründung akzeptieren* im selben Menü hält fest, warum; der Tooltip
+einer akzeptierten Meldung sagt, wer sie wann und warum akzeptiert hat. Eine akzeptierte
+Meldung bleibt akzeptiert, solange ihre Prüfung sie zu denselben Objekten findet, auch nach
+einer Umbenennung; mit *Akzeptierte Meldungen wieder zeigen, wenn sich ihr Text ändert* in den
+Einstellungen ist sie wieder offen, sobald sie etwas anderes sagt (ein Gerät oder Pin
+umbenannt, ein Wert geändert), und ihr Tooltip sagt, wie sie lautete.
+Die Registerkarte filtert nach Stufe, Seite und Text und exportiert die
 Meldungen als CSV.
 Die Einstellungen werden mit dem Projekt gespeichert; die abgeschalteten Prüfungen und die
 geänderten
@@ -284,7 +290,7 @@ importiert. Das Projekt nennt das verwendete Schema über seine ID, sodass eine 
 nichts ändert; ein aus einer Stammbibliothek kopiertes Schema behält seine ID und die Ebene, aus
 der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es über diese ID zu. Befehle:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
-`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
 
