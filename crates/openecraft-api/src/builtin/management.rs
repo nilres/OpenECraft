@@ -89,6 +89,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_revision_marking,
     },
     CtxSpec {
+        name: "checkpoint",
+        help: tr_const!("Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints"),
+        params: &[
+            param("name", Kind::Str, tr_const!("Name of the checkpoint")),
+            optional("description", Kind::Str, tr_const!("Description")),
+            optional("date", Kind::Str, tr_const!("Date (YYYY-MM-DD)")),
+            optional("author", Kind::Str, tr_const!("Author (default: the signer of the project)")),
+            optional("discard", Kind::Bool, tr_const!("Remove the checkpoint instead of creating it")),
+        ],
+        run: checkpoint,
+    },
+    CtxSpec {
         name: "verify_incoming",
         help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
         params: &[
@@ -291,6 +303,24 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             prj.revision_marking.since = name.to_string();
         }
         Ok(report(prj))
+    })
+}
+
+fn checkpoint(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision::State;
+    use openecraft_core::revision;
+    let name = a.req("name").trim();
+    ctx.edit(|prj| {
+        if a.flag("discard") {
+            let i = revision::by_name(prj, name).filter(|i| prj.revisions[*i].state == State::Checkpoint);
+            let i = i.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No checkpoint {}", name)))?;
+            revision::discard(prj, i);
+        } else {
+            let author = a.str("author").map(str::to_string).unwrap_or_else(|| openecraft_core::settings::signer(&[], &prj.info.creator));
+            revision::add_checkpoint(prj, name, a.str("date").unwrap_or_default(), &author, a.str("description").unwrap_or_default())?;
+        }
+        let checkpoints: Vec<Value> = prj.revisions.iter().filter(|r| r.state == State::Checkpoint).map(|r| json!({ "name": r.name, "date": r.date, "author": r.author, "description": r.description })).collect();
+        Ok(json!({ "checkpoints": checkpoints }))
     })
 }
 

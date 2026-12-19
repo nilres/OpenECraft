@@ -59,7 +59,9 @@ fichier de projet : pages ajoutées / supprimées / modifiées (avec les éléme
 appareils, articles, potentiels, câbles, faisceaux, armoires, borniers, connecteurs, cartes
 API et sections de paramètres. Les différences sélectionnées sont reprises. Un projet d'une
 version antérieure est converti à l'ouverture : la référence qu'une diffusion a enregistrée
-devient le projet de sa révision, une référence enregistrée à la main un point de contrôle.
+devient le projet de sa révision, une référence enregistrée à la main un point de contrôle. En
+ligne de commande et dans MCP, la commande `checkpoint` crée un point de contrôle et, avec
+`discard`, le supprime.
 
 Les commandes `compare_projects` et `verify_incoming` (ligne de commande, MCP, l'onglet
 Plugins ; le paramètre `revision` désigne une révision ou un point de contrôle, `baseline` est
