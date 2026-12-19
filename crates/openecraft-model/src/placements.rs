@@ -156,7 +156,7 @@ fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
 }
 
 /// The symbols on the pages, then the parked ones.
-fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+pub fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
     prj.pages.iter().flat_map(|p| &p.symbols).chain(parked(prj))
 }
 

@@ -612,3 +612,46 @@ fn the_kept_symbols_of_a_device_begin_with_the_chosen_main_function() {
     prj.pages[0].symbols.retain(|s| s.id != 400);
     assert_eq!(properties::get(&prj, &Object::Device("-K1".into()), "device.main_position"), plain[0], "the place of the chosen one");
 }
+
+/// Issue #1132 and #1053: a tag edit at a placed function moves that function with what is set on it; the checks report what
+/// does not fit and the bill of materials follows the main function, not the old tag.
+#[test]
+fn a_retagged_function_takes_its_data_along_and_the_checks_report_misfits() {
+    use openecraft_core::{cross_select, panel, parts, placement_ops};
+    let mut prj = Project::new_default();
+    for i in 0..8 {
+        ops::add_page(&mut prj, PageKind::Schematic, i);
+    }
+    let enclosure = panel::new_enclosure(&mut prj, "", "+CAB1");
+    prj.layout.enclosures.push(enclosure);
+    prj.pages[4].symbols.push(symbol(FUNCTION, "cb3", "-Q1"));
+    let mut aux = symbol(PLACEMENT, "no", "-Q1");
+    aux.pins = vec!["13".into(), "14".into()];
+    prj.pages[7].symbols.push(aux);
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), panel::Face::Plate).unwrap();
+    prj.normalize();
+    let without_main = |prj: &Project, tag: &str| checked_analysis(prj).issues.iter().any(|i| i.message() == format!("{tag}: auxiliary function(s) without main function"));
+    let bom = |prj: &Project| cross_select::bom(prj, &checked_analysis(prj)).into_iter().filter(|l| l.part == "5SY6316").map(|l| l.devices).collect::<Vec<_>>();
+    assert_eq!(bom(&prj), [["-Q1"]]);
+    // A: the contact alone goes to a new -Q2.
+    let mut a = prj.clone();
+    assert!(placement_ops::retag(&mut a, PLACEMENT, "-Q2").unwrap());
+    a.sync_device_ids();
+    assert!(without_main(&a, "-Q2") && !without_main(&a, "-Q1"));
+    assert_eq!(bom(&a), [["-Q1"]]);
+    // C: the main function goes to -Q3 with its part and panel item.
+    let mut c = prj.clone();
+    assert!(placement_ops::retag(&mut c, FUNCTION, "-Q3").unwrap());
+    c.sync_device_ids();
+    assert!(without_main(&c, "-Q1"));
+    assert_eq!(bom(&c), [["-Q3"]]);
+    assert!(panel::locate(&c, "-Q3").is_some() && panel::locate(&c, "-Q1").is_none());
+    // Joining a device that has a main function: the check reports it twice.
+    let mut joined = c.clone();
+    placement_ops::retag(&mut joined, PLACEMENT, "-Q3").unwrap();
+    let mut both = joined.clone();
+    both.pages[7].symbols.push(symbol(300, "cb3", "-Q3"));
+    both.sync_device_ids();
+    assert!(checked_analysis(&both).issues.iter().any(|i| i.message() == "-Q3: main function placed 2 times"));
+}

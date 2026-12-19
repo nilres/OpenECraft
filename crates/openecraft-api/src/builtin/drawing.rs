@@ -1546,10 +1546,11 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mirror = a.value("mirror").and_then(Value::as_bool).unwrap_or(s.mirror);
     routing::orient(prj, i, id, rot.unwrap_or(s.rot), mirror);
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
-    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    // The function moves to the device of the tag with what is set on it (issue #1132).
     if let Some(tag) = tag {
-        sym.set_tag(tag);
+        placement_ops::retag(prj, id, &tag)?;
     }
+    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     apply_symbol_params(sym, a)?;
     if !placement {
         apply_function_params(sym, a, terminal);
