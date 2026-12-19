@@ -675,7 +675,7 @@ impl ProjectFolder {
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
         // The revisions and baselines whose records name their snapshots get their pages and projects.
         let (dir, fs) = (self.dir(), &*self.fs);
-        snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files))?;
+        snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files));
         Ok(((loaded, seen), opened))
     }
 
@@ -959,7 +959,8 @@ impl ProjectFolder {
             if stop() {
                 return Err(cache::STOPPED.into());
             }
-            let read = folder.read_cached(true, stop);
+            // The records as the files have them: the cache holds them so, the snapshots are not read.
+            let read = folder.read_cached_records(true, stop);
             if stop() {
                 return Err(cache::STOPPED.into());
             }
@@ -1097,7 +1098,8 @@ impl ProjectFolder {
     /// The archive (`.oecz`) of the files of the project in the folder as they are, as
     /// [`ProjectFolder::unpack`] reads it: the manifest, `project.json`, `.gitattributes`,
     /// `.gitignore` and the files below `pages/`, `data/`, `documents/`, `models/`,
-    /// `library/` and `history/`, the files [`ProjectFolder::archive_with`] takes. A
+    /// `library/` and `history/`, the files [`ProjectFolder::archive_with`] takes, and the
+    /// snapshots below `revisions/` the records name. A
     /// folder larger than an archive can be read back with (`limit` bytes,
     /// `zip::MAX_UNPACKED`) gets no backup.
     fn backup_archive(&self, today: &str, keep_until: String, limit: usize) -> Result<Vec<u8>, String> {
@@ -1252,8 +1254,9 @@ impl ProjectFolder {
         if FOLDER_LAYOUT > self.manifest.layout {
             self.stamp(FOLDER_LAYOUT)?;
         }
-        // The snapshots before the records that name them; named by their content, never changed.
-        for (name, content) in &snapshots {
+        // The snapshots before the records that name them, each list after its files: a list on disk
+        // names files that are there. Named by their content, never changed.
+        for (name, content) in snapshots::in_write_order(&snapshots) {
             write_atomic(fs, &dir.join(name), content)?;
             saved.changed += 1;
         }
@@ -1416,7 +1419,7 @@ impl ProjectFolder {
         let drawing = self.graphics();
         let mut staged = Staged { writes: Vec::new(), written: Vec::new(), touched };
         // The snapshots before the records that name them; named by their content, never changed.
-        for (name, content) in changes.snapshots.iter().filter(|(name, _)| !fs.is_file(&dir.join(name))) {
+        for (name, content) in snapshots::in_write_order(&changes.snapshots).into_iter().filter(|(name, _)| !fs.is_file(&dir.join(name))) {
             staged.writes.push((name.clone(), content.clone()));
             saved.changed += 1;
         }
@@ -1795,11 +1798,11 @@ pub fn archive_copy(prj: &Project, bytes: &[u8], history: bool, opts: &ArchiveOp
 }
 
 /// A file of a project folder (path in the folder) that a copy of the project takes beside
-/// the project itself: below `models/` and `revisions/`, below `library/` if no record and, with
+/// the project itself: below `models/`, below `library/` if no record and, with
 /// `history`, below `history/`.
 fn is_beside_project(rel: &str, history: bool) -> bool {
     let below = |top: &str| rel.strip_prefix(top).is_some_and(|r| r.starts_with('/') && r.len() > 1);
-    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || below(snapshots::DIR) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
+    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
 }
 
 /// Files that are no part of a project: locks, files of a save in progress, journals and

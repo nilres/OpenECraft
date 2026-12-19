@@ -62,7 +62,7 @@ fn the_records_of_a_folder_name_their_snapshots_and_fill_again() {
     assert_eq!(again, files);
     let mut read = join(&files).unwrap();
     assert!(read.revisions[0].pages.0.is_empty() && read.baselines[0].project.is_default());
-    fill(&mut read, &reader(&on_disk), &join).unwrap();
+    fill(&mut read, &reader(&on_disk), &join);
     assert_eq!(read.revisions[0].pages, prj.revisions[0].pages);
     assert!(*read.baselines[0].project.0 == *prj.baselines[0].project.0);
     assert!(!read.revisions[0].snapshot.is_empty() && !read.baselines[0].snapshot.is_empty());

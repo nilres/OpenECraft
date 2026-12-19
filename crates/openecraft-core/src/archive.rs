@@ -344,7 +344,7 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
         None if folder.is_some() => {
             let (mut prj, conv) = storage::join(&folder.map(|f| f.1).unwrap_or_default())?;
             let read = |name: &str| get(name).cloned();
-            storage::snapshots::fill(&mut prj, &read, &|files| storage::join(files).map(|(kept, _)| kept))?;
+            storage::snapshots::fill(&mut prj, &read, &|files| storage::join(files).map(|(kept, _)| kept));
             (prj, conv)
         }
         None if get(storage::INDEX).is_some() => storage::join(&entries.into_iter().collect())?,

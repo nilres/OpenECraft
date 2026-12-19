@@ -3011,3 +3011,48 @@ fn the_file_check_knows_the_snapshots() {
     assert!(attributes.lines().any(|l| l == "revisions/** -text"));
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+#[test]
+fn every_example_opens_with_the_revisions_and_baselines_it_was_saved_with() {
+    for example in crate::sample::EXAMPLES {
+        let mem: Fs = fsys::MemoryFs::shared();
+        let manifest = PathBuf::from(format!("/mem/snapshots/examples/{}/Plant.oecproj", example.key));
+        let mut prj = (example.build)();
+        crate::revision::create(&mut prj, "Z", "2026-12-18", "ann", "Release", false);
+        ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+        let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
+        assert!(loaded.changed.is_empty(), "{}: {:?}", example.key, loaded.changed);
+        same_revisions(&loaded.project, &prj);
+    }
+}
+
+#[test]
+fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
+    let mem: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/snapshots/missing/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let prj = released_demo();
+    ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+    // The records of the revisions and of the baselines.
+    let records = || -> Vec<Vec<u8>> {
+        let data = walk(&*mem, &dir.join("data"));
+        data.iter().filter(|p| p.ends_with("revisions.json") || p.to_string_lossy().contains("baselines")).map(|p| mem.read(p).unwrap()).collect()
+    };
+    let before = records();
+    assert!(before.len() >= 2);
+    let kept: Vec<(PathBuf, Vec<u8>)> = walk(&*mem, &dir.join(snapshots::DIR)).into_iter().map(|p| (p.clone(), mem.read(&p).unwrap())).collect();
+    for (path, _) in &kept {
+        mem.remove_file(path).unwrap();
+    }
+    // Opened without its snapshots and saved: the records keep naming them.
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read.revisions[0].pages.is_empty());
+    store.save(&read).unwrap();
+    assert!(records() == before);
+    // With them back it opens with its revisions.
+    for (path, content) in &kept {
+        mem.write(path, content).unwrap();
+    }
+    same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
+}

@@ -41,6 +41,19 @@ pub fn is_list(name: &str) -> bool {
     name.strip_prefix(&format!("{DIR}/")).is_some_and(|rest| !rest.contains('/') && rest.ends_with(".json"))
 }
 
+/// Whether `id` can name a snapshot: a BLAKE3 hash in lowercase hex (a merge may bring in any text).
+fn is_id(id: &str) -> bool {
+    id.len() == 64 && id.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+}
+
+/// The files of snapshots in the order to write them: each list after the files, so that a list
+/// on disk names files that are there.
+pub fn in_write_order(files: &Files) -> Vec<(&String, &Vec<u8>)> {
+    let mut out: Vec<(&String, &Vec<u8>)> = files.iter().collect();
+    out.sort_by_key(|(name, _)| is_list(name));
+    out
+}
+
 /// Where the file `path` with the hash `hash` is kept: by its hash, with the extension of its name.
 fn file_path(path: &str, hash: &str) -> String {
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -65,6 +78,9 @@ pub fn files(id: &str, read: &dyn Fn(&str) -> Option<Vec<u8>>) -> Result<Files, 
     let list: List = serde_json::from_slice(&bytes).map_err(|e| tr_fmt!("Not a valid project file: {}", format!("{at}: {e}")))?;
     let mut out = Files::new();
     for (path, hash) in list {
+        if !is_id(&hash) || path.split('/').any(|part| part.is_empty() || part == "..") {
+            return Err(tr_fmt!("Not a valid project file: {}", at));
+        }
         let kept = file_path(&path, &hash);
         let content = read(&kept).filter(|content| stamps::hash(content) == hash).ok_or_else(|| super::missing_file(&kept))?;
         out.insert(path, content);
@@ -98,6 +114,7 @@ fn pages_project(pages: &[Page]) -> Project {
 /// The ID of the snapshot of `project` (made by `make` when it is no known one, or its list is not
 /// `present`), its files added to `out` when not `present`.
 fn snapshot_of<T>(cache: &Mutex<Vec<(Weak<T>, String)>>, of: &Arc<T>, make: impl FnOnce() -> Project, beside: &dyn Fn() -> Files, present: &dyn Fn(&str) -> bool, out: &mut Files) -> Result<String, String> {
+    // A list is written after its files: one that is there names files that are there.
     if let Some(id) = known(cache, of).filter(|id| present(&list_path(id)) || out.contains_key(&list_path(id))) {
         return Ok(id);
     }
@@ -132,7 +149,8 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
         if let Node::List(records) = &mut node {
             if records.len() == prj.revisions.len() {
                 for (record, r) in records.iter_mut().zip(&prj.revisions) {
-                    let id = snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)?;
+                    // A record whose snapshot could not be read keeps naming it.
+                    let id = if r.pages.is_empty() && is_id(&r.snapshot) { r.snapshot.clone() } else { snapshot_of(&PAGES, &r.pages.0, || pages_project(&r.pages.0), beside, present, &mut out)? };
                     name_snapshot(record, "pages", &id);
                 }
                 files.insert(REVISIONS.into(), written(&node));
@@ -141,7 +159,7 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
     }
     let whole = format!("{BASELINES}.json");
     let baseline = |b: &crate::model::compare::Baseline, node: &mut Node, out: &mut Files| -> Result<(), String> {
-        let id = snapshot_of(&PROJECTS, &b.project.0, || (*b.project.0).clone(), beside, present, out)?;
+        let id = if b.project.is_default() && is_id(&b.snapshot) { b.snapshot.clone() } else { snapshot_of(&PROJECTS, &b.project.0, || (*b.project.0).clone(), beside, present, out)? };
         name_snapshot(node, "project", &id);
         Ok(())
     };
@@ -170,34 +188,32 @@ pub fn fold(prj: &Project, files: &mut Files, beside: &dyn Fn() -> Files, presen
 /// Fills the revisions and baselines of `prj` read from a project folder whose records name
 /// their snapshots: each snapshot is read from the files `read` gives (paths in the folder) by
 /// `open` (`store::layout::read_files`). A revision keeps the pages of its snapshot, a baseline
-/// its project. A record whose snapshot is missing keeps what it holds (the file check names it).
-pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dyn Fn(&Files) -> Result<Project, String>) -> Result<(), String> {
+/// its project. A record whose snapshot is missing or damaged keeps what it holds and names the
+/// snapshot still, so that a save keeps the name (the file check names a missing list).
+pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dyn Fn(&Files) -> Result<Project, String>) {
     let mut read_ids: BTreeMap<String, Arc<Project>> = BTreeMap::new();
-    let mut project = |id: &str| -> Result<Option<Arc<Project>>, String> {
+    let mut project = |id: &str| -> Option<Arc<Project>> {
         if let Some(found) = read_ids.get(id) {
-            return Ok(Some(found.clone()));
+            return Some(found.clone());
         }
-        if read(&list_path(id)).is_none() {
-            return Ok(None);
-        }
-        let opened = Arc::new(open(&files(id, read)?)?);
+        let kept = Some(id).filter(|id| is_id(id)).and_then(|id| files(id, read).ok())?;
+        let opened = Arc::new(open(&kept).ok()?);
         read_ids.insert(id.to_string(), opened.clone());
-        Ok(Some(opened))
+        Some(opened)
     };
     for r in prj.revisions.iter_mut().filter(|r| !r.snapshot.is_empty() && r.pages.0.is_empty()) {
-        if let Some(kept) = project(&r.snapshot)? {
+        if let Some(kept) = project(&r.snapshot) {
             r.pages = Snapshot(Arc::new(crate::properties::pages_with_rows(&kept).into_owned()));
             remember(&PAGES, &r.pages.0, &r.snapshot);
         }
     }
     // A record that names its snapshot holds no project: it reads as the default one.
     for b in prj.baselines.iter_mut().filter(|b| !b.snapshot.is_empty() && b.project.is_default()) {
-        if let Some(kept) = project(&b.snapshot)? {
+        if let Some(kept) = project(&b.snapshot) {
             b.project = Stored(kept);
             remember(&PROJECTS, &b.project.0, &b.snapshot);
         }
     }
-    Ok(())
 }
 
 #[cfg(test)]
