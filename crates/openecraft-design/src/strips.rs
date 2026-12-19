@@ -67,28 +67,35 @@ pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
 /// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
 /// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
-    // The symbols of the strip by ID on any page, for the bases of the blocks: the key of a
+    terminals_where(prj, |tag| tag == strip).remove(strip).unwrap_or_default()
+}
+
+/// The terminals of the strips `want` takes, by strip, each as [`terminals`] gives them: one walk
+/// of the pages for all of them.
+fn terminals_where(prj: &Project, want: impl Fn(&str) -> bool) -> std::collections::HashMap<String, Vec<Terminal>> {
+    // The symbols of the strips by ID on any page, for the bases of the blocks: the key of a
     // terminal ([`Project::terminal_key`]) without a search of every page for each.
-    let mut ids: std::collections::HashMap<u64, &SymbolInst> = std::collections::HashMap::new();
+    let mut ids: std::collections::HashMap<(u64, &str), &SymbolInst> = std::collections::HashMap::new();
     let mut found: Vec<(usize, usize, &SymbolInst)> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         let analysed = prj.analysed(pg);
-        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == strip) {
-            ids.entry(s.id).or_insert(s);
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| want(s.tag.as_str())) {
+            ids.entry((s.id, s.tag.as_str())).or_insert(s);
             if analysed && is_terminal(prj, s) {
                 found.push((pi, si, s));
             }
         }
     }
-    let mut v: Vec<Terminal> = found
-        .into_iter()
-        .map(|(page, sym, s)| {
-            let base = ids.get(&s.block).filter(|_| s.block != s.id).map(|b| b.label.as_str());
-            Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) }
-        })
-        .collect();
-    sort_terminals(prj, &mut v);
-    v
+    let mut out: std::collections::HashMap<String, Vec<Terminal>> = std::collections::HashMap::new();
+    for (page, sym, s) in found {
+        let base = ids.get(&(s.block, s.tag.as_str())).filter(|_| s.block != s.id).map(|b| b.label.as_str());
+        let t = Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) };
+        out.entry(s.tag.clone()).or_default().push(t);
+    }
+    for v in out.values_mut() {
+        sort_terminals(prj, v);
+    }
+    out
 }
 
 /// Sorts terminals in strip order ([`terminals`]).
@@ -1172,9 +1179,16 @@ pub fn on_rail(prj: &Project, strip: &str, key: &str) -> bool {
 /// The terminals each jumper of all strips joins ([`chains`]): (strip, terminal keys), the keys
 /// on the pages, so that the netlist joins them as before.
 pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    if linked.is_empty() {
+        return Vec::new();
+    }
+    // Run on every change of the project: the terminals of all these strips in one walk of the pages.
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
     let mut v = Vec::new();
-    for strip in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s) {
-        v.extend(chains(prj, strip).into_iter().filter(|c| c.keys.len() > 1).map(|c| (strip.clone(), c.keys)));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        v.extend(chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).map(|c| (strip.clone(), c.keys)));
     }
     v
 }
@@ -1208,10 +1222,13 @@ pub fn link_problems(prj: &Project, strip: &str) -> Vec<LinkProblem> {
     let Some(data) = prj.strips.get(strip).filter(|d| !d.links.is_empty()) else { return Vec::new() };
     let list = terminals(prj, strip);
     let find = |id: u64| list.iter().find(|t| t.id == id);
+    // An end parked in a model option is away for now, not loose.
+    let parked = crate::model::jumper_links::parked_ids(prj);
+    let loose = |id: u64| find(id).is_none() && !parked.contains(&id);
     let mut out = Vec::new();
     for l in &data.links {
         let (a, b) = (find(l.a.symbol), find(l.b.symbol));
-        if a.is_none() || b.is_none() {
+        if loose(l.a.symbol) || loose(l.b.symbol) {
             out.push(LinkProblem::Loose { key: a.or(b).map(|t| t.key.clone()), ids: [l.a.symbol, l.b.symbol].into_iter().filter(|id| find(*id).is_some()).collect() });
         }
     }
