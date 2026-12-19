@@ -992,6 +992,18 @@ Renombrar un dispositivo o un cable puede conservar un prefijo importado sin cam
 contiene espacios; el nuevo nombre final del dispositivo sigue las reglas normales de
 validación de identificadores.
 
+Un cambio de identificador tiene dos alcances (issue #1132). `update_symbol` con `tag`
+cambia el dispositivo de esa función solamente: deja su dispositivo y se une al
+dispositivo del nuevo identificador, que se crea si falta, con lo que tiene definido
+(propiedades, puntos de conexión, colocaciones adicionales y, como función principal, los
+artículos del dispositivo y su lugar en el montaje). Un dispositivo que queda sin
+funciones se elimina en el mismo paso de deshacer; un dispositivo cuya única función pasa
+a un identificador libre se renombra y conserva su ID. Unirse a un dispositivo existente
+es un paso de deshacer, y las comprobaciones indican lo que no encaja (dos funciones
+principales, funciones auxiliares sin función principal). `rename_device` y
+`rename_symbol_device` renombran el dispositivo: cada función, artículo, lugar en el
+montaje y extremo de cable lo sigue.
+
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario
 y sus datos de dispositivo. Las páginas que no se pueden editar conservan sus funciones
