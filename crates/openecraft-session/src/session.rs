@@ -1834,6 +1834,8 @@ impl Session {
             openecraft_core::conndef::follow(prj, committed, pages);
             // The accepted messages of what the step deleted go with it.
             openecraft_core::checks::follow(prj, committed, pages);
+            // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
+            openecraft_core::model::jumper_links::follow(prj, committed, pages);
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.

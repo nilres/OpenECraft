@@ -1822,6 +1822,7 @@ No single-line symbols and no power devices in the schematic.	Şemada tek hatlı
 No stations: add one or use the automatic configuration.	İstasyon yok: bir istasyon ekleyin veya otomatik yapılandırmayı kullanın.
 No string yet: the modules are not connected.	Henüz dizi yok: modüller bağlı değil.
 No subprojects were taken out of this project.	Bu projeden hiçbir alt proje dışarı alınmadı.
+No symbol found	Sembol bulunamadı
 No terminal strips: place terminals in a schematic first.	Klemens şeridi yok: önce bir şemaya klemens yerleştirin.
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 No voltage: no source reaches this wire	Gerilim yok: bu tele hiçbir kaynak ulaşmıyor
@@ -2261,6 +2262,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Sayfayı ana pencereye geri koyar
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Bu armatürün gerekli aydınlık şiddetine ulaşan en küçük düzenli alanını odanın tavanına yerleştirir
+Quick fix: one undo step	Hızlı düzeltme: bir geri alma adımı
 Quick guide	Hızlı kılavuz
 Quit	Çıkış
 R/X of the supply	Beslemenin R/X oranı
@@ -2866,7 +2868,7 @@ Switches the options with a condition by the configurator options	Koşullu seçe
 Switches to this workspace with its panes at their default places	Bu çalışma alanına geçer ve bölmeleri varsayılan yerlerine koyar
 Switches, push buttons and room thermostats	Anahtarlar, butonlar ve oda termostatları
 Symbol editor	Sembol düzenleyici
-Symbol library (JSON, EMA, EDZ, KiCad)	Sembol kütüphanesi (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Sembol kütüphanesi (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Sembol tablosu içe aktarma başarısız oldu: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Bu sayfadaki semboller ve teller çizilir ancak değerlendirilmez (cihaz, bağlantı veya rapor yok).
 Symbols placed next get this device tag (contacts are numbered on)	Bundan sonra yerleştirilen semboller bu cihaz etiketini alır (kontaklar numaralandırılmaya devam eder)
@@ -3065,6 +3067,7 @@ The plugin Properties is switched off	Özellikler eklentisi kapalı
 The plugin of integration is switched off	Entegrasyon eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of properties is switched off	Özellikler eklentisi kapalı
+The plugin of the quick fix is switched off	Hızlı düzeltmenin eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of this command is switched off	Bu komutun eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı
@@ -3262,7 +3265,6 @@ Upgrade	Dönüştür
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Kaydetmek orijinalin üzerine yazar: yedek saklanmaz.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal {} olarak saklanır.
 Upgrade {} from file format {} to {}? The original stays as it is.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal olduğu gibi kalır.
-Upload	Karşıya yükle
 Upload database ({})	Veritabanını karşıya yükle ({})
 Upload selected part	Seçili parçayı karşıya yükle
 Upload the current project as a new shared project:	Geçerli projeyi yeni bir paylaşılan proje olarak karşıya yükle:

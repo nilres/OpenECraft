@@ -552,6 +552,7 @@ Invalid view definition: {}	Definição de vista inválida: {}
 It goes back by itself while nothing moves it forward	Ele retorna sozinho enquanto nada o move para a frente
 Item id	ID do item
 Item id of the frame	Id do item do quadro
+Item id of the function it shows; 0: a function of its own	Id do item da função que mostra; 0: uma função própria
 Item id of the symbol (list_placements)	ID do item do símbolo (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID do item do símbolo da função ou de um dos seus posicionamentos (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID do item do símbolo ou do item do layout do painel (list_placements)
@@ -561,7 +562,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Itens desenhados selecionados, que centre_view mostra (no editor: por padrão a seleção)
 Its name	Seu nome
 Jumper number	Número da ponte
-Jumper number (terminals with the same number are bridged); 0 removes it	Número da ponte (bornes com o mesmo número são interligados); 0 o remove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Manter as conexões (padrão): fios conectados se esticam, fios movidos permanecem nos pontos de conexão e fios onde terminam; false os solta
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Manter o grau de proteção: trocador de calor ou unidade de resfriamento em vez de ventiladores com filtro
 Key figures of the project and a list of its device tags	Indicadores do projeto e uma lista de seus identificadores de dispositivo

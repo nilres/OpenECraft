@@ -1822,6 +1822,7 @@ No single-line symbols and no power devices in the schematic.	Brak symboli jedno
 No stations: add one or use the automatic configuration.	Brak stacji: dodaj stację lub użyj konfiguracji automatycznej.
 No string yet: the modules are not connected.	Brak stringu: moduły nie są połączone.
 No subprojects were taken out of this project.	Z tego projektu nie wydzielono żadnych podprojektów.
+No symbol found	Nie znaleziono symbolu
 No terminal strips: place terminals in a schematic first.	Brak listew zaciskowych: najpierw umieść zaciski na schemacie.
 No user symbols yet. Create one or copy a built-in symbol.	Brak symboli użytkownika. Utwórz nowy lub skopiuj symbol wbudowany.
 No voltage: no source reaches this wire	Brak napięcia: żadne źródło nie dociera do tego przewodu
@@ -2261,6 +2262,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Umieszcza stronę z powrotem w oknie głównym
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umieszcza na suficie pomieszczenia najmniejsze regularne pole tej oprawy, które osiąga wymagane natężenie oświetlenia
+Quick fix: one undo step	Szybka poprawka: jeden krok cofania
 Quick guide	Krótki przewodnik
 Quit	Zakończ
 R/X of the supply	R/X zasilania
@@ -2865,7 +2867,7 @@ Switches the options with a condition by the configurator options	Przełącza op
 Switches to this workspace with its panes at their default places	Przełącza na ten obszar roboczy z panelami w ich domyślnych miejscach
 Switches, push buttons and room thermostats	Łączniki, przyciski i termostaty pokojowe
 Symbol editor	Edytor symboli
-Symbol library (JSON, EMA, EDZ, KiCad)	Biblioteka symboli (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteka symboli (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Import tablicy symboli nie powiódł się: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbole i przewody na tej stronie są rysowane, ale nie są analizowane (brak urządzeń, połączeń i raportów).
 Symbols placed next get this device tag (contacts are numbered on)	Następnie umieszczane symbole otrzymują to oznaczenie urządzenia (styki są numerowane dalej)
@@ -3064,6 +3066,7 @@ The plugin Properties is switched off	Wtyczka Właściwości jest wyłączona
 The plugin of integration is switched off	Wtyczka integracji jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of properties is switched off	Wtyczka właściwości jest wyłączona
+The plugin of the quick fix is switched off	Wtyczka szybkiej poprawki jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The plugin of this command is switched off	Wtyczka tego polecenia jest wyłączona
 The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona
@@ -3262,7 +3265,6 @@ Upgrade	Konwertuj
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Przekonwertować {} z formatu pliku {} do {}? Zapisanie nadpisze oryginał: kopia zapasowa nie zostanie zachowana.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Przekonwertować {} z formatu pliku {} do {}? Oryginał zostanie zachowany jako {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Przekonwertować {} z formatu pliku {} do {}? Oryginał pozostanie bez zmian.
-Upload	Prześlij
 Upload database ({})	Prześlij bazę danych ({})
 Upload selected part	Prześlij wybrany artykuł
 Upload the current project as a new shared project:	Prześlij bieżący projekt jako nowy projekt współdzielony:

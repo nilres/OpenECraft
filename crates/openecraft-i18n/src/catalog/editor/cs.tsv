@@ -1821,6 +1821,7 @@ No single-line symbols and no power devices in the schematic.	Žádné jednopól
 No stations: add one or use the automatic configuration.	Žádné stanice: přidejte stanici nebo použijte automatickou konfiguraci.
 No string yet: the modules are not connected.	Zatím žádný string: moduly nejsou zapojeny.
 No subprojects were taken out of this project.	Z tohoto projektu nebyly vyčleněny žádné podprojekty.
+No symbol found	Nenalezen žádný symbol
 No terminal strips: place terminals in a schematic first.	Žádné svorkovnice: nejprve umístěte svorky do schématu.
 No user symbols yet. Create one or copy a built-in symbol.	Zatím žádné uživatelské symboly. Vytvořte nový nebo zkopírujte vestavěný symbol.
 No voltage: no source reaches this wire	Bez napětí: k tomuto vodiči nedosáhne žádný zdroj
@@ -2260,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Vrátí stránku zpět do hlavního okna
 Puts the project into the folder it was opened from	Uloží projekt do složky, ze které byl otevřen
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umístí na strop místnosti nejmenší pravidelné pole tohoto svítidla, které dosáhne požadované osvětlenosti
+Quick fix: one undo step	Rychlá oprava: jeden krok zpět
 Quick guide	Stručný průvodce
 Quit	Ukončit
 R/X of the supply	R/X napájení
@@ -2864,7 +2866,7 @@ Switches the options with a condition by the configurator options	Přepne volby 
 Switches to this workspace with its panes at their default places	Přepne do tohoto pracovního prostoru s panely na jejich výchozích místech
 Switches, push buttons and room thermostats	Spínače, tlačítka a prostorové termostaty
 Symbol editor	Editor symbolů
-Symbol library (JSON, EMA, EDZ, KiCad)	Knihovna symbolů (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Knihovna symbolů (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Import tabulky symbolů se nezdařil: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboly a vodiče na této stránce se kreslí, ale nevyhodnocují (žádné přístroje, spojení ani výkazy).
 Symbols placed next get this device tag (contacts are numbered on)	Symboly umístěné jako další dostanou toto označení přístroje (kontakty se číslují dál)
@@ -3063,6 +3065,7 @@ The plugin Properties is switched off	Zásuvný modul Vlastnosti je vypnutý
 The plugin of integration is switched off	Plugin integrace je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of properties is switched off	Plugin vlastností je vypnutý
+The plugin of the quick fix is switched off	Plugin rychlé opravy je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of this command is switched off	Plugin tohoto příkazu je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý
@@ -3260,7 +3263,6 @@ Upgrade	Převést
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Převést {} z formátu souboru {} na {}? Uložení přepíše originál: záloha se neuchová.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Převést {} z formátu souboru {} na {}? Originál se uchová jako {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Převést {} z formátu souboru {} na {}? Originál zůstane beze změny.
-Upload	Nahrát
 Upload database ({})	Nahrát databázi ({})
 Upload selected part	Nahrát vybraný artikl
 Upload the current project as a new shared project:	Nahrát aktuální projekt jako nový sdílený projekt:

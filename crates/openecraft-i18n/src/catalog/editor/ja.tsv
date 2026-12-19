@@ -1781,6 +1781,7 @@ No single-line symbols and no power devices in the schematic.	単線シンボル
 No stations: add one or use the automatic configuration.	ステーションがありません: ステーションを追加するか、自動構成を使用してください。
 No string yet: the modules are not connected.	ストリングはまだありません。モジュールは接続されていません。
 No subprojects were taken out of this project.	このプロジェクトから切り出されたサブプロジェクトはありません。
+No symbol found	シンボルが見つかりません
 No terminal strips: place terminals in a schematic first.	端子台がありません: 最初に回路図に端子を配置してください。
 No user symbols yet. Create one or copy a built-in symbol.	ユーザーシンボルはまだありません。作成するか、組み込みシンボルをコピーしてください。
 No voltage: no source reaches this wire	電圧なし: どの電源もこの電線に達していません
@@ -2206,6 +2207,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	ページをメインウィンドウに戻します
 Puts the project into the folder it was opened from	プロジェクトを開いたフォルダーにプロジェクトを格納します
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	必要照度に達するこの照明器具の最小の規則的なフィールドを、部屋の天井に置きます
+Quick fix: one undo step	クイック修正: 元に戻す 1 ステップ
 Quick guide	クイックガイド
 Quit	終了
 R/X of the supply	電源の R/X
@@ -2986,6 +2988,7 @@ The plugin Properties is switched off	プラグイン「プロパティ」はオ
 The plugin of integration is switched off	統合のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of properties is switched off	プロパティのプラグインがオフになっています
+The plugin of the quick fix is switched off	クイック修正のプラグインはオフです
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of this command is switched off	このコマンドのプラグインはオフです
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています
@@ -3177,7 +3180,6 @@ Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} をファイル形式 {} から {} に変換しますか? 元のファイルは {} として保持されます。
 Upgrade {} from file format {} to {}? The original stays as it is.	{} をファイル形式 {} から {} に変換しますか? 元のファイルはそのまま残ります。
-Upload	アップロード
 Upload database ({})	データベースをアップロード ({})
 Upload selected part	選択した部品をアップロード
 Upload the current project as a new shared project:	現在のプロジェクトを新しい共有プロジェクトとしてアップロード:

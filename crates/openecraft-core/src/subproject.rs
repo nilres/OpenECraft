@@ -209,8 +209,11 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
     for (t, d) in &sub.devices {
         prj.devices.insert(t.clone(), d.clone());
     }
+    // The jumpers name the terminals of the subproject's pages by their IDs there.
+    let on_sub: BTreeSet<u64> = sub.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.id)).collect();
+    let renamed = |id: u64| Some(if on_sub.contains(&id) { moved.get(&id).copied().unwrap_or(id) } else { id });
     for (t, d) in &sub.strips {
-        prj.strips.insert(t.clone(), d.clone());
+        prj.strips.insert(t.clone(), StripData { links: crate::model::jumper_links::remapped(&d.links, renamed), ..d.clone() });
     }
     for (t, d) in &sub.plugs {
         prj.plugs.insert(t.clone(), d.clone());

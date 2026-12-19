@@ -120,6 +120,7 @@ A dimension between two points of the model (x, y, z in mm each)	Eine Bemaßung 
 A drag to the side turns the 3D view the other way round	Ziehen zur Seite dreht die 3D-Ansicht andersherum	Un glissement sur le côté tourne la vue 3D dans l'autre sens	Arrastrar hacia un lado gira la vista 3D en el sentido contrario
 A drag up or down tilts the 3D view the other way round	Ziehen nach oben oder unten kippt die 3D-Ansicht andersherum	Un glissement vers le haut ou le bas incline la vue 3D dans l'autre sens	Arrastrar hacia arriba o abajo inclina la vista 3D en el sentido contrario
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	Eine gleichnamige Datei im Ordner erhält eine neue Version (aus- und eingecheckt), sonst wird die Datei hinzugefügt	Un fichier du même nom dans le dossier reçoit une nouvelle version (extrait puis archivé), sinon le fichier est ajouté	Un archivo con el mismo nombre en la carpeta recibe una nueva versión (desprotegido y protegido), si no el archivo se añade
+A folder of EPLAN symbol library exports (.esl, Master data › Symbols › Export); an import takes the definitions its macros lack from it	Ein Ordner mit Exporten von EPLAN-Symbolbibliotheken (.esl, Stammdaten › Symbole › Exportieren); ein Import nimmt daraus die Definitionen, die seinen Makros fehlen	Un dossier d'exports de bibliothèques de symboles EPLAN (.esl, Données de base › Symboles › Exporter) ; une importation y prend les définitions qui manquent à ses macros	Una carpeta de exportaciones de bibliotecas de símbolos de EPLAN (.esl, Datos maestros › Símbolos › Exportar); una importación toma de ella las definiciones que faltan a sus macros
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Ein Ordner mit je einer kleinen Datei pro Seite, Betriebsmittel und Artikel statt einer Projektdatei, für die Versionsverwaltung wie git	Un dossier avec un petit fichier par page, appareil et article au lieu d'un seul fichier de projet, pour la gestion de versions comme git	Una carpeta con un archivo pequeño por página, dispositivo y artículo en lugar de un único archivo de proyecto, para el control de versiones como git
 A format of more than {} steps is slow; one may take at most {}	Ein Format mit mehr als {} Schritten ist langsam; höchstens {} sind erlaubt	Un format de plus de {} étapes est lent ; il peut en prendre {} au plus	Un formato de más de {} pasos es lento; puede usar {} como máximo
 A format that gives true for the objects listed; empty: all of them	Ein Format, das für die aufgelisteten Objekte wahr ergibt; leer: alle	Un format qui donne vrai pour les objets listés ; vide : tous	Un formato que da verdadero para los objetos listados; vacío: todos
@@ -1216,6 +1217,8 @@ Duct fill limit	Grenzwert Kanalfüllung	Limite de remplissage des goulottes	Lím
 Duplicate	Duplizieren	Dupliquer	Duplicar
 Duplicate page	Seite duplizieren	Dupliquer la page	Duplicar página
 Dwelling units	Wohneinheiten	Logements	Viviendas
+EPLAN master data: {}	EPLAN-Stammdaten: {}	Données de base EPLAN : {}	Datos maestros de EPLAN: {}
+EPLAN symbol libraries	EPLAN-Symbolbibliotheken	Bibliothèques de symboles EPLAN	Bibliotecas de símbolos de EPLAN
 Each device tag of the column links to its device on a report page	Jedes Betriebsmittelkennzeichen der Spalte verweist auf einer Auswertungsseite auf sein Betriebsmittel	Chaque repère d'appareil de la colonne renvoie à son appareil sur une page de rapport	Cada identificador de dispositivo de la columna enlaza con su dispositivo en una página de informe
 Each example builds on the one before and shows more of the features.	Jedes Beispiel baut auf dem vorigen auf und zeigt mehr der Funktionen.	Chaque exemple s'appuie sur le précédent et montre davantage de fonctions.	Cada ejemplo se basa en el anterior y muestra más funciones.
 Each point-to-point connection can belong to a harness	Jede Punkt-zu-Punkt-Verbindung kann zu einem Kabelbaum gehören	Chaque liaison point à point peut appartenir à un faisceau	Cada conexión punto a punto puede pertenecer a un mazo
@@ -1718,7 +1721,6 @@ In emergency operation	Im Notbetrieb	En fonctionnement de secours	En funcionamie
 In every section counting starts again after the section number (2.3.1).	In jedem Abschnitt beginnt die Zählung nach der Abschnittsnummer neu (2.3.1).	Dans chaque section, le comptage recommence après le numéro de la section (2.3.1).	En cada sección, la numeración vuelve a empezar tras el número de la sección (2.3.1).
 In half of the hours	In der Hälfte der Stunden	Pendant la moitié des heures	En la mitad de las horas
 In review	In Prüfung	En revue	En revisión
-In strip order, so that the first jumper is 1; their kinds go with them	In Leistenreihenfolge, die erste Brücke ist 1; ihre Art geht mit	Dans l'ordre du bornier, le premier pont est 1 ; leur type les suit	En el orden de la regleta, el primer puente es 1; su tipo va con ellos
 In strip order; PE and other non-numeric terminals keep their designation	In Leistenreihenfolge; PE und andere nicht numerische Klemmen behalten ihre Bezeichnung	Dans l'ordre du bornier ; PE et les autres bornes non numériques conservent leur désignation	En el orden de la regleta; PE y otros bornes no numéricos conservan su designación
 In the browser only services that allow requests from web pages work (Anthropic does; for Ollama set OLLAMA_ORIGINS).	Im Browser funktionieren nur Dienste, die Anfragen von Webseiten zulassen (Anthropic tut das; für Ollama OLLAMA_ORIGINS setzen).	Dans le navigateur, seuls les services qui acceptent les requêtes de pages web fonctionnent (Anthropic oui ; pour Ollama, définissez OLLAMA_ORIGINS).	En el navegador solo funcionan los servicios que admiten solicitudes de páginas web (Anthropic lo hace; para Ollama defina OLLAMA_ORIGINS).
 In the filtered rows	In den gefilterten Zeilen	Dans les lignes filtrées	En las filas filtradas
@@ -2222,6 +2224,7 @@ Next routing of the connection symbol to place	Nächste Verlegung des zu platzie
 Next row	Nächste Zeile	Ligne suivante	Fila siguiente
 Next tab	Nächste Registerkarte	Onglet suivant	Pestaña siguiente
 Next wire	Nächster Draht	Fil suivant	Cable siguiente
+No EPLAN master data folder: symbols that macros only name stay unmapped.	Kein Ordner für EPLAN-Stammdaten: Symbole, die Makros nur nennen, bleiben unzugeordnet.	Aucun dossier de données de base EPLAN : les symboles que les macros ne font que nommer restent non associés.	Ninguna carpeta de datos maestros de EPLAN: los símbolos que las macros solo nombran quedan sin asignar.
 No PLC cards in the project.	Keine SPS-Karten im Projekt.	Aucune carte API dans le projet.	No hay tarjetas PLC en el proyecto.
 No PLC inputs / outputs placed.	Keine SPS-Ein- / Ausgänge platziert.	Aucune entrée / sortie API placée.	No hay entradas / salidas PLC colocadas.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Kein Zubehör: Verschraubungen, Steckverbinder, Schirmklemmen … gehen in die Stückliste ein und werden gegen das Kabel geprüft.	Aucun accessoire : presse-étoupes, connecteurs, colliers de blindage … entrent dans la nomenclature et sont vérifiés par rapport au câble.	Sin accesorios: prensaestopas, conectores, abrazaderas de pantalla … entran en la lista de materiales y se comprueban frente al cable.
@@ -2313,6 +2316,7 @@ No stair yet: stairs lead from the floor of one level up to the floor of another
 No stations: add one or use the automatic configuration.	Keine Stationen: Legen Sie eine an oder verwenden Sie die automatische Konfiguration.	Aucune station : ajoutez-en une ou utilisez la configuration automatique.	No hay estaciones: añada una o use la configuración automática.
 No string yet: the modules are not connected.	Noch kein String: die Module sind nicht verschaltet.	Pas encore de chaîne : les modules ne sont pas raccordés.	Aún no hay ningún string: los módulos no están conectados.
 No subprojects were taken out of this project.	Aus diesem Projekt wurden keine Teilprojekte ausgelagert.	Aucun sous-projet n'a été extrait de ce projet.	No se ha extraído ningún subproyecto de este proyecto.
+No symbol found	Kein Symbol gefunden	Aucun symbole trouvé	Ningún símbolo encontrado
 No symbol found. Change the search, or show the symbols with other numbers of connection points.	Kein Symbol gefunden. Ändern Sie die Suche oder zeigen Sie die Symbole mit anderer Anschlusszahl.	Aucun symbole trouvé. Modifiez la recherche ou affichez les symboles ayant un autre nombre de points de connexion.	No se encontró ningún símbolo. Cambie la búsqueda o muestre los símbolos con otro número de puntos de conexión.
 No terminal strips: place terminals in a schematic first.	Keine Klemmenleisten: Platzieren Sie zuerst Klemmen in einem Schaltplan.	Aucun bornier : placez d'abord des bornes dans un schéma.	No hay regletas de bornes: coloca primero bornes en un esquema.
 No user symbols yet. Create one or copy a built-in symbol.	Noch keine Benutzersymbole. Erstellen Sie eines oder kopieren Sie ein eingebautes Symbol.	Aucun symbole utilisateur pour l'instant. Créez-en un ou copiez un symbole intégré.	Aún no hay símbolos de usuario. Crea uno o copia un símbolo incorporado.
@@ -2339,6 +2343,7 @@ Not every setting of the settings files of this computer could be read	Nicht jed
 Not found: {}	Nicht gefunden: {}	Introuvable : {}	No encontrado: {}
 Not imported, as a standard of the project has them: {}	Nicht importiert, da eine Norm des Projekts sie hat: {}	Non importés, car une norme du projet les a : {}	No importados, porque una norma del proyecto los tiene: {}
 Not imported: {}	Nicht importiert: {}	Non importé : {}	No importado: {}
+Not in the EPLAN master data: {}	Nicht in den EPLAN-Stammdaten: {}	Absent des données de base EPLAN : {}	No está en los datos maestros de EPLAN: {}
 Not in the project parts – synchronize in parts management	Nicht in den Projektartikeln – in der Artikelverwaltung synchronisieren	Absent des articles du projet – synchroniser dans la gestion des articles	No está en los artículos del proyecto – sincroniza en la gestión de artículos
 Not known until the project is checked again	Nicht bekannt, bis das Projekt erneut geprüft wird	Inconnu tant que le projet n'est pas vérifié à nouveau	No se sabe hasta que se compruebe de nuevo el proyecto
 Not led through its control points: see the messages	Nicht durch seine Stützpunkte geführt: siehe Meldungen	Ne passe pas par ses points de passage : voir les messages	No pasa por sus puntos de paso: vea los mensajes
@@ -2856,6 +2861,7 @@ Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes
 Puts the project into the folder it was opened from	Legt das Projekt in dem Ordner ab, aus dem es geöffnet wurde	Place le projet dans le dossier d'où il a été ouvert	Coloca el proyecto en la carpeta desde la que se abrió
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Setzt das kleinste regelmäßige Feld dieser Leuchte, das die geforderte Beleuchtungsstärke erreicht, an die Decke des Raums	Place au plafond de la salle le plus petit champ régulier de ce luminaire qui atteint l'éclairement requis	Coloca en el techo de la sala el campo regular más pequeño de esta luminaria que alcanza la iluminancia requerida
+Quick fix: one undo step	Schnellkorrektur: ein Rückgängig-Schritt	Correction rapide : une étape d'annulation	Corrección rápida: un paso de deshacer
 Quick guide	Kurzanleitung	Guide rapide	Guía rápida
 Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use	Kurzanleitung, Tutorial und Tastenkürzel; F1 öffnet die Hilfe des verwendeten Bereichs	Guide rapide, tutoriel et raccourcis ; F1 ouvre l'aide du volet utilisé	Guía rápida, tutorial y atajos; F1 abre la ayuda del panel en uso
 Quit	Beenden	Quitter	Salir
@@ -2992,7 +2998,6 @@ Rename…	Umbenennen…	Renommer…	Renombrar…
 Renaming this cable requires permission to edit the project data and all affected pages.	Zum Umbenennen dieses Kabels benötigen Sie Bearbeitungsrechte für die Projektdaten und alle betroffenen Seiten.	Le renommage de ce câble nécessite le droit de modifier les données du projet et toutes les pages concernées.	Para renombrar este cable se necesita permiso para editar los datos del proyecto y todas las páginas afectadas.
 Renumber 1 … n	Neu nummerieren 1 … n	Renuméroter 1 … n	Renumerar 1 … n
 Renumber contact	Kontakt neu nummerieren	Renuméroter le contact	Renumerar contacto
-Renumber jumpers 1 … n	Brücken neu nummerieren 1 … n	Renuméroter les ponts 1 … n	Renumerar puentes 1 … n
 Renumber pages	Seiten neu nummerieren	Renuméroter les pages	Renumerar páginas
 Renumber pages…	Seiten neu nummerieren…	Renuméroter les pages…	Renumerar páginas…
 Reopen last project	Letztes Projekt wieder öffnen	Rouvrir le dernier projet	Volver a abrir el último proyecto
@@ -3593,7 +3598,7 @@ Switches the options with a condition by the configurator options	Schaltet die O
 Switches to this workspace with its panes at their default places	Wechselt in diesen Arbeitsbereich und setzt seine Fenster an ihre Standardplätze	Passe à cet espace de travail avec ses panneaux à leur place par défaut	Cambia a este espacio de trabajo con sus paneles en su lugar predeterminado
 Switches, push buttons and room thermostats	Schalter, Taster und Raumthermostate	Interrupteurs, boutons-poussoirs et thermostats d'ambiance	Interruptores, pulsadores y termostatos de ambiente
 Symbol editor	Symboleditor	Éditeur de symboles	Editor de símbolos
-Symbol library (JSON, EMA, EDZ, KiCad)	Symbolbibliothek (JSON, EMA, EDZ, KiCad)	Bibliothèque de symboles (JSON, EMA, EDZ, KiCad)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolbibliothek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Bibliothèque de symboles (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol sizes	Symbolgrößen	Tailles des symboles	Tamaños de los símbolos
 Symbol table import failed: {}	Import der Symboltabelle fehlgeschlagen: {}	Échec de l'import de la table de symboles : {}	Error al importar la tabla de símbolos: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbole und Verbindungen dieser Seite werden gezeichnet, aber nicht ausgewertet (keine Betriebsmittel, Verbindungen oder Auswertungen).	Les symboles et liaisons de cette page sont dessinés mais non évalués (ni appareils, ni connexions, ni rapports).	Los símbolos y conexiones de esta página se dibujan pero no se evalúan (sin dispositivos, conexiones ni informes).
@@ -3669,6 +3674,7 @@ Text contrast	Textkontrast	Contraste du texte	Contraste del texto
 Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln: Öffnen Sie das Datenportal-Fenster, um seine Artikel zu übernehmen.	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles : ouvrez la fenêtre du portail de données pour ajouter ses articles.	El EPLAN Data Portal solo permite buscar y leer artículos: abra la ventana del portal de datos para añadir sus artículos.
+The EPLAN master data could not be read: {}	Die EPLAN-Stammdaten konnten nicht gelesen werden: {}	Les données de base EPLAN n'ont pas pu être lues : {}	No se pudieron leer los datos maestros de EPLAN: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Das Einfügezentrum findet Symbole, Makros, Betriebsmittel und nicht platzierte Funktionen; Favoriten und zuletzt verwendete stehen vorn.	Le centre d'insertion trouve symboles, macros, appareils et fonctions non placées ; les favoris et les éléments récents viennent en premier.	El centro de inserción encuentra símbolos, macros, dispositivos y funciones no colocadas; los favoritos y los usados recientemente aparecen primero.
 The PLC runs: {} cycles of {} ms	Die SPS läuft: {} Zyklen von {} ms	L'automate tourne : {} cycles de {} ms	El PLC funciona: {} ciclos de {} ms
 The PLC stopped in line {}: {}	Die SPS hat in Zeile {} angehalten: {}	L'automate s'est arrêté à la ligne {} : {}	El PLC se detuvo en la línea {}: {}
@@ -3845,6 +3851,7 @@ The plugin Properties is switched off	Das Plugin Eigenschaften ist ausgeschaltet
 The plugin of integration is switched off	Das Plugin der Integration ist ausgeschaltet	Le plugin d'intégration est désactivé	El plugin de integración está desactivado
 The plugin of process engineering is switched off	Das Plugin der Verfahrenstechnik ist ausgeschaltet	Le plugin du génie des procédés est désactivé	El plugin de la ingeniería de procesos está desactivado
 The plugin of properties is switched off	Das Plugin der Eigenschaften ist ausgeschaltet	Le plugin des propriétés est désactivé	El plugin de las propiedades está desactivado
+The plugin of the quick fix is switched off	Das Plugin der Schnellkorrektur ist ausgeschaltet	Le plugin de la correction rapide est désactivé	El plugin de la corrección rápida está desactivado
 The plugin of the simulation is switched off	Das Plugin der Simulation ist ausgeschaltet	Le plugin de la simulation est désactivé	El plugin de la simulación está desactivado
 The plugin of this command is switched off	Das Plugin dieses Befehls ist ausgeschaltet	Le plugin de cette commande est désactivé	El plugin de este comando está desactivado
 The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschaltet	Le plugin du câblage est désactivé	El plugin del cableado está desactivado
@@ -4106,7 +4113,6 @@ Upgrade	Konvertieren	Convertir	Convertir
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} von Dateiformat {} nach {} konvertieren? Speichern überschreibt das Original: es wird keine Sicherung angelegt.	Convertir {} du format de fichier {} au format {} ? L'enregistrement écrase l'original : aucune sauvegarde n'est conservée.	¿Convertir {} del formato de archivo {} al {}? Al guardar se sobrescribe el original: no se guarda ninguna copia de seguridad.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} von Dateiformat {} nach {} konvertieren? Das Original bleibt als {} erhalten.	Convertir {} du format de fichier {} au format {} ? L'original est conservé sous {}.	¿Convertir {} del formato de archivo {} al {}? El original se guarda como {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	{} von Dateiformat {} nach {} konvertieren? Das Original bleibt unverändert.	Convertir {} du format de fichier {} au format {} ? L'original reste inchangé.	¿Convertir {} del formato de archivo {} al {}? El original no cambia.
-Upload	Hochladen	Envoyer	Subir
 Upload database ({})	Datenbank hochladen ({})	Envoyer la base ({})	Subir base de datos ({})
 Upload selected part	Gewählten Artikel hochladen	Envoyer l'article sélectionné	Subir el artículo seleccionado
 Upload the current project as a new shared project:	Aktuelles Projekt als neues gemeinsames Projekt hochladen:	Envoyer le projet actuel comme nouveau projet partagé :	Subir el proyecto actual como nuevo proyecto compartido:
@@ -4499,6 +4505,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} ({} of {})	{} ({} von {})	{} ({} sur {})	{} ({} de {})
 {} ({} open)	{} ({} offen)	{} ({} à traduire)	{} ({} pendientes)
 {} / {} mm  (column {})	{} / {} mm  (Spalte {})	{} / {} mm  (colonne {})	{} / {} mm  (columna {})
+{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-Symboldefinitionen gelesen, {} nicht in der Datei. Importieren Sie die Artikel erneut, um sie zu verwenden.	{} définitions de symboles EPLAN lues, {} absentes du fichier. Importez à nouveau les articles pour les utiliser.	{} definiciones de símbolos EPLAN leídas, {} no están en el archivo. Importe de nuevo los artículos para usarlas.
 {} K at mid-height, {} K at the top	{} K auf halber Höhe, {} K oben	{} K à mi-hauteur, {} K en haut	{} K a media altura, {} K arriba
 {} PLC function texts updated	{} SPS-Funktionstexte aktualisiert	{} textes de fonction API mis à jour	{} textos de función PLC actualizados
 {} UTC	{} UTC	{} UTC	{} UTC
@@ -4726,6 +4733,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} stay because a revision shows them	{} bleiben, weil eine Revision sie zeigt	{} restent car une révision les montre	{} se quedan porque una revisión los muestra
 {} stopped with an error: {}	{} mit einem Fehler abgebrochen: {}	{} interrompu par une erreur : {}	{} se detuvo con un error: {}
 {} structure identifiers added	{} Strukturkennzeichen hinzugefügt	{} identificateurs de structure ajoutés	{} identificadores de estructura añadidos
+{} symbol definitions taken from the EPLAN master data	{} Symboldefinitionen aus den EPLAN-Stammdaten übernommen	{} définitions de symboles reprises des données de base EPLAN	{} definiciones de símbolos tomadas de los datos maestros de EPLAN
 {} symbols added, {} replaced	{} Symbole hinzugefügt, {} ersetzt	{} symboles ajoutés, {} remplacés	{} símbolos añadidos, {} reemplazados
 {} symbols and {} wires generated on page {}	{} Symbole und {} Verbindungen auf Seite {} erzeugt	{} symboles et {} liaisons générés sur la page {}	{} símbolos y {} conexiones generados en la página {}
 {} symbols of the plugins added to the project library	{} Symbole der Plugins zur Projektbibliothek hinzugefügt	{} symboles des plugins ajoutés à la bibliothèque du projet	{} símbolos de los plugins añadidos a la biblioteca del proyecto

@@ -420,12 +420,19 @@ struct Links {
     symbols: BTreeMap<u64, u64>,
     /// Placements by their id now, with the id of their function in the other project.
     away: Vec<(u64, u64)>,
+    /// The strips taken, whose jumpers name the symbols by their ids in the other project.
+    strips: Vec<String>,
 }
 
 impl Links {
     /// Points the placements to their functions once all pages are taken; one whose function did not
     /// come along keeps its data as a function of its own.
     fn finish(self, to: &mut Project, from: &Project) {
+        for tag in &self.strips {
+            if let Some(data) = to.strips.get_mut(tag.as_str()) {
+                data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
+            }
+        }
         for &(id, function) in &self.away {
             let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) else { continue };
             s.function = self.symbols.get(&function).copied().unwrap_or(function);
@@ -572,7 +579,10 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
         }
         Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
         Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),
-        Item::Strip(k) => take_mapped(&mut to.strips, &from.strips, k),
+        Item::Strip(k) => {
+            take_mapped(&mut to.strips, &from.strips, k);
+            links.strips.push(k.clone());
+        }
         Item::Plug(k) => take_mapped(&mut to.plugs, &from.plugs, k),
         Item::PlcCard(k) => take_mapped(&mut to.plc_cards, &from.plc_cards, k),
         Item::Section(s) => s.take(to, from),

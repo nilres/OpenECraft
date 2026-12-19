@@ -1127,6 +1127,8 @@ Mains frequency	Netfrequentie
 Mains voltage	Netspanning
 Maintenance	Onderhoud
 Maintenance interval	Onderhoudsinterval
+Make the drawing on page {} a further placement of the function on page {}	Maak de tekening op pagina {} een verdere plaatsing van de functie op pagina {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Maak de tekening op pagina {} een paarkruisverwijzing van de functie op pagina {}
 Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
@@ -2838,6 +2840,8 @@ yellow	geel
 {}: category {} needs a DCavg of at least 60 %	{}: categorie {} vereist een DCavg van minstens 60 %
 {}: category {} needs measures against common cause failure	{}: categorie {} vereist maatregelen tegen uitval door een gemeenschappelijke oorzaak
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
+{}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
 {}: core {} is not a core of the cable ({})	{}: ader {} is geen ader van de kabel ({})
 {}: core {} of flat cable {} lands on pin {}	{}: ader {} van platte kabel {} komt op pin {}
 {}: core {} used for {} connections	{}: ader {} gebruikt voor {} verbindingen
@@ -2866,7 +2870,6 @@ yellow	geel
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
 {}: jumper {} includes a PE terminal	{}: brug {} omvat een PE-klem
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: brug {} heeft {} polen nodig, het langste brugartikel heeft er {}
-{}: jumper {} on terminal {}, which is not placed	{}: brug {} op klem {}, die niet is geplaatst
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: laat {} A²s door, kabel {} verdraagt {} A²s
 {}: linked electrical device {} is not in the schematic	{}: gekoppeld elektrisch apparaat {} staat niet in het schema
 {}: linked fluid device is not in the schematic	{}: gekoppeld vloeistoftechnisch apparaat staat niet in het schema

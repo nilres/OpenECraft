@@ -1091,6 +1091,8 @@ Mains frequency	電源周波数
 Mains voltage	電源電圧
 Maintenance	保守
 Maintenance interval	保守間隔
+Make the drawing on page {} a further placement of the function on page {}	ページ {} の図をページ {} の機能の追加配置にする
+Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
 Manual	マニュアル
@@ -2753,6 +2755,8 @@ yellow	黄
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
+{}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
 {}: core {} is not a core of the cable ({})	{}: 心線 {} はケーブル ({}) の心線ではありません
 {}: core {} of flat cable {} lands on pin {}	{}: 心線 {} (フラットケーブル {}) がピン {} に接続されています
 {}: core {} used for {} connections	{}: 心線 {} が {} 件の接続に使用されています
@@ -2781,7 +2785,6 @@ yellow	黄
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
 {}: jumper {} includes a PE terminal	{}: ジャンパー {} に PE 端子が含まれています
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: ジャンパー {} には {} 極が必要ですが、最長のジャンパー部品は {} 極です
-{}: jumper {} on terminal {}, which is not placed	{}: ジャンパー {} が配置されていない端子 {} にあります
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: 通過エネルギー {} A²s、ケーブル {} の耐量は {} A²s です
 {}: linked electrical device {} is not in the schematic	{}: リンクされた電気デバイス {} が回路図にありません
 {}: linked fluid device is not in the schematic	{}: リンクされた流体デバイスが回路図にありません

@@ -1835,6 +1835,7 @@ No single-line symbols and no power devices in the schematic.	Ei yksinapaisia sy
 No stations: add one or use the automatic configuration.	Ei asemia: lisää asema tai käytä automaattista kokoonpanoa.
 No string yet: the modules are not connected.	Ei vielä ketjua: moduuleja ei ole kytketty.
 No subprojects were taken out of this project.	Tästä projektista ei ole irrotettu aliprojekteja.
+No symbol found	Symbolia ei löytynyt
 No terminal strips: place terminals in a schematic first.	Ei riviliitinrimoja: sijoita ensin riviliittimiä piirikaavioon.
 No user symbols yet. Create one or copy a built-in symbol.	Ei vielä käyttäjän symboleja. Luo symboli tai kopioi sisäinen symboli.
 No voltage: no source reaches this wire	Ei jännitettä: mikään lähde ei ulotu tähän johtoon
@@ -2281,6 +2282,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Palauttaa sivun pääikkunaan
 Puts the project into the folder it was opened from	Tallentaa projektin kansioon, josta se avattiin
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Sijoittaa tilan katolle tämän valaisimen pienimmän säännöllisen kentän, joka saavuttaa vaaditun valaistusvoimakkuuden
+Quick fix: one undo step	Pikakorjaus: yksi kumoamisvaihe
 Quick guide	Pikaopas
 Quit	Lopeta
 R/X of the supply	Syötön R/X
@@ -2893,7 +2895,7 @@ Switches the options with a condition by the configurator options	Kytkee ehdolli
 Switches to this workspace with its panes at their default places	Vaihtaa tähän työtilaan ja palauttaa sen paneelit oletuspaikoilleen
 Switches, push buttons and room thermostats	Kytkimet, painikkeet ja huonetermostaatit
 Symbol editor	Symbolieditori
-Symbol library (JSON, EMA, EDZ, KiCad)	Symbolikirjasto (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolikirjasto (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Symbolitaulukon tuonti epäonnistui: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Tämän sivun symbolit ja johdot piirretään, mutta niitä ei arvioida (ei laitteita, yhteyksiä tai raportteja).
 Symbols placed next get this device tag (contacts are numbered on)	Seuraavaksi sijoitettavat symbolit saavat tämän laitetunnuksen (koskettimien numerointi jatkuu)
@@ -3092,6 +3094,7 @@ The plugin Properties is switched off	Laajennus Ominaisuudet on pois päältä
 The plugin of integration is switched off	Integraation laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of properties is switched off	Ominaisuuksien laajennus on poistettu käytöstä
+The plugin of the quick fix is switched off	Pikakorjauksen laajennus on poissa käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of this command is switched off	Tämän komennon laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä
@@ -3301,7 +3304,6 @@ Upgrade	Muunna
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilytetään nimellä {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilyy ennallaan.
-Upload	Lataa palvelimelle
 Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
 Upload the current project as a new shared project:	Lataa nykyinen projekti palvelimelle uutena jaettuna projektina:

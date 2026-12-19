@@ -73,3 +73,8 @@ fn a_charset_reads_with_defaults() {
     let back: Charset = serde_json::from_str(&serde_json::to_string(&Charset::iec_identifier()).unwrap()).unwrap();
     assert_eq!(back, Charset::iec_identifier());
 }
+
+#[test]
+fn windows_1252_bytes_become_their_characters() {
+    assert_eq!(windows_1252(b"St\xfcck 60\xb0C \x80 \x96"), "St\u{fc}ck 60\u{b0}C \u{20ac} \u{2013}");
+}

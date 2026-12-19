@@ -1820,6 +1820,7 @@ No single-line symbols and no power devices in the schematic.	Нет однол�
 No stations: add one or use the automatic configuration.	Станций нет: добавьте станцию или используйте автоматическую конфигурацию.
 No string yet: the modules are not connected.	Строк ещё нет: модули не соединены.
 No subprojects were taken out of this project.	Из этого проекта не выносилось подпроектов.
+No symbol found	Символ не найден
 No terminal strips: place terminals in a schematic first.	Нет клеммных колодок: сначала разместите клеммы на схеме.
 No user symbols yet. Create one or copy a built-in symbol.	Пользовательских символов пока нет. Создайте символ или скопируйте встроенный.
 No voltage: no source reaches this wire	Нет напряжения: ни один источник не доходит до этого провода
@@ -2259,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Возвращает лист в главное окно
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставит на потолок помещения наименьшее правильное поле этого светильника, достигающее требуемой освещённости
+Quick fix: one undo step	Быстрое исправление: один шаг отмены
 Quick guide	Краткое руководство
 Quit	Выход
 R/X of the supply	R/X питающей сети
@@ -2863,7 +2865,7 @@ Switches the options with a condition by the configurator options	Переклю
 Switches to this workspace with its panes at their default places	Переключает на это рабочее пространство с панелями на их местах по умолчанию
 Switches, push buttons and room thermostats	Выключатели, кнопки и комнатные термостаты
 Symbol editor	Редактор символов
-Symbol library (JSON, EMA, EDZ, KiCad)	Библиотека символов (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Библиотека символов (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Ошибка импорта таблицы символов: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символы и провода на этом листе рисуются, но не обрабатываются (нет устройств, соединений и отчётов).
 Symbols placed next get this device tag (contacts are numbered on)	Следующие размещаемые символы получают это обозначение устройства (контакты нумеруются далее)
@@ -3062,6 +3064,7 @@ The plugin Properties is switched off	Плагин «Свойства» откл
 The plugin of integration is switched off	Плагин интеграции отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of properties is switched off	Плагин свойств отключён
+The plugin of the quick fix is switched off	Плагин быстрого исправления выключен
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of this command is switched off	Плагин этой команды отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён
@@ -3259,7 +3262,6 @@ Upgrade	Преобразовать
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Преобразовать {} из формата файла {} в {}? Сохранение перезапишет оригинал: резервная копия не создаётся.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Преобразовать {} из формата файла {} в {}? Оригинал сохраняется как {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Преобразовать {} из формата файла {} в {}? Оригинал остаётся без изменений.
-Upload	Выгрузить
 Upload database ({})	Выгрузить базу данных ({})
 Upload selected part	Выгрузить выбранное изделие
 Upload the current project as a new shared project:	Выгрузить текущий проект как новый общий проект:
