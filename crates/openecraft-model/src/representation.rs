@@ -90,12 +90,21 @@ pub fn placed_type(prj: &Project, page: usize, s: &SymbolInst) -> &'static Repre
 }
 
 /// Whether the symbol `except`, a further placement of `function` drawn as `sym` on page `page`, is its pair
-/// cross-reference ([`crate::placements::can_be_pair`]).
+/// cross-reference ([`can_be_pair`]).
 fn pairs(prj: &Project, function: u64, page: usize, sym: &str, except: u64) -> bool {
     let placed = |id: u64| prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.id == id).map(|s| (i, s)));
     let (Some((_, s)), Some((at, f))) = (placed(except), placed(function)) else { return false };
     let s = SymbolInst { sym: sym.to_string(), ..s.clone() };
-    crate::placements::can_be_pair(prj, page, &s, at, f)
+    can_be_pair(prj, page, &s, at, f)
+}
+
+/// Whether the symbol `s` on page `page` can be a pair cross-reference of the function `f` on page `at`
+/// ([`pair_cross_reference`]): both drawn in multi-line on pages the evaluation reads, with the
+/// same kind of function and the same connection point designations.
+pub fn can_be_pair(prj: &Project, page: usize, s: &SymbolInst, at: usize, f: &SymbolInst) -> bool {
+    let multi_line = |i: usize, x: &SymbolInst| prj.analysed(&prj.pages[i]) && symbol_type(prj, i, &x.sym).key == "multi_line";
+    let func = |x: &SymbolInst| prj.symbol(&x.sym).map(|d| d.func);
+    multi_line(page, s) && multi_line(at, f) && func(s).is_some() && func(s) == func(f) && s.pins == f.pins
 }
 
 /// Whether the project uses the representation type.
