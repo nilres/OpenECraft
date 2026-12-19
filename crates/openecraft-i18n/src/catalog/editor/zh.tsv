@@ -1777,6 +1777,7 @@ No single-line symbols and no power devices in the schematic.	原理图中没有
 No stations: add one or use the automatic configuration.	没有站：请添加一个站或使用自动组态。
 No string yet: the modules are not connected.	尚无组串：组件未连接。
 No subprojects were taken out of this project.	尚未从此项目中移出任何子项目。
+No symbol found	未找到符号
 No terminal strips: place terminals in a schematic first.	无端子排：请先在原理图中放置端子。
 No user symbols yet. Create one or copy a built-in symbol.	尚无用户符号。创建一个符号或复制内置符号。
 No voltage: no source reaches this wire	无电压：没有电源到达此导线
