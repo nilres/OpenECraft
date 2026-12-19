@@ -62,31 +62,58 @@ fn repo_file(path: &str) -> String {
     std::fs::read_to_string(std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..").join(path)).unwrap()
 }
 
-/// `NEWEST_FORMAT` is the one place that names the format of the unreleased work, and the
-/// release names it after its date (`docs/releasing.md`): a format no release has is newer
-/// than every release of `CHANGELOG.md`, and the table of `versions.md` has a row for it.
-#[test]
-fn newest_format_is_named_where_the_release_names_it() {
-    let newest = crate::model::NEWEST_FORMAT;
-    let releases: Vec<FileFormat> = repo_file("CHANGELOG.md")
-        .lines()
-        .filter_map(|l| l.strip_prefix("## [")?.split_once("] - ").map(|(_, date)| date.trim().replace('-', ".")))
-        .map(|date| date.parse().unwrap_or_else(|e| panic!("{e}")))
-        .collect();
-    assert!(!releases.is_empty());
+/// Whether `newest` is named as `docs/releasing.md` asks: a format no release has is newer than
+/// every release of `changelog` (a section still `unreleased` is none), and the table of `versions`
+/// has a row for it.
+fn named_by_the_release(newest: FileFormat, changelog: &str, versions: &str) -> Result<(), String> {
+    let releases: Vec<FileFormat> = openecraft_parts::changelog::releases(changelog)
+        .into_iter()
+        .filter_map(|r| r.date)
+        .map(|date| date.replace('-', ".").parse())
+        .collect::<Result<_, _>>()?;
     match newest.date() {
         // 11 is the last counted format; 0.1.6 (2026-12-13), the last release before it, writes 10.
+        None if newest != FileFormat::counted(LAST_COUNTED) => return Err("formats after 11 are dated".into()),
         None => {
-            assert_eq!(newest, FileFormat::counted(LAST_COUNTED), "formats after 11 are dated");
-            let later: Vec<String> = releases.iter().filter(|r| **r > FileFormat::dated(2026, 12, 13)).map(|r| r.to_string()).collect();
-            assert!(later.is_empty(), "the release of {later:?} has to name NEWEST_FORMAT after its date (docs/releasing.md)");
+            if let Some(later) = releases.iter().find(|r| **r > FileFormat::dated(2026, 12, 13)) {
+                return Err(format!("the release of {later} has to name NEWEST_FORMAT after its date (docs/releasing.md)"));
+            }
         }
-        Some(_) => assert!(releases.contains(&newest) || releases.iter().all(|r| *r < newest), "NEWEST_FORMAT {newest} is no release's date, and a release came after it: name it after that release"),
+        Some(_) if !releases.contains(&newest) && releases.iter().any(|r| *r > newest) => {
+            return Err(format!("NEWEST_FORMAT {newest} is no release's date, and a release came after it: name it after that release"));
+        }
+        Some(_) => {}
     }
-    let versions = repo_file("docs/architecture/versions.md");
-    assert!(versions.lines().any(|l| l.starts_with(&format!("| {newest} |"))), "versions.md has no row for the file format {newest}");
+    if !versions.lines().any(|l| l.starts_with(&format!("| {newest} |"))) {
+        return Err(format!("versions.md has no row for the file format {newest}"));
+    }
+    Ok(())
+}
+
+/// `NEWEST_FORMAT` is the one place that names the format of the unreleased work, and the
+/// release names it after its date (`docs/releasing.md`).
+#[test]
+fn newest_format_is_named_where_the_release_names_it() {
+    assert_eq!(named_by_the_release(crate::model::NEWEST_FORMAT, &repo_file("CHANGELOG.md"), &repo_file("docs/architecture/versions.md")), Ok(()));
     let releasing = repo_file("docs/releasing.md");
     assert!(releasing.contains("`NEWEST_FORMAT`") && releasing.contains("crates/openecraft-model/src/model.rs") && releasing.contains("FileFormat::dated("));
+}
+
+#[test]
+fn the_release_check_follows_the_changelog() {
+    let changelog = |sections: &str| format!("# Changelog\n{sections}");
+    let shipped = changelog("\n## [0.1.7] - unreleased\n\n- x\n\n## [0.1.6] - 2026-12-13\n\n- y\n");
+    let released = changelog("\n## [0.1.7] - 2027-01-15\n\n- x\n\n## [0.1.6] - 2026-12-13\n\n- y\n");
+    let table = "| 11 | development builds |\n| 2027.01.15 | 0.1.7 |\n";
+    let (eleven, dated) = (FileFormat::counted(11), FileFormat::dated(2027, 1, 15));
+    // While the next version is worked on, 11 or a date of a change after the last release.
+    assert_eq!(named_by_the_release(eleven, &shipped, table), Ok(()));
+    assert_eq!(named_by_the_release(dated, &shipped, table), Ok(()));
+    // The release names it after its date.
+    assert!(named_by_the_release(eleven, &released, table).unwrap_err().contains("2027.01.15"));
+    assert_eq!(named_by_the_release(dated, &released, table), Ok(()));
+    assert!(named_by_the_release(FileFormat::dated(2027, 1, 3), &released, "| 2027.01.03 | x |").is_err());
+    assert!(named_by_the_release(FileFormat::dated(2027, 2, 1), &released, table).unwrap_err().contains("no row"));
 }
 
 #[test]
