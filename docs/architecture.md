@@ -70,8 +70,9 @@ openecraft-api ─► openecraft-assistant (AI providers, agent loop, tools for 
 - `openecraft-view` holds the read-only views of a project that the editor and the
   project server's web page both show: the pages grouped by structure, the devices
   grouped by structure with their places, the icons of the page kinds and the
-  serializable `ProjectView` the web page reads. The editor's navigator draws them with
-  egui; nothing in it depends on a window. It also evaluates view definitions
+  serializable `ProjectView` the web page reads (its devices from the shipped view
+  `devices_by_structure`). The editor's navigator draws them with egui; nothing in it
+  depends on a window. It also evaluates view definitions
   (`forms::ViewDef`: built-in, of plugins, of the project) to rows and trees and holds the
   built-in ones (`shipped`); `openecraft-api` registers these and runs views for the
   command line and the MCP server.
@@ -274,7 +275,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages of revisions and the projects of baselines of a project folder as lists of
-   file hashes in `revisions/` (plan 3.19);
+   file hashes in `revisions/` (plan 3.19), a released revision and the baseline of its release as one snapshot of the
+   whole project, whose pages it reads with their rows (`properties::pages_with_rows`, the one use of `properties` by
+   `storage`);
    `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
    in the store form as the files hold them, in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance

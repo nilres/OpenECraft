@@ -280,3 +280,19 @@ fn page_types_are_compared_and_taken_over_as_a_whole() {
     assert_eq!(to.page_types, b.page_types);
     assert!(diff(&to, &b).is_empty());
 }
+
+#[test]
+fn a_data_only_change_of_a_device_is_listed_since_a_revision() {
+    let mut prj = demo_project();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    assert!(since_revision(&prj, 0).is_empty());
+    let tag = prj.devices.keys().next().unwrap().clone();
+    prj.devices.get_mut(&tag).unwrap().description = "changed since A".into();
+    assert!(crate::revision::pending_since(&prj, 0).is_empty(), "no page changed");
+    let found = since_revision(&prj, 0);
+    assert!(found.iter().any(|c| c.object == "Device" && c.name == tag), "{found:?}");
+    // A revision whose release stored no project: its pages in the project of now, nothing else.
+    prj.baselines.clear();
+    assert!(release_baseline(&prj, 0).is_none() && since_revision(&prj, 0).is_empty());
+    assert_eq!(at_revision(&prj, 0).unwrap().pages, *prj.revisions[0].pages.0);
+}

@@ -1,7 +1,6 @@
 # English<TAB>Română – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(toate)
 (no entries)	(nicio intrare)
-(no part)	(fără articol)
 (no structure)	(fără structură)
 (none)	(niciunul)
 (optional)	(opțional)

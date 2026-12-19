@@ -171,7 +171,8 @@ pub struct App {
     /// The second pages and the page panes that wait (`page_views_ui`).
     views: page_views_ui::Views,
     lib_filter: String,
-    device_filter: String,
+    /// The Devices pane (roadmap 2.41 PR 3).
+    devices_pane: openecraft_panes::app::devices_pane::DevicesPane,
     connection_filter: String,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
@@ -291,8 +292,6 @@ pub struct App {
     find_ui: find_ui::FindUi,
     /// Pages tab grouped by structure.
     page_tree: bool,
-    /// Devices tab grouped by type (%) instead of by structure.
-    devices_by_type: bool,
     /// A page or section dragged in the Pages tab.
     page_drag: page_dnd::DragState,
     /// Macros, terminal strips, PLC overview, revisions.
@@ -653,7 +652,7 @@ impl App {
             page_tabs: Vec::new(),
             views: Default::default(),
             lib_filter: String::new(),
-            device_filter: String::new(),
+            devices_pane: Default::default(),
             connection_filter: String::new(),
             report_filter: String::new(),
             rename_device: None,
@@ -724,7 +723,6 @@ impl App {
             show_xref: false,
             find_ui: Default::default(),
             page_tree: false,
-            devices_by_type: false,
             page_drag: Default::default(),
             eng: Default::default(),
             macro_lib: macro_lib.unwrap_or_default(),
@@ -2145,6 +2143,8 @@ impl eframe::App for App {
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
+        // While the index is in the session: the Devices pane drawn last frame asks for its view.
+        self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);

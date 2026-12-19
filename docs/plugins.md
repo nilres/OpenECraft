@@ -219,7 +219,8 @@ the type (`{"by": "type"}`) or by the value of a format (`{"by": {"format": "…
 levels the view is a list. `leaf` is the title of an object as a format, `sorts` give the
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
-`devices_by_type`; a project keeps views of its own (`forms.view_defs`), which `define_view`
+`devices_by_type`, and for the pages `pages` and `pages_by_structure` (levels `section`,
+`page_tree` and `panel_layout`); a project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
@@ -299,14 +300,14 @@ project; using a separate updated CLI does not give an older editor these featur
 
 | Request | Answer |
 | --- | --- |
-| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"], "graphics"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed"], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
+| `{"method": "describe"}` | `{"commands": [{"name", "help", "params": [{"name", "kind", "required", "help"}], "effect", "needs_project", "graphics"}], "checks": [{"name", "title", "scope", "pages", "reads": ["…"], "graphics"}], "reports": [{"name", "title", "keywords": ["…"], "reads": ["…"], "graphics"}], "exporters": [{"name", "title", "extension", "params", "accepts", "graphics"}], "importers": [{"name", "title", "extensions": ["…"], "params", "notes"}], "mergers": [{"name", "title", "extensions": ["…"], "params"}], "letter_schemes": [{"name", "title", "description", "codes": {"<class>": "QA\|FC"}, "classes": {"<class>": "<title>"}, "one_letter"}], "views": [{"name", "title", "root": "device", "filter", "levels": [{"by"}], "leaf", "sorts": [{"format", "descending"}], "columns": [{"header", "format", "width"}], "inputs": [{"name", "label", "of": ["…"]}]}], "prompts": [{"name", "title", "help", "params", "graphics"}], "device_models": [{"name", "title", "symbols": ["…"], "kind", "drive", "latching", "paths": [{"type", "a", "b"}], "power", "voltage"}], "ribbon": [{"command", "title", "group"}], "panes": [{"name", "title", "help"}], "symbols": [<user symbol>], "events": ["changed", {"event": "changed", "areas": ["…"]}], "report_source", "report_steps": [{"name", "title", "reads": ["…"]}]}` (`report_source`: the plugin answers `list_reports`; `report_steps`: code steps of report definitions, answered by `report_step`; a host that does not know them ignores them) (all lists optional, `params` of exporters, `keywords` of reports and `scope` of checks too: `"local"` when the findings depend only on the objects asked about and their neighbours, `"global"` (default) when they depend on the whole project, as duplicate names do; a host that does not know `scope` ignores it; `notes` of an importer is `true` when the plugin answers `import_notes`; letter schemes and views are data only, no request follows; `graphics` of a command, check, report, exporter or prompt is `false` for one that reads no drawing, see below; a view the host cannot evaluate, such as one with a format that does not parse, refuses the plugin) |
 | `{"method": "command", "name", "params": {…}, "project": {…}}` | `{"result": <any JSON>, "project": {…}}` – `project` only if the command changed it |
 | `{"method": "check", "name", "project"}` | `{"issues": [{"severity": "error" \| "warning" \| "info", "message", "page": <page index>, "item": <item id>, "objects": [<id>, …], "discriminator"}]}` – `page` / `item` / `objects` / `discriminator` optional; `page` alone points at the page, a page the project does not have at nothing. `objects` names further objects of the message and `discriminator` tells messages about the same objects apart: both make its key, by which an accepted message is found again (without `discriminator` the text tells them apart). A check that declares `"pages": true` in `describe` is local and is asked with `"pages": [<page index>, …]` by a run on some pages, in one request: it answers with the issues on those pages (the host keeps only those) |
 | `{"method": "report", "name", "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page": <page index>, "item": <item id>}]}` – `targets` optional, one per row (`null`: none): where the row leads, a link on the report page and in the PDF; `item` optional, a page the project does not have leads nowhere |
 | `{"method": "list_reports", "project"}` | `{"reports": [{"name", "title", "keywords": ["…"], "reads": ["…"]}]}` – asked only of a plugin with `"report_source": true`: the reports it offers for this project, each run with `report` like a fixed one; a name a fixed report already has, or one that is not snake_case, is left out, and an error lists none |
 | `{"method": "report_step", "name", "headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths": [1.0], "sum_rows": 1, "not_summed": [<column>], "tag_columns": [<column>], "device_link_columns": [<column>], "project"}` | `{"headers": ["…"], "rows": [["…"]], "targets": [{"page", "item"}], "widths", "sum_rows", "not_summed", "tag_columns", "device_link_columns"}` – asked only of a plugin with `report_steps`: the table of a report definition that names the step, translated headers, `targets` one per row (`null`: none); the answer is the table shown, read like the answer to `report`; `widths` (relative column widths), `sum_rows` (how many of the last rows are totals, not data), `not_summed` (columns whose value there is no sum), `tag_columns` (columns of device tags) and `device_link_columns` (columns whose tags link to their devices) are optional: left out, those of the request stay when the headers are the same |
 | `{"method": "pane", "name", "project"}` | like `report`: the table the pane shows |
-| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything"}` | any answer; an `error` is shown, the change stays |
+| `{"method": "event", "event": "changed", "revision", "pages", "enclosures", "areas", "everything", "steps": [{"kind", "origin", "command"}]}` | any answer; an `error` is shown, the change stays |
 | `{"method": "export", "name", "params": {…}, "project"}` | `{"content": "file content", "changed": [{"from", "to"}]}` (text; `changed` optional: the names the plugin changed because the target does not take them, as declared by `accepts` of `describe` (`{"extra": "_", "replacement": "_", "unicode", "max_len", "no_leading_digit", "collapse"}`); the front ends show them; `params` holds what the front end passed: by convention `page`, the name of one page, and `file`, the file name; `charset`, the characters of an export profile, to an exporter with `accepts`) |
 | `{"method": "import", "name", "params": {…}, "data": "<base64>"}` | `{"project": {…}, "left_out": ["…"]}` – `data` is the content of the file, base64 encoded; `left_out` (optional) says in sentences what the file holds and the project does not |
 | `{"method": "import_notes", "name", "data": "<base64>"}` | `{"notes": ["…"]}` – only asked of an importer described with `"notes": true`: what to know about the file before it is imported, in sentences; a sentence may be followed by lines of details (after `\n`), which the editor lists below it |
@@ -344,6 +345,18 @@ line and MCP wait. A program that has not answered an event after 30 seconds is 
 plugin adds a handler with `reg.on_change(name, |prj, event| …)`, which reads the project and
 cannot change it.
 
+An entry of `events` may also be an object, `{"event": "changed", "areas": ["layout"]}`: the
+plugin is then told only of those areas, `pages` (the page ids and the list of pages), `layout`
+(the enclosure ids and the panel layout) or the name of a field (`devices`, `parts`,
+`structures` …), and gets no event for a change without them; an event of `everything` comes
+to every plugin. `steps` lists the steps of the log that made the change, oldest first: `kind`
+(`do`, `undo` or `redo`), `origin` (`editor`, `cli`, `mcp`, `plugin` or `import`) and
+`command` (empty for an edit in the editor). A built-in plugin subscribes with
+`reg.on_change_of(name, &["layout"], |prj, event| …)`. A host before it does not know the object
+form and refuses the whole `describe`: a plugin that uses it declares `"api": 2` in `plugin.json`,
+so that a host before API 2 says it needs a newer OpenECraft. A host before it sends no `steps`;
+`API_VERSION` stays the same.
+
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it
 does not know it). `required` defaults to `true`. A parameter may also declare
@@ -371,7 +384,7 @@ The structure identifiers are in the text form in `project.structures` (`entries
 
 The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
-The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on.
+The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on. The level of a terminal of a multi-level block is `pages[].symbols[].level` (2 to 9; missing: 1), and `block` the hidden ID of the terminal whose block it stands on (missing: none); `strips[].levels` is gone too and is turned into levels and blocks the same way.
 
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
@@ -920,6 +933,17 @@ cable inventory when no ordinary device identity shares that tag. Material owner
 references follow cable edits only while the old tag has no ordinary device identity.
 Renaming a device or cable can retain an unchanged imported prefix containing
 spaces; the new final device name still follows the normal tag validation rules.
+
+A tag edit has two scopes (issue #1132). `update_symbol` with `tag` changes the
+device of that function only: it leaves its device and joins the device of the new
+tag, which is made when missing, with what is set on it (properties, connection
+points, further placements and, as the main function, the parts of the device and its
+panel item). A device left without functions is deleted in the same undo step; a
+device whose only function moves to a free tag is renamed and keeps its id. Joining a
+device that exists is one undo step, and the checks report what does not fit (two main
+functions, auxiliary functions without main function). `rename_device` and
+`rename_symbol_device` rename the device: every function, part, panel item and cable
+end follows it.
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages

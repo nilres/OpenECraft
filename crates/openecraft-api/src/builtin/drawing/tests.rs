@@ -526,7 +526,7 @@ fn ambiguous_connection_points_need_an_id() {
     assert!(err.contains("ambiguous"), "{err}");
     let by_id = format!("#{}:{pin}", a["id"]);
     let prj = s.project().unwrap();
-    assert!(pin_position(&prj.symbol_table(), &prj.pages[0], &by_id).is_ok());
+    assert!(pin_position(prj, &prj.symbol_table(), &prj.pages[0], &by_id).is_ok());
 }
 
 #[test]
@@ -540,6 +540,22 @@ fn a_connection_point_of_a_terminal_is_found_as_the_reports_name_it() {
     run(&mut s, "connect", json!({ "page": "1", "from": "-X1:1:2", "to": "-X1:2:2" })).unwrap();
     let w = &s.project().unwrap().pages[0].wires[0];
     assert_eq!((w.a.x.min(w.b.x), w.a.x.max(w.b.x)), (40.0, 80.0));
+}
+
+#[test]
+fn a_terminal_on_a_block_is_found_by_its_key_alone() {
+    // 1 and 1@2 on its block: -X1:1 is the bottom terminal, -X1:1@2 the one on level 2.
+    let mut s = new_session();
+    for x in [40, 80] {
+        run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": x, "y": 40, "tag": "-X1" })).unwrap();
+    }
+    let prj = s.project_mut().unwrap();
+    let base = prj.pages[0].symbols[0].id;
+    let up = &mut prj.pages[0].symbols[1];
+    (up.label, up.level, up.block) = ("1".into(), Some(2), base);
+    let prj = s.project().unwrap();
+    let at = |spec: &str| pin_position(prj, &prj.symbol_table(), &prj.pages[0], spec).map(|p| p.pos.x);
+    assert_eq!((at("-X1:1:2"), at("-X1:1@2:2")), (Ok(40.0), Ok(80.0)));
 }
 
 #[test]

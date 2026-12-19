@@ -13,6 +13,19 @@ rapportées dans la *vue d'ensemble des révisions* ; les éléments modifiés n
 propriétés modifiées avec l'ancienne et la nouvelle valeur
 (`Device tag: -K1 › -K2; Position`).
 
+La commande `revision_changes` (ligne de commande, MCP, l'onglet Plugins) liste les
+modifications depuis n'importe quelle révision, choisie par son nom, et pas seulement depuis la
+dernière diffusée : les éléments modifiés de chaque page et, pour une révision diffusée par
+cette version ou une version ultérieure, les appareils, borniers, connecteurs, câbles, articles
+et paramètres modifiés, comparés au projet que sa diffusion a enregistré.
+
+Le volet *Révisions* choisit comment les modifications sont marquées : *Style de révision*
+choisit l'un des styles de révision du projet (*Style intégré* : le seul triangle de révision)
+et *Marques depuis* la révision depuis laquelle les modifications sont marquées, dans la liste
+des révisions (par défaut *Dernière révision diffusée*). Les pages à l'écran, la vue d'ensemble des
+révisions et chaque export suivent ce choix ; la commande `set_revision_marking` règle les deux
+en ligne de commande et dans MCP.
+
 Une modification qui changerait des pages libérées (renommer un appareil ou un câble, un
 identifiant de la structure, une cellule d'un tableau, un symbole sur une page, les codes
 lettres) n'est pas simplement refusée : l'éditeur indique quelles pages sont libérées et

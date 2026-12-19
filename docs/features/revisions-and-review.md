@@ -11,6 +11,18 @@ definitions, T-junctions, regions, pages and their properties) are listed, marke
 triangle and reported in the *revision overview*; changed items name the changed
 properties with old and new value (`Device tag: -K1 › -K2; Position`).
 
+The command `revision_changes` (command line, MCP, the Plugins tab) lists the changes since
+any revision, chosen by its name, not only since the last released one: the changed items of
+each page and, for a revision released by this version or a later one, the changed devices,
+terminal strips, plugs, cables, parts and settings, compared with the project its release
+stored.
+
+The *Revisions* pane chooses how the changes are marked: *Revision style* picks one of the
+project's revision styles (*Built-in style*: the revision triangle alone) and *Marks since* the
+revision the changes are marked since, from the list of revisions (*Last released revision* by
+default). The pages on screen, the revision overview and every export follow the choice; the
+command `set_revision_marking` sets both on the command line and in MCP.
+
 A change that would edit released pages (renaming a device or cable, an identifier of the
 structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
 editor says which pages are released and offers to start the next revision. Yes keeps what the
