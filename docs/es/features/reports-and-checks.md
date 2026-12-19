@@ -217,8 +217,9 @@ los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una
 indicada como JSON sin guardarla: los grupos que contiene con su número de objetos y los objetos directamente en él.
-El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. Los
-navegadores del editor todavía no usan estas definiciones.
+El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. El panel
+Páginas dibuja las vistas integradas `pages` y `pages_by_structure`, que agrupan las páginas por `section`,
+`page_tree` y `panel_layout`; los demás navegadores del editor todavía no usan estas definiciones.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas

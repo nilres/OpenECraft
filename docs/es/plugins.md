@@ -207,7 +207,8 @@ Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
 (`{"by": {"format": "…"}}`); sin niveles, la vista es una lista. `leaf` es el título de un
 objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
 conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
-`project_views` aporta `devices_by_structure` y `devices_by_type`; un proyecto guarda vistas
+`project_views` aporta `devices_by_structure` y `devices_by_type`, y para las páginas
+`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`); un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.

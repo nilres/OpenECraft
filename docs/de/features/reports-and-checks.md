@@ -226,8 +226,10 @@ speichert eine Ansicht im Projekt (eine gleichen Namens wird ersetzt, der Name e
 abgelehnt), und `delete_view` löscht eine; der Projektordner hält jede in einer eigenen Datei. `list_views` listet
 alle Ansichten auf, und `run_view` zeigt eine Gruppe einer Ansicht, auch einer als JSON angegebenen, ohne sie zu
 speichern: die Gruppen darunter mit der Anzahl ihrer Objekte und die Objekte direkt darin. Der `path` einer Gruppe,
-als `group` angegeben, zeigt diese Gruppe; `inputs` und `work_area` schränken die Ansicht ein. Die Navigatoren des
-Editors verwenden diese Definitionen noch nicht.
+als `group` angegeben, zeigt diese Gruppe; `inputs` und `work_area` schränken die Ansicht ein. Der Reiter *Seiten*
+zeichnet die eingebauten Ansichten `pages` und `pages_by_structure`, die die Seiten nach `section`,
+`page_tree` und `panel_layout` gruppieren; die anderen Navigatoren des Editors verwenden diese Definitionen noch
+nicht.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern

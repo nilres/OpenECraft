@@ -208,7 +208,8 @@ Eine Ebene gruppiert nach der Struktur (`LevelKey::Structure`, als JSON
 (`{"by": {"format": "…"}}`); ohne Ebenen ist die Ansicht eine Liste. `leaf` ist der Titel
 eines Objekts als Format, `sorts` geben die Reihenfolge, und jede der `inputs` ist ein Text,
 der die Objekte behält, bei denen eines ihrer Formate (`of`) ihn enthält. Das eingebaute
-Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit; ein Projekt
+Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, für die Seiten
+`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`); ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
