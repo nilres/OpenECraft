@@ -233,6 +233,7 @@ Face	Yta
 Failed	Misslyckad
 Fastening	Fastsättning
 Favorites	Favoriter
+Field cables	Fältkablar
 Field wiring	Fältkablage
 File	Arkiv
 Files	Filer
@@ -415,11 +416,9 @@ NC contact	Brytande kontakt
 NO contact	Slutande kontakt
 Name	Namn
 Name (default: the name of the file)	Namn (standard: filens namn)
-Name of the block	Blockets namn
 Name of the copy	Kopians namn
 Name of the plot, e.g. the cadastral parcel	Tomtens namn, t.ex. fastighetsbeteckningen
 Name of the point, e.g. a survey point	Punktens namn, t.ex. en mätpunkt
-Name of the scheme	Schemats namn
 Name of the template	Mallens namn
 Net	Nät
 Never	Aldrig
@@ -839,7 +838,6 @@ The reference drawing {} has no linked file	Referensritningen {} har ingen länk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Tomtens referenspunkt saknar latitud och longitud: solen kan inte placeras
 The required values are not reached	De krävda värdena uppnås inte
 The required values are reached	De krävda värdena uppnås
-The scheme names columns the report does not have: {}	Schemat nämner kolumner som rapporten inte har: {}
 The scheme needs a name	Schemat behöver ett namn
 The sign-in was cancelled	Inloggningen avbröts
 The template has no parameter {}	Mallen har ingen parameter {}
@@ -883,7 +881,6 @@ Unknown option {}	Okänt alternativ {}
 Unknown parameter: {}	Okänd parameter: {}
 Unknown part: {}	Okänd artikel: {}
 Unknown property: {}	Okänd egenskap: {}
-Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown report step: {}	Okänt rapportsteg: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
@@ -892,6 +889,7 @@ Unknown segment: {}	Okänt avsnitt: {}
 Unknown setting: {}	Okänd inställning: {}
 Unknown symbol {}	Okänd symbol {}
 Unknown symbol: {}	Okänd symbol: {}
+Unknown view: {}	Okänd vy: {}
 Update	Uppdatera
 Uploading {}…	Laddar upp {}…
 Use	Användning
@@ -915,6 +913,7 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0
 Window	Fönster

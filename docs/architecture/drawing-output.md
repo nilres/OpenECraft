@@ -17,7 +17,7 @@ of change, and the rules can differ per kind of object:
 | Added objects | Colour, line type, line weight, layer, plot style; a cloud around them; a revision marker (a triangle with the revision index) beside them |
 | Changed objects | The same, for the whole object or only for the changed property texts |
 | Deleted objects | Show them as outlines where they were, struck through, or not at all |
-| Moved objects | Treat as changed, or ignore when only the position changed |
+| Moved objects | A rule of their own: objects whose position alone changed |
 | Changed pages | A marker in the title block or the page margin, an entry in the revision overview |
 
 - **Per kind of object:** a rule can apply to all objects or only to some kinds, such as connections, device tags or

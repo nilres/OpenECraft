@@ -13,7 +13,7 @@ use openecraft_core::properties::Object;
 use openecraft_core::structure::{self, Dt, WorkArea};
 use openecraft_i18n::{tr, tr_fmt};
 use std::cmp::Ordering;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// An object of a view.
 #[derive(Clone, Debug, PartialEq)]
@@ -142,41 +142,94 @@ fn structures_of(prj: &Project, tag: &str) -> Vec<String> {
 pub fn rows(prj: &Project, idx: &Index, def: &ViewDef) -> Result<ViewRows, String> {
     check(def)?;
     let mut error = None;
-    let mut read = |object: &Object, text: &str| -> Value {
-        let v = value(prj, object, text);
-        if let (Value::Error(message), None) = (&v, &error) {
-            error = Some(message.clone());
-        }
-        v
-    };
-    let mut sorted: Vec<(Row, Vec<Value>)> = Vec::new();
-    for tag in idx.sorted_tags() {
-        let object = Object::Device(tag.clone());
-        if !def.filter.trim().is_empty() && !read(&object, &def.filter).truth() {
-            continue;
-        }
-        let keys = def
-            .levels
-            .iter()
-            .map(|l| match &l.by {
-                LevelKey::Structure => structures_of(prj, tag),
-                LevelKey::Type => vec![structure::type_designation(prj, tag).unwrap_or_default()],
-                LevelKey::Format(f) => vec![shown(read(&object, f))],
-            })
-            .collect();
-        let mut text = |f: &String| match read(&object, f) {
-            Value::Error(_) => String::new(),
-            v => v.text().to_lowercase(),
-        };
-        let search = def.inputs.iter().map(|i| i.of.iter().map(&mut text).collect()).collect();
-        let by = def.sorts.iter().map(|s| read(&object, &s.format)).collect();
-        sorted.push((Row { object, keys, search }, by));
-    }
+    let mut sorted: Vec<(Row, Vec<Value>)> = idx.sorted_tags().into_iter().filter_map(|tag| row(prj, def, tag, &mut error)).collect();
     sorted.sort_by(|a, b| {
         let mut orders = def.sorts.iter().zip(a.1.iter().zip(&b.1)).map(|(s, (x, y))| if s.descending { compare(y, x) } else { compare(x, y) });
         orders.find(|o| o.is_ne()).unwrap_or(Ordering::Equal)
     });
     Ok(ViewRows { rows: sorted.into_iter().map(|(row, _)| row).collect(), error })
+}
+
+/// The row of the device `tag` with its sort values; none when the filter leaves it out. The first
+/// failure of a format goes to `error`.
+fn row(prj: &Project, def: &ViewDef, tag: &str, error: &mut Option<String>) -> Option<(Row, Vec<Value>)> {
+    let mut read = |object: &Object, text: &str| -> Value {
+        let v = value(prj, object, text);
+        if let (Value::Error(message), None) = (&v, &*error) {
+            *error = Some(message.clone());
+        }
+        v
+    };
+    let object = Object::Device(tag.to_string());
+    if !def.filter.trim().is_empty() && !read(&object, &def.filter).truth() {
+        return None;
+    }
+    let keys = def
+        .levels
+        .iter()
+        .map(|l| match &l.by {
+            LevelKey::Structure => structures_of(prj, tag),
+            LevelKey::Type => vec![structure::type_designation(prj, tag).unwrap_or_default()],
+            LevelKey::Format(f) => vec![shown(read(&object, f))],
+        })
+        .collect();
+    let mut text = |f: &String| match read(&object, f) {
+        Value::Error(_) => String::new(),
+        v => v.text().to_lowercase(),
+    };
+    let search = def.inputs.iter().map(|i| i.of.iter().map(&mut text).collect()).collect();
+    let by = def.sorts.iter().map(|s| read(&object, &s.format)).collect();
+    Some((Row { object, keys, search }, by))
+}
+
+/// Whether a row of the view reads nothing but its device's tag and row of the device table (and
+/// the parts of the project, for its type), so that only the rows of the devices that changed are
+/// evaluated again ([`update_rows`]): the levels are built-in keys or the tag or the further
+/// designations, and so are the filter and the texts of the inputs; it sorts by nothing but the tag.
+pub fn is_local(def: &ViewDef) -> bool {
+    let own = |f: &str| matches!(f.trim(), "" | "device.tag" | structure::FURTHER_DESIGNATIONS);
+    def.root == ReportRoot::Device
+        && def.sorts.is_empty()
+        && own(&def.filter)
+        && def.levels.iter().all(|l| match &l.by {
+            LevelKey::Format(f) => own(f),
+            LevelKey::Structure | LevelKey::Type => true,
+        })
+        && def.inputs.iter().flat_map(|i| &i.of).all(|f| own(f))
+}
+
+/// The order of the rows of a view that sorts by nothing: that of [`Index::sorted_tags`].
+fn tag_order(a: &str, b: &str) -> Ordering {
+    natural_cmp(a, b).then_with(|| a.cmp(b))
+}
+
+/// Brings `rows` of a local view ([`is_local`]) up to date for the devices `tags`, which may have
+/// been added, removed or changed: their rows are made again from `prj` and `idx`, the others kept.
+/// Gives how many rows were evaluated.
+pub fn update_rows(prj: &Project, idx: &Index, def: &ViewDef, rows: &mut ViewRows, tags: &BTreeSet<String>) -> usize {
+    debug_assert!(is_local(def));
+    fn tag_of(r: &Row) -> &str {
+        match &r.object {
+            Object::Device(t) => t,
+            _ => "",
+        }
+    }
+    let mut evaluated = 0;
+    for tag in tags {
+        let at = rows.rows.partition_point(|r| tag_order(tag_of(r), tag) == Ordering::Less);
+        let held = rows.rows.get(at).is_some_and(|r| tag_of(r) == tag);
+        let made = idx.devices.contains_key(tag).then(|| row(prj, def, tag, &mut rows.error)).flatten();
+        evaluated += usize::from(idx.devices.contains_key(tag));
+        match (held, made) {
+            (true, Some((r, _))) => rows.rows[at] = r,
+            (true, None) => {
+                rows.rows.remove(at);
+            }
+            (false, Some((r, _))) => rows.rows.insert(at, r),
+            (false, None) => {}
+        }
+    }
+    evaluated
 }
 
 /// The groups of the rows the inputs and the work area keep, below a root node with an empty key

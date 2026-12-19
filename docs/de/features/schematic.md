@@ -435,7 +435,10 @@ Zeilenumbruch bei einer festgelegten Breite, einem Breitenfaktor der Buchstaben 
 Engschrift; so gezeichnet auf dem Bildschirm und in den SVG-, PDF- und DXF- /
 DWG-Exporten), fett / kursiv / unterstrichen, einer Umrandung und einem deckenden
 Hintergrund sowie einem Hyperlink
-(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). **Sondertexte** zeigen
+(Strg + Klick öffnet ihn; anklickbar im PDF- und SVG-Export). Ein Doppelklick auf einen
+freien Text bearbeitet ihn auf der Seite: Eingabe oder ein Klick daneben übernimmt den Text
+(ein Rückgängig-Schritt), Umschalt + Eingabe bricht die Zeile um, Esc lässt ihn, wie er war.
+**Sondertexte** zeigen
 Projekt- und Seiteneigenschaften an beliebiger Stelle einer Seite: Platzhalter wie
 `{page}`, `{project}` oder `{prop:Name}` (dieselben wie in Schriftfeldern, Einfügen ›
 Sondertext) werden ausgefüllt, wenn die Seite gezeichnet wird. Ein
@@ -572,6 +575,18 @@ die oberen Anschlusspunkte eines vierpoligen Leitungsschutzschalters dieselbe Se
 Seite dreht und spiegelt sich mit jedem platzierten Symbol; Texte oder Leitungen im Weg
 verschieben eine Bezeichnung weiterhin, und eine an einem platzierten Symbol gewählte Seite
 geht vor. Befehl: `set_pin_designation_side`.
+
+Jeder Anschlusspunkt einer platzierten Funktion hat eine feste ID, die er behält, wenn das
+Symbol durch ein anderes ersetzt wird, wenn sein Bibliothekssymbol Anschlusspunkte gewinnt
+oder verliert und wenn das Projekt gespeichert und wieder geöffnet wird (ein Bibliothekssymbol
+hält jeden Punkt am Anschluss seiner Bezeichnung); ein Punkt, den das neue Symbol nicht hat,
+entfällt, ein Ersetzen des Symbols meldet ihn, und seine ID wird nie wieder vergeben.
+Ein Punkt trägt außerdem Logikattribute: seine Bezeichnung, eine Beschreibung, seinen Typ
+(elektrisch, Fluid oder intern, aus dem Symbol), den Signal- und Potenzialtyp, die Richtung
+(in, out, both, none), die Anschlussart, wie viele Verbindungen er aufnimmt, die
+Brückenarten, die er annimmt, die Potenzialweitergabe und den Fluid-Anschlusstyp. Formate
+lesen sie als Eigenschaften von `connection_points` (zum Beispiel `id` oder `direction`).
+Befehle: `list_points`, `set_point_property`, `reset_point_property`.
 
 Automatisch platziert sitzt der Kennzeichenblock links von einem senkrechten Symbol und
 über einem waagerechten. Wo er dort in ein benachbartes Symbol laufen würde, geht er auf

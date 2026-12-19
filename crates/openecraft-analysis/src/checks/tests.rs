@@ -368,19 +368,20 @@ fn with_what_the_checks_of_the_layout_and_the_plugs_find() -> Vec<(String, Proje
 fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
     use openecraft_core::sample::{demo_project, example};
     // Each check with a project that has none of its issues and the edits of what it reads that make them, one after the
-    // other.
-    let cases: Vec<(&str, Project, Vec<Edit>)> = vec![
-        ("accessories", demo_project(), vec![with_a_loose_accessory, with_the_placeholder_defined]),
-        ("busbars", example("building_services").unwrap(), vec![with_busbars_apart]),
-        ("potentials", demo_project(), vec![with_a_potential_defined_twice]),
-        ("plugs", example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
-        ("connectors", example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
-        ("temperature_rise", example("building_services").unwrap(), vec![with_partitioned_cabinets]),
-        ("separation", example("building_services").unwrap(), vec![with_separated_cabinets]),
-        ("loads", example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
+    // other. The cases run side by side: each analysis of building_services takes seconds.
+    let cases: Vec<Case> = vec![
+        ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
+        ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
+        ("potentials", demo_project, vec![with_a_potential_defined_twice]),
+        ("plugs", || example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
+        ("connectors", || example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
+        ("temperature_rise", || example("building_services").unwrap(), vec![with_partitioned_cabinets]),
+        ("separation", || example("building_services").unwrap(), vec![with_separated_cabinets]),
+        ("loads", || example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
     ];
-    let all = builtin();
-    for (name, mut prj, edits) in cases {
+    openecraft_core::parallel::par_map(&cases, |&(name, project, ref edits)| {
+        let mut prj = project();
+        let all = builtin();
         let check = all.iter().find(|c| c.name == name).unwrap();
         assert!(matches!(&check.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty()), "{name} declares its areas");
         let mut cache = openecraft_core::analysis::QueryDb::default();
@@ -401,7 +402,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
             assert_eq!(cache.checks_mut().recomputed(), ran + 1, "{name}: computed again");
             (before, ran) = (found, ran + 1);
         }
-    }
+    });
 }
 
 /// The functions of the checks that declare their areas, on the whole project (as they ran when they read
@@ -531,6 +532,8 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 
 /// An edit of a project.
 type Edit = fn(&mut Project);
+/// A check, the project it runs on and the edits of what it reads.
+type Case = (&'static str, fn() -> Project, Vec<Edit>);
 
 /// The issues of `check` in `prj` analysed with `cache`, through the queries of the cache, with no undeclared read.
 fn ask(cache: &mut openecraft_core::analysis::QueryDb, check: &Check, prj: &Project) -> Vec<Issue> {
@@ -848,6 +851,31 @@ fn readability_warns_once_per_item_and_message_on_each_page() {
     assert!(issues.iter().all(|i| i.message() == "A text of \"Note\" overlaps a text of \"Note\""), "{issues:?}");
 }
 
+#[test]
+fn readability_warns_of_texts_off_the_drawing_area_too_small_or_too_close() {
+    use openecraft_core::{geom::P, settings};
+    let mut prj = Project::default();
+    for (x, y, size, text) in [(200.0, 100.0, 3.0, "Read"), (200.0, 265.0, 3.0, "Low"), (200.0, 2.0, 3.0, "High"), (200.0, 150.0, 1.2, "Tiny"), (200.0, 103.5, 3.0, "Below")] {
+        let id = prj.new_id();
+        prj.pages[0].texts.push(TextItem { id, pos: P { x, y }, text: text.into(), size, ..Default::default() });
+    }
+    let messages = |prj: &Project| {
+        let an = Analysis::build(prj);
+        check_readability(prj, &an.index, &an.netlist, &an.open).iter().map(|i| i.message()).collect::<Vec<_>>()
+    };
+    let placed = ["A text of \"Low\" runs into the title block", "A text of \"High\" leaves the drawing area"];
+    assert_eq!(messages(&prj), [placed[0], placed[1], "A text of \"Tiny\" is 1.2 mm high, less than 1.8 mm"]);
+    settings::set(&mut prj, settings::MIN_TEXT_HEIGHT, "0").unwrap();
+    settings::set(&mut prj, settings::TEXT_CLEARANCE, "1").unwrap();
+    assert_eq!(messages(&prj), ["A text of \"Below\" is closer than 1 mm to a text of \"Read\"", placed[0], placed[1]]);
+    // Below the least height an error, with the minimum switched off too.
+    prj.pages[0].texts.iter_mut().find(|t| t.text == "Tiny").unwrap().size = 0.8;
+    let an = Analysis::build(&prj);
+    let tiny: Vec<Issue> = check_readability(&prj, &an.index, &an.netlist, &an.open).into_iter().filter(|i| i.message().contains("Tiny")).collect();
+    assert_eq!(tiny.len(), 1, "{tiny:?}");
+    assert_eq!((tiny[0].severity, tiny[0].message()), (Severity::Error, "A text of \"Tiny\" is 0.8 mm high, less than the least height of 1 mm".to_string()));
+}
+
 /// A check with an entry per page finds on each page what its whole run finds there (roadmap
 /// F15.3): two texts on each other on a page of the demo.
 #[test]
@@ -871,4 +899,134 @@ fn the_entries_per_page_find_what_the_whole_checks_find_on_each_page() {
         assert_eq!(one(&prj, &an, &all).unwrap(), whole, "{} on all pages at once", c.name);
         assert!(!whole.is_empty() || c.name != "readability");
     }
+}
+
+/// Roadmap 2.34 PR 2: the findings about a device name it by its object and a discriminator of their own, so a
+/// finding accepted stays accepted after the device is renamed and moved, though its message names the new tag and place.
+#[test]
+fn an_accepted_finding_stays_accepted_after_its_device_is_renamed_and_moved() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let about = |prj: &Project| run_builtin(prj, &Analysis::build(prj)).into_iter().filter(|i| i.target.is_some_and(|t| t.1 == id)).collect::<Vec<_>>();
+    let found = about(&prj);
+    assert!(found.iter().any(|i| i.key() == Some("Open connection point {} ({})")) && found.iter().any(|i| i.key() == Some("{}: no part assigned")), "{found:?}");
+    for i in &found {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    let s = &mut prj.pages[0].symbols[0];
+    (s.tag, s.pos) = ("-K2".into(), openecraft_core::geom::P { x: 160.0, y: 120.0 });
+    let after = about(&prj);
+    assert_eq!(after.len(), found.len());
+    assert!(after.iter().all(|i| i.accepted), "{:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    assert!(after.iter().any(|i| i.message().contains("-K2")), "the messages name the device as it is now");
+}
+
+/// #1150: with `reopen_changed` an accepted message comes back as open once its text changes (the device renamed),
+/// and stays accepted while it says the same; switched off it stays accepted as before. The hover tells what it said.
+#[test]
+fn an_accepted_message_comes_back_when_its_text_changes_if_the_project_asks() {
+    let mut prj = Project::default();
+    prj.check_settings.reopen_changed = true;
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let about = |prj: &Project| run_builtin(prj, &Analysis::build(prj)).into_iter().filter(|i| i.target.is_some_and(|t| t.1 == id) && i.key() == Some("{}: no part assigned")).collect::<Vec<_>>();
+    let found = about(&prj);
+    assert_eq!(found.len(), 1);
+    accept(&mut prj, &found[0], true, "fed from outside", "nils", "2026-12-19");
+    assert!(!prj.check_settings.accepted[0].content.is_empty(), "the acceptance records what the message said");
+    prj.pages[0].symbols[0].pos = openecraft_core::geom::P { x: 160.0, y: 120.0 };
+    assert!(about(&prj)[0].accepted, "moved: the message says the same");
+    prj.pages[0].symbols[0].tag = "-K2".into();
+    let renamed = about(&prj);
+    assert!(!renamed[0].accepted, "renamed: the message comes back");
+    let stored = acceptance(&prj.check_settings, &renamed[0]).expect("the acceptance is still found by its key");
+    assert_eq!((stored.user.as_str(), stored.note.as_str()), ("nils", "fed from outside"));
+    prj.check_settings.reopen_changed = false;
+    assert!(about(&prj)[0].accepted, "switched off: the acceptance holds after the rename (2.34)");
+    // An acceptance of an earlier version knows no text: it holds.
+    prj.check_settings.reopen_changed = true;
+    prj.check_settings.accepted[0].content.clear();
+    assert!(about(&prj)[0].accepted);
+}
+
+/// The open ends of a wire are told apart by which end they are, not by their order: an accepted one stays accepted
+/// when the other end of its wire gets connected.
+#[test]
+fn an_accepted_open_wire_end_stays_accepted_when_the_other_end_is_connected() {
+    let mut prj = demo_project();
+    let pi = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap();
+    let id = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(320.0, 200.0), ..Default::default() });
+    let ends = |prj: &Project| check_open_wire_ends(prj).into_iter().filter(|i| i.target == Some((pi, id))).collect::<Vec<_>>();
+    let found = ends(&prj);
+    assert_eq!(found.len(), 2, "both ends of a lone wire");
+    assert_ne!(found[0].finding_key(), found[1].finding_key());
+    let b = found.iter().find(|i| i.discriminator.as_deref() == Some("b")).expect("end b");
+    accept(&mut prj, b, true, "", "", "");
+    let other = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id: other, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(300.0, 220.0), ..Default::default() });
+    let after = apply_settings(&prj, ends(&prj));
+    assert_eq!(after.len(), 1, "end a is connected");
+    assert!(after[0].accepted, "end b keeps its key");
+}
+
+/// The mounting marks, the climate and the harnesses name their objects instead of keying by their names and translated
+/// texts: an accepted finding stays accepted after a rename and in another language.
+#[test]
+fn findings_of_enclosures_items_and_harnesses_stay_accepted_after_a_rename_and_in_another_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = Project::default();
+    let item = openecraft_core::panel::PanelItem { id: 2, kind: openecraft_core::panel::ItemKind::Device, tag: "-K1".into(), x: 10.0, ..Default::default() };
+    prj.layout.enclosures.push(openecraft_core::panel::Enclosure { id: 1, name: "+A".into(), items: vec![item], ..Default::default() });
+    prj.mounting_marks.push(openecraft_core::mounting::MountingMark { item: 2, mark: openecraft_core::model::wiring::Mark::Done, note: String::new(), x: 0.0, y: 0.0, part: String::new() });
+    prj.harnesses.push(openecraft_core::model::harness::Harness { id: 3, tag: "=A1-WH1".into(), ..Default::default() });
+    let found = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut v = check_mounting_marks(prj);
+        v.extend(check_harnesses(prj, &an).into_iter().filter(|i| i.key() == Some("Harness {} has no wires")));
+        v
+    };
+    let before = with_lang(Lang::En, || found(&prj));
+    assert_eq!(before.len(), 2, "{before:?}");
+    for i in &before {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    prj.layout.enclosures[0].name = "+B".into();
+    prj.layout.enclosures[0].items[0].tag = "-K2".into();
+    prj.harnesses[0].tag = "=A1-WH2".into();
+    for lang in [Lang::En, Lang::De] {
+        let after = apply_settings(&prj, with_lang(lang, || found(&prj)));
+        assert_eq!(after.len(), 2);
+        assert!(after.iter().all(|i| i.accepted), "{lang:?}: {:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    }
+}
+
+/// Roadmap 2.34 PR 2: every finding whose key changed with its discriminator or its objects is still accepted by the key
+/// earlier versions stored, is not listed as stale, and gets its new key once; on every example, the demo and the demo
+/// with what no example has.
+#[test]
+fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys() {
+    let mut changed = 0;
+    for (name, mut prj) in projects().into_iter().filter(|(name, _)| name != "benchmark") {
+        // The accepted messages are no part of the analysis: one build serves every run.
+        let an = Analysis::build(&prj);
+        let issues = run_builtin(&prj, &an);
+        let former: Vec<String> = issues.iter().filter_map(Issue::former_key).collect();
+        changed += former.len();
+        prj.check_settings.accepted = former.iter().map(|id| openecraft_core::model::checks::Accepted { id: id.clone(), ..Default::default() }).collect();
+        let issues = run_builtin(&prj, &an);
+        let missed: Vec<String> = issues.iter().filter(|i| i.former_key().is_some() && !i.accepted).map(Issue::message).collect();
+        assert!(missed.is_empty(), "{name}: {missed:?}");
+        assert!(stale_accepted(&prj, &issues).is_empty(), "{name}");
+        follow_former_keys(&mut prj, &issues);
+        let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
+        let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
+        assert_eq!(stored, keys, "{name}");
+        assert!(former.is_empty() || prj.file_format() == openecraft_core::model::NEWEST_FORMAT, "{name}");
+        let again = run_builtin(&prj, &an);
+        assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
+        assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
+    }
+    assert!(changed > 10, "the projects have findings whose key changed: {changed}");
 }

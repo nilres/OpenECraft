@@ -382,7 +382,9 @@ strip), left / centred / right alignment, a vertical anchor, word wrap at a set
 width, a width factor of the letters (0.8: narrow lettering; drawn so on screen and in
 the SVG, PDF and DXF / DWG exports), bold / italic / underline, a border and an opaque
 background, and a hyperlink
-(Ctrl + click opens it; clickable in the PDF and SVG export). **Special texts** show
+(Ctrl + click opens it; clickable in the PDF and SVG export). A double-click on a free text
+edits it on the page: Enter or a click beside it keeps the text (one undo step),
+Shift + Enter breaks the line, Esc leaves it as it was. **Special texts** show
 project and page properties anywhere on a page: placeholders such as `{page}`,
 `{project}` or `{prop:Name}` (the same as in title blocks, Insert › Special text) are
 filled in when the page is drawn. A **path function text** (Insert › Path function
@@ -505,6 +507,17 @@ connection points of a four-pole breaker the same side, and 1, 3, 5 and 7 stay i
 row where something would push one of them aside otherwise. The side turns and mirrors
 with every placed symbol; texts or wires in the way still move a designation, and a side
 chosen on a placed symbol comes first. Command: `set_pin_designation_side`.
+
+Every connection point of a placed function has a stable id that it keeps when the symbol
+is replaced by another one, when its library symbol gains or loses connection points and
+when the project is saved and opened again (a library symbol keeps each point on the pin of
+its designation); a point the new symbol lacks is dropped, a replacement of the symbol
+reports it, and its id is never given again. A point also carries logic attributes: its
+designation, a description, its type (electrical, fluid or internal, from the symbol), the
+signal and potential type, the direction (in, out, both, none), the termination, how many
+connections it takes, the jumper kinds it accepts, potential transfer and the fluid port
+type. Formats read them as properties of `connection_points` (for example `id` or
+`direction`). Commands: `list_points`, `set_point_property`, `reset_point_property`.
 
 Placed automatically, the tag block sits left of a vertical symbol and above a
 horizontal one. Where it would run into a neighbouring symbol there, it goes on the

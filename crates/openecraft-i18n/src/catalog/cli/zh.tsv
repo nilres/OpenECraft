@@ -48,10 +48,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	将项目复制到一个文件夹，可复制整个项目或其一部分 (scope)；未指定 files 时复制已打开的项目
 Creates a new project (optionally the demo project) and saves it if a path is given	新建项目（也可以是演示项目），如果指定了路径则保存
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	在部件服务器上创建或更改目录（ID、名称、制造商、版本、描述）
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	创建或更改报表块（一起生成的报表页，例如每个端子排一个端子图）
 Creates or changes a user of the parts server (administrators only)	创建或更改部件服务器的用户（仅限管理员）
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	在部件服务器上创建或替换部件（JSON 与 parts_get 相同；缺少的字段为空）
-Creates or replaces a report scheme	创建或替换报表方案
 DWG file	DWG 文件
 DXF file	DXF 文件
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro 或 Other（默认：按文件名）
@@ -95,12 +93,9 @@ Folder id (default root)	文件夹 ID（默认 root）
 Folder the copies go into	副本所在的文件夹
 Folder with project files	包含项目文件的文件夹
 Folder with project files (instead of a database; default: the current folder)	包含项目文件的文件夹（代替数据库；默认：当前文件夹）
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	生成页的功能 (=)
 Further parameters of the export as name=value, separated by commas	导出的其他参数，格式为 name=value，以逗号分隔
 GSDML or ESI file	GSDML 或 ESI 文件
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	为每个具有页宏且尚未在原理图中的已规划设备生成一个原理图页
-Generates the pages of the report blocks again (replacing the pages they generated before)	重新生成报表块的页（替换之前生成的页）
 Give a device tag	请指定设备标识符
 Give either template or path	请指定 template 或 path 之一
 Give the folder the copies go into	请指定副本所在的文件夹
@@ -108,7 +103,6 @@ Give the project (path) or its files (files)	请指定项目（path）或其文�
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	为项目的部件指定其制造商的配光，来自 EULUMDAT (.ldt) 或 IES (.ies) 文件；照明计算对使用该部件的每个灯具采用该配光
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	为用户或组授予部件服务器某制造商（范围）上的角色，使用 deny 时收回其权限，使用 revoke 时删除授权（仅限管理员）
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	为场地指定气象文件 (EPW) 的一年气象，用于房间全年日光（calculate_daylight_year）；与 set_weather 一样给出场地的日光
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	将工作区文件中的工作区交给本机的编辑器，编辑器在下次启动时打开它并将其保存为已保存的工作区
 History entries kept per part (default: the setting of the server)	每个部件保留的历史记录条数（默认：服务器的设置）
 Id of a file (file_id of vault_browse) that gets a new version	要获得新版本的文件的 ID（vault_browse 的 file_id）
@@ -125,7 +119,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	将审阅者在项目 PDF 导出中添加的批注（注释、文本框、突出显示、形状、回复）导入审阅层；跳过之前已导入的批注
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	插入宏库文件中的宏：窗口宏作为宏边框插入到页上，页宏作为其后的新页插入
 Inserts an edited subproject: its pages replace the pages taken out	插入已编辑的子项目：其页替换已移出的页
-Invalid form: {}	无效表单：{}
 Keep the file checked out after the check-in	签入后保持文件签出
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	服务器类型：OpenECraft（部件服务器）或 Eplan（EPLAN Data Portal：仅搜索和读取，令牌为 EPLAN 帐户的个人访问令牌）
 LDT or IES file	LDT 或 IES 文件
@@ -146,7 +139,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	已加载的插件（内置插件以及来自 --plugins / OPENECRAFT_PLUGINS 插件文件夹的插件）及其命令、检查、报表和导出；为本会话启用或禁用插件
 Local file to put into the vault	要放入 Vault 的本地文件
 Local groups of the user, separated by commas	用户的本地组，以逗号分隔
-Location (+) of the generated pages	生成页的位置 (+)
 Macro library file (JSON, exported by the editor)	宏库文件（JSON，由编辑器导出）
 Macro library file (JSON; created if missing)	宏库文件（JSON；不存在时创建）
 Macro {} is a page macro	宏 {} 是页宏
@@ -166,9 +158,7 @@ Name of the workspace	工作区名称
 Names of the workspaces, separated by commas (default: all)	工作区名称，用逗号分隔（默认：全部）
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新帐户等待管理员批准 (true) 或立即登录 (false)
 New file name (save as)	新文件名（另存为）
-New pages for every value of the group column (default true)	为分组列的每个值新建页（默认 true）
 New part number	新部件编号
-New report block {} needs a kind	新报表块 {} 需要指定报表 (kind)
 No grant of {} found	未找到 {} 的授权
 No importer named {} (importers: {})	没有名为 {} 的导入器（导入器：{}）
 No importer reads {} (importers: {})	没有可读取 {} 的导入器（导入器：{}）
@@ -185,7 +175,6 @@ Number of hits to skip	要跳过的命中数
 Only show the changes, write nothing	仅显示更改，不写入
 Only the pages of this report block; default all report pages	仅限此报表块的页；默认为所有报表页
 Only the projects that match these search terms	仅限与这些搜索条件匹配的项目
-Only this block	仅此块
 Only this device	仅此设备
 Only this further variant (default: the whole macro)	仅此附加变体（默认：整个宏）
 Only those whose file changed since it was read (default: false)	仅限文件自读取后已更改的（默认：false）
@@ -248,9 +237,6 @@ Replace the project parts by their newer server versions	用服务器上的更�
 Replacement text	替换文本
 Replaces the content of the macro boxes whose macro changed in a macro library file	替换其宏在宏库文件中已更改的宏边框的内容
 Replaces the pages generated before by the page macros of the rules whose condition holds	用条件成立的规则的页宏替换之前生成的页
-Report scheme; empty: the form of the report	报表方案；空：报表的表单
-Report the scheme belongs to	方案所属的报表
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	报表，例如 terminal_diagram、terminal_lineup、cable_connections（新块必需）
 Return all part data instead of a summary	返回全部部件数据而不是摘要
 Revision of the change; returns the part as it was	更改的修订；返回该部件当时的状态
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	权限，以逗号分隔：read, edit_parts, delete_parts, edit_catalogs, administer
@@ -308,6 +294,7 @@ The state of the running simulation: devices with voltage, current and power, po
 The table a pane of a plugin shows of the open project (the panes: plugins)	插件窗格显示的打开项目的表格（窗格：plugins）
 The value; empty removes the value of the level	值；留空则删除该级别的值
 This command needs a project: --project <file>	此命令需要一个项目：--project <文件>
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	此项目来自文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本打印时约大 11 %。upgrade_text_heights --mode scale 保持其打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	精简部件服务器上所有部件的历史记录，删除不再使用的文件并压缩数据库（仅限管理员）
 Unknown command: {}. Run openecraft-cli help for a list.	未知命令：{}。运行 openecraft-cli help 查看列表。
 Unknown example {}: see list_examples	未知示例 {}：请参阅 list_examples

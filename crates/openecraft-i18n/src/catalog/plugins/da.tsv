@@ -229,10 +229,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Opretter eller ændrer en parameter i skabelonen: en værdi, der efterspørges, når et projekt startes fra den, og udfylder {NAME} i projektets tekster
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Opretter eller ændrer en plotramme i projektet (indbyggede rammer kopieres under et nyt navn)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Opretter eller ændrer en potentialedefinition; dens ledninger overtager farve og tværsnit, medmindre de er angivet på ledningen
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Opretter eller ændrer en rapportblok (rapportsider, der genereres samlet, f.eks. ét klemdiagram pr. klemrække)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Opretter eller ændrer et simuleringsscenarie: trin, der betjener enheder, lader tiden gå og angiver, hvad der forventes; projektkontrollen afspiller scenarierne og melder det, de ikke forventede
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Opretter eller ændrer et tegningshoved i projektet (indbyggede kopieres under et nyt navn)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Opretter eller ændrer en ledningsfarvekode for projektet ud over koderne i IEC 60757, f.eks. LBU lyseblå; accepteres overalt, hvor en ledningsfarve angives
 Creates or changes a work area: only the pages and devices of its structure are shown	Opretter eller ændrer et arbejdsområde: Kun siderne og enhederne i dets struktur vises
+Creates or replaces a report scheme	Opretter eller erstatter et rapportskema
 Creator	Opretter
 Cross reference placed by hand: X offset from the insertion point in mm	Krydshenvisning placeret manuelt: X-forskydning fra indsætningspunktet i mm
 Cross reference placed by hand: Y offset from the insertion point in mm	Krydshenvisning placeret manuelt: Y-forskydning fra indsætningspunktet i mm
@@ -405,6 +407,9 @@ Fixes the errors of the project check one after the other	Retter projektkontroll
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Flag adskilt med kommaer: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Flade tage og jordmonteret: retning, modulerne vender mod, i grader, mod uret set ovenfra (0: mod +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Glemmer den manuelle rækkefølge af benene i et stik: de følger deres betegnelser
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; standard er projektets betegnelsesformat (device_tags), ellers letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Format for enhedens navn, et udtryk i formatsproget: letter, n (tæller, alene eller som pad(n, width)), page, column og row forbundet med &; f.eks. giver letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Format for enhedsnavnet: {letter}, {n} (tæller), {page}, {column}, {row}; standard {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Format for skemaet format: {n} (tæller), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Formel: tal, \"tekster\", navne, + - * / ^, sammenligninger, & og sqrt, abs, round, ceil, floor, min, max, if, step
@@ -419,6 +424,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Frekvens i Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Hyppige opgaver for AI-assistenter: gennemgå projektet, ret dets fejl, forklar en side, tegn en kreds
 Function (= without the sign; empty: the parent's)	Funktion (= uden tegnet; tom: det overordnede segments)
+Function (=) of the generated pages	Funktion (=) for de genererede sider
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Niveauets funktion (=), f.eks. A1; dets niveauer under (A1.P2) hører til; tom: enhver
 Function (=) the region gives; empty = inherited	Funktion (=), som området giver; tom = arvet
 Function aspect (=) of the page; the devices on the page move along	Funktionsaspekt (=) for siden; enhederne på siden flytter med
@@ -439,6 +445,7 @@ Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genererer CNC-programmet for en flade til dens maskine (ISO G-kode, Heidenhain, stansekode eller CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Genererer det flerstregede diagram (effektsymboler, ledere, kontaktorspoler) for de enstregede symboler på en side på en ny side efter den
+Generates the pages of the report blocks again (replacing the pages they generated before)	Genererer siderne for rapportblokkene igen (erstatter de sider, de tidligere har genereret)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Genererer siderne for rapportblokkene på og under et strukturniveau igen; de andre blokke og faste sider forbliver som de er
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererer programmet til skinnebearbejdningsmaskinen: snit, stansede huller og bukninger
 Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnummer
@@ -463,6 +470,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Største afstand m
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Største afstand mellem tagkrogene langs en skinne (jordmonteret: mellem stolperne langs et bord) i mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sidens gitterstørrelse i mm, en af editorens gitterstørrelser (Vis › Gitterstørrelse), som editoren fastgør til på siden (kun diagram-, oversigts- og grafiksider); 0: ingen egen, brugerens gitterstørrelse gælder
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperer elementer i en samling, der markeres og flyttes samlet; uden navn forlader elementerne deres samlinger
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper, der skal genereres, jokertegn tilladt (-X*, -W1); tom: alle
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Overdrager en kapslings programmer til produktionen som en ordre: manifest og programmer for alle dens flader og kobberskinner
 Has a divider between power and signal cables	Har en skillevæg mellem effekt- og signalkabler
 Height above the floor in metres	Højde over gulvet i meter
@@ -532,6 +540,7 @@ Integration profiles and status	Integrationsprofiler og -status
 Interruption point {} is not vertical: its texts already run along the conductor	Afbrydelsespunkt {} er ikke lodret: dets tekster løber allerede langs lederen
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
+Invalid form: {}	Ugyldig formular: {}
 Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid region type: {}	Ugyldig områdetype: {}
 Invalid report definition: {}	Ugyldig rapportdefinition: {}
@@ -690,6 +699,7 @@ Load losses of the transformer in W (0: typical)	Transformerens belastningstab i
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
 Loads the potential definitions of a standard (replaces those of the same name)	Indlæser potentialedefinitionerne fra en standard (erstatter dem med samme navn)
 Location (+ without the sign; empty: the parent's)	Placering (+ uden tegnet; tom: det overordnede segments)
+Location (+) of the generated pages	Placering (+) for de genererede sider
 Location (+) of the level, e.g. CAB1; empty: any	Niveauets placering (+), f.eks. CAB1; tom: enhver
 Location (+) the region gives; empty = inherited	Placering (+), som området giver; tom = arvet
 Location aspect (+) of the page; the devices on the page move along	Placeringsaspekt (+) for siden; enhederne på siden flytter med
@@ -771,6 +781,7 @@ Name in the list of templates	Navn på listen over skabeloner
 Name of a scenario of the project to play	Navnet på et scenarie i projektet, der skal afspilles
 Name of the assembly	Samlingens navn
 Name of the bar, e.g. L1 -Q1	Skinnens navn, f.eks. L1 -Q1
+Name of the block	Blokkens navn
 Name of the check	Kontrollens navn
 Name of the customer rule set to remove	Navn på det kunderegelsæt, der skal fjernes
 Name of the file with its extension (.ldt or .ies)	Filens navn med dens endelse (.ldt eller .ies)
@@ -787,6 +798,7 @@ Name of the report definition	Rapportdefinitionens navn
 Name of the report scheme (empty: the standard form of the report)	Navnet på rapportskemaet (tomt: rapportens standardformular)
 Name of the safety function to remove	Navn på den sikkerhedsfunktion, der skal fjernes
 Name of the scenario	Scenariets navn
+Name of the scheme	Skemaets navn
 Name of the scheme (empty: the selected one)	Skemaets navn (tomt: det valgte)
 Name of the segment	Segmentets navn
 Name of the title block	Tegningshovedets navn
@@ -808,7 +820,9 @@ New identifier	Ny betegnelse
 New name (the wires of the class keep it)	Nyt navn (klassens ledninger beholder den)
 New name of the title block	Nyt navn på tegningshovedet
 New page name	Nyt sidenavn
+New pages for every value of the group column (default true)	Nye sider for hver værdi i grupperingskolonnen (standard true)
 New parent segment (empty: top level)	Nyt overordnet segment (tom: øverste niveau)
+New report block {} needs a kind	Den nye rapportblok {} kræver en kind
 New value	Ny værdi
 No PCT loop {}	Ingen PCT-sløjfe {}
 No air-termination rod {} on building {}	Ingen fangstang {} på bygning {}
@@ -920,6 +934,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Kun disse typer, adskilt af kommaer: page, function_text, text, description
 Only these objects (ids of page items)	Kun disse objekter (id'er for sideelementer)
 Only these pages (names separated by commas)	Kun disse sider (navne adskilt af kommaer)
+Only this block	Kun denne blok
 Only this part number	Kun dette artikelnummer
 Only those of this page	Kun dem på denne side
 Only wire, cable or tube	Kun wire, cable eller tube
@@ -1153,6 +1168,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
+Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
+Report the scheme belongs to	Rapport, som skemaet hører til
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Krævet belysningsstyrke på synsopgaveområdet i lx; 0: den for dets anvendelse eller for rummet
 Required illuminance on the working plane in lx; 0: that of the use	Krævet belysningsstyrke på arbejdsplanet i lx; 0: den for anvendelsen
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Krævet jævnhed (mindste over middelbelysningsstyrke), 0 til 1; 0: den for anvendelsen
@@ -1349,6 +1367,7 @@ Symbol {} has no connection point {}	Symbolet {} har intet tilslutningspunkt {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symboler, forbindelser, tekster, kabel- og forbindelsesdefinitioner på diagramsider
 T-connections: dot, large_dot or none	T-forbindelser: dot, large_dot eller none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-stykke: stammens retning; bro: siden forbindelsen kommer fra (left, right, up eller down)
+Tag new devices by the format (default off: letter & n)	Betegn nye enheder efter formatet (standard fra: letter & n)
 Tag of the terminal strip, e.g. -X1	Klemrækkens betegnelse, f.eks. -X1
 Tags of the devices that move it back	Mærkninger for de enheder, der bevæger den tilbage
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Mærkninger for de enheder, der bevæger den fremad, mens de er til eller i drift, adskilt af mellemrum; en motor, der drejer baglæns, bevæger den tilbage
@@ -1363,6 +1382,7 @@ Takes an observer out of its room	Fjerner en observatør fra dens rum
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Overtager en kapsling, der er konfigureret i kapslingsproducentens konfigurator (JSON): system, størrelse, komponenter, tilbehør og udskæringer
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Overtager tilbagemelding fra produktionen (CSV eller JSON): ordre, program, operation, element, status, afvigelser, tid, meddelelse
 Takes pages or page items out of their project option (hidden content is shown again)	Tager sider eller sideelementer ud af deres projektoption (skjult indhold vises igen)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Overtager tekststørrelserne i et projekt lavet, før de var versalhøjder (ISO 3098): scale beholder den udskrevne højde, scale_round afrunder den til 0,1 mm, keep lader tallene stå (teksterne udskrives ca. 11 % større)
 Target language code	Målsprogskode
 Target languages separated by commas or blanks, e.g. de, fr	Målsprog adskilt af kommaer eller mellemrum, f.eks. de, fr
 Task area: its id as list_lighting shows it	Synsopgaveområde: dets id, som list_lighting viser det
@@ -1402,8 +1422,8 @@ The counting step must be at least 1	Tællesteget skal være mindst 1
 The cross references (default: shown)	Krydsreferencerne (standard: vist)
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
 The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device), filter, levels (by: structure, type eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point eller cable_core), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
 The drawing as DXF text	Tegningen som DXF-tekst
 The end: from or to	Enden: from eller to
@@ -1445,6 +1465,7 @@ The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}
 The reference point of the plot has no latitude and longitude: give both	Grundens referencepunkt har ingen breddegrad og længdegrad: angiv begge
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områderne, der indeholder et punkt eller et symbol, det inderste først, og den struktur, der gælder der
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
+The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Den andel af dagslyset, som snavs efterlader på vinduernes glas, over 0 op til 1 (standard 0.9)
 The share of the wire's length must be from 0 to 1	Andelen af ledningens længde skal være mellem 0 og 1
 The standard to copy it from (default: the one it resolves from)	Standarden, der kopieres fra (standard: den, den findes fra)
@@ -1554,6 +1575,7 @@ Unknown potential kind: {}	Ukendt potentialetype: {}
 Unknown preset: {}	Ukendt forudindstilling: {}
 Unknown program format {}	Ukendt programformat {}
 Unknown prompt: {}	Ukendt prompt: {}
+Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown segment kind: {}	Ukendt type afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
 Unknown shield ends: {}	Ukendte skærmender: {}
@@ -1567,7 +1589,6 @@ Unknown table: {}	Ukendt tabel: {}
 Unknown termination: {}	Ukendt afslutning: {}
 Unknown value for per: {} (connection or wire)	Ukendt værdi for per: {} (connection eller wire)
 Unknown vertical anchor: {}	Ukendt lodret anker: {}
-Unknown view: {}	Ukendt visning: {}
 Unknown way of opening: {}	Ukendt måde at åbne på: {}
 Unknown wire colour {} (IEC 60757: {})	Ukendt ledningsfarve {} (IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	Ukendt ledningsfarve {} (IEC 60757: {}; projekt: {})
@@ -1604,7 +1625,6 @@ Where the point goes in the floor plan of the building, mm along z (with x)	Hvor
 Which line the position is on: top (first), middle or bottom (last)	Hvilken linje positionen er på: top (første), middle eller bottom (sidste)
 Who accepted it	Hvem der har accepteret den
 Whole words only	Kun hele ord
-Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width in mm	Bredde i mm
 Width of the letters to their usual width, 0.1 … 10 (0.8: narrow lettering; default 1)	Bogstavernes bredde i forhold til deres sædvanlige bredde, 0,1 … 10 (0,8: smal skrift; standard 1)
 Width of the path in mm (default 50)	Vejens bredde i mm (standard 50)
@@ -1682,6 +1702,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable eller part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<navn>, device:<betegnelse>, function:<symbol-id>, cable:<betegnelse> eller part:<nummer>
 pvc or xlpe	pvc eller xlpe
+scale, scale_round or keep	scale, scale_round eller keep
 sequential, page_column, potential or format	sequential, page_column, potential eller format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium eller plastic
 source, target or none	source (kilde), target (mål) eller none (ingen)
@@ -1726,6 +1747,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} names several reference drawings; give its id	{} angiver flere referencetegninger; angiv dens id
 {} of job {} changed since the hand-off	{} i ordre {} er ændret siden overdragelsen
 {} segments need {} bends	{} afsnit kræver {} bukninger
+{} takes one of {}, not {}	{} tager en af {}, ikke {}
 {} would stand outside the room {}	{} ville stå uden for rummet {}
 {}: part {} is being phased out	{}: artikel {} er ved at blive udfaset
 {}: part {} is being phased out, successor {}	{}: artikel {} er ved at blive udfaset, efterfølger {}

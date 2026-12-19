@@ -109,6 +109,14 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
+los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
+conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
+ellos; un número puesto a mano en un lado lo toman los demás. Con *Un número por hilo
+(entre dos puntos de conexión)* un lado que continúa hacia otro hilo conserva sus propios
+números. La verificación *Cables y números de hilo* avisa cuando los lados llevan números
+distintos, p. ej. tras activar la opción y antes de volver a numerar las conexiones.
+
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
 y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los
@@ -121,7 +129,9 @@ informes y las listas nombran un punto de conexión con designación tras el nú
 hembra (pareja acoplada, dos puntos de conexión), pin macho y hembra (uno cada uno);
 identificador = conector (`-X10`), designación = pin. Los pines macho y hembra de la
 misma designación están acoplados: el potencial pasa a través, los dos lados son
-conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
+conexiones distintas (números de hilo, cables). Un conector puede acoplarse a un conector complementario de otra identificación (`couple_plugs`, `uncouple_plugs`;
+`get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
+complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
 pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan

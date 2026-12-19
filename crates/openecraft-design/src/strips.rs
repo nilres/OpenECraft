@@ -65,8 +65,9 @@ pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
     Some(Terminal { page, sym, id: s.id, label: s.label.clone(), level, key: s.terminal_key() })
 }
 
-/// Terminals of a strip on the analysed pages in strip order: the stored order, a terminal not listed in it
-/// placed by designation among the listed ones ([`manual_rank`]), then schematic order.
+/// Terminals of a strip on the analysed pages in strip order: by the keys of their symbols
+/// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
+/// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
@@ -79,9 +80,36 @@ pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
             }
         }
     }
-    let order = prj.strips.get(strip).map(|d| d.order.as_slice()).unwrap_or(&[]);
-    sort_manually(&mut v, order, |t| &t.label, |a, b| natural_cmp(&a.label, &b.label).then(a.level.cmp(&b.level)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+    sort_terminals(prj, &mut v);
     v
+}
+
+/// Sorts terminals in strip order ([`terminals`]).
+fn sort_terminals(prj: &Project, v: &mut Vec<Terminal>) {
+    terminal_order::sort(v, |t| prj.pages[t.page].symbols[t.sym].sort_key.as_str(), |t| &t.label, |a, b| natural_cmp(&a.label, &b.label).then(a.level.cmp(&b.level)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+}
+
+/// Gives the symbols `order` (in their new order) the keys after a move of the `moved` ones
+/// ([`terminal_order::keys_after_move`]): a keyed symbol that did not move keeps its key.
+fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
+    let keys: Vec<String> = order.iter().map(|&(p, s)| prj.pages[p].symbols[s].sort_key.clone()).collect();
+    for (&(p, s), key) in order.iter().zip(terminal_order::keys_after_move(&keys, moved)) {
+        prj.pages[p].symbols[s].sort_key = key;
+    }
+}
+
+/// Puts the terminals of `strip` with the designations `order` in that order, as `set_strip`
+/// does: they get keys, the others none, so that those take their places by designation among
+/// them; an empty order sorts the strip by designation.
+pub fn set_order(prj: &mut Project, strip: &str, order: &[String]) {
+    let list = terminals(prj, strip);
+    let mut listed: Vec<&Terminal> = list.iter().filter(|t| order.contains(&t.label)).collect();
+    listed.sort_by_key(|t| order.iter().position(|o| *o == t.label));
+    let keys = openecraft_model::sort_key::spread(listed.len());
+    for t in &list {
+        let key = listed.iter().position(|l| (l.page, l.sym) == (t.page, t.sym)).map(|i| keys[i].clone()).unwrap_or_default();
+        prj.pages[t.page].symbols[t.sym].sort_key = key;
+    }
 }
 
 /// The designations of a strip in the units that move together, in strip order: in a
@@ -117,7 +145,8 @@ fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String
 /// stores the order. A terminal is found by its key or designation as written, else by
 /// the one without blanks around it. In a strip with levels on its symbols the terminal
 /// moves with its whole block; before a terminal of its own block it stays. Nothing is
-/// renumbered.
+/// renumbered, and only the keys of the moved symbols change (and those of terminals without a
+/// key, which keep their places).
 pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Option<&str>) -> Result<(), String> {
     let list = terminals(prj, strip);
     let designation = |key: &str| {
@@ -130,8 +159,13 @@ pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Optio
     let mut blocks = order_blocks(prj, strip, &list);
     let Some(i) = blocks.iter().position(|b| b.contains(&label)) else { return Ok(()) };
     let at = before.and_then(|b| blocks.iter().position(|x| x.contains(&b)));
+    let moving = blocks[i].clone();
     if move_in_list(&mut blocks, i, at) {
-        prj.strips.entry(strip.to_string()).or_default().order = blocks.concat();
+        let block_of = |t: &Terminal| blocks.iter().position(|b| b.contains(&t.label)).unwrap_or(blocks.len());
+        let mut order: Vec<&Terminal> = list.iter().collect();
+        order.sort_by_key(|t| block_of(t));
+        let moved: Vec<bool> = order.iter().map(|t| moving.contains(&t.label)).collect();
+        store_order(prj, &order.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &moved);
     }
     Ok(())
 }
@@ -198,10 +232,15 @@ pub fn renumber_jumpers(prj: &mut Project, strip: &str) -> usize {
 }
 
 /// Numbers the terminals 1, 2, 3 … in strip order; terminals with a non-numeric
-/// designation (e.g. PE) keep it. Jumpers and order follow. Returns the number of
-/// changed designations.
+/// designation (e.g. PE) keep it. Jumpers follow; the order is on the keys of the symbols,
+/// which stay (a terminal without a key in a strip with keys gets one, so that its new
+/// designation does not move it). Returns the number of changed designations.
 pub fn renumber(prj: &mut Project, strip: &str) -> usize {
     let list = terminals(prj, strip);
+    let keyed = |t: &Terminal| !prj.pages[t.page].symbols[t.sym].sort_key.is_empty();
+    if list.iter().any(keyed) && !list.iter().all(keyed) {
+        store_order(prj, &list.iter().map(|t| (t.page, t.sym)).collect::<Vec<_>>(), &vec![false; list.len()]);
+    }
     let mut n = 0;
     let mut changed = 0;
     let mut renamed = Vec::new();
@@ -237,7 +276,6 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
                 None => new,
             }
         };
-        data.order = list.iter().map(|t| map(&t.label)).collect();
         data.jumpers = data.jumpers.iter().map(|(l, j)| (map(l), *j)).collect();
         data.levels = data.levels.iter().map(|(l, v)| (map(l), *v)).collect();
     }
@@ -297,8 +335,8 @@ fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &
 /// Makes the symbols `symbols` (all of one key) designation `label` with level `level`
 /// of their own after [`check_change`]: the jumper goes to the new key unless another
 /// symbol keeps the old one (then it stays with that terminal, so that no jumper comes to
-/// bridge two levels unasked); a new designation takes the level of the strip and the
-/// place in the order along, copied while another symbol keeps the old designation.
+/// bridge two levels unasked); a new designation takes the level of the strip along. The
+/// symbol keeps its key, so its place.
 fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, carry: bool) {
     let (page, sym) = symbols[0];
     let s = &prj.pages[page].symbols[sym];
@@ -334,13 +372,6 @@ fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], labe
         } else if !keeps_label {
             data.levels.remove(&old);
         }
-    }
-    if !keeps_label {
-        for o in data.order.iter_mut().filter(|o| **o == old) {
-            *o = label.to_string();
-        }
-    } else if let (Some(i), false) = (data.order.iter().position(|o| *o == old), data.order.iter().any(|o| o == label)) {
-        data.order.insert(i + 1, label.to_string());
     }
 }
 
@@ -398,11 +429,12 @@ pub fn set_key(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<boo
 
 /// Gives a terminal symbol just placed its key, as [`set_key`] does, but takes nothing
 /// over that its first designation had: no jumper, no level of the strip, no place in
-/// the order (which may still be there from a terminal deleted before).
+/// the order (no key: it takes its place by designation).
 pub fn set_key_of_new(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<(), String> {
     let Some((page, sym, label, level)) = keyed(prj, strip, id, key)? else {
         if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == id) {
             s.label = key.to_string();
+            s.sort_key.clear();
         }
         return Ok(());
     };
@@ -410,13 +442,14 @@ pub fn set_key_of_new(prj: &mut Project, strip: &str, id: u64, key: &str) -> Res
     let s = &mut prj.pages[page].symbols[sym];
     s.label = label;
     s.level = level;
+    s.sort_key.clear();
     Ok(())
 }
 
 /// Gives terminal symbol `(page, sym)` of `strip` the designation `new`, as the terminal
 /// strip window does. One with a level of its own keeps it, checked as [`set_key`] checks
-/// (its jumper, the level of the strip and its place in the order go along as far as no
-/// other symbol keeps them); any other is renamed exactly as the window always did. A
+/// (its jumper and the level of the strip go along as far as no other symbol keeps them);
+/// any other is renamed exactly as the window always did; both keep their places. A
 /// designation ending in `@` (a key being typed) takes no level of the strip along, so
 /// that it cannot pass the check of the key typed after it.
 pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &str) -> Result<(), String> {
@@ -429,11 +462,8 @@ pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &st
     }
     // Without a level of its own, as the window always renamed: jumper and level of the
     // strip go to the new designation (a designation being typed, ending in `@`, leaves
-    // the level of the strip). So does its place in the order, unless another symbol keeps
-    // the old designation (the same number on another level): that one stays in its place
-    // and the new designation gets a place of its own after it, as [`apply_change`] has it.
+    // the level of the strip).
     prj.pages[page].symbols[sym].label = new.to_string();
-    let keeps_label = terminals(prj, strip).iter().any(|t| t.label == old);
     if let Some(data) = prj.strips.get_mut(strip) {
         if let Some(j) = data.jumpers.remove(&old_key) {
             data.jumpers.insert(new.to_string(), j);
@@ -442,13 +472,6 @@ pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &st
             if let Some(l) = data.levels.remove(&old) {
                 data.levels.insert(new.to_string(), l);
             }
-        }
-        if !keeps_label {
-            for o in data.order.iter_mut().filter(|o| **o == old) {
-                *o = new.to_string();
-            }
-        } else if let (Some(i), false) = (data.order.iter().position(|o| *o == old), data.order.iter().any(|o| o == new)) {
-            data.order.insert(i + 1, new.to_string());
         }
     }
     Ok(())
@@ -596,7 +619,7 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
             jumper: data.jumpers.get(&t.key).copied().unwrap_or(0),
             external: side(false),
             internal: side(true),
-            potential: nl.pin_net.get(&(s.id, 0)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default(),
+            potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),
             terminal: Some(t),

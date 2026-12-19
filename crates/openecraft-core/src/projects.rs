@@ -34,7 +34,8 @@ pub struct Entry {
     pub properties: BTreeMap<String, String>,
     pub pages: usize,
     pub devices: usize,
-    pub format: u32,
+    #[serde(with = "crate::model::file_format::shown")]
+    pub format: crate::model::FileFormat,
     pub archive: bool,
     /// Subproject: the name of the main project.
     #[serde(skip_serializing_if = "String::is_empty")]

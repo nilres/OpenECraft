@@ -143,7 +143,7 @@ struct Header {
     build: String,
     layout: u32,
     folder_layout: u32,
-    model_format: u32,
+    model_format: crate::model::FileFormat,
     codec: Codec,
     folder: String,
     parts: Vec<(String, u64)>,

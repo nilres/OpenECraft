@@ -458,7 +458,7 @@ fn older_project_formats_are_converted() {
     index["project"]["format"] = 1.into();
     files.insert(INDEX.into(), line(&index).unwrap());
     let (prj, conv) = join(&files).unwrap();
-    assert_eq!((conv.from, prj.format), (1, demo_project().file_format()));
+    assert_eq!((conv.from, prj.format), (1.into(), demo_project().file_format()));
     assert!(conv.converted());
 }
 
@@ -634,7 +634,7 @@ fn one_line_files_of_layout_2_are_read_and_written_again_canonically() {
 #[test]
 fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
     let files = split(&demo_project()).unwrap();
-    let with = |layout: u32, format: u32| {
+    let with = |layout: u32, format: crate::model::FileFormat| {
         let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
         index["layout"] = layout.into();
         index["project"]["format"] = format.into();

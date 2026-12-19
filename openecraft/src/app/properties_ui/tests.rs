@@ -450,3 +450,30 @@ fn connection_points_typed_over_explicit_pairs_are_kept_letter_by_letter() {
     session.commit(true);
     assert_eq!(functions::get(&session.prj, &st.function).unwrap().through.as_deref(), Some("L:L' N:N'"));
 }
+
+#[test]
+fn a_circuit_breaker_definition_gets_a_residual_current_release_in_one_step_that_undoes() {
+    let (mut session, mut st) = (session(), PropertiesUi::default());
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.cb2".into()));
+    let releases = |s: &Session| {
+        let d = functions::get(&s.prj, &st.function).unwrap();
+        functions::releases_residual(&s.prj, d, &d.symbol)
+    };
+    assert!(!releases(&session));
+    let rev = session.history.rev;
+    let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+    def.residual_release = Some(true);
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    assert_eq!(session.history.rev, rev + 1);
+    assert!(releases(&session));
+    session.undo();
+    assert!(!releases(&session));
+    // The command does the same.
+    let args = serde_json::json!({ "key": st.function, "residual_release": true });
+    let d = openecraft_panes::app::plugins_ui::run_named(&mut session, &plugins(), "define_function", args).unwrap();
+    assert_eq!(d["residual_release"], true);
+    assert!(releases(&session));
+    session.undo();
+    assert!(!releases(&session));
+}

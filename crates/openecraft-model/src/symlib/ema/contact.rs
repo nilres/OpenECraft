@@ -1,5 +1,7 @@
 //! Default SPECIAL contact forms measured on pp. 1–2 of EPLAN's 2007 IEC symbol
 //! overview. The EK1100 reference fixes the insertion point at the ring centre.
+//! The device connection points 391 and 392 of newer macros (Festo, EPLAN 2025) are
+//! not in that overview: they get the single pin and the form of 17.
 use super::*;
 
 /// Variants E–H mirror A–D about the local Y axis.
@@ -17,7 +19,7 @@ pub(super) fn decode(el: &Element, f: Frame, id: &str, orientation: &str, target
     let Some(axis) = axis(orientation) else { return false };
     let bus_plug = matches!(id, "34" | "37");
     let dual = id == "22";
-    if !matches!(id, "13" | "17" | "20" | "34" | "35" | "37" | "22" | "40") {
+    if !matches!(id, "13" | "17" | "20" | "34" | "35" | "37" | "22" | "40" | "391" | "392") {
         return false;
     }
     let raw = el.attribute("A185").unwrap_or("");
