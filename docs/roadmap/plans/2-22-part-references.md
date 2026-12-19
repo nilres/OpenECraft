@@ -71,8 +71,11 @@ Further design decisions (lane A, open to change):
    - Role: a part whose data says `accessory` becomes `accessory`, with `accessory_of` set to the first main row it
      fits. A component of an assembly is not a row: the BOM expands it. Every other part becomes `main` (the first
      one) or `accessory`, as `select_part` sorts them today.
-   - The file format count rises by one. An older version reading a newer file keeps the table as an unknown field
-     (2.10), but shows the devices without parts. This is a known limit of forward-only versions.
+   - An older version must never open such a file: it would show the devices without parts, and a save would lose
+     them. A project that holds `part_refs` is therefore written in `NEWEST_FORMAT` (`Project::file_format`,
+     [versions.md](../../architecture/versions.md#file-formats-and-releases), #1158). Its project folder raises the
+     folder layout (`storage::LAYOUT`) too. Older builds refuse both with their message to update OpenECraft. The
+     row of the format in versions.md names `part_refs`.
 7. **Panel items keep finding their function through the device** (decision 4). A panel item of a whole device
    already holds its device by ID (`PanelItem::device`), and `retag` moves it with the main function. PR 1 first adds
    the test of the scope note, then stores a function ID on the item only where that test shows a gap. Today's
@@ -107,6 +110,8 @@ Further design decisions (lane A, open to change):
    - Every reader moves to `parts_of`: BOM, reports, format language sets (`device_parts`), exports and imports
      (EDZ, EPJ, EPR, KiCad), the parts manager and the editor's device dialog.
    - Test: an older file opens with the same BOM. A rename keeps the row IDs. A second `main` is refused.
+   - Raise the file format and the folder layout for projects with `part_refs` (decision 6). A test checks that such a
+     project is written in `NEWEST_FORMAT`, and that a project without parts keeps its format.
 3. **Required accessories.** Decision 9, the project setting, the check and `add_accessories`. The parts editor gets
    a "Required" column.
 4. **Assemblies and the bill of parts.** A query `bill_of_parts(scope)` returns `(owner, part, quantity)` rows with
