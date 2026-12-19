@@ -12,6 +12,11 @@ pub struct PlugData {
     /// (`model::manual_rank`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
+    /// The device id ([`crate::Project::device_id`]) of the counterpart plug, whose pins mate
+    /// with the pins of the same designation (E-08-098); set on both plugs by
+    /// `plugs::couple`. A rename of either plug keeps the coupling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mate: Option<u64>,
 }
 
 /// A plug pin symbol as placed in the schematic.

@@ -2,7 +2,7 @@
 //! (`openecraft-query`, roadmap 2.4, `docs/architecture/queries.md`).
 //!
 //! Inputs are the pages (by key), the list of them, the symbol library, the jumpers of the
-//! terminal strips and the rest of the project (everything but the pages). On them:
+//! terminal strips, the coupled plugs and the rest of the project (everything but the pages). On them:
 //!
 //! - `page_scan(page, bridge)`: what [`PageScan::new`] finds on one schematic page; reads the
 //!   page and the symbol library only.
@@ -41,6 +41,7 @@ const CONNECTIONS: Query<(), Vec<Connection>> = Query { name: "connections", run
 type Pages = Vec<(u64, bool)>;
 type Jumpers = Vec<(String, Vec<String>)>;
 type Rails = Vec<Vec<(String, String)>>;
+type Mates = Vec<(String, String)>;
 
 fn host(db: &Db, (): ()) -> Result<Host, Error> {
     let symbols = db.input::<(), crate::model::symlib::SymbolList>("symbols", &())?;
@@ -70,7 +71,8 @@ fn netlist(db: &Db, bridge: u64) -> Result<Netlist, Error> {
     }
     let jumpers = if bridge == 1 { (*db.input::<(), Jumpers>("jumpers", &())?).clone() } else { Vec::new() };
     let rails = if bridge == 1 { (*db.input::<(), Rails>("rails", &())?).clone() } else { Vec::new() };
-    Ok(Netlist::assemble(bridge == 1, &scans, &|pi| &***held[pi].as_ref().expect("page of a scan"), &jumpers, &rails))
+    let mates = if bridge == 1 { (*db.input::<(), Mates>("plug_mates", &())?).clone() } else { Vec::new() };
+    Ok(Netlist::assemble(bridge == 1, &scans, &|pi| &***held[pi].as_ref().expect("page of a scan"), &jumpers, &rails, &mates))
 }
 
 /// Symbols whose pins touch nothing and are alone on their nets in both netlists.
@@ -158,6 +160,7 @@ impl NetQueries {
         if beyond {
             self.db.set_input("rest", &(), prj.without_pages(), Durability::High);
             self.db.set_input("jumpers", &(), crate::strips::jumper_groups(prj), Durability::High);
+            self.db.set_input("plug_mates", &(), crate::plugs::coupled(prj), Durability::High);
         }
         // The terminals of a PE rail are on the pages: looked at after every change (equal: no new revision).
         self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);

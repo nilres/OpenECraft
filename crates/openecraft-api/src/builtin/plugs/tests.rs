@@ -125,3 +125,51 @@ fn pins_without_designation_or_with_blanks_are_moved_as_written() {
     assert_eq!(plugs::step(s.project().unwrap(), "-X20", 4, false), None);
     assert_eq!(plugs::step(s.project().unwrap(), "-X20", 3, false), Some(("2".into(), None)));
 }
+
+/// Female -X2:1 fed by +24V and male -X3:1 to coil -K1, and a terminal -X1:1.
+fn two_plugs() -> Session {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "pot_24", "x": 100, "y": 76 })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_f", "x": 100, "y": 100, "tag": "-X2", "label": "1" })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[100, 80], [100, 96]] })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_m", "x": 200, "y": 100, "tag": "-X3", "label": "1" })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 200, "y": 120 })).unwrap();
+    run(&mut s, "add_wire", json!({ "page": "1", "points": [[200, 104], [200, 116]] })).unwrap();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "term", "x": 300, "y": 100, "tag": "-X1", "label": "1" })).unwrap();
+    s
+}
+
+#[test]
+fn plugs_are_coupled_and_uncoupled_by_commands() {
+    let mut s = two_plugs();
+    let plug = run(&mut s, "get_plug", json!({ "plug": "-X3" })).unwrap();
+    assert_eq!(plug["counterpart"], Value::Null);
+    assert_ne!(plug["pins"][0]["potential"], "+24V");
+    let plug = run(&mut s, "couple_plugs", json!({ "plug": "-X3", "counterpart": "-X2" })).unwrap();
+    assert_eq!(plug["counterpart"], json!({ "id": s.project().unwrap().device_id("-X2"), "plug": "-X2" }));
+    assert_eq!((plug["pins"][0]["socket_side"].as_str(), plug["pins"][0]["potential"].as_str()), (Some("=+24V"), Some("+24V")));
+    assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X2" })).unwrap()["counterpart"]["plug"], "-X3");
+    assert!(s.project().unwrap().file_format() == openecraft_core::model::NEWEST_FORMAT);
+
+    assert!(run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X1" })).unwrap_err().contains("No plug -X1"));
+    assert!(run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X2" })).unwrap_err().contains("own counterpart"));
+    assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X2" })).unwrap()["counterpart"]["plug"], "-X3", "a refused coupling changes nothing");
+
+    let plug = run(&mut s, "uncouple_plugs", json!({ "plug": "-X2" })).unwrap();
+    assert_eq!(plug["counterpart"], Value::Null);
+    assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X3" })).unwrap()["counterpart"], Value::Null);
+    assert!(run(&mut s, "uncouple_plugs", json!({ "plug": "-X2" })).unwrap_err().contains("has no counterpart"));
+    assert!(run(&mut s, "uncouple_plugs", json!({ "plug": "-X99" })).unwrap_err().contains("No plug"));
+}
+
+#[test]
+fn coupling_and_uncoupling_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let s = two_plugs();
+    let (p, _) = setup();
+    for name in ["couple_plugs", "uncouple_plugs"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+    let coupled = step(&p, s.project().unwrap(), "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X3" }), true, &[]);
+    step(&p, &coupled, "uncouple_plugs", json!({ "plug": "-X3" }), true, &[]);
+}

@@ -1,6 +1,6 @@
 //! Plugs: pin order, the two sides of each pin (socket and pin side), unused pins
-//! of the plug parts and placement problems (pins placed twice, more pins than the
-//! parts have).
+//! of the plug parts, counterpart plugs (E-08-098) and placement problems (pins placed
+//! twice, more pins than the parts have, couplings that do not hold).
 
 use openecraft_i18n::tr_fmt;
 use crate::model::*;
@@ -85,9 +85,81 @@ pub fn step(prj: &Project, plug: &str, index: usize, up: bool) -> Option<(String
     list_step(&designations(prj, plug), index, up)
 }
 
-/// Forgets the stored order: pins sorted by designation.
+/// Forgets the stored order: pins sorted by designation. A counterpart stays.
 pub fn sort(prj: &mut Project, plug: &str) {
-    prj.plugs.remove(plug);
+    if let Some(data) = prj.plugs.get_mut(plug) {
+        data.order.clear();
+        if *data == PlugData::default() {
+            prj.plugs.remove(plug);
+        }
+    }
+}
+
+/// The tag of the counterpart plug of `plug` (E-08-098), as its row names it; also one coupled
+/// one way only or no plug any more ([`problems`] reports those).
+pub fn counterpart(prj: &Project, plug: &str) -> Option<String> {
+    let id = prj.plugs.get(plug)?.mate?;
+    prj.names.tag_of(id).map(String::from)
+}
+
+/// The plugs coupled both ways, each pair once (the smaller tag first): their pins of the same
+/// designation mate.
+pub fn coupled(prj: &Project) -> Vec<(String, String)> {
+    let mut v = Vec::new();
+    for (tag, _) in prj.plugs.iter() {
+        if let Some(other) = counterpart(prj, tag) {
+            if natural_cmp(tag, &other).is_lt() && counterpart(prj, &other).as_deref() == Some(tag.as_str()) {
+                v.push((tag.clone(), other));
+            }
+        }
+    }
+    v
+}
+
+/// Couples `plug` and `other` (E-08-098): each row holds the device id of the other, and their
+/// pins of the same designation mate. A plug coupled to a third one before is uncoupled from it.
+/// Refused for a tag that is no plug (a terminal strip, say) and for a plug with itself.
+pub fn couple(prj: &mut Project, plug: &str, other: &str) -> Result<(), String> {
+    let tags = plug_tags(prj);
+    for t in [plug, other] {
+        if !tags.iter().any(|x| x == t) {
+            return Err(tr_fmt!("No plug {}", t));
+        }
+    }
+    if plug == other {
+        return Err(tr_fmt!("Plug {} cannot be its own counterpart", plug));
+    }
+    if prj.device_id(plug).is_none() || prj.device_id(other).is_none() {
+        prj.sync_device_ids();
+    }
+    let ids = (prj.device_id(plug), prj.device_id(other));
+    let (Some(a), Some(b)) = ids else {
+        return Err(tr_fmt!("No plug {}", if ids.0.is_none() { plug } else { other }));
+    };
+    uncouple(prj, plug);
+    uncouple(prj, other);
+    prj.plugs.entry(plug.to_string()).or_default().mate = Some(b);
+    prj.plugs.entry(other.to_string()).or_default().mate = Some(a);
+    Ok(())
+}
+
+/// Uncouples `plug` from its counterpart, on both rows; the tag of the counterpart it had.
+pub fn uncouple(prj: &mut Project, plug: &str) -> Option<String> {
+    let other = counterpart(prj, plug);
+    let own = prj.device_id(plug);
+    let clear = |prj: &mut Project, tag: &str, only: Option<u64>| {
+        if let Some(data) = prj.plugs.get_mut(tag).filter(|d| d.mate.is_some() && only.is_none_or(|id| d.mate == Some(id))) {
+            data.mate = None;
+            if *data == PlugData::default() {
+                prj.plugs.remove(tag);
+            }
+        }
+    };
+    clear(prj, plug, None);
+    if let (Some(o), Some(own)) = (&other, own) {
+        clear(prj, o, Some(own));
+    }
+    other
 }
 
 /// Number of pins of the plug's parts (the part with the most `Plug pin` functions,
@@ -133,12 +205,14 @@ fn targets(prj: &Project, open: &Netlist, ends: &[(u64, usize)], own: &[(usize, 
 /// the plug parts. `nl`: potentials, `open`: plug sides apart.
 pub fn rows(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
     let all = pins(prj, plug);
-    let own: Vec<(usize, usize)> = all.iter().map(|p| (p.page, p.sym)).collect();
+    // The pins of a counterpart coupled both ways mate with those of the same designation.
+    let mates: Vec<Pin> = coupled(prj).into_iter().find_map(|(a, b)| if a == plug { Some(b) } else if b == plug { Some(a) } else { None }).map(|o| pins(prj, &o)).unwrap_or_default();
+    let own: Vec<(usize, usize)> = all.iter().chain(&mates).map(|p| (p.page, p.sym)).collect();
     let mut out = Vec::new();
     for label in designations(prj, plug) {
         let pins: Vec<Pin> = all.iter().filter(|p| p.label == label).cloned().collect();
         let (mut socket, mut pin) = (Vec::new(), Vec::new());
-        for p in &pins {
+        for p in pins.iter().chain(mates.iter().filter(|p| p.label == label)) {
             match p.kind {
                 PinKind::Pair => {
                     socket.push((p.id, 0));
@@ -194,6 +268,18 @@ pub fn problems(prj: &Project) -> Vec<(String, Option<(usize, u64)>)> {
         if let Some(n) = capacity(prj, &plug).filter(|n| labels.len() > *n) {
             let target = all.first().map(|x| (x.page, x.id));
             v.push((tr_fmt!("{}: {} pins used, the plug parts have {}", plug, labels.len(), n), target));
+        }
+    }
+    let tags = plug_tags(prj);
+    for plug in prj.plugs.iter().filter(|(_, d)| d.mate.is_some()).map(|(t, _)| t) {
+        let target = pins(prj, plug).first().map(|x| (x.page, x.id));
+        match counterpart(prj, plug) {
+            Some(other) if !tags.contains(&other) => v.push((tr_fmt!("{}: counterpart {} is no plug", plug, other), target)),
+            Some(other) if prj.plugs.get(&other).and_then(|d| d.mate) != prj.device_id(plug) => {
+                v.push((tr_fmt!("{}: counterpart {} is not coupled back", plug, other), target))
+            }
+            Some(_) => {}
+            None => v.push((tr_fmt!("{}: the counterpart plug no longer exists", plug), target)),
         }
     }
     v

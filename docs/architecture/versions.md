@@ -70,4 +70,4 @@ Files name no writer version, so this table tells which release a format needs.
 | 8 | 0.1.6, which writes it |
 | 9 | 0.1.6: ordered standards (roadmap 3.6); only a project whose standards other than General hold items, and no regions, is written in it |
 | 10 | 0.1.6: regions (roadmap 2.37), whose structure identifiers are written by row; only a project that holds regions is written in it, every other stays in format 8 or 9 |
-| 11 | the first release after 0.1.6: connection numbers on points placed for them and planned connections (roadmap 2.20), further placements and auxiliary functions (roadmap 2.19); only a project that holds one of them is written in it. Opening an older project moves its wire numbers onto such points, so its next save is in format 11 |
+| 11 | the first release after 0.1.6: connection numbers on points placed for them and planned connections (roadmap 2.20), further placements and auxiliary functions (roadmap 2.19), plugs coupled to a counterpart (roadmap 2.21); only a project that holds one of them is written in it. Opening an older project moves its wire numbers onto such points, so its next save is in format 11 |

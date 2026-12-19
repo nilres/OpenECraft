@@ -1867,6 +1867,7 @@ Plug pin and socket	Steckerstift und Buchse	Broche et douille de connecteur	Pin 
 Plug pin {}	Steckerstift {}	Broche de connecteur {}	Pin de conector {}
 Plug pins	Steckerstifte	Broches de connecteur	Pines de conector
 Plug tag, e.g. -X10 (default: all plugs)	Steckerkennzeichen, z. B. -X10 (Standard: alle Stecker)	Repère du connecteur, p. ex. -X10 (par défaut : tous les connecteurs)	Identificador del conector, p. ej. -X10 (por defecto: todos los conectores)
+Plug {} cannot be its own counterpart	Stecker {} kann nicht sein eigener Gegenstecker sein	Le connecteur {} ne peut pas être son propre contre-connecteur	El conector {} no puede ser su propio conector complementario
 Plug, socket outlet	Stecker, Steckdose	Fiche, prise de courant	Clavija, toma de corriente
 Plug-in jumper	Steckbrücke	Pont enfichable	Puente enchufable
 Plug: female socket	Stecker: Buchse	Connecteur : douille femelle	Conector: hembra
@@ -3431,6 +3432,8 @@ yellow	gelb	jaune	amarillo
 {}: core {} is not a core of the cable ({})	{}: Ader {} ist keine Ader des Kabels ({})	{} : l'âme {} n'est pas une âme du câble ({})	{}: el núcleo {} no es un núcleo del cable ({})
 {}: core {} of flat cable {} lands on pin {}	{}: Ader {} des Flachbandkabels {} liegt auf Pin {}	{} : le conducteur {} du câble plat {} arrive sur la broche {}	{}: el conductor {} del cable plano {} llega al pin {}
 {}: core {} used for {} connections	{}: Ader {} für {} Verbindungen verwendet	{} : âme {} utilisée pour {} liaisons	{}: núcleo {} usado para {} conexiones
+{}: counterpart {} is no plug	{}: Gegenstecker {} ist kein Stecker	{} : le contre-connecteur {} n'est pas un connecteur	{}: el conector complementario {} no es un conector
+{}: counterpart {} is not coupled back	{}: Gegenstecker {} ist nicht zurück gekoppelt	{} : le contre-connecteur {} n'est pas couplé en retour	{}: el conector complementario {} no está acoplado de vuelta
 {}: cross-section {} below the {} mm² of control circuits	{}: Querschnitt {} unter den {} mm² von Steuerstromkreisen	{} : section {} inférieure aux {} mm² des circuits de commande	{}: sección {} inferior a los {} mm² de los circuitos de mando
 {}: cross-section {} below the {} mm² of power circuits	{}: Querschnitt {} unter den {} mm² von Hauptstromkreisen	{} : section {} inférieure aux {} mm² des circuits de puissance	{}: sección {} inferior a los {} mm² de los circuitos de potencia
 {}: cross-section {} differs from the potential definition ({})	{}: Querschnitt {} weicht von der Potenzialdefinition ab ({})	{} : la section {} diffère de la définition du potentiel ({})	{}: la sección {} difiere de la definición del potencial ({})
@@ -3548,6 +3551,7 @@ yellow	gelb	jaune	amarillo
 {}: the busbar system with {} bars joins {} conductors ({}): short circuit	{}: Das Sammelschienensystem mit {} Schienen verbindet {} Leiter ({}): Kurzschluss	{} : le système de jeu de barres à {} barres relie {} conducteurs ({}) : court-circuit	{}: el sistema de embarrado con {} barras une {} conductores ({}): cortocircuito
 {}: the busbar {} of earth electrode {} does not exist	{}: die Schiene {} des Erders {} existiert nicht	{} : la barrette {} de la prise de terre {} n'existe pas	{}: la barra {} del electrodo de tierra {} no existe
 {}: the class {} has the letter code {} in {}	{}: Die Klasse {} hat den Kennbuchstaben {} in {}	{} : la classe {} a le code lettre {} dans {}	{}: la clase {} tiene el código de letras {} en {}
+{}: the counterpart plug no longer exists	{}: der Gegenstecker existiert nicht mehr	{} : le contre-connecteur n'existe plus	{}: el conector complementario ya no existe
 {}: the cutout for {} reaches over the joint between the door leaves and is cut by hand	{}: Der Ausschnitt für {} reicht über die Fuge zwischen den Türflügeln und wird von Hand geschnitten	{} : la découpe pour {} passe par-dessus le joint entre les vantaux de la porte et est faite à la main	{}: el recorte para {} sobrepasa la junta entre las hojas de la puerta y se hace a mano
 {}: the device has its main function at symbol {}; place that function instead	{}: Die Hauptfunktion des Betriebsmittels liegt bei Symbol {}; stattdessen diese Funktion platzieren	{} : la fonction principale de l'appareil est au symbole {} ; placez plutôt cette fonction	{}: la función principal del dispositivo está en el símbolo {}; coloque esa función en su lugar
 {}: the device has no main function to place in the panel layout; use place_panel_device	{}: das Betriebsmittel hat keine Hauptfunktion für den Schaltschrankaufbau; place_panel_device verwenden	{} : l'appareil n'a pas de fonction principale à placer dans l'implantation d'armoire ; utilisez place_panel_device	{}: el dispositivo no tiene función principal que colocar en el diseño del armario; use place_panel_device

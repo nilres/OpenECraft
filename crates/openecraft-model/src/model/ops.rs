@@ -251,7 +251,7 @@ impl Clip {
             }
             if let (Some(data), false) = (project.plugs.get(tag), self.plugs.contains_key(tag)) {
                 let own = labels(tag);
-                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect() });
+                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect(), mate: None });
             }
         }
         let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
