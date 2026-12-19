@@ -1,6 +1,6 @@
-# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál: {}
   (built-in)	  (beépített)
+# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(mint a helyiség)
 (choose a part)	(válasszon alkatrészt)
 (choose)	(válasszon)
@@ -582,7 +582,7 @@ Company library	Céges könyvtár
 Compare	Összehasonlítás
 Compare and checkpoints	Összehasonlítás és ellenőrzőpontok
 Compare with	Összehasonlítás ezzel
-Compare with a baseline, a revision or another project file and take differences over	Összehasonlítás egy alapállapottal, revízióval vagy másik projektfájllal, és a különbségek átvétele
+Compare with a revision, a checkpoint or another project file and take differences over	Összehasonlítás egy revízióval, ellenőrzőponttal vagy másik projektfájllal, és a különbségek átvétele
 Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
 Concrete base	Betontalp

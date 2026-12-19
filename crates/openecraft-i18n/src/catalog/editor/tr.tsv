@@ -1,6 +1,6 @@
-# English<TAB>Türkçe – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potansiyel {}
   (built-in)	  (yerleşik)
+# English<TAB>Türkçe – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(oda gibi)
 (choose a part)	(bir parça seçin)
 (choose)	(seçin)
@@ -582,7 +582,7 @@ Company library	Şirket kütüphanesi
 Compare	Karşılaştır
 Compare and checkpoints	Karşılaştırma ve kontrol noktaları
 Compare with	Karşılaştır
-Compare with a baseline, a revision or another project file and take differences over	Bir referans sürümle, bir revizyonla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
+Compare with a revision, a checkpoint or another project file and take differences over	Bir revizyonla, bir kontrol noktasıyla veya başka bir proje dosyasıyla karşılaştır ve farklılıkları aktar
 Compartments: {}	Bölmeler: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Tam etiket: {}\nBurada eksik olan yönler sayfadan (=fonksiyon +konum) veya sembolün bulunduğu yapı kutusundan alınır.
 Concrete base	Beton taban

@@ -1,6 +1,6 @@
-# English<TAB>简体中文 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  电位 {}
   (built-in)	  （内置）
+# English<TAB>简体中文 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	（与房间相同）
 (choose a part)	（选择部件）
 (choose)	（选择）
@@ -569,7 +569,7 @@ Company library	公司库
 Compare	比较
 Compare and checkpoints	比较和检查点
 Compare with	比较对象
-Compare with a baseline, a revision or another project file and take differences over	与基线、修订或其他项目文件进行比较，并采用差异
+Compare with a revision, a checkpoint or another project file and take differences over	与修订、检查点或其他项目文件进行比较，并采用差异
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
 Concrete base	混凝土底座
 Condition	条件

@@ -1,6 +1,6 @@
-# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaal {}
   (built-in)	  (ingebouwd)
+# English<TAB>Nederlands – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(als de ruimte)
 (choose a part)	(kies een artikel)
 (choose)	(kiezen)
@@ -582,7 +582,7 @@ Company library	Bedrijfsbibliotheek
 Compare	Vergelijken
 Compare and checkpoints	Vergelijken en controlepunten
 Compare with	Vergelijken met
-Compare with a baseline, a revision or another project file and take differences over	Vergelijken met een baseline, een revisie of een ander projectbestand en verschillen overnemen
+Compare with a revision, a checkpoint or another project file and take differences over	Vergelijken met een revisie, een controlepunt of een ander projectbestand en verschillen overnemen
 Compartments: {}	Compartimenten: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Volledige aanduiding: {}\nAspecten die hier ontbreken, worden overgenomen van de pagina (=functie +locatie) of van het structuurkader waarin het symbool ligt.
 Concrete base	Betonvoet

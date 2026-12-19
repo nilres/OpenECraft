@@ -1,6 +1,6 @@
-# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potențial {}
   (built-in)	  (integrat)
+# English<TAB>Română – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(ca încăperea)
 (choose a part)	(alegeți un articol)
 (choose)	(alegeți)
@@ -582,7 +582,7 @@ Company library	Biblioteca firmei
 Compare	Comparare
 Compare and checkpoints	Comparare și puncte de control
 Compare with	Comparare cu
-Compare with a baseline, a revision or another project file and take differences over	Comparare cu o versiune de referință, o revizie sau alt fișier de proiect și preluarea diferențelor
+Compare with a revision, a checkpoint or another project file and take differences over	Comparare cu o revizie, un punct de control sau alt fișier de proiect și preluarea diferențelor
 Compartments: {}	Compartimente: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Identificator complet: {}\nAspectele care lipsesc aici se preiau de la pagină (=funcție +loc de montare) sau de la caseta de structură în care se află simbolul.
 Concrete base	Bază din beton

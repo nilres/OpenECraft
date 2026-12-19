@@ -86,8 +86,9 @@ fn a_revision_names_a_snapshot_of_its_pages_beside_the_project_when_they_differ(
 }
 
 /// #1178: the baselines of a folder of layout 17 (a record naming the snapshot of its project) and
-/// of layout 18 (the baseline of a release without project nor snapshot) become the projects of
-/// their revisions and checkpoints; a save writes no baseline.
+/// of layout 18 (the records of a release and its baseline naming one snapshot of the whole
+/// project, or in its first form the baseline without project nor snapshot) become the projects
+/// of their revisions and checkpoints; a save writes no baseline.
 #[test]
 fn the_baselines_of_older_folders_become_revisions() {
     let prj = released(demo_project());
@@ -97,18 +98,19 @@ fn the_baselines_of_older_folders_become_revisions() {
     let (id, kept) = take(&super::super::split(&whole.0).unwrap()).unwrap();
     let record = |name: &str, description: &str, revision: &str, snapshot: &str| serde_json::to_vec(&serde_json::json!({ "name": name, "date": "2026-12-18", "author": "ann", "description": description, "revision": revision, "snapshot": snapshot })).unwrap();
     let baseline = |name: &str| super::super::list_path("data/baselines", &super::super::file_stem(name), true);
-    for layout in [17, 18] {
+    for layout in ["17", "18 first form", "18"] {
         let mut files = super::super::split(&old).unwrap();
         let mut on_disk = fold(&old, &mut files, &Files::new, &|_| false).unwrap();
         on_disk.extend(kept.clone());
-        if layout == 17 {
+        if layout == "17" {
             // Linked to its revision by the date, author and description it shares with it.
             files.insert(baseline("Revision A"), record("Revision A", "First release", "", &id));
         } else {
             let mut records: Vec<serde_json::Value> = serde_json::from_slice(&files[REVISIONS]).unwrap();
             records[0]["snapshot"] = id.clone().into();
             files.insert(REVISIONS.into(), serde_json::to_vec(&records).unwrap());
-            files.insert(baseline("Revision A"), record("Revision A", "First release", "A", ""));
+            let named = if layout == "18" { id.as_str() } else { "" };
+            files.insert(baseline("Revision A"), record("Revision A", "First release", "A", named));
         }
         files.insert(baseline("A"), record("A", "By hand", "", &id));
         on_disk.extend(files.clone());
@@ -120,6 +122,8 @@ fn the_baselines_of_older_folders_become_revisions() {
         for r in &read.revisions {
             assert!(*r.project.0 == *whole.0 && r.pages == prj.revisions[0].pages, "{layout}: {}", r.name);
         }
+        // The pages of the release are those of its project, read with their rows: no snapshot of their own.
+        assert!(layout == "17" || read.revisions[0].snapshot.is_empty(), "{layout}");
         let mut saved = super::super::split(&read).unwrap();
         fold(&read, &mut saved, &Files::new, &|name| on_disk.contains_key(name)).unwrap();
         assert!(!saved.keys().any(|name| name.starts_with("data/baselines")), "{layout}");

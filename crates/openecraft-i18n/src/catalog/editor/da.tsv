@@ -1,6 +1,6 @@
-# English<TAB>Dansk – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiale {}
   (built-in)	  (indbygget)
+# English<TAB>Dansk – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(som rummet)
 (choose a part)	(vælg en artikel)
 (choose)	(vælg)
@@ -582,7 +582,7 @@ Company library	Firmabibliotek
 Compare	Sammenlign
 Compare and checkpoints	Sammenligning og kontrolpunkter
 Compare with	Sammenlign med
-Compare with a baseline, a revision or another project file and take differences over	Sammenlign med en baseline, en revision eller en anden projektfil, og overtag forskelle
+Compare with a revision, a checkpoint or another project file and take differences over	Sammenlign med en revision, et kontrolpunkt eller en anden projektfil, og overtag forskelle
 Compartments: {}	Rum: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Fuldstændig mærkning: {}\nAspekter, der mangler her, overtages fra siden (=funktion +placering) eller fra den strukturboks, symbolet ligger i.
 Concrete base	Betonfod

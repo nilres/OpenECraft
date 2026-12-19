@@ -89,8 +89,9 @@ impl Project {
             let release = self.revisions.iter().position(|r| r.state == State::Released && r.project.is_default() && r.project_snapshot.is_empty() && stored_by(r));
             if let Some(i) = release {
                 let r = &mut self.revisions[i];
-                if b.project.is_default() && b.snapshot.is_empty() {
-                    // Layout 18: the snapshot the revision names is the one of the whole project.
+                if b.project.is_default() && (b.snapshot.is_empty() || b.snapshot == r.snapshot) {
+                    // Layout 18: the snapshot the revision names is the one of the whole project
+                    // (named by the record of the baseline too, or by neither in its first form).
                     r.project_snapshot = std::mem::take(&mut r.snapshot);
                 } else {
                     (r.project, r.project_snapshot) = (b.project, b.snapshot);
