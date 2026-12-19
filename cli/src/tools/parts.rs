@@ -276,7 +276,11 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "parts_import",
         help: tr_const!("Imports a parts file into the parts server; the pictures and macros of an EDZ file are stored with their parts"),
-        params: &[param("path", Kind::Str, tr_const!("CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file")), optional("part", Kind::Str, tr_const!("Part number to import from a vendor folder"))],
+        params: &[
+            param("path", Kind::Str, tr_const!("CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file")),
+            optional("part", Kind::Str, tr_const!("Part number to import from a vendor folder")),
+            optional("master_data", Kind::Str, tr_const!("Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it")),
+        ],
         needs_project: false,
         run: import,
     },
@@ -852,13 +856,14 @@ fn import_macro_folder(project: &mut openecraft_core::model::Project, dir: &std:
     Ok(json!({ "added": added, "files": files }))
 }
 
-/// The file is an EPLAN project export (`EplanPxfRoot` of the type `Project`), whatever
-/// its extension: by the root at its start.
+/// The file is an EPLAN project export (`EplanPxfRoot` of the type `Project`) or the export
+/// of a symbol library (`SymbolLibrary`, `.esl`), whatever its extension: by the root at its
+/// start.
 fn is_project_export(path: &std::path::Path) -> bool {
     use std::io::Read;
     let mut head = Vec::new();
     let read = std::fs::File::open(path).and_then(|f| f.take(64 * 1024).read_to_end(&mut head));
-    read.is_ok() && openecraft_core::symlib::ema::definitions::is_project_export(&openecraft_edz::decode_text(&head))
+    read.is_ok() && openecraft_core::symlib::ema::definitions::is_definitions_export(&openecraft_edz::decode_text(&head))
 }
 
 /// The definitions of an EPLAN project export: the file read for the command
@@ -877,28 +882,139 @@ fn symbol_definitions(project: &mut openecraft_core::model::Project, path: &std:
 }
 
 fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
+    use openecraft_edz::master_data::{read_with, Found, MasterData};
     s.server.writable()?;
     let path = a.req("path");
-    if std::path::Path::new(path).is_dir() {
+    let mut master = a.str("master_data").filter(|d| !d.is_empty()).map(MasterData::new);
+    if let Some(m) = &master {
+        m.libraries()?;
+    }
+    let mut found = Found::default();
+    let mut result = if std::path::Path::new(path).is_dir() {
         let number = a.str("part").filter(|n| !n.is_empty()).ok_or_else(|| tr("Select a part number for folder import").to_string())?;
-        let edz = openecraft_edz::folder::index(std::path::Path::new(path))?.part(number)?;
-        return import_package(s, edz);
+        let index = openecraft_edz::folder::index(std::path::Path::new(path))?;
+        let (edz, f) = read_with(&[], master.as_mut(), |m| index.part_with_library(number, m))?;
+        add_found(&mut found, f);
+        import_package(s, edz)?
+    } else if is_large_edz(std::path::Path::new(path)) {
+        import_large_edz(s, std::path::Path::new(path), master.as_mut(), &mut found)?
+    } else {
+        let content = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
+        if std::path::Path::new(path).extension().is_some_and(|s| s.eq_ignore_ascii_case("xml")) && openecraft_parts::is_eplan_xml(&String::from_utf8_lossy(&content)) {
+            let path = std::path::absolute(path).map_err(|e| e.to_string())?;
+            let article = openecraft_edz::folder::Article::new(&path, &content)?;
+            import_article(s, article, PIECE, master.as_mut(), &mut found)?
+        } else if openecraft_edz::package::is_zip(&content) {
+            // The command line has no STEP reader: the model is attached as a file.
+            return import_package(s, openecraft_edz::package::read(&content, None)?);
+        } else if !openecraft_edz::is_edz(&content) {
+            let result = s.server.import(content)?;
+            return Ok(json!({ "imported": result.imported, "revision": result.revision }));
+        } else {
+            let (edz, f) = read_with(&[], master.as_mut(), |m| openecraft_edz::folder::read_with_library(std::path::Path::new(path), &content, m))?;
+            add_found(&mut found, f);
+            import_package(s, edz)?
+        }
+    };
+    if master.is_some() {
+        result["symbol_definitions"] = json!(found.definitions.len());
+        result["not_in_master_data"] = json!(found.missing);
+        if let Some(error) = found.error {
+            result["master_data_error"] = json!(error);
+        }
     }
-    let content = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    if std::path::Path::new(path).extension().is_some_and(|s| s.eq_ignore_ascii_case("xml")) && openecraft_parts::is_eplan_xml(&String::from_utf8_lossy(&content)) {
-        let path = std::path::absolute(path).map_err(|e| e.to_string())?;
-        let article = openecraft_edz::folder::Article::new(&path, &content)?;
-        return import_article(s, article, PIECE);
+    Ok(result)
+}
+
+/// Whether `path` is an EDZ archive too large to read in memory
+/// ([`openecraft_edz::IN_MEMORY`]).
+fn is_large_edz(path: &std::path::Path) -> bool {
+    use std::io::Read;
+    let large = std::fs::metadata(path).is_ok_and(|m| m.len() > openecraft_edz::IN_MEMORY);
+    let mut head = [0u8; 6];
+    large && std::fs::File::open(path).and_then(|mut f| f.read_exact(&mut head)).is_ok() && openecraft_edz::is_edz(&head)
+}
+
+/// Most an EDZ archive imported from a folder may unpack to.
+const LARGE_UNPACKED: u64 = 64 << 30;
+
+/// Parts XML files of an unpacked EDZ archive read and uploaded at once.
+const FILES_PER_STEP: usize = 2000;
+
+/// A folder removed with its content when dropped.
+struct TempDir(std::path::PathBuf);
+
+impl Drop for TempDir {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.0);
     }
-    if openecraft_edz::package::is_zip(&content) {
-        // The command line has no STEP reader: the model is attached as a file.
-        return import_package(s, openecraft_edz::package::read(&content, None)?);
+}
+
+/// Uploads the parts of an EDZ archive of several gigabytes: unpacked to a temporary
+/// folder and read a few thousand parts files at a time ([`openecraft_edz::folder::Unpacked`]),
+/// so that neither the archive nor its parts are in memory at once. Tells its progress
+/// on stderr (`progress <done> <of>`).
+fn import_large_edz(
+    s: &mut Session,
+    path: &std::path::Path,
+    mut master: Option<&mut openecraft_edz::master_data::MasterData>,
+    found: &mut openecraft_edz::master_data::Found,
+) -> Result<Value, String> {
+    let stamp = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_nanos());
+    let dir = TempDir(std::env::temp_dir().join(format!("openecraft-edz-{}-{stamp}", std::process::id())));
+    eprintln!("unpacking {}", path.display());
+    openecraft_edz::unpack_to(path, &dir.0, LARGE_UNPACKED)?;
+    let unpacked = openecraft_edz::folder::Unpacked::new(&dir.0)?;
+    let files = unpacked.files();
+    let (mut imported, mut merged, mut attached, mut revision) = (0, 0, 0, Value::Null);
+    let (mut renamed, mut skipped, mut failed) = (Vec::new(), Vec::new(), Vec::new());
+    for (i, step) in files.chunks(FILES_PER_STEP).enumerate() {
+        eprintln!("progress {} {}", i * FILES_PER_STEP, files.len());
+        // A step that fails is noted: the others are imported.
+        let r = match unpacked.article(step).and_then(|article| {
+            if article.parts.is_empty() {
+                return Ok(Value::Null);
+            }
+            import_article(s, article, PIECE, master.as_deref_mut(), found)
+        }) {
+            Ok(r) => r,
+            Err(error) => {
+                eprintln!("error in parts files {} to {}: {error}", i * FILES_PER_STEP + 1, i * FILES_PER_STEP + step.len());
+                failed.push(json!({ "files": format!("{}-{}", i * FILES_PER_STEP + 1, i * FILES_PER_STEP + step.len()), "error": error }));
+                continue;
+            }
+        };
+        if r.is_null() {
+            continue;
+        }
+        imported += r["imported"].as_u64().unwrap_or(0);
+        merged += r["merged"].as_u64().unwrap_or(0);
+        attached += r["attached"].as_array().map_or(0, Vec::len);
+        renamed.extend(r["renamed"].as_array().cloned().unwrap_or_default());
+        skipped.extend(r["skipped"].as_array().cloned().unwrap_or_default());
+        revision = r["revision"].clone();
     }
-    if !openecraft_edz::is_edz(&content) {
-        let result = s.server.import(content)?;
-        return Ok(json!({ "imported": result.imported, "revision": result.revision }));
+    eprintln!("progress {} {}", files.len(), files.len());
+    if imported == 0 && !failed.is_empty() {
+        return Err(failed[0]["error"].as_str().unwrap_or_default().to_string());
     }
-    import_package(s, openecraft_edz::read(&content)?)
+    Ok(json!({ "imported": imported, "merged": merged, "renamed": renamed, "revision": revision, "attached": attached, "skipped": skipped, "failed": failed }))
+}
+
+/// Adds what one reading took from the master data to what the import took so far.
+fn add_found(all: &mut openecraft_edz::master_data::Found, f: openecraft_edz::master_data::Found) {
+    for d in f.definitions {
+        if !all.definitions.iter().any(|have| have.key == d.key) {
+            all.definitions.push(d);
+        }
+    }
+    for m in f.missing {
+        if !all.missing.contains(&m) {
+            all.missing.push(m);
+        }
+    }
+    all.missing.sort();
+    all.error = all.error.take().or(f.error);
 }
 
 /// What the JSON of the parts of an import held in memory at once comes to before they
@@ -927,9 +1043,19 @@ fn import_package(s: &mut Session, edz: openecraft_edz::Edz) -> Result<Value, St
 
 /// Uploads the parts of an EPLAN parts XML file, loading the macros, pictures and models
 /// of a few parts at a time (see [`import_parts`]).
-fn import_article(s: &mut Session, article: openecraft_edz::folder::Article, piece: usize) -> Result<Value, String> {
+fn import_article(
+    s: &mut Session,
+    article: openecraft_edz::folder::Article,
+    piece: usize,
+    mut master: Option<&mut openecraft_edz::master_data::MasterData>,
+    found: &mut openecraft_edz::master_data::Found,
+) -> Result<Value, String> {
     let parts = article.parts.clone();
-    import_parts(s, parts, piece, |indices, _| article.load(indices, &[]))
+    import_parts(s, parts, piece, |indices, _| {
+        let (edz, f) = openecraft_edz::master_data::read_with(&[], master.as_deref_mut(), |m| article.load(indices, m))?;
+        add_found(found, f);
+        Ok(edz)
+    })
 }
 
 /// The part without what is not needed to tell which known part an imported one is
@@ -1001,6 +1127,9 @@ fn import_parts(
     // decoded once for them.
     groups.sort_by_cached_key(|(_, indices)| parts[indices[0]].eplan_macro.to_lowercase());
     let numbers = |n: &str| renamed.iter().find(|(from, _)| from == n).map_or(n.to_string(), |(_, to)| to.clone());
+    // A shipped catalog the server does not have (an administrator removed it) is not
+    // named: the server refuses parts of a catalog it lacks.
+    let catalogs: Option<Vec<String>> = s.server.catalogs().ok().map(|c| c.into_iter().map(|c| c.id.to_lowercase()).collect());
     let mut result = openecraft_parts::api::ImportResult::default();
     let (mut attached, mut skipped) = (Vec::new(), Vec::new());
     // The JSON of the parts to upload (each part is serialized once) and their files.
@@ -1037,6 +1166,11 @@ fn import_parts(
             group.add(p, matches[i].map(|k| server.unwrap_or(known[k])));
         }
         merge::rename_references(&mut group.parts, &renamed);
+        for p in &mut group.parts {
+            if catalogs.as_ref().is_some_and(|c| !p.catalog.trim().is_empty() && !c.contains(&p.catalog.trim().to_lowercase())) {
+                p.catalog.clear();
+            }
+        }
         for p in &group.parts {
             let json = serde_json::to_vec(p).map_err(|e| e.to_string())?;
             size += json.len();

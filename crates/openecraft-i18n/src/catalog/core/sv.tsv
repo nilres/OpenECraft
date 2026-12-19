@@ -1127,6 +1127,8 @@ Mains frequency	Nätfrekvens
 Mains voltage	Nätspänning
 Maintenance	Underhåll
 Maintenance interval	Underhållsintervall
+Make the drawing on page {} a further placement of the function on page {}	Gör ritningen på sida {} till en ytterligare placering av funktionen på sida {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Gör ritningen på sida {} till en parkorsreferens till funktionen på sida {}
 Maker's enclosure models	Tillverkarens kapslingsmodeller
 Manage project access	Hantera projektåtkomst
 Manifold	Fördelarblock
@@ -2837,6 +2839,8 @@ yellow	gul
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} kräver en DCavg på minst 60 %
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
+{}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
 {}: core {} of flat cable {} lands on pin {}	{}: ledare {} i flatkabeln {} hamnar på stift {}
 {}: core {} used for {} connections	{}: ledare {} används för {} förbindelser

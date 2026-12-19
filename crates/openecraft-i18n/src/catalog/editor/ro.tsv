@@ -2261,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Pune pagina înapoi în fereastra principală
 Puts the project into the folder it was opened from	Plasează proiectul în folderul din care a fost deschis
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Plasează pe tavanul încăperii cel mai mic câmp regulat din acest corp de iluminat care atinge iluminarea necesară
+Quick fix: one undo step	Corecție rapidă: un pas de anulare
 Quick guide	Ghid rapid
 Quit	Ieșire
 R/X of the supply	R/X al alimentării
@@ -2865,7 +2866,7 @@ Switches the options with a condition by the configurator options	Comută opțiu
 Switches to this workspace with its panes at their default places	Comută la acest spațiu de lucru cu panourile la locurile lor implicite
 Switches, push buttons and room thermostats	Întrerupătoare, butoane și termostate de cameră
 Symbol editor	Editor de simboluri
-Symbol library (JSON, EMA, EDZ, KiCad)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Importul tabelului de simboluri nu a reușit: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Simbolurile și conductoarele de pe această pagină sunt desenate, dar nu sunt evaluate (fără dispozitive, conexiuni sau rapoarte).
 Symbols placed next get this device tag (contacts are numbered on)	Simbolurile plasate în continuare primesc acest identificator de dispozitiv (contactele se numerotează în continuare)
@@ -3063,6 +3064,7 @@ The plugin Properties is switched off	Pluginul Proprietăți este dezactivat
 The plugin of integration is switched off	Pluginul integrării este dezactivat
 The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of properties is switched off	Pluginul proprietăților este dezactivat
+The plugin of the quick fix is switched off	Pluginul corecției rapide este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The plugin of this command is switched off	Pluginul acestei comenzi este dezactivat
 The plugin of wiring is switched off	Pluginul cablării este dezactivat
@@ -3260,7 +3262,6 @@ Upgrade	Convertire
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertiți {} din formatul de fișier {} în {}? Salvarea suprascrie originalul: nu se păstrează nicio copie de siguranță.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Convertiți {} din formatul de fișier {} în {}? Originalul se păstrează ca {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Convertiți {} din formatul de fișier {} în {}? Originalul rămâne neschimbat.
-Upload	Încărcare
 Upload database ({})	Încărcare bază de date ({})
 Upload selected part	Încărcare articol selectat
 Upload the current project as a new shared project:	Încărcați proiectul curent ca proiect partajat nou:

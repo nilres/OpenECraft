@@ -66,6 +66,17 @@ data = "parts-db.sqlite"
 # history_keep = 20
 # history_max_age_days = 365
 
+# EDZ files uploaded on the web page (Administration > Import parts) are written to the
+# folder <data>.uploads while they arrive and imported one after the other by the command
+# line program (--importer, OPENECRAFT_IMPORTER; default: openecraft-cli beside the
+# server, without it nothing can be uploaded) with the token of the user who uploaded
+# them. master_data is a folder of EPLAN symbol library exports (.esl) for the symbols
+# the macros only name (--master-data, OPENECRAFT_MASTER_DATA). A reverse proxy in front
+# of the server must let requests of this size through.
+# importer = "/usr/local/bin/openecraft-cli"
+# master_data = "/data/eplan-master-data"
+# max_upload_gb = 10
+
 # The legal notice of who runs the server, shown by the web page (in Germany the
 # Impressum): a link "Legal notice" below the page when a name is set. Lines of the
 # address and of the texts are separated by "|". Each field is also set by a variable:

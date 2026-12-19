@@ -552,6 +552,7 @@ Invalid view definition: {}	Ongeldige weergavedefinitie: {}
 It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
 Item id	Element-id
 Item id of the frame	Element-id van het frame
+Item id of the function it shows; 0: a function of its own	Item-id van de functie die het toont; 0: een eigen functie
 Item id of the symbol (list_placements)	Element-id van het symbool (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id van het symbool van de functie of van een van haar plaatsingen (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id van het symbool of van het element in de kastlay-out (list_placements)

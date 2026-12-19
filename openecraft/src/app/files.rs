@@ -716,7 +716,13 @@ impl App {
                 }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
-                Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
+                Ok(Done::Parts { list, merge, source, found }) => {
+                    self.add_found(ctx, &found);
+                    self.add_parts(ctx, list, merge, source);
+                    if let Some(import) = &mut self.parts_import {
+                        import.found = found;
+                    }
+                }
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
                     let msg = self.buildings_ui.floor.read(&mut self.session, &self.plugins, level, name, sheets);
                     self.notify(ctx, msg);
@@ -984,6 +990,9 @@ impl App {
             },
             Purpose::Symbols | Purpose::Macros if openecraft_edz::is_edz(&loaded.bytes) => {
                 self.import_parts(ctx, &loaded.name, &loaded.bytes);
+            }
+            Purpose::Symbols if openecraft_core::symlib::ema::definitions::is_definitions_export(&openecraft_edz::decode_text(&loaded.bytes[..loaded.bytes.len().min(4096)])) => {
+                self.import_eplan_definitions(ctx, &loaded);
             }
             Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
@@ -1444,14 +1453,21 @@ impl App {
         let bytes = data.to_vec();
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
+        let master = self.master_data.as_ref().map(|(_, m)| m.clone());
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
+            let mut found = openecraft_edz::master_data::Found::default();
             let source = openecraft_edz::report::Source::read(&path, &bytes);
             // A reader that stops on a file is a failed import its dialog reports.
             let package = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if openecraft_edz::package::is_zip(&bytes) {
                     openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
                 } else {
-                    openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, &mappings)
+                    let mut guard = master.as_ref().and_then(|m| m.lock().ok());
+                    let read = |mappings: &[openecraft_core::symlib::UserSymbol]| openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, mappings);
+                    openecraft_edz::master_data::read_with(&mappings, guard.as_deref_mut(), read).map(|(package, f)| {
+                        found = f;
+                        package
+                    })
                 }
             }))
             .unwrap_or_else(|panic| {
@@ -1459,7 +1475,7 @@ impl App {
                 Err(format!("the reader stopped with an error: {text}"))
             });
             let merge = openecraft_edz::is_edz(&bytes) || openecraft_edz::package::is_zip(&bytes) || parts::is_eplan_xml(&openecraft_edz::decode_text(&bytes));
-            Done::Parts { list: package.map(|package| package.parts), merge, source }
+            Done::Parts { list: package.map(|package| package.parts), merge, source, found }
         }));
     }
 
@@ -1523,10 +1539,22 @@ impl App {
     fn import_ema(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let xml = openecraft_edz::decode_text(&loaded.bytes);
         // Read here for the macro library and the warnings; the command reads it again into the project.
-        let variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+        let mut variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
             Ok(variants) => variants,
             Err(e) => return self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
         };
+        // The symbols it only names, from the EPLAN master data.
+        if let Some(found) = self.master_data_for(&variants) {
+            self.add_found(ctx, &found);
+            if !found.definitions.is_empty() {
+                if let Ok(again) = openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+                    variants = again;
+                }
+            }
+            if let Some(error) = found.error {
+                self.notify_error(ctx, tr_fmt!("The EPLAN master data could not be read: {}", error));
+            }
+        }
         let ran = self.command_on("import_ema", tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, "import_ema", serde_json::json!({ "xml": xml })));
         let n = match ran {
             Ok(answer) => answer["added"].as_u64().unwrap_or_default(),
@@ -1542,6 +1570,20 @@ impl App {
         let issues = variants.iter().filter(|v| !v.warnings.is_empty()).count();
         self.symed.open = true;
         self.notify(ctx, tr_fmt!("Added {} symbols. {} variants have unresolved graphics or functions.", n, issues));
+    }
+
+    /// The definitions of the EPLAN symbols the project's parts could not map, from a project
+    /// export or the export of a symbol library (`.esl`).
+    fn import_eplan_definitions(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let args = serde_json::json!({ "xml": openecraft_edz::decode_text(&loaded.bytes) });
+        let name = "import_eplan_symbol_definitions";
+        match self.command_on(name, tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)) {
+            Ok(answer) => {
+                let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+                self.notify(ctx, tr_fmt!("{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.", count("keys"), count("not_found")));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     /// Whether the command `name` runs: refused, naming the `plugin` (its shown name), when that plugin is switched off.

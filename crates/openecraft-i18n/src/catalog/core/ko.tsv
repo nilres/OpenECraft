@@ -1077,6 +1077,8 @@ Mains frequency	전원 주파수
 Mains voltage	전원 전압
 Maintenance	유지보수
 Maintenance interval	유지보수 주기
+Make the drawing on page {} a further placement of the function on page {}	페이지 {}의 도면을 페이지 {} 기능의 추가 배치로 만들기
+Make the drawing on page {} a pair cross-reference of the function on page {}	페이지 {}의 도면을 페이지 {} 기능의 쌍 상호 참조로 만들기
 Manage project access	프로젝트 액세스 관리
 Manifold	매니폴드
 Manual	매뉴얼
@@ -2734,6 +2736,8 @@ yellow	노랑
 {}: category {} needs a DCavg of at least 60 %	{0}: 카테고리 {1}에는 60 % 이상의 DCavg가 필요합니다
 {}: category {} needs measures against common cause failure	{0}: 카테고리 {1}에는 공통 원인 고장에 대한 대책이 필요합니다
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
+{}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})
 {}: core {} is not a core of the cable ({})	{}: 심선 {}은(는) 케이블({})의 심선이 아닙니다
 {}: core {} of flat cable {} lands on pin {}	{}: 심선 {} (리본 케이블 {})이(가) 핀 {}에 연결됩니다
 {}: core {} used for {} connections	{0}: 심선 {1}이(가) 연결 {2}개에 사용됨

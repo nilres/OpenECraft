@@ -552,6 +552,7 @@ Invalid view definition: {}	Neplatná definice pohledu: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
+Item id of the function it shows; 0: a function of its own	Id položky funkce, kterou zobrazuje; 0: vlastní funkce
 Item id of the symbol (list_placements)	ID prvku symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID prvku symbolu funkce nebo jednoho z jejích umístění (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID prvku symbolu nebo prvku rozvržení rozváděče (list_placements)

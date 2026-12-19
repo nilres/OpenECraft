@@ -552,6 +552,7 @@ Invalid view definition: {}	Неприпустиме визначення под
 It goes back by itself while nothing moves it forward	Він повертається сам, поки ніщо не рухає його вперед
 Item id	Ідентифікатор елемента
 Item id of the frame	Ідентифікатор елемента рамки
+Item id of the function it shows; 0: a function of its own	Id елемента функції, яку він показує; 0: власна функція
 Item id of the symbol (list_placements)	Ідентифікатор елемента символу (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Ідентифікатор елемента символу функції або одного з її розміщень (list_placements)
 Item id of the symbol or the panel item (list_placements)	Ідентифікатор елемента символу або елемента компонування шафи (list_placements)

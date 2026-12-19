@@ -1127,6 +1127,8 @@ Mains frequency	Frequenza di rete
 Mains voltage	Tensione di rete
 Maintenance	Manutenzione
 Maintenance interval	Intervallo di manutenzione
+Make the drawing on page {} a further placement of the function on page {}	Rendi il disegno a pagina {} un ulteriore posizionamento della funzione a pagina {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Rendi il disegno a pagina {} un riferimento incrociato di coppia della funzione a pagina {}
 Maker's enclosure models	Modelli di armadi del produttore
 Manage project access	Gestisci accesso al progetto
 Manifold	Collettore
@@ -2837,6 +2839,8 @@ yellow	giallo
 {}: category {} needs a DCavg of at least 60 %	{}: la categoria {} richiede un DCavg di almeno il 60 %
 {}: category {} needs measures against common cause failure	{}: la categoria {} richiede misure contro i guasti di causa comune
 {}: compression method not supported	{}: metodo di compressione non supportato
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: i punti di connessione {} del simbolo sono cablati; solo un disegno senza fili può essere un riferimento incrociato di coppia
+{}: connection points {} used by {} functions (pages {})	{}: punti di connessione {} usati da {} funzioni (pagine {})
 {}: core {} is not a core of the cable ({})	{}: l'anima {} non è un'anima del cavo ({})
 {}: core {} of flat cable {} lands on pin {}	{}: il conduttore {} del cavo piatto {} arriva sul pin {}
 {}: core {} used for {} connections	{}: anima {} usata per {} collegamenti

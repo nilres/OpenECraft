@@ -2260,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Повертає сторінку в головне вікно
 Puts the project into the folder it was opened from	Поміщає проєкт у папку, з якої його відкрито
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставить на стелю приміщення найменше регулярне поле цього світильника, яке досягає потрібної освітленості
+Quick fix: one undo step	Швидке виправлення: один крок скасування
 Quick guide	Короткий посібник
 Quit	Вийти
 R/X of the supply	R/X живлення
@@ -2864,7 +2865,7 @@ Switches the options with a condition by the configurator options	Перемик
 Switches to this workspace with its panes at their default places	Перемикає на цей робочий простір із панелями на їхніх типових місцях
 Switches, push buttons and room thermostats	Вимикачі, кнопки та кімнатні термостати
 Symbol editor	Редактор символів
-Symbol library (JSON, EMA, EDZ, KiCad)	Бібліотека символів (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Бібліотека символів (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Помилка імпорту таблиці символів: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символи та проводи на цій сторінці малюються, але не обробляються (без пристроїв, з’єднань і звітів).
 Symbols placed next get this device tag (contacts are numbered on)	Символи, розміщені наступними, отримують це позначення пристрою (контакти нумеруються далі)
@@ -3063,6 +3064,7 @@ The plugin Properties is switched off	Плагін «Властивості» в
 The plugin of integration is switched off	Плагін інтеграції вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of properties is switched off	Плагін властивостей вимкнено
+The plugin of the quick fix is switched off	Плагін швидкого виправлення вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The plugin of this command is switched off	Плагін цієї команди вимкнено
 The plugin of wiring is switched off	Плагін монтажу проводів вимкнено
@@ -3260,7 +3262,6 @@ Upgrade	Перетворити
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Перетворити {} з формату файлу {} на {}? Оригінал зберігається як {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Перетворити {} з формату файлу {} на {}? Оригінал залишається без змін.
-Upload	Вивантажити
 Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:

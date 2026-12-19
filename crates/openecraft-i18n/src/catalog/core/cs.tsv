@@ -1127,6 +1127,8 @@ Mains frequency	Síťová frekvence
 Mains voltage	Síťové napětí
 Maintenance	Údržba
 Maintenance interval	Interval údržby
+Make the drawing on page {} a further placement of the function on page {}	Udělat z kresby na stránce {} další umístění funkce na stránce {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Udělat z kresby na stránce {} párový křížový odkaz funkce na stránce {}
 Maker's enclosure models	Modely skříní výrobce
 Manage project access	Spravovat přístup k projektu
 Manifold	Rozvodový blok
@@ -2837,6 +2839,8 @@ yellow	žlutá
 {}: category {} needs a DCavg of at least 60 %	{}: kategorie {} vyžaduje DCavg alespoň 60 %
 {}: category {} needs measures against common cause failure	{}: kategorie {} vyžaduje opatření proti poruchám se společnou příčinou
 {}: compression method not supported	{}: metoda komprese není podporována
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: připojovací body {} symbolu jsou zapojeny; párovým křížovým odkazem může být jen kresba bez vodičů
+{}: connection points {} used by {} functions (pages {})	{}: připojovací body {} použity {} funkcemi (stránky {})
 {}: core {} is not a core of the cable ({})	{}: žíla {} není žílou kabelu ({})
 {}: core {} of flat cable {} lands on pin {}	{}: žíla {} plochého kabelu {} vede na pin {}
 {}: core {} used for {} connections	{}: žíla {} použita pro {} spojení

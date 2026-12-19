@@ -553,6 +553,7 @@ Invalid view definition: {}	Nieprawidłowa definicja widoku: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
 Item id	Identyfikator elementu
 Item id of the frame	Identyfikator elementu ramki
+Item id of the function it shows; 0: a function of its own	Id elementu funkcji, którą pokazuje; 0: własna funkcja
 Item id of the symbol (list_placements)	Identyfikator elementu symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Identyfikator elementu symbolu funkcji lub jednego z jej umieszczeń (list_placements)
 Item id of the symbol or the panel item (list_placements)	Identyfikator elementu symbolu lub elementu zabudowy szafy (list_placements)

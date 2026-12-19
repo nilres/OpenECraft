@@ -1345,6 +1345,8 @@ Mains frequency	Netzfrequenz	Fréquence du réseau	Frecuencia de red
 Mains voltage	Netzspannung	Tension du réseau	Tensión de red
 Maintenance	Wartung	Maintenance	Mantenimiento
 Maintenance interval	Wartungsintervall	Intervalle de maintenance	Intervalo de mantenimiento
+Make the drawing on page {} a further placement of the function on page {}	Die Darstellung auf Seite {} zu einer weiteren Platzierung der Funktion auf Seite {} machen	Faire du dessin de la page {} un placement supplémentaire de la fonction de la page {}	Convertir el dibujo de la página {} en otra colocación de la función de la página {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Die Darstellung auf Seite {} zu einem Paarverweis der Funktion auf Seite {} machen	Faire du dessin de la page {} une référence croisée de paire de la fonction de la page {}	Convertir el dibujo de la página {} en referencia cruzada de pareja de la función de la página {}
 Maker's enclosure models	Gehäusemodelle des Herstellers	Modèles d'armoires des fabricants	Modelos de envolventes de fabricante
 Manage project access	Projektzugriff verwalten	Gérer l'accès au projet	Gestionar el acceso al proyecto
 Manifold	Verteilerblock	Bloc de distribution	Bloque distribuidor
@@ -3470,6 +3472,8 @@ yellow	gelb	jaune	amarillo
 {}: category {} needs a DCavg of at least 60 %	{}: Kategorie {} braucht einen DCavg von mindestens 60 %	{} : la catégorie {} exige un DCavg d'au moins 60 %	{}: la categoría {} necesita un DCavg de al menos el 60 %
 {}: category {} needs measures against common cause failure	{}: Kategorie {} braucht Maßnahmen gegen Ausfälle gemeinsamer Ursache	{} : la catégorie {} exige des mesures contre les défaillances de cause commune	{}: la categoría {} necesita medidas contra fallos de causa común
 {}: compression method not supported	{}: Kompressionsverfahren wird nicht unterstützt	{} : méthode de compression non prise en charge	{}: método de compresión no admitido
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: Anschlüsse {} des Symbols sind verbunden; nur eine Darstellung ohne Verbindungen kann ein Paarverweis sein	{} : les points de connexion {} du symbole sont câblés ; seul un dessin sans fils peut être une référence croisée de paire	{}: los puntos de conexión {} del símbolo están cableados; solo un dibujo sin cables puede ser una referencia cruzada de pareja
+{}: connection points {} used by {} functions (pages {})	{}: Anschlussbezeichnungen {} von {} Funktionen verwendet (Seiten {})	{} : points de connexion {} utilisés par {} fonctions (pages {})	{}: puntos de conexión {} usados por {} funciones (páginas {})
 {}: copper bar {} collides with copper bar {}	{}: Kupferschiene {} kollidiert mit Kupferschiene {}	{} : la barre de cuivre {} entre en collision avec la barre de cuivre {}	{}: la pletina de cobre {} colisiona con la pletina de cobre {}
 {}: copper bar {} collides with {}	{}: Kupferschiene {} kollidiert mit {}	{} : la barre de cuivre {} entre en collision avec {}	{}: la pletina de cobre {} colisiona con {}
 {}: copper bar {} reaches out of the enclosure or into the door clearance	{}: Kupferschiene {} ragt aus dem Gehäuse oder in den Türfreiraum	{} : la barre de cuivre {} dépasse de l'enveloppe ou empiète sur le dégagement de porte	{}: la pletina de cobre {} sobresale de la envolvente o entra en el espacio libre de la puerta

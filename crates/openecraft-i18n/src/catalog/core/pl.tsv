@@ -1137,6 +1137,8 @@ Mains frequency	Częstotliwość sieci
 Mains voltage	Napięcie sieci
 Maintenance	Konserwacja
 Maintenance interval	Interwał konserwacji
+Make the drawing on page {} a further placement of the function on page {}	Zmień rysunek na stronie {} w dodatkowe umieszczenie funkcji ze strony {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Zmień rysunek na stronie {} w odsyłacz parowy funkcji ze strony {}
 Maker's enclosure models	Modele obudów producenta
 Manage project access	Zarządzanie dostępem do projektów
 Manifold	Blok rozdzielczy
@@ -2856,6 +2858,8 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
+{}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})
 {}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
 {}: copper bar {} collides with {}	{}: szyna miedziana {} koliduje z {}
 {}: copper bar {} reaches out of the enclosure or into the door clearance	{}: szyna miedziana {} wystaje poza obudowę lub w przestrzeń drzwi

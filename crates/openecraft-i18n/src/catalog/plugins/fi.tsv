@@ -552,6 +552,7 @@ Invalid view definition: {}	Virheellinen näkymämääritys: {}
 It goes back by itself while nothing moves it forward	Se palaa itsestään, kun mikään ei liikuta sitä eteenpäin
 Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
+Item id of the function it shows; 0: a function of its own	Näytettävän toiminnon kohteen tunnus; 0: oma toiminto
 Item id of the symbol (list_placements)	Symbolin kohteen tunniste (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Toiminnon tai sen jonkin sijoituksen symbolin kohteen tunniste (list_placements)
 Item id of the symbol or the panel item (list_placements)	Symbolin tai kaappiasennuksen kohteen tunniste (list_placements)

@@ -117,6 +117,20 @@ pub fn aux_order(prj: &Project, tag: &str, auxs: &[Loc]) -> Vec<Loc> {
     order.into_iter().map(|i| auxs[i]).collect()
 }
 
+/// The auxiliary functions of `device` its main function refers to and shows in its contact image, in [`aux_order`]:
+/// one shown by a pair cross-reference is left out, its references go to that one (EPLAN).
+pub fn main_auxs(prj: &Project, tag: &str, device: &DeviceEntry) -> Vec<Loc> {
+    let mut auxs = aux_order(prj, tag, &device.auxs);
+    auxs.retain(|l| pairs(prj, device, l.sym_id).is_empty());
+    auxs
+}
+
+/// The pair cross-references of the function `function` of `device` ([`representation::pair_cross_reference`]).
+pub fn pairs<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<&'a Loc> {
+    let pair = |l: &&Loc| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && s.function == function && representation::placed_type(prj, l.page, s).key == "pair_cross_reference");
+    device.overviews.iter().filter(pair).collect()
+}
+
 /// The place in the device definition of each of the auxiliary functions `symbols`, if it
 /// has one.
 fn definition_places(prj: &Project, tag: &str, symbols: &[Option<&SymbolInst>]) -> Vec<Option<usize>> {
@@ -204,7 +218,7 @@ pub fn placed<'a>(prj: &Project, device: &'a DeviceEntry, function: u64) -> Vec<
         .flat_map(|page| prj.pages.get(page).into_iter().flat_map(|p| &p.symbols).filter(|s| s.is_placement() && s.function == function).map(move |s| (page, s)))
         .filter_map(|(page, s)| {
             let loc = device.overviews.iter().find(|loc| loc.page == page && loc.sym_id == s.id)?;
-            let ty = representation::symbol_type(prj, page, &s.sym);
+            let ty = representation::placed_type(prj, page, s);
             let at = representation::TYPES.iter().position(|t| t.key == ty.key)?;
             ty.counts_for_cross_reference.then_some((at, loc))
         })
@@ -255,6 +269,8 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
     }
     let device = idx.devices.get(&symbol.tag).filter(|_| !symbol.tag.is_empty());
     match symbol.func(def) {
+        // A contact shown by a pair cross-reference refers to it alone, below.
+        Func::Aux(_) | Func::Auxiliary if device.is_some_and(|d| !pairs(prj, d, symbol.id).is_empty()) => {}
         Func::Aux(_) | Func::Auxiliary => {
             if let Some(device) = device.filter(|d| !d.mains.is_empty()) {
                 for loc in per_type(prj, device.mains.iter()) { add(loc); }
@@ -268,7 +284,7 @@ fn references(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, symbol
         }
         Func::Main { .. } => {
             if let Some(device) = device {
-                for loc in &aux_order(prj, &symbol.tag, &device.auxs) {
+                for loc in &main_auxs(prj, &symbol.tag, device) {
                     if contacts || !image_shows(prj, loc) {
                         add(loc);
                     }

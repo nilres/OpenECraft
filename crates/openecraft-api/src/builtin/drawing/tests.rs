@@ -3040,6 +3040,26 @@ fn place_function_refuses_a_device_mounted_with_its_fluid_group_or_valve() {
     step(&p, &prj, "place_function", args, true, &[]);
 }
 
+#[test]
+fn link_placement_makes_a_second_drawing_a_pair_cross_reference_or_a_function_again() {
+    use crate::builtin::step_testing::refused;
+    let (p, _) = setup();
+    let mut prj = placements_project();
+    let mut again = prj.pages[0].symbols[0].clone();
+    again.id = 500;
+    again.function_text.clear();
+    prj.pages[4].symbols.push(again);
+    let run = |prj: &Project, args: serde_json::Value| p.run(p.command("link_placement").unwrap(), &mut prj.clone(), args.as_object().unwrap()).unwrap();
+    assert_eq!(run(&prj, json!({"id": 500, "function": 100}))["type"], "pair_cross_reference");
+    let linked = step(&p, &prj, "link_placement", json!({"id": 500, "function": 100}), true, &[5]);
+    assert_eq!(linked.function_id(500), Ok(100));
+    // And a function of its own again.
+    let own = step(&p, &linked, "link_placement", json!({"id": 500, "function": 0}), true, &[5]);
+    assert_eq!(own.function_id(500), Ok(500));
+    assert!(refused(&p, &prj, "link_placement", json!({"id": 402, "function": 100})).contains("further placement"));
+    refused(&p, &prj, "link_placement", json!({"id": 9999, "function": 100}));
+}
+
 /// A page "1" with two coils of -K1 and a potential.
 fn two_coils() -> Project {
     let mut prj = Project::new_default();

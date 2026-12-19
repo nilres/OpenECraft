@@ -2261,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Coloca a página de volta na janela principal
 Puts the project into the folder it was opened from	Coloca o projeto na pasta da qual ele foi aberto
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Coloca o menor campo regular desta luminária que atinge a iluminância exigida no teto da sala
+Quick fix: one undo step	Correção rápida: um passo de desfazer
 Quick guide	Guia rápido
 Quit	Sair
 R/X of the supply	R/X da alimentação
@@ -2865,7 +2866,7 @@ Switches the options with a condition by the configurator options	Comuta as opç
 Switches to this workspace with its panes at their default places	Muda para este espaço de trabalho com os painéis nas posições padrão
 Switches, push buttons and room thermostats	Interruptores, pulsadores e termostatos de ambiente
 Symbol editor	Editor de símbolos
-Symbol library (JSON, EMA, EDZ, KiCad)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Falha na importação da tabela de símbolos: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Os símbolos e fios desta página são desenhados, mas não avaliados (sem dispositivos, conexões ou relatórios).
 Symbols placed next get this device tag (contacts are numbered on)	Os próximos símbolos posicionados recebem este identificador de dispositivo (os contatos continuam a numeração)
@@ -3064,6 +3065,7 @@ The plugin Properties is switched off	O plugin Propriedades está desativado
 The plugin of integration is switched off	O plug-in da integração está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
 The plugin of properties is switched off	O plug-in das propriedades está desativado
+The plugin of the quick fix is switched off	O plugin da correção rápida está desligado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of this command is switched off	O plug-in deste comando está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
@@ -3261,7 +3263,6 @@ Upgrade	Converter
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Converter {} do formato de arquivo {} para {}? Salvar sobrescreve o original: nenhum backup é mantido.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Converter {} do formato de arquivo {} para {}? O original é mantido como {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Converter {} do formato de arquivo {} para {}? O original permanece como está.
-Upload	Enviar
 Upload database ({})	Enviar banco de dados ({})
 Upload selected part	Enviar peça selecionada
 Upload the current project as a new shared project:	Enviar o projeto atual como um novo projeto compartilhado:

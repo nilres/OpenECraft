@@ -4207,12 +4207,11 @@ impl Project {
 
     /// Turns the levels by designation of the strips of older files into levels and blocks on
     /// their terminals ([`terminal_blocks::upgrade`], roadmap 2.21 PR 2), after their order
-    /// became keys; revisions, parked options and baselines as [`Project::upgrade_terminal_order`].
+    /// became keys; revisions and parked options as [`Project::upgrade_terminal_order`]: the project
+    /// of a revision turns its own (since #1178 it holds the baselines of older files).
     fn upgrade_terminal_blocks(&mut self, symbols: &crate::symlib::Symbols) {
-        for b in self.baselines.iter_mut() {
-            if terminal_blocks::pending(&b.project.0) {
-                std::sync::Arc::make_mut(&mut b.project.0).upgrade_terminal_blocks(symbols);
-            }
+        for r in self.revisions.iter_mut().filter(|r| terminal_blocks::pending(&r.project.0)) {
+            std::sync::Arc::make_mut(&mut r.project.0).upgrade_terminal_blocks(symbols);
         }
         if !terminal_blocks::pending(self) {
             return;

@@ -624,6 +624,20 @@ fn a_level_of_the_strip_of_an_older_file_moves_with_its_block() {
 }
 
 #[test]
+fn the_project_of_a_revision_turns_its_levels_into_blocks() {
+    // The project of a revision (the baseline of an older file since #1178) still has terminal 2 on
+    // level 2 by the strip: opening the file puts it on the block of 1 there too.
+    let mut old = demo_project();
+    old.strips.entry("-X1".into()).or_default().levels.insert("2".into(), 2);
+    let mut prj = demo_project();
+    prj.revisions.push(openecraft_core::model::revision::Revision { name: "A".into(), project: openecraft_core::model::compare::Stored(old.into()), ..Default::default() });
+    prj.normalize();
+    let held = &prj.revisions.last().unwrap().project.0;
+    assert!(!openecraft_core::model::terminal_blocks::pending(held));
+    assert_eq!(blocks(held), [vec!["1", "2"], vec!["3"], vec!["PE"]]);
+}
+
+#[test]
 fn a_jumper_on_a_key_no_terminal_has_takes_the_level_of_the_strip() {
     // 9@3 is placed nowhere: as before, its level comes from the strip (1), so a
     // jumper with terminal 1 is no jumper across levels.

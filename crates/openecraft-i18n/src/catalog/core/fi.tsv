@@ -1127,6 +1127,8 @@ Mains frequency	Verkkotaajuus
 Mains voltage	Verkkojännite
 Maintenance	Huolto
 Maintenance interval	Huoltoväli
+Make the drawing on page {} a further placement of the function on page {}	Tee sivun {} piirroksesta sivun {} toiminnon lisäsijoitus
+Make the drawing on page {} a pair cross-reference of the function on page {}	Tee sivun {} piirroksesta sivun {} toiminnon pariristiviittaus
 Maker's enclosure models	Valmistajan kotelomallit
 Manage project access	Hallitse projektin käyttöoikeuksia
 Manifold	Jakotukki
@@ -2839,6 +2841,8 @@ yellow	keltainen
 {}: category {} needs a DCavg of at least 60 %	{}: luokka {} vaatii vähintään 60 %:n DCavg-arvon
 {}: category {} needs measures against common cause failure	{}: luokka {} vaatii toimenpiteitä yhteisvikoja vastaan
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
+{}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
 {}: core {} is not a core of the cable ({})	{}: johdin {} ei ole kaapelin johdin ({})
 {}: core {} of flat cable {} lands on pin {}	{}: johdin {} (lattakaapeli {}) osuu nastaan {}
 {}: core {} used for {} connections	{}: johdinta {} käytetään {} yhteydelle

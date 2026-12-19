@@ -2261,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Lägger tillbaka sidan i huvudfönstret
 Puts the project into the folder it was opened from	Lägger projektet i mappen som det öppnades från
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Placerar det minsta regelbundna fältet av denna armatur som når den krävda belysningsstyrkan i rummets tak
+Quick fix: one undo step	Snabbkorrigering: ett ångra-steg
 Quick guide	Snabbguide
 Quit	Avsluta
 R/X of the supply	Matningens R/X
@@ -2865,7 +2866,7 @@ Switches the options with a condition by the configurator options	Kopplar altern
 Switches to this workspace with its panes at their default places	Växlar till den här arbetsytan med panelerna på sina standardplatser
 Switches, push buttons and room thermostats	Brytare, tryckknappar och rumstermostater
 Symbol editor	Symbolredigerare
-Symbol library (JSON, EMA, EDZ, KiCad)	Symbolbibliotek (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Symboltabellimporten misslyckades: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboler och ledningar på den här sidan ritas men utvärderas inte (inga apparater, förbindelser eller rapporter).
 Symbols placed next get this device tag (contacts are numbered on)	Symboler som placeras härnäst får den här apparatbeteckningen (kontakter numreras vidare)
@@ -3064,6 +3065,7 @@ The plugin Properties is switched off	Tillägget Egenskaper är avstängt
 The plugin of integration is switched off	Integrationens plugin är avstängt
 The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of properties is switched off	Egenskapernas plugin är avstängt
+The plugin of the quick fix is switched off	Snabbkorrigeringens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The plugin of this command is switched off	Tillägget för det här kommandot är avstängt
 The plugin of wiring is switched off	Inkopplingens plugin är avstängt
@@ -3261,7 +3263,6 @@ Upgrade	Konvertera
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertera {} från filformat {} till {}? Att spara skriver över originalet: ingen säkerhetskopia sparas.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertera {} från filformat {} till {}? Originalet sparas som {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Konvertera {} från filformat {} till {}? Originalet förblir oförändrat.
-Upload	Ladda upp
 Upload database ({})	Ladda upp databas ({})
 Upload selected part	Ladda upp markerad artikel
 Upload the current project as a new shared project:	Ladda upp det aktuella projektet som ett nytt delat projekt:
