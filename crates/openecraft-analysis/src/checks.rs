@@ -505,6 +505,8 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     }
     let mut unconnected: Vec<_> = nl.unconnected.clone();
     unconnected.sort();
+    // A terminal on a jumper is fed by it: a free clamp of it is no open end (roadmap 2.21).
+    let jumpered: std::collections::HashSet<(String, String)> = openecraft_core::strips::jumper_groups(prj).into_iter().flat_map(|(strip, keys)| keys.into_iter().map(move |k| (strip.clone(), k))).collect();
     for &(pi, sid, pin) in &unconnected {
         if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
             if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
@@ -512,6 +514,9 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             }
             // A free clamp beside a wired one on the same side of a terminal is no open end.
             if let Some(def) = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len()) {
+                if jumpered.contains(&(s.tag.clone(), prj.terminal_key(s))) {
+                    continue;
+                }
                 if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
                     continue;
                 }
