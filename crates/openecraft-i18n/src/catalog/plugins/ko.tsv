@@ -161,6 +161,7 @@ Check the entire project whatever the scope says	범위와 관계없이 전체 �
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	패널 레이아웃을 검사합니다(충돌, 이격 거리(장착, 환기, EMC), 서비스 공간, 바닥으로부터의 높이, 충돌 클래스, 온도 및 제조 가능성)
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	프로젝트(오류, 경고, 힌트) 또는 그 일부를 검사합니다: 페이지, 구조 노드, 장치 또는 개체
 Checks the project and explains its errors and warnings	프로젝트를 검사하고 오류와 경고를 설명합니다
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	리비전 이후의 변경 사항을 페이지와 내보내기에서 표시하는 방식을 선택합니다: 이름으로 리비전 스타일(비어 있음: 기본 제공 스타일)과 표시 기준 리비전(비어 있음: 마지막으로 릴리스된 리비전). 매개변수 없이는 설정만 보고합니다
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	전선 끝단 마감 방식 선택: 피복 제거, 페룰 또는 압착 단자; 연결점, 장치의 모든 연결점 또는 전선 하나에만
 Chosen value	선택한 값
 Class name	클래스 이름
@@ -789,6 +790,8 @@ Name of the prompt	지시문 이름
 Name of the region	영역의 이름
 Name of the report definition	보고서 정의의 이름
 Name of the report scheme (empty: the standard form of the report)	보고서 스키마 이름(비우면: 보고서의 표준 양식)
+Name of the revision style; empty: the built-in style	리비전 스타일 이름. 비어 있음: 기본 제공 스타일
+Name of the revision the changes are marked since; empty: the last released one	변경 사항을 표시하는 기준 리비전 이름. 비어 있음: 마지막으로 릴리스된 리비전
 Name of the safety function to remove	제거할 안전 기능 이름
 Name of the scenario	시나리오 이름
 Name of the scheme	스키마 이름
@@ -849,6 +852,7 @@ No project function definition {}	프로젝트 기능 정의 {}이(가) 없습�
 No reference drawing {}	참조 도면 {}이(가) 없습니다
 No region with id {}	id가 {}인 영역이 없습니다
 No report definition named {}	{}이라는 이름의 보고서 정의가 없습니다
+No revision style {}	리비전 스타일 {} 없음
 No routed item {}	배선 경로가 지정된 항목 {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
 No rule for {} and {}	{}과(와) {}에 대한 규칙이 없습니다

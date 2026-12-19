@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Byggnad {} vid x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Byggnad {} vid x {} m, z {} m, vriden {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Byggnad {} vid x {} m, z {} m, vriden {}°: den står utanför tomtgränsen
 Built-in frames cannot be changed; copy one to adapt it.	Inbyggda ramar kan inte ändras; kopiera en för att anpassa den.
+Built-in style	Inbyggd stil
 Built-in title blocks are read only – use “Copy as new” to make your own.	Inbyggda namnrutor är skrivskyddade – använd ”Kopiera som ny” för att skapa en egen.
 Bundle Ø	Knippe-Ø
 Bus	Buss
@@ -1445,6 +1446,7 @@ Large dot	Stor punkt
 Larger texts and buttons for a touch screen at the workbench	Större texter och knappar för en pekskärm vid arbetsbänken
 Largest	Störst
 Largest mesh	Största maska
+Last released revision	Senast frisläppta revision
 Last save confirmed by the project server: {}	Senaste sparning som projektservern har bekräftat: {}
 Last {} s	Senaste {} s
 Later in the order of the pages	Senare i sidornas ordning
@@ -1579,6 +1581,7 @@ Marker material	Märkmaterial
 Marking…	Märkning…
 Marks of items that no longer exist	Markeringar för objekt som inte längre finns
 Marks of wires that no longer exist	Markeringar för ledningar som inte längre finns
+Marks since	Markeringar sedan
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerar fönstret som används som huvudarbetsfönster, dit sidorna du öppnar går; när ett fönster med paneler är markerat lägger även Sida i nytt fönster sidan där
 Markup	Markering
 Markup on this page	Markeringar på den här sidan
@@ -1769,6 +1772,7 @@ No cable passage to {}: wires to it are not routed	Ingen kabelgenomföring till 
 No cables defined.	Inga kablar definierade.
 No cables yet. Draw a cable definition across wires or add a cable.	Inga kablar ännu. Rita en kabeldefinition tvärs över ledningar eller lägg till en kabel.
 No change requests yet.	Inga ändringsbegäranden ännu.
+No changes since revision {}.	Inga ändringar sedan revision {}.
 No changes since the last revision.	Inga ändringar sedan den senaste revisionen.
 No data of other systems imported yet.	Inga data från andra system har importerats ännu.
 No device has its main function in the box.	Ingen apparat har sin huvudfunktion i rutan.
@@ -2424,6 +2428,7 @@ Review	Granskning
 Review ({})	Granskning ({})
 Revision marks	Revisionsmarkeringar
 Revision overview	Revisionsöversikt
+Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} godkänd av {}
 Revision {} created	Revision {} skapad
 Revision {} rejected by {}	Revision {} avvisad av {}

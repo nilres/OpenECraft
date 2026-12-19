@@ -2741,6 +2741,7 @@ yellow	黄
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: 操作部 {} は床面から {} mm です (推奨 {} … {} mm)
 {}: air-termination rod {} stands off the roofs	{}：突針 {} は屋根の外にあります
 {}: auxiliary function(s) without main function	{}: 主機能のない補助機能
+{}: block {} has no terminal on level {}	{}: ブロック {} の段 {} に端子がありません
 {}: block {} has two terminals on level {}	{}: ブロック {} の段 {} に端子が2つあります
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: 遮断容量 {} kA が短絡電流 {} kA を下回っています
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: {} mm の位置の配線ダクトの充填率 {} % (上限 {} %)
@@ -2835,12 +2836,14 @@ yellow	黄
 {}: symbol {} draws no main function; exchange the symbol first	{}: シンボル {} は主機能を表しません。先にシンボルを交換してください
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: シンボル {} の接続ポイントは {} 個ですが、描画されているシンボルは {} 個です
 {}: symbol {} is no function of this device	{}: シンボル {} はこのデバイスの機能ではありません
+{}: terminal {} does not stand next to its block {}	{}: 端子 {} はブロック {} の隣にありません
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: 端子 {} はすでにあります。その段の2つ目の記号は同じ端子になります
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: 端子 {} のプロジェクトファイルの段は 1 から 9 ではありません。段なしになります
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: 端子 {} の段は端子台から来ます。そこで変更する（id なしの set_terminal）か、先に 1 にしてください
 {}: terminal {} has its levels on its symbols; change them there	{}: 端子 {} の段は記号にあります。そこで変更してください
 {}: terminal {} has levels both from the strip and on its symbols	{}: 端子 {} には端子台からの段と記号の段の両方があります
 {}: terminal {} is on level {}, but no terminal block is before it	{}: 端子 {} は {} 段目にありますが、その前に端子ブロックがありません
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: 端子 {} は端子台にない端子のブロックにあります
 {}: terminal {} uses {} levels, its part {} has {}	{}: 端子 {} は {} 段を使用していますが、その部品 {} は {} 段です
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: 端子 {} は床面から {} mm です。{} mm 以上必要です
 {}: the busbar {} of earth electrode {} does not exist	{0}：接地極 {2} のブスバー {1} は存在しません

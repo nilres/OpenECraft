@@ -364,6 +364,7 @@ Building {} at x {} m, z {} m	建物 {} の位置 x {} m、z {} m
 Building {} at x {} m, z {} m, turned {}°	建物 {} の位置 x {} m、z {} m、回転 {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	建物 {} の位置 x {} m、z {} m、回転 {}°：敷地境界の外にあります
 Built-in frames cannot be changed; copy one to adapt it.	組み込みの図枠は変更できません。調整するにはコピーしてください。
+Built-in style	組み込みスタイル
 Built-in title blocks are read only – use “Copy as new” to make your own.	組み込みの表題欄は読み取り専用です。独自の表題欄を作成するには「新規としてコピー」を使用してください。
 Bundle Ø	束径
 Bus	バス
@@ -1412,6 +1413,7 @@ Large dot	大きい点
 Larger texts and buttons for a touch screen at the workbench	作業台のタッチスクリーン用に文字とボタンを大きく
 Largest	最大
 Largest mesh	最大の網目
+Last released revision	最後にリリースされたリビジョン
 Last save confirmed by the project server: {}	プロジェクトサーバーが確認した最後の保存: {}
 Last {} s	直近 {} s
 Later in the order of the pages	ページの順序で後へ
@@ -1543,6 +1545,7 @@ Marker material	マーカーの材質
 Marking…	マーキング…
 Marks of items that no longer exist	存在しなくなったアイテムのマーク
 Marks of wires that no longer exist	存在しなくなった電線のマーク
+Marks since	マークの基準
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	使用中のウィンドウを、開いたページが表示されるメイン作業ウィンドウとしてマークします。ペインのウィンドウをマークした場合は、新しいウィンドウでページもページをそこに表示します
 Markup	マークアップ
 Markup on this page	このページのマークアップ
@@ -1730,6 +1733,7 @@ No cable passage to {}: wires to it are not routed	{} へのケーブル貫通�
 No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
+No changes since revision {}.	リビジョン {} 以降の変更はありません。
 No changes since the last revision.	最終リビジョン以降の変更はありません。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。
@@ -2365,6 +2369,7 @@ Review	レビュー
 Review ({})	レビュー ({})
 Revision marks	リビジョンマーク
 Revision overview	リビジョン概要
+Revision style	リビジョンスタイル
 Revision {} approved by {}	リビジョン {} が {} により承認されました
 Revision {} created	リビジョン {} を作成しました
 Revision {} rejected by {}	リビジョン {} が {} により却下されました

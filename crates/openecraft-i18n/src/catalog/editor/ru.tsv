@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Здание {} в x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Здание {} в x {} м, z {} м, повёрнуто на {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Здание {} в x {} м, z {} м, повёрнуто на {}°: оно стоит за границей участка
 Built-in frames cannot be changed; copy one to adapt it.	Встроенные рамки изменить нельзя; скопируйте рамку, чтобы адаптировать её.
+Built-in style	Встроенный стиль
 Built-in title blocks are read only – use “Copy as new” to make your own.	Встроенные основные надписи доступны только для чтения – используйте «Копировать как новую», чтобы создать собственную.
 Bundle Ø	Ø пучка
 Bus	Шина
@@ -1444,6 +1445,7 @@ Large dot	Крупная точка
 Larger texts and buttons for a touch screen at the workbench	Более крупные тексты и кнопки для сенсорного экрана на рабочем месте
 Largest	Наибольшее
 Largest mesh	Наибольшая ячейка
+Last released revision	Последняя выпущенная ревизия
 Last save confirmed by the project server: {}	Последнее сохранение, подтверждённое сервером проектов: {}
 Last {} s	Последние {} s
 Later in the order of the pages	Позже в порядке листов
@@ -1578,6 +1580,7 @@ Marker material	Материал маркировки
 Marking…	Маркировка…
 Marks of items that no longer exist	Отметки элементов, которых больше нет
 Marks of wires that no longer exist	Отметки проводов, которых больше нет
+Marks since	Отметки с
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Отмечает используемое окно как главное рабочее окно, куда попадают открываемые страницы; если отмечено окно панелей, Лист в новом окне тоже помещает лист туда
 Markup	Пометки
 Markup on this page	Пометки на этом листе
@@ -1768,6 +1771,7 @@ No cable passage to {}: wires to it are not routed	Нет кабельного �
 No cables defined.	Кабели не определены.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелей пока нет. Нарисуйте определение кабеля через провода или добавьте кабель.
 No change requests yet.	Запросов на изменение пока нет.
+No changes since revision {}.	Нет изменений с ревизии {}.
 No changes since the last revision.	Нет изменений с последней ревизии.
 No data of other systems imported yet.	Данные других систем ещё не импортированы.
 No device has its main function in the box.	Ни у одного устройства главная функция не находится в рамке.
@@ -2423,6 +2427,7 @@ Review	Рецензирование
 Review ({})	Рецензирование ({})
 Revision marks	Отметки ревизий
 Revision overview	Обзор ревизий
+Revision style	Стиль ревизии
 Revision {} approved by {}	Ревизия {} утверждена пользователем {}
 Revision {} created	Ревизия {} создана
 Revision {} rejected by {}	Ревизия {} отклонена пользователем {}

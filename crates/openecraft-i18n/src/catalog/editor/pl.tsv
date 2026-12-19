@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Budynek {} w x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budynek {} w x {} m, z {} m, obrócony o {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Budynek {} w x {} m, z {} m, obrócony o {}°: stoi poza granicą działki
 Built-in frames cannot be changed; copy one to adapt it.	Wbudowanych ramek nie można zmieniać; skopiuj jedną, aby ją dostosować.
+Built-in style	Styl wbudowany
 Built-in title blocks are read only – use “Copy as new” to make your own.	Wbudowane tabliczki rysunkowe są tylko do odczytu – użyj „Kopiuj jako nowy”, aby utworzyć własną.
 Bundle Ø	Ø wiązki
 Bus	Magistrala
@@ -1446,6 +1447,7 @@ Large dot	Duża kropka
 Larger texts and buttons for a touch screen at the workbench	Większe teksty i przyciski dla ekranu dotykowego przy stole roboczym
 Largest	Największa
 Largest mesh	Największe oczko
+Last released revision	Ostatnia zwolniona rewizja
 Last save confirmed by the project server: {}	Ostatni zapis potwierdzony przez serwer projektów: {}
 Last {} s	Ostatnie {} s
 Later in the order of the pages	Później w kolejności stron
@@ -1580,6 +1582,7 @@ Marker material	Materiał oznaczników
 Marking…	Oznaczanie…
 Marks of items that no longer exist	Znaczniki elementów, które już nie istnieją
 Marks of wires that no longer exist	Znaczniki przewodów, które już nie istnieją
+Marks since	Oznaczenia od
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Oznacza używane okno jako główne okno robocze, do którego trafiają otwierane strony; gdy oznaczone jest okno paneli, także Strona w nowym oknie umieszcza w nim stronę
 Markup	Oznaczenia
 Markup on this page	Adnotacje na tej stronie
@@ -1770,6 +1773,7 @@ No cable passage to {}: wires to it are not routed	Brak przepustu kablowego do {
 No cables defined.	Nie zdefiniowano kabli.
 No cables yet. Draw a cable definition across wires or add a cable.	Brak kabli. Narysuj definicję kabla przez przewody lub dodaj kabel.
 No change requests yet.	Brak wniosków o zmianę.
+No changes since revision {}.	Brak zmian od rewizji {}.
 No changes since the last revision.	Brak zmian od ostatniej rewizji.
 No data of other systems imported yet.	Nie zaimportowano jeszcze danych innych systemów.
 No device has its main function in the box.	Żadne urządzenie nie ma funkcji głównej w ramce.
@@ -2425,6 +2429,7 @@ Review	Komentarze
 Review ({})	Komentarze ({})
 Revision marks	Znaczniki rewizji
 Revision overview	Przegląd rewizji
+Revision style	Styl rewizji
 Revision {} approved by {}	Rewizja {} zatwierdzona przez {}
 Revision {} created	Utworzono rewizję {}
 Revision {} rejected by {}	Rewizja {} odrzucona przez {}

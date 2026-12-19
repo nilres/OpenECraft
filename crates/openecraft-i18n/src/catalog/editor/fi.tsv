@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Rakennus {} kohdassa x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°: se on tontin rajan ulkopuolella
 Built-in frames cannot be changed; copy one to adapt it.	Sisäisiä kehyksiä ei voi muuttaa; kopioi kehys mukauttaaksesi sitä.
+Built-in style	Sisäänrakennettu tyyli
 Built-in title blocks are read only – use “Copy as new” to make your own.	Sisäiset nimiöt ovat vain luku -tilassa – tee oma käyttämällä toimintoa ”Kopioi uutena”.
 Bundle Ø	Nipun Ø
 Bus	Väylä
@@ -1458,6 +1459,7 @@ Large dot	Suuri piste
 Larger texts and buttons for a touch screen at the workbench	Suuremmat tekstit ja painikkeet työpenkin kosketusnäytölle
 Largest	Suurin
 Largest mesh	Suurin silmä
+Last released revision	Viimeisin julkaistu revisio
 Last save confirmed by the project server: {}	Viimeisin projektipalvelimen vahvistama tallennus: {}
 Last {} s	Viimeiset {} s
 Later in the order of the pages	Myöhemmäksi sivujen järjestyksessä
@@ -1592,6 +1594,7 @@ Marker material	Merkintämateriaali
 Marking…	Merkinnät…
 Marks of items that no longer exist	Merkinnät kohteista, joita ei enää ole
 Marks of wires that no longer exist	Merkinnät johdoista, joita ei enää ole
+Marks since	Merkinnät alkaen
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Merkitsee käytössä olevan ikkunan päätyöikkunaksi, johon avaamasi sivut menevät; kun ruutuikkuna on merkitty, myös Sivu uudessa ikkunassa vie sivun siihen
 Markup	Merkinnät
 Markup on this page	Korjausmerkinnät tällä sivulla
@@ -1782,6 +1785,7 @@ No cable passage to {}: wires to it are not routed	Ei kaapelin läpivientiaukkoa
 No cables defined.	Kaapeleita ei ole määritetty.
 No cables yet. Draw a cable definition across wires or add a cable.	Ei vielä kaapeleita. Piirrä kaapelimääritys johtojen poikki tai lisää kaapeli.
 No change requests yet.	Ei vielä muutospyyntöjä.
+No changes since revision {}.	Ei muutoksia revision {} jälkeen.
 No changes since the last revision.	Ei muutoksia viimeisimmän revision jälkeen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.
@@ -2447,6 +2451,7 @@ Review	Kommentit
 Review ({})	Kommentit ({})
 Revision marks	Revisiomerkinnät
 Revision overview	Revisioiden yleiskatsaus
+Revision style	Revisiotyyli
 Revision {} approved by {}	{1} hyväksyi revision {0}
 Revision {} created	Revisio {} luotu
 Revision {} rejected by {}	{1} hylkäsi revision {0}

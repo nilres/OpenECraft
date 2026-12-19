@@ -115,13 +115,12 @@ pub fn upgrade<'a>(symbols: &mut [&mut SymbolInst], strips: impl IntoIterator<It
 /// analysed pages, ordered as `strips::terminals` and `plugs::pins` order them.
 pub fn order_pasted(prj: &mut Project, tag: &str, pasted: &BTreeSet<u64>) {
     let table = prj.symbol_table();
-    let levels = prj.strips.get(tag).map(|d| d.levels.clone()).unwrap_or_default();
     for terminals in [true, false] {
         // Page, symbol, designation, level and whether it was pasted.
         let mut members: Vec<(usize, usize, String, u8, bool)> = Vec::new();
         for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == tag && member(&table, s) == Some(terminals)) {
-                let level = if terminals { s.own_level().or_else(|| levels.get(&s.label).copied()).unwrap_or(1).max(1) } else { 0 };
+                let level = if terminals { s.own_level().unwrap_or(1) } else { 0 };
                 members.push((pi, si, s.label.clone(), level, pasted.contains(&s.id)));
             }
         }
