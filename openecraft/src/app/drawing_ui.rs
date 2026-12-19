@@ -809,7 +809,7 @@ impl App {
         let s = &self.session.prj.pages[pi].symbols[si];
         let values: Vec<String> = s.props.iter().map(|pp| props::text(&self.session.prj, pi, s, pp)).collect();
         let titles: Vec<String> = s.props.iter().map(|pp| properties::def(&self.session.prj, &pp.key).map(|d| d.title_of(&pp.key)).unwrap_or_else(|| pp.key.clone())).collect();
-        let schemes: Vec<(String, String)> = props::all_schemes(&self.session.prj).map(|x| (x.name.clone(), x.title())).collect();
+        let schemes: Vec<(String, String)> = props::all_schemes(&self.session.prj).map(|x| (props::scheme_id(&self.session.prj, x), x.title())).collect();
         let classes = properties::Object::Function(s.id).classes(&self.session.prj);
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
@@ -1356,7 +1356,7 @@ fn command_hint(r: egui::Response, available: bool) -> egui::Response {
     if available { r } else { r.on_disabled_hover_text(tr("The plugin of this command is switched off")) }
 }
 
-/// The row of the scheme of a symbol: the scheme picked to be placed again at it, and the name typed to save the
+/// The row of the scheme of a symbol: the scheme picked (by ID) to be placed again at it, and the name typed to save the
 /// properties placed at it under.
 fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst, schemes: &[(String, String)]) -> (Option<String>, Option<String>) {
     let can = |name: &str| plugins.command(name).is_some();

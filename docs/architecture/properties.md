@@ -356,6 +356,8 @@ Arrangements themselves:
 - Connection point designations and descriptions and the contact image have arrangement entries of their own.
 - Several arrangements with the same settings can be edited together.
 - Arrangements are library items: versioned, shared and updated like symbols. Unused ones can be found and removed.
+- A placed object, a variant's default and a function definition name an arrangement by its library ID, so a rename
+  changes nothing else ([plan 2.8](../roadmap/plans/2-8-property-arrangements.md)).
 
 ## Property catalog
 

@@ -51,7 +51,7 @@ fn project_definitions_are_assigned_to_symbols() {
     let s = &prj.pages[0].symbols[0];
     assert_eq!(s.function_def, "user.coil");
     assert_eq!(s.pins, vec!["X1", "X2"]);
-    assert_eq!(s.scheme, "Part data");
+    assert_eq!(s.scheme, Project::derived_library_id(crate::props::KIND, "Part data"));
     assert_eq!(s.props.len(), 3);
     assert_eq!(of_symbol(&prj, s).unwrap().title(), "Coupling relay 24 V");
     assert!(fitting(&prj, s).iter().any(|f| f.key == "fn.timer_on"));

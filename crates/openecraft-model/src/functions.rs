@@ -701,7 +701,7 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
     let function = prj.editable_function(symbol_id)?;
     let (fp, fi) = prj.function_place(&prj.pages[pi].symbols[si]).and_then(|(page, f)| prj.pages[page].symbols.iter().position(|o| o.id == f.id).map(|i| (page, i))).unwrap_or((pi, si));
     let builtin_own = default_for_symbol(prj, &prj.pages[fp].symbols[fi].sym).key == d.key;
-    let scheme = (!d.scheme.is_empty()).then(|| crate::props::scheme(prj, &d.scheme).cloned()).flatten();
+    let scheme = crate::props::scheme(prj, &d.scheme).map(|s| (s.clone(), crate::props::scheme_id(prj, s)));
     prj.pages[fp].symbols[fi].function_def = if builtin_own { String::new() } else { d.key.clone() };
     let s = &mut prj.pages[pi].symbols[si];
     let pins = d.pin_list();
@@ -711,8 +711,8 @@ pub fn assign(prj: &mut Project, symbol_id: u64, key: &str) -> Result<(), String
             s.pins[i] = p;
         }
     }
-    if let Some(scheme) = scheme {
-        crate::props::apply_scheme(&symbols, s, &scheme);
+    if let Some((scheme, id)) = scheme {
+        crate::props::apply_scheme(&symbols, s, &scheme, &id);
     }
     Ok(())
 }

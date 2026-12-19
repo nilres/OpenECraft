@@ -533,7 +533,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("settings", &["history", "model", "properties", "representation"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
-    ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
+    ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),

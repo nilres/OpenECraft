@@ -701,10 +701,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
 // ---------------------------------------------------------------------- schemes
 
 pub fn schemes_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
-    let mut users: std::collections::BTreeMap<String, usize> = Default::default();
-    for s in prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.scheme.is_empty()) {
-        *users.entry(s.scheme.clone()).or_default() += 1;
-    }
+    let users = prj.scheme_usage();
     egui::Panel::left("scheme_list_panel").resizable(true).default_size(240.0).size_range(160.0..=420.0).show(ui, |ui| {
         card(ui, |ui| {
             row_from_right(ui, |ui| {
