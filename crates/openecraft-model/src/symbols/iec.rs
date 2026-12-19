@@ -398,12 +398,6 @@ const RCBOS: &[(&str, &str, usize, bool, FnKind)] = &[
     ("rcbo4", "Residual current circuit breaker 4-pole (RCBO)", 4, false, K::Breaker4),
 ];
 
-/// A circuit breaker of this library with a residual current release (RCBO): it is a
-/// protective device and the residual current device of its own circuit.
-pub fn rcbo(key: &str) -> bool {
-    RCBOS.iter().any(|r| r.0 == key)
-}
-
 type SwitchRow =(&'static str, &'static str, bool, Op, bool, &'static str, FnKind);
 
 /// Switches and sensor contacts: key, name, NC, operating device, latching, letter, kind.
@@ -851,7 +845,11 @@ fn switches(lib: &mut Lib) {
             } else {
                 lib.b.pole_pins(n);
             }
-            let kind = if n >= 3 { K::Disconnector3 } else { K::SwitchNo };
+            let kind = match n {
+                4 => K::Disconnector4,
+                3 => K::Disconnector3,
+                _ => K::SwitchNo,
+            };
             lib.push(def(keys[n - 1], names[n - 1], C::Switches, "Q", MAIN), Some(kind));
         }
     }

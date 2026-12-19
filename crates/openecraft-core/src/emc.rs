@@ -7,7 +7,8 @@
 use crate::electrical::{mains, net_kind};
 use crate::model::*;
 use crate::netlist::{Connection, Netlist};
-use crate::parts::{kind_of_symbol, FnKind};
+use crate::functions::kind_of;
+use crate::parts::FnKind;
 use crate::potentials::PotentialKind;
 use crate::issue::{Issue, Severity};
 use crate::routing3d::{is_shielded, ShieldEnds};
@@ -43,7 +44,7 @@ pub fn classes(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<CableCl
         let kind = net_kind(prj, &c.net);
         for p in [c.a, c.b] {
             let s = &prj.pages[p.page].symbols[p.sym];
-            let k = kind_of_symbol(&s.sym);
+            let k = kind_of(prj, s);
             let pin = s.pins.get(p.pin).map(String::as_str).unwrap_or("");
             if k == Some(FnKind::FrequencyConverter) && is_drive_output(pin) {
                 e.drive = Some(s.tag.clone());
@@ -89,7 +90,7 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
             out.push(crate::issue!(Severity::Warning, None, "Cable {} carries power and signal conductors together", c.cable));
         }
     }
-    let has_spd = prj.pages.iter().flat_map(|p| p.symbols.iter()).any(|s| kind_of_symbol(&s.sym) == Some(FnKind::SurgeProtection));
+    let has_spd = prj.pages.iter().flat_map(|p| p.symbols.iter()).any(|s| kind_of(prj, s) == Some(FnKind::SurgeProtection));
     if limits.surge_protection && !has_spd && !mains(prj, nl).is_empty() {
         out.push(crate::issue!(Severity::Warning, None, "No surge protective device at the supply (IEC 60364-4-44)"));
     }

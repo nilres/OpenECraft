@@ -109,10 +109,14 @@ fn accepted_messages_of_an_old_file_are_taken_as_keys() {
     let old = format!("{}:{:08x}:{}", first.code(), fnv(&first.args().join("|")), first.target.unwrap().1);
     let mut file: Value = serde_json::from_str(&s.project().unwrap().to_json()).unwrap();
     file["check_settings"] = json!({ "accepted": [{ "id": old, "message": first.message(), "note": "spare", "user": "nils", "date": "2026-01-02" }] });
-    let prj = Project::from_json(&file.to_string()).unwrap();
+    let mut prj = Project::from_json(&file.to_string()).unwrap();
     let found = s.plugins.check(&prj, &Analysis::build(&prj));
     assert!(found.iter().any(|i| i.finding_key() == first.finding_key() && i.accepted));
     assert!(openecraft_core::checks::stale_accepted(&prj, &found).is_empty());
+    // The check names the object and tells the finding apart by a discriminator of its own (2.34 PR 2): the fingerprint is
+    // its former key, rewritten once.
+    assert_eq!(first.former_key().as_deref(), Some(old.as_str()));
+    assert_eq!(openecraft_core::checks::follow_former_keys(&mut prj, &found), 1);
     assert_eq!(prj.check_settings.accepted[0].id, first.finding_key());
 }
 

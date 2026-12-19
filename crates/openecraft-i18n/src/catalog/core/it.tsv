@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Corpi mantenuti dei modelli 3D im
 Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipotenziale {} fa riferimento al punto di collegamento equipotenziale sconosciuto {}
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
+Bonding {}	Collegamento equipotenziale {}
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
 Brake (electromagnetic)	Freno (elettromagnetico)
@@ -200,6 +201,7 @@ Building 1	Edificio 1
 Buildings, levels and shafts	Edifici, piani e cavedi
 Bundle	Fascio
 Bundle list	Lista fasci
+Bundle {}	Fascio {}
 Bundle Ø {} mm	Ø fascio {} mm
 Buried	Interrato
 Bus address	Indirizzo bus
@@ -696,6 +698,7 @@ Ferrule from	Puntalino da
 Ferrule to	Puntalino a
 Ferrule {} mm² {}	Puntalino {} mm² {}
 Field cable routing	Instradamento cavi di campo
+Field cable {}	Cavo di campo {}
 Field cable {} cannot be routed from {} to {}	Il cavo di campo {} non può essere instradato da {} a {}
 Field cable {}: {} is not placed in the plant layout	Cavo di campo {}: {} non è posizionato nel layout dell'impianto
 Field devices	Dispositivi di campo
@@ -1834,6 +1837,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Locali e apparecchi di illuminaz
 Rooms and luminaires for DIALux and Relux (STF)	Locali e apparecchi di illuminazione per DIALux e Relux (STF)
 Rooms without a level	Locali senza livello
 Round punch	Punzone tondo
+Route {}	Percorso {}
 Route {} has no control point {}	Il percorso {} non ha il punto di passaggio {}
 Routing list (3D)	Lista di instradamento (3D)
 Row {} not found	Riga {} non trovata

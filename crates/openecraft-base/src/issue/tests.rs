@@ -86,3 +86,14 @@ fn a_severity_is_read_back_from_its_key() {
     }
     assert_eq!(Severity::from_key("fatal"), None);
 }
+
+#[test]
+fn the_former_key_is_that_of_the_arguments_and_the_target() {
+    let plain = crate::issue!(Severity::Warning, Some((0, 7)), "Open connection point {} ({})", "-K1:A1", "2.3");
+    assert_eq!(plain.former_key(), None, "no discriminator and no objects: the key never changed");
+    let named = Issue { discriminator: Some("0".into()), ..plain.clone() }.about([9]);
+    assert_eq!(named.former_key(), Some(plain.finding_key()));
+    assert_ne!(named.finding_key(), plain.finding_key());
+    let page = crate::issue!(Severity::Warning, Some((2, 0)), "Page name {} is used more than once: cross references are ambiguous", "=A1&2").about([40]).discriminated("");
+    assert!(page.former_key().is_some_and(|k| k.ends_with(":0")), "{:?}", page.former_key());
+}
