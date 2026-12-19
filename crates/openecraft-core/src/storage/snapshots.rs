@@ -114,11 +114,12 @@ fn remember<T>(cache: &Mutex<Vec<(Weak<T>, String)>>, of: &Arc<T>, id: &str) {
 }
 
 /// Pages of revisions and projects of baselines found to agree ([`paired`]), while both live.
-static PAIRED: Mutex<Vec<(Weak<Vec<Page>>, Weak<Project>)>> = Mutex::new(Vec::new());
+type Pair = (Weak<Vec<Page>>, Weak<Project>);
+static PAIRED: Mutex<Vec<Pair>> = Mutex::new(Vec::new());
 
 /// Whether the revision `r` and its release baseline `b` keep the same pages.
 fn agree(r: &Snapshot, b: &Stored) -> bool {
-    let held = |pairs: &Vec<(Weak<Vec<Page>>, Weak<Project>)>| pairs.iter().any(|(p, q)| p.upgrade().is_some_and(|p| Arc::ptr_eq(&p, &r.0)) && q.upgrade().is_some_and(|q| Arc::ptr_eq(&q, &b.0)));
+    let held = |pairs: &Vec<Pair>| pairs.iter().any(|(p, q)| p.upgrade().is_some_and(|p| Arc::ptr_eq(&p, &r.0)) && q.upgrade().is_some_and(|q| Arc::ptr_eq(&q, &b.0)));
     if PAIRED.lock().is_ok_and(|pairs| held(&pairs)) {
         return true;
     }
