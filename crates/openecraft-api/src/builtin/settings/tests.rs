@@ -84,3 +84,14 @@ fn upgrade_text_heights_is_one_undoable_step_that_marks_the_project() {
     go(&mut prj, &mut h, "keep").unwrap();
     assert_eq!((prj.pages[0].texts.last().unwrap().size, is_iso(&prj)), (2.0, true));
 }
+
+#[test]
+fn the_search_direction_of_the_project_and_of_a_page_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let set = step(&p, &prj, "set_setting", json!({ "key": "search_direction", "value": "up" }), true, &[]);
+    assert_eq!(openecraft_core::settings::resolve(&set, openecraft_core::settings::SEARCH_DIRECTION).0, "Up");
+    let page = step(&p, &set, "set_properties", json!({ "object": "page:1", "values": { "page.search_direction": "Left" } }), true, &[]);
+    assert_eq!(openecraft_core::ops::search_direction(&page, 0), Some(openecraft_core::geom::p(-1.0, 0.0)));
+    assert!(run(&mut demo_session(), "set_setting", json!({ "key": "search_direction", "value": "sideways" })).is_err());
+}

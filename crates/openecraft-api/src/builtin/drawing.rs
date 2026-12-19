@@ -1200,6 +1200,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // An empty tag means the next free one, as without the parameter.
     let tag = entered_tag(prj, i, pos, a)?;
     let tag = tag.as_deref();
+    ctx.tag_given = tag.is_some();
     if let Some(tag) = tag {
         match def.func {
             Func::Aux(_) | Func::Overview | Func::Connection => {
