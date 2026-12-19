@@ -34,6 +34,8 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
 mod views;
+mod text_frame;
+pub use text_frame::TextFrame;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Tool {
@@ -798,6 +800,8 @@ pub struct Editor {
     pub coords: crate::coords::Coords,
     /// The keyboard cursor: the arrow keys move it, Enter clicks there.
     pub key_cursor: crate::key_cursor::KeyCursor,
+    /// The free text edited in place on the page (#1149), opened by a double-click on it.
+    pub text_frame: Option<TextFrame>,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -936,6 +940,7 @@ impl Default for Editor {
             linked: BTreeSet::new(),
             coords: crate::coords::Coords::default(),
             key_cursor: crate::key_cursor::KeyCursor::default(),
+            text_frame: None,
         }
     }
 }
@@ -1183,7 +1188,7 @@ impl Editor {
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
     pub fn busy(&self) -> bool {
-        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None)
+        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None) || self.text_frame.is_some()
     }
 
     /// What Esc cancels first, on the page and in the coordinate window: picking the base
@@ -1207,6 +1212,7 @@ impl Editor {
         self.pts.clear();
         self.drag = Drag::None;
         self.coords.picking_base = false;
+        self.text_frame = None;
     }
 
     /// Another page is shown: the operation in progress, the selection and the keyboard
@@ -2109,6 +2115,12 @@ impl Editor {
             }
             None => String::new(),
         };
+        // Drawn last: over the page, and the pointer reaches it before the canvas.
+        if editable {
+            self.text_frame_ui(ui, prj, page_i, rect);
+        } else {
+            self.text_frame = None;
+        }
         out
     }
 
@@ -2117,12 +2129,16 @@ impl Editor {
         match self.tool.clone() {
             Tool::Place(key) => {
                 if let Some(def) = prj.symbol(key) {
-                    let inst = SymbolInst {
+                    let mut inst = SymbolInst {
                         pos: sn,
                         rot: self.place_rotation(prj, page, &def, sn),
                         mirror: self.place_mirror,
                         ..ops::symbol_preview(prj, &def)
                     };
+                    // The strip or tag it adopts in the search direction, `-X?` for a new one.
+                    if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
+                        inst.set_tag(tag);
+                    }
                     // A tinted box behind it: the symbol stays visible on a page zoomed out.
                     let b = inst.bounds(&def);
                     let r = Rect::from_two_pos(g.w2s(b.min), g.w2s(b.max)).expand(3.0);
@@ -2700,6 +2716,7 @@ impl Editor {
         let Some(def) = prj.symbol(key) else { return };
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
+        ctx.tag_given = self.place_tag.is_some();
         if let Some(tag) = &self.place_tag {
             ctx.last_main.insert(def.letter.to_string(), tag.clone());
             ctx.last_plc.insert(def.key.into(), tag.clone());
@@ -3199,15 +3216,19 @@ impl Editor {
             }
         }
         if self.gestures.double_clicked(MouseAction::OpenProperties, resp, mods) {
-            self.double_click(prj, idx, page_i, world, out);
+            self.double_click(prj, idx, page_i, world, editable, out);
         }
     }
 
-    /// A double-click on a cross reference follows it, like the key that opens links;
-    /// on the selection it opens its properties.
-    fn double_click(&self, prj: &Project, idx: &Index, page_i: usize, world: Option<P>, out: &mut CanvasOutput) {
+    /// A double-click on a cross reference follows it, like the key that opens links; on a
+    /// free text of a page that can be changed it edits the text in place (#1149); on the
+    /// selection it opens its properties.
+    fn double_click(&mut self, prj: &Project, idx: &Index, page_i: usize, world: Option<P>, editable: bool, out: &mut CanvasOutput) {
+        let text = world.and_then(|w| self.hit_for_action(prj, page_i, w)).filter(|id| editable && prj.pages[page_i].texts.iter().any(|t| t.id == *id));
         if let Some(target) = world.and_then(|w| self.link_at(prj, idx, page_i, w)) {
             out.goto = Some(target);
+        } else if let Some(id) = text {
+            self.edit_text_in_place(prj, page_i, id);
         } else if !self.selection.is_empty() {
             out.open_properties = true;
             out.double_clicked = true;

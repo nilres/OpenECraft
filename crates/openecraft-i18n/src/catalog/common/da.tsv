@@ -1,7 +1,6 @@
 # English<TAB>Dansk – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alle)
 (no entries)	(ingen poster)
-(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
 (none)	(ingen)
 (optional)	(valgfri)
@@ -912,6 +911,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
 Window	Vindue

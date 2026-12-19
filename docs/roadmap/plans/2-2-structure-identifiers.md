@@ -133,6 +133,16 @@ keys come on top. PR 1 writes the exact list.
    (repeated or unordered aspects, imported blanks); a check lists these, a rename clears it. The four maps become
    `ByDevice<T>`: keyed by ID, with the calls by tag and the iteration in tag order of today, so no output changes its
    order. **Assumption:** most of the 234 and 131 lines then compile unchanged.
+10. **Two scopes of a tag edit** (issue #1132). *At a placed function* (its properties, `update_symbol --tag`): only that
+   function changes device. It leaves its device and joins the device of the new tag, made when missing, with what is set
+   on it: its properties, connection point logic, further placements and, as the main function, the parts of the device
+   (they sit on the main function, EPLAN E-04-045) and its panel item. What it inherited comes from the new device. A
+   device left without functions is deleted in the same undo step; a device whose only function moves to a free tag is
+   renamed instead, so that it keeps its ID. Joining an existing device is one undo step; the checks report what does not
+   fit (two main functions, auxiliary functions without main function). *At the device* (navigator, `rename_device`, the
+   rename of the Device tab): the device is renamed and every function, part, panel item, cable end and BOM line follows
+   by ID; nothing leaves it. A rename onto a tag that exists is the merge of 2.17. Import and upgrade link IDs once by
+   tag; after that only IDs count. Code: `placement_ops::retag`, `ops::rename_device`.
 10. **Equal names, two IDs** (offline edits, merged branches): joined by text, references moved to the ID that stays: the
     server's in `collab::merge` (theirs win, as today), else the lower one. 2.17 makes the device case a logged operation.
 11. **Rename is not merge.** Renaming to an identifier that exists is a merge (`merge` flag today): holders move to the
@@ -200,8 +210,9 @@ Done when: the tag written from each row equals the old text for examples, impor
 
 **PR 3 (L, split by area when over 2,000 lines). References on pages and in layouts.** `SymbolInst.device`, `Wire.cable`,
 `CableDef`, `ConnDef`, `PanelItem`, enclosures, harness and field ends, parked content of options. The text becomes
-derived; the 52 assignments become setters. Entering an existing tag still joins that device. Done when: ID and text
-agree after every op and the bench holds.
+derived; the 52 assignments become setters. Entering an existing tag still joins that device. A tag edit at a placed
+function and a rename of the device keep their two scopes (decision 10). Done when: ID and text agree after every op and
+the bench holds.
 
 **PR 4 (M). Side tables and `tag:pin` keys:** loops, safety, review, inspection, solar arrays, fluid groups and links, PLC
 stations, marks, terminations, routes, `function.cable`, `device.material_owner`, further designations. Done when: each

@@ -1,7 +1,6 @@
 # English<TAB>한국어 – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(모두)
 (no entries)	(항목 없음)
-(no part)	(부품 없음)
 (no structure)	(구조 없음)
 (none)	(없음)
 (optional)	(선택 사항)
@@ -906,6 +905,7 @@ Warning	경고
 Warnings	경고
 Weather file (EPW)	기상 파일 (EPW)
 Weight	무게
+Why the message is accepted	메시지를 승인한 이유
 Width	너비
 Width and height must be greater than 0	너비와 높이는 0보다 커야 합니다
 Window	창문

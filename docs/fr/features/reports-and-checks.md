@@ -217,8 +217,9 @@ une vue dans le projet (celle du même nom est remplacée, le nom d'une vue int�
 supprime une ; le dossier du projet garde chacune dans son propre fichier. `list_views` liste toutes les vues, et
 `run_view` affiche un groupe d'une vue, même d'une vue donnée en JSON sans l'enregistrer : les groupes qu'il contient
 avec leur nombre d'objets et les objets directement dedans. Le `path` d'un groupe, donné comme `group`, affiche ce
-groupe ; `inputs` et `work_area` restreignent la vue. Les navigateurs de l'éditeur n'utilisent pas encore ces
-définitions.
+groupe ; `inputs` et `work_area` restreignent la vue. Le volet Pages dessine
+les vues intégrées `pages` et `pages_by_structure`, qui regroupent les pages par `section`, `page_tree` et
+`panel_layout` ; les autres navigateurs de l'éditeur n'utilisent pas encore ces définitions.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,
@@ -253,7 +254,13 @@ par occurrence. Cliquez avec le bouton droit sur un message dans le panneau Mess
 l'accepter comme vérifié (masqué et non compté jusqu'à ce qu'il change), pour changer le
 niveau de son type (erreur, avertissement, remarque, désactivé) ou pour désactiver sa
 vérification ; les réglages (⚙) listent les vérifications, les niveaux modifiés et les
-messages acceptés (avec note, utilisateur, date et s'ils sont encore signalés). L'onglet
+messages acceptés (avec note, utilisateur, date et s'ils sont encore signalés).
+*Accepter avec une raison* dans le même menu note pourquoi ; l'infobulle d'un message accepté
+indique qui l'a accepté, quand et pourquoi. Un message accepté le reste tant que sa
+vérification le trouve pour les mêmes objets, même après un renommage ; avec *Afficher de
+nouveau les messages acceptés quand leur texte change* dans les réglages, il redevient ouvert
+dès qu'il dit autre chose (un appareil ou une broche renommé, une valeur modifiée), et son
+infobulle indique ce qu'il disait. L'onglet
 filtre par niveau, page et texte et exporte les messages en CSV.
 Les réglages sont enregistrés avec le projet ; les vérifications désactivées et les
 niveaux modifiés s'échangent sous forme de fichier de **schéma de vérification** (JSON)
@@ -266,7 +273,7 @@ qu'il utilise par son ID, de sorte qu'un renommage ne change rien d'autre ; un s
 bibliothèque maître garde son ID et le niveau dont il vient (`company` ou une norme), et une
 synchronisation de bibliothèque l'associe par cet ID. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
-`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
 

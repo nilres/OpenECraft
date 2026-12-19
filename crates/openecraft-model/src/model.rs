@@ -4309,7 +4309,9 @@ impl Project {
 
     /// Device tags in use apart from the placed symbols, cables and harnesses: devices
     /// of the device list, items of the cabinet layouts, terminal strips, plugs and PLC
-    /// cards without placed functions and the symbols of inactive options.
+    /// cards without placed functions and the symbols of inactive options. The row of a plug
+    /// that holds only its counterpart (`PlugData::mate`) names no device: it is left when the
+    /// plug is deleted, and the counterpart reports the plug as gone (`plugs::problems`).
     pub fn unplaced_tags(&self) -> impl Iterator<Item = &str> {
         let parked = self.model_options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
             options::Item::Symbol(s) => vec![s.tag.as_str()],
@@ -4319,7 +4321,7 @@ impl Project {
         self.devices
             .keys()
             .chain(self.strips.keys())
-            .chain(self.plugs.keys())
+            .chain(self.plugs.iter().filter(|(_, d)| !d.order.is_empty()).map(|(t, _)| t))
             .chain(self.plc_cards.keys())
             .map(String::as_str)
             .chain(self.layout.enclosures.iter().flat_map(|e| e.items.iter()).map(|i| i.tag.as_str()))

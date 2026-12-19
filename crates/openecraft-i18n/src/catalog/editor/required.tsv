@@ -189,7 +189,12 @@ Above / left of the definition line	Oberhalb / links der Definitionslinie	Au-des
 Above the floor	Über dem Boden	Au-dessus du sol	Sobre el suelo
 Above the project name	Über dem Projektnamen	Au-dessus du nom du projet	Encima del nombre del proyecto
 Accept as checked	Als geprüft akzeptieren	Accepter comme vérifié	Aceptar como revisado
+Accept with a reason	Mit Begründung akzeptieren	Accepter avec une raison	Aceptar con un motivo
 Accepted ({})	Akzeptiert ({})	Acceptés ({})	Aceptados ({})
+Accepted as checked	Als geprüft akzeptiert	Accepté comme vérifié	Aceptado como revisado
+Accepted as checked by {}	Als geprüft akzeptiert von {}	Accepté comme vérifié par {}	Aceptado como revisado por {}
+Accepted as checked by {} on {}	Als geprüft akzeptiert von {} am {}	Accepté comme vérifié par {} le {}	Aceptado como revisado por {} el {}
+Accepted as checked on {}	Als geprüft akzeptiert am {}	Accepté comme vérifié le {}	Aceptado como revisado el {}
 Accepted messages ({})	Akzeptierte Meldungen ({})	Messages acceptés ({})	Mensajes aceptados ({})
 Accepted messages that are no longer found disappear; the other messages stay as they are	Akzeptierte Meldungen, die nicht mehr gefunden werden, verschwinden; die anderen Meldungen bleiben, wie sie sind	Les messages acceptés qui ne sont plus trouvés disparaissent ; les autres messages restent tels quels	Los mensajes aceptados que ya no se encuentran desaparecen; los demás mensajes quedan como están
 Acquiring locks for the cable rename…	Sperren zum Umbenennen des Kabels werden angefordert…	Acquisition des verrous pour renommer le câble…	Solicitando bloqueos para renombrar el cable…
@@ -2360,6 +2365,7 @@ Observer	Beobachter	Observateur	Observador
 Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum Verteiler: {} %	Dont les câbles d'alimentation jusqu'au tableau : {} %	De ello, los cables de alimentación hasta el cuadro: {} %
 Of the outer diameter, as laid fixed	Vom Außendurchmesser, fest verlegt	Du diamètre extérieur, en pose fixe	Del diámetro exterior, en instalación fija
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vom Außendurchmesser; Rohre werden mit Bögen von anderthalb Durchmessern gebogen	Du diamètre extérieur ; les tuyaux sont coudés avec des coudes d'un diamètre et demi	Del diámetro exterior; las tuberías se curvan con codos de un diámetro y medio
+Off: a message stays accepted while its check finds it about the same objects, also after a rename	Aus: Eine Meldung bleibt akzeptiert, solange ihre Prüfung sie zu denselben Objekten findet, auch nach einer Umbenennung	Désactivé : un message reste accepté tant que sa vérification le trouve pour les mêmes objets, même après un renommage	Desactivado: un mensaje sigue aceptado mientras su comprobación lo encuentre sobre los mismos objetos, también tras un cambio de nombre
 Off: identifying letters and a counter per structure (-K1, -K2).	Aus: Kennbuchstaben und ein Zähler je Struktur (-K1, -K2).	Désactivé : lettres repères et un compteur par structure (-K1, -K2).	Desactivado: letras de código y un contador por estructura (-K1, -K2).
 Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Aus: Über ein Wetterjahr ist der Sonnenschutz in den Stunden, in denen die Sonne auf die Nutzebene scheint, wie eingestellt und in den anderen hochgezogen. Ein: Er bleibt das ganze Jahr wie eingestellt	Désactivé : sur une année météorologique, les stores sont comme réglés aux heures où le soleil éclaire le plan utile, et relevés aux autres. Activé : ils restent comme réglés toute l'année	Desactivado: a lo largo de un año meteorológico las persianas están como ajustadas en las horas en que el sol da en el plano de trabajo, y subidas en las demás. Activado: se quedan como ajustadas todo el año
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Aus: Die Uhren gehen in der Zeitzone, in der die Länge des Grundstücks liegt. Ein: Was sie der UTC vorausgehen, wird eingegeben, die Sommerzeit eingerechnet	Désactivé : les horloges suivent le fuseau horaire où se trouve la longitude du terrain. Activé : leur avance sur l'UTC est saisie, heure d'été comprise	Desactivado: los relojes van en el huso horario en el que está la longitud de la parcela. Activado: se introduce lo que adelantan al UTC, incluido el horario de verano
@@ -3312,6 +3318,7 @@ Short-circuit power of the network	Kurzschlussleistung des Netzes	Puissance de c
 Shortest profile	Kürzestes Profil	Profilé le plus court	Perfil más corto
 Show	Anzeigen	Afficher	Mostrar
 Show a row of buttons for the view settings at the top of the 3D view	Eine Reihe von Schaltflächen für die Ansichtseinstellungen oben in der 3D-Ansicht zeigen	Afficher une rangée de boutons pour les réglages d'affichage en haut de la vue 3D	Mostrar una fila de botones para los ajustes de vista en la parte superior de la vista 3D
+Show accepted messages again when their text changes	Akzeptierte Meldungen wieder zeigen, wenn sich ihr Text ändert	Afficher de nouveau les messages acceptés quand leur texte change	Volver a mostrar los mensajes aceptados cuando cambia su texto
 Show all enclosures side by side at their places in the room	Alle Gehäuse nebeneinander an ihrem Platz im Raum zeigen	Afficher toutes les armoires côte à côte à leur place dans la salle	Mostrar todos los armarios uno al lado del otro en su lugar en la sala
 Show and equip this face	Diese Fläche zeigen und bestücken	Afficher et équiper cette face	Mostrar y equipar esta cara
 Show as list	Als Liste anzeigen	Afficher en liste	Mostrar como lista
@@ -4735,6 +4742,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} – {} of {} placed	{} – {} von {} platziert	{} – {} sur {} placés	{} – {} de {} colocados
 {}, freestanding	{}, Freifläche	{}, au sol	{}, sobre suelo
 {}, {} (copy of {}, revision {})	{}, {} (Kopie von {}, Revision {})	{}, {} (copie de {}, révision {})	{}, {} (copia de {}, revisión {})
+{}. The message has changed since; it said: {}	{}. Die Meldung hat sich seitdem geändert; sie lautete: {}	{}. Le message a changé depuis ; il disait : {}	{}. El mensaje ha cambiado desde entonces; decía: {}
 {}: 1 jumper renumbered	{}: 1 Brücke neu nummeriert	{} : 1 pont renuméroté	{}: 1 puente renumerado
 {}: a double-click opens its floor plan	{}: ein Doppelklick öffnet seinen Grundriss	{} : un double-clic ouvre son plan	{}: un doble clic abre su planta
 {}: a year made up of typical days	{}: ein Jahr aus typischen Tagen	{} : une année composée de jours typiques	{}: un año compuesto de días típicos

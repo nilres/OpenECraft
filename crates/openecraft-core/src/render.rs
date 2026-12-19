@@ -183,6 +183,7 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
         draw_sheet_drawn(&mut marked, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
     }
     if !opts.hide_revision_marks {
+        revision_marks::draw_deleted_and_clouds(d, prj, idx, an, page_i, opts);
         revision_marks::draw_markers(d, prj, an, page_i);
     }
     if opts.review {

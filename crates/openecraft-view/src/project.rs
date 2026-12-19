@@ -326,6 +326,38 @@ pub struct PlaceView {
     pub text: String,
 }
 
+/// The devices of the shipped view `devices_by_structure` (as the editor's Devices pane lists
+/// them, also under their further designations), a group for every structure with devices of its
+/// own in the order of the tree.
+fn device_view(prj: &Project, idx: &Index, lang: Lang) -> Vec<DeviceGroupView> {
+    let def = crate::shipped().into_iter().find(|v| v.name == "devices_by_structure").expect("a shipped view");
+    let Ok(rows) = crate::rows(prj, idx, &def) else { return Vec::new() };
+    let Ok(root) = crate::tree(prj, &def, &rows, &crate::ViewParams::default()) else { return Vec::new() };
+    let mut groups = Vec::new();
+    let mut nodes = vec![&root];
+    while let Some(node) = nodes.pop() {
+        if !node.rows.is_empty() {
+            let devices = node
+                .rows
+                .iter()
+                .filter_map(|&i| match &rows.rows[i].object {
+                    openecraft_core::properties::Object::Device(tag) => Some(tag),
+                    _ => None,
+                })
+                .map(|tag| DeviceView {
+                    tag: tag.clone(),
+                    title: device_title(tag, node.structured),
+                    places: places(prj, &idx.devices[tag]).iter().map(|p| PlaceView { page: prj.pages[p.loc.page].id, text: p.text(|t| translate(t, lang)) }).collect(),
+                })
+                .collect();
+            let structure = node.key.split_once(':').map_or("", |(_, s)| s).to_string();
+            groups.push(DeviceGroupView { structure, devices });
+        }
+        nodes.extend(node.children.iter().rev());
+    }
+    groups
+}
+
 /// The view of a project with the texts in `lang`.
 pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
     let pages = prj
@@ -351,23 +383,7 @@ pub fn project_view(prj: &Project, idx: &Index, lang: Lang) -> ProjectView {
         .into_iter()
         .map(|(depth, g)| StructureView { title: group_title(prj, g), structure: g.designation.clone(), pages: g.pages.iter().map(|&i| prj.pages[i].id).collect(), depth })
         .collect();
-    let mut groups = unsorted_groups(idx.sorted_tags());
-    sort_groups(&prj.structures, &mut groups);
-    let structured = groups.iter().any(|g| !g.0.is_empty());
-    let devices = groups
-        .into_iter()
-        .map(|(st, tags)| DeviceGroupView {
-            structure: st,
-            devices: tags
-                .into_iter()
-                .map(|tag| DeviceView {
-                    tag: tag.clone(),
-                    title: device_title(tag, structured),
-                    places: places(prj, &idx.devices[tag]).iter().map(|p| PlaceView { page: prj.pages[p.loc.page].id, text: p.text(|t| translate(t, lang)) }).collect(),
-                })
-                .collect(),
-        })
-        .collect();
+    let devices = device_view(prj, idx, lang);
     let info = &prj.info;
     ProjectView {
         title: info.name.clone(),

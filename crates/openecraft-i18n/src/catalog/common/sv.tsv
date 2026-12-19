@@ -1,7 +1,6 @@
 # English<TAB>Svenska – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alla)
 (no entries)	(inga poster)
-(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
 (none)	(ingen)
 (optional)	(valfritt)
@@ -913,6 +912,7 @@ Warning	Varning
 Warnings	Varningar
 Weather file (EPW)	Väderfil (EPW)
 Weight	Vikt
+Why the message is accepted	Varför meddelandet godkänns
 Width	Bredd
 Width and height must be greater than 0	Bredd och höjd måste vara större än 0
 Window	Fönster

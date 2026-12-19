@@ -218,8 +218,9 @@ los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una
 indicada como JSON sin guardarla: los grupos que contiene con su número de objetos y los objetos directamente en él.
-El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. Los
-navegadores del editor todavía no usan estas definiciones.
+El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. El panel
+Páginas dibuja las vistas integradas `pages` y `pages_by_structure`, que agrupan las páginas por `section`,
+`page_tree` y `panel_layout`; los demás navegadores del editor todavía no usan estas definiciones.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas
@@ -254,7 +255,13 @@ huella por aparición. Haga clic derecho en un mensaje del panel Mensajes para a
 como revisado (oculto y sin contar hasta que cambie), para cambiar el nivel de su tipo
 (error, advertencia, nota, desactivado) o para desactivar su comprobación; los ajustes
 (⚙) listan las comprobaciones, los niveles cambiados y los mensajes aceptados (con nota,
-usuario, fecha y si aún se notifican). La pestaña filtra por nivel, página y texto y
+usuario, fecha y si aún se notifican). *Aceptar con un motivo* en el mismo menú anota por
+qué; la información emergente de un mensaje aceptado dice quién lo aceptó, cuándo y por qué.
+Un mensaje aceptado sigue aceptado mientras su comprobación lo encuentre sobre los mismos
+objetos, también tras un cambio de nombre; con *Volver a mostrar los mensajes aceptados cuando
+cambia su texto* en los ajustes vuelve a estar abierto en cuanto dice otra cosa (un equipo o pin
+renombrado, un valor cambiado), y su información emergente dice lo que decía. La pestaña filtra
+por nivel, página y texto y
 exporta los mensajes como CSV.
 Los ajustes se guardan con el proyecto; las comprobaciones desactivadas y los niveles
 cambiados se intercambian como archivo de **esquema de comprobación** (JSON) entre
@@ -267,7 +274,7 @@ usa por su ID, de modo que un cambio de nombre no cambia nada más; un esquema c
 biblioteca maestra conserva su ID y el nivel del que vino (`company` o una norma), y una
 sincronización de biblioteca lo asocia por ese ID. Comandos:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
-`list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
+`reopen_changed_messages`, `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
 

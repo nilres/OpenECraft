@@ -1,7 +1,6 @@
 # English<TAB>Magyar – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(összes)
 (no entries)	(nincsenek bejegyzések)
-(no part)	(nincs alkatrész)
 (no structure)	(nincs struktúra)
 (none)	(nincs)
 (optional)	(nem kötelező)
@@ -916,6 +915,7 @@ Warning	Figyelmeztetés
 Warnings	Figyelmeztetések
 Weather file (EPW)	Időjárási fájl (EPW)
 Weight	Tömeg
+Why the message is accepted	Miért fogadták el az üzenetet
 Width	Szélesség
 Width and height must be greater than 0	A szélességnek és a magasságnak 0-nál nagyobbnak kell lennie
 Window	Ablak

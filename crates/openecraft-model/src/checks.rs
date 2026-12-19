@@ -21,13 +21,21 @@ pub fn apply_settings(prj: &Project, issues: Vec<Issue>) -> Vec<Issue> {
                 Some(Level::Info) => i.severity = Severity::Info,
                 None => {}
             }
-            if !s.accepted.is_empty() {
-                let (id, former) = (i.finding_key(), i.former_key());
-                i.accepted = s.accepted.iter().any(|a| a.id == id || former.as_ref() == Some(&a.id));
+            if let Some(a) = acceptance(s, &i) {
+                i.accepted = a.holds_for(&i.content_key(), s.reopen_changed);
             }
             Some(i)
         })
         .collect()
+}
+
+/// The acceptance stored for the finding `issue` (by its key or the key it had before), whether it
+/// still holds or not.
+pub fn acceptance<'a>(settings: &'a crate::model::checks::CheckSettings, issue: &Issue) -> Option<&'a crate::model::checks::Accepted> {
+    if settings.accepted.is_empty() {
+        return None;
+    }
+    settings.acceptance_of(&issue.finding_key(), issue.former_key().as_deref())
 }
 
 /// The check runs (not switched off in the project's check settings).
@@ -41,7 +49,8 @@ pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: 
     prj.check_settings.accepted.retain(|a| a.id != id);
     if accept {
         let keyed = issue.former_key().is_some();
-        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into(), keyed });
+        let content = issue.content_key();
+        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into(), keyed, content });
     }
 }
 

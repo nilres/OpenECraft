@@ -2444,9 +2444,16 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     // A click on the rear wall in the 3D view.
     let e = &prj.layout.enclosures[ri];
     let w = panel::side(e, Face::Wall(0)).unwrap();
-    let mid = [(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 20.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 20.0];
-    let q = panel::site_poses(&prj)[ri].apply([mid[0], 1000.0, mid[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    // A point a fraction `t` along the wall, `out` in front of it. Each socket gets a place
+    // of its own: the cable of one on top of another finds no way, and a search that
+    // finds none tries every way (minutes in a test build).
+    let at = |prj: &Project, t: f32, out: f32| {
+        let p = [w.a[0] + (w.b[0] - w.a[0]) * t + w.normal[0] * out, w.a[1] + (w.b[1] - w.a[1]) * t + w.normal[1] * out];
+        let q = panel::site_poses(prj)[ri].apply([p[0], 1000.0, p[1]]);
+        [q[0], q[2]]
+    };
+    let q = at(&prj, 0.5, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let it = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!((it.part.as_str(), it.face), ("GEN.SOCKET-F-UP", Face::Wall(0)));
     assert!(!it.tag.is_empty(), "{}", ui.status);
@@ -2456,7 +2463,8 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     assert!(ui.status.contains(&cable) && ui.status.contains(&from), "{}", ui.status);
     // Without a protective device it stays out of the schematic, and the status says so.
     ui.installation.breaker = Some(String::new());
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.3, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let later = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert!(later.tag.is_empty());
     assert!(ui.status.contains("not in the schematic"), "{}", ui.status);
@@ -2465,11 +2473,13 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     ui.put_into_schematic(&mut prj, &later.part, later.id);
     let tag = prj.layout.enclosures[ri].item(later.id).unwrap().tag.clone();
     assert!(!tag.is_empty() && openecraft_core::installation::feed_of(&prj, &tag).is_some(), "{}", ui.status);
+    let routing = Analysis::build(&prj).routing;
+    let unrouted: Vec<&str> = routing.problems.iter().filter(|p| p.level == openecraft_core::routing3d::Level::Error).map(|p| p.message.as_str()).collect();
+    assert!(unrouted.is_empty(), "the cables of both sockets are routed: {unrouted:?}");
     // A click on the surface of the wall itself, a hair outside the room: on the wall
     // inside, seen in the 3D view.
-    let edge = [(w.a[0] + w.b[0]) / 2.0 - w.normal[0] * 1.0, (w.a[1] + w.b[1]) / 2.0 - w.normal[1] * 1.0];
-    let q = panel::site_poses(&prj)[ri].apply([edge[0], 1000.0, edge[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.7, -1.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let on_wall = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!(on_wall.face, Face::Wall(0), "{}", ui.status);
     let an = Analysis::build(&prj);

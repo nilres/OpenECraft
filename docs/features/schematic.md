@@ -382,7 +382,9 @@ strip), left / centred / right alignment, a vertical anchor, word wrap at a set
 width, a width factor of the letters (0.8: narrow lettering; drawn so on screen and in
 the SVG, PDF and DXF / DWG exports), bold / italic / underline, a border and an opaque
 background, and a hyperlink
-(Ctrl + click opens it; clickable in the PDF and SVG export). **Special texts** show
+(Ctrl + click opens it; clickable in the PDF and SVG export). A double-click on a free text
+edits it on the page: Enter or a click beside it keeps the text (one undo step),
+Shift + Enter breaks the line, Esc leaves it as it was. **Special texts** show
 project and page properties anywhere on a page: placeholders such as `{page}`,
 `{project}` or `{prop:Name}` (the same as in title blocks, Insert › Special text) are
 filled in when the page is drawn. A **path function text** (Insert › Path function

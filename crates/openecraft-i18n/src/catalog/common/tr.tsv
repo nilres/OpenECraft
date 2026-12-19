@@ -1,7 +1,6 @@
 # English<TAB>Türkçe – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(tümü)
 (no entries)	(girdi yok)
-(no part)	(parça yok)
 (no structure)	(yapı yok)
 (none)	(yok)
 (optional)	(isteğe bağlı)
@@ -913,6 +912,7 @@ Warning	Uyarı
 Warnings	Uyarılar
 Weather file (EPW)	Hava durumu dosyası (EPW)
 Weight	Ağırlık
+Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır
 Window	Pencere
