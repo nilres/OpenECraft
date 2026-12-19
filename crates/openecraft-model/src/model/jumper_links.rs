@@ -110,11 +110,12 @@ pub fn is_legacy(data: &StripData) -> bool {
 }
 
 /// Turns the jumpers by number of `strips` into links between their terminals among `symbols` (in
-/// schematic order; `member` tells which are terminals) and empties them. A number becomes a chain
+/// schematic order; `member` tells which are terminals, `key` names a terminal as the jumpers do) and
+/// empties them. A number becomes a chain
 /// of its terminals in strip order with the kind it had; a key several symbols share takes the
 /// first in schematic order, a key no terminal has is left out, and a number on one terminal
 /// alone stays a jumper begun on it. Every computer opening the file gives the same links.
-pub fn upgrade<'a>(symbols: &[&SymbolInst], strips: impl IntoIterator<Item = (&'a String, &'a mut StripData)>, member: impl Fn(&SymbolInst) -> bool) {
+pub fn upgrade<'a>(symbols: &[&SymbolInst], strips: impl IntoIterator<Item = (&'a String, &'a mut StripData)>, member: impl Fn(&SymbolInst) -> bool, key: impl Fn(&SymbolInst) -> String) {
     for (tag, data) in strips.into_iter().filter(|(_, d)| is_legacy(d)) {
         let jumpers = std::mem::take(&mut data.jumpers);
         let kinds = std::mem::take(&mut data.jumper_kinds);
@@ -123,7 +124,7 @@ pub fn upgrade<'a>(symbols: &[&SymbolInst], strips: impl IntoIterator<Item = (&'
         let numbers: BTreeSet<u32> = jumpers.values().copied().filter(|n| *n > 0).collect();
         for n in numbers {
             let kind = kinds.get(&n).copied().unwrap_or_default();
-            let mut ids: Vec<u64> = jumpers.iter().filter(|(_, j)| **j == n).filter_map(|(key, _)| terminals.iter().find(|s| s.terminal_key() == *key).map(|s| s.id)).collect();
+            let mut ids: Vec<u64> = jumpers.iter().filter(|(_, j)| **j == n).filter_map(|(k, _)| terminals.iter().find(|s| key(s) == *k).map(|s| s.id)).collect();
             ids.sort_by_key(|id| (rank.get(id).copied().unwrap_or(usize::MAX), *id));
             ids.dedup();
             match ids.as_slice() {

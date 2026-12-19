@@ -1,6 +1,7 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – openecraft-core: project model, checks, reports, exports. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas
@@ -53,6 +54,7 @@ A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	
 A let line is a variable, not an element	Eine let-Zeile ist eine Variable, kein Element	Une ligne let est une variable, pas un élément	Una línea let es una variable, no un elemento
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
+A level of the view does not group this kind of object	Eine Ebene der Ansicht gruppiert diese Art von Objekten nicht	Un niveau de la vue ne regroupe pas ce type d'objet	Un nivel de la vista no agrupa este tipo de objeto
 A level, a sort and an input of a view need a format	Eine Ebene, eine Sortierung und eine Eingabe einer Ansicht brauchen ein Format	Un niveau, un tri et une entrée d'une vue ont besoin d'un format	Un nivel, una ordenación y una entrada de una vista necesitan un formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ein Grenzwert der Blendungsbewertung liegt zwischen 10 und 40; 0 nimmt den der Nutzung	Une limite de l'indice d'éblouissement se situe entre 10 et 40 ; 0 prend celle de l'usage	Un límite del índice de deslumbramiento está entre 10 y 40; 0 toma el del uso
 A line type needs a name	Ein Linientyp braucht einen Namen	Un type de trait doit avoir un nom	Un tipo de línea necesita un nombre
@@ -1794,6 +1796,8 @@ Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht m
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
 Page {}: pages of the panel layout and of buildings stay in their project	Seite {}: Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Page {} : les pages d'implantation et des bâtiments restent dans leur projet	Página {}: las páginas de montaje y de edificios permanecen en su proyecto
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
+Pages by section	Seiten nach Abschnitt	Pages par section	Páginas por sección
+Pages by structure	Seiten nach Struktur	Pages par structure	Páginas por estructura
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
 Pages of subproject {} cannot be taken out again	Seiten des Teilprojekts {} können nicht erneut ausgelagert werden	Les pages du sous-projet {} ne peuvent pas être extraites à nouveau	Las páginas del subproyecto {} no se pueden extraer de nuevo
 Panel 1	Feld 1	Panneau 1	Panel 1
@@ -2217,6 +2221,7 @@ Scenario step	Schritt des Szenarios	Étape du scénario	Paso del escenario
 Schematic (multi-line)	Schaltplan (mehrpolig)	Schéma (multifilaire)	Esquema (multifilar)
 Schematic A4 portrait	Schaltplan A4 hoch	Schéma A4 portrait	Esquema A4 vertical
 Screen fabric, 5 % open	Screen-Gewebe, 5 % offen	Toile screen, 5 % d'ouverture	Tejido screen, 5 % de apertura
+Search direction of strip and tag adoption	Suchrichtung der Übernahme von Klemmenleiste und Kennzeichen	Sens de recherche de la reprise du bornier et du repère	Dirección de búsqueda de la adopción de regleta y identificador
 Second	Sekunde	Seconde	Segundo
 Second end only	Nur zweites Ende	Seconde extrémité seulement	Solo el segundo extremo
 Secondary voltage	Sekundärspannung	Tension secondaire	Tensión secundaria
@@ -3443,6 +3448,7 @@ yellow	gelb	jaune	amarillo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: Bedienteil {} liegt {} mm über dem Boden, empfohlen {} … {} mm	{} : l'organe de commande {} est à {} mm au-dessus du sol, recommandé {} … {} mm	{}: el actuador {} está a {} mm sobre el suelo, recomendado {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: Fangstange {} steht neben den Dächern	{} : la tige captrice {} est hors des toits	{}: la punta captadora {} está fuera de los tejados
 {}: auxiliary function(s) without main function	{}: Hilfsfunktion(en) ohne Hauptfunktion	{} : fonction(s) auxiliaire(s) sans fonction principale	{}: función(es) auxiliar(es) sin función principal
+{}: block {} has no terminal on level {}	{}: Block {} hat keine Klemme auf Etage {}	{} : le bloc {} n'a pas de borne à l'étage {}	{}: el bloque {} no tiene borne en el nivel {}
 {}: block {} has two terminals on level {}	{}: Block {} hat zwei Klemmen auf Etage {}	{} : le bloc {} a deux bornes à l'étage {}	{}: el bloque {} tiene dos bornes en el nivel {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: Schaltvermögen {} kA unter dem Kurzschlussstrom {} kA	{} : pouvoir de coupure {} kA inférieur au courant de court-circuit {} kA	{}: poder de corte {} kA inferior a la corriente de cortocircuito {} kA
 {}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: Sammelschiene {} überspringt die Klemmen {}: eine Sammelschiene berührt jede Klemme, auf der sie liegt (zwei Sammelschienen, oder die Klemmen woanders hin)	{} : la barre {} passe les bornes {} sans les relier : une barre touche chaque borne sur laquelle elle repose (deux barres, ou les bornes ailleurs)	{}: la barra {} pasa los bornes {} sin conectarlos: una barra toca cada borne sobre el que está (dos barras, o los bornes en otro sitio)
@@ -3563,6 +3569,7 @@ yellow	gelb	jaune	amarillo
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: Symbol {} hat {} Anschlusspunkte, das gezeichnete Symbol hat {}	{} : le symbole {} a {} points de connexion, le symbole dessiné en a {}	{}: el símbolo {} tiene {} puntos de conexión, el símbolo dibujado tiene {}
 {}: symbol {} is no function of this device	{}: Symbol {} ist keine Funktion dieses Betriebsmittels	{} : le symbole {} n'est pas une fonction de cet appareil	{}: el símbolo {} no es una función de este dispositivo
 {}: terminal {} does not take jumpers of kind {}	{}: Klemme {} nimmt keine Brücken der Art {} auf	{} : la borne {} n'accepte pas les ponts de type {}	{}: el borne {} no admite puentes del tipo {}
+{}: terminal {} does not stand next to its block {}	{}: Klemme {} steht nicht neben ihrem Block {}	{} : la borne {} n'est pas à côté de son bloc {}	{}: el borne {} no está junto a su bloque {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: Klemme {} gibt es schon; ein zweites Symbol auf dieser Etage wäre dieselbe Klemme	{} : la borne {} existe déjà ; un deuxième symbole à cet étage serait la même borne	{}: el borne {} ya existe; un segundo símbolo en ese nivel sería el mismo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: Klemme {} hat in der Projektdatei eine Etage, die nicht 1 bis 9 ist; sie gilt als keine Etage	{} : la borne {} a dans le fichier du projet un étage qui n'est pas de 1 à 9 ; il compte comme aucun étage	{}: el borne {} tiene en el archivo del proyecto un nivel que no es de 1 a 9; cuenta como ningún nivel
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: Klemme {} hat ihre Etage von der Leiste; dort ändern (set_terminal ohne id) oder zuerst auf 1 setzen	{} : la borne {} tient son étage du bornier ; changez-le là (set_terminal sans id) ou mettez-le d'abord à 1	{}: el borne {} tiene su nivel de la regleta; cámbielo allí (set_terminal sin id) o póngalo antes en 1
@@ -3573,6 +3580,7 @@ yellow	gelb	jaune	amarillo
 {}: terminal {} is not in the compartment of its functional unit {}: form {} keeps them together	{}: Anschluss {} ist nicht im Abteil seiner Funktionseinheit {}: Form {} hält sie zusammen	{} : la borne {} n’est pas dans le compartiment de son unité fonctionnelle {} : la forme {} les garde ensemble	{}: el borne {} no está en el compartimento de su unidad funcional {}: la forma {} los mantiene juntos
 {}: terminal {} is on level {}, but no terminal block is before it	{}: Klemme {} liegt auf Etage {}, aber davor ist kein Klemmenblock	{} : la borne {} est à l'étage {}, mais aucun bloc ne la précède	{}: el borne {} está en el piso {}, pero no hay bloque delante
 {}: terminal {} joins the functional units {} in compartment {}: form {} separates their terminals	{}: Anschluss {} vereint die Funktionseinheiten {} in Abteil {}: Form {} trennt ihre Anschlüsse	{} : la borne {} réunit les unités fonctionnelles {} dans le compartiment {} : la forme {} sépare leurs bornes	{}: el borne {} reúne las unidades funcionales {} en el compartimento {}: la forma {} separa sus bornes
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: Klemme {} steht auf dem Block einer Klemme, die nicht auf der Leiste ist	{} : la borne {} est sur le bloc d'une borne qui n'est pas dans le bornier	{}: el borne {} está en el bloque de un borne que no está en la regleta
 {}: terminal {} uses {} levels, its part {} has {}	{}: Klemme {} nutzt {} Etagen, ihr Artikel {} hat {}	{} : la borne {} utilise {} étages, son article {} en a {}	{}: el borne {} usa {} pisos, su artículo {} tiene {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: Klemmen {} liegen {} mm über dem Boden, mindestens {} mm erforderlich	{} : les bornes {} sont à {} mm au-dessus du sol, au moins {} mm requis	{}: los bornes {} están a {} mm sobre el suelo, se requieren al menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: Das 3D-Modell von {} misst {} mm, das Gehäuse {} mm: Es wird nicht verwendet, die 3D-Ansicht zeigt einfache Wände	{} : le modèle 3D de {} mesure {} mm, l'armoire {} mm : il n'est pas utilisé, la vue 3D montre des parois simples	{}: el modelo 3D de {} mide {} mm, el armario {} mm: no se usa, la vista 3D muestra paredes simples

@@ -207,7 +207,8 @@ Un nivel agrupa por la estructura (`LevelKey::Structure`, como JSON
 (`{"by": {"format": "…"}}`); sin niveles, la vista es una lista. `leaf` es el título de un
 objeto como formato, `sorts` dan el orden, y cada una de las `inputs` es un texto que
 conserva los objetos en los que uno de sus formatos (`of`) lo contiene. El plugin integrado
-`project_views` aporta `devices_by_structure` y `devices_by_type`; un proyecto guarda vistas
+`project_views` aporta `devices_by_structure` y `devices_by_type`, y para las páginas
+`pages` y `pages_by_structure` (niveles `section`, `page_tree` y `panel_layout`); un proyecto guarda vistas
 propias (`forms.view_defs`), que `define_view` guarda y `delete_view` elimina.
 `Plugins::views_of(&prj)` lista las vistas de los plugins y después las del proyecto
 (`Plugins::view_of` encuentra una por su nombre); un nombre ya listado se omite.
@@ -380,7 +381,7 @@ Los identificadores de estructura están en forma de texto en `project.structure
 
 El número de una conexión está en sus puntos de definición de conexión, `conn_defs[].number` (y `fixed`), la fuente. Para los plugins escritos antes, el host también lo pone en cada hilo de la conexión en el proyecto que envía, `wires[].number` (y `number_fixed: true` donde está fijado a mano): un espejo, no guardado con el proyecto. Un número de hilo que un comando devuelve tal como lo recibió no cambia nada; uno cambiado pasa a ser el número de su conexión, sea cual sea el hilo que lo lleva (de varios hilos cambiados de una conexión, el último); uno vacío no quita ningún número. `API_VERSION` no cambia.
 
-El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio.
+El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio. El nivel de un borne de un bloque de varios niveles es `pages[].symbols[].level` (2 a 9; si falta: 1), y `block` el id oculto del borne sobre cuyo bloque está (si falta: ninguno); `strips[].levels` tampoco existe ya y se convierte del mismo modo en niveles y bloques.
 
 Los puentes de una regleta son enlaces entre sus bornes, `strips[].links` (hoja de ruta 2.21): cada uno tiene los extremos `a` y `b` (`symbol`, el id del símbolo del borne, y `point`, el id de su punto de conexión, omitido para el borne entero) y `kind` (`PlugIn`, `Saddle`, `Wire` o `Busbar`, omitido para `PlugIn`). Los bornes unidos por enlaces son un puente; el número que muestra `get_strip` se cuenta 1 … n en el orden de la regleta y no se guarda. `strips[].jumpers` y `strips[].jumper_kinds` (puentes por número) se leen de proyectos anteriores y de la respuesta de un plugin y se convierten en enlaces. `API_VERSION` sigue siendo 2.
 
@@ -1007,6 +1008,18 @@ solo mientras el identificador antiguo no tiene identidad de dispositivo ordinar
 Renombrar un dispositivo o un cable puede conservar un prefijo importado sin cambios que
 contiene espacios; el nuevo nombre final del dispositivo sigue las reglas normales de
 validación de identificadores.
+
+Un cambio de identificador tiene dos alcances (issue #1132). `update_symbol` con `tag`
+cambia el dispositivo de esa función solamente: deja su dispositivo y se une al
+dispositivo del nuevo identificador, que se crea si falta, con lo que tiene definido
+(propiedades, puntos de conexión, colocaciones adicionales y, como función principal, los
+artículos del dispositivo y su lugar en el montaje). Un dispositivo que queda sin
+funciones se elimina en el mismo paso de deshacer; un dispositivo cuya única función pasa
+a un identificador libre se renombra y conserva su ID. Unirse a un dispositivo existente
+es un paso de deshacer, y las comprobaciones indican lo que no encaja (dos funciones
+principales, funciones auxiliares sin función principal). `rename_device` y
+`rename_symbol_device` renombran el dispositivo: cada función, artículo, lugar en el
+montaje y extremo de cable lo sigue.
 
 `delete_device` acepta el identificador `tag` de un dispositivo y lo elimina de todo el
 proyecto: sus funciones en todas las páginas, sus posiciones en la disposición del armario

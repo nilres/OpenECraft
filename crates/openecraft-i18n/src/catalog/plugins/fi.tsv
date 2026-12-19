@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Tarkista koko projekti rajaukse
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Tarkistaa kaappiasennuksen: törmäykset, etäisyydet (asennus, tuuletus, EMC), huoltotilan, korkeudet lattiasta, törmäysluokat, lämpötilat ja valmistettavuuden
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Tarkistaa projektin (virheet, varoitukset, vihjeet) tai sen osan: sivut, rakennesolmun, laitteen tai kohteet
 Checks the project and explains its errors and warnings	Tarkistaa projektin ja selittää sen virheet ja varoitukset
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Valitsee, miten revision jälkeiset muutokset merkitään sivuille ja vienteihin: revisiotyyli nimen mukaan (tyhjä: sisäänrakennettu tyyli) ja revisio, josta lähtien ne merkitään (tyhjä: viimeisin julkaistu). Ilman parametreja se vain kertoo asetuksen
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Valitsee, miten johdinten päät päätetään: kuorittuna, pääteholkilla tai puristetulla kaapelikengällä; liitäntäpisteessä, laitteen kaikissa liitäntäpisteissä tai vain yhdelle johtimelle
 Chosen value	Valittu arvo
 Class name	Luokan nimi
@@ -795,6 +796,8 @@ Name of the prompt	Kehotteen nimi
 Name of the region	Alueen nimi
 Name of the report definition	Raporttimäärityksen nimi
 Name of the report scheme (empty: the standard form of the report)	Raporttimallin nimi (tyhjä: raportin vakiolomake)
+Name of the revision style; empty: the built-in style	Revisiotyylin nimi; tyhjä: sisäänrakennettu tyyli
+Name of the revision the changes are marked since; empty: the last released one	Sen revision nimi, josta lähtien muutokset merkitään; tyhjä: viimeisin julkaistu
 Name of the safety function to remove	Poistettavan turvatoiminnon nimi
 Name of the scenario	Skenaarion nimi
 Name of the scheme	Mallin nimi
@@ -855,6 +858,7 @@ No project function definition {}	Projektin toimintomäärittelyä {} ei ole
 No reference drawing {}	Ei viitepiirustusta {}
 No region with id {}	Ei aluetta tunnuksella {}
 No report definition named {}	Raporttimääritystä nimeltä {} ei ole
+No revision style {}	Ei revisiotyyliä {}
 No routed item {}	Ei reititettyä kohdetta {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}
@@ -1420,7 +1424,7 @@ The counters this computer kept for the project, by client number	Laskurit, jotk
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cross references (default: shown)	Ristiviittaukset (oletus: näytetään)
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
-The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Määritys JSON-muodossa nimineen (snake_case) ja otsikoineen: root (device), filter, levels (by: structure, type tai {\"format\": \"…\"}), leaf (kohteen otsikko muotoiluna), sorts (format, descending), columns (header, format, width) ja inputs (name, label, of: haettavat muotoilut)
+The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Määritys JSON-muodossa nimineen (snake_case) ja otsikoineen: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout tai {\"format\": \"…\"}), leaf (kohteen otsikko muotoiluna), sorts (format, descending), columns (header, format, width) ja inputs (name, label, of: haettavat muotoilut)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Määritys JSON-muodossa nimineen (snake_case) ja otsikkoineen: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip tai strip_element), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps-komennon vaihe)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Määritys JSON-muodossa: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip tai strip_element), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}

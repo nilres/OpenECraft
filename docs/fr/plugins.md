@@ -209,7 +209,8 @@ Un niveau groupe selon la structure (`LevelKey::Structure`, en JSON
 (`{"by": {"format": "…"}}`) ; sans niveaux, la vue est une liste. `leaf` est le titre d'un
 objet sous forme de format, `sorts` donnent l'ordre, et chacune des `inputs` est un texte
 qui garde les objets dont l'un de ses formats (`of`) le contient. Le plugin intégré
-`project_views` apporte `devices_by_structure` et `devices_by_type` ; un projet garde ses
+`project_views` apporte `devices_by_structure` et `devices_by_type`, et pour les pages
+`pages` et `pages_by_structure` (niveaux `section`, `page_tree` et `panel_layout`) ; un projet garde ses
 propres vues (`forms.view_defs`), que `define_view` enregistre et que `delete_view`
 supprime. `Plugins::views_of(&prj)` liste les vues des plugins, puis celles du projet
 (`Plugins::view_of` en trouve une par son nom) ; un nom déjà listé est omis. `list_views`
@@ -383,7 +384,7 @@ Les identifiants de structure sont sous forme de texte dans `project.structures`
 
 Le numéro d'une connexion est sur ses points de définition de liaison, `conn_defs[].number` (et `fixed`), la source. Pour les plugins écrits avant, l'hôte le met aussi sur chaque fil de la connexion dans le projet qu'il envoie, `wires[].number` (et `number_fixed: true` là où il est fixé à la main) : un miroir, non enregistré avec le projet. Un numéro de fil qu'une commande renvoie tel qu'elle l'a reçu ne change rien ; un numéro modifié devient celui de sa connexion, quel que soit le fil qui le porte (de plusieurs fils modifiés d'une connexion, le dernier) ; un numéro vide n'en retire aucun. `API_VERSION` reste inchangé.
 
-L'ordre des bornes d'un bornier et des broches d'un connecteur est sur leurs symboles, `pages[].symbols[].sort_key` (feuille de route 2.21) : une clé comme celles de `structures` ; un symbole sans clé se range par sa désignation parmi ceux qui en ont une. `strips[].order` et `plugs[].order` n'existent plus ; un projet par lequel répond un plugin écrit pour l'API 1 les voit changés en clés. `API_VERSION` vaut 2 à partir de ce changement.
+L'ordre des bornes d'un bornier et des broches d'un connecteur est sur leurs symboles, `pages[].symbols[].sort_key` (feuille de route 2.21) : une clé comme celles de `structures` ; un symbole sans clé se range par sa désignation parmi ceux qui en ont une. `strips[].order` et `plugs[].order` n'existent plus ; un projet par lequel répond un plugin écrit pour l'API 1 les voit changés en clés. `API_VERSION` vaut 2 à partir de ce changement. L'étage d'une borne d'un bloc à plusieurs étages est `pages[].symbols[].level` (2 à 9 ; absent : 1), et `block` l'identifiant caché de la borne sur le bloc de laquelle elle se trouve (absent : aucun) ; `strips[].levels` n'existe plus non plus et est changé de la même façon en étages et en blocs.
 
 Les ponts d'un bornier sont des liaisons entre ses bornes, `strips[].links` (feuille de route 2.21) : chacune a les extrémités `a` et `b` (`symbol`, l'id du symbole de la borne, et `point`, l'id de son point de connexion, omis pour la borne entière) et `kind` (`PlugIn`, `Saddle`, `Wire` ou `Busbar`, omis pour `PlugIn`). Les bornes reliées par des liaisons forment un pont ; le numéro que montre `get_strip` est compté 1 … n dans l'ordre du bornier et n'est pas enregistré. `strips[].jumpers` et `strips[].jumper_kinds` (ponts par numéro) sont lus dans les projets plus anciens et dans la réponse d'un plugin et changés en liaisons. `API_VERSION` reste 2.
 
@@ -1002,6 +1003,18 @@ modifications de câble que tant que l'ancien repère n'a pas d'identité d'appa
 Renommer un appareil ou un câble peut conserver un préfixe importé inchangé contenant des
 espaces ; le nouveau nom final de l'appareil suit toujours les règles normales de
 validation des repères.
+
+Une modification de repère a deux portées (issue #1132). `update_symbol` avec `tag`
+change l'appareil de cette fonction seulement : elle quitte son appareil et rejoint
+l'appareil du nouveau repère, créé s'il manque, avec ce qui est défini sur elle
+(propriétés, points de connexion, placements supplémentaires et, comme fonction
+principale, les articles de l'appareil et son emplacement dans l'implantation). Un
+appareil resté sans fonction est supprimé dans la même étape d'annulation ; un appareil
+dont la seule fonction passe à un repère libre est renommé et garde son ID. Rejoindre un
+appareil existant est une étape d'annulation, et les contrôles signalent ce qui ne
+convient pas (deux fonctions principales, fonctions auxiliaires sans fonction
+principale). `rename_device` et `rename_symbol_device` renomment l'appareil : chaque
+fonction, article, emplacement dans l'implantation et extrémité de câble le suit.
 
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données

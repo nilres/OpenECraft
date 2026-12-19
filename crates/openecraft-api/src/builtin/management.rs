@@ -73,6 +73,21 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| compare_projects(c.project(), a),
     },
     CtxSpec {
+        name: "revision_changes",
+        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision whose release stored the project, the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
+        params: &[optional("revision", Kind::Str, tr_const!("Name of the revision; the last released one when left out"))],
+        run: |c, a| revision_changes(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_revision_marking",
+        help: tr_const!("Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting"),
+        params: &[
+            optional("style", Kind::Str, tr_const!("Name of the revision style; empty: the built-in style")),
+            optional("since", Kind::Str, tr_const!("Name of the revision the changes are marked since; empty: the last released one")),
+        ],
+        run: set_revision_marking,
+    },
+    CtxSpec {
         name: "verify_incoming",
         help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
         params: &[
@@ -222,6 +237,52 @@ fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
     let mut out = changes_json(prj, &other, &changes(&other, prj));
     out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
     Ok(out)
+}
+
+fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let i = match a.str("revision").map(str::trim).filter(|r| !r.is_empty()) {
+        Some(name) => revision::by_name(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)))?,
+        None => revision::last_released_index(prj).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("No revision is released yet").to_string()))?,
+    };
+    let pages: Vec<Value> = revision::pending_since(prj, i)
+        .iter()
+        .flat_map(|pc| {
+            pc.changes.iter().map(|c| json!({ "page": pc.name, "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.what, "id": c.id, "label": c.label, "details": c.details_text() }))
+        })
+        .collect();
+    let whole = openecraft_core::compare::release_baseline(prj, i).map(|b| b.project.0.clone());
+    let objects = whole.as_ref().map(|old| changes_json(prj, old, &openecraft_core::compare::since_revision(prj, i)));
+    Ok(json!({ "revision": prj.revisions[i].name, "pages": pages, "objects": objects, "project_at_release": whole.is_some() }))
+}
+
+fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision_style::KIND;
+    use openecraft_core::revision;
+    let report = |prj: &Project| {
+        let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles })
+    };
+    let (style, since) = (a.str("style").map(str::trim), a.str("since").map(str::trim));
+    if style.is_none() && since.is_none() {
+        return Ok(report(ctx.project()));
+    }
+    ctx.beside_pages().edit(|prj| {
+        if let Some(name) = style {
+            if !name.is_empty() && !prj.revision_marking.styles.iter().any(|s| s.name == name) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision style {}", name)));
+            }
+            let id = if name.is_empty() { String::new() } else { prj.library_id(KIND, name) };
+            prj.choose_revision_style(&id)?;
+        }
+        if let Some(name) = since {
+            if !name.is_empty() && revision::by_name(prj, name).is_none() {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)));
+            }
+            prj.revision_marking.since = name.to_string();
+        }
+        Ok(report(prj))
+    })
 }
 
 fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {

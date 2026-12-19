@@ -219,7 +219,8 @@ the type (`{"by": "type"}`) or by the value of a format (`{"by": {"format": "…
 levels the view is a list. `leaf` is the title of an object as a format, `sorts` give the
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
 (`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
-`devices_by_type`; a project keeps views of its own (`forms.view_defs`), which `define_view`
+`devices_by_type`, and for the pages `pages` and `pages_by_structure` (levels `section`,
+`page_tree` and `panel_layout`); a project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below
@@ -383,7 +384,7 @@ The structure identifiers are in the text form in `project.structures` (`entries
 
 The number of a connection is on its definition points, `conn_defs[].number` (and `fixed`), the source. For plugins written before, the host also puts it on every wire of the connection in the project it sends, `wires[].number` (and `number_fixed: true` where it is set by hand): a mirror, not stored with the project. A wire number a command answers with as it got it changes nothing; a changed one becomes the number of its connection, whichever of its wires carries it (of several changed wires of one connection, the last); an empty one takes no number away. `API_VERSION` stays the same.
 
-The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on.
+The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on. The level of a terminal of a multi-level block is `pages[].symbols[].level` (2 to 9; missing: 1), and `block` the hidden ID of the terminal whose block it stands on (missing: none); `strips[].levels` is gone too and is turned into levels and blocks the same way.
 
 The jumpers of a strip are links between its terminals, `strips[].links` (roadmap 2.21): each has the ends `a` and `b` (`symbol`, the id of the terminal's symbol, and `point`, the id of its connection point, left out for the whole terminal) and `kind` (`PlugIn`, `Saddle`, `Wire` or `Busbar`, left out for `PlugIn`). Terminals joined by links are one jumper; the number `get_strip` shows is counted 1 … n in strip order and is not stored. `strips[].jumpers` and `strips[].jumper_kinds` (jumpers by number) are read from older projects and from a plugin's answer and turned into links. `API_VERSION` stays 2.
 
@@ -934,6 +935,17 @@ cable inventory when no ordinary device identity shares that tag. Material owner
 references follow cable edits only while the old tag has no ordinary device identity.
 Renaming a device or cable can retain an unchanged imported prefix containing
 spaces; the new final device name still follows the normal tag validation rules.
+
+A tag edit has two scopes (issue #1132). `update_symbol` with `tag` changes the
+device of that function only: it leaves its device and joins the device of the new
+tag, which is made when missing, with what is set on it (properties, connection
+points, further placements and, as the main function, the parts of the device and its
+panel item). A device left without functions is deleted in the same undo step; a
+device whose only function moves to a free tag is renamed and keeps its id. Joining a
+device that exists is one undo step, and the checks report what does not fit (two main
+functions, auxiliary functions without main function). `rename_device` and
+`rename_symbol_device` rename the device: every function, part, panel item and cable
+end follows it.
 
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages

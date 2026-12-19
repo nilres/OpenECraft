@@ -1,0 +1,2 @@
+- **Devices pane drawn from a view:** the Devices pane shows the shipped device views (by structure, by type) and draws only the devices on screen, so it stays quick in large projects; an idle frame evaluates no device, and an edit evaluates again only the devices it changed.
+- **Further designations on the project server's page:** the devices of a project on the server's web page are listed like in the editor, also under the structures of their further designations.

@@ -45,6 +45,7 @@ pub mod find_ui;
 pub mod help_pane;
 pub mod insert_center_ui;
 pub mod navigator;
+pub mod devices_pane;
 pub mod numbering_ui;
 pub mod properties_panel;
 pub mod ribbon_ui;

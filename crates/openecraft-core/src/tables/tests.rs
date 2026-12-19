@@ -432,13 +432,15 @@ fn older_ways_of_renumbering_in_the_table_still_work() {
 
 #[test]
 fn swapping_through_a_csv_file_is_as_before() {
-    // p1: 1 (jumper 5) and 2 (level 2 by the strip) swap their numbers: the labels change,
-    // the jumper stays on its terminal and the level of the strip with its designation.
+    // p1: 1 (jumper 5) and 2 (level 2 by the strip of an older file) swap their numbers:
+    // the labels change, the jumper (a link now) stays on its terminal.
     let mut prj = demo_project();
     let list = crate::strips::terminals(&prj, "-X1");
     let (a, b) = (list[0].clone(), list[1].clone());
-    crate::strips::set_jumper(&mut prj, "-X1", "1", 5);
-    prj.strips.entry("-X1".into()).or_default().levels.insert("2".into(), 2);
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.jumpers.insert("1".into(), 5);
+    data.levels.insert("2".into(), 2);
+    prj.normalize();
     let before = prj.strips["-X1"].clone();
     let (nl, open) = nets(&prj);
     let csv = format!("Key;Terminal\n{};2\n{};1\n", a.id, b.id);
@@ -481,7 +483,11 @@ fn the_terminal_table_moves_a_terminal_with_a_level_of_its_own_only_where_it_fit
     let mut prj = demo_project();
     let t = crate::strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     crate::strips::set_key(&mut prj, "-X1", t.id, "3@2").unwrap();
-    prj.strips.entry("-X2".into()).or_default().levels.insert("3".into(), 3);
+    // -X2 has a terminal 3@2 already.
+    let mut other = prj.pages[t.page].symbols[t.sym].clone();
+    other.id = prj.new_id();
+    other.tag = "-X2".into();
+    prj.pages[t.page].symbols.push(other);
     let (_, open) = nets(&prj);
     let before = prj.clone();
     assert!(set_cell(&mut prj, &open, TableKind::Terminals, &t.id.to_string(), 0, "-X2", &ViewUnits::new()).is_err());

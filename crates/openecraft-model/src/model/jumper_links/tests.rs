@@ -36,7 +36,7 @@ fn jumpers_by_number_become_chains_in_strip_order() {
         ..Default::default()
     };
     let mut strips = BTreeMap::from([("-X1".to_string(), data)]);
-    upgrade(&refs, strips.iter_mut(), |_| true);
+    upgrade(&refs, strips.iter_mut(), |_| true, SymbolInst::terminal_key);
     let data = &strips["-X1"];
     assert!(!is_legacy(data));
     // 2: 5 alone (9 is not placed); 3: no terminal; 7: 1-2-3 with the first symbol of 2, as a wire jumper.

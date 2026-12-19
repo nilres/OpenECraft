@@ -208,7 +208,8 @@ Eine Ebene gruppiert nach der Struktur (`LevelKey::Structure`, als JSON
 (`{"by": {"format": "…"}}`); ohne Ebenen ist die Ansicht eine Liste. `leaf` ist der Titel
 eines Objekts als Format, `sorts` geben die Reihenfolge, und jede der `inputs` ist ein Text,
 der die Objekte behält, bei denen eines ihrer Formate (`of`) ihn enthält. Das eingebaute
-Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit; ein Projekt
+Plugin `project_views` bringt `devices_by_structure` und `devices_by_type` mit, für die Seiten
+`pages` und `pages_by_structure` (Ebenen `section`, `page_tree` und `panel_layout`); ein Projekt
 hält eigene Ansichten (`forms.view_defs`), die `define_view` speichert und `delete_view`
 löscht. `Plugins::views_of(&prj)` listet die Ansichten der Plugins, dann die des Projekts
 (`Plugins::view_of` findet eine nach ihrem Namen); ein schon aufgeführter Name entfällt.
@@ -381,7 +382,7 @@ Die Strukturkennzeichen stehen in `project.structures` in der Textform (`entries
 
 Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_defs[].number` (und `fixed`), der Quelle. Für früher geschriebene Plugins setzt der Host sie im gesendeten Projekt auch an jede Leitung der Verbindung, `wires[].number` (und `number_fixed: true`, wo sie von Hand gesetzt ist): ein Spiegel, der nicht mit dem Projekt gespeichert wird. Eine Leitungsnummer, die ein Befehl so zurückgibt, wie er sie bekam, ändert nichts; eine geänderte wird die Nummer ihrer Verbindung, gleich an welcher ihrer Leitungen sie steht (von mehreren geänderten Leitungen einer Verbindung die letzte); eine leere nimmt keine Nummer weg. `API_VERSION` bleibt gleich.
 
-Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2.
+Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2. Die Etage einer Klemme eines Mehrstockklemmenblocks ist `pages[].symbols[].level` (2 bis 9; fehlt: 1), und `block` die versteckte ID der Klemme, auf deren Block sie steht (fehlt: keiner); `strips[].levels` gibt es ebenfalls nicht mehr und wird auf dieselbe Weise in Etagen und Blöcke umgewandelt.
 
 Die Brücken einer Klemmleiste sind Verbindungen zwischen ihren Klemmen, `strips[].links` (Roadmap 2.21): jede hat die Enden `a` und `b` (`symbol`, die ID des Symbols der Klemme, und `point`, die ID ihres Anschlusspunkts, weggelassen für die ganze Klemme) und `kind` (`PlugIn`, `Saddle`, `Wire` oder `Busbar`, weggelassen für `PlugIn`). Durch Verbindungen verbundene Klemmen sind eine Brücke; die Nummer, die `get_strip` zeigt, wird in der Reihenfolge der Leiste 1 … n gezählt und nicht gespeichert. `strips[].jumpers` und `strips[].jumper_kinds` (Brücken nach Nummer) werden aus älteren Projekten und aus der Antwort eines Plugins gelesen und in Verbindungen umgewandelt. `API_VERSION` bleibt 2.
 
@@ -1002,6 +1003,19 @@ gewöhnliche Betriebsmittelidentität hat.
 Das Umbenennen eines Betriebsmittels oder Kabels kann ein unverändertes importiertes
 Präfix mit Leerzeichen behalten; der neue endgültige Betriebsmittelname folgt weiterhin
 den normalen Prüfregeln für Kennzeichen.
+
+Eine Änderung des Kennzeichens hat zwei Bereiche (Issue #1132). `update_symbol` mit
+`tag` ändert das Betriebsmittel nur dieser Funktion: sie verlässt ihr Betriebsmittel
+und tritt dem Betriebsmittel des neuen Kennzeichens bei, das bei Bedarf angelegt wird,
+mit dem, was an ihr gesetzt ist (Eigenschaften, Anschlüsse, weitere Platzierungen und,
+als Hauptfunktion, die Artikel des Betriebsmittels und sein Platz im Aufbau). Ein
+Betriebsmittel ohne Funktionen wird im selben Rückgängig-Schritt gelöscht; ein
+Betriebsmittel, dessen einzige Funktion zu einem freien Kennzeichen wechselt, wird
+umbenannt und behält seine ID. Der Beitritt zu einem vorhandenen Betriebsmittel ist ein
+Rückgängig-Schritt, und die Prüfungen melden, was nicht passt (zwei Hauptfunktionen,
+Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` benennen
+das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
+Kabelende folgt ihm.
 
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine

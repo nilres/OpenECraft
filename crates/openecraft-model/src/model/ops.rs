@@ -228,38 +228,38 @@ impl Clip {
     }
 
     /// Turns the orders by designation of the strips and plugs of an older clip or macro into
-    /// keys on its terminals and pins ([`terminal_order::upgrade`]), then its jumpers by number into
-    /// links ([`jumper_links::upgrade`]).
+    /// keys on its terminals and pins ([`terminal_order::upgrade`]), the levels by designation
+    /// of its strips into levels and blocks ([`terminal_blocks::upgrade`]), then its jumpers by number
+    /// into links ([`jumper_links::upgrade`]).
     pub fn upgrade_terminal_order(&mut self, project: &Project) {
         let kinds: BTreeMap<u64, bool> = self.symbols.iter().filter_map(|s| Some((s.id, terminal_order::kind_of(s, &*self.symbol(project, &s.sym)?)?))).collect();
         let mut all: Vec<&mut SymbolInst> = self.symbols.iter_mut().collect();
         terminal_order::upgrade(&mut all, self.strips.iter_mut(), self.plugs.iter_mut(), |s| kinds.get(&s.id).copied());
+        let mut all: Vec<(bool, &mut SymbolInst)> = self.symbols.iter_mut().map(|s| (true, s)).collect();
+        terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| kinds.get(&s.id).copied());
         let all: Vec<&SymbolInst> = self.symbols.iter().collect();
-        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| kinds.get(&s.id) == Some(&true));
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| kinds.get(&s.id) == Some(&true), SymbolInst::terminal_key);
     }
 
     /// Whether the clip holds an order by designations of a strip or plug, or jumpers by number,
     /// of an older clip or macro ([`Clip::upgrade_terminal_order`]).
     pub fn has_legacy_order(&self) -> bool {
-        self.strips.values().any(|d| !d.order.is_empty() || jumper_links::is_legacy(d)) || self.plugs.values().any(|d| !d.order.is_empty())
+        self.strips.values().any(|d| !d.order.is_empty() || !d.levels.is_empty() || jumper_links::is_legacy(d)) || self.plugs.values().any(|d| !d.order.is_empty())
     }
 
     /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
     /// a jumper keeps the links between its copied terminals, joined over those not copied
     /// ([`jumper_links::copied`]).
     fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
-        let labels = |tag: &str| -> BTreeSet<String> { self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.label.clone()).collect() };
         let tags: BTreeSet<&str> = self.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
         let mut strips = BTreeMap::new();
         let mut plugs = BTreeMap::new();
         for &tag in &tags {
             if let (Some(data), false) = (project.strips.get(tag), self.strips.contains_key(tag)) {
-                let own = labels(tag);
                 let ids: BTreeSet<u64> = self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
                 let all: Vec<&SymbolInst> = project.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
                 strips.insert(tag.to_string(), StripData {
                     links: jumper_links::copied(&data.links, &ids, &all, tag),
-                    levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
                     ..data.clone()
                 });
             }

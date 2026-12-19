@@ -15,11 +15,10 @@ pub struct Terminal {
     pub sym: usize,
     pub id: u64,
     pub label: String,
-    /// Level of a multi-level block (1 = bottom): the one set on the symbol, else that of
-    /// the designation in the strip.
+    /// Level of a multi-level block (1 = bottom).
     pub level: u8,
-    /// `label`, or `label@level` for a terminal on an upper level set on the symbol: what
-    /// jumpers and references call it.
+    /// What jumpers and references call it ([`Project::terminal_key`]): `label`, or
+    /// `label@level` for a terminal on an upper level of a block of its own designation.
     pub key: String,
 }
 
@@ -61,25 +60,33 @@ pub fn strip_tags(prj: &Project) -> Vec<String> {
 /// The terminal a symbol is, on any page; none for another symbol.
 pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
     let s = prj.pages.get(page)?.symbols.get(sym).filter(|s| is_terminal(prj, s))?;
-    let level = s.own_level().or_else(|| prj.strips.get(&s.tag).and_then(|d| d.levels.get(&s.label)).copied()).unwrap_or(1).max(1);
-    Some(Terminal { page, sym, id: s.id, label: s.label.clone(), level, key: s.terminal_key() })
+    Some(Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: prj.terminal_key(s) })
 }
 
 /// Terminals of a strip on the analysed pages in strip order: by the keys of their symbols
 /// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
 /// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
-    let mut v = Vec::new();
+    // The symbols of the strip by ID on any page, for the bases of the blocks: the key of a
+    // terminal ([`Project::terminal_key`]) without a search of every page for each.
+    let mut ids: std::collections::HashMap<u64, &SymbolInst> = std::collections::HashMap::new();
+    let mut found: Vec<(usize, usize, &SymbolInst)> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
-        if !prj.analysed(pg) {
-            continue;
-        }
-        for (si, s) in pg.symbols.iter().enumerate() {
-            if s.tag == strip {
-                v.extend(terminal_at(prj, pi, si));
+        let analysed = prj.analysed(pg);
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == strip) {
+            ids.entry(s.id).or_insert(s);
+            if analysed && is_terminal(prj, s) {
+                found.push((pi, si, s));
             }
         }
     }
+    let mut v: Vec<Terminal> = found
+        .into_iter()
+        .map(|(page, sym, s)| {
+            let base = ids.get(&s.block).filter(|_| s.block != s.id).map(|b| b.label.as_str());
+            Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) }
+        })
+        .collect();
     sort_terminals(prj, &mut v);
     v
 }
@@ -112,19 +119,10 @@ pub fn set_order(prj: &mut Project, strip: &str, order: &[String]) {
     }
 }
 
-/// The designations of a strip in the units that move together, in strip order: in a
-/// strip with levels on its symbols the blocks on the rail (all their levels, set on the
-/// symbols or by the strip), else each designation alone. `list`: its [`terminals`].
+/// The designations of a strip in the units that move together, in strip order: the
+/// blocks on the rail with all their levels. `list`: its [`terminals`].
 fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String>> {
     let mut blocks: Vec<Vec<String>> = Vec::new();
-    if !list.iter().any(|t| prj.pages[t.page].symbols[t.sym].own_level().is_some()) {
-        for t in list {
-            if !blocks.iter().any(|b| b[0] == t.label) {
-                blocks.push(vec![t.label.clone()]);
-            }
-        }
-        return blocks;
-    }
     for e in terminal_elements(prj, strip).iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_))) {
         let keys = e.designations();
         let mut labels: Vec<String> = list.iter().filter(|t| keys.contains(&t.key.as_str())).map(|t| t.label.clone()).collect();
@@ -143,8 +141,8 @@ fn order_blocks(prj: &Project, strip: &str, list: &[Terminal]) -> Vec<Vec<String
 /// Moves terminal `terminal` (a designation, or the key of a terminal on a level set on
 /// its symbol: `3@2`) before terminal `before`, or to the end of the strip (`None`), and
 /// stores the order. A terminal is found by its key or designation as written, else by
-/// the one without blanks around it. In a strip with levels on its symbols the terminal
-/// moves with its whole block; before a terminal of its own block it stays. Nothing is
+/// the one without blanks around it. A terminal moves with its whole block; before a
+/// terminal of its own block it stays. Nothing is
 /// renumbered, and only the keys of the moved symbols change (and those of terminals without a
 /// key, which keep their places).
 pub fn move_before(prj: &mut Project, strip: &str, terminal: &str, before: Option<&str>) -> Result<(), String> {
@@ -196,16 +194,6 @@ pub fn key_of(label: &str, level: Option<u8>) -> String {
     SymbolInst { label: label.to_string(), level, ..Default::default() }.terminal_key()
 }
 
-/// Designation and level of key `key` of a terminal on a level set on its symbol
-/// (`3@2`); any other key, also a designation with `@` in it, is a designation alone.
-/// A key no terminal has any more is split as a typed key is ([`parse_key`]).
-fn split_key<'a>(list: &[Terminal], key: &'a str) -> (&'a str, Option<u8>) {
-    if let Some(t) = list.iter().find(|t| t.key == key) {
-        return if t.key == t.label { (key, None) } else { (&key[..t.label.len()], Some(t.level)) };
-    }
-    parse_key(key)
-}
-
 /// The jumper numbers follow the strip order by themselves ([`chains`]): nothing to renumber, so
 /// it changes nothing and returns 0. Kept for scripts written before (roadmap 2.21 PR 4).
 pub fn renumber_jumpers(_prj: &mut Project, _strip: &str) -> usize {
@@ -224,7 +212,6 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
     }
     let mut n = 0;
     let mut changed = 0;
-    let mut renamed = Vec::new();
     // Designation before and after of the terminal before.
     let mut last: Option<(&str, String)> = None;
     for t in &list {
@@ -243,106 +230,113 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
         };
         last = Some((t.label.as_str(), new.clone()));
         if t.label != new {
-            renamed.push((t.label.clone(), new.clone()));
             prj.pages[t.page].symbols[t.sym].label = new;
             changed += 1;
         }
     }
-    if let Some(data) = prj.strips.get_mut(strip) {
-        let map = |l: &String| {
-            let (base, level) = split_key(&list, l);
-            let new = renamed.iter().find(|(o, _)| o == base).map(|(_, n)| n.clone()).unwrap_or_else(|| base.to_string());
-            match level {
-                Some(level) => format!("{new}@{level}"),
-                None => new,
-            }
-        };
-        data.levels = data.levels.iter().map(|(l, v)| (map(l), *v)).collect();
-    }
     changed
 }
 
-/// The level designation `label` has by the strip, if it has one.
-fn strip_level(prj: &Project, strip: &str, label: &str) -> Option<u8> {
-    prj.strips.get(strip).and_then(|d| d.levels.get(label)).copied().filter(|l| *l > 1)
+// A terminal on an upper level stands on a block: the terminal its symbol names
+// (`SymbolInst::block`), which keeps it there whatever its designation or place becomes. A
+// change of a level puts it on the block it stood on, else that of a terminal with its
+// designation, else that of the terminal before it in strip order. A symbol level is 2 to 9;
+// level 1 is no level, and takes it off its block. A change that would give two symbols one
+// key is refused (they would be one terminal); a new designation that another terminal has
+// already is taken, as it always was, and the check of designations used twice reports it.
+
+/// The terminal at the bottom of the block terminal `id` stands on among `list` (itself when
+/// it stands on none there).
+fn root(prj: &Project, list: &[Terminal], id: u64) -> u64 {
+    let mut id = id;
+    for _ in 0..=MAX_LEVEL {
+        let Some(t) = list.iter().find(|t| t.id == id) else { break };
+        let block = prj.pages[t.page].symbols[t.sym].block;
+        if block == 0 || block == id || !list.iter().any(|o| o.id == block) {
+            break;
+        }
+        id = block;
+    }
+    id
 }
 
-// Levels come from one of two places per designation: the strip
-// (`StripData::levels`: the terminal sits on the block of the terminal before it) or the
-// symbols (`SymbolInst::level`: the terminal sits on the block of its own designation).
-// A designation uses one of them at a time; a change that would mix them is refused
-// and says which one is in use. A symbol level is 2 to 9; level 1 is no level of its
-// own. A change of a level that would give two symbols one key is refused (they would be
-// one terminal); a new designation that another terminal has already is taken, as it
-// always was, and the check of designations used twice reports it.
-
-/// Whether a symbol of designation `label` other than `except` has a level of its own.
-fn symbol_levels(prj: &Project, strip: &str, label: &str, except: &[(usize, usize)]) -> bool {
-    terminals(prj, strip).iter().any(|t| t.label == label && !except.contains(&(t.page, t.sym)) && prj.pages[t.page].symbols[t.sym].own_level().is_some())
+/// The terminal at the bottom of the block terminal `list[i]` stands on, if it stands on one:
+/// that of its [`SymbolInst::block`] in `list`, or for a terminal on an upper level without one
+/// (made by code that sets the level alone) that of the first terminal of its designation before
+/// it, as levels on symbols always were.
+fn base_of(prj: &Project, list: &[Terminal], i: usize) -> Option<u64> {
+    let t = &list[i];
+    if t.level < 2 {
+        return None;
+    }
+    let block = prj.pages[t.page].symbols[t.sym].block;
+    let base = if block != 0 && list.iter().any(|o| o.id == block) {
+        root(prj, list, block)
+    } else {
+        root(prj, list, list[..i].iter().find(|o| o.label == t.label)?.id)
+    };
+    (base != t.id).then_some(base)
 }
 
-/// Whether a symbol of designation `label` of `strip` has a level of its own.
-pub fn has_symbol_levels(prj: &Project, strip: &str, label: &str) -> bool {
-    symbol_levels(prj, strip, label, &[])
+/// The block symbol `(page, sym)` of `list` goes on when it gets an upper level (0: one of its
+/// own) with designation `label`: the one it stands on, else that of the first other terminal
+/// with that designation, else (`before`, as the terminal strip window sets a level) that of
+/// the terminal before it; `symbols` (those that change with it) are none of them.
+fn block_for(prj: &Project, list: &[Terminal], page: usize, sym: usize, symbols: &[(usize, usize)], label: &str, before: bool) -> u64 {
+    let s = &prj.pages[page].symbols[sym];
+    let other = |t: &&Terminal| !symbols.contains(&(t.page, t.sym));
+    if s.block != 0 && list.iter().filter(other).any(|t| t.id == s.block) {
+        return root(prj, list, s.block);
+    }
+    if let Some(t) = list.iter().filter(other).find(|t| t.label == label) {
+        return root(prj, list, t.id);
+    }
+    let Some(i) = list.iter().position(|t| (t.page, t.sym) == (page, sym)).filter(|_| before) else { return 0 };
+    list[..i].iter().rev().find(other).map_or(0, |t| root(prj, list, t.id))
 }
 
-/// Whether designation `label` of `strip` has a level from the strip.
-pub fn has_strip_level(prj: &Project, strip: &str, label: &str) -> bool {
-    strip_level(prj, strip, label).is_some()
+/// The key a terminal with designation `label` on `level` (`None`: 1) on `block` would have
+/// ([`Project::terminal_key`]).
+fn key_on(list: &[Terminal], label: &str, level: Option<u8>, block: u64) -> String {
+    match list.iter().find(|t| t.id == block) {
+        Some(b) if level.is_some() && b.label != label => label.to_string(),
+        _ => key_of(label, level),
+    }
 }
 
 /// Whether the symbols `symbols` (all of one key) of `strip` may become designation
-/// `label` with level `level` of their own (`None`: none). Nothing changes.
-fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>) -> Result<(), String> {
+/// `label` with level `level` of their own (`None`: none) on the block [`block_for`] gives.
+/// Nothing changes.
+fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, before: bool) -> Result<(), String> {
     let (page, sym) = symbols[0];
     let level_changes = prj.pages[page].symbols[sym].own_level() != level;
     if let Some(l) = level {
         if !(2..=MAX_LEVEL).contains(&l) {
             return Err(tr_fmt!("Not a terminal key: {} (the level after @ is 2 to 9)", format!("{label}@{l}")));
         }
-        if strip_level(prj, strip, label).is_some() {
-            return Err(tr_fmt!("{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first", strip, label));
-        }
     }
-    let key = key_of(label, level);
+    let list = terminals(prj, strip);
+    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label, before) } else { 0 };
+    let key = key_on(&list, label, level, block);
     let touches_level = level.is_some() || level_changes;
-    if touches_level && terminals(prj, strip).iter().any(|t| t.key == key && !symbols.contains(&(t.page, t.sym))) {
+    if touches_level && list.iter().any(|t| t.key == key && !symbols.contains(&(t.page, t.sym))) {
         return Err(tr_fmt!("{}: terminal {} exists already; a second symbol on that level would be the same terminal", strip, key));
     }
     Ok(())
 }
 
 /// Makes the symbols `symbols` (all of one key) designation `label` with level `level`
-/// of their own after [`check_change`]: a new designation takes the level of the strip along.
+/// of their own after [`check_change`], on the block [`block_for`] gives (none for level 1).
 /// The symbol keeps its key, so its place, and its jumpers.
-fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, carry: bool) {
+fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, before: bool) {
     let (page, sym) = symbols[0];
-    let s = &prj.pages[page].symbols[sym];
-    let (old, by_strip) = (s.label.clone(), s.own_level().is_none());
+    let list = terminals(prj, strip);
+    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label, before) } else { 0 };
     for &(page, sym) in symbols {
         let s = &mut prj.pages[page].symbols[sym];
         s.label = label.to_string();
         s.level = level;
-    }
-    let list = terminals(prj, strip);
-    let keeps_label = list.iter().any(|t| t.label == old);
-    let takes_strip_level = level.is_none() && strip_level(prj, strip, label).is_none() && !symbol_levels(prj, strip, label, symbols);
-    let Some(data) = prj.strips.get_mut(strip) else { return };
-    if old == label {
-        return;
-    }
-    // The level of the strip goes with a new designation that can take it; a designation
-    // no terminal has any more loses it (none is left behind to land on a terminal named
-    // so later). A designation being typed (`carry` false) leaves it where it is.
-    if by_strip && carry {
-        if takes_strip_level {
-            let carried = if keeps_label { data.levels.get(&old).copied() } else { data.levels.remove(&old) };
-            if let Some(l) = carried {
-                data.levels.insert(label.to_string(), l);
-            }
-        } else if !keeps_label {
-            data.levels.remove(&old);
-        }
+        s.block = block;
     }
 }
 
@@ -350,31 +344,32 @@ fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], labe
 type Keyed = (usize, usize, String, Option<u8>);
 
 /// The terminal symbol `id` of `strip` and the designation and own level (`None`: none)
-/// key `key` asks for, if it has a level (`3@2`, `3@1` for none) or the symbol has one of
-/// its own; `Ok(None)` for a bare designation of a symbol without. Refused for a symbol
-/// that is not a terminal of the strip on a schematic page.
+/// key `key` asks for, if it has a level (`3@2`, `3@1` for none) or the symbol shows one in
+/// its key; `Ok(None)` for a bare designation of a symbol whose key is its designation (also
+/// one on the block of a terminal with another designation, which keeps its level). Refused
+/// for a symbol that is not a terminal of the strip on a schematic page.
 fn keyed(prj: &Project, strip: &str, id: u64, key: &str) -> Result<Option<Keyed>, String> {
     let (label, level) = parse_key(key);
-    // What is shown is the key: a bare designation on a symbol with a level of its own
+    // What is shown is the key: a bare designation on a symbol whose key shows its level
     // takes that level back to 1.
-    let own = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id && s.tag == strip).and_then(SymbolInst::own_level);
-    let Some(level) = level.or(own.map(|_| 1)) else { return Ok(None) };
+    let s = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == id && s.tag == strip);
+    let shows = s.is_some_and(|s| s.own_level().is_some() && prj.terminal_key(s) != s.label);
+    let Some(level) = level.or(shows.then_some(1)) else { return Ok(None) };
     let Some(t) = terminals(prj, strip).into_iter().find(|t| t.id == id) else {
-        let elsewhere = prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.id == id && s.tag == strip);
-        return Err(if elsewhere { tr_fmt!("{}: only terminals on schematic pages have levels ({})", strip, key) } else { tr_fmt!("No terminal {} on strip {}", id, strip) });
+        return Err(if s.is_some() { tr_fmt!("{}: only terminals on schematic pages have levels ({})", strip, key) } else { tr_fmt!("No terminal {} on strip {}", id, strip) });
     };
     Ok(Some((t.page, t.sym, label.to_string(), (level > 1).then_some(level))))
 }
 
 /// Gives terminal symbol `id` of `strip` the key `key` (see [`parse_key`]). A bare
-/// designation (`7`) of a symbol without a level of its own is the label alone, as it
+/// designation (`7`) of a symbol whose key is its designation is the label alone, as it
 /// always was: nothing else moves and nothing is checked. A key with a level (`7@2`;
-/// `7@1` removes a level of its own), or a bare designation of a symbol with a level of
-/// its own (which takes it back to 1, as the key it shows), changes designation, level
-/// and jumper in one checked step: a refused change leaves the project as it was, and
-/// only terminals of the schematic have levels. Returns whether something changed. The front ends call
-/// it through `panel::set_terminal_key`, which also fits a placed strip to its blocks
-/// after a change of level.
+/// `7@1` removes the level), or a bare designation of a symbol whose key shows its level
+/// (which takes it back to 1, as the key it shows), changes designation, level, block and
+/// jumper in one checked step: a refused change leaves the project as it was, and only
+/// terminals of the schematic have levels. Returns whether something changed. The front
+/// ends call it through `panel::set_terminal_key`, which also fits a placed strip to its
+/// blocks after a change of level.
 pub fn set_key(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<bool, String> {
     let Some((page, sym, label, level)) = keyed(prj, strip, id, key)? else {
         let s = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == id && s.tag == strip);
@@ -386,123 +381,91 @@ pub fn set_key(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<boo
         return Ok(true);
     };
     let s = &prj.pages[page].symbols[sym];
-    // Level 1 for a terminal on a level of the strip is the strip's to give.
-    if level.is_none() && s.own_level().is_none() && strip_level(prj, strip, &s.label).is_some() {
-        return Err(tr_fmt!("{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first", strip, s.label));
-    }
     if s.label == label && s.own_level() == level {
         return Ok(false);
     }
-    check_change(prj, strip, &[(page, sym)], &label, level)?;
-    apply_change(prj, strip, &[(page, sym)], &label, level, true);
+    check_change(prj, strip, &[(page, sym)], &label, level, false)?;
+    apply_change(prj, strip, &[(page, sym)], &label, level, false);
     Ok(true)
 }
 
 /// Gives a terminal symbol just placed its key, as [`set_key`] does, but takes nothing
-/// over that its first designation had: no jumper, no level of the strip, no place in
-/// the order (no key: it takes its place by designation).
+/// over that its first designation had: no jumper, no block it stood on, no place in the
+/// order (no key: it takes its place by designation).
 pub fn set_key_of_new(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<(), String> {
+    if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == id) {
+        s.sort_key.clear();
+        s.block = 0;
+    }
     let Some((page, sym, label, level)) = keyed(prj, strip, id, key)? else {
         if let Some(s) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == id) {
             s.label = key.to_string();
-            s.sort_key.clear();
         }
         return Ok(());
     };
-    check_change(prj, strip, &[(page, sym)], &label, level)?;
+    check_change(prj, strip, &[(page, sym)], &label, level, false)?;
+    let list = terminals(prj, strip);
+    let block = if level.is_some() { block_for(prj, &list, page, sym, &[(page, sym)], &label, false) } else { 0 };
     let s = &mut prj.pages[page].symbols[sym];
     s.label = label;
     s.level = level;
-    s.sort_key.clear();
+    s.block = block;
     Ok(())
 }
 
 /// Gives terminal symbol `(page, sym)` of `strip` the designation `new`, as the terminal
-/// strip window does. One with a level of its own keeps it, checked as [`set_key`] checks
-/// (the level of the strip goes along as far as no other symbol keeps it);
-/// any other is renamed exactly as the window always did; both keep their places. A
-/// designation ending in `@` (a key being typed) takes no level of the strip along, so
-/// that it cannot pass the check of the key typed after it.
+/// strip window does. One whose key shows its level keeps it, checked as [`set_key`] checks;
+/// any other is renamed exactly as the window always did; both keep their places, blocks and
+/// jumpers.
 pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &str) -> Result<(), String> {
     let s = &prj.pages[page].symbols[sym];
-    let old = s.label.clone();
-    if let Some(level) = s.own_level() {
-        check_change(prj, strip, &[(page, sym)], new, Some(level))?;
-        apply_change(prj, strip, &[(page, sym)], new, Some(level), !new.ends_with('@'));
+    let old_key = prj.terminal_key(s);
+    if let Some(level) = s.own_level().filter(|_| old_key != s.label) {
+        check_change(prj, strip, &[(page, sym)], new, Some(level), true)?;
+        apply_change(prj, strip, &[(page, sym)], new, Some(level), true);
         return Ok(());
     }
-    // Without a level of its own, as the window always renamed: the level of the strip goes
-    // to the new designation (a designation being typed, ending in `@`, leaves it).
     prj.pages[page].symbols[sym].label = new.to_string();
-    if let Some(data) = prj.strips.get_mut(strip) {
-        if !new.ends_with('@') {
-            if let Some(l) = data.levels.remove(&old) {
-                data.levels.insert(new.to_string(), l);
-            }
-        }
-    }
     Ok(())
 }
 
 /// Whether terminal symbol `(page, sym)` may move to strip `strip` (a new tag): one with
-/// a level of its own only where its designation there takes no level from the strip
-/// and its key is free.
+/// a level of its own only where its key is free there.
 pub fn check_strip_change(prj: &Project, page: usize, sym: usize, strip: &str) -> Result<(), String> {
     let s = &prj.pages[page].symbols[sym];
     match s.own_level() {
-        Some(level) if s.tag != strip => check_change(prj, strip, &[(page, sym)], &s.label, Some(level)),
+        Some(level) if s.tag != strip => check_change(prj, strip, &[(page, sym)], &s.label, Some(level), false),
         _ => Ok(()),
     }
 }
 
-/// Puts terminal symbol `(page, sym)` of `strip` on `level` by the symbol itself
-/// ([`SymbolInst::level`]; level 1 is none). Refused where its designation has its
-/// level from the strip, or another symbol has that key already.
+/// Puts terminal symbol `(page, sym)` of `strip` on `level` ([`SymbolInst::level`]; level
+/// 1 is none) and its block (see above): one with no other terminal of its designation
+/// starts a block of its own. Refused where another symbol has that key already.
 pub fn set_symbol_level(prj: &mut Project, strip: &str, page: usize, sym: usize, level: u8) -> Result<(), String> {
-    set_levels(prj, strip, &[(page, sym)], level)
+    set_levels(prj, strip, &[(page, sym)], level, false)
 }
 
 /// Puts every symbol of terminal `key` (`3@2`) on `level`, as [`set_symbol_level`]
-/// does for one: the terminal moves with all its symbols and its jumper.
+/// does for one: the terminal moves with all its symbols and its jumper. As in the
+/// terminal strip window, one with no other terminal of its designation goes on the block
+/// of the terminal before it.
 pub fn set_key_level(prj: &mut Project, strip: &str, key: &str, level: u8) -> Result<(), String> {
     let symbols: Vec<(usize, usize)> = terminals(prj, strip).into_iter().filter(|t| t.key == key).map(|t| (t.page, t.sym)).collect();
-    set_levels(prj, strip, &symbols, level)
+    set_levels(prj, strip, &symbols, level, true)
 }
 
-/// Puts the symbols `symbols`, all of one key, on `level` (see [`set_symbol_level`]).
-fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level: u8) -> Result<(), String> {
+/// Puts the symbols `symbols`, all of one key, on `level` (see [`block_for`] for `before`).
+fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level: u8, before: bool) -> Result<(), String> {
     let Some(&(page, sym)) = symbols.first() else { return Ok(()) };
-    let label = prj.pages[page].symbols[sym].label.clone();
-    // Nothing to do where the terminal is on that level already, wherever it comes from.
     let now = terminals(prj, strip).into_iter().find(|t| (t.page, t.sym) == (page, sym)).map(|t| t.level);
     if now == Some(level.max(1)) {
         return Ok(());
     }
+    let label = prj.pages[page].symbols[sym].label.clone();
     let level = (level > 1).then_some(level);
-    if strip_level(prj, strip, &label).is_some() {
-        return Err(tr_fmt!("{}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first", strip, label));
-    }
-    check_change(prj, strip, symbols, &label, level)?;
-    apply_change(prj, strip, symbols, &label, level, true);
-    Ok(())
-}
-
-/// Sets the level of designation `label` in the strip ([`StripData::levels`]), which
-/// its terminals take: on the block of the terminal before them. Refused where symbols
-/// of the designation have levels of their own.
-pub fn set_designation_level(prj: &mut Project, strip: &str, label: &str, level: u8) -> Result<(), String> {
-    if level > 1 && symbol_levels(prj, strip, label, &[]) {
-        return Err(tr_fmt!("{}: terminal {} has its levels on its symbols; change them there", strip, label));
-    }
-    if level > MAX_LEVEL {
-        return Err(tr_fmt!("Not a terminal key: {} (the level after @ is 2 to 9)", format!("{label}@{level}")));
-    }
-    let data = prj.strips.entry(strip.to_string()).or_default();
-    if level <= 1 {
-        data.levels.remove(label);
-    } else {
-        data.levels.insert(label.to_string(), level);
-    }
+    check_change(prj, strip, symbols, &label, level, before)?;
+    apply_change(prj, strip, symbols, &label, level, before);
     Ok(())
 }
 
@@ -646,26 +609,22 @@ pub fn set_jumper_kind(prj: &mut Project, strip: &str, jumper: u32, kind: Jumper
     Ok(())
 }
 
-/// Sets the level of terminal `t` as the terminal strip window and the properties do.
-/// Where its designation has no level from the strip and another terminal of the
-/// schematic shares it (a multi-level block drawn as `3`, `3`, `3`), the level goes on
-/// the symbol of `t` alone, so that each becomes a level of its own (#1047); a further
-/// placement of a terminal is no terminal of its own and shares nothing. Else, on the
-/// symbols of its key where a symbol of its designation has a level of its own, or by
-/// the strip for all symbols of the designation (on the block of the terminal before, as
-/// multi-level terminals always were), as `set_terminal` without id does.
+/// Sets the level of terminal `t` as the terminal strip window, the properties and
+/// `set_terminal` do. Where another terminal of the schematic shares its designation (a
+/// multi-level block drawn as `3`, `3`, `3`), the level goes on the symbol of `t` alone, so
+/// that each becomes a level of its own (#1047); a further placement of a terminal is no
+/// terminal of its own and shares nothing. Else on all symbols of its key. An upper level
+/// puts it on a block (see above): `1`, `1+`, `1-` with levels 1, 2, 3 form one.
 pub fn set_level(prj: &mut Project, strip: &str, t: &Terminal, level: u8) -> Result<(), String> {
-    if strip_level(prj, strip, &t.label).is_none() {
-        let list = terminals(prj, strip);
-        let shared = list.iter().any(|o| o.label == t.label && (o.page, o.sym) != (t.page, t.sym));
-        if shared && list.iter().any(|o| (o.page, o.sym) == (t.page, t.sym)) {
-            return set_symbol_level(prj, strip, t.page, t.sym, level);
-        }
-        if symbol_levels(prj, strip, &t.label, &[]) {
-            return set_key_level(prj, strip, &t.key, level);
-        }
+    if level > MAX_LEVEL {
+        return Err(tr_fmt!("Not a terminal key: {} (the level after @ is 2 to 9)", format!("{}@{level}", t.label)));
     }
-    set_designation_level(prj, strip, &t.label, level)
+    let list = terminals(prj, strip);
+    let shared = list.iter().any(|o| o.label == t.label && (o.page, o.sym) != (t.page, t.sym));
+    if shared && list.iter().any(|o| (o.page, o.sym) == (t.page, t.sym)) {
+        return set_symbol_level(prj, strip, t.page, t.sym, level);
+    }
+    set_key_level(prj, strip, &t.key, level)
 }
 
 /// One row of the terminal diagram / strip editor.
@@ -835,12 +794,6 @@ impl Element {
     }
 }
 
-/// Level of designation `label` in the strip ([`StripData::levels`], 1 without one);
-/// a terminal with a level on its symbol has that one instead ([`Terminal::level`]).
-pub fn level(prj: &Project, strip: &str, label: &str) -> u8 {
-    prj.strips.get(strip).and_then(|d| d.levels.get(label)).copied().unwrap_or(1).max(1)
-}
-
 /// Levels of a terminal part (tech data `Levels: 3`, otherwise 1).
 pub fn part_levels(part: &Part) -> u8 {
     part.tech_value("Levels").and_then(|v| v.trim().parse().ok()).unwrap_or(1).max(1)
@@ -894,42 +847,51 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
     strip_layout(prj, strip).iter().map(|e| e.width).sum()
 }
 
-/// Terminals and spare terminals of a strip with their parts.
+/// Terminals and spare terminals of a strip with their parts. A terminal on an upper level
+/// stands on the block its symbol names ([`SymbolInst::block`]) when that terminal is in the
+/// strip; else it starts a block of its own without a terminal on level 1
+/// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let element = |kind, pe, number:Option<&str>| {
         let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
         let width = part.and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
     };
+    let list = terminals(prj, strip);
+    let on: Vec<Option<u64>> = (0..list.len()).map(|i| base_of(prj, &list, i)).collect();
     let mut out: Vec<Element> = Vec::new();
+    // The terminal at the bottom of each block of `out`.
+    let mut bases: Vec<u64> = Vec::new();
     let mut max = 0u32;
-    for t in terminals(prj, strip) {
-        let pe = is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym);
+    for (t, _) in list.iter().zip(&on).filter(|(_, b)| b.is_none()) {
+        let symbol = &prj.pages[t.page].symbols[t.sym];
+        let pe = is_pe_symbol(&symbol.sym);
         max = max.max(t.label.parse().unwrap_or(0));
-        let lv = t.level;
-        // A level set on the symbol keeps the terminal on the block of its designation,
-        // which it starts if no terminal of the designation came before (one designation,
-        // one block, whichever of its levels are drawn). A level of the strip
-        // (`StripData::levels`) puts the terminal on the block of the terminal before it.
-        let on_symbol = t.key != t.label;
-        let joins = |e: &&mut Element| match &e.kind {
-            ElementKind::Terminal(own) => !on_symbol || *own == t.label,
-            _ => false,
-        };
-        if let (true, Some(last)) = (lv > 1, out.last_mut().filter(joins)) {
-            last.levels.push((lv, t.key));
-            continue;
-        }
-        let symbol=&prj.pages[t.page].symbols[t.sym];
-        let number=symbol.values.contains_key("function.part_number").then(||symbol.selected_part_number(prj)).flatten();
-        if on_symbol {
+        let number = symbol.values.contains_key("function.part_number").then(|| symbol.selected_part_number(prj)).flatten();
+        bases.push(t.id);
+        if t.level > 1 {
             let mut block = element(ElementKind::Terminal(t.label.clone()), pe, number);
-            block.levels.push((lv, t.key));
+            block.levels.push((t.level, t.key.clone()));
             block.bottom_free = true;
             out.push(block);
             continue;
         }
-        out.push(element(ElementKind::Terminal(t.key), pe,number));
+        out.push(element(ElementKind::Terminal(t.key.clone()), pe, number));
+    }
+    for (t, b) in list.iter().zip(&on) {
+        let Some(b) = *b else { continue };
+        max = max.max(t.label.parse().unwrap_or(0));
+        match bases.iter().position(|x| *x == b) {
+            Some(i) => out[i].levels.push((t.level, t.key.clone())),
+            // Blocks that name each other in a circle: each stands alone.
+            None => {
+                let mut block = element(ElementKind::Terminal(t.label.clone()), false, None);
+                block.levels.push((t.level, t.key.clone()));
+                block.bottom_free = true;
+                bases.push(t.id);
+                out.push(block);
+            }
+        }
     }
     let spares = prj.strips.get(strip).map(|d| d.spares).unwrap_or(0);
     for i in 1..=spares {
@@ -1055,7 +1017,6 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
     for chain in chains_of(&list, &data.links) {
         let (number, kind) = (chain.number, chain.kind);
         let group: Vec<&String> = chain.keys.iter().collect();
-        // The level of the terminal of the key.
         let lv = |l: &str| list.iter().find(|t| t.key == l).map_or(1, |t| t.level);
         let level = group.first().map_or(1, |l| lv(l));
         let mixed_levels = group.iter().any(|l| lv(l) != level);
@@ -1129,13 +1090,14 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
     out
 }
 
-/// Multi-level blocks with more levels than their part has (tech data `Levels`), and
-/// terminals on an upper level without a block below them.
+/// Multi-level blocks with more levels than their part has (tech data `Levels`), a level
+/// missing between the lowest and the highest of a block (from level 1, unless no terminal
+/// of the block is on it), two terminals on one level, a terminal on the block of one that is
+/// not in the strip, and one that does not stand next to its block in strip order.
 pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
     let mut v = Vec::new();
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
-    let level_of = |key: &str| list.iter().find(|t| t.key == key).map_or(1, |t| t.level);
     for e in &layout {
         let ElementKind::Terminal(label) = &e.kind else { continue };
         let top = e.levels.iter().map(|(l, _)| *l).max().unwrap_or(1);
@@ -1143,13 +1105,6 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
         if top > has {
             v.push(tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has));
         }
-        if e.levels.is_empty() && level_of(label) > 1 {
-            v.push(tr_fmt!("{}: terminal {} is on level {}, but no terminal block is before it", strip, label, level_of(label)));
-        }
-    }
-    // Two terminals on one level of a block, whatever put them there.
-    for e in &layout {
-        let ElementKind::Terminal(label) = &e.kind else { continue };
         let mut taken: Vec<u8> = if e.bottom_free { Vec::new() } else { vec![1] };
         for (l, _) in &e.levels {
             if taken.contains(l) {
@@ -1157,17 +1112,26 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
             }
             taken.push(*l);
         }
-    }
-    // A project file may mix the two places of levels, or hold a level out of range.
-    let mut mixed: Vec<&str> = Vec::new();
-    for t in &list {
-        let s = &prj.pages[t.page].symbols[t.sym];
-        if s.own_level().is_some() && strip_level(prj, strip, &t.label).is_some() && !mixed.contains(&t.label.as_str()) {
-            mixed.push(&t.label);
-            v.push(tr_fmt!("{}: terminal {} has levels both from the strip and on its symbols", strip, t.label));
+        let low = taken.iter().copied().min().unwrap_or(1);
+        for l in (low + 1..top).filter(|l| !taken.contains(l)) {
+            v.push(tr_fmt!("{}: block {} has no terminal on level {}", strip, label, l));
         }
+    }
+    for (i, t) in list.iter().enumerate() {
+        let s = &prj.pages[t.page].symbols[t.sym];
         if s.level.is_some_and(|l| l > MAX_LEVEL) {
             v.push(tr_fmt!("{}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level", strip, t.label));
+        }
+        if s.block != 0 && t.level > 1 && !list.iter().any(|o| o.id == s.block) {
+            v.push(tr_fmt!("{}: terminal {} stands on the block of a terminal that is not in the strip", strip, t.key));
+            continue;
+        }
+        let Some(base) = base_of(prj, &list, i) else { continue };
+        let Some(b) = list.iter().position(|o| o.id == base) else { continue };
+        // Between the terminal and its block only terminals of the same block.
+        let (lo, hi) = (i.min(b), i.max(b));
+        if (lo..=hi).any(|k| k != b && base_of(prj, &list, k) != Some(base)) {
+            v.push(tr_fmt!("{}: terminal {} does not stand next to its block {}", strip, t.key, list[b].key));
         }
     }
     v
