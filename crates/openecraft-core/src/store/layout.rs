@@ -1885,8 +1885,8 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41); 16 the snapshots of the
 /// revisions and baselines in `revisions/`, their records naming them (`storage::snapshots`, plan
 /// 3.19); 17 the library files of the revision styles (roadmap 3.19); 18 a released revision and the
-/// baseline of its release as one snapshot of the whole project, the record of the baseline without
-/// project or snapshot (plan 3.19 PR 2); 19 no baselines: a release or a checkpoint keeps the whole
+/// baseline of its release as one snapshot of the whole project, both records naming it (plan 3.19
+/// PR 2); 19 no baselines: a release or a checkpoint keeps the whole
 /// project in its revision, whose record names the snapshot of the project (#1178). A save or
 /// commit of an older folder raises it and writes every file: the versions before do not take
 /// the files of this one.
