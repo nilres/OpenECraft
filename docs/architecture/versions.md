@@ -61,6 +61,25 @@ the version of its operation format (`"v"`), so a reader knows which upgrade ste
 
 Files name no writer version, so this table tells which release a format needs.
 
+The formats 0 to 11 were counted. Every later format is named after the date of the release that introduces it
+(`2026.12.18`, [#1152](https://github.com/nilres/OpenECraft/issues/1152)), so the name tells a user how old a
+build must be to open the file. Dated formats order after every counted one and among themselves by date
+(`FileFormat` in `crates/openecraft-model/src/model/file_format.rs`); upgrade steps stay keyed by the format they
+upgrade from. A file holds a dated format as the number `20261218`: the builds of the counted formats read it as
+a format far newer than theirs and refuse the file with their message to update (a text would be read as format 0
+by their merge driver and by their check before a file is written over). The text form `"2026.12.18"` is read
+too, and the command line, the MCP tools, the messages and the backup names (`<file>.format2026.12.18.bak`) show
+the dated form.
+
+**Unreleased work:** `NEWEST_FORMAT` in `crates/openecraft-model/src/model.rs` is the one place that names the
+format of the work since the last release. Until the next release it is 11, the last counted format, which no
+release writes; the release names it after its date ([releasing](../releasing.md)). A format raised after a
+release is named after the date of the change that raises it and renamed to its release's date at that release.
+A development build therefore writes a format that every later release reads, as an older format upgraded with
+a backup, and that no earlier release reads. The test `newest_format_is_named_where_the_release_names_it`
+(`model/file_format/tests.rs`) checks this table, the step of the release and, for a release tag, that the
+newest format is a released one.
+
 | File format | First release that opens it |
 | --- | --- |
 | 0, 1 | 0.1.0 (written by development builds before it) |
@@ -70,4 +89,4 @@ Files name no writer version, so this table tells which release a format needs.
 | 8 | 0.1.6, which writes it |
 | 9 | 0.1.6: ordered standards (roadmap 3.6); only a project whose standards other than General hold items, and no regions, is written in it |
 | 10 | 0.1.6: regions (roadmap 2.37), whose structure identifiers are written by row; only a project that holds regions is written in it, every other stays in format 8 or 9 |
-| 11 | the first release after 0.1.6: connection numbers on points placed for them and planned connections (roadmap 2.20), further placements and auxiliary functions (roadmap 2.19); only a project that holds one of them is written in it. Opening an older project moves its wire numbers onto such points, so its next save is in format 11 |
+| 11 | the first release after 0.1.6 (development builds; that release names it after its date): connection numbers on points placed for them and planned connections (roadmap 2.20), further placements and auxiliary functions (roadmap 2.19), messages accepted by a key that names the objects of the finding (roadmap 2.34), settings of device tags of its own, whose formats are expressions of the format language ([#1062](https://github.com/nilres/OpenECraft/issues/1062); 0.1.6 reads only the `{letter}{n}` syntax, which is converted when read), plugs coupled to a counterpart, the order of terminals and plug pins as keys on their symbols and multi-level terminal blocks by the ID of their bottom terminal (roadmap 2.21); only a project that holds one of them is written in it. Opening an older project moves its wire numbers onto such points, its accepted messages onto such keys the order of its strips and plugs into keys and the levels of its strips into blocks, so its next save is in format 11 |

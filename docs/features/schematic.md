@@ -382,7 +382,9 @@ strip), left / centred / right alignment, a vertical anchor, word wrap at a set
 width, a width factor of the letters (0.8: narrow lettering; drawn so on screen and in
 the SVG, PDF and DXF / DWG exports), bold / italic / underline, a border and an opaque
 background, and a hyperlink
-(Ctrl + click opens it; clickable in the PDF and SVG export). **Special texts** show
+(Ctrl + click opens it; clickable in the PDF and SVG export). A double-click on a free text
+edits it on the page: Enter or a click beside it keeps the text (one undo step),
+Shift + Enter breaks the line, Esc leaves it as it was. **Special texts** show
 project and page properties anywhere on a page: placeholders such as `{page}`,
 `{project}` or `{prop:Name}` (the same as in title blocks, Insert › Special text) are
 filled in when the page is drawn. A **path function text** (Insert › Path function
@@ -407,6 +409,35 @@ DXF / DWG export per layer. *Move up* and *Move down* change the order of the li
 display only and does not change what draws on top.
 *Export…* and *Import…* of the Layers pane carry the layers with their settings to
 other projects as a settings scheme (the whole scheme carries them too).
+
+**Arrow ends:** lines, arcs, polylines and open splines take an arrow head at their start
+and at their end (*Arrow at the start* and *Arrow at the end* in their properties: no arrow,
+open, closed or filled arrow; command line / MCP: `set_shape_arrows`). The head grows with
+the line width (2.5 mm long, ten times the width of wider lines), follows a curve and is
+drawn alike on screen and in the PDF, SVG and DXF / DWG export; the line stops at the base
+of a closed or filled head.
+
+**Line types:** besides the built-in solid, dashed, dash-dot, dotted and dash-dot-dot
+lines a project has a **line-type table** (Layers pane, *Line types*; command line / MCP:
+`list_line_types`, `set_line_type`, `remove_line_type`). An entry has a pattern in mm
+(above 0 a stroke, below 0 a gap, 0 a dot, e.g. `6 -1.2 0.4 -1.2`), a pattern length that
+stretches it, a colour index (AutoCAD colour 1 to 255) for the lines without a colour of
+their own, and a projection: anew at every corner or continuous along the whole outline
+(curves always run on). A shape takes a line type and its own pattern length in its
+properties (*Line type*, *Pattern length*; `set_shape_line_type`), a layer in the Layers
+pane (`set_layer_line_type`). The patterns are drawn as strokes, alike on screen and in the
+PDF, SVG and DXF / DWG export. Projects without the table are written as before; older
+versions draw such a line dashed.
+
+**Segment table:** the properties of a line, polyline, polygon, spline, rectangle, circle,
+ellipse, arc or sector list its points with their coordinates (from the base point of the
+page when one is set) and the straight segments between them with their length and angle,
+all typed: a typed length or angle moves the end point of its segment, the middle moves the
+whole shape, a corner of a rectangle keeps the opposite corner. Points of polylines,
+polygons and splines are inserted in the middle of a segment and removed there. Arcs and
+sectors take a typed *Start angle* and *End angle*; angles count counter-clockwise from 0
+pointing right. Command line / MCP: `get_shape_segments`, `set_shape_point`,
+`set_shape_segment`, `set_arc_angles`, `insert_shape_point` and `remove_shape_point`.
 
 A selected item shows **grips** that change its size or shape while dragged, on the
 grid: the corners and edge middles of rectangles, ellipses, structure boxes and device
@@ -476,6 +507,17 @@ connection points of a four-pole breaker the same side, and 1, 3, 5 and 7 stay i
 row where something would push one of them aside otherwise. The side turns and mirrors
 with every placed symbol; texts or wires in the way still move a designation, and a side
 chosen on a placed symbol comes first. Command: `set_pin_designation_side`.
+
+Every connection point of a placed function has a stable id that it keeps when the symbol
+is replaced by another one, when its library symbol gains or loses connection points and
+when the project is saved and opened again (a library symbol keeps each point on the pin of
+its designation); a point the new symbol lacks is dropped, a replacement of the symbol
+reports it, and its id is never given again. A point also carries logic attributes: its
+designation, a description, its type (electrical, fluid or internal, from the symbol), the
+signal and potential type, the direction (in, out, both, none), the termination, how many
+connections it takes, the jumper kinds it accepts, potential transfer and the fluid port
+type. Formats read them as properties of `connection_points` (for example `id` or
+`direction`). Commands: `list_points`, `set_point_property`, `reset_point_property`.
 
 Placed automatically, the tag block sits left of a vertical symbol and above a
 horizontal one. Where it would run into a neighbouring symbol there, it goes on the

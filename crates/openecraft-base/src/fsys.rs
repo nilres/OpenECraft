@@ -8,6 +8,7 @@
 
 use std::collections::BTreeMap;
 use std::fmt;
+use std::ops::Bound;
 use std::io::{self, ErrorKind};
 use std::path::{Component, Path, PathBuf};
 use std::hash::{BuildHasher, Hasher};
@@ -100,6 +101,14 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
     /// there is no other program, so nothing is held.
     fn hold(&self, _path: &Path) -> io::Result<Box<dyn Send>> {
         Ok(Box::new(()))
+    }
+
+    /// Whether another holder has the lock of the operating system on the file `path`
+    /// ([`FileSystem::hold`]) now; false for a file that is missing. Asks without waiting
+    /// and makes nothing; a file that cannot be opened counts as held. In memory there is
+    /// no other program, so nothing is held.
+    fn is_held(&self, _path: &Path) -> bool {
+        false
     }
 
     /// A number no other program using this file system draws, for the line of a
@@ -327,6 +336,13 @@ impl FileSystem for Native {
         Ok(Box::new(file))
     }
 
+    fn is_held(&self, path: &Path) -> bool {
+        match std::fs::File::open(path) {
+            Ok(file) => file.try_lock().is_err(),
+            Err(e) => e.kind() != ErrorKind::NotFound,
+        }
+    }
+
     /// A folder as far as the system can: Windows opens none as a file (its renames are
     /// flushed with the files), and some file systems refuse it ([`flush_unsupported`]).
     fn flush(&self, path: &Path) -> io::Result<()> {
@@ -505,6 +521,12 @@ fn resolve(nodes: &BTreeMap<PathBuf, Node>, path: &Path) -> Option<PathBuf> {
     None
 }
 
+/// The nodes inside `dir`, at any depth: they follow it in the order of paths, which compares
+/// component by component, so a range finds them without going through the others.
+fn under<'a>(nodes: &'a BTreeMap<PathBuf, Node>, dir: &'a Path) -> impl Iterator<Item = (&'a PathBuf, &'a Node)> {
+    nodes.range::<Path, _>((Bound::Excluded(dir), Bound::Unbounded)).take_while(move |(p, _)| p.starts_with(dir))
+}
+
 fn dir_exists(nodes: &BTreeMap<PathBuf, Node>, dir: &Path) -> bool {
     is_root(dir) && !nodes.contains_key(dir) || matches!(nodes.get(dir), Some(Node::Dir))
 }
@@ -555,6 +577,23 @@ impl FileSystem for MemoryFs {
         self.with(|nodes, clock| put(nodes, clock, self.step, path, bytes))
     }
 
+    /// Extends the file in place: the file is not read and written whole for each piece.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        self.writes.fetch_add(1, Ordering::Relaxed);
+        self.with(|nodes, clock| {
+            let at = resolve(nodes, path).ok_or_else(|| not_found(path))?;
+            match nodes.get_mut(&at) {
+                Some(Node::File { bytes: old, modified }) => {
+                    *clock += 1;
+                    Arc::make_mut(old).extend_from_slice(bytes);
+                    *modified = Some(time_of(*clock, self.step));
+                    Ok(())
+                }
+                _ => put(nodes, clock, self.step, path, bytes),
+            }
+        })
+    }
+
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
         self.with(|nodes, clock| {
             if nodes.contains_key(path) {
@@ -580,7 +619,7 @@ impl FileSystem for MemoryFs {
             if to.starts_with(from) {
                 return Err(io::Error::new(ErrorKind::InvalidInput, format!("{}: is inside {}", to.display(), from.display())));
             }
-            let moved: Vec<PathBuf> = nodes.keys().filter(|p| p.starts_with(from)).cloned().collect();
+            let moved: Vec<PathBuf> = nodes.get_key_value(from).into_iter().chain(under(nodes, from)).map(|(p, _)| p.clone()).collect();
             for old in moved {
                 let node = nodes.remove(&old).expect("listed");
                 let rest = old.strip_prefix(from).expect("under from");
@@ -607,7 +646,7 @@ impl FileSystem for MemoryFs {
             if !matches!(nodes.get(path), Some(Node::Dir)) {
                 return Err(not_found(path));
             }
-            if nodes.keys().any(|p| p != path && p.starts_with(path)) {
+            if under(nodes, path).next().is_some() {
                 return Err(io::Error::other(format!("{}: folder not empty", path.display())));
             }
             nodes.remove(path);
@@ -637,8 +676,7 @@ impl FileSystem for MemoryFs {
             if !dir_exists(nodes, dir) {
                 return Err(not_found(dir));
             }
-            Ok(nodes
-                .iter()
+            Ok(under(nodes, dir)
                 .filter(|(p, _)| p.parent() == Some(dir))
                 .map(|(p, n)| Entry { name: p.file_name().map(|f| f.to_string_lossy().into_owned()).unwrap_or_default(), path: p.clone(), stat: stat_node(n) })
                 .collect())

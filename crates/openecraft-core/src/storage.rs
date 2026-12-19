@@ -32,10 +32,12 @@ pub mod canonical;
 pub mod file_check;
 pub mod folder;
 pub mod graphics;
+pub mod indexes;
 pub mod library;
 pub mod merge;
 pub mod part_file;
 pub mod sections;
+pub mod snapshots;
 pub mod stamps;
 
 pub use canonical::canonical;
@@ -44,7 +46,7 @@ use crate::archive::{self, Conversion};
 use crate::document::{base64_encode, Document};
 use crate::model::document::{with_reader, with_writer};
 use crate::model::structure_refs::{self, Rows};
-use crate::model::{Page, Project};
+use crate::model::{FileFormat, Page, Project};
 use crate::objectid;
 use graphics::Graphics;
 use openecraft_i18n::{tr, tr_fmt};
@@ -346,12 +348,13 @@ pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
 }
 
 /// The file format an index names (none: it cannot be read).
-pub fn index_format(index: &[u8]) -> Option<u32> {
+pub fn index_format(index: &[u8]) -> Option<FileFormat> {
     head(Some(index)).map(|(_, format)| format)
 }
 
-/// The layout and the format an index names (none: it cannot be read).
-fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
+/// The layout and the format an index names (none: it cannot be read). A `format` that
+/// names no format counts as newer than every one.
+fn head(index: Option<&[u8]>) -> Option<(u32, FileFormat)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct Head {
@@ -361,10 +364,11 @@ fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]
     #[serde(default)]
     struct HeadProject {
-        format: u32,
+        format: Option<serde_json::Value>,
     }
     let head = index.and_then(|bytes| serde_json::from_slice::<Head>(bytes).ok())?;
-    Some((head.layout, head.project.format))
+    let format = head.project.format.map_or(FileFormat::default(), |f| crate::model::file_format::of_value(&f).unwrap_or(FileFormat::from(u32::MAX)));
+    Some((head.layout, format))
 }
 
 /// The files of the project.
@@ -605,25 +609,20 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
                         kept.pages.extend([name, drawn]);
                     } else {
                         // Each file of the page is written only if its side changed.
-                        let gfx = Graphics::of(pg)?;
                         if was.is_some_and(|was| graphics::engineering_eq(pg, was) && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg))) {
                             kept.pages.insert(name);
                         } else {
                             files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
                         }
-                        match gfx {
-                            // Graphics on disk stay as their file is (none until pages load on demand).
-                            None => {
-                                kept.pages.insert(drawn);
-                            }
-                            Some(gfx) if was.and_then(|was| Graphics::of(was).ok().flatten()).is_some_and(|was| was == gfx) => {
-                                kept.pages.insert(drawn);
-                            }
+                        // Graphics on disk stay as their file is, as do unchanged ones; a drawing on
+                        // disk is read for the file and not kept loaded (`graphics::file_of`).
+                        if pg.graphics_stay() || was.is_some_and(|was| graphics::same_drawing(pg, was).unwrap_or(false)) {
+                            kept.pages.insert(drawn);
+                        } else if pg.has_graphics() || was.is_some() {
                             // A page that had drawn content keeps its file ([`graphics::stay`]).
-                            Some(gfx) if pg.has_graphics() || was.is_some() => {
-                                files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
+                            if let Some(gfx) = graphics::file_of(pg)? {
+                                files.insert(drawn, gfx);
                             }
-                            Some(_) => {}
                         }
                     }
                     index.pages.push(pg.id.to_string());
@@ -863,6 +862,31 @@ impl<'a> Serializer for Capture<'a> {
 
 /// The project of the files written by [`split`].
 pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
+    let (text, embedded) = crate::phases::time("join", || join_text(files))?;
+    let missing = Rc::new(RefCell::new(None::<String>));
+    let (content, noted) = (embedded.clone(), missing.clone());
+    let reader = move |stored: &str| {
+        let path = stored.strip_prefix(FILE_REF)?;
+        let data = content.borrow().get(path).cloned();
+        if data.is_none() {
+            noted.borrow_mut().get_or_insert_with(|| path.to_string());
+        }
+        data
+    };
+    let (prj, conv) = crate::phases::time("convert", || with_reader(Box::new(reader), || archive::convert(&text)))?;
+    let missing = missing.borrow_mut().take();
+    match missing {
+        Some(path) => Err(missing_file(&path)),
+        None => Ok((prj, conv)),
+    }
+}
+
+/// The embedded files of a project, encoded, by their paths (`files/<hash>.<ext>`).
+type Embedded = Rc<RefCell<BTreeMap<String, Shared<String>>>>;
+
+/// The JSON text of the whole project of the split files `files` and the embedded files it
+/// names, encoded, by their paths.
+fn join_text(files: &Files) -> Result<(String, Embedded), String> {
     let index: Index = parse(files, INDEX)?;
     check_layout(index.layout)?;
     let mut project = index.project;
@@ -872,8 +896,7 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
     join_data(files, &mut project)?;
     // Embedded files are read wherever the project holds one; a file used several
     // times is decoded once and shared.
-    let embedded: Rc<RefCell<BTreeMap<String, Shared<String>>>> = Rc::default();
-    let missing = Rc::new(RefCell::new(None::<String>));
+    let embedded: Embedded = Rc::default();
     // The reader must own what it reads from: the files the project names are
     // encoded before, found by their names in the JSON files.
     for (_, content) in files.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
@@ -886,21 +909,7 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
         }
     }
     let text = serde_json::to_string(&project).map_err(unwritable)?;
-    let (content, noted) = (embedded.clone(), missing.clone());
-    let reader = move |stored: &str| {
-        let path = stored.strip_prefix(FILE_REF)?;
-        let data = content.borrow().get(path).cloned();
-        if data.is_none() {
-            noted.borrow_mut().get_or_insert_with(|| path.to_string());
-        }
-        data
-    };
-    let (prj, conv) = with_reader(Box::new(reader), || archive::convert(&text))?;
-    let missing = missing.borrow_mut().take();
-    match missing {
-        Some(path) => Err(missing_file(&path)),
-        None => Ok((prj, conv)),
-    }
+    Ok((text, embedded))
 }
 
 /// The fields of the project stored apart in `data/` put into `project`, the fields of the index.
@@ -1045,7 +1054,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
     }
     out.pages = pages;
     // The working copy goes on as the client it is, after the ids of its client it now holds.
-    (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor);
+    (out.client, out.next_id, out.id_floor) = (prj.client, prj.next_id, prj.id_floor.clone());
     // Client 0 (a subproject) keeps its counter in the files: one another program raised stays.
     if prj.client == 0 && theirs(NEXT_ID) {
         out.next_id = out.next_id.max(from.next_id);

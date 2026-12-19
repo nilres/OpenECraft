@@ -361,7 +361,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
         let three_point = places.iter().filter(|p| p.mounting == Some(MeterMounting::ThreePoint)).count();
         let need = if rq.main_switch_every_meter == Some(true) { n } else if rq.main_switch_three_point == Some(true) { three_point } else { 0 };
-        let switches = devices.iter().filter(|(_, p)| has(p, FnKind::Disconnector3) && cabinet::current(p) <= 125.0).count();
+        let switches = devices.iter().filter(|(_, p)| (has(p, FnKind::Disconnector3) || has(p, FnKind::Disconnector4)) && cabinet::current(p) <= 125.0).count();
         if switches < need {
             out.push(crate::issue!(Severity::Error, None, "{} meter places need a main switch after the meter, there are {} ({})", need, switches, name));
         }

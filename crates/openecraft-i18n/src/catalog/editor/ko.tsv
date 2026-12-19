@@ -10,8 +10,6 @@
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
 (no category)	(범주 없음)
-(no part)	(부품 없음)
-(none)	(없음)
 (project default)	(프로젝트 기본값)
 (repairable)	(복구 가능)
 (set, type to replace)	(설정됨, 입력하여 바꾸기)
@@ -57,6 +55,7 @@
 1 symbol of the plugins added to the project library	플러그인 심볼 1개를 프로젝트 라이브러리에 추가했습니다
 1 window	창 1개
 1. File › New creates a project (or open the demo from the welcome page).	1. 파일 › 새로 만들기로 프로젝트를 만듭니다(또는 시작 페이지에서 데모를 엽니다).
+2D and 3D environment	2D 및 3D 환경
 3D macro	3D 매크로
 3D macro {} inserted	3D 매크로 {} 삽입됨
 3D macro {} saved	3D 매크로 {} 저장됨
@@ -261,6 +260,8 @@ Archive project…	프로젝트 아카이브…
 Arms	가지
 Arrange	배치
 Array	어레이
+Arrow at the end	끝 화살표
+Arrow at the start	시작 화살표
 As a click on the page: a switch changes over, a push button is pressed for a moment	페이지에서 클릭한 것과 같음: 스위치는 전환되고 푸시 버튼은 잠시 누른 상태가 됩니다
 As defined by the check	검사에서 정의한 대로
 As set all year	연중 설정대로
@@ -363,6 +364,7 @@ Building {} at x {} m, z {} m	건물 {} 위치 x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	건물 {} 위치 x {} m, z {} m, {}° 회전
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	건물 {} 위치 x {} m, z {} m, {}° 회전: 부지 경계 밖에 있습니다
 Built-in frames cannot be changed; copy one to adapt it.	기본 제공 프레임은 변경할 수 없습니다. 수정하려면 복사하세요.
+Built-in style	기본 제공 스타일
 Built-in title blocks are read only – use “Copy as new” to make your own.	기본 제공 표제란은 읽기 전용입니다. 고유 표제란을 만들려면 “새로 복사”를 사용하세요.
 Bundle Ø	번들 Ø
 Bus	버스
@@ -532,6 +534,7 @@ Close page tab	페이지 탭 닫기
 Close project	프로젝트 닫기
 Close shared project	공유 프로젝트 닫기
 Closed / filled	닫힘 / 채움
+Closed arrow	닫힌 화살표
 Closed curve	닫힌 곡선
 Closed {} on the project server	프로젝트 서버에서 {} 닫힘
 Closes OpenECraft, installs the downloaded update and starts it again	OpenECraft를 닫고 다운로드한 업데이트를 설치한 후 다시 시작합니다
@@ -1029,7 +1032,6 @@ Favorite	즐겨찾기
 Favorites (JSON)	즐겨찾기 (JSON)
 Field	필드
 Field (name, description, company, creator, date, revision) or project property	필드(name, description, company, creator, date, revision) 또는 프로젝트 속성
-Field cables	필드 케이블
 Field length	필드 길이
 Field of luminaires	조명기구 배열
 Field widths and rows of meter and distribution cabinets	계량기함과 분전반의 열 폭과 단 수
@@ -1043,6 +1045,7 @@ File {}	파일 {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CSV, JSON, KiCad, FreeCAD)
 Fill	채우기
 Filled	채움
+Filled arrow	채운 화살표
 Filter connections…	연결 필터…
 Filter…	필터…
 Find	찾기
@@ -1380,9 +1383,11 @@ Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
 Keep the luminaires on the ceiling	천장의 조명기구를 유지
+Keep the values	값 유지
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
+Kept in the settings file of the user and used by every project.	사용자의 설정 파일에 저장되며 모든 프로젝트에서 사용됩니다.
 Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
 Key tips of the ribbon	리본의 액세스 키
 Key: {}	키: {}
@@ -1406,6 +1411,7 @@ Large dot	큰 점
 Larger texts and buttons for a touch screen at the workbench	작업대 터치스크린을 위한 더 큰 글자와 버튼
 Largest	최대
 Largest mesh	최대 메시
+Last released revision	마지막으로 릴리스된 리비전
 Last save confirmed by the project server: {}	프로젝트 서버가 확인한 마지막 저장: {}
 Last {} s	최근 {} s
 Later in the order of the pages	페이지 순서에서 뒤로
@@ -1537,6 +1543,7 @@ Marker material	마커 재질
 Marking…	마킹…
 Marks of items that no longer exist	더 이상 존재하지 않는 항목의 표시
 Marks of wires that no longer exist	더 이상 없는 전선의 표시
+Marks since	표시 기준
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	사용 중인 창을 여는 페이지가 가는 주 작업 창으로 표시합니다. 창의 창을 표시하면 새 창에서 페이지도 페이지를 그 창으로 보냅니다
 Markup	마크업
 Markup on this page	이 페이지의 마크업
@@ -1640,6 +1647,8 @@ Name the inspector in the report data first.	먼저 보고서 데이터에 검�
 Name, parameters, formulas and page conditions of the project as a template	템플릿으로서 프로젝트의 이름, 매개 변수, 수식 및 페이지 조건
 Name; Data Type; Logical Address; Comment – for PLC programming tools	이름; 데이터 유형; 논리 주소; 주석 – PLC 프로그래밍 도구용
 Named copy of this form, for report blocks	보고서 블록용으로 이 양식에 이름을 지정한 복사본
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	이름: letter(식별 문자), n(카운터), page, column 및 row(장치가 배치되는 위치)를 &로 연결; pad_digits(page, 2)는 페이지 9를 09로 씁니다. n이 없으면 같은 위치의 두 번째 장치는 .2를 받습니다.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
 Neutral exchange file…	중립 교환 파일…
 New	새로 만들기
@@ -1713,6 +1722,7 @@ Next wire	다음 전선
 No PLC cards in the project.	프로젝트에 PLC 카드가 없습니다.
 No PLC inputs / outputs placed.	배치된 PLC 입력 / 출력이 없습니다.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	부속품이 없습니다. 글랜드, 커넥터, 차폐 클램프 등은 부품 목록에 포함되며 케이블과 대조하여 검사됩니다.
+No arrow	화살표 없음
 No blind	블라인드 없음
 No blinds	블라인드 없음
 No bus systems.	버스 시스템이 없습니다.
@@ -1721,6 +1731,7 @@ No cable passage to {}: wires to it are not routed	{}(으)로의 케이블 통�
 No cables defined.	정의된 케이블이 없습니다.
 No cables yet. Draw a cable definition across wires or add a cable.	아직 케이블이 없습니다. 전선을 가로질러 케이블 정의를 그리거나 케이블을 추가하세요.
 No change requests yet.	아직 변경 요청이 없습니다.
+No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
 No changes since the last revision.	마지막 개정 이후 변경 내용이 없습니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.
@@ -1853,6 +1864,7 @@ Only while the messages are of an earlier state and the project as it is now is 
 Open a specific project	특정 프로젝트 열기
 Open and save shared projects, lock pages	공유 프로젝트 열기 및 저장, 페이지 잠금
 Open archive…	아카이브 열기…
+Open arrow	열린 화살표
 Open as project	프로젝트로 열기
 Open cable ducts	케이블 덕트 열기
 Open demo project	데모 프로젝트 열기
@@ -2077,7 +2089,6 @@ Placed: not connected to the mains, so not into the schematic	배치됨: 전원�
 Placeholders	자리 표시자
 Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자가 채워집니다(예: {project}와 {page}가 포함된 링크)
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	자리 표시자: {letter} 식별 문자, {n} 카운터, {page} 페이지, {column} / {row} 주 기능의 위치
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	배치 스키마
@@ -2354,6 +2365,7 @@ Review	검토
 Review ({})	검토({})
 Revision marks	개정 표시
 Revision overview	개정 개요
+Revision style	리비전 스타일
 Revision {} approved by {}	개정 {0}이(가) {1}에 의해 승인됨
 Revision {} created	개정 {} 만들어짐
 Revision {} rejected by {}	개정 {0}이(가) {1}에 의해 거부됨
@@ -2482,6 +2494,8 @@ Saving the project access…	프로젝트 액세스를 저장하는 중…
 Saving the properties of {}…	{}의 속성을 저장하는 중…
 Saving to the project server…	프로젝트 서버에 저장 중…
 Scale 1 :	배율 1 :
+Scale and round to 0.1 mm	배율 조정 후 0.1 mm로 반올림
+Scale to keep the printed height	인쇄 높이를 유지하도록 배율 조정
 Schematic crosshair	회로도 십자선
 Scheme	스키마
 Scheme name	스키마 이름
@@ -2854,6 +2868,7 @@ The assistant uses the AI service you connect, with your own key. Keys are kept 
 The assistant wants to change the project: {}	어시스턴트가 프로젝트를 변경하려고 합니다: {}
 The band of 500 mm around the task area, as far as it lies in the room	작업 영역 둘레 500 mm 띠, 방 안에 있는 만큼
 The baselines changed meanwhile	그동안 기준선이 변경되었습니다
+The browser keeps no settings file: the environment keeps the program default.	브라우저에는 설정 파일이 없습니다. 환경은 프로그램 기본값을 유지합니다.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	브라우저는 설정 파일을 보관하지 않습니다: 이름과 최근 프로젝트는 프로그램 기본값을 유지하고, 실행 취소 단계 수는 프로젝트 또는 프로그램 기본값에서 가져옵니다.
 The change request is gone	변경 요청이 더 이상 없습니다
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
@@ -3082,6 +3097,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	시뮬레이션 상태의 이 페이지(SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	이 프로젝트 폴더는 {}의 복사본으로 보입니다. 새 프로젝트 ID를 부여할까요?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	이 프로젝트는 텍스트 크기가 대문자 높이(ISO 3098)가 되기 전에 만든 것입니다. 이제 텍스트가 약 11 % 더 크게 인쇄됩니다. 텍스트 크기 처리 방법을 선택하십시오.
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	이 창에는 여러 프로젝트의 창이 표시됩니다: 프로젝트를 기본 창이나 프로젝트의 창에 놓으세요
@@ -3423,6 +3439,7 @@ not translated into {}	{}(으)로 번역되지 않음
 only here: taking over removes it	여기에만 있음: 가져오면 제거됨
 only there: taking over adds it	저기에만 있음: 가져오면 추가됨
 own class	자체 클래스
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2)는 페이지 9를 09로, pad(n, 3)는 카운터를 세 자리로 씁니다.
 part number	부품 번호
 part {} not found	부품 {}을(를) 찾을 수 없음
 per designation (&EFS/1 and &EMA/1)	식별자별(&EFS/1 및 &EMA/1)

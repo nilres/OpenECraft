@@ -2,6 +2,7 @@
 (all)	(toate)
 (no entries)	(nicio intrare)
 (no structure)	(fără structură)
+(none)	(niciunul)
 (optional)	(opțional)
 --json needs a JSON object	--json necesită un obiect JSON
 3D	3D
@@ -78,6 +79,7 @@ Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
+Centimetre	Centimetru
 Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
@@ -164,6 +166,7 @@ Daylight factor	Factor de lumină naturală
 Default value	Valoare implicită
 Degree of protection	Grad de protecție
 Delete	Ștergere
+Density	Densitate
 Deny	Refuzare
 Depth	Adâncime
 Descending	Descrescător
@@ -229,6 +232,7 @@ Face	Față
 Failed	Eșuat
 Fastening	Fixare
 Favorites	Favorite
+Field cables	Cabluri de câmp
 Field wiring	Cablare de câmp
 File	Fișier
 Files	Fișiere
@@ -289,6 +293,7 @@ Illuminance of the walls	Iluminarea pereților
 Image	Imagine
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importă o configurație hardware PLC din AutomationML (de ex. exportată din TIA Portal): stații, module, adrese, subrețele, conexiuni de porturi și comentarii ale variabilelor
+Inch	Țol
 Incomplete	Incomplet
 Input	Intrare
 Insert after this page (default: at the end)	Inserare după această pagină (implicit: la sfârșit)
@@ -387,6 +392,8 @@ Measured at the origin	Măsurat la origine
 Median {} %	Mediană {} %
 Medium	Mediu
 Metal carriers meeting at a node are connected	Suporturile metalice de cabluri care se întâlnesc într-un nod sunt conectate
+Metre	Metru
+Millimetre	Milimetru
 Minimum digits of the counter (leading zeros)	Numărul minim de cifre al contorului (zerouri la început)
 Missing parameter: {}	Parametru lipsă: {}
 Missing value for --{}	Valoare lipsă pentru --{}
@@ -408,11 +415,9 @@ NC contact	Contact normal închis
 NO contact	Contact normal deschis
 Name	Nume
 Name (default: the name of the file)	Nume (implicit: numele fișierului)
-Name of the block	Numele blocului
 Name of the copy	Numele copiei
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
-Name of the scheme	Numele schemei
 Name of the template	Numele șablonului
 Net	Rețea
 Never	Niciodată
@@ -437,6 +442,7 @@ No item with id {}	Niciun element cu ID-ul {}
 No item {}	Niciun element {}
 No items to save in {}	Niciun element de salvat în {}
 No labeling scheme named {}	Nicio schemă de marcare cu numele {}
+No layer {}	Niciun strat {}
 No machine {}	Nu există mașina {}
 No macro named {}	Niciun macro cu numele {}
 No observer {}	Niciun observator {}
@@ -502,7 +508,6 @@ OK	OK
 Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
-Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
 Open the dialogs again that were open at exit in the reopened project	Redeschide în proiectul redeschis dialogurile deschise la ieșire
 OpenECraft	OpenECraft
@@ -832,7 +837,6 @@ The reference drawing {} has no linked file	Desenul de referință {} nu are fi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punctul de referință al terenului nu are latitudine și longitudine: soarele nu poate fi poziționat
 The required values are not reached	Valorile necesare nu sunt atinse
 The required values are reached	Valorile necesare sunt atinse
-The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
 The scheme needs a name	Schema necesită un nume
 The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
@@ -876,7 +880,6 @@ Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
-Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
@@ -885,6 +888,7 @@ Unknown segment: {}	Segment necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
+Unknown view: {}	Vizualizare necunoscută: {}
 Update	Actualizare
 Upload	Încărcare
 Uploading {}…	Se încarcă {}…
@@ -909,6 +913,7 @@ Warning	Avertisment
 Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
+Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Window	Fereastră

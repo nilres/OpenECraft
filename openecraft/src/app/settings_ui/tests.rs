@@ -316,18 +316,133 @@ fn drawn_texts(output: &egui::FullOutput) -> String {
 fn the_general_page_shows_the_eplan_symbol_library_folder_and_removes_it() {
     let ctx = Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.settings.open_at(Node::General);
     let dir = std::path::PathBuf::from("eplan-symbols");
     app.set_master_data(Some(dir.clone()));
-    let mut texts = String::new();
-    for n in 0..3 {
-        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 900.0))), time: Some(f64::from(n) * 0.1), ..Default::default() };
-        let output = ctx.run_ui(input, |ui| app.settings_window(ui.ctx()));
-        texts = drawn_texts(&output);
-        output.drop_without_applying_deltas();
-    }
-    assert!(texts.contains(&tr("EPLAN symbol libraries")), "{texts}");
+    // The card of the general page, drawn alone: the page may be taller than the dialog.
+    let output = ctx.run_ui(RawInput::default(), |ui| {
+        egui::CentralPanel::default().show(ui, |ui| app.master_data_setting(ui));
+    });
+    let texts = drawn_texts(&output);
+    output.drop_without_applying_deltas();
+    assert!(texts.contains(tr("EPLAN symbol libraries")), "{texts}");
     assert!(texts.contains(&tr_fmt!("EPLAN master data: {}", dir.display())), "{texts}");
     app.choose_master_data(false);
     assert_eq!(app.master_data_dir(), None);
+}
+
+#[test]
+fn the_environment_page_shows_the_settings_and_writes_what_waits_when_it_is_left() {
+    use openecraft_core::settings::{with_levels, HANDLE_SIZE, NEW_OBJECT_COLOR, SELECTION_COLOR};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Environment);
+    let frame = |app: &mut App| ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    with_levels(user_levels(&[(HANDLE_SIZE, "12"), (SELECTION_COLOR, "#00ff00")]), || frame(&mut app));
+    assert_eq!(app.settings.node, Node::Environment);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
+    // A colour being chosen stays while its picker is open, and is written when the page
+    // is left.
+    app.settings.coloring = Some((NEW_OBJECT_COLOR, [1, 2, 3]));
+    app.settings.identity = Some("J. Doe".into());
+    egui::Popup::open_id(&ctx, egui::Id::unique("a picker"));
+    frame(&mut app);
+    assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [("project.identity".to_string(), "J. Doe".to_string())], "the name of the General page");
+    app.settings.node = Node::Appearance;
+    frame(&mut app);
+    let written = WRITTEN.with(|w| w.borrow().clone());
+    assert_eq!(written[1..], [(NEW_OBJECT_COLOR.to_string(), "#010203".to_string())]);
+}
+
+#[test]
+fn the_paths_page_shows_the_settings_and_writes_a_typed_folder_when_it_is_left() {
+    use openecraft_core::settings::{with_levels, AUTO_BACKUP, PART_CATEGORIES, PROJECTS_FOLDER};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Paths);
+    let frame = |app: &mut App| ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    with_levels(user_levels(&[(PART_CATEGORIES, "Mechanics"), (AUTO_BACKUP, "true")]), || frame(&mut app));
+    assert_eq!(app.settings.node, Node::Paths);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
+    // A folder being typed stays while the page is shown and is written when it is left.
+    app.settings.typing = Some((PROJECTS_FOLDER, " C:/Projects ".into()));
+    frame(&mut app);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()));
+    app.settings.node = Node::Appearance;
+    frame(&mut app);
+    assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [(PROJECTS_FOLDER.to_string(), "C:/Projects".to_string())]);
+    assert_eq!(app.settings.typing, None);
+}
+
+/// A frame of the settings dialog with `events`; the widgets it showed (accesskit): role
+/// and centre.
+fn accessible_frame(app: &mut App, ctx: &Context, events: Vec<egui::Event>) -> Vec<(egui::Role, Pos2)> {
+    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 1000.0))), events, ..Default::default() };
+    let mut out = ctx.run_ui(input, |ui| app.settings_window(ui.ctx()));
+    out.textures_delta.clear();
+    out.platform_output.accesskit_update.iter().flat_map(|u| u.nodes.iter()).filter_map(|(_, n)| n.bounds().map(|b| (n.role(), Pos2::new(((b.x0 + b.x1) / 2.0) as f32, ((b.y0 + b.y1) / 2.0) as f32)))).collect()
+}
+
+/// The `n`th widget of `role` on the settings dialog as it settled, top to bottom.
+fn locate(app: &mut App, ctx: &Context, role: egui::Role, n: usize) -> Pos2 {
+    for _ in 0..6 {
+        accessible_frame(app, ctx, Vec::new());
+    }
+    let nodes = accessible_frame(app, ctx, Vec::new());
+    let mut nodes: Vec<_> = nodes.into_iter().filter(|(r, _)| *r == role).map(|(_, p)| p).collect();
+    nodes.sort_by(|a, b| a.y.total_cmp(&b.y));
+    *nodes.get(n).unwrap_or_else(|| panic!("{role:?} {n} on the page"))
+}
+
+/// A click of the primary button at `pos`, pressed and released in two frames.
+fn click(app: &mut App, ctx: &Context, pos: Pos2) {
+    for pressed in [true, false] {
+        accessible_frame(app, ctx, vec![egui::Event::PointerMoved(pos), egui::Event::PointerButton { pos, button: egui::PointerButton::Primary, pressed, modifiers: Default::default() }]);
+    }
+}
+
+#[test]
+fn a_click_on_another_control_of_the_paths_page_keeps_the_text_typed() {
+    use openecraft_core::settings::{with_levels, AUTO_BACKUP, PART_CATEGORIES};
+    use egui::Role;
+    let ctx = Context::default();
+    ctx.enable_accesskit();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Paths);
+    with_levels(user_levels(&[]), || {
+        // The category tree typed, then the backup clicked without leaving the field: the
+        // click takes the focus in the same frame.
+        WRITTEN.with(|w| w.borrow_mut().clear());
+        let categories = locate(&mut app, &ctx, Role::MultilineTextInput, 0);
+        click(&mut app, &ctx, categories);
+        accessible_frame(&mut app, &ctx, vec![egui::Event::Text("Mechanics".into())]);
+        assert_eq!(app.settings.typing, Some((PART_CATEGORIES, "Mechanics".to_string())));
+        let checkbox = locate(&mut app, &ctx, Role::CheckBox, 0);
+        click(&mut app, &ctx, checkbox);
+        let written = WRITTEN.with(|w| w.borrow().clone());
+        assert!(written.contains(&(PART_CATEGORIES.to_string(), "Mechanics".to_string())), "{written:?}");
+        assert!(written.iter().any(|(k, _)| k == AUTO_BACKUP), "{written:?}");
+    });
+}
+
+#[test]
+fn the_import_page_shows_the_settings_of_3d_data_with_a_text_for_every_choice() {
+    use openecraft_core::settings::{def, with_levels, IMPORT, IMPORT_UP_AXIS};
+    for key in IMPORT {
+        for choice in &def(key).unwrap().choices {
+            assert!(!import_choice_text(choice).is_empty(), "{key}: {choice}");
+        }
+    }
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    WRITTEN.with(|w| w.borrow_mut().clear());
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::Import);
+    with_levels(user_levels(&[(IMPORT_UP_AXIS, "z")]), || ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas());
+    assert_eq!(app.settings.node, Node::Import);
+    assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
 }

@@ -1084,6 +1084,10 @@ fn the_3d_scene_is_built_again_only_when_what_it_shows_changes() {
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     let selected = id(&ui);
     assert_ne!(selected, built);
+    ui.linked.insert(item + 1);
+    room_shapes(&mut ui, &mut prj, &an, 1.5);
+    assert_ne!(id(&ui), selected);
+    let selected = id(&ui);
     ui.hide_ceiling = true;
     room_shapes(&mut ui, &mut prj, &an, 1.5);
     assert_ne!(id(&ui), selected);
@@ -2440,9 +2444,16 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     // A click on the rear wall in the 3D view.
     let e = &prj.layout.enclosures[ri];
     let w = panel::side(e, Face::Wall(0)).unwrap();
-    let mid = [(w.a[0] + w.b[0]) / 2.0 + w.normal[0] * 20.0, (w.a[1] + w.b[1]) / 2.0 + w.normal[1] * 20.0];
-    let q = panel::site_poses(&prj)[ri].apply([mid[0], 1000.0, mid[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    // A point a fraction `t` along the wall, `out` in front of it. Each socket gets a place
+    // of its own: the cable of one on top of another finds no way, and a search that
+    // finds none tries every way (minutes in a test build).
+    let at = |prj: &Project, t: f32, out: f32| {
+        let p = [w.a[0] + (w.b[0] - w.a[0]) * t + w.normal[0] * out, w.a[1] + (w.b[1] - w.a[1]) * t + w.normal[1] * out];
+        let q = panel::site_poses(prj)[ri].apply([p[0], 1000.0, p[1]]);
+        [q[0], q[2]]
+    };
+    let q = at(&prj, 0.5, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let it = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!((it.part.as_str(), it.face), ("GEN.SOCKET-F-UP", Face::Wall(0)));
     assert!(!it.tag.is_empty(), "{}", ui.status);
@@ -2452,7 +2463,8 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     assert!(ui.status.contains(&cable) && ui.status.contains(&from), "{}", ui.status);
     // Without a protective device it stays out of the schematic, and the status says so.
     ui.installation.breaker = Some(String::new());
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.3, 20.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let later = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert!(later.tag.is_empty());
     assert!(ui.status.contains("not in the schematic"), "{}", ui.status);
@@ -2461,11 +2473,13 @@ fn parts_placed_in_a_room_go_into_the_schematic_for_the_protective_device_chosen
     ui.put_into_schematic(&mut prj, &later.part, later.id);
     let tag = prj.layout.enclosures[ri].item(later.id).unwrap().tag.clone();
     assert!(!tag.is_empty() && openecraft_core::installation::feed_of(&prj, &tag).is_some(), "{}", ui.status);
+    let routing = Analysis::build(&prj).routing;
+    let unrouted: Vec<&str> = routing.problems.iter().filter(|p| p.level == openecraft_core::routing3d::Level::Error).map(|p| p.message.as_str()).collect();
+    assert!(unrouted.is_empty(), "the cables of both sockets are routed: {unrouted:?}");
     // A click on the surface of the wall itself, a hair outside the room: on the wall
     // inside, seen in the 3D view.
-    let edge = [(w.a[0] + w.b[0]) / 2.0 - w.normal[0] * 1.0, (w.a[1] + w.b[1]) / 2.0 - w.normal[1] * 1.0];
-    let q = panel::site_poses(&prj)[ri].apply([edge[0], 1000.0, edge[1]]);
-    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", [q[0], q[2]], None);
+    let q = at(&prj, 0.7, -1.0);
+    ui.place_in_room(&mut prj, ri, "GEN.SOCKET-F-UP", q, None);
     let on_wall = prj.layout.enclosures[ri].items.last().unwrap().clone();
     assert_eq!(on_wall.face, Face::Wall(0), "{}", ui.status);
     let an = Analysis::build(&prj);
@@ -3551,4 +3565,55 @@ fn a_link_of_one_device_is_drawn_in_3d_only_when_selected() {
     assert!(!picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));
     ui.selected_wire = Some((an.wiring[link].from.clone(), an.wiring[link].to.clone()));
     assert!(picked(&ui.scene_3d(&ctx, &prj, &an, k, &shown)));
+}
+
+fn user_levels(pairs: &[(&str, &str)]) -> openecraft_core::settings::Levels {
+    openecraft_core::settings::Levels { user: pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() }
+}
+
+#[test]
+fn the_3d_view_shows_the_axis_triad_unless_the_user_hides_it() {
+    use openecraft_core::settings::{with_levels, HIDE_AXIS_TRIAD};
+    let mut prj = Project::default();
+    prj.layout.enclosures.push(Enclosure { id: 1, ..Default::default() });
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let mut ui = PanelUi { view: View::ThreeD, ..Default::default() };
+    let ctx = egui::Context::default();
+    // The red line of the x axis drawn in a frame of the 3D view.
+    let mut x_axis = |prj: &mut Project| {
+        let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), predicted_dt: 1.0 / 60.0, ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui_| ui.view_3d(ui_, &mut openecraft_core::engine::CopyOnWrite::direct(prj), 0, &an));
+        out.textures_delta.clear();
+        out.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::LineSegment { stroke, .. } if stroke.color == Color32::from_rgb(215, 60, 55) && stroke.width == 2.0)).count()
+    };
+    assert_eq!(x_axis(&mut prj), 1);
+    with_levels(user_levels(&[(HIDE_AXIS_TRIAD, "true")]), || assert_eq!(x_axis(&mut prj), 0));
+}
+
+#[test]
+fn the_3d_view_paints_the_selection_and_the_highlight_in_the_colours_of_the_user() {
+    use openecraft_core::settings::{with_levels, HIGHLIGHT_COLOR};
+    with_levels(user_levels(&[(HIGHLIGHT_COLOR, "#00ff00")]), || {
+        assert_eq!(wire_look(WireColors::IEC, "BU", true, false, false).0, Color32::from_rgb(0, 255, 0), "the selected wire");
+    });
+    assert_eq!(wire_look(WireColors::IEC, "BU", true, false, false).0, WIRE_HIGHLIGHT);
+}
+
+#[test]
+fn the_3d_view_paints_the_selected_item_in_the_selection_colour_of_the_user() {
+    use openecraft_core::settings::{with_levels, SELECTION_COLOR};
+    let mut prj = Project::default();
+    let mut e = Enclosure { id: 1, ..Default::default() };
+    e.items.push(PanelItem { id: 5, kind: ItemKind::Device, x: 100.0, y: 100.0, w: 60.0, h: 60.0, d: 40.0, ..Default::default() });
+    prj.layout.enclosures.push(e);
+    let an = Analysis::build(&prj);
+    let mut ui = PanelUi::default();
+    ui.selection.insert(5);
+    let shown = ui.shown_3d(&prj, 0);
+    // The colours of the faces of the item, the same ui: a changed colour shows at once.
+    let mut colors = || ui.scene_3d(&egui::Context::default(), &prj, &an, 0, &shown).faces.iter().filter(|f| f.item == Some((0, 5))).map(|f| f.color).collect::<Vec<_>>();
+    let orange = colors();
+    assert!(!orange.is_empty() && orange.iter().all(|c| c.r() > c.b()), "{orange:?}");
+    let green = with_levels(user_levels(&[(SELECTION_COLOR, "#00ff00")]), &mut colors);
+    assert!(!green.is_empty() && green.iter().all(|c| c.g() > c.r() && c.g() > c.b()), "{green:?}");
 }

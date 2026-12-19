@@ -4,6 +4,8 @@ Regletas de bornes con bornes de varios niveles y accesorios, conectores, tarjet
 
 Un borne nuevo se añade con el número siguiente a la regleta del último borne colocado o seleccionado; sin él comienza con el número 1 una regleta nueva con el siguiente identificador libre (`-X2` cuando existe `-X1`), nombrada según el formato de los identificadores de dispositivo del proyecto.
 
+Con una **dirección de búsqueda** (Izquierda, Derecha, Arriba o Abajo), un borne nuevo se añade en cambio a la regleta del borne más cercano en esa dirección desde donde se coloca, y un contacto u otra función sin identificador propio toma el identificador del dispositivo más cercano con su letra; si no hay ninguno en esa dirección comienza una regleta o un dispositivo nuevo, y mientras cuelga del cursor muestra el identificador que tomará o `-X?`. El proyecto la fija con el ajuste *Dirección de búsqueda de la adopción de regleta y identificador* (`set_setting search_direction Left`, también en el nivel de la empresa, del puesto de trabajo o del usuario), una página la sustituye con la propiedad del mismo nombre (`set_properties` con `page.search_direction`; vacía: como el proyecto). Sin dirección de búsqueda, los bornes y los contactos se añaden como antes a la última regleta o dispositivo colocado.
+
 ## Editor de regletas de bornes
 
 Orden de los bornes (subir / bajar, ordenar; `move_terminal` coloca un borne delante de otro, y un borne nuevo ocupa su lugar entre sus vecinos según su designación), renumeración 1 … n,
@@ -50,9 +52,13 @@ comprobación notifica una designación con niveles de ambos sitios, un bloque c
 bornes en un nivel y un nivel en el archivo del proyecto que no es de 1 a 9 (cuenta como ningún nivel, igual
 que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente pertenece a la clave de un borne y une exactamente los bornes
 de sus claves, también en un mismo nivel de un bloque a otro; sigue a su borne a otro
-nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de
-bornes y en el campo *Nivel de borne*, una designación con niveles en sus símbolos recibe
-el nuevo nivel en el símbolo, cualquier otra por la regleta, como antes. La renumeración
+nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
+designación tiene también otro borne del esquema recibe el nuevo nivel en su propio
+símbolo, de modo que bornes colocados como `3`, `3`, `3` pasan a ser uno a uno los
+niveles de un bloque (una colocación adicional de un borne es el mismo borne); una
+designación con niveles en sus símbolos lo recibe en el símbolo de la fila, cualquier
+otra por la regleta, como antes. Una designación que toma su nivel de la regleta lo
+conserva allí: el nivel 1 lo quita primero. La renumeración
 y la copia de un bloque mantienen sus niveles bajo un mismo número, y la lista de
 revisiones nombra un nivel cambiado. Una regleta colocada entera en el plano de montaje
 toma la longitud de sus bloques tras un cambio de nivel (`set_terminal`, `set_properties`, `place_symbol`,
@@ -103,6 +109,14 @@ una puntera doble). El símbolo *Borna con cuatro puntos de conexión* tiene dos
 cada lado: un conductor en cada uno, el plano de bornas nombra los dos conductores de un
 lado.
 
+**Mismo número de hilo a ambos lados** (ventana de la regleta, `set_strip same_number=true`):
+los bornes de la regleta son bornes de paso para los números de hilo. Al numerar las
+conexiones, los hilos a ambos lados de un borne reciben un solo número, el del primero de
+ellos; un número puesto a mano en un lado lo toman los demás. Con *Un número por hilo
+(entre dos puntos de conexión)* un lado que continúa hacia otro hilo conserva sus propios
+números. La verificación *Cables y números de hilo* avisa cuando los lados llevan números
+distintos, p. ej. tras activar la opción y antes de volver a numerar las conexiones.
+
 Las **designaciones de los puntos de conexión** de una borna (p. ej. `a` / `b`, `a` … `d` en
 la borna con cuatro puntos de conexión) se introducen en *Propiedades › Puntos de conexión*
 y se dibujan en los extremos de sus conductores, colocadas como las de otros símbolos; los
@@ -115,7 +129,9 @@ informes y las listas nombran un punto de conexión con designación tras el nú
 hembra (pareja acoplada, dos puntos de conexión), pin macho y hembra (uno cada uno);
 identificador = conector (`-X10`), designación = pin. Los pines macho y hembra de la
 misma designación están acoplados: el potencial pasa a través, los dos lados son
-conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
+conexiones distintas (números de hilo, cables). Un conector puede acoplarse a un conector complementario de otra identificación (`couple_plugs`, `uncouple_plugs`;
+`get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
+complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
 pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan

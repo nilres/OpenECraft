@@ -177,11 +177,11 @@ pub fn text(data: &[u8]) -> String {
 
 /// File extensions of EPLAN window macros: `.ema`, and `.ems` as EPLAN 2025 names the
 /// macros of the Data Portal.
-pub(crate) const MACRO_EXTENSIONS: [&str; 2] = ["ema", "ems"];
+pub const MACRO_EXTENSIONS: [&str; 2] = ["ema", "ems"];
 
 /// The content is an EPLAN macro (`EplanPxfRoot`), not a project or symbol library export,
 /// whatever the name of its file: only its beginning is looked at.
-pub(crate) fn is_macro(data: &[u8]) -> bool {
+pub fn is_macro(data: &[u8]) -> bool {
     let head = text(&data[..data.len().min(4096)]);
     head.contains("<EplanPxfRoot") && !openecraft_core::symlib::ema::definitions::is_definitions_export(&head)
 }

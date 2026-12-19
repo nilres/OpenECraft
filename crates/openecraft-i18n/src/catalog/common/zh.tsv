@@ -2,6 +2,7 @@
 (all)	（全部）
 (no entries)	（无条目）
 (no structure)	（无结构）
+(none)	（无）
 (optional)	（可选）
 --json needs a JSON object	--json 需要一个 JSON 对象
 3D	3D
@@ -161,6 +162,7 @@ Daylight factor	采光系数
 Default value	默认值
 Degree of protection	防护等级
 Delete	删除
+Density	密度
 Deny	拒绝
 Depth	深度
 Descending	降序
@@ -225,6 +227,7 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Field cables	现场电缆
 Field wiring	现场接线
 File	文件
 Files	文件
@@ -285,6 +288,7 @@ Illuminance of the walls	墙照度
 Image	图像
 Import	导入
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	从 AutomationML（例如从 TIA Portal 导出）导入 PLC 硬件组态：站、模块、地址、子网、端口连接和变量注释
+Inch	英寸
 Incomplete	不完整
 Input	输入
 Insert after this page (default: at the end)	在此页之后插入（默认：在末尾）
@@ -382,6 +386,8 @@ Measured at the origin	在电源进线处测量
 Median {} %	中位数 {} %
 Medium	介质
 Metal carriers meeting at a node are connected	在节点处相交的金属电缆桥架相互连接
+Metre	米
+Millimetre	毫米
 Minimum digits of the counter (leading zeros)	计数器最小位数（前导零）
 Missing parameter: {}	缺少参数：{}
 Missing value for --{}	缺少 --{} 的值
@@ -403,11 +409,9 @@ NC contact	常闭触点
 NO contact	常开触点
 Name	名称
 Name (default: the name of the file)	名称（默认：文件名）
-Name of the block	块名称
 Name of the copy	副本名称
 Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
-Name of the scheme	方案名称
 Name of the template	模板名称
 Net	网络
 Never	从不
@@ -432,6 +436,7 @@ No item with id {}	没有 ID 为 {} 的元素
 No item {}	没有元素 {}
 No items to save in {}	{} 中没有要保存的元素
 No labeling scheme named {}	没有名为 {} 的标记方案
+No layer {}	没有图层 {}
 No machine {}	机器 {} 不存在
 No macro named {}	没有名为 {} 的宏
 No observer {}	观察者 {} 不存在
@@ -497,7 +502,6 @@ OK	OK
 Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
-Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
 Open the dialogs again that were open at exit in the reopened project	在重新打开的项目中重新打开退出时打开的对话框
 OpenECraft	OpenECraft
@@ -826,7 +830,6 @@ The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
 The required values are not reached	未达到要求值
 The required values are reached	已达到要求值
-The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
@@ -870,7 +873,6 @@ Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
 Unknown part: {}	未知部件：{}
 Unknown property: {}	未知属性：{}
-Unknown report scheme: {}	未知报表方案：{}
 Unknown report step: {}	未知报表步骤：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
@@ -879,6 +881,7 @@ Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
+Unknown view: {}	未知视图：{}
 Update	更新
 Upload	上传
 Uploading {}…	正在上传 {}…
@@ -903,6 +906,7 @@ Warning	警告
 Warnings	警告
 Weather file (EPW)	气象文件 (EPW)
 Weight	重量
+Why the message is accepted	接受该消息的原因
 Width	宽度
 Width and height must be greater than 0	宽度和高度必须大于 0
 Window	窗

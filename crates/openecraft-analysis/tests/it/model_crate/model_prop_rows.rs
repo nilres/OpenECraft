@@ -361,7 +361,7 @@ fn the_upgrade_moves_custom_values_into_rows() {
     assert_eq!(up.property_rows.get(20, note, 0), Some(&PropValue::Text("cable".into())));
     assert_eq!(up.property_rows.get(up.pages[0].id, note, 0), Some(&PropValue::Text("page".into())));
     assert!(up.devices["-M1"].values.keys().all(|k| k == "device.technical"));
-    assert!(up.info.properties.is_empty() && up.cables[0].values.is_empty() && up.pages[0].symbols[0].values.is_empty());
+    assert!(!up.info.properties.contains_key("user.note") && up.cables[0].values.is_empty() && up.pages[0].symbols[0].values.is_empty());
     // The same values read the same.
     assert_eq!(properties::get(&up, &Object::Device("-M1".into()), "user.power"), "5500");
     assert_eq!(properties::get(&up, &Object::Function(10), "user.note"), "symbol");

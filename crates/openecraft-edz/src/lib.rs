@@ -17,4 +17,4 @@ pub mod package;
 pub mod picture;
 pub mod report;
 
-pub use archive::{import, is_edz, read, text as decode_text, unpack_to, Edz, EdzFile, IN_MEMORY};
+pub use archive::{import, is_edz, is_macro, read, text as decode_text, unpack_to, Edz, EdzFile, IN_MEMORY, MACRO_EXTENSIONS};

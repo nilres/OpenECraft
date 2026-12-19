@@ -9,7 +9,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "3", "Water supply P&ID", PageKind::Schematic, "WAT", "TR");
     let mut g = Pg { prj, page };
     // House connection room: main shut-off, water meter, check valve, motor valve.
-    g.sym("pid_connection", 20.0, 100.0, 0, "+HR-UM1", "", "Water main");
+    g.sym("pid_connection", 20.0, 100.0, 0, "+HR-UM1", "", "Water main").tag_at(-4.5, -10.5);
     g.sym("pid_valve", 44.0, 100.0, 0, "+HR-QM1", "", "Main shut-off");
     g.sym("pid_flow_meter", 68.0, 100.0, 0, "+HR-BF1", "", "Water meter");
     g.sym("pid_check_valve", 92.0, 100.0, 0, "+HR-RM1", "", "");
@@ -30,13 +30,15 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
         g.w(220.0, y, 228.0, y);
         g.sym("pid_pump", 236.0, y, 0, &format!("-GP{n}"), "", &format!("Booster pump {n}")).tag_at(-6.0, -16.0);
         g.w(244.0, y - 4.0, 252.0, y - 4.0);
-        g.sym("pid_check_valve", 260.0, y - 4.0, 0, &format!("-RM{}", n + 1), "", "");
+        // Its tag below it, clear of the cross reference of the pump.
+        g.sym("pid_check_valve", 260.0, y - 4.0, 0, &format!("-RM{}", n + 1), "", "").tag_at(0.0, 8.0);
         g.w(268.0, y - 4.0, 284.0, y - 4.0);
     }
-    g.w(284.0, 132.0, 284.0, 164.0).w(284.0, 148.0, 316.0, 148.0);
-    g.sym("pid_vessel", 316.0, 132.0, 0, "-CM2", "", "Pressure vessel 100 l");
+    // The vessel far enough right for its text.
+    g.w(284.0, 132.0, 284.0, 164.0).w(284.0, 148.0, 320.0, 148.0);
+    g.sym("pid_vessel", 320.0, 132.0, 0, "-CM2", "", "Pressure vessel 100 l");
     g.sym("pid_instrument", 296.0, 112.0, 0, "-BP1", "PIT 3", "");
-    g.path(&[(316.0, 116.0), (316.0, 100.0), (332.0, 100.0)]);
+    g.path(&[(320.0, 116.0), (320.0, 100.0), (332.0, 100.0)]);
     g.sym("pid_valve", 340.0, 100.0, 0, "-QM4", "", "").tag_at(-4.0, -10.0);
     g.w(348.0, 100.0, 356.0, 100.0);
     g.sym("pid_connection", 364.0, 100.0, 0, "-UM2", "", "To the house").pins(&["IN"]).mirror();

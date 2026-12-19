@@ -142,6 +142,14 @@ pièce.
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
   articles manquants dans le projet).
+- **Sélection d'appareil en ligne de commande / MCP :** `select_part` fait d'un article
+  l'article principal d'un appareil et associe ses modèles de fonction aux fonctions
+  placées : une fonction garde le modèle de ses désignations de points de connexion,
+  les autres prennent le modèle suivant de leur type et ses désignations. La commande
+  liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
+  qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
+  ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
+  désignations propres sont listées avec les désignations qu'elles avaient.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 

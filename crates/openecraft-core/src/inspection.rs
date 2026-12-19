@@ -10,7 +10,8 @@
 use crate::electrical::Earthing;
 use crate::model::*;
 use crate::netlist::{Connection, Netlist};
-use crate::parts::{kind_of_symbol, FnKind};
+use crate::functions::kind_of;
+use crate::parts::FnKind;
 use crate::model;
 use crate::table::Table;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -1217,7 +1218,7 @@ pub fn sources(prj: &Project) -> Vec<Source> {
     let mut out: Vec<Source> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in &pg.symbols {
-            let kind = kind_of_symbol(&s.sym);
+            let kind = kind_of(prj, s);
             if !matches!(kind, Some(FnKind::PowerSupply | FnKind::Transformer)) || s.tag.is_empty() || out.iter().any(|o| o.device == s.tag) {
                 continue;
             }

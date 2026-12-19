@@ -1,28 +1,30 @@
 //! The device / cross-reference index as queries (roadmap 2.4, `docs/architecture/queries.md`):
-//! `page_index` reads one page and the symbols, `project_index` merges the pages in order.
-//! [`IndexDb`] feeds a project to the engine and keeps the results from build to build;
-//! [`Index::build`] stays as the legacy path the tests compare with.
+//! `page_index` reads one page and the symbols; [`IndexDb`] merges the pages in order, keeps the
+//! merge and patches it with the pages that changed, naming the device tags that differ
+//! (roadmap 2.41). [`Index::build`] stays as the legacy path the tests compare with.
 
 use crate::changes::ChangeSet;
 use super::{DeviceEntry, Index, Loc};
-use crate::model::{Page, PageKind, Project};
+use crate::model::page_types::DeviceScope;
+use crate::model::{Page, Project};
 use crate::properties::device_role;
 use crate::symbols::Func;
 use crate::symlib::Symbols;
 use openecraft_query::{Db, Durability, Error, Query};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 
 /// Key of a page input: its hidden id, or its position for a project whose ids are
 /// missing or repeated (old files). `(0, id)` or `(1, position)`.
 type PageKey = (u32, u64);
 
-/// A page as an input: equal when it is the same copy or has the same content.
-struct PageIn(Arc<Page>);
+/// A page as an input, with what the devices have on it (the types of the project decide):
+/// equal when that is the same and it is the same copy or has the same content.
+struct PageIn(Arc<Page>, DeviceScope);
 
 impl PartialEq for PageIn {
     fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0
+        self.1 == other.1 && (Arc::ptr_eq(&self.0, &other.0) || self.0 == other.0)
     }
 }
 
@@ -45,62 +47,136 @@ pub struct PageIndex {
 }
 
 static PAGE_INDEX: Query<PageKey, PageIndex> = Query { name: "page_index", run: page_index };
-static PROJECT_INDEX: Query<(), Index> = Query { name: "project_index", run: project_index };
 
 fn page_index(db: &Db, key: PageKey) -> Result<PageIndex, Error> {
     let page = db.input::<_, PageIn>("page", &key)?;
     let symbols = db.input::<_, SymbolsIn>("symbols", &())?;
-    let page = &page.0;
+    let (page, scope) = (&page.0, page.1);
     let mut idx = PageIndex::default();
     for w in &page.wires {
         if !w.cable.is_empty() {
             idx.cable_cores.entry(w.cable.clone()).or_default().push((w.id, w.core.clone()));
         }
     }
-    if !matches!(page.kind, PageKind::Schematic | PageKind::Overview) {
+    if scope == DeviceScope::Nothing {
         return Ok(idx);
     }
     for s in &page.symbols {
         let Some(def) = symbols.0.get(&s.sym) else { continue };
         let loc = Loc { page: 0, sym_id: s.id, pos: s.pos };
         if s.func(&def) == Func::Interruption {
-            if page.kind == PageKind::Schematic {
+            if scope == DeviceScope::Functions {
                 idx.interruptions.entry(s.interruption_key()).or_default().push(loc);
             }
-        } else if let Some(role) = device_role(page.kind, &def, s) {
+        } else if let Some(role) = device_role(scope, &def, s) {
             idx.devices.entry(s.tag.clone()).or_default().add(role, loc);
         }
     }
     Ok(idx)
 }
 
-fn project_index(db: &Db, _: ()) -> Result<Index, Error> {
-    let keys = db.input::<_, Vec<PageKey>>("page_keys", &())?;
+/// The pages merged in order: what `Index::build` gives.
+fn merge(parts: &[Arc<PageIndex>]) -> Index {
     let mut idx = Index::default();
-    for (pi, key) in keys.iter().enumerate() {
-        let part = db.get(&PAGE_INDEX, *key)?;
-        let at = |l: &Loc| Loc { page: pi, ..*l };
+    for (pi, part) in parts.iter().enumerate() {
+        add_page(&mut idx, pi, part, None);
+    }
+    // Same order as `Index::build`.
+    for dev in idx.devices.values_mut() {
+        dev.sort_by_place();
+    }
+    idx
+}
+
+/// Adds what `part` holds as the page at `pi`, all of it or only the device `only`. The page's own
+/// entries go after those of the pages before it: the merge adds them in order, a patch puts them
+/// in their place ([`splice`]).
+fn add_page(idx: &mut Index, pi: usize, part: &PageIndex, only: Option<&str>) {
+    let at = |l: &Loc| Loc { page: pi, ..*l };
+    if only.is_none() {
         for (cable, cores) in &part.cable_cores {
             idx.cable_cores.entry(cable.clone()).or_default().extend(cores.iter().map(|(id, core)| (pi, *id, core.clone())));
         }
         for (name, locs) in &part.interruptions {
             idx.interruptions.entry(name.clone()).or_default().extend(locs.iter().map(at));
         }
-        for (tag, d) in &part.devices {
-            let e = idx.devices.entry(tag.clone()).or_default();
-            e.mains.extend(d.mains.iter().map(at));
-            e.auxs.extend(d.auxs.iter().map(at));
-            e.others.extend(d.others.iter().map(at));
-            e.plc_points.extend(d.plc_points.iter().map(at));
-            e.overviews.extend(d.overviews.iter().map(at));
-            e.boxes.extend(d.boxes.iter().map(at));
+    }
+    for (tag, d) in part.devices.iter().filter(|(t, _)| only.is_none_or(|o| o == t.as_str())) {
+        let e = idx.devices.entry(tag.clone()).or_default();
+        e.mains.extend(d.mains.iter().map(at));
+        e.auxs.extend(d.auxs.iter().map(at));
+        e.others.extend(d.others.iter().map(at));
+        e.plc_points.extend(d.plc_points.iter().map(at));
+        e.overviews.extend(d.overviews.iter().map(at));
+        e.boxes.extend(d.boxes.iter().map(at));
+    }
+}
+
+/// Replaces the entries of page `pi` in `v`, which is ordered by page, with `new`.
+fn splice<T>(v: &mut Vec<T>, page: impl Fn(&T) -> usize, pi: usize, new: impl IntoIterator<Item = T>) {
+    let start = v.partition_point(|x| page(x) < pi);
+    let end = start + v[start..].iter().take_while(|x| page(x) == pi).count();
+    v.splice(start..end, new);
+}
+
+/// Replaces in the map entry `key` the entries of page `pi` with `new`; an entry left empty goes.
+fn patch_entry<T>(map: &mut BTreeMap<String, Vec<T>>, key: &str, page: impl Fn(&T) -> usize, pi: usize, new: Vec<T>) {
+    let v = map.entry(key.to_string()).or_default();
+    splice(v, page, pi, new);
+    if v.is_empty() {
+        map.remove(key);
+    }
+}
+
+/// The keys of either map, once each.
+fn both<T>(a: &BTreeMap<String, T>, b: &BTreeMap<String, T>) -> BTreeSet<String> {
+    a.keys().chain(b.keys()).cloned().collect()
+}
+
+/// Changes the merged `idx` from the page at `pi` as `old` to it as `new`; adds the tags whose
+/// entries differ to `tags`.
+fn patch(idx: &mut Index, pi: usize, old: &PageIndex, new: &PageIndex, tags: &mut BTreeSet<String>) {
+    let at = |l: &Loc| Loc { page: pi, ..*l };
+    for name in &both(&old.cable_cores, &new.cable_cores) {
+        if old.cable_cores.get(name) != new.cable_cores.get(name) {
+            let cores = new.cable_cores.get(name).into_iter().flatten().map(|(id, core)| (pi, *id, core.clone())).collect();
+            patch_entry(&mut idx.cable_cores, name, |c| c.0, pi, cores);
         }
     }
-    // Same order as `Index::build`.
-    for dev in idx.devices.values_mut() {
-        dev.sort_by_place();
+    for name in &both(&old.interruptions, &new.interruptions) {
+        if old.interruptions.get(name) != new.interruptions.get(name) {
+            let locs = new.interruptions.get(name).into_iter().flatten().map(at).collect();
+            patch_entry(&mut idx.interruptions, name, |l| l.page, pi, locs);
+        }
     }
-    Ok(idx)
+    for tag in &both(&old.devices, &new.devices) {
+        if old.devices.get(tag) == new.devices.get(tag) {
+            continue;
+        }
+        tags.insert(tag.clone());
+        let d = new.devices.get(tag).cloned().unwrap_or_default();
+        let e = idx.devices.entry(tag.clone()).or_default();
+        let page = |l: &Loc| l.page;
+        splice(&mut e.mains, page, pi, d.mains.iter().map(at));
+        splice(&mut e.auxs, page, pi, d.auxs.iter().map(at));
+        splice(&mut e.others, page, pi, d.others.iter().map(at));
+        splice(&mut e.plc_points, page, pi, d.plc_points.iter().map(at));
+        splice(&mut e.overviews, page, pi, d.overviews.iter().map(at));
+        splice(&mut e.boxes, page, pi, d.boxes.iter().map(at));
+        e.sort_by_place();
+        if *e == DeviceEntry::default() {
+            idx.devices.remove(tag);
+        }
+    }
+}
+
+/// The merge [`IndexDb`] keeps: the pages it was made of, in order, and the index.
+#[derive(Clone, Default)]
+struct Merged {
+    keys: Vec<PageKey>,
+    parts: Vec<Arc<PageIndex>>,
+    index: Index,
+    symbols: Option<Symbols>,
 }
 
 /// The query database of the index and the copies of the pages it was fed. A clone is a
@@ -108,11 +184,16 @@ fn project_index(db: &Db, _: ()) -> Result<Index, Error> {
 #[derive(Default, Clone)]
 pub struct IndexDb {
     db: Db,
-    pages: BTreeMap<PageKey, Arc<Page>>,
+    pages: BTreeMap<PageKey, (Arc<Page>, DeviceScope)>,
     /// Pages the last build compared with the ones held.
     compared: usize,
     /// How many times the index was built, for tests that count the work of idle frames.
     builds: usize,
+    merged: Option<Merged>,
+    /// The tags whose entries the last build changed; `None`: all may have.
+    changed: Option<BTreeSet<String>>,
+    /// How many builds merged all pages.
+    merges: usize,
 }
 
 impl IndexDb {
@@ -127,6 +208,7 @@ impl IndexDb {
     pub fn build_changed(&mut self, prj: &Project, changes: Option<&ChangeSet>) -> Index {
         self.compared = 0;
         self.builds += 1;
+        let mut set: Vec<(usize, PageKey)> = Vec::new();
         let ids: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
         let keyed = ids.len() == prj.pages.len() && !ids.contains(&0);
         let keys: Vec<PageKey> = prj.pages.iter().enumerate().map(|(i, p)| if keyed { (0, p.id) } else { (1, i as u64) }).collect();
@@ -135,23 +217,70 @@ impl IndexDb {
         let gone: Vec<PageKey> = self.pages.keys().filter(|k| !live.contains(*k)).copied().collect();
         self.db.remove_inputs("page", &gone);
         self.pages.retain(|k, _| live.contains(k));
+        let mut symbols = None;
         if changes.is_none_or(ChangeSet::beyond_pages) {
-            self.db.set_input("symbols", &(), SymbolsIn(prj.symbol_table()), Durability::High);
+            let table = prj.symbol_table();
+            symbols = Some(table.clone());
+            self.db.set_input("symbols", &(), SymbolsIn(table), Durability::High);
         }
-        for (key, page) in keys.iter().zip(&prj.pages) {
-            if changes.is_some_and(|c| !c.page_may_differ(page.id)) && self.pages.contains_key(key) {
-                continue;
-            }
-            self.compared += 1;
-            if self.pages.get(key).is_some_and(|have| **have == *page) {
-                continue;
-            }
-            let copy = Arc::new(page.clone());
-            self.pages.insert(*key, copy.clone());
-            self.db.set_input("page", key, PageIn(copy), Durability::Low);
+        for (pi, (key, page)) in keys.iter().zip(&prj.pages).enumerate() {
+            // The type of a page that did not change may have: its scope is looked at every time.
+            let scope = prj.device_scope(page);
+            let held = self.pages.get(key);
+            let kept = match held {
+                Some(_) if changes.is_some_and(|c| !c.page_may_differ(page.id)) => true,
+                held => {
+                    self.compared += 1;
+                    held.is_some_and(|(have, _)| **have == *page)
+                }
+            };
+            let copy = match held {
+                Some((_, had)) if kept && *had == scope => continue,
+                Some((have, _)) if kept => have.clone(),
+                _ => Arc::new(page.clone()),
+            };
+            self.pages.insert(*key, (copy.clone(), scope));
+            self.db.set_input("page", key, PageIn(copy, scope), Durability::Low);
+            set.push((pi, *key));
         }
-        self.db.set_input("page_keys", &(), keys, Durability::Low);
-        (*self.db.get(&PROJECT_INDEX, ()).expect("the index queries read inputs that are set and are not cancelled")).clone()
+        let get = |key: PageKey| self.db.get(&PAGE_INDEX, key).expect("the index queries read inputs that are set and are not cancelled");
+        // `Loc::page` is a position: another list of pages (or other symbols, which may change any page) merges in full.
+        let same_symbols = |m: &Merged| symbols.as_ref().is_none_or(|s| m.symbols.as_ref().is_some_and(|h| h.same_snapshot(s)));
+        match self.merged.as_mut().filter(|m| m.keys == keys && same_symbols(m)) {
+            Some(m) => {
+                let mut tags = BTreeSet::new();
+                for (pi, key) in set {
+                    let new = get(key);
+                    let old = std::mem::replace(&mut m.parts[pi], new.clone());
+                    if !Arc::ptr_eq(&old, &new) && *old != *new {
+                        patch(&mut m.index, pi, &old, &new, &mut tags);
+                    }
+                }
+                self.changed = Some(tags);
+                m.index.clone()
+            }
+            None => {
+                let parts: Vec<Arc<PageIndex>> = keys.iter().map(|k| get(*k)).collect();
+                let index = merge(&parts);
+                let symbols = symbols.or_else(|| self.merged.take().and_then(|m| m.symbols));
+                self.merges += 1;
+                self.changed = None;
+                let out = index.clone();
+                self.merged = Some(Merged { keys, parts, index, symbols });
+                out
+            }
+        }
+    }
+
+    /// The device tags whose entries the last build changed (added, removed or placed otherwise);
+    /// `None`: it merged all pages, any tag may differ.
+    pub fn changed_tags(&self) -> Option<&BTreeSet<String>> {
+        self.changed.as_ref()
+    }
+
+    /// How many builds merged all pages (the first one, another list of pages, other symbols).
+    pub fn merges(&self) -> usize {
+        self.merges
     }
 
     /// How many times the index was built ([`IndexDb::build`], [`IndexDb::build_changed`]).
@@ -164,7 +293,7 @@ impl IndexDb {
         self.compared
     }
 
-    /// How often the query of this name ran (`page_index`, `project_index`), for tests.
+    /// How often the query of this name ran (`page_index`), for tests.
     pub fn recomputed(&self, query: &str) -> usize {
         self.db.recomputed(query)
     }

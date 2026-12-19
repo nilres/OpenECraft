@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Копирует проекты в папку, весь проект или его часть (scope); без files копируется открытый проект
 Creates a new project (optionally the demo project) and saves it if a path is given	Создаёт новый проект (при желании – демонстрационный) и сохраняет его, если указан путь
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Создаёт или изменяет каталог на сервере изделий (ID, имя, производитель, версия, описание)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
 Creates or changes a user of the parts server (administrators only)	Создаёт или изменяет пользователя сервера изделий (только администраторы)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Создаёт или заменяет изделие на сервере изделий (тот же JSON, что и в parts_get; отсутствующие поля пусты)
-Creates or replaces a report scheme	Создаёт или заменяет схему отчёта
 DWG file	Файл DWG
 DXF file	Файл DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro или Other (по умолчанию: по имени файла)
@@ -104,12 +102,9 @@ Folder id (default root)	ID папки (по умолчанию root)
 Folder the copies go into	Папка, в которую помещаются копии
 Folder with project files	Папка с файлами проектов
 Folder with project files (instead of a database; default: the current folder)	Папка с файлами проектов (вместо базы данных; по умолчанию: текущая папка)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Функциональное назначение (=) создаваемых листов
 Further parameters of the export as name=value, separated by commas	Дополнительные параметры экспорта в виде имя=значение через запятую
 GSDML or ESI file	Файл GSDML или ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Создаёт лист схемы для каждого запланированного устройства, у которого есть макрос листа и которого ещё нет на схеме
-Generates the pages of the report blocks again (replacing the pages they generated before)	Заново создаёт листы блоков отчётов (заменяя ранее созданные ими листы)
 Git revision of the other side (default: the upstream branch of the current one)	Ревизия git другой стороны (по умолчанию: upstream-ветка текущей)
 Give a device tag	Укажите обозначение устройства
 Give either template or path	Укажите либо template, либо path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Укажите проект (path) 
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Назначает изделию проекта светораспределение его изготовителя из файла EULUMDAT (.ldt) или IES (.ies); расчёт освещения использует его для каждого светильника с этим изделием
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Задаёт участку год погоды из файла погоды (EPW) для дневного света помещений за год (calculate_daylight_year); задаёт дневной свет участка, как это делает set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Передаёт рабочее пространство из файла рабочих пространств редактору этого компьютера, который открывает его при следующем запуске и сохраняет как сохранённое рабочее пространство
 History entries kept per part (default: the setting of the server)	Число записей истории, сохраняемых для изделия (по умолчанию: настройка сервера)
 Id of a file (file_id of vault_browse) that gets a new version	ID файла (file_id из vault_browse), который получает новую версию
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Импортирует комментарии рецензента в PDF-экспорте проекта (заметки, текстовые поля, выделения, фигуры, ответы) в слой рецензирования; ранее импортированные комментарии пропускаются
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Вставляет макрос из файла библиотеки макросов: макрос окна — на лист как рамку макроса, макрос листа — как новый лист после него
 Inserts an edited subproject: its pages replace the pages taken out	Вставляет отредактированный подпроект: его листы заменяют вынесенные
-Invalid form: {}	Недопустимая форма: {}
 Keep the file checked out after the check-in	Оставить файл извлечённым после возврата
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Тип сервера: OpenECraft (сервер изделий) или Eplan (EPLAN Data Portal: только поиск и чтение, маркер – персональный маркер доступа учётной записи EPLAN)
 LDT or IES file	Файл LDT или IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Загруженные плагины (встроенные и из папок плагинов --plugins / OPENECRAFT_PLUGINS) с их командами, проверками, отчётами и экспортами; включает или отключает плагин для этого сеанса
 Local file to put into the vault	Локальный файл для помещения в хранилище
 Local groups of the user, separated by commas	Локальные группы пользователя через запятую
-Location (+) of the generated pages	Место установки (+) создаваемых листов
 Macro library file (JSON, exported by the editor)	Файл библиотеки макросов (JSON, экспортированный редактором)
 Macro library file (JSON; created if missing)	Файл библиотеки макросов (JSON; создаётся, если отсутствует)
 Macro {} is a page macro	Макрос {} — макрос листа
@@ -177,9 +169,7 @@ Name of the workspace	Имя рабочего пространства
 Names of the workspaces, separated by commas (default: all)	Имена рабочих пространств через запятую (по умолчанию: все)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Новые учётные записи ждут одобрения администратора (true) или входят сразу (false)
 New file name (save as)	Новое имя файла (сохранить как)
-New pages for every value of the group column (default true)	Новые листы для каждого значения столбца группировки (по умолчанию true)
 New part number	Новый номер изделия
-New report block {} needs a kind	Новому блоку отчёта {} нужен вид отчёта (kind)
 No grant of {} found	Назначение для {} не найдено
 No importer named {} (importers: {})	Нет импортёра с именем {} (импортёры: {})
 No importer reads {} (importers: {})	Ни один импортёр не читает {} (импортёры: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Число пропускаемых результато�
 Only show the changes, write nothing	Только показать изменения, ничего не записывать
 Only the pages of this report block; default all report pages	Только листы этого блока отчёта; по умолчанию все листы отчётов
 Only the projects that match these search terms	Только проекты, соответствующие этим условиям поиска
-Only this block	Только этот блок
 Only this device	Только это устройство
 Only this further variant (default: the whole macro)	Только этот дополнительный вариант (по умолчанию: весь макрос)
 Only those whose file changed since it was read (default: false)	Только те, чей файл изменился с момента чтения (по умолчанию: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Заменить изд
 Replacement text	Текст замены
 Replaces the content of the macro boxes whose macro changed in a macro library file	Заменяет содержимое рамок макросов, макрос которых изменился в файле библиотеки макросов
 Replaces the pages generated before by the page macros of the rules whose condition holds	Заменяет ранее созданные листы макросами листов тех правил, условие которых выполнено
-Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
-Report the scheme belongs to	Отчёт, к которому относится схема
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
 Return all part data instead of a summary	Возвращать все данные изделия вместо сводки
 Revision of the change; returns the part as it was	Ревизия изменения; возвращает изделие в том состоянии
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Права через запятую: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Записываемый файл подпрое
 Take the changes over (otherwise only a preview)	Принять изменения (иначе только предварительный просмотр)
 Take the rights of the role away instead	Вместо этого отнять права роли
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Выносит листы в файл подпроекта; здесь они остаются заблокированными, пока подпроект не будет вставлен обратно
-Takes the checks switched off and the message levels of a check scheme file	Принимает отключённые проверки и уровни сообщений из файла схемы проверки
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Принимает отключённые проверки и уровни сообщений из файла схемы проверки в схему проверки проекта, которую проект затем использует
 Takes the settings a settings scheme file carries	Принимает настройки из файла схемы настроек
 Target folder id (root for the top folder); default the folder the project was opened from	ID целевой папки (root для верхней папки); по умолчанию папка, из которой был открыт проект
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Технические данные, которые должны совпадать, например {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
@@ -327,6 +313,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	Та
 The value; empty removes the value of the level	Значение; пустое удаляет значение уровня
 This command needs a project: --project <file>	Этой команде нужен проект: --project <файл>
 This computer keeps no record of its working copies	Этот компьютер не ведёт записи своих рабочих копий
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Этот проект создан до того, как размеры текстов стали высотами прописных букв (ISO 3098): его тексты печатаются примерно на 11 % крупнее. upgrade_text_heights --mode scale сохраняет их высоту при печати, scale_round округляет её до 0,1 мм, keep оставляет числа
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Сокращает историю всех изделий на сервере изделий, удаляет больше не используемые файлы и сжимает базу данных (только администраторы)
 Unknown command: {}. Run openecraft-cli help for a list.	Неизвестная команда: {}. Список команд: openecraft-cli help.
 Unknown example {}: see list_examples	Неизвестный пример {}: см. list_examples

@@ -1,6 +1,8 @@
 //! Wire numbers. A number belongs to a connection: a net with the terminal sides
 //! kept apart (`Netlist::build(prj, false)`), so the wires on both sides of a
-//! terminal get their own numbers. All wire segments of a connection carry it.
+//! terminal get their own numbers, except at the terminals of a strip with
+//! `StripData::same_number`, which pass the number on ([`through`]). All wire segments of
+//! a connection carry it.
 //! With `NumberPer::Wire` (project setting) every wire of a connection between two
 //! device connection points ([`split`]) gets its own number instead.
 
@@ -29,6 +31,78 @@ pub fn units_of<'a>(prj: &Project, net: &'a Net) -> Vec<Cow<'a, Net>> {
 pub fn unit_of_wire(prj: &Project, open: &Netlist, id: u64) -> Option<Net> {
     let net = open.net_of_wire(id)?;
     units_of(prj, net).into_iter().find(|u| u.wires.iter().any(|w| w.1 == id)).map(Cow::into_owned)
+}
+
+/// Units of [`units`] that carry one number together: those on the sides of a terminal of a strip
+/// with [`StripData::same_number`] (feed-through terminals), each still a connection of its own.
+pub struct Through {
+    /// The strip of the first such terminal.
+    pub strip: String,
+    /// Indices into the units, in their order.
+    pub units: Vec<usize>,
+}
+
+/// The groups of `units` ([`units`]) joined by feed-through terminals ([`Through`]). A terminal
+/// joins its sides when every connection point of it touches one unit; with `NumberPer::Wire` a
+/// side looped on to another wire keeps its own numbers.
+pub fn through(prj: &Project, units: &[Cow<Net>]) -> Vec<Through> {
+    if !prj.strips.values().any(|d| d.same_number) {
+        return Vec::new();
+    }
+    // (page, symbol) of a feed-through terminal -> the units at each of its connection points.
+    let mut at: HashMap<(usize, usize), HashMap<usize, Vec<usize>>> = HashMap::new();
+    for (u, unit) in units.iter().enumerate() {
+        for p in &unit.pins {
+            let Some(s) = prj.pages.get(p.page).and_then(|pg| pg.symbols.get(p.sym)) else { continue };
+            if !prj.strips.get(&s.tag).is_some_and(|d| d.same_number) || !prj.symbol(&s.sym).is_some_and(|d| s.func(&d).is_feedthrough()) {
+                continue;
+            }
+            let pin = at.entry((p.page, p.sym)).or_default().entry(p.pin).or_default();
+            if !pin.contains(&u) {
+                pin.push(u);
+            }
+        }
+    }
+    let mut parent: Vec<usize> = (0..units.len()).collect();
+    fn root(parent: &mut [usize], mut i: usize) -> usize {
+        while parent[i] != i {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        i
+    }
+    let mut strip_of: HashMap<usize, String> = HashMap::new();
+    let mut terminals: Vec<_> = at.into_iter().collect();
+    terminals.sort_by_key(|(k, _)| *k);
+    for ((page, sym), pins) in terminals {
+        if pins.len() < 2 || pins.values().any(|u| u.len() != 1) {
+            continue;
+        }
+        let mut joined: Vec<usize> = pins.values().map(|u| u[0]).collect();
+        joined.sort_unstable();
+        for &u in &joined {
+            strip_of.entry(u).or_insert_with(|| prj.pages[page].symbols[sym].tag.clone());
+        }
+        for w in joined.windows(2) {
+            let (a, b) = (root(&mut parent, w[0]), root(&mut parent, w[1]));
+            parent[a.max(b)] = a.min(b);
+        }
+    }
+    let mut groups: Vec<Through> = Vec::new();
+    let mut of_root: HashMap<usize, usize> = HashMap::new();
+    for u in 0..units.len() {
+        let r = root(&mut parent, u);
+        if r == u && !strip_of.contains_key(&u) {
+            continue;
+        }
+        let g = *of_root.entry(r).or_insert_with(|| {
+            groups.push(Through { strip: strip_of.get(&r).cloned().unwrap_or_default(), units: Vec::new() });
+            groups.len() - 1
+        });
+        groups[g].units.push(u);
+    }
+    groups.retain(|g| g.units.len() > 1);
+    groups
 }
 
 /// The wires of a connection as drawn: its wire segments split at the connection
@@ -304,6 +378,12 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let count_text = |n: u32| format!("{n:0digits$}");
     let units = units(prj, open);
     let order = connections_in_order(prj, &units);
+    // The connections joined by feed-through terminals take the number of the first of them.
+    let mut group_of: HashMap<usize, usize> = HashMap::new();
+    for (g, t) in through(prj, &units).iter().enumerate() {
+        group_of.extend(t.units.iter().map(|&u| (u, g)));
+    }
+    let mut group_number: HashMap<usize, String> = HashMap::new();
     let points = crate::model::connection::Index::all(prj);
     let def_of = |name: &str| prj.potentials.iter().find(|d| d.name == name);
     // The numbers of the connections planned and not drawn yet are taken.
@@ -326,6 +406,9 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
             } else if unlocked && on.iter().any(|c| !c.hidden && c.number == number) {
                 overridden.push((st.net, number.clone()));
             }
+            if let Some(&g) = group_of.get(&st.net) {
+                group_number.entry(g).or_insert_with(|| number.clone());
+            }
             used.insert(number);
         } else if !net.fluid && kind.is_some_and(|k| settings.skip_kinds.contains(&k)) {
             skipped.push(st.net);
@@ -347,6 +430,10 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
     let mut hoses = 0;
     for st in todo {
         let net = &units[st.net];
+        if let Some(number) = group_of.get(&st.net).and_then(|g| group_number.get(g)) {
+            numbers.push((st.net, number.clone()));
+            continue;
+        }
         let number = match settings.scheme {
             _ if net.fluid => loop {
                 hoses += 1;
@@ -401,6 +488,9 @@ pub fn renumber(prj: &mut Project, open: &Netlist, bridged: &Netlist, overwrite_
             }
         };
         used.insert(number.clone());
+        if let Some(&g) = group_of.get(&st.net) {
+            group_number.insert(g, number.clone());
+        }
         numbers.push((st.net, number));
     }
     let count = numbers.len();

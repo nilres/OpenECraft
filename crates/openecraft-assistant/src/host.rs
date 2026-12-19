@@ -8,9 +8,13 @@ use openecraft_api::output::{self, Hosted, NoFiles};
 use openecraft_api::params::{self, optional, param, Args, Kind, Param};
 use openecraft_api::{coded, Batch, Command, Effect, ErrorKind, Origin, Plugins};
 use openecraft_api::builtin::devices;
+use openecraft_api::builtin::library::{self as library_tools, FolderTool};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
+use openecraft_core::store::history::{self, Synced};
 use serde_json::{json, Map, Value};
+use std::path::PathBuf;
 
 /// What the tools of a project draw and how: the same for every host.
 macro_rules! drawing {
@@ -37,8 +41,9 @@ pub const EDITOR_INSTRUCTIONS: &str = concat!(
     "You are the AI assistant of OpenECraft, an electrical CAE (schematic) editor. The user has a project open in \
 the editor and sees every change of the tools at once; get_selection tells which page the user looks at and what is \
 selected there, show_items shows pages and items to the user, open_page opens a page by name, device or position, \
-set_selection selects items or a device on it and preview draws it as SVG (by default in colour, the whole page, \
-without the layers that are not printed and with cross references; options change each). ",
+close_page closes page tabs, set_selection selects items or a device on it and preview draws it as SVG (by default in \
+colour, the whole page, without the layers that are not printed and with cross references; options change each). \
+save_project saves the project to its file once the user allows it. ",
     drawing!()
 );
 
@@ -325,8 +330,9 @@ pub fn elsewhere(list: &[(&str, &'static str)], name: &str) -> Option<&'static s
     list.iter().find(|(n, _)| n.strip_suffix('*').map_or(*n == name, |prefix| name.starts_with(prefix))).map(|(_, why)| *why)
 }
 
-const PROJECT_FILES: &str = "the editor opens, creates and saves its project itself (the user does it in the File menu), so that no agent \
-closes the open project or writes over a file; the headless server works on project files";
+const PROJECT_FILES: &str = "the editor opens and creates its project itself (the user does it in the File menu), so that no agent \
+closes the open project or writes over another file; the editor's save_project saves the open project to its own file; the headless \
+server works on project files";
 const MACHINE: &str = "it reads or writes files of the computer or needs the session of the command line, which the editor's MCP \
 server does not give agents; the headless server runs it on a project file";
 const PARTS_SERVER: &str = "it works on the parts server, which the editor's MCP server does not reach for agents; assign_part takes \
@@ -335,9 +341,9 @@ const VAULT: &str = "it works on Autodesk Vault, which the editor's MCP server d
 
 /// The tools of the headless MCP server the editor leaves out, with why.
 pub const HEADLESS_ONLY: &[(&str, &str)] = &[
-    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("import_project", PROJECT_FILES), ("save_project", PROJECT_FILES),
+    ("new_project", PROJECT_FILES), ("open_project", PROJECT_FILES), ("import_project", PROJECT_FILES),
     ("new_project_id", PROJECT_FILES), ("convert_project", PROJECT_FILES), ("copy_project", PROJECT_FILES), ("archive_project", PROJECT_FILES),
-    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES), ("library_history", PROJECT_FILES),
+    ("reorganize_project", PROJECT_FILES), ("merge_project_file", PROJECT_FILES), ("resolve_client_clash", PROJECT_FILES),
     ("parts_*", PARTS_SERVER), ("vault_*", VAULT),
     ("list_examples", MACHINE), ("import_into", MACHINE), ("generate_pages", MACHINE), ("export_settings", MACHINE), ("import_settings", MACHINE),
     ("set_setting_level", MACHINE), ("import_plot_styles", MACHINE), ("export_check_scheme", MACHINE), ("import_check_scheme", MACHINE),
@@ -349,8 +355,8 @@ pub const HEADLESS_ONLY: &[(&str, &str)] = &[
     ("copy_pages_from_project", MACHINE), ("import_dxf", MACHINE), ("import_dwg", MACHINE), ("add_reference_drawing", MACHINE),
     ("reload_reference_drawings", MACHINE), ("import_pdf_comments", MACHINE), ("enclosure_systems", MACHINE), ("import_floor_plan", MACHINE),
     ("import_eplan_symbols", MACHINE), ("import_device_descriptions", MACHINE), ("import_aml", MACHINE), ("plugins", MACHINE),
-    ("export_property_library", MACHINE), ("import_property_library", MACHINE), ("set_report_block", MACHINE), ("generate_report_blocks", MACHINE),
-    ("set_report_scheme", MACHINE), ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
+    ("export_property_library", MACHINE), ("import_property_library", MACHINE),
+    ("output_reports", MACHINE), ("add_document_page", MACHINE), ("export_document", MACHINE),
     ("title_block_from_file", MACHINE), ("simulation_step", MACHINE), ("get_simulation_state", MACHINE), ("stop_simulation", MACHINE),
     ("letter_schemes", MACHINE), ("list_structure_templates", MACHINE), ("apply_structure_template", MACHINE), ("export_structure_template", MACHINE),
     ("table_import", MACHINE), ("list_project_templates", MACHINE), ("template_values", MACHINE), ("save_project_template", MACHINE),
@@ -378,6 +384,22 @@ pub trait Workspace {
     /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
 
+    /// The project folder of the open project and its file system, for the tools on the folder
+    /// (`library_history`, `sync_library`); none for a project that is not in one.
+    fn folder(&self) -> Option<(Fs, PathBuf)> {
+        None
+    }
+
+    /// Writes the committed changes the project folder lacks yet into it, before a tool reads its
+    /// history; an error, told to the agent, when the folder still lacks some.
+    fn fold(&mut self) -> Result<(), String> {
+        Ok(())
+    }
+
+    /// Leaves the notes of a library sync on the writer of the revision lines of the open project
+    /// (`Writer::note_sync`) before the take is made: the save of the take records them.
+    fn note_sync(&mut self, _notes: Vec<Synced>) {}
+
     /// Takes back the last step of the undo history: `undo` with whether there was one.
     fn undo(&mut self) -> Result<Value, String> {
         Err(NO_HISTORY.into())
@@ -398,9 +420,17 @@ pub trait Workspace {
     fn editing(&self) -> bool {
         false
     }
+
+    /// Whether `save_project` of the editor may save the project, which its application does after the call: the
+    /// answer tells the file it goes to. An error when the project has no file of its own to go to.
+    fn saving(&self) -> Result<Value, String> {
+        Err(NO_FILE.into())
+    }
 }
 
 const NO_HISTORY: &str = "This project has no undo history";
+/// Why `save_project` of the editor saves no project without a file.
+pub const NO_FILE: &str = "The project has no file yet: the user saves it the first time with File > Save as, which asks where (an agent writes over no file)";
 const EDITING: &str = "The user is editing in the editor right now: try again once the edit is done";
 
 impl Workspace for Project {
@@ -623,7 +653,7 @@ impl Host for ProjectHost<'_> {
 }
 
 /// Tools of the editor around those of the project: what the user looks at.
-const EDITOR_TOOLS: [(&str, &str, &[Param]); 4] = [
+const EDITOR_TOOLS: [(&str, &str, &[Param]); 5] = [
     ("get_selection", "The page the user looks at in the editor and the items selected on it (ids, symbols, device tags)", &[]),
     (
         "show_items",
@@ -640,15 +670,41 @@ const EDITOR_TOOLS: [(&str, &str, &[Param]); 4] = [
         ],
     ),
     (
+        "close_page",
+        "Closes the tab of a page in the editor (by default the page shown), or with others every page tab but it; when the page \
+shown closes, the next tab is shown. The last tab stays open",
+        &[
+            optional("page", Kind::Str, "Page as list_pages names it (full name or name); default: the page shown"),
+            optional("others", Kind::Bool, "Close every other page tab instead and keep this one open (default: false)"),
+        ],
+    ),
+    (
         "set_selection",
         "Replaces the selection on the page open in the editor: by ids, or every function of a device there; without either it clears the selection",
         &[optional("ids", Kind::Ids, "Items to select (ids of get_page)"), optional("tag", Kind::Str, "Device tag (e.g. -K1)")],
     ),
 ];
 
+/// `save_project` of the editor: saves the open project to its file, as the user's Save does; no other file.
+const SAVE_PROJECT: (&str, &str) = (
+    "save_project",
+    "Saves the project open in the editor to its file, as File > Save does (a project folder takes every change at once and is \
+written once more); the editor saves it after the call, project_info tells whether changes are left unsaved. A project without a \
+file is saved the first time by the user (File > Save as)",
+);
+
+/// Tools of the editor on the project folder, offered when the open project is in one.
+const FOLDER_TOOLS: [&FolderTool; 2] = [&library_tools::HISTORY, &library_tools::SYNC];
+
 /// The tools offered by the assistant of the editor.
 pub fn editor_offer() -> Offer {
-    Offer::listing(["core", "get_selection", "show_items", "open_page", "set_selection", "preview"].map(String::from).to_vec())
+    Offer::listing(["core", "get_selection", "show_items", "open_page", "close_page", "set_selection", "preview", library_tools::HISTORY.name, library_tools::SYNC.name].map(String::from).to_vec())
+}
+
+/// A tool on the project folder as a host offers it.
+fn folder_info(t: &FolderTool) -> ToolInfo {
+    let effect = if t.name == library_tools::SYNC.name { Effect::Change } else { Effect::Read };
+    ToolInfo { name: t.name.to_string(), help: t.help.to_string(), params: t.params.to_vec(), effect, open_world: false }
 }
 
 /// The tools of the open project in the editor: those of [`ProjectHost`] and what the
@@ -660,11 +716,61 @@ pub struct EditorHost<'a> {
     pub selection: Vec<u64>,
     /// Page and items to show and select.
     pub show: Option<(usize, Vec<u64>)>,
+    /// The ids of the pages open as tabs, in the order of their tabs; `close_page` takes them out.
+    pub tabs: Vec<u64>,
+    /// The ids of the page tabs `close_page` closed, for the editor to close.
+    pub closed: Vec<u64>,
+    /// `save_project` asked the editor to save the project.
+    pub save: bool,
 }
 
 impl<'a> EditorHost<'a> {
     pub fn new(plugins: &'a Plugins, work: &'a mut dyn Workspace, page: usize, selection: Vec<u64>) -> EditorHost<'a> {
-        EditorHost { project: ProjectHost::new(plugins, work), page, selection, show: None }
+        EditorHost { project: ProjectHost::new(plugins, work), page, selection, show: None, tabs: Vec::new(), closed: Vec::new(), save: false }
+    }
+
+    /// The pages open as tabs in the editor (their ids, in the order of the tabs).
+    pub fn with_tabs(mut self, tabs: Vec<u64>) -> Self {
+        self.tabs = tabs;
+        self
+    }
+
+    /// `close_page`: closes the tab of the page named (or shown), or with `others` the other tabs; the next tab is shown
+    /// when the page shown closes. Refused while the user is in the middle of an edit, as showing a page is.
+    fn close_page(&mut self, a: &Args) -> Result<Value, String> {
+        if self.project.work.editing() {
+            return Err(EDITING.into());
+        }
+        let prj = self.project.work.project();
+        let page = match a.str("page") {
+            Some(name) => openecraft_api::builtin::common::page_index(prj, name)?,
+            None if self.page < prj.pages.len() => self.page,
+            None => return Err(coded(ErrorKind::NotFound, "No page is open".into())),
+        };
+        let id = prj.pages[page].id;
+        let name = |id: &u64| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name);
+        if !self.tabs.contains(&id) {
+            return Err(coded(ErrorKind::NotFound, format!("Page {} has no open tab in the editor", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+        }
+        let close: Vec<u64> = if a.flag("others") { self.tabs.iter().copied().filter(|t| *t != id).collect() } else { vec![id] };
+        if close.is_empty() || close.len() == self.tabs.len() {
+            return Err(coded(ErrorKind::Refused, format!("The tab of page {} is the only one open: the editor keeps one page tab open", openecraft_core::structure::page_full_name(&prj.pages[page]))));
+        }
+        let closed: Vec<String> = close.iter().filter_map(name).collect();
+        let shown = prj.pages.get(self.page).map(|p| p.id).filter(|s| close.contains(s));
+        let at = shown.and_then(|s| self.tabs.iter().position(|t| *t == s));
+        self.tabs.retain(|t| !close.contains(t));
+        self.closed.extend(close);
+        if let Some(at) = at {
+            let next = self.tabs[at.min(self.tabs.len() - 1)];
+            if let Some(next) = self.project.work.project().pages.iter().position(|p| p.id == next) {
+                self.show(next, Vec::new())?;
+            }
+        }
+        let prj = self.project.work.project();
+        let open: Vec<String> = self.tabs.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id).map(openecraft_core::structure::page_full_name)).collect();
+        let page = prj.pages.get(self.page).map(openecraft_core::structure::page_full_name);
+        Ok(json!({ "closed": closed, "open": open, "page": page }))
     }
 
     /// Shows `page` with `ids` selected; the next calls see them. Refused while the user is in
@@ -726,16 +832,26 @@ fn items_to_select(prj: &Project, page: usize, a: &Args) -> Result<Vec<u64>, Str
     }
 }
 
-/// The tools of the editor's assistant ([`EditorHost`]) with the commands of `plugins`.
+/// The tools of the editor's assistant ([`EditorHost`]) with the commands of `plugins`; the tools
+/// of a project folder ([`FOLDER_TOOLS`]) are among them, offered while the project is in one.
 pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
     let editor = EDITOR_TOOLS.iter().map(|(name, help, params)| ToolInfo { name: name.to_string(), help: help.to_string(), params: params.to_vec(), effect: Effect::Read, open_world: false });
-    project_tools(plugins).into_iter().chain(editor).collect()
+    let save = ToolInfo { name: SAVE_PROJECT.0.to_string(), help: SAVE_PROJECT.1.to_string(), params: Vec::new(), effect: Effect::Change, open_world: false };
+    project_tools(plugins).into_iter().chain(editor).chain([save]).chain(FOLDER_TOOLS.iter().map(|t| folder_info(t))).collect()
 }
 
 /// What a call of a tool of [`editor_tools`] does; it needs no project.
 pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) {
+    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) || name == library_tools::HISTORY.name {
         return Some(Effect::Read);
+    }
+    // It writes the file of the project: allowed by the user as a change is.
+    if name == SAVE_PROJECT.0 {
+        return Some(Effect::Change);
+    }
+    if name == library_tools::SYNC.name {
+        let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
+        return Some(if dry { Effect::Read } else { Effect::Change });
     }
     project_effect(plugins, name, args)
 }
@@ -757,7 +873,8 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
 
 impl Host for EditorHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        editor_tools(self.project.plugins)
+        let in_folder = self.project.work.folder().is_some();
+        editor_tools(self.project.plugins).into_iter().filter(|t| in_folder || !FOLDER_TOOLS.iter().any(|f| f.name == t.name)).collect()
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
@@ -765,6 +882,31 @@ impl Host for EditorHost<'_> {
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        if let Some(tool) = FOLDER_TOOLS.iter().find(|t| t.name == name) {
+            let Some((fs, dir)) = self.project.work.folder() else { return Err(format!("unknown tool: {name}")) };
+            params::check(tool.params, args)?;
+            let a = Args(args);
+            let work = &mut *self.project.work;
+            work.fold()?;
+            if tool.name == library_tools::HISTORY.name {
+                return library_tools::history(work.project(), Some(&history::library(&*fs, &dir)), &a);
+            }
+            let outcome = library_tools::sync(&*fs, work.project(), Some(&dir), &a)?;
+            if let Some((next, notes)) = outcome.taken {
+                // The notes before the take: the editor writes its folder with the edit.
+                work.note_sync(notes);
+                let made = work.change(library_tools::SYNC.name, &mut |prj| {
+                    *prj = next.clone();
+                    Ok(Value::Null)
+                });
+                if let Err(e) = made {
+                    work.note_sync(Vec::new());
+                    return Err(e);
+                }
+                self.project.changed = true;
+            }
+            return Ok(outcome.answer);
+        }
         match name {
             "get_selection" => Ok(selection_json(self.project.work.project(), self.page, &self.selection)),
             "show_items" => {
@@ -777,6 +919,16 @@ impl Host for EditorHost<'_> {
                 params::check(editor_params(name), args)?;
                 let page = page_to_open(self.project.work.project(), &Args(args))?;
                 self.show(page, Vec::new())
+            }
+            "close_page" => {
+                params::check(editor_params(name), args)?;
+                self.close_page(&Args(args))
+            }
+            "save_project" => {
+                params::check(&[], args)?;
+                let answer = self.project.work.saving()?;
+                self.save = true;
+                Ok(answer)
             }
             "set_selection" => {
                 params::check(editor_params(name), args)?;

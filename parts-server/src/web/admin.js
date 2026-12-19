@@ -211,7 +211,7 @@ function userForm(u) {
 function suggestedPart(p) {
   const value = (f, kind) => !p[f] ? "" : kind === "top_group" || kind === "lifecycle" ? esc(key(kind, p[f])) : esc(p[f]);
   return rows(PART_FIELDS.flatMap(([, fields]) => fields.map(([f, label, kind]) => [label, value(f, kind)]))
-    .concat([["Functions", esc((p.functions || []).map(f => key("fn", f.kind) + (f.pins ? " " + f.pins : "")).join("\n"))]])) + rows(linkRows(p.links));
+    .concat([["Functions", esc((p.functions || []).map(functionText).join("\n"))]])) + rows(linkRows(p.links));
 }
 
 async function adminSubmissions() {

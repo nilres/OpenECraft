@@ -433,7 +433,9 @@ bornier), alignement à gauche / centré / à droite, un ancrage vertical, retou
 à une largeur fixée, un facteur de largeur des lettres (0,8 : écriture étroite ; dessinée
 ainsi à l'écran et dans les exports SVG, PDF et DXF / DWG), gras / italique / souligné,
 une bordure et un arrière-plan opaque, et un hyperlien
-(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Les **textes spéciaux**
+(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un double-clic sur un texte
+libre le modifie sur la page : Entrée ou un clic à côté garde le texte (une étape
+d'annulation), Maj + Entrée coupe la ligne, Échap le laisse tel qu'il était. Les **textes spéciaux**
 montrent des propriétés du projet et de la page n'importe où sur une page : les
 espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes que dans les
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un
@@ -460,6 +462,39 @@ défaut de leur type ; export DXF / DWG par calque. *Monter* et *Descendre* chan
 l'affichage et ne change pas ce qui est dessiné au-dessus. *Exporter…* et *Importer…* du volet Calques transmettent les calques avec
 leurs paramètres à d'autres projets sous forme de schéma de paramètres (le schéma complet
 les contient aussi).
+
+**Extrémités en flèche :** les lignes, arcs, polylignes et splines ouvertes prennent une
+pointe de flèche à leur début et à leur fin (*Flèche au début* et *Flèche à la fin* dans
+leurs propriétés : pas de flèche, flèche ouverte, fermée ou pleine ; ligne de commande /
+MCP : `set_shape_arrows`). La pointe grandit avec l'épaisseur du trait (2,5 mm de long, dix
+fois l'épaisseur des traits plus larges), suit une courbe et se dessine de la même façon à
+l'écran et dans l'export PDF, SVG et DXF / DWG ; le trait s'arrête à la base d'une pointe
+fermée ou pleine.
+
+**Types de trait :** outre les traits intégrés continu, pointillé, trait mixte, pointé et
+trait double point, un projet a une **table des types de trait** (volet Calques, *Types de
+trait* ; ligne de commande / MCP : `list_line_types`, `set_line_type`, `remove_line_type`).
+Une entrée a un motif en mm (au-dessus de 0 un trait, en dessous de 0 un espace, 0 un
+point, p. ex. `6 -1.2 0.4 -1.2`), une longueur de motif qui l'étire, un indice de couleur
+(couleur AutoCAD 1 à 255) pour les traits sans couleur propre et une projection : à nouveau
+à chaque coin ou en continu sur tout le contour (les courbes continuent toujours). Une
+forme prend un type de trait et sa propre longueur de motif dans ses propriétés (*Type de
+trait*, *Longueur du motif* ; `set_shape_line_type`), un calque dans le volet Calques
+(`set_layer_line_type`). Les motifs sont dessinés en traits, de la même façon à l'écran et
+dans l'export PDF, SVG et DXF / DWG. Les projets sans la table s'écrivent comme avant ; les
+versions antérieures dessinent un tel trait en pointillé.
+
+**Tableau des segments :** les propriétés d'une ligne, polyligne, d'un polygone, d'une
+spline, d'un rectangle, cercle, d'une ellipse, d'un arc ou d'un secteur listent ses points
+avec leurs coordonnées (à partir du point de base de la page s'il y en a un) et les tronçons
+droits entre eux avec leur longueur et leur angle, tous saisissables : une longueur ou un
+angle saisi déplace le point d'arrivée de son tronçon, le centre déplace toute la forme, un
+coin d'un rectangle garde le coin opposé. Les points des polylignes, polygones et splines
+s'insèrent au milieu d'un tronçon et s'y suppriment. Les arcs et les secteurs prennent un
+*Angle de départ* et un *Angle d'arrivée* saisis ; les angles se comptent dans le sens
+antihoraire à partir de 0 vers la droite. Ligne de commande / MCP : `get_shape_segments`,
+`set_shape_point`, `set_shape_segment`, `set_arc_angles`, `insert_shape_point` et
+`remove_shape_point`.
 
 Un élément sélectionné montre des **poignées** qui changent sa taille ou sa forme quand on
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
@@ -537,6 +572,19 @@ tétrapolaire, et 1, 3, 5 et 7 restent sur une ligne là où quelque chose en é
 sinon une. Le côté tourne et se reflète avec chaque symbole placé ; des textes ou des fils
 gênants déplacent toujours une désignation, et un côté choisi sur un symbole placé passe
 en premier. Commande : `set_pin_designation_side`.
+
+Chaque point de connexion d'une fonction placée a un identifiant stable qu'il garde quand
+le symbole est remplacé par un autre, quand son symbole de bibliothèque gagne ou perd des
+points de connexion et quand le projet est enregistré puis rouvert (un symbole de
+bibliothèque garde chaque point sur la broche de sa désignation) ; un point que le nouveau
+symbole n'a pas est supprimé, un remplacement du symbole le signale, et son identifiant
+n'est jamais redonné.
+Un point porte aussi des attributs logiques : sa désignation, une description, son type
+(électrique, fluide ou interne, d'après le symbole), le type de signal et de potentiel, le
+sens (in, out, both, none), le raccordement, le nombre de connexions qu'il accepte, les
+types de pont qu'il accepte, le report de potentiel et le type de raccord fluide. Les
+formats les lisent comme propriétés de `connection_points` (par exemple `id` ou
+`direction`). Commandes : `list_points`, `set_point_property`, `reset_point_property`.
 
 Placé automatiquement, le bloc de repère se trouve à gauche d'un symbole vertical et
 au-dessus d'un symbole horizontal. Là où il heurterait un symbole voisin, il passe de

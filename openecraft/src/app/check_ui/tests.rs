@@ -42,7 +42,7 @@ fn step(session: &mut Session, step: Step) -> Result<(), String> {
 }
 
 fn accept(on: bool) -> Step {
-    Step::Accept { issue: issue(), on, user: "nils".into(), date: "2026-12-07".into() }
+    Step::Accept { issue: issue(), on, note: String::new(), user: "nils".into(), date: "2026-12-07".into() }
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn drawing_the_pane_and_the_settings_writes_nothing() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.check_settings.disabled.push("devices".into());
     prj.check_settings.levels.insert("wires.3f9a1c".into(), Level::Off);
-    prj.check_settings.accepted.push(Accepted { id: issue().fingerprint(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into() });
+    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), keyed: false, content: String::new() });
     app.replace_project(prj, None);
     let (before, rev) = (project(&app.session), app.session.history.rev);
     for _ in 0..2 {
@@ -79,7 +79,7 @@ fn every_click_is_one_step() {
         Step::Check("devices".into(), false),
         Step::Check("devices".into(), true),
         Step::Check("wires".into(), false),
-        Step::Unaccept(issue().fingerprint()),
+        Step::Unaccept(issue().finding_key()),
         accept(true),
         accept(false),
     ];
@@ -87,8 +87,8 @@ fn every_click_is_one_step() {
         one_step(&mut session, |s| step(s, click)).unwrap();
     }
     let s = &session.prj.check_settings;
-    assert_eq!(s.disabled, ["wires"]);
-    assert!(s.levels.is_empty() && s.accepted.is_empty());
+    assert_eq!(s.disabled_checks(), ["wires"]);
+    assert!(s.message_levels().is_empty() && s.accepted.is_empty());
 }
 
 #[test]
@@ -96,7 +96,7 @@ fn accepting_keeps_who_when_and_what() {
     let mut session = session();
     step(&mut session, accept(true)).unwrap();
     let a = &session.prj.check_settings.accepted[0];
-    assert_eq!((a.id.as_str(), a.message.as_str(), a.user.as_str(), a.date.as_str()), (issue().fingerprint().as_str(), "A device without a part", "nils", "2026-12-07"));
+    assert_eq!((a.id.as_str(), a.message.as_str(), a.user.as_str(), a.date.as_str()), (issue().finding_key().as_str(), "A device without a part", "nils", "2026-12-07"));
 }
 
 #[test]
@@ -133,7 +133,7 @@ fn a_click_commits_the_typing_before_it_as_a_step_of_its_own() {
     assert_eq!(session.history.rev, rev + 2);
     session.undo();
     assert_eq!(session.prj.check_settings.accepted[0].note, "spare");
-    assert!(session.prj.check_settings.disabled.is_empty());
+    assert!(session.prj.check_settings.disabled_checks().is_empty());
 }
 
 #[test]
@@ -142,10 +142,10 @@ fn the_messages_no_longer_reported_are_taken_back_in_one_step() {
     let mut other = issue();
     other.check = "wires".into();
     step(&mut session, accept(true)).unwrap();
-    step(&mut session, Step::Accept { issue: other.clone(), on: true, user: String::new(), date: String::new() }).unwrap();
-    one_step(&mut session, |s| step(s, Step::RemoveStale(vec![issue().fingerprint()]))).unwrap();
+    step(&mut session, Step::Accept { issue: other.clone(), on: true, note: String::new(), user: String::new(), date: String::new() }).unwrap();
+    one_step(&mut session, |s| step(s, Step::RemoveStale(vec![issue().finding_key()]))).unwrap();
     let ids: Vec<&str> = session.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect();
-    assert_eq!(ids, [other.fingerprint()]);
+    assert_eq!(ids, [other.finding_key()]);
 }
 
 #[test]
@@ -168,8 +168,8 @@ fn importing_a_check_scheme_is_one_step_and_a_bad_file_changes_nothing() {
     let mut session = session();
     let scheme = r#"{ "disabled": ["wires"], "levels": { "devices.3f9a1c": "Off" } }"#;
     one_step(&mut session, |s| step(s, Step::ApplyScheme(scheme.into()))).unwrap();
-    assert_eq!(session.prj.check_settings.disabled, ["wires"]);
-    assert_eq!(session.prj.check_settings.levels.get("devices.3f9a1c"), Some(&Level::Off));
+    assert_eq!(session.prj.check_settings.disabled_checks(), ["wires"]);
+    assert_eq!(session.prj.check_settings.level("devices.3f9a1c"), Some(Level::Off));
     let (before, rev) = (project(&session), session.history.rev);
     assert!(step(&mut session, Step::ApplyScheme("[1]".into())).is_err());
     assert_eq!(project(&session), before);
@@ -188,7 +188,67 @@ fn entries_a_scheme_holds_with_codes_the_commands_refuse_are_removed_by_their_st
     for code in ["Wires.3F9A1C", " wires.3f9a1c", "my-check"] {
         one_step(&mut session, |s| step(s, Step::RemoveLevel(code.into()))).unwrap();
     }
-    assert!(session.prj.check_settings.levels.is_empty());
+    assert!(session.prj.check_settings.message_levels().is_empty());
     one_step(&mut session, |s| step(s, Step::Unaccept(" odd id".into()))).unwrap();
     assert!(session.prj.check_settings.accepted.is_empty());
+}
+
+/// The demo with the check schemes `strict` (the devices in the category Devices, the cables off) and `loose`.
+fn with_schemes() -> Session {
+    use openecraft_core::model::checks::CheckScheme;
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut strict = CheckScheme { name: "strict".into(), ..Default::default() };
+    strict.change("devices", |e| e.category = "Devices".into());
+    strict.change("cables", |e| e.enabled = false);
+    prj.check_settings.schemes = vec![strict, CheckScheme { name: "loose".into(), ..Default::default() }];
+    Session::new(prj, None)
+}
+
+#[test]
+fn choosing_a_check_scheme_in_the_pane_is_one_step_that_undoes() {
+    let mut session = with_schemes();
+    assert_eq!(schemes(&session.prj.check_settings), (vec!["strict".to_string(), "loose".to_string()], String::new()));
+    one_step(&mut session, |s| step(s, Step::UseScheme("strict".into()))).unwrap();
+    assert_eq!(schemes(&session.prj.check_settings).1, "strict");
+    assert!(!session.prj.check_settings.is_enabled("cables"));
+    one_step(&mut session, |s| step(s, Step::UseScheme(String::new()))).unwrap();
+    assert!(session.prj.check_settings.is_enabled("cables"));
+    assert!(step(&mut session, Step::UseScheme("missing".into())).is_err());
+    let mut off = plugins();
+    off.set_enabled("check_settings", false);
+    let before = project(&session);
+    assert_eq!(check_step(&mut session, &off, Step::UseScheme("loose".into())), Err(plugin_off().to_string()));
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn the_messages_are_grouped_by_the_category_of_their_check() {
+    let mut session = with_schemes();
+    let found = |check: &str, n: usize| {
+        let mut i = Issue::plain(Severity::Warning, format!("{check} {n}"), None);
+        i.check = check.into();
+        i
+    };
+    let rows = vec![found("wires", 1), found("devices", 1), found("wires", 2), found("devices", 2)];
+    // Without a scheme in use: one group without a heading.
+    let groups = by_category(&session.prj.check_settings, rows.clone(), |i| i.check.as_str());
+    assert_eq!(groups.len(), 1);
+    assert_eq!((groups[0].0.as_str(), groups[0].1.len()), ("", 4));
+    step(&mut session, Step::UseScheme("strict".into())).unwrap();
+    let groups = by_category(&session.prj.check_settings, rows, |i| i.check.as_str());
+    let shown: Vec<(&str, Vec<String>)> = groups.iter().map(|(c, list)| (c.as_str(), list.iter().map(Issue::message).collect())).collect();
+    assert_eq!(shown, [("Devices", vec!["devices 1".to_string(), "devices 2".into()]), ("", vec!["wires 1".to_string(), "wires 2".into()])]);
+}
+
+/// #1150: the hover of a message tells who accepted it when and why, and for one that came back what it said.
+#[test]
+fn the_hover_tells_the_acceptance_of_a_message() {
+    let mut settings = openecraft_core::model::checks::CheckSettings::default();
+    let mut found = issue();
+    assert_eq!(acceptance_text(&settings, &found), None);
+    settings.accepted.push(Accepted { id: found.finding_key(), message: "A device without a part (before)".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), ..Default::default() });
+    found.accepted = true;
+    assert_eq!(acceptance_text(&settings, &found).unwrap(), "Accepted as checked by nils on 2026-12-07: spare");
+    found.accepted = false;
+    assert!(acceptance_text(&settings, &found).unwrap().ends_with("it said: A device without a part (before)"));
 }

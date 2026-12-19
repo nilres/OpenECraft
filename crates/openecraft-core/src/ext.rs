@@ -11,6 +11,7 @@ use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
 use crate::charset::{Changed, Charset};
 use crate::issue::Issue;
+use crate::model::forms::ViewDef;
 use crate::report_queries::{Area, Reader};
 use crate::simulation::Model;
 use crate::table::Table;
@@ -215,16 +216,31 @@ impl CheckRun {
         }
     }
 
-    /// The issue lies in the scope: every issue for the whole project, otherwise one
-    /// whose target is on a page or is an object of the scope (an issue without a target
-    /// belongs to no scope).
-    pub fn covers(&self, issue: &Issue) -> bool {
-        match (self.scope(), issue.target) {
-            (RunScope::Project, _) => true,
-            (_, None) => false,
-            (RunScope::Pages(p), Some((page, _))) => p.contains(&page),
-            (RunScope::Items(items), Some(t)) => items.contains(&t),
+    /// The objects of the scope in `prj` as ids: those of its items, or the pages of it and
+    /// every object on them; `None` for the whole project.
+    pub fn object_ids(&self, prj: &Project) -> Option<std::collections::BTreeSet<u64>> {
+        match self.scope() {
+            RunScope::Project => None,
+            RunScope::Pages(p) => Some(p.iter().filter_map(|p| prj.pages.get(*p)).flat_map(|pg| std::iter::once(pg.id).chain(crate::options::item_ids(pg))).collect()),
+            RunScope::Items(items) => Some(items.iter().map(|i| i.1).collect()),
         }
+    }
+
+    /// Which issues of `prj` lie in the scope (roadmap 2.34): every issue for the whole
+    /// project, otherwise one whose target is on a page of the scope or any of whose objects
+    /// ([`Issue::object_ids`]) is in it, so that a finding about objects in and out of the
+    /// scope is in it by each of them. An issue without a target or objects lies in no scope.
+    pub fn covering<'a>(&'a self, prj: &Project) -> impl Fn(&Issue) -> bool + 'a {
+        let ids = self.object_ids(prj);
+        move |issue| match (self.scope(), &ids) {
+            (RunScope::Project, _) | (_, None) => true,
+            (scope, Some(ids)) => matches!((scope, issue.target), (RunScope::Pages(p), Some((page, _))) if p.contains(&page)) || issue.object_ids().iter().any(|id| ids.contains(id)),
+        }
+    }
+
+    /// The issue lies in the scope ([`CheckRun::covering`], which finds the objects of the scope once).
+    pub fn covers(&self, prj: &Project, issue: &Issue) -> bool {
+        self.covering(prj)(issue)
     }
 }
 
@@ -311,6 +327,15 @@ impl Check {
             pages: None,
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
+    }
+
+    /// Adds `read` to what a check of [`Check::reading`] is kept by: what its areas do not
+    /// hold (the settings of this computer). Its `run` reads the value itself.
+    pub fn comparing<V: PartialEq + Send + Sync + 'static>(mut self, read: impl Fn(&Project) -> V + Send + Sync + 'static) -> Check {
+        if let Reads::Declared(d) = &mut self.reads {
+            d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
+        }
+        self
     }
 
     /// Marks the check as local.
@@ -492,6 +517,38 @@ pub struct ProjectEvent {
     pub areas: Vec<String>,
     /// The front end no longer knows what changed (a long history): anything may have.
     pub everything: bool,
+    /// The steps that made the change, oldest first, as far as the log still holds them.
+    pub steps: Vec<EventStep>,
+}
+
+/// A step of the log behind an event: a transaction done, undone or redone.
+#[derive(Clone, Debug, PartialEq)]
+pub struct EventStep {
+    pub kind: crate::engine::Kind,
+    pub origin: crate::engine::Origin,
+    /// The command that made it; empty for a direct edit.
+    pub command: String,
+}
+
+impl ProjectEvent {
+    /// The part of the event that `areas` subscribe to ([`EventHandler::areas`]): `pages` takes the page ids and the
+    /// list of pages, `layout` the enclosure ids and the layout, any other name that area. No areas take it all.
+    /// `None` when nothing of it is left; an event of `everything` is left whole.
+    pub fn only(&self, areas: &[String]) -> Option<ProjectEvent> {
+        if areas.is_empty() || self.everything {
+            return Some(self.clone());
+        }
+        let has = |a: &str| areas.iter().any(|x| x == a);
+        let mut e = ProjectEvent { revision: self.revision, steps: self.steps.clone(), ..Default::default() };
+        if has("pages") {
+            e.pages = self.pages.clone();
+        }
+        if has("layout") {
+            e.enclosures = self.enclosures.clone();
+        }
+        e.areas = self.areas.iter().filter(|a| has(a)).cloned().collect();
+        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty()).then_some(e)
+    }
 }
 
 pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync;
@@ -500,6 +557,8 @@ pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send 
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
+    /// What it subscribes to ([`ProjectEvent::only`]); empty for every change.
+    pub areas: Vec<String>,
     pub run: Arc<EventFn>,
 }
 
@@ -542,6 +601,9 @@ pub struct Registry {
     pub mergers: Vec<Merger>,
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
+    /// Navigators and lists of objects, listed before those of the project by
+    /// `openecraft_api::Plugins::views_of`.
+    pub views: Vec<ViewDef>,
     pub prompts: Vec<Prompt>,
     /// How symbols behave in the simulation (`crate::simulation::models`).
     pub device_models: Vec<Model>,
@@ -743,6 +805,12 @@ impl Registry {
         self
     }
 
+    /// A navigator or list of objects as a definition ([`ViewDef`]).
+    pub fn view(&mut self, def: ViewDef) -> &mut Self {
+        self.views.push(def);
+        self
+    }
+
     /// A prompt for AI assistants ([`Prompt`]).
     pub fn prompt(
         &mut self,
@@ -765,7 +833,13 @@ impl Registry {
 
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.events.push(EventHandler { name: name.into(), run: Arc::new(run) });
+        self.on_change_of(name, &[], run)
+    }
+
+    /// [`Registry::on_change`] for the changes of `areas` only ([`ProjectEvent::only`]): the handler is called with
+    /// that part of an event, and not at all for an event without it.
+    pub fn on_change_of(&mut self, name: impl Into<String>, areas: &[&str], run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), areas: areas.iter().map(|a| a.to_string()).collect(), run: Arc::new(run) });
         self
     }
 
@@ -809,12 +883,13 @@ impl Registry {
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
         let i = self.importers.iter().map(|x| ("importer", x.name.as_str())).chain(self.mergers.iter().map(|x| ("merger", x.name.as_str())));
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
+        let w = self.views.iter().map(|x| ("view", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(p).chain(m).chain(v).chain(h).chain(s)
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s)
     }
 }
 

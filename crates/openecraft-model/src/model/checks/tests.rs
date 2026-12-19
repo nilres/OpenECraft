@@ -1,0 +1,99 @@
+use super::*;
+
+#[test]
+fn the_settings_of_an_earlier_version_become_the_scheme_of_the_project() {
+    let old = r#"{"disabled": ["cables"], "levels": {"devices.3f9a1c": "Info"}, "accepted": [{"id": "wires.1:2:3", "message": "m"}]}"#;
+    let mut s: CheckSettings = serde_json::from_str(old).unwrap();
+    s.upgrade();
+    assert!(s.disabled.is_empty() && s.levels.is_empty());
+    let scheme = s.active().unwrap();
+    assert_eq!(scheme.name, OWN);
+    assert_eq!(scheme.disabled(), ["cables"]);
+    assert_eq!(scheme.levels.get("devices.3f9a1c"), Some(&Level::Info));
+    assert_eq!(s.accepted.len(), 1, "accepted messages stay with the project");
+    assert!(!s.is_enabled("cables") && s.is_enabled("devices"));
+    // A second upgrade changes nothing.
+    let once = s.clone();
+    s.upgrade();
+    assert_eq!(s, once);
+}
+
+#[test]
+fn a_message_level_comes_before_the_severity_of_its_check() {
+    let mut scheme = CheckScheme { id: "s1".into(), name: "strict".into(), ..Default::default() };
+    scheme.change("devices", |e| e.severity = Some(Level::Error));
+    scheme.levels.insert("devices.abc".into(), Level::Info);
+    let s = CheckSettings { scheme_id: "s1".into(), schemes: vec![scheme], ..Default::default() };
+    assert_eq!(s.level("devices.abc"), Some(Level::Info));
+    assert_eq!(s.level("devices.def"), Some(Level::Error));
+    assert_eq!(s.level("wires.abc"), None);
+}
+
+#[test]
+fn a_scheme_the_project_does_not_name_changes_nothing() {
+    let mut scheme = CheckScheme { id: "s1".into(), name: "strict".into(), ..Default::default() };
+    scheme.change("devices", |e| e.enabled = false);
+    let mut s = CheckSettings { schemes: vec![scheme], ..Default::default() };
+    assert!(s.is_enabled("devices"));
+    s.scheme_id = "missing".into();
+    assert!(s.is_enabled("devices"));
+    s.scheme_id = "strict".into();
+    assert!(s.is_enabled("devices"), "a name is no reference");
+    s.scheme_id = "s1".into();
+    assert!(!s.is_enabled("devices"));
+}
+
+#[test]
+fn a_rename_keeps_the_scheme_the_project_uses() {
+    let mut s = CheckSettings::default();
+    let id = s.add(CheckScheme { name: "strict".into(), ..Default::default() });
+    s.scheme_id = id.clone();
+    s.set_enabled("cables", false);
+    s.schemes[0].name = "release".into();
+    assert_eq!(s.active().map(|a| (a.id.as_str(), a.name.as_str())), Some((id.as_str(), "release")));
+    assert!(!s.is_enabled("cables"));
+    // A new scheme of the old name gets an ID of its own.
+    let other = s.add(CheckScheme { name: "strict".into(), ..Default::default() });
+    assert_ne!(other, id);
+}
+
+#[test]
+fn a_scheme_id_no_scheme_has_makes_a_scheme_of_a_name_not_taken() {
+    let mut s = CheckSettings::default();
+    let own = s.add(CheckScheme { name: OWN.into(), ..Default::default() });
+    s.scheme_id = "gone".into();
+    s.set_enabled("cables", false);
+    let names: Vec<&str> = s.schemes.iter().map(|x| x.name.as_str()).collect();
+    assert_eq!(names, [OWN, "project 2"], "two schemes never share the key of their files");
+    assert_eq!(s.active().map(|a| a.id.as_str()), Some("gone"));
+    assert!(!s.is_enabled("cables"));
+    assert!(s.schemes[0].id == own && s.schemes[0].checks.is_empty(), "the scheme of that name stays as it was");
+}
+
+#[test]
+fn a_file_that_named_the_scheme_by_its_name_is_resolved_once() {
+    let old = r#"{"scheme": "strict", "schemes": [{"name": "loose"}, {"name": "strict", "checks": {"cables": {"enabled": false}}}]}"#;
+    let mut s: CheckSettings = serde_json::from_str(old).unwrap();
+    assert!(s.active().is_none());
+    s.resolve_ids(|name| format!("id-{name}"));
+    assert_eq!(s.scheme_id, "id-strict");
+    assert!(s.scheme_name.is_empty());
+    assert_eq!(s.schemes.iter().map(|x| x.id.as_str()).collect::<Vec<_>>(), ["id-loose", "id-strict"]);
+    assert!(!s.is_enabled("cables"), "nothing is lost");
+    let once = s.clone();
+    s.resolve_ids(|name| format!("other-{name}"));
+    assert_eq!(s, once, "a second run changes nothing");
+    let written = serde_json::to_value(&s).unwrap();
+    assert_eq!((written["scheme_id"].as_str(), written.get("scheme")), (Some("id-strict"), None));
+}
+
+#[test]
+fn an_entry_that_says_nothing_goes() {
+    let mut s = CheckSettings::default();
+    s.set_enabled("cables", false);
+    assert_eq!(s.disabled_checks(), ["cables"]);
+    s.set_enabled("cables", true);
+    assert!(s.active().unwrap().checks.is_empty());
+    let id = crate::model::Project::derived_library_id("check_scheme", OWN);
+    assert_eq!(serde_json::to_string(&s.active().unwrap()).unwrap(), format!(r#"{{"id":"{id}","name":"project"}}"#));
+}

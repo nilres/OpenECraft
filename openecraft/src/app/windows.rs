@@ -4,6 +4,42 @@ use openecraft_core::analysis::{Progress, Step};
 pub(crate) use openecraft_panes::app::windows::*;
 
 impl App {
+    /// Asks what becomes of the text sizes of a project made before they were heights of the
+    /// capitals (ISO 3098): the command `upgrade_text_heights`, one undoable step.
+    fn text_heights_window(&mut self, ctx: &egui::Context) {
+        if !self.text_heights.contains(&self.current) || self.upgrade.pending().is_some() {
+            return;
+        }
+        // Only who may edit the project is asked: a viewer of a shared one is not.
+        if self.view_only() {
+            self.text_heights.remove(&self.current);
+            return;
+        }
+        let mut mode = None;
+        egui::Modal::new(egui::Id::unique("text_heights")).show(ctx, |ui| {
+            ui.set_width(420.0);
+            ui.label(tr("This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?"));
+            ui.add_space(8.0);
+            if ui.button(tr("Scale to keep the printed height")).clicked() {
+                mode = Some("scale");
+            }
+            if ui.button(tr("Scale and round to 0.1 mm")).clicked() {
+                mode = Some("scale_round");
+            }
+            if ui.button(tr("Keep the values")).clicked() {
+                mode = Some("keep");
+            }
+        });
+        let Some(mode) = mode else { return };
+        self.text_heights.remove(&self.current);
+        let Some(c) = self.plugins.command("upgrade_text_heights").cloned() else { return };
+        let mut args = serde_json::Map::new();
+        args.insert("mode".into(), mode.into());
+        if let Err(e) = self.session.run_command(&self.plugins, &c, openecraft_core::engine::Origin::Editor, &args) {
+            self.notify_error(ctx, e);
+        }
+    }
+
     pub(super) fn closing_window(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.remote.poll_credentials();
@@ -42,6 +78,7 @@ impl App {
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         self.discard_window(ctx);
         self.upgrade_window(ctx);
+        self.text_heights_window(ctx);
         self.raised_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
@@ -59,6 +96,7 @@ impl App {
         self.whats_new_window(ctx);
         self.template_windows(ctx);
         self.wizard_window(ctx);
+        self.library_sync_window(ctx);
     }
 
     /// What is done while a project opens (its analysis is built in the background):
@@ -89,6 +127,32 @@ impl App {
         let faded = egui::AreaState::load(&ctx, id).and_then(|a| a.last_became_visible_at).is_some_and(|t| ctx.input(|i| i.time) - t >= f64::from(ctx.global_style().animation_time));
         if faded {
             self.session.opening_shown();
+        }
+        ctx.request_repaint_after(std::time::Duration::from_millis(50));
+    }
+
+    /// Shown while the project folder `name` is read beside the window
+    /// ([`App::read_folder`]): the window stays responsive. Cancel keeps the open project,
+    /// as a read on a share that stopped answering may never end.
+    pub(super) fn reading_window(&mut self, ui: &mut egui::Ui, name: &str) {
+        let ctx = ui.ctx().clone();
+        self.bare_title_bar(ui);
+        egui::CentralPanel::default().show(ui, |_| {});
+        let mut cancel = false;
+        egui::Area::new(egui::Id::unique("reading_project_folder")).anchor(egui::Align2::CENTER_CENTER, egui::Vec2::ZERO).order(egui::Order::Foreground).show(&ctx, |ui| {
+            egui::Frame::popup(ui.style()).show(ui, |ui| {
+                ui.set_width(420.0);
+                ui.heading(tr("Opening the project"));
+                ui.weak(openecraft_ui::io::short_name(name));
+                ui.add_space(8.0);
+                ui.label(tr("Reading the project folder"));
+                ui.add(egui::ProgressBar::new(0.0).animate(true));
+                ui.add_space(8.0);
+                cancel = ui.button(tr("Cancel")).clicked();
+            })
+        });
+        if cancel {
+            self.cancel_reading(&ctx);
         }
         ctx.request_repaint_after(std::time::Duration::from_millis(50));
     }
@@ -145,20 +209,31 @@ impl App {
                 }
                 self.activate(before);
             }
-            Some(Some(false)) => {
-                if let Some(r) = self.discard.discard() {
-                    self.perform(ctx, r);
-                }
-            }
-            Some(None) => {
-                self.discard.cancel();
-                // What was read for the cancelled open belongs to no project.
-                self.opened = None;
-                // The start's project is not opened: its page waits no more.
-                self.pending_page = None;
-            }
+            Some(Some(false)) => self.discard_changes(ctx, close),
+            Some(None) => self.discard_cancelled(ctx),
             None => {}
         }
+    }
+
+    /// Discard changes in the question about unsaved changes; `close`: of every project.
+    pub(super) fn discard_changes(&mut self, ctx: &egui::Context, close: bool) {
+        for n in self.unsaved_projects(close) {
+            self.with_project(n, |app| app.session.discard_unfolded());
+        }
+        if let Some(r) = self.discard.discard() {
+            self.perform(ctx, r);
+        }
+    }
+
+    /// Cancel in the question about unsaved changes.
+    pub(super) fn discard_cancelled(&mut self, ctx: &egui::Context) {
+        self.discard.cancel();
+        // What was read for the cancelled open belongs to no project.
+        self.opened = None;
+        // The start's project is not opened: its page waits no more.
+        self.pending_page = None;
+        // A close that stopped reading the folder of the last session again: it is read again.
+        self.resume_reopen(ctx);
     }
 
     /// Asks before a project of an older file format is upgraded as it opens (D-R5);
@@ -360,7 +435,7 @@ impl App {
                         // A row is looked up in the bill of materials of the analysis shown: only a table made for it can be clicked.
                         let is_bom = kind == ReportKind::BillOfMaterials.into() && self.session.report_current(kind);
                         let bom = if is_bom { openecraft_integration::integration::bom(&self.session.prj, &self.session.analysis) } else { Vec::new() };
-                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, &bom, &[]);
+                        let shown = self.session.probe.shown(&self.session.prj, &self.session.analysis, self.session.page, &bom, &[]);
                         // `integration::bom` leaves out the rows without a part: count the lines it keeps.
                         let mut line = 0;
                         for (row, target) in table.rows.iter().zip(&table.targets) {

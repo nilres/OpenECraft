@@ -2,6 +2,7 @@
 (all)	(vše)
 (no entries)	(žádné položky)
 (no structure)	(bez struktury)
+(none)	(žádný)
 (optional)	(volitelné)
 --json needs a JSON object	--json vyžaduje objekt JSON
 3D	3D
@@ -78,6 +79,7 @@ Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
+Centimetre	Centimetr
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -164,6 +166,7 @@ Daylight factor	Činitel denní osvětlenosti
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
 Delete	Odstranit
+Density	Hustota
 Deny	Odepřít
 Depth	Hloubka
 Descending	Sestupně
@@ -229,6 +232,7 @@ Face	Plocha
 Failed	Selhalo
 Fastening	Upevnění
 Favorites	Oblíbené
+Field cables	Polní kabely
 Field wiring	Polní kabeláž
 File	Soubor
 Files	Soubory
@@ -289,6 +293,7 @@ Illuminance of the walls	Osvětlenost stěn
 Image	Obrázek
 Import	Import
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Importuje hardwarovou konfiguraci PLC z AutomationML (např. exportovanou z TIA Portal): stanice, moduly, adresy, podsítě, spojení portů a komentáře proměnných
+Inch	Palec
 Incomplete	Neúplné
 Input	Vstup
 Insert after this page (default: at the end)	Vložit za tuto stránku (výchozí: na konec)
@@ -387,6 +392,8 @@ Measured at the origin	Měřeno v předávacím místě
 Median {} %	Medián {} %
 Medium	Médium
 Metal carriers meeting at a node are connected	Kovové nosné konstrukce, které se setkávají v uzlu, jsou propojeny
+Metre	Metr
+Millimetre	Milimetr
 Minimum digits of the counter (leading zeros)	Minimální počet číslic čítače (úvodní nuly)
 Missing parameter: {}	Chybí parametr: {}
 Missing value for --{}	Chybí hodnota pro --{}
@@ -408,11 +415,9 @@ NC contact	Rozpínací kontakt
 NO contact	Spínací kontakt
 Name	Název
 Name (default: the name of the file)	Název (výchozí: název souboru)
-Name of the block	Název bloku
 Name of the copy	Název kopie
 Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální parcela
 Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
-Name of the scheme	Název schématu
 Name of the template	Název šablony
 Net	Síť
 Never	Nikdy
@@ -437,6 +442,7 @@ No item with id {}	Žádný prvek s ID {}
 No item {}	Žádný prvek {}
 No items to save in {}	Žádné prvky k uložení v {}
 No labeling scheme named {}	Žádné schéma popisování s názvem {}
+No layer {}	Žádná vrstva {}
 No machine {}	Žádný stroj {}
 No macro named {}	Žádné makro s názvem {}
 No observer {}	Žádný pozorovatel {}
@@ -502,7 +508,6 @@ OK	OK
 Off	Vypnuto
 On	Zapnuto
 Only rows containing this text	Jen řádky s tímto textem
-Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only web and e-mail addresses (http, https, mailto) are links	Odkazy jsou pouze webové a e-mailové adresy (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Ve znovu otevřeném projektu znovu otevřít dialogy otevřené při ukončení
 OpenECraft	OpenECraft
@@ -832,7 +837,6 @@ The reference drawing {} has no linked file	Referenční výkres {} nemá propoj
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Vztažný bod pozemku nemá zeměpisnou šířku a délku: slunce nelze umístit
 The required values are not reached	Požadované hodnoty nejsou dosaženy
 The required values are reached	Požadované hodnoty jsou dosaženy
-The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
 The scheme needs a name	Schéma potřebuje název
 The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
@@ -876,7 +880,6 @@ Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
-Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
@@ -885,6 +888,7 @@ Unknown segment: {}	Neznámý úsek: {}
 Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
+Unknown view: {}	Neznámý pohled: {}
 Update	Aktualizovat
 Upload	Nahrát
 Uploading {}…	Nahrávání {}…
@@ -909,6 +913,7 @@ Warning	Upozornění
 Warnings	Upozornění
 Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
+Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Window	Okno

@@ -12,6 +12,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Arc;
 pub use crate::model::compare::{Baseline, Stored};
 
+pub mod changes;
+
 /// The project as stored in a baseline: without revisions, baselines and review.
 pub fn stored_copy(prj: &Project) -> Project {
     let mut copy = prj.clone();
@@ -24,7 +26,36 @@ pub fn stored_copy(prj: &Project) -> Project {
 
 pub fn add_baseline(prj: &mut Project, name: &str, date: &str, author: &str, description: &str) {
     let project = Stored(Arc::new(stored_copy(prj)));
-    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project });
+    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project, snapshot: String::new(), revision: String::new() });
+}
+
+/// The baseline the release of revision `i` stored ([`Baseline::revision`]), while it holds the
+/// pages of the revision: none for a revision released before (plan 3.19 PR 2), or whose
+/// baseline was deleted.
+pub fn release_baseline(prj: &Project, i: usize) -> Option<&Baseline> {
+    let r = prj.revisions.get(i).filter(|r| r.state == crate::revision::State::Released)?;
+    prj.baselines.iter().find(|b| b.revision == r.name)
+}
+
+/// The project as it was at revision `i`: the project its release stored, otherwise the
+/// project with the pages of the revision (its devices, parts and settings are then the ones of
+/// now).
+pub fn at_revision(prj: &Project, i: usize) -> Option<Arc<Project>> {
+    let r = prj.revisions.get(i)?;
+    Some(match release_baseline(prj, i) {
+        Some(b) => b.project.0.clone(),
+        None => Arc::new(with_revision_pages(prj, &r.pages)),
+    })
+}
+
+/// The changes of the project since revision `i` that are not on its pages: devices, terminal
+/// strips, plugs, PLC cards, cables, harnesses, enclosures, parts, potentials, connection
+/// classes and settings (steps 1 to 5 of [`changes::changes`]; the pages are
+/// [`crate::revision::pending_since`]). None for a revision without the project of its release
+/// ([`at_revision`]).
+pub fn since_revision(prj: &Project, i: usize) -> Vec<changes::ObjectChange> {
+    let Some(old) = release_baseline(prj, i).map(|b| b.project.0.clone()) else { return Vec::new() };
+    (1..changes::STEPS.len()).flat_map(|k| changes::step(&old, prj, k)).collect()
 }
 
 /// The project with the pages of revision `i` (for comparing with a revision).
@@ -126,7 +157,7 @@ impl Section {
             Section::Structures => a.structures.same_content(&b.structures),
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::PageTypes => a.page_types == b.page_types,
-            Section::Layers => a.layers == b.layers && a.default_layers == b.default_layers,
+            Section::Layers => a.layers == b.layers && a.line_types == b.line_types && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
             Section::Standards => a.standards == b.standards,
         }
@@ -188,6 +219,7 @@ impl Section {
             Section::PageTypes => to.page_types = from.page_types.clone(),
             Section::Layers => {
                 to.layers = from.layers.clone();
+                to.line_types = from.line_types.clone();
                 to.default_layers = from.default_layers.clone();
             }
             Section::Workflow => to.workflow = from.workflow.clone(),

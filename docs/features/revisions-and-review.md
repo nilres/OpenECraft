@@ -11,6 +11,18 @@ definitions, T-junctions, regions, pages and their properties) are listed, marke
 triangle and reported in the *revision overview*; changed items name the changed
 properties with old and new value (`Device tag: -K1 › -K2; Position`).
 
+The command `revision_changes` (command line, MCP, the Plugins tab) lists the changes since
+any revision, chosen by its name, not only since the last released one: the changed items of
+each page and, for a revision released by this version or a later one, the changed devices,
+terminal strips, plugs, cables, parts and settings, compared with the project its release
+stored.
+
+The *Revisions* pane chooses how the changes are marked: *Revision style* picks one of the
+project's revision styles (*Built-in style*: the revision triangle alone) and *Marks since* the
+revision the changes are marked since, from the list of revisions (*Last released revision* by
+default). The pages on screen, the revision overview and every export follow the choice; the
+command `set_revision_marking` sets both on the command line and in MCP.
+
 A change that would edit released pages (renaming a device or cable, an identifier of the
 structure, a cell of a table, a symbol on a page, the letter codes) is not just refused: the
 editor says which pages are released and offers to start the next revision. Yes keeps what the
@@ -38,6 +50,13 @@ parts, cables, panel layout, settings); releasing a revision stores one automati
 revision or another project file: added / removed / changed pages (with the changed
 items), devices, parts, potentials, cables, harnesses, enclosures, terminal strips,
 plugs, PLC cards and settings sections. Selected differences are taken over.
+
+The commands `compare_projects` and `verify_incoming` (command line, MCP, the Plugins tab)
+list the changes object by object, by the id of each object: added, removed, changed and
+moved, with every changed property and its old and new value; a renamed device is changed,
+not removed and added. `verify_incoming` verifies an incoming project against a reference
+(a baseline or another project) without changing either: its changes, the data check, the
+check findings the reference does not have and the violated planning rules.
 
 ## Review: comments and redlining
 

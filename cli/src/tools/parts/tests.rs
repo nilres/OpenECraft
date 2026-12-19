@@ -488,6 +488,10 @@ fn a_folder_of_eplan_macros_is_imported_file_by_file() {
     let big = dir.join("big.ema");
     let error = run(&mut s, "import_eplan_symbols", json!({ "path": big.to_str().unwrap() })).unwrap_err();
     assert!(error.contains("64 MiB"));
+    // A window macro saved as .ems (EPLAN 2025) is read on its own like an .ema one.
+    write("c/servo.ems", &coil.replace("Name=\"Coil\"", "Name=\"Servo\""));
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": dir.join("c/servo.ems").to_str().unwrap() })).unwrap();
+    assert_eq!((r["added"].clone(), r["variants"][0]["graphics"].clone()), (json!(1), json!(1)));
     // On its own with a part of the project, the 3D macro gives the part its model.
     s.edit("", |p| { p.parts.push(part("ACME.BOX", "Enclosures")); }).unwrap();
     let path = dir.join("b/box_3D.ema");

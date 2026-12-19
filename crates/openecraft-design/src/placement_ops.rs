@@ -6,7 +6,7 @@
 use crate::device_boxes::with_points;
 use crate::geom::P;
 use crate::model::released::Refusal;
-use crate::model::{PageKind, Project, SymbolInst};
+use crate::model::{Project, SymbolInst};
 use crate::placements::{self, can_be_placement, draws_main, main_candidates, may_be_main};
 use crate::properties::{self, find_symbol};
 use crate::representation;
@@ -68,7 +68,7 @@ pub fn place(prj: &mut Project, id: u64, page: usize, sym: &str, pos: P, rot: u8
     let (at, f, old) = drawn(prj, function)?;
     // The evaluation knows the function by its multi-line symbol.
     let placement = can_be_placement(prj, page, sym);
-    let takes_over = f.func(&old) == Func::Overview && can_be_placement(prj, at, &f.sym) && !placement && def.func.has_tag() && ty.main_allowed && prj.pages[page].kind == PageKind::Schematic;
+    let takes_over = f.func(&old) == Func::Overview && can_be_placement(prj, at, &f.sym) && !placement && def.func.has_tag() && ty.main_allowed && prj.analysed(&prj.pages[page]);
     let mains = if takes_over { main_candidates(prj, &tag) } else { Vec::new() };
     // A function known as auxiliary stays one beside the main function.
     let auxiliary = f.auxiliary && !mains.is_empty() && !mains.contains(&function);
@@ -177,6 +177,67 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     Ok(routing::insert_into_wires(prj, page, &sel))
 }
 
+/// Gives the function of the symbol `id` the device tag `new`: the scope of a placed function, where
+/// [`ops::rename_device`] is the scope of the device (roadmap 2.2b, issue #1132). The function leaves its device and joins
+/// the device `new`, made when missing, with what is set on it: its properties, connection points, further placements
+/// and the points of a device box; as the main function of its device also the parts of the device and its panel
+/// item. What it inherited comes from the new device. A device left without functions is deleted; one whose only
+/// function moves to a free tag is renamed, so that it keeps its id and every reference. A symbol of no device
+/// (a cable symbol, one without a tag) only shows the new text. Gives whether anything changed.
+pub fn retag(prj: &mut Project, id: u64, new: &str) -> Result<bool, String> {
+    let function = prj.function_id(id)?;
+    let Ok((page, s, _)) = drawn(prj, function) else {
+        let (page, s) = find_symbol(prj, id).ok_or_else(|| missing(id))?;
+        if s.tag == new {
+            return Ok(false);
+        }
+        let at = prj.pages[page].symbols.iter().position(|s| s.id == id).expect("found");
+        prj.pages[page].symbols[at].set_tag(new);
+        return Ok(true);
+    };
+    let old = s.tag.clone();
+    if old == new {
+        return Ok(false);
+    }
+    let moved = with_points(prj, page, &BTreeSet::from([function]));
+    let shared = placements::every(prj).any(|s| s.tag == old && !moved.contains(&s.id) && s.function != function);
+    if !shared && ops::rename_problem(prj, &old, new).is_none() {
+        ops::rename_device(prj, &old, new);
+        return Ok(true);
+    }
+    // A function whose tag is cleared belongs to no device: nothing goes with it.
+    let main = !new.is_empty() && main_candidates(prj, &old).first() == Some(&function);
+    let items: Vec<(usize, u64)> = match main {
+        true => prj.layout.enclosures.iter().enumerate().flat_map(|(e, enc)| enc.items.iter().map(move |it| (e, it))).filter(|(_, it)| it.tag == old && placements::item_function(prj, it) == Some(function)).map(|(e, it)| (e, it.id)).collect(),
+        false => Vec::new(),
+    };
+    for s in prj.pages[page].symbols.iter_mut().filter(|s| moved.contains(&s.id)) {
+        s.set_tag(new);
+    }
+    for (e, item) in items {
+        if let Some(it) = prj.layout.enclosures[e].items.iter_mut().find(|it| it.id == item) {
+            it.set_tag(new);
+        }
+    }
+    // The parts sit on the main function (EPLAN E-04-045): they go with it.
+    if let Some(parts) = prj.devices.get_mut(&old).filter(|_| main).map(|d| std::mem::take(&mut d.parts)).filter(|p| !p.is_empty()) {
+        prj.devices.entry(new.to_string()).or_default().parts.extend(parts);
+    }
+    // The last function took the device with it; a terminal strip, a plug or a PLC card keeps its data. Its further
+    // placements follow it after this edit (`placements::changes`).
+    let orphan = !placements::every(prj).any(|s| s.tag == old && s.function != function) && !prj.strips.contains_key(&old) && !prj.plugs.contains_key(&old) && !prj.plc_cards.contains_key(&old);
+    if orphan {
+        prj.devices.remove(&old);
+        for enc in &mut prj.layout.enclosures {
+            let ids: Vec<u64> = enc.items.iter().filter(|it| it.kind == crate::model::panel::ItemKind::Device && it.tag == old).map(|it| it.id).collect();
+            if !ids.is_empty() {
+                panel::remove_items(enc, &ids);
+            }
+        }
+    }
+    Ok(true)
+}
+
 fn only_main(tag: &str) -> String {
     tr_fmt!("{}: this is the only placement of the main function; move the role with set_main_function or delete the device with delete_device", tag)
 }
@@ -216,7 +277,7 @@ pub fn set_main(prj: &mut Project, id: u64) -> Result<(u64, Vec<u64>), String> {
         return Err(tr_fmt!("{}: the function is in no representation that can hold the main function", tag));
     }
     let rivals: Vec<(usize, u64, bool)> =
-        prj.pages.iter().enumerate().filter(|(_, p)| p.kind == PageKind::Schematic).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && draws_main(prj, s)).map(|(i, s)| (i, s.id, s.auxiliary)).collect();
+        prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).flat_map(|(i, p)| p.symbols.iter().map(move |s| (i, s))).filter(|(_, s)| s.tag == tag && draws_main(prj, s)).map(|(i, s)| (i, s.id, s.auxiliary)).collect();
     let others: Vec<u64> = rivals.iter().map(|r| r.1).filter(|id| *id != main).collect();
     if main_candidates(prj, &tag) == [main] && !rivals.contains(&(page, main, true)) {
         return Ok((main, others));
@@ -248,5 +309,5 @@ pub fn replace_symbol(prj: &mut Project, id: u64, key: &str) -> Result<(), Strin
         }
     }
     released(prj, [page])?;
-    ops::replace_symbol(prj, page, id, key)
+    ops::replace_symbol(prj, page, id, key).map(|_| ())
 }

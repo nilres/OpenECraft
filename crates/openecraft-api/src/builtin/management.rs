@@ -9,6 +9,8 @@ use openecraft_core::model::Project;
 use openecraft_core::{maintenance, options, subproject, verify};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use openecraft_core::compare::changes::{changes, Kind as ChangeKind, ObjectChange};
+use std::sync::Arc;
 
 pub struct Management;
 
@@ -60,6 +62,39 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Verifies the project data (ids, references, options, subprojects) and runs the checks; optionally repairs what can be repaired"),
         params: &[optional("repair", Kind::Bool, tr_const!("Repair the repairable findings"))],
         run: check_project_data,
+    },
+    CtxSpec {
+        name: "compare_projects",
+        help: tr_const!("Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a baseline of the project or with another project"),
+        params: &[
+            optional("other", Kind::Object, tr_const!("The project compared with, as the JSON of a project file")),
+            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to compare with instead")),
+        ],
+        run: |c, a| compare_projects(c.project(), a),
+    },
+    CtxSpec {
+        name: "revision_changes",
+        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision whose release stored the project, the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
+        params: &[optional("revision", Kind::Str, tr_const!("Name of the revision; the last released one when left out"))],
+        run: |c, a| revision_changes(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_revision_marking",
+        help: tr_const!("Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting"),
+        params: &[
+            optional("style", Kind::Str, tr_const!("Name of the revision style; empty: the built-in style")),
+            optional("since", Kind::Str, tr_const!("Name of the revision the changes are marked since; empty: the last released one")),
+        ],
+        run: set_revision_marking,
+    },
+    CtxSpec {
+        name: "verify_incoming",
+        help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
+        params: &[
+            optional("reference", Kind::Object, tr_const!("The reference project, as the JSON of a project file")),
+            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to use as the reference instead")),
+        ],
+        run: |c, a| verify_incoming(c.project(), a),
     },
     CtxSpec {
         name: "discard_subproject",
@@ -174,6 +209,100 @@ fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<Stri
         .map(|f| json!({ "severity": severity(f.severity), "message": f.message, "page": f.target.map(|t| prj.pages[t.0].name.clone()), "id": f.target.map(|t| t.1).filter(|id| *id != 0), "repairable": f.repairable }))
         .collect();
     json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired })
+}
+
+/// The project a comparison starts from: a baseline by name or a project given as JSON in `param`.
+fn other_state(prj: &Project, a: &Args, param: &str) -> Result<(String, Arc<Project>), String> {
+    let baseline = a.str("baseline").map(str::trim).filter(|b| !b.is_empty());
+    match (a.value(param).filter(|v| !v.is_null()), baseline) {
+        (Some(_), Some(_)) => Err(tr_fmt!("Give either {} or {}", param, "baseline")),
+        (Some(v), None) => Project::from_json(&v.to_string()).map(|p| (String::new(), Arc::new(p))).map_err(|e| tr_fmt!("Invalid value for {}: {}", param, e)),
+        (None, Some(name)) => prj.baselines.iter().find(|b| b.name == name).map(|b| (b.name.clone(), b.project.0.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No baseline {}", name))),
+        (None, None) => Err(tr_fmt!("Missing parameter: {}", format!("{param} / baseline"))),
+    }
+}
+
+fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
+    let page = |id: Option<u64>| id.and_then(|id| prj.pages.iter().chain(&other.pages).find(|p| p.id == id)).map(|p| p.name.clone());
+    let list: Vec<Value> = changes
+        .iter()
+        .map(|c| json!({ "kind": c.kind.key(), "object": c.object, "id": c.id, "name": c.name, "page": page(c.page), "property": c.property, "old": c.old, "new": c.new }))
+        .collect();
+    let count = |k: ChangeKind| changes.iter().filter(|c| c.kind == k).count();
+    json!({ "added": count(ChangeKind::Added), "removed": count(ChangeKind::Removed), "changed": count(ChangeKind::Changed), "moved": count(ChangeKind::Moved), "changes": list })
+}
+
+fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
+    let (baseline, other) = other_state(prj, a, "other")?;
+    let mut out = changes_json(prj, &other, &changes(&other, prj));
+    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    Ok(out)
+}
+
+fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::revision;
+    let i = match a.str("revision").map(str::trim).filter(|r| !r.is_empty()) {
+        Some(name) => revision::by_name(prj, name).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)))?,
+        None => revision::last_released_index(prj).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr("No revision is released yet").to_string()))?,
+    };
+    let pages: Vec<Value> = revision::pending_since(prj, i)
+        .iter()
+        .flat_map(|pc| {
+            pc.changes.iter().map(|c| json!({ "page": pc.name, "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.what, "id": c.id, "label": c.label, "details": c.details_text() }))
+        })
+        .collect();
+    let whole = openecraft_core::compare::release_baseline(prj, i).map(|b| b.project.0.clone());
+    let objects = whole.as_ref().map(|old| changes_json(prj, old, &openecraft_core::compare::since_revision(prj, i)));
+    Ok(json!({ "revision": prj.revisions[i].name, "pages": pages, "objects": objects, "project_at_release": whole.is_some() }))
+}
+
+fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::revision_style::KIND;
+    use openecraft_core::revision;
+    let report = |prj: &Project| {
+        let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+        json!({ "style": prj.revision_style().name, "since": revision::marked_index(prj).map(|i| prj.revisions[i].name.clone()), "styles": styles })
+    };
+    let (style, since) = (a.str("style").map(str::trim), a.str("since").map(str::trim));
+    if style.is_none() && since.is_none() {
+        return Ok(report(ctx.project()));
+    }
+    ctx.beside_pages().edit(|prj| {
+        if let Some(name) = style {
+            if !name.is_empty() && !prj.revision_marking.styles.iter().any(|s| s.name == name) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision style {}", name)));
+            }
+            let id = if name.is_empty() { String::new() } else { prj.library_id(KIND, name) };
+            prj.choose_revision_style(&id)?;
+        }
+        if let Some(name) = since {
+            if !name.is_empty() && revision::by_name(prj, name).is_none() {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)));
+            }
+            prj.revision_marking.since = name.to_string();
+        }
+        Ok(report(prj))
+    })
+}
+
+fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {
+    let (baseline, reference) = other_state(prj, a, "reference")?;
+    let v = openecraft_analysis::incoming::verify_incoming(prj, &reference);
+    let mut out = verification_json(prj, &v.data, Vec::new());
+    out["passed"] = json!(v.passed());
+    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    out["comparison"] = changes_json(prj, &reference, &v.changes);
+    out["new_findings"] = v
+        .new_findings
+        .iter()
+        .map(|i| json!({ "severity": severity(i.severity), "check": i.check, "message": i.message(), "fingerprint": i.finding_key(), "page": i.target.and_then(|t| prj.pages.get(t.0)).map(|p| p.name.clone()), "id": i.target.map(|t| t.1).filter(|id| *id != 0) }))
+        .collect();
+    out["rules"] = v
+        .rules
+        .iter()
+        .map(|r| json!({ "rule_set": r.set, "rule": r.check.message, "level": format!("{:?}", r.check.level).to_lowercase(), "checked": r.checked, "violations": r.failed.iter().map(|i| &i.label).collect::<Vec<_>>() }))
+        .collect();
+    Ok(out)
 }
 
 fn renumber_working_copy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
