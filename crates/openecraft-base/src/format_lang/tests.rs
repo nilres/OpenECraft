@@ -308,7 +308,7 @@ fn golden_bits_of_sine_exponential_and_logarithm() {
 /// without the functions that read the model. `function_text(page_column)` reads the model
 /// and has no PR of plan 2-7 yet: it is left out here and named in the PR body.
 const LISTED: &[&str] = &[
-    "join", "lang", "pad", "round", "digits", "text", "hide_if", "upper", "lower", "title", "part", "left", "right", "trim", "pad_left", "pad_right", "repeat",
+    "join", "lang", "pad", "round", "digits", "text", "hide_if", "upper", "lower", "title", "part", "left", "right", "trim", "pad_left", "pad_right", "pad_digits", "repeat",
     "length", "starts_with", "ends_with", "contains", "index_of", "split", "count_of", "format", "round_even", "round_to", "floor", "ceil", "trunc", "clamp",
     "abs", "sqrt", "exp", "ln", "log", "min", "max", "gcd", "lcm", "sin", "cos", "tan", "asin", "acos", "atan", "atan2", "deg", "rad", "nand", "nor", "xnor",
     "implies", "near", "near_percent", "like", "ilike", "is_empty", "coalesce", "default", "if", "on_error", "lookup", "step", "convert", "unit_of", "value_of",

@@ -3090,7 +3090,7 @@ impl PanelUi {
             ui.label(RichText::new(&w.to).monospace().color(wire_highlight()));
             ui.end_row();
             ui.label(tr("Potential"));
-            ui.label(&w.net);
+            ui.label(&w.potential);
             ui.end_row();
             ui.label(tr("Length"));
             ui.label(format!("{:.0} mm", w.length));

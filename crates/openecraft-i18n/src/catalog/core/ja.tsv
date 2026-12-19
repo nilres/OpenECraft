@@ -169,6 +169,7 @@ Blinds are lowered at {} of the {} windows to the sky	空に面する {1} 枚の
 Bonding conductor {} refers to the unknown bonding point {}	ボンディング導体 {} が不明なボンディング点 {} を参照しています
 Bonding conductor {} – {} has no cross-section	ボンディング導体 {} – {} に断面積がありません
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	ボンディング導体 {} – {} は {} mm² ですが、{} mm² 以上が必要です
+Bonding {}	等電位ボンディング {}
 Both ends	両端
 Bounce time	バウンス時間
 Brake (electromagnetic)	ブレーキ (電磁)
@@ -189,6 +190,7 @@ Building (levels and rooms as locations)	建物 (階と部屋を取付場所と�
 Building 1	建物 1
 Bundle	束
 Bundle list	束リスト
+Bundle {}	束 {}
 Bundle Ø {} mm	束径 Ø {} mm
 Buried	地中埋設
 Bus address	バスアドレス
@@ -672,6 +674,7 @@ Ferrule from	接続元側のフェルール
 Ferrule to	接続先側のフェルール
 Ferrule {} mm² {}	フェルール {} mm² {}
 Field cable routing	フィールドケーブルのルーティング
+Field cable {}	フィールドケーブル {}
 Field cable {} cannot be routed from {} to {}	フィールドケーブル {} を {} から {} へ敷設できません
 Field cable {}: {} is not placed in the plant layout	フィールドケーブル {}: {} はプラントレイアウトに配置されていません
 Field devices	フィールド機器
@@ -1784,6 +1787,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	DIALux と Relux 用の部屋と
 Rooms and luminaires for DIALux and Relux (STF)	DIALux と Relux 用の部屋と照明器具 (STF)
 Rooms without a level	レベルのない部屋
 Round punch	丸パンチ
+Route {}	配線ルート {}
 Route {} has no control point {}	ルート {} に経由点 {} はありません
 Routing list (3D)	配線リスト (3D)
 Row {} not found	行 {} が見つかりません

@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Сохраняемые тела �
 Bonding conductor {} refers to the unknown bonding point {}	Проводник уравнивания потенциалов {} ссылается на неизвестную точку подключения {}
 Bonding conductor {} – {} has no cross-section	У проводника уравнивания потенциалов {} – {} не задано сечение
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Проводник уравнивания потенциалов {} – {} имеет сечение {} мм², требуется не менее {} мм²
+Bonding {}	Уравнивание потенциалов {}
 Both ends	Оба конца
 Bounce time	Время дребезга
 Brake (electromagnetic)	Тормоз (электромагнитный)
@@ -200,6 +201,7 @@ Building 1	Здание 1
 Buildings, levels and shafts	Здания, уровни и шахты
 Bundle	Пучок
 Bundle list	Список пучков
+Bundle {}	Жгут {}
 Bundle Ø {} mm	Ø пучка {} мм
 Buried	В земле
 Bus address	Адрес на шине
@@ -696,6 +698,7 @@ Ferrule from	Наконечник, начало
 Ferrule to	Наконечник, конец
 Ferrule {} mm² {}	Наконечник-гильза {} мм² {}
 Field cable routing	Трассировка полевых кабелей
+Field cable {}	Полевой кабель {}
 Field cable {} cannot be routed from {} to {}	Полевой кабель {} невозможно проложить от {} до {}
 Field cable {}: {} is not placed in the plant layout	Полевой кабель {}: {} не размещён на плане установки
 Field devices	Полевые устройства
@@ -1262,6 +1265,7 @@ Names building level {}, which the files do not have	Ссылается на э�
 Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
 Names panel item {}, which the files do not have	Ссылается на элемент шкафа {}, которого нет в файлах
 Names section {}, which the files do not have	Ссылается на раздел {}, которого нет в файлах
+Names snapshot {}, which the files do not have	Ссылается на снимок {}, которого нет в файлах
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
 Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
 Net {}	Цепь {}
@@ -1835,6 +1839,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Помещения и свети
 Rooms and luminaires for DIALux and Relux (STF)	Помещения и светильники для DIALux и Relux (STF)
 Rooms without a level	Помещения без уровня
 Round punch	Круглый пуансон
+Route {}	Трасса {}
 Route {} has no control point {}	У трассы {} нет опорной точки {}
 Routing list (3D)	Список прокладки (3D)
 Row {} not found	Строка {} не найдена

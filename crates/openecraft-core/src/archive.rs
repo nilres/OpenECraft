@@ -25,9 +25,11 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// layout 12), which version 6 would read without them; 8 those of
 /// the report definitions (folder layout 13), which version 7 would read without them; 9 those of
 /// the check schemes (folder layout 14), which version 8 would read without them; 10 those of the
-/// view definitions (folder layout 15), which version 9 would read without them; 11 those of the
-/// revision styles (folder layout 16), which version 10 would read without them.
-pub const ARCHIVE_VERSION: u32 = 11;
+/// view definitions (folder layout 15), which version 9 would read without them; 11 the snapshots
+/// of the revisions and baselines in `revisions/` (folder layout 16), whose records version 10 would
+/// read without their pages and projects; 12 those of the revision styles (folder layout 17), which
+/// version 11 would read without them.
+pub const ARCHIVE_VERSION: u32 = 12;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -339,7 +341,13 @@ pub fn restore(bytes: &[u8]) -> Result<(Project, Manifest, Conversion), String> 
     let folder = folder_files(&entries)?;
     let (prj, conv) = match get(PROJECT_FILE) {
         Some(text) => convert(&String::from_utf8_lossy(text))?,
-        None if folder.is_some() => storage::join(&folder.map(|f| f.1).unwrap_or_default())?,
+        // The daily backup of a folder: its records name the snapshots it holds (`storage::snapshots`).
+        None if folder.is_some() => {
+            let (mut prj, conv) = storage::join(&folder.map(|f| f.1).unwrap_or_default())?;
+            let read = |name: &str| get(name).cloned();
+            storage::snapshots::fill(&mut prj, &read, &|files| storage::join(files).map(|(kept, _)| kept));
+            (prj, conv)
+        }
         None if get(storage::INDEX).is_some() => storage::join(&entries.into_iter().collect())?,
         None => return Err(tr("The archive contains no project").to_string()),
     };

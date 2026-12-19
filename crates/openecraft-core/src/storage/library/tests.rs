@@ -146,7 +146,7 @@ fn with_view_definitions(prj: &mut Project) {
     prj.forms.view_defs.push(ViewDef { name: "all_devices".into(), root: ReportRoot::Device, ..Default::default() });
 }
 
-/// Gives `prj` two revision styles, the kind of folder layout 16 (roadmap 3.19). The project names
+/// Gives `prj` two revision styles, the kind of folder layout 17 (roadmap 3.19). The project names
 /// the one it uses by its ID, which `with_every_kind` gives it: [`chosen_style`].
 fn with_revision_styles(prj: &mut Project) {
     use crate::model::revision_style::{Change, Mark, Object, RevisionStyle, Rule};

@@ -180,6 +180,7 @@ Bodies kept of imported 3D models with several	Zachowane bryły importowanych mo
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
+Bonding {}	Połączenie wyrównawcze {}
 Both ends	Oba końce
 Bounce time	Czas drgań styków
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
@@ -201,6 +202,7 @@ Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
 Bundle	Wiązka
 Bundle list	Lista wiązek
+Bundle {}	Wiązka {}
 Bundle Ø {} mm	Ø wiązki {} mm
 Buried	W ziemi
 Bus address	Adres magistrali
@@ -703,6 +705,7 @@ Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
 Ferrule {} mm² {}	Tulejka {} mm² {}
 Field cable routing	Trasowanie kabli obiektowych
+Field cable {}	Kabel polowy {}
 Field cable {} cannot be routed from {} to {}	Nie można poprowadzić kabla obiektowego {} od {} do {}
 Field cable {}: {} is not placed in the plant layout	Kabel obiektowy {}: {} nie jest umieszczone na planie instalacji
 Field devices	Urządzenia obiektowe
@@ -1272,6 +1275,7 @@ Names building level {}, which the files do not have	Wskazuje kondygnację {}, k
 Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
 Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
 Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
+Names snapshot {}, which the files do not have	Wskazuje migawkę {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
 Names {}, which the files do not have	Wskazuje {}, którego nie ma w plikach
 Net {}	Sieć {}
@@ -1847,6 +1851,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Pomieszczenia i oprawy dla DIALu
 Rooms and luminaires for DIALux and Relux (STF)	Pomieszczenia i oprawy dla DIALux i Relux (STF)
 Rooms without a level	Pomieszczenia bez poziomu
 Round punch	Stempel okrągły
+Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nie ma punktu pośredniego {}
 Routing list (3D)	Lista prowadzenia (3D)
 Row {} not found	Nie znaleziono wiersza {}
