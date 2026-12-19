@@ -58,6 +58,19 @@ fn a_rename_keeps_the_scheme_the_project_uses() {
 }
 
 #[test]
+fn a_scheme_id_no_scheme_has_makes_a_scheme_of_a_name_not_taken() {
+    let mut s = CheckSettings::default();
+    let own = s.add(CheckScheme { name: OWN.into(), ..Default::default() });
+    s.scheme_id = "gone".into();
+    s.set_enabled("cables", false);
+    let names: Vec<&str> = s.schemes.iter().map(|x| x.name.as_str()).collect();
+    assert_eq!(names, [OWN, "project 2"], "two schemes never share the key of their files");
+    assert_eq!(s.active().map(|a| a.id.as_str()), Some("gone"));
+    assert!(!s.is_enabled("cables"));
+    assert!(s.schemes[0].id == own && s.schemes[0].checks.is_empty(), "the scheme of that name stays as it was");
+}
+
+#[test]
 fn a_file_that_named_the_scheme_by_its_name_is_resolved_once() {
     let old = r#"{"scheme": "strict", "schemes": [{"name": "loose"}, {"name": "strict", "checks": {"cables": {"enabled": false}}}]}"#;
     let mut s: CheckSettings = serde_json::from_str(old).unwrap();

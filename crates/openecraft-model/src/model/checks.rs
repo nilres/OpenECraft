@@ -209,7 +209,10 @@ impl CheckSettings {
         let at = match self.schemes.iter().position(|s| s.id == self.scheme_id) {
             Some(at) => at,
             None => {
-                self.schemes.push(CheckScheme { id: self.scheme_id.clone(), name: OWN.into(), ..CheckScheme::default() });
+                // An ID no scheme has (deleted on another branch): made anew under a name no other
+                // scheme has, as its library file is keyed by the name.
+                let name = std::iter::once(OWN.to_string()).chain((2..).map(|n| format!("{OWN} {n}"))).find(|n| !self.schemes.iter().any(|s| s.name == *n)).expect("a free name");
+                self.schemes.push(CheckScheme { id: self.scheme_id.clone(), name, ..CheckScheme::default() });
                 self.schemes.len() - 1
             }
         };
