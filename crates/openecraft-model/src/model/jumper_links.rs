@@ -165,17 +165,8 @@ pub fn follow(prj: &mut Project, before: &Project, pages: Option<&[u64]>) -> usi
         let all = ids_on(&prj.pages, None);
         gone.retain(|id| !all.contains(id));
     }
-    for item in prj.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item) {
-        match item {
-            crate::model::options::Item::Page(pg) => pg.symbols.iter().for_each(|s| {
-                gone.remove(&s.id);
-            }),
-            crate::model::options::Item::Symbol(s) => {
-                gone.remove(&s.id);
-            }
-            _ => {}
-        }
-    }
+    let parked = parked_ids(prj);
+    gone.retain(|id| !parked.contains(id));
     if gone.is_empty() {
         return 0;
     }
@@ -206,6 +197,27 @@ pub fn copied(links: &[JumperLink], copied: &BTreeSet<u64>, symbols: &[&SymbolIn
         bridge(&mut out, &gone, |id| rank.get(&id).copied().unwrap_or(usize::MAX));
     }
     out
+}
+
+/// The IDs of the symbols parked in the model options (on parked pages or alone): a link to one
+/// stays and is no loose end.
+pub fn parked_ids(prj: &Project) -> HashSet<u64> {
+    parked_symbols(&prj.model_options).map(|s| s.id).collect()
+}
+
+/// The symbols parked in the model options `options`, page by page.
+pub fn parked_symbols(options: &crate::model::options::ModelOptions) -> impl Iterator<Item = &SymbolInst> {
+    options.options.iter().flat_map(|o| &o.parked).flat_map(|p| match &p.item {
+        crate::model::options::Item::Page(pg) => pg.symbols.iter().collect::<Vec<_>>(),
+        crate::model::options::Item::Symbol(s) => vec![&**s],
+        _ => Vec::new(),
+    })
+}
+
+/// Drops each link that joins the same two ends as a link before it.
+pub fn dedup(links: &mut Vec<JumperLink>) {
+    let mut seen = HashSet::new();
+    links.retain(|l| seen.insert(if l.a <= l.b { (l.a, l.b) } else { (l.b, l.a) }));
 }
 
 /// The links `links` with their ends on the new IDs `ids` gives for the old ones; a link with an

@@ -4193,10 +4193,12 @@ impl Project {
         if !self.strips.values().any(jumper_links::is_legacy) {
             return;
         }
+        // The terminals parked in options keep their jumpers too, after those of the pages (a key
+        // on a page wins).
+        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).chain(jumper_links::parked_symbols(&self.model_options)).collect();
         // After the blocks are on the terminals: a terminal on the block of another designation is
         // named by its designation alone, as before.
-        let keys: std::collections::HashMap<u64, String> = self.pages.iter().flat_map(|p| &p.symbols).filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
-        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).collect();
+        let keys: std::collections::HashMap<u64, String> = all.iter().filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
         jumper_links::upgrade(&all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s) == Some(true), |s| keys.get(&s.id).cloned().unwrap_or_default());
     }
 

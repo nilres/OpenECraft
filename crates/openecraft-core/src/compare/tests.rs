@@ -61,6 +61,25 @@ fn pages_from_another_project_get_free_ids() {
 }
 
 #[test]
+fn a_strip_taken_with_its_page_keeps_the_jumpers_of_its_renumbered_terminals() {
+    use crate::model::{JumperKind, JumperLink, StripData, SymbolInst};
+    let mut cur = Project::default();
+    let used = cur.pages[0].id;
+    let mut other = Project::default();
+    // Terminals whose ids the current project uses or will give.
+    let mut page = Page::new(used + 500, "2", "", crate::model::PageKind::Schematic);
+    for (id, label) in [(used, "1"), (used + 501, "2")] {
+        page.symbols.push(SymbolInst { id, tag: "-X1".into(), label: label.into(), ..Default::default() });
+    }
+    other.pages.push(page);
+    other.strips.insert("-X1".into(), StripData { links: vec![JumperLink::new(used, used + 501, JumperKind::Saddle)], ..Default::default() });
+    take_all(&mut cur, &other, &[Item::Strip("-X1".into()), Item::Page(used + 500)]);
+    let ids: Vec<u64> = cur.pages[1].symbols.iter().map(|s| s.id).collect();
+    assert_ne!(ids[0], used);
+    assert_eq!(cur.strips["-X1"].links, [JumperLink::new(ids[0], ids[1], JumperKind::Saddle)]);
+}
+
+#[test]
 fn the_items_of_a_page_from_another_project_repeat_no_id() {
     use crate::model::{ConnDef, Dimension, ImageItem, Junction, RefDrawing, Shape};
     let mut cur = Project::default();

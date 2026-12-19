@@ -1634,3 +1634,36 @@ fn a_symbol_copied_into_the_project_draws_the_symbols_at_their_scale() {
     assert!(copy_symbol_to_project(&mut prj, 0, &[99]).is_err());
     assert_eq!(prj, before);
 }
+
+#[test]
+fn a_copy_keeps_the_jumper_of_a_terminal_on_an_upper_level() {
+    // The clip once kept the jumpers whose key was a designation of a copied terminal: `3@2` lost its jumper.
+    let mut src = Project::default();
+    for (id, label, level) in [(1, "1", None), (2, "2", None), (3, "3", Some(2))] {
+        place(&mut src, id, "term", "-X1", label, level);
+    }
+    for t in ["2", "3@2"] {
+        openecraft_core::strips::set_jumper(&mut src, "-X1", t, 1);
+    }
+    let clip = copy_all(&src);
+    assert_eq!(clip.strips["-X1"].links, [JumperLink::new(2, 3, JumperKind::PlugIn)]);
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    let numbers: Vec<(String, u32)> = openecraft_core::strips::jumper_numbers(&prj, "-X1").into_iter().collect();
+    assert_eq!(numbers, [("2".to_string(), 1), ("3@2".to_string(), 1)]);
+}
+
+#[test]
+fn an_older_clip_names_a_terminal_on_the_block_of_another_designation_by_its_designation() {
+    // 1+ stands on the block of 1 at level 2: older files and clips name it `1+`, not `1+@2`.
+    let mut src = Project::default();
+    place(&mut src, 1, "term", "-X1", "1", None);
+    place(&mut src, 2, "term", "-X1", "1+", Some(2));
+    src.pages[0].symbols[1].block = 1;
+    let mut clip = copy_all(&src);
+    clip.strips.insert("-X1".into(), StripData { jumpers: [("1", 4), ("1+", 4)].into_iter().map(|(k, n)| (k.to_string(), n)).collect(), ..Default::default() });
+    assert!(clip.has_legacy_order());
+    clip.upgrade_terminal_order(&src);
+    assert!(clip.strips["-X1"].jumpers.is_empty());
+    assert_eq!(clip.strips["-X1"].links, [JumperLink::new(1, 2, JumperKind::PlugIn)]);
+}
