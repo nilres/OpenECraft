@@ -7,7 +7,8 @@
 //! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
 //! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`); a
 //! report definition and a view definition are keyed by their names; a check scheme, keyed by its
-//! name, is taken out of the check settings of the index (`check_settings/schemes`). The
+//! name, is taken out of the check settings of the index (`check_settings/schemes`), its file
+//! has the ID the scheme holds (#1126). The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -253,10 +254,11 @@ fn derived_id(kind: &Kind, key: &str) -> String {
     Project::derived_library_id(kind.name, key)
 }
 
-/// The file of an item with its name (none: the key).
+/// The file of an item with its name (none: the key). A check scheme holds its ID (#1126): its file has that one.
 fn wrap(kind: &Kind, key: &str, name: Option<String>, item: Box<RawValue>, ids: &Ids) -> Result<Vec<u8>, String> {
     let name = name.unwrap_or_else(|| key.to_string());
-    let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
+    let held = (kind.name == "check_scheme").then(|| Head::of(&item).text("id")).flatten().filter(|id| !id.is_empty());
+    let id = held.or_else(|| ids.get(kind.name).and_then(|ids| ids.get(key)).cloned()).unwrap_or_else(|| derived_id(kind, key));
     let envelope = Envelope { format: VERSION, id, kind: kind.name.into(), standard: STANDARD.into(), key: key.into(), name, item };
     canonical(&envelope)
 }
@@ -269,6 +271,7 @@ fn order_file(stems: &[String]) -> Result<Vec<u8>, String> {
 #[derive(Default, Deserialize)]
 #[serde(default)]
 struct Head {
+    id: Option<Value>,
     name: Option<Value>,
     number: Option<Value>,
     key: Option<Value>,
@@ -282,6 +285,7 @@ impl Head {
     /// The text of the field `key`, if it is one.
     fn text(&self, key: &str) -> Option<String> {
         let value = match key {
+            "id" => &self.id,
             "name" => &self.name,
             "number" => &self.number,
             _ => &self.key,
@@ -1024,7 +1028,8 @@ pub fn items_of(files: &Files) -> Result<Items, String> {
             match reason {
                 Some(reason) => out.skipped.push(Skipped { kind: kind.name.into(), key: key.clone(), reason }),
                 None => {
-                    let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
+                    let held = (kind.name == "check_scheme").then(|| item.get("id").and_then(Value::as_str)).flatten().filter(|id| !id.is_empty()).map(String::from);
+                    let id = held.or_else(|| ids.get(kind.name).and_then(|ids| ids.get(key)).cloned()).unwrap_or_else(|| derived_id(kind, key));
                     out.items.push(Item { kind: kind.name.into(), key: key.clone(), id, hash: item_hash(item) });
                 }
             }

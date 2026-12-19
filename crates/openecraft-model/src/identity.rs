@@ -170,7 +170,7 @@ impl Project {
     /// another), the IDs of the keys gone in that edit are kept for the next one, so that the rename
     /// that follows takes its ID along. An ID two items share stays with the item it is derived from, else with the first;
     /// the other gets a new one. The item of a kind of [`Project::ONE_ITEM_KINDS`] keeps the
-    /// derived ID.
+    /// derived ID; a check scheme's item has the scheme's own ID.
     pub fn sync_library_ids(&mut self, before: &Project) {
         let prior: BTreeMap<&str, BTreeSet<&str>> = before.library_keys().into_iter().map(|(kind, keys)| (kind, keys.into_iter().collect())).collect();
         let mut old = std::mem::take(&mut self.library_ids);
@@ -194,11 +194,13 @@ impl Project {
                 found.extend(now.iter().map(|gone| (kind, gone.to_string(), had(gone), false)));
             }
             for key in keys {
-                let id = match &renamed {
+                // A check scheme holds its ID (#1126): its library item has that one.
+                let held = (kind == "check_scheme").then(|| self.check_settings.schemes.iter().find(|s| s.name == key)).flatten().map(|s| s.id.clone()).filter(|id| !id.is_empty());
+                let id = held.unwrap_or_else(|| match &renamed {
                     Some((new, id)) if *new == key => id.clone(),
                     _ if known.contains(key) => had(key),
                     _ => String::new(),
-                };
+                });
                 let own = id == Project::derived_library_id(kind, key);
                 found.push((kind, key.to_string(), id, own));
             }

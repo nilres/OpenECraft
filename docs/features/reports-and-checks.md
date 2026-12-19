@@ -230,7 +230,10 @@ levels are exchanged as a **check scheme** file (JSON) between projects. A check
 is a library item of the project: per check whether it runs, the level of its messages and
 its category, per kind of message its level; the project uses one of them, and the settings
 change that one. The checks switched off and the levels of a project of an earlier version
-become its scheme `project`, and a scheme file imports into a scheme. Commands:
+become its scheme `project`, and a scheme file imports into a scheme. The project names the
+scheme it uses by its ID, so a rename changes nothing else; a scheme copied from a master
+library keeps its ID and the level it came from (`company` or a standard), and a library sync
+matches it by that ID. Commands:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
 `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and

@@ -4,6 +4,9 @@
 //! check whether it runs, the level of its messages and its category, and per kind of message
 //! its level. The checks switched off and the message levels of the project itself, as files of
 //! earlier versions hold them, become the scheme [`OWN`] on load ([`CheckSettings::upgrade`]).
+//! A scheme has a stable ID (issue #1126): the project names the scheme it uses by that ID, its
+//! name is only shown, so a rename changes nothing else. Files that named the scheme by its name
+//! are resolved once on load ([`CheckSettings::resolve_ids`]).
 
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -78,11 +81,19 @@ impl Default for CheckEntry {
     }
 }
 
-/// A check scheme, a library item (`check_scheme`) keyed by its name.
+/// A check scheme, a library item (`check_scheme`) filed by its name and referenced by its ID.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(default)]
 pub struct CheckScheme {
+    /// The stable ID ([`CheckSettings::fresh_id`]); also the hidden ID of the library item
+    /// (`Project::sync_library_ids`), so that a library sync matches the copies of a scheme by it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub id: String,
     pub name: String,
+    /// The level of the library the project's copy came from: `company` or the name of a
+    /// standard (3.6); empty: made in the project.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub origin: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub description: String,
     /// Check name → what the scheme says about it; a check without an entry runs as it is.
@@ -131,9 +142,14 @@ pub struct CheckSettings {
     /// them; empty after [`CheckSettings::upgrade`].
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, Level>,
-    /// The name of the check scheme the project uses; empty: none, every check as it is.
+    /// The ID of the check scheme the project uses ([`CheckScheme::id`]); empty: none, every
+    /// check as it is.
     #[serde(skip_serializing_if = "String::is_empty")]
-    pub scheme: String,
+    pub scheme_id: String,
+    /// The name of the check scheme the project uses, as files before the IDs hold it; empty
+    /// after [`CheckSettings::resolve_ids`].
+    #[serde(rename = "scheme", skip_serializing)]
+    pub scheme_name: String,
     /// The check schemes of the project (library kind `check_scheme`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub schemes: Vec<CheckScheme>,
@@ -143,28 +159,76 @@ pub struct CheckSettings {
 
 impl CheckSettings {
     pub fn is_default(&self) -> bool {
-        self.disabled.is_empty() && self.levels.is_empty() && self.scheme.is_empty() && self.schemes.is_empty() && self.accepted.is_empty()
+        self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty()
     }
 
     /// The scheme the project uses, none when it names none or one it lacks.
     pub fn active(&self) -> Option<&CheckScheme> {
-        (!self.scheme.is_empty()).then(|| self.schemes.iter().find(|s| s.name == self.scheme)).flatten()
+        (!self.scheme_id.is_empty()).then(|| self.schemes.iter().find(|s| s.id == self.scheme_id)).flatten()
     }
 
-    /// The scheme the project uses to be changed: made ([`OWN`], or the name the project gives)
-    /// when there is none.
-    pub fn active_mut(&mut self) -> &mut CheckScheme {
-        if self.scheme.is_empty() {
-            self.scheme = OWN.into();
+    /// The scheme with the ID `key`, else the one named `key`.
+    pub fn find(&self, key: &str) -> Option<&CheckScheme> {
+        self.schemes.iter().find(|s| s.id == key).or_else(|| self.schemes.iter().find(|s| s.name == key))
+    }
+
+    /// An ID for a new scheme named `name`: a UUIDv7, as every library item added gets; the
+    /// scheme [`OWN`] a load makes of the settings of an earlier version gets the ID derived from
+    /// its name (`Project::derived_library_id`), so that every load of that file agrees on it.
+    pub fn fresh_id(&self, name: &str) -> String {
+        let id = super::Project::derived_library_id("check_scheme", name);
+        if name == OWN && !self.schemes.iter().any(|s| s.id == id) {
+            id
+        } else {
+            crate::uuid::v7()
         }
-        let at = match self.schemes.iter().position(|s| s.name == self.scheme) {
+    }
+
+    /// Adds the scheme `scheme` with a fresh ID ([`CheckSettings::fresh_id`]) and gives the ID.
+    pub fn add(&mut self, mut scheme: CheckScheme) -> String {
+        scheme.id = self.fresh_id(&scheme.name);
+        let id = scheme.id.clone();
+        self.schemes.push(scheme);
+        id
+    }
+
+    /// The scheme the project uses to be changed: made ([`OWN`], with the ID the project names)
+    /// when there is none; one named [`OWN`] is taken when the project names none.
+    pub fn active_mut(&mut self) -> &mut CheckScheme {
+        if self.scheme_id.is_empty() {
+            self.scheme_id = match self.schemes.iter().find(|s| s.name == OWN) {
+                Some(own) => own.id.clone(),
+                None => self.add(CheckScheme { name: OWN.into(), ..CheckScheme::default() }),
+            };
+        }
+        let at = match self.schemes.iter().position(|s| s.id == self.scheme_id) {
             Some(at) => at,
             None => {
-                self.schemes.push(CheckScheme { name: self.scheme.clone(), ..CheckScheme::default() });
+                self.schemes.push(CheckScheme { id: self.scheme_id.clone(), name: OWN.into(), ..CheckScheme::default() });
                 self.schemes.len() - 1
             }
         };
         &mut self.schemes[at]
+    }
+
+    /// Gives the schemes of a file before the IDs the ID `id_of` their name (the hidden ID their
+    /// library item had) and names the scheme the project uses by its ID instead of its name; a
+    /// name no scheme has keeps the ID derived from it. A scheme whose ID another holds gets a
+    /// fresh one. Runs once on load (`Project::normalize`); a second run changes nothing.
+    pub fn resolve_ids(&mut self, id_of: impl Fn(&str) -> String) {
+        let mut used = std::collections::BTreeSet::new();
+        for at in 0..self.schemes.len() {
+            let scheme = &self.schemes[at];
+            if scheme.id.is_empty() || used.contains(&scheme.id) {
+                let id = Some(id_of(&scheme.name)).filter(|id| !used.contains(id) && !self.schemes.iter().any(|s| s.id == *id)).unwrap_or_else(crate::uuid::v7);
+                self.schemes[at].id = id;
+            }
+            used.insert(self.schemes[at].id.clone());
+        }
+        let name = std::mem::take(&mut self.scheme_name);
+        if !name.is_empty() && self.scheme_id.is_empty() {
+            self.scheme_id = self.schemes.iter().find(|s| s.name == name).map(|s| s.id.clone()).unwrap_or_else(|| id_of(&name));
+        }
     }
 
     /// Moves the checks switched off and the message levels of a file of an earlier version
