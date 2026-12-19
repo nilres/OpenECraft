@@ -126,6 +126,7 @@ Connection class {} already exists	A(z) {} összeköttetési osztály már léte
 Connection point	Csatlakozási pont
 Connection point {}	{} csatlakozási pont
 Connection points	Csatlakozási pontok
+Connection points: {}	Csatlakozási pontok: {}
 Connections	Összeköttetések
 Connector	Csatlakozó
 Contact voltage UB (V)	Érintési feszültség UB (V)

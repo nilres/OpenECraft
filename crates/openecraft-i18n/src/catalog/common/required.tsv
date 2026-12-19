@@ -136,6 +136,7 @@ Connection class {} already exists	Verbindungsklasse {} existiert bereits	La cla
 Connection point	Anschluss	Point de raccordement	Punto de conexión
 Connection point {}	Anschlusspunkt {}	Point de connexion {}	Punto de conexión {}
 Connection points	Anschlusspunkte	Points de connexion	Puntos de conexión
+Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
 Connections	Verbindungen	Liaisons	Conexiones
 Connector	Steckverbinder	Connecteur	Conector
 Contact voltage UB (V)	Berührungsspannung UB (V)	Tension de contact UB (V)	Tensión de contacto UB (V)
@@ -791,6 +792,7 @@ Section	Abschnitt	Section	Sección
 Segment	Abschnitt	Tronçon	Tramo
 Select	Auswählen	Sélectionner	Seleccionar
 Select a part in the tree or create a new one.	Wählen Sie einen Artikel im Baum oder legen Sie einen neuen an.	Sélectionnez un article dans l'arborescence ou créez-en un nouveau.	Selecciona un artículo en el árbol o crea uno nuevo.
+Select a placed symbol	Wählen Sie ein platziertes Symbol	Sélectionnez un symbole placé	Seleccione un símbolo colocado
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensor	Sensor	Capteur	Sensor
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores

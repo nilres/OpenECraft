@@ -122,6 +122,7 @@ Connection class {} already exists	接続クラス {} は既に存在します
 Connection point	接続ポイント
 Connection point {}	接続ポイント {}
 Connection points	接続ポイント
+Connection points: {}	接続ポイント: {}
 Connections	接続
 Connector	コネクター
 Contact voltage UB (V)	接触電圧 UB (V)
