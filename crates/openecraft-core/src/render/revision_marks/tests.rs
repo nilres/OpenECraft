@@ -336,6 +336,18 @@ fn a_deleted_symbol_is_drawn_as_an_outline_where_it_was_and_is_no_item_of_the_dr
 }
 
 #[test]
+fn a_deleted_symbol_is_drawn_in_a_project_with_wire_colours_and_connections_on_other_pages() {
+    // The released page is drawn alone: today's connections, whose page numbers are not its own,
+    // must not be read for it.
+    let (mut prj, _, _) = deleted_symbol();
+    prj.wire_colors = true;
+    let an = Analysis::build(&prj);
+    assert!(an.open.nets.iter().any(|n| n.wires.iter().any(|w| w.0 >= 1)), "a connection on a page after the first");
+    let out = svg(&styled(prj, deleted_in_blue(Deleted::Outline)));
+    assert!(out.contains("stroke=\"#0000ff\""));
+}
+
+#[test]
 fn a_deleted_symbol_struck_through_is_drawn_with_a_line_across_it() {
     let (prj, _, was) = deleted_symbol();
     let out = svg(&styled(prj, deleted_in_blue(Deleted::StruckThrough)));
