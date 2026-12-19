@@ -53,6 +53,7 @@ Plant A/
     acme/                      a client's standard
   documents/                 embedded documents: datasheets, PDFs, pictures, DWG pages
   models/                    3D models of the parts, one folder per manufacturer
+  revisions/                 snapshots of the revisions and baselines: lists of file hashes, the files by hash
   output/                    exports made from the project: PDF, DXF, reports; can be deleted
   history/                   the full history: folded operations as JSON lines, one segment per client, editing
                              session and day (UTC); committed to git, like the rest of the project
@@ -205,11 +206,21 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   layout, and the mark of the index stays `"library": 2`. Like the report definitions they are not traced in the
   index. Older builds refuse a folder of layout 15 by its layout and an archive of it by the archive version 10
   (versions 1 to 9 are still read).
+- Snapshots (folder layout 16, plan 3.19 PR 1): the pages of each revision and the project of each baseline are a
+  snapshot in `revisions/`: `revisions/<snapshot>.json` lists the files of what it keeps (as the split format names
+  them, `models/` beside them) by their BLAKE3 hash, and the files are in `revisions/files/<h2>/<hash>.<ext>`, each
+  written once, so a second release stores only the files that changed. The snapshot is named by the hash of its
+  list. The records in `data/revisions.json` and `data/baselines/` name their snapshot (`snapshot`) instead of
+  holding the pages or the project; reading fills them again, so in memory nothing changes, and a split project, an
+  archive written from memory and the project server keep the pages in the records. `revisions/` is committed; no
+  save removes a file of it (the history clean-up of 3.15 removes those no snapshot names). An older folder converts
+  with its first save or commit. Older builds refuse a folder of layout 16 by its layout and its daily backup by the
+  archive version 11.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements or auxiliary functions format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
@@ -633,7 +644,10 @@ the program default and the project. Commands `list_settings`, `get_setting`, `s
 `set_setting_level`. The first setting is `project.warn_moved` (1.25); its old field `wire_settings.warn_moved`
 is read while the project has no value and cleared when the setting is written, nothing is written when a project
 is opened. The other settings move by the same recipe: a row of `properties/builtin.rs` marked `.setting()`, a line
-in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`.
+in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`. Still plain
+fields of the project, to move by it: the page separator of `Structures` (`page_separator`,
+[#854](https://github.com/nilres/OpenECraft/issues/854)) and the row separator of `CrossRefs` (`row_separator`,
+[#1025](https://github.com/nilres/OpenECraft/issues/1025)).
 
 - **Schemes.** A settings scheme is a `schemes/settings` item holding values for a set of settings; applying one is a
   batch that sets those properties. Comparison schemes for settings ([queries.md](queries.md#comparison)) read the

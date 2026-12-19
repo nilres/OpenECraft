@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Több testből álló importált 
 Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálkiegyenlítő vezető az ismeretlen {} potenciálkiegyenlítési pontra hivatkozik
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
+Bonding {}	Potenciálkiegyenlítés {}
 Both ends	Mindkét vég
 Bounce time	Pergési idő
 Brake (electromagnetic)	Fék (elektromágneses)
@@ -200,6 +201,7 @@ Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
 Bundle	Köteg
 Bundle list	Kötegek listája
+Bundle {}	Köteg {}
 Bundle Ø {} mm	Köteg-Ø {} mm
 Buried	Földbe fektetett
 Bus address	Buszcím
@@ -696,6 +698,7 @@ Ferrule from	Érvéghüvely kezdet
 Ferrule to	Érvéghüvely vég
 Ferrule {} mm² {}	Érvéghüvely {} mm² {}
 Field cable routing	Terepi kábelek nyomvonaltervezése
+Field cable {}	Terepi kábel {}
 Field cable {} cannot be routed from {} to {}	{} terepi kábel nem vezethető el {} és {} között
 Field cable {}: {} is not placed in the plant layout	{} terepi kábel: {} nincs elhelyezve a létesítmény-elrendezésben
 Field devices	Terepi készülékek
@@ -1262,6 +1265,7 @@ Names building level {}, which the files do not have	A fájlokban nem szereplő 
 Names enclosure {}, which the files do not have	A fájlokban nem szereplő {} szekrényre hivatkozik
 Names panel item {}, which the files do not have	A fájlokban nem szereplő {} szekrényelemre hivatkozik
 Names section {}, which the files do not have	A fájlokban nem szereplő {} szakaszra hivatkozik
+Names snapshot {}, which the files do not have	A fájlokban nem szereplő {} pillanatképre hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
 Net {}	{} hálózat
@@ -1834,6 +1838,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Helyiségek és lámpatestek DIA
 Rooms and luminaires for DIALux and Relux (STF)	Helyiségek és lámpatestek DIALuxhoz és Reluxhoz (STF)
 Rooms without a level	Szint nélküli helyiségek
 Round punch	Kerek lyukasztó
+Route {}	Nyomvonal {}
 Route {} has no control point {}	A(z) {} nyomvonalnak nincs {}. támpontja
 Routing list (3D)	Nyomvonallista (3D)
 Row {} not found	A(z) {} sor nem található

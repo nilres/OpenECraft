@@ -1054,7 +1054,6 @@ Favorite	Вибране
 Favorites (JSON)	Вибране (JSON)
 Field	Поле
 Field (name, description, company, creator, date, revision) or project property	Поле (name, description, company, creator, date, revision) або властивість проєкту
-Field cables	Польові кабелі
 Field length	Довжина поля
 Field of luminaires	Поле світильників
 Field widths and rows of meter and distribution cabinets	Ширина полів і ряди лічильникових і розподільних шаф
@@ -1681,6 +1680,8 @@ Name the inspector in the report data first.	Спочатку вкажіть п�
 Name, parameters, formulas and page conditions of the project as a template	Назва, параметри, формули та умови сторінок проєкту як шаблону
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Ім’я; тип даних; логічна адреса; коментар – для засобів програмування ПЛК
 Named copy of this form, for report blocks	Іменована копія цієї форми для блоків звітів
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Імена: letter (літерний код), n (лічильник), page, column і row (місце розміщення пристрою), з'єднані знаком &; pad_digits(page, 2) записує сторінку 9 як 09. Без n другий пристрій у тому самому місці отримує .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Імена: letter (літерний код), n (лічильник), page, column і row (місце головної функції), з'єднані знаком &
 Navigators	Навігатори
 Neutral exchange file…	Нейтральний файл обміну…
 New	Новий
@@ -2132,7 +2133,6 @@ Placed: not connected to the mains, so not into the schematic	Розміщено
 Placeholders	Заповнювачі
 Placeholders are filled, e.g. a link with {project} and {page}	Заповнювачі заповнюються, наприклад посилання з {project} і {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заповнювачі на кшталт {MOTOR} у позначеннях, текстах і текстах функцій заповнюються під час вставлення.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Заповнювачі: {letter} – літерний код, {n} – лічильник, {page} – сторінка, {column} / {row} – розташування основної функції
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заповнювачі: {n} – лічильник (рахується для кожного значення решти тексту), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} з’єднання з однаковим текстом мають спільний номер.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заповнювачі: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Схеми розміщення
@@ -3523,6 +3523,7 @@ not translated into {}	не перекладено мовою {}
 only here: taking over removes it	лише тут: перенесення вилучає його
 only there: taking over adds it	лише там: перенесення додає його
 own class	власний клас
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) записує сторінку 9 як 09, pad(n, 3) — лічильник трьома цифрами.
 part number	номер виробу
 part {} not found	виріб {} не знайдено
 per designation (&EFS/1 and &EMA/1)	за позначеннями (&EFS/1 і &EMA/1)
