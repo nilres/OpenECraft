@@ -365,6 +365,7 @@ Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bygning {} ved x {} m, z {} m, drejet {}°: den står uden for grundgrænsen
 Built-in frames cannot be changed; copy one to adapt it.	Indbyggede rammer kan ikke ændres; kopiér en for at tilpasse den.
+Built-in style	Indbygget stil
 Built-in title blocks are read only – use “Copy as new” to make your own.	Indbyggede tegningshoveder er skrivebeskyttede – brug »Kopiér som ny« for at lave dit eget.
 Bundle Ø	Bundt-Ø
 Bus	Bus
@@ -1439,6 +1440,7 @@ Large dot	Stor prik
 Larger texts and buttons for a touch screen at the workbench	Større tekster og knapper til en berøringsskærm ved arbejdsbordet
 Largest	Største
 Largest mesh	Største maske
+Last released revision	Senest frigivne revision
 Last save confirmed by the project server: {}	Seneste lagring bekræftet af projektserveren: {}
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
@@ -1573,6 +1575,7 @@ Marker material	Mærkatmateriale
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
+Marks since	Markeringer siden
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerer det anvendte vindue som hovedarbejdsvindue, hvor de sider, du åbner, kommer hen; når et vindue med paneler er markeret, lægger Side i nyt vindue også siden der
 Markup	Markering
 Markup on this page	Markeringer på denne side
@@ -1763,6 +1766,7 @@ No cable passage to {}: wires to it are not routed	Ingen kabelgennemføring til 
 No cables defined.	Ingen kabler defineret.
 No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen kabler. Tegn en kabeldefinition hen over ledninger, eller tilføj et kabel.
 No change requests yet.	Endnu ingen ændringsanmodninger.
+No changes since revision {}.	Ingen ændringer siden revision {}.
 No changes since the last revision.	Ingen ændringer siden den seneste revision.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
@@ -2417,6 +2421,7 @@ Review	Gennemsyn
 Review ({})	Gennemsyn ({})
 Revision marks	Revisionsmarkeringer
 Revision overview	Revisionsoversigt
+Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} er godkendt af {}
 Revision {} created	Revision {} er oprettet
 Revision {} rejected by {}	Revision {} er afvist af {}

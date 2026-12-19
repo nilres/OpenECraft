@@ -1,6 +1,7 @@
 # English<TAB>Magyar – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
+(no part)	(nincs alkatrész)
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség
@@ -2820,6 +2821,7 @@ yellow	sárga
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: a(z) {} kezelőelem {} mm-rel van a padló felett, ajánlott {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: a(z) {} felfogórúd a tetőkön kívül áll
 {}: auxiliary function(s) without main function	{}: segédfunkció(k) főfunkció nélkül
+{}: block {} has no terminal on level {}	{}: a(z) {} blokkon nincs sorkapocs a(z) {}. szinten
 {}: block {} has two terminals on level {}	{}: a(z) {} blokkon két sorkapocs van a(z) {}. szinten
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: a(z) {} kA megszakítóképesség kisebb a(z) {} kA zárlati áramnál
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: a kábelcsatorna {} mm-nél {} %-ban telített (határérték: {} %)
@@ -2914,12 +2916,14 @@ yellow	sárga
 {}: symbol {} draws no main function; exchange the symbol first	{}: a(z) {} szimbólum nem főfunkciót ábrázol; előbb cserélje ki a szimbólumot
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: a(z) {} szimbólumnak {} csatlakozási pontja van, a megrajzolt szimbólumnak {}
 {}: symbol {} is no function of this device	{}: a(z) {} szimbólum nem ennek a készüléknek a funkciója
+{}: terminal {} does not stand next to its block {}	{}: a(z) {} sorkapocs nem a(z) {} blokkja mellett áll
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: a(z) {} sorkapocs már létezik; egy második szimbólum ezen a szinten ugyanaz a sorkapocs lenne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: a(z) {} sorkapocs szintje a projektfájlban nem 1 és 9 közötti; szint nélkülinek számít
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: a(z) {} sorkapocs szintje a sorkapocslécről jön; ott módosítsa (set_terminal id nélkül), vagy előbb állítsa 1-re
 {}: terminal {} has its levels on its symbols; change them there	{}: a(z) {} sorkapocs szintjei a szimbólumain vannak; ott módosítsa
 {}: terminal {} has levels both from the strip and on its symbols	{}: a(z) {} sorkapocsnak a léctől és a szimbólumain is vannak szintjei
 {}: terminal {} is on level {}, but no terminal block is before it	{}: a(z) {} sorkapocs a(z) {}. szinten van, de nincs előtte sorkapocsblokk
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: a(z) {} sorkapocs olyan sorkapocs blokkján áll, amely nincs a lécen
 {}: terminal {} uses {} levels, its part {} has {}	{}: a(z) {} sorkapocs {} szintet használ, a(z) {} alkatrésze {} szintes
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: a(z) {} sorkapcsok {} mm-rel vannak a padló felett, legalább {} mm szükséges
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: {} 3D-modellje {} mm, a szekrény {} mm: nincs használva, a 3D-nézet egyszerű falakat mutat

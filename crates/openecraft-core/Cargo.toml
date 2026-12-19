@@ -26,6 +26,7 @@ blake3 = "1"
 testkit = []
 
 [dev-dependencies]
+mimalloc = { version = "0.1", default-features = false }
 png = "0.18"
 rmp-serde = "1"
 

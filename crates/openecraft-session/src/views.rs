@@ -9,7 +9,7 @@
 //! [`IndexDb::changed_tags`]: openecraft_core::index::IndexDb::changed_tags
 
 use openecraft_core::changes::{ChangeSet, Input};
-use openecraft_core::forms::ViewDef;
+use openecraft_core::forms::{ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::Project;
 use openecraft_view::{is_local, rows, update_rows, ViewRows};
@@ -75,7 +75,7 @@ impl Views {
                 let rows = rows(prj, idx, &def).inspect_err(|_| {
                     self.kept.remove(&name);
                 })?;
-                self.evaluated += idx.devices.len();
+                self.evaluated += if def.root == ReportRoot::Page { prj.pages.len() } else { idx.devices.len() };
                 self.kept.insert(name.clone(), Kept { def, rows, rev, stale: Some(BTreeSet::new()), open });
             }
         }

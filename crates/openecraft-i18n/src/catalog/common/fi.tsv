@@ -1,7 +1,6 @@
 # English<TAB>Suomi – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(kaikki)
 (no entries)	(ei merkintöjä)
-(no part)	(ei osaa)
 (no structure)	(ei rakennetta)
 (none)	(ei mitään)
 (optional)	(valinnainen)

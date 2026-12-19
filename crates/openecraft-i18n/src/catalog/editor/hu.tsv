@@ -365,6 +365,7 @@ Building {} at x {} m, z {} m	{} épület: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	{} épület: x {} m, z {} m, {}°-kal elforgatva
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	{} épület: x {} m, z {} m, {}°-kal elforgatva: a telekhatáron kívül áll
 Built-in frames cannot be changed; copy one to adapt it.	A beépített keretek nem módosíthatók; az átalakításhoz másoljon le egyet.
+Built-in style	Beépített stílus
 Built-in title blocks are read only – use “Copy as new” to make your own.	A beépített szövegmezők csak olvashatók – saját létrehozásához használja a „Másolás újként” parancsot.
 Bundle Ø	Köteg-Ø
 Bus	Busz
@@ -1439,6 +1440,7 @@ Large dot	Nagy pont
 Larger texts and buttons for a touch screen at the workbench	Nagyobb szövegek és gombok a munkapad érintőképernyőjéhez
 Largest	Legnagyobb
 Largest mesh	Legnagyobb háló
+Last released revision	Utolsó kiadott revízió
 Last save confirmed by the project server: {}	A projektszerver által utoljára megerősített mentés: {}
 Last {} s	Utolsó {} s
 Later in the order of the pages	Hátrébb az oldalak sorrendjében
@@ -1573,6 +1575,7 @@ Marker material	Jelölőanyag
 Marking…	Jelölés…
 Marks of items that no longer exist	Már nem létező elemek jelölései
 Marks of wires that no longer exist	Már nem létező vezetékek jelölései
+Marks since	Jelölések óta
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	A használt ablakot fő munkaablakként jelöli meg, ahová a megnyitott oldalak kerülnek; ha panelek ablaka van megjelölve, az Oldal új ablakban is oda teszi az oldalt
 Markup	Jelölés
 Markup on this page	Korrektúra ezen az oldalon
@@ -1763,6 +1766,7 @@ No cable passage to {}: wires to it are not routed	Nincs kábelátvezetés ehhez
 No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
+No changes since revision {}.	Nincs változás a(z) {} revízió óta.
 No changes since the last revision.	Nincs változás az utolsó revízió óta.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.
@@ -2417,6 +2421,7 @@ Review	Véleményezés
 Review ({})	Véleményezés ({})
 Revision marks	Revíziójelölések
 Revision overview	Revízió-áttekintés
+Revision style	Revízióstílus
 Revision {} approved by {}	A(z) {} revíziót jóváhagyta: {}
 Revision {} created	A(z) {} revízió létrehozva
 Revision {} rejected by {}	A(z) {} revíziót elutasította: {}

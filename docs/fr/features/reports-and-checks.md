@@ -217,8 +217,9 @@ une vue dans le projet (celle du même nom est remplacée, le nom d'une vue int�
 supprime une ; le dossier du projet garde chacune dans son propre fichier. `list_views` liste toutes les vues, et
 `run_view` affiche un groupe d'une vue, même d'une vue donnée en JSON sans l'enregistrer : les groupes qu'il contient
 avec leur nombre d'objets et les objets directement dedans. Le `path` d'un groupe, donné comme `group`, affiche ce
-groupe ; `inputs` et `work_area` restreignent la vue. Les navigateurs de l'éditeur n'utilisent pas encore ces
-définitions.
+groupe ; `inputs` et `work_area` restreignent la vue. Le volet Pages dessine
+les vues intégrées `pages` et `pages_by_structure`, qui regroupent les pages par `section`, `page_tree` et
+`panel_layout` ; les autres navigateurs de l'éditeur n'utilisent pas encore ces définitions.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,

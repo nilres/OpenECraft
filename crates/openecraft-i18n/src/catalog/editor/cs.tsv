@@ -365,6 +365,7 @@ Building {} at x {} m, z {} m	Budova {} na x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budova {} na x {} m, z {} m, otočená o {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Budova {} na x {} m, z {} m, otočená o {}°: stojí mimo hranici pozemku
 Built-in frames cannot be changed; copy one to adapt it.	Vestavěné rámečky nelze měnit; chcete-li některý upravit, zkopírujte jej.
+Built-in style	Vestavěný styl
 Built-in title blocks are read only – use “Copy as new” to make your own.	Vestavěná rohová razítka jsou jen pro čtení – pomocí „Kopírovat jako nové“ vytvoříte vlastní.
 Bundle Ø	Ø svazku
 Bus	Sběrnice
@@ -1439,6 +1440,7 @@ Large dot	Velká tečka
 Larger texts and buttons for a touch screen at the workbench	Větší texty a tlačítka pro dotykovou obrazovku u pracovního stolu
 Largest	Největší
 Largest mesh	Největší oko
+Last released revision	Poslední uvolněná revize
 Last save confirmed by the project server: {}	Poslední uložení potvrzené projektovým serverem: {}
 Last {} s	Posledních {} s
 Later in the order of the pages	Později v pořadí stránek
@@ -1573,6 +1575,7 @@ Marker material	Materiál štítků
 Marking…	Značení…
 Marks of items that no longer exist	Značky prvků, které již neexistují
 Marks of wires that no longer exist	Značky vodičů, které již neexistují
+Marks since	Označení od
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Označí používané okno jako hlavní pracovní okno, kam jdou stránky, které otevřete; je-li označeno okno panelů, vloží do něj stránku i Stránka v novém okně
 Markup	Značky
 Markup on this page	Značky na této stránce
@@ -1763,6 +1766,7 @@ No cable passage to {}: wires to it are not routed	Žádná kabelová průchodka
 No cables defined.	Nejsou definovány žádné kabely.
 No cables yet. Draw a cable definition across wires or add a cable.	Zatím žádné kabely. Nakreslete definici kabelu přes vodiče nebo přidejte kabel.
 No change requests yet.	Zatím žádné požadavky na změnu.
+No changes since revision {}.	Žádné změny od revize {}.
 No changes since the last revision.	Od poslední revize žádné změny.
 No data of other systems imported yet.	Zatím nebyla importována žádná data jiných systémů.
 No device has its main function in the box.	Žádný přístroj nemá hlavní funkci v rámečku.
@@ -2417,6 +2421,7 @@ Review	Komentáře
 Review ({})	Komentáře ({})
 Revision marks	Značky revizí
 Revision overview	Přehled revizí
+Revision style	Styl revize
 Revision {} approved by {}	Revizi {} schválil {}
 Revision {} created	Revize {} vytvořena
 Revision {} rejected by {}	Revizi {} zamítl {}

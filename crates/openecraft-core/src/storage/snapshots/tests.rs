@@ -97,7 +97,8 @@ fn the_baselines_of_older_folders_become_revisions() {
     let (id, kept) = take(&super::super::split(&whole.0).unwrap()).unwrap();
     let record = |name: &str, description: &str, revision: &str, snapshot: &str| serde_json::to_vec(&serde_json::json!({ "name": name, "date": "2026-12-18", "author": "ann", "description": description, "revision": revision, "snapshot": snapshot })).unwrap();
     let baseline = |name: &str| super::super::list_path("data/baselines", &super::super::file_stem(name), true);
-    for layout in [17, 18] {
+    // Layout 18 as #1172 first wrote it (the baseline record without snapshot) and as released (both naming it).
+    for (layout, both) in [(17, false), (18, false), (18, true)] {
         let mut files = super::super::split(&old).unwrap();
         let mut on_disk = fold(&old, &mut files, &Files::new, &|_| false).unwrap();
         on_disk.extend(kept.clone());
@@ -108,7 +109,7 @@ fn the_baselines_of_older_folders_become_revisions() {
             let mut records: Vec<serde_json::Value> = serde_json::from_slice(&files[REVISIONS]).unwrap();
             records[0]["snapshot"] = id.clone().into();
             files.insert(REVISIONS.into(), serde_json::to_vec(&records).unwrap());
-            files.insert(baseline("Revision A"), record("Revision A", "First release", "A", ""));
+            files.insert(baseline("Revision A"), record("Revision A", "First release", "A", if both { &id } else { "" }));
         }
         files.insert(baseline("A"), record("A", "By hand", "", &id));
         on_disk.extend(files.clone());

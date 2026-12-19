@@ -476,6 +476,7 @@ Building {} at x {} m, z {} m, turned {}°	Gebäude {} bei x {} m, z {} m, um {}
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebäude {} bei x {} m, z {} m, um {}° gedreht: es steht außerhalb der Grundstücksgrenze	Bâtiment {} à x {} m, z {} m, tourné de {}° : il se trouve hors de la limite de la parcelle	Edificio {} en x {} m, z {} m, girado {}°: está fuera del límite de la parcela
 Buildings of the plant: levels with their rooms, shafts through the levels, links between buildings and the site plan	Gebäude der Anlage: Ebenen mit ihren Räumen, Schächte durch die Ebenen, Verbindungen zwischen Gebäuden und der Lageplan	Bâtiments de l'installation : niveaux avec leurs pièces, gaines à travers les niveaux, liaisons entre bâtiments et plan de masse	Edificios de la instalación: niveles con sus salas, patinillos a través de los niveles, enlaces entre edificios y el plano de situación
 Built-in frames cannot be changed; copy one to adapt it.	Eingebaute Rahmen sind nicht änderbar; zum Anpassen kopieren.	Les cadres intégrés ne sont pas modifiables ; copiez-en un pour l'adapter.	Los marcos integrados no se pueden cambiar; copie uno para adaptarlo.
+Built-in style	Eingebauter Stil	Style intégré	Estilo integrado
 Built-in title blocks are read only – use “Copy as new” to make your own.	Eingebaute Schriftfelder sind schreibgeschützt – nutzen Sie „Als neu kopieren“, um ein eigenes zu erstellen.	Les cartouches intégrés sont en lecture seule – utilisez « Copier comme nouveau » pour créer le vôtre.	Los cajetines incorporados son de solo lectura: usa «Copiar como nuevo» para crear el tuyo.
 Bundle Ø	Bündel-Ø	Ø faisceau	Ø del haz
 Bus	Bus	Bus	Bus
@@ -1841,6 +1842,7 @@ Largest mesh	Größte Masche	Plus grande maille	Malla más grande
 Largest rated current of the short-circuit protective device the Icc holds for; 0 = any	Größter Bemessungsstrom der Kurzschlussschutzeinrichtung, für den der Icc gilt; 0 = beliebig	Plus grand courant assigné du dispositif de protection contre les courts-circuits pour lequel l'Icc est valable ; 0 = quelconque	Mayor corriente asignada del dispositivo de protección contra cortocircuitos para la que vale la Icc; 0 = cualquiera
 Last 7 days	Letzte 7 Tage	7 derniers jours	Últimos 7 días
 Last opened	Zuletzt geöffnet	Dernière ouverture	Abierto por última vez
+Last released revision	Letzte freigegebene Revision	Dernière révision diffusée	Última revisión liberada
 Last save confirmed by the project server: {}	Letzte vom Projektserver bestätigte Speicherung: {}	Dernier enregistrement confirmé par le serveur de projets : {}	Último guardado confirmado por el servidor de proyectos: {}
 Last {} s	Letzte {} s	Dernières {} s	Últimos {} s
 Later in the order of the pages	Später in der Reihenfolge der Seiten	Plus tard dans l'ordre des pages	Después en el orden de las páginas
@@ -1998,6 +2000,7 @@ Marker material	Markierungsmaterial	Matériel de repérage	Material de marcado
 Marking…	Beschriftung…	Marquage…	Marcado…
 Marks of items that no longer exist	Markierungen von Teilen, die es nicht mehr gibt	Marques d'éléments qui n'existent plus	Marcas de elementos que ya no existen
 Marks of wires that no longer exist	Markierungen von Drähten, die es nicht mehr gibt	Marques de fils qui n'existent plus	Marcas de cables que ya no existen
+Marks since	Markierungen seit	Marques depuis	Marcas desde
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markiert das verwendete Programmfenster als Hauptarbeitsfenster, in das die Seiten kommen, die Sie öffnen; ist ein Programmfenster mit Fenstern markiert, legt auch Seite in neuem Programmfenster die Seite dorthin	Marque la fenêtre utilisée comme fenêtre de travail principale, où vont les pages que vous ouvrez ; quand une fenêtre de panneaux est marquée, Page dans une nouvelle fenêtre y met aussi la page	Marca la ventana en uso como ventana de trabajo principal, a la que van las páginas que abra; cuando está marcada una ventana de paneles, Página en una ventana nueva también pone la página allí
 Markup	Markierung	Annotation	Marcado
 Markup on this page	Markierungen auf dieser Seite	Annotations sur cette page	Marcas en esta página
@@ -2225,6 +2228,7 @@ No cables yet – Connections › Cables	Noch keine Kabel – Verbindungen › K
 No cables yet. Draw a cable definition across wires or add a cable.	Noch keine Kabel. Eine Kabeldefinition über Verbindungen zeichnen oder ein Kabel anlegen.	Pas encore de câbles. Tracer une définition de câble à travers des fils ou ajouter un câble.	Aún no hay mangueras. Trace una definición de manguera a través de cables o añada una manguera.
 No category	Keine Kategorie	Aucune catégorie	Sin categoría
 No change requests yet.	Noch keine Änderungsanträge.	Pas encore de demandes de modification.	Aún no hay solicitudes de cambio.
+No changes since revision {}.	Keine Änderungen seit Revision {}.	Aucune modification depuis la révision {}.	No hay cambios desde la revisión {}.
 No changes since the last revision.	Keine Änderungen seit der letzten Revision.	Aucune modification depuis la dernière révision.	No hay cambios desde la última revisión.
 No check scheme	Kein Prüfschema	Aucun schéma de vérification	Ningún esquema de comprobación
 No clear placement found. Change the side or clearance, or move the labels individually.	Keine freie Platzierung gefunden. Seite oder Abstand ändern oder die Texte einzeln verschieben.	Aucun emplacement libre trouvé. Changez le côté ou le dégagement, ou déplacez les textes individuellement.	No se encontró una posición libre. Cambie el lado o la separación, o mueva los textos individualmente.
@@ -3041,6 +3045,7 @@ Review	Kommentare	Révision	Comentarios
 Review ({})	Kommentare ({})	Révision ({})	Comentarios ({})
 Revision marks	Revisionsmarken	Repères de révision	Marcas de revisión
 Revision overview	Revisionsübersicht	Vue d'ensemble des révisions	Resumen de revisiones
+Revision style	Revisionsstil	Style de révision	Estilo de revisión
 Revision {} approved by {}	Revision {} von {} genehmigt	Révision {} approuvée par {}	Revisión {} aprobada por {}
 Revision {} created	Revision {} angelegt	Révision {} créée	Revisión {} creada
 Revision {} keeps what these pages look like now, unlocks them and takes the change. Release it again when you are done.	Revision {} behält den jetzigen Stand dieser Seiten, entsperrt sie und nimmt die Änderung auf. Geben Sie sie danach wieder frei.	La révision {} garde l'état actuel de ces pages, les déverrouille et reçoit la modification. Libérez-la de nouveau ensuite.	La revisión {} conserva el aspecto actual de estas páginas, las desbloquea y recoge el cambio. Libérela de nuevo al terminar.

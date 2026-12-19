@@ -318,6 +318,119 @@ fn new_devices_take_their_tags_by_the_format_of_the_project() {
     assert!(run(&mut s, "renumber_devices", json!({ "dry_run": true })).unwrap()["renamed"].as_array().unwrap().is_empty());
 }
 
+/// -Q1 of issue #1132: a 3-pole MCB with its main function on page 5 (part 5SY6316, placed in the panel layout) and an
+/// auxiliary contact 13/14 on page 8. Gives the project, the main function and the contact.
+fn mcb() -> (Project, u64, u64) {
+    use openecraft_core::model::{PageKind, SymbolInst};
+    use openecraft_core::panel::{self, Face};
+    let mut prj = Project::new_default();
+    for i in 0..8 {
+        ops::add_page(&mut prj, PageKind::Schematic, i);
+    }
+    let enclosure = panel::new_enclosure(&mut prj, "", "+CAB1");
+    prj.layout.enclosures.push(enclosure);
+    let (main, aux) = (prj.new_id(), prj.new_id());
+    prj.pages[4].symbols.push(SymbolInst { id: main, sym: "cb3".into(), tag: "-Q1".into(), pos: p(100.0, 100.0), ..Default::default() });
+    prj.pages[7].symbols.push(SymbolInst { id: aux, sym: "no".into(), tag: "-Q1".into(), pins: vec!["13".into(), "14".into()], pos: p(100.0, 100.0), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), Face::Plate).unwrap();
+    prj.normalize();
+    (prj, main, aux)
+}
+
+/// Runs `name` as one step checked by [`crate::builtin::step_testing::step`] (undo and redo restore the project and its
+/// ids exactly) and checks that undo also gives every device its id back.
+fn retag_step(p: &crate::Plugins, prj: &Project, name: &str, args: Value) -> Project {
+    use openecraft_core::engine::Origin;
+    let after = crate::builtin::step_testing::step(p, prj, name, args.clone(), true, &[]);
+    let mut work = prj.clone();
+    let mut h = openecraft_core::history::History::new(&work);
+    p.run_txn(p.command(name).unwrap(), &mut h, &mut work, Origin::Cli, true, args.as_object().unwrap()).unwrap();
+    h.undo(&mut work);
+    assert_eq!(work.names, prj.names, "{name}: undo gives the devices their ids back");
+    assert!(work == *prj);
+    after
+}
+
+fn page_of(prj: &Project, id: u64) -> String {
+    prj.pages.iter().find(|pg| pg.symbols.iter().any(|s| s.id == id)).unwrap().name.clone()
+}
+
+fn tag_of(prj: &Project, id: u64) -> &str {
+    &prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id).unwrap().tag
+}
+
+fn part_numbers(prj: &Project, tag: &str) -> Vec<String> {
+    prj.devices.get(tag).map(|d| d.parts.iter().map(|p| p.number.clone()).collect()).unwrap_or_default()
+}
+
+fn panel_tags(prj: &Project) -> Vec<String> {
+    prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|it| it.tag.to_string()).collect()
+}
+
+#[test]
+fn retagging_a_placed_function_moves_that_function_only_and_back_again() {
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    // A: the contact leaves -Q1 for a new device -Q2; -Q1 keeps its main function, part and panel item.
+    let a = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, aux), "id": aux, "tag": "-Q2" }));
+    let q2 = a.device_id("-Q2").expect("a new device");
+    assert_ne!(q2, q1);
+    assert_eq!((a.device_id("-Q1"), tag_of(&a, main), tag_of(&a, aux)), (Some(q1), "-Q1", "-Q2"));
+    assert_eq!((part_numbers(&a, "-Q1"), part_numbers(&a, "-Q2")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&a), ["-Q1"]);
+    let idx = Index::build(&a);
+    assert_eq!((idx.devices["-Q2"].mains.len(), idx.devices["-Q2"].auxs.len()), (0, 1), "the check reports an auxiliary function without main function");
+    // B: back to -Q1, which it joins; -Q2 has no function left and is deleted.
+    let b = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q1" }));
+    assert_eq!((b.device_id("-Q1"), b.device_id("-Q2"), tag_of(&b, aux)), (Some(q1), None, "-Q1"));
+    assert!(!b.devices.contains_key("-Q2"));
+    assert_eq!(b.names, prj.names);
+    assert_eq!(part_numbers(&b, "-Q1"), ["5SY6316"]);
+}
+
+#[test]
+fn retagging_the_main_function_takes_its_part_and_panel_item_along() {
+    // C, and the regression of #1053: the panel item and the part list follow the function, not the old tag.
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    let c = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q3" }));
+    let q3 = c.device_id("-Q3").expect("a new device");
+    assert_ne!(q3, q1);
+    assert_eq!((c.device_id("-Q1"), tag_of(&c, main), tag_of(&c, aux)), (Some(q1), "-Q3", "-Q1"));
+    assert_eq!((part_numbers(&c, "-Q3"), part_numbers(&c, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&c), ["-Q3"]);
+    assert_eq!(c.layout.enclosures[0].items[0].device.id(), Some(q3), "the panel item is bound to the new device");
+    assert!(openecraft_core::panel::locate(&c, "-Q1").is_none());
+    let idx = Index::build(&c);
+    assert_eq!((idx.devices["-Q1"].mains.len(), idx.devices["-Q1"].auxs.len()), (0, 1), "the check reports an auxiliary function without main function");
+    assert_eq!(idx.devices["-Q3"].mains.len(), 1);
+}
+
+#[test]
+fn renaming_the_device_takes_every_function_part_and_panel_item_along() {
+    // D: the device keeps its id; nothing leaves it.
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let q1 = prj.device_id("-Q1").unwrap();
+    let d = retag_step(&p, &prj, "rename_device", json!({ "tag": "-Q1", "new_tag": "-Q4" }));
+    assert_eq!((d.device_id("-Q4"), d.device_id("-Q1")), (Some(q1), None));
+    assert_eq!((tag_of(&d, main), tag_of(&d, aux)), ("-Q4", "-Q4"));
+    assert_eq!(part_numbers(&d, "-Q4"), ["5SY6316"]);
+    assert_eq!(panel_tags(&d), ["-Q4"]);
+    // E (roadmap 2.17, not built yet): a rename onto a device that exists is refused.
+    let e = retag_step(&p, &d, "update_symbol", json!({ "page": page_of(&d, aux), "id": aux, "tag": "-Q2" }));
+    assert!(run(&mut with_project(e), "rename_device", json!({ "tag": "-Q4", "new_tag": "-Q2" })).is_err());
+}
+
+#[test]
+fn the_only_function_of_a_device_moved_to_a_free_tag_renames_the_device() {
+    let (p, (prj, main, aux)) = (crate::Plugins::new(Vec::<String>::new()), mcb());
+    let a = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, aux), "id": aux, "tag": "-Q2" }));
+    let q2 = a.device_id("-Q2").unwrap();
+    let moved = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q5" }));
+    assert_eq!((moved.device_id("-Q5"), moved.device_id("-Q2"), tag_of(&moved, main)), (Some(q2), None, "-Q1"));
+}
+
 #[test]
 fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     use parts::{Component, FnKind, FunctionTemplate, Part};

@@ -133,6 +133,25 @@ fn a_symbol_turns_with_its_wires_and_moves_to_another_device() {
     refused(&mut session, |s| step(s, Step::MoveToDevice { page: GONE, symbol: id, tag: "-K7".into() }));
 }
 
+/// Issue #1053: the main function moved to another device in the properties takes the parts and the panel item along.
+#[test]
+fn the_main_function_moved_to_another_device_takes_its_parts_and_panel_item() {
+    use openecraft_core::placements::{item_function, main_candidates};
+    let mut session = session();
+    let prj = &session.prj;
+    let shared = |t: &str| prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == t).count() > 1;
+    let item = prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|it| prj.devices.get(&*it.tag).is_some_and(|d| !d.parts.is_empty()) && item_function(prj, it).is_some() && shared(&it.tag)).unwrap();
+    let (tag, item) = (item.tag.to_string(), item.id);
+    let main = main_candidates(prj, &tag)[0];
+    let (index, pg) = prj.pages.iter().enumerate().find(|(_, pg)| pg.symbols.iter().any(|s| s.id == main)).unwrap();
+    let page = PageRef { index, id: pg.id };
+    let parts = prj.devices.get(&tag).unwrap().parts.clone();
+    one_step(&mut session, "move_function_to_device", |s| step(s, Step::MoveToDevice { page, symbol: main, tag: "-Z99".into() })).unwrap();
+    assert_eq!(session.prj.devices.get("-Z99").map(|d| d.parts.clone()), Some(parts));
+    assert!(session.prj.devices.get(&tag).is_none_or(|d| d.parts.is_empty()));
+    assert_eq!(session.prj.layout.enclosures.iter().flat_map(|e| &e.items).find(|it| it.id == item).unwrap().tag, "-Z99");
+}
+
 #[test]
 fn contacts_are_renumbered_in_one_step() {
     let mut session = session();

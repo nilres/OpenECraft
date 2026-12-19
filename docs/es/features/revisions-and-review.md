@@ -19,6 +19,13 @@ guarda todo el proyecto (liberada por esta versión o una posterior) y para un p
 los dispositivos, regletas, conectores, cables, artículos y ajustes modificados, comparados con
 ese proyecto.
 
+El panel *Revisiones* elige cómo se marcan los cambios: *Estilo de revisión* elige uno de los
+estilos de revisión del proyecto (*Estilo integrado*: solo el triángulo de revisión) y *Marcas
+desde* la revisión desde la que se marcan los cambios, de la lista de revisiones (por defecto
+*Última revisión liberada*). Las páginas en pantalla, el resumen de revisiones y cada
+exportación siguen la elección; el comando `set_revision_marking` ajusta ambos en la línea de
+comandos y en MCP.
+
 Un cambio que modificaría páginas liberadas (renombrar un dispositivo o un cable, un
 identificador de la estructura, una celda de una tabla, un símbolo en una página, los códigos
 de letras) no se rechaza sin más: el editor indica qué páginas están liberadas y ofrece iniciar

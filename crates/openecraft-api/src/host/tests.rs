@@ -1225,6 +1225,82 @@ fn an_error_of_an_event_handler_names_the_plugin_and_keeps_the_change() {
     assert!(prj == after && h.can_undo(), "the change stays");
 }
 
+type Heard = std::sync::Arc<std::sync::Mutex<Vec<(&'static str, crate::ProjectEvent)>>>;
+
+/// Handlers of the pages, of the panel layout and of everything.
+struct Subscriber(Heard);
+
+impl Plugin for Subscriber {
+    fn info(&self) -> Info {
+        Info { id: "subscriber".into(), name: Text::Borrowed("Subscriber"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for (name, areas) in [("pages", &["pages"][..]), ("layout", &["layout"][..]), ("all", &[][..])] {
+            let heard = self.0.clone();
+            reg.on_change_of(name, areas, move |_, e| {
+                heard.lock().unwrap().push((name, e.clone()));
+                Ok(())
+            });
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
+    use openecraft_core::engine::Kind as Step;
+    let heard = Heard::default();
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Subscriber(heard.clone()), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = History::new(&prj);
+    let mut told = Told::at(&h);
+    let mut tell = |h: &History, prj: &Project| {
+        assert!(p.project_changed(prj, h, told).is_empty());
+        told = Told::at(h);
+        std::mem::take(&mut *heard.lock().unwrap())
+    };
+    let names = |events: &[(&'static str, crate::ProjectEvent)]| events.iter().map(|(n, _)| *n).collect::<Vec<&str>>();
+    // An edit of a page: the page handler gets the page and no area of the layout.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap();
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["pages", "all"]);
+    let (_, e) = &events[0];
+    assert!(!e.pages.is_empty() && e.enclosures.is_empty() && e.areas.iter().all(|a| a == "pages"), "{e:?}");
+    assert_eq!(e.steps, [crate::EventStep { kind: Step::Do, origin: EngineOrigin::Mcp, command: "place_symbol".into() }]);
+    // Nothing changed since: no event.
+    assert!(tell(&h, &prj).is_empty());
+    // An enclosure: the layout handler, not the page handler.
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, EngineOrigin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["layout", "all"]);
+    assert!(events[0].1.pages.is_empty() && !events[0].1.enclosures.is_empty(), "{events:?}");
+    // Undo and redo are events of their kind.
+    h.undo(&mut prj);
+    let events = tell(&h, &prj);
+    assert_eq!(names(&events), ["layout", "all"]);
+    assert_eq!(events[0].1.steps.iter().map(|s| (s.kind, s.command.as_str())).collect::<Vec<_>>(), [(Step::Undo, "add_enclosure")]);
+    h.redo(&mut prj);
+    assert_eq!(tell(&h, &prj)[0].1.steps[0].kind, Step::Redo);
+    // An edit taken back before the handlers were told is none.
+    p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, EngineOrigin::Mcp, false, &args(json!({ "page": page, "symbol": "coil", "x": 80, "y": 40 }))).unwrap();
+    h.undo(&mut prj);
+    assert!(tell(&h, &prj).is_empty());
+}
+
+#[test]
+fn an_event_is_cut_to_the_areas_asked_for() {
+    let e = crate::ProjectEvent { revision: 4, pages: vec![1], enclosures: vec![2], areas: vec!["pages".into(), "parts".into()], ..Default::default() };
+    assert_eq!(e.only(&[]), Some(e.clone()));
+    assert_eq!(e.only(&["parts".into()]), Some(crate::ProjectEvent { revision: 4, areas: vec!["parts".into()], ..Default::default() }));
+    assert_eq!(e.only(&["layout".into()]).map(|e| e.enclosures), Some(vec![2]));
+    assert_eq!(e.only(&["devices".into()]), None);
+    let all = crate::ProjectEvent { everything: true, ..Default::default() };
+    assert_eq!(all.only(&["devices".into()]), Some(all.clone()));
+}
+
 fn scoped() -> (Plugins, std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) {
     let (asked, ran): (std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) = Default::default();
     let mut p = Plugins::default();

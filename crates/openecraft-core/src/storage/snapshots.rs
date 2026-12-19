@@ -233,8 +233,9 @@ pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dy
         }
         if !r.snapshot.is_empty() && r.pages.0.is_empty() {
             if let Some(kept) = project(&r.snapshot) {
-                // Taken of pages with their rows as values (`properties::pages_with_rows`), so read back alike.
-                r.pages = Snapshot(Arc::new(kept.pages.clone()));
+                // Taken of pages with their rows as values (`properties::pages_with_rows`), or of the
+                // whole project at release (folder layout 18), whose pages read with their rows: read back alike.
+                r.pages = Snapshot(Arc::new(pages_with_rows(&kept).into_owned()));
                 remember(&PAGES, &r.pages.0, &r.snapshot);
             }
         }

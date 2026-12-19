@@ -228,17 +228,20 @@ impl Clip {
     }
 
     /// Turns the orders by designation of the strips and plugs of an older clip or macro into
-    /// keys on its terminals and pins ([`terminal_order::upgrade`]).
+    /// keys on its terminals and pins ([`terminal_order::upgrade`]), and the levels by designation
+    /// of its strips into levels and blocks ([`terminal_blocks::upgrade`]).
     pub fn upgrade_terminal_order(&mut self, project: &Project) {
         let kinds: BTreeMap<u64, bool> = self.symbols.iter().filter_map(|s| Some((s.id, terminal_order::kind_of(s, &*self.symbol(project, &s.sym)?)?))).collect();
         let mut all: Vec<&mut SymbolInst> = self.symbols.iter_mut().collect();
         terminal_order::upgrade(&mut all, self.strips.iter_mut(), self.plugs.iter_mut(), |s| kinds.get(&s.id).copied());
+        let mut all: Vec<(bool, &mut SymbolInst)> = self.symbols.iter_mut().map(|s| (true, s)).collect();
+        terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| kinds.get(&s.id).copied());
     }
 
     /// Whether the clip holds an order by designations of a strip or plug of an older clip or
     /// macro ([`Clip::upgrade_terminal_order`]).
     pub fn has_legacy_order(&self) -> bool {
-        self.strips.values().any(|d| !d.order.is_empty()) || self.plugs.values().any(|d| !d.order.is_empty())
+        self.strips.values().any(|d| !d.order.is_empty() || !d.levels.is_empty()) || self.plugs.values().any(|d| !d.order.is_empty())
     }
 
     /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
@@ -258,7 +261,6 @@ impl Clip {
                 strips.insert(tag.to_string(), StripData {
                     jumper_kinds: data.jumper_kinds.iter().filter(|(n, _)| jumpers.values().any(|m| m == *n)).map(|(n, k)| (*n, *k)).collect(),
                     jumpers,
-                    levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
                     ..data.clone()
                 });
             }
