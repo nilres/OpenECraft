@@ -95,7 +95,7 @@ pub fn by_category<T>(settings: &CheckSettings, rows: Vec<T>, check: impl Fn(&T)
 /// before it said what it says now (`CheckSettings::reopen_changed`, #1150); none for a message never accepted.
 pub fn acceptance_text(settings: &CheckSettings, issue: &Issue) -> Option<String> {
     use openecraft_i18n::tr_fmt;
-    let a = settings.acceptance_of(issue)?;
+    let a = openecraft_core::checks::acceptance(settings, issue)?;
     let who = match (a.user.trim(), a.date.trim()) {
         ("", "") => tr("Accepted as checked").to_string(),
         (user, "") => tr_fmt!("Accepted as checked by {}", user),

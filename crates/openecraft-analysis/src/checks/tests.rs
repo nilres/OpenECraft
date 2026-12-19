@@ -937,7 +937,7 @@ fn an_accepted_message_comes_back_when_its_text_changes_if_the_project_asks() {
     prj.pages[0].symbols[0].tag = "-K2".into();
     let renamed = about(&prj);
     assert!(!renamed[0].accepted, "renamed: the message comes back");
-    let stored = prj.check_settings.acceptance_of(&renamed[0]).expect("the acceptance is still found by its key");
+    let stored = acceptance(&prj.check_settings, &renamed[0]).expect("the acceptance is still found by its key");
     assert_eq!((stored.user.as_str(), stored.note.as_str()), ("nils", "fed from outside"));
     prj.check_settings.reopen_changed = false;
     assert!(about(&prj)[0].accepted, "switched off: the acceptance holds after the rename (2.34)");

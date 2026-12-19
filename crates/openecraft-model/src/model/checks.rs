@@ -184,14 +184,10 @@ impl CheckSettings {
         self.disabled.is_empty() && self.levels.is_empty() && self.scheme_id.is_empty() && self.scheme_name.is_empty() && self.schemes.is_empty() && self.accepted.is_empty() && !self.reopen_changed
     }
 
-    /// The acceptance stored for the finding `issue` (by its key or the key it had before), whether
-    /// it still holds or not.
-    pub fn acceptance_of(&self, issue: &crate::issue::Issue) -> Option<&Accepted> {
-        if self.accepted.is_empty() {
-            return None;
-        }
-        let (id, former) = (issue.finding_key(), issue.former_key());
-        self.accepted.iter().find(|a| a.id == id || former.as_ref() == Some(&a.id))
+    /// The acceptance stored for the finding of the key `id` or the key `former` it had before
+    /// (`Issue::finding_key`, `Issue::former_key`), whether it still holds or not.
+    pub fn acceptance_of(&self, id: &str, former: Option<&str>) -> Option<&Accepted> {
+        self.accepted.iter().find(|a| a.id == id || former == Some(a.id.as_str()))
     }
 
     /// The scheme the project uses, none when it names none or one it lacks.
