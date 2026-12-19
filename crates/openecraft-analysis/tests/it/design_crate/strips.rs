@@ -1306,7 +1306,7 @@ fn the_nets_of_every_example_are_the_same_before_and_after_the_upgrade() {
                 }
             }
             let data = old.strips.entry(strip.clone()).or_default();
-            for (n, pair) in keys.chunks_exact(2).enumerate() {
+            for (n, pair) in keys.as_chunks::<2>().0.iter().enumerate() {
                 let number = n as u32 + 1;
                 for key in pair {
                     data.jumpers.insert(key.to_string(), number);

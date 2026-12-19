@@ -30,9 +30,11 @@ fn a_terminal_taken_out_of_the_middle_of_a_chain_leaves_its_neighbours_linked() 
 fn jumpers_by_number_become_chains_in_strip_order() {
     let symbols = [terminal(10, "3"), terminal(11, "1"), terminal(12, "2"), terminal(13, "2"), terminal(14, "5"), terminal(15, "4")];
     let refs: Vec<&SymbolInst> = symbols.iter().collect();
-    let mut data = StripData::default();
-    data.jumpers = [("1", 7), ("2", 7), ("3", 7), ("5", 2), ("9", 2), ("4", 0), ("8", 3)].into_iter().map(|(k, n)| (k.to_string(), n)).collect();
-    data.jumper_kinds.insert(7, JumperKind::Wire);
+    let data = StripData {
+        jumpers: [("1", 7), ("2", 7), ("3", 7), ("5", 2), ("9", 2), ("4", 0), ("8", 3)].into_iter().map(|(k, n)| (k.to_string(), n)).collect(),
+        jumper_kinds: [(7, JumperKind::Wire)].into(),
+        ..Default::default()
+    };
     let mut strips = BTreeMap::from([("-X1".to_string(), data)]);
     upgrade(&refs, strips.iter_mut(), |_| true);
     let data = &strips["-X1"];
