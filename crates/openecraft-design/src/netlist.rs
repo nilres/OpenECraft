@@ -163,6 +163,25 @@ fn shown_name(shown: &HashSet<(String, String)>, s: &SymbolInst, pin: usize) -> 
     s.pins.get(pin).filter(|d| shown.contains(&(s.tag.clone(), (*d).clone()))).map(|d| format!("pin:{}\0{}", s.tag, d))
 }
 
+/// The tag and designation of the bottom terminal of every block of the project, by its symbol ID
+/// ([`SymbolInst::block`]): the key of a terminal on an upper level ([`Project::terminal_key`])
+/// names it, and a page is scanned alone, without the page the bottom terminal may be on.
+pub type BlockBases = std::collections::BTreeMap<u64, (String, String)>;
+
+/// The [`BlockBases`] of `prj`.
+pub fn block_bases(prj: &Project) -> BlockBases {
+    let symbols = || prj.pages.iter().flat_map(|pg| pg.symbols.iter());
+    let blocks: std::collections::BTreeSet<u64> = symbols().filter(|s| s.block != 0 && s.block != s.id).map(|s| s.block).collect();
+    if blocks.is_empty() {
+        return BlockBases::new();
+    }
+    let mut out = BlockBases::new();
+    for b in symbols().filter(|b| blocks.contains(&b.id)) {
+        out.entry(b.id).or_insert_with(|| (b.tag.clone(), b.label.clone()));
+    }
+    out
+}
+
 #[derive(Clone, Default, PartialEq)]
 struct PageScan {
     /// Groups of connected points on the page (local nodes `0..nodes`).
@@ -185,9 +204,9 @@ struct PageScan {
 }
 
 impl PageScan {
-    fn new(prj: &Project, page: &Page, bridge_terminals: bool) -> PageScan {
+    fn new(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
         if contacts::enabled(prj,page) {
-            return contacts::scan(prj,page,bridge_terminals);
+            return contacts::scan(prj,page,bridge_terminals,bases);
         }
         let mut uf = Uf { parent: Vec::new() };
         let mut points: HashMap<(i64, i64), usize> = HashMap::new();
@@ -259,7 +278,8 @@ impl PageScan {
                 }
             }
             if def.func == Func::Terminal && !nodes.is_empty() {
-                scan.terminals.push(((s.tag.clone(), prj.terminal_key(s)), nodes[0]));
+                let base = bases.get(&s.block).filter(|(tag, _)| s.block != s.id && *tag == s.tag).map(|(_, label)| label.as_str());
+                scan.terminals.push(((s.tag.clone(), crate::model::terminal_blocks::key(s, base)), nodes[0]));
             }
             if matches!(def.func, Func::Plug(_)) && !nodes.is_empty() && !s.tag.is_empty() {
                 scan.plug_pins.push(((s.tag.clone(), s.label.clone()), nodes[0]));
@@ -408,8 +428,9 @@ impl Netlist {
     /// are kept as separate nets (used for terminal diagrams and wire numbers); with
     /// `true` the jumpers of terminal strips connect their terminals as well.
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
+        let bases = block_bases(prj);
         let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
+            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals, &bases)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
         let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
