@@ -171,7 +171,10 @@ pub struct App {
     views: page_views_ui::Views,
     lib_filter: String,
     device_filter: String,
-    connection_filter: String,
+    /// The Connections pane (roadmap 2.41 PR 5).
+    connections_pane: openecraft_panes::app::connections_pane::ConnectionsPane,
+    /// The Cables pane (roadmap 2.41 PR 5).
+    cables_pane: openecraft_panes::app::cables_pane::CablesPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
@@ -648,7 +651,8 @@ impl App {
             views: Default::default(),
             lib_filter: String::new(),
             device_filter: String::new(),
-            connection_filter: String::new(),
+            connections_pane: Default::default(),
+            cables_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
@@ -2130,6 +2134,9 @@ impl eframe::App for App {
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
+        // While the index is in the session: the panes drawn last frame ask for their views.
+        self.connections_pane.update(&mut self.session, &self.plugins);
+        self.cables_pane.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);
