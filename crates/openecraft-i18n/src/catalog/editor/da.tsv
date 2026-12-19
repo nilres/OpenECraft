@@ -268,6 +268,7 @@ Arrow at the end	Pil i slutningen
 Arrow at the start	Pil i starten
 As a click on the page: a switch changes over, a push button is pressed for a moment	Som et klik på siden: en afbryder skifter, en trykknap trykkes kortvarigt
 As defined by the check	Som defineret af kontrollen
+As in the project	Som i projektet
 As set all year	Som indstillet hele året
 As set for the device	Som indstillet for enheden
 As set for the project	Som angivet for projektet
@@ -1486,6 +1487,7 @@ Level {} added to building {}; new rooms go onto it	Etage {} tilføjet til bygni
 Level {} of building {}	Etage {} i bygning {}
 Levels	Etager
 Library	Bibliotek
+Library files changed by another program were applied ({}): {}	Biblioteksfiler ændret af et andet program blev anvendt ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Belysningsberegning: et niveaus rum med deres armaturer og den beregnede belysningsstyrke som kort
 Lighting data	Belysningsdata
 Lighting results	Belysningsresultater

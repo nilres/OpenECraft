@@ -128,6 +128,16 @@ sus parámetros como texto y los caracteres que acepta el destino. `export` lo t
 recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
 `interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos.
 
+Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
+`style` (un estilo de revisión del proyecto por su nombre; vacío: el integrado) y `since` (la
+revisión desde la que se marcan los cambios; vacío: la última liberada), los parámetros
+`openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Un exportador de un plugin de
+Rust que dibuja páginas añade ambos a sus parámetros y dibuja mediante `exporters::marked`, que
+le da una copia del proyecto con ese marcado (`revision::set_marking`, que rechaza un nombre que
+el proyecto no tiene) y un análisis con los cambios de la copia (`Analysis::with_changes`); sin
+ellos recibe el proyecto y el análisis tal como son. El proyecto y la pantalla nunca cambian.
+Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+
 `keywords` son términos de búsqueda adicionales del informe añadido en último lugar, sin
 traducir: las normas que sigue y otros nombres. El panel *Informes*, `list_reports`
 (`search`) y el sitio web encuentran un informe por cada palabra de la búsqueda en su

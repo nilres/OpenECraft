@@ -2108,6 +2108,33 @@ fn remember(manifest: Key, seen: Seen) {
     }
 }
 
+/// The stamps (with their BLAKE3 hashes) of the library files of the folder of `manifest` on `fs`
+/// by path, as this process last read or wrote them; none when it did neither (`store::library_watch`).
+pub(super) fn seen_library(fs: &Fs, manifest: &Path) -> Option<BTreeMap<String, Stamp>> {
+    let all = SEEN.lock().ok()?;
+    let seen = all.get(&(fs.id(), manifest.to_path_buf()))?;
+    Some(seen.stamps.iter().filter(|(rel, _)| library::is_file(rel)).map(|(rel, s)| (rel.clone(), s.clone())).collect())
+}
+
+/// The library files `files` of the folder of `manifest` seen as they hold now and those of
+/// `gone` seen removed: a save takes them as the project's, not as changes of another program
+/// it keeps. `forget`: `files` are no longer known instead, so that a save keeps them.
+pub(super) fn see_library(fs: &Fs, manifest: &Path, files: &Files, gone: &BTreeSet<String>, forget: bool) {
+    let dir = folder_of(manifest);
+    let Ok(mut all) = SEEN.lock() else { return };
+    let Some(seen) = all.get_mut(&(fs.id(), manifest.to_path_buf())) else { return };
+    for (rel, content) in files {
+        let path = dir.join(rel);
+        match fs.stat(&path) {
+            Ok(stat) if !forget => seen.insert(rel.clone(), stamps::stamp(&**fs, &path, &stat, stamps::hash(content), None), content, None),
+            _ => seen.remove(rel),
+        }
+    }
+    for rel in gone {
+        seen.remove(rel);
+    }
+}
+
 /// Writes the open cache of `prj`, which a save just wrote into the folder `dir`
 /// with the files `seen`: the time of the file system is taken now and the files are
 /// stamped again with it ([`restamp`]), so that a file another program changed since keeps

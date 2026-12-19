@@ -266,7 +266,6 @@ fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
-    use openecraft_core::model::revision_style::KIND;
     use openecraft_core::revision;
     let report = |prj: &Project| {
         let styles: Vec<&str> = prj.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
@@ -277,19 +276,7 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         return Ok(report(ctx.project()));
     }
     ctx.beside_pages().edit(|prj| {
-        if let Some(name) = style {
-            if !name.is_empty() && !prj.revision_marking.styles.iter().any(|s| s.name == name) {
-                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision style {}", name)));
-            }
-            let id = if name.is_empty() { String::new() } else { prj.library_id(KIND, name) };
-            prj.choose_revision_style(&id)?;
-        }
-        if let Some(name) = since {
-            if !name.is_empty() && revision::by_name(prj, name).is_none() {
-                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)));
-            }
-            prj.revision_marking.since = name.to_string();
-        }
+        revision::set_marking(prj, style, since).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
         Ok(report(prj))
     })
 }

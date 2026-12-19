@@ -381,6 +381,26 @@ pub fn marked_index(prj: &Project) -> Option<usize> {
     (!since.is_empty()).then(|| by_name(prj, since)).flatten().or_else(|| last_released_index(prj))
 }
 
+/// Chooses the revision style the changes are marked by, by its name (empty: the built-in style), and the revision
+/// they are marked since (empty: the last released one); `None` keeps what the project has. Refuses a name the
+/// project does not have.
+pub fn set_marking(prj: &mut Project, style: Option<&str>, since: Option<&str>) -> Result<(), String> {
+    if let Some(name) = style.map(str::trim) {
+        if !name.is_empty() && !prj.revision_marking.styles.iter().any(|s| s.name == name) {
+            return Err(tr_fmt!("No revision style {}", name));
+        }
+        let id = if name.is_empty() { String::new() } else { prj.library_id(crate::model::revision_style::KIND, name) };
+        prj.choose_revision_style(&id)?;
+    }
+    if let Some(name) = since.map(str::trim) {
+        if !name.is_empty() && by_name(prj, name).is_none() {
+            return Err(tr_fmt!("No revision {}", name));
+        }
+        prj.revision_marking.since = name.to_string();
+    }
+    Ok(())
+}
+
 /// The changes of the pages since revision `i` (empty without it): the pages it keeps compared
 /// with those of now. The hashes of the drawings of the pages of a revision are computed once
 /// per revision ([`RELEASED`]). The rest of the project: [`crate::compare::since_revision`].

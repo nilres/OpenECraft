@@ -123,6 +123,17 @@ parameters as text and the characters the target accepts. `export` takes it as `
 as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) and writes
 its names in them instead of its own.
 
+The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
+`style` (a revision style of the project by its name; empty: the built-in one) and `since`
+(the revision the changes are marked since; empty: the last released one), the parameters
+`openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. An exporter of a Rust plugin
+that draws pages adds the two to its parameters and draws through `exporters::marked`, which
+gives it a copy of the project with that marking (`revision::set_marking`, which refuses a
+name the project does not have) and an analysis with the changes of the copy
+(`Analysis::with_changes`); without them it gets the project and the analysis as they are.
+The project and the screen never change. The additions are backwards compatible;
+`API_VERSION` is unchanged.
+
 `keywords` are further search terms of the report added last, not translated: the
 standards it follows and other names. The *Reports* pane, `list_reports` (`search`)
 and the website find a report by every word of the search in its title as shown, its

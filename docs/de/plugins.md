@@ -130,6 +130,17 @@ Parameter als Text und die Zeichen, die das Ziel annimmt. `export` nimmt es als 
 Zeichen dann als Parameter `charset` (das JSON von `accepts`; `interchange::charset_of`) und
 schreibt seine Namen in ihnen statt in seinen eigenen.
 
+Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
+`style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`
+(die Revision, seit der die Änderungen markiert werden; leer: die letzte freigegebene), die
+Parameter `openecraft_core::exporters::{REVISION_STYLE, REVISION_SINCE}`. Ein Exporter eines
+Rust-Plugins, der Seiten zeichnet, nimmt beide in seine Parameter auf und zeichnet über
+`exporters::marked`, das ihm eine Kopie des Projekts mit dieser Markierung gibt
+(`revision::set_marking`, das einen Namen ablehnt, den das Projekt nicht hat) und eine Analyse
+mit den Änderungen der Kopie (`Analysis::with_changes`); ohne sie bekommt er das Projekt und
+die Analyse, wie sie sind. Das Projekt und der Bildschirm ändern sich nie. Die Ergänzungen sind
+abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
 `keywords` sind weitere Suchbegriffe des zuletzt hinzugefügten Berichts, nicht
 übersetzt: die Normen, denen er folgt, und andere Namen. Der Bereich *Berichte*,
 `list_reports` (`search`) und die Website finden einen Bericht über jedes Wort der Suche

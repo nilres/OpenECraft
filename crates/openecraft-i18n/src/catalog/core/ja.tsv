@@ -1268,6 +1268,7 @@ No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
 No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
+No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -1755,10 +1756,12 @@ Response time	応答時間
 Results	結果
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	このエクスポートで変更をマークするリビジョンスタイル（名前）。空：組み込みスタイル（既定：プロジェクトの選択）
 Revision table: author of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの作成者（2: その前 …）
 Revision table: date of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの日付（2: その前 …）
 Revision table: description of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの説明（2: その前 …）
 Revision table: index of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの記号（2: その前 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	このエクスポートで変更をマークする基準のリビジョン（名前）。空：最後にリリースされたもの（既定：プロジェクトの選択）
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板

@@ -25,7 +25,9 @@ choisit l'un des styles de révision du projet (*Style intégré* : le seul tria
 et *Marques depuis* la révision depuis laquelle les modifications sont marquées, dans la liste
 des révisions (par défaut *Dernière révision diffusée*). Les pages à l'écran, la vue d'ensemble des
 révisions et chaque export suivent ce choix ; la commande `set_revision_marking` règle les deux
-en ligne de commande et dans MCP.
+en ligne de commande et dans MCP. Un export peut marquer les modifications autrement sans changer
+le projet : les exports PDF, SVG, HTML, DXF et DWG prennent un *Style de révision* et des *Marques
+depuis* qui leur sont propres (paramètres `style` et `since` ; par défaut *Comme dans le projet*).
 
 Une modification qui changerait des pages libérées (renommer un appareil ou un câble, un
 identifiant de la structure, une cellule d'un tableau, un symbole sur une page, les codes

@@ -354,6 +354,8 @@ pub struct App {
     import_preview: import_preview_ui::ImportPreviewUi,
     library_items: library_items_ui::LibraryItemsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
+    /// The time of the input at the last look at the library files of the project folder.
+    library_polled: f64,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -768,6 +770,7 @@ impl App {
             import_preview: Default::default(),
             library_items: Default::default(),
             library_sync: Default::default(),
+            library_polled: 0.0,
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1530,6 +1533,9 @@ impl App {
         if self.session.commit(can_commit) {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
+        }
+        if can_commit {
+            self.watch_library(ctx);
         }
         // The journal's transactions are folded into the project folders when it is time, also
         // those of projects in other windows and while a text field has the focus.
