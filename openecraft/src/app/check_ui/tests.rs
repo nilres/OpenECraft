@@ -52,7 +52,7 @@ fn drawing_the_pane_and_the_settings_writes_nothing() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.check_settings.disabled.push("devices".into());
     prj.check_settings.levels.insert("wires.3f9a1c".into(), Level::Off);
-    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into() });
+    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), keyed: false });
     app.replace_project(prj, None);
     let (before, rev) = (project(&app.session), app.session.history.rev);
     for _ in 0..2 {

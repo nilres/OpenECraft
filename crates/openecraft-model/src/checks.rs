@@ -40,7 +40,8 @@ pub fn accept(prj: &mut Project, issue: &Issue, accept: bool, note: &str, user: 
     let id = issue.finding_key();
     prj.check_settings.accepted.retain(|a| a.id != id);
     if accept {
-        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into() });
+        let keyed = issue.former_key().is_some();
+        prj.check_settings.accepted.push(crate::model::checks::Accepted { id, message: issue.message(), note: note.into(), user: user.into(), date: date.into(), keyed });
     }
 }
 
@@ -96,7 +97,9 @@ pub fn stale_accepted<'a>(prj: &'a Project, issues: &[Issue]) -> Vec<&'a crate::
 /// Rewrites the accepted messages stored by the key a finding had before its check named its
 /// objects and gave a discriminator of its own ([`Issue::former_key`], roadmap 2.34) to the key
 /// it has now, so that the acceptance stays when the object is renamed or moved later; one
-/// whose new key is accepted already goes. Gives how many it changed.
+/// whose new key is accepted already goes. Every one stored by the new key is marked
+/// ([`crate::model::checks::Accepted::keyed`]: the project is then written in file format 11), also one
+/// accepted by its fingerprint. Gives how many it changed.
 pub fn follow_former_keys(prj: &mut Project, issues: &[Issue]) -> usize {
     let accepted = &mut prj.check_settings.accepted;
     if accepted.is_empty() {
@@ -105,16 +108,32 @@ pub fn follow_former_keys(prj: &mut Project, issues: &[Issue]) -> usize {
     let mut changed = 0;
     for i in issues {
         let Some(former) = i.former_key() else { continue };
-        let Some(at) = accepted.iter().position(|a| a.id == former) else { continue };
         let key = i.finding_key();
-        if accepted.iter().any(|a| a.id == key) {
-            accepted.remove(at);
-        } else {
-            accepted[at].id = key;
+        if let Some(at) = accepted.iter().position(|a| a.id == former) {
+            if accepted.iter().any(|a| a.id == key) {
+                accepted.remove(at);
+            } else {
+                accepted[at].id = key.clone();
+            }
+            changed += 1;
         }
-        changed += 1;
+        if let Some(a) = accepted.iter_mut().find(|a| a.id == key && !a.keyed) {
+            a.keyed = true;
+            changed += 1;
+        }
     }
     changed
+}
+
+/// Whether [`follow_former_keys`] would change the accepted messages of `prj`.
+pub fn former_keys_to_follow(prj: &Project, issues: &[Issue]) -> bool {
+    let accepted = &prj.check_settings.accepted;
+    if accepted.is_empty() {
+        return false;
+    }
+    let ids: std::collections::HashSet<&str> = accepted.iter().map(|a| a.id.as_str()).collect();
+    let unmarked: std::collections::HashSet<&str> = accepted.iter().filter(|a| !a.keyed).map(|a| a.id.as_str()).collect();
+    issues.iter().any(|i| i.former_key().is_some_and(|former| ids.contains(former.as_str()) || unmarked.contains(i.finding_key().as_str())))
 }
 
 /// The messages as CSV (`Severity;Code;Message;Page;Item;Accepted`).

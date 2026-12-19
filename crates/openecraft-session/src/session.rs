@@ -2284,15 +2284,15 @@ impl Session {
     }
 
     /// Accepted messages stored by the key their finding had before its check named its objects
-    /// ([`openecraft_core::issue::Issue::former_key`], roadmap 2.34) get the key it has now, once the
+    /// ([`openecraft_core::issue::Issue::former_key`], roadmap 2.34) get the key it has now, and those
+    /// stored by it are marked for file format 11 (`checks::follow_former_keys`), once the
     /// issues of the project as it is are known, in the undo step before (as the pages of report blocks
     /// do): a step of their own would come back after every undo.
     fn follow_former_keys(&mut self) {
         if self.prj.check_settings.accepted.is_empty() || !self.issues_current() || self.analysis_rev != self.history.rev {
             return;
         }
-        let former: std::collections::HashSet<String> = self.analysis.issues.iter().filter_map(|i| i.former_key()).collect();
-        if !self.prj.check_settings.accepted.iter().any(|a| former.contains(&a.id)) {
+        if !openecraft_core::checks::former_keys_to_follow(&self.prj, &self.analysis.issues) {
             return;
         }
         openecraft_core::engine::stats::cloned_project();
