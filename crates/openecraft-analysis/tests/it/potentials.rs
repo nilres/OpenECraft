@@ -202,6 +202,8 @@ fn the_potential_columns_show_the_potential_passed_on() {
     let c = an.connections.iter().find(|c| c.wires.iter().any(|w| w.1 == behind)).unwrap();
     assert_eq!(c.potential, "L1");
     assert_ne!(c.net, "L1", "still a net of its own");
+    // The wire properties, the status line and the connections of a symbol in the editor.
+    assert_eq!(name_at(&prj, &an.netlist, an.netlist.wire_net[&behind]), "L1");
     let strip = openecraft_core::strips::rows(&prj, "-X1", &an.netlist, &an.open);
     assert_eq!(strip.iter().map(|r| r.potential.as_str()).collect::<Vec<_>>(), ["L1"]);
     let diagram = an.report(&prj, ReportKind::TerminalDiagram).unwrap();

@@ -154,7 +154,7 @@ pub fn rows(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Vec<Row>
         out.push(Row {
             socket: targets(prj, open, &socket, &own),
             pin: targets(prj, open, &pin, &own),
-            potential: nl.pin_net.get(&(first.id, 0)).map(|&n| crate::potentials::potential_at(prj, nl, n).unwrap_or_else(|| nl.nets[n].name.clone())).unwrap_or_default(),
+            potential: nl.pin_net.get(&(first.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
             location: locations.join(", "),
             function_text: crate::text::function_text(prj, pins[0].page, first).replace('\n', " "),
             label,
