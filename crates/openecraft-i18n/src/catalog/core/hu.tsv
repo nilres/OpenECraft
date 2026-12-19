@@ -1,6 +1,7 @@
 # English<TAB>Magyar – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(bármely)
 (missing main function)	(hiányzik a főfunkció)
+(no part)	(nincs alkatrész)
 // branch not to scale	// az elágazás nem méretarányos
 1 · First circuit: push buttons and lamps	1 · Első áramkör: nyomógombok és jelzőlámpák
 10 · Pump room	10 · Szivattyúhelyiség

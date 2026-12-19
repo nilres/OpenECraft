@@ -1,6 +1,7 @@
 # English<TAB>Türkçe – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(herhangi)
 (missing main function)	(ana fonksiyon eksik)
+(no part)	(parça yok)
 // branch not to scale	// dal ölçekli değil
 1 · First circuit: push buttons and lamps	1 · İlk devre: butonlar ve lambalar
 10 · Pump room	10 · Pompa odası

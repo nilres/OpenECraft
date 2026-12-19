@@ -34,11 +34,6 @@ pub fn classify(c: &revision::Change) -> (Change, Object) {
     (change, object)
 }
 
-/// The style draws changes in a colour of their own.
-pub fn colours(style: &RevisionStyle) -> bool {
-    style.rules.values().any(|r| r.mark.color.is_some() || r.objects.values().any(|m| m.color.is_some()))
-}
-
 /// What a changed item is drawn with: the mark of its kind of object, and for a symbol that of
 /// its property texts.
 #[derive(Clone, Debug, Default, PartialEq)]

@@ -93,6 +93,11 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   nothing but the device's tag, its row and the parts (`is_local`: the shipped ones), evaluates the rows of those
   tags only; any other view evaluates all its rows once after a change, until formats record their reads
   ([plan 2.41](../roadmap/plans/2-41-views.md), PR 9).
+- **Drawing.** The Devices pane (`openecraft_panes::app::devices_pane`) asks for its view only when the project
+  (`Prj::generation`), the filter, the work area or the language changed, and only when it was drawn the frame
+  before; it flattens the tree into lines of one height (groups, devices, the places of an open device) and draws
+  only those on screen, so an idle frame evaluates no row and makes no title. The project server's page groups its
+  devices with the same view.
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 

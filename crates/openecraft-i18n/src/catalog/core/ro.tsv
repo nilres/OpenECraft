@@ -1,6 +1,7 @@
 # English<TAB>Română – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(oricare)
 (missing main function)	(lipsește funcția principală)
+(no part)	(fără articol)
 // branch not to scale	// ramificație nu este la scară
 1 · First circuit: push buttons and lamps	1 · Primul circuit: butoane și lămpi
 10 · Pump room	10 · Cameră de pompe

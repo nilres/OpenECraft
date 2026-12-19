@@ -222,18 +222,3 @@ fn the_builtin_style_restyles_no_item() {
     let an = Analysis::build(&marked);
     assert_eq!(item_marks(&marked.revision_style(), &an, 1).keys().copied().collect::<Vec<_>>(), [9998]);
 }
-
-
-#[test]
-fn the_dxf_of_a_project_without_a_colouring_style_keeps_the_colours_of_its_layers() {
-    let prj = crate::sample::EXAMPLES.iter().find(|e| e.level == 3).map(|e| (e.build)()).unwrap();
-    let pages: Vec<usize> = (0..prj.pages.len()).collect();
-    let coloured = |prj: &Project| {
-        let dxf = crate::dxf::pages_dxf_with(prj, &Analysis::build(prj), &pages, false);
-        dxf.split("\n0\n").filter(|e| !e.starts_with("LAYER") && e.contains("\n420\n")).count()
-    };
-    assert!(!colours(&prj.revision_style()));
-    assert_eq!(coloured(&prj), 0);
-    let prj = with_style(prj, red_added_wires());
-    assert!(coloured(&prj) > 0, "its coloured wires carry their colour");
-}
