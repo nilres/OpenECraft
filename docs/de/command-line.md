@@ -171,10 +171,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`mm`, `cm`, `m`, `in`) ist die Einheit von STEP-Dateien ohne Längeneinheit und von
   STL- und OBJ-Dateien; `project.import_bodies` (`all`, `largest`) behält alle Körper
   eines Modells oder nur den größten (die Teile, die ihn nicht berühren, entfallen);
-  `project.import_up_axis` (`z`, `y`, `x`) nennt die Achse, die in der Datei nach oben
-  zeigt, und dreht das Modell so, dass es auf Z steht. Sie gelten für die 3D-Modelle von
-  Artikeln und EDZ-Archiven, die danach gelesen werden. Es sind Einstellungen dieses
-  Computers: `set_setting_level --level user --key import_up_axis --value y` hält einen
+  `project.import_up_axis` (`y`, `z`, `x`) nennt die Achse, die in der Datei nach oben
+  zeigt, und dreht das Modell so, dass seine Höhe entlang Y liegt, wie in den
+  3D-Ansichten; `y`, die Vorgabe, lässt es, wie es ist. Sie gelten für die 3D-Modelle von
+  Artikeln und die STEP-Modelle von Gehäusepaketen (ZIP), die danach gelesen werden; die
+  3D-Makros von EDZ-Archiven behalten ihre eigene Geometrie. Es sind Einstellungen dieses
+  Computers: `set_setting_level --level user --key import_up_axis --value z` hält einen
   Wert, und *Einstellungen › Import von 3D-Daten* des Editors schreibt dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
