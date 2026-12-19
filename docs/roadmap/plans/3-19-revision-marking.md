@@ -120,17 +120,17 @@ PRs 1 and 2 are independent of 3 to 5; 4 and 5 need 3.
 - Item bounds for clouds and outlines of deleted items may need a helper of their own if the spatial index does not
   keep them per item.
 
-## Open questions for the maintainer
+## Decisions
 
-1. Is the revision style a library item (`revision_style`, as drawing-output.md says) or a project setting, and does
-   it wait for the generic scheme editor of #1126 or ship a small dialog of its own first?
-2. Is `revisions/` committed to git? It is the project's record of what was released, and files named by hash never
-   conflict in a merge, but the first snapshot doubles the size of a repository.
-3. Should the snapshot of a release replace its baseline (`compare::add_baseline`), as proposed, and should hand-made
-   baselines move onto snapshots too?
-4. Should a data-only change (a part number, a device property not shown) mark the report pages that show it, as in
-   EPLAN (E-19-021), or only appear in the overview?
-5. Default for moved objects: marked as changed, or ignored when only the position changed?
-6. Are `documents/` and `models/` part of a snapshot (copied once by hash) or only listed by hash?
-7. Clean-up: files no snapshot names (after a discarded draft) are removed by the maintenance commands (3.23), or by
-   the history clean-up of 3.15?
+The maintainer's answers to the open questions of this plan:
+
+1. **The revision style is a library item**, `revision_style`, as drawing-output.md says.
+2. **`revisions/` is committed to git:** it is the project's record of what was released. Files named by hash never
+   conflict in a merge.
+3. **The snapshot of a release replaces its baseline** (`compare::add_baseline`), and hand-made baselines move onto
+   snapshots too.
+4. **A data-only change marks the report pages that show it**, as in EPLAN
+   ([E-19-021](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/19-revisions.md)).
+5. **Moved objects are marked** as a change kind of their own, `moved`.
+6. **`documents/` and `models/` are copied into a snapshot by hash:** the project stays self-contained.
+7. **Clean-up:** the history clean-up of 3.15 removes the files that no snapshot names; the PRs of this plan remove none.
