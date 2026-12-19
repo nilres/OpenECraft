@@ -802,6 +802,25 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
 }
 
 #[test]
+fn the_walk_skips_a_function_default_once_the_definition_no_longer_allows_the_function_level() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "F".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    functions::assign(&mut prj, 10, &k).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("F".to_string(), Origin::FunctionDefinition));
+    define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d.clone() }).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("A".to_string(), Origin::Default));
+    assert_eq!(inherited(&prj, &dev, "custom.zone").as_deref(), Some("A"));
+    define(&mut prj, PropDef { override_levels: Vec::new(), ..d }).unwrap();
+    assert_eq!(get(&prj, &dev, "custom.zone"), "F", "the default of the function definition was kept");
+}
+
+#[test]
 fn a_project_default_keeps_the_unit_group_of_a_quantity() {
     let mut prj = project();
     let d = PropDef { key: "user.power".into(), name: "Power".into(), class: ObjectClass::Device, ty: DataType::Quantity, unit_group: "power".into(), ..Default::default() };

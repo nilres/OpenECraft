@@ -209,6 +209,42 @@ fn a_value_at_a_level_the_definition_does_not_allow_is_refused() {
 }
 
 #[test]
+fn a_value_at_a_level_the_definition_no_longer_allows_stops_applying_until_it_is_allowed_again() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    let define = |prj: &mut Project, overrides: &str| run(prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "default": "A", "overrides": overrides })).unwrap();
+    let row = |prj: &mut Project, tag: &str| {
+        let r = run(prj, "get_properties", json!({ "object": format!("device:{tag}") })).unwrap();
+        r["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.zone").unwrap().clone()
+    };
+    define(&mut prj, "");
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["inherited"]), (&json!("Z"), &json!("set"), &json!("B")));
+    assert_eq!(m1["levels"], json!(["project", "function", "object"]));
+    // Narrowed to the object, the project value is kept in the file but no longer applies.
+    define(&mut prj, "object");
+    let (m1, m2) = (row(&mut prj, "-M1"), row(&mut prj, "-M2"));
+    assert_eq!((&m1["value"], &m1["inherited"], &m1["levels"]), (&json!("Z"), &json!("A"), &json!(["object"])));
+    assert_eq!((&m2["value"], &m2["origin"]), (&json!("A"), &json!("default")));
+    // Narrowed to the project, the object's own value stops applying; the project's comes back.
+    define(&mut prj, "project");
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["overridden"]), (&json!("B"), &json!("project"), &json!(false)));
+    // Every level allowed again: both values apply as before, nothing was lost.
+    define(&mut prj, "project,function,object");
+    assert_eq!(row(&mut prj, "-M1")["value"], "Z");
+    assert_eq!(row(&mut prj, "-M2")["value"], "B");
+}
+
+#[test]
 fn plugin_folders_without_manifest_are_skipped() {
     let dir = std::env::temp_dir().join(format!("openecraft-api-{}", std::process::id()));
     std::fs::create_dir_all(dir.join("empty")).unwrap();
