@@ -296,3 +296,38 @@ fn the_choice_with_the_management_plugin_switched_off_is_refused_and_changes_not
     assert!(set_accept_properties(&mut session, &plugins, accept).is_err());
     assert_eq!((project(&session), session.history.rev, session.prj.writes()), (before, rev, writes));
 }
+
+/// The texts drawn by `output`.
+fn drawn_texts(output: &egui::FullOutput) -> String {
+    let mut texts = String::new();
+    let mut shapes: Vec<&egui::Shape> = output.shapes.iter().map(|c| &c.shape).collect();
+    while let Some(shape) = shapes.pop() {
+        match shape {
+            egui::Shape::Text(t) => texts.push_str(t.galley.text()),
+            egui::Shape::Vec(v) => shapes.extend(v.iter()),
+            _ => {}
+        }
+        texts.push('\n');
+    }
+    texts
+}
+
+#[test]
+fn the_general_page_shows_the_eplan_symbol_library_folder_and_removes_it() {
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.settings.open_at(Node::General);
+    let dir = std::path::PathBuf::from("eplan-symbols");
+    app.set_master_data(Some(dir.clone()));
+    let mut texts = String::new();
+    for n in 0..3 {
+        let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 900.0))), time: Some(f64::from(n) * 0.1), ..Default::default() };
+        let output = ctx.run_ui(input, |ui| app.settings_window(ui.ctx()));
+        texts = drawn_texts(&output);
+        output.drop_without_applying_deltas();
+    }
+    assert!(texts.contains(&tr("EPLAN symbol libraries")), "{texts}");
+    assert!(texts.contains(&tr_fmt!("EPLAN master data: {}", dir.display())), "{texts}");
+    app.choose_master_data(false);
+    assert_eq!(app.master_data_dir(), None);
+}

@@ -3162,7 +3162,6 @@ Upgrade	변환
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.
 Upgrade {} from file format {} to {}? The original stays as it is.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 그대로 유지됩니다.
-Upload	업로드
 Upload database ({})	데이터베이스 업로드({})
 Upload selected part	선택한 부품 업로드
 Upload the current project as a new shared project:	현재 프로젝트를 새 공유 프로젝트로 업로드:

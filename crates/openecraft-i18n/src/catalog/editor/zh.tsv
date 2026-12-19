@@ -3166,7 +3166,6 @@ Upgrade	转换
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	将 {} 从文件格式 {} 转换为 {}？保存会覆盖原文件：不保留备份。
 Upgrade {} from file format {} to {}? The original is kept as {}.	将 {} 从文件格式 {} 转换为 {}？原文件保存为 {}。
 Upgrade {} from file format {} to {}? The original stays as it is.	将 {} 从文件格式 {} 转换为 {}？原文件保持不变。
-Upload	上传
 Upload database ({})	上传数据库（{}）
 Upload selected part	上传所选部件
 Upload the current project as a new shared project:	将当前项目作为新的共享项目上传：

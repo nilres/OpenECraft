@@ -2832,7 +2832,7 @@ Switches the options with a condition by the configurator options	Schakelt de op
 Switches to this workspace with its panes at their default places	Schakelt naar deze werkruimte met de deelvensters op hun standaardplaats
 Switches, push buttons and room thermostats	Schakelaars, drukknoppen en ruimtethermostaten
 Symbol editor	Symbooleditor
-Symbol library (JSON, EMA, EDZ, KiCad)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symboolbibliotheek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Symbooltabel importeren mislukt: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbolen en draden op deze pagina worden getekend maar niet geëvalueerd (geen apparaten, verbindingen of rapporten).
 Symbols placed next get this device tag (contacts are numbered on)	Symbolen die hierna worden geplaatst, krijgen deze apparaataanduiding (contacten worden doorgenummerd)
@@ -3226,7 +3226,6 @@ Upgrade	Converteren
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} converteren van bestandsformaat {} naar {}? Opslaan overschrijft het origineel: er wordt geen back-up bewaard.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} converteren van bestandsformaat {} naar {}? Het origineel wordt bewaard als {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	{} converteren van bestandsformaat {} naar {}? Het origineel blijft ongewijzigd.
-Upload	Uploaden
 Upload database ({})	Database uploaden ({})
 Upload selected part	Geselecteerd artikel uploaden
 Upload the current project as a new shared project:	Het huidige project uploaden als nieuw gedeeld project:

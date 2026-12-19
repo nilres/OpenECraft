@@ -343,3 +343,85 @@ fn a_macro_item_that_is_no_window_macro_is_reported_as_unreadable() {
     let facts = part_facts(&part);
     assert_eq!(facts.problems, [crate::report::Problem::MacroMissing("CMMT-AS-C2-3A-MP-S1.ems".into())]);
 }
+
+#[test]
+fn parts_written_in_windows_1252_keep_their_letters() {
+    // Pilz writes its parts XML in the code page of Windows: "Stück", "60 °C".
+    assert_eq!(text(b"<a>St\xfcck, 60\xb0C</a>"), "<a>St\u{fc}ck, 60\u{b0}C</a>");
+    assert_eq!(text("<a>Stück</a>".as_bytes()), "<a>Stück</a>");
+}
+
+/// A new temporary folder for a test.
+fn temp(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("openecraft-edz-unpack-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn a_large_archive_is_unpacked_and_read_in_pieces_like_in_memory() {
+    let dir = temp("pieces");
+    let file = dir.join("logo.edz");
+    std::fs::write(&file, logo()).unwrap();
+    let root = dir.join("unpacked");
+    assert!(unpack_to(&file, &root, MAX_UNPACKED).unwrap() > 0);
+    let unpacked = crate::folder::Unpacked::new(&root).unwrap();
+    let files = unpacked.files();
+    assert_eq!(files.len(), 4, "parts, points, drilling pattern and manufacturer");
+    let article = unpacked.article(&files).unwrap();
+    assert_eq!(article.parts.len(), 1, "the files without parts are no parts");
+    let all: Vec<usize> = (0..article.parts.len()).collect();
+    let from_folder = article.load(&all, &[]).unwrap();
+    let in_memory = read(&logo()).unwrap();
+    let (a, b) = (&from_folder.parts[0], &in_memory.parts[0]);
+    assert_eq!((&a.number, &a.voltage, &a.functions, &a.connection_points, &a.mounting_data), (&b.number, &b.voltage, &b.functions, &b.connection_points, &b.mounting_data));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn unpacking_refuses_entries_outside_the_folder_and_too_much() {
+    let dir = temp("refused");
+    let file = dir.join("evil.edz");
+    std::fs::write(&file, archive(&[("../evil.xml", b"<partsmanagement/>")])).unwrap();
+    assert!(unpack_to(&file, &dir.join("out"), MAX_UNPACKED).unwrap_err().contains("outside"));
+    assert!(!dir.join("evil.xml").exists());
+    std::fs::write(&file, logo()).unwrap();
+    assert!(unpack_to(&file, &dir.join("small"), 100).unwrap_err().contains("more than"));
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+#[test]
+fn a_large_archive_attaches_the_documents_and_3d_macros_of_its_parts_like_in_memory() {
+    let manifest = r#"<?xml version="1.0" encoding="utf-8"?><manifest><packages><package type="part" key="SE.Q" name="SE.Q"><items>
+        <item type="partxml" name="part" locator="SE.Q.part.xml"/>
+        <item type="document" name="externalDocument2" locator="Docs\Sheet (web).pdf"/>
+        <item type="macro" name="graphicmacro" locator="M\Q_3D.ema"/>
+        </items></package></packages></manifest>"#;
+    let part = r#"<?xml version="1.0" encoding="utf-8"?><partsmanagement><part P_ARTICLE_PARTNR="SE.Q" P_ARTICLE_MANUFACTURER="SE"
+        P_ARTICLE_EXTERNAL_DOCUMENT_1="https://example.com/q&#10;" P_ARTICLE_EXTERNAL_DOCUMENT_2="$(MD_DOCUMENTS)\Docs\Sheet (web).pdf&#10;en_US@Catalogue sheet;"
+        P_ARTICLE_MACRO="$(MD_MACROS)\M\Q_3D.ema"/></partsmanagement>"#;
+    let model = r#"<?xml version="1.0" encoding="utf-8"?><EplanPxfRoot Name="Q_3D" Type="WindowMacro"></EplanPxfRoot>"#;
+    let bytes = archive(&[
+        ("manifest.xml", manifest.as_bytes()),
+        ("items/partxml/SE.Q.part.xml", part.as_bytes()),
+        ("items/document/Docs/Sheet (web).pdf", b"%PDF-1.4"),
+        ("items/macro/M/Q_3D.ema", model.as_bytes()),
+    ]);
+    let dir = temp("documents");
+    let file = dir.join("q.edz");
+    std::fs::write(&file, &bytes).unwrap();
+    let root = dir.join("unpacked");
+    unpack_to(&file, &root, MAX_UNPACKED).unwrap();
+    let unpacked = crate::folder::Unpacked::new(&root).unwrap();
+    let article = unpacked.article(&unpacked.files()).unwrap();
+    let names = |files: &[EdzFile]| {
+        let mut names: Vec<(String, AttachmentKind)> = files.iter().map(|f| (f.name.clone(), f.kind)).collect();
+        names.sort_by(|a, b| a.0.cmp(&b.0));
+        names
+    };
+    let from_folder = names(&article.load(&[0], &[]).unwrap().files);
+    assert_eq!(from_folder, [("Q_3D.ema".to_string(), AttachmentKind::Other), ("Sheet (web).pdf".to_string(), AttachmentKind::guess("Sheet (web).pdf"))]);
+    assert_eq!(from_folder, names(&read(&bytes).unwrap().files));
+    std::fs::remove_dir_all(dir).unwrap();
+}

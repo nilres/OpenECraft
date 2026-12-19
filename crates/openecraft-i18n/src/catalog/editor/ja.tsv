@@ -3166,7 +3166,6 @@ Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} をファイル形式 {} から {} に変換しますか? 元のファイルは {} として保持されます。
 Upgrade {} from file format {} to {}? The original stays as it is.	{} をファイル形式 {} から {} に変換しますか? 元のファイルはそのまま残ります。
-Upload	アップロード
 Upload database ({})	データベースをアップロード ({})
 Upload selected part	選択した部品をアップロード
 Upload the current project as a new shared project:	現在のプロジェクトを新しい共有プロジェクトとしてアップロード:

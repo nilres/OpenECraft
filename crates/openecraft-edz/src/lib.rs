@@ -12,8 +12,9 @@
 mod archive;
 pub mod folder;
 pub mod layout;
+pub mod master_data;
 pub mod package;
 pub mod picture;
 pub mod report;
 
-pub use archive::{import, is_edz, read, text as decode_text, Edz, EdzFile};
+pub use archive::{import, is_edz, read, text as decode_text, unpack_to, Edz, EdzFile, IN_MEMORY};

@@ -2831,7 +2831,7 @@ Switches the options with a condition by the configurator options	Переклю
 Switches to this workspace with its panes at their default places	Переключает на это рабочее пространство с панелями на их местах по умолчанию
 Switches, push buttons and room thermostats	Выключатели, кнопки и комнатные термостаты
 Symbol editor	Редактор символов
-Symbol library (JSON, EMA, EDZ, KiCad)	Библиотека символов (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Библиотека символов (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Ошибка импорта таблицы символов: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символы и провода на этом листе рисуются, но не обрабатываются (нет устройств, соединений и отчётов).
 Symbols placed next get this device tag (contacts are numbered on)	Следующие размещаемые символы получают это обозначение устройства (контакты нумеруются далее)
@@ -3225,7 +3225,6 @@ Upgrade	Преобразовать
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Преобразовать {} из формата файла {} в {}? Сохранение перезапишет оригинал: резервная копия не создаётся.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Преобразовать {} из формата файла {} в {}? Оригинал сохраняется как {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Преобразовать {} из формата файла {} в {}? Оригинал остаётся без изменений.
-Upload	Выгрузить
 Upload database ({})	Выгрузить базу данных ({})
 Upload selected part	Выгрузить выбранное изделие
 Upload the current project as a new shared project:	Выгрузить текущий проект как новый общий проект:

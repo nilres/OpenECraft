@@ -253,6 +253,8 @@ struct Reader<'a> {
     logic: transfer::Logic,
     /// The directions each interruption point may connect in (empty: any).
     interruption_directions: Vec<Vec<crate::model::TeeDir>>,
+    /// The plug designations drawn (field 20406): text index, plug, connection point.
+    plug_texts: Vec<(usize, String, String)>,
 }
 
 impl Reader<'_> {
@@ -455,8 +457,17 @@ impl Reader<'_> {
         if lib == "SPECIAL" && (id != "40" || self.result.function_type == 4) && contact::decode(el, f, id, variant, &mut self.result.symbol) {
             return;
         }
-        // These variable boxes and the 2D part placement embed their own frame.
-        if lib == "SPECIAL" && matches!(id, "0" | "1" | "12") && pin.is_empty() && el.child("S89x5").is_some() {
+        if lib == "IEC_symbol" && contact::iec_point(el, f, &mut self.result.symbol) {
+            return;
+        }
+        // A function without a connection point (the main function of a PLC box, SPECIAL
+        // 14) has nothing to connect: its part data is all it carries.
+        if lib == "SPECIAL" && contact::no_point(el) {
+            return;
+        }
+        // These variable boxes and the 2D part placement embed their own frame; a black box
+        // whose points are left open (`n`, as Festo's sensors) has no point of its own either.
+        if lib == "SPECIAL" && matches!(id, "0" | "1" | "12") && (pin.is_empty() || open_points(el)) && el.child("S89x5").is_some() {
             return;
         }
         let reason = match (lib, id) {
@@ -692,7 +703,7 @@ impl Reader<'_> {
             "O17" => {
                 self.function(el, f);
                 let static_contact = el.attribute("A1261").and_then(|id| self.libraries.get(id)).copied() == Some("SPECIAL")
-                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40" | "391" | "392"));
+                    && matches!(el.attribute("A1262"), Some("13" | "17" | "20" | "22" | "34" | "35" | "37" | "40" | "391" | "392" | "393"));
                 self.logic.collect(el, &self.result.symbol, initial_pins, static_contact);
             }
             "O42" | "O59" | "O93" | "O33" | "O70" | "O106" => {
@@ -706,11 +717,20 @@ impl Reader<'_> {
                             self.unresolved(el, f, "visible connection-definition glyph unavailable");
                         }
                     }
-                    ("O93", Some("SPECIAL"), Some("18")) => {
+                    ("O93", Some("SPECIAL"), Some(id @ ("18" | "25"))) => {
                         self.marker(el, f, "potential connection point");
-                        self.unresolved(el, f, "potential master anchor unavailable");
+                        // The point lies on the wire: of its definition only the glyph is drawn.
+                        let key = format!("user:eplan-lib:SPECIAL:{id}:{}", el.attribute("A1263").unwrap_or(""));
+                        match self.mappings.iter().find(|s| s.key == key) {
+                            Some(mapping) => {
+                                let glyph = UserSymbol { pins: Vec::new(), ..mapping.clone() };
+                                self.mapped_symbol(&glyph, el, f);
+                            }
+                            None => self.unresolved(el, f, "potential master anchor unavailable"),
+                        }
                     }
-                    ("O106", Some("SPECIAL"), Some("323")) => {
+                    // A placeholder object: of SPECIAL 323, or without a symbol (Pilz).
+                    ("O106", Some("SPECIAL"), Some("323")) | ("O106", None, None) => {
                         self.result.placeholders.push(placeholder::read(el));
                         self.result.warnings.insert("placeholder alternatives retained; placement uses the saved state".into());
                     }
@@ -766,7 +786,8 @@ impl Reader<'_> {
         }
         for c in &el.children {
             if c.name == "S53x5" {
-                self.property(el, c, f, el.name == "O17" && self.result.symbol.pins.len() > initial_pins);
+                let pins = if el.name == "O17" { initial_pins..self.result.symbol.pins.len() } else { 0..0 };
+                self.property(el, c, f, pins);
             } else {
                 self.walk(c, f, depth + 1)?;
             }
@@ -774,7 +795,8 @@ impl Reader<'_> {
         Ok(())
     }
 
-    fn property(&mut self, owner: &Element, field: &Element, f: Frame, native_pins: bool) {
+    fn property(&mut self, owner: &Element, field: &Element, f: Frame, pins: std::ops::Range<usize>) {
+        let native_pins = !pins.is_empty();
         if field.attribute("A406") == Some("1") {
             return;
         }
@@ -783,8 +805,14 @@ impl Reader<'_> {
         let key = if sub == "0" { format!("P{id}") } else { format!("P{id}_{sub}") };
         let pos = field.attribute("A501").and_then(xy);
         let size = field.child("S54x505").and_then(|s| s.attribute("A961")).and_then(number).filter(|v| *v > 0.).unwrap_or(2.);
-        // Native pin labels follow the instance and stay editable after placement.
-        if id == "20038" && native_pins && self.result.symbol.show_pin_labels {
+        // Native pin labels follow the instance and stay editable after placement, on the
+        // side of the field (20036: the designation beside the point, as Festo's macros have it).
+        if matches!(id, "20038" | "20036" | "20028") && native_pins && self.result.symbol.show_pin_labels {
+            if let Some(side) = pos.filter(|_| id == "20036").and_then(|at| label_side(f.at(at) - f.origin)) {
+                for pin in pins {
+                    self.result.symbol.pin_label_sides.insert(pin, side);
+                }
+            }
             return;
         }
         let stored = owner.child("P11").and_then(|p| p.attribute(&key));
@@ -797,23 +825,35 @@ impl Reader<'_> {
             }
             return;
         }
-        let source = if stored.is_none() && sub == "0" {
-            match id {
-                "20038" => owner.attribute("A185"),
-                "20039" => owner.attribute("A186"),
-                "20406" => Some(plug(owner)),
-                _ => None,
-            }
-        } else {
-            None
+        // The designation and description of the n-th connection point (20028, 20029).
+        fn nth<'a>(list: Option<&'a str>, sub: &str) -> Option<&'a str> {
+            list?.split(';').nth(sub.parse::<usize>().ok()?.checked_sub(1)?)
+        }
+        let source = match (stored, id, sub) {
+            (Some(_), ..) => None,
+            (None, "20038", "0") => owner.attribute("A185"),
+            (None, "20039", "0") => owner.attribute("A186"),
+            (None, "20406", "0") => Some(plug(owner)),
+            (None, "20028", _) => nth(owner.attribute("A185"), sub),
+            (None, "20029", _) => nth(owner.attribute("A186"), sub),
+            _ => None,
         };
         if let (Some(pos), Some(value)) = (pos, stored.or(source)) {
             let text = display_text(value);
             let text = if stored.is_none() && matches!(id, "20038" | "20039") { text.split(';').collect::<Vec<_>>().join("\n") } else { text };
             if !text.trim().is_empty() {
-                let (anchor, below) = justification(field.child("S54x505"));
-                let pos = f.at(pos) + p(0., below * size);
-                let g = self.styled(field, Prim::Text { pos, text, size, anchor, angle: None, color: None });
+                // Turned as its style says (the vertical function texts of Siemens' terminals).
+                let style = field.child("S54x505");
+                let turn = style.and_then(|s| s.attribute("A962")).and_then(number).unwrap_or_default();
+                let axis = f.x * turn.cos() + f.y * turn.sin();
+                let (anchor, below) = justification(style);
+                let pos = f.at(pos) + p(-axis.y, axis.x) * (below * size / axis.len().max(f32::EPSILON));
+                let degrees = (-axis.y).atan2(axis.x).to_degrees();
+                let angle = (degrees.abs() > 0.01).then_some(degrees);
+                let g = self.styled(field, Prim::Text { pos, text, size, anchor, angle, color: None });
+                if id == "20406" {
+                    self.plug_texts.push((self.result.symbol.prims.len(), plug(owner).into(), terminal_name(owner)));
+                }
                 self.result.symbol.prims.push(g);
             }
         } else if id == "20010" && owner.attribute("A1262") == Some("1") && pos.is_some() {
@@ -965,6 +1005,7 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
         budget: 250_000,
         logic: Default::default(),
         interruption_directions: Vec::new(),
+        plug_texts: Vec::new(),
     };
     let mut channel_pins = Vec::new();
     if function_type == 1 && !r.split_devices {
@@ -979,6 +1020,7 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
     }
     if matches!(function_type, 1 | 2 | 4 | 6) {
         r.walk(v, Frame { origin: p(-origin.x, origin.y), x: p(1., 0.), y: p(0., -1.) }, 0)?;
+        once_per_plug(&mut r.result.symbol, std::mem::take(&mut r.plug_texts));
         connections::orient(&mut r.result, &r.interruption_directions);
     } else {
         r.result.warnings.insert(format!("representation {function_type}"));
@@ -992,6 +1034,9 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
             r.result.symbol.plc_channel = None;
             r.result.warnings.insert("PLC channel requires an identifiable mapped signal terminal".into());
         }
+    }
+    if function_type == 1 && !r.split_devices && r.result.symbol.plc_channel.is_none() {
+        r.result.symbol.plc_channels = module_channels(&functions, &r.result.symbol.pins);
     }
     r.logic.finish(&mut r.result);
     for device in &mut r.result.devices {
@@ -1014,6 +1059,47 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
     }
     r.result.symbol.ema_revision = Some(revision(&r.result.symbol));
     Ok(r.result)
+}
+
+/// EPLAN names a plug once, at its first connection point: of the plug designations the
+/// functions of one plug place, the one of the first connection point (in natural order)
+/// stays.
+fn once_per_plug(symbol: &mut UserSymbol, texts: Vec<(usize, String, String)>) {
+    let mut first = BTreeMap::<&str, (usize, &str)>::new();
+    for (index, plug, point) in &texts {
+        let e = first.entry(plug).or_insert((*index, point));
+        if openecraft_parts::natural_cmp(point, e.1).is_lt() {
+            *e = (*index, point);
+        }
+    }
+    let keep: BTreeSet<usize> = first.values().map(|(i, _)| *i).collect();
+    let drop: BTreeSet<usize> = texts.iter().map(|(i, _, _)| *i).filter(|i| !keep.contains(i)).collect();
+    let mut i = 0;
+    symbol.prims.retain(|_| {
+        i += 1;
+        !drop.contains(&(i - 1))
+    });
+}
+
+/// Whether the logic of a function leaves its connection points open: one point `n`.
+fn open_points(el: &Element) -> bool {
+    let points: Vec<_> = el.child("S61x183").into_iter().flat_map(|s| s.all("S16x1062")).collect();
+    matches!(points[..], [point] if point.attribute("A161") == Some("n"))
+}
+
+/// The side of a connection point a field at offset `d` from it is on (Y down).
+fn label_side(d: P) -> Option<crate::model::LabelSide> {
+    use crate::model::LabelSide;
+    if d.x.abs() < 0.01 && d.y.abs() < 0.01 {
+        return None;
+    }
+    Some(if d.x.abs() >= d.y.abs() {
+        if d.x > 0. { LabelSide::Right } else { LabelSide::Left }
+    } else if d.y > 0. {
+        LabelSide::Below
+    } else {
+        LabelSide::Above
+    })
 }
 
 /// Stamps a decoded definition changed by its importer with the revision of its new
@@ -1044,6 +1130,64 @@ fn unedited(symbol: &UserSymbol) -> bool {
             })
         }
     })
+}
+
+/// The channels of a PLC box (`A1381` 301) drawn with its connection points, as a complete
+/// module symbol has them: each point with a data type (`P20405`) and a direction (`A1383`
+/// 2 digital input, 3 digital output, 4 analog input, 5 analog output) is a channel, numbered
+/// per direction and signal in the order of its channel designation (`P20407`).
+fn module_channels(functions: &[&Element], pins: &[UserPin]) -> Vec<crate::symbols::PlcChannelDef> {
+    if !functions.iter().any(|el| el.attribute("A1381") == Some("301")) {
+        return Vec::new();
+    }
+    let number = |s: &str| -> u32 { s.rsplit(|c: char| !c.is_ascii_digit()).next().and_then(|n| n.parse().ok()).unwrap_or(u32::MAX) };
+    let mut channels: Vec<(bool, u32, crate::symbols::PlcChannelDef)> = functions
+        .iter()
+        .filter(|el| el.attribute("A1381") == Some("300") && matches!(el.attribute("A1382"), Some("1" | "99")))
+        .filter_map(|el| {
+            let (input, analog) = match el.attribute("A1383")? {
+                "2" => (true, false),
+                "3" => (false, false),
+                "4" => (true, true),
+                "5" => (false, true),
+                _ => return None,
+            };
+            let props = el.child("P11")?;
+            let data_type = props.attribute("P20405")?.trim();
+            let name = terminal_name(el);
+            let mut at = pins.iter().enumerate().filter(|(_, p)| !name.is_empty() && p.label == name).map(|(i, _)| i);
+            let pin = at.next().filter(|_| at.next().is_none())?;
+            let designation = props.attribute("P20407").unwrap_or("").trim().to_string();
+            let data_type = match data_type.to_ascii_uppercase().as_str() {
+                "" if analog => "Int".to_string(),
+                "" | "BOOL" => "Bool".to_string(),
+                "INT" => "Int".to_string(),
+                "WORD" => "Word".to_string(),
+                _ => data_type.to_string(),
+            };
+            Some((input, number(&designation), crate::symbols::PlcChannelDef {
+                key: format!("{}{name}", if input { "i" } else { "q" }),
+                index: 0,
+                input: Some(input),
+                analog,
+                data_type,
+                designation,
+                pins: vec![pin],
+                signal_pin: Some(pin),
+            }))
+        })
+        .collect();
+    channels.sort_by_key(|(input, n, c)| (!*input, c.analog, *n));
+    let mut next = [0u16; 4];
+    channels
+        .into_iter()
+        .map(|(input, _, mut c)| {
+            let space = usize::from(input) * 2 + usize::from(c.analog);
+            c.index = next[space];
+            next[space] += 1;
+            c
+        })
+        .collect()
 }
 
 fn digital_point(contacts: &[&Element], family: &str, libraries: &BTreeMap<&str, &str>) -> Option<crate::symbols::PlcChannel> {

@@ -188,6 +188,8 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
+    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop).
+    master_data: Option<std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
     structure_ui: structure_ui::StructureUi,
@@ -476,6 +478,7 @@ impl App {
             remote.url = url;
         }
         let mut vault = crate::vault::Vault::default();
+        let mut master_data: Option<String> = None;
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
         let mut disabled_plugins: Vec<String> = Vec::new();
@@ -550,6 +553,7 @@ impl App {
             }
             // The restored project is only a copy of the server project of the last session.
             recovery = stored::get::<Option<crate::startup::ServerProject>>(storage, SERVER_PROJECT_KEY).flatten().filter(|_| file_name.is_none());
+            master_data = stored::get::<String>(storage, parts_import_ui::MASTER_DATA_KEY).filter(|d| !d.is_empty());
             if let Some(url) = stored::get(storage, "vault_url") {
                 vault.url = url;
             }
@@ -643,6 +647,7 @@ impl App {
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
+            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d)))),
             work_area: String::new(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
@@ -2186,6 +2191,7 @@ impl eframe::App for App {
         stored::set(storage, "project_server_user", &self.remote.user);
         stored::set(storage, SERVER_PROJECT_KEY, &self.remote.project().or_else(|| self.recovery.clone()));
         stored::set(storage, "vault_url", &self.vault.url);
+        stored::set(storage, parts_import_ui::MASTER_DATA_KEY, &self.master_data_dir().map(|d| d.display().to_string()).unwrap_or_default());
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
         stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());

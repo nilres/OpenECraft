@@ -2832,7 +2832,7 @@ Switches the options with a condition by the configurator options	Skifter option
 Switches to this workspace with its panes at their default places	Skifter til dette arbejdsområde med panelerne på deres standardpladser
 Switches, push buttons and room thermostats	Afbrydere, trykknapper og rumtermostater
 Symbol editor	Symboleditor
-Symbol library (JSON, EMA, EDZ, KiCad)	Symbolbibliotek (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolbibliotek (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Importen af symboltabellen mislykkedes: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symboler og ledninger på denne side tegnes, men evalueres ikke (ingen enheder, forbindelser eller rapporter).
 Symbols placed next get this device tag (contacts are numbered on)	Symboler, der placeres som de næste, får denne enhedsmærkning (kontakter nummereres videre)
@@ -3226,7 +3226,6 @@ Upgrade	Konvertér
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Konvertér {} fra filformat {} til {}? Gem overskriver originalen: der gemmes ingen sikkerhedskopi.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Konvertér {} fra filformat {} til {}? Originalen gemmes som {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Konvertér {} fra filformat {} til {}? Originalen forbliver uændret.
-Upload	Upload
 Upload database ({})	Upload database ({})
 Upload selected part	Upload valgt artikel
 Upload the current project as a new shared project:	Upload det aktuelle projekt som et nyt delt projekt:

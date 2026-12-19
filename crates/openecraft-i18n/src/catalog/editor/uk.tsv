@@ -2831,7 +2831,7 @@ Switches the options with a condition by the configurator options	Перемик
 Switches to this workspace with its panes at their default places	Перемикає на цей робочий простір із панелями на їхніх типових місцях
 Switches, push buttons and room thermostats	Вимикачі, кнопки та кімнатні термостати
 Symbol editor	Редактор символів
-Symbol library (JSON, EMA, EDZ, KiCad)	Бібліотека символів (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Бібліотека символів (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Помилка імпорту таблиці символів: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Символи та проводи на цій сторінці малюються, але не обробляються (без пристроїв, з’єднань і звітів).
 Symbols placed next get this device tag (contacts are numbered on)	Символи, розміщені наступними, отримують це позначення пристрою (контакти нумеруються далі)
@@ -3225,7 +3225,6 @@ Upgrade	Перетворити
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Перетворити {} з формату файлу {} на {}? Збереження перезапише оригінал: резервна копія не створюється.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Перетворити {} з формату файлу {} на {}? Оригінал зберігається як {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Перетворити {} з формату файлу {} на {}? Оригінал залишається без змін.
-Upload	Вивантажити
 Upload database ({})	Вивантажити базу даних ({})
 Upload selected part	Вивантажити вибраний виріб
 Upload the current project as a new shared project:	Вивантажити поточний проєкт як новий спільний проєкт:

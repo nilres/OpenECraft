@@ -2834,7 +2834,7 @@ Switches the options with a condition by the configurator options	Koşullu seçe
 Switches to this workspace with its panes at their default places	Bu çalışma alanına geçer ve bölmeleri varsayılan yerlerine koyar
 Switches, push buttons and room thermostats	Anahtarlar, butonlar ve oda termostatları
 Symbol editor	Sembol düzenleyici
-Symbol library (JSON, EMA, EDZ, KiCad)	Sembol kütüphanesi (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Sembol kütüphanesi (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Sembol tablosu içe aktarma başarısız oldu: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Bu sayfadaki semboller ve teller çizilir ancak değerlendirilmez (cihaz, bağlantı veya rapor yok).
 Symbols placed next get this device tag (contacts are numbered on)	Bundan sonra yerleştirilen semboller bu cihaz etiketini alır (kontaklar numaralandırılmaya devam eder)
@@ -3228,7 +3228,6 @@ Upgrade	Dönüştür
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Kaydetmek orijinalin üzerine yazar: yedek saklanmaz.
 Upgrade {} from file format {} to {}? The original is kept as {}.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal {} olarak saklanır.
 Upgrade {} from file format {} to {}? The original stays as it is.	{} dosya biçimi {} sürümünden {} sürümüne dönüştürülsün mü? Orijinal olduğu gibi kalır.
-Upload	Karşıya yükle
 Upload database ({})	Veritabanını karşıya yükle ({})
 Upload selected part	Seçili parçayı karşıya yükle
 Upload the current project as a new shared project:	Geçerli projeyi yeni bir paylaşılan proje olarak karşıya yükle:

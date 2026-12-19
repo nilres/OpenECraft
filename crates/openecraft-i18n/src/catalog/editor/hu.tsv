@@ -82,6 +82,7 @@ A cutout of the same size at the same place in the neighbour's side wall: togeth
 A drag to the side turns the 3D view the other way round	Oldalra húzás a 3D nézetet a másik irányba forgatja
 A drag up or down tilts the 3D view the other way round	Felfelé vagy lefelé húzás a 3D nézetet a másik irányba dönti
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	A mappában lévő azonos nevű fájl új verziót kap (kivétel és beadás), különben a fájl hozzáadódik
+A folder of EPLAN symbol library exports (.esl, Master data › Symbols › Export); an import takes the definitions its macros lack from it	EPLAN-szimbólumkönyvtár exportok mappája (.esl, Törzsadatok › Szimbólumok › Exportálás); az import innen veszi a makróiból hiányzó definíciókat
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Mappa oldalanként, készülékenként és cikkenként egy kis fájllal egyetlen projektfájl helyett, verziókezeléshez, például githez
 A format that gives true for the objects listed; empty: all of them	Formátum, amely igazat ad a felsorolt objektumokra; üres: mindegyik
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
@@ -930,6 +931,8 @@ Drop {} onto {} to add it to the device	Ejtse a(z) {} elemet a(z) {} eszközre a
 Duct fill	Csatornatöltöttség
 Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
+EPLAN master data: {}	EPLAN-törzsadatok: {}
+EPLAN symbol libraries	EPLAN szimbólumkönyvtárak
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
@@ -1741,6 +1744,7 @@ Next pane	Következő panel
 Next row	Következő sor
 Next tab	Következő lap
 Next wire	Következő vezeték
+No EPLAN master data folder: symbols that macros only name stay unmapped.	Nincs EPLAN-törzsadat mappa: a makrók által csak megnevezett szimbólumok feloldatlanok maradnak.
 No PLC cards in the project.	Nincsenek PLC-kártyák a projektben.
 No PLC inputs / outputs placed.	Nincsenek elhelyezett PLC-bemenetek / -kimenetek.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nincsenek tartozékok: a tömszelencék, csatlakozók, árnyékolásbilincsek … bekerülnek az anyagjegyzékbe, és a kábelhez képest ellenőrzésre kerülnek.
@@ -1824,6 +1828,7 @@ Not declared	Nincs megadva
 Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
 Not imported, as a standard of the project has them: {}	Nincs importálva, mert a projekt egyik szabványában megvannak: {}
+Not in the EPLAN master data: {}	Nincs az EPLAN-törzsadatokban: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket
@@ -2832,7 +2837,7 @@ Switches the options with a condition by the configurator options	A feltétellel
 Switches to this workspace with its panes at their default places	Átvált erre a munkaterületre, a panelek az alapértelmezett helyükön
 Switches, push buttons and room thermostats	Kapcsolók, nyomógombok és szobatermosztátok
 Symbol editor	Szimbólumszerkesztő
-Symbol library (JSON, EMA, EDZ, KiCad)	Szimbólumkönyvtár (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Szimbólumkönyvtár (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Sikertelen szimbólumtábla-importálás: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Az oldal szimbólumai és vezetékei megjelennek, de nincsenek kiértékelve (nincsenek készülékek, összeköttetések vagy kimutatások).
 Symbols placed next get this device tag (contacts are numbered on)	A következőként elhelyezett szimbólumok ezt a készülékazonosítót kapják (az érintkezők számozása folytatódik)
@@ -2892,6 +2897,7 @@ Text contrast	Szövegkontraszt
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
+The EPLAN master data could not be read: {}	Az EPLAN-törzsadatok nem olvashatók: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	A beszúrási központ szimbólumokat, makrókat, készülékeket és el nem helyezett funkciókat talál; a kedvencek és a legutóbb használtak kerülnek előre.
 The PLC runs: {} cycles of {} ms	A PLC fut: {} ciklus, egyenként {} ms
 The PLC stopped in line {}: {}	A PLC megállt a(z) {}. sorban: {}
@@ -3225,7 +3231,6 @@ Upgrade	Átalakítás
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti {} néven megmarad.
 Upgrade {} from file format {} to {}? The original stays as it is.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti változatlan marad.
-Upload	Feltöltés
 Upload database ({})	Adatbázis feltöltése ({})
 Upload selected part	Kijelölt alkatrész feltöltése
 Upload the current project as a new shared project:	Az aktuális projekt feltöltése új megosztott projektként:
@@ -3549,6 +3554,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (unused)	{} (nem használt)
 {} ({} open)	{} ({} nyitott)
 {} / {} mm  (column {})	{} / {} mm  ({}. oszlop)
+{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-szimbólumdefiníció beolvasva, {} nincs a fájlban. Importáld újra az alkatrészeket, hogy használják őket.
 {} PLC function texts updated	{} PLC-funkciószöveg frissítve
 {} Vault items found for the project parts	{} Vault-elem található a projektalkatrészekhez
 {} Vault items found: review the changes in the integration window	{} Vault-elem található: tekintse át a változásokat az integrációs ablakban
@@ -3737,6 +3743,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	{} állomás, {} buszrendszer, {} kártya hozzárendelve, {} cím módosítva, {} kapcsolat, {} kábel
 {} stopped with an error: {}	{} hibával leállt: {}
 {} structure identifiers added	{} struktúraazonosító hozzáadva
+{} symbol definitions taken from the EPLAN master data	{} szimbólumdefiníció az EPLAN-törzsadatokból
 {} symbols added, {} replaced	{} szimbólum hozzáadva, {} lecserélve
 {} symbols and {} wires generated on page {}	{} szimbólum és {} vezeték generálva a(z) {} oldalon
 {} symbols of the plugins added to the project library	A bővítmények {} szimbóluma hozzáadva a projektkönyvtárhoz

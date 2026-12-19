@@ -2861,7 +2861,7 @@ Switches the options with a condition by the configurator options	Kytkee ehdolli
 Switches to this workspace with its panes at their default places	Vaihtaa tähän työtilaan ja palauttaa sen paneelit oletuspaikoilleen
 Switches, push buttons and room thermostats	Kytkimet, painikkeet ja huonetermostaatit
 Symbol editor	Symbolieditori
-Symbol library (JSON, EMA, EDZ, KiCad)	Symbolikirjasto (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Symbolikirjasto (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Symbolitaulukon tuonti epäonnistui: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Tämän sivun symbolit ja johdot piirretään, mutta niitä ei arvioida (ei laitteita, yhteyksiä tai raportteja).
 Symbols placed next get this device tag (contacts are numbered on)	Seuraavaksi sijoitettavat symbolit saavat tämän laitetunnuksen (koskettimien numerointi jatkuu)
@@ -3267,7 +3267,6 @@ Upgrade	Muunna
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilytetään nimellä {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilyy ennallaan.
-Upload	Lataa palvelimelle
 Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
 Upload the current project as a new shared project:	Lataa nykyinen projekti palvelimelle uutena jaettuna projektina:

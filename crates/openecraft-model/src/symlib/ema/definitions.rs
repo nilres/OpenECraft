@@ -1,6 +1,7 @@
 //! The symbol definitions of an EPLAN project export (PXF). Each symbol library of the
 //! project's master data is an `O46` block, in the order of the `ESymLib` table at the
-//! top of the file; its symbols are `O20` records (`A242` the number macros place them
+//! top of the file; the export of one symbol library (`.esl`, root of the type
+//! `SymbolLibrary`) has one block, named by its root; its symbols are `O20` records (`A242` the number macros place them
 //! by, `A241` the name), each with one `O45` per variant: connection points `S48x823`
 //! (`A861` index, `A862` position, `A863` direction) and the graphics of the window
 //! macros. They become the definitions `user:eplan-lib:<library>:<number>:<variant>`
@@ -17,11 +18,22 @@ use std::collections::BTreeSet;
 /// A symbol to read: library, number and variant (none: all variants).
 pub type Wanted = (String, String, Option<usize>);
 
+/// The root `EplanPxfRoot` of a PXF file, without its children.
+fn root(text: &str) -> Option<Element> {
+    let tag = text.find("<EplanPxfRoot").and_then(|at| text[at..].split('>').next())?;
+    xml::parse(&format!("{}/>", tag.trim_end_matches('/'))).ok()
+}
+
 /// The text is an EPLAN project export: its root `EplanPxfRoot` is of the type `Project`
 /// (a window macro's is `WindowMacro`).
 pub fn is_project_export(text: &str) -> bool {
-    let root = text.find("<EplanPxfRoot").and_then(|at| text[at..].split('>').next());
-    root.and_then(|tag| xml::parse(&format!("{}/>", tag.trim_end_matches('/'))).ok()).is_some_and(|e| e.attribute("Type") == Some("Project"))
+    root(text).is_some_and(|e| e.attribute("Type") == Some("Project"))
+}
+
+/// The text holds symbol definitions: a project export or the export of a symbol library
+/// (`.esl`, root of the type `SymbolLibrary`).
+pub fn is_definitions_export(text: &str) -> bool {
+    root(text).is_some_and(|e| matches!(e.attribute("Type"), Some("Project" | "SymbolLibrary")))
 }
 
 /// The wanted symbols from a list such as `IEC_symbol/20/0,SPECIAL/70`.
@@ -51,14 +63,35 @@ pub fn needed(project: &crate::model::Project, refresh: bool) -> Vec<Wanted> {
         let (variant, number, library) = (key.next()?.parse().ok()?, key.next()?, key.next()?);
         Some((library.to_string(), number.to_string(), Some(variant)))
     });
-    let unresolved = project.parts.iter().flat_map(|p| &p.eplan_variants).flat_map(|v| v["unresolved"].as_array().into_iter().flatten()).filter_map(|u| {
-        let mut master = u["master"].as_str()?.rsplitn(3, '/');
-        let (variant, number, library) = (master.next()?.parse().ok()?, master.next()?, master.next()?);
-        Some((library.to_string(), number.to_string(), Some(variant)))
-    });
-    let unresolved = unresolved.filter(|w: &Wanted| refresh || !project.symbols.iter().any(|s| s.key == format!("user:eplan-lib:{}:{}:{}", w.0, w.1, w.2.unwrap_or_default())));
+    let unresolved = unresolved(project.parts.iter().flat_map(|p| &p.eplan_variants).map(|v| &**v));
+    let unresolved = unresolved.into_iter().filter(|w: &Wanted| refresh || !project.symbols.iter().any(|s| s.key == key(w)));
     let all: BTreeSet<Wanted> = defined.chain(unresolved).filter(|w| !w.0.is_empty() && !w.1.is_empty()).collect();
     all.into_iter().collect()
+}
+
+/// The masters (library, number and variant) of the placements that the decoded window
+/// macro variants (as JSON, the `eplan_variants` of a part) could not map.
+pub fn unresolved<'a>(variants: impl IntoIterator<Item = &'a serde_json::Value>) -> BTreeSet<Wanted> {
+    variants
+        .into_iter()
+        .flat_map(|v| v["unresolved"].as_array().into_iter().flatten())
+        .filter_map(|u| {
+            let mut master = u["master"].as_str()?.rsplitn(3, '/');
+            let (variant, number, library) = (master.next()?.parse().ok()?, master.next()?, master.next()?);
+            Some((library.to_string(), number.to_string(), Some(variant)))
+        })
+        .filter(|w: &Wanted| !w.0.is_empty() && !w.1.is_empty())
+        .collect()
+}
+
+/// The key of the definition of a wanted symbol variant (none: the first).
+pub fn key(w: &Wanted) -> String {
+    format!("user:eplan-lib:{}:{}:{}", w.0, w.1, w.2.unwrap_or_default())
+}
+
+/// The library an export of one symbol library (`.esl`) holds: the name of its root.
+pub fn library_name(text: &str) -> Option<String> {
+    root(text).filter(|e| e.attribute("Type") == Some("SymbolLibrary")).and_then(|e| e.attribute("Name").map(str::to_string))
 }
 
 /// The starts of the library blocks `O46` in `text`.
@@ -70,12 +103,14 @@ fn blocks(text: &str) -> impl Iterator<Item = usize> + '_ {
 /// project export `text`, and the wanted symbols that are not in it.
 pub fn read(text: &str, wanted: &[Wanted]) -> Result<(Vec<UserSymbol>, Vec<String>), String> {
     let first = blocks(text).next().ok_or_else(|| tr("No symbol libraries in the EPLAN project export"))?;
+    let library = library_name(&text[..first]);
     let libraries: Vec<String> = text[..first]
         .match_indices("<ESymLib ")
         .filter_map(|(i, _)| {
             let end = i + text[i..first].find('>')?;
             Some(xml::parse(&format!("{}/>", text[i..end].trim_end_matches('/'))).ok()?.attribute("Name")?.to_string())
         })
+        .chain(library)
         .collect();
     // Each library from its `<O46` to its `</O46>` (an empty one to the end of its tag).
     let sections: Vec<(usize, usize)> = blocks(text)

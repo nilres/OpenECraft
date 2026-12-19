@@ -2833,7 +2833,7 @@ Switches the options with a condition by the configurator options	Przełącza op
 Switches to this workspace with its panes at their default places	Przełącza na ten obszar roboczy z panelami w ich domyślnych miejscach
 Switches, push buttons and room thermostats	Łączniki, przyciski i termostaty pokojowe
 Symbol editor	Edytor symboli
-Symbol library (JSON, EMA, EDZ, KiCad)	Biblioteka symboli (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteka symboli (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Import tablicy symboli nie powiódł się: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Symbole i przewody na tej stronie są rysowane, ale nie są analizowane (brak urządzeń, połączeń i raportów).
 Symbols placed next get this device tag (contacts are numbered on)	Następnie umieszczane symbole otrzymują to oznaczenie urządzenia (styki są numerowane dalej)
@@ -3228,7 +3228,6 @@ Upgrade	Konwertuj
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Przekonwertować {} z formatu pliku {} do {}? Zapisanie nadpisze oryginał: kopia zapasowa nie zostanie zachowana.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Przekonwertować {} z formatu pliku {} do {}? Oryginał zostanie zachowany jako {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Przekonwertować {} z formatu pliku {} do {}? Oryginał pozostanie bez zmian.
-Upload	Prześlij
 Upload database ({})	Prześlij bazę danych ({})
 Upload selected part	Prześlij wybrany artykuł
 Upload the current project as a new shared project:	Prześlij bieżący projekt jako nowy projekt współdzielony:

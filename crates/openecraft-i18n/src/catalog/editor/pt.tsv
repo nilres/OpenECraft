@@ -2832,7 +2832,7 @@ Switches the options with a condition by the configurator options	Comuta as opç
 Switches to this workspace with its panes at their default places	Muda para este espaço de trabalho com os painéis nas posições padrão
 Switches, push buttons and room thermostats	Interruptores, pulsadores e termostatos de ambiente
 Symbol editor	Editor de símbolos
-Symbol library (JSON, EMA, EDZ, KiCad)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Biblioteca de símbolos (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Falha na importação da tabela de símbolos: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Os símbolos e fios desta página são desenhados, mas não avaliados (sem dispositivos, conexões ou relatórios).
 Symbols placed next get this device tag (contacts are numbered on)	Os próximos símbolos posicionados recebem este identificador de dispositivo (os contatos continuam a numeração)
@@ -3226,7 +3226,6 @@ Upgrade	Converter
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Converter {} do formato de arquivo {} para {}? Salvar sobrescreve o original: nenhum backup é mantido.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Converter {} do formato de arquivo {} para {}? O original é mantido como {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Converter {} do formato de arquivo {} para {}? O original permanece como está.
-Upload	Enviar
 Upload database ({})	Enviar banco de dados ({})
 Upload selected part	Enviar peça selecionada
 Upload the current project as a new shared project:	Enviar o projeto atual como um novo projeto compartilhado:

@@ -2832,7 +2832,7 @@ Switches the options with a condition by the configurator options	Comută opțiu
 Switches to this workspace with its panes at their default places	Comută la acest spațiu de lucru cu panourile la locurile lor implicite
 Switches, push buttons and room thermostats	Întrerupătoare, butoane și termostate de cameră
 Symbol editor	Editor de simboluri
-Symbol library (JSON, EMA, EDZ, KiCad)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Bibliotecă de simboluri (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Importul tabelului de simboluri nu a reușit: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Simbolurile și conductoarele de pe această pagină sunt desenate, dar nu sunt evaluate (fără dispozitive, conexiuni sau rapoarte).
 Symbols placed next get this device tag (contacts are numbered on)	Simbolurile plasate în continuare primesc acest identificator de dispozitiv (contactele se numerotează în continuare)
@@ -3225,7 +3225,6 @@ Upgrade	Convertire
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Convertiți {} din formatul de fișier {} în {}? Salvarea suprascrie originalul: nu se păstrează nicio copie de siguranță.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Convertiți {} din formatul de fișier {} în {}? Originalul se păstrează ca {}.
 Upgrade {} from file format {} to {}? The original stays as it is.	Convertiți {} din formatul de fișier {} în {}? Originalul rămâne neschimbat.
-Upload	Încărcare
 Upload database ({})	Încărcare bază de date ({})
 Upload selected part	Încărcare articol selectat
 Upload the current project as a new shared project:	Încărcați proiectul curent ca proiect partajat nou:

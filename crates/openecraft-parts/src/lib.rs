@@ -50,6 +50,7 @@ pub mod productgroups;
 pub mod quality;
 mod shared;
 mod text;
+pub mod tidy;
 pub mod vec3;
 pub mod xml;
 

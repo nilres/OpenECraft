@@ -907,6 +907,25 @@ impl App {
         if let Some((key, value)) = write {
             self.write_user_setting(ui.ctx(), key, &value);
         }
+        if can {
+            self.master_data_setting(ui);
+        }
+    }
+
+    /// The folder of the EPLAN symbol library exports that imports of parts and macros take
+    /// the symbols from that the macros only name; the same as in the dialog of a parts import.
+    fn master_data_setting(&mut self, ui: &mut egui::Ui) {
+        let dir = self.master_data_dir();
+        let warning = crate::style::Level::Warning.color(ui.visuals().dark_mode, ui.visuals().text_color());
+        let mut chosen = parts_import_ui::Chosen::Nothing;
+        ui.add_space(4.0);
+        ui_kit::card(ui, |ui| {
+            ui_kit::card_header(ui, tr("EPLAN symbol libraries"));
+            chosen = parts_import_ui::master_data(ui, dir.as_deref(), &Default::default(), warning);
+        });
+        if let parts_import_ui::Chosen::MasterData(choose) = chosen {
+            self.choose_master_data(choose);
+        }
     }
 
     /// Writes a setting of the user's file and applies it at once.
