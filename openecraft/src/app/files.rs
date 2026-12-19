@@ -628,9 +628,11 @@ impl App {
     fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
         let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
         let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-        // A revision marking chosen in the form is given also when empty (the built-in style, the last released revision).
-        let chosen: Vec<(String, String)> = params.iter().zip(&shown).filter_map(|(p, t)| Some((p.name.to_string(), t.strip_prefix(CHOSEN)?.to_string()))).collect();
-        let shown: Vec<String> = shown.into_iter().map(|t| if t.starts_with(CHOSEN) { String::new() } else { t }).collect();
+        // A revision marking chosen in the form is given also when empty (the built-in style, the last released revision);
+        // the other texts stay as typed (`=A1` is a designation).
+        let marking = |p: &openecraft_api::params::Param| marks_revisions(e) && matches!(p.name.as_ref(), "style" | "since");
+        let chosen: Vec<(String, String)> = params.iter().zip(&shown).filter(|(p, _)| marking(p)).filter_map(|(p, t)| Some((p.name.to_string(), t.strip_prefix(CHOSEN)?.to_string()))).collect();
+        let shown: Vec<String> = params.iter().zip(shown).map(|(p, t)| if marking(p) { String::new() } else { t }).collect();
         let mut args = super::plugins_ui::form_args(&params, &shown)?;
         args.extend(chosen.into_iter().map(|(k, v)| (k, serde_json::Value::String(v))));
         Ok(self.export_args(e, lang, args, false))
@@ -1629,12 +1631,16 @@ fn marking_choices(prj: &openecraft_core::model::Project) -> [Vec<String>; 2] {
 /// The label and the choices of the parameter `name` of the export `e` when it is one of its revision marking
 /// (`style`, `since` of `openecraft_core::exporters`).
 fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec<String>; 2]) -> Option<(&'static str, (&'static str, &'a [String]))> {
-    let marks = e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since");
     match name {
-        "style" if marks => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
-        "since" if marks => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
+        "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
+        "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
         _ => None,
     }
+}
+
+/// Whether the export `e` takes a revision marking of its own (`style` and `since`).
+fn marks_revisions(e: &openecraft_api::Exporter) -> bool {
+    e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since")
 }
 
 /// A revision marking of an export: as in the project (empty text), the default (`CHOSEN` alone) or a name.

@@ -994,6 +994,8 @@ fn the_export_form_gives_the_revision_marking_chosen_in_it() {
     assert!(!args.contains_key("style") && !args.contains_key("since"), "as in the project: {args:?}");
     texts[field("style")] = CHOSEN.into();
     texts[field("since")] = format!("{CHOSEN}A");
+    texts[field("pages")] = "=A1+CAB1".into();
     let (_, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
     assert_eq!((args["style"].as_str(), args["since"].as_str()), (Some(""), Some("A")), "the built-in style, revision A");
+    assert_eq!(args["pages"].as_str(), Some("=A1+CAB1"), "a designation keeps its =");
 }
