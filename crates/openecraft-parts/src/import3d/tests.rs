@@ -31,7 +31,7 @@ fn the_keys_of_the_choices_are_read_back_and_anything_else_is_the_default() {
     for a in UpAxis::ALL {
         assert_eq!(UpAxis::parse(a.key()), a);
     }
-    assert_eq!((Tessellation::parse(" FINE "), ModelUnit::parse("IN"), UpAxis::parse("Y")), (Tessellation::Fine, ModelUnit::Inch, UpAxis::Y));
+    assert_eq!((Tessellation::parse(" FINE "), ModelUnit::parse("IN"), UpAxis::parse("Z")), (Tessellation::Fine, ModelUnit::Inch, UpAxis::Z));
     assert_eq!((Tessellation::parse(""), ModelUnit::parse("ft"), Bodies::parse("x"), UpAxis::parse("w")), Default::default());
     assert!(Tessellation::Fine.factor() < Tessellation::Normal.factor() && Tessellation::Normal.factor() < Tessellation::Coarse.factor());
 }
@@ -57,14 +57,26 @@ fn the_colours_stay_with_the_triangles_of_the_largest_body() {
 }
 
 #[test]
-fn the_up_axis_is_turned_to_z() {
+fn the_up_axis_is_turned_to_y() {
     let mut b = MeshBuilder::new();
     cuboid(&mut b, [0.0; 3], [10.0, 20.0, 30.0]);
     let mesh = b.finish().unwrap();
     let up = |up| ImportOptions { up, ..Default::default() }.finish(mesh.clone()).size();
-    assert_eq!(up(UpAxis::Z), [10.0, 20.0, 30.0]);
-    assert_eq!(up(UpAxis::Y), [10.0, 30.0, 20.0], "the height along Y stands on Z");
-    assert_eq!(up(UpAxis::X), [30.0, 20.0, 10.0], "the height along X stands on Z");
+    assert_eq!(up(UpAxis::Y), [10.0, 20.0, 30.0], "the default keeps the model");
+    assert_eq!(up(UpAxis::Z), [10.0, 30.0, 20.0], "the height along Z stands on Y");
+    assert_eq!(up(UpAxis::X), [20.0, 10.0, 30.0], "the height along X stands on Y");
+    // The tip of a triangle, 9 mm along the up axis, ends on top, not below.
+    for (axis, k) in [(UpAxis::X, 0), (UpAxis::Y, 1), (UpAxis::Z, 2)] {
+        let on = |k: usize, at: f32| {
+            let mut p = [0.0; 3];
+            p[k % 3] = at;
+            p
+        };
+        let mut b = MeshBuilder::new();
+        b.triangle(on(k + 1, 1.0), on(k + 2, 1.0), on(k, 9.0)).unwrap();
+        let turned = ImportOptions { up: axis, ..Default::default() }.finish(b.finish().unwrap());
+        assert_eq!(turned.vertices[2][1], 9.0, "{axis:?}: {:?}", turned.vertices);
+    }
 }
 
 #[test]

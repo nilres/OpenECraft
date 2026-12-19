@@ -14,7 +14,7 @@ use openecraft_parts::{
 use openecraft_parts::portal::{Attachment, Lifecycle};
 use openecraft_parts::{date_from_unix, productgroups};
 use openecraft_step::Missing;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// A part dragged from a part list (parts management, data portal) to be dropped
 /// where it is used, e.g. onto a schematic page.
@@ -249,6 +249,22 @@ pub fn part_tree(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilt
 
 /// [`part_tree`] whose parts can be dragged out of it as [`PartDrag`] (`drag`).
 pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &PartFilter, order: &CategoryOrder, selected: &mut Option<String>, drag: bool) -> Option<String> {
+    part_tree_checked(ui, id, parts, filter, order, selected, drag, None)
+}
+
+/// [`part_tree_with`] with a checkbox before every part, for acting on several parts
+/// at once (bulk delete); the checked part numbers collect in `checked`.
+#[allow(clippy::too_many_arguments)]
+pub fn part_tree_checked(
+    ui: &mut egui::Ui,
+    id: &str,
+    parts: &[&Part],
+    filter: &PartFilter,
+    order: &CategoryOrder,
+    selected: &mut Option<String>,
+    drag: bool,
+    mut checked: Option<&mut BTreeSet<String>>,
+) -> Option<String> {
     let tree = part_groups(parts, filter, order);
     let open = if filter.is_active() { Some(true) } else { None };
     let mut activated = None;
@@ -256,6 +272,12 @@ pub fn part_tree_with(ui: &mut egui::Ui, id: &str, parts: &[&Part], filter: &Par
         for p in list {
             let is_sel = selected.as_deref() == Some(p.number.as_str());
             let r = ui.horizontal(|ui| {
+                if let Some(checked) = checked.as_deref_mut() {
+                    let mut on = checked.contains(&p.number);
+                    if ui.checkbox(&mut on, "").changed() {
+                        if on { checked.insert(p.number.clone()); } else { checked.remove(&p.number); }
+                    }
+                }
                 let r = drag_row(ui, drag, &p.number, |ui| ui.selectable_label(is_sel, &p.number)).on_hover_text(&p.description);
                 if p.wall_mountable() {
                     wall_badge(ui);

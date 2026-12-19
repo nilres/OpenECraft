@@ -192,3 +192,50 @@ fn entries_a_scheme_holds_with_codes_the_commands_refuse_are_removed_by_their_st
     one_step(&mut session, |s| step(s, Step::Unaccept(" odd id".into()))).unwrap();
     assert!(session.prj.check_settings.accepted.is_empty());
 }
+
+/// The demo with the check schemes `strict` (the devices in the category Devices, the cables off) and `loose`.
+fn with_schemes() -> Session {
+    use openecraft_core::model::checks::CheckScheme;
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut strict = CheckScheme { name: "strict".into(), ..Default::default() };
+    strict.change("devices", |e| e.category = "Devices".into());
+    strict.change("cables", |e| e.enabled = false);
+    prj.check_settings.schemes = vec![strict, CheckScheme { name: "loose".into(), ..Default::default() }];
+    Session::new(prj, None)
+}
+
+#[test]
+fn choosing_a_check_scheme_in_the_pane_is_one_step_that_undoes() {
+    let mut session = with_schemes();
+    assert_eq!(schemes(&session.prj.check_settings), (vec!["strict".to_string(), "loose".to_string()], String::new()));
+    one_step(&mut session, |s| step(s, Step::UseScheme("strict".into()))).unwrap();
+    assert_eq!(schemes(&session.prj.check_settings).1, "strict");
+    assert!(!session.prj.check_settings.is_enabled("cables"));
+    one_step(&mut session, |s| step(s, Step::UseScheme(String::new()))).unwrap();
+    assert!(session.prj.check_settings.is_enabled("cables"));
+    assert!(step(&mut session, Step::UseScheme("missing".into())).is_err());
+    let mut off = plugins();
+    off.set_enabled("check_settings", false);
+    let before = project(&session);
+    assert_eq!(check_step(&mut session, &off, Step::UseScheme("loose".into())), Err(plugin_off().to_string()));
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn the_messages_are_grouped_by_the_category_of_their_check() {
+    let mut session = with_schemes();
+    let found = |check: &str, n: usize| {
+        let mut i = Issue::plain(Severity::Warning, format!("{check} {n}"), None);
+        i.check = check.into();
+        i
+    };
+    let rows = vec![found("wires", 1), found("devices", 1), found("wires", 2), found("devices", 2)];
+    // Without a scheme in use: one group without a heading.
+    let groups = by_category(&session.prj.check_settings, rows.clone(), |i| i.check.as_str());
+    assert_eq!(groups.len(), 1);
+    assert_eq!((groups[0].0.as_str(), groups[0].1.len()), ("", 4));
+    step(&mut session, Step::UseScheme("strict".into())).unwrap();
+    let groups = by_category(&session.prj.check_settings, rows, |i| i.check.as_str());
+    let shown: Vec<(&str, Vec<String>)> = groups.iter().map(|(c, list)| (c.as_str(), list.iter().map(Issue::message).collect())).collect();
+    assert_eq!(shown, [("Devices", vec!["devices 1".to_string(), "devices 2".into()]), ("", vec!["wires 1".to_string(), "wires 2".into()])]);
+}

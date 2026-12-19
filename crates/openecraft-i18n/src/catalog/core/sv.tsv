@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Behållna kroppar i importerade 3
 Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämningsledare {} hänvisar till den okända anslutningspunkten {}
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
+Bonding {}	Potentialutjämning {}
 Both ends	Båda ändar
 Bounce time	Studstid
 Brake (electromagnetic)	Broms (elektromagnetisk)
@@ -200,6 +201,7 @@ Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
 Bundle	Knippe
 Bundle list	Knippelista
+Bundle {}	Knippe {}
 Bundle Ø {} mm	Knippe Ø {} mm
 Buried	Markförlagd
 Bus address	Bussadress
@@ -696,6 +698,7 @@ Ferrule from	Ändhylsa från
 Ferrule to	Ändhylsa till
 Ferrule {} mm² {}	Ändhylsa {} mm² {}
 Field cable routing	Kabelvägar för fältkablar
+Field cable {}	Fältkabel {}
 Field cable {} cannot be routed from {} to {}	Fältkabel {} kan inte dras från {} till {}
 Field cable {}: {} is not placed in the plant layout	Fältkabel {}: {} är inte placerad i anläggningslayouten
 Field devices	Fältapparater
@@ -1834,6 +1837,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Rum och armaturer för DIALux oc
 Rooms and luminaires for DIALux and Relux (STF)	Rum och armaturer för DIALux och Relux (STF)
 Rooms without a level	Rum utan nivå
 Round punch	Rund stans
+Route {}	Dragning {}
 Route {} has no control point {}	Dragningen {} har ingen stödpunkt {}
 Routing list (3D)	Dragningslista (3D)
 Row {} not found	Raden {} hittades inte
@@ -2824,6 +2828,7 @@ yellow	gul
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: jordtag {} har inga väggar att löpa längs: byggnaden har inga rum eller tak
 {}: earth rod {} stands inside the walls of the building	{}: jordspett {} står innanför byggnadens väggar
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: felströmmen {} A vid {} kopplar inte från inom {} s (kräver {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktionsdefinitionen {} anger inga par som passar anslutningspunkterna, potentialen stannar där
 {}: function texts differ in the single-line diagram and the schematic	{}: funktionstexterna skiljer sig mellan enlinjeschemat och kretsschemat
 {}: hole of {} is too close to the cutout of {} on the {}	{}: hålet för {} ligger för nära urtaget för {} på {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: hålet för {} på {} ligger i ett område där inga urtag får göras

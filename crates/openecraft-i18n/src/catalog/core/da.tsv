@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Bevarede legemer i importerede 3D
 Bonding conductor {} refers to the unknown bonding point {}	Udligningsleder {} henviser til det ukendte udligningspunkt {}
 Bonding conductor {} – {} has no cross-section	Udligningsleder {} – {} har intet tværsnit
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Udligningsleder {} – {} har {} mm², mindst {} mm² er påkrævet
+Bonding {}	Potentialudligning {}
 Both ends	Begge ender
 Bounce time	Prelletid
 Brake (electromagnetic)	Bremse (elektromagnetisk)
@@ -200,6 +201,7 @@ Building 1	Bygning 1
 Buildings, levels and shafts	Bygninger, etager og skakte
 Bundle	Bundt
 Bundle list	Bundtliste
+Bundle {}	Bundt {}
 Bundle Ø {} mm	Bundt-Ø {} mm
 Buried	Nedgravet
 Bus address	Busadresse
@@ -696,6 +698,7 @@ Ferrule from	Terminalrør fra
 Ferrule to	Terminalrør til
 Ferrule {} mm² {}	Terminalrør {} mm² {}
 Field cable routing	Føring af feltkabler
+Field cable {}	Feltkabel {}
 Field cable {} cannot be routed from {} to {}	Feltkabel {} kan ikke føres fra {} til {}
 Field cable {}: {} is not placed in the plant layout	Feltkabel {}: {} er ikke placeret i anlægslayoutet
 Field devices	Feltenheder
@@ -1834,6 +1837,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Rum og armaturer til DIALux og R
 Rooms and luminaires for DIALux and Relux (STF)	Rum og armaturer til DIALux og Relux (STF)
 Rooms without a level	Rum uden niveau
 Round punch	Rundt stempel
+Route {}	Føring {}
 Route {} has no control point {}	Føringen {} har intet støttepunkt {}
 Routing list (3D)	Føringsliste (3D)
 Row {} not found	Rækken {} blev ikke fundet
@@ -2823,6 +2827,7 @@ yellow	gul
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: jordelektrode {} har ingen vægge at løbe langs: bygningen har ingen rum eller tage
 {}: earth rod {} stands inside the walls of the building	{}: jordspyd {} står inden for bygningens vægge
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: Fejlstrømmen {} A ved {} udkobler ikke inden for {} s (kræver {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: funktionsdefinitionen {} angiver ingen par, der passer til tilslutningspunkterne, potentialet stopper der
 {}: function texts differ in the single-line diagram and the schematic	{}: funktionsteksterne er forskellige i enstregsdiagrammet og diagrammet
 {}: hole of {} is too close to the cutout of {} on the {}	{}: hul for {} er for tæt på udskæringen for {} på {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: hul for {} på {} ligger i et område, hvor der ikke må skæres ud

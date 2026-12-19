@@ -180,6 +180,7 @@ Bodies kept of imported 3D models with several	Zachowane bryły importowanych mo
 Bonding conductor {} refers to the unknown bonding point {}	Przewód wyrównawczy {} odwołuje się do nieznanego punktu połączenia wyrównawczego {}
 Bonding conductor {} – {} has no cross-section	Przewód wyrównawczy {} – {} nie ma przekroju
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Przewód wyrównawczy {} – {} ma {} mm², wymagane jest co najmniej {} mm²
+Bonding {}	Połączenie wyrównawcze {}
 Both ends	Oba końce
 Bounce time	Czas drgań styków
 Brake (electromagnetic)	Hamulec (elektromagnetyczny)
@@ -201,6 +202,7 @@ Building 1	Budynek 1
 Buildings, levels and shafts	Budynki, kondygnacje i szyby
 Bundle	Wiązka
 Bundle list	Lista wiązek
+Bundle {}	Wiązka {}
 Bundle Ø {} mm	Ø wiązki {} mm
 Buried	W ziemi
 Bus address	Adres magistrali
@@ -703,6 +705,7 @@ Ferrule from	Tulejka kablowa od
 Ferrule to	Tulejka kablowa do
 Ferrule {} mm² {}	Tulejka {} mm² {}
 Field cable routing	Trasowanie kabli obiektowych
+Field cable {}	Kabel polowy {}
 Field cable {} cannot be routed from {} to {}	Nie można poprowadzić kabla obiektowego {} od {} do {}
 Field cable {}: {} is not placed in the plant layout	Kabel obiektowy {}: {} nie jest umieszczone na planie instalacji
 Field devices	Urządzenia obiektowe
@@ -1846,6 +1849,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Pomieszczenia i oprawy dla DIALu
 Rooms and luminaires for DIALux and Relux (STF)	Pomieszczenia i oprawy dla DIALux i Relux (STF)
 Rooms without a level	Pomieszczenia bez poziomu
 Round punch	Stempel okrągły
+Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nie ma punktu pośredniego {}
 Routing list (3D)	Lista prowadzenia (3D)
 Row {} not found	Nie znaleziono wiersza {}
@@ -2848,6 +2852,7 @@ yellow	żółty
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: uziom {} nie ma ścian, wzdłuż których biegnie: budynek nie ma pomieszczeń ani dachów
 {}: earth rod {} stands inside the walls of the building	{}: uziom pionowy {} stoi wewnątrz ścian budynku
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: prąd zwarciowy {} A w {} nie powoduje wyłączenia w ciągu {} s (wymagane {} A)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: definicja funkcji {} nie deklaruje par pasujących do punktów połączenia, potencjał zatrzymuje się tam
 {}: function texts differ in the single-line diagram and the schematic	{}: teksty funkcji na schemacie jednokreskowym i schemacie elektrycznym różnią się
 {}: hole of {} is too close to the cutout of {} on the {}	{}: otwór elementu {} jest zbyt blisko wycięcia elementu {} na {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: otwór elementu {} na {} leży w obszarze zastrzeżonym dla wycięć

@@ -3690,6 +3690,7 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-kicad",
+ "openecraft-pdf",
  "openecraft-view",
  "serde",
  "serde_json",
@@ -3750,8 +3751,9 @@ dependencies = [
 name = "openecraft-canvas"
 version = "0.1.6"
 dependencies = [
- "eframe",
  "egui",
+ "egui_glow",
+ "glow",
  "log",
  "openecraft-analysis",
  "openecraft-api",

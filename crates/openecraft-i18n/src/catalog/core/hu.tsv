@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Több testből álló importált 
 Bonding conductor {} refers to the unknown bonding point {}	A(z) {} potenciálkiegyenlítő vezető az ismeretlen {} potenciálkiegyenlítési pontra hivatkozik
 Bonding conductor {} – {} has no cross-section	A(z) {} – {} potenciálkiegyenlítő vezetőnek nincs keresztmetszete
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	A(z) {} – {} potenciálkiegyenlítő vezető {} mm², legalább {} mm² szükséges
+Bonding {}	Potenciálkiegyenlítés {}
 Both ends	Mindkét vég
 Bounce time	Pergési idő
 Brake (electromagnetic)	Fék (elektromágneses)
@@ -200,6 +201,7 @@ Building 1	1. épület
 Buildings, levels and shafts	Épületek, szintek és aknák
 Bundle	Köteg
 Bundle list	Kötegek listája
+Bundle {}	Köteg {}
 Bundle Ø {} mm	Köteg-Ø {} mm
 Buried	Földbe fektetett
 Bus address	Buszcím
@@ -696,6 +698,7 @@ Ferrule from	Érvéghüvely kezdet
 Ferrule to	Érvéghüvely vég
 Ferrule {} mm² {}	Érvéghüvely {} mm² {}
 Field cable routing	Terepi kábelek nyomvonaltervezése
+Field cable {}	Terepi kábel {}
 Field cable {} cannot be routed from {} to {}	{} terepi kábel nem vezethető el {} és {} között
 Field cable {}: {} is not placed in the plant layout	{} terepi kábel: {} nincs elhelyezve a létesítmény-elrendezésben
 Field devices	Terepi készülékek
@@ -1834,6 +1837,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Helyiségek és lámpatestek DIA
 Rooms and luminaires for DIALux and Relux (STF)	Helyiségek és lámpatestek DIALuxhoz és Reluxhoz (STF)
 Rooms without a level	Szint nélküli helyiségek
 Round punch	Kerek lyukasztó
+Route {}	Nyomvonal {}
 Route {} has no control point {}	A(z) {} nyomvonalnak nincs {}. támpontja
 Routing list (3D)	Nyomvonallista (3D)
 Row {} not found	A(z) {} sor nem található
@@ -2824,6 +2828,7 @@ yellow	sárga
 {}: earth electrode {} has no walls to run along: the building has no rooms or roofs	{}: a(z) {} földelőnek nincsenek falai, amelyek mentén futhatna: az épületnek nincsenek helyiségei vagy tetői
 {}: earth rod {} stands inside the walls of the building	{}: a(z) {} rúdföldelő az épület falain belül áll
 {}: fault current {} A at {} does not disconnect within {} s (needs {} A)	{}: a(z) {} A hibaáram a(z) {} helyen nem kapcsol le {} s-on belül ({} A szükséges)
+{}: function definition {} declares no pairs that fit the connection points, the potential stops there	{}: a(z) {} funkciódefiníció nem ad meg a csatlakozási pontokhoz illő párokat, a potenciál ott megáll
 {}: function texts differ in the single-line diagram and the schematic	{}: a funkciószövegek eltérnek az egyvonalas rajzon és a kapcsolási rajzon
 {}: hole of {} is too close to the cutout of {} on the {}	{}: {} furata túl közel van {} kivágásához ezen: {}
 {}: hole of {} on the {} lies in a restricted cut-out area	{}: {} furata ezen: {} kivágásra tiltott területen van
