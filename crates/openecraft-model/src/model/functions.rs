@@ -57,11 +57,20 @@ impl FunctionDef {
     /// Tells a 4-pole main switch from a 3-pole one by the connection points of the definition,
     /// else of its symbol: both are stored under one name ([`FnKind::for_points`]).
     pub fn settle_kind(&mut self, symbols: &crate::symlib::Symbols) {
+        self.kind = self.settled_kind(symbols);
+    }
+
+    /// The kind [`FunctionDef::settle_kind`] gives, also for a definition of a project read
+    /// without [`crate::model::Project::normalize`] (the checks of a web page's worker).
+    pub fn settled_kind(&self, symbols: &crate::symlib::Symbols) -> FnKind {
+        if self.kind != FnKind::Disconnector3 {
+            return self.kind;
+        }
         let symbol = if self.pins.trim().is_empty() { symbols.get(&self.symbol) } else { None };
-        self.kind = match symbol {
+        match symbol {
             Some(sym) => self.kind.for_points(sym.pins.iter().map(|p| p.label)),
             None => self.kind.for_points(self.pins.split_whitespace()),
-        };
+        }
     }
 }
 
