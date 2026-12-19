@@ -31,6 +31,9 @@ fn sorted_view() -> ViewDef {
     }
 }
 
+/// An edit of a test: what it does and the change.
+type Edit = (String, Box<dyn FnOnce(&mut Project)>);
+
 const VIEWS: [&str; 3] = ["devices_by_structure", "devices_by_type", "devices_backwards"];
 
 /// One random edit, committed or (`open`) left open; returns what it did.
@@ -41,7 +44,7 @@ fn edit(s: &mut Session, rng: &mut Rng, open: bool) -> String {
     let tags: Vec<String> = s.prj.devices.keys().cloned().collect();
     let tag = tags[rng.below(tags.len())].clone();
     let k = rng.below(5);
-    let (what, f): (String, Box<dyn FnOnce(&mut Project)>) = match rng.below(9) {
+    let (what, f): Edit = match rng.below(9) {
         0 if n > 0 => {
             let i = rng.below(n);
             (format!("move symbol {i} of page {page}"), Box::new(move |p| p.pages[page].symbols[i].pos.x += 4.0))
