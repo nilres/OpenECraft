@@ -5,7 +5,7 @@
 //! terminal strips, the coupled plugs and the rest of the project (everything but the pages). On them:
 //!
 //! - `page_scan(page, bridge)`: what [`PageScan::new`] finds on one schematic page; reads the
-//!   page and the symbol library only.
+//!   page, the symbol library and the bottom terminals of the blocks ([`block_bases`]) only.
 //! - `netlist(bridge)`: the scans joined ([`Netlist::assemble`]). A page edit that leaves its
 //!   scan equal (a symbol moved without touching anything) recomputes the scan and the
 //!   netlist, and stops there when the netlist is equal too.
@@ -56,7 +56,8 @@ fn page(db: &Db, key: u64) -> Result<Arc<Arc<Page>>, Error> {
 fn page_scan(db: &Db, (key, bridge): (u64, u64)) -> Result<PageScan, Error> {
     let page = page(db, key)?;
     let host = db.get(&HOST, ())?;
-    Ok(PageScan::new(&host.0, &page, bridge == 1))
+    let bases = db.input::<(), BlockBases>("block_bases", &())?;
+    Ok(PageScan::new(&host.0, &page, bridge == 1, &bases))
 }
 
 fn netlist(db: &Db, bridge: u64) -> Result<Netlist, Error> {
@@ -165,6 +166,8 @@ impl NetQueries {
         // (equal: no new revision).
         self.db.set_input("jumpers", &(), crate::strips::jumper_groups(prj), Durability::High);
         self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);
+        // The keys of terminals on upper levels name the bottom terminal of their block, which may be on another page.
+        self.db.set_input("block_bases", &(), block_bases(prj), Durability::High);
         let mut list: Pages = Vec::with_capacity(prj.pages.len());
         let mut seen = HashSet::new();
         for p in &prj.pages {
