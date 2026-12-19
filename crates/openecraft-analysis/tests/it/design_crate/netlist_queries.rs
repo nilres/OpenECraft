@@ -460,14 +460,14 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     data.jumpers.insert("PE".into(), 4);
     // As a file holds them (a jumper by the keys of its terminals), read the way a file is.
     prj.normalize();
-    let node = |nl: &Netlist, label: &str| {
-        let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == label).unwrap();
+    fn node(prj: &Project, nl: &Netlist, label: &str) -> Option<usize> {
+        let t = terminals(prj, "-X1").into_iter().find(|t| t.label == label).unwrap();
         nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0)).copied()
-    };
+    }
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "one page");
     let (nl, _, _) = queried(&mut q, &prj);
-    assert_eq!(node(&nl, "1+"), node(&nl, "PE"), "the jumper joins 1+ and PE");
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE");
     // The bottom terminal on a page of its own.
     let bottom = terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
     let sym = prj.pages[bottom.page].symbols.remove(bottom.sym);
@@ -478,5 +478,5 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "the bottom terminal on another page");
     let (nl, _, _) = queried(&mut q, &prj);
-    assert_eq!(node(&nl, "1+"), node(&nl, "PE"), "the jumper joins 1+ and PE across pages");
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE across pages");
 }
