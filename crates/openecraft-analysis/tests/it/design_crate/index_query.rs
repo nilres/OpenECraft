@@ -247,7 +247,8 @@ fn a_patched_merge_equals_a_full_one_and_names_the_tags_that_differ() {
             2 => {
                 let s = prj.pages[page].symbols[rng.below(n)].clone();
                 let other = 1 + rng.below(prj.pages.len() - 1);
-                prj.pages[other].symbols.push(openecraft_core::model::SymbolInst { id: prj.new_id(), ..s });
+                let id = prj.new_id();
+                prj.pages[other].symbols.push(openecraft_core::model::SymbolInst { id, ..s });
                 "copy to another page"
             }
             3 => {
