@@ -208,6 +208,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("scheme", Kind::Str, tr_const!("Placement scheme")),
             optional("through", Kind::Str, tr_const!("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none")),
             optional("pass_potential", Kind::Bool, tr_const!("The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it")),
+            optional("residual_release", Kind::Bool, tr_const!("A circuit breaker with a residual current release (RCBO); without it as the built-in definition of its symbol has it")),
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -659,7 +660,7 @@ fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "defaults": prj.property_db.project_defaults, "skipped": skipped }))
 }
 
-fn function_json(d: &FunctionDef, used: usize) -> Value {
+fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
     json!({
         "key": d.key,
         "name": d.title(),
@@ -672,6 +673,7 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
         "through": d.through_effective().0,
         "through_inherited": d.through_effective().1,
         "pass_potential": d.passes_potential(),
+        "residual_release": functions::may_release_residual(d.kind) && functions::releases_residual(prj, d, &d.symbol),
         "defaults": d.defaults,
         "builtin": d.builtin,
         "used": used,
@@ -683,7 +685,7 @@ fn list_functions(prj: &Project, a: &Args) -> Result<Value, String> {
     let f = a.str("filter").unwrap_or_default().to_lowercase();
     let list = functions::all(prj)
         .filter(|d| f.is_empty() || d.key.contains(&f) || d.title().to_lowercase().contains(&f))
-        .map(|d| function_json(d, usage.get(&d.key).copied().unwrap_or(0)));
+        .map(|d| function_json(prj, d, usage.get(&d.key).copied().unwrap_or(0)));
     Ok(Value::Array(list.collect()))
 }
 
@@ -730,6 +732,12 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.value("pass_potential") {
         d.pass_potential = v.as_bool();
     }
+    if let Some(v) = a.value("residual_release") {
+        if v.as_bool() == Some(true) && !functions::may_release_residual(d.kind) {
+            return Err(tr("Only circuit breakers have a residual current release of their own").into());
+        }
+        d.residual_release = v.as_bool();
+    }
     if let Some(v) = a.str("description") {
         d.description = v.into();
     }
@@ -749,7 +757,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     }
     functions::define(prj, d)?;
-    Ok(function_json(functions::get(prj, &key).unwrap(), 0))
+    Ok(function_json(prj, functions::get(prj, &key).unwrap(), 0))
 }
 
 fn remove_function(prj: &mut Project, a: &Args) -> Result<Value, String> {

@@ -573,6 +573,11 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.label(tr("Potential continues through the poles"));
                 ui.label(if d.passes_potential() { tr("Yes") } else { tr("No") }).on_hover_text(tr("The wires after its poles (1 to 2, 3 to 4, N to N') take the potential before them, with its colour and cross-section: the wire after a circuit breaker is still L1"));
                 ui.end_row();
+                if functions::may_release_residual(d.kind) {
+                    ui.label(tr("Residual current release (RCBO)"));
+                    ui.label(if functions::releases_residual(prj, &d, &d.symbol) { tr("Yes") } else { tr("No") });
+                    ui.end_row();
+                }
             });
             ui.add_space(6.0);
             card_header(ui, tr("Property groups"));
@@ -639,6 +644,14 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 def.pass_potential = Some(passes);
             }
             ui.end_row();
+            if functions::may_release_residual(def.kind) {
+                ui.label(tr("Residual current release (RCBO)"));
+                let mut releases = functions::releases_residual(prj, &def, &def.symbol);
+                if ui.checkbox(&mut releases, "").on_hover_text(tr("The circuit breaker is the residual current device of its own circuit")).changed() {
+                    def.residual_release = Some(releases);
+                }
+                ui.end_row();
+            }
             ui.label(tr("Placement scheme"));
             let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
             egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {

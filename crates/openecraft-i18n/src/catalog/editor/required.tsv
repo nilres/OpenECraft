@@ -3011,6 +3011,7 @@ Reset to automatic placement	Auf automatische Platzierung zurücksetzen	Revenir 
 Reset to inherited	Auf geerbten Wert zurücksetzen	Rétablir la valeur héritée	Restablecer al valor heredado
 Reset to level above	Auf die Ebene darüber zurücksetzen	Revenir au niveau supérieur	Volver al nivel superior
 Reset to standard	Auf Standard zurücksetzen	Rétablir la valeur standard	Restablecer al estándar
+Residual current release (RCBO)	Fehlerstromauslöser (FI/LS)	Déclencheur différentiel (RCBO)	Disparador diferencial (RCBO)
 Restart and update	Neu starten und aktualisieren	Redémarrer et mettre à jour	Reiniciar y actualizar
 Restore	Wiederherstellen	Restaurer	Restaurar
 Restore down	Verkleinern	Restaurer	Restaurar
@@ -3651,6 +3652,7 @@ The changes are written in English.	Die Änderungen sind auf Englisch geschriebe
 The changes could not be saved: {}	Die Änderungen konnten nicht gespeichert werden: {}	Les modifications n'ont pas pu être enregistrées : {}	No se pudieron guardar los cambios: {}
 The check warns about cable ducts filled above this level	Die Prüfung warnt vor Kabelkanälen, die stärker gefüllt sind	La vérification avertit des goulottes plus remplies que ce taux	La comprobación avisa de canaletas más llenas que este nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Die Prüfungen halten die Abstände zwischen Klassen ein und lassen Klassen überlappen, wie in Aufbauprüfungen eingestellt	Les contrôles respectent les distances entre classes et laissent les classes se chevaucher comme réglé dans Contrôles d'implantation	Las comprobaciones mantienen las distancias entre clases y permiten solapes según lo ajustado en Comprobaciones de disposición
+The circuit breaker is the residual current device of its own circuit	Der Leitungsschutzschalter ist die Fehlerstrom-Schutzeinrichtung seines eigenen Stromkreises	Le disjoncteur est le dispositif différentiel de son propre circuit	El interruptor automático es el dispositivo diferencial de su propio circuito
 The column holds device tags	Die Spalte enthält Betriebsmittelkennzeichen	La colonne contient des repères d'appareil	La columna contiene identificadores de dispositivo
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Die Befehle aller Plugins nach Plugin, mit Suche; der Stern heftet einen Befehl an die Registerkarte Plugins	Les commandes de tous les plugins par plugin, avec une recherche ; l'étoile épingle une commande dans l'onglet Plugins	Los comandos de todos los plugins por plugin, con búsqueda; la estrella fija un comando en la pestaña Plugins
 The comment or markup is no longer in the project	Der Kommentar oder die Markierung ist nicht mehr im Projekt	Le commentaire ou l'annotation n'est plus dans le projet	El comentario o la marca ya no está en el proyecto
