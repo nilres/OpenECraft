@@ -83,7 +83,8 @@ dispositif différentiel ; sur la page, dessiné avec des lignes de branche en b
 les repères juste après les lignes. Un appareil placé dans aucune armoire appartient au tableau des appareils de
 même fonction et de même emplacement qui y sont. Chaque ligne donne le type d'appareil (disjoncteur, fusible,
 disjoncteur-moteur, disjoncteur différentiel pour un disjoncteur avec fonction
-différentielle, détecteur d'arc électrique (DDA) par les données techniques
+différentielle dans son article ou avec la définition de fonction d'un disjoncteur
+différentiel, même sur un symbole personnel, détecteur d'arc électrique (DDA) par les données techniques
 `Arc fault detection: yes` de son article (p. ex. `GEN.AFDD-MCB-1PN-B16`, un disjoncteur
 avec détection d'arc ; `no` l'emporte sur la description) ou, pour les articles sans
 elles, `AFDD` / `arc fault` dans la description ou les données techniques, interrupteur différentiel, parafoudre, interrupteur

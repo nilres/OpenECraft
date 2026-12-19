@@ -75,7 +75,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   le convertir (`upgrade` ; une simulation liste ses modifications).
   Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
   format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
-  auxiliaires d'un appareil), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
+  auxiliaires d'un appareil, messages acceptés par les objets de leur constat), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
   pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
 - **Copier des projets** : `copy_project --folder <dossier> --files "a.oec;b.oecproj"`
   copie plusieurs projets (fichiers de projet, dossiers de projet, projets fractionnés ou

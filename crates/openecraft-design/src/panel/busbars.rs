@@ -42,6 +42,7 @@ pub(crate) fn switches_power(kind: FnKind) -> bool {
             | FnKind::Breaker3
             | FnKind::Breaker4
             | FnKind::Disconnector3
+            | FnKind::Disconnector4
             | FnKind::MotorProtection
             | FnKind::ResidualCurrent
             | FnKind::MainContacts3
@@ -77,7 +78,7 @@ pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> 
         n
     }
     let symbols = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols);
-    for s in symbols.filter(|s| crate::parts::kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)) {
+    for s in symbols.filter(|s| crate::functions::kind_of(prj, s) == Some(FnKind::CurrentTransformer)) {
         if let (Some(&a), Some(&b)) = (nl.pin_net.get(&(s.id, 0)), nl.pin_net.get(&(s.id, 1))) {
             let (ra, rb) = (root(&parent, a), root(&parent, b));
             if ra != rb {
@@ -94,7 +95,7 @@ pub(crate) fn conductors(prj: &Project, nl: &Netlist) -> BTreeMap<usize, usize> 
 /// side (N'). Terminals have one side. Each side with true for the outgoing one.
 fn sides(prj: &Project, nl: &Netlist, alias: &BTreeMap<usize, usize>, turned: &BTreeSet<u64>, tag: &str) -> Vec<(bool, BTreeSet<usize>)> {
     let symbols: Vec<&SymbolInst> = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
-    let kind = |s: &SymbolInst| crate::parts::kind_of_symbol(&s.sym);
+    let kind = |s: &SymbolInst| crate::functions::kind_of(prj, s);
     let canon = |n: usize| *alias.get(&n).unwrap_or(&n);
     let (mut feed, mut out, mut terminals) = (BTreeSet::new(), BTreeSet::new(), BTreeSet::new());
     for s in &symbols {

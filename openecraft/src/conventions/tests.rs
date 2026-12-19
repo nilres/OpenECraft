@@ -537,7 +537,9 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
-    ("panel", &["climate", "electrofluid", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
+    // panel, installation, electrical, inspection, loads, emc: the kind of a placed symbol by its
+    // function definition (`functions::kind_of`, `functions::residual_release`, #1065)
+    ("panel", &["climate", "electrofluid", "functions", "geom", "harness", "issue", "model", "netlist", "parts", "production", "raster", "sizing", "strips", "symbols", "wallscan"]),
     ("climate", &["issue", "model", "panel", "parts", "sizing", "table"]),
     ("manufacturing", &["geom", "model", "panel", "parts", "production"]),
     ("routing", &["cabledef", "conndef", "device_boxes", "frame", "geom", "model", "netlist", "ops", "settings", "symbols", "symlib"]),
@@ -558,17 +560,17 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("plc_hw", &["devdesc", "issue", "model", "ops", "parts", "plc"]),
     ("devdesc", &["model", "parts", "xml"]),
     ("lighting", &["installation", "issue", "loads", "model", "panel", "parallel", "parts", "table"]),
-    ("installation", &["electrical", "frame", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
+    ("installation", &["electrical", "frame", "functions", "geom", "issue", "letter_codes", "loads", "model", "netlist", "ops", "panel", "parts", "protection", "rules", "shortcircuit", "sizing", "symbols"]),
     ("grid", &["issue", "model", "panel", "parts"]),
-    ("electrical", &["model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
+    ("electrical", &["functions", "model", "netlist", "parts", "potentials", "properties", "protection", "sizing"]),
     ("protection", &["electrical", "model", "parts", "sizing"]),
     // sizing: the pairs of connection points the function definitions declare the current passes (#644)
     ("sizing", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "production", "rules", "symbols", "units", "wirenum"]),
-    ("inspection", &["electrical", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
+    ("inspection", &["electrical", "functions", "model", "netlist", "parts", "production", "properties", "protection", "rules", "shortcircuit", "sizing", "table", "xlsx"]),
     ("assembly", &["electrical", "issue", "loads", "model", "netlist", "panel", "protection", "shortcircuit", "sizing", "table"]),
     ("shortcircuit", &["electrical", "issue", "loads", "model", "netlist", "panel", "parts", "production", "protection", "rules", "sizing"]),
-    ("loads", &["electrical", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
-    ("emc", &["electrical", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
+    ("loads", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "rules", "sizing", "symbols"]),
+    ("emc", &["electrical", "functions", "issue", "model", "netlist", "parts", "potentials", "routing3d", "rules"]),
     ("safety", &["issue", "model", "sizing"]),
     ("rules", &["electrical", "issue", "model", "netlist", "potentials", "production", "routing3d", "sizing", "symbols"]),
     ("singleline", &["fluid", "geom", "index", "issue", "model", "netlist", "ops", "structure", "symbols"]),

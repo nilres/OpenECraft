@@ -229,10 +229,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Создаёт или изменяет параметр шаблона: значение, запрашиваемое при создании проекта из шаблона и заполняющее {NAME} в текстах проекта
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Создаёт или изменяет рамку листа проекта (встроенные рамки копируются под новым именем)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Создаёт или изменяет определение потенциала; его провода получают цвет и сечение, если они не заданы на проводе
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Создаёт или изменяет сценарий симуляции: шаги, которые приводят устройства в действие, выжидают время и задают, что ожидается; проверка проекта воспроизводит сценарии и сообщает о том, что не соответствует ожиданиям
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Создаёт или изменяет основную надпись проекта (встроенные копируются под новым именем)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	Создаёт или изменяет код цвета провода проекта помимо кодов IEC 60757, например LBU голубой; принимается везде, где указывается цвет провода
 Creates or changes a work area: only the pages and devices of its structure are shown	Создаёт или изменяет рабочую область: показываются только листы и устройства её структуры
+Creates or replaces a report scheme	Создаёт или заменяет схему отчёта
 Creator	Создатель
 Cross reference placed by hand: X offset from the insertion point in mm	Перекрёстная ссылка размещена вручную: смещение по X от точки вставки в мм
 Cross reference placed by hand: Y offset from the insertion point in mm	Перекрёстная ссылка размещена вручную: смещение по Y от точки вставки в мм
@@ -405,6 +407,7 @@ Fixes the errors of the project check one after the other	Исправляет �
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Признаки через запятую: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Плоские крыши и наземные поля: направление, куда обращены модули, в градусах, против часовой стрелки при виде сверху (0: к +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Забывает ручной порядок контактов штекера: они следуют своим обозначениям
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Формат имени устройства: {letter}, {n} (счётчик), {page}, {column}, {row}; по умолчанию {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Формат для схемы format: {n} (счётчик), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Формула: числа, \"тексты\", имена, + - * / ^, сравнения, & и sqrt, abs, round, ceil, floor, min, max, if, step
@@ -419,6 +422,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Частота в Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Частые задачи для ИИ-помощников: проверить проект, исправить его ошибки, объяснить лист, нарисовать цепь
 Function (= without the sign; empty: the parent's)	Функциональное назначение (= без знака; пусто: как у родительского)
+Function (=) of the generated pages	Функциональное назначение (=) создаваемых листов
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Функция (=) уровня, напр. A1; её нижние уровни (A1.P2) относятся к ней; пусто: любая
 Function (=) the region gives; empty = inherited	Функция (=), задаваемая областью; пусто = наследуется
 Function aspect (=) of the page; the devices on the page move along	Аспект функционального назначения (=) листа; устройства на листе перемещаются вместе с ним
@@ -439,6 +443,7 @@ Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Создаёт однолинейную схему для силовых устройств схемы, у которых её ещё нет, на новом обзорном листе после заданного листа
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Создаёт программу ЧПУ поверхности для её станка (ISO G-код, Heidenhain, код пробивки или CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Создаёт многолинейную схему (силовые символы, проводники, катушки контакторов) для однолинейных символов листа на новом листе после него
+Generates the pages of the report blocks again (replacing the pages they generated before)	Заново создаёт листы блоков отчётов (заменяя ранее созданные ими листы)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Заново создаёт страницы блоков отчётов на уровне структуры и ниже; остальные блоки и фиксированные страницы остаются без изменений
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
@@ -463,6 +468,7 @@ Greatest distance of the conductor holders, mm (default 1000)	Наибольше
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Шаг сетки листа в мм, один из шагов сетки редактора (Вид › Шаг сетки), к которому редактор привязывает на нём (только листы схем, обзорные и графические листы); 0: собственного нет, действует шаг сетки пользователя
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Передаёт программы корпуса в производство как задание: манифест и программы всех его поверхностей и медных шин
 Has a divider between power and signal cables	Есть разделительная перегородка между силовыми и сигнальными кабелями
 Height above the floor in metres	Высота над полом в метрах
@@ -532,6 +538,7 @@ Integration profiles and status	Профили и состояние интег�
 Interruption point {} is not vertical: its texts already run along the conductor	Точка разрыва {} не вертикальна: её тексты уже идут вдоль проводника
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
+Invalid form: {}	Недопустимая форма: {}
 Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid region type: {}	Недопустимый тип области: {}
 Invalid report definition: {}	Недопустимое определение отчёта: {}
@@ -690,6 +697,7 @@ Load losses of the transformer in W (0: typical)	Потери короткого
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Нагрузки сети, нагрузка каждого защитного устройства, расчётная нагрузка с коэффициентом одновременности, симметрия фаз и баланс нагрузки блоков питания
 Loads the potential definitions of a standard (replaces those of the same name)	Загружает определения потенциалов стандарта (заменяет одноимённые)
 Location (+ without the sign; empty: the parent's)	Место установки (+ без знака; пусто: как у родительского)
+Location (+) of the generated pages	Место установки (+) создаваемых листов
 Location (+) of the level, e.g. CAB1; empty: any	Местоположение (+) уровня, напр. CAB1; пусто: любое
 Location (+) the region gives; empty = inherited	Местоположение (+), задаваемое областью; пусто = наследуется
 Location aspect (+) of the page; the devices on the page move along	Аспект места установки (+) листа; устройства на листе перемещаются вместе с ним
@@ -771,6 +779,7 @@ Name in the list of templates	Имя в списке шаблонов
 Name of a scenario of the project to play	Имя сценария проекта для воспроизведения
 Name of the assembly	Имя сборки
 Name of the bar, e.g. L1 -Q1	Имя шины, например L1 -Q1
+Name of the block	Имя блока
 Name of the check	Имя проверки
 Name of the customer rule set to remove	Имя удаляемого набора правил заказчика
 Name of the file with its extension (.ldt or .ies)	Имя файла с расширением (.ldt или .ies)
@@ -787,6 +796,7 @@ Name of the report definition	Имя определения отчёта
 Name of the report scheme (empty: the standard form of the report)	Имя схемы отчёта (пусто: стандартная форма отчёта)
 Name of the safety function to remove	Имя удаляемой функции безопасности
 Name of the scenario	Имя сценария
+Name of the scheme	Имя схемы
 Name of the scheme (empty: the selected one)	Имя схемы (пусто: выбранная)
 Name of the segment	Имя сегмента
 Name of the title block	Имя основной надписи
@@ -808,7 +818,9 @@ New identifier	Новый идентификатор
 New name (the wires of the class keep it)	Новое имя (провода класса сохраняют его)
 New name of the title block	Новое имя основной надписи
 New page name	Новое имя листа
+New pages for every value of the group column (default true)	Новые листы для каждого значения столбца группировки (по умолчанию true)
 New parent segment (empty: top level)	Новый родительский сегмент (пусто: верхний уровень)
+New report block {} needs a kind	Новому блоку отчёта {} нужен вид отчёта (kind)
 New value	Новое значение
 No PCT loop {}	Нет контура КИПиА {}
 No air-termination rod {} on building {}	Нет молниеприёмного стержня {} на здании {}
@@ -920,6 +932,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Только эти виды, через запятую: page, function_text, text, description
 Only these objects (ids of page items)	Только эти объекты (идентификаторы элементов листов)
 Only these pages (names separated by commas)	Только эти листы (имена через запятую)
+Only this block	Только этот блок
 Only this part number	Только этот номер изделия
 Only those of this page	Только с этой страницы
 Only wire, cable or tube	Только wire, cable или tube
@@ -1153,6 +1166,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	Блоки отчётов и схемы отчётов
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
+Report scheme; empty: the form of the report	Схема отчёта; пусто: форма отчёта
+Report the scheme belongs to	Отчёт, к которому относится схема
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Отчёт, например terminal_diagram, terminal_lineup, cable_connections (обязателен для нового блока)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Требуемая освещённость на рабочей зоне в lx; 0: как у её назначения или помещения
 Required illuminance on the working plane in lx; 0: that of the use	Требуемая освещённость на рабочей плоскости в lx; 0: как у назначения
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Требуемая равномерность (наименьшая к средней освещённости), от 0 до 1; 0: как у назначения
@@ -1447,6 +1463,7 @@ The reference drawing {} has no layer {}	У опорного чертежа {} �
 The reference point of the plot has no latitude and longitude: give both	У опорной точки участка нет широты и долготы: задайте обе
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Области, содержащие точку или символ, сначала самая внутренняя, и действующая там структура
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
+The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Доля дневного света, которую загрязнение оставляет на стекле окон, больше 0 до 1 (по умолчанию 0.9)
 The share of the wire's length must be from 0 to 1	Доля длины провода должна быть от 0 до 1
 The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
@@ -1556,6 +1573,7 @@ Unknown potential kind: {}	Неизвестный вид потенциала: {
 Unknown preset: {}	Неизвестный шаблон: {}
 Unknown program format {}	Неизвестный формат программы {}
 Unknown prompt: {}	Неизвестный промпт: {}
+Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown segment kind: {}	Неизвестный вид участка: {}
 Unknown separator: {}	Неизвестный разделитель: {}
 Unknown shield ends: {}	Неизвестные концы экрана: {}
@@ -1569,7 +1587,6 @@ Unknown table: {}	Неизвестная таблица: {}
 Unknown termination: {}	Неизвестное оконцевание: {}
 Unknown value for per: {} (connection or wire)	Неизвестное значение per: {} (connection или wire)
 Unknown vertical anchor: {}	Неизвестная вертикальная привязка: {}
-Unknown view: {}	Неизвестное представление: {}
 Unknown way of opening: {}	Неизвестный способ открывания: {}
 Unknown wire colour {} (IEC 60757: {})	Неизвестный цвет провода {} (IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	Неизвестный цвет провода {} (IEC 60757: {}; проект: {})

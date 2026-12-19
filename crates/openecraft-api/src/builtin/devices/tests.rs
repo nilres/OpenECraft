@@ -138,7 +138,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -169,6 +169,21 @@ mod typed {
         let prj = demo_project();
         let after = step(&prj, "add_accessory", json!({ "tag": "-K1", "part": "GEN.AUX-1NO1NC" }), "devices");
         assert!(after.devices["-K1"].parts.iter().any(|r| r.number == "GEN.AUX-1NO1NC"));
+    }
+
+    #[test]
+    fn selecting_a_part_is_typed() {
+        let mut prj = demo_project();
+        // Scrambled designations, so that the part's templates fill them again.
+        for s in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|s| s.tag == "-K1" && s.sym == "no") {
+            s.pins = vec!["x".into(), "y".into()];
+        }
+        let old = prj.devices["-K1"].parts[0].number.clone();
+        let coil = |p: &&parts::Part| !p.accessory && p.number != old && p.functions.iter().any(|f| f.kind == parts::FnKind::Coil) && p.functions.iter().filter(|f| f.kind == parts::FnKind::No).count() >= 3;
+        let number = parts::catalog().iter().find(coil).unwrap().number.clone();
+        let after = step(&prj, "select_part", json!({ "tag": "-K1", "part": number }), "devices");
+        assert_eq!(after.devices["-K1"].parts[0].number, number);
+        assert!(after.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == "-K1" && s.sym == "no" && s.pins != ["x", "y"]));
     }
 }
 
@@ -296,4 +311,58 @@ fn new_devices_take_their_tags_by_the_format_of_the_project() {
     // The offline run takes the project's format when none is given, and widths in a format given.
     run(&mut s, "renumber_devices", json!({ "format": "{letter}{page:3}{n}", "dry_run": true })).unwrap();
     assert!(run(&mut s, "renumber_devices", json!({ "dry_run": true })).unwrap()["renamed"].as_array().unwrap().is_empty());
+}
+
+#[test]
+fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
+    use parts::{Component, FnKind, FunctionTemplate, Part};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    let main = Part {
+        number: "T.K1".into(),
+        functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2"), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::No, "23 24"), FunctionTemplate::new(FnKind::Nc, "31 32")],
+        accessories: vec!["T.AUX".into()],
+        components: vec![Component { number: "T.BODY".into(), quantity: 1.0 }, Component { number: "T.SCREW".into(), quantity: 4.0 }],
+        ..Default::default()
+    };
+    let aux = Part { number: "T.AUX".into(), accessory: true, functions: vec![FunctionTemplate::new(FnKind::No, "53 54")], ..Default::default() };
+    let body = Part { number: "T.BODY".into(), components: vec![Component { number: "T.SCREW".into(), quantity: 2.0 }], ..Default::default() };
+    let screw = Part { number: "T.SCREW".into(), ..Default::default() };
+    prj.parts.extend([main, aux, body, screw]);
+    let sym = |id: u64, sym: &str, x: f32| SymbolInst { id, sym: sym.into(), tag: "-K1".into(), pos: openecraft_core::geom::p(x, 50.0), ..Default::default() };
+    let id: Vec<u64> = (0..5).map(|_| prj.new_id()).collect();
+    prj.pages[0].symbols.extend([sym(id[0], "coil", 10.0), sym(id[1], "no", 30.0), sym(id[2], "no", 50.0), sym(id[3], "no", 70.0)]);
+    // A further placement of the second contact is not a function of its own.
+    prj.pages[0].symbols.push(SymbolInst { function: id[2], ..sym(id[4], "no", 90.0) });
+    prj.devices.entry("-K1".into()).or_default();
+
+    let r = run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap();
+    let paired: Vec<(u64, String)> = r["paired"].as_array().unwrap().iter().map(|p| (p["id"].as_u64().unwrap(), p["template"]["pins"].as_str().unwrap().to_string())).collect();
+    assert_eq!(paired, vec![(id[0], "A1 A2".into()), (id[1], "13 14".into()), (id[2], "23 24".into())]);
+    // The third contact has no template yet, the NC template no function.
+    assert_eq!(r["unpaired"], json!([{ "id": id[3] }]));
+    assert_eq!(r["open"].as_array().unwrap().len(), 1);
+    assert_eq!(r["open"][0]["pins"], "31 32");
+    assert_eq!(r["replaced"], json!([]));
+    let pins = |s: &Session, id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().pins.join(" ");
+    assert_eq!((pins(&s, id[0]), pins(&s, id[1]), pins(&s, id[2])), ("A1 A2".into(), "13 14".into(), "23 24".into()));
+    assert!(pins(&s, id[4]).is_empty());
+
+    // The accessory brings the template of the third contact.
+    run(&mut s, "add_accessory", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap();
+    let prj = s.project().unwrap();
+    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.as_str()), Some("T.K1"));
+    let pairing = parts::pair_templates(prj, None, "-K1");
+    assert!(pairing.unpaired.is_empty());
+    assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));
+    // The main part is an assembly: its parts, nested ones too, go into the bill of materials.
+    assert_eq!(parts::assembly_components(prj, "T.K1", 1.0), vec![("T.BODY".to_string(), 1.0), ("T.SCREW".to_string(), 6.0)]);
+
+    // Selecting another part replaces the main part in its place; an accessory cannot be selected.
+    s.project_mut().unwrap().parts.push(Part { number: "T.K2".into(), functions: vec![FunctionTemplate::new(FnKind::Coil, "A1 A2")], ..Default::default() });
+    run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K2" })).unwrap();
+    let numbers: Vec<&str> = s.project().unwrap().devices["-K1"].parts.iter().map(|r| r.number.as_str()).collect();
+    assert_eq!(numbers, vec!["T.K2", "T.AUX"]);
+    assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.AUX" })).is_err());
+    assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "NO.SUCH" })).is_err());
 }

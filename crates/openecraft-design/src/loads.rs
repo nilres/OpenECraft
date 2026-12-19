@@ -8,7 +8,8 @@
 use crate::electrical::{circuits, mains, value_with_unit};
 use crate::model::*;
 use crate::netlist::Netlist;
-use crate::parts::{kind_of_symbol, FnKind, Part};
+use crate::functions::kind_of;
+use crate::parts::{FnKind, Part};
 use crate::potentials::PotentialKind;
 use crate::issue::{Issue, Severity};
 use crate::sizing::{device_parts, is_protective, parse_current, parse_voltage, passes_current};
@@ -205,10 +206,10 @@ fn is_consumer(prj: &Project, tag: &str) -> bool {
 /// Symbols the control voltage passes through: contacts, switches, protective devices.
 fn switches(prj: &Project, s: &SymbolInst) -> bool {
     passes_current(prj, s)
-        || is_protective(&s.sym)
+        || is_protective(prj, s)
         || prj.symbol(&s.sym).is_some_and(|d| matches!(s.func(&d), Func::Aux(_)))
         || matches!(
-            kind_of_symbol(&s.sym),
+            kind_of(prj, s),
             Some(
                 FnKind::No
                     | FnKind::Nc
@@ -233,7 +234,7 @@ fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
     let mut out: Vec<Budget> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in &pg.symbols {
-            if kind_of_symbol(&s.sym) != Some(FnKind::PowerSupply) || s.tag.is_empty() || out.iter().any(|b| b.device == s.tag) {
+            if kind_of(prj, s) != Some(FnKind::PowerSupply) || s.tag.is_empty() || out.iter().any(|b| b.device == s.tag) {
                 continue;
             }
             let Some(p) = part_with(prj, &s.tag, FnKind::PowerSupply) else { continue };
@@ -261,7 +262,7 @@ fn budgets(prj: &Project, nl: &Netlist) -> Vec<Budget> {
                     if switches(prj, o) {
                         todo.extend((0..o.pins.len()).filter(|&j| j != pr.pin).filter_map(|j| nl.pin_net.get(&(o.id, j)).copied()));
                     }
-                    if prj.symbol(&o.sym).is_some_and(|d| !o.func(&d).is_feedthrough()) && !is_protective(&o.sym) {
+                    if prj.symbol(&o.sym).is_some_and(|d| !o.func(&d).is_feedthrough()) && !is_protective(prj, o) {
                         tags.insert(o.tag.clone());
                     }
                 }
@@ -292,7 +293,7 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
     let mut seen = BTreeSet::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
         for s in &pg.symbols {
-            let Some(kind) = kind_of_symbol(&s.sym).filter(|k| MAINS_LOADS.contains(k)) else { continue };
+            let Some(kind) = kind_of(prj, s).filter(|k| MAINS_LOADS.contains(k)) else { continue };
             let nets: Vec<usize> = (0..s.pins.len()).filter_map(|i| nl.pin_net.get(&(s.id, i)).copied()).collect();
             let phases: BTreeSet<String> = nets.iter().filter_map(|n| mains.get(n).cloned()).collect();
             if s.tag.is_empty() || phases.is_empty() || !seen.insert(s.tag.clone()) {
