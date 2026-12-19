@@ -94,6 +94,8 @@ pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
 pub mod extra;
 pub mod page_graphics;
+pub mod file_format;
+pub use file_format::FileFormat;
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
@@ -105,15 +107,15 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
 /// is written in a newer format instead ([`Project::file_format`], up to [`NEWEST_FORMAT`]);
 /// every other stays in this one.
-pub const FORMAT: u32 = 8;
+pub const FORMAT: FileFormat = FileFormat::counted(8);
 /// The file format 9: standards other than General ([`standards`]), which the builds of
 /// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
 /// regions is written in it, so that those builds refuse it and still open every other one.
-pub const STANDARDS_FORMAT: u32 = 9;
+pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// The file format 10: regions ([`region`]), whose identifiers are written by row, so that a
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
-pub const REGIONS_FORMAT: u32 = 10;
+pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// The newest file format this version reads and writes: 11 holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
@@ -127,7 +129,13 @@ pub const REGIONS_FORMAT: u32 = 10;
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
-pub const NEWEST_FORMAT: u32 = 11;
+///
+/// The one place that names the format of the unreleased work: 11, the last counted format,
+/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
+/// `docs/releasing.md`); a format raised after that release is named after the date of the
+/// change that raises it until its own release renames it. Development builds thus write a
+/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -139,8 +147,8 @@ impl PartialEq for IdFloor {
     }
 }
 
-fn legacy_format() -> u32 {
-    0
+fn legacy_format() -> FileFormat {
+    FileFormat::counted(0)
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -148,7 +156,7 @@ fn legacy_format() -> u32 {
 pub struct Project {
     /// File format version; files of older versions have none (0).
     #[serde(default = "legacy_format")]
-    pub format: u32,
+    pub format: FileFormat,
     pub info: ProjectInfo,
     #[serde(with = "structure_refs::pages")]
     pub pages: Vec<Page>,
@@ -1654,6 +1662,17 @@ pub struct SymbolInst {
     /// Connection point designations, one per symbol pin.
     #[serde(skip_serializing_if = "stored_default")]
     pub pins: Vec<String>,
+    /// Stable numbers of the connection points, one per symbol pin (roadmap 2.43,
+    /// module `points`); empty: 1, 2, 3 … in the order of the pins.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub point_ids: Vec<u32>,
+    /// The highest connection point number given out, so that the number of a dropped point
+    /// is not given again; 0: none beyond the points there are.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub point_max: u32,
+    /// Logic attributes set on connection points, by point number (`points::ATTRIBUTES`).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub point_values: BTreeMap<u32, properties::Values>,
     /// Tag block placed by hand: position of its top-left corner relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tag_offset: Option<P>,
@@ -1901,6 +1920,9 @@ impl Default for SymbolInst {
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
+            point_ids: Vec::new(),
+            point_max: 0,
+            point_values: BTreeMap::new(),
             tag_offset: None,
             contact_image_place: None,
             contact_image_offset: None,
@@ -3970,7 +3992,7 @@ impl Project {
     pub fn checked_json(&self) -> Result<String, String> {
         let prj = self.complete();
         let text = structure_refs::store_form(&structure_refs::Rows::of_project(&prj), || serde_json::to_string_pretty(&*prj)).map_err(|e| e.to_string())?;
-        let (stored, written) = (format!("\"format\": {},", prj.format), format!("\"format\": {},", prj.file_format()));
+        let (stored, written) = (format!("\"format\": {},", prj.format.number()), format!("\"format\": {},", prj.file_format().number()));
         Ok(if stored == written { text } else { text.replacen(&stored, &written, 1) })
     }
 
@@ -3982,7 +4004,7 @@ impl Project {
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
-    pub fn file_format(&self) -> u32 {
+    pub fn file_format(&self) -> FileFormat {
         let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).map(|p| &p.item);
         let holds = |points: &[ConnDef], symbols: &[SymbolInst]| points.iter().any(ConnDef::newest_format) || symbols.iter().any(SymbolInst::newest_format);
         let newest = |pg: &Page| holds(&pg.conn_defs, &pg.symbols);
@@ -4043,6 +4065,9 @@ impl Project {
                 self.fix_next_id();
                 self.take_wire_numbers();
                 self.migrate_wire_numbers();
+                // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
+                let ids = self.library_ids.get("check_scheme").cloned().unwrap_or_default();
+                self.check_settings.resolve_ids(|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id("check_scheme", name)));
                 // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
                 let cs = &mut self.check_settings;
                 for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {
@@ -4080,20 +4105,13 @@ impl Project {
         })
     }
 
-    /// Gives each placed symbol a designation for each pin of its symbol in `symbols`, and
-    /// migrates what older files held on a symbol.
+    /// Gives each placed symbol a designation and a connection point for each pin of its symbol
+    /// in `symbols`, and migrates what older files held on a symbol.
     fn normalize_pins(&mut self, symbols: &crate::symlib::Symbols) {
+        self.fit_symbol_points_in(symbols);
         for pg in &mut self.pages {
             pg.bind_points();
-            for s in &mut pg.symbols {
-                if let Some(def) = symbols.get(&s.sym) {
-                    while s.pins.len() < def.pins.len() {
-                        s.pins.push(def.pins[s.pins.len()].label.to_string());
-                    }
-                    s.pins.truncate(def.pins.len());
-                }
-                migrate(s);
-            }
+            pg.symbols.iter_mut().for_each(migrate);
         }
     }
 

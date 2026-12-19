@@ -506,6 +506,17 @@ row where something would push one of them aside otherwise. The side turns and m
 with every placed symbol; texts or wires in the way still move a designation, and a side
 chosen on a placed symbol comes first. Command: `set_pin_designation_side`.
 
+Every connection point of a placed function has a stable id that it keeps when the symbol
+is replaced by another one, when its library symbol gains or loses connection points and
+when the project is saved and opened again (a library symbol keeps each point on the pin of
+its designation); a point the new symbol lacks is dropped, a replacement of the symbol
+reports it, and its id is never given again. A point also carries logic attributes: its
+designation, a description, its type (electrical, fluid or internal, from the symbol), the
+signal and potential type, the direction (in, out, both, none), the termination, how many
+connections it takes, the jumper kinds it accepts, potential transfer and the fluid port
+type. Formats read them as properties of `connection_points` (for example `id` or
+`direction`). Commands: `list_points`, `set_point_property`, `reset_point_property`.
+
 Placed automatically, the tag block sits left of a vertical symbol and above a
 horizontal one. Where it would run into a neighbouring symbol there, it goes on the
 other side, above or below, whichever is first clear of symbols and wires with all its

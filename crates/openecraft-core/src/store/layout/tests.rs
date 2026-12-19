@@ -1602,7 +1602,7 @@ fn a_backup_leaves_out_git_and_never_copies_into_itself() {
 
 #[test]
 fn a_folder_at_the_root_of_a_drive_gets_no_backup() {
-    let conv = Conversion { from: 0, steps: Vec::new() };
+    let conv = Conversion { from: 0.into(), steps: Vec::new() };
     let root = std::env::temp_dir().ancestors().last().unwrap().join("plant.oecp");
     let e = backup_original(&root, &conv).unwrap_err();
     assert!(e.contains("root of a drive"), "{e}");
@@ -2546,7 +2546,7 @@ fn the_check_settings_of_a_folder_of_layout_13_become_a_check_scheme_in_its_file
     let folder = ProjectFolder::open(&manifest).unwrap();
     let read = folder.load().unwrap().project;
     let cs = &read.check_settings;
-    assert_eq!((cs.scheme.as_str(), cs.disabled_checks(), cs.level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
+    assert_eq!((cs.active().unwrap().name.as_str(), cs.disabled_checks(), cs.level("devices.3f9a1c")), (crate::model::checks::OWN, vec!["cables".to_string()], Some(crate::model::checks::Level::Info)));
     assert!(cs.disabled.is_empty() && cs.levels.is_empty());
     assert!(!cs.is_enabled("cables"));
     // Its next save writes the scheme as a library file and raises the layout.
@@ -2559,6 +2559,33 @@ fn the_check_settings_of_a_folder_of_layout_13_become_a_check_scheme_in_its_file
     let bytes = folder.archive_with(&again, &ArchiveOptions::default(), Vec::new()).unwrap();
     assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
     assert_eq!(archive::restore(&bytes).unwrap().0.check_settings, read.check_settings);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
+#[test]
+fn a_folder_that_named_its_check_scheme_by_its_name_opens_with_the_ids() {
+    use crate::model::checks::CheckScheme;
+    let base = temp_dir("check-scheme-names");
+    let dir = base.join("plant");
+    let mut prj = demo_project();
+    let id = prj.check_settings.add(CheckScheme { name: "strict".into(), ..Default::default() });
+    prj.check_settings.scheme_id = id.clone();
+    prj.check_settings.set_enabled("cables", false);
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    // As builds before the IDs wrote it (layouts 14 and 15): the index names the scheme, the item has no ID.
+    let index = dir.join(disk_name(storage::INDEX));
+    let text = std::fs::read_to_string(&index).unwrap();
+    assert!(text.contains(&format!("\"scheme_id\": \"{id}\"")), "{text}");
+    std::fs::write(&index, text.replace("\"scheme_id\":", "\"scheme\":").replace(&format!("\"{id}\""), "\"strict\"")).unwrap();
+    let file = disk(&dir).into_keys().find(|rel| rel.starts_with("library/general/check_scheme/") && !rel.ends_with(".order.json")).unwrap();
+    let mut envelope: serde_json::Value = serde_json::from_slice(&std::fs::read(dir.join(&file)).unwrap()).unwrap();
+    envelope["item"].as_object_mut().unwrap().remove("id");
+    std::fs::write(dir.join(&file), serde_json::to_vec_pretty(&envelope).unwrap()).unwrap();
+    let read = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    let cs = &read.check_settings;
+    let active = cs.active().unwrap();
+    assert_eq!((active.name.as_str(), active.id.as_str(), cs.scheme_id.as_str()), ("strict", envelope["id"].as_str().unwrap(), envelope["id"].as_str().unwrap()));
+    assert!(cs.scheme_name.is_empty() && !cs.is_enabled("cables"), "nothing is lost");
     let _ = std::fs::remove_dir_all(&base);
 }
 

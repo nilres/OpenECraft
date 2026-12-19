@@ -98,6 +98,15 @@ fn with_every_kind() -> Project {
     prj
 }
 
+/// `prj` as files of version 1 name its items: every ID derived from its key, also the one a check scheme holds.
+fn with_derived_ids(prj: &mut Project) {
+    prj.library_ids.clear();
+    for s in &mut prj.check_settings.schemes {
+        s.id = Project::derived_library_id("check_scheme", &s.name);
+    }
+    prj.check_settings.scheme_id = Project::derived_library_id("check_scheme", "strict");
+}
+
 /// Gives `prj` an item of each kind the second slice of 3.4 added.
 fn with_further_kinds(prj: &mut Project) {
     use crate::model::{forms, graphics, ReportId};
@@ -112,9 +121,8 @@ fn with_further_kinds(prj: &mut Project) {
 fn with_check_schemes(prj: &mut Project) {
     use crate::model::checks::{CheckEntry, CheckScheme, Level};
     let entry = CheckEntry { enabled: false, severity: Some(Level::Info), category: "Cables".into() };
-    prj.check_settings.schemes.push(CheckScheme { name: "strict".into(), checks: [("cables".to_string(), entry)].into(), ..Default::default() });
-    prj.check_settings.schemes.push(CheckScheme { name: "loose".into(), ..Default::default() });
-    prj.check_settings.scheme = "strict".into();
+    prj.check_settings.scheme_id = prj.check_settings.add(CheckScheme { name: "strict".into(), checks: [("cables".to_string(), entry)].into(), ..Default::default() });
+    prj.check_settings.add(CheckScheme { name: "loose".into(), ..Default::default() });
 }
 
 fn with_report_definitions(prj: &mut Project) {
@@ -288,7 +296,7 @@ fn a_new_item_gets_a_new_id_and_a_shared_id_stays_with_one_item() {
 #[test]
 fn an_item_file_of_version_1_keeps_its_derived_id_through_a_rename() {
     let mut prj = with_every_kind();
-    prj.library_ids.clear();
+    with_derived_ids(&mut prj);
     let mut files = storage::split(&prj).unwrap();
     extract(&mut files).unwrap();
     let path = format!("library/general/title_block/{}.json", storage::file_stem("TB"));
@@ -327,7 +335,7 @@ fn an_item_file_of_version_1_keeps_its_derived_id_through_a_rename() {
 #[test]
 fn a_reorder_of_the_items_gives_no_ids() {
     let mut prj = with_every_kind();
-    prj.library_ids.clear();
+    with_derived_ids(&mut prj);
     let mut edited = prj.clone();
     edited.parts.reverse();
     edited.forms.title_blocks.reverse();
@@ -415,7 +423,7 @@ fn a_copied_item_file_does_not_take_over_the_id_of_its_original() {
     assert_ne!(&read.library_id("title_block", "TB copy"), id);
     // With the derived id of version 1.
     let mut prj = with_every_kind();
-    prj.library_ids.clear();
+    with_derived_ids(&mut prj);
     let mut files = storage::split(&prj).unwrap();
     extract(&mut files).unwrap();
     let read = with_a_copy(&files);
@@ -442,7 +450,7 @@ fn a_copied_item_file_does_not_take_over_the_id_of_its_original() {
 #[test]
 fn a_project_never_edited_is_written_with_derived_ids_and_the_same_bytes() {
     let mut prj = with_every_kind();
-    prj.library_ids.clear();
+    with_derived_ids(&mut prj);
     let mut files = storage::split(&prj).unwrap();
     extract(&mut files).unwrap();
     assert_eq!(envelope_of(&files, "layer").id, derived_id(&KINDS[11], "LY1"));
@@ -797,13 +805,14 @@ fn a_check_scheme_is_a_file_of_its_own_that_leaves_the_check_settings() {
     assert_eq!(order, ["strict", "loose"].map(storage::file_stem));
     let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
     let settings = &index["project"]["check_settings"];
-    assert_eq!(settings["scheme"], "strict", "the project names its scheme in the index");
+    assert_eq!(settings["scheme_id"].as_str(), Some(envelope.id.as_str()), "the project names its scheme in the index by its ID");
+    assert!(envelope.item.get().contains(&envelope.id), "the item holds its ID: {}", envelope.item.get());
     assert!(settings.get("schemes").is_none(), "{settings}");
     let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&files)).unwrap();
     let read = storage::join(&back).unwrap().0;
     assert_eq!(read.check_settings, prj.check_settings);
-    assert_eq!(read.library_ids["check_scheme"], prj.library_ids["check_scheme"]);
+    assert_eq!(read.library_ids.get("check_scheme"), prj.library_ids.get("check_scheme"));
 }
 
 #[test]

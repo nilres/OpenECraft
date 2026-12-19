@@ -185,7 +185,7 @@ fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
 }
 
 project_fields!(
-    format: u32,
+    format: crate::model::FileFormat,
     info: ProjectInfo,
     pages: Vec<Page>,
     sections: Vec<Section>,

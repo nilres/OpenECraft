@@ -199,6 +199,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   new, so no record of an earlier layout holds them: the checks switched off and the message levels of an earlier
   project become the scheme `project` on load. Older builds refuse a folder of layout 14 by its layout and an archive
   of it by the archive version 9.
+  Since #1126 a check scheme holds a stable ID (`CheckScheme::id`), which is also the hidden ID of its library file;
+  the index names the scheme the project uses by it (`check_settings/scheme_id`), so a rename changes nothing else,
+  while the file stays keyed by the name as every other kind. A copy of a scheme of a master library keeps its ID
+  and the level it came from (`origin`: `company` or a standard), so the project checks without the library and a
+  library sync matches the copy by its ID. Folders of layouts 14 to 17 written before name the scheme by its name
+  and hold no IDs in the items: the load gives each scheme the ID its library file has and resolves the name once
+  (`CheckSettings::resolve_ids`). No release read check schemes, so the layout stays 17.
 - Sixth slice (folder layout 15): the view definitions of the project (`forms.view_defs`, its navigators, trees and
   lists, roadmap 2.41) are a kind of their own, `view_definition`, keyed by their name, as one file each in
   `library/general/view_definition/<stem>.json` with the order in `library/general/view_definition.order.json`. No

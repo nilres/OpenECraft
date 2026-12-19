@@ -57,14 +57,29 @@ pub fn scheme_json(prj: &Project) -> String {
 /// Takes the checks switched off and the message levels of a scheme file into the scheme the
 /// project uses (made when it has none); the accepted messages of the project stay.
 pub fn apply_scheme(prj: &mut Project, json: &str) -> Result<(), String> {
-    let name = prj.check_settings.active_mut().name.clone();
-    import_scheme(prj, &name, json)
+    let scheme = scheme_file(json)?;
+    prj.check_settings.active_mut();
+    take_scheme(&mut prj.check_settings, scheme);
+    Ok(())
 }
 
 /// Makes the check scheme `name` (a library item) from a scheme file, or gives the one of that
 /// name its checks switched off and its message levels (categories and severities stay), and
 /// lets the project use it.
 pub fn import_scheme(prj: &mut Project, name: &str, json: &str) -> Result<(), String> {
+    let scheme = scheme_file(json)?;
+    let s = &mut prj.check_settings;
+    s.upgrade();
+    s.scheme_id = match s.schemes.iter().find(|x| x.name == name) {
+        Some(x) => x.id.clone(),
+        None => s.add(crate::model::checks::CheckScheme { name: name.to_string(), ..Default::default() }),
+    };
+    take_scheme(s, scheme);
+    Ok(())
+}
+
+/// The checks switched off and the message levels of a scheme file.
+fn scheme_file(json: &str) -> Result<crate::model::checks::CheckSettings, String> {
     let not_scheme = |e: String| openecraft_i18n::tr_fmt!("Not a check scheme: {}", e);
     let value: serde_json::Value = serde_json::from_str(json).map_err(|e| not_scheme(e.to_string()))?;
     // Any other JSON object (a project, a settings scheme) would pass as an empty scheme.
@@ -74,13 +89,14 @@ pub fn import_scheme(prj: &mut Project, name: &str, json: &str) -> Result<(), St
     if let Some(key) = map.keys().find(|k| !SCHEME_KEYS.contains(&k.as_str())) {
         return Err(not_scheme(format!("unknown field `{key}`")));
     }
-    let scheme: crate::model::checks::CheckSettings = serde_json::from_value(value).map_err(|e| not_scheme(e.to_string()))?;
-    let s = &mut prj.check_settings;
+    serde_json::from_value(value).map_err(|e| not_scheme(e.to_string()))
+}
+
+/// Takes the checks switched off and the message levels of `scheme` into the scheme `s` uses.
+fn take_scheme(s: &mut crate::model::checks::CheckSettings, scheme: crate::model::checks::CheckSettings) {
     s.upgrade();
-    s.scheme = name.to_string();
     s.set_disabled(&scheme.disabled);
     s.set_levels(scheme.levels);
-    Ok(())
 }
 
 /// The fields of a check scheme file.

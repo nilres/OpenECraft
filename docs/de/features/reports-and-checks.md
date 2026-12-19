@@ -280,7 +280,9 @@ ist ein Bibliothekselement des Projekts: je Prüfung, ob sie läuft, die Stufe i
 und ihre Kategorie, je Meldungsart ihre Stufe; das Projekt verwendet eines davon, und die
 Einstellungen ändern dieses. Die abgeschalteten Prüfungen und Stufen eines Projekts einer
 früheren Version werden zu seinem Schema `project`, und eine Schemadatei wird in ein Schema
-importiert. Befehle:
+importiert. Das Projekt nennt das verwendete Schema über seine ID, sodass eine Umbenennung sonst
+nichts ändert; ein aus einer Stammbibliothek kopiertes Schema behält seine ID und die Ebene, aus
+der es kam (`company` oder eine Norm), und ein Bibliotheksabgleich ordnet es über diese ID zu. Befehle:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
 `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und

@@ -261,7 +261,10 @@ entre projets. Un schéma de vérification est un élément de bibliothèque du 
 vérification, si elle s'exécute, le niveau de ses messages et sa catégorie, pour chaque type de
 message son niveau ; le projet en utilise un, et les réglages modifient celui-ci. Les
 vérifications désactivées et les niveaux d'un projet d'une version antérieure deviennent son
-schéma `project`, et un fichier de schéma s'importe dans un schéma. Commandes :
+schéma `project`, et un fichier de schéma s'importe dans un schéma. Le projet désigne le schéma
+qu'il utilise par son ID, de sorte qu'un renommage ne change rien d'autre ; un schéma copié d'une
+bibliothèque maître garde son ID et le niveau dont il vient (`company` ou une norme), et une
+synchronisation de bibliothèque l'associe par cet ID. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`,
 `list_check_schemes`, `define_check_scheme`, `use_check_scheme`, `delete_check_scheme` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les

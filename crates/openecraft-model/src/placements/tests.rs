@@ -126,6 +126,9 @@ fn an_exchange_moves_data_rows_and_keys_and_leaves_none_behind() {
     use crate::model::prop_value::PropValue;
     let mut prj = three_drawings();
     prj.pages[0].symbols[0].auxiliary = true;
+    prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
+    prj.pages[0].symbols[0].set_point_value(0, "direction", "out").unwrap();
+    prj.pages[0].symbols[0].fit_points(1);
     prj.property_rows.set(100, crate::model::properties::PropId(7), 0, Some(PropValue::Text("x".into())));
     prj.foreign_keys.put("erp", "4711", Some(100));
     exchange(&mut prj, 100, 300);
@@ -133,6 +136,8 @@ fn an_exchange_moves_data_rows_and_keys_and_leaves_none_behind() {
     assert_eq!((s(0).function, s(1).function, s(2).function), (300, 300, 0));
     assert_eq!((s(0).function_text.as_str(), s(2).function_text.as_str()), ("", "Pump"));
     assert!(!s(0).auxiliary && s(2).auxiliary);
+    assert_eq!((s(0).point_max, s(0).point_values.len()), (0, 0), "the connection points go with the function");
+    assert_eq!((s(2).point_max, s(2).point_values.len()), (2, 1));
     assert!(!prj.property_rows.has_object(100) && prj.property_rows.has_object(300));
     assert_eq!((prj.foreign_keys.foreign("erp", 100), prj.foreign_keys.foreign("erp", 300)), (None, Some("4711")));
     assert_eq!(faults(&prj), []);

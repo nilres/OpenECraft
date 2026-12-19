@@ -73,7 +73,8 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
     let s = &prj.check_settings;
     let mm = |v: f32| (f64::from(v) * 1000.0).round() / 1000.0;
     Ok(json!({
-        "scheme": s.scheme,
+        "scheme": s.active().map(|x| x.name.as_str()).unwrap_or_default(),
+        "scheme_id": s.scheme_id,
         "disabled": s.disabled_checks(),
         "levels": s.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date })).collect::<Vec<_>>(),

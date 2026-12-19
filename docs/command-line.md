@@ -72,8 +72,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
   The same consent is needed when a project of the file formats 8 to 10 comes to need
   format 11 (connection numbers, planned connections, further placements or auxiliary
-  functions of a device, messages accepted by the objects of their finding), which OpenECraft 0.1.6 and older cannot open. A project this
-  session saved first is written without it.
+  functions of a device, messages accepted by the objects of their finding), which OpenECraft
+  0.1.6 and older cannot open. A project this session saved first is written without it.
+  The formats after 11 are named after the date of their release: answers give a counted
+  format as a number and a dated one as its date (`"from": "2026.12.18"`), and its original
+  is kept as `<file>.format2026.12.18.bak`.
 - **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
   several projects (project files, project folders, split projects or archives) into a
   folder, each stored as its original; without `--files` it copies the open project
