@@ -274,7 +274,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    themselves, each problem with its file and line (the `check_files` tool, plan 3.25 PR 7); `storage::stamps` is the one table of file
    stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
    `storage::snapshots` keeps the pages of revisions and the projects of baselines of a project folder as lists of
-   file hashes in `revisions/` (plan 3.19);
+   file hashes in `revisions/` (plan 3.19), a released revision and the baseline of its release as one snapshot of the
+   whole project, whose pages it reads with their rows (`properties::pages_with_rows`, the one use of `properties` by
+   `storage`);
    `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
    in the store form as the files hold them, in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance

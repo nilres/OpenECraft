@@ -21,6 +21,11 @@ pub struct Baseline {
     /// 3.19): its record on disk has no project then. Empty until a save of a folder takes it.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub snapshot: String,
+    /// The name of the revision whose release stored it (plan 3.19 PR 2); empty for one made by
+    /// hand. In a project folder the released revision names the snapshot of the project and the
+    /// record of the baseline holds neither project nor snapshot.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub revision: String,
 }
 
 /// Stored project. Shared, so that undo snapshots stay cheap.

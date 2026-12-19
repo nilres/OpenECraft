@@ -65,12 +65,14 @@ fn the_management_reads_run_through_a_context_and_change_nothing() {
     c.prj.subprojects.children.push(Default::default());
     c.prj.subprojects.children[0].name = "Ctrl".into();
     openecraft_core::compare::add_baseline(&mut c.prj, "B1", "", "", "");
+    openecraft_core::revision::create(&mut c.prj, "A", "2026-12-18", "ann", "first", false);
     c.step("define_model_option", json!({ "name": "PLC", "description": "With PLC" }));
     let reads = [
         ("share_link", json!({ "editor": " https://example.org/editor/ " })),
         ("list_subprojects", json!({})),
         ("list_model_options", json!({})),
         ("compare_projects", json!({ "baseline": "B1" })),
+        ("revision_changes", json!({ "revision": "A" })),
         ("verify_incoming", json!({ "baseline": "B1" })),
     ];
     c.reads(super::CTX_COMMANDS, &reads);
@@ -161,4 +163,55 @@ fn compare_projects_lists_the_changes_by_id_and_verify_incoming_changes_nothing(
     assert_eq!(verified["comparison"]["changes"], by_baseline["changes"]);
     assert!(verified["new_findings"].is_array() && verified["rules"].is_array() && verified["findings"].is_array());
     assert_eq!(run("verify_incoming", json!({ "reference": serde_json::to_value(&cur).unwrap() })).unwrap()["comparison"]["changes"], json!([]));
+}
+
+#[test]
+fn revision_changes_lists_the_pages_and_the_objects_changed_since_a_revision() {
+    use crate::builtin::step_testing::setup;
+    let (p, mut prj) = setup();
+    openecraft_core::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let tag = prj.devices.keys().next().unwrap().clone();
+    prj.devices.get_mut(&tag).unwrap().description = "changed since A".into();
+    prj.pages[0].name.push_str(" (changed)");
+    let run = |args: serde_json::Value| p.run(p.command("revision_changes").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    let out = run(json!({})).unwrap();
+    assert_eq!(out["revision"], "A");
+    assert_eq!(out["project_at_release"], true);
+    assert!(out["pages"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["kind"] == "modified"), "{out}");
+    assert!(out["objects"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Device" && c["name"] == tag), "{out}");
+    assert_eq!(run(json!({ "revision": " A " })).unwrap(), out);
+    assert!(run(json!({ "revision": "Q" })).is_err());
+    let mut none = prj.clone();
+    none.revisions.clear();
+    assert!(p.run(p.command("revision_changes").unwrap(), &mut none, json!({}).as_object().unwrap()).is_err());
+}
+
+#[test]
+fn set_revision_marking_chooses_the_style_and_the_revision_the_changes_are_marked_since() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::revision_style::RevisionStyle;
+    use openecraft_core::revision;
+    let (p, mut prj) = setup();
+    revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    prj.pages[0].name.push_str(" (changed)");
+    revision::create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    let was = prj.clone();
+    prj.revision_marking.styles.push(RevisionStyle { name: "Red".into(), ..RevisionStyle::builtin() });
+    prj.sync_library_ids(&was);
+    let run = |prj: &openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("set_revision_marking").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    // Without parameters: the setting, nothing changed.
+    let report = run(&prj, json!({})).unwrap();
+    assert_eq!(report, json!({ "style": "", "since": "B", "styles": ["Red"] }));
+    let styled = step(&p, &prj, "set_revision_marking", json!({ "style": "Red" }), true, &[]);
+    assert_eq!(styled.revision_style().name, "Red");
+    assert_eq!(step(&p, &styled, "set_revision_marking", json!({ "style": "" }), true, &[]).revision_style().name, "");
+    // Marked since A: the page renamed after A is a change; since B (the last released) it is not.
+    assert!(revision::pending(&prj).is_empty());
+    let since_a = step(&p, &prj, "set_revision_marking", json!({ "since": " A " }), true, &[]);
+    assert_eq!(revision::marked_index(&since_a), Some(0));
+    assert!(revision::pending(&since_a).iter().any(|pc| pc.changes.iter().any(|c| c.what == "Page")));
+    assert_eq!(run(&since_a, json!({}).clone()).unwrap()["since"], "A");
+    assert_eq!(revision::marked_index(&step(&p, &since_a, "set_revision_marking", json!({ "since": "" }), true, &[])), Some(1));
+    assert!(run(&prj, json!({ "style": "Blue" })).is_err());
+    assert!(run(&prj, json!({ "since": "Q" })).is_err());
 }

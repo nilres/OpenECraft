@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Verificare a întregului proiec
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifică amplasarea în tablou: coliziuni, distanțe (montaj, ventilație, CEM), spațiu de service, înălțimi deasupra podelei, clase de coliziune, temperaturi și fabricabilitate
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Verifică proiectul (erori, avertismente, indicații) sau o parte a lui: pagini, un nod de structură, un dispozitiv sau obiecte
 Checks the project and explains its errors and warnings	Verifică proiectul și explică erorile și avertismentele sale
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Alege cum sunt marcate modificările de la o revizie pe pagini și în exporturi: stilul de revizie după nume (gol: stilul integrat) și revizia de la care sunt marcate (gol: ultima eliberată). Fără parametri doar raportează setarea
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Alege cum se termină capetele conductoarelor: dezizolate, cu manșon sau papuc sertizat; la un punct de conectare, la toate punctele de conectare ale unui echipament sau doar pentru un conductor
 Chosen value	Valoare aleasă
 Class name	Numele clasei
@@ -796,6 +797,8 @@ Name of the prompt	Numele promptului
 Name of the region	Numele regiunii
 Name of the report definition	Numele definiției de raport
 Name of the report scheme (empty: the standard form of the report)	Numele schemei de raport (gol: formularul standard al raportului)
+Name of the revision style; empty: the built-in style	Numele stilului de revizie; gol: stilul integrat
+Name of the revision the changes are marked since; empty: the last released one	Numele reviziei de la care sunt marcate modificările; gol: ultima eliberată
 Name of the safety function to remove	Numele funcției de securitate de eliminat
 Name of the scenario	Numele scenariului
 Name of the scheme	Numele schemei
@@ -856,6 +859,7 @@ No project function definition {}	Nu există definiția de funcție a proiectulu
 No reference drawing {}	Niciun desen de referință {}
 No region with id {}	Nicio regiune cu id-ul {}
 No report definition named {}	Nicio definiție de raport cu numele {}
+No revision style {}	Niciun stil de revizie {}
 No routed item {}	Niciun element pozat {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
 No rule for {} and {}	Nicio regulă pentru {} și {}

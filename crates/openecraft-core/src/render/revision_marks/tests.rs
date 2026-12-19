@@ -237,3 +237,144 @@ fn the_dxf_of_a_project_without_a_colouring_style_keeps_the_colours_of_its_layer
     let prj = with_style(prj, red_added_wires());
     assert!(coloured(&prj) > 0, "its coloured wires carry their colour");
 }
+
+const BLUE: [u8; 3] = [0, 0, 255];
+
+/// `prj` using a style named "Marked", the built-in one changed by `f`.
+fn styled(mut prj: Project, f: impl FnOnce(&mut RevisionStyle)) -> Project {
+    let was = prj.clone();
+    let mut style = RevisionStyle::builtin();
+    style.name = "Marked".into();
+    f(&mut style);
+    prj.revision_marking.styles.push(style);
+    prj.sync_library_ids(&was);
+    let id = prj.library_id("revision_style", "Marked");
+    prj.choose_revision_style(&id).unwrap();
+    prj
+}
+
+/// The numbers of the attributes `names` of an SVG element.
+fn numbers(line: &str, names: &[&str]) -> Vec<f32> {
+    names.iter().filter_map(|n| line.split(&format!(" {n}=\"")).nth(1)?.split('"').next()?.parse().ok()).collect()
+}
+
+/// The points of the lines and polygons of `svg` drawn in `color`.
+fn points_in(svg: &str, color: &str) -> Vec<P> {
+    let mut out = Vec::new();
+    for l in svg.lines().filter(|l| l.contains(&format!("stroke=\"{color}\""))) {
+        if l.starts_with("<line") {
+            let v = numbers(l, &["x1", "y1", "x2", "y2"]);
+            out.extend([p(v[0], v[1]), p(v[2], v[3])]);
+        } else if let Some(pts) = l.split("points=\"").nth(1).and_then(|s| s.split('"').next()) {
+            out.extend(pts.split(' ').filter_map(|xy| xy.split_once(',')).map(|(x, y)| p(x.parse().unwrap(), y.parse().unwrap())));
+        }
+    }
+    out
+}
+
+fn bounds_of(pts: &[P]) -> R {
+    let mut r = R::nothing();
+    pts.iter().for_each(|q| r.extend(*q));
+    r
+}
+
+/// The demo released as revision A, then a symbol of page 1 deleted: its id and bounds.
+fn deleted_symbol() -> (Project, u64, R) {
+    let mut prj = crate::sample::demo_project();
+    revision::create(&mut prj, "A", "2026-10-20", "NS", "first release", false);
+    let s = prj.pages[1].symbols.remove(0);
+    let def = prj.symbol(&s.sym).unwrap();
+    let r = s.bounds(&def);
+    (prj, s.id, r)
+}
+
+fn deleted_in_blue(how: Deleted) -> impl FnOnce(&mut RevisionStyle) {
+    move |style| {
+        style.deleted = how;
+        style.rules.get_mut(&Change::Deleted).unwrap().mark.color = Some(BLUE);
+    }
+}
+
+/// The items a drawing announces.
+#[derive(Default)]
+struct Items(Vec<u64>);
+
+impl Draw for Items {
+    fn line(&mut self, _a: P, _b: P, _width: f32, _ink: Ink, _dashed: bool) {}
+    fn poly(&mut self, _pts: &[P], _closed: bool, _width: f32, _ink: Ink, _fill: bool) {}
+    fn circle(&mut self, _c: P, _r: f32, _width: f32, _ink: Ink, _fill: bool) {}
+    fn text(&mut self, _pos: P, _text: &str, _size: f32, _h: Anchor, _v: VAnchor, _ink: Ink) {}
+    fn begin_symbol(&mut self, _def: &SymbolDef, s: &SymbolInst) {
+        self.0.push(s.id);
+    }
+    fn item(&mut self, id: Option<u64>) {
+        self.0.extend(id);
+    }
+}
+
+#[test]
+fn a_deleted_symbol_is_drawn_as_an_outline_where_it_was_and_is_no_item_of_the_drawing() {
+    let (prj, id, was) = deleted_symbol();
+    assert!(!svg(&prj).contains("#0000ff"), "the built-in style hides deleted items");
+    let prj = styled(prj, deleted_in_blue(Deleted::Outline));
+    let out = svg(&prj);
+    let blue: Vec<&str> = out.lines().filter(|l| l.contains("stroke=\"#0000ff\"") && !l.contains("stroke-width=\"0.20\"")).collect();
+    assert!(!blue.is_empty());
+    assert!(blue.iter().all(|l| l.starts_with("<line") && l.contains("stroke-dasharray")), "{blue:?}");
+    let drawn = bounds_of(&points_in(&blue.join("\n"), "#0000ff"));
+    let around = R { min: was.min - p(0.5, 0.5), max: was.max + p(0.5, 0.5) };
+    assert!(around.contains(drawn.min) && around.contains(drawn.max), "{drawn:?} in {was:?}");
+    // Not an item: neither announced to the back end (selection, symbol blocks) nor in the index.
+    let an = Analysis::build(&prj);
+    let mut items = Items::default();
+    crate::render::draw_page(&mut items, &prj, &an.index, &an, 1, &Opts::default());
+    assert!(!items.0.contains(&id));
+    let near = crate::spatial::PageIndex::of_page(&prj, 1).near(was.center(), 0.5);
+    assert!(near.of(crate::spatial::Kind::Symbol).iter().all(|&i| prj.pages[1].symbols[i].id != id));
+    let blocks = |prj: &Project| crate::dxf::pages_dxf_with(prj, &Analysis::build(prj), &[1], true).matches("\nINSERT\n").count();
+    assert_eq!(blocks(&prj), blocks(&deleted_symbol().0), "no block of the deleted symbol");
+}
+
+#[test]
+fn a_deleted_symbol_struck_through_is_drawn_with_a_line_across_it() {
+    let (prj, _, was) = deleted_symbol();
+    let out = svg(&styled(prj, deleted_in_blue(Deleted::StruckThrough)));
+    let blue: Vec<&str> = out.lines().filter(|l| l.contains("stroke=\"#0000ff\"")).collect();
+    assert!(!blue.iter().any(|l| l.contains("stroke-dasharray")), "drawn as it was");
+    let strokes: Vec<Vec<f32>> = blue.iter().filter(|l| l.starts_with("<line")).map(|l| numbers(l, &["x1", "y1", "x2", "y2"])).collect();
+    // The line across: from the lower left to the upper right of what was drawn, wider than the symbol's box.
+    let across = strokes.iter().max_by(|a, b| (a[2] - a[0]).total_cmp(&(b[2] - b[0]))).unwrap();
+    assert!(across[0] <= was.min.x + 0.5 && across[2] >= was.max.x - 0.5 && across[1] > across[3], "{across:?} {was:?}");
+}
+
+#[test]
+fn a_cloud_encloses_a_changed_item_and_no_other() {
+    let prj = changed_demo();
+    let s = &prj.pages[1].symbols[0];
+    let symbol = s.bounds(&prj.symbol(&s.sym).unwrap());
+    let prj = styled(prj, |style| {
+        let rule = style.rules.get_mut(&Change::Changed).unwrap();
+        rule.mark.cloud = Some(true);
+        rule.mark.color = Some(BLUE);
+    });
+    let out = svg(&prj);
+    let cloud = bounds_of(&points_in(&out.lines().filter(|l| l.starts_with("<polyline")).collect::<Vec<_>>().join("\n"), "#0000ff"));
+    assert!(cloud.contains(symbol.min) && cloud.contains(symbol.max), "{cloud:?} around {symbol:?}");
+    assert!(!cloud.contains(p(325.0, 200.0)), "the added wire has no cloud");
+}
+
+#[test]
+fn a_page_marker_shows_on_a_changed_page_only() {
+    let prj = styled(changed_demo(), |style| {
+        style.page_marker = PageMarker::Margin;
+        style.rules.get_mut(&Change::Page).unwrap().mark.color = Some(BLUE);
+    });
+    let width = crate::frame::of_page(&prj, 1).size().0;
+    let page = |i: usize| crate::svg::page_svg_with(&prj, &Analysis::build(&prj), i);
+    let marker = points_in(&page(1), "#0000ff");
+    assert_eq!(marker.len(), 3, "one triangle");
+    assert!(marker.iter().all(|q| q.dist(p(width - 8.0, 6.0)) < 3.0), "{marker:?}");
+    for i in (0..prj.pages.len()).filter(|&i| i != 1) {
+        assert!(!page(i).contains("#0000ff"), "page {i} has not changed");
+    }
+}

@@ -1,14 +1,17 @@
 //! The revision marks of a page drawn by the rules of the project's revision style (roadmap
 //! 3.19): the items changed since the last revision in the colour, line type and line weight of
 //! their mark ([`Restyled`]), and the revision marker beside them in the colour and on the layer
-//! of their mark ([`draw_markers`]). The built-in style only puts the marker, so a project that
-//! chooses no style draws what it drew before styles.
+//! of their mark ([`draw_markers`]), the items deleted since then where they were and the clouds
+//! around changed items ([`draw_deleted_and_clouds`]) and the marker of a changed page. The
+//! built-in style only puts the marker, so a project that chooses no style draws what it drew
+//! before styles.
 
-use super::{patterned, Anchor, Draw, Ink, TextStyle, VAnchor};
+use super::{patterned, Anchor, Draw, Ink, Opts, TextStyle, VAnchor};
 use crate::analysis::Analysis;
-use crate::geom::{cubic_points, p, Cubic, P};
+use crate::geom::{cubic_points, p, Cubic, P, R};
+use crate::index::Index;
 use crate::model::graphics::LineTypeDef;
-use crate::model::revision_style::{Change, Mark, Object, RevisionStyle};
+use crate::model::revision_style::{Change, Deleted, Mark, Object, PageMarker, RevisionStyle};
 use crate::model::{ImageItem, Project, SymbolInst};
 use crate::symbols::SymbolDef;
 use crate::revision::{self, ChangeKind};
@@ -100,6 +103,240 @@ pub fn draw_markers(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usiz
         if mark.layer.is_some() {
             d.layer(None);
         }
+    }
+    if style.page_marker != PageMarker::None && !pc.changes.is_empty() {
+        let at = match style.page_marker {
+            PageMarker::Margin => p(crate::frame::of_page(prj, page_i).size().0 - 8.0, 6.0),
+            _ => p(203.0, 262.0),
+        };
+        if !done.contains(&at.key()) {
+            let mark = style.mark(Change::Page, Object::Page);
+            marker(d, at, &name, &mark);
+        }
+    }
+}
+
+/// The triangle with the revision name `name` at `at`, in the colour and on the layer of `mark`.
+fn marker(d: &mut dyn Draw, at: P, name: &str, mark: &Mark) {
+    let ink = mark.color.map_or(Ink::Highlight, Ink::Color);
+    if let Some(layer) = &mark.layer {
+        d.layer(Some(layer));
+    }
+    d.poly(&[at + p(0.0, -2.4), at + p(2.2, 1.4), at + p(-2.2, 1.4)], true, 0.2, ink, false);
+    d.text(at + p(0.0, 0.3), name, 1.5, Anchor::Center, VAnchor::Middle, ink);
+    if mark.layer.is_some() {
+        d.layer(None);
+    }
+}
+
+/// How far a cloud stands off the item it encloses (mm).
+const CLOUD_GAP: f32 = 1.5;
+
+/// The items of page `page_i` deleted since the last revision drawn where they were, as the style's
+/// [`Deleted`] says, from the page of the revision; and a cloud around every changed or deleted item
+/// whose mark has one. Drawn as marks only: the deleted items are no items of the drawing (no
+/// [`Draw::item`], no symbol blocks), so neither selection nor an export as data finds them.
+pub fn draw_deleted_and_clouds(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
+    let Some(pc) = an.changes.iter().find(|c| c.page == Some(page_i)) else { return };
+    let style = prj.revision_style();
+    // Deleted items by id with their mark, and the items with a cloud (deleted ones apart).
+    let mut deleted: HashMap<u64, Mark> = HashMap::new();
+    let (mut clouds, mut deleted_clouds): (HashMap<u64, Mark>, HashMap<u64, Mark>) = Default::default();
+    for c in &pc.changes {
+        let (change, object) = classify(c);
+        if object == Object::Page {
+            continue;
+        }
+        let mark = style.mark(change, object);
+        let removed = c.kind == ChangeKind::Removed;
+        if mark.cloud == Some(true) {
+            if removed { &mut deleted_clouds } else { &mut clouds }.insert(c.id, mark.clone());
+        }
+        if removed && style.deleted != Deleted::Hidden && style.rules.contains_key(&Change::Deleted) {
+            deleted.insert(c.id, mark);
+        }
+    }
+    if deleted.is_empty() && deleted_clouds.is_empty() && clouds.is_empty() {
+        return;
+    }
+    // Marks, not items of the drawing.
+    d.item(None);
+    if !deleted.is_empty() || !deleted_clouds.is_empty() {
+        let page_id = prj.pages[page_i].id;
+        if let Some(old) = revision::marked_index(prj).map(|i| &prj.revisions[i]).and_then(|r| r.pages.0.iter().find(|pg| pg.id == page_id)) {
+            // The page of the revision alone, without the device index (cross references) of today's pages.
+            let mut was = prj.without_pages();
+            was.pages.push(old.clone());
+            let mut ids: HashMap<u64, Mark> = deleted_clouds.clone();
+            ids.extend(deleted.iter().map(|(id, m)| (*id, m.clone())));
+            let mut pick = Pick::new(Some(d), &ids, style.deleted, &deleted);
+            draw_sheet(&mut pick, &was, &Index::default(), an, 0, opts);
+            let bounds = pick.finish();
+            if style.deleted == Deleted::StruckThrough {
+                for (id, mark) in &deleted {
+                    if let Some(r) = bounds.get(id) {
+                        let ink = mark.color.map_or(Ink::Ghost, Ink::Color);
+                        on_layer(d, mark, |d| d.line(p(r.min.x, r.max.y), p(r.max.x, r.min.y), mark.line_weight.unwrap_or(0.35), ink, false));
+                    }
+                }
+            }
+            draw_clouds(d, &deleted_clouds, &bounds);
+        }
+    }
+    if !clouds.is_empty() {
+        let mut pick = Pick::new(None, &clouds, Deleted::Hidden, &clouds);
+        draw_sheet(&mut pick, prj, idx, an, page_i, opts);
+        let bounds = pick.finish();
+        draw_clouds(d, &clouds, &bounds);
+    }
+}
+
+/// The sheet of page `page_i` of `prj` without the marks of the comparison, the selection and the
+/// highlights of the editor.
+fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts) {
+    let plain = Opts { screen: opts.screen, hide_drawing: opts.hide_drawing, ..Opts::default() };
+    prj.pages[page_i].with_graphics(|g| super::draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, &plain, &[], (!plain.hide_drawing).then_some(g)));
+}
+
+fn draw_clouds(d: &mut dyn Draw, marks: &HashMap<u64, Mark>, bounds: &HashMap<u64, R>) {
+    // In the order of the ids, so that the drawing is the same each time.
+    let mut ids: Vec<&u64> = marks.keys().collect();
+    ids.sort();
+    for id in ids {
+        let (Some(r), mark) = (bounds.get(id), &marks[id]) else { continue };
+        let r = R { min: r.min - p(CLOUD_GAP, CLOUD_GAP), max: r.max + p(CLOUD_GAP, CLOUD_GAP) };
+        let ink = mark.color.map_or(Ink::Highlight, Ink::Color);
+        on_layer(d, mark, |d| crate::review::cloud(d, r, mark.line_weight.unwrap_or(0.35), ink));
+    }
+}
+
+fn on_layer(d: &mut dyn Draw, mark: &Mark, f: impl FnOnce(&mut dyn Draw)) {
+    if let Some(layer) = &mark.layer {
+        d.layer(Some(layer));
+    }
+    f(d);
+    if mark.layer.is_some() {
+        d.layer(None);
+    }
+}
+
+/// Takes the bounds of the items of `ids` from a drawing and draws those of `drawn` through
+/// `inner` as deleted items: in the colour of their mark (none: the ghost ink), dashed for an
+/// outline, on the layer of their mark; texts and graphics, not items (no [`Draw::item`], no
+/// symbols, fields or links).
+struct Pick<'a, 'd> {
+    inner: Option<&'a mut (dyn Draw + 'd)>,
+    ids: &'a HashMap<u64, Mark>,
+    how: Deleted,
+    drawn: &'a HashMap<u64, Mark>,
+    item: Option<u64>,
+    symbol: Option<u64>,
+    bounds: HashMap<u64, R>,
+    layer: Option<String>,
+}
+
+impl<'a, 'd> Pick<'a, 'd> {
+    fn new(inner: Option<&'a mut (dyn Draw + 'd)>, ids: &'a HashMap<u64, Mark>, how: Deleted, drawn: &'a HashMap<u64, Mark>) -> Pick<'a, 'd> {
+        Pick { inner, ids, how, drawn, item: None, symbol: None, bounds: HashMap::new(), layer: None }
+    }
+
+    /// The bounds of the items, `inner` back on the layer of the drawing.
+    fn finish(mut self) -> HashMap<u64, R> {
+        if let (Some(d), Some(_)) = (self.inner.as_deref_mut(), &self.layer) {
+            d.layer(None);
+        }
+        self.bounds
+    }
+
+    /// Takes the points of what is drawn now; the back end and the mark to draw it with, when it is drawn.
+    fn take(&mut self, pts: &[P]) -> Option<(&mut (dyn Draw + 'd), Mark)> {
+        let id = self.symbol.or(self.item).filter(|id| self.ids.contains_key(id))?;
+        let r = self.bounds.entry(id).or_insert_with(R::nothing);
+        pts.iter().for_each(|q| r.extend(*q));
+        let mark = self.drawn.get(&id)?.clone();
+        let d = self.inner.as_deref_mut()?;
+        if mark.layer != self.layer {
+            d.layer(mark.layer.as_deref());
+            self.layer = mark.layer.clone();
+        }
+        Some((d, mark))
+    }
+
+    fn ink(mark: &Mark, ink: Ink) -> Ink {
+        match ink {
+            Ink::Paper | Ink::Plate | Ink::Fill => ink,
+            _ => mark.color.map_or(Ink::Ghost, Ink::Color),
+        }
+    }
+
+    fn width(mark: &Mark, width: f32) -> f32 {
+        mark.line_weight.filter(|_| width > 0.0).unwrap_or(width)
+    }
+}
+
+impl Draw for Pick<'_, '_> {
+    fn line(&mut self, a: P, b: P, width: f32, ink: Ink, dashed: bool) {
+        let outline = self.how == Deleted::Outline;
+        if let Some((d, mark)) = self.take(&[a, b]) {
+            d.line(a, b, Pick::width(&mark, width), Pick::ink(&mark, ink), dashed || outline);
+        }
+    }
+    fn poly(&mut self, pts: &[P], closed: bool, width: f32, ink: Ink, fill: bool) {
+        let outline = self.how == Deleted::Outline;
+        if let Some((d, mark)) = self.take(pts) {
+            let (width, ink) = (Pick::width(&mark, width), Pick::ink(&mark, ink));
+            if outline && !fill {
+                // Dashed: as separate lines, since a polygon has no dashes.
+                let n = if closed { pts.len() } else { pts.len().saturating_sub(1) };
+                for i in 0..n {
+                    d.line(pts[i], pts[(i + 1) % pts.len()], width, ink, true);
+                }
+            } else if !(outline && fill) {
+                d.poly(pts, closed, width, ink, fill);
+            }
+        }
+    }
+    fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
+        let outline = self.how == Deleted::Outline;
+        if let Some((d, mark)) = self.take(&[c - p(r, r), c + p(r, r)]) {
+            if !(outline && fill) {
+                d.circle(c, r, Pick::width(&mark, width), Pick::ink(&mark, ink), fill);
+            }
+        }
+    }
+    fn text(&mut self, pos: P, text: &str, size: f32, h: Anchor, v: VAnchor, ink: Ink) {
+        let w = self.measure(text, text, size);
+        let x = match h {
+            Anchor::Left => pos.x,
+            Anchor::Center => pos.x - w / 2.0,
+            Anchor::Right => pos.x - w,
+        };
+        let y = match v {
+            VAnchor::Top => pos.y,
+            VAnchor::Middle => pos.y - size / 2.0,
+            VAnchor::Bottom => pos.y - size,
+        };
+        if let Some((d, mark)) = self.take(&[p(x, y), p(x + w, y + size)]) {
+            d.text(pos, text, size, h, v, Pick::ink(&mark, ink));
+        }
+    }
+    fn image(&mut self, img: &ImageItem) {
+        self.take(&[img.a, img.b]);
+    }
+    fn measure(&self, part: &str, text: &str, size: f32) -> f32 {
+        match &self.inner {
+            Some(d) => d.measure(part, text, size),
+            None => crate::text::drawn_width(part, size, false),
+        }
+    }
+    fn begin_symbol(&mut self, _def: &SymbolDef, s: &SymbolInst) {
+        self.symbol = Some(s.id);
+    }
+    fn end_symbol(&mut self) {
+        self.symbol = None;
+    }
+    fn item(&mut self, id: Option<u64>) {
+        self.item = id;
     }
 }
 

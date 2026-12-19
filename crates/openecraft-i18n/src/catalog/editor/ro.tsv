@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Clădirea {} la x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Clădirea {} la x {} m, z {} m, rotită cu {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Clădirea {} la x {} m, z {} m, rotită cu {}°: se află în afara limitei terenului
 Built-in frames cannot be changed; copy one to adapt it.	Chenarele integrate nu pot fi modificate; copiați unul pentru a-l adapta.
+Built-in style	Stil integrat
 Built-in title blocks are read only – use “Copy as new” to make your own.	Cartușele integrate sunt doar în citire – folosiți „Copiere ca nou” pentru a crea unul propriu.
 Bundle Ø	Ø mănunchi
 Bus	Magistrală
@@ -1445,6 +1446,7 @@ Large dot	Punct mare
 Larger texts and buttons for a touch screen at the workbench	Texte și butoane mai mari pentru un ecran tactil la banca de lucru
 Largest	Cea mai mare
 Largest mesh	Cel mai mare ochi
+Last released revision	Ultima revizie eliberată
 Last save confirmed by the project server: {}	Ultima salvare confirmată de serverul de proiecte: {}
 Last {} s	Ultimele {} s
 Later in the order of the pages	Mai târziu în ordinea paginilor
@@ -1579,6 +1581,7 @@ Marker material	Material de marcare
 Marking…	Marcare…
 Marks of items that no longer exist	Marcaje ale elementelor care nu mai există
 Marks of wires that no longer exist	Marcaje ale conductoarelor care nu mai există
+Marks since	Marcaje de la
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Marchează fereastra folosită ca fereastră de lucru principală, unde ajung paginile pe care le deschideți; când este marcată o fereastră de panouri, și Pagină în fereastră nouă pune pagina acolo
 Markup	Marcaje
 Markup on this page	Adnotări pe această pagină
@@ -1769,6 +1772,7 @@ No cable passage to {}: wires to it are not routed	Nicio trecere de cabluri spre
 No cables defined.	Nu sunt definite cabluri.
 No cables yet. Draw a cable definition across wires or add a cable.	Încă nu există cabluri. Desenați o definire de cablu peste conductoare sau adăugați un cablu.
 No change requests yet.	Încă nu există cereri de modificare.
+No changes since revision {}.	Nicio modificare de la revizia {}.
 No changes since the last revision.	Nicio modificare de la ultima revizie.
 No data of other systems imported yet.	Încă nu au fost importate date ale altor sisteme.
 No device has its main function in the box.	Niciun dispozitiv nu are funcția principală în casetă.
@@ -2423,6 +2427,7 @@ Review	Comentarii
 Review ({})	Comentarii ({})
 Revision marks	Marcaje de revizie
 Revision overview	Prezentare revizii
+Revision style	Stil de revizie
 Revision {} approved by {}	Revizia {} a fost avizată de {}
 Revision {} created	Revizia {} a fost creată
 Revision {} rejected by {}	Revizia {} a fost respinsă de {}

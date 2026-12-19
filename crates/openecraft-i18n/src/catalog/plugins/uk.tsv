@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Перевірити весь �
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Перевіряє компонування шафи: колізії, відстані (монтажні, для вентиляції, ЕМС), простір для обслуговування, висоти над підлогою, класи колізій, температури та технологічність
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Перевіряє проєкт (помилки, попередження, підказки) або його частину: сторінки, вузол структури, пристрій чи об'єкти
 Checks the project and explains its errors and warnings	Перевіряє проєкт і пояснює його помилки та попередження
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Вибирає, як зміни з часу ревізії позначаються на сторінках і в експорті: стиль ревізії за назвою (порожньо: вбудований стиль) і ревізію, з якої вони позначаються (порожньо: остання випущена). Без параметрів лише повідомляє налаштування
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Вибирає оконцювання проводів: зачищений кінець, наконечник-гільза або опресований наконечник; у точці підключення, в усіх точках підключення пристрою або лише для одного проводу
 Chosen value	Вибране значення
 Class name	Назва класу
@@ -796,6 +797,8 @@ Name of the prompt	Назва промпту
 Name of the region	Назва області
 Name of the report definition	Назва визначення звіту
 Name of the report scheme (empty: the standard form of the report)	Назва схеми звіту (порожньо: стандартна форма звіту)
+Name of the revision style; empty: the built-in style	Назва стилю ревізії; порожньо: вбудований стиль
+Name of the revision the changes are marked since; empty: the last released one	Назва ревізії, з якої позначаються зміни; порожньо: остання випущена
 Name of the safety function to remove	Назва функції безпеки для вилучення
 Name of the scenario	Назва сценарію
 Name of the scheme	Назва схеми
@@ -856,6 +859,7 @@ No project function definition {}	Немає визначення функції
 No reference drawing {}	Немає опорного креслення {}
 No region with id {}	Немає області з id {}
 No report definition named {}	Немає визначення звіту з назвою {}
+No revision style {}	Немає стилю ревізії {}
 No routed item {}	Немає прокладеного елемента {}
 No routing path or reservation {}	Немає траси прокладання або резервування {}
 No rule for {} and {}	Немає правила для {} і {}
