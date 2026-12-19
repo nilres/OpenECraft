@@ -471,7 +471,8 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     // The bottom terminal on a page of its own.
     let bottom = terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
     let sym = prj.pages[bottom.page].symbols.remove(bottom.sym);
-    let mut page = Page { id: prj.new_id(), name: "9".into(), kind: PageKind::Schematic, ..Default::default() };
+    let mut page = Page::default();
+    (page.id, page.name, page.kind) = (prj.new_id(), "9".into(), PageKind::Schematic);
     page.symbols.push(sym);
     prj.pages.push(page);
     assert_eq!(terminals(&prj, "-X1").into_iter().find(|t| t.label == "1+").unwrap().key, "1+");
