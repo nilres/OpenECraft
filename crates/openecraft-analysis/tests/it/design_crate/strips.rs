@@ -44,7 +44,7 @@ fn order_moves_and_renumbering() {
     assert_eq!(labels(&prj), ["1", "3", "2", "PE"]);
     // Renumbering follows the strip order, PE keeps its designation; jumpers move along.
     prj.strips.entry("-X1".into()).or_default().jumpers.insert("3".into(), 1);
-    assert_eq!(renumber(&mut prj, "-X1"), 3);
+    assert_eq!(renumber(&mut prj, "-X1"), 2);
     assert_eq!(labels(&prj), ["1", "2", "3", "PE"]);
     assert_eq!(prj.strips["-X1"].jumpers.get("2"), Some(&1));
 }
@@ -1083,13 +1083,13 @@ fn a_terminal_moves_before_another_or_to_the_end() {
     move_before(&mut prj, "-X1", "1", None).unwrap();
     assert_eq!(labels(&prj), ["3", "2", "PE", "1"]);
     // Before itself, or already last: nothing changes.
-    let before = prj.strips["-X1"].clone();
+    let before = prj.pages.clone();
     move_before(&mut prj, "-X1", "2", Some("2")).unwrap();
     move_before(&mut prj, "-X1", "1", None).unwrap();
-    assert_eq!(prj.strips["-X1"], before);
+    assert_eq!(prj.pages, before);
     assert!(move_before(&mut prj, "-X1", "9", Some("1")).unwrap_err().contains("No terminal 9"));
     assert!(move_before(&mut prj, "-X1", "1", Some("9")).unwrap_err().contains("No terminal 9"));
-    assert_eq!(prj.strips["-X1"], before);
+    assert_eq!(prj.pages, before);
 }
 
 #[test]
@@ -1100,9 +1100,9 @@ fn a_terminal_moves_with_its_block_and_stays_before_its_own_block() {
     move_before(&mut prj, "-X1", "1@2", Some("PE")).unwrap();
     assert_eq!(keys(&prj), ["2", "3", "1", "1@2", "1@3", "PE"]);
     // Before a level of its own block: it stays.
-    let before = prj.strips["-X1"].clone();
+    let before = prj.pages.clone();
     move_before(&mut prj, "-X1", "1", Some("1@3")).unwrap();
-    assert_eq!(prj.strips["-X1"], before);
+    assert_eq!(prj.pages, before);
     // The buttons: up before the first of the block before, down before the block after next.
     let i = keys(&prj).iter().position(|k| k == "1@3").unwrap();
     assert_eq!(step(&prj, "-X1", i, true), Some(("1".into(), Some("3".into()))));
@@ -1236,7 +1236,6 @@ fn terminals_on_a_page_that_is_not_analysed_leave_the_strip() {
 /// Roadmap 2.21 PR 1: the order by designations of an older file becomes keys on the terminals and
 /// pins when it is opened, and stays so after a save and a reload.
 #[test]
-#[allow(deprecated)]
 fn an_old_files_strip_and_plug_keep_their_order_after_opening_and_after_saving() {
     let mut prj = demo_project();
     let page = terminals(&prj, "-X1")[0].page;

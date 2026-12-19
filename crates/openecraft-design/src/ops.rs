@@ -1114,8 +1114,7 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
     }
     // The pasted terminals and pins come after those there, in the order of the clip.
     for tag in pasted.tags.keys() {
-        crate::strips::order_pasted(prj, &to(tag), new_ids);
-        crate::plugs::order_pasted(prj, &to(tag), new_ids);
+        crate::model::terminal_order::order_pasted(prj, &to(tag), new_ids);
     }
     for (tag, card) in &clip.plc_cards {
         let to = to(tag);

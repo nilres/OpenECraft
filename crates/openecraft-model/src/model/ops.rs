@@ -237,7 +237,6 @@ impl Clip {
 
     /// Whether the clip holds an order by designations of a strip or plug of an older clip or
     /// macro ([`Clip::upgrade_terminal_order`]).
-    #[allow(deprecated)]
     pub fn has_legacy_order(&self) -> bool {
         self.strips.values().any(|d| !d.order.is_empty()) || self.plugs.values().any(|d| !d.order.is_empty())
     }

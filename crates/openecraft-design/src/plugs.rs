@@ -60,20 +60,6 @@ fn store_order(prj: &mut Project, order: &[Pin], moved: &[bool]) {
     }
 }
 
-/// Puts the pins `pasted` (symbol IDs) of `plug` after the ones it had, in the order they came
-/// with, as [`crate::strips::order_pasted`] does for terminals.
-pub fn order_pasted(prj: &mut Project, plug: &str, pasted: &std::collections::BTreeSet<u64>) {
-    let (mut new, mut old): (Vec<Pin>, Vec<Pin>) = pins(prj, plug).into_iter().partition(|p| pasted.contains(&p.id));
-    if new.iter().all(|p| prj.pages[p.page].symbols[p.sym].sort_key.is_empty()) {
-        return;
-    }
-    sort_pins(prj, &mut old);
-    sort_pins(prj, &mut new);
-    let moved: Vec<bool> = old.iter().map(|_| false).chain(new.iter().map(|_| true)).collect();
-    old.extend(new);
-    store_order(prj, &old, &moved);
-}
-
 /// Pin designations in plug order (each once).
 pub fn designations(prj: &Project, plug: &str) -> Vec<String> {
     let mut v: Vec<String> = Vec::new();

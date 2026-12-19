@@ -1110,7 +1110,6 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
 /// An older macro holds the order of its strip and plug by designation: inserted twice, each
 /// copy keeps that order, the second after the first.
 #[test]
-#[allow(deprecated)]
 fn an_old_macro_inserted_twice_keeps_the_order_of_each_copy() {
     let mut src = Project::default();
     for (id, label) in [(1, "1"), (2, "2"), (3, "3")] {

@@ -11,7 +11,6 @@ pub struct PlugData {
     /// Pin designations in plug order of an older file or clip: turned into the keys of the
     /// pins on load (`model::terminal_order::upgrade`), so empty in a project read.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    #[deprecated(note = "the order of a plug is on its pins (`SymbolInst::sort_key`, `plugs::move_pin`)")]
     pub order: Vec<String>,
 }
 

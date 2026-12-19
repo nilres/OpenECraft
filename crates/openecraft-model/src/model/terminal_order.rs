@@ -7,12 +7,12 @@
 //! keys.
 
 use crate::model::plugs::PlugData;
-use crate::model::{manual_rank, natural_cmp, sort_manually, StripData, SymbolInst};
+use crate::model::{manual_rank, natural_cmp, sort_manually, Project, StripData, SymbolInst};
 use crate::sort_key;
 use crate::symbols::Func;
 use crate::symlib::Symbols;
 use std::cmp::Ordering;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Sorts `items` in the order of their keys: a keyed one by its key, one without by its
 /// designation among the keyed ones ([`manual_rank`] of the designations in key order), then
@@ -83,7 +83,6 @@ struct Legacy {
 /// the order it was shown in: by the rank of the designation in the order, then designation,
 /// level and schematic order, so that every computer opening the file gives the same keys.
 /// Returns the keys given, by symbol ID.
-#[allow(deprecated)]
 pub fn upgrade<'a>(symbols: &mut [&mut SymbolInst], strips: impl IntoIterator<Item = (&'a String, &'a mut StripData)>, plugs: impl IntoIterator<Item = (&'a String, &'a mut PlugData)>, member: impl Fn(&SymbolInst) -> Option<bool>) -> BTreeMap<u64, String> {
     let mut legacy = Vec::new();
     for (tag, data) in strips.into_iter().filter(|(_, d)| !d.order.is_empty()) {
@@ -108,6 +107,39 @@ pub fn upgrade<'a>(symbols: &mut [&mut SymbolInst], strips: impl IntoIterator<It
         }
     }
     keys
+}
+
+/// Puts the pasted terminals and pins `pasted` (symbol IDs) of the strip or plug `tag` after those
+/// it had, each in its order, when one of them came with a key (else they take their places by
+/// designation, as without an order). Those it had keep their places. Terminals and pins on the
+/// analysed pages, ordered as `strips::terminals` and `plugs::pins` order them.
+pub fn order_pasted(prj: &mut Project, tag: &str, pasted: &BTreeSet<u64>) {
+    let table = prj.symbol_table();
+    let levels = prj.strips.get(tag).map(|d| d.levels.clone()).unwrap_or_default();
+    for terminals in [true, false] {
+        // Page, symbol, designation, level and whether it was pasted.
+        let mut members: Vec<(usize, usize, String, u8, bool)> = Vec::new();
+        for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+            for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == tag && member(&table, s) == Some(terminals)) {
+                let level = if terminals { s.own_level().or_else(|| levels.get(&s.label).copied()).unwrap_or(1).max(1) } else { 0 };
+                members.push((pi, si, s.label.clone(), level, pasted.contains(&s.id)));
+            }
+        }
+        let key = |m: &(usize, usize, String, u8, bool)| prj.pages[m.0].symbols[m.1].sort_key.clone();
+        if members.iter().filter(|m| m.4).all(|m| key(m).is_empty()) {
+            continue;
+        }
+        let (mut new, mut old): (Vec<_>, Vec<_>) = members.into_iter().partition(|m| m.4);
+        for list in [&mut old, &mut new] {
+            sort(list, key, |m| &m.2, |a, b| natural_cmp(&a.2, &b.2).then(a.3.cmp(&b.3)).then((a.0, a.1).cmp(&(b.0, b.1))));
+        }
+        let moved: Vec<bool> = old.iter().chain(&new).map(|m| m.4).collect();
+        let keys: Vec<String> = old.iter().chain(&new).map(key).collect();
+        let order: Vec<(usize, usize)> = old.iter().chain(&new).map(|m| (m.0, m.1)).collect();
+        for ((p, s), k) in order.into_iter().zip(keys_after_move(&keys, &moved)) {
+            prj.pages[p].symbols[s].sort_key = k;
+        }
+    }
 }
 
 /// Gives the symbols of a copy of the pages (a revision, a parked option) the keys `keys` gave

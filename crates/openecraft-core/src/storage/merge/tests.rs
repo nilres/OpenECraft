@@ -299,7 +299,6 @@ fn a_new_identifier_in_a_keyed_level_does_not_make_a_later_move_conflict() {
 }
 
 #[test]
-#[allow(deprecated)]
 fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     use crate::strips::{move_before, terminals};
     let mut base = demo_project();

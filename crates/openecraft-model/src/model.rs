@@ -2447,7 +2447,6 @@ pub struct StripData {
     /// Terminal designations in strip order of an older file or clip: turned into the keys of
     /// the terminals on load ([`terminal_order::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    #[deprecated(note = "the order of a strip is on its terminals (`SymbolInst::sort_key`, `strips::move_before`)")]
     pub order: Vec<String>,
     /// Terminal designation -> jumper (bridge) number; terminals with the same
     /// number are connected.
@@ -4090,7 +4089,6 @@ impl Project {
     /// terminals and pins ([`terminal_order::upgrade`], roadmap 2.21 PR 1); the keys go to the same
     /// symbols in the pages of revisions and parked options, so that a revision still equals the
     /// pages it was made of, and a baseline keys its own.
-    #[allow(deprecated)]
     fn upgrade_terminal_order(&mut self, symbols: &crate::symlib::Symbols) {
         for b in self.baselines.iter_mut() {
             let p = &b.project.0;

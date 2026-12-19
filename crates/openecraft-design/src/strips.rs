@@ -89,24 +89,9 @@ fn sort_terminals(prj: &Project, v: &mut Vec<Terminal>) {
     terminal_order::sort(v, |t| prj.pages[t.page].symbols[t.sym].sort_key.as_str(), |t| &t.label, |a, b| natural_cmp(&a.label, &b.label).then(a.level.cmp(&b.level)).then((a.page, a.sym).cmp(&(b.page, b.sym))));
 }
 
-/// Puts the terminals `pasted` (symbol IDs) of `strip` after the ones it had, in the order they
-/// came with (their keys), when one of them came with a key; else they take their places by
-/// designation, as they did without an order. The terminals it had keep their places.
-pub fn order_pasted(prj: &mut Project, strip: &str, pasted: &std::collections::BTreeSet<u64>) {
-    let (mut new, mut old): (Vec<Terminal>, Vec<Terminal>) = terminals(prj, strip).into_iter().partition(|t| pasted.contains(&t.id));
-    if new.iter().all(|t| prj.pages[t.page].symbols[t.sym].sort_key.is_empty()) {
-        return;
-    }
-    sort_terminals(prj, &mut old);
-    sort_terminals(prj, &mut new);
-    let order: Vec<(usize, usize)> = old.iter().chain(&new).map(|t| (t.page, t.sym)).collect();
-    let moved: Vec<bool> = old.iter().map(|_| false).chain(new.iter().map(|_| true)).collect();
-    store_order(prj, &order, &moved);
-}
-
 /// Gives the symbols `order` (in their new order) the keys after a move of the `moved` ones
 /// ([`terminal_order::keys_after_move`]): a keyed symbol that did not move keeps its key.
-pub(crate) fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
+fn store_order(prj: &mut Project, order: &[(usize, usize)], moved: &[bool]) {
     let keys: Vec<String> = order.iter().map(|&(p, s)| prj.pages[p].symbols[s].sort_key.clone()).collect();
     for (&(p, s), key) in order.iter().zip(terminal_order::keys_after_move(&keys, moved)) {
         prj.pages[p].symbols[s].sort_key = key;
