@@ -238,7 +238,10 @@ impl Clip {
         let mut all: Vec<(bool, &mut SymbolInst)> = self.symbols.iter_mut().map(|s| (true, s)).collect();
         terminal_blocks::upgrade(&mut all, self.strips.iter_mut(), |s| kinds.get(&s.id).copied());
         let all: Vec<&SymbolInst> = self.symbols.iter().collect();
-        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| kinds.get(&s.id) == Some(&true), SymbolInst::terminal_key);
+        // A terminal on the block of another designation is named by its designation alone, as
+        // [`Project::terminal_key`] names it: the base of the block is a symbol of the clip.
+        let base = |s: &SymbolInst| (s.block != 0).then(|| all.iter().find(|b| b.id == s.block && b.id != s.id && b.tag == s.tag)).flatten().map(|b| b.label.as_str());
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| kinds.get(&s.id) == Some(&true), |s| terminal_blocks::key(s, base(s)));
     }
 
     /// Whether the clip holds an order by designations of a strip or plug, or jumpers by number,

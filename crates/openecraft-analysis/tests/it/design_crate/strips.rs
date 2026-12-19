@@ -1345,3 +1345,23 @@ fn a_gap_in_the_levels_and_a_terminal_away_from_its_block_are_reported() {
     let problems = level_problems(&prj, "-X1");
     assert!(problems.iter().any(|p| p == "-X1: terminal 3 does not stand next to its block 1"), "{problems:?}");
 }
+
+#[test]
+fn a_jumper_of_a_terminal_parked_in_an_option_is_kept_and_is_no_loose_end() {
+    let mut prj = demo_project();
+    let three = terminals(&prj, "-X1").into_iter().find(|t| t.key == "3").unwrap().id;
+    prj.model_options.options.push(openecraft_core::options::ModelOption { name: "A".into(), active: true, ..Default::default() });
+    openecraft_core::options::assign(&mut prj, "A", &[three]).unwrap();
+    openecraft_core::options::set_active(&mut prj, "A", false).unwrap();
+    // An older file: 2 and 3 on jumper 5 by number, 3 parked in the option.
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.jumpers.insert("2".into(), 5);
+    data.jumpers.insert("3".into(), 5);
+    prj.normalize();
+    let two = terminals(&prj, "-X1").into_iter().find(|t| t.key == "2").unwrap().id;
+    let links = &prj.strips["-X1"].links;
+    assert!(links.len() == 1 && links[0].joins(two, three), "{links:?}");
+    assert!(link_problems(&prj, "-X1").is_empty(), "{:?}", link_problems(&prj, "-X1"));
+    openecraft_core::options::set_active(&mut prj, "A", true).unwrap();
+    assert_eq!(numbers(&prj), [("2".to_string(), 1), ("3".to_string(), 1)]);
+}
