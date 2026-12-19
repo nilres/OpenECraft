@@ -1,6 +1,7 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – openecraft-core: project model, checks, reports, exports. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas
@@ -53,6 +54,7 @@ A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	
 A let line is a variable, not an element	Eine let-Zeile ist eine Variable, kein Element	Une ligne let est une variable, pas un élément	Una línea let es una variable, no un elemento
 A letter code has the letters A to Z only: {}	Ein Kennbuchstabe besteht nur aus den Buchstaben A bis Z: {}	Un code lettre ne contient que les lettres A à Z : {}	Un código de letras solo tiene las letras de la A a la Z: {}
 A level is at least {} mm high	Eine Ebene ist mindestens {} mm hoch	Un niveau a au moins {} mm de haut	Un nivel tiene al menos {} mm de altura
+A level of the view does not group this kind of object	Eine Ebene der Ansicht gruppiert diese Art von Objekten nicht	Un niveau de la vue ne regroupe pas ce type d'objet	Un nivel de la vista no agrupa este tipo de objeto
 A level, a sort and an input of a view need a format	Eine Ebene, eine Sortierung und eine Eingabe einer Ansicht brauchen ein Format	Un niveau, un tri et une entrée d'une vue ont besoin d'un format	Un nivel, una ordenación y una entrada de una vista necesitan un formato
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Ein Grenzwert der Blendungsbewertung liegt zwischen 10 und 40; 0 nimmt den der Nutzung	Une limite de l'indice d'éblouissement se situe entre 10 et 40 ; 0 prend celle de l'usage	Un límite del índice de deslumbramiento está entre 10 y 40; 0 toma el del uso
 A line type needs a name	Ein Linientyp braucht einen Namen	Un type de trait doit avoir un nom	Un tipo de línea necesita un nombre
@@ -1793,6 +1795,8 @@ Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht m
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
 Page {}: pages of the panel layout and of buildings stay in their project	Seite {}: Seiten des Aufbauplans und der Gebäude bleiben in ihrem Projekt	Page {} : les pages d'implantation et des bâtiments restent dans leur projet	Página {}: las páginas de montaje y de edificios permanecen en su proyecto
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
+Pages by section	Seiten nach Abschnitt	Pages par section	Páginas por sección
+Pages by structure	Seiten nach Struktur	Pages par structure	Páginas por estructura
 Pages in section	Seiten im Abschnitt	Pages de la section	Páginas de la sección
 Pages of subproject {} cannot be taken out again	Seiten des Teilprojekts {} können nicht erneut ausgelagert werden	Les pages du sous-projet {} ne peuvent pas être extraites à nouveau	Las páginas del subproyecto {} no se pueden extraer de nuevo
 Panel 1	Feld 1	Panneau 1	Panel 1
@@ -2216,6 +2220,7 @@ Scenario step	Schritt des Szenarios	Étape du scénario	Paso del escenario
 Schematic (multi-line)	Schaltplan (mehrpolig)	Schéma (multifilaire)	Esquema (multifilar)
 Schematic A4 portrait	Schaltplan A4 hoch	Schéma A4 portrait	Esquema A4 vertical
 Screen fabric, 5 % open	Screen-Gewebe, 5 % offen	Toile screen, 5 % d'ouverture	Tejido screen, 5 % de apertura
+Search direction of strip and tag adoption	Suchrichtung der Übernahme von Klemmenleiste und Kennzeichen	Sens de recherche de la reprise du bornier et du repère	Dirección de búsqueda de la adopción de regleta y identificador
 Second	Sekunde	Seconde	Segundo
 Second end only	Nur zweites Ende	Seconde extrémité seulement	Solo el segundo extremo
 Secondary voltage	Sekundärspannung	Tension secondaire	Tensión secundaria

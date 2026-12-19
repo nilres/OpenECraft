@@ -3080,8 +3080,9 @@ fn a_snapshot_read_back_equals_the_project_at_release() {
     let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
     assert!(loaded.changed.is_empty(), "{:?}", loaded.changed);
     same_revisions(&loaded.project, &prj);
-    // The snapshot of the baseline gives the files of the project at release.
-    let id = &loaded.project.baselines[0].snapshot;
+    // The snapshot of the released revision, which is the one of its baseline, gives the files of
+    // the project at release.
+    let id = &loaded.project.revisions[0].snapshot;
     let files = snapshots::files(id, &|name| mem.read(&dir.join(name)).ok()).unwrap();
     let read = read_files(storage::INDEX, &files).unwrap();
     assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.baselines[0].project.0).unwrap());
@@ -3157,6 +3158,8 @@ fn every_example_opens_with_the_revisions_and_baselines_it_was_saved_with() {
         let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
         assert!(loaded.changed.is_empty(), "{}: {:?}", example.key, loaded.changed);
         same_revisions(&loaded.project, &prj);
+        // The pages of a revision read from the project of its release are the pages released.
+        assert_eq!(crate::revision::pending(&loaded.project), crate::revision::pending(&prj), "{}", example.key);
     }
 }
 

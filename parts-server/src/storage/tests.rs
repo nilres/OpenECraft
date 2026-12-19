@@ -11,6 +11,12 @@ fn part(number: &str) -> Part {
     Part { number: number.into(), description: format!("Test {number}"), ..Default::default() }
 }
 
+/// A JSON file store without the bundled catalogs that `Store::open` installs into a new
+/// file: their many saves of the whole file take most of a minute on Windows.
+fn json_file_store(path: &std::path::Path) -> Store {
+    Store::with_backend(Box::new(JsonBackend::open(path).unwrap()), default_catalog()).unwrap()
+}
+
 /// The same store rules on both backends.
 fn stores() -> Vec<Store> {
     vec![
@@ -465,11 +471,12 @@ fn libraries_are_stored_by_name() {
     // The JSON file keeps them.
     let path = temp_file("libraries.json");
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    let mut store = Store::open(StorageKind::Json, &path).unwrap();
+    let mut store = json_file_store(&path);
     store.put_library("forms", r#"{"frames":[]}"#.into()).unwrap();
     drop(store);
-    let store = Store::open(StorageKind::Json, &path).unwrap();
+    let store = json_file_store(&path);
     assert_eq!(store.library("forms").unwrap().as_deref(), Some(r#"{"frames":[]}"#));
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
 #[test]
@@ -502,10 +509,10 @@ fn submissions_round_trip() {
     // The JSON file keeps them.
     let path = temp_file("submissions.json");
     std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-    let mut store = Store::open(StorageKind::Json, &path).unwrap();
+    let mut store = json_file_store(&path);
     store.put_submission(Submission { id: "s".into(), user: "ann".into(), ..Default::default() }).unwrap();
     drop(store);
-    let store = Store::open(StorageKind::Json, &path).unwrap();
+    let store = json_file_store(&path);
     assert_eq!(store.submissions().unwrap().len(), 1);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }

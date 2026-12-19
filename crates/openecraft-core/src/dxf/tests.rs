@@ -378,3 +378,47 @@ fn a_shape_with_its_own_line_type_is_not_dashed_by_a_dashed_layer() {
     let table = &dxf[dxf.find("USER_HIDDEN").unwrap()..];
     assert!(table[..table.find("\n0\nENDTAB").unwrap()].contains("6\nDASHED"), "{dxf}");
 }
+
+#[test]
+fn wires_carry_the_colours_of_their_colour_attribute() {
+    let mut prj = crate::model::Project { wire_colors: true, ..Default::default() };
+    for (y, color) in [(40.0, "BU"), (80.0, "GNYE")] {
+        let id = prj.new_id();
+        prj.pages[0].wires.push(crate::model::Wire { id, a: P { x: 20.0, y }, b: P { x: 80.0, y }, color: color.into(), ..Default::default() });
+    }
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let entities: Vec<&str> = dxf.split("\n0\n").filter(|e| !e.starts_with("LAYER\n")).collect();
+    let with = |[r, g, b]: [u8; 3]| -> Vec<&str> {
+        let code = format!("\n420\n{}\n", (r as u32) << 16 | (g as u32) << 8 | b as u32);
+        entities.iter().copied().filter(|e| e.contains(&code)).collect()
+    };
+    let [blue] = crate::potentials::color_parts("BU")[..] else { panic!("one colour") };
+    assert_eq!(with(blue).len(), 1, "{dxf}");
+    assert!(with(blue)[0].contains(&format!("\n62\n{}\n", crate::graphics::aci_of(blue))));
+    // Green-yellow: the yellow dashed over the green.
+    let [green, yellow] = crate::potentials::color_parts("GNYE")[..] else { panic!("two colours") };
+    assert_eq!(with(green).len(), 1, "{dxf}");
+    assert!(with(yellow).iter().any(|e| e.contains("\n6\nDASHED\n")), "{dxf}");
+    // Without the colours on, the wires take the colour of their layer.
+    prj.wire_colors = false;
+    assert!(!pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false).contains("\n420\n"));
+}
+
+#[test]
+fn an_example_without_a_colouring_revision_style_keeps_its_wire_colours() {
+    let prj = crate::sample::EXAMPLES.iter().find(|e| e.level == 3).map(|e| (e.build)()).unwrap();
+    let pages: Vec<usize> = (0..prj.pages.len()).collect();
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &pages, false);
+    assert!(dxf.split("\n0\n").any(|e| !e.starts_with("LAYER\n") && e.contains("\n420\n")));
+}
+
+#[test]
+fn black_wires_take_the_line_colour_of_the_background() {
+    let mut prj = crate::model::Project { wire_colors: true, ..Default::default() };
+    let id = prj.new_id();
+    prj.pages[0].wires.push(crate::model::Wire { id, a: P { x: 20.0, y: 40.0 }, b: P { x: 80.0, y: 40.0 }, color: "BK".into(), ..Default::default() });
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let wires: Vec<&str> = dxf.split("\n0\n").filter(|e| e.starts_with("LINE\n") && e.contains("\n62\n")).collect();
+    assert_eq!(wires.len(), 1, "{dxf}");
+    assert!(wires[0].contains("\n62\n7\n") && !wires[0].contains("\n420\n"), "{}", wires[0]);
+}

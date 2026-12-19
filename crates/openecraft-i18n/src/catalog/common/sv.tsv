@@ -1,7 +1,6 @@
 # English<TAB>Svenska – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alla)
 (no entries)	(inga poster)
-(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
 (none)	(ingen)
 (optional)	(valfritt)
