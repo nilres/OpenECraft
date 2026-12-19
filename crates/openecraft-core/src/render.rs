@@ -42,9 +42,13 @@ fn field_name(kind: FieldKind) -> String {
 }
 
 
+/// Width of a letter of a report table in text heights: wider than [`text::LETTER`] (on screen
+/// letters are wider), so that no line runs into the next column.
+const CELL_LETTER: f32 = 0.576 * crate::text_height::EM;
+
 /// Estimated width of a text.
 fn text_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.62
+    text::est_width(text, size)
 }
 
 /// The page and the symbol a cross reference leads to (0: only the page is known).
@@ -79,6 +83,7 @@ mod potential;
 pub mod bar_drawing;
 pub mod readability;
 mod report_graphics;
+pub mod revision_marks;
 
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};
@@ -169,9 +174,17 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
         PageKind::Document => crate::document::draw(d, &frame, g.document()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
-    draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    // The items changed since the last revision as the revision style marks them.
+    let marks = if opts.hide_revision_marks { Default::default() } else { revision_marks::item_marks(&prj.revision_style(), an, page_i) };
+    if marks.is_empty() {
+        draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    } else {
+        let mut marked = revision_marks::Restyled::new(d, &marks, prj);
+        draw_sheet_drawn(&mut marked, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    }
     if !opts.hide_revision_marks {
-        draw_revision_marks(d, prj, an, page_i);
+        revision_marks::draw_deleted_and_clouds(d, prj, idx, an, page_i, opts);
+        revision_marks::draw_markers(d, prj, an, page_i);
     }
     if opts.review {
         crate::review::draw(d, prj, page_i, opts.review_selected);
@@ -197,7 +210,7 @@ pub fn draw_sheet(d: &mut dyn Draw, prj: &Project, idx: &Index, nets: (&netlist:
     if opts.hide_drawing {
         return draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, None);
     }
-    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)));
+    prj.pages[page_i].with_graphics(|g| draw_sheet_drawn(d, prj, idx, nets, page_i, opts, labels, Some(g)))
 }
 
 /// [`draw_sheet`] with the drawn fields `g` of the page, none when [`Opts::hide_drawing`] leaves
@@ -348,25 +361,6 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, &shown);
         d.link_url(b.min, b.max, &t.link);
-    }
-}
-
-/// Triangle with the upcoming revision index at every item changed since the last
-/// revision (at the title block for changed page properties / new pages).
-fn draw_revision_marks(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usize) {
-    let Some(pc) = an.changes.iter().find(|c| c.page == Some(page_i)) else { return };
-    let name = crate::revision::next_name(prj);
-    let mut done: Vec<(i64, i64)> = Vec::new();
-    for c in &pc.changes {
-        let at = if c.what == "Page" { p(203.0, 262.0) } else { c.pos + p(3.5, -3.5) };
-        // One mark per spot (e.g. a moved wire split into several).
-        if done.contains(&at.key()) {
-            continue;
-        }
-        done.push(at.key());
-        let ink = Ink::Highlight;
-        d.poly(&[at + p(0.0, -2.4), at + p(2.2, 1.4), at + p(-2.2, 1.4)], true, 0.2, ink, false);
-        d.text(at + p(0.0, 0.3), &name, 1.5, Anchor::Center, VAnchor::Middle, ink);
     }
 }
 
@@ -914,7 +908,9 @@ fn draw_prims_resolved(d: &mut dyn Draw, prims: &[Prim], s: &SymbolInst, ink: In
             }
             Prim::Text { pos, text, size, anchor, angle, color } => {
                 let text_ink = own(color, text_ink);
+                d.graphic(true);
                 draw_symbol_text(d, s, *pos, text, &TextStyle::plain(*size, *anchor, VAnchor::Middle), *angle, text_ink, &graphics);
+                d.graphic(false);
             }
             Prim::Field { kind, pos, size, anchor, angle } => {
                 let name = match kind {
@@ -1006,7 +1002,7 @@ fn draw_symbol_text(d: &mut dyn Draw, s: &SymbolInst, pos: P, text: &str, plain:
         let style = symbol_text_style(s, *plain, angle);
         let (sin, cos) = angle.to_radians().sin_cos();
         for (i, line) in text.lines().enumerate() {
-            let offset = p(sin, cos) * (i as f32 * style.size * 1.25);
+            let offset = p(sin, cos) * (i as f32 * style.size * text::LINE);
             d.styled_text(tf(pos + offset), line, &style, ink);
         }
     } else {
@@ -1492,7 +1488,7 @@ pub fn pin_label_at(def: &SymbolDef, s: &SymbolInst, i: usize) -> (P, Anchor, VA
 pub fn pin_label_bounds(def: &SymbolDef, s: &SymbolInst) -> Option<R> {
     let label = s.pins.first().filter(|l| !l.is_empty() && def.show_pin_labels && !def.pins.is_empty())?;
     let (q, h, v) = pin_label_at(def, s, 0);
-    let (w, ht) = (label.chars().count().max(1) as f32 * SMALL_SIZE * 0.62, SMALL_SIZE * 1.25);
+    let (w, ht) = (text::est_width(label, SMALL_SIZE), SMALL_SIZE * crate::text_height::EM);
     let x0 = match h {
         Anchor::Left => q.x,
         Anchor::Center => q.x - w / 2.0,
@@ -1708,7 +1704,7 @@ pub fn props_bounds(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&S
         .map(|(pp, pl)| match pl {
             Some(pl) => pl.bounds,
             None => {
-                let w = 3.0 * pp.size * 0.62;
+                let w = 3.0 * pp.size * text::LETTER;
                 let q = s.pos + pp.offset;
                 let x0 = match pp.anchor {
                     Anchor::Left => q.x,
@@ -1987,7 +1983,7 @@ fn draw_contact_image(d: &mut dyn Draw, prj: &Project, export: bool, at: Option<
                 link_text(d, p(rx, c.y), r, size, Anchor::Left, *page);
                 d.layer(None);
             }
-            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size * 0.9, Anchor::Left, VAnchor::Middle, Ink::FrameText),
+            None => arranged_text(d, prj, export, at, p(rx, c.y), "reserve", size, Anchor::Left, VAnchor::Middle, Ink::FrameText),
         }
     }
 }
@@ -2266,7 +2262,7 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     let size = if t.text_size > 0.0 { t.text_size.min(row_h * 0.8) } else { 2.2 * row_h / 5.0 };
     let mut y = table_top;
     // Headers wrapped at their words (two lines at most) when their column is too narrow.
-    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * 0.72)) as usize).max(2), 2)).collect();
+    let heads: Vec<Vec<String>> = t.headers.iter().enumerate().map(|(i, h)| wrap_cell(h, (((xs[i + 1] - xs[i] - 1.8) / (2.4 * CELL_LETTER)) as usize).max(2), 2)).collect();
     let head_lines = heads.iter().map(Vec::len).max().unwrap_or(1).max(1);
     let head_h = 5.0 + 2.8 * (head_lines - 1) as f32;
     for (i, lines) in heads.iter().enumerate() {
@@ -2279,15 +2275,15 @@ fn draw_report(d: &mut dyn Draw, t: &crate::report_blocks::PageTable, frame: &cr
     // Indent of each level of the tree column and the room of its symbol.
     const INDENT: f32 = 3.2;
     let text_x = |i: usize, depth: u8| xs[i] + 1.2 + if t.tree == Some(i) { depth as f32 * INDENT + if depth > 0 { 0.6 } else { 0.0 } } else { 0.0 };
-    // A character is about 0.62 of the size wide (`text_width`), on screen wider; more, so that
+    // A character is about half an em wide (`text_width`), on screen wider; more, so that
     // no line runs into the next column.
-    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * 0.72)) as usize).max(2);
+    let chars = |i: usize, depth: u8| (((xs[i + 1] - text_x(i, depth) - 0.6) / (size * CELL_LETTER)) as usize).max(2);
     // Every cell wrapped at its words (at most three lines); rows as high as their
     // highest cell, all of them lower if the page would overflow.
     let depth_of = |ri: usize| t.depth.get(ri).copied().unwrap_or(0);
     let wrapped: Vec<Vec<Vec<String>>> =
         t.rows.iter().enumerate().map(|(ri, row)| (0..t.headers.len()).map(|i| wrap_cell(row.get(i).map(String::as_str).unwrap_or(""), chars(i, depth_of(ri)), 3)).collect()).collect();
-    let line_h = size * 1.25;
+    let line_h = size * text::LINE;
     let heights: Vec<f32> = wrapped.iter().map(|cells| row_h + line_h * (cells.iter().map(Vec::len).max().unwrap_or(1).max(1) - 1) as f32).collect();
     let room = area.max.y - y - 17.0 - if t.totals.is_empty() { 0.0 } else { row_h };
     let scale = (room / heights.iter().sum::<f32>().max(0.01)).min(1.0);
@@ -2484,7 +2480,7 @@ fn draw_lineup(d: &mut dyn Draw, boxes: &[crate::report_blocks::LineupBox], orig
             d.rect(a, c, 0.25, Ink::Line, false);
         }
         if !b.label.is_empty() {
-            let size = (w * 0.8 / (b.label.chars().count() as f32 * 0.62)).min(2.5);
+            let size = (w * 0.8 / (b.label.chars().count() as f32 * text::LETTER)).min(2.5);
             if size >= 0.8 {
                 d.text(p(x + w / 2.0, y0 + 5.0), &b.label, size, Anchor::Center, VAnchor::Middle, Ink::Text);
             }

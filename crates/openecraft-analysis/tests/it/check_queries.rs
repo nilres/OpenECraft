@@ -374,3 +374,26 @@ fn readability_reads_the_layers_the_pages_are_printed_with() {
     prj.layers[0].print = true;
     assert_eq!(ask(&mut cache, &check, &prj).len(), 1);
 }
+
+#[test]
+fn readability_runs_again_when_a_limit_changes_at_any_level() {
+    use openecraft_core::geom::P;
+    use openecraft_core::model::TextItem;
+    use openecraft_core::settings::{self, Levels, MIN_TEXT_HEIGHT};
+    let check = declared("readability");
+    let mut prj = Project::default();
+    prj.pages[0].texts.push(TextItem { id: 2, pos: P { x: 150.0, y: 200.0 }, text: "Note".into(), size: 2.0, ..Default::default() });
+    let mut cache = QueryDb::default();
+    let mut found = |prj: &Project, user: &str| {
+        let user = if user.is_empty() { Default::default() } else { [(MIN_TEXT_HEIGHT.to_string(), user.to_string())].into() };
+        settings::with_levels(Levels { user, ..Default::default() }, || ask(&mut cache, &check, prj).len())
+    };
+    assert_eq!(found(&prj, ""), 0);
+    // The settings of this computer are no part of the project.
+    assert_eq!(found(&prj, "2.5"), 1);
+    assert_eq!(found(&prj, ""), 0);
+    settings::set(&mut prj, MIN_TEXT_HEIGHT, "3").unwrap();
+    assert_eq!(found(&prj, ""), 1);
+    settings::reset(&mut prj, MIN_TEXT_HEIGHT).unwrap();
+    assert_eq!(found(&prj, ""), 0);
+}

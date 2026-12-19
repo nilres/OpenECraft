@@ -1055,7 +1055,6 @@ Favorite	Favorito
 Favorites (JSON)	Favoritos (JSON)
 Field	Campo
 Field (name, description, company, creator, date, revision) or project property	Campo (name, description, company, creator, date, revision) ou propriedade de projeto
-Field cables	Cabos de campo
 Field length	Comprimento do campo
 Field of luminaires	Campo de luminárias
 Field widths and rows of meter and distribution cabinets	Colunas e fileiras dos quadros de medidores e de distribuição
@@ -1415,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Manter subpáginas (3.a, 3.1) com
 Keep the degree of protection	Manter o grau de proteção
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Manter a chave no armazenamento de credenciais do sistema; caso contrário, ela vale até o editor fechar
 Keep the luminaires on the ceiling	Manter as luminárias no teto
+Keep the values	Manter os valores
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Kept changes	Alterações guardadas
@@ -1682,6 +1682,8 @@ Name the inspector in the report data first.	Indique primeiro o inspetor nos dad
 Name, parameters, formulas and page conditions of the project as a template	Nome, parâmetros, fórmulas e condições de página do projeto como modelo
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Nome; tipo de dados; endereço lógico; comentário – para ferramentas de programação de CLP
 Named copy of this form, for report blocks	Cópia nomeada deste formulário, para blocos de relatório
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomes: letter (letras de identificação), n (contador), page, column e row (onde o dispositivo é colocado), unidos com &; pad_digits(page, 2) escreve a página 9 como 09. Sem n, um segundo dispositivo no mesmo lugar recebe .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomes: letter (letras de identificação), n (contador), page, column e row (onde está a função principal), unidos com &
 Navigators	Navegadores
 Neutral exchange file…	Arquivo de intercâmbio neutro…
 New	Novo
@@ -2133,7 +2135,6 @@ Placed: not connected to the mains, so not into the schematic	Colocado: não lig
 Placeholders	Espaços reservados
 Placeholders are filled, e.g. a link with {project} and {page}	Os marcadores são preenchidos, p. ex. um link com {project} e {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Espaços reservados como {MOTOR} em identificadores, textos e textos de função são preenchidos ao inserir.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Espaços reservados: {letter} letra de identificação, {n} contador, {page} página, {column} / {row} onde está a função principal
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Espaços reservados: {n} contador (contado por valor do restante), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Sem {n}, conexões com o mesmo texto compartilham o número.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Espaços reservados: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Esquemas de posicionamento
@@ -2552,6 +2553,8 @@ Saving the project access…	Salvando o acesso ao projeto…
 Saving the properties of {}…	Salvando as propriedades de {}…
 Saving to the project server…	Salvando no servidor de projetos…
 Scale 1 :	Escala 1 :
+Scale and round to 0.1 mm	Escalar e arredondar para 0,1 mm
+Scale to keep the printed height	Escalar para manter a altura impressa
 Schematic crosshair	Mira do esquema elétrico
 Scheme	Esquema
 Scheme name	Nome do esquema
@@ -3174,6 +3177,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Esta página no estado simulado (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Esta pasta de projeto parece uma cópia de {}. Dar a ela um novo ID de projeto?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Este projeto é o subprojeto {} de {} (retirado {}). Salve-o e insira-o no projeto principal quando o trabalho estiver concluído.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Este projeto foi criado antes de os tamanhos dos textos serem alturas das maiúsculas (ISO 3098): os seus textos agora são impressos cerca de 11 % maiores. O que acontece com os seus tamanhos de texto?
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
@@ -3524,6 +3528,7 @@ not translated into {}	não traduzido para {}
 only here: taking over removes it	somente aqui: aplicar o remove
 only there: taking over adds it	somente lá: aplicar o adiciona
 own class	classe própria
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) escreve a página 9 como 09, pad(n, 3) o contador com três dígitos.
 part number	número da peça
 part {} not found	peça {} não encontrada
 per designation (&EFS/1 and &EMA/1)	por designação (&EFS/1 e &EMA/1)

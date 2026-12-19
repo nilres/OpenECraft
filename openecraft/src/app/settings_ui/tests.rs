@@ -409,7 +409,7 @@ fn the_import_page_shows_the_settings_of_3d_data_with_a_text_for_every_choice() 
     WRITTEN.with(|w| w.borrow_mut().clear());
     app.settings.writer = record_setting;
     app.settings.open_at(Node::Import);
-    with_levels(user_levels(&[(IMPORT_UP_AXIS, "y")]), || ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas());
+    with_levels(user_levels(&[(IMPORT_UP_AXIS, "z")]), || ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas());
     assert_eq!(app.settings.node, Node::Import);
     assert!(WRITTEN.with(|w| w.borrow().is_empty()), "showing the page writes nothing");
 }

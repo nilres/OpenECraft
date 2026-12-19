@@ -796,6 +796,12 @@ fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
     let req = sent.lock().unwrap()[0].clone();
     assert_eq!(req["objects"], json!({ "created": { "symbol": [placed["id"]] } }), "{req}");
     assert_eq!(req["pages"], json!([]), "no areas asked for");
+    // Its undo deletes the symbol: nothing for a subscriber to created ones.
+    let told = crate::Told::at(&h);
+    assert_eq!(h.undo(&mut prj), None);
+    assert_eq!(p.change_event(&h, told).unwrap().objects["deleted"]["symbol"], vec![placed["id"].as_u64().unwrap()]);
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert_eq!(sent.lock().unwrap().len(), 1);
     // A misspelled kind refuses the plugin.
     let err = Plugins::default().add(&plugin(json!([{ "event": "changed", "objects": ["symbols"] }]), sent), Origin::External("events".into())).unwrap_err();
     assert!(err.contains("symbols"), "{err}");
@@ -1237,6 +1243,31 @@ fn a_plugin_lists_reports_for_the_project_asked_about_beside_its_fixed_ones() {
     assert_eq!(crate::params::text(&p.report_of(&prj, "fixed").unwrap().title), "Fixed", "the fixed report wins");
     prj.info.name = "broken".into();
     assert_eq!(names(&prj), ["fixed"], "a plugin that fails to list them lists none");
+}
+
+#[test]
+fn report_blocks_take_the_reports_a_plugin_offers_for_the_project_while_it_is_on() {
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&project_reporter(), Origin::External("per_project".into())).unwrap();
+    let mut prj = demo_project();
+    prj.info.name = "line".into();
+    let run = |p: &Plugins, prj: &mut Project, name: &str, args: Value| p.run(p.command(name).unwrap(), prj, args.as_object().unwrap());
+    let block = run(&p, &mut prj, "set_report_block", json!({ "name": "Line", "kind": "of_line" })).unwrap();
+    assert_eq!(block["kind"], "of_line");
+    let scheme = run(&p, &mut prj, "set_report_scheme", json!({ "name": "Own", "kind": "of_line", "form": { "columns": ["Report", "Nope"] } })).unwrap();
+    assert_eq!(scheme["unknown_columns"], json!(["Nope"]), "the columns of the plugin's table are known");
+    let pages = |prj: &Project| prj.pages.iter().filter(|pg| pg.report.as_ref().is_some_and(|r| r.block == "Line")).count();
+    for args in [json!({ "name": "Line" }), json!({})] {
+        let done = run(&p, &mut prj, "generate_report_blocks", args).unwrap();
+        assert!(pages(&prj) > 0);
+        assert_eq!(done["pages"], pages(&prj));
+    }
+    // Without the plugin its report is unknown, and the block keeps the pages it has.
+    p.set_enabled("per_project", false);
+    let before = prj.clone();
+    assert_eq!(run(&p, &mut prj, "set_report_block", json!({ "name": "B", "kind": "of_line" })).unwrap_err(), "Unknown report: of_line");
+    run(&p, &mut prj, "generate_report_blocks", json!({})).unwrap();
+    assert!(prj == before);
 }
 
 /// A folder whose graphics files cannot be read.

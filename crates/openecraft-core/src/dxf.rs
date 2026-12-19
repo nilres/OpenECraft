@@ -228,7 +228,7 @@ pub fn exported_layers(prj: &Project) -> HashMap<String, String> {
 /// alignment: the others place it by that.
 fn text_start(pos: P, text: &str, st: &TextStyle) -> P {
     let width = st.width * if st.font == crate::model::PropFont::Mono {
-        text.chars().count() as f32 * 0.75 * st.size
+        text.chars().count() as f32 * 0.6 * crate::text_height::em(st.size, crate::text_height::COURIER_CAP)
     } else {
         crate::text::drawn_width(text, st.size, false)
     };
@@ -286,6 +286,14 @@ impl DxfDraw {
         let solid_on_dashed = !dashed && matches!(kind, "LINE" | "POLYLINE" | "CIRCLE") && self.dashed_layers.contains(&name);
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n");
+        // A colour of its own (a coloured wire, a revision mark): the nearest colour index and the true colour.
+        // Black only as index 7, which CAD programs show in the line colour of their background.
+        if let Ink::Color(rgb @ [r, g, b]) = ink {
+            match crate::graphics::aci_of(rgb) {
+                7 => out.push_str("62\n7\n"),
+                aci => { let _ = write!(out, "62\n{aci}\n420\n{}\n", (r as u32) << 16 | (g as u32) << 8 | b as u32); }
+            }
+        }
         if dashed {
             out.push_str("6\nDASHED\n");
         } else if solid_on_dashed {
@@ -314,7 +322,7 @@ impl DxfDraw {
         let angle = st.angle + turn;
         let out = self.target();
         let style = if st.font == crate::model::PropFont::Mono { "MONO" } else { TEXT_STYLE };
-        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * 0.9 * k, shown);
+        let _ = write!(out, "40\n{:.3}\n1\n{}\n7\n{style}\n", st.size * crate::render::CAP_HEIGHT * k, shown);
         if let Some((tag, flags)) = attribute {
             if kind == "ATTDEF" {
                 let _ = write!(out, "3\n{tag}\n");

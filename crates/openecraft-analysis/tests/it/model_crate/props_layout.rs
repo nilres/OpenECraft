@@ -42,7 +42,7 @@ fn laid_out(prj: &Project) -> Vec<Placed> {
     layout(prj, 0, &prj.pages[0].symbols[0], None).into_iter().flatten().collect()
 }
 
-const PLAIN: &str = r##"<text x="30.00" y="40.70" font-size="2.50" text-anchor="start" fill="#000">Main contactor</text>"##;
+const PLAIN: &str = r##"<text x="30.00" y="40.78" font-size="2.79" text-anchor="start" fill="#000">Main contactor</text>"##;
 
 #[test]
 fn a_file_without_the_settings_loads_and_draws_as_before() {
@@ -78,7 +78,8 @@ fn the_settings_are_saved_and_read_again() {
 fn font_draws_the_mono_family() {
     assert_eq!(one(|_| {}), vec![PLAIN.to_string()]);
     let mono = one(|pp| pp.text.font = PropFont::Mono);
-    assert!(mono[0].contains("font-family=\"monospace\""), "{mono:?}");
+    // Courier New: capitals 1170/2048 em, so the em of a 2 mm text is 3.5 mm.
+    assert!(mono[0].contains("font-family=\"Courier New, Courier, monospace\"") && mono[0].contains("font-size=\"3.50\""), "{mono:?}");
 }
 
 #[test]
@@ -158,10 +159,10 @@ fn the_vertical_alignment_moves_the_text_against_its_position() {
         let at = t[0].find("y=\"").unwrap() + 3;
         t[0][at..].split('"').next().unwrap().parse::<f32>().unwrap()
     };
-    assert_eq!(y(PropVAlign::Middle), 40.7);
-    assert_eq!(y(PropVAlign::Top), 42.1);
+    assert_eq!(y(PropVAlign::Middle), 40.78);
+    assert_eq!(y(PropVAlign::Top), 42.18);
     assert_eq!(y(PropVAlign::Baseline), 40.0);
-    assert_eq!(y(PropVAlign::Bottom), 39.3);
+    assert_eq!(y(PropVAlign::Bottom), 39.38);
 }
 
 #[test]
@@ -320,7 +321,7 @@ fn shrinking_makes_the_text_fit_the_box() {
     assert_eq!(l.lines.len(), 1);
     assert!(l.bounds.width() <= 10.0 + 1e-3);
     let drawn = texts(&prj, "Main");
-    assert!(drawn[0].contains(&format!("font-size=\"{:.2}\"", narrow * 1.25)), "{drawn:?}");
+    assert!(drawn[0].contains(&format!("font-size=\"{:.2}\"", openecraft_core::text_height::em(narrow, openecraft_core::text_height::ARIAL_CAP))), "{drawn:?}");
 }
 
 // ------------------------------------------------------------- value and unit

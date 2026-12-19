@@ -369,7 +369,7 @@ fn the_terminal_commands_make_typed_steps_that_undo() {
     step(&p, &jumpered, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "wire" }), true, &[]);
     step(&p, &prj, "set_strip", json!({ "strip": "-X1", "spares": 2, "order": "3,1,2,PE", "automatic_accessories": false }), true, &[]);
     let mut shuffled = prj.clone();
-    shuffled.strips.entry("-X1".into()).or_default().order = vec!["3".into(), "1".into(), "2".into(), "PE".into()];
+    openecraft_core::strips::set_order(&mut shuffled, "-X1", &["3", "1", "2", "PE"].map(String::from));
     step(&p, &shuffled, "renumber_strip", json!({ "strip": "-X1" }), true, &[]);
     step(&p, &prj, "move_terminal", json!({ "strip": "-X1", "terminal": "3", "before": "1" }), true, &[]);
 }

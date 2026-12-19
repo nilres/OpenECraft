@@ -1,7 +1,6 @@
 # English<TAB>Čeština – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(vše)
 (no entries)	(žádné položky)
-(no part)	(bez artiklu)
 (no structure)	(bez struktury)
 (none)	(žádný)
 (optional)	(volitelné)
@@ -233,6 +232,7 @@ Face	Plocha
 Failed	Selhalo
 Fastening	Upevnění
 Favorites	Oblíbené
+Field cables	Polní kabely
 Field wiring	Polní kabeláž
 File	Soubor
 Files	Soubory
@@ -415,11 +415,9 @@ NC contact	Rozpínací kontakt
 NO contact	Spínací kontakt
 Name	Název
 Name (default: the name of the file)	Název (výchozí: název souboru)
-Name of the block	Název bloku
 Name of the copy	Název kopie
 Name of the plot, e.g. the cadastral parcel	Název pozemku, např. katastrální parcela
 Name of the point, e.g. a survey point	Název bodu, např. geodetický bod
-Name of the scheme	Název schématu
 Name of the template	Název šablony
 Net	Síť
 Never	Nikdy
@@ -839,7 +837,6 @@ The reference drawing {} has no linked file	Referenční výkres {} nemá propoj
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Vztažný bod pozemku nemá zeměpisnou šířku a délku: slunce nelze umístit
 The required values are not reached	Požadované hodnoty nejsou dosaženy
 The required values are reached	Požadované hodnoty jsou dosaženy
-The scheme names columns the report does not have: {}	Schéma uvádí sloupce, které výkaz nemá: {}
 The scheme needs a name	Schéma potřebuje název
 The sign-in was cancelled	Přihlášení bylo zrušeno
 The template has no parameter {}	Šablona nemá parametr {}
@@ -883,7 +880,6 @@ Unknown option {}	Neznámá volba {}
 Unknown parameter: {}	Neznámý parametr: {}
 Unknown part: {}	Neznámý artikl: {}
 Unknown property: {}	Neznámá vlastnost: {}
-Unknown report scheme: {}	Neznámé schéma výkazu: {}
 Unknown report step: {}	Neznámý krok výkazu: {}
 Unknown report: {}	Neznámý výkaz: {}
 Unknown scheme: {}	Neznámé schéma: {}
@@ -892,6 +888,7 @@ Unknown segment: {}	Neznámý úsek: {}
 Unknown setting: {}	Neznámé nastavení: {}
 Unknown symbol {}	Neznámý symbol {}
 Unknown symbol: {}	Neznámý symbol: {}
+Unknown view: {}	Neznámý pohled: {}
 Update	Aktualizovat
 Uploading {}…	Nahrávání {}…
 Use	Využití
@@ -915,6 +912,7 @@ Warning	Upozornění
 Warnings	Upozornění
 Weather file (EPW)	Soubor počasí (EPW)
 Weight	Hmotnost
+Why the message is accepted	Proč je hlášení přijato
 Width	Šířka
 Width and height must be greater than 0	Šířka a výška musí být větší než 0
 Window	Okno

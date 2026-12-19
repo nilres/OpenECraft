@@ -2,7 +2,7 @@
 //! A parts XML file of an unpacked EDZ file (`items/partxml/`) is read with its connection
 //! points and drilling pattern (the files next to it) and the macros and pictures below
 //! `items/`.
-use crate::archive::text;
+use crate::archive::{text, MACRO_EXTENSIONS};
 use crate::{Edz, EdzFile};
 use openecraft_core::symlib::ema;
 use openecraft_parts::portal::AttachmentKind;
@@ -29,7 +29,7 @@ pub fn index(root: &Path) -> Result<Folder, String> {
                 dirs.push(path);
             } else if t.is_file() {
                 match path.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
-                    "ema" => folder.macros.push(path),
+                    e if MACRO_EXTENSIONS.contains(&e) => folder.macros.push(path),
                     "xml" => folder.xml.push(path),
                     "png" | "jpg" | "jpeg" => folder.pictures.push(path),
                     _ => (),
@@ -299,7 +299,7 @@ impl Article {
                     let candidate = entry.path();
                     if entry.file_type().map_err(|e| e.to_string())?.is_file() {
                         match candidate.extension().and_then(|s| s.to_str()).unwrap_or("").to_ascii_lowercase().as_str() {
-                            "ema" => catalog.macros.push(candidate),
+                            e if MACRO_EXTENSIONS.contains(&e) => catalog.macros.push(candidate),
                             "png" | "jpg" | "jpeg" => catalog.pictures.push(candidate),
                             _ => (),
                         }
@@ -313,7 +313,7 @@ impl Article {
                 let mut seen = HashSet::new();
                 let macros = parts.iter().map(|p| p.eplan_macro.as_str()).chain(models.iter().map(|(_, r)| r.as_str()));
                 for reference in macros.filter(|r| !r.is_empty() && seen.insert(key(r))) {
-                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &["ema"], &mut listings);
+                    add_below(&mut catalog.macros, parent, reference, "$(md_macros)/", &MACRO_EXTENSIONS, &mut listings);
                 }
                 let mut seen = HashSet::new();
                 for (_, reference) in pictures.iter().filter(|(_, r)| seen.insert(key(r))) {

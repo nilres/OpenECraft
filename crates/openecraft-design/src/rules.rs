@@ -239,8 +239,8 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                 let (from, to) = (pin_designation(prj, c.a), pin_designation(prj, c.b));
                 let s = &prj.pages[c.a.page].symbols[c.a.sym];
                 let mut it = Item { label: format!("{from} – {to}"), target: Some((c.a.page, s.id)), ..Default::default() };
-                it.set("potential", c.net.clone());
-                it.set("kind", kind_code(net_kind(prj, &c.net)));
+                it.set("potential", c.potential.clone());
+                it.set("kind", kind_code(net_kind(prj, &c.potential)));
                 it.set("color", c.color.clone());
                 it.set("cross_section", c.cross_section.clone());
                 it.set("cable", c.cable.clone());

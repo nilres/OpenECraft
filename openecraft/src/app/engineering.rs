@@ -510,6 +510,15 @@ impl App {
                     {
                         clicks.push(Step::PeRail { strip: strip.clone(), on: rail });
                     }
+                    let mut same = data.same_number;
+                    if ui
+                        .add_enabled(commands, egui::Checkbox::new(&mut same, tr("Same wire number on both sides")))
+                        .on_hover_text(tr("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered"))
+                        .on_disabled_hover_text(&off)
+                        .changed()
+                    {
+                        clicks.push(Step::SameNumber { strip: strip.clone(), on: same });
+                    }
                 });
             });
             openecraft_ui::ui_kit::card(ui, |ui| {

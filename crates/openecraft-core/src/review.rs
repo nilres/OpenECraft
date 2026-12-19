@@ -178,7 +178,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, page_i: usize, selected: Option<Hit
 }
 
 /// Revision cloud: arcs along the rectangle, bulging outwards.
-fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
+pub(crate) fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
     let corners = [p(r.min.x, r.min.y), p(r.max.x, r.min.y), p(r.max.x, r.max.y), p(r.min.x, r.max.y)];
     let center = r.center();
     for i in 0..4 {
@@ -417,7 +417,7 @@ pub trait MarkupExt {
 impl MarkupExt for Markup {
     fn bounds(&self) -> R {
         if self.kind == MarkupKind::Text {
-            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * 0.62;
+            let w = self.text.lines().map(|l| l.chars().count()).max().unwrap_or(1) as f32 * TEXT_SIZE * crate::text::LETTER;
             let h = self.text.lines().count().max(1) as f32 * TEXT_SIZE * 1.4;
             return R::from_points(self.a + p(0.0, -TEXT_SIZE * 0.7), self.a + p(w, h - TEXT_SIZE * 0.7));
         }

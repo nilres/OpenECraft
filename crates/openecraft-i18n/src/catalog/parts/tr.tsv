@@ -535,6 +535,7 @@ Terminators, filters	Sonlandırıcılar, filtreler
 Test	Test et
 Test accessories	Test aksesuarları
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal yalnızca parça arama ve okuma sunar
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Parçanın {} EPLAN makrosu dosyada var ancak bu sürümün okuyabildiği bir pencere makrosu değil
 The EPLAN macro {} of the part is not in the file	Parçanın {} EPLAN makrosu dosyada yok
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP arşivi bir pano paketi değil: malzeme listesi içermiyor (bill-of-material.csv)
 The access settings would leave nobody who manages users	Bu erişim ayarlarıyla kullanıcıları yönetebilecek kimse kalmaz

@@ -79,10 +79,10 @@ fn meters(prj: &mut Project, db: &PartsDb) {
     g.path(&[(150.0, 100.0), (150.0, 108.0), (156.0, 108.0), (156.0, 48.0)]);
     for desc in ["Power pump 1", "Power pump 2"] {
         let pi = page(prj, desc);
-        let feed = |w: &Wire| w.a.x == 60.0 && w.b.x == 60.0 && w.a.y.min(w.b.y) == 24.0 && w.a.y.max(w.b.y) == 76.0;
+        let feed = |w: &Wire| w.a.x == 68.0 && w.b.x == 68.0 && w.a.y.min(w.b.y) == 24.0 && w.a.y.max(w.b.y) == 76.0;
         prj.pages[pi].wires.retain(|w| !feed(w));
         let mut g = Pg { prj, page: pi };
-        g.sym("ammeter", 60.0, 68.0, 0, "-P2", "", "Current").w(60.0, 24.0, 60.0, 64.0).w(60.0, 72.0, 60.0, 76.0);
+        g.sym("ammeter", 68.0, 68.0, 0, "-P2", "", "Current").w(68.0, 24.0, 68.0, 64.0).w(68.0, 72.0, 68.0, 76.0);
     }
     assign_parts(prj, db, &[("=SUP+CAB1-F3", &["GEN.MCB-1P-C6"][..]), ("=SUP+CAB1-P1", &["GEN.VOLT-96-500V"]), ("=P1+CAB1-P2", &["GEN.AMM-72-5A"]), ("=P2+CAB2-P2", &["GEN.DAM-72-5A"])]);
     number_wires(prj);
@@ -104,7 +104,7 @@ fn move_pump2_to_cab2(prj: &mut Project) {
 fn motor_cables(prj: &mut Project, db: &PartsDb) {
     let part = db.get("GEN.CBL-4G1.5").expect("cable part").clone();
     crate::parts::ensure_in_project(prj, db, &part.number);
-    for (tag, page, pe_x) in [("=P1-W1", "3.1", 84.0), ("=P2-W1", "4.1", 92.0)] {
+    for (tag, page, pe_x) in [("=P1-W1", "3.1", 92.0), ("=P2-W1", "4.1", 100.0)] {
         let id = prj.new_id();
         prj.cables.push(Cable {
             id,
@@ -118,7 +118,7 @@ fn motor_cables(prj: &mut Project, db: &PartsDb) {
             ..Default::default()
         });
         let pi = prj.pages.iter().position(|p| p.name == page).expect("power page");
-        let cores = [(60.0, "BN"), (68.0, "BK"), (76.0, "GY"), (pe_x, "GNYE")];
+        let cores = [(68.0, "BN"), (76.0, "BK"), (84.0, "GY"), (pe_x, "GNYE")];
         for w in prj.pages[pi].wires.iter_mut().filter(|w| w.a.y == 144.0) {
             if let Some((_, core)) = cores.iter().find(|c| c.0 == w.a.x) {
                 w.set_cable(tag);

@@ -227,6 +227,20 @@ impl Clip {
         self.include_strip_plug_and_plc_data(project);
     }
 
+    /// Turns the orders by designation of the strips and plugs of an older clip or macro into
+    /// keys on its terminals and pins ([`terminal_order::upgrade`]).
+    pub fn upgrade_terminal_order(&mut self, project: &Project) {
+        let kinds: BTreeMap<u64, bool> = self.symbols.iter().filter_map(|s| Some((s.id, terminal_order::kind_of(s, &*self.symbol(project, &s.sym)?)?))).collect();
+        let mut all: Vec<&mut SymbolInst> = self.symbols.iter_mut().collect();
+        terminal_order::upgrade(&mut all, self.strips.iter_mut(), self.plugs.iter_mut(), |s| kinds.get(&s.id).copied());
+    }
+
+    /// Whether the clip holds an order by designations of a strip or plug of an older clip or
+    /// macro ([`Clip::upgrade_terminal_order`]).
+    pub fn has_legacy_order(&self) -> bool {
+        self.strips.values().any(|d| !d.order.is_empty()) || self.plugs.values().any(|d| !d.order.is_empty())
+    }
+
     /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
     /// a jumper keeps only its copied terminals and is left out with fewer than two.
     fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
@@ -242,7 +256,6 @@ impl Clip {
                 let single: Vec<u32> = jumpers.values().copied().filter(|n| count(*n, &jumpers) < 2).collect();
                 jumpers.retain(|_, n| !single.contains(n));
                 strips.insert(tag.to_string(), StripData {
-                    order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect(),
                     jumper_kinds: data.jumper_kinds.iter().filter(|(n, _)| jumpers.values().any(|m| m == *n)).map(|(n, k)| (*n, *k)).collect(),
                     jumpers,
                     levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
@@ -250,8 +263,7 @@ impl Clip {
                 });
             }
             if let (Some(data), false) = (project.plugs.get(tag), self.plugs.contains_key(tag)) {
-                let own = labels(tag);
-                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { order: data.order.iter().filter(|l| own.contains(*l)).cloned().collect() });
+                plugs.insert(tag.to_string(), crate::model::plugs::PlugData { mate: None, ..data.clone() });
             }
         }
         let cards: Vec<(String, PlcCard)> = tags.iter().filter_map(|t| project.plc_cards.get(*t).map(|c| (t.to_string(), c.clone()))).collect();
