@@ -560,7 +560,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Елементи, намальовані виділеними, які показує centre_view (у редакторі: типово виділення)
 Its name	Його назва
 Jumper number	Номер перемички
-Jumper number (terminals with the same number are bridged); 0 removes it	Номер перемички (клеми з однаковим номером з’єднано перемичкою); 0 вилучає її
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Зберігати з'єднання (за замовчуванням): приєднані проводи розтягуються, переміщувані проводи залишаються на точках підключення та проводах, де вони закінчуються; false від'єднує їх
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
 Key figures of the project and a list of its device tags	Ключові показники проєкту та список позначень його пристроїв

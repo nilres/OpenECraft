@@ -560,7 +560,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementi disegnati selezionati, che centre_view mostra (nell'editor: predefinita la selezione)
 Its name	Il suo nome
 Jumper number	Numero di ponticello
-Jumper number (terminals with the same number are bridged); 0 removes it	Numero di ponticello (i morsetti con lo stesso numero sono ponticellati); 0 lo rimuove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo

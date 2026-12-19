@@ -2856,7 +2856,6 @@ yellow	sárga
 {}: jumper {} crosses an end plate or end bracket	{}: a(z) {} áthidalás zárófedélen vagy végbakon halad át
 {}: jumper {} includes a PE terminal	{}: a(z) {} áthidalás PE-sorkapcsot is tartalmaz
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: a(z) {} áthidaláshoz {} pólus szükséges, a leghosszabb áthidaló-alkatrész {} pólusú
-{}: jumper {} on terminal {}, which is not placed	{}: {} áthidalás a(z) {} sorkapcson, amely nincs elhelyezve
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s-ot enged át, a(z) {} kábel {} A²s-ot bír ki
 {}: linked electrical device {} is not in the schematic	{}: a kapcsolt {} villamos készülék nincs a kapcsolási rajzon
 {}: linked fluid device is not in the schematic	{}: a kapcsolt fluidkészülék nincs a kapcsolási rajzon

@@ -373,6 +373,8 @@ The number of a connection is on its definition points, `conn_defs[].number` (an
 
 The order of the terminals of a strip and of the pins of a plug is on their symbols, `pages[].symbols[].sort_key` (roadmap 2.21): a key as those of `structures` are, a symbol without a key ranks by its designation among the keyed ones. `strips[].order` and `plugs[].order` are gone; a project a plugin written for API 1 answers with them has them turned into keys. `API_VERSION` is 2 from this change on.
 
+The jumpers of a strip are links between its terminals, `strips[].links` (roadmap 2.21): each has the ends `a` and `b` (`symbol`, the id of the terminal's symbol, and `point`, the id of its connection point, left out for the whole terminal) and `kind` (`PlugIn`, `Saddle`, `Wire` or `Busbar`, left out for `PlugIn`). Terminals joined by links are one jumper; the number `get_strip` shows is counted 1 … n in strip order and is not stored. `strips[].jumpers` and `strips[].jumper_kinds` (jumpers by number) are read from older projects and from a plugin's answer and turned into links. `API_VERSION` stays 2.
+
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
 it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_reports`,

@@ -228,21 +228,25 @@ impl Clip {
     }
 
     /// Turns the orders by designation of the strips and plugs of an older clip or macro into
-    /// keys on its terminals and pins ([`terminal_order::upgrade`]).
+    /// keys on its terminals and pins ([`terminal_order::upgrade`]), then its jumpers by number into
+    /// links ([`jumper_links::upgrade`]).
     pub fn upgrade_terminal_order(&mut self, project: &Project) {
         let kinds: BTreeMap<u64, bool> = self.symbols.iter().filter_map(|s| Some((s.id, terminal_order::kind_of(s, &*self.symbol(project, &s.sym)?)?))).collect();
         let mut all: Vec<&mut SymbolInst> = self.symbols.iter_mut().collect();
         terminal_order::upgrade(&mut all, self.strips.iter_mut(), self.plugs.iter_mut(), |s| kinds.get(&s.id).copied());
+        let all: Vec<&SymbolInst> = self.symbols.iter().collect();
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| kinds.get(&s.id) == Some(&true));
     }
 
-    /// Whether the clip holds an order by designations of a strip or plug of an older clip or
-    /// macro ([`Clip::upgrade_terminal_order`]).
+    /// Whether the clip holds an order by designations of a strip or plug, or jumpers by number,
+    /// of an older clip or macro ([`Clip::upgrade_terminal_order`]).
     pub fn has_legacy_order(&self) -> bool {
-        self.strips.values().any(|d| !d.order.is_empty()) || self.plugs.values().any(|d| !d.order.is_empty())
+        self.strips.values().any(|d| !d.order.is_empty() || jumper_links::is_legacy(d)) || self.plugs.values().any(|d| !d.order.is_empty())
     }
 
     /// The strip, plug and PLC card data of the copied terminals, pins and PLC points;
-    /// a jumper keeps only its copied terminals and is left out with fewer than two.
+    /// a jumper keeps the links between its copied terminals, joined over those not copied
+    /// ([`jumper_links::copied`]).
     fn include_strip_plug_and_plc_data(&mut self, project: &Project) {
         let labels = |tag: &str| -> BTreeSet<String> { self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.label.clone()).collect() };
         let tags: BTreeSet<&str> = self.symbols.iter().map(|s| s.tag.as_str()).filter(|t| !t.is_empty()).collect();
@@ -251,13 +255,10 @@ impl Clip {
         for &tag in &tags {
             if let (Some(data), false) = (project.strips.get(tag), self.strips.contains_key(tag)) {
                 let own = labels(tag);
-                let mut jumpers: BTreeMap<String, u32> = data.jumpers.iter().filter(|(l, _)| own.contains(*l)).map(|(l, n)| (l.clone(), *n)).collect();
-                let count = |n: u32, jumpers: &BTreeMap<String, u32>| jumpers.values().filter(|m| **m == n).count();
-                let single: Vec<u32> = jumpers.values().copied().filter(|n| count(*n, &jumpers) < 2).collect();
-                jumpers.retain(|_, n| !single.contains(n));
+                let ids: BTreeSet<u64> = self.symbols.iter().filter(|s| s.tag == tag).map(|s| s.id).collect();
+                let all: Vec<&SymbolInst> = project.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.tag == tag).collect();
                 strips.insert(tag.to_string(), StripData {
-                    jumper_kinds: data.jumper_kinds.iter().filter(|(n, _)| jumpers.values().any(|m| m == *n)).map(|(n, k)| (*n, *k)).collect(),
-                    jumpers,
+                    links: jumper_links::copied(&data.links, &ids, &all, tag),
                     levels: data.levels.iter().filter(|(l, _)| own.contains(*l)).map(|(l, v)| (l.clone(), *v)).collect(),
                     ..data.clone()
                 });

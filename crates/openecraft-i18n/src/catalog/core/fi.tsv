@@ -2858,7 +2858,6 @@ yellow	keltainen
 {}: jumper {} crosses an end plate or end bracket	{}: silta {} ylittää päätylevyn tai päätypidikkeen
 {}: jumper {} includes a PE terminal	{}: silta {} sisältää PE-riviliittimen
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: silta {} tarvitsee {} napaa, pisimmässä siltaosassa on {}
-{}: jumper {} on terminal {}, which is not placed	{}: silta {} riviliittimessä {}, jota ei ole sijoitettu
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: päästää läpi {} A²s, kaapeli {} kestää {} A²s
 {}: linked electrical device {} is not in the schematic	{}: linkitetty sähkölaite {} ei ole piirikaaviossa
 {}: linked fluid device is not in the schematic	{}: linkitetty fluidilaite ei ole piirikaaviossa

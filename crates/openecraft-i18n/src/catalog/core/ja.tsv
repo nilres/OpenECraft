@@ -2775,7 +2775,6 @@ yellow	黄
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
 {}: jumper {} includes a PE terminal	{}: ジャンパー {} に PE 端子が含まれています
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: ジャンパー {} には {} 極が必要ですが、最長のジャンパー部品は {} 極です
-{}: jumper {} on terminal {}, which is not placed	{}: ジャンパー {} が配置されていない端子 {} にあります
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: 通過エネルギー {} A²s、ケーブル {} の耐量は {} A²s です
 {}: linked electrical device {} is not in the schematic	{}: リンクされた電気デバイス {} が回路図にありません
 {}: linked fluid device is not in the schematic	{}: リンクされた流体デバイスが回路図にありません

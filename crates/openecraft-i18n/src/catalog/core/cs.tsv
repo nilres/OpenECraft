@@ -2856,7 +2856,6 @@ yellow	žlutá
 {}: jumper {} crosses an end plate or end bracket	{}: propojka {} přechází přes koncový kryt nebo koncovou příchytku
 {}: jumper {} includes a PE terminal	{}: propojka {} zahrnuje svorku PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: propojka {} potřebuje {} pólů, nejdelší artikl propojky má {}
-{}: jumper {} on terminal {}, which is not placed	{}: propojka {} na svorce {}, která není umístěna
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: propouští {} A²s, kabel {} snese {} A²s
 {}: linked electrical device {} is not in the schematic	{}: propojený elektrický přístroj {} není ve schématu
 {}: linked fluid device is not in the schematic	{}: propojený tekutinový přístroj není ve schématu

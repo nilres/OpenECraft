@@ -371,6 +371,8 @@ Die Nummer einer Verbindung steht an ihren Verbindungsdefinitionspunkten, `conn_
 
 Die Reihenfolge der Klemmen einer Klemmleiste und der Stifte eines Steckers steht an ihren Symbolen, `pages[].symbols[].sort_key` (Roadmap 2.21): ein Schlüssel wie die von `structures`; ein Symbol ohne Schlüssel reiht sich nach seiner Bezeichnung zwischen die mit Schlüssel ein. `strips[].order` und `plugs[].order` gibt es nicht mehr; ein Projekt, mit dem ein für API 1 geschriebenes Plugin antwortet, bekommt sie in Schlüssel umgewandelt. `API_VERSION` ist ab dieser Änderung 2.
 
+Die Brücken einer Klemmleiste sind Verbindungen zwischen ihren Klemmen, `strips[].links` (Roadmap 2.21): jede hat die Enden `a` und `b` (`symbol`, die ID des Symbols der Klemme, und `point`, die ID ihres Anschlusspunkts, weggelassen für die ganze Klemme) und `kind` (`PlugIn`, `Saddle`, `Wire` oder `Busbar`, weggelassen für `PlugIn`). Durch Verbindungen verbundene Klemmen sind eine Brücke; die Nummer, die `get_strip` zeigt, wird in der Reihenfolge der Leiste 1 … n gezählt und nicht gespeichert. `strips[].jumpers` und `strips[].jumper_kinds` (Brücken nach Nummer) werden aus älteren Projekten und aus der Antwort eines Plugins gelesen und in Verbindungen umgewandelt. `API_VERSION` bleibt 2.
+
 Jede Seite von `project` hat eine Art `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` oder `"Document"`, und eine Seite, die etwas vom Projekt zeigt, dazu, was sie
 zeigt: `{"Report": "terminal_diagram"}` (eine Auswertung mit ihrem Namen in

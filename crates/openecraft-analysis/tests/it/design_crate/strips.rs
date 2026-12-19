@@ -42,11 +42,11 @@ fn order_moves_and_renumbering() {
     assert_eq!(labels(&prj), ["1", "3", "2", "PE"]);
     move_by_buttons(&mut prj, 0, true); // already first
     assert_eq!(labels(&prj), ["1", "3", "2", "PE"]);
-    // Renumbering follows the strip order, PE keeps its designation; jumpers move along.
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("3".into(), 1);
+    // Renumbering follows the strip order, PE keeps its designation; jumpers stay on their terminals.
+    set_jumper(&mut prj, "-X1", "3", 1);
     assert_eq!(renumber(&mut prj, "-X1"), 2);
     assert_eq!(labels(&prj), ["1", "2", "3", "PE"]);
-    assert_eq!(prj.strips["-X1"].jumpers.get("2"), Some(&1));
+    assert_eq!(numbers(&prj), [("2".to_string(), 1)]);
 }
 
 #[test]
@@ -58,9 +58,7 @@ fn jumpers_join_potentials() {
         nl.nets[nl.pin_net[&(s.id, 0)]].name.clone()
     };
     assert_ne!(pot(&prj, "1"), pot(&prj, "2"));
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("2".into(), 1);
+    jumper(&mut prj, 1, &["1", "2"]);
     assert_eq!(pot(&prj, "1"), pot(&prj, "2"));
     assert_eq!(jumper_groups(&prj), vec![("-X1".to_string(), vec!["1".to_string(), "2".to_string()])]);
     // The physical connections (wire numbers) stay apart.
@@ -145,10 +143,14 @@ fn accessories_follow_the_terminal_parts() {
 }
 
 fn jumper(prj: &mut Project, number: u32, labels: &[&str]) {
-    let data = prj.strips.entry("-X1".into()).or_default();
     for l in labels {
-        data.jumpers.insert(l.to_string(), number);
+        set_jumper(prj, "-X1", l, number);
     }
+}
+
+/// The jumper numbers of the terminals of -X1 by key.
+fn numbers(prj: &Project) -> Vec<(String, u32)> {
+    jumper_numbers(prj, "-X1").into_iter().collect()
 }
 
 #[test]
@@ -177,29 +179,24 @@ fn two_levels(levels: u8) -> Project {
 #[test]
 fn jumper_kinds() {
     let mut prj = two_levels(2);
-    let data = prj.strips.get_mut("-X1").unwrap();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("3".into(), 1);
+    jumper(&mut prj, 1, &["1", "3"]);
     let j = &strip_jumpers(&prj, "-X1")[0];
     assert_eq!((j.kind, j.level), (JumperKind::PlugIn, 1));
     assert_eq!(j.span, ["1", "3"], "the plug-in jumper bridges level 1 of both blocks");
     assert_eq!(j.problem, None);
 
     // Across levels only a wire jumper fits.
-    let data = prj.strips.get_mut("-X1").unwrap();
-    data.jumpers.insert("2".into(), 1);
+    jumper(&mut prj, 1, &["2"]);
     assert_eq!(strip_jumpers(&prj, "-X1")[0].problem, Some(JumperProblem::DifferentLevels));
-    prj.strips.get_mut("-X1").unwrap().jumper_kinds.insert(1, JumperKind::Wire);
+    set_jumper_kind(&mut prj, "-X1", 1, JumperKind::Wire).unwrap();
     let j = &strip_jumpers(&prj, "-X1")[0];
     assert_eq!((j.problem.as_ref(), j.part.as_str(), j.length_text()), (None, "", "2 wires".to_string()));
     assert!(j.broken.is_empty());
 
     // Saddle jumpers take the parts of the tech data `Saddle jumper`.
     let mut prj = demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 2);
-    data.jumpers.insert("2".into(), 2);
-    data.jumper_kinds.insert(2, JumperKind::Saddle);
+    jumper(&mut prj, 2, &["1", "2"]);
+    set_jumper_kind(&mut prj, "-X1", 1, JumperKind::Saddle).unwrap();
     assert_eq!(strip_jumpers(&prj, "-X1")[0].problem, Some(JumperProblem::NoPart));
     let p = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap();
     p.tech_data.push_str("\nSaddle jumper: GEN.JMP-2.5-2");
@@ -227,9 +224,7 @@ fn stacked() -> Project {
 fn jumpers_know_the_level_of_their_terminals() {
     let mut prj = stacked();
     // A jumper between the second and third level bridges exactly those two.
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1@2".into(), 7);
-    data.jumpers.insert("1@3".into(), 7);
+    jumper(&mut prj, 7, &["1@2", "1@3"]);
     let list = terminals(&prj, "-X1");
     let nl = Netlist::build(&prj, true);
     let net = |i: usize| nl.pin_net[&(list[i].id, 0)];
@@ -238,9 +233,9 @@ fn jumpers_know_the_level_of_their_terminals() {
     let open = Netlist::build(&prj, false);
     assert!(open.pin_net[&(list[1].id, 0)] != open.pin_net[&(list[2].id, 0)]);
     let rows = rows(&prj, "-X1", &nl, &open);
-    assert_eq!(rows.iter().map(|r| r.jumper).collect::<Vec<_>>(), [0, 7, 7, 0, 0, 0]);
+    assert_eq!(rows.iter().map(|r| r.jumper).collect::<Vec<_>>(), [0, 1, 1, 0, 0, 0]);
     // Levels 2 and 3 are different levels: a plug-in jumper cannot join them.
-    let jumper = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 7).unwrap();
+    let jumper = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 1).unwrap();
     assert_eq!(jumper.problem, Some(JumperProblem::DifferentLevels));
 }
 
@@ -285,15 +280,12 @@ fn renumbering_keeps_each_designation_on_its_block() {
         prj.pages[t.page].symbols[t.sym].label = new.into();
     }
     on_levels(&mut prj, "6", Some(2), &[3]);
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("6@2".into(), 3);
-    data.jumpers.insert("6@3".into(), 3);
+    jumper(&mut prj, 3, &["6@2", "6@3"]);
     renumber(&mut prj, "-X1");
     let keys: Vec<String> = terminals(&prj, "-X1").into_iter().map(|t| t.key).collect();
     assert_eq!(keys, ["1", "2@2", "2@3", "3", "PE"]);
     assert_eq!(blocks(&prj), [vec!["1"], vec!["2@2", "2@3"], vec!["3"], vec!["PE"]]);
-    let jumpers = &prj.strips["-X1"].jumpers;
-    assert_eq!((jumpers.get("2@2"), jumpers.get("2@3")), (Some(&3), Some(&3)));
+    assert_eq!(numbers(&prj), [("2@2".to_string(), 1), ("2@3".to_string(), 1)]);
 }
 
 #[test]
@@ -301,10 +293,8 @@ fn jumpers_on_one_level_across_blocks() {
     // A plug-in jumper on level 2 of the blocks 1 and 2 bridges those two terminals only.
     let mut prj = stacked();
     on_levels(&mut prj, "2", None, &[2]);
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1@2".into(), 8);
-    data.jumpers.insert("2@2".into(), 8);
-    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 8).unwrap();
+    jumper(&mut prj, 8, &["1@2", "2@2"]);
+    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 1).unwrap();
     assert_eq!((j.level, j.span.clone(), j.broken.clone()), (2, vec!["1@2".to_string(), "2@2".to_string()], Vec::<String>::new()));
     assert_ne!(j.problem, Some(JumperProblem::DifferentLevels));
     let nl = Netlist::build(&prj, true);
@@ -395,21 +385,20 @@ fn the_strip_window_edits_terminals_by_their_key() {
     let second = row(&prj, "1@2");
     set_jumper(&mut prj, "-X1", &second.key, 4);
     let nl = Netlist::build(&prj, true);
-    assert_eq!(rows(&prj, "-X1", &nl, &nl).iter().map(|r| r.jumper).collect::<Vec<_>>(), [0, 4, 0, 0, 0, 0]);
+    assert_eq!(rows(&prj, "-X1", &nl, &nl).iter().map(|r| r.jumper).collect::<Vec<_>>(), [0, 1, 0, 0, 0, 0]);
     // The level goes to the symbol, and its jumper with it.
     set_level(&mut prj, "-X1", &second, 4).unwrap();
     let data = &prj.strips["-X1"];
     assert!(data.levels.is_empty(), "{:?}", data.levels);
-    assert_eq!(data.jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("1@4", 4)]);
+    assert_eq!(numbers(&prj), [("1@4".to_string(), 1)]);
     assert_eq!(terminals(&prj, "-X1").iter().map(|t| t.key.as_str()).collect::<Vec<_>>(), ["1", "1@3", "1@4", "2", "3", "PE"]);
     // Renamed, the terminal takes its jumper along; the others keep the designation.
     let fourth = row(&prj, "1@4");
     set_key(&mut prj, "-X1", fourth.id, "7@4").unwrap();
-    assert_eq!(prj.strips["-X1"].jumpers.get("7@4"), Some(&4));
-    assert!(!prj.strips["-X1"].jumpers.contains_key("1@4"));
+    assert_eq!(numbers(&prj), [("7@4".to_string(), 1)]);
     assert_eq!(terminals(&prj, "-X1").iter().filter(|t| t.label == "1").count(), 2);
     set_jumper(&mut prj, "-X1", "7@4", 0);
-    assert!(prj.strips["-X1"].jumpers.is_empty());
+    assert!(prj.strips["-X1"].links.is_empty());
 
     // A strip without levels on its symbols keeps the levels of its designations.
     let mut prj = demo_project();
@@ -450,9 +439,8 @@ fn a_block_moves_up_and_down_as_a_whole() {
 #[test]
 fn a_level_taken_by_another_symbol_is_refused() {
     let mut prj = stacked();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 5);
-    data.jumpers.insert("1@2".into(), 4);
+    jumper(&mut prj, 5, &["1"]);
+    jumper(&mut prj, 4, &["1@2"]);
     let before = prj.clone();
     let second = terminals(&prj, "-X1").into_iter().find(|t| t.key == "1@2").unwrap();
     // Level 1 is terminal 1 already: refused, nothing changes, no jumper is lost.
@@ -462,7 +450,7 @@ fn a_level_taken_by_another_symbol_is_refused() {
     assert_eq!(blocks(&prj), [vec!["1", "1@2", "1@3"], vec!["2"], vec!["3"], vec!["PE"]]);
     // A free level is fine, and the jumper goes along.
     set_symbol_level(&mut prj, "-X1", second.page, second.sym, 4).unwrap();
-    assert_eq!(prj.strips["-X1"].jumpers.get("1@4"), Some(&4));
+    assert_eq!(numbers(&prj), [("1".to_string(), 1), ("1@4".to_string(), 2)]);
 }
 
 #[test]
@@ -490,15 +478,13 @@ fn a_designation_with_an_at_sign_is_no_level() {
     let mut prj = demo_project();
     let three = terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     prj.pages[three.page].symbols[three.sym].label = "L@2".into();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 6);
-    data.jumpers.insert("L@2".into(), 6);
-    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 6).unwrap();
+    jumper(&mut prj, 6, &["1", "L@2"]);
+    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 1).unwrap();
     assert_eq!(j.level, 1);
     assert_ne!(j.problem, Some(JumperProblem::DifferentLevels));
     // Renumbering leaves it as it is.
     renumber(&mut prj, "-X1");
-    assert_eq!(prj.strips["-X1"].jumpers.get("L@2"), Some(&6));
+    assert_eq!(numbers(&prj), [("1".to_string(), 1), ("L@2".to_string(), 1)]);
 }
 
 /// The demo with a second symbol of terminal 2 of -X1; returns its place.
@@ -590,8 +576,8 @@ fn the_levels_of_a_block_are_set_one_by_one() {
     assert_eq!(blocks(&prj), [vec!["1", "1@2", "1@3"], vec!["2"], vec!["3"], vec!["PE"]]);
     let problems = level_problems(&prj, "-X1");
     assert!(!problems.iter().any(|p| p.contains("two terminals") || p.contains("both from")), "{problems:?}");
-    // The jumper stays with the terminal that keeps the key.
-    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("1", 5)]);
+    // The jumper stays with its terminal, which keeps the key.
+    assert_eq!(numbers(&prj), [("1".to_string(), 1)]);
     // A level another terminal of the block has is refused.
     let before = prj.clone();
     assert!(set(&mut prj, ones[0], 2).is_err());
@@ -613,12 +599,12 @@ fn a_further_placement_of_a_terminal_follows_its_level() {
 
 #[test]
 fn a_key_change_is_one_step() {
-    // Terminal 2 with jumper 5 becomes 3@2 while 3 exists: the jumper goes to 3@2.
+    // Terminal 2 with jumper 5 becomes 3@2 while 3 exists: the jumper goes with it to 3@2.
     let mut prj = demo_project();
     set_jumper(&mut prj, "-X1", "2", 5);
     let two = terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     assert!(set_key(&mut prj, "-X1", two.id, "3@2").unwrap());
-    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("3@2", 5)]);
+    assert_eq!(numbers(&prj), [("3@2".to_string(), 1)]);
     // A key another symbol has is refused before anything changes.
     let mut prj = demo_project();
     let (page, b) = second_two(&mut prj);
@@ -657,15 +643,6 @@ fn levels_out_of_range_are_reported_and_not_split() {
     assert!(level_problems(&prj, "-X1").iter().any(|p| p == "-X1: terminal 2 has a level in the project file that is not 1 to 9; it counts as no level"));
     let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     assert_eq!((t.key.as_str(), t.level), ("2", 1), "it counts as no level");
-    // A jumper key ending in @12 is no level: renumbering leaves it whole.
-    let mut prj = demo_project();
-    for (old, new) in [("1", "4"), ("2", "5"), ("3", "6")] {
-        let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == old).unwrap();
-        prj.pages[t.page].symbols[t.sym].label = new.into();
-    }
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("5@12".into(), 4);
-    renumber(&mut prj, "-X1");
-    assert_eq!(prj.strips["-X1"].jumpers.get("5@12"), Some(&4));
 }
 
 #[test]
@@ -700,7 +677,9 @@ fn a_jumper_on_a_key_no_terminal_has_takes_the_level_of_the_strip() {
     data.jumpers.insert("1".into(), 6);
     data.jumpers.insert("2".into(), 6);
     data.jumpers.insert("9@3".into(), 6);
-    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 6).unwrap();
+    prj.normalize();
+    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 1).unwrap();
+    assert_eq!(j.span, ["1", "2"], "the key no terminal has is left out");
     assert_ne!(j.problem, Some(JumperProblem::DifferentLevels));
 }
 
@@ -740,7 +719,7 @@ fn a_bare_designation_is_the_label_alone() {
     // A bare number of a terminal without a level of its own sets the designation as it
     // always did: its jumper and the strip stay as they are.
     let mut prj = demo_project();
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("3".into(), 4);
+    set_jumper(&mut prj, "-X1", "3", 4);
     let three = terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     let data = prj.strips["-X1"].clone();
     assert!(set_key(&mut prj, "-X1", three.id, "7").unwrap());
@@ -752,12 +731,12 @@ fn a_bare_designation_is_the_label_alone() {
 fn a_bare_designation_takes_a_level_of_its_own_back_to_one() {
     // What is shown is the key: 1@3 written as 7 is 7 on level 1, its jumper with it.
     let mut prj = stacked();
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("1@3".into(), 4);
+    set_jumper(&mut prj, "-X1", "1@3", 4);
     let top = terminals(&prj, "-X1").into_iter().find(|t| t.key == "1@3").unwrap();
     assert!(set_key(&mut prj, "-X1", top.id, "7").unwrap());
     let s = &prj.pages[top.page].symbols[top.sym];
     assert_eq!((s.label.as_str(), s.level), ("7", None));
-    assert_eq!(prj.strips["-X1"].jumpers.get("7"), Some(&4));
+    assert_eq!(numbers(&prj), [("7".to_string(), 1)]);
 }
 
 #[test]
@@ -928,11 +907,11 @@ fn the_window_rename_leaves_what_other_symbols_keep() {
     let id = up.id;
     prj.pages[t3.page].symbols.push(up);
     set_order(&mut prj, "-X1", &["3", "1", "2", "PE"].map(String::from));
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("3@2".into(), 6);
+    set_jumper(&mut prj, "-X1", "3@2", 6);
     let t = terminals(&prj, "-X1").into_iter().find(|t| t.id == id).unwrap();
     relabel(&mut prj, "-X1", t.page, t.sym, "9").unwrap();
     assert_eq!(terminals(&prj, "-X1").iter().map(|t| t.key.clone()).collect::<Vec<_>>(), ["3", "9@2", "1", "2", "PE"]);
-    assert_eq!(prj.strips["-X1"].jumpers.get("9@2"), Some(&6));
+    assert_eq!(numbers(&prj), [("9@2".to_string(), 1)]);
 }
 
 #[test]
@@ -997,10 +976,10 @@ fn renumbering_a_block_drawn_only_on_upper_levels() {
             s.label = (s.label.parse::<u32>().unwrap() * 10).to_string();
         }
     }
-    prj.strips.entry("-X1".into()).or_default().jumpers = [("20@2".to_string(), 3), ("30".to_string(), 3)].into_iter().collect();
+    jumper(&mut prj, 3, &["20@2", "30"]);
     renumber(&mut prj, "-X1");
     assert_eq!(terminals(&prj, "-X1").iter().map(|t| t.key.clone()).collect::<Vec<_>>(), ["1", "2@2", "3", "PE"]);
-    assert_eq!(prj.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("2@2", 3), ("3", 3)]);
+    assert_eq!(numbers(&prj), [("2@2".to_string(), 1), ("3".to_string(), 1)]);
 }
 
 #[test]
@@ -1017,20 +996,18 @@ fn the_window_rename_of_a_level_of_its_own_is_checked() {
 
 #[test]
 fn the_window_renames_a_terminal_without_a_level_as_it_always_did() {
-    // Terminal 3 drawn twice with jumper 5 and level 2 by the strip, 7 with jumper 6:
-    // renaming one 3 to 7 moves jumper and level of the strip to 7, over 7's jumper.
+    // Terminal 3 drawn twice with jumper 5 and level 2 by the strip: renaming one 3 to 7
+    // moves the level of the strip to 7; the jumper stays on its terminal.
     let mut prj = demo_project();
     let t3 = terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     let mut twin = prj.pages[t3.page].symbols[t3.sym].clone();
     twin.id = prj.new_id();
     prj.pages[t3.page].symbols.push(twin);
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("3".into(), 5);
-    data.jumpers.insert("7".into(), 6);
-    data.levels.insert("3".into(), 2);
+    jumper(&mut prj, 5, &["3"]);
+    prj.strips.entry("-X1".into()).or_default().levels.insert("3".into(), 2);
     relabel(&mut prj, "-X1", t3.page, t3.sym, "7").unwrap();
     let data = &prj.strips["-X1"];
-    assert_eq!(data.jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("7", 5)]);
+    assert_eq!(numbers(&prj), [("7".to_string(), 1)]);
     assert_eq!(data.levels.iter().map(|(k, l)| (k.as_str(), *l)).collect::<Vec<_>>(), [("7", 2)]);
 }
 
@@ -1060,19 +1037,19 @@ fn a_terminal_with_a_level_of_its_own_moves_to_a_strip_only_where_it_fits() {
     assert!(check_strip_change(&prj, plain.page, plain.sym, "-X2").is_ok(), "without a level of its own as before");
 }
 
-/// Jumpers are numbered 1 … n in strip order on request; their kinds go with them.
+/// Jumpers are numbered 1 … n in strip order of their first terminal by themselves; their kinds
+/// are on their links, and renumbering them changes nothing.
 #[test]
-fn jumpers_are_renumbered_in_strip_order() {
+fn jumpers_are_numbered_in_strip_order() {
     let mut prj = demo_project();
     jumper(&mut prj, 7, &["2", "3"]);
-    jumper(&mut prj, 4, &["1"]);
-    prj.strips.get_mut("-X1").unwrap().jumpers.insert("PE".into(), 4);
-    prj.strips.get_mut("-X1").unwrap().jumper_kinds.insert(7, JumperKind::Wire);
-    assert_eq!(renumber_jumpers(&mut prj, "-X1"), 2);
-    let d = &prj.strips["-X1"];
-    assert_eq!((d.jumpers["1"], d.jumpers["2"], d.jumpers["3"], d.jumpers["PE"]), (1, 2, 2, 1));
-    assert_eq!(d.jumper_kinds.get(&2), Some(&JumperKind::Wire));
-    assert_eq!(renumber_jumpers(&mut prj, "-X1"), 0, "already in order");
+    set_jumper_kind(&mut prj, "-X1", 1, JumperKind::Wire).unwrap();
+    jumper(&mut prj, 4, &["1", "PE"]);
+    assert_eq!(numbers(&prj), [("1", 1), ("2", 2), ("3", 2), ("PE", 1)].map(|(k, n)| (k.to_string(), n)));
+    assert_eq!(strip_jumpers(&prj, "-X1").iter().map(|j| (j.number, j.kind)).collect::<Vec<_>>(), [(1, JumperKind::PlugIn), (2, JumperKind::Wire)]);
+    let before = prj.clone();
+    assert_eq!(renumber_jumpers(&mut prj, "-X1"), 0);
+    assert_eq!(prj, before);
 }
 
 #[test]
@@ -1288,4 +1265,104 @@ fn renumbering_keeps_the_order() {
     let order = ids(&prj);
     renumber(&mut prj, "-X1");
     assert_eq!(ids(&prj), order);
+}
+
+/// Roadmap 2.21 PR 4: the nets of every example with jumpers by number (two terminals each,
+/// in strip order) are those of the same terminals joined by hand, after the upgrade to links.
+#[test]
+fn the_nets_of_every_example_are_the_same_before_and_after_the_upgrade() {
+    // Every pin by the first pin of its net: equal partitions give equal lists.
+    fn partition(nl: &Netlist, joined: &[Vec<(u64, usize)>]) -> Vec<((u64, usize), (u64, usize))> {
+        let mut first: std::collections::HashMap<usize, (u64, usize)> = Default::default();
+        let mut pins: Vec<_> = nl.pin_net.iter().map(|(p, n)| (*p, *n)).collect();
+        pins.sort();
+        let mut parent: Vec<usize> = (0..nl.nets.len()).collect();
+        fn root(parent: &mut [usize], mut i: usize) -> usize {
+            while parent[i] != i {
+                i = parent[i];
+            }
+            i
+        }
+        for group in joined {
+            let nets: Vec<usize> = group.iter().filter_map(|p| nl.pin_net.get(p).copied()).collect();
+            for w in nets.windows(2) {
+                let (x, y) = (root(&mut parent, w[0]), root(&mut parent, w[1]));
+                parent[x] = y;
+            }
+        }
+        pins.iter().map(|(p, n)| (*p, *first.entry(root(&mut parent, *n)).or_insert(*p))).collect()
+    }
+    let mut jumpered = 0;
+    for example in openecraft_core::sample::EXAMPLES {
+        let prj = (example.build)();
+        let mut old = prj.clone();
+        let mut joined = Vec::new();
+        for strip in strip_tags(&prj) {
+            let list = terminals(&prj, &strip);
+            let mut keys: Vec<&str> = Vec::new();
+            for t in &list {
+                if !keys.contains(&t.key.as_str()) {
+                    keys.push(&t.key);
+                }
+            }
+            let data = old.strips.entry(strip.clone()).or_default();
+            for (n, pair) in keys.chunks_exact(2).enumerate() {
+                let number = n as u32 + 1;
+                for key in pair {
+                    data.jumpers.insert(key.to_string(), number);
+                }
+                data.jumper_kinds.insert(number, JumperKind::Wire);
+                // Before: the number joins every symbol of the two keys.
+                joined.push(list.iter().filter(|t| pair.contains(&t.key.as_str())).map(|t| (t.id, 0)).collect());
+                jumpered += 1;
+            }
+        }
+        old.normalize();
+        assert!(old.strips.values().all(|d| d.jumpers.is_empty() && d.jumper_kinds.is_empty()), "{}", example.key);
+        let before = partition(&Netlist::build(&prj, true), &joined);
+        let after = partition(&Netlist::build(&old, true), &[]);
+        assert_eq!(before, after, "{}", example.key);
+    }
+    assert!(jumpered > 0, "the examples have strips to jumper");
+}
+
+#[test]
+fn removing_a_middle_link_splits_a_chain_into_two_numbers() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let keys: Vec<String> = terminals(&prj, "-X1").into_iter().map(|t| t.key).collect();
+    for k in &keys {
+        set_jumper(&mut prj, "-X1", k, 1);
+    }
+    let numbers = |prj: &Project| keys.iter().map(|k| jumper_numbers(prj, "-X1").get(k).copied().unwrap_or(0)).collect::<Vec<_>>();
+    assert_eq!(numbers(&prj), [1, 1, 1, 1]);
+    assert_eq!(prj.strips["-X1"].links.len(), 3);
+    prj.strips.get_mut("-X1").unwrap().links.remove(1);
+    assert_eq!(numbers(&prj), [1, 1, 2, 2]);
+    // Through the command: 0 takes the second terminal off, its neighbours stay joined.
+    let mut prj = openecraft_core::sample::demo_project();
+    for k in &keys[..3] {
+        set_jumper(&mut prj, "-X1", k, 1);
+    }
+    set_jumper(&mut prj, "-X1", &keys[1], 0);
+    assert_eq!(numbers(&prj), [1, 0, 1, 0]);
+}
+
+#[test]
+fn a_cycle_a_deleted_end_and_a_refused_kind_are_reported() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let list = terminals(&prj, "-X1");
+    let (a, b, c) = (list[0].id, list[1].id, list[2].id);
+    prj.strips.entry("-X1".into()).or_default().links = vec![JumperLink::new(a, b, JumperKind::Saddle), JumperLink::new(b, c, JumperKind::Saddle), JumperLink::new(c, a, JumperKind::Saddle), JumperLink::new(c, 999_999, JumperKind::Saddle)];
+    let t = &list[1];
+    prj.pages[t.page].symbols[t.sym].set_point_value(0, "jumper_kinds", "plug_in").unwrap();
+    let problems = link_problems(&prj, "-X1");
+    assert!(problems.contains(&LinkProblem::Loose { key: Some(list[2].key.clone()), ids: vec![c] }), "{problems:?}");
+    assert!(problems.contains(&LinkProblem::Cycle { number: 1, ids: vec![a, b, c] }), "{problems:?}");
+    assert!(problems.contains(&LinkProblem::Refused { key: t.key.clone(), kind: JumperKind::Saddle, id: b }), "{problems:?}");
+    assert_eq!(problems.len(), 3, "{problems:?}");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let messages: Vec<String> = an.issues.iter().map(|i| i.message()).collect();
+    for text in ["ends at a terminal that is not on the strip", "run in a circle", "does not take jumpers of kind saddle"] {
+        assert!(messages.iter().any(|m| m.contains(text)), "{text}: {messages:?}");
+    }
 }

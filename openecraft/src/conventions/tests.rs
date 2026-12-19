@@ -1838,6 +1838,36 @@ fn reads_strip_order(code: &str) -> bool {
     (field && ["strips", "plugs", "StripData", "PlugData"].iter().any(|t| code.contains(t))) || (code.contains("order:") && ["StripData {", "PlugData {"].iter().any(|t| code.contains(t)))
 }
 
+/// Roadmap 2.21 decision 5, PR 4: the jumpers of a strip are links between its terminals
+/// (`StripData::links`). `StripData::jumpers` and `StripData::jumper_kinds` of older files and clips
+/// are read where they are upgraded alone.
+#[test]
+fn the_jumpers_by_number_are_read_by_the_upgrade_alone() {
+    const UPGRADE: [&str; 2] = ["crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-design/src/macros.rs"];
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| reads_jumper_numbers(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "the jumpers of a strip are links: use `strips::chains`, `jumper_numbers`, `set_jumper` or `set_jumper_kind`:\n{}", problems.join("\n"));
+}
+
+/// Whether a line of code reads the jumpers by number of a strip row ([`the_jumpers_by_number_are_read_by_the_upgrade_alone`]).
+fn reads_jumper_numbers(code: &str) -> bool {
+    [".jumpers", ".jumper_kinds"].iter().any(|f| code.match_indices(f).any(|(i, _)| !code[i + f.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')))
+}
+
+#[test]
+fn the_jumper_guard_finds_the_fields_alone() {
+    assert!(reads_jumper_numbers("for (k, n) in &data.jumpers {"));
+    assert!(reads_jumper_numbers("data.jumper_kinds.get(&n)"));
+    assert!(!reads_jumper_numbers("let jumpers = strips::strip_jumpers(prj, strip);"));
+    assert!(!reads_jumper_numbers("jumpers.iter().map(|j| j.number)"));
+}
+
 #[test]
 fn the_strip_order_guard_finds_reads_and_rows_only() {
     assert!(reads_strip_order("let o = &prj.strips[t].order;"));

@@ -478,7 +478,7 @@ fn odd_demo() -> Project {
     let twice = odd.cables[0].clone();
     odd.cables.push(twice);
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
-    odd.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
+    odd.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
     odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network: "NO-SUCH-BUS".into(), ..Default::default() });
     let last = odd.pages.len() - 1;
     odd.pages[last].name = odd.pages[0].name.clone();
@@ -551,7 +551,7 @@ fn the_wiring_checks_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_o
         }),
         ("terminal_strips_and_plc", |prj| {
             let strip = openecraft_core::strips::strip_tags(prj).into_iter().next().expect("a terminal strip");
-            prj.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
+            prj.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
         }),
         ("letter_codes", |prj| {
             let tag = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| !s.tag.is_empty()).expect("a device").tag.clone();

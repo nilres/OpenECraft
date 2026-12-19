@@ -2880,7 +2880,6 @@ yellow	żółty
 {}: jumper {} crosses an end plate or end bracket	{}: mostek {} przechodzi przez pokrywę końcową lub uchwyt końcowy
 {}: jumper {} includes a PE terminal	{}: mostek {} obejmuje zacisk PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: mostek {} wymaga {} biegunów, najdłuższy artykuł mostka ma {}
-{}: jumper {} on terminal {}, which is not placed	{}: mostek {} na zacisku {}, który nie jest umieszczony
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: przepuszcza {} A²s, kabel {} wytrzymuje {} A²s
 {}: linked electrical device {} is not in the schematic	{}: powiązane urządzenie elektryczne {} nie jest na schemacie
 {}: linked fluid device is not in the schematic	{}: powiązane urządzenie płynowe nie jest na schemacie

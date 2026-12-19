@@ -2856,7 +2856,6 @@ yellow	amarelo
 {}: jumper {} crosses an end plate or end bracket	{}: a ponte {} cruza uma tampa final ou um suporte final
 {}: jumper {} includes a PE terminal	{}: a ponte {} inclui um borne PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: a ponte {} requer {} polos, a peça de ponte mais longa tem {}
-{}: jumper {} on terminal {}, which is not placed	{}: ponte {} no borne {}, que não está posicionado
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: deixa passar {} A²s, o cabo {} suporta {} A²s
 {}: linked electrical device {} is not in the schematic	{}: o dispositivo elétrico vinculado {} não está no esquema elétrico
 {}: linked fluid device is not in the schematic	{}: o dispositivo de fluido vinculado não está no esquema elétrico

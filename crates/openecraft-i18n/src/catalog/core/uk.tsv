@@ -2856,7 +2856,6 @@ yellow	жовтий
 {}: jumper {} crosses an end plate or end bracket	{}: перемичка {} перетинає кінцеву кришку або кінцевий фіксатор
 {}: jumper {} includes a PE terminal	{}: перемичка {} містить клему PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: перемичка {} потребує {} полюсів, найдовший виріб перемички має {}
-{}: jumper {} on terminal {}, which is not placed	{}: перемичка {} на клемі {}, яку не розміщено
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: пропускає {} A²s, кабель {} витримує {} A²s
 {}: linked electrical device {} is not in the schematic	{}: пов’язаного електричного пристрою {} немає на схемі
 {}: linked fluid device is not in the schematic	{}: пов’язаного гідропневматичного пристрою немає на схемі

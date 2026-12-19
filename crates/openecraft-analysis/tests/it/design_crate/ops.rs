@@ -1014,32 +1014,32 @@ fn a_pasted_strip_keeps_the_order_jumpers_and_spares_of_its_terminals() {
     for (id, label, level) in [(1, "1", None), (2, "2", None), (3, "3", Some(2))] {
         place(&mut src, id, "term", "-X1", label, level);
     }
-    src.strips.insert("-X1".into(), StripData {
-        // Jumper 2 also bridges terminal 9, which is not copied: it is left out.
-        jumpers: BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("3".into(), 2), ("9".into(), 2)]),
-        jumper_kinds: BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Wire)]),
-        spares: 1,
-        ..Default::default()
-    });
+    src.strips.insert("-X1".into(), StripData { spares: 1, ..Default::default() });
     openecraft_core::strips::set_order(&mut src, "-X1", &["3", "1", "2", "9"].map(String::from));
+    for t in ["1", "2"] {
+        openecraft_core::strips::set_jumper(&mut src, "-X1", t, 1);
+    }
+    openecraft_core::strips::set_jumper_kind(&mut src, "-X1", 1, JumperKind::Saddle).unwrap();
     let clip = copy_all(&src);
-    assert_eq!(clip.strips["-X1"].jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1)]));
-    assert_eq!(clip.strips["-X1"].jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle)]));
+    assert_eq!(clip.strips["-X1"].links, [JumperLink::new(1, 2, JumperKind::Saddle)]);
     let clip = Clip::from_text(&clip.to_text()).unwrap();
+    let numbers = |prj: &Project| openecraft_core::strips::jumper_numbers(prj, "-X1").into_iter().collect::<Vec<_>>();
+    let kinds = |prj: &Project| openecraft_core::strips::strip_jumpers(prj, "-X1").into_iter().map(|j| j.kind).collect::<Vec<_>>();
 
     let mut prj = Project::default();
     paste(&mut prj, 0, &clip, p(20., 40.));
     assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2"]);
     assert_eq!(strip_order(&prj, "-X1"), ["3@2", "1", "2"]);
-    assert_eq!(prj.strips["-X1"], clip.strips["-X1"]);
+    assert_eq!(numbers(&prj), [("1".to_string(), 1), ("2".to_string(), 1)]);
+    assert_eq!(kinds(&prj), [JumperKind::Saddle]);
     // A second insert continues the strip: next numbers, the same order after the
-    // terminals there, its jumper under a new number, no further spare terminal.
+    // terminals there, its jumper on the new terminals, no further spare terminal.
     paste(&mut prj, 0, &clip, p(20., 80.));
     assert_eq!(labels_of(&prj, "-X1"), ["1", "2", "3@2", "4", "5", "6@2"]);
     assert_eq!(strip_order(&prj, "-X1"), ["3@2", "1", "2", "6@2", "4", "5"]);
     let strip = &prj.strips["-X1"];
-    assert_eq!(strip.jumpers, BTreeMap::from([("1".into(), 1), ("2".into(), 1), ("4".into(), 2), ("5".into(), 2)]));
-    assert_eq!(strip.jumper_kinds, BTreeMap::from([(1, JumperKind::Saddle), (2, JumperKind::Saddle)]));
+    assert_eq!(numbers(&prj), [("1", 1), ("2", 1), ("4", 2), ("5", 2)].map(|(k, n)| (k.to_string(), n)));
+    assert_eq!(kinds(&prj), [JumperKind::Saddle, JumperKind::Saddle]);
     assert_eq!(strip.spares, 1);
 }
 

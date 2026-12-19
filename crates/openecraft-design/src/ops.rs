@@ -1088,23 +1088,17 @@ fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     crate::plc_hw::next_address(prj, card, input, analog.is_some())
 }
 
-/// Adds the data of a pasted strip: the order and levels of its terminals and its
-/// jumpers under new jumper numbers; spare terminals and accessories only to a new strip.
-fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool) {
+/// Adds the data of a pasted strip: the levels of its terminals and its jumpers, their links on
+/// the pasted terminals (`ids`: the new ID of a symbol of the clip); spare terminals and
+/// accessories only to a new strip.
+fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, ids: impl Fn(u64) -> Option<u64>, new: bool) {
     let strip = prj.strips.entry(tag.to_string()).or_default();
     if new {
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
     }
-    let last = strip.jumpers.values().chain(strip.jumper_kinds.keys()).copied().max().unwrap_or(0);
-    let numbers: BTreeSet<u32> = data.jumpers.values().copied().collect();
-    let number = |n: u32| last + 1 + numbers.iter().position(|m| *m == n).unwrap_or(0) as u32;
-    for (l, n) in &data.jumpers {
-        strip.jumpers.insert(label(l), number(*n));
-    }
-    for (n, kind) in data.jumper_kinds.iter().filter(|(n, _)| numbers.contains(n)) {
-        strip.jumper_kinds.insert(number(*n), *kind);
-    }
+    // A jumper begun on one terminal is shown by its place in the strip, not the number of the clip.
+    strip.links.extend(crate::model::jumper_links::remapped(&data.links, ids).into_iter().map(|l| crate::model::JumperLink { number: 0, ..l }));
     for (l, level) in &data.levels {
         strip.levels.insert(label(l), *level);
     }
@@ -1116,11 +1110,13 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&s
 /// Adds the strip, plug and PLC card data of the clip for its pasted items; `mapped`
 /// gives the tag in the target of a clip tag no pasted symbol shows.
 fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabeled, mapped: impl Fn(&str) -> String,
-                                 existing: &BTreeSet<String>, new_ids: &BTreeSet<u64>) {
+                                 existing: &BTreeSet<String>, ids: &[(u64, u64)]) {
+    let new_ids: &BTreeSet<u64> = &ids.iter().map(|(_, id)| *id).collect();
     let to = |tag: &str| pasted.tags.get(tag).cloned().unwrap_or_else(|| mapped(tag));
     for (tag, data) in &clip.strips {
         let to = to(tag);
-        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to));
+        let id = |old: u64| ids.iter().rev().find(|(from, _)| *from == old).map(|(_, to)| *to);
+        paste_strip(prj, &to, data, |l| pasted.label(tag, l), id, !existing.contains(&to));
     }
     // The pasted terminals and pins come after those there, in the order of the clip.
     for tag in pasted.tags.keys() {
@@ -1302,7 +1298,7 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
     link_pasted(prj, page_i, &new_ids, &symbols_out);
     paste_devices(prj,clip,&source,&target,&rename);
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
-    paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids.iter().map(|(_, id)| *id).collect());
+    paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids);
     into_structure_boxes(prj, page_i, &symbols_out);
     paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
     prj.sync_device_ids();

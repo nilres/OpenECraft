@@ -370,6 +370,8 @@ El número de una conexión está en sus puntos de definición de conexión, `co
 
 El orden de los bornes de una regleta y de los pines de un conector está en sus símbolos, `pages[].symbols[].sort_key` (hoja de ruta 2.21): una clave como las de `structures`; un símbolo sin clave se ordena por su designación entre los que tienen una. `strips[].order` y `plugs[].order` ya no existen; un proyecto con el que responde un plugin escrito para la API 1 los ve convertidos en claves. `API_VERSION` es 2 a partir de este cambio.
 
+Los puentes de una regleta son enlaces entre sus bornes, `strips[].links` (hoja de ruta 2.21): cada uno tiene los extremos `a` y `b` (`symbol`, el id del símbolo del borne, y `point`, el id de su punto de conexión, omitido para el borne entero) y `kind` (`PlugIn`, `Saddle`, `Wire` o `Busbar`, omitido para `PlugIn`). Los bornes unidos por enlaces son un puente; el número que muestra `get_strip` se cuenta 1 … n en el orden de la regleta y no se guarda. `strips[].jumpers` y `strips[].jumper_kinds` (puentes por número) se leen de proyectos anteriores y de la respuesta de un plugin y se convierten en enlaces. `API_VERSION` sigue siendo 2.
+
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
 muestra: `{"Report": "terminal_diagram"}` (un informe por su nombre en `list_reports`,
