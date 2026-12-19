@@ -740,6 +740,14 @@ count and mode; the latter uses a 1-based assignment index. The device parts edi
 also exposes the total quantity flag. Zero literal references contribute no function
 capacity, pieces, weight, heat loss or material quantity.
 
+Every `PartRef` is a row of its device with an `id` of its own (roadmap 2.22), a `role`
+(`main`, `further` or `accessory`; at most one `main` per device) and, for an accessory,
+`accessory_of`, the id of the row it accompanies. A row written without an id gets one
+when the project syncs its ids, with its role from the part data. `list_devices` gives
+`id` and `role` for every row. `replace_device_part` gives a row another part and keeps
+its id; `remove_device_part` removes a row with its accessories. A project with part
+references is written in the newest file format.
+
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by
 the physical layout, with additional literal articles counted separately. Changing

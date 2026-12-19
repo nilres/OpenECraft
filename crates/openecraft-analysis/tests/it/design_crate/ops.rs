@@ -17,7 +17,7 @@ use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_sy
 fn explicit_macro_accessories_do_not_replace_local_articles_or_add_automatic_parts() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    let part=|number:&str,count,total|PartRef {number:number.into(),count,total};
+    let part=|number:&str,count,total|PartRef {number:number.into(),count,total, ..Default::default()};
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("LOCAL",4,false)],..Default::default()});
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("INCOMING",1,false),part("ACCESSORY",2,true)],..Default::default()});
     paste(&mut prj,0,&clip,p(20.,20.));
@@ -161,7 +161,7 @@ fn invalid_cable_tag_drafts_do_not_change_inventory_or_drawing_references() {
 fn explicit_cable_marker_articles_retarget_even_when_the_old_article_is_shared() {
     let mut prj=Project::default();
     prj.cables.push(Cable {tag:"-Shared".into(),part:"OLD".into(),..Default::default()});
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,tag,bound) in [(1,"-Shared",true),(2,"Custom caption",true),(3,"-Shared",false)] {
         let mut symbol=SymbolInst {id,tag:tag.into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()};
         if bound {symbol.values.insert("function.cable".into(),"-Shared".into());}
@@ -231,7 +231,7 @@ fn device_rename_preserves_a_shared_explicit_cable_marker_and_its_route() {
 fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_shared_motor_selection() {
     let mut prj=Project::default();
     prj.cables.push(Cable {id:10,tag:"-Shared".into(),part:"OLD".into(),length:25.,cores:"BN BU".into(),..Default::default()});
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     for (id,number) in [(1,"OLD"),(2,"MOTOR"),(3,"MISSING")] {
         prj.pages[0].symbols.push(SymbolInst {id,tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),number.into())]),..Default::default()});
     }
@@ -255,7 +255,7 @@ fn applying_a_cable_article_retargets_its_explicit_functions_and_preserves_share
 #[test]
 fn ordinary_device_article_references_are_not_retargeted_as_cable_material() {
     let mut prj=Project::default();
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"OLD".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     prj.pages[0].symbols.push(SymbolInst {tag:"-Shared".into(),values:BTreeMap::from([("function.part_number".into(),"OLD".into())]),..Default::default()});
     assert_eq!(retarget_cable_part_references(&mut prj,"-Shared","OLD","NEW"),0);
     assert_eq!(prj.pages[0].symbols[0].selected_part_number(&prj),Some("OLD"));
@@ -316,8 +316,8 @@ fn portable_material_counts_and_properties_survive_insertion_and_fresh_device_re
     let mut prj=Project::default();let mut clip=Clip::new();
     prj.devices.insert("-K1".into(),DeviceData {description:"Existing unplaced".into(),..Default::default()});
     clip.symbols.push(SymbolInst {id:1,sym:"coil".into(),tag:"-K1".into(),..Default::default()});
-    let data=DeviceData {parts:vec![PartRef {number:"PRIMARY".into(),count:1,total:false},
-        PartRef {number:"PRIMARY".into(),count:0,total:true},PartRef {number:"EXTRA".into(),count:3,total:true}],
+    let data=DeviceData {parts:vec![PartRef {number:"PRIMARY".into(),count:1,total:false, ..Default::default()},
+        PartRef {number:"PRIMARY".into(),count:0,total:true, ..Default::default()},PartRef {number:"EXTRA".into(),count:3,total:true, ..Default::default()}],
         values:BTreeMap::from([("device.rated_power".into(),"7.5".into()),("device.exclude_from_bom".into(),"true".into()),
                               ("device.material_owner".into(),"-Outside".into())]),..Default::default()};
     clip.devices.insert("-K1".into(),data.clone());
@@ -353,7 +353,7 @@ fn portable_owner_links_follow_structure_and_renaming_without_consuming_another_
 fn pasting_a_device_keeps_the_articles_of_an_existing_one_and_fills_an_empty_one() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    let part=|number:&str|PartRef {number:number.into(),count:1,total:false};
+    let part=|number:&str|PartRef {number:number.into(),count:1,total:false, ..Default::default()};
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("WDU2.5")],..Default::default()});
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("PT2.5")],..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
@@ -371,9 +371,9 @@ fn pasting_a_device_keeps_the_articles_of_an_existing_one_and_fills_an_empty_one
 fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_and_properties() {
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
-    clip.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false},
-        PartRef {number:"TB".into(),count:2,total:true}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]),..Default::default()});
-    prj.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false}],
+    clip.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()},
+        PartRef {number:"TB".into(),count:2,total:true, ..Default::default()}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]),..Default::default()});
+    prj.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()}],
         values:BTreeMap::from([("device.note".into(),"Local".into())]),..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
     assert_eq!(prj.devices["-X1"].parts.len(),2);assert_eq!(prj.devices["-X1"].parts[1].count,2);

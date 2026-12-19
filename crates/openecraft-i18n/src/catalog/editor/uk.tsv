@@ -1,6 +1,6 @@
+# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Потенціал {}
   (built-in)	  (вбудований)
-# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(як приміщення)
 (choose a part)	(виберіть виріб)
 (choose)	(виберіть)

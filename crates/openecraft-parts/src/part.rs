@@ -751,7 +751,8 @@ impl Part {
     }
 }
 
-/// Reference from a device to a part.
+/// Reference from a device to a part: a row of the device with an id of its own (roadmap 2.22,
+/// `docs/architecture/domain-model.md#part-references-and-function-templates`).
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PartRef {
@@ -760,11 +761,53 @@ pub struct PartRef {
     /// Literal quantity for the whole device or strip, without per-terminal expansion.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub total: bool,
+    /// Stable id of the row, unique among the part references of the project; 0 until the
+    /// project gives it one (`Project::sync_device_ids`), which also sets `role` and
+    /// `accessory_of` from the part data then.
+    #[serde(skip_serializing_if = "is_no_id")]
+    pub id: u64,
+    #[serde(skip_serializing_if = "PartRole::is_main")]
+    pub role: PartRole,
+    /// The id of the row this accessory accompanies; 0 for none.
+    #[serde(skip_serializing_if = "is_no_id")]
+    pub accessory_of: u64,
+}
+
+fn is_no_id(id: &u64) -> bool {
+    *id == 0
+}
+
+/// What a part reference is to its device.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PartRole {
+    /// The part the device's data comes from; at most one per device.
+    #[default]
+    Main,
+    /// A further part of the device (a second module, the parts of a terminal strip).
+    Further,
+    /// An accessory of another row of the device (`accessory_of`).
+    Accessory,
+}
+
+impl PartRole {
+    pub fn is_main(&self) -> bool {
+        *self == PartRole::Main
+    }
+
+    /// The name of the role in files and command results.
+    pub fn name(self) -> &'static str {
+        match self {
+            PartRole::Main => "main",
+            PartRole::Further => "further",
+            PartRole::Accessory => "accessory",
+        }
+    }
 }
 
 impl Default for PartRef {
     fn default() -> Self {
-        PartRef { number: String::new(), count: 1, total:false }
+        PartRef { number: String::new(), count: 1, total: false, id: 0, role: PartRole::Main, accessory_of: 0 }
     }
 }
 

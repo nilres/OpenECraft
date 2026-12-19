@@ -68,6 +68,7 @@ impl Project {
             && tags.iter().all(|t| self.names.contains_key(*t))
             && !self.has_dead_rows()
             && self.structure_ids_current()
+            && crate::model::part_refs::settled(self.devices.values())
     }
 
     /// Whether property rows of objects that are gone are left (see [`Project::sync_device_ids`]).
@@ -101,6 +102,7 @@ impl Project {
         }
         self.adopt_device_ids();
         self.bind_devices();
+        self.settle_part_refs();
         // The values of an object that is gone go with it; those of a removed definition
         // or of a property this version does not know stay, hidden.
         if self.has_dead_rows() {
@@ -108,6 +110,20 @@ impl Project {
             let known: BTreeSet<_> = self.property_rows.props().into_iter().filter(|p| crate::schema::Schema::of(self).by_id(*p).is_some()).collect();
             self.property_rows.retain_objects(|id| live.contains(&id), |p| known.contains(&p));
         }
+    }
+
+    /// Gives the part references without an id, or with one another row has, an id and a role
+    /// ([`crate::model::part_refs::settle`], roadmap 2.22).
+    fn settle_part_refs(&mut self) {
+        if crate::model::part_refs::settled(self.devices.values()) {
+            return;
+        }
+        let mut devices = std::mem::take(&mut self.devices);
+        let parts = std::mem::take(&mut self.parts);
+        let find = |n: &str| parts.iter().chain(crate::parts::catalog()).find(|p| p.number == n);
+        crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
+        self.parts = parts;
+        self.devices = devices;
     }
 
     /// The kinds of [`Project::library_keys`] that are one item, keyed `project`: their ID is

@@ -120,7 +120,7 @@ fn pasted_objects_keep_their_ids_through_undo_and_redo() {
 fn pasted_parts_are_undone_exactly() {
     let (mut prj, ids) = kit();
     prj.parts.push(Part { number: "X.1".into(), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-F1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     let clip = copy_with_data(&prj, 0, &BTreeSet::from([ids[0]]));
     let before = Project::default();

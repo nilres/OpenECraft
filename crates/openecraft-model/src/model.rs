@@ -42,6 +42,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod part_refs;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -4052,7 +4053,9 @@ impl Project {
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         let linked = self.strips.values().any(|d| !d.links.is_empty());
-        if tags || linked || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
+        let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        if tags || linked || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4364,7 +4367,7 @@ impl Project {
             } else {
                 legacy
             };
-            dev.parts.push(PartRef { number, count: 1, total:false });
+            dev.parts.push(PartRef { number, count: 1, total:false, ..Default::default() });
         }
         for (old, new) in remapped {
             self.parts.retain(|p| p.number != old);

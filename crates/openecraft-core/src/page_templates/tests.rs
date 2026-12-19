@@ -107,7 +107,7 @@ fn inserting_a_template_keeps_only_a_grid_size_the_page_can_keep() {
 fn a_template_keeps_the_parts_of_its_devices() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let t = from_page(&prj, 0, "Contactor");

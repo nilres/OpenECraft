@@ -777,6 +777,14 @@ verwendet einen 1-basierten Zuordnungsindex. Der Editor der Betriebsmittelartike
 auch das Kennzeichen Gesamtmenge bereit. Wörtliche Verweise mit null tragen keine
 Funktionskapazität, Stücke, Gewicht, Verlustleistung oder Materialmenge bei.
 
+Jeder `PartRef` ist eine Zeile seines Geräts mit einer eigenen `id` (Roadmap 2.22), einer
+`role` (`main`, `further` oder `accessory`; höchstens ein `main` je Gerät) und, bei Zubehör,
+`accessory_of`, der ID der Zeile, zu der es gehört. Eine Zeile ohne ID erhält eine, wenn das
+Projekt seine IDs abgleicht, mit ihrer Rolle aus den Artikeldaten. `list_devices` gibt `id`
+und `role` jeder Zeile aus. `replace_device_part` gibt einer Zeile einen anderen Artikel und
+behält ihre ID; `remove_device_part` entfernt eine Zeile mit ihrem Zubehör. Ein Projekt mit
+Artikelreferenzen wird im neuesten Dateiformat geschrieben.
+
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des
 Schaltschrankaufbaus. Ihr primärer automatischer Artikel wird vom physischen Layout

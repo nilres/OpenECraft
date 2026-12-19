@@ -72,6 +72,22 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run:set_device_part_quantity,
     },
     CtxSpec {
+        name: "remove_device_part",
+        help: tr_const!("Removes a part reference of a device by its id, with the accessories that accompany it"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag")), param("id", Kind::Int, tr_const!("Id of the part reference (list_devices)"))],
+        run: remove_device_part,
+    },
+    CtxSpec {
+        name: "replace_device_part",
+        help: tr_const!("Gives a part reference of a device another part; the reference keeps its id, quantity and accessories"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("id", Kind::Int, tr_const!("Id of the part reference (list_devices)")),
+            param("part", Kind::Str, tr_const!("Part number")),
+        ],
+        run: replace_device_part,
+    },
+    CtxSpec {
         name: "rename_device",
         help: tr_const!("Renames a device with all its functions"),
         params: &[
@@ -236,8 +252,10 @@ fn add_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let data=prj.devices.entry(tag.into()).or_default();
     let index=if let Some(index)=data.parts.iter().position(|p|p.number==number && p.total==total) {
         data.parts[index].count=data.parts[index].count.checked_add(count).ok_or_else(||tr("Part quantity exceeds the supported range").to_string())?;index
-    } else {data.parts.push(parts::PartRef {number:number.into(),count,total});data.parts.len()-1};
-    Ok(json!({"tag":tag,"index":index+1,"part":data.parts[index]}))
+    } else {data.parts.push(parts::PartRef {number:number.into(),count,total, ..Default::default()});data.parts.len()-1};
+    // The new row gets its id and role now, so that the answer names them.
+    prj.sync_device_ids();
+    Ok(json!({"tag":tag,"index":index+1,"part":prj.devices[tag].parts[index]}))
     })
 }
 
@@ -252,6 +270,44 @@ fn set_device_part_quantity(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if let Some(count)=count {part.count=count;}
     if let Some(total)=total {part.total=total;}
     Ok(json!({"tag":tag,"index":index+1,"part":part}))
+    })
+}
+
+/// The row `id` of the parts of device `tag`, by its position.
+fn part_row(prj: &Project, tag: &str, id: u64) -> Result<usize, String> {
+    let data = prj.devices.get(tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", tag)))?;
+    data.parts.iter().position(|r| r.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No part reference {} on device {}", id, tag)))
+}
+
+fn remove_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("tag");
+        let id = int_in(a, "id", 1, i64::MAX)?.unwrap_or_default() as u64;
+        part_row(prj, tag, id)?;
+        let data = prj.devices.get_mut(tag).expect("checked");
+        let gone = openecraft_core::model::part_refs::with_accessories(&data.parts, id);
+        let removed: Vec<String> = data.parts.iter().filter(|r| gone.contains(&r.id)).map(|r| r.number.clone()).collect();
+        data.parts.retain(|r| !gone.contains(&r.id));
+        Ok(json!({ "tag": tag, "removed": removed }))
+    })
+}
+
+fn replace_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, number) = (a.req("tag"), a.req("part").trim());
+        let id = int_in(a, "id", 1, i64::MAX)?.unwrap_or_default() as u64;
+        let at = part_row(prj, tag, id)?;
+        let part = prj.parts.iter().chain(parts::catalog()).find(|p| p.number == number).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
+        let row = &prj.devices[tag].parts[at];
+        if part.accessory != (row.role == parts::PartRole::Accessory) {
+            return Err(tr_fmt!("{} cannot take the place of {}: one is an accessory, the other is not", number, row.number));
+        }
+        if !prj.parts.iter().any(|p| p.number == number) {
+            prj.parts.push(part);
+        }
+        let row = &mut prj.devices.get_mut(tag).expect("checked").parts[at];
+        row.number = number.into();
+        Ok(json!({ "tag": tag, "part": row }))
     })
 }
 
@@ -401,14 +457,16 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     let list = tags.into_iter().map(|tag| {
         let e = idx.devices.get(tag).unwrap_or(&empty);
         let data = prj.devices.get(tag);
-        let on = |n: &str| prj.parts.iter().any(|p| p.number == n && p.accessory).then(|| parts::attached_to(prj, None, tag, n).map(|m| m.number.clone()));
         let parts: Vec<Value> = data
             .map(|d| {
                 d.parts
                     .iter()
-                    .map(|r| match on(&r.number) {
-                        Some(main) => json!({ "number": r.number, "count": r.count, "total":r.total, "accessory_of": main }),
-                        None => json!({ "number": r.number, "count": r.count, "total":r.total }),
+                    .map(|r| {
+                        let mut v = json!({ "id": r.id, "number": r.number, "count": r.count, "total": r.total, "role": r.role.name() });
+                        if let Some(main) = d.parts.iter().find(|m| r.role == parts::PartRole::Accessory && m.id == r.accessory_of) {
+                            v["accessory_of"] = main.number.clone().into();
+                        }
+                        v
                     })
                     .collect()
             })

@@ -777,6 +777,15 @@ des articles d'appareil expose aussi l'indicateur de quantité totale. Les réf�
 littérales à zéro n'apportent ni capacité de fonction, ni pièces, ni poids, ni puissance
 dissipée, ni quantité de matériel.
 
+Chaque `PartRef` est une ligne de son appareil avec son propre `id` (feuille de route 2.22),
+un `role` (`main`, `further` ou `accessory` ; au plus un `main` par appareil) et, pour un
+accessoire, `accessory_of`, l'ID de la ligne qu'il accompagne. Une ligne écrite sans ID en
+reçoit un quand le projet synchronise ses ID, avec son rôle tiré des données d'article.
+`list_devices` donne `id` et `role` pour chaque ligne. `replace_device_part` donne un autre
+article à une ligne et garde son ID ; `remove_device_part` supprime une ligne avec ses
+accessoires. Un projet avec des références d'article est écrit dans le format de fichier le
+plus récent.
+
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté
 par l'implantation physique, les articles littéraux supplémentaires étant comptés à part.

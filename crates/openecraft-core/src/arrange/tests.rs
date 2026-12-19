@@ -74,7 +74,7 @@ fn multiple_copies_keep_the_parts() {
     let (mut prj, sel) = page_with_coils();
     let first: BTreeSet<u64> = sel.iter().take(1).copied().collect();
     let tag = prj.pages[0].symbols.iter().find(|s| first.contains(&s.id)).unwrap().tag.clone();
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert(tag, DeviceData { parts: parts.clone(), ..Default::default() });
     let ids = multiple_copy(&mut prj, 0, &first, 2, p(0.0, 40.0));
     for s in prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)) {
@@ -88,7 +88,7 @@ fn multiple_copies_of_a_contact_bring_no_parts() {
     let (mut prj, _) = page_with_coils();
     let id = prj.new_id();
     prj.pages[0].symbols.push(SymbolInst { id, sym: "no".into(), pos: p(200.0, 60.0), tag: "-K1".into(), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     let ids = multiple_copy(&mut prj, 0, &BTreeSet::from([id]), 2, p(0.0, 40.0));
     for s in prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)) {

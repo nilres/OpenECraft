@@ -2066,7 +2066,7 @@ fn ctrl_c_and_ctrl_v_keep_the_parts_of_a_device() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.parts.extend(["X.1", "X.2"].map(|n| Part { number: n.into(), ..Default::default() }));
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }, PartRef { number: "X.2".into(), count: 2, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }, PartRef { number: "X.2".into(), count: 2, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
@@ -2089,7 +2089,7 @@ fn a_contact_copied_without_its_coil_brings_no_parts() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 501, sym: "no".into(), tag: "-K1".into(), pos: p(200.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([501]), ..Default::default() };
@@ -2109,7 +2109,7 @@ fn ctrl_x_and_ctrl_v_move_a_device_and_the_wires_of_a_cable() {
     let ctx = egui::Context::default();
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.cables.push(Cable { id: 400, tag: "-W1".into(), part: "C.1".into(), length: 5.0, ..Default::default() });
     let mut w = Wire { id: 501, a: p(200.0, 100.0), b: p(200.0, 140.0), ..Default::default() };
@@ -2136,7 +2136,7 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 501, sym: "no".into(), tag: "-K1".into(), pos: p(200.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
@@ -2156,7 +2156,7 @@ fn ctrl_x_and_ctrl_v_move_a_main_function_beside_an_auxiliary_one() {
     let mut prj = Project::default();
     let coil = |id: u64, x: f32, auxiliary: bool| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: p(x, 100.0), auxiliary, ..Default::default() };
     prj.pages[0].symbols.extend([coil(500, 100.0, false), coil(501, 200.0, true)]);
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     prj.fix_next_id();
     let before = prj.clone();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };

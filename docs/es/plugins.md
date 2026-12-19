@@ -775,6 +775,15 @@ artículos del dispositivo expone también el indicador de cantidad total. Las r
 literales de cero no aportan capacidad de función, piezas, peso, pérdidas de calor ni
 cantidad de material.
 
+Cada `PartRef` es una fila de su dispositivo con un `id` propio (hoja de ruta 2.22), un
+`role` (`main`, `further` o `accessory`; como mucho un `main` por dispositivo) y, en un
+accesorio, `accessory_of`, el ID de la fila a la que acompaña. Una fila escrita sin ID
+recibe uno cuando el proyecto sincroniza sus ID, con su rol tomado de los datos del
+artículo. `list_devices` da `id` y `role` de cada fila. `replace_device_part` da otro
+artículo a una fila y conserva su ID; `remove_device_part` elimina una fila con sus
+accesorios. Un proyecto con referencias de artículo se escribe en el formato de archivo más
+reciente.
+
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta
 el diseño físico, y los artículos literales adicionales se cuentan por separado. Cambiar el

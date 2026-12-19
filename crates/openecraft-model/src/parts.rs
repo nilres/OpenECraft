@@ -183,7 +183,7 @@ pub fn add_to_device(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
     let dev = prj.devices.entry(tag.to_string()).or_default();
     match dev.parts.iter_mut().find(|r| r.number == number && !r.total) {
         Some(r) => r.count += count,
-        None => dev.parts.push(PartRef { number: number.into(), count, total:false }),
+        None => dev.parts.push(PartRef { number: number.into(), count, total:false, ..Default::default() }),
     }
 }
 
@@ -722,12 +722,17 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> 
     // assigned twice.
     match main {
         Some(i) => {
+            // The row keeps its id and becomes the main part (roadmap 2.22).
+            for r in dev.parts.iter_mut().filter(|r| r.role == openecraft_parts::PartRole::Main) {
+                r.role = openecraft_parts::PartRole::Further;
+            }
             dev.parts[i].number = number.into();
+            dev.parts[i].role = openecraft_parts::PartRole::Main;
             if let Some(j) = again.filter(|&j| j != i) {
                 dev.parts.remove(j);
             }
         }
-        None => dev.parts.insert(0, PartRef { number: number.into(), count: 1, total: false }),
+        None => dev.parts.insert(0, PartRef { number: number.into(), count: 1, total: false, ..Default::default() }),
     }
     let own = |prj: &Project| -> BTreeMap<u64, Vec<String>> {
         prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && !s.is_placement() && s.pins.iter().any(|p| !p.is_empty())).map(|s| (s.id, s.pins.clone())).collect()

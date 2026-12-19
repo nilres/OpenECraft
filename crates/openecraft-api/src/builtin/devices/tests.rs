@@ -22,7 +22,7 @@ fn renaming_a_selected_cable_marker_does_not_rename_a_device_sharing_its_tag() {
 #[test]
 fn physical_devices_without_a_schematic_or_extras_remain_listed() {
     let mut s=demo_session();let prj=s.project_mut().unwrap();
-    prj.devices.entry("-PhysicalOnly".into()).or_default().parts.push(parts::PartRef {number:"PRIMARY".into(),count:1,total:false});
+    prj.devices.entry("-PhysicalOnly".into()).or_default().parts.push(parts::PartRef {number:"PRIMARY".into(),count:1,total:false, ..Default::default()});
     prj.layout.enclosures[0].items.push(openecraft_core::panel::PanelItem {id:999,tag:"-PhysicalOnly".into(),..Default::default()});
     let devices=run(&mut s,"list_devices",json!({})).unwrap();
     assert_eq!(devices.as_array().unwrap().iter().filter(|d|d["tag"]=="-PhysicalOnly").count(),1);
@@ -77,6 +77,36 @@ fn literal_part_assignments_are_editable_and_keep_distinct_primary_and_extra_cou
     assert_eq!(added["index"],1);
     let devices=run(&mut s,"list_devices",json!({})).unwrap();
     assert!(devices.as_array().unwrap().iter().any(|d|d["tag"]=="-PhysicalOnly" && d["parts"][0]["count"]==3));
+}
+
+#[test]
+fn part_references_have_ids_and_roles_and_are_replaced_and_removed_by_id() {
+    // Roadmap 2.22 PR 2: a part reference is a row of its device with an id of its own.
+    let mut prj = Project::default();
+    prj.parts.push(parts::Part { number: "T.K1".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(parts::Part { number: "T.K2".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(parts::Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into(), "T.K2".into()], ..Default::default() });
+    let mut s = with_project(prj);
+    let main = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap()["part"].clone();
+    let aux = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap()["part"].clone();
+    assert!(main["id"].as_u64().unwrap() != 0 && aux["id"].as_u64().unwrap() != main["id"].as_u64().unwrap());
+    assert_eq!((aux["role"].as_str(), &aux["accessory_of"]), (Some("accessory"), &main["id"]));
+    let listed = run(&mut s, "list_devices", json!({})).unwrap();
+    let rows = &listed.as_array().unwrap().iter().find(|d| d["tag"] == "-K1").unwrap()["parts"];
+    assert_eq!((rows[0]["role"].as_str(), rows[1]["accessory_of"].as_str()), (Some("main"), Some("T.K1")));
+    // Replacing keeps the id and the accessory; an accessory cannot take the place of the main part.
+    let id = main["id"].as_u64().unwrap();
+    assert!(run(&mut s, "replace_device_part", json!({ "tag": "-K1", "id": id, "part": "T.AUX" })).is_err());
+    run(&mut s, "replace_device_part", json!({ "tag": "-K1", "id": id, "part": "T.K2" })).unwrap();
+    let rows = &s.project().unwrap().devices["-K1"].parts;
+    assert_eq!((rows[0].id, rows[0].number.as_str(), rows[1].accessory_of), (id, "T.K2", id));
+    // Reopened, the rows keep their ids; removing the main part takes its accessory.
+    let reopened = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    assert_eq!(&reopened.devices["-K1"].parts, rows);
+    let removed = run(&mut s, "remove_device_part", json!({ "tag": "-K1", "id": id })).unwrap();
+    assert_eq!(removed["removed"], json!(["T.K2", "T.AUX"]));
+    assert!(s.project().unwrap().devices.get("-K1").is_none_or(|d| d.parts.is_empty()));
+    assert!(run(&mut s, "remove_device_part", json!({ "tag": "-K1", "id": id })).is_err());
 }
 
 #[test]
@@ -159,7 +189,7 @@ mod typed {
     #[test]
     fn changing_a_quantity_is_one_device_row_op() {
         let mut prj = demo_project();
-        prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "GEN.CT-9A-24DC".into(), count: 1, total: false });
+        prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "GEN.CT-9A-24DC".into(), count: 1, total: false, ..Default::default() });
         let after = step(&prj, "set_device_part_quantity", json!({ "tag": "-K1", "index": prj.devices["-K1"].parts.len(), "count": 5 }), "devices");
         assert_eq!(after.devices["-K1"].parts.last().unwrap().count, 5);
     }
@@ -332,7 +362,7 @@ fn mcb() -> (Project, u64, u64) {
     let (main, aux) = (prj.new_id(), prj.new_id());
     prj.pages[4].symbols.push(SymbolInst { id: main, sym: "cb3".into(), tag: "-Q1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[7].symbols.push(SymbolInst { id: aux, sym: "no".into(), tag: "-Q1".into(), pins: vec!["13".into(), "14".into()], pos: p(100.0, 100.0), ..Default::default() });
-    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false, ..Default::default() });
     panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), Face::Plate).unwrap();
     prj.normalize();
     (prj, main, aux)

@@ -10,7 +10,7 @@ fn a_function_keeps_the_template_of_its_designations() {
         ..Default::default()
     };
     prj.parts.push(part);
-    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
     let no = |id: u64, x: f32, pins: &[&str]| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), pins: pins.iter().map(|p| p.to_string()).collect(), ..Default::default() };
     // The left contact has no designations, the right one those of the second template.
     prj.pages[0].symbols.extend([no(7, 10.0, &[]), no(8, 20.0, &["23", "24"])]);
@@ -45,7 +45,7 @@ fn reserve_contacts_are_the_templates_no_function_takes() {
     let mut prj = Project::default();
     let functions = vec![FunctionTemplate::new(FnKind::No, ""), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22"), FunctionTemplate::new(FnKind::No, "33 34")];
     prj.parts.push(Part { number: "T.K1".into(), functions, ..Default::default() });
-    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
     let no = |id: u64, x: f32| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), ..Default::default() };
     // Contacts without designations take the templates with as many designations as
     // their connection points first, in the order of their places; a template without
@@ -69,7 +69,7 @@ fn the_channels_of_a_plc_card_pair_by_their_index() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:card".into(), func: Func::Plc, plc_channels: vec![ch(0), ch(1)], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 5, sym: "user:card".into(), tag: "-A1".into(), ..Default::default() });
     prj.parts.push(Part { number: "T.A1".into(), functions: vec![FunctionTemplate::new(FnKind::PlcInput, "")], ..Default::default() });
-    prj.devices.entry("-A1".into()).or_default().parts.push(PartRef { number: "T.A1".into(), count: 1, total: false });
+    prj.devices.entry("-A1".into()).or_default().parts.push(PartRef { number: "T.A1".into(), count: 1, total: false, ..Default::default() });
     let pairing = pair_templates(&prj, None, "-A1");
     let paired: Vec<PlacedFn> = pairing.pairs.iter().map(|(f, _)| *f).collect();
     assert_eq!(paired, vec![PlacedFn { id: 5, channel: Some(0) }]);
@@ -100,8 +100,8 @@ fn selecting_a_part_skips_accessories_known_only_to_the_database() {
     prj.parts.push(Part { number: "T.OLD".into(), ..Default::default() });
     // An older file: the accessory is assigned, but its data is not in the project.
     let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
-    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false });
-    refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false });
+    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false, ..Default::default() });
     select_part(&mut prj, &db, "-K1", "T.NEW").unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
@@ -113,8 +113,8 @@ fn selecting_a_part_the_device_has_already_does_not_assign_it_twice() {
     let mut prj = Project::default();
     prj.parts.extend([Part { number: "T.A".into(), ..Default::default() }, Part { number: "T.B".into(), ..Default::default() }]);
     let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
-    refs.push(PartRef { number: "T.A".into(), count: 2, total: false });
-    refs.push(PartRef { number: "T.B".into(), count: 1, total: false });
+    refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
     select_part(&mut prj, &db, "-Q1", "T.B").unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.B", 2)]);
