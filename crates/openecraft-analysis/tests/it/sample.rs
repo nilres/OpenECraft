@@ -241,16 +241,27 @@ fn every_accepted_message_of_the_examples_is_still_reported() {
     }
 }
 
-/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks and a plug coupled to its
-/// counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
+/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks, a plug-in and a wire jumper
+/// and a plug coupled to its counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
 #[test]
-fn a_strip_of_three_level_blocks_and_a_coupled_plug_are_stored_and_reloaded() {
-    use openecraft_core::strips::{level_problems, strip_layout, ElementKind};
+fn a_strip_of_three_level_blocks_jumpers_and_a_coupled_plug_are_stored_and_reloaded() {
+    use openecraft_core::strips::{chains, level_problems, link_problems, strip_layout, ElementKind};
     let (prj, an) = checked("connector_handling");
     let blocks = |p: &Project| -> Vec<Vec<String>> {
         strip_layout(p, "-X1").iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_))).map(|e| e.designations().into_iter().map(String::from).collect()).collect()
     };
     let coupled = |p: &Project| openecraft_core::model::plugs::coupled(p);
+    let jumpers = |p: &Project| -> Vec<(u32, JumperKind, Vec<String>)> { chains(p, "-X1").into_iter().map(|c| (c.number, c.kind, c.keys)).collect() };
+    assert_eq!(jumpers(&prj), [(1, JumperKind::PlugIn, vec!["1".to_string(), "2".to_string()]), (2, JumperKind::Wire, vec!["1-".to_string(), "2-".to_string()])]);
+    assert!(link_problems(&prj, "-X1").is_empty());
+    // The jumpers carry +24V and 0V to the second block, which has no wire from the rails.
+    let potential = |key: &str| openecraft_core::strips::rows(&prj, "-X1", &an.netlist, &an.open).into_iter().find(|r| r.terminal.as_ref().is_some_and(|t| t.key == key)).map(|r| r.potential);
+    assert_eq!((potential("2").as_deref(), potential("2-").as_deref()), (Some("+24V"), Some("0V")));
+    // The incremental netlist of the editor and the analysis joins them as a whole build does: it
+    // scans a page alone, and keyed `1-` of the block `1` as `1-@3`, which no jumper names.
+    let mut q = openecraft_core::netlist::queries::NetQueries::default();
+    q.sync(&prj);
+    assert!(q.netlists(&prj).0 == openecraft_core::netlist::Netlist::build(&prj, true));
     assert_eq!(blocks(&prj), [["1", "1+", "1-"], ["2", "2+", "2-"]]);
     assert_eq!(coupled(&prj), [("-X2".to_string(), "-X3".to_string())]);
     assert!(level_problems(&prj, "-X1").is_empty(), "{:?}", level_problems(&prj, "-X1"));
@@ -260,7 +271,7 @@ fn a_strip_of_three_level_blocks_and_a_coupled_plug_are_stored_and_reloaded() {
     let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
     for (how, again) in [("file", file), ("folder", folder)] {
         assert!(openecraft_core::storage::other_fields(&prj, &again).is_empty(), "{how}: {:?}", openecraft_core::storage::other_fields(&prj, &again));
-        assert_eq!((blocks(&again), coupled(&again)), (blocks(&prj), coupled(&prj)), "{how}");
+        assert_eq!((blocks(&again), coupled(&again), jumpers(&again)), (blocks(&prj), coupled(&prj), jumpers(&prj)), "{how}");
         assert_eq!(serde_json::to_string(&again.pages).unwrap(), serde_json::to_string(&prj.pages).unwrap(), "{how}: the pages");
     }
 }

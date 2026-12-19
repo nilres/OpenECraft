@@ -451,8 +451,8 @@ fn the_strip_reads_run_through_a_context_and_change_nothing() {
     assert!(refused(&c.plugins, &c.prj, "get_strip", json!({ "strip": "-X9" })).contains("-X9"));
 }
 
-/// Roadmap 2.21: `get_strip` lists the blocks by the keys of their terminals, the example of the
-/// connectors with its three-level terminals and its coupled plug.
+/// Roadmap 2.21: `get_strip` lists the blocks and the jumper links by the keys of their terminals,
+/// the example of the connectors with its three-level terminals, its jumpers and its coupled plug.
 #[test]
 fn the_blocks_of_a_strip_are_listed_by_key() {
     let mut s = with_project(openecraft_core::sample::example("connector_handling").unwrap());
@@ -461,5 +461,6 @@ fn the_blocks_of_a_strip_are_listed_by_key() {
     assert!(strip["level_problems"].as_array().unwrap().is_empty());
     let levels: Vec<(String, u64)> = strip["terminals"].as_array().unwrap().iter().map(|t| (t["key"].as_str().unwrap().to_string(), t["level"].as_u64().unwrap())).collect();
     assert_eq!(levels[..3], [("1".to_string(), 1), ("1+".to_string(), 2), ("1-".to_string(), 3)]);
+    assert_eq!(strip["jumper_links"], json!([{ "a": "1", "b": "2", "kind": "plug_in" }, { "a": "1-", "b": "2-", "kind": "wire" }]));
     assert_eq!(run(&mut s, "get_plug", json!({ "plug": "-X2" })).unwrap()["counterpart"]["plug"], "-X3");
 }
