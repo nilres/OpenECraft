@@ -1381,6 +1381,7 @@ Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
+Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Kept changes	保留的更改
@@ -2486,6 +2487,8 @@ Saving the project access…	正在保存项目访问权限…
 Saving the properties of {}…	正在保存 {} 的属性…
 Saving to the project server…	正在保存到项目服务器…
 Scale 1 :	比例 1 :
+Scale and round to 0.1 mm	缩放并取整到 0.1 mm
+Scale to keep the printed height	缩放以保持打印高度
 Scheme	方案
 Scheme name	方案名称
 Scheme placed again at {} symbols	已在 {} 个符号处重新放置方案
@@ -3087,6 +3090,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	仿真状态下的此页 (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	此项目文件夹可能是 {} 的副本。是否为其分配新的项目 ID？
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	此项目创建于文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本现在打印时约大 11 %。如何处理其文本尺寸？
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上

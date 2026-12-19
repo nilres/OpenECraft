@@ -14,7 +14,7 @@ fn cable_core_label_positions_match_the_shared_layout_after_reopen() {
     let reopened=Project::from_json(&prj.to_json()).unwrap();
     let svg=page_svg(&reopened,0);
     for label in render::core_labels(&reopened,0) {
-        let dy=match label.v { render::VAnchor::Top=>render::SMALL_SIZE*0.95,render::VAnchor::Middle=>render::SMALL_SIZE*0.35,render::VAnchor::Bottom=>-render::SMALL_SIZE*0.1 };
+        let dy=render::SMALL_SIZE*openecraft_core::draw::baseline(label.v);
         let prefix=format!("<text x=\"{:.2}\" y=\"{:.2}\"",label.pos.x,label.pos.y+dy);
         assert!(svg.lines().any(|line|line.starts_with(&prefix)&&line.ends_with(&format!(">{}</text>",label.text))),"missing exported label {label:?}");
     }
@@ -80,6 +80,6 @@ fn plain_texts_are_unchanged() {
     let mut prj = Project::default();
     prj.pages[0].texts.push(TextItem { id: 1, pos: p(40.0, 60.0), text: "Note".into(), ..Default::default() });
     let svg = page_svg(&prj, 0);
-    assert!(svg.contains("<text x=\"40.00\" y=\"61.05\" font-size=\"3.75\" text-anchor=\"start\" fill=\"#000\">Note</text>"), "{svg}");
+    assert!(svg.contains("<text x=\"40.00\" y=\"61.17\" font-size=\"4.19\" text-anchor=\"start\" fill=\"#000\">Note</text>"), "{svg}");
     assert!(!svg.contains("<a href"));
 }

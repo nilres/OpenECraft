@@ -192,7 +192,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
-  cuadro de ajustes seguirán. `project.active_representation_types` enumera los tipos de representación que
+  cuadro de ajustes seguirán. `project.min_text_height_floor`, `project.min_text_height` y
+  `project.text_clearance` son los límites de la comprobación `readability` en mm (de 0 a
+  20): la altura más pequeña de las mayúsculas (1 sin valor, por debajo un error), la mínima
+  (1,8 sin valor, por debajo un aviso) y el espacio entre los textos de dos elementos (0);
+  `check_settings` los muestra.
+  `upgrade_text_heights` adopta los tamaños de los textos de un proyecto creado antes de que
+  fueran alturas de las mayúsculas (`open_project` lo dice). `project.active_representation_types` enumera los tipos de representación que
   usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
   un símbolo de otro tipo no se puede colocar con `place_function` ni `move_placement`, y una
   comprobación avisa de los ya dibujados. En el navegador solo cuentan el valor predeterminado del programa y

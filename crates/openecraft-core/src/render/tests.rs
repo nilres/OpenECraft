@@ -645,7 +645,7 @@ fn free_texts_are_drawn_with_style_background_and_link() {
     assert_eq!(d.urls[0].2, "https://example.org");
     let b = text_bounds(&prj, 0, &prj.pages[0].texts[0]);
     assert!((b.min.x - 97.9).abs() < 0.01 && (b.max.x - 106.3).abs() < 0.01, "{b:?}");
-    assert!((b.min.y - 77.68).abs() < 0.01 && (b.max.y - 100.0).abs() < 0.01, "{b:?}");
+    assert!((b.min.y - 75.13).abs() < 0.01 && (b.max.y - 100.0).abs() < 0.01, "{b:?}");
 }
 
 #[test]

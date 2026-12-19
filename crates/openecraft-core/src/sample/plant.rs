@@ -122,8 +122,8 @@ fn rails_in(g: &mut Pg) {
 }
 
 fn dc_rails(g: &mut Pg) {
-    // The texts of +24V above it: the circuits drop from the rail.
-    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").side(TextSide::Above).w(20.0, 24.0, 400.0, 24.0);
+    // The cross reference of +24V above its name: the circuits drop from the rail.
+    g.sym("intr", 20.0, 24.0, 1, "", "+24V", "").xref_at(0.0, -5.0).w(20.0, 24.0, 400.0, 24.0);
     g.sym("intr", 20.0, 236.0, 1, "", "0V", "").w(20.0, 236.0, 400.0, 236.0);
 }
 
@@ -155,13 +155,13 @@ fn pump_dol(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "1", "Power pump 1", PageKind::Schematic, "P1", "CAB1");
     let mut g = Pg { prj, page };
     rails_in(&mut g);
-    g.sym("mps3", 60.0, 80.0, 0, "-Q1", "", "Pump 1");
-    g.w(60.0, 24.0, 60.0, 76.0).w(68.0, 32.0, 68.0, 76.0).w(76.0, 40.0, 76.0, 76.0);
-    for x in [60.0, 68.0, 76.0] {
+    g.sym("mps3", 68.0, 80.0, 0, "-Q1", "", "Pump 1");
+    g.w(68.0, 24.0, 68.0, 76.0).w(76.0, 32.0, 76.0, 76.0).w(84.0, 40.0, 84.0, 76.0);
+    for x in [68.0, 76.0, 84.0] {
         g.w(x, 84.0, x, 108.0);
     }
-    g.sym("main3", 60.0, 112.0, 0, "-Q2", "", "Pump 1");
-    feeder_to_motor(&mut g, 84.0, 116.0);
+    g.sym("main3", 68.0, 112.0, 0, "-Q2", "", "Pump 1");
+    feeder_to_motor(&mut g, 92.0, 116.0);
 
     let page = sec_page(g.prj, section, "2", "Control pump 1", PageKind::Schematic, "P1", "CAB1");
     let mut g = Pg { prj: g.prj, page };
@@ -183,14 +183,14 @@ fn pump_vfd(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "1", "Power pump 2", PageKind::Schematic, "P2", "CAB1");
     let mut g = Pg { prj, page };
     rails_in(&mut g);
-    g.sym("cb3", 60.0, 80.0, 0, "-F1", "", "Pump 2");
-    g.w(60.0, 24.0, 60.0, 76.0).w(68.0, 32.0, 68.0, 76.0).w(76.0, 40.0, 76.0, 76.0);
-    for x in [60.0, 68.0, 76.0] {
+    g.sym("cb3", 68.0, 80.0, 0, "-F1", "", "Pump 2");
+    g.w(68.0, 24.0, 68.0, 76.0).w(76.0, 32.0, 76.0, 76.0).w(84.0, 40.0, 84.0, 76.0);
+    for x in [68.0, 76.0, 84.0] {
         g.w(x, 84.0, x, 92.0);
     }
-    g.sym("vfd", 60.0, 96.0, 0, "-T1", "", "Pump 2\nspeed");
-    g.w(84.0, 56.0, 84.0, 92.0);
-    feeder_to_motor(&mut g, 92.0, 112.0);
+    g.sym("vfd", 68.0, 96.0, 0, "-T1", "", "Pump 2\nspeed");
+    g.w(92.0, 56.0, 92.0, 92.0);
+    feeder_to_motor(&mut g, 100.0, 112.0);
 
     let page = sec_page(g.prj, section, "2", "Control pump 2", PageKind::Schematic, "P2", "CAB1");
     let mut g = Pg { prj: g.prj, page };
@@ -198,8 +198,8 @@ fn pump_vfd(prj: &mut Project, section: u64) {
     // Relay output of the frequency converter: 14 ready, 12 fault.
     g.sym("co", 60.0, 60.0, 2, "-T1", "", "").pins(&["11", "12", "14"]).mirror().w(60.0, 24.0, 60.0, 56.0);
     g.sym("plc_in", 60.0, 84.0, 0, "=PLC-A1", "I0.3", "Pump 2 ready").w(60.0, 64.0, 60.0, 80.0);
-    g.path(&[(64.0, 64.0), (64.0, 70.0), (100.0, 70.0), (100.0, 80.0)]);
-    g.sym("plc_in", 100.0, 84.0, 0, "=PLC-A1", "I0.5", "Pump 2 converter fault");
+    g.path(&[(64.0, 64.0), (64.0, 70.0), (92.0, 70.0), (92.0, 80.0)]);
+    g.sym("plc_in", 92.0, 84.0, 0, "=PLC-A1", "I0.5", "Pump 2 converter fault");
     g.sym("level_no", 160.0, 60.0, 0, "+FLD-BL1", "", "Dry-run protection").w(160.0, 24.0, 160.0, 56.0);
     g.sym("plc_in", 160.0, 84.0, 0, "=PLC-A1", "I0.4", "Pump 2 water level").w(160.0, 64.0, 160.0, 80.0);
     // Run command: PLC output to the digital input DI1 of the converter.
@@ -209,21 +209,21 @@ fn pump_vfd(prj: &mut Project, section: u64) {
     g.sym("lamp", 300.0, 200.0, 0, "-P1", "", "Fault pump 2").w(300.0, 124.0, 300.0, 196.0).w(300.0, 204.0, 300.0, 236.0);
 }
 
-/// Outputs at y = `from` (x 60 / 68 / 76) through terminals -X1 to the motor +FLD-M1;
-/// PE from the rail at x = `pe`.
+/// Outputs at y = `from` (x 68 / 76 / 84: the cross references of the rails fit left of
+/// them) through terminals -X1 to the motor +FLD-M1; PE from the rail at x = `pe`.
 fn feeder_to_motor(g: &mut Pg, pe: f32, from: f32) {
-    for (i, x) in [60.0, 68.0, 76.0].into_iter().enumerate() {
+    for (i, x) in [68.0, 76.0, 84.0].into_iter().enumerate() {
         g.sym("term", x, 140.0, 0, "-X1", &(i + 1).to_string(), "");
         g.w(x, from, x, 136.0).w(x, 144.0, x, 168.0);
     }
     g.sym("term_pe", pe, 140.0, 0, "-X1", "PE", "").w(pe, 56.0, pe, 136.0);
-    if pe == 84.0 {
-        g.w(84.0, 144.0, 84.0, 168.0);
+    if pe == 92.0 {
+        g.w(92.0, 144.0, 92.0, 168.0);
     } else {
-        g.path(&[(pe, 144.0), (pe, 156.0), (84.0, 156.0), (84.0, 168.0)]);
+        g.path(&[(pe, 144.0), (pe, 156.0), (92.0, 156.0), (92.0, 168.0)]);
     }
-    g.sym("motor3", 60.0, 172.0, 0, "+FLD-M1", "", "Pump motor\n0.75 kW");
-    for w in g.prj.pages[g.page].wires.iter_mut().filter(|w| [60.0, 68.0, 76.0].contains(&w.a.x) && w.a.y >= 84.0) {
+    g.sym("motor3", 68.0, 172.0, 0, "+FLD-M1", "", "Pump motor\n0.75 kW");
+    for w in g.prj.pages[g.page].wires.iter_mut().filter(|w| [68.0, 76.0, 84.0].contains(&w.a.x) && w.a.y >= 84.0) {
         w.color = "BK".into();
         w.cross_section = "2.5 mm²".into();
     }

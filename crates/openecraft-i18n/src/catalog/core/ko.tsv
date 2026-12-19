@@ -51,6 +51,11 @@ A section number consists of letters and digits and does not start with 0	구역
 A section number must not be empty or contain a dot	구역 번호는 비어 있거나 점을 포함할 수 없습니다
 A task area is at least 100 mm wide and deep	작업 영역의 너비와 깊이는 최소 100 mm입니다
 A task area lies between the floor and the ceiling at {} mm	작업 영역은 바닥과 천장 사이 {} mm에 있습니다
+A text of {} is closer than {} mm to a text of {}	{}의 텍스트가 {} mm보다 가깝습니다: {}의 텍스트
+A text of {} is {} mm high, less than the least height of {} mm	{}의 텍스트 높이가 {} mm로 하한 높이 {} mm보다 작습니다
+A text of {} is {} mm high, less than {} mm	{}의 텍스트 높이가 {} mm로 {} mm보다 작습니다
+A text of {} leaves the drawing area	{}의 텍스트가 도면 영역을 벗어납니다
+A text of {} runs into the title block	{}의 텍스트가 표제란에 들어갑니다
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	인터록된 접촉기로 양방향 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	스타로 기동하고 델타로 운전하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 보고서 페이지
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	직입 기동하는 3상 모터: 모터 전력에 따라 선정한 전력 회로와 제어 회로, 선택적 단자 다이어그램, 연결 목록, 장치 목록 및 자재 명세서
@@ -297,6 +302,7 @@ Circular milling	원형 밀링
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	고유 기능에 따른 2019년판 클래스: -KF1 릴레이, -QA1 접촉기, -SJ1 푸시 버튼
 Classroom	교실
 Clear sky	맑은 하늘
+Clearance between the texts on the pages	페이지 텍스트 사이의 간격
 Clip / snap-on	클립 / 스냅 장착
 Clockwise	시계 방향
 Cloud	구름
@@ -987,6 +993,7 @@ Latitude is within ±90° and longitude within ±180°	위도는 ±90°, 경도�
 Lead time (days)	리드 타임(일)
 Leakage current	누설 전류
 Leakage line	누유 라인
+Least height of the texts on the pages	페이지 텍스트의 하한 높이
 Left door leaf	왼쪽 도어 날개
 Left door leaf (front view)	왼쪽 도어 날개(정면도)
 Left side panel	왼쪽 측면 패널
@@ -1124,6 +1131,7 @@ Minimum ambient temperature	최소 주위 온도
 Minimum bending radius	최소 굽힘 반경
 Minimum clearance	최소 이격 거리
 Minimum conductor cross-section	최소 도체 단면적
+Minimum height of the texts on the pages	페이지 텍스트의 최소 높이
 Minimum operating temperature	최소 작동 온도
 Minute	분
 Mirror contacts	미러 접점
@@ -1978,6 +1986,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	직진: {
 Strain relief	장력 완화
 Stretched	늘이기
 Strip (mm)	피복 제거(mm)
+Strip element {}	단자대 요소 {}
+Strip elements	단자대 요소
 Strip {} already has {} spare terminals	단자대 {}에 이미 예비 단자가 {}개 있습니다
 Stripping from (mm)	피복 제거 시작(mm)
 Stripping to (mm)	피복 제거 끝(mm)
@@ -2074,12 +2084,14 @@ Terminal of the motor circuit	모터 회로의 단자
 Terminal parts	단말 부품
 Terminal strip data of {} without terminals	단자가 없는 {}의 단자대 데이터
 Terminal strip overview	단자대 개요
+Terminal strip {}	단자대 {}
 Terminal strips and PLC addresses	단자대 및 PLC 주소
 Terminal {}	단자 {}
 Terminal, square (CH)	사각 단자(CH)
 Termination (from)	마감(시작)
 Termination (to)	마감(끝)
 Text file	텍스트 파일
+Text sizes are heights of the capitals (ISO 3098)	텍스트 크기는 대문자 높이입니다 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	기능에 다른 텍스트가 있어 추가 배치의 텍스트를 삭제했습니다: {}
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
@@ -2668,6 +2680,7 @@ yellow	노랑
 {} stands outside the plot boundary	{}이(가) 부지 경계 밖에 있습니다
 {} symbols, {} wires, {} texts / graphics	심볼 {}개, 전선 {}개, 텍스트 / 그래픽 {}개
 {} takes a colour written #rrggbb, not {}	{}은(는) #rrggbb 형식의 색을 받습니다. {}이(가) 아닙니다
+{} takes a number from {} to {}	{}에는 {}부터 {}까지의 숫자가 필요합니다
 {} takes a whole number from {} to {}	{}에는 {}부터 {}까지의 정수가 필요합니다
 {} takes {} values	{}은(는) 값 {}개를 받습니다
 {} texts are not translated into {}	텍스트 {0}개가 {1}(으)로 번역되지 않았습니다
