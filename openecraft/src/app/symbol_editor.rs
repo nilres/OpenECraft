@@ -5,7 +5,7 @@ use crate::editor::Tool;
 use openecraft_core::geom::p;
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
-use openecraft_core::symbols::{self, Prim};
+use openecraft_core::symbols::Prim;
 use openecraft_core::symlib::{self, SymbolLibrary, UserPin, UserSymbol};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::symbol_editor::*;
@@ -77,15 +77,14 @@ impl App {
                         let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
                         let (copy, _) = egui::containers::menu::MenuButton::new(tr("Copy built-in…")).config(config).ui(ui, |ui| {
                             ui.add(egui::TextEdit::singleline(&mut se.copy_query).id(search_id).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(280.0).min_size(egui::vec2(280.0, 28.0)).align(egui::Align2::LEFT_CENTER));
-                            let center = openecraft_panes::insert_center::InsertCenter { query: se.copy_query.clone(), ..Default::default() };
-                            let searching = !center.query.trim().is_empty();
-                            let nodes = openecraft_panes::insert_center::builtin_symbol_tree(&center);
+                            let searching = !se.copy_query.trim().is_empty();
+                            let nodes = se.copy_tree();
                             // As high as the tree up to 480 px: the popup's room would cut it to a few rows.
                             egui::ScrollArea::vertical().max_height(480.0).min_scrolled_height(360.0).show(ui, |ui| {
                                 if nodes.is_empty() {
                                     ui.weak(tr("No symbol found"));
                                 }
-                                for node in &nodes {
+                                for node in nodes.iter() {
                                     if let Some(def) = copy_node(ui, node, &[], searching) {
                                         let mut u = symlib::from_def(def, &prj.symbols);
                                         if u.class.is_empty() {
@@ -243,32 +242,3 @@ impl App {
 
 #[cfg(test)]
 mod tests;
-
-/// A node of the built-in symbols in *Copy built-in…*, as the Insert center shows it: the nodes
-/// below it, then its symbols, each with the path of nodes and its number as its tooltip. Returns
-/// the symbol clicked.
-fn copy_node(ui: &mut egui::Ui, node: &openecraft_panes::insert_center::CatalogNode, path: &[&str], searching: bool) -> Option<&'static symbols::SymbolDef> {
-    use openecraft_panes::insert_center::Entry;
-    let mut path = path.to_vec();
-    path.push(&node.title);
-    let mut picked = None;
-    egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count))
-        .id_salt(("symed_copy", &node.prefix))
-        .default_open(false)
-        .open(searching.then_some(true))
-        .show(ui, |ui| {
-            for child in &node.children {
-                picked = picked.or(copy_node(ui, child, &path, searching));
-            }
-            for (number, entry) in &node.items {
-                let Entry::Symbol(key) = entry else { continue };
-                let Some(def) = symbols::builtin(key) else { continue };
-                let number = number.as_ref().map(ToString::to_string).unwrap_or_default();
-                let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
-                if ui.button(tr(def.name)).on_hover_text(tip).clicked() {
-                    picked = Some(def);
-                }
-            }
-        });
-    picked
-}
