@@ -823,7 +823,7 @@ impl App {
                         ui.add_enabled_ui(held.is_none(), |ui| {
                             if def.func == Func::Terminal {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
-                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.function_of(&s).terminal_key(), 120.0);
+                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
                                 ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0)).on_disabled_hover_text(&why);
                             }
