@@ -1,6 +1,7 @@
 # English<TAB>Deutsch<TAB>Français<TAB>Español – openecraft-core: project model, checks, reports, exports. Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(beliebig)	(quelconque)	(cualquiera)
 (missing main function)	(Hauptfunktion fehlt)	(fonction principale manquante)	(falta la función principal)
+(no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 // branch not to scale	// Abzweig nicht maßstäblich	// branche pas à l'échelle	// rama no a escala
 1 · First circuit: push buttons and lamps	1 · Erster Stromkreis: Taster und Leuchten	1 · Premier circuit : boutons-poussoirs et voyants	1 · Primer circuito: pulsadores y pilotos
 10 · Pump room	10 · Pumpenraum	10 · Local de pompage	10 · Sala de bombas
@@ -2219,6 +2220,7 @@ Scenario step	Schritt des Szenarios	Étape du scénario	Paso del escenario
 Schematic (multi-line)	Schaltplan (mehrpolig)	Schéma (multifilaire)	Esquema (multifilar)
 Schematic A4 portrait	Schaltplan A4 hoch	Schéma A4 portrait	Esquema A4 vertical
 Screen fabric, 5 % open	Screen-Gewebe, 5 % offen	Toile screen, 5 % d'ouverture	Tejido screen, 5 % de apertura
+Search direction of strip and tag adoption	Suchrichtung der Übernahme von Klemmenleiste und Kennzeichen	Sens de recherche de la reprise du bornier et du repère	Dirección de búsqueda de la adopción de regleta y identificador
 Second	Sekunde	Seconde	Segundo
 Second end only	Nur zweites Ende	Seconde extrémité seulement	Solo el segundo extremo
 Secondary voltage	Sekundärspannung	Tension secondaire	Tensión secundaria

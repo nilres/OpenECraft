@@ -2129,12 +2129,16 @@ impl Editor {
         match self.tool.clone() {
             Tool::Place(key) => {
                 if let Some(def) = prj.symbol(key) {
-                    let inst = SymbolInst {
+                    let mut inst = SymbolInst {
                         pos: sn,
                         rot: self.place_rotation(prj, page, &def, sn),
                         mirror: self.place_mirror,
                         ..ops::symbol_preview(prj, &def)
                     };
+                    // The strip or tag it adopts in the search direction, `-X?` for a new one.
+                    if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
+                        inst.set_tag(tag);
+                    }
                     // A tinted box behind it: the symbol stays visible on a page zoomed out.
                     let b = inst.bounds(&def);
                     let r = Rect::from_two_pos(g.w2s(b.min), g.w2s(b.max)).expand(3.0);
@@ -2712,6 +2716,7 @@ impl Editor {
         let Some(def) = prj.symbol(key) else { return };
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
+        ctx.tag_given = self.place_tag.is_some();
         if let Some(tag) = &self.place_tag {
             ctx.last_main.insert(def.letter.to_string(), tag.clone());
             ctx.last_plc.insert(def.key.into(), tag.clone());

@@ -1002,6 +1002,19 @@ Das Umbenennen eines Betriebsmittels oder Kabels kann ein unverändertes importi
 Präfix mit Leerzeichen behalten; der neue endgültige Betriebsmittelname folgt weiterhin
 den normalen Prüfregeln für Kennzeichen.
 
+Eine Änderung des Kennzeichens hat zwei Bereiche (Issue #1132). `update_symbol` mit
+`tag` ändert das Betriebsmittel nur dieser Funktion: sie verlässt ihr Betriebsmittel
+und tritt dem Betriebsmittel des neuen Kennzeichens bei, das bei Bedarf angelegt wird,
+mit dem, was an ihr gesetzt ist (Eigenschaften, Anschlüsse, weitere Platzierungen und,
+als Hauptfunktion, die Artikel des Betriebsmittels und sein Platz im Aufbau). Ein
+Betriebsmittel ohne Funktionen wird im selben Rückgängig-Schritt gelöscht; ein
+Betriebsmittel, dessen einzige Funktion zu einem freien Kennzeichen wechselt, wird
+umbenannt und behält seine ID. Der Beitritt zu einem vorhandenen Betriebsmittel ist ein
+Rückgängig-Schritt, und die Prüfungen melden, was nicht passt (zwei Hauptfunktionen,
+Hilfsfunktionen ohne Hauptfunktion). `rename_device` und `rename_symbol_device` benennen
+das Betriebsmittel um: jede Funktion, jeder Artikel, jeder Platz im Aufbau und jedes
+Kabelende folgt ihm.
+
 `delete_device` nimmt das Kennzeichen `tag` eines Betriebsmittels an und löscht es aus
 dem ganzen Projekt: seine Funktionen auf allen Seiten, seine Plätze im Aufbau und seine
 Betriebsmitteldaten. Seiten, die nicht bearbeitet werden können, behalten ihre Funktionen

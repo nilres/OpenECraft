@@ -1002,6 +1002,18 @@ Renommer un appareil ou un câble peut conserver un préfixe importé inchangé 
 espaces ; le nouveau nom final de l'appareil suit toujours les règles normales de
 validation des repères.
 
+Une modification de repère a deux portées (issue #1132). `update_symbol` avec `tag`
+change l'appareil de cette fonction seulement : elle quitte son appareil et rejoint
+l'appareil du nouveau repère, créé s'il manque, avec ce qui est défini sur elle
+(propriétés, points de connexion, placements supplémentaires et, comme fonction
+principale, les articles de l'appareil et son emplacement dans l'implantation). Un
+appareil resté sans fonction est supprimé dans la même étape d'annulation ; un appareil
+dont la seule fonction passe à un repère libre est renommé et garde son ID. Rejoindre un
+appareil existant est une étape d'annulation, et les contrôles signalent ce qui ne
+convient pas (deux fonctions principales, fonctions auxiliaires sans fonction
+principale). `rename_device` et `rename_symbol_device` renomment l'appareil : chaque
+fonction, article, emplacement dans l'implantation et extrémité de câble le suit.
+
 `delete_device` accepte le repère `tag` d'un appareil et le supprime de tout le projet :
 ses fonctions sur toutes les pages, ses emplacements dans l'implantation et ses données
 d'appareil. Les pages qui ne peuvent pas être modifiées gardent leurs fonctions (`kept`).

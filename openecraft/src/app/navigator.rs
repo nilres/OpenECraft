@@ -136,90 +136,14 @@ impl App {
                 });
             }
             LeftTab::Devices => {
-                openecraft_ui::ui_kit::toolbar(ui, |ui| {
-                    openecraft_ui::ui_kit::row_from_right(ui, |ui| {
-                        let by_type = self.devices_by_type;
-                        if icons::toggle_button(ui, Icon::Parts, tr("Group the devices by their type (%, the type number of their part)"), by_type).clicked() {
-                            self.devices_by_type = !by_type;
-                        }
-                        let w = ui.available_width().max(80.0);
-                        ui.add(egui::TextEdit::singleline(&mut self.device_filter).hint_text(tr("Filter devices…")).desired_width(w));
-                    });
-                });
-                egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-                    let mut jump = None;
-                    let f = self.device_filter.to_lowercase();
-                    // Devices as a tree of their structure (=function+location and its levels), or by type.
-                    let matches = |t: &String| t.to_lowercase().contains(&f) || structure::further_designations(&self.session.prj, t).iter().any(|d| d.to_lowercase().contains(&f));
-                    let tags: Vec<&String> = idx.sorted_tags().into_iter().filter(|t| area.as_ref().is_none_or(|w| w.shows_device(t))).filter(|t| f.is_empty() || matches(t)).collect();
-                    let by_type = self.devices_by_type;
-                    let groups = if by_type { structure::type_groups(&self.session.prj, tags.iter().copied()) } else { openecraft_view::device_groups_in(&self.session.prj, tags.iter().copied()) };
-                    let structured = !by_type && groups.iter().any(|g| !g.0.is_empty());
-                    let prj = &self.session.prj;
-                    let placing = self.editor.place_tag.clone();
-                    let selected = self.tree_tag();
-                    let scroll = self.scroll_nav;
-                    let mut menu: Option<(String, drawing_ui::DeviceAction)> = None;
-                    let mut device = |ui: &mut egui::Ui, tag: &String| {
-                        let dev = &idx.devices[tag];
-                        let title = openecraft_view::device_title(tag, structured);
-                        let is_placing = placing.as_deref() == Some(tag.as_str());
-                        let title = if is_placing { format!("{title}  ✏") } else { title };
-                        let is_sel = selected.as_deref() == Some(tag.as_str());
-                        let mut text = RichText::new(title).monospace().strong();
-                        if is_placing {
-                            text = text.color(openecraft_shell::style::tones(ui.visuals()).accent_fg);
-                        }
-                        if is_sel {
-                            text = text.background_color(ui.visuals().selection.bg_fill);
-                        }
-                        // A device with further designations is shown in several groups.
-                        let salt = (tag, ui.scope_id());
-                        let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(text), salt, |ui| {
-                            for place in openecraft_view::places(prj, dev) {
-                                if ui.link(place.text(tr)).clicked() {
-                                    jump = Some((place.loc.page, place.loc.sym_id));
-                                }
-                            }
-                        });
-                        let further = structure::further_designations(prj, tag);
-                        let response = if further.is_empty() { header.header_response } else { header.header_response.on_hover_text(format!("{tag}\n{}", further.join("\n"))) };
-                        if is_sel && scroll {
-                            response.scroll_to_me(None);
-                        }
-                        response.context_menu(|ui| {
-                            if let Some(a) = drawing_ui::device_menu(ui, placing.as_deref() == Some(tag.as_str())) {
-                                menu = Some((tag.clone(), a));
-                            }
-                        });
-                    };
-                    if by_type {
-                        for (ty, tags) in &groups {
-                            let title = if ty.is_empty() { tr("(no part)") } else { ty.as_str() };
-                            openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(title).strong()).default_open(true), ("type", ty), |ui| {
-                                for tag in tags {
-                                    device(ui, tag);
-                                }
-                            });
-                        }
-                    } else if structured {
-                        let tree = openecraft_view::structure_tree(prj, groups);
-                        device_nodes(ui, &tree, &mut device);
-                    } else {
-                        for tag in groups.iter().flat_map(|g| &g.1) {
-                            device(ui, tag);
-                        }
-                    }
-                    if idx.devices.is_empty() {
-                        ui.weak(tr("No devices yet. Pick a symbol in the Insert center and click into the page."));
-                    }
-                    if let Some((tag, a)) = menu {
-                        self.device_action(&tag, a);
-                    }
-                    if let Some((pg, id)) = jump {
-                        self.goto(pg, id);
-                    }
-                });
+                let (placing, selected) = (self.editor.place_tag.clone(), self.tree_tag());
+                let out = self.devices_pane.ui(ui, &self.session, idx, &self.work_area, placing.as_deref(), selected.as_deref(), self.scroll_nav);
+                if let Some((tag, a)) = out.menu {
+                    self.device_action(&tag, a);
+                }
+                if let Some((pg, id)) = out.jump {
+                    self.goto(pg, id);
+                }
             }
             LeftTab::Review => {
                 egui::ScrollArea::vertical().id_salt("review_tab").auto_shrink([false, false]).show(ui, |ui| self.review_tab(ui));

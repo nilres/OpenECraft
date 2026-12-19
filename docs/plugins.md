@@ -934,6 +934,17 @@ references follow cable edits only while the old tag has no ordinary device iden
 Renaming a device or cable can retain an unchanged imported prefix containing
 spaces; the new final device name still follows the normal tag validation rules.
 
+A tag edit has two scopes (issue #1132). `update_symbol` with `tag` changes the
+device of that function only: it leaves its device and joins the device of the new
+tag, which is made when missing, with what is set on it (properties, connection
+points, further placements and, as the main function, the parts of the device and its
+panel item). A device left without functions is deleted in the same undo step; a
+device whose only function moves to a free tag is renamed and keeps its id. Joining a
+device that exists is one undo step, and the checks report what does not fit (two main
+functions, auxiliary functions without main function). `rename_device` and
+`rename_symbol_device` rename the device: every function, part, panel item and cable
+end follows it.
+
 `delete_device` takes a device `tag` and deletes the device from the whole project:
 its functions on all pages, its places in the panel layout and its device data. Pages
 that cannot be edited keep their functions (`kept`). Delete completely in the editor
