@@ -552,6 +552,7 @@ Invalid view definition: {}	Geçersiz görünüm tanımı: {}
 It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
+Item id of the function it shows; 0: a function of its own	Gösterdiği fonksiyonun öğe kimliği; 0: kendi fonksiyonu
 Item id of the symbol (list_placements)	Sembolün öğe kimliği (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Fonksiyonun sembolünün veya yerleştirmelerinden birinin sembolünün öğe kimliği (list_placements)
 Item id of the symbol or the panel item (list_placements)	Sembolün veya pano yerleşimindeki öğenin öğe kimliği (list_placements)

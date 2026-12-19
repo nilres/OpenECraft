@@ -1126,6 +1126,8 @@ Mains frequency	Частота сети
 Mains voltage	Напряжение сети
 Maintenance	Техническое обслуживание
 Maintenance interval	Интервал обслуживания
+Make the drawing on page {} a further placement of the function on page {}	Сделать изображение на странице {} дополнительным размещением функции на странице {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Сделать изображение на странице {} парной перекрёстной ссылкой функции на странице {}
 Maker's enclosure models	Модели корпусов производителя
 Manage project access	Управление доступом к проектам
 Manifold	Распределительная плита
@@ -2829,6 +2831,8 @@ yellow	жёлтый
 {}: category {} needs a DCavg of at least 60 %	{}: для категории {} нужен DCavg не менее 60 %
 {}: category {} needs measures against common cause failure	{}: для категории {} нужны меры против отказов по общей причине
 {}: compression method not supported	{}: метод сжатия не поддерживается
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: точки подключения {} символа подключены; парной перекрёстной ссылкой может быть только изображение без проводов
+{}: connection points {} used by {} functions (pages {})	{}: точки подключения {} используются {} функциями (страницы {})
 {}: core {} is not a core of the cable ({})	{}: жила {} не является жилой кабеля ({})
 {}: core {} of flat cable {} lands on pin {}	{}: жила {} плоского кабеля {} попадает на контакт {}
 {}: core {} used for {} connections	{}: жила {} используется для нескольких соединений ({})

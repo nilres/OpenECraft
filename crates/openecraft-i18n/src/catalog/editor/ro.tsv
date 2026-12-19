@@ -2260,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Pune pagina înapoi în fereastra principală
 Puts the project into the folder it was opened from	Plasează proiectul în folderul din care a fost deschis
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Plasează pe tavanul încăperii cel mai mic câmp regulat din acest corp de iluminat care atinge iluminarea necesară
+Quick fix: one undo step	Corecție rapidă: un pas de anulare
 Quick guide	Ghid rapid
 Quit	Ieșire
 R/X of the supply	R/X al alimentării
@@ -3061,6 +3062,7 @@ The plugin Properties is switched off	Pluginul Proprietăți este dezactivat
 The plugin of integration is switched off	Pluginul integrării este dezactivat
 The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of properties is switched off	Pluginul proprietăților este dezactivat
+The plugin of the quick fix is switched off	Pluginul corecției rapide este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The plugin of this command is switched off	Pluginul acestei comenzi este dezactivat
 The plugin of wiring is switched off	Pluginul cablării este dezactivat

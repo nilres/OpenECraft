@@ -2841,6 +2841,7 @@ Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes
 Puts the project into the folder it was opened from	Legt das Projekt in dem Ordner ab, aus dem es geöffnet wurde	Place le projet dans le dossier d'où il a été ouvert	Coloca el proyecto en la carpeta desde la que se abrió
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Setzt das kleinste regelmäßige Feld dieser Leuchte, das die geforderte Beleuchtungsstärke erreicht, an die Decke des Raums	Place au plafond de la salle le plus petit champ régulier de ce luminaire qui atteint l'éclairement requis	Coloca en el techo de la sala el campo regular más pequeño de esta luminaria que alcanza la iluminancia requerida
+Quick fix: one undo step	Schnellkorrektur: ein Rückgängig-Schritt	Correction rapide : une étape d'annulation	Corrección rápida: un paso de deshacer
 Quick guide	Kurzanleitung	Guide rapide	Guía rápida
 Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use	Kurzanleitung, Tutorial und Tastenkürzel; F1 öffnet die Hilfe des verwendeten Bereichs	Guide rapide, tutoriel et raccourcis ; F1 ouvre l'aide du volet utilisé	Guía rápida, tutorial y atajos; F1 abre la ayuda del panel en uso
 Quit	Beenden	Quitter	Salir
@@ -3821,6 +3822,7 @@ The plugin Properties is switched off	Das Plugin Eigenschaften ist ausgeschaltet
 The plugin of integration is switched off	Das Plugin der Integration ist ausgeschaltet	Le plugin d'intégration est désactivé	El plugin de integración está desactivado
 The plugin of process engineering is switched off	Das Plugin der Verfahrenstechnik ist ausgeschaltet	Le plugin du génie des procédés est désactivé	El plugin de la ingeniería de procesos está desactivado
 The plugin of properties is switched off	Das Plugin der Eigenschaften ist ausgeschaltet	Le plugin des propriétés est désactivé	El plugin de las propiedades está desactivado
+The plugin of the quick fix is switched off	Das Plugin der Schnellkorrektur ist ausgeschaltet	Le plugin de la correction rapide est désactivé	El plugin de la corrección rápida está desactivado
 The plugin of the simulation is switched off	Das Plugin der Simulation ist ausgeschaltet	Le plugin de la simulation est désactivé	El plugin de la simulación está desactivado
 The plugin of this command is switched off	Das Plugin dieses Befehls ist ausgeschaltet	Le plugin de cette commande est désactivé	El plugin de este comando está desactivado
 The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschaltet	Le plugin du câblage est désactivé	El plugin del cableado está desactivado

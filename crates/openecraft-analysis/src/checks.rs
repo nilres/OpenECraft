@@ -413,8 +413,11 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         }
         let mains = mains_of_main_parts(prj, tag, &dev.mains);
         if mains.len() > 1 && !poles_of_one_device(prj, tag, &mains) {
-            v.push(openecraft_core::issue!(Severity::Error, t(&mains[1]), "{}: main function placed {} times", tag, mains.len()).discriminated(mains.len().to_string()));
+            let found = openecraft_core::issue!(Severity::Error, t(&mains[1]), "{}: main function placed {} times", tag, mains.len()).discriminated(mains.len().to_string());
+            let fix = if mains.len() == 2 { link_fix(prj, (mains[0].page, mains[0].sym_id), (mains[1].page, mains[1].sym_id)) } else { None };
+            v.push(match fix { Some(fix) => found.fixed_by(fix), None => found });
         }
+        v.extend(shared_points(prj, tag, &dev.mains, &dev.auxs));
         if let Some(l) = dev.boxes.first().filter(|_| dev.mains.is_empty()) {
             v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: device box extends or shows a device that is not placed", tag).discriminated(""));
         }
@@ -563,6 +566,64 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
 /// The main functions of a device without those its accessories provide: the
 /// undervoltage release and the motor operator of a circuit breaker are coils drawn
 /// on their own, not a second circuit breaker.
+/// Connection point designations of a device that two or more of its functions drawn the same way
+/// (multi-line, single-line, …) use (EPLAN E-15-040): one message per set of functions, at the last of
+/// them. Functions that are all main functions are left to "main function placed {} times".
+fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc], auxs: &[openecraft_core::index::Loc]) -> Vec<Issue> {
+    let mut users: BTreeMap<(&str, &str), Vec<(usize, u64, bool)>> = BTreeMap::new();
+    for (l, main) in mains.iter().map(|l| (l, true)).chain(auxs.iter().map(|l| (l, false))) {
+        let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
+        let ty = openecraft_core::representation::symbol_type(prj, l.page, &s.sym).key;
+        for pin in s.pins.iter().filter(|p| !p.is_empty()) {
+            let at = users.entry((ty, pin.as_str())).or_default();
+            if !at.iter().any(|(_, id, _)| *id == s.id) {
+                at.push((l.page, s.id, main));
+            }
+        }
+    }
+    let mut sets: BTreeMap<Vec<(usize, u64, bool)>, Vec<&str>> = BTreeMap::new();
+    for ((_, pin), mut at) in users.into_iter().filter(|(_, at)| at.len() > 1) {
+        at.sort();
+        sets.entry(at).or_default().push(pin);
+    }
+    sets.into_iter()
+        .filter(|(at, _)| !at.iter().all(|(.., main)| *main))
+        .map(|(at, pins)| {
+            let (page, id, _) = at[at.len() - 1];
+            let mut pages: Vec<&str> = at.iter().map(|(p, ..)| prj.pages[*p].name.as_str()).collect();
+            pages.dedup();
+            let pins = pins.join("/");
+            let found = openecraft_core::issue!(Severity::Error, Some((page, id)), "{}: connection points {} used by {} functions (pages {})", tag, pins, at.len(), pages.join(", "))
+                .about(at.iter().map(|(_, o, _)| *o).filter(|o| *o != id).collect::<Vec<_>>())
+                .discriminated(pins);
+            let fix = if at.len() == 2 { link_fix(prj, (at[0].0, at[0].1), (at[1].0, at[1].1)) } else { None };
+            match fix { Some(fix) => found.fixed_by(fix), None => found }
+        })
+        .collect()
+}
+
+/// The quick fix of a function drawn twice, `first` and `second` (page, id): the second drawing becomes a further
+/// placement of the first (`link_placement`), drawn in multi-line its pair cross-reference; the first when only the
+/// second is wired. None when both are wired: a pair cross-reference has no wires.
+fn link_fix(prj: &Project, first: (usize, u64), second: (usize, u64)) -> Option<openecraft_core::issue::Fix> {
+    use openecraft_core::placements::{can_be_pair, wired_points};
+    let symbol = |(page, id): (usize, u64)| prj.pages[page].symbols.iter().find(|s| s.id == id);
+    let (a, b) = (symbol(first)?, symbol(second)?);
+    let pair = can_be_pair(prj, second.0, b, first.0, a);
+    let wired = |(page, _): (usize, u64), s: &SymbolInst| pair && !wired_points(prj, page, s).is_empty();
+    let ((page, id), (at, function)) = match (wired(first, a), wired(second, b)) {
+        (_, false) => (second, first),
+        (false, true) => (first, second),
+        (true, true) => return None,
+    };
+    let text = if pair { tr_const!("Make the drawing on page {} a pair cross-reference of the function on page {}") } else { tr_const!("Make the drawing on page {} a further placement of the function on page {}") };
+    Some(openecraft_core::issue::Fix {
+        text: openecraft_core::issue::IssueText::Template { key: text, args: vec![prj.pages[page].name.clone(), prj.pages[at].name.clone()] },
+        command: "link_placement".into(),
+        args: serde_json::json!({ "id": id, "function": function }),
+    })
+}
+
 fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]) -> Vec<openecraft_core::index::Loc> {
     let mut spare: HashMap<openecraft_core::parts::FnKind, usize> = HashMap::new();
     let refs = prj.devices.get(tag).map(|d| d.parts.as_slice()).unwrap_or_default();

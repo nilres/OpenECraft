@@ -2259,6 +2259,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Повертає сторінку в головне вікно
 Puts the project into the folder it was opened from	Поміщає проєкт у папку, з якої його відкрито
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставить на стелю приміщення найменше регулярне поле цього світильника, яке досягає потрібної освітленості
+Quick fix: one undo step	Швидке виправлення: один крок скасування
 Quick guide	Короткий посібник
 Quit	Вийти
 R/X of the supply	R/X живлення
@@ -3061,6 +3062,7 @@ The plugin Properties is switched off	Плагін «Властивості» в
 The plugin of integration is switched off	Плагін інтеграції вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of properties is switched off	Плагін властивостей вимкнено
+The plugin of the quick fix is switched off	Плагін швидкого виправлення вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The plugin of this command is switched off	Плагін цієї команди вимкнено
 The plugin of wiring is switched off	Плагін монтажу проводів вимкнено

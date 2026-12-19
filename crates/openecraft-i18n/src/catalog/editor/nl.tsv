@@ -2260,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Zet de pagina terug in het hoofdvenster
 Puts the project into the folder it was opened from	Plaatst het project in de map waaruit het is geopend
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Zet het kleinste regelmatige veld van dit armatuur dat de vereiste verlichtingssterkte haalt op het plafond van de ruimte
+Quick fix: one undo step	Snelle correctie: één ongedaan-maakstap
 Quick guide	Snelgids
 Quit	Afsluiten
 R/X of the supply	R/X van de voeding
@@ -3062,6 +3063,7 @@ The plugin Properties is switched off	De plugin Eigenschappen is uitgeschakeld
 The plugin of integration is switched off	De plugin van de integratie is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of properties is switched off	De plugin van de eigenschappen is uitgeschakeld
+The plugin of the quick fix is switched off	De plug-in van de snelle correctie is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld
 The plugin of this command is switched off	De plugin van deze opdracht is uitgeschakeld
 The plugin of wiring is switched off	De plugin van de bedrading is uitgeschakeld

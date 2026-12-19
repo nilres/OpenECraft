@@ -1,7 +1,7 @@
 //! The representation types of domain-model.md (roadmap 2.19): how a function can be drawn, what
 //! each way counts for, which of them a project uses and where a symbol may stand.
 
-use crate::model::{PageKind, Project};
+use crate::model::{PageKind, Project, SymbolInst};
 use crate::symbols::{Category, Func};
 use openecraft_i18n::tr_fmt;
 
@@ -74,6 +74,21 @@ pub fn symbol_type(prj: &Project, page: usize, sym: &str) -> &'static Representa
     representation_type(key).expect("built-in type")
 }
 
+/// The pair cross-reference: a further placement drawn in multi-line, a contact shown a second time beside its
+/// main function (EPLAN "pair cross-reference"); it is not wired and takes its data from its function.
+pub fn pair_cross_reference() -> &'static RepresentationType {
+    representation_type("pair_cross_reference").expect("built-in type")
+}
+
+/// The type of the placed symbol `s` on page `page`: [`symbol_type`], a further placement drawn in multi-line a
+/// [`pair_cross_reference`].
+pub fn placed_type(prj: &Project, page: usize, s: &SymbolInst) -> &'static RepresentationType {
+    match symbol_type(prj, page, &s.sym) {
+        ty if ty.key == "multi_line" && s.is_placement() => pair_cross_reference(),
+        ty => ty,
+    }
+}
+
 /// Whether the project uses the representation type.
 pub fn is_active(prj: &Project, ty: &RepresentationType) -> bool {
     let (list, _) = crate::settings::resolve(prj, ACTIVE_TYPES);
@@ -90,9 +105,13 @@ pub fn check_active(list: &str) -> Result<(), String> {
 }
 
 /// The type a symbol `sym` of the function `function` has on page `page`, or why it cannot stand
-/// there. `except`: the symbol that moves or is exchanged, 0 for a new one.
+/// there. `except`: the symbol that moves or is exchanged, 0 for a new one; a further placement of the function drawn
+/// in multi-line is a [`pair_cross_reference`].
 pub fn check_place(prj: &Project, function: u64, page: usize, sym: &str, except: u64) -> Result<&'static RepresentationType, String> {
-    let ty = symbol_type(prj, page, sym);
+    let ty = match symbol_type(prj, page, sym) {
+        ty if ty.key == "multi_line" && except != 0 && except != function => pair_cross_reference(),
+        ty => ty,
+    };
     let name = &prj.pages[page].name;
     if !ty.has_function {
         return Err(tr_fmt!("Page {} takes no placements of functions: its symbols are graphics", name));
@@ -108,7 +127,7 @@ pub fn check_place(prj: &Project, function: u64, page: usize, sym: &str, except:
         return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", tag(), name));
     }
     if !ty.repeatable {
-        if let Some((at, _)) = shown().find(|(i, s)| s.id != except && symbol_type(prj, *i, &s.sym).key == ty.key) {
+        if let Some((at, _)) = shown().find(|(i, s)| s.id != except && placed_type(prj, *i, s).key == ty.key) {
             return Err(tr_fmt!("{}: the function is already placed as {} on page {}", tag(), ty.key, prj.pages[at].name));
         }
     }

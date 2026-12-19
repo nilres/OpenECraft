@@ -2281,6 +2281,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Palauttaa sivun pääikkunaan
 Puts the project into the folder it was opened from	Tallentaa projektin kansioon, josta se avattiin
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Sijoittaa tilan katolle tämän valaisimen pienimmän säännöllisen kentän, joka saavuttaa vaaditun valaistusvoimakkuuden
+Quick fix: one undo step	Pikakorjaus: yksi kumoamisvaihe
 Quick guide	Pikaopas
 Quit	Lopeta
 R/X of the supply	Syötön R/X
@@ -3091,6 +3092,7 @@ The plugin Properties is switched off	Laajennus Ominaisuudet on pois päältä
 The plugin of integration is switched off	Integraation laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of properties is switched off	Ominaisuuksien laajennus on poistettu käytöstä
+The plugin of the quick fix is switched off	Pikakorjauksen laajennus on poissa käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of this command is switched off	Tämän komennon laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä

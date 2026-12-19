@@ -2261,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Sayfayı ana pencereye geri koyar
 Puts the project into the folder it was opened from	Projeyi açıldığı klasöre koyar
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Bu armatürün gerekli aydınlık şiddetine ulaşan en küçük düzenli alanını odanın tavanına yerleştirir
+Quick fix: one undo step	Hızlı düzeltme: bir geri alma adımı
 Quick guide	Hızlı kılavuz
 Quit	Çıkış
 R/X of the supply	Beslemenin R/X oranı
@@ -3064,6 +3065,7 @@ The plugin Properties is switched off	Özellikler eklentisi kapalı
 The plugin of integration is switched off	Entegrasyon eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of properties is switched off	Özellikler eklentisi kapalı
+The plugin of the quick fix is switched off	Hızlı düzeltmenin eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of this command is switched off	Bu komutun eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı

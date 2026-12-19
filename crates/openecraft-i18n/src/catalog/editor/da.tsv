@@ -2260,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Sætter siden tilbage i hovedvinduet
 Puts the project into the folder it was opened from	Lægger projektet i den mappe, det blev åbnet fra
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Placerer det mindste regelmæssige felt af denne armatur, der når den krævede belysningsstyrke, på rummets loft
+Quick fix: one undo step	Hurtig rettelse: ét fortryd-trin
 Quick guide	Hurtigvejledning
 Quit	Afslut
 R/X of the supply	Forsyningens R/X
@@ -3062,6 +3063,7 @@ The plugin Properties is switched off	Pluginet Egenskaber er slået fra
 The plugin of integration is switched off	Integrationens plugin er slået fra
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of properties is switched off	Egenskabernes plugin er slået fra
+The plugin of the quick fix is switched off	Den hurtige rettelses plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The plugin of this command is switched off	Pluginet til denne kommando er slået fra
 The plugin of wiring is switched off	Ledningsføringens plugin er slået fra

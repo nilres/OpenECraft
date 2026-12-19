@@ -232,6 +232,25 @@ pub fn can_be_placement(prj: &Project, page: usize, sym: &str) -> bool {
     prj.symbol(sym).is_some_and(|d| d.category != Category::Process) && matches!(representation::symbol_type(prj, page, sym).key, "single_line" | "overview")
 }
 
+/// Whether the symbol `s` on page `page` can be a pair cross-reference of the function `f` on page `at`
+/// ([`representation::pair_cross_reference`]): both drawn in multi-line on pages the evaluation reads, with the
+/// same kind of function and the same connection point designations.
+pub fn can_be_pair(prj: &Project, page: usize, s: &SymbolInst, at: usize, f: &SymbolInst) -> bool {
+    let multi_line = |i: usize, x: &SymbolInst| prj.analysed(&prj.pages[i]) && representation::symbol_type(prj, i, &x.sym).key == "multi_line";
+    let func = |x: &SymbolInst| prj.symbol(&x.sym).map(|d| d.func);
+    multi_line(page, s) && multi_line(at, f) && func(s).is_some() && func(s) == func(f) && s.pins == f.pins
+}
+
+/// The connection point designations of `s` on page `page` that a wire of the page ends at.
+pub fn wired_points(prj: &Project, page: usize, s: &SymbolInst) -> Vec<String> {
+    let Some(def) = prj.symbol(&s.sym) else { return Vec::new() };
+    let ends: HashSet<(i64, i64)> = prj.pages[page].wires.iter().flat_map(|w| [w.a.key(), w.b.key()]).collect();
+    (0..def.pins.len())
+        .filter(|i| ends.contains(&def.pin_world(*i, s.pos, s.rot, s.mirror).key()))
+        .map(|i| s.pins.get(i).filter(|p| !p.is_empty()).cloned().unwrap_or_else(|| def.pins[i].label.to_string()))
+        .collect()
+}
+
 /// The refusal of a symbol that cannot be a further placement ([`can_be_placement`]).
 pub fn no_placement(tag: &str) -> String {
     tr_fmt!("{}: only a single-line or overview symbol can be a further placement", tag)
@@ -239,7 +258,7 @@ pub fn no_placement(tag: &str) -> String {
 
 /// Whether the type `s` is drawn in on page `page` may hold the main function of a device.
 pub fn may_be_main(prj: &Project, page: usize, s: &SymbolInst) -> bool {
-    representation::symbol_type(prj, page, &s.sym).main_allowed
+    representation::placed_type(prj, page, s).main_allowed
 }
 
 /// Whether `s` is drawn with the symbol of a main function, be it the main one of its device or not.
@@ -316,8 +335,14 @@ pub fn link(prj: &mut Project, placement: u64, function: u64) -> Result<(), Stri
         return Ok(());
     }
     let (target_page, f) = prj.placed_symbol(function).ok_or_else(|| missing(function))?;
-    if !can_be_placement(prj, page, &s.sym) {
+    let pair = can_be_pair(prj, page, s, target_page, f);
+    if !pair && !can_be_placement(prj, page, &s.sym) {
         return Err(no_placement(&s.tag));
+    }
+    // Not wired: the wires would end at nothing (EPLAN draws a pair cross-reference without connections).
+    let wired = if pair { wired_points(prj, page, s) } else { Vec::new() };
+    if !wired.is_empty() {
+        return Err(tr_fmt!("{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference", s.tag, wired.join(", ")));
     }
     // A function can be left in single-line alone, where its multi-line symbol was removed.
     let is_function = !f.is_placement() && !f.tag.is_empty() && !f.is_cable_symbol() && prj.symbol(&f.sym).is_some_and(|d| d.func.has_tag() && (f.func(&d) != Func::Overview || main_candidates(prj, &f.tag).contains(&f.id)));

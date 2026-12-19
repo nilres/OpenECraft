@@ -2260,6 +2260,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Vrátí stránku zpět do hlavního okna
 Puts the project into the folder it was opened from	Uloží projekt do složky, ze které byl otevřen
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umístí na strop místnosti nejmenší pravidelné pole tohoto svítidla, které dosáhne požadované osvětlenosti
+Quick fix: one undo step	Rychlá oprava: jeden krok zpět
 Quick guide	Stručný průvodce
 Quit	Ukončit
 R/X of the supply	R/X napájení
@@ -3062,6 +3063,7 @@ The plugin Properties is switched off	Zásuvný modul Vlastnosti je vypnutý
 The plugin of integration is switched off	Plugin integrace je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of properties is switched off	Plugin vlastností je vypnutý
+The plugin of the quick fix is switched off	Plugin rychlé opravy je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of this command is switched off	Plugin tohoto příkazu je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý

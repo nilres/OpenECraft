@@ -547,6 +547,7 @@ Invalid view definition: {}	无效的视图定义：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
+Item id of the function it shows; 0: a function of its own	其显示的功能的项目 ID；0：独立功能
 Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)

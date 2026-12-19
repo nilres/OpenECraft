@@ -11,7 +11,7 @@
 use crate::session::analyse;
 use openecraft_api::Plugins;
 use openecraft_core::analysis::QueryDb;
-use openecraft_core::issue::{Issue, IssueText, Severity};
+use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
 use openecraft_core::model::Project;
 use openecraft_jobs::remote::Kind;
 use serde::{Deserialize, Serialize};
@@ -127,6 +127,39 @@ struct Sent {
     objects: Vec<u64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     discriminator: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    fix: Option<SentFix>,
+}
+
+/// The quick fix of an issue as the worker sends it: its text as [`Sent`] has it, the command and its arguments.
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
+struct SentFix {
+    key: Option<String>,
+    args: Vec<String>,
+    command: String,
+    command_args: serde_json::Value,
+}
+
+fn sent_text(text: &IssueText) -> (Option<String>, Vec<String>) {
+    match text {
+        IssueText::Template { key, args } => (Some(key.to_string()), args.clone()),
+        IssueText::Plain(text) => (None, vec![text.clone()]),
+    }
+}
+
+/// A template is taken from the catalog, where every template of a built-in check is; one that is not there
+/// becomes its finished text.
+fn read_text(key: Option<String>, args: Vec<String>) -> IssueText {
+    match key {
+        Some(key) => match openecraft_i18n::catalog_key(&key) {
+            Some(key) => IssueText::Template { key, args },
+            None => {
+                let args: Vec<&dyn std::fmt::Display> = args.iter().map(|a| a as &dyn std::fmt::Display).collect();
+                IssueText::Plain(openecraft_i18n::fill(&key, &args))
+            }
+        },
+        None => IssueText::Plain(args.into_iter().next().unwrap_or_default()),
+    }
 }
 
 /// The issues as text for [`read_issues`].
@@ -134,34 +167,25 @@ pub fn write_issues(issues: &[Issue]) -> Result<String, String> {
     let sent: Vec<Sent> = issues
         .iter()
         .map(|i| {
-            let (key, args) = match &i.text {
-                IssueText::Template { key, args } => (Some(key.to_string()), args.clone()),
-                IssueText::Plain(text) => (None, vec![text.clone()]),
-            };
-            Sent { severity: i.severity.key().to_string(), key, args, target: i.target, check: i.check.clone(), accepted: i.accepted, objects: i.objects.clone(), discriminator: i.discriminator.clone() }
+            let (key, args) = sent_text(&i.text);
+            let fix = i.fix.as_ref().map(|f| {
+                let (key, args) = sent_text(&f.text);
+                SentFix { key, args, command: f.command.clone(), command_args: f.args.clone() }
+            });
+            Sent { severity: i.severity.key().to_string(), key, args, target: i.target, check: i.check.clone(), accepted: i.accepted, objects: i.objects.clone(), discriminator: i.discriminator.clone(), fix }
         })
         .collect();
     serde_json::to_string(&sent).map_err(|e| e.to_string())
 }
 
-/// The issues of [`write_issues`]. A template is taken from the catalog, where every
-/// template of a built-in check is; one that is not there becomes its finished text.
+/// The issues of [`write_issues`] ([`read_text`]).
 pub fn read_issues(text: &str) -> Result<Vec<Issue>, String> {
     let sent: Vec<Sent> = serde_json::from_str(text).map_err(|e| e.to_string())?;
     sent.into_iter()
         .map(|s| {
             let severity = Severity::from_key(&s.severity).ok_or_else(|| format!("unknown severity: {}", s.severity))?;
-            let text = match s.key {
-                Some(key) => match openecraft_i18n::catalog_key(&key) {
-                    Some(key) => IssueText::Template { key, args: s.args },
-                    None => {
-                        let args: Vec<&dyn std::fmt::Display> = s.args.iter().map(|a| a as &dyn std::fmt::Display).collect();
-                        IssueText::Plain(openecraft_i18n::fill(&key, &args))
-                    }
-                },
-                None => IssueText::Plain(s.args.into_iter().next().unwrap_or_default()),
-            };
-            Ok(Issue { severity, text, target: s.target, check: s.check, accepted: s.accepted, objects: s.objects, discriminator: s.discriminator })
+            let fix = s.fix.map(|f| Fix { text: read_text(f.key, f.args), command: f.command, args: f.command_args });
+            Ok(Issue { severity, text: read_text(s.key, s.args), target: s.target, check: s.check, accepted: s.accepted, objects: s.objects, discriminator: s.discriminator, fix })
         })
         .collect()
 }

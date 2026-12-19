@@ -2259,6 +2259,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Возвращает лист в главное окно
 Puts the project into the folder it was opened from	Помещает проект в папку, из которой он был открыт
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ставит на потолок помещения наименьшее правильное поле этого светильника, достигающее требуемой освещённости
+Quick fix: one undo step	Быстрое исправление: один шаг отмены
 Quick guide	Краткое руководство
 Quit	Выход
 R/X of the supply	R/X питающей сети
@@ -3061,6 +3062,7 @@ The plugin Properties is switched off	Плагин «Свойства» откл
 The plugin of integration is switched off	Плагин интеграции отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of properties is switched off	Плагин свойств отключён
+The plugin of the quick fix is switched off	Плагин быстрого исправления выключен
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of this command is switched off	Плагин этой команды отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён

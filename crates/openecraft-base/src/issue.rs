@@ -45,6 +45,34 @@ pub enum IssueText {
     Plain(String),
 }
 
+impl IssueText {
+    /// The text in the current language.
+    pub fn text(&self) -> String {
+        match self {
+            IssueText::Template { key, args } => {
+                let args: Vec<&dyn Display> = args.iter().map(|a| a as &dyn Display).collect();
+                tr_args(key, &args)
+            }
+            IssueText::Plain(text) => text.clone(),
+        }
+    }
+}
+
+/// A quick fix of a finding: a command of the plugins with its arguments, and what it does.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fix {
+    pub text: IssueText,
+    pub command: String,
+    pub args: serde_json::Value,
+}
+
+impl Fix {
+    /// What the fix does, in the current language.
+    pub fn title(&self) -> String {
+        self.text.text()
+    }
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Issue {
     pub severity: Severity,
@@ -60,6 +88,8 @@ pub struct Issue {
     /// What tells findings of one check about the same objects apart in the key; none: the
     /// arguments of the message (or its text).
     pub discriminator: Option<String>,
+    /// A command that removes the finding.
+    pub fix: Option<Fix>,
 }
 
 /// FNV-1a hash of a text (stable across versions and platforms).
@@ -71,12 +101,12 @@ impl Issue {
     /// An issue with a translatable message (`key` is an English catalog entry, see the
     /// [`issue!`](crate::issue!) macro).
     pub fn new(severity: Severity, key: &'static str, args: Vec<String>, target: Option<(usize, u64)>) -> Issue {
-        Issue { severity, text: IssueText::Template { key, args }, target, check: String::new(), accepted: false, objects: Vec::new(), discriminator: None }
+        Issue { severity, text: IssueText::Template { key, args }, target, check: String::new(), accepted: false, objects: Vec::new(), discriminator: None, fix: None }
     }
 
     /// An issue with a finished text.
     pub fn plain(severity: Severity, message: impl Into<String>, target: Option<(usize, u64)>) -> Issue {
-        Issue { severity, text: IssueText::Plain(message.into()), target, check: String::new(), accepted: false, objects: Vec::new(), discriminator: None }
+        Issue { severity, text: IssueText::Plain(message.into()), target, check: String::new(), accepted: false, objects: Vec::new(), discriminator: None, fix: None }
     }
 
     /// Code of the kind of message, e.g. `wires.3f9a1c`: the check and a hash of the
@@ -100,6 +130,12 @@ impl Issue {
     /// its arguments, so that its key stays when an argument (a name, a place) changes.
     pub fn discriminated(mut self, by: impl Into<String>) -> Issue {
         self.discriminator = Some(by.into());
+        self
+    }
+
+    /// Offers the command `fix` as a quick fix of the finding.
+    pub fn fixed_by(mut self, fix: Fix) -> Issue {
+        self.fix = Some(fix);
         self
     }
 
@@ -155,13 +191,7 @@ impl Issue {
 
     /// The message in the current language.
     pub fn message(&self) -> String {
-        match &self.text {
-            IssueText::Template { key, args } => {
-                let args: Vec<&dyn Display> = args.iter().map(|a| a as &dyn Display).collect();
-                tr_args(key, &args)
-            }
-            IssueText::Plain(text) => text.clone(),
-        }
+        self.text.text()
     }
 
     /// The English template of the message (stable across languages); `None` for a

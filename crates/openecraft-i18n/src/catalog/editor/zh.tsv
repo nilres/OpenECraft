@@ -2202,6 +2202,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	将页面放回主窗口
 Puts the project into the folder it was opened from	将项目放入打开时所在的文件夹
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	在房间天花板上放置此灯具达到所要求照度的最小规则阵列
+Quick fix: one undo step	快速修复：一个撤销步骤
 Quick guide	快速指南
 Quit	退出
 R/X of the supply	电源 R/X
@@ -2980,6 +2981,7 @@ The plugin Properties is switched off	插件“属性”已关闭
 The plugin of integration is switched off	集成插件已关闭
 The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of properties is switched off	属性插件已关闭
+The plugin of the quick fix is switched off	快速修复的插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
 The plugin of this command is switched off	此命令的插件已关闭
 The plugin of wiring is switched off	接线插件已关闭

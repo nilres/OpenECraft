@@ -2261,6 +2261,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Umieszcza stronę z powrotem w oknie głównym
 Puts the project into the folder it was opened from	Umieszcza projekt w folderze, z którego został otwarty
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Umieszcza na suficie pomieszczenia najmniejsze regularne pole tej oprawy, które osiąga wymagane natężenie oświetlenia
+Quick fix: one undo step	Szybka poprawka: jeden krok cofania
 Quick guide	Krótki przewodnik
 Quit	Zakończ
 R/X of the supply	R/X zasilania
@@ -3063,6 +3064,7 @@ The plugin Properties is switched off	Wtyczka Właściwości jest wyłączona
 The plugin of integration is switched off	Wtyczka integracji jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of properties is switched off	Wtyczka właściwości jest wyłączona
+The plugin of the quick fix is switched off	Wtyczka szybkiej poprawki jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona
 The plugin of this command is switched off	Wtyczka tego polecenia jest wyłączona
 The plugin of wiring is switched off	Wtyczka okablowania jest wyłączona

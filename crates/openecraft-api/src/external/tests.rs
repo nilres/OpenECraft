@@ -95,7 +95,7 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                     { "message": "hint" },
                     { "message": "page only", "page": 1 },
                     { "message": "no such page", "page": 999 },
-                    { "message": "pair 12", "page": 0, "item": 7, "objects": [3], "discriminator": "pair" },
+                    { "message": "pair 12", "page": 0, "item": 7, "objects": [3], "discriminator": "pair", "fix": { "title": "Name it", "command": "set_title", "args": { "title": "T" } } },
                 ] }),
                 ("report", _) => json!({ "headers": ["Title"], "rows": [[req["project"]["info"]["name"].clone()]] }),
                 ("export", _) => json!({ "content": "title" }),
@@ -148,6 +148,10 @@ fn external_plugins_answer_json_requests() {
     // Further objects and a discriminator make the key: the text does not.
     assert_eq!((issues[4].object_ids(), issues[4].discriminator.as_deref()), (vec![3, 7], Some("pair")));
     assert!(issues[4].finding_key().ends_with(":3+7"), "{}", issues[4].finding_key());
+    // A quick fix: a command with its arguments.
+    let fix = issues[4].fix.as_ref().unwrap();
+    assert_eq!((fix.title(), fix.command.as_str(), &fix.args), ("Name it".to_string(), "set_title", &json!({ "title": "T" })));
+    assert!(issues[0].fix.is_none());
     assert_eq!(issues[4].finding_key(), Issue { text: openecraft_core::issue::IssueText::Plain("pair 13".into()), ..issues[4].clone() }.finding_key());
 
     let table = (p.report("titles").unwrap().run)(&prj, &Analysis::default()).unwrap();

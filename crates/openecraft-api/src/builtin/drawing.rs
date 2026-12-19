@@ -226,6 +226,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_placement(p, a)),
     },
     CtxSpec {
+        name: "link_placement",
+        help: tr_const!("Makes a symbol a further placement of a function of its device drawn elsewhere: a single-line or overview symbol, or a drawing in multi-line without wires as its pair cross-reference. With function 0 it becomes a function of its own again"),
+        params: &[PLACEMENT_ID, param("function", Kind::Int, tr_const!("Item id of the function it shows; 0: a function of its own"))],
+        run: |c, a| c.edit(|p| link_placement(p, a)),
+    },
+    CtxSpec {
         name: "set_main_function",
         help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
         params: &[PLACEMENT_ID],
@@ -1272,7 +1278,7 @@ fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
     let (page, s, _) = placement_ops::drawn(prj, id)?;
     let mut out = symbol_json(prj, &prj.symbol_table(), s);
     out["page"] = prj.pages[page].name.as_str().into();
-    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    out["type"] = representation::placed_type(prj, page, s).key.into();
     Ok(out)
 }
 
@@ -1344,6 +1350,14 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = prj.pages[page].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone());
     let function = placement_ops::remove(prj, id)?;
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
+}
+
+fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let function = a.int("function").unwrap_or_default() as u64;
+    openecraft_core::placements::link(prj, id, function)?;
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    Ok(json!({ "id": id, "function": s.function, "type": representation::placed_type(prj, page, s).key }))
 }
 
 fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {

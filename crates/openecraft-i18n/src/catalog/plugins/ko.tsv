@@ -547,6 +547,7 @@ Invalid view definition: {}	잘못된 보기 정의: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
 Item id	항목 ID
 Item id of the frame	프레임의 항목 ID
+Item id of the function it shows; 0: a function of its own	표시하는 기능의 항목 ID. 0: 고유 기능
 Item id of the symbol (list_placements)	심볼의 항목 ID(list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	기능의 심볼 또는 해당 배치 중 하나의 심볼의 항목 ID(list_placements)
 Item id of the symbol or the panel item (list_placements)	심볼 또는 패널 레이아웃 항목의 항목 ID(list_placements)

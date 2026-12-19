@@ -1126,6 +1126,8 @@ Mains frequency	Hálózati frekvencia
 Mains voltage	Hálózati feszültség
 Maintenance	Karbantartás
 Maintenance interval	Karbantartási időköz
+Make the drawing on page {} a further placement of the function on page {}	A(z) {}. lapon lévő rajz legyen a(z) {}. lapon lévő funkció további elhelyezése
+Make the drawing on page {} a pair cross-reference of the function on page {}	A(z) {}. lapon lévő rajz legyen a(z) {}. lapon lévő funkció páros kereszthivatkozása
 Maker's enclosure models	A gyártó szekrénymodelljei
 Manage project access	Projekthozzáférés kezelése
 Manifold	Elosztóblokk
@@ -2829,6 +2831,8 @@ yellow	sárga
 {}: category {} needs a DCavg of at least 60 %	{}: a(z) {} kategóriához legalább 60 %-os DCavg szükséges
 {}: category {} needs measures against common cause failure	{}: a(z) {} kategóriához közös okú meghibásodás elleni intézkedések szükségesek
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
+{}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
 {}: core {} is not a core of the cable ({})	{}: a(z) {} ér nem a kábel ere ({})
 {}: core {} of flat cable {} lands on pin {}	{}: a(z) {} ér a(z) {} szalagkábelből a(z) {} lábra kerül
 {}: core {} used for {} connections	{}: a(z) {} ér {} összeköttetéshez van használva

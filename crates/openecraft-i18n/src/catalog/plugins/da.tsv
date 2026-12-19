@@ -551,6 +551,7 @@ Invalid view definition: {}	Ugyldig visningsdefinition: {}
 It goes back by itself while nothing moves it forward	Den går selv tilbage, så længe intet bevæger den fremad
 Item id	Element-id
 Item id of the frame	Element-id for rammen
+Item id of the function it shows; 0: a function of its own	Element-id for den funktion, den viser; 0: en egen funktion
 Item id of the symbol (list_placements)	Element-id for symbolet (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Element-id for symbolet for funktionen eller for en af dens placeringer (list_placements)
 Item id of the symbol or the panel item (list_placements)	Element-id for symbolet eller elementet i tavlelayoutet (list_placements)
