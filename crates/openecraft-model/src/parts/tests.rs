@@ -106,3 +106,33 @@ fn selecting_a_part_skips_accessories_known_only_to_the_database() {
     let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
 }
+
+#[test]
+fn selecting_a_part_the_device_has_already_does_not_assign_it_twice() {
+    let db = PartsDb::default();
+    let mut prj = Project::default();
+    prj.parts.extend([Part { number: "T.A".into(), ..Default::default() }, Part { number: "T.B".into(), ..Default::default() }]);
+    let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
+    refs.push(PartRef { number: "T.A".into(), count: 2, total: false });
+    refs.push(PartRef { number: "T.B".into(), count: 1, total: false });
+    select_part(&mut prj, &db, "-Q1", "T.B").unwrap();
+    let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
+    assert_eq!(refs, vec![("T.B", 2)]);
+}
+
+#[test]
+fn selecting_a_part_lists_the_designations_it_replaced() {
+    let db = PartsDb::default();
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.K1".into(), functions: vec![FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::No, "23 24")], ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default();
+    let no = |id: u64, x: f32, pins: &[&str]| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), pins: pins.iter().map(|p| p.to_string()).collect(), ..Default::default() };
+    // The first contact has designations the user typed, the second those of a template,
+    // the third none.
+    prj.pages[0].symbols.extend([no(7, 10.0, &["97", "98"]), no(8, 20.0, &["13", "14"]), no(9, 30.0, &[])]);
+    let selection = select_part(&mut prj, &db, "-K1", "T.K1").unwrap();
+    assert_eq!(selection.replaced, vec![(7, vec!["97".to_string(), "98".to_string()])]);
+    let pins = |id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.join(" ");
+    assert_eq!((pins(7), pins(8), pins(9)), ("23 24".to_string(), "13 14".to_string(), String::new()));
+    assert_eq!(selection.pairing.unpaired, vec![PlacedFn { id: 9, channel: None }]);
+}

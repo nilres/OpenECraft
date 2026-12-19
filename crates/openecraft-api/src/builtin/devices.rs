@@ -107,7 +107,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "select_part",
-        help: tr_const!("Device selection: makes a part the main part of a device and fills its placed functions from the part's function templates; lists the templates paired with functions, the open ones and the functions no template provides"),
+        help: tr_const!("Device selection: makes a part the main part of a device and fills its placed functions from the part's function templates; lists the templates paired with functions, the open ones, the functions no template provides and the functions whose designations it replaced"),
         params: &[
             param("tag", Kind::Str, tr_const!("Device tag")),
             param("part", Kind::Str, tr_const!("Part number")),
@@ -292,7 +292,7 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if parts::find_part(prj, Some(&db), number).is_none() {
         return Err(unknown_part(Some(prj), number, None));
     }
-    let pairing = parts::select_part(prj, &db, tag, number)?;
+    let parts::Selection { pairing, replaced } = parts::select_part(prj, &db, tag, number)?;
     // The channels of a PLC card share the card's id: they carry their channel index.
     let function = |f: &parts::PlacedFn| {
         let mut v = json!({ "id": f.id });
@@ -307,7 +307,9 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         v
     }).collect();
     let unpaired: Vec<Value> = pairing.unpaired.iter().map(function).collect();
-    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired }))
+    // Designations the function had of its own and the template replaced.
+    let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
+    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced }))
     })
 }
 

@@ -700,10 +700,18 @@ pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) ->
     changed
 }
 
+/// What [`select_part`] did: the pairing after it and the functions whose own connection
+/// point designations it replaced (symbol id, the designations they had).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Selection {
+    pub pairing: Pairing,
+    pub replaced: Vec<(u64, Vec<String>)>,
+}
+
 /// Device selection: makes `number` the main part of device `tag` (in place of its first
 /// part that is not an accessory, else first) and fills its functions from the part's
 /// function templates ([`apply_designations`]). The part is copied into the project.
-pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> Result<Pairing, String> {
+pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> Result<Selection, String> {
     let part = find_part(prj, Some(db), number).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
     if part.accessory {
         return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", number));
@@ -712,14 +720,27 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> 
     // Accessories of the device, wherever their part data is (project, database, catalog).
     let refs = prj.devices.get(tag).map(|d| d.parts.as_slice()).unwrap_or_default();
     let main = refs.iter().position(|r| !r.total && !find_part(prj, Some(db), &r.number).is_some_and(|p| p.accessory));
+    let again = refs.iter().position(|r| !r.total && r.number == number);
     let dev = prj.devices.entry(tag.to_string()).or_default();
-    // The replaced part keeps its place and quantity.
+    // The replaced part keeps its place and quantity; a part assigned already is not
+    // assigned twice.
     match main {
-        Some(i) => dev.parts[i].number = number.into(),
+        Some(i) => {
+            dev.parts[i].number = number.into();
+            if let Some(j) = again.filter(|&j| j != i) {
+                dev.parts.remove(j);
+            }
+        }
         None => dev.parts.insert(0, PartRef { number: number.into(), count: 1, total: false }),
     }
+    let own = |prj: &Project| -> BTreeMap<u64, Vec<String>> {
+        prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && !s.is_placement() && s.pins.iter().any(|p| !p.is_empty())).map(|s| (s.id, s.pins.clone())).collect()
+    };
+    let before = own(&*prj);
     apply_designations(prj, Some(db), tag);
-    Ok(pair_templates(prj, Some(db), tag))
+    let after = own(&*prj);
+    let replaced = before.into_iter().filter(|(id, pins)| after.get(id) != Some(pins)).collect();
+    Ok(Selection { pairing: pair_templates(prj, Some(db), tag), replaced })
 }
 
 /// Device selection: does the part fit a device with these placed functions?

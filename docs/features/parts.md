@@ -126,7 +126,8 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   function keeps the template of its connection point designations, the others take
   the next template of their kind and its designations. It lists the templates left
   open (spare functions to place) and the functions no template provides. A part's
-  accessories and the parts of an assembly come into the project with it.
+  accessories and the parts of an assembly come into the project with it. Functions whose
+  own designations it replaces are listed with the designations they had.
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
   `part_number_case` warns about them.
 

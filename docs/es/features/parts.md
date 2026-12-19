@@ -147,7 +147,8 @@ una sala.
   puntos de conexión, las demás toman la siguiente plantilla de su tipo y sus
   designaciones. Lista las plantillas que quedan libres (funciones de reserva por
   colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
-  artículo y los artículos de un conjunto llegan con él al proyecto.
+  artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
+  designaciones propias reemplaza aparecen con las designaciones que tenían.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

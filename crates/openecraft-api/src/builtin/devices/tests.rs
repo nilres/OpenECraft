@@ -343,6 +343,7 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert_eq!(r["unpaired"], json!([{ "id": id[3] }]));
     assert_eq!(r["open"].as_array().unwrap().len(), 1);
     assert_eq!(r["open"][0]["pins"], "31 32");
+    assert_eq!(r["replaced"], json!([]));
     let pins = |s: &Session, id: u64| s.project().unwrap().pages[0].symbols.iter().find(|x| x.id == id).unwrap().pins.join(" ");
     assert_eq!((pins(&s, id[0]), pins(&s, id[1]), pins(&s, id[2])), ("A1 A2".into(), "13 14".into(), "23 24".into()));
     assert!(pins(&s, id[4]).is_empty());

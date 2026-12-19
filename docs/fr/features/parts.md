@@ -148,7 +148,8 @@ pièce.
   les autres prennent le modèle suivant de leur type et ses désignations. La commande
   liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
   qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
-  ensemble arrivent avec lui dans le projet.
+  ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
+  désignations propres sont listées avec les désignations qu'elles avaient.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 
