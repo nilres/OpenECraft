@@ -655,3 +655,20 @@ fn a_retagged_function_takes_its_data_along_and_the_checks_report_misfits() {
     both.sync_device_ids();
     assert!(checked_analysis(&both).issues.iter().any(|i| i.message() == "-Q3: main function placed 2 times"));
 }
+
+/// Issue #1132: the last function of a device, drawn once more, moved to a device that exists leaves no device behind once
+/// its placement has followed it.
+#[test]
+fn the_last_function_moved_to_another_device_takes_its_placement_and_leaves_no_device() {
+    let mut prj = project("sl_cb", PageKind::Schematic);
+    prj.pages[0].symbols.push(symbol(300, "cb3", "-Q2"));
+    prj.pages[0].symbols[1].pos = p(200.0, 100.0);
+    prj.devices.entry("-Q1".into()).or_default().description = "Feeder".into();
+    let before = prj.clone();
+    assert!(openecraft_core::placement_ops::retag(&mut prj, FUNCTION, "-Q2").unwrap());
+    follow(&mut prj, &before);
+    let tags: Vec<&str> = prj.pages.iter().flat_map(|pg| &pg.symbols).map(|s| s.tag.as_str()).collect();
+    assert_eq!(tags, ["-Q2", "-Q2", "-Q2"]);
+    assert!(!prj.devices.contains_key("-Q1"), "the old device is deleted");
+    assert!(prj.unplaced_tags().all(|t| t != "-Q1"));
+}

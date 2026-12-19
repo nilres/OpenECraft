@@ -223,8 +223,9 @@ pub fn retag(prj: &mut Project, id: u64, new: &str) -> Result<bool, String> {
     if let Some(parts) = prj.devices.get_mut(&old).filter(|_| main).map(|d| std::mem::take(&mut d.parts)).filter(|p| !p.is_empty()) {
         prj.devices.entry(new.to_string()).or_default().parts.extend(parts);
     }
-    // The last function took the device with it; a terminal strip, a plug or a PLC card keeps its data.
-    let orphan = !placements::every(prj).any(|s| s.tag == old) && !prj.strips.contains_key(&old) && !prj.plugs.contains_key(&old) && !prj.plc_cards.contains_key(&old);
+    // The last function took the device with it; a terminal strip, a plug or a PLC card keeps its data. Its further
+    // placements follow it after this edit (`placements::changes`).
+    let orphan = !placements::every(prj).any(|s| s.tag == old && s.function != function) && !prj.strips.contains_key(&old) && !prj.plugs.contains_key(&old) && !prj.plc_cards.contains_key(&old);
     if orphan {
         prj.devices.remove(&old);
         for enc in &mut prj.layout.enclosures {
