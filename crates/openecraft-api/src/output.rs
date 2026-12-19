@@ -403,6 +403,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "check": i.check,
                 "code": i.code(),
                 "fingerprint": i.finding_key(),
+                "content": i.content_key(),
                 "accepted": i.accepted,
                 "key": i.key(),
                 "args": i.args(),

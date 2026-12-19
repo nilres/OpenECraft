@@ -34,7 +34,7 @@ fn sorted_view() -> ViewDef {
 /// An edit of a test: what it does and the change.
 type Edit = (String, Box<dyn FnOnce(&mut Project)>);
 
-const VIEWS: [&str; 3] = ["devices_by_structure", "devices_by_type", "devices_backwards"];
+const VIEWS: [&str; 5] = ["devices_by_structure", "devices_by_type", "devices_backwards", "pages", "pages_by_structure"];
 
 /// One random edit, committed or (`open`) left open; returns what it did.
 fn edit(s: &mut Session, rng: &mut Rng, open: bool) -> String {
@@ -174,7 +174,7 @@ fn an_edit_of_one_page_evaluates_only_its_devices_and_a_view_not_asked_for_nothi
     assert!(s.views_evaluated() - before <= on_page.len());
     // Typing in the filter evaluates nothing.
     let before = s.views_evaluated();
-    let typed = ViewParams { inputs: [("text".to_string(), "-k1".to_string())].into(), area: None };
+    let typed = ViewParams { inputs: [("text".to_string(), "-k1".to_string())].into(), area: None, current: None };
     let (root, _) = s.view(&plugins, "devices_by_structure", &typed).unwrap();
     assert!(root.count > 0 && root.count < s.index.devices.len());
     assert_eq!(s.views_evaluated(), before);
@@ -188,6 +188,27 @@ fn an_unknown_view_is_an_error() {
 }
 
 #[test]
+fn the_view_of_the_pages_is_evaluated_once_per_change_and_follows_a_new_section() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    let params = ViewParams::default();
+    s.view(&plugins, "pages", &params).unwrap();
+    let all = s.views_evaluated();
+    assert_eq!(all, s.prj.pages.len());
+    s.view(&plugins, "pages", &params).unwrap();
+    assert_eq!(s.views_evaluated(), all, "no change: no row");
+    s.edit(Origin::default(), "section", |p| {
+        p.sections.push(openecraft_core::model::Section { id: 5, number: "1".into(), ..Default::default() });
+        p.pages[0].section = 5;
+    });
+    let (root, _) = s.view(&plugins, "pages", &params).unwrap();
+    assert_eq!(s.views_evaluated(), all + s.prj.pages.len());
+    assert_eq!(root.count, s.prj.pages.len());
+    let section = root.children.iter().find(|c| c.id() == "5").expect("the new section");
+    assert_eq!(section.rows.len(), 1);
+}
+
+#[test]
 fn a_view_of_the_numbering_units_is_built_once_per_analysis() {
     let plugins = Plugins::new(Vec::<String>::new());
     let mut s = Session::new(demo_project(), None);
@@ -196,7 +217,7 @@ fn a_view_of_the_numbering_units_is_built_once_per_analysis() {
     let units = s.view(&plugins, "connections", &params).unwrap().1.rows.len();
     assert!(units > 0 && s.views_evaluated() == units, "{units}");
     // Asked again, with a filter typed and after an edit the analysis has not followed yet: no build.
-    let typed = ViewParams { inputs: [("text".to_string(), "-k".to_string())].into(), area: None };
+    let typed = ViewParams { inputs: [("text".to_string(), "-k".to_string())].into(), ..Default::default() };
     let (root, _) = s.view(&plugins, "connections", &typed).unwrap();
     assert!(root.count < units);
     let page = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();

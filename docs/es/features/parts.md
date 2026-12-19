@@ -141,6 +141,14 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+- **Selección de dispositivo en la línea de comandos / MCP:** `select_part` hace de un
+  artículo el artículo principal de un dispositivo y asigna sus plantillas de función a
+  las funciones colocadas: una función conserva la plantilla de sus designaciones de
+  puntos de conexión, las demás toman la siguiente plantilla de su tipo y sus
+  designaciones. Lista las plantillas que quedan libres (funciones de reserva por
+  colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
+  artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
+  designaciones propias reemplaza aparecen con las designaciones que tenían.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 
@@ -181,6 +189,9 @@ una sala.
 - **EDZ** (archivos del EPLAN Data Portal, 7-Zip o ZIP como los publica ABB): el XML de artículos que contiene se
   lee como arriba, junto con las distancias, la potencia disipada y el enlace a la hoja
   de datos. Las macros de ventana 2D incrustadas se convierten en símbolos del proyecto.
+  Una macro se reconoce por su contenido, sea cual sea su extensión (`.ema`, o `.ems`
+  como EPLAN 2025 guarda las del Data Portal); un archivo de macro del artículo que no
+  es una macro de ventana que esta versión lee se indica como tal.
   La imagen del producto se conserva con el artículo como un JPEG pequeño (192 px como
   máximo) y se muestra en los detalles del artículo con sus datos de montaje (montaje,
   taladros, recorte, distancias) y los hilos que admiten sus puntos de conexión.
@@ -240,7 +251,7 @@ una sala.
 
 Abra **Importar artículos** y seleccione el EDZ o el XML de artículo del proveedor; un diálogo indica el resultado: para cada artículo, lo que ha recibido (plantillas de función, puntos de conexión, patrón de taladrado, imagen, vista frontal 2D, modelo 3D, las representaciones de su macro EPLAN) y lo que no se pudo leer, y **Mostrar en la gestión de artículos** abre el artículo allí. Si la importación falla, el diálogo indica el motivo; **Informar de un error…** abre entonces el informe de error, rellenado con lo que la importación sabe del archivo (también cuando la importación ha dejado algo fuera). En el escritorio, el XML de artículo puede cargar un EMA asociado del mismo directorio. En **Centro de inserción › Dispositivos**, busque el artículo, selecciónelo y después seleccione la variante antes de colocarlo. Cada fila tiene una vista previa y lista las propiedades o las referencias de biblioteca sin resolver. Un EMA suelto también se puede abrir con **Importar biblioteca de símbolos**. Las ventanas de varios dispositivos etiquetadas explícitamente se pueden colocar como macros nativas.
 
-El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
+El decodificador lee macros de ventana PXF, bloques de dibujo incrustados, transformaciones afines, gráficos vectoriales básicos, texto, imágenes incrustadas (hasta 1 MB cada una) y campos de propiedades seleccionados. Sus asignaciones SPECIAL integradas cubren los contactos de PLC y de dispositivo 13, 17 y 20, las formas de contacto de conector y de bus 34, 35 y 37, la forma 22 de dos lados con una designación común y la forma de vista general 40. Estas formas usan los dibujos de contactos de la vista general de símbolos IEC de EPLAN de 2007, págs. 1–2. Los puntos de conexión de dispositivo 391 y 392 de macros más recientes (Festo, EPLAN 2025), que esa vista general no incluye, son conexiones simples dibujadas como la forma 17. Los puntos de conexión físicos XYZ siguen perteneciendo al modelo del armario.
 
 Los símbolos de conexión de una macro de ventana se convierten en objetos nativos: los nodos en T (SPECIAL 64, 67 y 72), los ángulos (70) y las derivaciones dobles (69) se convierten en uniones en T, esquinas y cruces, los puntos de interrupción (8) en el símbolo de punto de interrupción con su nombre, girado hacia el punto de conexión alineado con él, los puntos de definición de conexión sin gráfica (45) en puntos de definición de conexión, y los recuadros de estructura (2) en recuadros de estructura con su rectángulo y sus aspectos. Los brazos de un símbolo de conexión son las direcciones de los puntos de conexión de su definición `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (de una exportación de proyecto), giradas con la colocación; su orden da la fuente y los dos destinos de una unión en T. Sin esa definición, un símbolo de conexión sigue siendo una colocación sin resolver. Una macro con tales objetos es una macro de ventana, también con un solo dispositivo, y al insertarla se trazan las conexiones automáticas entre sus objetos, de modo que aparecen sus cables; pertenecen a su caja de macro, de modo que actualizar la caja los vuelve a trazar y guardarla en la biblioteca los conserva. Con *Autoconexión*, el editor también conecta los puntos de conexión aún libres con el resto de la página.
 

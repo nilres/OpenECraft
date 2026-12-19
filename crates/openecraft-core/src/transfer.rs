@@ -406,7 +406,8 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             to.strips.insert(t.clone(), s.clone());
         }
         if let Some(p) = stage.plugs.get(t) {
-            to.plugs.insert(t.clone(), p.clone());
+            // The counterpart is a device of the other project.
+            to.plugs.insert(t.clone(), crate::model::plugs::PlugData { mate: None, ..p.clone() });
         }
         if let Some(card) = stage.plc_cards.get(t) {
             let mut card = card.clone();
@@ -586,6 +587,11 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
             page.conn_defs.retain(|c| !lone.contains(&c.id));
             copied.objects.retain(|id| !lone.contains(id));
+            // A terminal on the block of one that was not copied stands on none: its old ID names
+            // the original (or, in another project, any symbol).
+            for s in page.symbols.iter_mut().filter(|s| s.block != 0 && new(s.block).is_none()) {
+                s.block = 0;
+            }
             crate::placements::remap(page, new);
         }
     }

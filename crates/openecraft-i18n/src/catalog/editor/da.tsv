@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bygning {} ved x {} m, z {} m, drejet {}°: den står uden for grundgrænsen
 Built-in frames cannot be changed; copy one to adapt it.	Indbyggede rammer kan ikke ændres; kopiér en for at tilpasse den.
+Built-in style	Indbygget stil
 Built-in title blocks are read only – use “Copy as new” to make your own.	Indbyggede tegningshoveder er skrivebeskyttede – brug »Kopiér som ny« for at lave dit eget.
 Bundle Ø	Bundt-Ø
 Bus	Bus
@@ -1055,7 +1056,6 @@ Favorite	Favorit
 Favorites (JSON)	Favoritter (JSON)
 Field	Felt
 Field (name, description, company, creator, date, revision) or project property	Felt (name, description, company, creator, date, revision) eller projektegenskab
-Field cables	Feltkabler
 Field length	Feltlængde
 Field of luminaires	Armaturfelt
 Field widths and rows of meter and distribution cabinets	Feltbredder og rækker i måler- og fordelingsskabe
@@ -1414,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
 Keep the luminaires on the ceiling	Behold armaturerne på loftet
+Keep the values	Behold værdierne
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
@@ -1444,6 +1445,7 @@ Large dot	Stor prik
 Larger texts and buttons for a touch screen at the workbench	Større tekster og knapper til en berøringsskærm ved arbejdsbordet
 Largest	Største
 Largest mesh	Største maske
+Last released revision	Senest frigivne revision
 Last save confirmed by the project server: {}	Seneste lagring bekræftet af projektserveren: {}
 Last {} s	Sidste {} s
 Later in the order of the pages	Senere i sidernes rækkefølge
@@ -1578,6 +1580,7 @@ Marker material	Mærkatmateriale
 Marking…	Mærkater…
 Marks of items that no longer exist	Markeringer af elementer, der ikke længere findes
 Marks of wires that no longer exist	Markeringer af ledninger, der ikke længere findes
+Marks since	Markeringer siden
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markerer det anvendte vindue som hovedarbejdsvindue, hvor de sider, du åbner, kommer hen; når et vindue med paneler er markeret, lægger Side i nyt vindue også siden der
 Markup	Markering
 Markup on this page	Markeringer på denne side
@@ -1681,6 +1684,8 @@ Name the inspector in the report data first.	Angiv først kontrolløren i rappor
 Name, parameters, formulas and page conditions of the project as a template	Projektets navn, parametre, formler og sidebetingelser som skabelon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Navn; datatype; logisk adresse; kommentar – til PLC-programmeringsværktøjer
 Named copy of this form, for report blocks	Navngiven kopi af denne formular til rapportblokke
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
 Neutral exchange file…	Neutral udvekslingsfil…
 New	Ny
@@ -1766,6 +1771,7 @@ No cable passage to {}: wires to it are not routed	Ingen kabelgennemføring til 
 No cables defined.	Ingen kabler defineret.
 No cables yet. Draw a cable definition across wires or add a cable.	Endnu ingen kabler. Tegn en kabeldefinition hen over ledninger, eller tilføj et kabel.
 No change requests yet.	Endnu ingen ændringsanmodninger.
+No changes since revision {}.	Ingen ændringer siden revision {}.
 No changes since the last revision.	Ingen ændringer siden den seneste revision.
 No data of other systems imported yet.	Der er endnu ikke importeret data fra andre systemer.
 No device has its main function in the box.	Ingen enhed har sin hovedfunktion i boksen.
@@ -2132,7 +2138,6 @@ Placed: not connected to the mains, so not into the schematic	Placeret: tilslutt
 Placeholders	Pladsholdere
 Placeholders are filled, e.g. a link with {project} and {page}	Pladsholdere udfyldes, f.eks. et link med {project} og {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Pladsholdere som {MOTOR} i mærkninger, tekster og funktionstekster udfyldes ved indsættelse.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Pladsholdere: {letter} kendebogstav, {n} tæller, {page} side, {column} / {row} hvor hovedfunktionen står
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Pladsholdere: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Placeringsskemaer
@@ -2421,6 +2426,7 @@ Review	Gennemsyn
 Review ({})	Gennemsyn ({})
 Revision marks	Revisionsmarkeringer
 Revision overview	Revisionsoversigt
+Revision style	Revisionsstil
 Revision {} approved by {}	Revision {} er godkendt af {}
 Revision {} created	Revision {} er oprettet
 Revision {} rejected by {}	Revision {} er afvist af {}
@@ -2551,6 +2557,8 @@ Saving the project access…	Gemmer projektadgangen…
 Saving the properties of {}…	Gemmer egenskaberne for {}…
 Saving to the project server…	Gemmer på projektserveren…
 Scale 1 :	Skala 1 :
+Scale and round to 0.1 mm	Skalér og afrund til 0,1 mm
+Scale to keep the printed height	Skalér for at beholde den udskrevne højde
 Schematic crosshair	Trådkors i skemaet
 Scheme	Skema
 Scheme name	Skemanavn
@@ -3173,6 +3181,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Denne side i simuleret tilstand (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Denne projektmappe ligner en kopi af {}. Skal den have et nyt projekt-ID?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Dette projekt blev lavet, før tekststørrelser var versalhøjder (ISO 3098): dets tekster udskrives nu ca. 11 % større. Hvad skal der ske med dets tekststørrelser?
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
@@ -3523,6 +3532,7 @@ not translated into {}	ikke oversat til {}
 only here: taking over removes it	kun her: Overtagelse fjerner det
 only there: taking over adds it	kun der: Overtagelse tilføjer det
 own class	egen klasse
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) skriver side 9 som 09, pad(n, 3) tælleren med tre cifre.
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet
 per designation (&EFS/1 and &EMA/1)	pr. betegnelse (&EFS/1 og &EMA/1)

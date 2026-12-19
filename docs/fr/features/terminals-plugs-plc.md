@@ -4,6 +4,8 @@ Les borniers avec bornes à étages et accessoires, les connecteurs, les cartes 
 
 Une nouvelle borne rejoint avec le numéro suivant le bornier de la dernière borne placée ou sélectionnée ; sans celle-ci, elle commence au numéro 1 un nouveau bornier avec le prochain repère libre (`-X2` quand `-X1` existe), nommé selon le format des repères d'appareil du projet.
 
+Avec un **sens de recherche** (Gauche, Droite, Haut ou Bas), une nouvelle borne rejoint plutôt le bornier de la borne la plus proche dans ce sens depuis l'endroit où elle est placée, et un contact ou une autre fonction sans repère propre prend le repère de l'appareil le plus proche portant sa lettre ; s'il n'y en a aucun dans ce sens, elle commence un nouveau bornier ou un nouvel appareil, et tant qu'elle est attachée au curseur elle affiche le repère qu'elle prendra ou `-X?`. Le projet le définit avec le paramètre *Sens de recherche de la reprise du bornier et du repère* (`set_setting search_direction Left`, aussi au niveau de l'entreprise, du poste de travail ou de l'utilisateur), une page le remplace par la propriété du même nom (`set_properties` avec `page.search_direction` ; vide : comme le projet). Sans sens de recherche, les bornes et les contacts rejoignent comme avant le dernier bornier ou appareil placé.
+
 ## Éditeur de borniers
 
 Ordre des bornes (monter / descendre, trier ; `move_terminal` place une borne devant une autre, et une nouvelle borne prend sa place parmi ses voisines selon sa désignation), renumérotation 1 … n,
@@ -108,6 +110,15 @@ plus de points de raccordement, un pont ou un embout double). Le symbole *Borne 
 points de raccordement* a deux points de serrage de chaque côté : un conducteur à chacun,
 le plan de bornes nomme les deux conducteurs d'un côté.
 
+**Même numéro de fil des deux côtés** (fenêtre du bornier, `set_strip same_number=true`) :
+les bornes du bornier sont des bornes de passage pour les numéros de fil. Lors de la
+numérotation des liaisons, les fils des deux côtés d'une borne reçoivent un seul numéro,
+celui du premier d'entre eux ; un numéro saisi à la main d'un côté est repris par les
+autres. Avec *Un numéro par fil (entre deux points de raccordement)*, un côté prolongé
+vers un autre fil garde ses propres numéros. La vérification *Câbles et numéros de fils*
+avertit lorsque les côtés portent des numéros différents, p. ex. après l'activation de
+l'option et avant une nouvelle numérotation des liaisons.
+
 Les **désignations des points de connexion** d'une borne (p. ex. `a` / `b`, `a` … `d` sur la
 borne à quatre points de connexion) se saisissent dans *Propriétés › Points de connexion*
 et sont dessinées aux extrémités de ses conducteurs, placées comme celles des autres
@@ -120,7 +131,9 @@ de borne (`-X1:3:a`), un point sans désignation comme avant (`-X1:3`) (#796).
 et douille (paire accouplée, deux points de connexion), broche mâle et douille femelle
 (un chacune) ; repère = connecteur (`-X10`), désignation = broche. Les broches mâles et
 femelles de même désignation sont accouplées : le potentiel passe, les deux côtés sont
-des liaisons distinctes (numéros de fils, câbles). Les broches sont numérotées par
+des liaisons distinctes (numéros de fils, câbles). Un connecteur peut être couplé à un contre-connecteur d'un autre repère (`couple_plugs`, `uncouple_plugs` ; `get_plug`
+nomme le contre-connecteur) : leurs broches de même désignation sont accouplées de la même façon, et la vérification
+signale un contre-connecteur qui n'est pas un connecteur, qui n'existe plus ou qui n'est pas couplé en retour. Les broches sont numérotées par
 connecteur lors du placement ; la fenêtre des connecteurs et le rapport *plan des
 connecteurs* listent les broches dans l'ordre du connecteur (`move_plug_pin`, `sort_plug_pins` ; une nouvelle broche prend sa place selon sa désignation) avec le côté douilles, le
 côté broches et le potentiel ; les articles avec des fonctions `Plug pin` donnent le

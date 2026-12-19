@@ -362,6 +362,7 @@ Building {} at x {} m, z {} m	建筑物 {} 位于 x {} m，z {} m
 Building {} at x {} m, z {} m, turned {}°	建筑物 {} 位于 x {} m，z {} m，旋转 {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	建筑物 {} 位于 x {} m，z {} m，旋转 {}°：它位于场地边界之外
 Built-in frames cannot be changed; copy one to adapt it.	内置图框无法更改；请复制一个进行调整。
+Built-in style	内置样式
 Built-in title blocks are read only – use “Copy as new” to make your own.	内置标题栏为只读 – 使用“复制为新项”创建自己的标题栏。
 Bundle Ø	线束 Ø
 Bus	总线
@@ -1031,7 +1032,6 @@ Favorite	收藏
 Favorites (JSON)	收藏 (JSON)
 Field	字段
 Field (name, description, company, creator, date, revision) or project property	字段（name、description、company、creator、date、revision）或项目属性
-Field cables	现场电缆
 Field length	字段长度
 Field of luminaires	灯具阵列
 Field widths and rows of meter and distribution cabinets	电表箱和配电柜的列宽和排数
@@ -1381,6 +1381,7 @@ Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
 Keep the luminaires on the ceiling	将灯具保留在天花板上
+Keep the values	保留数值
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Kept changes	保留的更改
@@ -1408,6 +1409,7 @@ Large dot	大圆点
 Larger texts and buttons for a touch screen at the workbench	为工作台触摸屏提供更大的文字和按钮
 Largest	最大值
 Largest mesh	最大网格
+Last released revision	最后发布的修订
 Last save confirmed by the project server: {}	项目服务器确认的上次保存：{}
 Last {} s	最近 {} s
 Later in the order of the pages	在页顺序中后移
@@ -1539,6 +1541,7 @@ Marker material	标记材料
 Marking…	标记…
 Marks of items that no longer exist	已不存在的元件的标记
 Marks of wires that no longer exist	已不存在的导线的标记
+Marks since	标记自
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	将正在使用的窗口标记为主工作窗口，您打开的页面都会进入该窗口；标记的是窗格窗口时，在新窗口中显示页面也会把页面放到该窗口
 Markup	标记
 Markup on this page	此页上的标记
@@ -1642,6 +1645,8 @@ Name the inspector in the report data first.	请先在报告数据中填写检�
 Name, parameters, formulas and page conditions of the project as a template	项目作为模板的名称、参数、公式和页条件
 Name; Data Type; Logical Address; Comment – for PLC programming tools	名称; 数据类型; 逻辑地址; 注释 – 用于 PLC 编程工具
 Named copy of this form, for report blocks	此表单的命名副本，用于报表块
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	名称：letter（标识字母）、n（计数器）、page、column 和 row（设备放置的位置），用 & 连接；pad_digits(page, 2) 将第 9 页写为 09。没有 n 时，同一位置的第二个设备得到 .2。
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	名称：letter（标识字母）、n（计数器）、page、column 和 row（主功能所在位置），用 & 连接
 Navigators	导航器
 Neutral exchange file…	中性交换文件…
 New	新建
@@ -1723,6 +1728,7 @@ No cable passage to {}: wires to it are not routed	没有到 {} 的电缆过孔�
 No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
+No changes since revision {}.	自修订 {} 以来没有更改。
 No changes since the last revision.	自上次修订以来无更改。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No device has its main function in the box.	没有设备的主功能位于框内。
@@ -2080,7 +2086,6 @@ Placed: not connected to the mains, so not into the schematic	已放置：不接
 Placeholders	占位符
 Placeholders are filled, e.g. a link with {project} and {page}	会填入占位符，例如含 {project} 和 {page} 的链接
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	标识符、文本和功能文本中的占位符（如 {MOTOR}）将在插入时填充。
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	占位符：{letter} 标识字母，{n} 计数器，{page} 页，{column} / {row} 主功能所在位置
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	占位符：{n} 计数器（按其余文本的每个值分别计数）、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}。不含 {n} 时，文本相同的连接共用同一编号。
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	占位符: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	放置方案
@@ -2357,6 +2362,7 @@ Review	审阅
 Review ({})	审阅（{}）
 Revision marks	修订标记
 Revision overview	修订概览
+Revision style	修订样式
 Revision {} approved by {}	修订 {} 已由 {} 批准
 Revision {} created	已创建修订 {}
 Revision {} rejected by {}	修订 {} 已被 {} 拒绝
@@ -2485,6 +2491,8 @@ Saving the project access…	正在保存项目访问权限…
 Saving the properties of {}…	正在保存 {} 的属性…
 Saving to the project server…	正在保存到项目服务器…
 Scale 1 :	比例 1 :
+Scale and round to 0.1 mm	缩放并取整到 0.1 mm
+Scale to keep the printed height	缩放以保持打印高度
 Scheme	方案
 Scheme name	方案名称
 Scheme placed again at {} symbols	已在 {} 个符号处重新放置方案
@@ -3086,6 +3094,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	仿真状态下的此页 (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	此项目文件夹可能是 {} 的副本。是否为其分配新的项目 ID？
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	此项目创建于文本尺寸采用大写字母高度 (ISO 3098) 之前：其文本现在打印时约大 11 %。如何处理其文本尺寸？
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
@@ -3427,6 +3436,7 @@ not translated into {}	未翻译为 {}
 only here: taking over removes it	仅此处有：采用后将移除
 only there: taking over adds it	仅对方有：采用后将添加
 own class	自有类别
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) 将第 9 页写为 09，pad(n, 3) 将计数器写为三位数字。
 part number	部件编号
 part {} not found	未找到部件 {}
 per designation (&EFS/1 and &EMA/1)	按标识 (&EFS/1 和 &EMA/1)

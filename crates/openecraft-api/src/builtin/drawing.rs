@@ -285,6 +285,24 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| place_pin_label(p, a)),
     },
     CtxSpec {
+        name: "list_points",
+        help: tr_const!("Lists the connection points of a symbol's function with their stable ids and logic attributes (designation, description, type, signal and potential type, direction, termination, max_targets, jumper_kinds, potential_transfer, fluid_port_type)"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id"))],
+        run: |c, a| list_points(c.project(), a),
+    },
+    CtxSpec {
+        name: "set_point_property",
+        help: tr_const!("Sets a logic attribute of a connection point of a symbol's function; it keeps it when the symbol is replaced"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id")), POINT, param("attribute", Kind::Str, tr_const!("Attribute name, see list_points")), param("value", Kind::Str, tr_const!("New value"))],
+        run: |c, a| c.edit(|p| set_point_property(p, a, a.req("value"))),
+    },
+    CtxSpec {
+        name: "reset_point_property",
+        help: tr_const!("Drops a logic attribute set on a connection point, so that the default of its symbol applies again"),
+        params: &[PAGE, param("id", Kind::Int, tr_const!("Item id")), POINT, param("attribute", Kind::Str, tr_const!("Attribute name, see list_points"))],
+        run: |c, a| c.edit(|p| set_point_property(p, a, "")),
+    },
+    CtxSpec {
         name: "place_contact_image",
         help: tr_const!("Places the contact image of a coil, an overload relay or another main function below the symbol, at the bottom of the page or by hand; without place and offsets it goes back to its automatic place"),
         params: &[
@@ -857,6 +875,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
+const POINT: Param = param("point", Kind::Str, tr_const!("Connection point: its designation, or #id for its stable id"));
+
 const ARMS: Param = optional("arms", Kind::Str, tr_const!("The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)"));
 
 const AUTOCONNECT: Param = optional("autoconnect", Kind::Bool, tr_const!("Draw wires to the connection points facing its free arms"));
@@ -1052,7 +1072,7 @@ struct PinAt {
 
 /// Position of a connection point `TAG:PIN` / `#ID:PIN` / `POTENTIAL:PIN` on a page, of a
 /// terminal also `TAG:TERMINAL:PIN` as the reports name it.
-fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
+fn pin_position(prj: &Project, symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
     let (dev, pin) = spec.rsplit_once(':').ok_or_else(|| tr_fmt!("{} is not a connection point (TAG:PIN)", spec))?;
     let id = dev.strip_prefix('#').and_then(|n| n.parse::<u64>().ok());
     let mut found: Vec<PinAt> = Vec::new();
@@ -1061,7 +1081,7 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
         let hit = match id {
             Some(id) => s.id == id,
             None => {
-                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == s.terminal_key());
+                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == prj.terminal_key(s));
                 s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d)) || terminal(s.func(&d)))
             }
         };
@@ -1084,8 +1104,8 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
 /// The two ends of a wire between connection points: not the same point and not both
 /// ends of a function with two connection points (a coil, contact or lamp would be
 /// short-circuited; bridges between poles of a multi-pole symbol stay possible).
-fn wire_ends(symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
-    let (a, b) = (pin_position(symbols, pg, from)?, pin_position(symbols, pg, to)?);
+fn wire_ends(prj: &Project, symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
+    let (a, b) = (pin_position(prj, symbols, pg, from)?, pin_position(prj, symbols, pg, to)?);
     if a.pos.same(b.pos) {
         return Err(tr("Start and end are the same connection point").to_string());
     }
@@ -1180,6 +1200,7 @@ fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // An empty tag means the next free one, as without the parameter.
     let tag = entered_tag(prj, i, pos, a)?;
     let tag = tag.as_deref();
+    ctx.tag_given = tag.is_some();
     if let Some(tag) = tag {
         match def.func {
             Func::Aux(_) | Func::Overview | Func::Connection => {
@@ -1521,9 +1542,10 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         true => Some(prj.editable_function(id)?),
         false => None,
     };
-    if let Some(key) = a.str("symbol") {
-        ops::replace_symbol(prj, i, id, key)?;
-    }
+    let dropped = match a.str("symbol") {
+        Some(key) => ops::replace_symbol(prj, i, id, key)?,
+        None => Vec::new(),
+    };
     // A terminal whose key is refused is left as it was; one with a level of its own moves
     // to another strip only where its level is free there.
     let at = prj.pages[i].symbols.iter().position(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
@@ -1546,10 +1568,11 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let mirror = a.value("mirror").and_then(Value::as_bool).unwrap_or(s.mirror);
     routing::orient(prj, i, id, rot.unwrap_or(s.rot), mirror);
     let symbols = if a.value("scale").is_some() { prj.symbol_table() } else { symbols };
-    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    // The function moves to the device of the tag with what is set on it (issue #1132).
     if let Some(tag) = tag {
-        sym.set_tag(tag);
+        placement_ops::retag(prj, id, &tag)?;
     }
+    let sym = prj.pages[i].symbols.iter_mut().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
     apply_symbol_params(sym, a)?;
     if !placement {
         apply_function_params(sym, a, terminal);
@@ -1570,7 +1593,11 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
     }
     let sym = prj.pages[i].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
-    Ok(symbol_json(prj, &symbols, sym))
+    let mut answer = symbol_json(prj, &symbols, sym);
+    if let (false, Some(fields)) = (dropped.is_empty(), answer.as_object_mut()) {
+        fields.insert("dropped_points".into(), json!(dropped.iter().map(|(id, designation)| json!({ "id": id, "designation": designation })).collect::<Vec<_>>()));
+    }
+    Ok(answer)
 }
 
 fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1605,6 +1632,57 @@ fn place_pin_label(prj: &mut Project, a: &Args) -> Result<Value, String> {
         "x": place.as_ref().map(|l| l.pos.x),
         "y": place.as_ref().map(|l| l.pos.y),
     }))
+}
+
+/// The function (page and index) whose connection points symbol `id` of page `page` shows.
+fn point_owner(prj: &Project, page: usize, id: u64) -> Result<(usize, usize), String> {
+    let s = prj.pages[page].symbols.iter().find(|x| x.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No symbol with id {}", id)))?;
+    let function = prj.function_of(s).id;
+    prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|x| x.id == function).map(|i| (page, i))).ok_or_else(|| tr_fmt!("No symbol with id {}", function))
+}
+
+/// The pin of connection point `point` (a designation or `#id`) of symbol `s`.
+fn point_pin(def: &symbols::SymbolDef, s: &SymbolInst, point: &str) -> Result<usize, String> {
+    let by_id = point.strip_prefix('#').and_then(|n| n.parse::<u32>().ok()).and_then(|n| s.pin_of_point(n));
+    (0..def.pins.len())
+        .find(|&pin| s.point_value(def, pin, "designation").as_deref() == Some(point))
+        .or(by_id.filter(|&pin| pin < def.pins.len()))
+        .ok_or_else(|| tr_fmt!("Symbol {} has no connection point {}", s.id, point))
+}
+
+fn list_points(prj: &Project, a: &Args) -> Result<Value, String> {
+    let page = page_index(prj, a.req("page"))?;
+    let (fp, fi) = point_owner(prj, page, a.int("id").unwrap_or_default() as u64)?;
+    let s = &prj.pages[fp].symbols[fi];
+    let def = prj.symbol(&s.sym).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", s.sym)))?;
+    let points: Vec<Value> = (0..def.pins.len())
+        .map(|pin| {
+            let mut point = serde_json::Map::new();
+            point.insert("id".into(), json!(s.point_id(pin)));
+            point.insert("pin".into(), json!(pin + 1));
+            for (name, _) in openecraft_core::points::ATTRIBUTES {
+                point.insert((*name).into(), json!(s.point_value(&def, pin, name).unwrap_or_default()));
+            }
+            let set: Vec<&String> = s.point_values.get(&s.point_id(pin)).into_iter().flat_map(|v| v.keys()).collect();
+            point.insert("set".into(), json!(set));
+            Value::Object(point)
+        })
+        .collect();
+    Ok(json!({ "function": s.id, "points": points }))
+}
+
+/// Sets attribute `attribute` of a connection point to `value`; empty drops the value set there.
+fn set_point_property(prj: &mut Project, a: &Args, value: &str) -> Result<Value, String> {
+    let page = editable(prj, a.req("page"))?;
+    let id = a.int("id").unwrap_or_default() as u64;
+    prj.editable_function(id)?;
+    let (fp, fi) = point_owner(prj, page, id)?;
+    let def = prj.symbol(&prj.pages[fp].symbols[fi].sym).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown symbol: {}", prj.pages[fp].symbols[fi].sym)))?;
+    let s = &mut prj.pages[fp].symbols[fi];
+    let pin = point_pin(&def, s, a.req("point"))?;
+    let attribute = a.req("attribute");
+    s.set_point_value(pin, attribute, value)?;
+    Ok(json!({ "function": s.id, "id": s.point_id(pin), "attribute": attribute, "value": s.point_value(&def, pin, attribute) }))
 }
 
 fn place_contact_image(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -1697,7 +1775,7 @@ fn add_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn connect(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let mut pts = vec![from];
     for [x, y] in raw_points(a, "via") {
         pts.push(on_page(prj, i, x, y)?);
@@ -2450,7 +2528,7 @@ fn restack(prj: &mut Project, a: &Args, front: bool) -> Result<Value, String> {
 fn route(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let area = openecraft_core::frame::of_page(prj, i).area();
     let path = routing::route(&prj.symbol_table(), &prj.pages[i], area, from, to);
     let ids = push_path(prj, i, &path,wire_policy(a.str("junction_policy").unwrap_or("inherit"))?);

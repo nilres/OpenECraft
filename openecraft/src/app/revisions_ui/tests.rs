@@ -175,3 +175,21 @@ fn a_decision_after_an_open_edit_is_recorded() {
     assert!(revision::decisions(&session.prj, i).is_empty());
     assert!(session.prj.all_tags().iter().any(|t| t == "-QNEW99"));
 }
+
+#[test]
+fn the_style_and_the_revision_the_changes_are_marked_since_are_chosen_in_one_step_each() {
+    let mut prj = openecraft_core::sample::demo_project();
+    revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    revision::create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    let was = prj.clone();
+    prj.revision_marking.styles.push(openecraft_core::model::revision_style::RevisionStyle { name: "Red".into(), ..Default::default() });
+    prj.sync_library_ids(&was);
+    let mut session = Session::new(prj, None);
+    let mut st = RevisionsUi::default();
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style("Red".into())), None);
+    assert_eq!(session.prj.revision_style().name, "Red");
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Since("A".into())), None);
+    assert_eq!(revision::marked_index(&session.prj), Some(0));
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style(String::new())), None);
+    assert_eq!(session.prj.revision_style().name, "");
+}

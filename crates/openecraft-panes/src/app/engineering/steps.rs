@@ -63,6 +63,8 @@ pub enum Step {
     Accessories { strip: String, automatic: bool },
     /// The PE terminals contact the mounting rail, or not.
     PeRail { strip: String, on: bool },
+    /// The wires on both sides of a terminal get one wire number (feed-through terminals), or not.
+    SameNumber { strip: String, on: bool },
     JumperKind { strip: String, jumper: u32, kind: JumperKind },
     RenumberJumpers(String),
     /// A terminal (by its designation) moved before another one (none: to the end).
@@ -256,6 +258,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
         Step::PeRail { strip, on } => {
             terminals(plugins)?;
             run_named(session, plugins, "set_strip", json!({ "strip": strip, "pe_rail": on })).map(|_| None)
+        }
+        Step::SameNumber { strip, on } => {
+            terminals(plugins)?;
+            run_named(session, plugins, "set_strip", json!({ "strip": strip, "same_number": on })).map(|_| None)
         }
         Step::JumperKind { strip, jumper, kind } => {
             terminals(plugins)?;

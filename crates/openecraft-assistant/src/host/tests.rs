@@ -312,3 +312,77 @@ fn the_check_scheme_is_json_in_the_editor() {
     let scheme = host_params("check", check.params).into_iter().find(|p| p.name == "scheme").unwrap();
     assert!(scheme.help.contains("headless server"));
 }
+
+#[test]
+fn the_editor_host_sets_and_generates_report_blocks() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    for name in ["set_report_scheme", "set_report_block", "generate_report_blocks"] {
+        assert!(host.tools().iter().any(|t| t.name == name), "{name} is offered");
+        assert_eq!(elsewhere(host.elsewhere(), name), None, "{name}");
+        assert_eq!(host.effect(name, &Map::new()), Some(Effect::Change), "{name}");
+    }
+    host.call("set_report_scheme", &args(json!({ "name": "Short", "kind": "cable_connections", "form": { "rows": 2 } }))).unwrap();
+    host.call("set_report_block", &args(json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }))).unwrap();
+    assert_eq!(host.call("generate_report_blocks", &Map::new()).unwrap(), json!({ "pages": 2 }));
+    assert!(host.project.changed);
+    assert_eq!(prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| r.block == "Cables")).count(), 2);
+}
+
+/// `close_page` closes the tab of the page named or shown, or the other tabs; the last tab
+/// stays, and a page without a tab is no tab to close (#1151).
+#[test]
+fn the_editor_host_closes_page_tabs() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let ids: Vec<u64> = prj.pages.iter().take(4).map(|p| p.id).collect();
+    let names: Vec<String> = prj.pages.iter().map(openecraft_core::structure::page_full_name).collect();
+    let mut host = EditorHost::new(&plugins, &mut prj, 1, Vec::new()).with_tabs(ids[..3].to_vec());
+    assert_eq!(host.effect("close_page", &Map::new()), Some(Effect::Read));
+    assert!(editor_offer().offers("close_page"));
+    // A page that is not shown: the page shown stays.
+    let closed = host.call("close_page", &args(json!({ "page": names[2] }))).unwrap();
+    assert_eq!(closed, json!({ "closed": [names[2]], "open": [names[0], names[1]], "page": names[1] }));
+    assert_eq!((host.tabs.clone(), host.closed.clone(), host.show.clone()), (vec![ids[0], ids[1]], vec![ids[2]], None));
+    // The page shown: the tab in its place is shown, here the one before it.
+    host.call("close_page", &Map::new()).unwrap();
+    assert_eq!((host.page, host.show.clone(), host.tabs.clone()), (0, Some((0, Vec::new())), vec![ids[0]]));
+    let last = host.call("close_page", &Map::new()).unwrap_err();
+    assert_eq!(openecraft_api::kind_of(&last), openecraft_api::ErrorKind::Refused);
+    let none = host.call("close_page", &args(json!({ "page": names[3] }))).unwrap_err();
+    assert_eq!(openecraft_api::kind_of(&none), openecraft_api::ErrorKind::NotFound);
+    // Every other tab.
+    host.tabs = ids.clone();
+    let kept = host.call("close_page", &args(json!({ "page": names[2], "others": true }))).unwrap();
+    assert_eq!((host.tabs.clone(), host.page), (vec![ids[2]], 2), "the page kept is shown");
+    assert_eq!(kept["open"], json!([names[2]]));
+    assert!(host.call("close_page", &args(json!({ "page": names[2], "others": true }))).is_err(), "no other tab to close");
+}
+
+/// `save_project` of the editor is a change to allow; a project without a file of its own is
+/// not saved (#1151).
+#[test]
+fn the_editor_host_saves_only_a_project_with_its_file() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    assert_eq!(host.effect("save_project", &Map::new()), Some(Effect::Change));
+    assert!(host.tools().iter().any(|t| t.name == "save_project"));
+    assert_eq!(elsewhere(host.elsewhere(), "save_project"), None);
+    assert_eq!(host.call("save_project", &Map::new()).unwrap_err(), NO_FILE);
+    assert!(!host.save);
+    assert!(host.call("save_project", &args(json!({ "path": "x.oec" }))).is_err(), "no other file");
+    assert!(host.instructions().contains("save_project") && host.instructions().contains("close_page"));
+}
+
+/// The user is editing: no page tab closes under the edit.
+#[test]
+fn the_editor_host_closes_no_tab_while_the_user_is_editing() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut work = Editing(demo_project());
+    let ids: Vec<u64> = work.0.pages.iter().take(2).map(|p| p.id).collect();
+    let mut host = EditorHost::new(&plugins, &mut work, 0, Vec::new()).with_tabs(ids);
+    assert!(host.call("close_page", &Map::new()).unwrap_err().contains("editing"));
+    assert!(host.closed.is_empty());
+}

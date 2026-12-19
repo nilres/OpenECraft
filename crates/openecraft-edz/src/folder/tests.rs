@@ -333,3 +333,25 @@ fn the_kept_macros_follow_the_reference_and_the_mappings() {
     assert!(article.load(&[2], &[mapping]).is_err());
     std::fs::remove_dir_all(root).unwrap();
 }
+
+#[test]
+fn a_window_macro_named_ems_is_found_in_an_unpacked_edz() {
+    let root = std::env::temp_dir().join(format!("openecraft-edz-ems-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    let part = root.join("items/partxml/FES.8143163.part.xml");
+    let ems = root.join("items/macro/Festo/CMMT-AS-C2-3A-MP-S1.ems");
+    for dir in [part.parent().unwrap(), ems.parent().unwrap()] {
+        std::fs::create_dir_all(dir).unwrap();
+    }
+    std::fs::write(&part, br#"<partsmanagement><part P_ARTICLE_PARTNR="FES.8143163" P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Festo\CMMT-AS-C2-3A-MP-S1.ems"/></partsmanagement>"#).unwrap();
+    std::fs::write(
+        &ems,
+        br#"<EplanPxfRoot Name="CMMT-AS-C2-3A-MP-S1" Type="WindowMacro"><MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0"><ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="1" A185="1" A194="X9A"><S61x183 A1061="1"/></O17></O26></O4></MacroVariant></EplanPxfRoot>"#,
+    )
+    .unwrap();
+    let path = std::path::absolute(&part).unwrap();
+    let edz = read_file(&path, &std::fs::read(&path).unwrap()).unwrap();
+    assert!(edz.parts[0].eplan_variants.iter().any(|v| v["symbol"].is_object()), "{:?}", edz.parts[0].eplan_variants);
+    let _ = std::fs::remove_dir_all(&root);
+}

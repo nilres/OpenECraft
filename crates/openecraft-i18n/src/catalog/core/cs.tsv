@@ -1,6 +1,7 @@
 # English<TAB>Čeština – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(libovolné)
 (missing main function)	(chybí hlavní funkce)
+(no part)	(bez artiklu)
 // branch not to scale	// větev není v měřítku
 1 · First circuit: push buttons and lamps	1 · První obvod: tlačítka a kontrolky
 10 · Pump room	10 · Čerpací místnost
@@ -56,6 +57,11 @@ A section number must not be empty or contain a dot	Číslo oddílu nesmí být 
 A segment of the operation journal cannot be read and stays: {}	Segment deníku operací nelze přečíst a zůstává zachován: {}
 A task area is at least 100 mm wide and deep	Oblast zrakového úkolu je široká a hluboká alespoň 100 mm
 A task area lies between the floor and the ceiling at {} mm	Oblast zrakového úkolu leží mezi podlahou a stropem ve výšce {} mm
+A text of {} is closer than {} mm to a text of {}	Text prvku {} je blíže než {} mm k textu prvku {}
+A text of {} is {} mm high, less than the least height of {} mm	Text prvku {} je vysoký {} mm, méně než nejmenší výška {} mm
+A text of {} is {} mm high, less than {} mm	Text prvku {} je vysoký {} mm, méně než {} mm
+A text of {} leaves the drawing area	Text prvku {} přesahuje kreslicí plochu
+A text of {} runs into the title block	Text prvku {} zasahuje do rohového razítka
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Třífázový motor v obou směrech otáčení se vzájemně blokovanými stykači: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Třífázový motor rozbíhaný do hvězdy a provozovaný v trojúhelníku: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně stránky výkazů
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Třífázový motor spínaný přímo: silový a řídicí obvod dimenzovaný podle výkonu motoru, volitelně schéma svorkovnice, seznam spojení, seznam přístrojů a kusovník
@@ -179,6 +185,7 @@ Bodies kept of imported 3D models with several	Ponechaná tělesa importovaných
 Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování {} odkazuje na neznámý bod pospojování {}
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
+Bonding {}	Pospojování {}
 Both ends	Oba konce
 Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
@@ -200,6 +207,7 @@ Building 1	Budova 1
 Buildings, levels and shafts	Budovy, podlaží a šachty
 Bundle	Svazek
 Bundle list	Seznam svazků
+Bundle {}	Svazek {}
 Bundle Ø {} mm	Ø svazku {} mm
 Buried	Uloženo v zemi
 Bus address	Adresa na sběrnici
@@ -311,6 +319,7 @@ Circular milling	Kruhové frézování
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Třídy vydání z roku 2019 podle vlastní funkce: -KF1 relé, -QA1 stykač, -SJ1 tlačítko
 Classroom	Učebna
 Clear sky	Jasná obloha
+Clearance between the texts on the pages	Odstup mezi texty na stránkách
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Číslo klienta {} je na této straně přiřazeno počítači {} a na druhé počítači {}: kopie jedné z těchto dvou větví musí před sloučením spustit resolve_client_clash
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Číslo klienta {} této pracovní kopie bylo při řešení kolize opuštěno: otevřete projekt znovu
 Clip / snap-on	Svorka / nacvaknutí
@@ -696,6 +705,7 @@ Ferrule from	Dutinka od
 Ferrule to	Dutinka do
 Ferrule {} mm² {}	Dutinka {} mm² {}
 Field cable routing	Trasování polních kabelů
+Field cable {}	Polní kabel {}
 Field cable {} cannot be routed from {} to {}	Polní kabel {} nelze vést z {} do {}
 Field cable {}: {} is not placed in the plant layout	Polní kabel {}: {} není umístěno v dispozici zařízení
 Field devices	Polní přístroje
@@ -1034,6 +1044,7 @@ Latitude is within ±90° and longitude within ±180°	Zeměpisná šířka je v
 Lead time (days)	Dodací lhůta (dny)
 Leakage current	Unikající proud
 Leakage line	Vedení prosakujícího oleje
+Least height of the texts on the pages	Nejmenší výška textů na stránkách
 Left door leaf	Levé křídlo dveří
 Left door leaf (front view)	Levé křídlo dveří (čelní pohled)
 Left side panel	Levá boční stěna
@@ -1173,6 +1184,7 @@ Minimum ambient temperature	Minimální okolní teplota
 Minimum bending radius	Minimální poloměr ohybu
 Minimum clearance	Minimální odstup
 Minimum conductor cross-section	Minimální průřez vodiče
+Minimum height of the texts on the pages	Minimální výška textů na stránkách
 Minimum operating temperature	Minimální provozní teplota
 Minute	Minuta
 Mirror contacts	Zrcadlové kontakty
@@ -1262,6 +1274,7 @@ Names building level {}, which the files do not have	Odkazuje na podlaží {}, k
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
 Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {}, který soubory nemají
 Names section {}, which the files do not have	Odkazuje na oddíl {}, který soubory nemají
+Names snapshot {}, which the files do not have	Odkazuje na snímek {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
 Net {}	Síť {}
@@ -1294,6 +1307,7 @@ No pin {} on plug {}	Žádný pin {} na konektoru {}
 No plugs	Žádné konektory
 No reference drawing {} on the page	Žádný referenční výkres {} na stránce
 No report block at or below {}	Žádný blok výkazů na úrovni {} ani pod ní
+No revision style with the ID {}	Žádný styl revize s ID {}
 No room has luminaires or asks for light	Žádná místnost nemá svítidla ani nepožaduje světlo
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
@@ -1834,6 +1848,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Místnosti a svítidla pro DIALu
 Rooms and luminaires for DIALux and Relux (STF)	Místnosti a svítidla pro DIALux a Relux (STF)
 Rooms without a level	Místnosti bez podlaží
 Round punch	Kruhový razník
+Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nemá průchozí bod {}
 Routing list (3D)	Seznam vedení (3D)
 Row {} not found	Řádek {} nenalezen
@@ -2043,6 +2058,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Rovně z 
 Strain relief	Odlehčení tahu
 Stretched	Roztaženo
 Strip (mm)	Odizolování (mm)
+Strip element {}	Prvek svorkovnice {}
+Strip elements	Prvky svorkovnice
 Strip {} already has {} spare terminals	Svorkovnice {} už má {} rezervních svorek
 Stripping from (mm)	Odizolování od (mm)
 Stripping to (mm)	Odizolování do (mm)
@@ -2140,6 +2157,7 @@ Terminal of the motor circuit	Svorka obvodu motoru
 Terminal parts	Díly koncovek
 Terminal strip data of {} without terminals	Data svorkovnice {} bez svorek
 Terminal strip overview	Přehled svorkovnic
+Terminal strip {}	Svorkovnice {}
 Terminal strips and PLC addresses	Svorkovnice a adresy PLC
 Terminal {}	Svorka {}
 Terminal, square (CH)	Svorka, čtvercová (CH)
@@ -2147,6 +2165,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Tessellation quality of imported 3D models	Kvalita teselace importovaných 3D modelů
 Text file	Textový soubor
+Text sizes are heights of the capitals (ISO 3098)	Velikosti textů jsou výšky velkých písmen (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Texty dalších umístění zahozeny, protože jejich funkce mají jiné: {}
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
@@ -2761,6 +2780,7 @@ yellow	žlutá
 {} stands outside the plot boundary	{} stojí mimo hranici pozemku
 {} symbols, {} wires, {} texts / graphics	Symboly: {}, vodiče: {}, texty / grafika: {}
 {} takes a colour written #rrggbb, not {}	{} přijímá barvu zapsanou jako #rrggbb, ne {}
+{} takes a number from {} to {}	{} přijímá číslo od {} do {}
 {} takes a whole number from {} to {}	{} přijímá celé číslo od {} do {}
 {} takes {} values	Počet hodnot, které přijímá {}: {}
 {} texts are not translated into {}	Nepřeložené texty do jazyka {1}: {0}
@@ -2800,6 +2820,7 @@ yellow	žlutá
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: ovládací prvek {} je {} mm nad podlahou, doporučeno {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: jímací tyč {} stojí mimo střechy
 {}: auxiliary function(s) without main function	{}: pomocné funkce bez hlavní funkce
+{}: block {} has no terminal on level {}	{}: blok {} nemá svorku na patře {}
 {}: block {} has two terminals on level {}	{}: blok {} má dvě svorky na patře {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: vypínací schopnost {} kA pod zkratovým proudem {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelový kanál na {} mm zaplněn na {} % (mez {} %)
@@ -2894,12 +2915,14 @@ yellow	žlutá
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nekreslí hlavní funkci; nejprve symbol vyměňte
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: počet přípojných bodů symbolu {} je {}, nakreslený symbol jich má {}
 {}: symbol {} is no function of this device	{}: symbol {} není funkcí tohoto přístroje
+{}: terminal {} does not stand next to its block {}	{}: svorka {} nestojí vedle svého bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: svorka {} už existuje; druhý symbol na tomto patře by byl tatáž svorka
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: svorka {} má v souboru projektu patro mimo 1 až 9; platí jako žádné patro
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: svorka {} má patro z lišty; změňte ho tam (set_terminal bez id) nebo ho nejdřív nastavte na 1
 {}: terminal {} has its levels on its symbols; change them there	{}: svorka {} má patra na svých symbolech; změňte je tam
 {}: terminal {} has levels both from the strip and on its symbols	{}: svorka {} má patra z lišty i na svých symbolech
 {}: terminal {} is on level {}, but no terminal block is before it	{}: svorka {} je na patře {}, ale před ní není žádný svorkový blok
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: svorka {} stojí na bloku svorky, která není na svorkovnici
 {}: terminal {} uses {} levels, its part {} has {}	{}: svorka {} používá {} pater, její artikl {} má {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: svorky {} jsou {} mm nad podlahou, vyžaduje se alespoň {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D model {} má {} mm, skříň {} mm: nepoužije se, 3D pohled ukazuje jednoduché stěny

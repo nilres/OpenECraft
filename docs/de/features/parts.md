@@ -136,6 +136,14 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).
+- **Gerätewahl auf der Kommandozeile / MCP:** `select_part` macht einen Artikel zum
+  Hauptartikel eines Betriebsmittels und ordnet seine Funktionsvorlagen den platzierten
+  Funktionen zu: eine Funktion behält die Vorlage ihrer Anschlussbezeichnungen, die
+  anderen nehmen die nächste Vorlage ihrer Art und deren Bezeichnungen. Es listet die
+  offenen Vorlagen (Reservefunktionen zum Platzieren) und die Funktionen, die keine
+  Vorlage bereitstellt. Zubehör eines Artikels und die Artikel einer Baugruppe kommen
+  mit ihm ins Projekt. Funktionen, deren eigene Bezeichnungen es ersetzt, listet es mit
+  den Bezeichnungen, die sie hatten.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 
@@ -177,7 +185,10 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   eine Tragschiene dieser Größe (*Tragschiene 35 mm*).
 - **EDZ** (Archive des EPLAN Data Portal, 7-Zip oder ZIP, wie ABB sie veröffentlicht): Das Artikel-XML darin wird wie oben
   gelesen, zusammen mit Abständen, Verlustleistung und dem Link zum Datenblatt.
-  Eingebettete 2D-Fenstermakros werden Projektsymbole. Das Produktbild wird als kleines
+  Eingebettete 2D-Fenstermakros werden Projektsymbole. Ein Makro wird an seinem Inhalt
+  erkannt, gleich welche Endung es hat (`.ema`, oder `.ems`, wie EPLAN 2025 die Makros des
+  Data Portal speichert); eine Makrodatei des Artikels, die kein Fenstermakro ist, das
+  diese Version liest, wird als solche gemeldet. Das Produktbild wird als kleines
   JPEG (höchstens 192 px) mit dem Artikel aufbewahrt und in den Artikeldetails mit seinen
   Montagedaten
   (Montage, Bohrungen, Ausschnitt, Abstände) und den Drähten gezeigt, die seine
@@ -241,7 +252,7 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 
 **Artikel importieren** öffnen und die EDZ-Datei oder das Artikel-XML des Herstellers auswählen; ein Dialog meldet das Ergebnis: für jeden Artikel, was er bekommen hat (Funktionsvorlagen, Anschlusspunkte, Bohrbild, Bild, 2D-Frontansicht, 3D-Modell, die Darstellungen seines EPLAN-Makros) und was nicht gelesen werden konnte, und **In der Artikelverwaltung zeigen** öffnet den Artikel dort. Schlägt der Import fehl, nennt der Dialog den Grund; **Fehler melden…** öffnet dann den Fehlerbericht, ausgefüllt mit dem, was der Import über die Datei weiß (auch wenn der Import etwas ausgelassen hat). Auf dem Desktop kann das Artikel-XML ein begleitendes EMA aus demselben Verzeichnis laden. Unter **Einfügezentrum → Betriebsmittel** den Artikel suchen, auswählen und dann vor dem Platzieren die Variante wählen. Jede Zeile hat eine Vorschau und listet nicht aufgelöste Eigenschaften oder Bibliotheksverweise. Ein loses EMA lässt sich auch mit **Symbolbibliothek importieren** öffnen. Ausdrücklich gekennzeichnete Fenster mit mehreren Betriebsmitteln lassen sich als native Makros platzieren.
 
-Der Decoder liest PXF-Fenstermakros, eingebettete Zeichnungsblöcke, affine Transformationen, einfache Vektorgrafik, Text und ausgewählte Eigenschaftsfelder. Seine eingebauten SPECIAL-Zuordnungen decken die SPS- und Gerätekontakte 13, 17 und 20, die Stecker- und Buskontaktformen 34, 35 und 37, die zweiseitige Form 22 mit gemeinsamer Bezeichnung und die Übersichtsform 40 ab. Diese Formen verwenden die Kontaktzeichnungen der EPLAN-IEC-Symbolübersicht von 2007, S. 1–2. Physische XYZ-Anschlusspunkte gehören weiterhin zum Schaltschrankmodell.
+Der Decoder liest PXF-Fenstermakros, eingebettete Zeichnungsblöcke, affine Transformationen, einfache Vektorgrafik, Text, eingebettete Bilder (bis 1 MB je Bild) und ausgewählte Eigenschaftsfelder. Seine eingebauten SPECIAL-Zuordnungen decken die SPS- und Gerätekontakte 13, 17 und 20, die Stecker- und Buskontaktformen 34, 35 und 37, die zweiseitige Form 22 mit gemeinsamer Bezeichnung und die Übersichtsform 40 ab. Diese Formen verwenden die Kontaktzeichnungen der EPLAN-IEC-Symbolübersicht von 2007, S. 1–2. Die Geräteanschlusspunkte 391 und 392 neuerer Makros (Festo, EPLAN 2025), die diese Übersicht nicht enthält, sind einzelne Anschlüsse, gezeichnet wie Form 17. Physische XYZ-Anschlusspunkte gehören weiterhin zum Schaltschrankmodell.
 
 Verbindungssymbole eines Fenstermakros werden zu nativen Objekten: T-Knoten (SPECIAL 64, 67 und 72), Winkel (70) und Doppelabzweige (69) werden zu T-Abzweigen, Ecken und Kreuzungen, Unterbrechungsstellen (8) zum Symbol der Unterbrechungsstelle mit ihrem Namen, zum Anschlusspunkt in ihrer Linie gedreht, Verbindungsdefinitionspunkte ohne Grafik (45) zu Verbindungsdefinitionspunkten und Strukturkästen (2) zu Strukturkästen mit ihrem Rechteck und ihren Aspekten. Die Arme eines Verbindungssymbols sind die Richtungen der Anschlusspunkte seiner Definition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (aus einem Projektexport), mit der Platzierung gedreht; ihre Reihenfolge ergibt die Quelle und die beiden Ziele eines T-Abzweigs. Ohne diese Definition bleibt ein Verbindungssymbol eine nicht aufgelöste Platzierung. Ein Makro mit solchen Objekten ist ein Fenstermakro, auch mit nur einem Betriebsmittel, und sein Einfügen zeichnet die automatischen Verbindungen zwischen seinen Objekten, sodass seine Verbindungen erscheinen; sie gehören zu seinem Makrokasten, sodass das Aktualisieren des Kastens sie neu zeichnet und das Zurückspeichern sie behält. Mit *Autoverbinden* verbindet der Editor auch die noch freien Anschlusspunkte mit dem Rest der Seite.
 

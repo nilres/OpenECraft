@@ -28,9 +28,10 @@ impl SymbolInst {
     }
 
     /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, or an auxiliary function.
+    /// wrongly: a further placement, an auxiliary function, or a terminal or plug pin with a key of
+    /// its place (roadmap 2.21, which those builds would sort by designation).
     pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary
+        self.is_placement() || self.auxiliary || !self.sort_key.is_empty() || self.block != 0
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview
@@ -156,7 +157,7 @@ fn parked(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
 }
 
 /// The symbols on the pages, then the parked ones.
-fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
+pub fn every(prj: &Project) -> impl Iterator<Item = &SymbolInst> {
     prj.pages.iter().flat_map(|p| &p.symbols).chain(parked(prj))
 }
 
@@ -206,6 +207,10 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.plc_bindings = from.plc_bindings.clone();
     to.level = from.level;
     to.auxiliary = from.auxiliary;
+    // The connection points are those of the function (roadmap 2.43).
+    to.point_ids = from.point_ids.clone();
+    to.point_max = from.point_max;
+    to.point_values = from.point_values.clone();
     to.values.retain(|k, _| is_own(k));
     to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
 }
@@ -500,11 +505,15 @@ pub fn refused(before: &Project, after: &Project) -> Option<String> {
 
 // ------------------------------------------------------------- copies
 
-/// Points the placements of `page` to the new ids of their functions, and the pre-planned definition
-/// points to those of the symbols they connect; a link without one stays.
+/// Points the placements of `page` to the new ids of their functions, its terminals on upper levels
+/// to those of their blocks, and the pre-planned definition points to those of the symbols they
+/// connect; a link without one stays.
 pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     for s in page.symbols.iter_mut().filter(|s| s.is_placement()) {
         s.function = new(s.function).unwrap_or(s.function);
+    }
+    for s in page.symbols.iter_mut().filter(|s| s.block != 0) {
+        s.block = new(s.block).unwrap_or(s.block);
     }
     for c in page.conn_defs.iter_mut().filter(|c| c.planned().is_some()) {
         for end in [&mut c.from, &mut c.to].into_iter().flatten() {
@@ -513,12 +522,16 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     }
 }
 
-/// After symbols got new hidden ids (`new`: the new id of each old one): their placements name the new
-/// ids, unless another symbol has the old one now, and take the device tags of their functions.
+/// After symbols got new hidden ids (`new`: the new id of each old one): their placements and the
+/// terminals on their blocks name the new ids, unless another symbol has the old one now, and the
+/// placements take the device tags of their functions.
 pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
     let taken: HashSet<u64> = every(prj).map(|s| s.id).filter(|id| new.contains_key(id)).collect();
     for s in every_mut(prj).filter(|s| s.is_placement() && !taken.contains(&s.function)) {
         s.function = new.get(&s.function).copied().unwrap_or(s.function);
+    }
+    for s in every_mut(prj).filter(|s| s.block != 0 && !taken.contains(&s.block)) {
+        s.block = new.get(&s.block).copied().unwrap_or(s.block);
     }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in every_mut(prj).filter(|s| s.is_placement()) {

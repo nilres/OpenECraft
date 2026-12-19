@@ -11,6 +11,7 @@ use openecraft_core::forms::{LevelKey, ReportRoot, ViewDef};
 use openecraft_core::index::Index;
 use openecraft_core::model::{natural_cmp, Project};
 use openecraft_core::properties::Object;
+use openecraft_core::sections;
 use openecraft_core::netlist::pin_designation;
 use openecraft_core::structure::{self, Dt, WorkArea};
 use openecraft_core::{conndef, wirenum};
@@ -103,6 +104,8 @@ pub struct ViewParams<'a> {
     /// The text typed, by the name of its input.
     pub inputs: BTreeMap<String, String>,
     pub area: Option<&'a WorkArea>,
+    /// The object of the editor (the page open), shown whatever the work area.
+    pub current: Option<Object>,
 }
 
 /// A group of a view with the groups below it.
@@ -118,12 +121,26 @@ pub struct TreeNode {
     pub count: usize,
     /// Below a structure level: devices are titled without their structure.
     pub structured: bool,
+    /// The number of the rows of the group above that come before this one; `None`: after all of
+    /// them. Only the panel layout stands among the pages.
+    pub among: Option<usize>,
 }
 
 impl TreeNode {
     /// The group the keys `path` lead to from this one.
     pub fn at(&self, path: &[String]) -> Option<&TreeNode> {
         path.iter().try_fold(self, |node, key| node.children.iter().find(|c| c.key == *key))
+    }
+
+    /// The index of its level in [`ViewDef::levels`]; `None` for the root.
+    pub fn level(&self) -> Option<usize> {
+        self.key.split_once(':').and_then(|(n, _)| n.parse::<usize>().ok()).and_then(|n| n.checked_sub(1))
+    }
+
+    /// Its key without the number of the level: a structure, a designation, the id of a section or
+    /// of an enclosure, empty for the group of the panel layout.
+    pub fn id(&self) -> &str {
+        self.key.split_once(':').map_or("", |(_, id)| id)
     }
 
     fn count_rows(&mut self) {
@@ -133,15 +150,22 @@ impl TreeNode {
 
 /// Refuses a definition that no view can show, with the reason.
 pub fn check(def: &ViewDef) -> Result<(), String> {
-    if !matches!(def.root, ReportRoot::Device | ReportRoot::Cable | ReportRoot::WireUnit) {
+    if !matches!(def.root, ReportRoot::Device | ReportRoot::Page | ReportRoot::Cable | ReportRoot::WireUnit) {
         return Err(tr("A view cannot list this kind of object yet").into());
     }
-    if def.root != ReportRoot::Device && def.levels.iter().any(|l| matches!(l.by, LevelKey::Structure | LevelKey::Type)) {
+    let of_pages = |by: &LevelKey| matches!(by, LevelKey::PageTree | LevelKey::Section | LevelKey::PanelLayout);
+    let of_devices = |by: &LevelKey| matches!(by, LevelKey::Structure | LevelKey::Type);
+    let fits = |by: &LevelKey| match def.root {
+        ReportRoot::Page => !of_devices(by),
+        ReportRoot::Device => !of_pages(by),
+        _ => !of_devices(by) && !of_pages(by),
+    };
+    if !def.levels.iter().all(|l| fits(&l.by)) {
         return Err(tr("A level of the view does not group this kind of object").into());
     }
     let levels = def.levels.iter().filter_map(|l| match &l.by {
         LevelKey::Format(f) => Some(f),
-        LevelKey::Structure | LevelKey::Type => None,
+        _ => None,
     });
     let needed: Vec<&String> = levels.chain(def.sorts.iter().map(|s| &s.format)).chain(def.inputs.iter().flat_map(|i| &i.of)).collect();
     if needed.iter().any(|f| f.trim().is_empty()) || def.inputs.iter().any(|i| i.of.is_empty()) {
@@ -224,6 +248,7 @@ pub fn rows_in(prj: &Project, idx: &Index, an: Option<&Analysis>, def: &ViewDef)
             wire_units(prj, an).into_iter().map(|u| (Object::Wire(u.wires[0].1), Some(Box::new(u)))).collect()
         }
         ReportRoot::Cable => prj.cables.iter().map(|c| (Object::Cable(c.tag.clone()), None)).collect(),
+        ReportRoot::Page => prj.pages.iter().map(|p| (Object::Page(p.id), None)).collect(),
         _ => idx.sorted_tags().into_iter().map(|t| (Object::Device(t.clone()), None)).collect(),
     };
     let mut error = None;
@@ -259,6 +284,8 @@ fn row(prj: &Project, def: &ViewDef, object: Object, unit: Option<Box<WireUnit>>
             LevelKey::Structure => structures_of(prj, tag),
             LevelKey::Type => vec![structure::type_designation(prj, tag).unwrap_or_default()],
             LevelKey::Format(f) => vec![shown(read(&object, f))],
+            // Grouped from the project by the tree: the pages carry no key.
+            LevelKey::PageTree | LevelKey::Section | LevelKey::PanelLayout => Vec::new(),
         })
         .collect();
     let mut text = |f: &String| match read(&object, f) {
@@ -281,7 +308,7 @@ pub fn is_local(def: &ViewDef) -> bool {
         && own(&def.filter)
         && def.levels.iter().all(|l| match &l.by {
             LevelKey::Format(f) => own(f),
-            LevelKey::Structure | LevelKey::Type => true,
+            _ => true,
         })
         && def.inputs.iter().flat_map(|i| &i.of).all(|f| own(f))
 }
@@ -330,14 +357,20 @@ pub fn tree(prj: &Project, def: &ViewDef, rows: &ViewRows, params: &ViewParams) 
             wanted.push((i, text.to_lowercase()));
         }
     }
-    let in_area = |row: &Row| match (&row.object, params.area) {
+    // The page of each row of a view of pages, by its place in the project.
+    let at: HashMap<u64, usize> = if def.root == ReportRoot::Page { prj.pages.iter().enumerate().map(|(i, p)| (p.id, i)).collect() } else { HashMap::new() };
+    let pages: Vec<usize> = rows.rows.iter().map(|r| if let Object::Page(id) = r.object { at.get(&id).copied().unwrap_or(usize::MAX) } else { usize::MAX }).collect();
+    let in_area = |i: usize| match (&rows.rows[i].object, params.area) {
+        (_, None) => true,
+        (object, _) if params.current.as_ref() == Some(object) => true,
         (Object::Device(tag), Some(area)) => area.shows_device(tag),
+        (Object::Page(_), Some(area)) => prj.pages.get(pages[i]).is_some_and(|p| area.shows_page(p)),
         _ => true,
     };
-    let kept = |row: &Row| in_area(row) && wanted.iter().all(|(i, text)| row.search[*i].iter().any(|t| t.contains(text.as_str())));
-    let shown = (0..rows.rows.len()).filter(|&i| kept(&rows.rows[i])).collect();
+    let kept = |i: usize| in_area(i) && wanted.iter().all(|(w, text)| rows.rows[i].search[*w].iter().any(|t| t.contains(text.as_str())));
+    let shown = (0..rows.rows.len()).filter(|&i| kept(i)).collect();
     let mut root = TreeNode::default();
-    Grouping { prj, def, rows: &rows.rows }.fill(&mut root, 0, shown);
+    Grouping { prj, def, rows: &rows.rows, pages }.fill(&mut root, 0, shown);
     Ok(root)
 }
 
@@ -346,6 +379,8 @@ struct Grouping<'a> {
     prj: &'a Project,
     def: &'a ViewDef,
     rows: &'a [Row],
+    /// The index of the page of each row in a view of pages.
+    pages: Vec<usize>,
 }
 
 impl Grouping<'_> {
@@ -360,6 +395,49 @@ impl Grouping<'_> {
                 }
                 sort_groups(&self.prj.structures, &mut groups);
                 node.children = structure_tree(self.prj, groups).into_iter().map(|n| self.structure_node(n, level)).collect();
+            }
+            Some(LevelKey::PageTree) => {
+                let by_page: HashMap<usize, usize> = rows.iter().map(|&i| (self.pages[i], i)).collect();
+                let shown: Vec<usize> = rows.iter().map(|&i| self.pages[i]).collect();
+                node.children = crate::project::page_tree(self.prj, &shown).iter().map(|g| self.page_group(g, level, &by_page)).collect();
+            }
+            Some(LevelKey::Section) => {
+                if self.prj.sections.is_empty() {
+                    return self.fill(node, level + 1, rows);
+                }
+                let mut by_section: HashMap<u64, Vec<usize>> = HashMap::new();
+                for i in rows {
+                    by_section.entry(sections::of_page(self.prj, self.pages[i])).or_default().push(i);
+                }
+                self.section(node, level, 0, &mut by_section);
+            }
+            Some(LevelKey::PanelLayout) => {
+                let enclosure = |i: usize| self.prj.pages.get(self.pages[i]).and_then(|p| p.kind.enclosure());
+                let mut enclosures: Vec<(u64, Vec<usize>)> = Vec::new();
+                let mut others = Vec::new();
+                let mut among = None;
+                for i in rows {
+                    let Some(e) = enclosure(i) else {
+                        others.push(i);
+                        continue;
+                    };
+                    among.get_or_insert(others.len());
+                    match enclosures.iter_mut().find(|p| p.0 == e) {
+                        Some(p) => p.1.push(i),
+                        None => enclosures.push((e, vec![i])),
+                    }
+                }
+                self.fill(node, level + 1, others);
+                if let Some(among) = among {
+                    let mut group = TreeNode { key: format!("{}:", level + 1), title: tr("Panel layout").to_string(), among: Some(among), ..Default::default() };
+                    for (e, rows) in enclosures {
+                        let mut child = TreeNode { key: format!("{}:{e}", level + 1), title: crate::project::panel_title(self.prj, e), ..Default::default() };
+                        self.fill(&mut child, level + 1, rows);
+                        group.children.push(child);
+                    }
+                    group.count_rows();
+                    node.children.push(group);
+                }
             }
             Some(by) => {
                 let mut groups: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
@@ -379,6 +457,28 @@ impl Grouping<'_> {
                     node.children.push(child);
                 }
             }
+        }
+        node.count_rows();
+    }
+
+    /// A group of the page tree with the groups below it; `by_page` gives the row of a page.
+    fn page_group(&self, g: &crate::project::Group, level: usize, by_page: &HashMap<usize, usize>) -> TreeNode {
+        let title = if g.designation.is_empty() { tr("(no structure)").to_string() } else { crate::project::group_title(self.prj, g) };
+        let mut node = TreeNode { key: format!("{}:{}", level + 1, g.designation), title, ..Default::default() };
+        self.fill(&mut node, level + 1, g.pages.iter().map(|p| by_page[p]).collect());
+        node.children.extend(g.children.iter().map(|c| self.page_group(c, level, by_page)));
+        node.count_rows();
+        node
+    }
+
+    /// The rows of the pages directly in the section `id` (0: none) into `node`, then every
+    /// section below it, also those without pages shown; `by_section` gives the rows of each.
+    fn section(&self, node: &mut TreeNode, level: usize, id: u64, by_section: &mut HashMap<u64, Vec<usize>>) {
+        self.fill(node, level + 1, by_section.remove(&id).unwrap_or_default());
+        for c in sections::children(self.prj, id) {
+            let mut child = TreeNode { key: format!("{}:{c}", level + 1), title: sections::title(self.prj, c), ..Default::default() };
+            self.section(&mut child, level, c, by_section);
+            node.children.push(child);
         }
         node.count_rows();
     }

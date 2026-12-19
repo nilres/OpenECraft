@@ -292,10 +292,11 @@ impl App {
         } else if self.session.analysis.open.net_of_wire(id).is_some_and(|n| n.fluid && !n.mixed) && page.wires.iter().any(|w| w.id == id) {
             self.hose_properties(ui, id);
         } else if let Some(wi) = page.wires.iter().position(|w| w.id == id) {
-            let net = self.session.analysis.netlist.net_of_wire(id);
-            if let Some(net) = net {
+            let nl = &self.session.analysis.netlist;
+            if let Some(&n) = nl.wire_net.get(&id) {
+                let net = &nl.nets[n];
                 ui_kit::card(ui, |ui| {
-                    ui_kit::card_header(ui, &tr_fmt!("Potential: {}", net.name));
+                    ui_kit::card_header(ui, &tr_fmt!("Potential: {}", potentials::name_at(&self.session.prj, nl, n)));
                     ui.label(tr("Connected to:"));
                     let mut v: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
                     v.sort_by(|a, b| natural_cmp(a, b));
@@ -822,7 +823,7 @@ impl App {
                         ui.add_enabled_ui(held.is_none(), |ui| {
                             if def.func == Func::Terminal {
                                 // The key of the terminal (`3`, `3@2`); one with `@` waits for Enter.
-                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.function_of(&s).terminal_key(), 120.0);
+                                typed = super::engineering::number_field(ui, egui::Id::unique("terminal_number"), s.id, &self.session.prj.terminal_key(self.session.prj.function_of(&s)), 120.0);
                             } else {
                                 ui.add(egui::TextEdit::singleline(&mut edited.label).desired_width(120.0)).on_disabled_hover_text(&why);
                             }
@@ -1167,7 +1168,7 @@ impl App {
                     for i in 0..def.pins.len() {
                         let pin = PinRef { page: pi, sym: si, pin: i };
                         ui.label(RichText::new(pin_designation(&self.session.prj, pin)).monospace());
-                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| self.session.analysis.netlist.nets[n].name.clone());
+                        let net = self.session.analysis.netlist.pin_net.get(&(s.id, i)).map(|&n| potentials::name_at(&self.session.prj, &self.session.analysis.netlist, n));
                         let unconnected = self.session.analysis.netlist.unconnected.iter().any(|&(_, id, p)| id == s.id && p == i);
                         if unconnected {
                             ui.label(RichText::new(tr("open")).color(crate::style::lock()));

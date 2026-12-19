@@ -504,7 +504,8 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
     if let Some((name, baseline, rev)) = source {
         let prj = match (baseline, rev) {
             (Some(i), _) => session.prj.baselines[i].project.0.as_ref().clone(),
-            (_, Some(i)) => compare::with_revision_pages(&session.prj, &session.prj.revisions[i].pages),
+            // The project of its release when that stored one, otherwise its pages in the project of now.
+            (_, Some(i)) => compare::at_revision(&session.prj, i).map(|p| (*p).clone()).unwrap_or_default(),
             _ => return CompareOut::default(),
         };
         st.set_source(name, prj);

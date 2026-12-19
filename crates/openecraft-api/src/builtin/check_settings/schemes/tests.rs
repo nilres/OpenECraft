@@ -26,6 +26,8 @@ fn a_scheme_switches_a_check_off_and_changes_a_severity_in_a_run() {
     assert!(found.iter().filter(|i| i.check == "devices").all(|i| i.severity == Severity::Error));
     let listed = run(&mut s, "list_check_schemes", json!({})).unwrap();
     assert_eq!(listed["scheme"], "strict");
+    assert_eq!(listed["scheme_id"], listed["schemes"][0]["id"], "the project names the scheme by its ID");
+    assert!(run(&mut s, "use_check_scheme", json!({ "name": listed["scheme_id"] })).is_ok(), "an ID names it too");
     assert_eq!(listed["schemes"][0]["checks"]["devices"], json!({ "enabled": true, "severity": "error", "category": "Devices" }));
     assert_eq!(s.project().unwrap().check_settings.category("devices"), "Devices");
 
@@ -61,8 +63,8 @@ fn a_scheme_file_of_an_earlier_version_imports_into_a_scheme() {
     let old = json!({ "disabled": ["cables"], "levels": { code.clone(): "Info" } }).to_string();
     openecraft_core::checks::import_scheme(s.project_mut().unwrap(), "from file", &old).unwrap();
     let cs = &s.project().unwrap().check_settings;
-    assert_eq!(cs.scheme, "from file");
     let scheme = cs.active().unwrap();
+    assert_eq!(scheme.name, "from file");
     assert_eq!(scheme.disabled(), ["cables"]);
     assert_eq!(scheme.levels.get(&code), Some(&openecraft_core::model::checks::Level::Info));
     assert!(issues(&s).iter().filter(|i| i.code() == code).all(|i| i.severity == Severity::Info));

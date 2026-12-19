@@ -83,6 +83,7 @@ impl Views {
                     self.kept.remove(&name);
                 })?;
                 self.evaluated += match def.root {
+                    ReportRoot::Page => prj.pages.len(),
                     ReportRoot::Cable => prj.cables.len(),
                     ReportRoot::WireUnit => rows.rows.len(),
                     _ => idx.devices.len(),

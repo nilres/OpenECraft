@@ -1,5 +1,5 @@
-//! Plug commands: plugs with their pins, both sides of each pin and unused pins, the
-//! pin-out on the mating face and flat cables on IDC connectors.
+//! Plug commands: plugs with their pins, both sides of each pin and unused pins, counterpart
+//! plugs, the pin-out on the mating face and flat cables on IDC connectors.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
@@ -84,6 +84,38 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             })
         },
     },
+    CtxSpec {
+        name: "couple_plugs",
+        help: tr_const!("Couples a plug with its counterpart plug of another tag: the pins of the same designation mate (male and female housing of one connector); a plug coupled before is uncoupled from its former counterpart"),
+        params: &[
+            param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10")),
+            param("counterpart", Kind::Str, tr_const!("Tag of the counterpart plug, e.g. -X11")),
+        ],
+        run: |c, a| {
+            c.edit(|prj| {
+                require_plug(prj, a.req("plug"))?;
+                require_plug(prj, a.req("counterpart"))?;
+                plugs::couple(prj, a.req("plug"), a.req("counterpart"))?;
+                get_plug(prj, a)
+            })
+        },
+    },
+    CtxSpec {
+        name: "uncouple_plugs",
+        help: tr_const!("Uncouples a plug from its counterpart plug, on both plugs"),
+        params: &[param("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10"))],
+        run: |c, a| {
+            c.edit(|prj| {
+                require_plug(prj, a.req("plug"))?;
+                // A counterpart that was deleted has no tag any more; the coupling is cleared all the same.
+                if prj.plugs.get(a.req("plug")).and_then(|d| d.mate).is_none() {
+                    return Err(tr_fmt!("Plug {} has no counterpart", a.req("plug")));
+                }
+                plugs::uncouple(prj, a.req("plug"));
+                get_plug(prj, a)
+            })
+        },
+    },
 ];
 
 fn list_plugs(prj: &Project, _: &Args) -> Result<Value, String> {
@@ -124,7 +156,15 @@ fn get_plug(prj: &Project, a: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    Ok(json!({ "plug": plug, "pin_count": plugs::capacity(prj, plug), "pins": rows }))
+    Ok(json!({ "plug": plug, "counterpart": counterpart(prj, plug), "pin_count": plugs::capacity(prj, plug), "pins": rows }))
+}
+
+/// The counterpart of a plug by the hidden id of its device, with its tag; `null` without one.
+fn counterpart(prj: &Project, plug: &str) -> Value {
+    match prj.plugs.get(plug).and_then(|d| d.mate) {
+        Some(id) => json!({ "id": id, "plug": prj.names.tag_of(id) }),
+        None => Value::Null,
+    }
 }
 
 fn require_plug(prj: &Project, plug: &str) -> Result<(), String> {

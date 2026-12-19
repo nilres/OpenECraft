@@ -1,7 +1,6 @@
 # English<TAB>Русский – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(все)
 (no entries)	(нет записей)
-(no part)	(без изделия)
 (no structure)	(без структуры)
 (none)	(нет)
 (optional)	(необязательно)
@@ -233,6 +232,7 @@ Face	Поверхность
 Failed	Сбой
 Fastening	Крепление
 Favorites	Избранное
+Field cables	Полевые кабели
 Field wiring	Полевой монтаж
 File	Файл
 Files	Файлы
@@ -416,11 +416,9 @@ NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
 Name (default: the name of the file)	Имя (по умолчанию: имя файла)
-Name of the block	Имя блока
 Name of the copy	Имя копии
 Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
-Name of the scheme	Имя схемы
 Name of the template	Имя шаблона
 Net	Цепь
 Never	Никогда
@@ -840,7 +838,6 @@ The reference drawing {} has no linked file	У опорного чертежа {
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	У опорной точки участка нет широты и долготы: солнце нельзя разместить
 The required values are not reached	Требуемые значения не достигнуты
 The required values are reached	Требуемые значения достигнуты
-The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The scheme needs a name	Для схемы требуется имя
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
@@ -884,7 +881,6 @@ Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
 Unknown property: {}	Неизвестное свойство: {}
-Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown report step: {}	Неизвестный шаг отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
@@ -917,6 +913,7 @@ Warning	Предупреждение
 Warnings	Предупреждения
 Weather file (EPW)	Файл погоды (EPW)
 Weight	Масса
+Why the message is accepted	Причина принятия сообщения
 Width	Ширина
 Width and height must be greater than 0	Ширина и высота должны быть больше 0
 Window	Окно

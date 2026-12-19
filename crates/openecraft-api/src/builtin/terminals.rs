@@ -81,6 +81,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("automatic_accessories", Kind::Bool, tr_const!("End brackets and end plates from the tech data of the terminal parts")),
             optional("order", Kind::Str, tr_const!("Terminal designations in strip order, separated by commas")),
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
+            optional("same_number", Kind::Bool, tr_const!("Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered")),
         ],
         run: set_strip,
     },
@@ -187,7 +188,8 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
         .collect();
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail }))
+    let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
@@ -205,25 +207,19 @@ fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", terminal, strip)));
         };
         let (level, jumper) = (int_in(a, "level", 1, 9)?, int_in(a, "jumper", 0, u32::MAX.into())?);
-        // The level of the symbol given by its id, or of all symbols of a key
-        // `designation@level`, is their own; otherwise that of the designation. Jumpers
-        // belong to the key of the terminal.
-        let by_key = id.is_none() && found.key == terminal && found.key != found.label;
-        // As the terminal strip window does: a designation with levels on its symbols gets
-        // them on the symbols of the key.
-        let by_symbols = by_key || (id.is_none() && !strips::has_strip_level(prj, &strip, &found.label) && strips::has_symbol_levels(prj, &strip, &found.label));
+        // The level of the symbol given by its id, else of all symbols of the key; an upper
+        // level puts them on a block (`strips::set_symbol_level`). Jumpers belong to the key of
+        // the terminal.
         panel::refitting(prj, &strip, |prj| {
             if let Some(l) = level {
                 if id.is_some() {
                     strips::set_symbol_level(prj, &strip, found.page, found.sym, l as u8)?;
-                } else if by_symbols {
-                    strips::set_key_level(prj, &strip, &terminal, l as u8)?;
                 } else {
-                    strips::set_designation_level(prj, &strip, &terminal, l as u8)?;
+                    strips::set_key_level(prj, &strip, &found.key, l as u8)?;
                 }
             }
             // The jumper goes to the key after the change of level.
-            let key = if id.is_some() || by_symbols { prj.pages[found.page].symbols[found.sym].terminal_key() } else { terminal.clone() };
+            let key = prj.terminal_key(&prj.pages[found.page].symbols[found.sym]);
             if let Some(j) = jumper {
                 strips::set_jumper(prj, &strip, &key, j as u32);
             }
@@ -277,8 +273,11 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(rail) = a.value("pe_rail").and_then(Value::as_bool) {
             data.pe_rail = rail;
         }
+        if let Some(same) = a.value("same_number").and_then(Value::as_bool) {
+            data.same_number = same;
+        }
         if let Some(order) = order {
-            panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);
+            panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));
         }
         get_strip(prj, a)
     })

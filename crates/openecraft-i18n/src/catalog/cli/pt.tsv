@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copia projetos para uma pasta, o projeto inteiro ou uma parte dele (scope); sem files, é copiado o projeto aberto
 Creates a new project (optionally the demo project) and saves it if a path is given	Cria um novo projeto (opcionalmente o projeto de demonstração) e o salva se um caminho for informado
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Cria ou altera um catálogo no servidor de peças (ID, nome, fabricante, versão, descrição)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Cria ou altera um bloco de relatório (páginas de relatório geradas juntas, por exemplo, um diagrama de bornes por régua)
 Creates or changes a user of the parts server (administrators only)	Cria ou altera um usuário do servidor de peças (somente administradores)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Cria ou substitui uma peça no servidor de peças (mesmo JSON que parts_get; campos ausentes ficam vazios)
-Creates or replaces a report scheme	Cria ou substitui um esquema de relatório
 DWG file	Arquivo DWG
 DXF file	Arquivo DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro ou Other (padrão: pelo nome do arquivo)
@@ -104,12 +102,9 @@ Folder id (default root)	ID da pasta (padrão root)
 Folder the copies go into	Pasta para onde vão as cópias
 Folder with project files	Pasta com arquivos de projeto
 Folder with project files (instead of a database; default: the current folder)	Pasta com arquivos de projeto (em vez de um banco de dados; padrão: a pasta atual)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulário: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (diagramas de bornes e de cabos como desenhos), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Função (=) das páginas geradas
 Further parameters of the export as name=value, separated by commas	Outros parâmetros da exportação como nome=valor, separados por vírgulas
 GSDML or ESI file	Arquivo GSDML ou ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Gera uma página de esquema elétrico por dispositivo planejado que tem uma macro de página e ainda não está no esquema elétrico
-Generates the pages of the report blocks again (replacing the pages they generated before)	Gera novamente as páginas dos blocos de relatório (substituindo as páginas geradas anteriormente)
 Git revision of the other side (default: the upstream branch of the current one)	Revisão git do outro lado (padrão: o ramo upstream do atual)
 Give a device tag	Indique um identificador de dispositivo
 Give either template or path	Informe template ou path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Indique o projeto (path) ou seus ar
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Dá a uma peça do projeto a distribuição luminosa de seu fabricante a partir de um arquivo EULUMDAT (.ldt) ou IES (.ies); o cálculo de iluminação a usa para toda luminária com essa peça
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Atribui a um usuário ou grupo uma função em um fabricante (escopo) do servidor de peças; com deny retira seus direitos, com revoke remove concessões (somente administradores)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Dá ao terreno o ano de clima de um arquivo de clima (EPW) para a luz do dia das salas ao longo de um ano (calculate_daylight_year); fornece a luz do dia do terreno como set_weather faz
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupos a gerar, curingas permitidos (-X*, -W1); vazio: todos
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Entrega um espaço de trabalho de um arquivo de espaços de trabalho ao editor deste computador, que o abre na próxima inicialização e o mantém como espaço de trabalho salvo
 History entries kept per part (default: the setting of the server)	Entradas de histórico mantidas por peça (padrão: a configuração do servidor)
 Id of a file (file_id of vault_browse) that gets a new version	ID de um arquivo (file_id de vault_browse) que recebe uma nova versão
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importa os comentários que um revisor fez em uma exportação PDF do projeto (notas, caixas de texto, realces, formas, respostas) para a camada de análise; comentários importados antes são ignorados
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Insere uma macro de um arquivo de biblioteca de macros: uma macro de janela em uma página como caixa de macro, uma macro de página como nova página após ela
 Inserts an edited subproject: its pages replace the pages taken out	Insere um subprojeto editado: suas páginas substituem as páginas retiradas
-Invalid form: {}	Formulário inválido: {}
 Keep the file checked out after the check-in	Manter o arquivo com check-out após o check-in
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Tipo de servidor: OpenECraft (servidor de peças) ou Eplan (EPLAN Data Portal: somente pesquisa e leitura, o token é o token de acesso pessoal da conta EPLAN)
 LDT or IES file	Arquivo LDT ou IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Plug-ins carregados (integrados e das pastas de plug-ins de --plugins / OPENECRAFT_PLUGINS) com seus comandos, verificações, relatórios e exportações; ativa ou desativa um para esta sessão
 Local file to put into the vault	Arquivo local a colocar no vault
 Local groups of the user, separated by commas	Grupos locais do usuário, separados por vírgulas
-Location (+) of the generated pages	Localização (+) das páginas geradas
 Macro library file (JSON, exported by the editor)	Arquivo de biblioteca de macros (JSON, exportado pelo editor)
 Macro library file (JSON; created if missing)	Arquivo de biblioteca de macros (JSON; criado se não existir)
 Macro {} is a page macro	A macro {} é uma macro de página
@@ -177,9 +169,7 @@ Name of the workspace	Nome do espaço de trabalho
 Names of the workspaces, separated by commas (default: all)	Nomes dos espaços de trabalho, separados por vírgulas (padrão: todos)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Novas contas aguardam a aprovação de um administrador (true) ou entram na hora (false)
 New file name (save as)	Novo nome de arquivo (salvar como)
-New pages for every value of the group column (default true)	Novas páginas para cada valor da coluna de agrupamento (padrão true)
 New part number	Novo número de peça
-New report block {} needs a kind	O novo bloco de relatório {} requer um kind
 No grant of {} found	Nenhuma concessão de {} encontrada
 No importer named {} (importers: {})	Nenhum importador chamado {} (importadores: {})
 No importer reads {} (importers: {})	Nenhum importador lê {} (importadores: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Número de resultados a ignorar
 Only show the changes, write nothing	Somente mostrar as alterações, não gravar nada
 Only the pages of this report block; default all report pages	Apenas as páginas deste bloco de relatório; padrão: todas as páginas de relatório
 Only the projects that match these search terms	Somente os projetos que correspondem a estes termos de pesquisa
-Only this block	Apenas este bloco
 Only this device	Somente este dispositivo
 Only this further variant (default: the whole macro)	Somente esta outra variante (padrão: a macro inteira)
 Only those whose file changed since it was read (default: false)	Somente aqueles cujo arquivo mudou desde que foi lido (padrão: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Substituir as peças do
 Replacement text	Texto de substituição
 Replaces the content of the macro boxes whose macro changed in a macro library file	Substitui o conteúdo das caixas de macro cuja macro foi alterada em um arquivo de biblioteca de macros
 Replaces the pages generated before by the page macros of the rules whose condition holds	Substitui as páginas geradas anteriormente pelas macros de página das regras cuja condição é atendida
-Report scheme; empty: the form of the report	Esquema de relatório; vazio: o formulário do relatório
-Report the scheme belongs to	Relatório ao qual o esquema pertence
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Relatório, por exemplo, terminal_diagram, terminal_lineup, cable_connections (obrigatório para um novo bloco)
 Return all part data instead of a summary	Retornar todos os dados da peça em vez de um resumo
 Revision of the change; returns the part as it was	Revisão da alteração; retorna a peça como ela era
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Direitos separados por vírgulas: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -327,6 +313,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	A ta
 The value; empty removes the value of the level	O valor; vazio remove o valor do nível
 This command needs a project: --project <file>	Este comando requer um projeto: --project <arquivo>
 This computer keeps no record of its working copies	Este computador não guarda registro das suas cópias de trabalho
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Este projeto é de antes de os tamanhos dos textos serem alturas das maiúsculas (ISO 3098): os seus textos são impressos cerca de 11 % maiores. upgrade_text_heights --mode scale mantém a altura impressa, scale_round arredonda-a para 0,1 mm, keep deixa os números
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Reduz o histórico de todas as peças no servidor de peças, remove os arquivos que não são mais usados e compacta o banco de dados (somente administradores)
 Unknown command: {}. Run openecraft-cli help for a list.	Comando desconhecido: {}. Execute openecraft-cli help para obter uma lista.
 Unknown example {}: see list_examples	Exemplo desconhecido {}: veja list_examples

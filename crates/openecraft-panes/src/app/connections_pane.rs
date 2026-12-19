@@ -67,7 +67,7 @@ impl ConnectionsPane {
             return;
         }
         let stamp = self.stamp(session);
-        let params = ViewParams { inputs: [("text".to_string(), self.filter.clone())].into(), area: None };
+        let params = ViewParams { inputs: [("text".to_string(), self.filter.clone())].into(), ..Default::default() };
         match session.view(plugins, VIEW, &params) {
             Ok((tree, rows)) => {
                 let mut shown = Vec::new();

@@ -12,6 +12,7 @@ openecraft-parts = { path = "../openecraft-parts" }
 openecraft-integration = { path = "../openecraft-integration" }
 
 [dev-dependencies]
+mimalloc = { version = "0.1", default-features = false }
 openecraft-core = { path = "../openecraft-core", features = ["testkit"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

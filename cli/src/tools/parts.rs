@@ -735,7 +735,8 @@ fn eplan_symbols(project: &mut openecraft_core::model::Project, path: &std::path
         return import_macro_folder(project, path);
     }
     let mut model = None;
-    let (parts, variants) = if path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("ema")) && path.is_file() {
+    let macro_file = path.extension().and_then(|ext| ext.to_str()).is_some_and(|ext| openecraft_edz::MACRO_EXTENSIONS.contains(&ext.to_ascii_lowercase().as_str()));
+    let (parts, variants) = if macro_file && path.is_file() {
         let bytes = openecraft_edz::folder::bytes(path)?;
         let text = openecraft_edz::decode_text(&bytes);
         let variants = ema::decode_with_library(&text, &project.symbols)?;

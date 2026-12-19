@@ -76,8 +76,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
   El mismo consentimiento hace falta cuando un proyecto de los formatos de archivo 8 a 10
   necesita el formato 11 (números de conexión, conexiones planificadas, colocaciones adicionales
-  o funciones auxiliares de un dispositivo), que OpenECraft 0.1.6 y anteriores no pueden
-  abrir. Un proyecto que esta sesión guardó primero se escribe sin él.
+  o funciones auxiliares de un dispositivo, mensajes aceptados por los objetos de su hallazgo),
+  que OpenECraft 0.1.6 y anteriores no pueden abrir. Un proyecto que esta sesión guardó primero
+  se escribe sin él. Los formatos posteriores al 11 llevan la fecha de su versión: las respuestas
+  dan un formato contado como número y uno fechado como su fecha (`"from": "2026.12.18"`), y su
+  original se conserva como `<file>.format2026.12.18.bak`.
 - **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
   varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
   archivos comprimidos) en una carpeta, cada uno guardado como su original; sin `--files`
@@ -168,10 +171,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `in`) es la unidad de los archivos STEP sin unidad de longitud y de los archivos STL y
   OBJ; `project.import_bodies` (`all`, `largest`) conserva todos los cuerpos de un modelo
   o solo el más grande (las partes que no lo tocan se dejan fuera);
-  `project.import_up_axis` (`z`, `y`, `x`) nombra el eje que el archivo orienta hacia
-  arriba y gira el modelo para que se apoye en Z. Se aplican a los modelos 3D de
-  artículos y archivos EDZ leídos después. Son ajustes de este equipo:
-  `set_setting_level --level user --key import_up_axis --value y` guarda uno, y *Ajustes ›
+  `project.import_up_axis` (`y`, `z`, `x`) nombra el eje que el archivo orienta hacia
+  arriba y gira el modelo para que su altura siga Y, como en las vistas 3D; `y`, el
+  valor predeterminado, lo deja como está. Se aplican a los modelos 3D de
+  artículos y a los modelos STEP de los paquetes de armario (ZIP) leídos después; las
+  macros 3D de los archivos EDZ conservan su propia geometría. Son ajustes de este equipo:
+  `set_setting_level --level user --key import_up_axis --value z` guarda uno, y *Ajustes ›
   Importación de datos 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
@@ -190,7 +195,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   última página mostrada con los diálogos abiertos entonces
   (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
   abierto, y `set_setting` los rechaza), y los ajustes del usuario de arriba; otros del
-  cuadro de ajustes seguirán. `project.active_representation_types` enumera los tipos de representación que
+  cuadro de ajustes seguirán. `project.min_text_height_floor`, `project.min_text_height` y
+  `project.text_clearance` son los límites de la comprobación `readability` en mm (de 0 a
+  20): la altura más pequeña de las mayúsculas (1 sin valor, por debajo un error), la mínima
+  (1,8 sin valor, por debajo un aviso) y el espacio entre los textos de dos elementos (0);
+  `check_settings` los muestra.
+  `upgrade_text_heights` adopta los tamaños de los textos de un proyecto creado antes de que
+  fueran alturas de las mayúsculas (`open_project` lo dice). `project.active_representation_types` enumera los tipos de representación que
   usa el proyecto, sus claves separadas por comas (`multi_line,single_line`; vacío: todos):
   un símbolo de otro tipo no se puede colocar con `place_function` ni `move_placement`, y una
   comprobación avisa de los ya dibujados. En el navegador solo cuentan el valor predeterminado del programa y
@@ -612,14 +623,17 @@ edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
 `add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene; no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
-posición, `set_selection` selecciona elementos o las funciones de un equipo en ella en lugar de la selección (nada: ninguno),
+posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
+en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el
+proyecto en su propio archivo como *Archivo › Guardar* en cuanto usted lo permite (un proyecto sin
+archivo lo guarda usted primero con *Guardar como*), `set_selection` selecciona elementos o las funciones de un equipo en ella en lugar de la selección (nada: ninguno),
 `get_selection` y `show_items` dicen y muestran lo que mira el usuario, y `preview` dibuja la
 página como SVG con las opciones `black_white`, `centre_view` (alrededor de la selección),
 `invisible_objects` (capas que no se imprimen) y `cross_references` (`false` las omite); el
 servidor sobre un archivo de proyecto también ofrece `preview`, con `page`. Las herramientas que deja al
-servidor sobre un archivo de proyecto (`new_project`, `open_project`, `save_project`, las
+servidor sobre un archivo de proyecto (`new_project`, `open_project`, las
 herramientas `parts_…` y `vault_…` y las que leen archivos) las nombran `find_tools` y
-`describe_tool` con el motivo: el proyecto se abre y se guarda en el editor.
+`describe_tool` con el motivo: el proyecto se abre en el editor.
 `mcp --attach` pasa los mensajes de un agente que inicia un programa (Claude Desktop) al
 editor; `OPENECRAFT_EDITOR_URL` y `OPENECRAFT_EDITOR_TOKEN` pueden sustituir sus opciones.
 

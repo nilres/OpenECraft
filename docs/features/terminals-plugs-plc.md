@@ -4,6 +4,8 @@ Terminal strips with multi-level terminals and accessories, plugs, PLC cards wit
 
 A new terminal joins the strip of the terminal placed or selected last with the next number; without one it starts a new strip with number 1 at the next free tag (`-X2` when `-X1` exists), named by the device tag format of the project.
 
+With a **search direction** (Left, Right, Up or Down) a new terminal instead joins the strip of the nearest terminal in that direction from where it is placed, and a contact or other function without a tag of its own takes the tag of the nearest device with its letter; where none lies that way it starts a new strip or device, and while it hangs on the cursor it shows the tag it will take or `-X?`. The project sets it with the setting *Search direction of strip and tag adoption* (`set_setting search_direction Left`, also at the company, workstation or user level), a page overrides it with the property of the same name (`set_properties` with `page.search_direction`; empty: as the project). Without one, terminals and contacts join the strip or device placed last as before.
+
 ## Terminal strip editor
 
 Terminal order (move up / down, sort; `move_terminal` puts a terminal before another, and a new terminal takes its place among its neighbours by designation), renumbering 1 … n,
@@ -101,6 +103,14 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Same wire number on both sides** (strip window, `set_strip same_number=true`): the
+terminals of the strip are feed-through terminals for the wire numbers. When the
+connections are numbered, the wires on both sides of a terminal get one number, that of the
+first of them; a number set by hand on one side is taken by the others. With *One number
+per wire (between two connection points)* a side looped on to another wire keeps its own
+numbers. The check *Cables and wire numbers* warns when the sides carry different numbers,
+e.g. after the option was switched on and before the connections are numbered again.
+
 **Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
 terminal with four connection points) are entered in *Properties › Connection points*
 and drawn at the ends of its leads, placed like those of other symbols; the reports and
@@ -113,7 +123,9 @@ one without as before (`-X1:3`) (#796).
 connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
-cables). Pins are numbered per plug when placed; the plug window and the *plug
+cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
+counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
+plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
 diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug

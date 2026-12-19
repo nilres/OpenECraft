@@ -1,7 +1,6 @@
 # English<TAB>Dansk – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(alle)
 (no entries)	(ingen poster)
-(no part)	(ingen artikel)
 (no structure)	(ingen struktur)
 (none)	(ingen)
 (optional)	(valgfri)
@@ -233,6 +232,7 @@ Face	Flade
 Failed	Mislykkedes
 Fastening	Fastgørelse
 Favorites	Favoritter
+Field cables	Feltkabler
 Field wiring	Feltledningsføring
 File	Filer
 Files	Filer
@@ -416,11 +416,9 @@ NC contact	Brydekontakt
 NO contact	Sluttekontakt
 Name	Navn
 Name (default: the name of the file)	Navn (standard: filens navn)
-Name of the block	Blokkens navn
 Name of the copy	Navn på kopien
 Name of the plot, e.g. the cadastral parcel	Grundens navn, f.eks. matriklen
 Name of the point, e.g. a survey point	Punktets navn, f.eks. et målepunkt
-Name of the scheme	Skemaets navn
 Name of the template	Skabelonens navn
 Net	Net
 Never	Aldrig
@@ -840,7 +838,6 @@ The reference drawing {} has no linked file	Referencetegningen {} har ingen tilk
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Grundens referencepunkt har ingen breddegrad og længdegrad: solen kan ikke placeres
 The required values are not reached	De krævede værdier nås ikke
 The required values are reached	De krævede værdier nås
-The scheme names columns the report does not have: {}	Skemaet nævner kolonner, som rapporten ikke har: {}
 The scheme needs a name	Skemaet skal have et navn
 The sign-in was cancelled	Login blev annulleret
 The template has no parameter {}	Skabelonen har ingen parameter {}
@@ -883,7 +880,6 @@ Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
 Unknown property: {}	Ukendt egenskab: {}
-Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report step: {}	Ukendt rapporttrin: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
@@ -916,6 +912,7 @@ Warning	Advarsel
 Warnings	Advarsler
 Weather file (EPW)	Vejrfil (EPW)
 Weight	Vægt
+Why the message is accepted	Hvorfor meddelelsen er accepteret
 Width	Bredde
 Width and height must be greater than 0	Bredde og højde skal være større end 0
 Window	Vindue
