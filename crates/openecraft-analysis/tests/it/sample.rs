@@ -35,7 +35,7 @@ fn cabinets_stand_in_a_line_up() {
 #[test]
 fn connectors_show_their_pin_outs_and_the_ribbon_cable() {
     let (prj, an) = checked("connector_handling");
-    assert_eq!(openecraft_core::plugs::plug_tags(&prj), ["-X11", "-X12", "-X13", "-X14", "-X15", "-X20", "-X21"]);
+    assert_eq!(openecraft_core::plugs::plug_tags(&prj), ["-X2", "-X3", "-X11", "-X12", "-X13", "-X14", "-X15", "-X20", "-X21"]);
     let po = |plug: &str| openecraft_core::pinout::pinout(&prj, plug, &an.netlist, &an.open);
     // M12: the field cable's core colours on the socket side, pins 2 and 3 spare.
     let m12 = po("-X11");
@@ -238,5 +238,29 @@ fn every_accepted_message_of_the_examples_is_still_reported() {
         let (prj, an) = checked(e.key);
         let stale: Vec<&str> = openecraft_core::checks::stale_accepted(&prj, &an.issues).iter().map(|a| a.message.as_str()).collect();
         assert!(stale.is_empty(), "{}: {stale:#?}", e.key);
+    }
+}
+
+/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks and a plug coupled to its
+/// counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
+#[test]
+fn a_strip_of_three_level_blocks_and_a_coupled_plug_are_stored_and_reloaded() {
+    use openecraft_core::strips::{level_problems, strip_layout, ElementKind};
+    let (prj, an) = checked("connector_handling");
+    let blocks = |p: &Project| -> Vec<Vec<String>> {
+        strip_layout(p, "-X1").iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_))).map(|e| e.designations().into_iter().map(String::from).collect()).collect()
+    };
+    let coupled = |p: &Project| openecraft_core::model::plugs::coupled(p);
+    assert_eq!(blocks(&prj), [["1", "1+", "1-"], ["2", "2+", "2-"]]);
+    assert_eq!(coupled(&prj), [("-X2".to_string(), "-X3".to_string())]);
+    assert!(level_problems(&prj, "-X1").is_empty(), "{:?}", level_problems(&prj, "-X1"));
+    let found: Vec<String> = an.issues.iter().filter(|i| i.severity <= Severity::Warning).map(|i| i.message()).collect();
+    assert!(found.is_empty(), "{found:#?}");
+    let file = Project::from_json(&prj.to_json()).unwrap();
+    let (folder, _) = openecraft_core::storage::join(&openecraft_core::storage::split(&prj).unwrap()).unwrap();
+    for (how, again) in [("file", file), ("folder", folder)] {
+        assert!(openecraft_core::storage::other_fields(&prj, &again).is_empty(), "{how}: {:?}", openecraft_core::storage::other_fields(&prj, &again));
+        assert_eq!((blocks(&again), coupled(&again)), (blocks(&prj), coupled(&prj)), "{how}");
+        assert_eq!(serde_json::to_string(&again.pages).unwrap(), serde_json::to_string(&prj.pages).unwrap(), "{how}: the pages");
     }
 }

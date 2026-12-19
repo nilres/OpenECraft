@@ -1,0 +1,1 @@
+- **Compound terminal strips:** the example "Connectors, pin-outs and ribbon cables" brings two sensors in on three-level terminals (`1`, `1+`, `1-` on one block) through a socket coupled to its counterpart plug, with a terminal diagram; `get_strip` lists the blocks of a strip by the keys of their terminals; the parts catalogue has a three-level sensor terminal (GEN.TB-3L-1.5).

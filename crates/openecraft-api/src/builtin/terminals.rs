@@ -164,8 +164,11 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
             })
         })
         .collect();
-    let rail: Vec<Value> = strips::strip_layout(prj, strip)
-        .into_iter()
+    let layout = strips::strip_layout(prj, strip);
+    // The blocks on the rail by the keys of their terminals, bottom level first.
+    let blocks: Vec<Vec<&str>> = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_))).map(|e| e.designations()).collect();
+    let rail: Vec<Value> = layout
+        .iter()
         .map(|e| {
             let kind = match &e.kind {
                 ElementKind::Terminal(_) => "terminal",
@@ -189,7 +192,7 @@ fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let problems = strips::level_problems(prj, strip);
     let pe_rail = prj.strips.get(strip).is_some_and(|d| d.pe_rail);
     let same_number = prj.strips.get(strip).is_some_and(|d| d.same_number);
-    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number }))
+    Ok(json!({ "strip": strip, "terminals": terminals, "rail": rail, "blocks": blocks, "jumpers": jumpers, "level_problems": problems, "pe_rail": pe_rail, "same_number": same_number }))
 }
 
 fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
