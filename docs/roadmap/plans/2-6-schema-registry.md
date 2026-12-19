@@ -178,9 +178,13 @@ functions. No step changes a stored value's meaning without an upgrade step in `
   raises), and the folder layout where files change shape. Older builds refuse such a file; they never open it and
   drop values.
 - Rows of the roadmap that only need the registry count 2.6 as done.
+- Property values in the plugin API, the command line and MCP are SI: `get_property` / `get_properties` answer
+  "5500" for 5.5 kW and name the unit where the answer has room for it; setting a value takes an SI number, and a
+  number with a unit ("5.5 kW") too. `API_VERSION` 2 is unreleased, so it stays 2; `docs/plugins.md` lists the
+  change among those from 1 to 2.
 
-Steps, one pull request each: (a) built-in values move from the `values` maps into rows, converted to SI, then
-`Values` and the text shim go; (b) `PropId` becomes an ObjectId; (c) the split files write the properties of an
+Steps, one pull request each: (a1) built-in values move from the `values` maps into rows, converted to SI;
+(a2) every reader of the maps moves to the property functions; (a3) `Values` and the text shim go; (b) `PropId` becomes an ObjectId; (c) the split files write the properties of an
 object as one JSON object keyed by property ID. The text below is the plan as it stood before.
 
 Properties written as a JSON object per object, keyed by property ID, one object per line of the split files (item
