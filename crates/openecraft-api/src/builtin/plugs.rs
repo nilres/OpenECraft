@@ -107,9 +107,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| {
             c.edit(|prj| {
                 require_plug(prj, a.req("plug"))?;
-                if plugs::uncouple(prj, a.req("plug")).is_none() {
+                // A counterpart that was deleted has no tag any more; the coupling is cleared all the same.
+                if prj.plugs.get(a.req("plug")).and_then(|d| d.mate).is_none() {
                     return Err(tr_fmt!("Plug {} has no counterpart", a.req("plug")));
                 }
+                plugs::uncouple(prj, a.req("plug"));
                 get_plug(prj, a)
             })
         },

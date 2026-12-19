@@ -122,21 +122,20 @@ pub fn couple(prj: &mut Project, plug: &str, other: &str) -> Result<(), String> 
     Ok(())
 }
 
-/// Uncouples `plug` from its counterpart, on both rows; the tag of the counterpart it had.
+/// Uncouples `plug` from its counterpart, on both rows; the tag of the counterpart it had
+/// (`None` also for one that is gone). Every row that names `plug` as its counterpart is
+/// cleared, also that of a deleted plug.
 pub fn uncouple(prj: &mut Project, plug: &str) -> Option<String> {
     let other = counterpart(prj, plug);
     let own = prj.device_id(plug);
-    let clear = |prj: &mut Project, tag: &str, only: Option<u64>| {
-        if let Some(data) = prj.plugs.get_mut(tag).filter(|d| d.mate.is_some() && only.is_none_or(|id| d.mate == Some(id))) {
+    let tags: Vec<String> = prj.plugs.iter().filter(|(t, d)| t.as_str() == plug || (d.mate.is_some() && d.mate == own)).map(|(t, _)| t.clone()).collect();
+    for tag in tags {
+        if let Some(data) = prj.plugs.get_mut(&tag) {
             data.mate = None;
             if *data == PlugData::default() {
-                prj.plugs.remove(tag);
+                prj.plugs.remove(&tag);
             }
         }
-    };
-    clear(prj, plug, None);
-    if let (Some(o), Some(own)) = (&other, own) {
-        clear(prj, o, Some(own));
     }
     other
 }
@@ -250,7 +249,8 @@ pub fn problems(prj: &Project) -> Vec<(String, Option<(usize, u64)>)> {
         }
     }
     let tags = plug_tags(prj);
-    for plug in prj.plugs.iter().filter(|(_, d)| d.mate.is_some()).map(|(t, _)| t) {
+    // The row of a deleted plug is left out: its counterpart reports it.
+    for plug in prj.plugs.iter().filter(|(t, d)| d.mate.is_some() && tags.contains(*t)).map(|(t, _)| t) {
         let target = pins(prj, plug).first().map(|x| (x.page, x.id));
         match counterpart(prj, plug) {
             Some(other) if !tags.contains(&other) => v.push((tr_fmt!("{}: counterpart {} is no plug", plug, other), target)),

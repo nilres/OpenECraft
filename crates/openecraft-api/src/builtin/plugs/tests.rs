@@ -163,6 +163,17 @@ fn plugs_are_coupled_and_uncoupled_by_commands() {
 }
 
 #[test]
+fn a_plug_whose_counterpart_was_deleted_is_uncoupled() {
+    let mut s = two_plugs();
+    let pin = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "plug_m", "x": 400, "y": 100, "tag": "-X5", "label": "1" })).unwrap()["id"].as_u64().unwrap();
+    run(&mut s, "couple_plugs", json!({ "plug": "-X2", "counterpart": "-X5" })).unwrap();
+    run(&mut s, "delete_items", json!({ "page": "1", "ids": [pin] })).unwrap();
+    let plug = run(&mut s, "uncouple_plugs", json!({ "plug": "-X2" })).unwrap();
+    assert_eq!(plug["counterpart"], Value::Null);
+    assert!(s.project().unwrap().plugs.is_empty(), "the row of the deleted plug goes too");
+}
+
+#[test]
 fn coupling_and_uncoupling_are_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let s = two_plugs();

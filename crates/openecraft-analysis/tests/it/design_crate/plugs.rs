@@ -256,6 +256,20 @@ fn a_plug_is_not_coupled_to_a_strip_or_itself_and_a_one_way_coupling_is_reported
 }
 
 #[test]
+fn deleting_a_coupled_plug_is_reported_once_and_uncoupling_clears_both_rows() {
+    let mut prj = Project::default();
+    two_plugs(&mut prj);
+    couple(&mut prj, "-X2", "-X3").unwrap();
+    prj.pages[0].symbols.retain(|s| s.tag != "-X3");
+    prj.sync_device_ids();
+    let msgs: Vec<String> = problems(&prj).into_iter().map(|x| x.0).collect();
+    assert_eq!(msgs, ["-X2: the counterpart plug no longer exists"], "the deleted plug's row is not reported");
+    assert_eq!(uncouple(&mut prj, "-X2"), None);
+    assert!(prj.plugs.is_empty(), "both rows are cleared");
+    assert!(problems(&prj).is_empty());
+}
+
+#[test]
 fn a_coupled_plug_is_saved_in_format_11_and_read_back() {
     let mut prj = Project::default();
     two_plugs(&mut prj);
