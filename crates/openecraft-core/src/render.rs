@@ -79,6 +79,7 @@ mod potential;
 pub mod bar_drawing;
 pub mod readability;
 mod report_graphics;
+pub mod revision_marks;
 
 pub use interruption::{interruption_places, interruption_text_bounds, interruption_xref, is_vertical_point, side_places, turned_places, IntrText};
 pub use pin_labels::{pin_label_places, pin_label_stacks, stack_head, PinLabelPlace};
@@ -169,9 +170,16 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
         PageKind::Document => crate::document::draw(d, &frame, g.document()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
-    draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    // The items changed since the last revision as the revision style marks them.
+    let marks = if opts.hide_revision_marks { Default::default() } else { revision_marks::item_marks(&prj.revision_style(), an, page_i) };
+    if marks.is_empty() {
+        draw_sheet_drawn(d, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    } else {
+        let mut marked = revision_marks::Restyled::new(d, &marks, prj);
+        draw_sheet_drawn(&mut marked, prj, idx, (&an.netlist, &an.open), page_i, opts, labels, (!opts.hide_drawing).then_some(g));
+    }
     if !opts.hide_revision_marks {
-        draw_revision_marks(d, prj, an, page_i);
+        revision_marks::draw_markers(d, prj, an, page_i);
     }
     if opts.review {
         crate::review::draw(d, prj, page_i, opts.review_selected);
@@ -348,25 +356,6 @@ pub fn draw_text_item(d: &mut dyn Draw, prj: &Project, page_i: usize, t: &TextIt
     if openecraft_parts::api::is_web_link(&t.link) {
         let b = text::bounds(t, &shown);
         d.link_url(b.min, b.max, &t.link);
-    }
-}
-
-/// Triangle with the upcoming revision index at every item changed since the last
-/// revision (at the title block for changed page properties / new pages).
-fn draw_revision_marks(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usize) {
-    let Some(pc) = an.changes.iter().find(|c| c.page == Some(page_i)) else { return };
-    let name = crate::revision::next_name(prj);
-    let mut done: Vec<(i64, i64)> = Vec::new();
-    for c in &pc.changes {
-        let at = if c.what == "Page" { p(203.0, 262.0) } else { c.pos + p(3.5, -3.5) };
-        // One mark per spot (e.g. a moved wire split into several).
-        if done.contains(&at.key()) {
-            continue;
-        }
-        done.push(at.key());
-        let ink = Ink::Highlight;
-        d.poly(&[at + p(0.0, -2.4), at + p(2.2, 1.4), at + p(-2.2, 1.4)], true, 0.2, ink, false);
-        d.text(at + p(0.0, 0.3), &name, 1.5, Anchor::Center, VAnchor::Middle, ink);
     }
 }
 
