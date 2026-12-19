@@ -69,6 +69,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	为每个没有电缆的连接创建一根总线类型的电缆
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	离开机柜且找不到空闲密封接头的电缆会获得一个与其尺寸相符的密封接头：房间内的设备装在顶部，现场设备或挂墙机柜装在底部
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	更改代码后，方案成为项目自己的方案；项目模板会将其传递下去。设备在重命名之前保留其标签。
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	检查点保存整个项目（页、设备、部件、设置），而不发布修订。发布修订时也会保存。
 A connection point set as source or target is that end of each of its connections, whatever the project option says	设为来源或目标的连接点在其每个连接中都是该端，与项目选项无关
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	设为来源或目标的连接点优先；在导线上交换来源和目标会将一个连接反转。
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	一条输送带：带控制电路和 PLC 输入输出的电机直接启动。
@@ -218,6 +219,7 @@ Allow	允许
 Allow in this chat	在此对话中允许
 Allow until the editor closes	允许直到编辑器关闭
 Along:	附带：
+Also copy revisions, checkpoints and review records	同时复制修订、检查点和审阅记录
 Also for other devices with auxiliary contacts	也用于其他带辅助触点的设备
 Also the groups that do not fit the function definition	包括不符合功能定义的组
 Alt+click follows this value in the timing diagram	Alt+单击可在时序图中跟踪此值
@@ -446,6 +448,7 @@ Choices (separated by commas)	选项值（以逗号分隔）
 Choose	选择
 Choose a cabinet first: mounting planes divide its inside.	请先选择一个机柜：安装平面划分其内部。
 Choose a model of the service	选择服务的模型
+Choose a revision, a checkpoint or a project file to compare the project with.	选择要与项目进行比较的修订、检查点或项目文件。
 Choose a room first: floor-standing parts go on its floor.	请先选择房间：落地式部件放在其地面上。
 Choose another project	选择其他项目
 Choose file…	选择文件…
@@ -563,6 +566,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	批注和标记
 Company library	公司库
 Compare	比较
+Compare and checkpoints	比较和检查点
 Compare with	比较对象
 Compare with a baseline, a revision or another project file and take differences over	与基线、修订或其他项目文件进行比较，并采用差异
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	完整标识符：{}\n此处缺少的结构部分取自页 (=功能 +位置) 或符号所在的结构框。
@@ -2244,6 +2248,7 @@ Released on {}	发布于 {}
 Released page – read only	已发布页 – 只读
 Released pages in it keep their names	其中已发布的页保留名称
 Released pages keep their name.	已发布页保留其名称。
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	原项目的已发布修订、检查点、批注、标记、批准和变更请求。不复制它们时，副本作为新项目开始。
 Releases all locks; the project stays open as a local copy	释放所有锁定；项目作为本地副本保持打开
 Releasing…	正在释放…
 Reload from…	重新加载自…
@@ -2467,6 +2472,7 @@ Saves the layers with their settings as a settings scheme for other projects	将
 Saves the pages in the simulated state, the timing diagram or the recorded values	保存仿真状态下的页、时序图或记录的值
 Saves the placed properties as a placement scheme of the project	将已放置的属性保存为项目的放置方案
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	将项目另存为新项目的模板，不含修订、基线、审阅和接线标记
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	将项目（不含修订、检查点、审阅和接线标记）作为新项目的模板保存到模板文件夹中，与内置模板并列
 Saves the project's own properties, function definitions and schemes for other projects	保存项目自有的属性、功能定义和方案，供其他项目使用
 Saves the workspace, the arrangement of the panels and the open windows	保存工作区、窗口排列和打开的对话框
 Saves your version of the whole project as a project file	将你的整个项目版本保存为项目文件
@@ -2852,6 +2858,7 @@ The browser keeps no settings file: the name and the recent projects keep the pr
 The change request is gone	变更请求已不存在
 The changes are written in English.	更改内容用英文编写。
 The check warns about cable ducts filled above this level	线槽填充率超过此值时检查会发出警告
+The checkpoints changed meanwhile	检查点在此期间已更改
 The checks keep the distances between classes and let classes overlap as set in Layout checks	检查会保持类别之间的距离，并按“布局检查”中的设置允许类别重叠
 The column holds device tags	该列包含设备标识符
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	按插件列出所有插件的命令并可搜索；点击星标可将命令固定到插件选项卡

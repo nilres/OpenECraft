@@ -70,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Кабель шинного типу для кожного з’єднання без кабелю
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Кабель, що виходить із шафи й не знаходить вільного вводу, отримує ввід свого розміру: у даху для пристрою в приміщенні, у днищі для поля або шафи, що висить на стіні
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Змінений код робить систему власною системою проєкту; шаблон проєкту передає її далі. Пристрої зберігають позначення, доки їх не перейменують.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Контрольна точка зберігає весь проєкт (сторінки, пристрої, вироби, параметри) без затвердження ревізії. Затвердження ревізії теж його зберігає.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Точка підключення, задана як джерело або ціль, є цим кінцем кожного зі своїх з'єднань незалежно від параметра проєкту
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Точка підключення, задана як джерело або ціль, має пріоритет; Поміняти джерело і ціль на проводі розвертає одне з'єднання.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Конвеєр: прямий пуск двигуна з колом керування та входами й виходами ПЛК.
@@ -221,6 +222,7 @@ Allow	Дозволити
 Allow in this chat	Дозволити в цьому чаті
 Allow until the editor closes	Дозволити до закриття редактора
 Along:	Разом із:
+Also copy revisions, checkpoints and review records	Копіювати також ревізії, контрольні точки та записи перевірок
 Also for other devices with auxiliary contacts	Також для інших пристроїв із допоміжними контактами
 Also the groups that do not fit the function definition	Також групи, що не відповідають визначенню функції
 Alt+click follows this value in the timing diagram	Alt+клацання відстежує це значення на часовій діаграмі
@@ -456,6 +458,7 @@ Choices (separated by commas)	Варіанти вибору (через кому
 Choose	Вибрати
 Choose a cabinet first: mounting planes divide its inside.	Спочатку виберіть шафу: монтажні площини ділять її внутрішній простір.
 Choose a model of the service	Виберіть модель служби
+Choose a revision, a checkpoint or a project file to compare the project with.	Виберіть ревізію, контрольну точку або файл проєкту для порівняння з проєктом.
 Choose a room first: floor-standing parts go on its floor.	Спочатку виберіть приміщення: вироби, що стоять на підлозі, ставляться на його підлогу.
 Choose another project	Вибрати інший проєкт
 Choose file…	Вибрати файл…
@@ -575,6 +578,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Коментарі та позначки
 Company library	Бібліотека компанії
 Compare	Порівняти
+Compare and checkpoints	Порівняння та контрольні точки
 Compare with	Порівняти з
 Compare with a baseline, a revision or another project file and take differences over	Порівняти з базовою версією, ревізією або іншим файлом проєкту та перенести відмінності
 Compartments: {}	Відсіки: {}
@@ -2304,6 +2308,7 @@ Released on {}	Випущено {}
 Released page – read only	Затверджена сторінка – лише для читання
 Released pages in it keep their names	Затверджені сторінки в ньому зберігають свої імена
 Released pages keep their name.	Затверджені сторінки зберігають назву.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Затверджені ревізії, контрольні точки, коментарі, позначки, погодження та запити на зміни оригіналу. Без них копія починається як новий проєкт.
 Releases all locks; the project stays open as a local copy	Звільняє всі блокування; проєкт залишається відкритим як локальна копія
 Releasing…	Звільнення…
 Reload from…	Завантажити знову з…
@@ -2532,6 +2537,7 @@ Saves the layers with their settings as a settings scheme for other projects	З�
 Saves the pages in the simulated state, the timing diagram or the recorded values	Зберігає сторінки зі станом симуляції, часову діаграму або записані значення
 Saves the placed properties as a placement scheme of the project	Зберігає розміщені властивості як схему розміщення проєкту
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Зберігає проєкт без ревізій, базових версій, рецензування та позначок монтажу проводів як шаблон для нових проєктів
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Зберігає проєкт без ревізій, контрольних точок, рецензування та позначок монтажу проводів як шаблон для нових проєктів у папку шаблонів поруч із вбудованими
 Saves the project's own properties, function definitions and schemes for other projects	Зберігає власні властивості, визначення функцій і схеми проєкту для інших проєктів
 Saves the workspace, the arrangement of the panels and the open windows	Зберігає робочий простір, розташування панелей і відкриті вікна
 Saves your version of the whole project as a project file	Зберігає вашу версію всього проєкту як файл проєкту
@@ -2929,6 +2935,7 @@ The browser's file system cannot be used	Файлову систему брау�
 The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check warns about cable ducts filled above this level	Перевірка попереджає про кабельні канали, заповнені понад цей рівень
+The checkpoints changed meanwhile	Контрольні точки тим часом змінилися
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
 The column holds device tags	Стовпець містить позначення пристроїв
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команди всіх плагінів за плагінами, з пошуком; зірочка закріплює команду на вкладці «Плагіни»

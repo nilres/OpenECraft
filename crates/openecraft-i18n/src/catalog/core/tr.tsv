@@ -25,6 +25,7 @@
 9 · Electrical room	9 · Elektrik odası
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Bir güneşlik penceresinin 0 ila 1'i kadar indirilir
+A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta

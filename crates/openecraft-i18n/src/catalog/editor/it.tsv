@@ -70,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Un cavo del tipo di bus per ogni collegamento senza cavo
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Un cavo che esce da un armadio e non trova un pressacavo libero ne riceve uno della sua misura: sul tetto per un dispositivo nel locale, sul fondo per il campo o un armadio appeso alla parete
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Un codice modificato rende lo schema quello proprio del progetto; un modello di progetto lo trasmette. I dispositivi mantengono la loro sigla finché non vengono rinominati.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Un punto di controllo conserva l'intero progetto (pagine, dispositivi, articoli, impostazioni) senza rilasciare una revisione. Anche il rilascio di una revisione lo conserva.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Un punto di connessione impostato come fonte o destinazione è quell'estremità di ciascuna delle sue connessioni, qualunque sia l'opzione del progetto
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Un punto di connessione impostato come fonte o destinazione prevale; Scambia fonte e destinazione su un filo inverte una connessione.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Un nastro trasportatore: avviamento diretto di un motore con circuito di comando e ingressi e uscite PLC.
@@ -221,6 +222,7 @@ Allow	Consenti
 Allow in this chat	Consenti in questa chat
 Allow until the editor closes	Consenti fino alla chiusura dell'editor
 Along:	Con:
+Also copy revisions, checkpoints and review records	Copia anche revisioni, punti di controllo e note di revisione
 Also for other devices with auxiliary contacts	Anche per altri dispositivi con contatti ausiliari
 Also the groups that do not fit the function definition	Anche i gruppi che non corrispondono alla definizione di funzione
 Alt+click follows this value in the timing diagram	Alt+clic segue questo valore nel diagramma temporale
@@ -456,6 +458,7 @@ Choices (separated by commas)	Scelte (separate da virgole)
 Choose	Scegli
 Choose a cabinet first: mounting planes divide its inside.	Scegliere prima un armadio: i piani di montaggio ne dividono l'interno.
 Choose a model of the service	Scegli un modello del servizio
+Choose a revision, a checkpoint or a project file to compare the project with.	Scegli una revisione, un punto di controllo o un file di progetto con cui confrontare il progetto.
 Choose a room first: floor-standing parts go on its floor.	Scegli prima un locale: gli articoli a pavimento vanno sul suo pavimento.
 Choose another project	Scegli un altro progetto
 Choose file…	Scegli file…
@@ -576,6 +579,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Commenti e marcature
 Company library	Libreria aziendale
 Compare	Confronta
+Compare and checkpoints	Confronto e punti di controllo
 Compare with	Confronta con
 Compare with a baseline, a revision or another project file and take differences over	Confronta con una baseline, una revisione o un altro file di progetto e acquisisci le differenze
 Compartments: {}	Scomparti: {}
@@ -2305,6 +2309,7 @@ Released on {}	Rilasciata il {}
 Released page – read only	Pagina rilasciata – sola lettura
 Released pages in it keep their names	Le pagine rilasciate al suo interno mantengono il nome
 Released pages keep their name.	Le pagine rilasciate mantengono il loro nome.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Revisioni rilasciate, punti di controllo, commenti, marcature, approvazioni e richieste di modifica dell'originale. Senza di essi la copia inizia come un nuovo progetto.
 Releases all locks; the project stays open as a local copy	Rilascia tutti i blocchi; il progetto resta aperto come copia locale
 Releasing…	Rilascio in corso…
 Reload from…	Ricarica da…
@@ -2533,6 +2538,7 @@ Saves the layers with their settings as a settings scheme for other projects	Sal
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salva le pagine nello stato simulato, il diagramma temporale o i valori registrati
 Saves the placed properties as a placement scheme of the project	Salva le proprietà posizionate come schema di posizionamento del progetto
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Salva il progetto senza revisioni, baseline, riesame e contrassegni di cablatura come modello per nuovi progetti
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Salva il progetto senza revisioni, punti di controllo, riesame e contrassegni di cablatura come modello per nuovi progetti, nella cartella dei modelli accanto a quelli inclusi
 Saves the project's own properties, function definitions and schemes for other projects	Salva le proprietà, le definizioni di funzione e gli schemi propri del progetto per altri progetti
 Saves the workspace, the arrangement of the panels and the open windows	Salva l'area di lavoro, la disposizione dei riquadri e le finestre aperte
 Saves your version of the whole project as a project file	Salva la tua versione dell'intero progetto come file di progetto
@@ -2930,6 +2936,7 @@ The browser's file system cannot be used	Il file system del browser non può ess
 The change request is gone	La richiesta di modifica non esiste più
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
+The checkpoints changed meanwhile	I punti di controllo sono cambiati nel frattempo
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
 The column holds device tags	La colonna contiene sigle dispositivo
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	I comandi di tutti i plugin per plugin, con ricerca; la stella fissa un comando nella scheda Plugin

@@ -70,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Väylätyypin kaapeli jokaiselle yhteydelle, jolla ei ole kaapelia
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Kotelosta lähtevä kaapeli, joka ei löydä vapaata läpivientiä, saa kokoisensa läpiviennin: kattoon huoneessa olevalle laitteelle, pohjaan kentälle tai seinällä riippuvalle kotelolle
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Muutettu tunnus tekee skeemasta projektin oman; projektimalli välittää sen eteenpäin. Laitteet säilyttävät tunnuksensa, kunnes ne nimetään uudelleen.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Tarkistuspiste säilyttää koko projektin (sivut, laitteet, osat, asetukset) vapauttamatta revisiota. Revision vapauttaminen säilyttää sen myös.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Lähteeksi tai kohteeksi asetettu liitäntäpiste on kunkin liitäntänsä se pää projektin asetuksesta riippumatta
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Lähteeksi tai kohteeksi asetettu liitäntäpiste voittaa; Vaihda lähde ja kohde johtimessa kääntää yhden liitännän.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Kuljetin: moottorin suora käynnistys ohjauspiirillä sekä logiikan tuloilla ja lähdöillä.
@@ -221,6 +222,7 @@ Allow	Salli
 Allow in this chat	Salli tässä keskustelussa
 Allow until the editor closes	Salli, kunnes editori suljetaan
 Along:	Mukana:
+Also copy revisions, checkpoints and review records	Kopioi myös revisiot, tarkistuspisteet ja katselmointimerkinnät
 Also for other devices with auxiliary contacts	Myös muille laitteille, joissa on apukoskettimia
 Also the groups that do not fit the function definition	Myös ryhmät, jotka eivät sovi toimintomäärittelyyn
 Alt+click follows this value in the timing diagram	Alt+napsautus seuraa tätä arvoa ajoituskaaviossa
@@ -459,6 +461,7 @@ Choices (separated by commas)	Valinnat (pilkuin erotettuina)
 Choose	Valitse
 Choose a cabinet first: mounting planes divide its inside.	Valitse ensin kaappi: asennustasot jakavat sen sisätilan.
 Choose a model of the service	Valitse palvelun malli
+Choose a revision, a checkpoint or a project file to compare the project with.	Valitse revisio, tarkistuspiste tai projektitiedosto, johon projektia verrataan.
 Choose a room first: floor-standing parts go on its floor.	Valitse ensin huone: lattialle sijoitettavat osat tulevat sen lattialle.
 Choose another project	Valitse toinen projekti
 Choose file…	Valitse tiedosto…
@@ -580,6 +583,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Kommentit ja merkinnät
 Company library	Yrityksen kirjasto
 Compare	Vertaa
+Compare and checkpoints	Vertailu ja tarkistuspisteet
 Compare with	Vertaa kohteeseen
 Compare with a baseline, a revision or another project file and take differences over	Vertaa lähtötasoon, revisioon tai toiseen projektitiedostoon ja ota erot käyttöön
 Compartments: {}	Osastot: {}
@@ -2326,6 +2330,7 @@ Released on {}	Julkaistu {}
 Released page – read only	Vapautettu sivu – vain luku
 Released pages in it keep their names	Sen vapautetut sivut säilyttävät nimensä
 Released pages keep their name.	Vapautetut sivut säilyttävät nimensä.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Alkuperäisen vapautetut revisiot, tarkistuspisteet, kommentit, merkinnät, hyväksynnät ja muutospyynnöt. Ilman niitä kopio alkaa uutena projektina.
 Releases all locks; the project stays open as a local copy	Vapauttaa kaikki lukitukset; projekti pysyy avoinna paikallisena kopiona
 Releasing…	Vapautetaan…
 Reload	Lataa uudelleen
@@ -2556,6 +2561,7 @@ Saves the layers with their settings as a settings scheme for other projects	Tal
 Saves the pages in the simulated state, the timing diagram or the recorded values	Tallentaa sivut simuloidussa tilassa, ajoituskaavion tai tallennetut arvot
 Saves the placed properties as a placement scheme of the project	Tallentaa sijoitetut ominaisuudet projektin sijoitteluskeemaksi
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Tallentaa projektin ilman revisioita, vertailutiloja, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Tallentaa projektin ilman revisioita, tarkistuspisteitä, tarkastusta ja johdotusmerkintöjä mallina uusia projekteja varten mallikansioon mukana tulevien mallien rinnalle
 Saves the project's own properties, function definitions and schemes for other projects	Tallentaa projektin omat ominaisuudet, toimintomäärittelyt ja skeemat muita projekteja varten
 Saves the workspace, the arrangement of the panels and the open windows	Tallentaa työtilan, paneelien järjestyksen ja avoimet ikkunat
 Saves your version of the whole project as a project file	Tallentaa versiosi koko projektista projektitiedostoksi
@@ -2960,6 +2966,7 @@ The browser's file system cannot be used	Selaimen tiedostojärjestelmää ei voi
 The change request is gone	Muutospyyntöä ei enää ole
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
+The checkpoints changed meanwhile	Tarkistuspisteet ovat muuttuneet sillä välin
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Tarkistukset pitävät luokkien väliset etäisyydet ja sallivat luokkien päällekkäisyyden kohdassa Asennustarkistukset asetetulla tavalla
 The column holds device tags	Sarake sisältää laitetunnuksia
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kaikkien laajennusten komennot laajennuksittain, haulla; tähti kiinnittää komennon Laajennukset-välilehdelle

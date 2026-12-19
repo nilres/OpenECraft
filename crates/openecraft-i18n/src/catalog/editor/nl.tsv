@@ -70,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Een kabel van het bustype voor elke verbinding zonder kabel
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	Een kabel die een kast verlaat en geen vrije wartel vindt, krijgt er een van zijn maat: in het dak voor een apparaat in de ruimte, in de bodem voor het veld of een aan de wand hangende kast
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	Een gewijzigde code maakt het schema tot het eigen schema van het project; een projectsjabloon geeft het door. Apparaten behouden hun aanduiding tot ze worden hernoemd.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Een controlepunt bewaart het hele project (pagina's, apparaten, artikelen, instellingen) zonder een revisie vrij te geven. Bij het vrijgeven van een revisie wordt het ook bewaard.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	Een aansluitpunt dat als bron of doel is ingesteld, is dat uiteinde van elk van zijn verbindingen, wat de projectoptie ook zegt
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	Een aansluitpunt dat als bron of doel is ingesteld wint; Bron en doel verwisselen op een draad keert één verbinding om.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Een transportband: directe start van een motor met stuurstroomkring en PLC-in- en -uitgangen.
@@ -221,6 +222,7 @@ Allow	Toestaan
 Allow in this chat	Toestaan in deze chat
 Allow until the editor closes	Toestaan tot de editor sluit
 Along:	Mee:
+Also copy revisions, checkpoints and review records	Ook revisies, controlepunten en reviewgegevens kopiëren
 Also for other devices with auxiliary contacts	Ook voor andere apparaten met hulpcontacten
 Also the groups that do not fit the function definition	Ook de groepen die niet bij de functiedefinitie passen
 Alt+click follows this value in the timing diagram	Alt+klik volgt deze waarde in het tijddiagram
@@ -456,6 +458,7 @@ Choices (separated by commas)	Keuzes (gescheiden door komma's)
 Choose	Kiezen
 Choose a cabinet first: mounting planes divide its inside.	Kies eerst een kast: montagevlakken verdelen het inwendige ervan.
 Choose a model of the service	Kies een model van de dienst
+Choose a revision, a checkpoint or a project file to compare the project with.	Kies een revisie, een controlepunt of een projectbestand om het project mee te vergelijken.
 Choose a room first: floor-standing parts go on its floor.	Kies eerst een ruimte: vloerstaande artikelen komen op de vloer.
 Choose another project	Ander project kiezen
 Choose file…	Bestand kiezen…
@@ -576,6 +579,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Opmerkingen en markeringen
 Company library	Bedrijfsbibliotheek
 Compare	Vergelijken
+Compare and checkpoints	Vergelijken en controlepunten
 Compare with	Vergelijken met
 Compare with a baseline, a revision or another project file and take differences over	Vergelijken met een baseline, een revisie of een ander projectbestand en verschillen overnemen
 Compartments: {}	Compartimenten: {}
@@ -2305,6 +2309,7 @@ Released on {}	Uitgebracht op {}
 Released page – read only	Vrijgegeven pagina – alleen-lezen
 Released pages in it keep their names	Vrijgegeven pagina's erin behouden hun naam
 Released pages keep their name.	Vrijgegeven pagina's behouden hun naam.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Vrijgegeven revisies, controlepunten, opmerkingen, markeringen, goedkeuringen en wijzigingsverzoeken van het origineel. Zonder deze begint de kopie als een nieuw project.
 Releases all locks; the project stays open as a local copy	Geeft alle vergrendelingen vrij; het project blijft geopend als lokale kopie
 Releasing…	Vrijgeven…
 Reload from…	Opnieuw laden uit…
@@ -2533,6 +2538,7 @@ Saves the layers with their settings as a settings scheme for other projects	Sla
 Saves the pages in the simulated state, the timing diagram or the recorded values	Slaat de pagina's in de gesimuleerde toestand, het tijddiagram of de geregistreerde waarden op
 Saves the placed properties as a placement scheme of the project	Slaat de geplaatste eigenschappen op als plaatsingsschema van het project
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Slaat het project zonder revisies, basisversies, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Slaat het project zonder revisies, controlepunten, review en bedradingsmarkeringen op als sjabloon voor nieuwe projecten, in de sjablonenmap naast de meegeleverde
 Saves the project's own properties, function definitions and schemes for other projects	Slaat de eigen eigenschappen, functiedefinities en schema's van het project op voor andere projecten
 Saves the workspace, the arrangement of the panels and the open windows	Slaat de werkruimte, de indeling van de deelvensters en de geopende vensters op
 Saves your version of the whole project as a project file	Slaat jouw versie van het hele project op als projectbestand
@@ -2930,6 +2936,7 @@ The browser's file system cannot be used	Het bestandssysteem van de browser kan 
 The change request is gone	Het wijzigingsverzoek bestaat niet meer
 The changes are written in English.	De wijzigingen zijn in het Engels geschreven.
 The check warns about cable ducts filled above this level	De controle waarschuwt voor kabelgoten die boven deze waarde gevuld zijn
+The checkpoints changed meanwhile	De controlepunten zijn intussen gewijzigd
 The checks keep the distances between classes and let classes overlap as set in Layout checks	De controles houden de afstanden tussen klassen aan en laten klassen overlappen zoals ingesteld in Lay-outcontroles
 The column holds device tags	De kolom bevat apparaataanduidingen
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	De opdrachten van alle plugins per plugin, met zoeken; de ster zet een opdracht vast op het tabblad Plugins

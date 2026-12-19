@@ -70,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Az ellenőrzőpont a teljes projektet megőrzi (oldalak, készülékek, alkatrészek, beállítások) revízió kiadása nélkül. Egy revízió kiadása is megőrzi.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	A forrásként vagy célként beállított csatlakozási pont minden kapcsolatának az a vége, bármit mond a projekt beállítása
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	A forrásként vagy célként beállított csatlakozási pont élvez elsőbbséget; a Forrás és cél felcserélése egy vezetéken megfordít egy kapcsolatot.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Szállítószalag: motor közvetlen indítása vezérlőáramkörrel és PLC-be- és kimenetekkel.
@@ -221,6 +222,7 @@ Allow	Engedélyezés
 Allow in this chat	Engedélyezés ebben a csevegésben
 Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
+Also copy revisions, checkpoints and review records	A revíziók, ellenőrzőpontok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
 Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
@@ -456,6 +458,7 @@ Choices (separated by commas)	Választható értékek (vesszővel elválasztva)
 Choose	Kiválasztás
 Choose a cabinet first: mounting planes divide its inside.	Előbb válasszon szekrényt: a szerelősíkok a belsejét osztják fel.
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
+Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
@@ -576,6 +579,7 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Megjegyzések és jelölések
 Company library	Céges könyvtár
 Compare	Összehasonlítás
+Compare and checkpoints	Összehasonlítás és ellenőrzőpontok
 Compare with	Összehasonlítás ezzel
 Compare with a baseline, a revision or another project file and take differences over	Összehasonlítás egy alapállapottal, revízióval vagy másik projektfájllal, és a különbségek átvétele
 Compartments: {}	Rekeszek: {}
@@ -2305,6 +2309,7 @@ Released on {}	Megjelent: {}
 Released page – read only	Kiadott oldal – csak olvasható
 Released pages in it keep their names	A benne lévő kiadott oldalak megtartják a nevüket
 Released pages keep their name.	A kiadott oldalak megtartják a nevüket.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Az eredeti kiadott revíziói, ellenőrzőpontjai, megjegyzései, jelölései, jóváhagyásai és módosítási kérelmei. Nélkülük a másolat új projektként indul.
 Releases all locks; the project stays open as a local copy	Feloldja az összes zárolást; a projekt helyi másolatként nyitva marad
 Releasing…	Zárolás feloldása…
 Reload from…	Újratöltés innen…
@@ -2533,6 +2538,7 @@ Saves the layers with their settings as a settings scheme for other projects	Elm
 Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Revíziók, ellenőrzőpontok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez, a sablonmappába a mellékeltek mellé
 Saves the project's own properties, function definitions and schemes for other projects	Elmenti a projekt saját tulajdonságait, funkciódefinícióit és sémáit más projektek számára
 Saves the workspace, the arrangement of the panels and the open windows	Menti a munkaterületet, a panelek elrendezését és a megnyitott ablakokat
 Saves your version of the whole project as a project file	Az egész projekt Ön által módosított változatát projektfájlba menti
@@ -2930,6 +2936,7 @@ The browser's file system cannot be used	A böngésző fájlrendszere nem haszn�
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
+The checkpoints changed meanwhile	Az ellenőrzőpontok időközben megváltoztak
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The column holds device tags	Az oszlop készülékazonosítókat tartalmaz
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
