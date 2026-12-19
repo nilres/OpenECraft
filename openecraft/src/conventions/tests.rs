@@ -1847,7 +1847,7 @@ fn reads_strip_order(code: &str) -> bool {
     (field(".order") && names(&["strips", "plugs", "StripData", "PlugData"]))
         || (field(".levels") && names(&["strips", "StripData"]))
         || (code.contains("order:") && names(&["StripData {", "PlugData {"]))
-        || (code.contains("levels:") && names(&["StripData {"]))
+        || (field("levels") && names(&["StripData {"]))
 }
 
 #[test]

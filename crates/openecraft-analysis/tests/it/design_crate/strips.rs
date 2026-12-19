@@ -742,12 +742,14 @@ fn renaming_in_older_projects_keeps_the_blocks() {
     assert!(openecraft_core::panel::set_terminal_key(&mut prj, "-X1", two.id, "3").unwrap());
     assert_eq!(prj.pages[two.page].symbols[two.sym].label, "3");
     assert_eq!(blocks(&prj)[0], ["1", "3"]);
-    // p8: 1 and 2 swapped the same way: the level stays with the terminal, not the designation.
+    // p8: 1 and 2 swapped the same way, 2 first: the level stays with the terminal, not the
+    // designation. (1 first shows 2 as 2@2 in between, and a bare 1 then takes that shown
+    // level back to 1, as for any key that shows its level.)
     let mut prj = demo_project();
     legacy_levels(&mut prj, &[("2", 2)]);
     let list = terminals(&prj, "-X1");
-    openecraft_core::panel::set_terminal_key(&mut prj, "-X1", list[0].id, "2").unwrap();
     openecraft_core::panel::set_terminal_key(&mut prj, "-X1", list[1].id, "1").unwrap();
+    openecraft_core::panel::set_terminal_key(&mut prj, "-X1", list[0].id, "2").unwrap();
     let level_of = |id: u64| terminals(&prj, "-X1").into_iter().find(|t| t.id == id).unwrap().level;
     assert_eq!((level_of(list[0].id), level_of(list[1].id)), (1, 2), "the level stays with the terminal");
 }
@@ -838,7 +840,7 @@ fn a_key_for_a_symbol_not_on_the_strip_says_why() {
 #[test]
 fn the_window_rename_leaves_what_other_symbols_keep() {
     // probe c: 3 and a copy on level 2, the order 3, 1, 2, PE. Renaming the copy to 9
-    // keeps both where they are: the copy keeps its key.
+    // keeps both where they are and on one block, where 9 is named by its designation.
     let mut prj = demo_project();
     let t3 = terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
     let mut up = prj.pages[t3.page].symbols[t3.sym].clone();
@@ -851,8 +853,9 @@ fn the_window_rename_leaves_what_other_symbols_keep() {
     prj.strips.entry("-X1".into()).or_default().jumpers.insert("3@2".into(), 6);
     let t = terminals(&prj, "-X1").into_iter().find(|t| t.id == id).unwrap();
     relabel(&mut prj, "-X1", t.page, t.sym, "9").unwrap();
-    assert_eq!(terminals(&prj, "-X1").iter().map(|t| t.key.clone()).collect::<Vec<_>>(), ["3", "9@2", "1", "2", "PE"]);
-    assert_eq!(prj.strips["-X1"].jumpers.get("9@2"), Some(&6));
+    assert_eq!(terminals(&prj, "-X1").iter().map(|t| t.key.clone()).collect::<Vec<_>>(), ["3", "9", "1", "2", "PE"]);
+    assert_eq!(blocks(&prj)[0], ["3", "9"]);
+    assert_eq!(prj.strips["-X1"].jumpers.get("9"), Some(&6));
 }
 
 #[test]
@@ -1222,6 +1225,7 @@ fn opening_an_older_file_keeps_its_strip_layout() {
     prj.strips.entry("-X1".into()).or_default().jumpers.insert("1+".into(), 4);
     prj.strips.get_mut("-X1").unwrap().jumpers.insert("1".into(), 4);
     legacy_levels(&mut prj, &[("1+", 2), ("1-", 3)]);
+    prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap().tech_data.push_str("\nLevels: 3");
     assert_eq!(blocks(&prj), [vec!["1", "1+", "1-"], vec!["PE"]]);
     assert_eq!(terminals(&prj, "-X1").into_iter().map(|t| (t.key, t.level)).collect::<Vec<_>>(), [("1".into(), 1), ("1+".into(), 2), ("1-".into(), 3), ("PE".into(), 1)]);
     assert_eq!(prj.strips["-X1"].jumpers.get("1+"), Some(&4));

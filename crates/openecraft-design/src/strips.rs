@@ -313,9 +313,9 @@ fn base_of(prj: &Project, list: &[Terminal], i: usize) -> Option<u64> {
 
 /// The block symbol `(page, sym)` of `list` goes on when it gets an upper level (0: one of its
 /// own) with designation `label`: the one it stands on, else that of the first other terminal
-/// with that designation, else that of the terminal before it; `symbols` (those that change
-/// with it) are none of them.
-fn block_for(prj: &Project, list: &[Terminal], page: usize, sym: usize, symbols: &[(usize, usize)], label: &str) -> u64 {
+/// with that designation, else (`before`, as the terminal strip window sets a level) that of
+/// the terminal before it; `symbols` (those that change with it) are none of them.
+fn block_for(prj: &Project, list: &[Terminal], page: usize, sym: usize, symbols: &[(usize, usize)], label: &str, before: bool) -> u64 {
     let s = &prj.pages[page].symbols[sym];
     let other = |t: &&Terminal| !symbols.contains(&(t.page, t.sym));
     if s.block != 0 && list.iter().filter(other).any(|t| t.id == s.block) {
@@ -324,7 +324,7 @@ fn block_for(prj: &Project, list: &[Terminal], page: usize, sym: usize, symbols:
     if let Some(t) = list.iter().filter(other).find(|t| t.label == label) {
         return root(prj, list, t.id);
     }
-    let Some(i) = list.iter().position(|t| (t.page, t.sym) == (page, sym)) else { return 0 };
+    let Some(i) = list.iter().position(|t| (t.page, t.sym) == (page, sym)).filter(|_| before) else { return 0 };
     list[..i].iter().rev().find(other).map_or(0, |t| root(prj, list, t.id))
 }
 
@@ -353,8 +353,9 @@ fn move_jumper(prj: &mut Project, strip: &str, old: &str, new: &str) {
 }
 
 /// Whether the symbols `symbols` (all of one key) of `strip` may become designation
-/// `label` with level `level` of their own (`None`: none). Nothing changes.
-fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>) -> Result<(), String> {
+/// `label` with level `level` of their own (`None`: none) on the block [`block_for`] gives.
+/// Nothing changes.
+fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, before: bool) -> Result<(), String> {
     let (page, sym) = symbols[0];
     let level_changes = prj.pages[page].symbols[sym].own_level() != level;
     if let Some(l) = level {
@@ -363,7 +364,7 @@ fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &
         }
     }
     let list = terminals(prj, strip);
-    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label) } else { 0 };
+    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label, before) } else { 0 };
     let key = key_on(&list, label, level, block);
     let touches_level = level.is_some() || level_changes;
     if touches_level && list.iter().any(|t| t.key == key && !symbols.contains(&(t.page, t.sym))) {
@@ -376,11 +377,11 @@ fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &
 /// of their own after [`check_change`], on the block [`block_for`] gives (none for level 1):
 /// the jumper goes to the new key unless another symbol keeps the old one. The symbol keeps
 /// its key, so its place.
-fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>) {
+fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, before: bool) {
     let (page, sym) = symbols[0];
     let old_key = prj.terminal_key(&prj.pages[page].symbols[sym]);
     let list = terminals(prj, strip);
-    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label) } else { 0 };
+    let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label, before) } else { 0 };
     for &(page, sym) in symbols {
         let s = &mut prj.pages[page].symbols[sym];
         s.label = label.to_string();
@@ -435,8 +436,8 @@ pub fn set_key(prj: &mut Project, strip: &str, id: u64, key: &str) -> Result<boo
     if s.label == label && s.own_level() == level {
         return Ok(false);
     }
-    check_change(prj, strip, &[(page, sym)], &label, level)?;
-    apply_change(prj, strip, &[(page, sym)], &label, level);
+    check_change(prj, strip, &[(page, sym)], &label, level, false)?;
+    apply_change(prj, strip, &[(page, sym)], &label, level, false);
     Ok(true)
 }
 
@@ -454,9 +455,9 @@ pub fn set_key_of_new(prj: &mut Project, strip: &str, id: u64, key: &str) -> Res
         }
         return Ok(());
     };
-    check_change(prj, strip, &[(page, sym)], &label, level)?;
+    check_change(prj, strip, &[(page, sym)], &label, level, false)?;
     let list = terminals(prj, strip);
-    let block = if level.is_some() { block_for(prj, &list, page, sym, &[(page, sym)], &label) } else { 0 };
+    let block = if level.is_some() { block_for(prj, &list, page, sym, &[(page, sym)], &label, false) } else { 0 };
     let s = &mut prj.pages[page].symbols[sym];
     s.label = label;
     s.level = level;
@@ -472,8 +473,8 @@ pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &st
     let s = &prj.pages[page].symbols[sym];
     let old_key = prj.terminal_key(s);
     if let Some(level) = s.own_level().filter(|_| old_key != s.label) {
-        check_change(prj, strip, &[(page, sym)], new, Some(level))?;
-        apply_change(prj, strip, &[(page, sym)], new, Some(level));
+        check_change(prj, strip, &[(page, sym)], new, Some(level), true)?;
+        apply_change(prj, strip, &[(page, sym)], new, Some(level), true);
         return Ok(());
     }
     prj.pages[page].symbols[sym].label = new.to_string();
@@ -491,26 +492,29 @@ pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &st
 pub fn check_strip_change(prj: &Project, page: usize, sym: usize, strip: &str) -> Result<(), String> {
     let s = &prj.pages[page].symbols[sym];
     match s.own_level() {
-        Some(level) if s.tag != strip => check_change(prj, strip, &[(page, sym)], &s.label, Some(level)),
+        Some(level) if s.tag != strip => check_change(prj, strip, &[(page, sym)], &s.label, Some(level), false),
         _ => Ok(()),
     }
 }
 
 /// Puts terminal symbol `(page, sym)` of `strip` on `level` ([`SymbolInst::level`]; level
-/// 1 is none) and its block (see above). Refused where another symbol has that key already.
+/// 1 is none) and its block (see above): one with no other terminal of its designation
+/// starts a block of its own. Refused where another symbol has that key already.
 pub fn set_symbol_level(prj: &mut Project, strip: &str, page: usize, sym: usize, level: u8) -> Result<(), String> {
-    set_levels(prj, strip, &[(page, sym)], level)
+    set_levels(prj, strip, &[(page, sym)], level, false)
 }
 
 /// Puts every symbol of terminal `key` (`3@2`) on `level`, as [`set_symbol_level`]
-/// does for one: the terminal moves with all its symbols and its jumper.
+/// does for one: the terminal moves with all its symbols and its jumper. As in the
+/// terminal strip window, one with no other terminal of its designation goes on the block
+/// of the terminal before it.
 pub fn set_key_level(prj: &mut Project, strip: &str, key: &str, level: u8) -> Result<(), String> {
     let symbols: Vec<(usize, usize)> = terminals(prj, strip).into_iter().filter(|t| t.key == key).map(|t| (t.page, t.sym)).collect();
-    set_levels(prj, strip, &symbols, level)
+    set_levels(prj, strip, &symbols, level, true)
 }
 
-/// Puts the symbols `symbols`, all of one key, on `level` (see [`set_symbol_level`]).
-fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level: u8) -> Result<(), String> {
+/// Puts the symbols `symbols`, all of one key, on `level` (see [`block_for`] for `before`).
+fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level: u8, before: bool) -> Result<(), String> {
     let Some(&(page, sym)) = symbols.first() else { return Ok(()) };
     let now = terminals(prj, strip).into_iter().find(|t| (t.page, t.sym) == (page, sym)).map(|t| t.level);
     if now == Some(level.max(1)) {
@@ -518,8 +522,8 @@ fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level:
     }
     let label = prj.pages[page].symbols[sym].label.clone();
     let level = (level > 1).then_some(level);
-    check_change(prj, strip, symbols, &label, level)?;
-    apply_change(prj, strip, symbols, &label, level);
+    check_change(prj, strip, symbols, &label, level, before)?;
+    apply_change(prj, strip, symbols, &label, level, before);
     Ok(())
 }
 

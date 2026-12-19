@@ -286,7 +286,8 @@ fn set_properties_takes_a_terminal_number_with_a_level_as_its_key() {
 #[test]
 fn level_one_for_a_mixed_designation_is_set_as_the_window_sets_it() {
     // p2: designation 2 on level 3 by the strip and a copy of it on level 2 by its symbol
-    // (a mixed project file): level 1 without id sets it as the terminal strip window does.
+    // (a mixed project file): level 1 by its key without id sets it as the terminal strip
+    // window does.
     let mut prj = openecraft_core::sample::demo_project();
     let t = strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     let mut copy = prj.pages[t.page].symbols[t.sym].clone();
@@ -300,7 +301,7 @@ fn level_one_for_a_mixed_designation_is_set_as_the_window_sets_it() {
     let mut window = prj.clone();
     strips::set_level(&mut window, "-X1", &t, 1).unwrap();
     let mut s = with_project(prj);
-    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 1 })).unwrap();
+    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": t.key, "level": 1 })).unwrap();
     let levels = |prj: &Project| strips::terminals(prj, "-X1").into_iter().map(|t| (t.id, t.level)).collect::<Vec<_>>();
     assert_eq!(levels(s.project().unwrap()), levels(&window));
     assert!(s.project().unwrap().strips["-X1"].levels.is_empty());
