@@ -342,10 +342,10 @@ impl Reader<'_> {
                 let axis = f.x * angle.cos() + f.y * angle.sin();
                 let text = display_text(el.attribute("A511")?);
                 let (anchor, mut below) = justification(style);
-                // The lines below the first are drawn further down (1.25 heights each): a
+                // The lines below the first are drawn further down (`text::LINE` heights each): a
                 // middle or bottom justified text rises by half or all of them.
                 if let Some(n @ 4..=9) = style.and_then(|s| s.attribute("A966")).and_then(|s| s.parse::<u8>().ok()) {
-                    below -= (text.lines().count().max(1) - 1) as f32 * 1.25 * if n > 6 { 1. } else { 0.5 };
+                    below -= (text.lines().count().max(1) - 1) as f32 * crate::text::LINE * if n > 6 { 1. } else { 0.5 };
                 }
                 // Down along the glyphs: a quarter turn from the reading direction.
                 let down = p(-axis.y, axis.x) * (below * size / axis.len().max(f32::EPSILON));

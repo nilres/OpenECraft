@@ -230,10 +230,12 @@ Creates or changes a motion of the simulation: something the circuit moves (a cy
 Creates or changes a parameter of the template: a value asked for when a project is started from it, filling {NAME} in the texts of the project	Şablonun bir parametresini oluşturur veya değiştirir: şablondan bir proje başlatılırken sorulan ve projenin metinlerindeki {NAME} yer tutucusunu dolduran bir değer
 Creates or changes a plot frame of the project (built-in frames are copied under a new name)	Projenin bir çizim çerçevesini oluşturur veya değiştirir (yerleşik çerçeveler yeni bir adla kopyalanır)
 Creates or changes a potential definition; its wires take the colour and cross-section unless set on the wire	Bir potansiyel tanımı oluşturur veya değiştirir; telde ayarlanmadıkça telleri rengi ve kesiti bu tanımdan alır
+Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Bir rapor bloğu (birlikte oluşturulan rapor sayfaları, ör. şerit başına bir klemens şeması) oluşturur veya değiştirir
 Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect	Bir simülasyon senaryosu oluşturur veya değiştirir: cihazlara kumanda eden, zamanın geçmesini sağlayan ve ne beklendiğini belirten adımlar; proje kontrolü senaryoları oynatır ve beklentilere uymayanları bildirir
 Creates or changes a title block of the project (built-in ones are copied under a new name)	Projenin bir antedini oluşturur veya değiştirir (yerleşik olanlar yeni bir adla kopyalanır)
 Creates or changes a wire colour code of the project beside those of IEC 60757, e.g. LBU light blue; accepted wherever a wire colour is	IEC 60757 kodlarının yanında projeye ait bir tel renk kodu oluşturur veya değiştirir, ör. LBU açık mavi; tel renginin girildiği her yerde kabul edilir
 Creates or changes a work area: only the pages and devices of its structure are shown	Bir çalışma alanı oluşturur veya değiştirir: yalnızca yapısına ait sayfalar ve cihazlar gösterilir
+Creates or replaces a report scheme	Bir rapor düzeni oluşturur veya değiştirir
 Creator	Oluşturan
 Cross reference placed by hand: X offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden X uzaklığı
 Cross reference placed by hand: Y offset from the insertion point in mm	Elle yerleştirilen çapraz referans: ekleme noktasından mm cinsinden Y uzaklığı
@@ -406,6 +408,9 @@ Fixes the errors of the project check one after the other	Proje kontrolünün ha
 Flags separated by commas: analysed, autoconnect, report, graphic, planning, topology	Virgülle ayrılmış işaretler: analysed, autoconnect, report, graphic, planning, topology
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Düz çatılar ve arazi tipi: modüllerin baktığı yön, derece, yukarıdan bakıldığında saat yönünün tersine (0: +z yönüne)
 Forgets the manual order of the pins of a plug: they follow their designations	Bir fişin pinlerinin elle verilen sırasını unutur: pinler tanımlarına göre sıralanır
+Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Cihaz adının biçimi, biçim dilinin bir ifadesi: letter, n (sayaç, tek başına veya pad(n, width) olarak), page, column ve row & ile birleştirilir; varsayılan projenin etiket biçimi (device_tags), yoksa letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Cihaz adının biçimi, biçim dilinin bir ifadesi: letter, n (sayaç, tek başına veya pad(n, width) olarak), page, column ve row & ile birleştirilir; örn. letter & pad_digits(page, 2) & \".\" & column & row -Q09.2B verir
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Cihaz adının formatı: {letter}, {n} (sayaç), {page}, {column}, {row}; varsayılan {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	format şemasının formatı: {n} (sayaç), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Formül: sayılar, \"metinler\", adlar, + - * / ^, karşılaştırmalar, & ve sqrt, abs, round, ceil, floor, min, max, if, step
@@ -420,6 +425,7 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Hz cinsinden frekans
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Yapay zeka asistanları için sık görevler: projeyi incelemek, hatalarını düzeltmek, bir sayfayı açıklamak, devre çizmek
 Function (= without the sign; empty: the parent's)	Fonksiyon (= işareti olmadan; boş: üst segmentinki)
+Function (=) of the generated pages	Oluşturulan sayfaların fonksiyonu (=)
 Function (=) of the level, e.g. A1; its levels below (A1.P2) belong to it; empty: any	Seviyenin fonksiyonu (=), örn. A1; alt seviyeleri (A1.P2) ona aittir; boş: herhangi biri
 Function (=) the region gives; empty = inherited	Bölgenin verdiği fonksiyon (=); boş = devralınır
 Function aspect (=) of the page; the devices on the page move along	Sayfanın fonksiyon yönü (=); sayfadaki cihazlar da birlikte taşınır
@@ -440,6 +446,7 @@ Generates a report as table	Tablo olarak bir rapor oluşturur
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Şemada henüz tek hat şeması olmayan güç cihazları için bir sayfanın ardından yeni bir genel bakış sayfasında tek hat şeması oluşturur
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Bir yüzeyin CNC programını makinesi için oluşturur (ISO G kodu, Heidenhain, zımbalama kodu veya CSV)
 Generates the multi-line schematic (power symbols, conductors, contactor coils) for the single-line symbols of a page on a new page after it	Bir sayfanın tek hatlı sembolleri için çok hatlı şemayı (güç sembolleri, iletkenler, kontaktör bobinleri) ardından gelen yeni bir sayfada oluşturur
+Generates the pages of the report blocks again (replacing the pages they generated before)	Rapor bloklarının sayfalarını yeniden oluşturur (daha önce oluşturdukları sayfaları değiştirerek)
 Generates the pages of the report blocks at and below a structure level again; the other blocks and fixed pages stay as they are	Bir yapı seviyesindeki ve altındaki rapor bloklarının sayfalarını yeniden oluşturur; diğer bloklar ve sabit sayfalar olduğu gibi kalır
 Generates the program of the busbar machine: cuts, punched holes and bends	Bara işleme makinesinin programını oluşturur: kesimler, zımbalanmış delikler ve bükümler
 Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
@@ -464,6 +471,7 @@ Greatest distance of the conductor holders, mm (default 1000)	İletken tutucular
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Bir ray boyunca çatı kancalarının en büyük aralığı (arazi tipi: bir masa boyunca direklerin), mm
 Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sayfanın mm cinsinden ızgara boyutu, düzenleyicinin ızgara boyutlarından biri (Görünüm › Izgara boyutu), düzenleyici bu sayfada ona yaslar (yalnızca şema, genel bakış ve grafik sayfaları); 0: kendine ait yok, kullanıcının ızgara boyutu geçerlidir
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Öğeleri birlikte seçilen ve taşınan bir montaj grubunda toplar; ad verilmezse öğeler montaj gruplarından çıkar
+Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Bir panonun programlarını iş emri olarak üretime teslim eder: tüm yüzeylerinin ve bakır baralarının manifestosu ve programları
 Has a divider between power and signal cables	Güç ve sinyal kabloları arasında ayırıcı var
 Height above the floor in metres	Metre cinsinden zeminden yükseklik
@@ -533,6 +541,7 @@ Integration profiles and status	Entegrasyon profilleri ve durumu
 Interruption point {} is not vertical: its texts already run along the conductor	{} kesme noktası dikey değil: metinleri zaten iletken boyunca uzanıyor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
+Invalid form: {}	Geçersiz form: {}
 Invalid item number: {}	Geçersiz öğe numarası: {}
 Invalid region type: {}	Geçersiz bölge türü: {}
 Invalid report definition: {}	Geçersiz rapor tanımı: {}
@@ -691,6 +700,7 @@ Load losses of the transformer in W (0: typical)	Transformatörün W cinsinden y
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Şebekenin yükleri, her koruma cihazının yükü, eş zamanlılık faktörüyle talep, faz dengesi ve güç kaynağı bilançoları
 Loads the potential definitions of a standard (replaces those of the same name)	Bir standardın potansiyel tanımlarını yükler (aynı adlı olanları değiştirir)
 Location (+ without the sign; empty: the parent's)	Konum (+ işareti olmadan; boş: üst segmentinki)
+Location (+) of the generated pages	Oluşturulan sayfaların konumu (+)
 Location (+) of the level, e.g. CAB1; empty: any	Seviyenin konumu (+), örn. CAB1; boş: herhangi biri
 Location (+) the region gives; empty = inherited	Bölgenin verdiği konum (+); boş = devralınır
 Location aspect (+) of the page; the devices on the page move along	Sayfanın konum yönü (+); sayfadaki cihazlar da birlikte taşınır
@@ -773,6 +783,7 @@ Name in the list of templates	Şablon listesindeki ad
 Name of a scenario of the project to play	Oynatılacak proje senaryosunun adı
 Name of the assembly	Montaj grubunun adı
 Name of the bar, e.g. L1 -Q1	Baranın adı, ör. L1 -Q1
+Name of the block	Bloğun adı
 Name of the check	Kontrolün adı
 Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin adı
 Name of the file with its extension (.ldt or .ies)	Dosyanın uzantısıyla birlikte adı (.ldt veya .ies)
@@ -789,6 +800,7 @@ Name of the report definition	Rapor tanımının adı
 Name of the report scheme (empty: the standard form of the report)	Rapor düzeninin adı (boş: raporun standart formu)
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
 Name of the scenario	Senaryonun adı
+Name of the scheme	Düzenin adı
 Name of the scheme (empty: the selected one)	Düzenin adı (boş: seçili olan)
 Name of the segment	Segmentin adı
 Name of the title block	Antedin adı
@@ -810,7 +822,9 @@ New identifier	Yeni tanımlayıcı
 New name (the wires of the class keep it)	Yeni ad (sınıfın telleri onu korur)
 New name of the title block	Antedin yeni adı
 New page name	Yeni sayfa adı
+New pages for every value of the group column (default true)	Gruplama sütununun her değeri için yeni sayfalar (varsayılan true)
 New parent segment (empty: top level)	Yeni üst segment (boş: en üst düzey)
+New report block {} needs a kind	Yeni rapor bloğu {} bir rapor türü (kind) gerektirir
 New value	Yeni değer
 No PCT loop {}	{} PCT döngüsü yok
 No air-termination rod {} on building {}	{1} binasında {0} paratoner çubuğu yok
@@ -922,6 +936,7 @@ Only these kinds, separated by commas: page, device, function_text, text, wire_n
 Only these kinds, separated by commas: page, function_text, text, description	Yalnızca bu türler, virgülle ayrılmış: page, function_text, text, description
 Only these objects (ids of page items)	Yalnızca bu nesneler (sayfa öğelerinin kimlikleri)
 Only these pages (names separated by commas)	Yalnızca bu sayfalar (adlar virgülle ayrılmış)
+Only this block	Yalnızca bu blok
 Only this part number	Yalnızca bu parça numarası
 Only those of this page	Yalnızca bu sayfanınkiler
 Only wire, cable or tube	Yalnızca wire, cable veya tube
@@ -1156,6 +1171,9 @@ Replaces the drawing of a reference drawing by a new revision given as DXF text:
 Report blocks and report schemes	Rapor blokları ve rapor düzenleri
 Report name as shown by list_reports	list_reports tarafından gösterilen rapor adı
 Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıralaması ve sütunları
+Report scheme; empty: the form of the report	Rapor düzeni; boş: raporun formu
+Report the scheme belongs to	Düzenin ait olduğu rapor
+Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapor, ör. terminal_diagram, terminal_lineup, cable_connections (yeni bir blok için gerekli)
 Required illuminance on the task area in lx; 0: that of its use or of the room	Görev alanında gerekli aydınlık şiddeti, lx cinsinden; 0: kullanımının veya odanın değeri
 Required illuminance on the working plane in lx; 0: that of the use	Çalışma düzleminde gerekli aydınlık şiddeti, lx cinsinden; 0: kullanımın değeri
 Required uniformity (smallest over average illuminance), 0 to 1; 0: that of the use	Gerekli düzgünlük (en küçük bölü ortalama aydınlık şiddeti), 0 ila 1; 0: kullanımın değeri
@@ -1352,6 +1370,7 @@ Symbol {} has no connection point {}	{} sembolünün {} bağlantı noktası yok
 Symbols, wires, texts, cable and connection definitions on schematic pages	Şema sayfalarındaki semboller, teller, metinler, kablo ve bağlantı tanımları
 T-connections: dot, large_dot or none	T bağlantıları: dot, large_dot veya none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T parçası: gövdenin yönü; köprü: bağlantının geldiği taraf (left, right, up veya down)
+Tag new devices by the format (default off: letter & n)	Yeni cihazları biçime göre etiketle (varsayılan kapalı: letter & n)
 Tag of the terminal strip, e.g. -X1	Klemens şeridinin etiketi, ör. -X1
 Tags of the devices that move it back	Onu geri hareket ettiren cihazların etiketleri
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Açık oldukları veya çalıştıkları sürece onu ileri hareket ettiren cihazların etiketleri, boşlukla ayrılmış; geri yönde dönen bir motor onu geri hareket ettirir
@@ -1366,6 +1385,7 @@ Takes an observer out of its room	Bir gözlemciyi odasından çıkarır
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu
 Target languages separated by commas or blanks, e.g. de, fr	Virgül veya boşlukla ayrılmış hedef diller, ör. de, fr
 Task area: its id as list_lighting shows it	Görev alanı: list_lighting'in gösterdiği şekliyle kimliği
@@ -1405,8 +1425,8 @@ The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
 The cross references (default: shown)	Çapraz referanslar (varsayılan: gösterilir)
 The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
 The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Adı (snake_case) ve başlığıyla JSON olarak tanım: root (device), filter, levels (by: structure, type veya {\"format\": \"…\"}), leaf (bir nesnenin biçim olarak başlığı), sorts (format, descending), columns (header, format, width) ve inputs (name, label, of: aranan biçimler)
-The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON olarak tanım, adı (snake_case) ve başlığıyla: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point veya cable_core), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps adımı)
-The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point or cable_core), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON olarak tanım: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point veya cable_core), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total
+The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON olarak tanım, adı (snake_case) ve başlığıyla: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip veya strip_element), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps adımı)
+The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON olarak tanım: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip veya strip_element), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
 The drawing as DXF text	DXF metni olarak çizim
 The end: from or to	Uç: from veya to
@@ -1448,6 +1468,7 @@ The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok
 The reference point of the plot has no latitude and longitude: give both	Arsanın referans noktasının enlemi ve boylamı yok: ikisini de verin
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	Bir noktayı veya sembolü içeren bölgeler, en içteki önce, ve orada geçerli olan yapı
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
+The scheme names columns the report does not have: {}	Düzen, raporda olmayan sütunları adlandırıyor: {}
 The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)	Pencerelerin camındaki kirin bıraktığı gün ışığı payı, 0'ın üzerinde 1'e kadar (varsayılan 0,9)
 The share of the wire's length must be from 0 to 1	Tel uzunluğunun payı 0 ile 1 arasında olmalıdır
 The standard to copy it from (default: the one it resolves from)	Kopyalanacağı standart (varsayılan: çözüldüğü standart)
@@ -1557,6 +1578,7 @@ Unknown potential kind: {}	Bilinmeyen potansiyel türü: {}
 Unknown preset: {}	Bilinmeyen ön ayar: {}
 Unknown program format {}	Bilinmeyen program formatı {}
 Unknown prompt: {}	Bilinmeyen istem: {}
+Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown segment kind: {}	Bilinmeyen segment türü: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
@@ -1570,7 +1592,6 @@ Unknown table: {}	Bilinmeyen tablo: {}
 Unknown termination: {}	Bilinmeyen sonlandırma: {}
 Unknown value for per: {} (connection or wire)	per için bilinmeyen değer: {} (connection veya wire)
 Unknown vertical anchor: {}	Bilinmeyen dikey bağlama noktası: {}
-Unknown view: {}	Bilinmeyen görünüm: {}
 Unknown way of opening: {}	Bilinmeyen açılış şekli: {}
 Unknown wire colour {} (IEC 60757: {})	Bilinmeyen tel rengi {} (IEC 60757: {})
 Unknown wire colour {} (IEC 60757: {}; project: {})	Bilinmeyen tel rengi {} (IEC 60757: {}; proje: {})
@@ -1685,6 +1706,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable veya part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<ad>, device:<etiket>, function:<sembol kimliği>, cable:<etiket> veya part:<numara>
 pvc or xlpe	pvc veya xlpe
+scale, scale_round or keep	scale, scale_round veya keep
 sequential, page_column, potential or format	sequential, page_column, potential veya format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium veya plastic
 source, target or none	source (kaynak), target (hedef) veya none (yok)
@@ -1729,6 +1751,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} names several reference drawings; give its id	{} birkaç referans çizimini adlandırıyor; kimliğini verin
 {} of job {} changed since the hand-off	{1} iş emrinin {0} öğesi teslimden bu yana değişti
 {} segments need {} bends	{} segment için {} büküm gerekli
+{} takes one of {}, not {}	{}, {} değerlerinden birini alır, {} değil
 {} would stand outside the room {}	{}, {} odasının dışında kalır
 {}: part {} is being phased out	{}: {} parçası üretimden kalkıyor
 {}: part {} is being phased out, successor {}	{}: {} parçası üretimden kalkıyor, halefi {}

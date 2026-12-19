@@ -443,12 +443,15 @@ impl Draw for EguiDraw<'_> {
     }
 
     fn styled_text(&mut self, pos: P, text: &str, st: &TextStyle, ink: Ink) {
-        let px = st.size * self.zoom * 1.25;
+        use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
+        let mono = st.font == openecraft_core::model::PropFont::Mono;
+        // egui's fonts: capitals as high as the size, as in the exports.
+        let px = em(st.size, if mono { HACK_CAP } else { UBUNTU_LIGHT_CAP }) * self.zoom;
         if px < 3.0 || text.is_empty() {
             return;
         }
         let color = self.color(ink);
-        let family = if st.font == openecraft_core::model::PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+        let family = if mono { FontId::monospace(px) } else { FontId::proportional(px) };
         let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
         let size = vec2(galley.size().x * st.width, galley.size().y);
         // Top left corner of the text relative to its anchor, before the rotation.
@@ -1726,7 +1729,7 @@ impl Editor {
         self.core_labels = render::core_labels_with_index(prj, idx, page_i);
         self.core_label_page = Some(prj.pages[page_i].id);
         self.core_label_hits = self.core_labels.iter().map(|l| {
-            let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(render::SMALL_SIZE * self.zoom * 1.25), Color32::WHITE);
+            let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(openecraft_core::text_height::em(render::SMALL_SIZE, openecraft_core::text_height::UBUNTU_LIGHT_CAP) * self.zoom), Color32::WHITE);
             let size = galley.size() / self.zoom;
             let dx = match l.anchor { Anchor::Left => 0., Anchor::Center => -size.x / 2., Anchor::Right => -size.x };
             let dy = match l.v { VAnchor::Top => 0., VAnchor::Middle => -size.y / 2., VAnchor::Bottom => -size.y };
@@ -2087,8 +2090,8 @@ impl Editor {
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
                         let name = prj.symbol(&sym.sym).map(|d| tr(d.name)).unwrap_or("?");
                         s += &format!("   |  {} {} {}", sym.tag, name, prj.function_of(sym).label);
-                    } else if let Some(net) = an.netlist.net_of_wire(id) {
-                        s += &tr_fmt!("   |  Potential {}", net.name);
+                    } else if let Some(&net) = an.netlist.wire_net.get(&id) {
+                        s += &tr_fmt!("   |  Potential {}", openecraft_core::potentials::name_at(prj, &an.netlist, net));
                     } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
                         s += &format!("   |  {}", graphics::dim_text(dm));
                     } else if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {

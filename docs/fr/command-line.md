@@ -75,7 +75,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   le convertir (`upgrade` ; une simulation liste ses modifications).
   Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
   format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
-  auxiliaires d'un appareil), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
+  auxiliaires d'un appareil, messages acceptés par les objets de leur constat), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
   pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
   Les formats après 11 portent la date de leur version : les réponses donnent un format
   compté par son numéro et un format daté par sa date (`"from": "2026.12.18"`), et son
@@ -171,10 +171,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `cm`, `m`, `in`) est l'unité des fichiers STEP sans unité de longueur et des fichiers
   STL et OBJ ; `project.import_bodies` (`all`, `largest`) garde tous les corps d'un
   modèle ou seulement le plus grand (les parties qui ne le touchent pas sont laissées de
-  côté) ; `project.import_up_axis` (`z`, `y`, `x`) nomme l'axe que le fichier oriente
-  vers le haut et tourne le modèle pour qu'il repose sur Z. Ils s'appliquent aux
-  modèles 3D des articles et des archives EDZ lus ensuite. Ce sont des réglages de cet
-  ordinateur : `set_setting_level --level user --key import_up_axis --value y` en garde
+  côté) ; `project.import_up_axis` (`y`, `z`, `x`) nomme l'axe que le fichier oriente
+  vers le haut et tourne le modèle pour que sa hauteur suive Y, comme dans les vues 3D ;
+  `y`, la valeur par défaut, le laisse tel quel. Ils s'appliquent aux
+  modèles 3D des articles et aux modèles STEP des paquets d'armoire (ZIP) lus ensuite ;
+  les macros 3D des archives EDZ gardent leur propre géométrie. Ce sont des réglages de cet
+  ordinateur : `set_setting_level --level user --key import_up_axis --value z` en garde
   un, et *Paramètres › Import de données 3D* de l'éditeur écrit le même fichier.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
@@ -193,7 +195,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   démarrage, sur la dernière page affichée avec les boîtes de dialogue alors ouvertes
   (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
   encore ouvert, et `set_setting` les refuse), et les réglages de l'utilisateur
-  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront. `project.active_representation_types` liste les types de représentation
+  ci-dessus ; d'autres de la boîte de dialogue des paramètres suivront.
+  `project.min_text_height_floor`, `project.min_text_height` et `project.text_clearance` sont
+  les limites de la vérification `readability` en mm (de 0 à 20) : la hauteur la plus petite
+  des majuscules (1 sans valeur, en dessous une erreur), la hauteur minimale (1,8 sans valeur,
+  en dessous un avertissement) et l'espace entre les textes de deux éléments (0) ;
+  `check_settings` les montre.
+  `upgrade_text_heights` reprend les tailles des textes d'un projet créé avant qu'elles
+  soient des hauteurs des majuscules (`open_project` le dit). `project.active_representation_types` liste les types de représentation
   que le projet utilise, leurs clés séparées par des virgules (`multi_line,single_line` ;
   vide : tous) : un symbole d'un autre type ne peut pas être placé avec `place_function` ou
   `move_placement`, et un contrôle signale ceux déjà dessinés. Dans le navigateur,

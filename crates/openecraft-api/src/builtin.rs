@@ -123,13 +123,13 @@ pub fn check_names() -> Vec<String> {
 }
 
 pub fn plugins() -> Vec<Box<dyn Plugin>> {
-    plugins_with(simulation::Models::default())
+    plugins_with(simulation::Models::default(), reports::Reports::default())
 }
 
 /// The built-in plugins of a host: the simulation reads the device models of all
-/// its plugins from `models`.
-pub fn plugins_with(models: simulation::Models) -> Vec<Box<dyn Plugin>> {
-    vec![Box::new(ProjectChecks), Box::new(ProjectReports), Box::new(ProjectExports), Box::new(ProjectImports), Box::new(Statistics), Box::new(PanelChecks), Box::new(PanelManufacturing), Box::new(PartLifecycle), Box::new(buildings::Buildings), Box::new(check_settings::CheckSettings), Box::new(config::Configurator), Box::new(device_boxes::DeviceBoxes), Box::new(devices::Devices), Box::new(drawing::Drawing), Box::new(electrical::Electrical), Box::new(engineering::Engineering), Box::new(field::FieldWiring), Box::new(grid::GridOperator), Box::new(harnesses::Harnesses), Box::new(installation::Installation), Box::new(integration::Integration), Box::new(languages::Languages), Box::new(library::Library), Box::new(lighting::Lighting), Box::new(management::Management), Box::new(numbering::Numbering), Box::new(pages::Pages), Box::new(panel::Panel), Box::new(plc::Plc), Box::new(plugs::Plugs), Box::new(potentials::Potentials), Box::new(preplanning::Preplanning), Box::new(process::Process), Box::new(properties::Properties), Box::new(prompts::Prompts), Box::new(racks::Racks), Box::new(regions::Regions), Box::new(reports::ReportBlocks), Box::new(rooms::Rooms), Box::new(routing::Routing), Box::new(settings::Settings), Box::new(sheets::Sheets), Box::new(simulation::Simulation::new(models)), Box::new(singleline::SingleLine), Box::new(standards::StandardsPlugin), Box::new(structure::Structure), Box::new(tables::Tables), Box::new(templates::Templates), Box::new(terminals::Terminals), Box::new(views::ProjectViews), Box::new(wiring::Wiring)]
+/// its plugins from `models`, the report blocks their reports from `reports`.
+pub fn plugins_with(models: simulation::Models, reports: reports::Reports) -> Vec<Box<dyn Plugin>> {
+    vec![Box::new(ProjectChecks), Box::new(ProjectReports), Box::new(ProjectExports), Box::new(ProjectImports), Box::new(Statistics), Box::new(PanelChecks), Box::new(PanelManufacturing), Box::new(PartLifecycle), Box::new(buildings::Buildings), Box::new(check_settings::CheckSettings), Box::new(config::Configurator), Box::new(device_boxes::DeviceBoxes), Box::new(devices::Devices), Box::new(drawing::Drawing), Box::new(electrical::Electrical), Box::new(engineering::Engineering), Box::new(field::FieldWiring), Box::new(grid::GridOperator), Box::new(harnesses::Harnesses), Box::new(installation::Installation), Box::new(integration::Integration), Box::new(languages::Languages), Box::new(library::Library), Box::new(lighting::Lighting), Box::new(management::Management), Box::new(numbering::Numbering), Box::new(pages::Pages), Box::new(panel::Panel), Box::new(plc::Plc), Box::new(plugs::Plugs), Box::new(potentials::Potentials), Box::new(preplanning::Preplanning), Box::new(process::Process), Box::new(properties::Properties), Box::new(prompts::Prompts), Box::new(racks::Racks), Box::new(regions::Regions), Box::new(reports::ReportBlocks::new(reports)), Box::new(rooms::Rooms), Box::new(routing::Routing), Box::new(settings::Settings), Box::new(sheets::Sheets), Box::new(simulation::Simulation::new(models)), Box::new(singleline::SingleLine), Box::new(standards::StandardsPlugin), Box::new(structure::Structure), Box::new(tables::Tables), Box::new(templates::Templates), Box::new(terminals::Terminals), Box::new(views::ProjectViews), Box::new(wiring::Wiring)]
 }
 
 /// The built-in reports of `openecraft_analysis::reports` as a plugin, so that the Reports
@@ -288,7 +288,7 @@ pub const TYPED: &[&str] = &[
     "list_pages", "get_page", "list_cross_references", "list_sections",
     "list_page_types", "define_page_type", "set_page_type", "delete_page", "duplicate_pages", "sort_pages", "renumber_pages", "add_section", "set_section", "delete_section", "set_section_separator", "set_cross_references",
     // devices
-    "add_device_part", "set_device_part_quantity", "add_accessory",
+    "add_device_part", "set_device_part_quantity", "add_accessory", "select_part",
     // structure
     "define_structure", "remove_structure", "move_structure", "tidy_structure", "set_structure_aspects", "set_page_tree", "set_work_area", "delete_work_area",
     // wiring
@@ -301,7 +301,7 @@ pub const TYPED: &[&str] = &[
     "add_connection_definition", "place_definition_point", "add_t_junction", "add_corner", "add_crossing", "add_bridge", "update_connection_symbol", "list_connection_symbols",
     // plugs, potentials, single line, languages, templates, check settings, integration, racks, pre-planning, engineering, reports, lifecycle
     "check_settings", "electrical_sizing", "temperature_rise", "integration_status", "list_project_languages", "list_dictionary", "list_plugs", "get_plug", "get_pinout", "list_potentials", "list_racks", "list_report_blocks", "list_report_schemes", "run_report_definition", "list_report_definitions", "list_single_line", "get_template",
-    "connect_flat_cable", "move_plug_pin", "sort_plug_pins",
+    "connect_flat_cable", "move_plug_pin", "sort_plug_pins", "couple_plugs", "uncouple_plugs",
     "set_potential", "delete_potential", "set_wire_defaults", "set_wire_colors", "set_wire_color_code", "delete_wire_color_code", "load_potential_preset", "list_connection_classes", "set_connection_class", "remove_connection_class",
     "single_line_to_schematic", "schematic_to_single_line", "sync_single_line",
     "set_project_languages", "set_translation", "collect_texts",
@@ -313,7 +313,7 @@ pub const TYPED: &[&str] = &[
     "add_rack", "mount_in_rack",
     "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",
-    "remove_report_block", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
+    "set_report_block", "generate_report_blocks", "set_report_scheme", "remove_report_block", "define_report", "delete_report", "move_report_column", "set_report_page", "continue_report_page", "list_report_tree", "update_report_level", "delete_report_level",
     "use_successor_parts",
     // numbering
     "list_numbering_schemes", "library_items",

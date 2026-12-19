@@ -501,3 +501,17 @@ fn drawing_the_part_selection_and_the_parts_pane_writes_nothing() {
     assert!(!app.session.has_open_ops());
     assert_eq!(project(&app.session), before);
 }
+
+#[test]
+fn a_viewer_of_a_shared_project_is_not_asked_about_its_text_heights() {
+    use openecraft_core::collab::{Opened, Shared};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.remote.shared = Some(Shared::open("plant", Opened::default()).0);
+    app.remote.role = Some(openecraft_core::collab::ProjectRole::Viewer);
+    assert!(app.remote.viewer());
+    app.text_heights = [app.current, app.current + 1].into();
+    app.text_heights_window(&ctx);
+    // The question of another project stays.
+    assert_eq!(app.text_heights, [app.current + 1].into());
+}

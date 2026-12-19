@@ -6,13 +6,17 @@
 use crate::geom::{p, P, R};
 use crate::model::{Project, SymbolInst, TextItem, VAnchor};
 use crate::symbols::Anchor;
+use crate::text_height::EM;
 
-/// Line pitch in text heights.
+/// Line pitch in text heights (about one em of the reference font).
 pub const LINE: f32 = 1.4;
+/// Estimated width of a letter in text heights: about half an em of the reference font.
+pub const LETTER: f32 = 0.496 * EM;
 
-/// Estimated width of a text (the canvas, the exports and the hit tests share it).
+/// Estimated width of a text (the canvas, the exports and the hit tests share it): a letter
+/// about half an em of the reference font.
 pub fn est_width(text: &str, size: f32) -> f32 {
-    text.chars().count() as f32 * size * 0.62
+    text.chars().count() as f32 * size * LETTER
 }
 
 /// Glyph widths of Helvetica (1/1000 em) for ASCII 32..=126.
@@ -32,7 +36,7 @@ const HELVETICA_BOLD: [u16; 95] = [
 ];
 
 /// Width of a text as the PDF and SVG exports draw it: Helvetica (Helvetica-Bold for a
-/// bold text) at 1.25 times the size, letters beyond ASCII as wide as the PDF export
+/// bold text) at the em size of the text ([`EM`] times the size), letters beyond ASCII as wide as the PDF export
 /// reckons them (the bundled fonts of other scripts one em).
 pub fn drawn_width(text: &str, size: f32, bold: bool) -> f32 {
     let widths = if bold { &HELVETICA_BOLD } else { &HELVETICA };
@@ -40,17 +44,17 @@ pub fn drawn_width(text: &str, size: f32, bold: bool) -> f32 {
         ' '..='~' => widths[c as usize - 32] as f32,
         c if (c as u32) < 0x2E80 => 556.,
         _ => 1000.,
-    }).sum::<f32>() * size * 1.25 / 1000.
+    }).sum::<f32>() * size * EM / 1000.
 }
 
-/// Conservative annotation width at the 1.25 rendering scale. Wide ASCII glyphs
+/// Conservative annotation width at the em size of the text. Wide ASCII glyphs
 /// use the PDF metrics; narrow glyphs retain the canvas estimate and other scripts
 /// reserve one em per character.
 pub fn annotation_width(text: &str, size: f32) -> f32 {
     text.chars().map(|c| match c {
         ' '..='~' => HELVETICA[c as usize - 32].max(620) as f32,
         _ => 1000.,
-    }).sum::<f32>() * size * 1.25 / 1000.
+    }).sum::<f32>() * size * EM / 1000.
 }
 
 /// How a text is drawn: height, anchors, rotation and style.
@@ -142,7 +146,7 @@ pub fn lines(t: &TextItem, shown: &str) -> Vec<(P, String)> {
 /// `pad` text heights (background and frame).
 pub fn corners(t: &TextItem, shown: &str, pad: f32) -> [P; 4] {
     let ls = wrap(shown, t.size, t.width / t.factor());
-    let w = ls.iter().map(|l| est_width(l, t.size) * t.factor()).fold(0.0, f32::max).max(t.size * 0.62);
+    let w = ls.iter().map(|l| est_width(l, t.size) * t.factor()).fold(0.0, f32::max).max(t.size * LETTER);
     let (x0, x1) = match t.align {
         Anchor::Left => (0.0, w),
         Anchor::Center => (-w / 2.0, w / 2.0),

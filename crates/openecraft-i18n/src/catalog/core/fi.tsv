@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Osion numero ei saa olla tyh
 A segment of the operation journal cannot be read and stays: {}	Toimintolokin segmenttiä ei voi lukea, ja se säilytetään: {}
 A task area is at least 100 mm wide and deep	Tehtäväalue on vähintään 100 mm leveä ja syvä
 A task area lies between the floor and the ceiling at {} mm	Tehtäväalue on lattian ja katon välissä korkeudella {} mm
+A text of {} is closer than {} mm to a text of {}	Kohteen {} teksti on lähempänä kuin {} mm kohteen {} tekstiä
+A text of {} is {} mm high, less than the least height of {} mm	Kohteen {} teksti on {} mm korkea, alle pienimmän korkeuden {} mm
+A text of {} is {} mm high, less than {} mm	Kohteen {} teksti on {} mm korkea, alle {} mm
+A text of {} leaves the drawing area	Kohteen {} teksti menee piirustusalueen ulkopuolelle
+A text of {} runs into the title block	Kohteen {} teksti ulottuu nimiöön
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori molempiin pyörimissuuntiin lukituilla kontaktoreilla: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Kolmivaihemoottori, joka käynnistetään tähdessä ja ajetaan kolmiossa: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaiset raporttisivut
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Suoraan kytketty kolmivaihemoottori: pää- ja ohjauspiiri mitoitettuna moottorin tehon mukaan, valinnaisesti riviliitinkaavio, yhteysluettelo, laiteluettelo ja osaluettelo
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Säilytettävät kappaleet tuodui
 Bonding conductor {} refers to the unknown bonding point {}	Potentiaalintasausjohdin {} viittaa tuntemattomaan liitäntäpisteeseen {}
 Bonding conductor {} – {} has no cross-section	Potentiaalintasausjohtimella {} – {} ei ole poikkipinta-alaa
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentiaalintasausjohtimen {} – {} poikkipinta-ala on {} mm², vähintään {} mm² vaaditaan
+Bonding {}	Potentiaalintasaus {}
 Both ends	Molemmat päät
 Bounce time	Värähtelyaika
 Brake (electromagnetic)	Jarru (sähkömagneettinen)
@@ -200,6 +206,7 @@ Building 1	Rakennus 1
 Buildings, levels and shafts	Rakennukset, kerrokset ja kuilut
 Bundle	Nippu
 Bundle list	Nippuluettelo
+Bundle {}	Nippu {}
 Bundle Ø {} mm	Nipun Ø {} mm
 Buried	Maahan asennettu
 Bus address	Väyläosoite
@@ -311,6 +318,7 @@ Circular milling	Ympyräjyrsintä
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Vuoden 2019 painoksen luokat luontaisen toiminnon mukaan: -KF1 rele, -QA1 kontaktori, -SJ1 painike
 Classroom	Luokkahuone
 Clear sky	Kirkas taivas
+Clearance between the texts on the pages	Sivujen tekstien välinen etäisyys
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Asiakasnumero {} on tällä puolella kirjattu tietokoneelle {} ja toisella tietokoneelle {}: jommankumman haaran kopion on suoritettava resolve_client_clash ennen yhdistämistä
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Tämän työkopion asiakasnumerosta {} luovuttiin ristiriitaa ratkaistaessa: avaa projekti uudelleen
 Clip / snap-on	Pidike / napsautuskiinnitys
@@ -696,6 +704,7 @@ Ferrule from	Pääteholkki alkaen
 Ferrule to	Pääteholkki päättyen
 Ferrule {} mm² {}	Pääteholkki {} mm² {}
 Field cable routing	Kenttäkaapelien reititys
+Field cable {}	Kenttäkaapeli {}
 Field cable {} cannot be routed from {} to {}	Kenttäkaapelia {} ei voi reitittää kohteesta {} kohteeseen {}
 Field cable {}: {} is not placed in the plant layout	Kenttäkaapeli {}: {} ei ole sijoitettu laitoksen sijoituskuvaan
 Field devices	Kenttälaitteet
@@ -1034,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	Leveysaste on välillä �
 Lead time (days)	Toimitusaika (päivää)
 Leakage current	Vuotovirta
 Leakage line	Vuotolinja
+Least height of the texts on the pages	Sivujen tekstien pienin korkeus
 Left door leaf	Vasen ovilehti
 Left door leaf (front view)	Vasen ovilehti (etunäkymä)
 Left side panel	Vasen sivuseinä
@@ -1173,6 +1183,7 @@ Minimum ambient temperature	Pienin ympäristön lämpötila
 Minimum bending radius	Pienin taivutussäde
 Minimum clearance	Vähimmäisetäisyys
 Minimum conductor cross-section	Pienin johdinpoikkipinta-ala
+Minimum height of the texts on the pages	Sivujen tekstien vähimmäiskorkeus
 Minimum operating temperature	Pienin käyttölämpötila
 Minute	Minuutti
 Mirror contacts	Peilikoskettimet
@@ -1262,6 +1273,7 @@ Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota
 Names enclosure {}, which the files do not have	Viittaa koteloon {}, jota tiedostoissa ei ole
 Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota tiedostoissa ei ole
 Names section {}, which the files do not have	Viittaa osioon {}, jota tiedostoissa ei ole
+Names snapshot {}, which the files do not have	Viittaa tilannevedokseen {}, jota tiedostoissa ei ole
 Names structure identifier row {}, which the files do not have	Viittaa rakennetunnusten riviin {}, jota tiedostoissa ei ole
 Names {}, which the files do not have	Viittaa kohteeseen {}, jota tiedostoissa ei ole
 Net {}	Verkko {}
@@ -1834,6 +1846,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Tilat ja valaisimet DIALuxia ja 
 Rooms and luminaires for DIALux and Relux (STF)	Tilat ja valaisimet DIALuxia ja Reluxia varten (STF)
 Rooms without a level	Tilat ilman kerrosta
 Round punch	Pyöreä lävistin
+Route {}	Reitti {}
 Route {} has no control point {}	Reitillä {} ei ole ohjauspistettä {}
 Routing list (3D)	Reititysluettelo (3D)
 Row {} not found	Riviä {} ei löytynyt
@@ -2043,6 +2056,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Suoraan {
 Strain relief	Vedonpoisto
 Stretched	Venytetty
 Strip (mm)	Kuorinta (mm)
+Strip element {}	Riviliitinriman osa {}
+Strip elements	Riviliitinriman osat
 Strip {} already has {} spare terminals	Riviliitinrimalla {} on jo {} varariviliitintä
 Stripping from (mm)	Kuorinta alkaen (mm)
 Stripping to (mm)	Kuorinta päättyen (mm)
@@ -2140,6 +2155,7 @@ Terminal of the motor circuit	Moottoripiirin riviliitin
 Terminal parts	Päätteiden nimikkeet
 Terminal strip data of {} without terminals	Riviliitinriman {} tiedot ilman riviliittimiä
 Terminal strip overview	Riviliitinrimojen yleiskatsaus
+Terminal strip {}	Riviliitinrima {}
 Terminal strips and PLC addresses	Riviliitinrimat ja PLC-osoitteet
 Terminal {}	Riviliitin {}
 Terminal, square (CH)	Riviliitin, neliö (CH)
@@ -2147,6 +2163,7 @@ Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
 Tessellation quality of imported 3D models	Tuotujen 3D-mallien tessellaatiolaatu
 Text file	Tekstitiedosto
+Text sizes are heights of the capitals (ISO 3098)	Tekstikoot ovat versaalikorkeuksia (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Lisäsijoitusten tekstejä hylätty, koska niiden toiminnoilla on muut: {}
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
@@ -2763,6 +2780,7 @@ yellow	keltainen
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
 {} takes a colour written #rrggbb, not {}	{} hyväksyy värin muodossa #rrggbb, ei {}
+{} takes a number from {} to {}	{} ottaa luvun väliltä {}–{}
 {} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}

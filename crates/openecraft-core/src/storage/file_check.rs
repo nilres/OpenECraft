@@ -229,13 +229,13 @@ fn id_of(number: &str) -> Option<u64> {
 
 /// Whether a file is read by the check: the JSON files of the project, not its embedded files.
 pub fn checked(name: &str) -> bool {
-    name == INDEX || name.ends_with(".json") && (name.starts_with("pages/") || name.starts_with("data/") || library::is_file(name))
+    name == INDEX || name.ends_with(".json") && (name.starts_with("pages/") || name.starts_with("data/") || library::is_file(name) || super::snapshots::is_list(name))
 }
 
-/// Copies of the project as it was (baselines, the pages of revisions): they repeat the IDs of
-/// the objects and name objects gone since.
+/// Copies of the project as it was (baselines, the pages of revisions, the lists of the snapshots
+/// of a folder): they repeat the IDs of the objects and name objects gone since.
 fn snapshot(name: &str) -> bool {
-    name.starts_with("data/baselines/") || name == "data/revisions.json"
+    name.starts_with("data/baselines/") || name == "data/revisions.json" || name.starts_with(&format!("{}/", super::snapshots::DIR))
 }
 
 /// The finding of a file that does not parse: git left both sides of a merge conflict in it, or
@@ -324,6 +324,7 @@ pub fn check(files: &Files, open: impl FnOnce() -> Option<Result<Project, String
     check.places();
     let texts = check.ids();
     check.references();
+    check.snapshots();
     let opened = if failed.is_empty() { open() } else { None };
     // A text where a number ID belongs keeps the project from opening; a project that opens took
     // its texts as the IDs of kinds that have texts (harness nodes, device descriptions, codes).
@@ -355,6 +356,32 @@ struct Check<'a> {
 impl Check<'_> {
     fn push(&mut self, file: &str, line: usize, problem: Problem, message: String) {
         self.out.push(Finding { file: file.to_string(), line, problem, message });
+    }
+
+    /// The records of revisions and baselines that name a snapshot (`storage::snapshots`) instead of
+    /// holding their pages or project, whose list the files do not have.
+    fn snapshots(&mut self) {
+        let mut missing = Vec::new();
+        for (&name, tree) in self.trees.iter() {
+            let held = match name {
+                "data/revisions.json" => "pages",
+                _ if name.starts_with("data/baselines") => "project",
+                _ => continue,
+            };
+            let mut named = |record: &Node| {
+                let Some(id) = record.get("snapshot").and_then(Node::text) else { return };
+                if record.get(held).is_none() && !self.files.contains_key(&super::snapshots::list_path(id)) {
+                    missing.push((name, node_line(record, "snapshot"), id.to_string()));
+                }
+            };
+            match &tree.value {
+                Value::Array(records) => records.iter().for_each(&mut named),
+                _ => named(tree),
+            }
+        }
+        for (name, line, id) in missing {
+            self.push(name, line, Problem::MissingObject, tr_fmt!("Names snapshot {}, which the files do not have", id));
+        }
     }
 
     /// An ID written as something else than a number (a text, `true`).
@@ -784,6 +811,9 @@ fn form_error(name: &str, content: &[u8]) -> Option<serde_json::Error> {
     }
     if page_stem(name).is_some() || graphics_file(name) {
         return serde_json::from_slice::<Fields>(content).err();
+    }
+    if super::snapshots::is_list(name) {
+        return serde_json::from_slice::<BTreeMap<String, String>>(content).err();
     }
     let rest = name.strip_prefix("data/")?;
     let (field, rule) = RULES.iter().find(|(field, _)| rest.strip_prefix(field).is_some_and(|end| end.starts_with('/')))?;

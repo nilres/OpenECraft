@@ -602,4 +602,8 @@ pub(super) const ROWS: &[Row] = &[
     r("project.import_unit", tr_const!("Unit of length of imported 3D models that name none"), Project, General, Choice, "").of(openecraft_parts::import3d::ModelUnit::KEYS).setting(),
     r("project.import_bodies", tr_const!("Bodies kept of imported 3D models with several"), Project, General, Choice, "").of(openecraft_parts::import3d::Bodies::KEYS).setting(),
     r("project.import_up_axis", tr_const!("Axis of imported 3D models that points up"), Project, General, Choice, "").of(openecraft_parts::import3d::UpAxis::KEYS).setting(),
+    r("project.min_text_height", tr_const!("Minimum height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.text_clearance", tr_const!("Clearance between the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.min_text_height_floor", tr_const!("Least height of the texts on the pages"), Project, General, Real, "mm").setting(),
+    r("project.iso_text_heights", tr_const!("Text sizes are heights of the capitals (ISO 3098)"), Project, General, Bool, "").ro(),
 ];

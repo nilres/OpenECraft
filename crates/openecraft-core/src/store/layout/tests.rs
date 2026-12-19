@@ -2886,3 +2886,173 @@ fn a_folder_on_the_mirror_takes_the_day_of_its_backup_from_the_page() {
     assert_ne!(id(&manifest), id(Path::new("/opfs/clock/twin/Plant.oecproj")));
     drop(other);
 }
+
+/// The demo with revision A released (and its baseline).
+fn released_demo() -> Project {
+    let mut prj = demo_project();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "First release", false);
+    prj
+}
+
+/// The files of the snapshots of the folder of `manifest`, below `revisions/files/`.
+fn snapshot_files(fs: &Fs, manifest: &Path) -> BTreeSet<PathBuf> {
+    walk(&**fs, &manifest.parent().unwrap().join("revisions/files")).into_iter().collect()
+}
+
+/// The revisions and baselines of two projects are the same.
+fn same_revisions(a: &Project, b: &Project) {
+    assert_eq!(a.revisions.len(), b.revisions.len());
+    for (a, b) in a.revisions.iter().zip(&b.revisions) {
+        assert!(a.pages == b.pages && (&a.name, &a.state, &a.description) == (&b.name, &b.state, &b.description), "revision {}", a.name);
+    }
+    assert_eq!(a.baselines.len(), b.baselines.len());
+    for (a, b) in a.baselines.iter().zip(&b.baselines) {
+        assert!(a.project == b.project && a.name == b.name, "baseline {}", a.name);
+    }
+}
+
+#[test]
+fn a_second_release_stores_only_the_files_that_changed() {
+    let mem: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/snapshots/second/Plant.oecproj");
+    let mut store = ProjectFolderStore::create_in(&mem, &manifest, &released_demo()).unwrap();
+    let first = snapshot_files(&mem, &manifest);
+    assert!(!first.is_empty());
+    let old = store.load().unwrap().project;
+    let mut next = old.clone();
+    next.pages[0].name.push_str(" (changed)");
+    crate::revision::create(&mut next, "B", "2026-12-19", "ann", "Second release", false);
+    let changes = store.changes(Some(&old), &next, false).unwrap();
+    store.commit(&changes).unwrap();
+    let second = snapshot_files(&mem, &manifest);
+    let new: Vec<&PathBuf> = second.difference(&first).collect();
+    assert!(!new.is_empty() && new.len() <= 6, "{new:?} of {}", first.len());
+    // Saved again unchanged: no snapshot is taken again.
+    let again = store.load().unwrap().project;
+    store.save(&again).unwrap();
+    assert_eq!(snapshot_files(&mem, &manifest), second);
+    same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &next);
+}
+
+#[test]
+fn a_snapshot_read_back_equals_the_project_at_release() {
+    let mem: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/snapshots/read/Plant.oecproj");
+    let prj = released_demo();
+    ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+    let dir = manifest.parent().unwrap();
+    let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
+    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
+    assert!(loaded.changed.is_empty(), "{:?}", loaded.changed);
+    same_revisions(&loaded.project, &prj);
+    // The snapshot of the baseline gives the files of the project at release.
+    let id = &loaded.project.baselines[0].snapshot;
+    let files = snapshots::files(id, &|name| mem.read(&dir.join(name)).ok()).unwrap();
+    let read = read_files(storage::INDEX, &files).unwrap();
+    assert_eq!(storage::split(&read).unwrap(), storage::split(&prj.baselines[0].project.0).unwrap());
+}
+
+#[test]
+fn an_old_folder_converts_and_opens_with_the_same_revisions() {
+    let mem: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/snapshots/old/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let prj = released_demo();
+    ProjectFolder::create_at_in(&mem, &manifest, &prj).unwrap();
+    // The folder as layout 15 wrote it: the records hold the pages and the projects, no snapshots.
+    let split = storage::split(&prj).unwrap();
+    for (name, content) in split.iter().filter(|(name, _)| *name == "data/revisions.json" || name.starts_with("data/baselines/")) {
+        mem.write(&dir.join(name), content).unwrap();
+    }
+    for path in walk(&*mem, &dir.join(snapshots::DIR)) {
+        mem.remove_file(&path).unwrap();
+    }
+    let old = Manifest { layout: 15, ..ProjectFolder::open_in(&mem, &manifest).unwrap().manifest };
+    mem.write(&manifest, serde_json::to_string_pretty(&old).unwrap().as_bytes()).unwrap();
+    // It opens with its revisions, and the first commit converts it.
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    let read = store.load().unwrap().project;
+    same_revisions(&read, &prj);
+    let mut next = read.clone();
+    next.pages[0].name.push_str(" (changed)");
+    let stale = store.pages_stale(&read).unwrap();
+    assert!(stale);
+    store.commit(&store.changes(Some(&read), &next, stale).unwrap()).unwrap();
+    let records = String::from_utf8(mem.read(&dir.join("data/revisions.json")).unwrap()).unwrap();
+    assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
+    assert_eq!(ProjectFolder::open_in(&mem, &manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+    let reopened = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project;
+    same_revisions(&reopened, &prj);
+    // The pages a revision takes later go into a new snapshot.
+    let mut started = reopened.clone();
+    let id = started.pages[1].id;
+    crate::revision::start_next(&mut started, &[id], "2026-12-20", "ann").unwrap();
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    store.load().unwrap();
+    store.commit(&store.changes(Some(&reopened), &started, false).unwrap()).unwrap();
+    same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &started);
+}
+
+#[test]
+fn the_file_check_knows_the_snapshots() {
+    let dir = temp_dir("snapshot-check");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &released_demo()).unwrap();
+    let files = files_of(&manifest).unwrap();
+    assert!(files.keys().any(|name| snapshots::is_list(name)));
+    let found = storage::file_check::check(&files, || Some(ProjectFolder::open(&manifest).and_then(|f| f.peek()).map(|l| l.project)));
+    assert!(found.is_empty(), "{found:?}");
+    let mut lacking = files.clone();
+    lacking.retain(|name, _| !snapshots::is_list(name));
+    let found = storage::file_check::check(&lacking, || None);
+    assert!(found.iter().any(|f| f.problem == storage::file_check::Problem::MissingObject && f.file == "data/revisions.json"), "{found:?}");
+    let attributes = std::fs::read_to_string(manifest.parent().unwrap().join(".gitattributes")).unwrap();
+    assert!(attributes.lines().any(|l| l == "revisions/** -text"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn every_example_opens_with_the_revisions_and_baselines_it_was_saved_with() {
+    for example in crate::sample::EXAMPLES {
+        let mem: Fs = fsys::MemoryFs::shared();
+        let manifest = PathBuf::from(format!("/mem/snapshots/examples/{}/Plant.oecproj", example.key));
+        let mut prj = (example.build)();
+        crate::revision::create(&mut prj, "Z", "2026-12-18", "ann", "Release", false);
+        ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+        let loaded = ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap();
+        assert!(loaded.changed.is_empty(), "{}: {:?}", example.key, loaded.changed);
+        same_revisions(&loaded.project, &prj);
+    }
+}
+
+#[test]
+fn a_record_whose_snapshot_is_missing_keeps_its_name_through_a_save() {
+    let mem: Fs = fsys::MemoryFs::shared();
+    let manifest = PathBuf::from("/mem/snapshots/missing/Plant.oecproj");
+    let dir = manifest.parent().unwrap();
+    let prj = released_demo();
+    ProjectFolderStore::create_in(&mem, &manifest, &prj).unwrap();
+    // The records of the revisions and of the baselines.
+    let records = || -> Vec<Vec<u8>> {
+        let data = walk(&*mem, &dir.join("data"));
+        data.iter().filter(|p| p.ends_with("revisions.json") || p.to_string_lossy().contains("baselines")).map(|p| mem.read(p).unwrap()).collect()
+    };
+    let before = records();
+    assert!(before.len() >= 2);
+    let kept: Vec<(PathBuf, Vec<u8>)> = walk(&*mem, &dir.join(snapshots::DIR)).into_iter().map(|p| (p.clone(), mem.read(&p).unwrap())).collect();
+    for (path, _) in &kept {
+        mem.remove_file(path).unwrap();
+    }
+    // Opened without its snapshots and saved: the records keep naming them.
+    let mut store = ProjectFolderStore::open_in(&mem, &manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read.revisions[0].pages.is_empty());
+    store.save(&read).unwrap();
+    assert!(records() == before);
+    // With them back it opens with its revisions.
+    for (path, content) in &kept {
+        mem.write(path, content).unwrap();
+    }
+    same_revisions(&ProjectFolderStore::open_in(&mem, &manifest).unwrap().load().unwrap().project, &prj);
+}

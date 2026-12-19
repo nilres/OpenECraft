@@ -961,3 +961,24 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     assert!(app.raised.is_empty());
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// Discard changes takes those that wait for the newest file format out of the journal of the
+/// folder: the next open does not replay them.
+#[test]
+fn discard_changes_takes_them_out_of_the_journal() {
+    use openecraft_core::model::{Project, SymbolInst};
+    use openecraft_core::store::{journal, ProjectFolderStore};
+    let (mut app, ctx) = app();
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &Project::default()).unwrap();
+    let project = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    app.replace_project_in(Some(fs.clone()), false, project, Some(manifest.display().to_string()));
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    let segments = || journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.len();
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(Project::new_default()), None));
+    assert!(app.discard.pending().is_some() && segments() == 1);
+    app.discard_changes(&ctx, false);
+    assert!(app.discard.pending().is_none() && segments() == 0);
+}

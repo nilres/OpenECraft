@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Номер розділу н
 A segment of the operation journal cannot be read and stays: {}	Сегмент журналу операцій не вдається прочитати, його збережено: {}
 A task area is at least 100 mm wide and deep	Зона зорової задачі має ширину та глибину щонайменше 100 mm
 A task area lies between the floor and the ceiling at {} mm	Зона зорової задачі лежить між підлогою та стелею на висоті {} mm
+A text of {} is closer than {} mm to a text of {}	Текст {} розташований ближче {} мм до тексту {}
+A text of {} is {} mm high, less than the least height of {} mm	Висота тексту {} дорівнює {} мм, менше найменшої висоти {} мм
+A text of {} is {} mm high, less than {} mm	Висота тексту {} дорівнює {} мм, менше {} мм
+A text of {} leaves the drawing area	Текст {} виходить за область креслення
+A text of {} runs into the title block	Текст {} заходить на основний напис
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Трифазний двигун з обертанням в обидва боки та взаємно заблокованими контакторами: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Трифазний двигун із пуском у зірці та роботою в трикутнику: силове коло та коло керування, розраховані за потужністю двигуна, за вибором сторінки звітів
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Трифазний двигун із прямим увімкненням: силове коло та коло керування, розраховані за потужністю двигуна, за вибором схема клем, перелік з’єднань, перелік пристроїв і специфікація
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Збережені тіла ім�
 Bonding conductor {} refers to the unknown bonding point {}	Провідник вирівнювання потенціалів {} посилається на невідому точку підключення {}
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
+Bonding {}	Вирівнювання потенціалів {}
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
@@ -200,6 +206,7 @@ Building 1	Будівля 1
 Buildings, levels and shafts	Будівлі, поверхи та шахти
 Bundle	Пучок
 Bundle list	Перелік пучків
+Bundle {}	Джгут {}
 Bundle Ø {} mm	Ø джгута {} мм
 Buried	У землі
 Bus address	Адреса на шині
@@ -311,6 +318,7 @@ Circular milling	Кругове фрезерування
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Класи редакції 2019 року за властивою функцією: -KF1 реле, -QA1 контактор, -SJ1 кнопка
 Classroom	Класна кімната
 Clear sky	Ясне небо
+Clearance between the texts on the pages	Відступ між текстами на сторінках
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клієнта {} закріплено за комп'ютером {} на цій стороні та за комп'ютером {} на іншій: копія однієї з цих двох гілок має виконати resolve_client_clash перед злиттям
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клієнта {} цієї робочої копії було віддано під час розв'язання конфлікту: відкрийте проєкт знову
 Clip / snap-on	Затискач / защіпка
@@ -696,6 +704,7 @@ Ferrule from	Наконечник від
 Ferrule to	Наконечник до
 Ferrule {} mm² {}	Наконечник-гільза {} мм² {}
 Field cable routing	Трасування польових кабелів
+Field cable {}	Польовий кабель {}
 Field cable {} cannot be routed from {} to {}	Польовий кабель {} неможливо прокласти від {} до {}
 Field cable {}: {} is not placed in the plant layout	Польовий кабель {}: {} не розміщено на плані установки
 Field devices	Польові пристрої
@@ -1034,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	Широта лежить
 Lead time (days)	Термін поставки (днів)
 Leakage current	Струм витоку
 Leakage line	Дренажна лінія
+Least height of the texts on the pages	Найменша висота текстів на сторінках
 Left door leaf	Ліва стулка дверей
 Left door leaf (front view)	Ліва стулка дверей (фронтальний вигляд)
 Left side panel	Ліва бічна стінка
@@ -1173,6 +1183,7 @@ Minimum ambient temperature	Мінімальна температура навк
 Minimum bending radius	Мінімальний радіус згину
 Minimum clearance	Мінімальна відстань
 Minimum conductor cross-section	Мінімальний переріз провідника
+Minimum height of the texts on the pages	Мінімальна висота текстів на сторінках
 Minimum operating temperature	Мінімальна робоча температура
 Minute	Хвилина
 Mirror contacts	Дзеркальні контакти
@@ -1262,6 +1273,7 @@ Names building level {}, which the files do not have	Посилається на
 Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
 Names panel item {}, which the files do not have	Посилається на елемент шафи {}, якого немає у файлах
 Names section {}, which the files do not have	Посилається на розділ {}, якого немає у файлах
+Names snapshot {}, which the files do not have	Посилається на знімок {}, якого немає у файлах
 Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
 Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Net {}	Мережа {}
@@ -1834,6 +1846,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Приміщення та сві
 Rooms and luminaires for DIALux and Relux (STF)	Приміщення та світильники для DIALux і Relux (STF)
 Rooms without a level	Приміщення без рівня
 Round punch	Круглий пуансон
+Route {}	Траса {}
 Route {} has no control point {}	Траса {} не має опорної точки {}
 Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
@@ -2043,6 +2056,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Прям�
 Strain relief	Розвантаження від натягу
 Stretched	Розтягнуто
 Strip (mm)	Зачищення (мм)
+Strip element {}	Елемент клемної колодки {}
+Strip elements	Елементи клемної колодки
 Strip {} already has {} spare terminals	Клемна колодка {} вже має {} резервних клем
 Stripping from (mm)	Зачищення від (мм)
 Stripping to (mm)	Зачищення до (мм)
@@ -2140,6 +2155,7 @@ Terminal of the motor circuit	Клема кола двигуна
 Terminal parts	Артикули наконечників
 Terminal strip data of {} without terminals	Дані клемної колодки {} без клем
 Terminal strip overview	Огляд клемних колодок
+Terminal strip {}	Клемна колодка {}
 Terminal strips and PLC addresses	Клемні колодки та адреси ПЛК
 Terminal {}	Клема {}
 Terminal, square (CH)	Клема, квадратна (CH)
@@ -2147,6 +2163,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Tessellation quality of imported 3D models	Якість тесселяції імпортованих 3D-моделей
 Text file	Текстовий файл
+Text sizes are heights of the capitals (ISO 3098)	Розміри текстів є висотами великих літер (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Тексти додаткових розміщень видалено, бо їхні функції мають інші: {}
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
@@ -2761,6 +2778,7 @@ yellow	жовтий
 {} stands outside the plot boundary	{} розташовано за межею ділянки
 {} symbols, {} wires, {} texts / graphics	Символів: {}, проводів: {}, текстів / графіки: {}
 {} takes a colour written #rrggbb, not {}	{} приймає колір у вигляді #rrggbb, а не {}
+{} takes a number from {} to {}	{} приймає число від {} до {}
 {} takes a whole number from {} to {}	{} приймає ціле число від {} до {}
 {} takes {} values	{} приймає значень: {}
 {} texts are not translated into {}	{} текстів не перекладено мовою {}
