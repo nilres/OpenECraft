@@ -18,6 +18,7 @@ use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::any::Any;
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
@@ -510,6 +511,37 @@ pub struct ProjectEvent {
     pub everything: bool,
     /// The steps that made the change, oldest first, as far as the log still holds them.
     pub steps: Vec<EventStep>,
+    /// The ids of the objects by kind of change (`created`, `changed`, `moved`, `deleted`) and kind of object
+    /// ([`crate::changes::OBJECT_KINDS`]). Not all when `everything` is set.
+    pub objects: BTreeMap<&'static str, BTreeMap<&'static str, Vec<u64>>>,
+}
+
+/// What an event handler is told of ([`ProjectEvent::only`]); empty for every change.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Subscription {
+    /// `pages`, `layout` or the name of a field of the project.
+    pub areas: Vec<String>,
+    /// Kinds of change of objects: `created`, `changed`, `moved`, `deleted`.
+    pub kinds: Vec<String>,
+    /// Kinds of objects ([`crate::changes::OBJECT_KINDS`]).
+    pub objects: Vec<String>,
+}
+
+impl Subscription {
+    /// The changes of `areas`.
+    pub fn areas(areas: &[&str]) -> Subscription {
+        Subscription { areas: areas.iter().map(|a| a.to_string()).collect(), ..Default::default() }
+    }
+
+    /// The changes of the objects of the kinds `objects` (all when empty) by the kinds of change `kinds` (all when empty).
+    pub fn objects(kinds: &[&str], objects: &[&str]) -> Subscription {
+        let names = |l: &[&str]| l.iter().map(|a| a.to_string()).collect();
+        Subscription { kinds: names(kinds), objects: names(objects), ..Default::default() }
+    }
+
+    fn of_objects(&self) -> bool {
+        !self.kinds.is_empty() || !self.objects.is_empty()
+    }
 }
 
 /// A step of the log behind an event: a transaction done, undone or redone.
@@ -522,14 +554,15 @@ pub struct EventStep {
 }
 
 impl ProjectEvent {
-    /// The part of the event that `areas` subscribe to ([`EventHandler::areas`]): `pages` takes the page ids and the
-    /// list of pages, `layout` the enclosure ids and the layout, any other name that area. No areas take it all.
-    /// `None` when nothing of it is left; an event of `everything` is left whole.
-    pub fn only(&self, areas: &[String]) -> Option<ProjectEvent> {
-        if areas.is_empty() || self.everything {
+    /// The part of the event that `of` subscribes to ([`EventHandler::of`]): of the areas, `pages` takes the page ids
+    /// and the list of pages, `layout` the enclosure ids and the layout, any other name that area; `kinds` and
+    /// `objects` take the ids of those objects. Without `kinds` and `objects` the objects stay whole; an empty
+    /// subscription takes it all. `None` when nothing of it is left; an event of `everything` is left whole.
+    pub fn only(&self, of: &Subscription) -> Option<ProjectEvent> {
+        if self.everything || (of.areas.is_empty() && !of.of_objects()) {
             return Some(self.clone());
         }
-        let has = |a: &str| areas.iter().any(|x| x == a);
+        let has = |a: &str| of.areas.iter().any(|x| x == a);
         let mut e = ProjectEvent { revision: self.revision, steps: self.steps.clone(), ..Default::default() };
         if has("pages") {
             e.pages = self.pages.clone();
@@ -538,7 +571,19 @@ impl ProjectEvent {
             e.enclosures = self.enclosures.clone();
         }
         e.areas = self.areas.iter().filter(|a| has(a)).cloned().collect();
-        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty()).then_some(e)
+        let wanted = |l: &[String], name: &str| l.is_empty() || l.iter().any(|x| x == name);
+        e.objects = match of.of_objects() {
+            false => self.objects.clone(),
+            true => self
+                .objects
+                .iter()
+                .filter(|(change, _)| wanted(&of.kinds, change))
+                .map(|(change, by_kind)| (*change, by_kind.iter().filter(|(kind, _)| wanted(&of.objects, kind)).map(|(k, ids)| (*k, ids.clone())).collect::<BTreeMap<_, _>>()))
+                .filter(|(_, by_kind)| !by_kind.is_empty())
+                .collect(),
+        };
+        let objects = of.of_objects() && !e.objects.is_empty();
+        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty() || objects).then_some(e)
     }
 }
 
@@ -548,8 +593,8 @@ pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send 
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
-    /// What it subscribes to ([`ProjectEvent::only`]); empty for every change.
-    pub areas: Vec<String>,
+    /// What it subscribes to ([`ProjectEvent::only`]).
+    pub of: Subscription,
     pub run: Arc<EventFn>,
 }
 
@@ -824,13 +869,13 @@ impl Registry {
 
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.on_change_of(name, &[], run)
+        self.on_change_of(name, Subscription::default(), run)
     }
 
-    /// [`Registry::on_change`] for the changes of `areas` only ([`ProjectEvent::only`]): the handler is called with
+    /// [`Registry::on_change`] for the changes `of` only ([`ProjectEvent::only`]): the handler is called with
     /// that part of an event, and not at all for an event without it.
-    pub fn on_change_of(&mut self, name: impl Into<String>, areas: &[&str], run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.events.push(EventHandler { name: name.into(), areas: areas.iter().map(|a| a.to_string()).collect(), run: Arc::new(run) });
+    pub fn on_change_of(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), of, run: Arc::new(run) });
         self
     }
 

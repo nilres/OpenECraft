@@ -328,7 +328,7 @@ impl PropRef {
         PropRef::PageMountingFace,
     ];
 
-    fn kind(self) -> ObjectKind {
+    pub(crate) fn kind(self) -> ObjectKind {
         if Self::PAGE.contains(&self) { ObjectKind::Page } else { ObjectKind::Symbol }
     }
 

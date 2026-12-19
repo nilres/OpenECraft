@@ -3,11 +3,11 @@
 //! top-level fields of the project as coarse areas. Found from the patch of the
 //! transaction, the one diff of the engine; no analysis reads it yet.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 use openecraft_query::Key;
 
-use crate::engine::{Change, FieldValue, Object, Op, Patch, TypedOp, PROJECT};
+use crate::engine::{Change, FieldValue, Object, ObjectKind, Op, Patch, PropRef, TypedOp, PROJECT};
 use crate::model::options::Item;
 use crate::model::structure::{Aspect, Dt};
 use crate::model::structure_levels::at_or_below;
@@ -246,4 +246,140 @@ fn layout(a: &Layout, b: &Layout, out: &mut BTreeSet<Input>) {
     if rest != *b {
         out.insert(Input::Layout);
     }
+}
+
+/// What a step did to an object ([`Objects`]).
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub enum ObjectChange {
+    Created,
+    Changed,
+    /// A symbol placed elsewhere on its page, or an object moved to another page.
+    Moved,
+    Deleted,
+}
+
+impl ObjectChange {
+    pub const ALL: [ObjectChange; 4] = [ObjectChange::Created, ObjectChange::Changed, ObjectChange::Moved, ObjectChange::Deleted];
+
+    pub fn name(self) -> &'static str {
+        match self {
+            ObjectChange::Created => "created",
+            ObjectChange::Changed => "changed",
+            ObjectChange::Moved => "moved",
+            ObjectChange::Deleted => "deleted",
+        }
+    }
+}
+
+/// The names of the kinds of objects in [`Objects`]: the objects of the pages and the devices.
+pub const OBJECT_KINDS: [&str; 15] = [
+    "page", "symbol", "wire", "text", "shape", "dimension", "image", "ref_drawing", "conn_def", "cable_def", "junction", "structure_box", "macro_box", "region", "device",
+];
+
+/// The name of an object kind in [`OBJECT_KINDS`].
+pub fn kind_name(kind: ObjectKind) -> &'static str {
+    match kind {
+        ObjectKind::Page => "page",
+        ObjectKind::Symbol => "symbol",
+        ObjectKind::Wire => "wire",
+        ObjectKind::Text => "text",
+        ObjectKind::Shape => "shape",
+        ObjectKind::Dimension => "dimension",
+        ObjectKind::Image => "image",
+        ObjectKind::RefDrawing => "ref_drawing",
+        ObjectKind::ConnDef => "conn_def",
+        ObjectKind::CableDef => "cable_def",
+        ObjectKind::Junction => "junction",
+        ObjectKind::StructureBox => "structure_box",
+        ObjectKind::MacroBox => "macro_box",
+        ObjectKind::Region => "region",
+    }
+}
+
+/// The ids of the objects that steps created, changed, moved or deleted, by the kind of change and the kind of
+/// object ([`OBJECT_KINDS`]); ids only, never values. Found from the typed ops beside the [`ChangeSet`] of a step.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Objects {
+    pub ids: BTreeMap<(ObjectChange, &'static str), BTreeSet<u64>>,
+    /// Objects changed that the ops do not name (a field set whole, a level renamed, a project opened): the ids are not all.
+    pub partial: bool,
+}
+
+impl Objects {
+    /// Everything may have changed.
+    pub fn unknown() -> Objects {
+        Objects { partial: true, ..Default::default() }
+    }
+
+    /// The objects of applied `ops`: `prj` is the project after them, which gives the ids of device rows and the
+    /// kind of an object an op names by its id only.
+    pub fn of_ops_in(ops: &[Op], prj: &Project) -> Objects {
+        let mut o = Objects::default();
+        for op in ops {
+            match op {
+                Op::Rebase(p) => o.partial |= p.changes.iter().any(|c| holds_objects(c.field())),
+                Op::ReplaceProject => o.partial = true,
+                Op::Typed(t) => o.of_typed(t, prj),
+            }
+        }
+        o
+    }
+
+    fn add(&mut self, change: ObjectChange, kind: &'static str, id: u64) {
+        self.ids.entry((change, kind)).or_default().insert(id);
+    }
+
+    fn of_typed(&mut self, op: &TypedOp, prj: &Project) {
+        let kind_of = |id: u64| crate::engine::find(prj, id).map(|(_, o)| kind_name(o.kind()));
+        match op {
+            TypedOp::Create { object, .. } => self.add(ObjectChange::Created, kind_name(object.kind()), object.id()),
+            TypedOp::Delete { object, .. } => self.add(ObjectChange::Deleted, kind_name(object.kind()), object.id()),
+            TypedOp::SetProp { object, prop, .. } => {
+                let change = if *prop == PropRef::SymbolPos { ObjectChange::Moved } else { ObjectChange::Changed };
+                self.add(change, kind_name(prop.kind()), *object);
+            }
+            TypedOp::Update { object, before, .. } => self.add(ObjectChange::Changed, kind_name(before.kind()), *object),
+            TypedOp::Move { object, .. } => match kind_of(*object) {
+                Some(kind) => self.add(ObjectChange::Moved, kind, *object),
+                None => self.partial = true,
+            },
+            TypedOp::Reorder { object, parent, .. } => match if *parent == PROJECT { Some("page") } else { kind_of(*object) } {
+                Some(kind) => self.add(ObjectChange::Changed, kind, *object),
+                None => self.partial = true,
+            },
+            TypedOp::Device { tag, before, after } => {
+                // A device created or deleted has its id from a `DeviceId` op beside this one.
+                if let (Some(_), Some(_), Some(id)) = (before, after, prj.names.get(tag.as_str())) {
+                    self.add(ObjectChange::Changed, "device", *id);
+                }
+            }
+            TypedOp::DeviceId { before, after, .. } => match (before, after) {
+                (None, Some(id)) => self.add(ObjectChange::Created, "device", *id),
+                (Some(id), None) => self.add(ObjectChange::Deleted, "device", *id),
+                (Some(_), Some(id)) => self.add(ObjectChange::Changed, "device", *id),
+                (None, None) => {}
+            },
+            TypedOp::RenameDevice { id, .. } => self.add(ObjectChange::Changed, "device", *id),
+            // The texts of every holder of the level change, unnamed.
+            TypedOp::RenameSegment { .. } => self.partial = true,
+            TypedOp::SetField { after, .. } => self.partial |= holds_objects(after.name()),
+            TypedOp::PartRow { .. } | TypedOp::ForeignKey { .. } | TypedOp::Allocate { .. } => {}
+        }
+    }
+
+    pub fn extend(&mut self, other: &Objects) {
+        for (key, ids) in &other.ids {
+            self.ids.entry(*key).or_default().extend(ids);
+        }
+        self.partial |= other.partial;
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.ids.is_empty() && !self.partial
+    }
+}
+
+/// Whether a field of the project holds the objects of [`Objects`].
+fn holds_objects(field: &str) -> bool {
+    matches!(field, "pages" | "devices" | "names")
 }

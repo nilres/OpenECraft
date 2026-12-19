@@ -767,6 +767,41 @@ fn an_external_plugin_is_told_only_of_the_areas_it_subscribed_to_with_the_steps(
 }
 
 #[test]
+fn an_external_plugin_subscribes_to_kinds_of_objects_and_gets_their_ids() {
+    let plugin = |events: Value, log: Arc<std::sync::Mutex<Vec<Value>>>| {
+        let info = Info { id: "object_events".into(), name: Text::Owned("Object events".into()), version: "1".into(), description: Text::Owned(String::new()) };
+        External::new(info, Arc::new(move |req: &Value| match req["method"].as_str() {
+            Some("describe") => Ok(json!({ "events": events.clone() })),
+            Some("event") => {
+                log.lock().unwrap().push(req.clone());
+                Ok(json!({}))
+            }
+            m => Err(format!("unexpected {m:?}")),
+        }))
+    };
+    let sent = Arc::new(std::sync::Mutex::new(Vec::new()));
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&plugin(json!([{ "event": "changed", "kinds": ["created"], "objects": ["symbol"] }]), sent.clone()), Origin::External("events".into())).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().find(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let mut h = openecraft_core::history::History::new(&prj);
+    let args = |v: Value| v.as_object().unwrap().clone();
+    let told = crate::Told::at(&h);
+    p.run_txn(p.command("add_enclosure").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "name": "+E1" }))).unwrap();
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(sent.lock().unwrap().is_empty(), "an enclosure is no symbol");
+    let told = crate::Told::at(&h);
+    let placed = p.run_txn(p.command("place_symbol").unwrap(), &mut h, &mut prj, openecraft_core::engine::Origin::Cli, false, &args(json!({ "page": page, "symbol": "coil", "x": 40, "y": 40 }))).unwrap().0;
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let req = sent.lock().unwrap()[0].clone();
+    assert_eq!(req["objects"], json!({ "created": { "symbol": [placed["id"]] } }), "{req}");
+    assert_eq!(req["pages"], json!([]), "no areas asked for");
+    // A misspelled kind refuses the plugin.
+    let err = Plugins::default().add(&plugin(json!([{ "event": "changed", "objects": ["symbols"] }]), sent), Origin::External("events".into())).unwrap_err();
+    assert!(err.contains("symbols"), "{err}");
+}
+
+#[test]
 fn an_event_gets_less_time_than_a_command() {
     assert_eq!(time_for(&json!({ "method": "command" }), TIMEOUT), TIMEOUT);
     assert_eq!(time_for(&json!({ "method": "event" }), TIMEOUT), EVENT_TIMEOUT);

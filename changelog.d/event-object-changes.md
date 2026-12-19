@@ -1,0 +1,1 @@
+- **Object changes in plugin events:** every event lists the ids of the objects created, changed, moved or deleted by kind of object (symbols, wires, texts, devices …), and a plugin can subscribe to only some kinds of change or of object: a batch of 1,000 symbol moves is one event with their 1,000 ids, and a plugin listening to devices hears nothing of a text edit.
