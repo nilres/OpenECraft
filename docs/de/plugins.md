@@ -4,7 +4,7 @@ OpenECraft wird über das Crate `openecraft-api` erweitert. Ein Plugin fügt hin
 
 | Erweiterung | Was sie ist | Editor | Kommandozeile / MCP |
 | --- | --- | --- | --- |
-| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
+| Befehl | Funktion auf dem Projekt mit typisierten Parametern, liefert JSON | Bereich *Plugin-Befehle* (Registerkarte *Plugins*: jeder Befehl nach Plugin mit einer Suche; Favoriten, in der Reihenfolge, die ihnen *Nach oben* / *Nach unten* im Bereich geben, zuletzt verwendete Befehle und ein Menü je externem Plugin auf der Registerkarte; ein Formular für die Parameter, dessen Pflichtparameter `page`, `id` und `ids` die angezeigte Seite und ihre Auswahl ausfüllen; die Eigenschaften eines Symbols zeigen seine Element-ID) und die Befehlssuche | ein eigener Befehl / ein eigenes Werkzeug |
 | Prüfung | fügt der Projektprüfung Meldungen hinzu | Bereich *Meldungen* | `check` |
 | Bericht | aus dem Projekt erzeugte Tabelle, oder eine, die vom Projekt abhängt (`reg.report_source(…)`) oder ein Code-Schritt von Auswertungsdefinitionen (`reg.report_step(…)`) | Bereich *Berichte*, Berichtsseiten und Auswertungsblöcke | `report --kind <name>` |
 | Exporter | aus dem Projekt erzeugte Datei | *Datei › Export* | `export --format <name>` |

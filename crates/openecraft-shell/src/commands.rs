@@ -269,6 +269,8 @@ pub enum Cmd {
     EditFormat,
     SymbolEditor,
     EditSymbol,
+    ReplaceSymbol,
+    CopySymbolToProject,
     Forms,
     LibraryItems,
     SyncLibrary,
@@ -470,6 +472,8 @@ pub fn changes_page(cmd: Cmd) -> bool {
         cmd,
         Cmd::Cut
             | Cmd::Paste
+            | Cmd::ReplaceSymbol
+            | Cmd::CopySymbolToProject
             | Cmd::Delete
             | Cmd::Rotate
             | Cmd::Mirror
@@ -985,6 +989,10 @@ pub static ALL: &[Def] = &[
     d(C::SymbolEditor, "symbol_editor", tr_const!("Symbol editor"), I::SymbolEditor).tool(ToolPane::SymbolEditor),
     d(C::EditSymbol, "edit_symbol", tr_const!("Edit symbol"), I::SymbolEditor)
         .tip(tr_const!("Edits the definition of the symbol the selection is placed with")),
+    d(C::ReplaceSymbol, "replace_symbol", tr_const!("Replace symbol…"), I::ReplaceSymbol)
+        .tip(tr_const!("Draws the selected symbols with another symbol: their data stay and their wires follow the connection points")),
+    d(C::CopySymbolToProject, "copy_symbol_to_project", tr_const!("Copy symbol into project and edit"), I::SymbolEditor)
+        .tip(tr_const!("Copies the built-in symbol of the selection into the symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor")),
     d(C::Forms, "forms", tr_const!("Forms and frames"), I::Forms).tool(ToolPane::Forms).tip(tr_const!("Title blocks, plot frames and page templates")),
     d(C::LibraryItems, "library_items", tr_const!("Library items"), I::Clock)
         .tool(ToolPane::LibraryItems)
