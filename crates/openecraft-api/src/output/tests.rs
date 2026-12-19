@@ -297,3 +297,16 @@ fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
     assert_eq!(resolved(vec![(0, 3)]), 0, "one of its objects is out of the scope");
     assert_eq!(resolved(vec![(0, 3), (0, 7)]), 1);
 }
+
+#[test]
+fn run_view_lists_the_numbering_units_and_the_cables() {
+    let mut prj = demo_project();
+    let units = openecraft_view::wire_units(&prj, &Analysis::build(&prj));
+    let found = run("run_view", Some(&mut prj), json!({ "view": "connections", "inputs": { "text": "" } }), &mut NoFiles).unwrap();
+    assert_eq!(found["total"].as_u64(), Some(units.len() as u64), "{found}");
+    let first = &found["rows"][0];
+    assert_eq!((first["title"].as_str(), first["object"].as_str()), (Some(units[0].title().as_str()), Some(format!("wire:{}", units[0].wires[0].1).as_str())));
+    assert_eq!((first["page"].as_str(), first["item"].as_u64()), (Some(prj.pages[units[0].wires[0].0].name.as_str()), Some(units[0].wires[0].1)));
+    let cables = run("run_view", Some(&mut prj), json!({ "view": "cables" }), &mut NoFiles).unwrap();
+    assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
+}

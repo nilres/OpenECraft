@@ -523,6 +523,7 @@ pub fn reference(prj: &Project, obj: &Object) -> String {
         Object::Cable(tag) => format!("cable:{tag}"),
         Object::Part(number) => format!("part:{number}"),
         Object::Connection(key) => format!("connection:{key}"),
+        Object::Wire(id) => format!("wire:{id}"),
         Object::Derived(kind, i) => format!("{}:{i}", kind.key()),
     }
 }

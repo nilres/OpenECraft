@@ -27,7 +27,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "define_view",
         help: tr_const!("Stores a view definition in the project: a navigator or list of objects, listed by list_views; a definition of the same name is replaced"),
-        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (device), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)"))],
+        params: &[param("definition", Kind::Str, tr_const!("The definition as JSON with its name (snake_case) and title: root (device, cable, wire_unit), filter, levels (by: structure, type or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)"))],
         run: define_view,
     },
     CtxSpec {
@@ -54,7 +54,9 @@ fn define_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if openecraft_view::shipped().iter().any(|v| v.name == def.name) {
         return Err(tr_fmt!("{} is the name of a built-in view", def.name));
     }
-    let error = openecraft_view::rows(ctx.project(), &Index::build(ctx.project()), &def)?.error;
+    let prj = ctx.project();
+    let an = openecraft_view::needs_analysis(&def).then(|| openecraft_core::analysis::Analysis::build(prj));
+    let error = openecraft_view::rows_in(prj, &Index::build(prj), an.as_ref(), &def)?.error;
     ctx.edit(|prj| {
         let defs = &mut prj.forms.view_defs;
         match defs.iter_mut().find(|d| d.name == def.name) {

@@ -372,3 +372,53 @@ fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
         assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{} back", def.name);
     }
 }
+
+#[test]
+fn a_view_of_cables_or_numbering_units_has_no_level_of_devices_and_the_units_need_the_analysis() {
+    let (prj, idx) = project(&[]);
+    assert_eq!(rows(&prj, &idx, &view("connections")).unwrap_err(), tr("A view of numbering units needs the analysis of the project"));
+    let mut cables = view("cables");
+    cables.levels = vec![ViewLevel { by: LevelKey::Type }];
+    assert_eq!(check(&cables).unwrap_err(), tr("A level of the view does not group this kind of object"));
+    cables.levels = vec![ViewLevel { by: format("cable.type") }];
+    assert!(check(&cables).is_ok());
+}
+
+#[test]
+fn the_rows_of_numbering_units_read_their_names_and_lead_to_their_first_wire() {
+    let prj = sample::demo_project();
+    let (an, idx) = (Analysis::build(&prj), Index::build(&prj));
+    let def = ViewDef {
+        name: "test".into(),
+        root: ReportRoot::WireUnit,
+        levels: vec![ViewLevel { by: format("wire.name") }],
+        leaf: "wire.number".into(),
+        columns: vec![ReportColumn { format: "wire.points".into(), ..Default::default() }],
+        ..Default::default()
+    };
+    let found = rows_in(&prj, &idx, Some(&an), &def).unwrap();
+    let units = wire_units(&prj, &an);
+    assert!(units.len() > 10 && found.error.is_none(), "{} units, {:?}", units.len(), found.error);
+    assert_eq!(found.rows.len(), units.len());
+    for (row, unit) in found.rows.iter().zip(&units) {
+        assert_eq!(row.object, Object::Wire(unit.wires[0].1));
+        assert_eq!(row_title(&prj, &def, row, false), unit.number);
+        assert_eq!(cells(&prj, &def, row), [unit.points.clone()]);
+        assert_eq!(target(&idx, row), Some(unit.wires[0]));
+    }
+    let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();
+    assert_eq!(root.count, units.len());
+    assert!(root.children.iter().all(|c| c.rows.iter().all(|&i| units[i].name == c.title || (units[i].name.is_empty() && c.title == tr("(none)")))));
+}
+
+#[test]
+fn a_cable_leads_to_its_first_core() {
+    let prj = sample::demo_project();
+    let idx = Index::build(&prj);
+    let found = rows(&prj, &idx, &view("cables")).unwrap();
+    assert_eq!(found.rows.iter().map(|r| r.object.clone()).collect::<Vec<_>>(), prj.cables.iter().map(|c| Object::Cable(c.tag.clone())).collect::<Vec<_>>());
+    let cored = found.rows.iter().find(|r| matches!(&r.object, Object::Cable(t) if idx.cable_cores.contains_key(t))).expect("a cable with cores");
+    let Object::Cable(tag) = &cored.object else { unreachable!() };
+    let first = &idx.cable_cores[tag][0];
+    assert_eq!(target(&idx, cored), Some((first.0, first.1)));
+}
