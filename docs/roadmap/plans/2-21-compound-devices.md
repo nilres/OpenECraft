@@ -87,7 +87,8 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
    strip_layout, strip_jumpers, jumper_groups, level, …}` and `plugs::{pins, rows, …}`. Commands keep their
    parameters (`set_terminal` with `jumper` and `level`, `move_terminal`, `set_jumper_kind`), so tags and
    designations come in and IDs go into storage. A guard in `conventions/tests.rs`, like 2.19 PR 2's, refuses reads
-   of `StripData::{order, levels, jumpers}` outside the strip module.
+   of `StripData::order` and `PlugData::order` outside their upgrade (`model.rs`, `model/ops.rs`,
+   `model/terminal_order.rs`, and `macros.rs` for older clips); PR 2 and PR 4 add `levels` and `jumpers` to it.
 6. **Conversion on open, written in format 11.** Format 11 is still unreleased (`NEWEST_FORMAT`, versions.md). One
    upgrade step turns the text keys into IDs:
    - `order` becomes sort keys;
@@ -125,11 +126,11 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
 - `SymbolInst::sort_key` for terminals and pins. The upgrade step from `StripData::order` and `PlugData::order`.
   `terminals`, `pins`, `move_before`, `move_pin`, `step`, `sort` and `renumber` work on keys. `renumber` no longer
   rewrites the order.
-- IDs follow:
-  - paste and macros (`macros.rs`, `transfer.rs`, `ops.rs` clips), keeping #361's regression test;
-  - the client ID renumbering of a working copy;
-  - the merge of `storage/merge.rs`;
-  - the EPR import.
+- The upgrade also runs on revisions, parked options and baselines, and on older clips and macros when pasted.
+- Paste and macros (`macros.rs`, `transfer.rs`, `ops.rs` clips) put the pasted terminals and pins after those already
+  there, in their own order, keeping #361's regression test. A key is text on the symbol, so the client ID
+  renumbering of a working copy, the merge of `storage/merge.rs` (the key merges as a field of the symbol) and the EPR
+  import (which writes no order) need no change.
 - The guard of decision 5 for `order`. `file_format` and versions.md.
 - After #1139 merges.
 - Tests:
@@ -154,7 +155,10 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
 
 - `PlugData::mate`. The commands `couple_plugs` and `uncouple_plugs` in the built-in plugin `plugs`, typed, one undo
   step for both plugs. `get_plug` shows the counterpart.
-- The netlist and `plugs::rows` mate the pins of a plug and its counterpart by designation.
+- The netlist and `plugs::rows` mate the pins of a plug and its counterpart by designation. Only plugs coupled both
+  ways mate.
+- A copy into another project (`transfer`), clips and macros drop `mate`. Deleting a plug leaves its counterpart's
+  `mate`, reported by the check until it is uncoupled.
 - The checks of decision 8. Texts in four languages, docs/plugins.md, a changelog fragment.
 - Tests:
   - a male `-X2` and a female `-X3` coupled join the potential pin by pin, and uncoupling separates them;
@@ -209,7 +213,8 @@ Decided by the maintainer on #1148:
   gives a terminal block a device row of its own. domain-model.md's "Compound devices" is corrected to match.
 - **B. Deleting a terminal deletes its jumper links** in the same undo step. A terminal in the middle of a chain (`a-b`,
   `b-c`) leaves `a-c` when deleted (PR 4).
-- **C. The exchange form for external plugins and MCP uses IDs only.** `API_VERSION` is raised when the strip form
-  changes (`docs/plugins.md`).
+- **C. The exchange form for external plugins and MCP uses IDs only.** `API_VERSION` is raised once, from 1 to 2,
+  by the first PR of 2.21 that changes the exchange form (PR 1: `sort_key` on the symbols; PR 3: the plug rows); the
+  later ones keep 2 while it is unreleased (`docs/plugins.md`).
 - **D. Distributed terminals, entered accessories and independent areas** stay with F08.9, F08.4 and F08.5; 2.21
   fixes only their model.

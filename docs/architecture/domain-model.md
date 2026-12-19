@@ -182,7 +182,7 @@ A terminal function has `level` (1 to n), `block` (the function its block stands
 
 | `props` field | Type | Meaning |
 | --- | --- | --- |
-| `jumper_kind` | text | `fixed`, `plug_in`, `wire`, or a company kind from a standards list |
+| `jumper_kind` | text | `plug_in`, `saddle`, `wire`, `busbar` (`JumperKind`; plan 2.21, decision 3) |
 | `part_ref_id` | ID, null | The jumper part ([Part references and function templates](#part-references-and-function-templates)) |
 
 `a` and `b` are connection point IDs. A jumper over several terminals is a chain of two-point jumpers, so the pieces can be removed one by one; the chain is a query. Both points must accept the kind (`jumper_kinds`, [Connection points](#connection-points)) and lie in one strip.
