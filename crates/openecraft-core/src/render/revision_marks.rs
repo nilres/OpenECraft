@@ -33,6 +33,11 @@ pub fn classify(c: &revision::Change) -> (Change, Object) {
     (change, object)
 }
 
+/// The style draws changes in a colour of their own.
+pub fn colours(style: &RevisionStyle) -> bool {
+    style.rules.values().any(|r| r.mark.color.is_some() || r.objects.values().any(|m| m.color.is_some()))
+}
+
 /// What a changed item is drawn with: the mark of its kind of object, and for a symbol that of
 /// its property texts.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -43,7 +48,7 @@ pub struct ItemMark {
 
 impl ItemMark {
     fn changes_drawing(&self) -> bool {
-        [&self.item, &self.texts].iter().any(|m| m.color.is_some() || m.line_type.is_some() || m.line_weight.is_some())
+        [&self.item, &self.texts].iter().any(|m| m.color.is_some() || m.line_type.is_some() || m.line_weight.is_some() || m.layer.is_some())
     }
 }
 
@@ -98,8 +103,8 @@ pub fn draw_markers(d: &mut dyn Draw, prj: &Project, an: &Analysis, page_i: usiz
 }
 
 /// Draws through `inner` and draws the items of `marks` (announced by [`Draw::item`] and
-/// [`Draw::begin_symbol`]) by their mark: colour, line type and line weight; the property texts
-/// of a symbol by its text mark. Selected items keep the ink of the selection, fills and
+/// [`Draw::begin_symbol`]) by their mark: colour, line type, line weight and layer; the property
+/// texts of a symbol by its text mark. Selected items keep the ink of the selection, fills and
 /// backgrounds theirs.
 pub struct Restyled<'a> {
     inner: &'a mut dyn Draw,
@@ -108,11 +113,24 @@ pub struct Restyled<'a> {
     item: Option<u64>,
     symbol: Option<u64>,
     field: bool,
+    /// The layer the drawing asked for, and the one `inner` draws on.
+    asked: Option<String>,
+    drawn: Option<String>,
 }
 
 impl<'a> Restyled<'a> {
     pub fn new(inner: &'a mut dyn Draw, marks: &'a HashMap<u64, ItemMark>, prj: &'a Project) -> Restyled<'a> {
-        Restyled { inner, marks, line_types: &prj.line_types, item: None, symbol: None, field: false }
+        Restyled { inner, marks, line_types: &prj.line_types, item: None, symbol: None, field: false, asked: None, drawn: None }
+    }
+
+    /// Puts `inner` on the layer of the mark of what is drawn now, otherwise on the one the
+    /// drawing asked for.
+    fn follow_layer(&mut self) {
+        let want = self.mark().and_then(|m| m.layer.clone()).or_else(|| self.asked.clone());
+        if want != self.drawn {
+            self.inner.layer(want.as_deref());
+            self.drawn = want;
+        }
     }
 
     /// The mark of what is drawn now, none for an item without one.
@@ -189,7 +207,11 @@ impl Draw for Restyled<'_> {
         }
     }
     fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
-        self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
+        if !fill && self.dashes(self.width(width)).is_some() {
+            return self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
+        }
+        let (ink, width) = (self.ink(ink), self.width(width));
+        self.inner.rect(a, b, width, ink, fill);
     }
     fn view(&self) -> Option<(crate::geom::R, f32)> {
         self.inner.view()
@@ -219,22 +241,32 @@ impl Draw for Restyled<'_> {
         self.inner.group(ink);
     }
     fn layer(&mut self, name: Option<&str>) {
-        self.inner.layer(name);
+        self.asked = name.map(String::from);
+        if self.mark().is_some_and(|m| m.layer.is_some()) {
+            self.follow_layer();
+        } else {
+            self.inner.layer(name);
+            self.drawn = self.asked.clone();
+        }
     }
     fn begin_symbol(&mut self, def: &SymbolDef, s: &SymbolInst) {
         self.symbol = Some(s.id);
+        self.follow_layer();
         self.inner.begin_symbol(def, s);
     }
     fn end_symbol(&mut self) {
         self.symbol = None;
         self.inner.end_symbol();
+        self.follow_layer();
     }
     fn item(&mut self, id: Option<u64>) {
         self.item = id;
+        self.follow_layer();
         self.inner.item(id);
     }
     fn field(&mut self, name: Option<&str>) {
         self.field = name.is_some();
+        self.follow_layer();
         self.inner.field(name);
     }
 }

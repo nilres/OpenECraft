@@ -69,7 +69,8 @@ fn a_style_that_colours_added_wires_red_gives_red_wires_in_svg_and_dxf_and_only_
     assert!(red[0].starts_with(r#"<line x1="300.00" y1="200.00" x2="350.00" y2="200.00""#), "{red:?}");
     assert_eq!(out.lines().filter(|l| l.contains(">B</text>") && l.contains("#ff0000")).count(), 1, "the marker of the wire in the colour of its mark");
     assert!(out.lines().any(|l| l.contains(">added note</text>") && !l.contains("#ff0000")), "the added text keeps its colour");
-    assert!(!svg(&changed_demo()).contains("#ff0000"));
+    // Everything else as without the style: in black, the page is the same line for line.
+    assert_eq!(out.replace("#ff0000", "#000"), svg(&changed_demo()));
     // DXF: the added wire, and only it, in red.
     let an = Analysis::build(&prj);
     let dxf = crate::dxf::pages_dxf_with(&prj, &an, &[1], false);
@@ -89,6 +90,21 @@ fn a_rule_for_one_kind_of_object_leaves_the_others_alone() {
     let red = red_items(&out);
     assert_eq!(red.len(), 1, "{red:?}");
     assert!(red[0].contains(">added note</text>"), "{red:?}");
+    assert_eq!(out.replace("#ff0000", "#000"), svg(&changed_demo()));
+}
+
+#[test]
+fn a_mark_with_a_layer_puts_the_marked_item_on_it_and_the_others_on_theirs() {
+    let mut rule = red_added_wires();
+    rule.objects.get_mut(&Object::Wire).unwrap().layer = Some("Revisions".into());
+    let prj = with_style(changed_demo(), rule);
+    let an = Analysis::build(&prj);
+    let dxf = crate::dxf::pages_dxf_with(&prj, &an, &[1], false);
+    let on_layer: Vec<&str> = dxf.split("\n0\n").filter(|e| e.starts_with("LINE\n8\nUSER_REVISIONS\n")).collect();
+    assert_eq!(on_layer.len(), 1, "{on_layer:?}");
+    assert!(on_layer[0].contains("\n10\n300.000\n") && on_layer[0].contains("\n420\n16711680\n"), "{}", on_layer[0]);
+    // The SVG has no layers: the same as with the red alone.
+    assert_eq!(svg(&prj), svg(&with_style(changed_demo(), red_added_wires())));
 }
 
 #[test]
@@ -180,4 +196,19 @@ fn the_builtin_style_restyles_no_item() {
     let marked = with_style(prj.clone(), red_added_wires());
     let an = Analysis::build(&marked);
     assert_eq!(item_marks(&marked.revision_style(), &an, 1).keys().copied().collect::<Vec<_>>(), [9998]);
+}
+
+
+#[test]
+fn the_dxf_of_a_project_without_a_colouring_style_keeps_the_colours_of_its_layers() {
+    let prj = crate::sample::EXAMPLES.iter().find(|e| e.level == 3).map(|e| (e.build)()).unwrap();
+    let pages: Vec<usize> = (0..prj.pages.len()).collect();
+    let coloured = |prj: &Project| {
+        let dxf = crate::dxf::pages_dxf_with(prj, &Analysis::build(prj), &pages, false);
+        dxf.split("\n0\n").filter(|e| !e.starts_with("LAYER") && e.contains("\n420\n")).count()
+    };
+    assert!(!colours(&prj.revision_style()));
+    assert_eq!(coloured(&prj), 0);
+    let prj = with_style(prj, red_added_wires());
+    assert!(coloured(&prj) > 0, "its coloured wires carry their colour");
 }
