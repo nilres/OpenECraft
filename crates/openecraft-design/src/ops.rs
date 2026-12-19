@@ -276,6 +276,10 @@ pub fn adopted_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Optio
 /// search direction or for a function that adopts nothing.
 pub fn preview_tag(prj: &Project, page: usize, def: &SymbolDef, pos: P) -> Option<String> {
     let adopted = adopted_tag(prj, page, def, pos)?;
+    // A connection point in a device box takes the device of the box, as `new_symbol` gives it.
+    if let Some(tag) = crate::device_boxes::tag_at(prj, page, pos).filter(|_| def.func == Func::Connection) {
+        return Some(tag);
+    }
     Some(adopted.unwrap_or_else(|| {
         let letter = crate::letter_codes::letter(prj, def);
         let letter = if letter.is_empty() && def.func == Func::Terminal { "X".to_string() } else { letter };

@@ -621,6 +621,19 @@ fn a_contact_adopts_the_device_in_the_search_direction() {
 }
 
 #[test]
+fn a_connection_point_in_a_device_box_previews_the_device_of_the_box() {
+    let mut prj = Project::default();
+    let b = openecraft_core::device_boxes::add_box(&mut prj, 0, p(40.0, 40.0), p(80.0, 64.0), "", "").unwrap();
+    let tag = prj.pages[0].symbols.iter().find(|s| s.id == b).unwrap().tag.clone();
+    assert!(!tag.is_empty());
+    // Nothing lies to the right: without the box the point would start a new device.
+    prj.pages[0].values.insert(PAGE_SEARCH_DIRECTION.into(), "Right".into());
+    let point = prj.symbol(openecraft_core::symbols::DEVICE_POINT).unwrap();
+    assert_eq!(new_symbol(&mut prj, 0, &PlaceCtx::default(), &point, p(48.0, 40.0), 0, false).tag, tag);
+    assert_eq!(preview_tag(&prj, 0, &point, p(48.0, 40.0)), Some(tag));
+}
+
+#[test]
 fn paste_moves_devices_into_the_target_structure() {
     let mut prj = structured();
     let ctx = PlaceCtx::default();
