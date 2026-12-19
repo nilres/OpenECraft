@@ -1731,6 +1731,7 @@ No cable passage to {}: wires to it are not routed	{}(으)로의 케이블 통�
 No cables defined.	정의된 케이블이 없습니다.
 No cables yet. Draw a cable definition across wires or add a cable.	아직 케이블이 없습니다. 전선을 가로질러 케이블 정의를 그리거나 케이블을 추가하세요.
 No change requests yet.	아직 변경 요청이 없습니다.
+No changes since revision {}.	리비전 {} 이후 변경 사항 없음.
 No changes since the last revision.	마지막 개정 이후 변경 내용이 없습니다.
 No data of other systems imported yet.	아직 가져온 다른 시스템의 데이터가 없습니다.
 No device has its main function in the box.	주 기능이 박스 안에 있는 장치가 없습니다.

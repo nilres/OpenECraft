@@ -1773,6 +1773,7 @@ No cable passage to {}: wires to it are not routed	{} ile kablo geçişi yok: or
 No cables defined.	Tanımlı kablo yok.
 No cables yet. Draw a cable definition across wires or add a cable.	Henüz kablo yok. Tellerin üzerinden bir kablo tanımı çizin veya bir kablo ekleyin.
 No change requests yet.	Henüz değişiklik talebi yok.
+No changes since revision {}.	{} revizyonundan bu yana değişiklik yok.
 No changes since the last revision.	Son revizyondan bu yana değişiklik yok.
 No data of other systems imported yet.	Henüz diğer sistemlerden veri içe aktarılmadı.
 No device has its main function in the box.	Hiçbir cihazın ana fonksiyonu kutuda değil.

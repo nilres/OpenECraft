@@ -1772,6 +1772,7 @@ No cable passage to {}: wires to it are not routed	Nincs kábelátvezetés ehhez
 No cables defined.	Nincsenek definiált kábelek.
 No cables yet. Draw a cable definition across wires or add a cable.	Még nincsenek kábelek. Rajzoljon kábeldefiníciót vezetékeken keresztül, vagy adjon hozzá egy kábelt.
 No change requests yet.	Még nincsenek módosítási kérelmek.
+No changes since revision {}.	Nincs változás a(z) {} revízió óta.
 No changes since the last revision.	Nincs változás az utolsó revízió óta.
 No data of other systems imported yet.	Még nincsenek más rendszerekből importált adatok.
 No device has its main function in the box.	Egyetlen készülék főfunkciója sincs a keretben.

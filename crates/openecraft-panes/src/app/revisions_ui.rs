@@ -288,8 +288,8 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                             }
                         });
                     }
-                    if session.analysis.changes.is_empty() && revision::marked_index(&session.prj).is_some() {
-                        ui.weak(tr("No changes since the last revision."));
+                    if let Some(i) = revision::marked_index(&session.prj).filter(|_| session.analysis.changes.is_empty()) {
+                        ui.weak(tr_fmt!("No changes since revision {}.", session.prj.revisions[i].name));
                     }
                 });
             });

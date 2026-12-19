@@ -163,7 +163,7 @@ pub fn draw_deleted_and_clouds(d: &mut dyn Draw, prj: &Project, idx: &Index, an:
     d.item(None);
     if !deleted.is_empty() || !deleted_clouds.is_empty() {
         let page_id = prj.pages[page_i].id;
-        if let Some(old) = revision::last_released(prj).and_then(|r| r.pages.0.iter().find(|pg| pg.id == page_id)) {
+        if let Some(old) = revision::marked_index(prj).map(|i| &prj.revisions[i]).and_then(|r| r.pages.0.iter().find(|pg| pg.id == page_id)) {
             // The page of the revision alone, without the device index (cross references) of today's pages.
             let mut was = prj.without_pages();
             was.pages.push(old.clone());

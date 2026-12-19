@@ -1733,6 +1733,7 @@ No cable passage to {}: wires to it are not routed	{} へのケーブル貫通�
 No cables defined.	ケーブルが定義されていません。
 No cables yet. Draw a cable definition across wires or add a cable.	ケーブルはまだありません。電線を横切るケーブル定義を描画するか、ケーブルを追加してください。
 No change requests yet.	変更依頼はまだありません。
+No changes since revision {}.	リビジョン {} 以降の変更はありません。
 No changes since the last revision.	最終リビジョン以降の変更はありません。
 No data of other systems imported yet.	他のシステムのデータはまだインポートされていません。
 No device has its main function in the box.	主機能がボックス内にあるデバイスはありません。

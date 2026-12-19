@@ -1785,6 +1785,7 @@ No cable passage to {}: wires to it are not routed	Ei kaapelin läpivientiaukkoa
 No cables defined.	Kaapeleita ei ole määritetty.
 No cables yet. Draw a cable definition across wires or add a cable.	Ei vielä kaapeleita. Piirrä kaapelimääritys johtojen poikki tai lisää kaapeli.
 No change requests yet.	Ei vielä muutospyyntöjä.
+No changes since revision {}.	Ei muutoksia revision {} jälkeen.
 No changes since the last revision.	Ei muutoksia viimeisimmän revision jälkeen.
 No data of other systems imported yet.	Muiden järjestelmien tietoja ei ole vielä tuotu.
 No device has its main function in the box.	Minkään laitteen päätoiminto ei ole laatikossa.

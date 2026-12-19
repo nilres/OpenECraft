@@ -1729,6 +1729,7 @@ No cable passage to {}: wires to it are not routed	没有到 {} 的电缆过孔�
 No cables defined.	未定义电缆。
 No cables yet. Draw a cable definition across wires or add a cable.	尚无电缆。在导线上绘制电缆定义或添加电缆。
 No change requests yet.	尚无变更请求。
+No changes since revision {}.	自修订 {} 以来没有更改。
 No changes since the last revision.	自上次修订以来无更改。
 No data of other systems imported yet.	尚未导入其他系统的数据。
 No device has its main function in the box.	没有设备的主功能位于框内。
