@@ -203,7 +203,8 @@ pub fn fill(prj: &mut Project, read: &dyn Fn(&str) -> Option<Vec<u8>>, open: &dy
     };
     for r in prj.revisions.iter_mut().filter(|r| !r.snapshot.is_empty() && r.pages.0.is_empty()) {
         if let Some(kept) = project(&r.snapshot) {
-            r.pages = Snapshot(Arc::new(crate::properties::pages_with_rows(&kept).into_owned()));
+            // Taken of pages with their rows as values (`properties::pages_with_rows`), so read back alike.
+            r.pages = Snapshot(Arc::new(kept.pages.clone()));
             remember(&PAGES, &r.pages.0, &r.snapshot);
         }
     }
