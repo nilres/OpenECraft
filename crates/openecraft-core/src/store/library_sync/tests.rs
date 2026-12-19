@@ -390,3 +390,56 @@ fn a_new_item_with_the_id_derived_from_its_key_keeps_it_through_the_fix_up_of_th
     next.follow_library_ids(&prj);
     assert_eq!(hash(&next, "user:new").id, hash(&company, "user:new").id);
 }
+
+#[test]
+fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_sync() {
+    use crate::model::checks::CheckScheme;
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (ours_m, lib_m) = (PathBuf::from("/mem/schemes/plant/Plant.oecproj"), PathBuf::from("/mem/schemes/company/Company.oecproj"));
+    let prj = demo_project();
+    ProjectFolderStore::create_in(&fs, &ours_m, &prj).unwrap();
+    let mut company = prj.clone();
+    let id = company.check_settings.add(CheckScheme { name: "Strict".into(), origin: "company".into(), ..Default::default() });
+    company.check_settings.schemes[0].change("cables", |e| e.enabled = false);
+    ProjectFolderStore::create_in(&fs, &lib_m, &company).unwrap();
+    let company = load(&fs, &lib_m);
+
+    // The project takes the company's scheme, with its ID and level, and uses it.
+    let prj = load(&fs, &ours_m);
+    let mut w = writer(&Arc::default(), || 1_000);
+    let (answer, taken) = sync_and_save(&fs, &ours_m, &prj, &lib_m, &[], &mut w);
+    assert_eq!(row(&answer, "Strict").unwrap()["case"], "new", "{answer}");
+    let copy = taken.check_settings.find("Strict").unwrap();
+    assert_eq!((copy.id.as_str(), copy.origin.as_str()), (id.as_str(), "company"));
+    let mut used = taken.clone();
+    used.check_settings.scheme_id = id.clone();
+    commit(&fs, &ours_m, &taken, &used, &mut w);
+
+    // The project opens and checks without the company's folder.
+    for p in memory.files().into_iter().filter(|p| p.starts_with("/mem/schemes/company")) {
+        fs.remove_file(&p).unwrap();
+    }
+    let alone = load(&fs, &ours_m);
+    assert_eq!(alone.check_settings.active().map(|s| s.name.as_str()), Some("Strict"));
+    assert!(!alone.check_settings.is_enabled("cables"));
+
+    // The company renames the scheme and switches another check off: the sync shows it as changed, matched by its ID.
+    let lib_m = PathBuf::from("/mem/schemes/company2/Company.oecproj");
+    ProjectFolderStore::create_in(&fs, &lib_m, &company).unwrap();
+    let company = load(&fs, &lib_m);
+    let mut changed = company.clone();
+    let s = changed.check_settings.schemes.iter_mut().find(|s| s.id == id).unwrap();
+    s.name = "Strict 2".into();
+    s.change("devices", |e| e.enabled = false);
+    let mut wl = writer(&Arc::default(), || 2_000);
+    commit(&fs, &lib_m, &company, &changed, &mut wl);
+    let dry = sync(&*fs, &alone, ours_m.parent(), &lib_m, true, &[]).unwrap().answer;
+    let r = row(&dry, "Strict 2").unwrap_or_else(|| panic!("{dry}"));
+    assert_eq!((r["case"].as_str(), r["project_key"].as_str(), r["project_id"].as_str()), (Some("source_newer"), Some("Strict"), Some(id.as_str())), "{dry}");
+    // Taken, the project still uses it: the reference is its ID, not its name.
+    let (_, after) = sync_and_save(&fs, &ours_m, &alone, &lib_m, &[], &mut w);
+    let active = after.check_settings.active().unwrap();
+    assert_eq!((active.id.as_str(), active.name.as_str()), (id.as_str(), "Strict 2"));
+    assert!(!after.check_settings.is_enabled("devices"));
+}

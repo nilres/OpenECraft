@@ -42,7 +42,7 @@ fn step(session: &mut Session, step: Step) -> Result<(), String> {
 }
 
 fn accept(on: bool) -> Step {
-    Step::Accept { issue: issue(), on, user: "nils".into(), date: "2026-12-07".into() }
+    Step::Accept { issue: issue(), on, note: String::new(), user: "nils".into(), date: "2026-12-07".into() }
 }
 
 #[test]
@@ -52,7 +52,7 @@ fn drawing_the_pane_and_the_settings_writes_nothing() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.check_settings.disabled.push("devices".into());
     prj.check_settings.levels.insert("wires.3f9a1c".into(), Level::Off);
-    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), keyed: false });
+    prj.check_settings.accepted.push(Accepted { id: issue().finding_key(), message: "A device".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), keyed: false, content: String::new() });
     app.replace_project(prj, None);
     let (before, rev) = (project(&app.session), app.session.history.rev);
     for _ in 0..2 {
@@ -142,7 +142,7 @@ fn the_messages_no_longer_reported_are_taken_back_in_one_step() {
     let mut other = issue();
     other.check = "wires".into();
     step(&mut session, accept(true)).unwrap();
-    step(&mut session, Step::Accept { issue: other.clone(), on: true, user: String::new(), date: String::new() }).unwrap();
+    step(&mut session, Step::Accept { issue: other.clone(), on: true, note: String::new(), user: String::new(), date: String::new() }).unwrap();
     one_step(&mut session, |s| step(s, Step::RemoveStale(vec![issue().finding_key()]))).unwrap();
     let ids: Vec<&str> = session.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect();
     assert_eq!(ids, [other.finding_key()]);
@@ -238,4 +238,17 @@ fn the_messages_are_grouped_by_the_category_of_their_check() {
     let groups = by_category(&session.prj.check_settings, rows, |i| i.check.as_str());
     let shown: Vec<(&str, Vec<String>)> = groups.iter().map(|(c, list)| (c.as_str(), list.iter().map(Issue::message).collect())).collect();
     assert_eq!(shown, [("Devices", vec!["devices 1".to_string(), "devices 2".into()]), ("", vec!["wires 1".to_string(), "wires 2".into()])]);
+}
+
+/// #1150: the hover of a message tells who accepted it when and why, and for one that came back what it said.
+#[test]
+fn the_hover_tells_the_acceptance_of_a_message() {
+    let mut settings = openecraft_core::model::checks::CheckSettings::default();
+    let mut found = issue();
+    assert_eq!(acceptance_text(&settings, &found), None);
+    settings.accepted.push(Accepted { id: found.finding_key(), message: "A device without a part (before)".into(), note: "spare".into(), user: "nils".into(), date: "2026-12-07".into(), ..Default::default() });
+    found.accepted = true;
+    assert_eq!(acceptance_text(&settings, &found).unwrap(), "Accepted as checked by nils on 2026-12-07: spare");
+    found.accepted = false;
+    assert!(acceptance_text(&settings, &found).unwrap().ends_with("it said: A device without a part (before)"));
 }

@@ -817,6 +817,7 @@ pub fn library(fs: &dyn FileSystem, dir: &Path) -> LibraryHistory {
                     }
                     Read::Newer => out.newer += 1,
                     Read::Damaged => out.damaged += 1,
+                    Read::Other => {}
                 }
             }
         }
@@ -829,11 +830,16 @@ enum Read {
     Line(Box<Line>),
     Newer,
     Damaged,
+    Other,
 }
 
 fn read_line(text: &[u8]) -> Read {
     let newer = |v: &serde_json::Value| v.get("v").and_then(serde_json::Value::as_u64).is_some_and(|v| v > u64::from(VERSION));
     let Ok(value) = serde_json::from_slice::<serde_json::Value>(text) else { return Read::Damaged };
+    // The header and the lines of a segment of the operation journal's history (`store::journal_history`).
+    if value.get("history").is_some() || value.get("ops").is_some() {
+        return Read::Other;
+    }
     if newer(&value) {
         return Read::Newer;
     }

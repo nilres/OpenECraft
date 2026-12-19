@@ -57,6 +57,11 @@ A section number must not be empty or contain a dot	Et afsnitsnummer må ikke v�
 A segment of the operation journal cannot be read and stays: {}	Et segment af operationsjournalen kan ikke læses og bevares: {}
 A task area is at least 100 mm wide and deep	Et synsopgaveområde er mindst 100 mm bredt og dybt
 A task area lies between the floor and the ceiling at {} mm	Et synsopgaveområde ligger mellem gulvet og loftet i {} mm højde
+A text of {} is closer than {} mm to a text of {}	En tekst fra {} er tættere end {} mm på en tekst fra {}
+A text of {} is {} mm high, less than the least height of {} mm	En tekst fra {} er {} mm høj, mindre end den laveste højde på {} mm
+A text of {} is {} mm high, less than {} mm	En tekst fra {} er {} mm høj, mindre end {} mm
+A text of {} leaves the drawing area	En tekst fra {} går ud over tegneområdet
+A text of {} runs into the title block	En tekst fra {} går ind i tegningshovedet
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	En trefasemotor i begge omløbsretninger med forriglede kontaktorer: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrie rapportsider
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	En trefasemotor, der starter i stjerne og kører i trekant: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrie rapportsider
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	En direkte indkoblet trefasemotor: kraft- og styrekreds dimensioneret ud fra motoreffekten, valgfrit klemdiagram, forbindelsesliste, enhedsliste og stykliste
@@ -314,6 +319,7 @@ Circular milling	Cirkulær fræsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i udgaven fra 2019 efter den iboende funktion: -KF1 relæ, -QA1 kontaktor, -SJ1 trykknap
 Classroom	Klasseværelse
 Clear sky	Klar himmel
+Clearance between the texts on the pages	Afstand mellem teksterne på siderne
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Klientnummer {} er registreret til computeren {} på denne side og til computeren {} på den anden: en kopi af en af de to grene skal køre resolve_client_clash før fletningen
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Klientnummer {} for denne arbejdskopi blev opgivet, da en konflikt blev løst: åbn projektet igen
 Clip / snap-on	Clips / snap-on
@@ -1038,6 +1044,7 @@ Latitude is within ±90° and longitude within ±180°	Breddegraden ligger inden
 Lead time (days)	Leveringstid (dage)
 Leakage current	Lækstrøm
 Leakage line	Lækolieledning
+Least height of the texts on the pages	Laveste højde af teksterne på siderne
 Left door leaf	Venstre dørfløj
 Left door leaf (front view)	Venstre dørfløj (frontvisning)
 Left side panel	Venstre sideplade
@@ -1177,6 +1184,7 @@ Minimum ambient temperature	Minimal omgivelsestemperatur
 Minimum bending radius	Minimal bøjningsradius
 Minimum clearance	Minimumsafstand
 Minimum conductor cross-section	Minimalt ledertværsnit
+Minimum height of the texts on the pages	Mindste højde af teksterne på siderne
 Minimum operating temperature	Minimal driftstemperatur
 Minute	Minut
 Mirror contacts	Spejlkontakter
@@ -1266,6 +1274,7 @@ Names building level {}, which the files do not have	Nævner etagen {}, som file
 Names enclosure {}, which the files do not have	Nævner kapslingen {}, som filerne ikke har
 Names panel item {}, which the files do not have	Nævner skabsdelen {}, som filerne ikke har
 Names section {}, which the files do not have	Nævner afsnittet {}, som filerne ikke har
+Names snapshot {}, which the files do not have	Nævner snapshottet {}, som filerne ikke har
 Names structure identifier row {}, which the files do not have	Nævner række {} i strukturbetegnelserne, som filerne ikke har
 Names {}, which the files do not have	Nævner {}, som filerne ikke har
 Net {}	Net {}
@@ -1298,6 +1307,7 @@ No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
 No reference drawing {} on the page	Ingen referencetegning {} på siden
 No report block at or below {}	Ingen rapportblok på eller under {}
+No revision style with the ID {}	Ingen revisionsstil med ID {}
 No room has luminaires or asks for light	Intet rum har armaturer eller kræver lys
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
@@ -2048,6 +2058,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Ligeud fr
 Strain relief	Trækaflastning
 Stretched	Strakt
 Strip (mm)	Afisolering (mm)
+Strip element {}	Klemrækkeelement {}
+Strip elements	Klemrækkeelementer
 Strip {} already has {} spare terminals	Klemrækken {} har allerede {} reserveklemmer
 Stripping from (mm)	Afisolering fra (mm)
 Stripping to (mm)	Afisolering til (mm)
@@ -2145,6 +2157,7 @@ Terminal of the motor circuit	Klemme i motorkredsen
 Terminal parts	Artikler til ender
 Terminal strip data of {} without terminals	Klemrækkedata for {} uden klemmer
 Terminal strip overview	Klemrækkeoversigt
+Terminal strip {}	Klemrække {}
 Terminal strips and PLC addresses	Klemrækker og PLC-adresser
 Terminal {}	Klemme {}
 Terminal, square (CH)	Klemme, kvadratisk (CH)
@@ -2152,6 +2165,7 @@ Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Tessellation quality of imported 3D models	Tesselleringskvalitet for importerede 3D-modeller
 Text file	Tekstfil
+Text sizes are heights of the capitals (ISO 3098)	Tekststørrelser er versalhøjder (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Tekster fra yderligere placeringer kasseret, da deres funktioner har andre: {}
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
@@ -2765,6 +2779,7 @@ yellow	gul
 {} stands outside the plot boundary	{} står uden for grundgrænsen
 {} symbols, {} wires, {} texts / graphics	{} symboler, {} ledninger, {} tekster / grafik
 {} takes a colour written #rrggbb, not {}	{} tager en farve skrevet #rrggbb, ikke {}
+{} takes a number from {} to {}	{} tager et tal fra {} til {}
 {} takes a whole number from {} to {}	{} tager et heltal fra {} til {}
 {} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}

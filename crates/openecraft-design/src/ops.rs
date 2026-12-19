@@ -488,8 +488,10 @@ pub fn set_symbol_scale(prj: &mut Project, page: usize, id: u64, factor: f32) ->
 /// the old one. A function definition the new symbol does not fit is cleared (an unknown
 /// one is kept). Potentials, interruption points, junctions and graphics are only
 /// exchanged with symbols of their own kind (their designation names nets); device
-/// boxes are drawn to their size and are not exchanged.
-pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<(), String> {
+/// boxes are drawn to their size and are not exchanged. The connection points keep their
+/// stable numbers and logic attributes with their designations (`openecraft_model::points`); returns
+/// the numbers and designations of the points the new symbol lacks.
+pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Result<Vec<(u32, String)>, String> {
     let symbols = prj.symbol_table();
     let pg = prj.pages.get(page).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
     let s = pg.symbols.iter().find(|s| s.id == id).ok_or_else(|| tr_fmt!("No symbol with id {}", id))?;
@@ -498,7 +500,7 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         _ => crate::symlib::scaled_key(key, crate::symlib::scale_of(&s.sym).1),
     };
     if s.sym == key {
-        return Ok(());
+        return Ok(Vec::new());
     }
     let old = symbols.get(&s.sym).ok_or_else(|| tr_fmt!("Unknown symbol: {}", s.sym))?;
     let new = symbols.get(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
@@ -517,14 +519,22 @@ pub fn replace_symbol(prj: &mut Project, page: usize, id: u64, key: &str) -> Res
         .collect();
     let pg = &mut prj.pages[page];
     follow_points(pg, &moves);
-    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(()) };
+    let Some(s) = pg.symbols.iter_mut().find(|s| s.id == id) else { return Ok(Vec::new()) };
     s.sym = key;
+    // A further placement has the points of its function, which keeps them.
+    let dropped: Vec<(u32, String)> = match s.is_placement() {
+        true => Vec::new(),
+        false => {
+            let designations: Vec<String> = (new.pins.len()..old.pins.len()).map(|pin| s.point_value(&old, pin, "designation").unwrap_or_default()).collect();
+            s.fit_points(new.pins.len()).into_iter().zip(designations).collect()
+        }
+    };
     s.pins.truncate(new.pins.len());
     s.pins.extend(new.pins.iter().skip(s.pins.len()).map(|pin| pin.label.to_string()));
     s.pin_placements.truncate(new.pins.len());
     s.pin_ends.retain(|pin, _| *pin < new.pins.len());
     drop_misfits(prj, page, id);
-    Ok(())
+    Ok(dropped)
 }
 
 /// Drops what the symbol `id` of page `page` cannot hold of the data of the function it took: PLC channels it lacks, the
@@ -1078,38 +1088,13 @@ fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     crate::plc_hw::next_address(prj, card, input, analog.is_some())
 }
 
-/// Designations of the symbols of `tag` that were there before the paste.
-fn labels_before(prj: &Project, tag: &str, pasted: &BTreeSet<u64>) -> Vec<String> {
-    let mut v: Vec<String> = symbols_with_tag(prj, tag).filter(|s| !pasted.contains(&s.id)).map(|s| s.label.clone()).collect();
-    v.sort_by(|a, b| natural_cmp(a, b));
-    v.dedup();
-    v
-}
-
-/// The order of a strip or plug with pasted items `added` (in their order) after the
-/// ones it had: its stored order with the designations it did not list in the places
-/// they are shown at ([`manual_rank`]).
-fn merged_order(stored: &[String], before: Vec<String>, added: Vec<String>) -> Vec<String> {
-    let mut order = stored.to_vec();
-    order.extend(before.into_iter().filter(|l| !stored.contains(l)));
-    sort_manually(&mut order, stored, |l| l, |a, b| natural_cmp(a, b));
-    order.retain(|l| !added.contains(l));
-    order.extend(added);
-    order
-}
-
 /// Adds the data of a pasted strip: the order and levels of its terminals and its
 /// jumpers under new jumper numbers; spare terminals and accessories only to a new strip.
-fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool, pasted: &BTreeSet<u64>) {
-    let added: Vec<String> = data.order.iter().map(|l| label(l)).collect();
-    let before = labels_before(prj, tag, pasted);
+fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool) {
     let strip = prj.strips.entry(tag.to_string()).or_default();
     if new {
         strip.spares = data.spares;
         strip.manual_accessories = data.manual_accessories;
-    }
-    if !added.is_empty() {
-        strip.order = merged_order(&strip.order, before, added);
     }
     let last = strip.jumpers.values().chain(strip.jumper_kinds.keys()).copied().max().unwrap_or(0);
     let numbers: BTreeSet<u32> = data.jumpers.values().copied().collect();
@@ -1135,16 +1120,11 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
     let to = |tag: &str| pasted.tags.get(tag).cloned().unwrap_or_else(|| mapped(tag));
     for (tag, data) in &clip.strips {
         let to = to(tag);
-        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to), new_ids);
+        paste_strip(prj, &to, data, |l| pasted.label(tag, l), !existing.contains(&to));
     }
-    for (tag, data) in &clip.plugs {
-        let added: Vec<String> = data.order.iter().map(|l| pasted.label(tag, l)).collect();
-        if !added.is_empty() {
-            let to = to(tag);
-            let before = labels_before(prj, &to, new_ids);
-            let plug = prj.plugs.entry(to).or_default();
-            plug.order = merged_order(&plug.order, before, added);
-        }
+    // The pasted terminals and pins come after those there, in the order of the clip.
+    for tag in pasted.tags.keys() {
+        crate::model::terminal_order::order_pasted(prj, &to(tag), new_ids);
     }
     for (tag, card) in &clip.plc_cards {
         let to = to(tag);
@@ -1187,6 +1167,16 @@ pub struct Pasted {
 /// [`paste`], telling which item became which and which tags changed.
 pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     let clip = &*with_main_functions(prj, clip);
+    // An older clip or macro holds the order of its strips and plugs by designation.
+    let upgraded;
+    let clip = if clip.has_legacy_order() {
+        let mut c = clip.clone();
+        c.upgrade_terminal_order(prj);
+        upgraded = c;
+        &upgraded
+    } else {
+        clip
+    };
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
     let b = clip.bounds();

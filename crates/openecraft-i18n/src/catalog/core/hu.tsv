@@ -57,6 +57,11 @@ A section number must not be empty or contain a dot	A szakaszszám nem lehet ür
 A segment of the operation journal cannot be read and stays: {}	A műveletnapló egy szegmense nem olvasható, és megmarad: {}
 A task area is at least 100 mm wide and deep	A látási feladat területe legalább 100 mm széles és mély
 A task area lies between the floor and the ceiling at {} mm	A látási feladat területe a padló és a mennyezet között van, {} mm magasságban
+A text of {} is closer than {} mm to a text of {}	{} egyik szövege {} mm-nél közelebb van {} egyik szövegéhez
+A text of {} is {} mm high, less than the least height of {} mm	{} egyik szövege {} mm magas, kevesebb mint a {} mm-es alsó magassághatár
+A text of {} is {} mm high, less than {} mm	{} egyik szövege {} mm magas, kevesebb mint {} mm
+A text of {} leaves the drawing area	{} egyik szövege kilóg a rajzterületről
+A text of {} runs into the title block	{} egyik szövege belelóg a szövegmezőbe
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Háromfázisú motor mindkét forgásirányban, reteszelt mágneskapcsolókkal: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Csillagban induló és deltában járó háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható kimutatásoldalak
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Közvetlenül bekapcsolt háromfázisú motor: fő- és vezérlőáramkör a motor teljesítményéből méretezve, választható sorkapocsterv, összeköttetéslista, készüléklista és anyagjegyzék
@@ -314,6 +319,7 @@ Circular milling	Körkörös marás
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
 Classroom	Tanterem
 Clear sky	Derült ég
+Clearance between the texts on the pages	Az oldalak szövegei közötti távolság
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	A(z) {} kliensszám ezen az oldalon a(z) {} számítógéphez, a másikon a(z) {} számítógéphez tartozik: a két ág egyikének egy példányában futtatni kell a resolve_client_clash parancsot az egyesítés előtt
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Ennek a munkapéldánynak a(z) {} kliensszámáról lemondtak egy ütközés feloldásakor: nyissa meg újra a projektet
 Clip / snap-on	Bepattintás
@@ -1038,6 +1044,7 @@ Latitude is within ±90° and longitude within ±180°	A szélesség ±90°, a h
 Lead time (days)	Szállítási idő (nap)
 Leakage current	Szivárgási áram
 Leakage line	Szivárgóolaj-vezeték
+Least height of the texts on the pages	Az oldalak szövegeinek alsó magassághatára
 Left door leaf	Bal ajtószárny
 Left door leaf (front view)	Bal ajtószárny (elölnézet)
 Left side panel	Bal oldalfal
@@ -1177,6 +1184,7 @@ Minimum ambient temperature	Minimális környezeti hőmérséklet
 Minimum bending radius	Minimális hajlítási sugár
 Minimum clearance	Minimális távolság
 Minimum conductor cross-section	Minimális vezető-keresztmetszet
+Minimum height of the texts on the pages	Az oldalak szövegeinek legkisebb magassága
 Minimum operating temperature	Minimális üzemi hőmérséklet
 Minute	Perc
 Mirror contacts	Tükörérintkezők
@@ -1266,6 +1274,7 @@ Names building level {}, which the files do not have	A fájlokban nem szereplő 
 Names enclosure {}, which the files do not have	A fájlokban nem szereplő {} szekrényre hivatkozik
 Names panel item {}, which the files do not have	A fájlokban nem szereplő {} szekrényelemre hivatkozik
 Names section {}, which the files do not have	A fájlokban nem szereplő {} szakaszra hivatkozik
+Names snapshot {}, which the files do not have	A fájlokban nem szereplő {} pillanatképre hivatkozik
 Names structure identifier row {}, which the files do not have	A fájlokban nem szereplő {} struktúrajelölő-sorra hivatkozik
 Names {}, which the files do not have	A fájlokban nem szereplő {} elemre hivatkozik
 Net {}	{} hálózat
@@ -1298,6 +1307,7 @@ No pin {} on plug {}	Nincs {} láb a(z) {} csatlakozódugón
 No plugs	Nincsenek csatlakozók
 No reference drawing {} on the page	Nincs {} referenciarajz az oldalon
 No report block at or below {}	Nincs kimutatásblokk a(z) {} szinten vagy alatta
+No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
 No room has luminaires or asks for light	Egyetlen helyiségnek sincs lámpatestje, és egyik sem kér fényt
 No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
@@ -2048,6 +2058,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Egyenesen
 Strain relief	Húzásmentesítő
 Stretched	Nyújtott
 Strip (mm)	Csupaszolás (mm)
+Strip element {}	{}. sorkapocsléc-elem
+Strip elements	Sorkapocsléc-elemek
 Strip {} already has {} spare terminals	A(z) {} sorkapocslécnek már {} tartalék sorkapcsa van
 Stripping from (mm)	Csupaszítás kezdete (mm)
 Stripping to (mm)	Csupaszítás vége (mm)
@@ -2145,6 +2157,7 @@ Terminal of the motor circuit	A motoráramkör sorkapcsa
 Terminal parts	Végződések cikkszámai
 Terminal strip data of {} without terminals	{} sorkapocsléc-adatai sorkapcsok nélkül
 Terminal strip overview	Sorkapocsléc-áttekintés
+Terminal strip {}	{}. sorkapocsléc
 Terminal strips and PLC addresses	Sorkapocslécek és PLC-címek
 Terminal {}	{}. sorkapocs
 Terminal, square (CH)	Sorkapocs, négyzetes (CH)
@@ -2152,6 +2165,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Tessellation quality of imported 3D models	Importált 3D-modellek tesszellációs minősége
 Text file	Szövegfájl
+Text sizes are heights of the capitals (ISO 3098)	A szövegméretek a nagybetűk magasságai (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	További elhelyezések szövegei elvetve, mert a funkcióiknak más szövegük van: {}
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
@@ -2766,6 +2780,7 @@ yellow	sárga
 {} stands outside the plot boundary	{} a telekhatáron kívül áll
 {} symbols, {} wires, {} texts / graphics	{} szimbólum, {} vezeték, {} szöveg / grafika
 {} takes a colour written #rrggbb, not {}	{} #rrggbb formában írt színt fogad el, nem {}
+{} takes a number from {} to {}	A(z) {} számot fogad {} és {} között
 {} takes a whole number from {} to {}	A(z) {} egész számot fogad {} és {} között
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}

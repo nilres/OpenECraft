@@ -81,6 +81,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   braucht (Verbindungsnummern, vorgeplante Verbindungen, weitere Platzierungen oder
   Hilfsfunktionen eines Betriebsmittels, nach den Objekten ihres Befunds akzeptierte Meldungen), das OpenECraft 0.1.6 und älter nicht öffnen
   kann. Ein Projekt, das diese Sitzung selbst zuerst gespeichert hat, wird ohne sie geschrieben.
+  Die Formate nach 11 tragen das Datum ihrer Version: Antworten geben ein gezähltes Format
+  als Zahl und ein datiertes als sein Datum an (`"from": "2026.12.18"`), und sein Original
+  wird als `<file>.format2026.12.18.bak` aufbewahrt.
 - **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
   kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
   Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
@@ -194,7 +197,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   wieder öffnen lassen, auf der zuletzt gezeigten Seite mit den damals offenen Dialogen
   (für sie zählen nur die Ebenen dieses Computers: noch ist kein
   Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
-  oben; weitere des Einstellungsdialogs folgen. `project.active_representation_types` nennt die Darstellungsarten, die das
+  oben; weitere des Einstellungsdialogs folgen. `project.min_text_height_floor`,
+  `project.min_text_height` und `project.text_clearance` sind die Grenzen der Prüfung
+  `readability` in mm (0 bis 20): die kleinste Höhe der Großbuchstaben (1 ohne Wert, darunter
+  ein Fehler), die Mindesthöhe (1,8 ohne Wert, darunter eine Warnung) und der Abstand zwischen
+  den Texten zweier Elemente (0); `check_settings` zeigt sie. `upgrade_text_heights` übernimmt die Textgrößen eines Projekts,
+  das angelegt wurde, bevor sie Höhen der Großbuchstaben waren (`open_project` sagt es). `project.active_representation_types` nennt die Darstellungsarten, die das
   Projekt verwendet, ihre Schlüssel durch Kommas getrennt (`multi_line,single_line`; leer:
   alle): Ein Symbol einer anderen Art lässt sich nicht mit `place_function` oder
   `move_placement` platzieren, und eine Prüfung meldet die schon gezeichneten. Im Browser zählen nur
@@ -626,14 +634,17 @@ Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
 `add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
-nach Position, `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
+nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
+schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das
+Projekt in seine eigene Datei wie *Datei › Speichern*, sobald Sie es erlauben (ein Projekt ohne Datei
+speichern Sie zuerst mit *Speichern unter*), `set_selection` wählt Elemente oder die Funktionen eines Geräts darauf statt der Auswahl aus (nichts: keine),
 `get_selection` und `show_items` sagen und zeigen, was der Benutzer ansieht, und `preview` zeichnet
 die Seite als SVG mit den Optionen `black_white`, `centre_view` (um die Auswahl),
 `invisible_objects` (Ebenen, die nicht gedruckt werden) und `cross_references` (`false` lässt sie
 weg); der Server an einer Projektdatei bietet `preview` auch, mit `page`. Die Werkzeuge, die
-er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, `save_project`, die
+er dem Server an einer Projektdatei überlässt (`new_project`, `open_project`, die
 Werkzeuge `parts_…` und `vault_…` und die, die Dateien lesen), nennen `find_tools` und
-`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet und gespeichert. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
+`describe_tool` mit dem Grund: Das Projekt wird im Editor geöffnet. `mcp --attach` gibt die Nachrichten eines Agenten, der ein
 Programm startet (Claude Desktop), an den Editor weiter; `OPENECRAFT_EDITOR_URL` und
 `OPENECRAFT_EDITOR_TOKEN` können seine Optionen ersetzen.
 

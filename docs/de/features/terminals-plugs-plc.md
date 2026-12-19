@@ -109,6 +109,15 @@ oder eine Zwillingsaderendhülse). Das Symbol *Klemme mit vier Anschlusspunkten*
 Klemmstellen auf jeder Seite: an jeder ein Leiter, der Klemmenplan nennt beide Leiter
 einer Seite.
 
+**Dieselbe Leitungsnummer auf beiden Seiten** (Leistenfenster, `set_strip same_number=true`):
+die Klemmen der Leiste sind Durchgangsklemmen für die Leitungsnummern. Beim Nummerieren der
+Verbindungen erhalten die Leitungen auf beiden Seiten einer Klemme eine Nummer, die der
+ersten von ihnen; eine von Hand gesetzte Nummer einer Seite übernehmen die anderen. Mit
+*Eine Nummer je Leitung (zwischen zwei Anschlüssen)* behält eine Seite, die zu einer
+weiteren Leitung weitergeführt wird, ihre eigenen Nummern. Die Prüfung *Kabel und
+Leitungsnummern* warnt, wenn die Seiten verschiedene Nummern tragen, etwa nachdem die
+Option eingeschaltet und bevor die Verbindungen neu nummeriert wurden.
+
 **Anschlussbezeichnungen** einer Klemme (z. B. `a` / `b`, `a` … `d` an der Klemme mit
 vier Anschlusspunkten) werden in *Eigenschaften › Anschlusspunkte* eingetragen und an den
 Enden ihrer Zuleitungen gezeichnet, platziert wie die anderer Symbole; Berichte und
@@ -123,7 +132,9 @@ Kennzeichen = Stecker (`-X10`),
 Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
-Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
+Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
+nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
+der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
 Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins

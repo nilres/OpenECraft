@@ -147,7 +147,7 @@ fn a_project_of_a_newer_format_is_not_opened() {
         assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
     };
     let prj = demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {newer},"), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {},", NEWEST_FORMAT.number()), &format!("\"format\": {},", newer.number()), 1);
     refused(open_project("plant.oec", text.as_bytes()).err());
     // A project folder on disk.
     let dir = temp_dir("io-newer");
@@ -228,9 +228,9 @@ fn a_folder_opened_in_the_browser_is_saved_back_file_by_file() {
     assert!(!folder_changed("plant/", &changed).contains("plant/pages"), "names below the project folder");
     assert_eq!(folder_changed("plant/", &["plant/.oecp-save".into()]), folder::save_stopped());
     // A project file is written whole, an archive as an archive.
-    let file = WebTarget::File { handle, archive: false, format: 8 };
+    let file = WebTarget::File { handle, archive: false, format: 8.into() };
     assert!(matches!(file.write(&edited, || Ok(Vec::new())).unwrap(), (Write::File(bytes), None) if bytes == edited.to_json().into_bytes()));
-    let archive = WebTarget::File { handle, archive: true, format: 8 };
+    let archive = WebTarget::File { handle, archive: true, format: 8.into() };
     assert!(matches!(archive.write(&edited, || Ok(b"PK".to_vec())).unwrap(), (Write::File(bytes), None) if bytes == b"PK"));
 }
 
@@ -250,7 +250,7 @@ fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
     use openecraft_core::model::NEWEST_FORMAT;
     let dir = temp_dir("io-save-newer");
     let file = dir.join("plant.oec");
-    let newer = demo_project().to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let newer = demo_project().to_json().replacen(&format!("\"format\": {},", NEWEST_FORMAT.number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     std::fs::write(&file, &newer).unwrap();
     let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None, None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");

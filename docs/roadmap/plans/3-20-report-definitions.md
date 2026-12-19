@@ -151,6 +151,22 @@ Each PR moves its reports, proves them equal by decision 5, deletes their old fu
 `reads_everything.txt`, and adds no new text unless a definition's title changes. A report that turns out not to fit
 the formats moves to PR 8, and the PR says why.
 
+PR 6 moved the terminal strip overview and the terminal line-up (roots `terminal_strip` and `strip_element`). Eight
+of its reports move to PR 8 and keep their functions:
+
+- Slower than twice their functions as definitions (debug build, `bench_project(400)` and the examples), and the
+  more so the more rows they have: panel legend (3.6× at 1,250 rows), hose configuration (about 5× also at 43 rows),
+  copper bars (2.1× at 600 rows, at the limit). The two moved reports are 2× to 4× on the small examples, where the
+  run of a definition costs more than its rows, but 1.1× to 1.25× at 96 to 384 rows. To measure again in a release
+  build before PR 8.
+- Not expressible by the evaluator: the table of contents (its level columns follow the structure settings, also when
+  they are empty), the cable totals and the installation circuits (a total row that says `Total` in a column without an
+  aggregate; lengths with `+ ?` or `~` for those without a known one), the harness data (a summary row per harness) and
+  the fluid device groups (a heading row per group before its members).
+
+All but the harness data and the installation circuits (they read the whole analysis: harness ends, 3D routing) now
+declare their reads.
+
 ## Order and parallelism
 
 - PR 1a first, then PR 1b. PR 2 and PR 3 can run in parallel after PR 1b.
@@ -164,7 +180,9 @@ the formats moves to PR 8, and the PR says why.
 
 - **Formats too slow for large reports.** The bill of materials evaluates formats for every part of 2,000 pages.
   The compiled formats of 2.7 PR 3 and the benchmark `cargo bench -p openecraft-analysis --bench reads` decide
-  this. A definition slower than twice its function stays a code step until the evaluator is fast enough.
+  this. A definition slower than twice its function stays a code step until the evaluator is fast enough. The
+  ratio counts on a large project (PR 4: marking on 2,000 pages); on the small examples the fixed cost of a run
+  outweighs the rows and does not decide.
 - **Cell differences hidden in today's code:** rounding, unit display, sort order of equal keys. The equality test
   shows them. The fix goes into the evaluator only when it is a general rule; otherwise into the definition.
 - **Root kinds without an `Object`:** terminals, PLC points, connections, wires and hoses. Terminals and PLC points

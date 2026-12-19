@@ -54,6 +54,26 @@ fn the_lines_after_the_folded_number_are_replayed_in_their_order() {
     assert_eq!(drop_replayed(&*fs, dir, &replayed.segments, 5), 1, "a segment with a later line stays");
     assert_eq!(drop_replayed(&*fs, dir, &replayed.segments, 6), 1);
     assert!(super::pending(&*fs, dir).unwrap().is_empty());
+    // Their lines are kept in the history of their session.
+    let history = crate::store::journal_history::read(&*fs, dir);
+    assert_eq!(history.iter().flat_map(|s| s.lines.iter().map(|l| l.seq)).max(), Some(6));
+    assert!(history.iter().all(|s| s.lines.iter().all(|l| l.session == "a1b2")));
+}
+
+#[test]
+fn discarded_segments_go_but_those_of_other_clients_and_folded_lines_stay() {
+    let (fs, manifest, prj) = folder();
+    let dir = manifest.parent().unwrap();
+    let (page, name) = (prj.pages[0].id, prj.pages[0].name.clone());
+    journal::write_seq(&*fs, dir, 4).unwrap();
+    write_segment(&fs, dir, "1-2026-12-03-a1b2.jsonl", &rename(5, page, &name, "B"));
+    write_segment(&fs, dir, "1-2026-12-03-a1b2-1.jsonl", &(rename(4, page, "x", "y") + &rename(6, page, "B", "C")));
+    write_segment(&fs, dir, "2-2026-12-03-c3d4.jsonl", &rename(7, page, &name, "Theirs"));
+    write_segment(&fs, dir, "1-2026-12-03-e5f6.jsonl", &rename(8, page, "C", "D"));
+    let names = ["1-2026-12-03-a1b2.jsonl", "1-2026-12-03-a1b2-1.jsonl", "2-2026-12-03-c3d4.jsonl"].map(String::from);
+    assert_eq!(discard_replayed(&*fs, dir, &names, 1), 1);
+    let left: Vec<String> = journal::segments(&*fs, dir).unwrap().segments.into_iter().map(|s| s.name).collect();
+    assert_eq!(left, ["1-2026-12-03-a1b2-1.jsonl", "1-2026-12-03-e5f6.jsonl", "2-2026-12-03-c3d4.jsonl"], "a folded line, a segment not replayed and another client");
 }
 
 #[test]

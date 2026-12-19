@@ -14,10 +14,10 @@ const SYMBOL: f32 = 2.4;
 /// Width of a column of the legend of the circuits at its text height of 2.2 mm.
 const LEGEND: f32 = 62.0;
 
-/// Text height in mm on the page of a font size in pt as printed (the exports print a
-/// text of height `h` mm at `h × 1.25` mm em size).
+/// Text height in mm on the page of a font size in pt as printed: the capitals of an em of
+/// the reference font ([`crate::text_height`]).
 pub fn pt_to_mm(pt: f32) -> f32 {
-    pt.max(1.0) * 25.4 / 72.0 / 1.25
+    pt.max(1.0) * 25.4 / 72.0 * crate::text_height::HELVETICA_CAP
 }
 const THIN: f32 = 0.18;
 /// Least thickness of a wall on the page (mm).

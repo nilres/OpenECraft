@@ -142,6 +142,14 @@ pièce.
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
   articles manquants dans le projet).
+- **Sélection d'appareil en ligne de commande / MCP :** `select_part` fait d'un article
+  l'article principal d'un appareil et associe ses modèles de fonction aux fonctions
+  placées : une fonction garde le modèle de ses désignations de points de connexion,
+  les autres prennent le modèle suivant de leur type et ses désignations. La commande
+  liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
+  qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
+  ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
+  désignations propres sont listées avec les désignations qu'elles avaient.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 
@@ -182,7 +190,10 @@ pièce.
 - **EDZ** (archives de l'EPLAN Data Portal, 7-Zip ou ZIP comme ABB les publie) : le XML d'articles qu'elles
   contiennent est lu comme ci-dessus, avec les distances, la puissance dissipée et le
   lien vers la fiche technique. Les macros de fenêtre 2D incorporées deviennent des
-  symboles du projet. L'image du produit est conservée avec l'article sous forme de petit
+  symboles du projet. Une macro est reconnue à son contenu, quelle que soit son extension
+  (`.ema`, ou `.ems` comme EPLAN 2025 enregistre celles du Data Portal) ; un fichier de
+  macro de l'article qui n'est pas une macro de fenêtre lisible par cette version est
+  signalé comme tel. L'image du produit est conservée avec l'article sous forme de petit
   JPEG (192 px au plus) et montrée dans les détails de l'article avec ses données de
   montage (montage, trous, découpe, distances) et les fils que ses points de connexion
   acceptent.
@@ -242,7 +253,7 @@ pièce.
 
 Ouvrez **Importer des articles** et sélectionnez l'EDZ ou le XML d'article du fabricant ; une boîte de dialogue annonce le résultat : pour chaque article, ce qu'il a reçu (modèles de fonction, points de connexion, plan de perçage, image, vue de face 2D, modèle 3D, les représentations de sa macro EPLAN) et ce qui n'a pas pu être lu, et **Afficher dans la gestion des articles** y ouvre l'article. Si l'import échoue, la boîte de dialogue en donne la raison ; **Signaler un bogue…** ouvre alors le rapport de bogue, rempli avec ce que l'import sait du fichier (aussi quand l'import a laissé quelque chose de côté). Sur le bureau, le XML d'article peut charger un EMA associé depuis le même répertoire. Sous **Centre d'insertion › Appareils**, cherchez l'article, sélectionnez-le, puis sélectionnez la variante avant de le placer. Chaque ligne a un aperçu et liste les propriétés ou les références de bibliothèque non résolues. Un EMA isolé peut aussi être ouvert avec **Importer une bibliothèque de symboles**. Les fenêtres à plusieurs appareils explicitement repérés peuvent être placées comme macros natives.
 
-Le décodeur lit les macros de fenêtre PXF, les blocs de dessin incorporés, les transformations affines, les graphiques vectoriels de base, le texte et certains champs de propriétés. Ses correspondances SPECIAL intégrées couvrent les contacts d'API et d'appareil 13, 17 et 20, les formes de contact de connecteur et de bus 34, 35 et 37, la forme bilatérale 22 avec une désignation commune, et la forme de vue d'ensemble 40. Ces formes utilisent les dessins de contacts de la vue d'ensemble des symboles IEC d'EPLAN de 2007, p. 1–2. Les points de connexion physiques XYZ continuent d'appartenir au modèle de l'armoire.
+Le décodeur lit les macros de fenêtre PXF, les blocs de dessin incorporés, les transformations affines, les graphiques vectoriels de base, le texte, les images incorporées (jusqu'à 1 Mo chacune) et certains champs de propriétés. Ses correspondances SPECIAL intégrées couvrent les contacts d'API et d'appareil 13, 17 et 20, les formes de contact de connecteur et de bus 34, 35 et 37, la forme bilatérale 22 avec une désignation commune, et la forme de vue d'ensemble 40. Ces formes utilisent les dessins de contacts de la vue d'ensemble des symboles IEC d'EPLAN de 2007, p. 1–2. Les points de connexion d'appareil 391 et 392 des macros plus récentes (Festo, EPLAN 2025), absents de cette vue d'ensemble, sont des connexions simples dessinées comme la forme 17. Les points de connexion physiques XYZ continuent d'appartenir au modèle de l'armoire.
 
 Les symboles de liaison d'une macro de fenêtre deviennent des objets natifs : les nœuds en T (SPECIAL 64, 67 et 72), les angles (70) et les doubles dérivations (69) deviennent des jonctions en T, des coins et des croisements, les points d'interruption (8) le symbole de point d'interruption avec leur nom, tourné vers le point de connexion aligné avec lui, les points de définition de liaison sans graphisme (45) des points de définition de liaison, et les cadres de structure (2) des cadres de structure avec leur rectangle et leurs aspects. Les bras d'un symbole de liaison sont les directions des points de connexion de sa définition `user:eplan-lib:SPECIAL:NUMBER:VARIANT` (d'un export de projet), tournées avec le placement ; leur ordre donne la source et les deux cibles d'une jonction en T. Sans cette définition, un symbole de liaison reste un placement non résolu. Une macro avec de tels objets est une macro de fenêtre, même avec un seul appareil, et son insertion trace les liaisons automatiques entre ses objets, si bien que ses fils apparaissent ; ils appartiennent à sa boîte de macro, si bien que la mise à jour de la boîte les retrace et que son enregistrement dans la bibliothèque les conserve. Avec *Connexion auto*, l'éditeur relie aussi les points de connexion encore libres au reste de la page.
 

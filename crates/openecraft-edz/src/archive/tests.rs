@@ -287,3 +287,59 @@ fn abb_comfortline_archives_merge_into_the_shipped_catalog() {
     let rails: Vec<f32> = prj.layout.enclosures[0].items.iter().filter(|i| i.mounted_on == id).map(|i| i.center().y).collect();
     assert_eq!(rails, [150.0, 275.0, 400.0, 525.0, 650.0, 775.0, 900.0]);
 }
+
+const FESTO_MANIFEST: &str = r#"<manifest version="2.0"><packages>
+ <package type="part" key="FES.8143163" name="FES.8143163"><items>
+  <item type="partxml" name="part" locator="FES.8143163.part.xml"/>
+  <item type="macro" name="groupsymbolmacro" locator="Festo\CMMT-AS-C2-3A-MP-S1.ems"/>
+ </items></package>
+</packages></manifest>"#;
+
+const FESTO_PART: &str = r#"<partsmanagement><part P_ARTICLE_PARTNR="FES.8143163" P_ARTICLE_TYPENR="CMMT-AS-C2-3A-MP-S1" P_ARTICLE_MANUFACTURER="FES"
+ P_ARTICLE_GROUPSYMBOLMACRO="$(MD_MACROS)\Festo\CMMT-AS-C2-3A-MP-S1.ems">
+ <variant P_ARTICLE_VARIANT="1"><functiontemplate connectionDesignation="1" functiondefcategory="300" functiondefgroup="1" functiondefid="1" pos="1" terminalNr="X9A"/></variant>
+</part></partsmanagement>"#;
+
+/// A window macro saved as `.ems`, as EPLAN 2025 names those of the Data Portal.
+const FESTO_MACRO: &str = r#"<?xml version="1.0" encoding="utf-8"?>
+<EplanPxfRoot Name="CMMT-AS-C2-3A-MP-S1" Type="WindowMacro" Version="2025.0.23616">
+ <MacroVariant MacroFuncType="1" VariantId="0" ReferencePoint="0/0/0">
+  <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+   <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="1" A185="1" A194="X9A"><S61x183 A1061="1"/></O17>
+  </O26></O4>
+ </MacroVariant>
+</EplanPxfRoot>"#;
+
+fn festo(macro_source: &[u8]) -> Vec<u8> {
+    archive(&[
+        ("manifest.xml", FESTO_MANIFEST.as_bytes()),
+        ("items/partxml/FES.8143163.part.xml", FESTO_PART.as_bytes()),
+        ("items/macro/Festo/CMMT-AS-C2-3A-MP-S1.ems", macro_source),
+    ])
+}
+
+fn part_facts(part: &Part) -> crate::report::PartFacts {
+    crate::report::PartFacts::of(part, crate::report::Kind::Edz, &(Box::new(|_: &Part| None) as openecraft_core::symlib::FrontViews))
+}
+
+#[test]
+fn a_window_macro_named_ems_gives_the_representations() {
+    let edz = read(&festo(FESTO_MACRO.as_bytes())).unwrap();
+    let part = &edz.parts[0];
+    assert!(part.eplan_variants.iter().any(|v| v["function_type"] == 1 && v["symbol"].is_object()), "{:?}", part.eplan_variants);
+    assert!(part.eplan_variants.iter().all(|v| v["error"].is_null()), "{:?}", part.eplan_variants);
+    let facts = part_facts(part);
+    assert!(facts.problems.is_empty(), "{:?}", facts.problems);
+}
+
+#[test]
+fn a_macro_item_that_is_no_window_macro_is_reported_as_unreadable() {
+    let part = read(&festo(b"\x00\x01binary macro")).unwrap().parts.remove(0);
+    let facts = part_facts(&part);
+    assert_eq!(facts.problems, [crate::report::Problem::MacroUnreadable("CMMT-AS-C2-3A-MP-S1.ems".into())]);
+    // A part whose macro is not in the archive still says that.
+    let bytes = archive(&[("manifest.xml", FESTO_MANIFEST.as_bytes()), ("items/partxml/FES.8143163.part.xml", FESTO_PART.as_bytes())]);
+    let part = read(&bytes).unwrap().parts.remove(0);
+    let facts = part_facts(&part);
+    assert_eq!(facts.problems, [crate::report::Problem::MacroMissing("CMMT-AS-C2-3A-MP-S1.ems".into())]);
+}

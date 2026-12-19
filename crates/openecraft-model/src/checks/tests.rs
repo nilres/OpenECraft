@@ -120,7 +120,7 @@ fn a_message_accepted_by_the_key_of_its_objects_is_written_in_format_11() {
     assert!(prj.check_settings.accepted[1].keyed);
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
     let json = prj.to_json();
-    assert!(json.contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
+    assert!(json.contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT.number())));
     let back = Project::from_json(&json).unwrap();
     assert_eq!(back.check_settings.accepted, prj.check_settings.accepted);
     assert_eq!(back.file_format(), crate::model::NEWEST_FORMAT);

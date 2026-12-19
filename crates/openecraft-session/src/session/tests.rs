@@ -2894,7 +2894,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     // Accepting a message that points at a place, and a text added: the places change.
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false, content: String::new() });
         p.pages[0].texts.push(Default::default());
     });
     s.refresh(&plugins, false);
@@ -2933,7 +2933,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     opened(&mut s, &plugins);
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false, content: String::new() });
     });
     s.refresh(&plugins, false);
     assert!(s.issues_current() && s.stale_accepted().is_some_and(|v| v.is_empty()));
@@ -3228,6 +3228,12 @@ fn a_commit_goes_to_the_journal_at_once_and_to_the_files_after_the_idle_time() {
     assert!(journaled(&manifest).is_empty(), "the folded lines are dropped");
     let dir = manifest.parent().unwrap();
     assert_eq!(openecraft_core::store::journal::last_seq(&openecraft_core::fsys::Native, dir).unwrap(), 3, "with their number kept");
+    // … and kept in the history, in the segment of this session.
+    let history = openecraft_core::store::journal_history::read(&openecraft_core::fsys::Native, dir);
+    let session = s.journal.as_ref().unwrap().session().to_string();
+    assert!(history.len() == 1 && history[0].name.ends_with(&format!("-{session}.jsonl")), "{history:?}");
+    assert_eq!(history[0].lines.iter().map(|l| l.command.as_str()).collect::<Vec<_>>(), ["rename", "undo", "redo"]);
+    assert!(openecraft_core::store::journal_history::check(&openecraft_core::fsys::Native, dir).is_empty());
 }
 
 #[test]
@@ -4507,4 +4513,120 @@ fn a_folder_is_raised_to_the_newest_format_only_once_agreed() {
     assert!(!s.dirty());
     assert_eq!((on_disk(), s.raised_from()), (Some(NEWEST_FORMAT), None));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Changes that wait for the newest file format and were discarded are not replayed on the next
+/// open, nor those of an ended run of this client; those of another client are.
+#[test]
+fn discarded_changes_that_wait_for_the_newest_format_do_not_come_back() {
+    use openecraft_core::model::{SymbolInst, FORMAT};
+    let dir = std::env::temp_dir().join(format!("openecraft-session-discard-raise-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("plant").join("plant.oecproj");
+    ProjectFolderStore::create(&manifest, &Project::default()).unwrap();
+    let killed = || {
+        let mut s = open_folder(&manifest);
+        s.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+        s.commit(true);
+        assert!(s.dirty() && s.raise.held);
+        kill(s);
+    };
+    let discarded = || {
+        let mut s = open_folder(&manifest);
+        assert_eq!(s.prj.pages[0].symbols.len(), 2, "replayed");
+        s.prj.test_edit().info.name = "Discarded".into();
+        s.commit(true);
+        assert!(s.dirty() && s.raise.held);
+        s.discard_unfolded();
+    };
+    killed();
+    discarded();
+    assert!(journaled(&manifest).is_empty());
+    let mut s = open_folder(&manifest);
+    s.commit(true);
+    assert!(s.prj.pages[0].symbols.is_empty() && s.prj.info.name != "Discarded" && !s.dirty());
+    assert_eq!(layout::format_on_disk(&openecraft_core::fsys::Native, &manifest), Some(FORMAT));
+    drop(s);
+    // The same lines of another client stay.
+    killed();
+    let journal = manifest.parent().unwrap().join("journal");
+    let segment = std::fs::read_dir(&journal).unwrap().flatten().map(|e| e.file_name().into_string().unwrap()).find(|n| n.ends_with(".jsonl")).unwrap();
+    std::fs::rename(journal.join(&segment), journal.join(format!("9-{}", segment.split_once('-').unwrap().1))).unwrap();
+    discarded();
+    assert_eq!(journaled(&manifest).len(), 1);
+    let s = open_folder(&manifest);
+    assert!(s.prj.pages[0].symbols.len() == 2 && s.prj.info.name != "Discarded");
+    drop(s);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn discarded_changes_of_a_failed_fold_do_not_come_back() {
+    let (dir, manifest) = project_folder("discard-failed");
+    let before = stored_name(&manifest);
+    let kept = std::fs::read(&manifest).unwrap();
+    let failed = || {
+        let mut s = open_folder(&manifest);
+        // The manifest cannot be opened: the write fails.
+        std::fs::remove_file(&manifest).unwrap();
+        s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.info.name = "Discarded".into());
+        assert!(s.dirty() && s.take_save_error().is_some());
+        std::fs::write(&manifest, &kept).unwrap();
+        s.discard_unfolded();
+        assert!(!s.fold_committed() && s.fold_due_in().is_none(), "not tried again");
+        s
+    };
+    drop(failed());
+    assert!(journaled(&manifest).is_empty());
+    // The same folder opened again.
+    let mut s = failed();
+    s.replace(ProjectFolder::open(&manifest).unwrap().load().unwrap().project, Some(manifest.display().to_string()), None);
+    assert_eq!(s.prj.info.name, before);
+    assert!(journaled(&manifest).is_empty() && stored_name(&manifest) == before);
+    drop(s);
+    // The user goes on after all: the next edit keeps them.
+    let mut s = failed();
+    rename_page(&mut s, 0, "Kept");
+    assert!(!s.dirty());
+    drop(s);
+    assert_eq!((stored_name(&manifest).as_str(), stored_page_name(&manifest, 0).as_str()), ("Discarded", "Kept"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Roadmap 2.43: a library symbol edited in the session fits its placed symbols at the commit, so a pin removed
+/// and added again gets a new connection point, not the dropped one with its values; undo takes both back.
+#[test]
+fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
+    use openecraft_core::engine::{FieldValue, TypedOp};
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symlib::{UserPin, UserSymbol};
+    let symbol = |labels: &[&str]| UserSymbol {
+        key: "user:box".into(),
+        name: "Box".into(),
+        pins: labels.iter().enumerate().map(|(i, l)| UserPin { pos: openecraft_core::geom::p(0.0, i as f32 * 4.0), label: l.to_string(), internal: false }).collect(),
+        ..Default::default()
+    };
+    let mut prj = Project::default();
+    prj.symbols.push(symbol(&["1", "2", "3"]));
+    let mut placed = SymbolInst { id: 10, sym: "user:box".into(), pins: vec!["1".into(), "2".into(), "3".into()], ..Default::default() };
+    placed.set_point_value(2, "direction", "out").unwrap();
+    prj.pages[0].symbols.push(placed);
+    let mut s = Session::new(prj, None);
+    let edit = |s: &mut Session, labels: &[&str]| {
+        let mut symbols = s.prj.symbols.clone();
+        symbols[0] = symbol(labels);
+        let op = TypedOp::set_field(FieldValue::symbols(s.prj.symbols.clone()), FieldValue::symbols(symbols));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+        s.commit(true);
+    };
+    edit(&mut s, &["1", "2"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_max, placed.point_values.len()), (2, 3, 0), "the third point is dropped with its value");
+    edit(&mut s, &["1", "2", "3"]);
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.pins.len(), placed.point_id(2), placed.point_values.len()), (3, 4, 0), "a new point");
+    s.undo();
+    s.undo();
+    let placed = &s.prj.pages[0].symbols[0];
+    assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
 }

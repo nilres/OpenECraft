@@ -57,6 +57,11 @@ A section number must not be empty or contain a dot	Um número de seção não p
 A segment of the operation journal cannot be read and stays: {}	Um segmento do diário de operações não pode ser lido e é mantido: {}
 A task area is at least 100 mm wide and deep	Uma área de tarefa tem pelo menos 100 mm de largura e profundidade
 A task area lies between the floor and the ceiling at {} mm	Uma área de tarefa fica entre o piso e o teto, a {} mm
+A text of {} is closer than {} mm to a text of {}	Um texto de {} está a menos de {} mm de um texto de {}
+A text of {} is {} mm high, less than the least height of {} mm	Um texto de {} tem {} mm de altura, menos que a menor altura de {} mm
+A text of {} is {} mm high, less than {} mm	Um texto de {} tem {} mm de altura, menos de {} mm
+A text of {} leaves the drawing area	Um texto de {} sai da área de desenho
+A text of {} runs into the title block	Um texto de {} invade o selo
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Um motor trifásico nos dois sentidos de rotação com contatores intertravados: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Um motor trifásico com partida em estrela e funcionamento em triângulo: circuito de potência e de comando dimensionados a partir da potência do motor, páginas de relatório opcionais
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Um motor trifásico com partida direta: circuito de potência e de comando dimensionados a partir da potência do motor, diagrama de bornes, lista de conexões, lista de dispositivos e lista de materiais opcionais
@@ -314,6 +319,7 @@ Circular milling	Fresamento circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classes da edição de 2019 segundo a função inerente: -KF1 relé, -QA1 contator, -SJ1 botão
 Classroom	Sala de aula
 Clear sky	Céu limpo
+Clearance between the texts on the pages	Folga entre os textos nas páginas
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	O número de cliente {} está registrado para o computador {} deste lado e para o computador {} do outro: uma cópia de um desses dois ramos deve executar resolve_client_clash antes da mesclagem
 Client number {} of this working copy was given up when a clash was resolved: open the project again	O número de cliente {} desta cópia de trabalho foi abandonado ao resolver uma colisão: abra o projeto novamente
 Clip / snap-on	Clipe / encaixe
@@ -1038,6 +1044,7 @@ Latitude is within ±90° and longitude within ±180°	A latitude fica dentro de
 Lead time (days)	Prazo de entrega (dias)
 Leakage current	Corrente de fuga
 Leakage line	Linha de dreno
+Least height of the texts on the pages	Menor altura dos textos nas páginas
 Left door leaf	Folha esquerda da porta
 Left door leaf (front view)	Folha esquerda da porta (vista frontal)
 Left side panel	Painel lateral esquerdo
@@ -1177,6 +1184,7 @@ Minimum ambient temperature	Temperatura ambiente mínima
 Minimum bending radius	Raio de curvatura mínimo
 Minimum clearance	Distância mínima
 Minimum conductor cross-section	Seção transversal mínima do condutor
+Minimum height of the texts on the pages	Altura mínima dos textos nas páginas
 Minimum operating temperature	Temperatura de operação mínima
 Minute	Minuto
 Mirror contacts	Contatos espelho
@@ -1266,6 +1274,7 @@ Names building level {}, which the files do not have	Nomeia o pavimento {}, que 
 Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
 Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
 Names section {}, which the files do not have	Nomeia a seção {}, que os arquivos não têm
+Names snapshot {}, which the files do not have	Nomeia o snapshot {}, que os arquivos não têm
 Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
 Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Net {}	Rede {}
@@ -1298,6 +1307,7 @@ No pin {} on plug {}	Nenhum pino {} no plugue {}
 No plugs	Sem conectores
 No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No report block at or below {}	Nenhum bloco de relatório em ou abaixo de {}
+No revision style with the ID {}	Nenhum estilo de revisão com o ID {}
 No room has luminaires or asks for light	Nenhuma sala tem luminárias ou exige luz
 No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
@@ -2048,6 +2058,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Em linha 
 Strain relief	Alívio de tração
 Stretched	Esticado
 Strip (mm)	Decapagem (mm)
+Strip element {}	Elemento da régua de bornes {}
+Strip elements	Elementos da régua de bornes
 Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
@@ -2145,6 +2157,7 @@ Terminal of the motor circuit	Borne do circuito do motor
 Terminal parts	Peças das pontas
 Terminal strip data of {} without terminals	Dados de régua de bornes de {} sem bornes
 Terminal strip overview	Visão geral de réguas de bornes
+Terminal strip {}	Régua de bornes {}
 Terminal strips and PLC addresses	Réguas de bornes e endereços de CLP
 Terminal {}	Borne {}
 Terminal, square (CH)	Borne, quadrado (CH)
@@ -2152,6 +2165,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Tessellation quality of imported 3D models	Qualidade de tesselação dos modelos 3D importados
 Text file	Arquivo de texto
+Text sizes are heights of the capitals (ISO 3098)	Os tamanhos dos textos são alturas das maiúsculas (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textos de posicionamentos adicionais descartados, pois suas funções têm outros: {}
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
@@ -2766,6 +2780,7 @@ yellow	amarelo
 {} stands outside the plot boundary	{} está fora do limite do terreno
 {} symbols, {} wires, {} texts / graphics	{} símbolos, {} fios, {} textos / gráficos
 {} takes a colour written #rrggbb, not {}	{} aceita uma cor escrita #rrggbb, não {}
+{} takes a number from {} to {}	{} aceita um número de {} a {}
 {} takes a whole number from {} to {}	{} aceita um número inteiro de {} a {}
 {} takes {} values	{} aceita {} valores
 {} texts are not translated into {}	{} textos não estão traduzidos para {}

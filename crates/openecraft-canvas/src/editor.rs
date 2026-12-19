@@ -34,6 +34,8 @@ use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
 mod views;
+mod text_frame;
+pub use text_frame::TextFrame;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Tool {
@@ -443,12 +445,15 @@ impl Draw for EguiDraw<'_> {
     }
 
     fn styled_text(&mut self, pos: P, text: &str, st: &TextStyle, ink: Ink) {
-        let px = st.size * self.zoom * 1.25;
+        use openecraft_core::text_height::{em, HACK_CAP, UBUNTU_LIGHT_CAP};
+        let mono = st.font == openecraft_core::model::PropFont::Mono;
+        // egui's fonts: capitals as high as the size, as in the exports.
+        let px = em(st.size, if mono { HACK_CAP } else { UBUNTU_LIGHT_CAP }) * self.zoom;
         if px < 3.0 || text.is_empty() {
             return;
         }
         let color = self.color(ink);
-        let family = if st.font == openecraft_core::model::PropFont::Mono { FontId::monospace(px) } else { FontId::proportional(px) };
+        let family = if mono { FontId::monospace(px) } else { FontId::proportional(px) };
         let galley = self.painter.layout_no_wrap(text.to_string(), family, color);
         let size = vec2(galley.size().x * st.width, galley.size().y);
         // Top left corner of the text relative to its anchor, before the rotation.
@@ -795,6 +800,8 @@ pub struct Editor {
     pub coords: crate::coords::Coords,
     /// The keyboard cursor: the arrow keys move it, Enter clicks there.
     pub key_cursor: crate::key_cursor::KeyCursor,
+    /// The free text edited in place on the page (#1149), opened by a double-click on it.
+    pub text_frame: Option<TextFrame>,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -933,6 +940,7 @@ impl Default for Editor {
             linked: BTreeSet::new(),
             coords: crate::coords::Coords::default(),
             key_cursor: crate::key_cursor::KeyCursor::default(),
+            text_frame: None,
         }
     }
 }
@@ -1180,7 +1188,7 @@ impl Editor {
 
     /// True while a multi-click operation (wire, rectangle) is in progress.
     pub fn busy(&self) -> bool {
-        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None)
+        self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None) || self.text_frame.is_some()
     }
 
     /// What Esc cancels first, on the page and in the coordinate window: picking the base
@@ -1204,6 +1212,7 @@ impl Editor {
         self.pts.clear();
         self.drag = Drag::None;
         self.coords.picking_base = false;
+        self.text_frame = None;
     }
 
     /// Another page is shown: the operation in progress, the selection and the keyboard
@@ -1726,7 +1735,7 @@ impl Editor {
         self.core_labels = render::core_labels_with_index(prj, idx, page_i);
         self.core_label_page = Some(prj.pages[page_i].id);
         self.core_label_hits = self.core_labels.iter().map(|l| {
-            let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(render::SMALL_SIZE * self.zoom * 1.25), Color32::WHITE);
+            let galley = ui.painter().layout_no_wrap(l.text.clone(), FontId::proportional(openecraft_core::text_height::em(render::SMALL_SIZE, openecraft_core::text_height::UBUNTU_LIGHT_CAP) * self.zoom), Color32::WHITE);
             let size = galley.size() / self.zoom;
             let dx = match l.anchor { Anchor::Left => 0., Anchor::Center => -size.x / 2., Anchor::Right => -size.x };
             let dy = match l.v { VAnchor::Top => 0., VAnchor::Middle => -size.y / 2., VAnchor::Bottom => -size.y };
@@ -2106,6 +2115,12 @@ impl Editor {
             }
             None => String::new(),
         };
+        // Drawn last: over the page, and the pointer reaches it before the canvas.
+        if editable {
+            self.text_frame_ui(ui, prj, page_i, rect);
+        } else {
+            self.text_frame = None;
+        }
         out
     }
 
@@ -3196,15 +3211,19 @@ impl Editor {
             }
         }
         if self.gestures.double_clicked(MouseAction::OpenProperties, resp, mods) {
-            self.double_click(prj, idx, page_i, world, out);
+            self.double_click(prj, idx, page_i, world, editable, out);
         }
     }
 
-    /// A double-click on a cross reference follows it, like the key that opens links;
-    /// on the selection it opens its properties.
-    fn double_click(&self, prj: &Project, idx: &Index, page_i: usize, world: Option<P>, out: &mut CanvasOutput) {
+    /// A double-click on a cross reference follows it, like the key that opens links; on a
+    /// free text of a page that can be changed it edits the text in place (#1149); on the
+    /// selection it opens its properties.
+    fn double_click(&mut self, prj: &Project, idx: &Index, page_i: usize, world: Option<P>, editable: bool, out: &mut CanvasOutput) {
+        let text = world.and_then(|w| self.hit_for_action(prj, page_i, w)).filter(|id| editable && prj.pages[page_i].texts.iter().any(|t| t.id == *id));
         if let Some(target) = world.and_then(|w| self.link_at(prj, idx, page_i, w)) {
             out.goto = Some(target);
+        } else if let Some(id) = text {
+            self.edit_text_in_place(prj, page_i, id);
         } else if !self.selection.is_empty() {
             out.open_properties = true;
             out.double_clicked = true;

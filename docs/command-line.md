@@ -72,8 +72,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
   The same consent is needed when a project of the file formats 8 to 10 comes to need
   format 11 (connection numbers, planned connections, further placements or auxiliary
-  functions of a device, messages accepted by the objects of their finding), which OpenECraft 0.1.6 and older cannot open. A project this
-  session saved first is written without it.
+  functions of a device, messages accepted by the objects of their finding), which OpenECraft
+  0.1.6 and older cannot open. A project this session saved first is written without it.
+  The formats after 11 are named after the date of their release: answers give a counted
+  format as a number and a dated one as its date (`"from": "2026.12.18"`), and its original
+  is kept as `<file>.format2026.12.18.bak`.
 - **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
   several projects (project files, project folders, split projects or archives) into a
   folder, each stored as its original; without `--files` it copies the open project
@@ -179,7 +182,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   project of the last session at start, on the page shown last with the dialogs open
   then (only the levels of this computer count for them: no
   project is open yet, and `set_setting` refuses them), and the settings of the user
-  above; further ones of the settings dialog follow. `project.active_representation_types` lists the representation types the project uses, their
+  above; further ones of the settings dialog follow. `project.min_text_height_floor`,
+  `project.min_text_height` and `project.text_clearance` are the limits of the check
+  `readability` in mm (0 to 20): the least height of the capitals (1 without a value, below it
+  an error), the minimum (1.8 without a value, below it a warning) and the space between the
+  texts of two items (0); `check_settings` shows them.
+  `upgrade_text_heights` takes over the text sizes of a project made before they were heights
+  of the capitals (`open_project` says so). `project.active_representation_types` lists the representation types the project uses, their
   keys separated by commas (`multi_line,single_line`; empty: all): a symbol of another type cannot be
   placed with `place_function` or `move_placement`, and a check reports those already drawn.
   In the browser only the program default and the project count.
@@ -564,14 +573,17 @@ own steps in the editor's history (never over a step of the user or an edit stil
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
 `add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
+`close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
+instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*
+does once you allow it (a project without a file you save first with *Save as*),
 `set_selection` selects items or the functions of a device on it instead of the selection (nothing: none), `get_selection` and `show_items`
 tell and show what the user looks at, and `preview` draws the page as SVG with the options
 `black_white`, `centre_view` (around the selection), `invisible_objects` (layers that are not
 printed) and `cross_references` (`false` leaves them out); the server on a project file offers
 `preview` too, with `page`. The tools it leaves to the
-server on a project file (`new_project`, `open_project`, `save_project`, the `parts_…` and
+server on a project file (`new_project`, `open_project`, the `parts_…` and
 `vault_…` tools and those that read files) are named by `find_tools` and `describe_tool` with
-why: the project is opened and saved in the editor. `mcp --attach` passes the messages of
+why: the project is opened in the editor. `mcp --attach` passes the messages of
 an agent that starts a program (Claude Desktop) on to the editor;
 `OPENECRAFT_EDITOR_URL` and `OPENECRAFT_EDITOR_TOKEN` can replace its options.
 

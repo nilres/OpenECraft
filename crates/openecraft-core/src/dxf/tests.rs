@@ -193,11 +193,12 @@ fn texts_start_where_their_alignment_puts_them() {
     };
     let near = |a: (f32, f32), b: (f32, f32)| assert!((a.0 - b.0).abs() < 0.002 && (a.1 - b.1).abs() < 0.002, "{a:?} {b:?}");
     let width = crate::text::drawn_width("A2", 2.0, false);
-    near(start(Anchor::Left, VAnchor::Middle, 0.0), (0.0, -0.7));
-    near(start(Anchor::Center, VAnchor::Top, 0.0), (-width / 2.0, -1.9));
-    near(start(Anchor::Right, VAnchor::Bottom, 0.0), (-width, 0.2));
+    let below = |v| 2.0 * crate::render::baseline(v);
+    near(start(Anchor::Left, VAnchor::Middle, 0.0), (0.0, -below(VAnchor::Middle)));
+    near(start(Anchor::Center, VAnchor::Top, 0.0), (-width / 2.0, -below(VAnchor::Top)));
+    near(start(Anchor::Right, VAnchor::Bottom, 0.0), (-width, -below(VAnchor::Bottom)));
     // Upwards: the text ends at the point, its capitals are to the left of the baseline.
-    near(start(Anchor::Right, VAnchor::Middle, 90.0), (0.7, -width));
+    near(start(Anchor::Right, VAnchor::Middle, 90.0), (below(VAnchor::Middle), -width));
 }
 
 #[test]
