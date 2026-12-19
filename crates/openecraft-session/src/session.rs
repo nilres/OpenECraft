@@ -422,6 +422,8 @@ pub struct Session {
     checks_replaced: bool,
     /// The history revision and language the issues shown were found for ([`Session::issues_current`]).
     issues_of: Option<(u64, openecraft_i18n::Lang)>,
+    /// The issues ([`Session::issues_of`]) whose former keys were followed: each set is read once, not in every frame.
+    keys_followed: Option<(u64, openecraft_i18n::Lang)>,
     /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
     /// state of the project of a file; none inside without a folder or index.
     parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
@@ -679,6 +681,7 @@ impl Session {
             checks_cancelled: None,
             checks_replaced: false,
             issues_of: None,
+            keys_followed: None,
             parts_index: None,
             parts_narrowing: None,
             structure_kept: Vec::new(),
@@ -2292,6 +2295,11 @@ impl Session {
         if self.prj.check_settings.accepted.is_empty() || !self.issues_current() || self.analysis_rev != self.history.rev {
             return;
         }
+        // Called in every frame: the issues are read once.
+        if self.keys_followed == self.issues_of {
+            return;
+        }
+        self.keys_followed = self.issues_of;
         if !openecraft_core::checks::former_keys_to_follow(&self.prj, &self.analysis.issues) {
             return;
         }

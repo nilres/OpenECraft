@@ -593,14 +593,17 @@ fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| prj.analysed(pg)) {
         let area = openecraft_core::frame::of_page(prj, pi).area();
         let at_edge = |x: f32| x - area.min.x <= EDGE || area.max.x - x <= EDGE;
-        let ends = openecraft_core::netlist::open_wire_ends(prj, pg);
-        for (n, (id, q)) in ends.iter().enumerate().filter(|(_, (_, q))| !at_edge(q.x)) {
-            // Which open end of its wire: the place moves with the wire.
-            let end = ends[..n].iter().filter(|(other, _)| other == id).count();
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, *id)), "Wire ends open at {}", loc_str(prj, pi, *q)).discriminated(end.to_string()));
+        for (id, q) in openecraft_core::netlist::open_wire_ends(prj, pg).into_iter().filter(|(_, q)| !at_edge(q.x)) {
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, id)), "Wire ends open at {}", loc_str(prj, pi, q)).discriminated(wire_end(pg, id, q)));
         }
     }
     v
+}
+
+/// Which end of wire `id` lies at `q` (`a` or `b`): what tells the open ends of a wire apart in the key of a finding,
+/// unlike their place or their order, which change when the wire moves or its other end is connected.
+fn wire_end(pg: &Page, id: u64, q: openecraft_core::geom::P) -> &'static str {
+    if pg.wires.iter().find(|w| w.id == id).is_some_and(|w| !w.a.same(q) && w.b.same(q)) { "b" } else { "a" }
 }
 
 /// The block properties whose format is estimated to take more steps than
@@ -620,10 +623,9 @@ pub fn check_moved_lines(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, pg)| !pg.moved_lines.is_empty()) {
         let open = openecraft_core::netlist::open_wire_ends(prj, pg);
-        for (n, m) in pg.moved_lines.iter().enumerate() {
+        for m in &pg.moved_lines {
             if open.iter().any(|(id, q)| *id == m.wire && q.same(m.at)) {
-                let end = pg.moved_lines[..n].iter().filter(|o| o.wire == m.wire).count();
-                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, m.wire)), "Line left open at {} after its device moved", loc_str(prj, pi, m.at)).discriminated(end.to_string()));
+                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, m.wire)), "Line left open at {} after its device moved", loc_str(prj, pi, m.at)).discriminated(wire_end(pg, m.wire, m.at)));
             }
         }
     }
@@ -882,7 +884,15 @@ fn check_climate(prj: &Project) -> Vec<Issue> {
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let r = openecraft_core::climate::calculate(prj, e);
         if r.cooling != Cooling::None {
-            v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed", e.name, format!("{:.0}", r.loss), format!("{:.0}", r.inside), format!("{:.0}", e.climate.inside_max), r.cooling.text()));
+            // The kind of cooling, not the name of the enclosure or the translated text: the key stays after a rename and in every language.
+            let kind = match r.cooling {
+                Cooling::None => "",
+                Cooling::Fan(_) => "fan",
+                Cooling::HeatExchanger(_) => "heat_exchanger",
+                Cooling::CoolingUnit(_) => "cooling_unit",
+            };
+            let found = openecraft_core::issue!(Severity::Warning, None, "{}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed", e.name, format!("{:.0}", r.loss), format!("{:.0}", r.inside), format!("{:.0}", e.climate.inside_max), r.cooling.text());
+            v.push(found.about([e.id]).discriminated(kind));
         }
     }
     v
@@ -1097,10 +1107,11 @@ fn check_mounting_marks(prj: &Project) -> Vec<Issue> {
     for e in &prj.layout.enclosures {
         for it in &e.items {
             match mounting::status(prj, it) {
-                Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} changed after it was mounted", e.name, mounting::item_title(it))),
+                // The item, not its title (its tag, translated) or the name of the enclosure: the key stays after a rename and in every language.
+                Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} changed after it was mounted", e.name, mounting::item_title(it)).about([it.id]).discriminated("")),
                 Status::Problem => {
                     let note = mounting::mark_of(prj, it.id).map(|m| m.note.clone()).unwrap_or_default();
-                    v.push(openecraft_core::issue!(Severity::Warning, None, "{}: mounting problem {}: {}", e.name, mounting::item_title(it), note));
+                    v.push(openecraft_core::issue!(Severity::Warning, None, "{}: mounting problem {}: {}", e.name, mounting::item_title(it), note).about([it.id]).discriminated(""));
                 }
                 _ => {}
             }
@@ -1116,16 +1127,22 @@ fn check_mounting_marks(prj: &Project) -> Vec<Issue> {
 /// Assigned connections that no longer exist, harnesses without wires.
 fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
     let mut v = Vec::new();
+    // The harness and the arguments after its tag, the first one: the key stays when the harness is renamed.
+    let named = |i: Issue, id: Option<u64>| {
+        let by = i.args()[1..].join("|");
+        i.about(id).discriminated(by)
+    };
     for (tag, [a, b]) in openecraft_core::harness::stale(prj, an) {
-        v.push(openecraft_core::issue!(Severity::Warning, None, "Harness {}: connection {} – {} does not exist in the schematic", tag, a, b));
+        let id = prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.id);
+        v.push(named(openecraft_core::issue!(Severity::Warning, None, "Harness {}: connection {} – {} does not exist in the schematic", tag, a, b), id));
     }
     for h in &prj.harnesses {
         if !an.connections.iter().any(|c| c.harness == h.tag) {
-            v.push(openecraft_core::issue!(Severity::Info, None, "Harness {} has no wires", h.tag));
+            v.push(named(openecraft_core::issue!(Severity::Info, None, "Harness {} has no wires", h.tag), Some(h.id)));
         }
         use openecraft_core::harness::topology::Problem;
         for p in openecraft_core::harness::topology::problems(prj, an, h) {
-            v.push(match p {
+            v.push(named(match p {
                 Problem::DuplicateId(id) => openecraft_core::issue!(Severity::Error, None, "Harness {}: the id {} is used more than once", h.tag, id),
                 Problem::UnknownNode(seg, node) => openecraft_core::issue!(Severity::Error, None, "Harness {}: segment {} ends at node {}, which does not exist", h.tag, seg, node),
                 Problem::UnknownSegment(id, seg) => openecraft_core::issue!(Severity::Error, None, "Harness {}: {} lies on segment {}, which does not exist", h.tag, id, seg),
@@ -1133,7 +1150,7 @@ fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
                 Problem::ConnectorWithoutNode(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} is at no node of the topology", h.tag, dev),
                 Problem::NotRouted(number, a, b) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: wire {} ({} – {}) has no way through the segments", h.tag, number, a, b),
                 Problem::BendRadius(node, r, min) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle", h.tag, format!("{r:.0}"), node, format!("{min:.0}")),
-            });
+            }, Some(h.id)));
         }
     }
     v

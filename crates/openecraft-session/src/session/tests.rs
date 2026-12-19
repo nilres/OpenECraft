@@ -99,6 +99,9 @@ fn a_message_accepted_by_its_former_key_gets_its_new_key_in_the_step_before() {
     assert_eq!(s.history.undo_steps(), 1, "in the step of the edit before");
     s.refresh(&plugins, false);
     assert!(s.analysis.issues.iter().any(|i| i.finding_key() == now && i.accepted));
+    // The issues are read once, not in every frame.
+    s.refresh(&plugins, false);
+    assert!(s.issues_current() && s.keys_followed.is_some() && s.keys_followed == s.issues_of);
 }
 
 #[test]

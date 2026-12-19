@@ -894,6 +894,58 @@ fn an_accepted_finding_stays_accepted_after_its_device_is_renamed_and_moved() {
     assert!(after.iter().any(|i| i.message().contains("-K2")), "the messages name the device as it is now");
 }
 
+/// The open ends of a wire are told apart by which end they are, not by their order: an accepted one stays accepted
+/// when the other end of its wire gets connected.
+#[test]
+fn an_accepted_open_wire_end_stays_accepted_when_the_other_end_is_connected() {
+    let mut prj = demo_project();
+    let pi = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap();
+    let id = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(320.0, 200.0), ..Default::default() });
+    let ends = |prj: &Project| check_open_wire_ends(prj).into_iter().filter(|i| i.target == Some((pi, id))).collect::<Vec<_>>();
+    let found = ends(&prj);
+    assert_eq!(found.len(), 2, "both ends of a lone wire");
+    assert_ne!(found[0].finding_key(), found[1].finding_key());
+    let b = found.iter().find(|i| i.discriminator.as_deref() == Some("b")).expect("end b");
+    accept(&mut prj, b, true, "", "", "");
+    let other = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id: other, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(300.0, 220.0), ..Default::default() });
+    let after = apply_settings(&prj, ends(&prj));
+    assert_eq!(after.len(), 1, "end a is connected");
+    assert!(after[0].accepted, "end b keeps its key");
+}
+
+/// The mounting marks, the climate and the harnesses name their objects instead of keying by their names and translated
+/// texts: an accepted finding stays accepted after a rename and in another language.
+#[test]
+fn findings_of_enclosures_items_and_harnesses_stay_accepted_after_a_rename_and_in_another_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = Project::default();
+    let item = openecraft_core::panel::PanelItem { id: 2, kind: openecraft_core::panel::ItemKind::Device, tag: "-K1".into(), x: 10.0, ..Default::default() };
+    prj.layout.enclosures.push(openecraft_core::panel::Enclosure { id: 1, name: "+A".into(), items: vec![item], ..Default::default() });
+    prj.mounting_marks.push(openecraft_core::mounting::MountingMark { item: 2, mark: openecraft_core::model::wiring::Mark::Done, note: String::new(), x: 0.0, y: 0.0, part: String::new() });
+    prj.harnesses.push(openecraft_core::model::harness::Harness { id: 3, tag: "=A1-WH1".into(), ..Default::default() });
+    let found = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut v = check_mounting_marks(prj);
+        v.extend(check_harnesses(prj, &an).into_iter().filter(|i| i.key() == Some("Harness {} has no wires")));
+        v
+    };
+    let before = with_lang(Lang::En, || found(&prj));
+    assert_eq!(before.len(), 2, "{before:?}");
+    for i in &before {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    prj.layout.enclosures[0].name = "+B".into();
+    prj.layout.enclosures[0].items[0].tag = "-K2".into();
+    prj.harnesses[0].tag = "=A1-WH2".into();
+    for lang in [Lang::En, Lang::De] {
+        let after = apply_settings(&prj, with_lang(lang, || found(&prj)));
+        assert_eq!(after.len(), 2);
+        assert!(after.iter().all(|i| i.accepted), "{lang:?}: {:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    }
+}
+
 /// Roadmap 2.34 PR 2: every finding whose key changed with its discriminator or its objects is still accepted by the key
 /// earlier versions stored, is not listed as stale, and gets its new key once; on every example, the demo and the demo
 /// with what no example has.
