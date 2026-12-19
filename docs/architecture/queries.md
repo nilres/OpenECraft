@@ -93,6 +93,12 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   nothing but the device's tag, its row and the parts (`is_local`: the shipped ones), evaluates the rows of those
   tags only; any other view evaluates all its rows once after a change, until formats record their reads
   ([plan 2.41](../roadmap/plans/2-41-views.md), PR 9).
+- **Views of the analysis.** The root `wire_unit` lists the numbering units of the connections (`wirenum::units`),
+  each the object of its first wire (`wire:<id>`) with its number, connection points and net name read without the
+  interpreter (`wire.number`, `wire.points`, `wire.name`). The session builds such a view once per analysis
+  (`Analysis::id`), whatever else changed; the Connections pane draws the shipped view `connections`. The Cables
+  pane draws the view `cables` (root `cable`) and takes the cores of a cable open from the device index
+  (`Index::cable_cores`), not from the pages.
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 

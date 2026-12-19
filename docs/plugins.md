@@ -218,8 +218,10 @@ A level groups by the structure (`LevelKey::Structure`, as JSON `{"by": "structu
 the type (`{"by": "type"}`) or by the value of a format (`{"by": {"format": "…"}}`); without
 levels the view is a list. `leaf` is the title of an object as a format, `sorts` give the
 order, and each of the `inputs` is a text that keeps the objects where one of its formats
-(`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure` and
-`devices_by_type`; a project keeps views of its own (`forms.view_defs`), which `define_view`
+(`of`) contains it. The built-in plugin `project_views` brings `devices_by_structure`,
+`devices_by_type`, `connections` and `cables`. The root `wire_unit` lists the numbering units of the
+connections, made from the analysis; a unit is the object `wire:<id>` of its first wire and its
+formats read `wire.number`, `wire.points` and `wire.name`. A project keeps views of its own (`forms.view_defs`), which `define_view`
 stores and `delete_view` deletes. `Plugins::views_of(&prj)` lists the views of the plugins,
 then those of the project (`Plugins::view_of` finds one by name); a name already listed is
 left out. `list_views` lists them and `run_view` shows one group of a view: the groups below

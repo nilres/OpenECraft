@@ -212,13 +212,14 @@ definición – los dispositivos (seguirán otros tipos de objetos) que un filtr
 por la estructura (`structure`), con un dispositivo también bajo sus otras designaciones, por el tipo (`type`) o por
 el valor de un formato como `{"format": "device.location"}`. Sin niveles, la vista es una lista. `leaf` da el título
 de un objeto, `sorts` el orden y `columns` otros textos, todos como formatos; cada una de las `inputs` es un texto
-que conserva los objetos que lo contienen. Hay dos vistas integradas, `devices_by_structure` y `devices_by_type`, y
+que conserva los objetos que lo contienen. Hay cuatro vistas integradas, `devices_by_structure`, `devices_by_type`,
+`connections` (las unidades de numeración de las conexiones, raíz `wire_unit`, a partir del análisis) y `cables`, y
 los plugins pueden aportar más. `define_view` guarda una vista en el proyecto (la del mismo nombre se sustituye, el
 nombre de una vista integrada se rechaza) y `delete_view` elimina una; la carpeta del proyecto guarda cada una en su
 propio archivo. `list_views` lista todas las vistas y `run_view` muestra un grupo de una vista, también de una
 indicada como JSON sin guardarla: los grupos que contiene con su número de objetos y los objetos directamente en él.
-El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. Los
-navegadores del editor todavía no usan estas definiciones.
+El `path` de un grupo, indicado como `group`, muestra ese grupo; `inputs` y `work_area` limitan la vista. Los paneles
+Conexiones y Cables del editor dibujan las vistas `connections` y `cables`.
 **Formularios gráficos**: un formulario de informe del diagrama de bornes, de cables o
 de conectores o de la asignación PLC puede cambiar a su forma gráfica – la regleta
 dibujada con una caja por borne (los niveles marcados), soportes finales y tapas

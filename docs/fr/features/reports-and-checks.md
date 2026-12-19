@@ -210,14 +210,15 @@ d'objets sous forme de définition – les appareils (d'autres types d'objets su
 niveau par niveau : selon la structure (`structure`), un appareil figurant aussi sous ses autres désignations, selon
 le type (`type`) ou selon la valeur d'un format comme `{"format": "device.location"}`. Sans niveaux, la vue est une
 liste. `leaf` donne le titre d'un objet, `sorts` l'ordre et `columns` d'autres textes, tous sous forme de formats ;
-chacune des `inputs` est un texte qui garde les objets qui le contiennent. Deux vues sont intégrées,
-`devices_by_structure` et `devices_by_type`, et les plugins peuvent en apporter d'autres. `define_view` enregistre
+chacune des `inputs` est un texte qui garde les objets qui le contiennent. Quatre vues sont intégrées,
+`devices_by_structure`, `devices_by_type`, `connections` (les unités de numérotation des liaisons, racine
+`wire_unit`, issues de l'analyse) et `cables`, et les plugins peuvent en apporter d'autres. `define_view` enregistre
 une vue dans le projet (celle du même nom est remplacée, le nom d'une vue intégrée est refusé) et `delete_view` en
 supprime une ; le dossier du projet garde chacune dans son propre fichier. `list_views` liste toutes les vues, et
 `run_view` affiche un groupe d'une vue, même d'une vue donnée en JSON sans l'enregistrer : les groupes qu'il contient
 avec leur nombre d'objets et les objets directement dedans. Le `path` d'un groupe, donné comme `group`, affiche ce
-groupe ; `inputs` et `work_area` restreignent la vue. Les navigateurs de l'éditeur n'utilisent pas encore ces
-définitions.
+groupe ; `inputs` et `work_area` restreignent la vue. Les volets Liaisons et Câbles de
+l'éditeur dessinent les vues `connections` et `cables`.
 **Formulaires graphiques** : un formulaire de rapport du plan de bornes, de câbles ou de
 connecteurs ou de l'affectation API peut passer à sa forme graphique – le bornier dessiné
 avec une case par borne (étages marqués), les butées d'arrêt et les flasques d'extrémité,
