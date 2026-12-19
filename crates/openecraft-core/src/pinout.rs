@@ -150,10 +150,9 @@ fn end(prj: &Project, nl: &Netlist, open: &Netlist, pins: &[Pin], side: Side, ta
     e
 }
 
-/// Name of the potential at a pin; None for connections without a named potential.
-fn named_potential(nl: &Netlist, pins: &[Pin]) -> Option<String> {
-    let n = *nl.pin_net.get(&(pins.first()?.id, 0))?;
-    nl.nets[n].named.then(|| nl.nets[n].name.clone())
+/// Name of the potential at a pin, its own or passed on to it; None for connections without one.
+fn named_potential(prj: &Project, nl: &Netlist, pins: &[Pin]) -> Option<String> {
+    crate::potentials::potential_at(prj, nl, *nl.pin_net.get(&(pins.first()?.id, 0))?)
 }
 
 /// Pin-out of a plug: the pins of its part in face order (unused ones as spares),
@@ -183,7 +182,7 @@ pub fn pinout(prj: &Project, plug: &str, nl: &Netlist, open: &Netlist) -> Pinout
                 label: label.clone(),
                 slot,
                 pins: r.pins.clone(),
-                potential: named_potential(nl, &r.pins).unwrap_or_default(),
+                potential: named_potential(prj, nl, &r.pins).unwrap_or_default(),
                 function_text: r.function_text.clone(),
                 socket: end(prj, nl, open, &r.pins, Side::Socket, r.socket.clone()),
                 pin: end(prj, nl, open, &r.pins, Side::Pin, r.pin.clone()),

@@ -1,5 +1,6 @@
 use super::*;
 use openecraft_core::sample::demo_project;
+use std::path::Path;
 
 fn args(v: Value) -> Map<String, Value> {
     v.as_object().unwrap().clone()
@@ -94,6 +95,89 @@ fn a_project_of_its_own_keeps_nothing_of_a_failing_change() {
     });
     assert_eq!(failed, Err("refused".to_string()));
     assert_eq!(prj, before);
+}
+
+/// A project in a folder of a memory file system, with the notes of the syncs it was given.
+struct Folder {
+    prj: Project,
+    fs: Fs,
+    dir: PathBuf,
+    notes: Vec<Synced>,
+}
+
+impl Workspace for Folder {
+    fn project(&self) -> &Project {
+        &self.prj
+    }
+
+    fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        f(&mut self.prj.clone())
+    }
+
+    fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
+        plugins.run(command, &mut self.prj, args)
+    }
+
+    fn run_batch(&mut self, plugins: &Plugins, batch: &Batch) -> Result<Vec<Value>, String> {
+        Workspace::run_batch(&mut self.prj, plugins, batch)
+    }
+
+    fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        self.prj.change(name, f)
+    }
+
+    fn folder(&self) -> Option<(Fs, PathBuf)> {
+        Some((self.fs.clone(), self.dir.clone()))
+    }
+
+    fn note_sync(&mut self, notes: Vec<Synced>) {
+        self.notes = notes;
+    }
+}
+
+#[test]
+fn the_editor_host_offers_the_library_tools_with_a_folder_and_answers_as_the_shared_functions() {
+    use openecraft_core::model::symlib::UserSymbol;
+    use openecraft_core::store::layout::ProjectFolderStore;
+    use openecraft_core::store::{library_sync, ProjectStore};
+    let plugins = Plugins::new(Vec::<String>::new());
+    // Without a folder: not offered.
+    let mut prj = demo_project();
+    let host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    let names: Vec<String> = listed(&host, &editor_offer()).into_iter().map(|t| t.name).collect();
+    assert!(!names.contains(&"library_history".to_string()) && !names.contains(&"sync_library".to_string()));
+
+    let memory = openecraft_core::fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let (plant, company) = (PathBuf::from("/mem/host/plant/Plant.oecproj"), PathBuf::from("/mem/host/company/Company.oecproj"));
+    let mut base = demo_project();
+    base.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolderStore::create_in(&fs, &plant, &base).unwrap();
+    let mut other = base.clone();
+    other.symbols.push(UserSymbol { key: "user:new".into(), name: "New".into(), ..Default::default() });
+    ProjectFolderStore::create_in(&fs, &company, &other).unwrap();
+    let prj = ProjectFolderStore::open_in(&fs, &plant).unwrap().load().unwrap().project;
+    let dir = plant.parent().unwrap().to_path_buf();
+    let mut work = Folder { prj: prj.clone(), fs: fs.clone(), dir: dir.clone(), notes: Vec::new() };
+    let mut host = EditorHost::new(&plugins, &mut work, 0, Vec::new());
+    let names: Vec<String> = listed(&host, &editor_offer()).into_iter().map(|t| t.name).collect();
+    assert!(names.contains(&"library_history".to_string()) && names.contains(&"sync_library".to_string()), "{names:?}");
+    assert_eq!(host.effect("sync_library", &args(json!({ "source": "x" }))), Some(Effect::Change));
+    assert_eq!(host.effect("sync_library", &args(json!({ "source": "x", "dry_run": true }))), Some(Effect::Read));
+
+    // The answers are those of the shared functions the command line calls.
+    let history = host.call("library_history", &args(json!({ "kind": "symbol" }))).unwrap();
+    let expected = openecraft_core::store::history::answer(Some(&openecraft_core::store::history::library(&*fs, &dir)), &prj, Some("symbol"), None).unwrap();
+    assert_eq!(history, expected);
+    let source = company.parent().unwrap().display().to_string();
+    let dry = host.call("sync_library", &args(json!({ "source": source, "dry_run": true }))).unwrap();
+    assert_eq!(dry, library_sync::sync(&*fs, &prj, Some(&dir), Path::new(&source), true, &[]).unwrap().answer);
+    assert!(!host.project.changed);
+    let done = host.call("sync_library", &args(json!({ "source": source }))).unwrap();
+    assert_eq!(done["taken"], 1, "{done}");
+    assert!(host.project.changed);
+    assert!(work.prj.symbols.iter().any(|s| s.key == "user:new"));
+    assert_eq!(work.notes.len(), 1, "the notes for the save are left before the take");
 }
 
 #[test]
@@ -227,4 +311,21 @@ fn the_check_scheme_is_json_in_the_editor() {
     let check = output::find("check").unwrap();
     let scheme = host_params("check", check.params).into_iter().find(|p| p.name == "scheme").unwrap();
     assert!(scheme.help.contains("headless server"));
+}
+
+#[test]
+fn the_editor_host_sets_and_generates_report_blocks() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    for name in ["set_report_scheme", "set_report_block", "generate_report_blocks"] {
+        assert!(host.tools().iter().any(|t| t.name == name), "{name} is offered");
+        assert_eq!(elsewhere(host.elsewhere(), name), None, "{name}");
+        assert_eq!(host.effect(name, &Map::new()), Some(Effect::Change), "{name}");
+    }
+    host.call("set_report_scheme", &args(json!({ "name": "Short", "kind": "cable_connections", "form": { "rows": 2 } }))).unwrap();
+    host.call("set_report_block", &args(json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }))).unwrap();
+    assert_eq!(host.call("generate_report_blocks", &Map::new()).unwrap(), json!({ "pages": 2 }));
+    assert!(host.project.changed);
+    assert_eq!(prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| r.block == "Cables")).count(), 2);
 }

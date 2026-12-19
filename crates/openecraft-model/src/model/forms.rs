@@ -30,6 +30,9 @@ pub struct Forms {
     /// built-in ones under their names.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub report_defs: Vec<ReportDef>,
+    /// Views of the project (roadmap 2.41), listed beside the shipped ones under their names.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub view_defs: Vec<ViewDef>,
     /// Plot frames defined for the project.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub frames: Vec<super::frame::PlotFrame>,
@@ -563,6 +566,14 @@ pub enum ReportRoot {
     ConnectionPoint,
     /// The cores of the cables with both ends, as the cable connections list them.
     CableCore,
+    /// The wires, cables and tubes routed in 3D, as the routing list lists them.
+    Route,
+    /// The bundles of the 3D routing, as the bundle list lists them.
+    Bundle,
+    /// The field cables planned through the route network, as the field cable routing lists them.
+    FieldCable,
+    /// The bonding conductors, then the bonding points, as the equipotential bonding lists them.
+    Bonding,
     /// The name of a kind of a newer version, saved as it was read: refusing it would keep the whole
     /// project from being opened for one definition. New kinds therefore are plain names.
     #[serde(untagged)]
@@ -572,7 +583,7 @@ pub enum ReportRoot {
 impl ReportRoot {
     /// The kinds this version knows, in the order they are offered; a new one is entered here and in
     /// [`ReportRoot::title`].
-    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore];
+    pub const ALL: &'static [ReportRoot] = &[ReportRoot::Page, ReportRoot::Device, ReportRoot::Function, ReportRoot::Cable, ReportRoot::Part, ReportRoot::Net, ReportRoot::PlcChannel, ReportRoot::Hose, ReportRoot::Tubing, ReportRoot::PctLoop, ReportRoot::Marker, ReportRoot::Connection, ReportRoot::Terminal, ReportRoot::PlugPin, ReportRoot::ConnectionPoint, ReportRoot::CableCore, ReportRoot::Route, ReportRoot::Bundle, ReportRoot::FieldCable, ReportRoot::Bonding];
 
     /// The name of the kind as it is shown; that of a newer version as it is stored.
     pub fn title(&self) -> &str {
@@ -593,6 +604,10 @@ impl ReportRoot {
             ReportRoot::PlugPin => tr("Plug pins"),
             ReportRoot::ConnectionPoint => tr("Connection points"),
             ReportRoot::CableCore => tr("Cores"),
+            ReportRoot::Route => tr("Wires, cables and tubes"),
+            ReportRoot::Bundle => tr("Bundles"),
+            ReportRoot::FieldCable => tr("Field cables"),
+            ReportRoot::Bonding => tr("Equipotential bonding"),
             ReportRoot::Unknown(name) => name,
         }
     }
@@ -606,7 +621,13 @@ impl ReportRoot {
             ReportRoot::Function => ObjectClass::Function,
             ReportRoot::Cable => ObjectClass::Cable,
             ReportRoot::Part => ObjectClass::Part,
-            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint | ReportRoot::CableCore | ReportRoot::Unknown(_) => return None,
+            ReportRoot::Net | ReportRoot::PlcChannel | ReportRoot::Hose | ReportRoot::Tubing | ReportRoot::PctLoop | ReportRoot::Marker | ReportRoot::Connection | ReportRoot::Terminal | ReportRoot::PlugPin | ReportRoot::ConnectionPoint
+            | ReportRoot::CableCore
+            | ReportRoot::Route
+            | ReportRoot::Bundle
+            | ReportRoot::FieldCable
+            | ReportRoot::Bonding
+            | ReportRoot::Unknown(_) => return None,
         })
     }
 
@@ -629,6 +650,10 @@ impl ReportRoot {
             ReportRoot::PlugPin => Some(DerivedKind::PlugPin),
             ReportRoot::ConnectionPoint => Some(DerivedKind::ConnectionPoint),
             ReportRoot::CableCore => Some(DerivedKind::CableCore),
+            ReportRoot::Route => Some(DerivedKind::Route),
+            ReportRoot::Bundle => Some(DerivedKind::Bundle),
+            ReportRoot::FieldCable => Some(DerivedKind::FieldCable),
+            ReportRoot::Bonding => Some(DerivedKind::Bonding),
             _ => None,
         }
     }
@@ -697,3 +722,59 @@ impl Aggregate {
         }
     }
 }
+
+/// A navigator, tree or list of objects (roadmap 2.41): the objects of one kind that a
+/// filter keeps, grouped level by level. A project keeps its own in [`Forms::view_defs`].
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewDef {
+    pub name: String,
+    /// Borrowed from the catalog in a shipped view: translated where it is shown.
+    pub title: std::borrow::Cow<'static, str>,
+    pub root: ReportRoot,
+    /// A format that gives true for the objects listed; empty: all of them.
+    pub filter: String,
+    /// Outermost first; empty: a list.
+    pub levels: Vec<ViewLevel>,
+    /// The title of a row as a format; empty: the one of its kind.
+    pub leaf: String,
+    /// Formats sorted by, first one first; empty: the order of the kind (devices: by tag).
+    pub sorts: Vec<ReportSort>,
+    /// Only the header, the format and the width are read.
+    pub columns: Vec<ReportColumn>,
+    pub inputs: Vec<ViewInput>,
+}
+
+/// A level of the tree of a [`ViewDef`].
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewLevel {
+    pub by: LevelKey,
+}
+
+/// What a [`ViewLevel`] groups by.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum LevelKey {
+    /// The structure (`=A1.P2+CAB1`), nested by its identifiers and their levels.
+    #[default]
+    Structure,
+    /// The type designation of a device.
+    Type,
+    /// The text of a format.
+    Format(String),
+}
+
+/// A box of the pane of a [`ViewDef`]: keeps the rows where one of the formats contains the
+/// text typed.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ViewInput {
+    pub name: String,
+    /// Borrowed from the catalog in a shipped view, as [`ViewDef::title`].
+    pub label: std::borrow::Cow<'static, str>,
+    pub of: Vec<String>,
+}
+
+#[cfg(test)]
+mod tests;

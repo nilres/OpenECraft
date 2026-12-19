@@ -237,7 +237,7 @@ fn devices_put_in_for_a_protective_device_go_into_the_schematic() {
     // Drawn on the installation page of -F2, after the page of -F2, which points to it.
     let c = schematic(&prj).into_iter().find(|c| c.breaker == f2).unwrap();
     let page = c.page.expect("installation page");
-    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == f2 && openecraft_core::sizing::is_protective(&s.sym))).unwrap();
+    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == f2 && openecraft_core::sizing::is_protective(&prj, s))).unwrap();
     assert_eq!(page, at + 1);
     assert_eq!(prj.pages[page].kind, openecraft_core::model::PageKind::Schematic);
     assert_eq!(prj.pages[at].symbols.iter().filter(|s| s.sym == "intr" && s.label == "L-F2").count(), 1, "one interruption point at -F2");
@@ -291,7 +291,7 @@ fn devices_put_in_again_keep_their_cables() {
         assert!(after.legs.iter().any(|a| a.to == l.to && a.cable == l.cable), "{l:?} {:?}", after.legs);
     }
     // Still one interruption point at the protective device.
-    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == f2 && openecraft_core::sizing::is_protective(&s.sym))).unwrap();
+    let at = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == f2 && openecraft_core::sizing::is_protective(&prj, s))).unwrap();
     assert_eq!(prj.pages[at].symbols.iter().filter(|s| s.sym == "intr" && s.label == "L-F2").count(), 1);
     // Not for a device that is no protective device of a final circuit, nor a part of
     // the installation.

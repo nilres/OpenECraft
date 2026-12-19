@@ -110,6 +110,68 @@ fn a_user_symbol_can_take_every_device_function() {
     assert!(!keys(&prj, 0).contains(&"fn.coil".to_string()));
 }
 
+/// The RCBOs of the library are RCBOs by their definition, a symbol of the user by the one
+/// assigned to it; a breaker definition on the symbol of an RCBO makes it a plain breaker.
+#[test]
+fn the_definition_says_what_is_an_rcbo() {
+    let mut prj = Project::default();
+    let residual = |prj: &Project, sym: &str, def: &str| residual_release(prj, &SymbolInst { id: 7, sym: sym.into(), function_def: def.into(), ..Default::default() });
+    for sym in symbols::library() {
+        let expected = ["rcbo1n", "rcbo2", "rcbo3n", "rcbo4"].contains(&sym.key) || crate::parts::kind_of_symbol(sym.key) == Some(FnKind::ResidualCurrent);
+        assert_eq!(residual(&prj, sym.key, ""), expected, "{}", sym.key);
+    }
+    let own = crate::symlib::from_def(&prj.symbol("rcbo2").unwrap(), &prj.symbols);
+    let key = own.key.clone();
+    prj.symbols.extend([own]);
+    assert!(!residual(&prj, &key, "") && !residual(&prj, &key, "fn.cb2"));
+    assert!(residual(&prj, &key, "fn.rcbo2") && residual(&prj, &key, "fn.rcd"));
+    assert!(!residual(&prj, "rcbo2", "fn.cb2") && residual(&prj, "cb2", "fn.rcbo2"));
+    // One derived from it, also as stored before the field, and one of another kind.
+    let d = derive(&prj, builtin_def("fn.rcbo2").unwrap());
+    let old = FunctionDef { key: "user.old".into(), residual_release: None, ..d.clone() };
+    let coil = FunctionDef { key: "user.coil".into(), kind: FnKind::Coil, ..d.clone() };
+    for d in [d, old, coil] {
+        define(&mut prj, d).unwrap();
+    }
+    assert!(residual(&prj, &key, "user.rcbo2") && residual(&prj, &key, "user.old") && !residual(&prj, &key, "user.coil"));
+}
+
+/// The 4-pole main switch has a kind of its own, stored under the name of the 3-pole one that
+/// older versions know; its symbol or connection points tell it when the project is read.
+#[test]
+fn the_4_pole_main_switch_has_4_poles() {
+    let four = builtin_def("fn.main_switch4").unwrap();
+    assert_eq!((four.kind, builtin_def("fn.main_switch").unwrap().kind), (FnKind::Disconnector4, FnKind::Disconnector3));
+    let mut prj = Project::default();
+    let d = derive(&prj, four);
+    define(&mut prj, d.clone()).unwrap();
+    define(&mut prj, FunctionDef { key: "user.points".into(), symbol: String::new(), pins: "1 3 5 7 2 4 6 8".into(), ..d }).unwrap();
+    let three = derive(&prj, builtin_def("fn.main_switch").unwrap());
+    define(&mut prj, three).unwrap();
+    let json = serde_json::to_string(&prj).unwrap();
+    assert!(!json.contains("Disconnector4"));
+    let mut back: Project = serde_json::from_str(&json).unwrap();
+    back.normalize();
+    let kinds: Vec<FnKind> = back.property_db.functions.iter().map(|d| d.kind).collect();
+    assert_eq!(kinds, [FnKind::Disconnector4, FnKind::Disconnector4, FnKind::Disconnector3]);
+}
+
+/// A placed symbol is a 4-pole main switch by its definition also in a project read without
+/// `normalize`, as the worker of a web page reads the project it checks.
+#[test]
+fn a_4_pole_main_switch_stays_one_in_a_project_read_as_written() {
+    let mut prj = Project::default();
+    let d = derive(&prj, builtin_def("fn.main_switch4").unwrap());
+    let key = d.key.clone();
+    define(&mut prj, d).unwrap();
+    let back: Project = serde_json::from_str(&serde_json::to_string(&prj).unwrap()).unwrap();
+    assert_eq!(back.property_db.functions[0].kind, FnKind::Disconnector3, "written under the 3-pole name");
+    let s = SymbolInst { id: 7, sym: "isol4".into(), function_def: key, ..Default::default() };
+    assert_eq!(kind_of(&back, &s), Some(FnKind::Disconnector4));
+    let three = SymbolInst { function_def: "fn.main_switch".into(), sym: "disc3".into(), ..s };
+    assert_eq!(kind_of(&back, &three), Some(FnKind::Disconnector3));
+}
+
 #[test]
 fn semiconductor_definitions_are_not_passive_components() {
     let category = |key: &str| builtin_def(key).unwrap().category;
@@ -151,7 +213,7 @@ fn a_direct_energy_meter_declares_the_pairs_the_current_passes_a_transformer_ope
     // The other built-in definitions declare none of their own: placed on a symbol, they take
     // those of its built-in definition, a measuring instrument on a kwh3 too (#644).
     assert_eq!(ct.through.as_deref(), Some(""));
-    assert!(builtin().iter().filter(|d| !d.key.starts_with("fn.energy_meter")).all(|d| d.through.is_none() && d.through_effective().0.is_empty()));
+    assert!(builtin().iter().filter(|d| !d.key.starts_with("fn.energy_meter")).all(|d| d.through.is_none() && (d.through_effective().0.is_empty() || !passes_through(d.kind))));
     let meter = builtin_def("fn.meter").unwrap();
     assert_eq!((meter.through_pairs("kwh3").count(), meter.through_effective()), (4, ("", true)));
     assert_eq!(ct.through_pairs("kwh3").count(), 0);
@@ -277,7 +339,7 @@ fn imported_pairs_are_normalised_and_invalid_ones_kept_as_written() {
 }
 
 #[test]
-fn only_meters_and_generic_functions_declare_pairs() {
+fn the_current_follows_the_pairs_of_meters_and_generic_functions_only() {
     let mut prj = Project::default();
     let breaker = derive(&prj, builtin_def("fn.cb3").unwrap());
     // Pairs of a kind that does not pass the current (its kind changed) stay, unused, and
@@ -288,9 +350,17 @@ fn only_meters_and_generic_functions_declare_pairs() {
     assert_eq!((stored.through.as_deref(), stored.through_effective(), stored.through_pairs("kwh3").count()), (Some("1:2 3:4 5:6 N:N'"), ("", false), 0));
     let back = FunctionDef { kind: FnKind::Meter, ..stored.clone() };
     assert_eq!(back.through_pairs("kwh3").count(), 4);
-    // Pairs a breaker carries anyway (an older library) are not used.
-    let carried = FunctionDef { through: Some("1:2".into()), ..breaker };
-    assert_eq!((carried.through_pairs("cb3").count(), carried.through_effective()), (0, ("", false)));
+    // Those of a breaker are its poles: the potential follows them, the calculations do not.
+    assert_eq!((breaker.through_pairs("cb3").count(), breaker.through_effective()), (3, ("1:2 3:4 5:6", true)));
+    let own = FunctionDef { through: Some("1:2".into()), ..breaker };
+    assert_eq!((own.through_pairs("cb3").count(), own.through_effective()), (1, ("1:2", false)));
+    let key = own.key.clone();
+    define(&mut prj, own).unwrap();
+    let pins = ["1", "3", "5", "2", "4", "6"].map(String::from).to_vec();
+    let s = SymbolInst { id: 7, sym: "cb3".into(), tag: "-Q1".into(), function_def: key, pins, ..Default::default() };
+    let d = of_symbol(&prj, &s).unwrap();
+    let partners = |of: &dyn Fn(usize) -> Option<usize>| (0..6).filter(|&i| of(i).is_some()).count();
+    assert_eq!((partners(&|i| pair_partner(&prj, &s, d, i)), partners(&|i| declared_partner(&prj, &s, i))), (2, 0));
     assert!(passes_through(FnKind::Meter) && passes_through(FnKind::Generic) && !passes_through(FnKind::Heater));
 }
 
@@ -304,4 +374,19 @@ fn unlabelled_connection_points_take_no_pairs_until_the_definition_names_them() 
     assert!(check_through("1:2", &through_points(&prj, &d)).unwrap_err().contains("connection point 1"));
     let named = FunctionDef { pins: "1 2".into(), ..d };
     assert_eq!(check_through("1:2", &through_points(&prj, &named)).as_deref(), Ok("1:2"));
+}
+
+#[test]
+fn the_symbols_of_protective_devices_have_the_pole_pairs_of_their_definition() {
+    let prj = Project::default();
+    for sym in symbols::library().iter().filter(|s| s.category != symbols::Category::SingleLine) {
+        let d = default_for_symbol(&prj, sym.key);
+        if !passes_potential_by_default(d.kind) || passes_through(d.kind) || d.kind == FnKind::CurrentTransformer {
+            continue;
+        }
+        let paired: Vec<&str> = d.through_pairs(sym.key).flat_map(|(a, b)| [a, b]).collect();
+        assert!(sym.pins.iter().all(|p| paired.contains(&p.label)), "{}: {paired:?}", sym.key);
+    }
+    assert_eq!(builtin_def("fn.rcd").unwrap().through_effective(), ("1:2 3:4 5:6 N:N'", true));
+    assert_eq!(builtin_def("fn.coil").unwrap().through_effective(), ("", false));
 }

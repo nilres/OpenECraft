@@ -1,7 +1,9 @@
 # English<TAB>Русский – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(все)
 (no entries)	(нет записей)
+(no part)	(без изделия)
 (no structure)	(без структуры)
+(none)	(нет)
 (optional)	(необязательно)
 --json needs a JSON object	--json требует объект JSON
 3D	3D
@@ -78,6 +80,7 @@ Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
 Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
+Centimetre	Сантиметр
 Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
@@ -164,6 +167,7 @@ Daylight factor	Коэффициент естественной освещённ
 Default value	Значение по умолчанию
 Degree of protection	Степень защиты
 Delete	Удалить
+Density	Плотность
 Deny	Запретить
 Depth	Глубина
 Descending	По убыванию
@@ -229,6 +233,7 @@ Face	Поверхность
 Failed	Сбой
 Fastening	Крепление
 Favorites	Избранное
+Field cables	Полевые кабели
 Field wiring	Полевой монтаж
 File	Файл
 Files	Файлы
@@ -289,6 +294,7 @@ Illuminance of the walls	Освещённость стен
 Image	Изображение
 Import	Импорт
 Imports a PLC hardware configuration from AutomationML (e.g. exported from TIA Portal): stations, modules, addresses, subnets, port connections and tag comments	Импортирует аппаратную конфигурацию ПЛК из AutomationML (например, экспортированную из TIA Portal): станции, модули, адреса, подсети, соединения портов и комментарии тегов
+Inch	Дюйм
 Incomplete	Не завершено
 Input	Вход
 Insert after this page (default: at the end)	Вставить после этого листа (по умолчанию: в конец)
@@ -387,6 +393,8 @@ Measured at the origin	Измерено на вводе
 Median {} %	Медиана {} %
 Medium	Среда
 Metal carriers meeting at a node are connected	Металлические кабельные конструкции, сходящиеся в узле, соединены
+Metre	Метр
+Millimetre	Миллиметр
 Minimum digits of the counter (leading zeros)	Минимальное число разрядов счётчика (ведущие нули)
 Missing parameter: {}	Отсутствует параметр: {}
 Missing value for --{}	Отсутствует значение для --{}
@@ -408,11 +416,9 @@ NC contact	Размыкающий контакт
 NO contact	Замыкающий контакт
 Name	Имя
 Name (default: the name of the file)	Имя (по умолчанию: имя файла)
-Name of the block	Имя блока
 Name of the copy	Имя копии
 Name of the plot, e.g. the cadastral parcel	Название участка, напр. кадастровый участок
 Name of the point, e.g. a survey point	Название точки, напр. геодезический пункт
-Name of the scheme	Имя схемы
 Name of the template	Имя шаблона
 Net	Цепь
 Never	Никогда
@@ -437,6 +443,7 @@ No item with id {}	Нет элемента с ID {}
 No item {}	Нет элемента {}
 No items to save in {}	Нет элементов для сохранения в {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
+No layer {}	Нет слоя {}
 No machine {}	Нет станка {}
 No macro named {}	Нет макроса с именем {}
 No observer {}	Нет наблюдателя {}
@@ -502,7 +509,6 @@ OK	OK
 Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
-Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
 Open the dialogs again that were open at exit in the reopened project	Снова открывать в снова открытом проекте диалоги, открытые при выходе
 OpenECraft	OpenECraft
@@ -832,7 +838,6 @@ The reference drawing {} has no linked file	У опорного чертежа {
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	У опорной точки участка нет широты и долготы: солнце нельзя разместить
 The required values are not reached	Требуемые значения не достигнуты
 The required values are reached	Требуемые значения достигнуты
-The scheme names columns the report does not have: {}	Схема называет столбцы, которых нет в отчёте: {}
 The scheme needs a name	Для схемы требуется имя
 The sign-in was cancelled	Вход отменён
 The template has no parameter {}	У шаблона нет параметра {}
@@ -885,6 +890,7 @@ Unknown segment: {}	Неизвестный участок: {}
 Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
+Unknown view: {}	Неизвестное представление: {}
 Update	Обновить
 Uploading {}…	Выгрузка {}…
 Use	Назначение

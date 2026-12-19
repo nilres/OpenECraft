@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopioi projektit kansioon, koko projektin tai sen osan (scope); ilman files-parametria kopioidaan avoin projekti
 Creates a new project (optionally the demo project) and saves it if a path is given	Luo uuden projektin (valinnaisesti esittelyprojektin) ja tallentaa sen, jos polku on annettu
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Luo tai muuttaa luettelon osapalvelimella (ID, nimi, valmistaja, versio, kuvaus)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Luo tai muuttaa raporttilohkon (yhdessä luodut raporttisivut, esim. yksi riviliitinkaavio rimaa kohden)
 Creates or changes a user of the parts server (administrators only)	Luo tai muuttaa osapalvelimen käyttäjän (vain järjestelmänvalvojat)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Luo tai korvaa osan osapalvelimella (sama JSON kuin parts_get; puuttuvat kentät ovat tyhjiä)
-Creates or replaces a report scheme	Luo tai korvaa raporttimallin
 DWG file	DWG-tiedosto
 DXF file	DXF-tiedosto
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro tai Other (oletus: tiedostonimen mukaan)
@@ -104,12 +102,9 @@ Folder id (default root)	Kansion ID (oletus root)
 Folder the copies go into	Kansio, johon kopiot tulevat
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Luotujen sivujen toiminto (=)
 Further parameters of the export as name=value, separated by commas	Viennin muut parametrit muodossa nimi=arvo pilkuilla erotettuina
 GSDML or ESI file	GSDML- tai ESI-tiedosto
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Luo piirikaaviosivun jokaiselle suunnitellulle laitteelle, jolla on sivumakro ja joka ei vielä ole piirikaaviossa
-Generates the pages of the report blocks again (replacing the pages they generated before)	Luo raporttilohkojen sivut uudelleen (korvaa niiden aiemmin luomat sivut)
 Git revision of the other side (default: the upstream branch of the current one)	Toisen puolen git-revisio (oletus: nykyisen haaran upstream-haara)
 Give a device tag	Anna laitetunnus
 Give either template or path	Anna joko template tai path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Anna projekti (path) tai sen tiedos
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Antaa projektin osalle valmistajansa valonjaon EULUMDAT-tiedostosta (.ldt) tai IES-tiedostosta (.ies); valaistuslaskenta käyttää sitä jokaiselle tämän osan valaisimelle
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Antaa tontille säätiedoston (EPW) säävuoden tilojen päivänvaloa varten vuoden aikana (calculate_daylight_year); antaa tontin päivänvalon kuten set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Antaa työtilatiedoston työtilan tämän tietokoneen editorille, joka avaa sen seuraavalla käynnistyksellä ja säilyttää sen tallennettuna työtilana
 History entries kept per part (default: the setting of the server)	Osaa kohden säilytettävät historiamerkinnät (oletus: palvelimen asetus)
 Id of a file (file_id of vault_browse) that gets a new version	Sen tiedoston ID (vault_browse-komennon file_id), joka saa uuden version
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Tuo tarkastajan projektin PDF-vientiin tekemät kommentit (huomautukset, tekstiruudut, korostukset, muodot, vastaukset) tarkastustasolle; aiemmin tuodut kommentit ohitetaan
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Lisää makron makrokirjastotiedostosta: ikkunamakron sivulle makrolaatikkona, sivumakron uutena sivuna sen jälkeen
 Inserts an edited subproject: its pages replace the pages taken out	Liittää muokatun aliprojektin takaisin: sen sivut korvaavat irrotetut sivut
-Invalid form: {}	Virheellinen lomake: {}
 Keep the file checked out after the check-in	Pidä tiedosto uloskirjattuna sisäänkirjauksen jälkeen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Palvelimen laji: OpenECraft (osapalvelin) tai Eplan (EPLAN Data Portal: vain haku ja lukeminen, tokeni on EPLAN-tilin henkilökohtainen käyttöoikeustokeni)
 LDT or IES file	LDT- tai IES-tiedosto
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Ladatut laajennukset (sisäiset ja valitsimen --plugins / muuttujan OPENECRAFT_PLUGINS laajennuskansioista) komentoineen, tarkistuksineen, raportteineen ja vienteineen; ottaa yhden käyttöön tai poistaa sen käytöstä tämän istunnon ajaksi
 Local file to put into the vault	Vaultiin tallennettava paikallinen tiedosto
 Local groups of the user, separated by commas	Käyttäjän paikalliset ryhmät pilkuilla erotettuina
-Location (+) of the generated pages	Luotujen sivujen sijainti (+)
 Macro library file (JSON, exported by the editor)	Makrokirjastotiedosto (JSON, editorin viemä)
 Macro library file (JSON; created if missing)	Makrokirjastotiedosto (JSON; luodaan, jos puuttuu)
 Macro {} is a page macro	Makro {} on sivumakro
@@ -177,9 +169,7 @@ Name of the workspace	Työtilan nimi
 Names of the workspaces, separated by commas (default: all)	Työtilojen nimet pilkuilla erotettuina (oletus: kaikki)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Uudet tilit odottavat järjestelmänvalvojan hyväksyntää (true) tai kirjautuvat heti (false)
 New file name (save as)	Uusi tiedostonimi (tallenna nimellä)
-New pages for every value of the group column (default true)	Uudet sivut jokaiselle ryhmittelysarakkeen arvolle (oletus true)
 New part number	Uusi osanumero
-New report block {} needs a kind	Uusi raporttilohko {} tarvitsee raportin (kind)
 No grant of {} found	Kohteelle {} ei löytynyt myöntöä
 No importer named {} (importers: {})	Ei tuojaa nimeltä {} (tuojat: {})
 No importer reads {} (importers: {})	Mikään tuoja ei lue kohdetta {} (tuojat: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Ohitettavien osumien määrä
 Only show the changes, write nothing	Näytä vain muutokset, älä kirjoita mitään
 Only the pages of this report block; default all report pages	Vain tämän raporttilohkon sivut; oletuksena kaikki raporttisivut
 Only the projects that match these search terms	Vain näitä hakuehtoja vastaavat projektit
-Only this block	Vain tämä lohko
 Only this device	Vain tämä laite
 Only this further variant (default: the whole macro)	Vain tämä lisämuunnelma (oletus: koko makro)
 Only those whose file changed since it was read (default: false)	Vain ne, joiden tiedosto on muuttunut lukemisen jälkeen (oletus: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Korvaa projektin osat n
 Replacement text	Korvaava teksti
 Replaces the content of the macro boxes whose macro changed in a macro library file	Korvaa niiden makrolaatikoiden sisällön, joiden makro on muuttunut makrokirjastotiedostossa
 Replaces the pages generated before by the page macros of the rules whose condition holds	Korvaa aiemmin luodut sivut niiden sääntöjen sivumakroilla, joiden ehto täyttyy
-Report scheme; empty: the form of the report	Raporttimalli; tyhjä: raportin lomake
-Report the scheme belongs to	Raportti, johon malli kuuluu
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raportti, esim. terminal_diagram, terminal_lineup, cable_connections (pakollinen uudelle lohkolle)
 Return all part data instead of a summary	Palauta kaikki osan tiedot yhteenvedon sijaan
 Revision of the change; returns the part as it was	Muutoksen revisio; palauttaa osan sellaisena kuin se oli
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Oikeudet pilkuilla erotettuina: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Kirjoitettava aliprojektitiedosto (.oec)
 Take the changes over (otherwise only a preview)	Ota muutokset käyttöön (muuten vain esikatselu)
 Take the rights of the role away instead	Poista sen sijaan roolin oikeudet
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Irrottaa sivuja aliprojektitiedostoksi; ne pysyvät tässä lukittuina, kunnes aliprojekti liitetään takaisin
-Takes the checks switched off and the message levels of a check scheme file	Ottaa käyttöön tarkistusskeematiedoston käytöstä poistetut tarkistukset ja ilmoitustasot
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Ottaa tarkistusskeematiedoston käytöstä poistetut tarkistukset ja ilmoitustasot projektin tarkistusskeemaan, jota projekti sitten käyttää
 Takes the settings a settings scheme file carries	Ottaa käyttöön asetusskeematiedoston sisältämät asetukset
 Target folder id (root for the top folder); default the folder the project was opened from	Kohdekansion ID (root ylimmälle kansiolle); oletus on kansio, josta projekti avattiin
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniset tiedot, joiden on vastattava, esim. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}

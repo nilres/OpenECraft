@@ -3632,6 +3632,7 @@ dependencies = [
  "openecraft-formats",
  "openecraft-i18n",
  "openecraft-integration",
+ "openecraft-jobs",
  "openecraft-kicad",
  "openecraft-panes",
  "openecraft-parts",
@@ -3672,6 +3673,7 @@ dependencies = [
  "openecraft-parts",
  "openecraft-query",
  "openecraft-session",
+ "openecraft-view",
  "serde",
  "serde_json",
 ]
@@ -3689,6 +3691,8 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-kicad",
+ "openecraft-pdf",
+ "openecraft-view",
  "serde",
  "serde_json",
 ]
@@ -3748,8 +3752,9 @@ dependencies = [
 name = "openecraft-canvas"
 version = "0.1.6"
 dependencies = [
- "eframe",
  "egui",
+ "egui_glow",
+ "glow",
  "log",
  "openecraft-analysis",
  "openecraft-api",
@@ -3817,6 +3822,7 @@ dependencies = [
  "openecraft-base",
  "openecraft-design",
  "openecraft-i18n",
+ "openecraft-jobs",
  "openecraft-model",
  "openecraft-parts",
  "openecraft-query",
@@ -4018,6 +4024,7 @@ dependencies = [
  "openecraft-formats",
  "openecraft-i18n",
  "openecraft-integration",
+ "openecraft-jobs",
  "openecraft-kicad",
  "openecraft-parts",
  "openecraft-pdf",
@@ -4049,6 +4056,7 @@ dependencies = [
  "egui",
  "env_logger",
  "log",
+ "openecraft-client",
  "openecraft-core",
  "openecraft-edz",
  "openecraft-i18n",
@@ -4161,6 +4169,7 @@ dependencies = [
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-jobs",
+ "openecraft-view",
  "serde",
  "serde_json",
 ]

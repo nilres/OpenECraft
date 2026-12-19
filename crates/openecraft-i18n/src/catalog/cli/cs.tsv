@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Zkopíruje projekty do složky, celý projekt nebo jeho část (scope); bez files se zkopíruje otevřený projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Vytvoří nový projekt (volitelně ukázkový projekt) a uloží jej, je-li zadána cesta
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Vytvoří nebo změní katalog na serveru artiklů (ID, název, výrobce, verze, popis)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
 Creates or changes a user of the parts server (administrators only)	Vytvoří nebo změní uživatele serveru artiklů (pouze správci)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Vytvoří nebo nahradí artikl na serveru artiklů (stejný JSON jako parts_get; chybějící pole jsou prázdná)
-Creates or replaces a report scheme	Vytvoří nebo nahradí schéma výkazu
 DWG file	Soubor DWG
 DXF file	Soubor DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro nebo Other (výchozí: podle názvu souboru)
@@ -104,12 +102,9 @@ Folder id (default root)	ID složky (výchozí root)
 Folder the copies go into	Složka, do které jdou kopie
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funkce (=) vytvořených stránek
 Further parameters of the export as name=value, separated by commas	Další parametry exportu jako název=hodnota, oddělené čárkami
 GSDML or ESI file	Soubor GSDML nebo ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Vygeneruje stránku schématu pro každý plánovaný přístroj, který má makro stránky a ještě není ve schématu
-Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
 Git revision of the other side (default: the upstream branch of the current one)	Revize gitu druhé strany (výchozí: upstream větev té aktuální)
 Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho so
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Přiřadí artiklu projektu rozložení svítivosti jeho výrobce ze souboru EULUMDAT (.ldt) nebo IES (.ies); výpočet osvětlení ho použije pro každé svítidlo s tímto artiklem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Přiřadí pozemku meteorologický rok ze souboru počasí (EPW) pro denní světlo místností za rok (calculate_daylight_year); vrátí denní světlo pozemku jako set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Předá pracovní prostor ze souboru pracovních prostorů editoru tohoto počítače, který jej otevře při příštím spuštění a ponechá jako uložený pracovní prostor
 History entries kept per part (default: the setting of the server)	Počet záznamů historie na artikl (výchozí: nastavení serveru)
 Id of a file (file_id of vault_browse) that gets a new version	ID souboru (file_id z vault_browse), který dostane novou verzi
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentáře, které kontrolor vytvořil v exportu PDF projektu (poznámky, textová pole, zvýraznění, tvary, odpovědi), do vrstvy komentářů; dříve importované komentáře se přeskočí
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Vloží makro ze souboru knihovny maker: makro okna na stránku jako rámeček makra, makro stránky jako novou stránku za ní
 Inserts an edited subproject: its pages replace the pages taken out	Vloží upravený podprojekt: jeho stránky nahradí vyčleněné stránky
-Invalid form: {}	Neplatný formulář: {}
 Keep the file checked out after the check-in	Ponechat soubor po vrácení se změnami rezervovaný
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Druh serveru: OpenECraft (server artiklů) nebo Eplan (EPLAN Data Portal: pouze vyhledávání a čtení, token je osobní přístupový token účtu EPLAN)
 LDT or IES file	Soubor LDT nebo IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Načtené pluginy (vestavěné a ze složek pluginů z --plugins / OPENECRAFT_PLUGINS) s jejich příkazy, kontrolami, výkazy a exporty; povolí nebo zakáže jeden pro tuto relaci
 Local file to put into the vault	Místní soubor k uložení do trezoru Vault
 Local groups of the user, separated by commas	Místní skupiny uživatele, oddělené čárkami
-Location (+) of the generated pages	Umístění (+) vytvořených stránek
 Macro library file (JSON, exported by the editor)	Soubor knihovny maker (JSON, exportovaný editorem)
 Macro library file (JSON; created if missing)	Soubor knihovny maker (JSON; vytvoří se, pokud chybí)
 Macro {} is a page macro	Makro {} je makro stránky
@@ -177,9 +169,7 @@ Name of the workspace	Název pracovního prostoru
 Names of the workspaces, separated by commas (default: all)	Názvy pracovních prostorů oddělené čárkami (výchozí: všechny)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nové účty čekají na schválení správcem (true), nebo se přihlásí hned (false)
 New file name (save as)	Nový název souboru (uložit jako)
-New pages for every value of the group column (default true)	Nové stránky pro každou hodnotu sloupce seskupení (výchozí true)
 New part number	Nové číslo artiklu
-New report block {} needs a kind	Nový blok výkazů {} vyžaduje druh výkazu (kind)
 No grant of {} found	Nenalezeno žádné přidělení pro {}
 No importer named {} (importers: {})	Žádný importér s názvem {} (importéry: {})
 No importer reads {} (importers: {})	Žádný importér nečte {} (importéry: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Počet výsledků, které se mají přeskočit
 Only show the changes, write nothing	Pouze zobrazit změny, nic nezapisovat
 Only the pages of this report block; default all report pages	Jen stránky tohoto bloku výkazů; výchozí všechny stránky výkazů
 Only the projects that match these search terms	Pouze projekty odpovídající těmto hledaným výrazům
-Only this block	Jen tento blok
 Only this device	Pouze tento přístroj
 Only this further variant (default: the whole macro)	Pouze tato další varianta (výchozí: celé makro)
 Only those whose file changed since it was read (default: false)	Pouze ty, jejichž soubor se změnil od načtení (výchozí: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Nahradit artikly projek
 Replacement text	Náhradní text
 Replaces the content of the macro boxes whose macro changed in a macro library file	Nahradí obsah rámečků maker, jejichž makro se změnilo v souboru knihovny maker
 Replaces the pages generated before by the page macros of the rules whose condition holds	Nahradí dříve vytvořené stránky makry stránek z pravidel, jejichž podmínka je splněna
-Report scheme; empty: the form of the report	Schéma výkazu; prázdné: formulář výkazu
-Report the scheme belongs to	Výkaz, ke kterému schéma patří
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Výkaz, např. terminal_diagram, terminal_lineup, cable_connections (povinné pro nový blok)
 Return all part data instead of a summary	Vrátit všechna data artiklu místo souhrnu
 Revision of the change; returns the part as it was	Revize změny; vrátí artikl v tomto stavu
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Práva oddělená čárkami: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Soubor podprojektu k zápisu (.oec)
 Take the changes over (otherwise only a preview)	Převzít změny (jinak pouze náhled)
 Take the rights of the role away instead	Místo toho odebrat práva role
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Vyčlení stránky jako soubor podprojektu; zůstanou zde zamčené, dokud se podprojekt znovu nevloží
-Takes the checks switched off and the message levels of a check scheme file	Převezme vypnuté kontroly a úrovně hlášení ze souboru schématu kontroly
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Převezme vypnuté kontroly a úrovně hlášení ze souboru schématu kontroly do schématu kontroly projektu, které pak projekt používá
 Takes the settings a settings scheme file carries	Převezme nastavení obsažená v souboru schématu nastavení
 Target folder id (root for the top folder); default the folder the project was opened from	ID cílové složky (root pro nejvyšší složku); výchozí je složka, ze které byl projekt otevřen
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Technické údaje, které se musí shodovat, např. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}

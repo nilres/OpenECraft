@@ -587,7 +587,7 @@ fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
 }
 
 /// The reports that run from a definition shipped with the program (`report_def::shipped`).
-const SHIPPED: [ReportKind; 7] = [
+const SHIPPED: [ReportKind; 9] = [
     ReportKind::PlcAssignment,
     ReportKind::TubingList,
     ReportKind::PctLoops,
@@ -595,6 +595,8 @@ const SHIPPED: [ReportKind; 7] = [
     ReportKind::PinConnections,
     ReportKind::DeviceConnections,
     ReportKind::CableConnections,
+    ReportKind::RoutingList,
+    ReportKind::BundleList,
 ];
 
 #[test]
@@ -623,6 +625,9 @@ fn the_shipped_definitions_are_kept_by_what_they_do_not_read_and_follow_what_the
             }
             ReportKind::TubingList => prj.pages.iter_mut().flat_map(|p| p.wires.iter_mut()).for_each(|w| w.cross_section = "99 mm".into()),
             ReportKind::CableConnections => prj.cables.iter_mut().for_each(|c| c.length += 1.5),
+            ReportKind::RoutingList => prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('9')),
+            // The devices are no longer placed: their routes and bundles are gone.
+            ReportKind::BundleList => prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).for_each(|s| s.tag.push('9')),
             _ => prj.pct_loops.push(openecraft_core::process::PctLoop { name: "E5".into(), ..Default::default() }),
         }
         let an = analysis(&prj, &mut cache, &reports);
@@ -799,6 +804,10 @@ fn defs() -> Vec<openecraft_core::forms::ReportDef> {
         def("plug_pins", ReportRoot::PlugPin, &["plug", "pin", "target", "page"]),
         def("points", ReportRoot::ConnectionPoint, &["device", "point", "function", "target", "page"]),
         def("cores", ReportRoot::CableCore, &["cable", "core", "source", "potential", "reserve"]),
+        def("routes", ReportRoot::Route, &["designation", "enclosures", "length", "bundles"]),
+        def("bundles", ReportRoot::Bundle, &["name", "items", "contents"]),
+        def("field_cables", ReportRoot::FieldCable, &["cable", "route", "length"]),
+        def("bonding", ReportRoot::Bonding, &["from", "kind", "if(point, state, part)"]),
     ]
 }
 
@@ -876,6 +885,10 @@ fn what_the_formats_of_a_definition_read_is_in_its_areas() {
                             "plug_pin" => root_areas(&ReportRoot::PlugPin).to_vec(),
                             "connection_point" => root_areas(&ReportRoot::ConnectionPoint).to_vec(),
                             "cable_core" => root_areas(&ReportRoot::CableCore).to_vec(),
+                            "route" => root_areas(&ReportRoot::Route).to_vec(),
+                            "bundle" => root_areas(&ReportRoot::Bundle).to_vec(),
+                            "field_cable" => root_areas(&ReportRoot::FieldCable).to_vec(),
+                            "bonding" => root_areas(&ReportRoot::Bonding).to_vec(),
                             other => panic!("{}: a read of an unknown kind {other:?} ({read:?}) on {on}", d.name),
                         };
                         if read.key.starts_with("project.") {
@@ -1030,6 +1043,9 @@ fn the_connection_list_shows_the_columns_numbered_over_the_project_as_its_functi
     let reports = builtin();
     let k = ReportKind::ConnectionList;
     let mut prj = with_frames();
+    // A schematic page before the others, whose columns those count on over the project.
+    let id = prj.new_id();
+    prj.pages.insert(0, openecraft_core::model::Page::new(id, "0", "", openecraft_core::model::PageKind::Schematic));
     let each = analysis(&prj, &mut QueryDb::default(), &reports).report(&prj, k).unwrap();
     prj.forms.frames.last_mut().unwrap().column_numbering = openecraft_core::frame::ColumnNumbering::Project;
     let an = analysis(&prj, &mut QueryDb::default(), &reports);

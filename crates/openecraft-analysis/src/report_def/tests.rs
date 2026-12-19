@@ -37,6 +37,11 @@ fn assert_same(def: &ReportDef, kind: ReportKind) -> usize {
 
 /// [`assert_same`] against the table of the report function as `old` leaves it.
 fn assert_same_with(def: &ReportDef, kind: ReportKind, old: impl Fn(Table) -> Table) -> usize {
+    assert_same_by(def, kind, old, |_, a, b| a == b)
+}
+
+/// [`assert_same_with`], `same` telling whether the cells of a column are.
+fn assert_same_by(def: &ReportDef, kind: ReportKind, old: impl Fn(Table) -> Table, same: impl Fn(usize, &str, &str) -> bool) -> usize {
     use openecraft_core::params::text;
     use openecraft_i18n::{with_lang, Lang};
     let projects: Vec<(&str, Project, Analysis)> = std::iter::once(("demo", demo_project())).chain(EXAMPLES.iter().map(|e| (e.key, (e.build)()))).map(|(n, p)| {
@@ -53,7 +58,7 @@ fn assert_same_with(def: &ReportDef, kind: ReportKind, old: impl Fn(Table) -> Ta
                 assert_eq!(shown(&new), shown(&old), "{name} {lang:?}: headers");
                 assert_eq!(new.widths, old.widths, "{name}: widths");
                 for (i, (a, b)) in new.rows.iter().zip(&old.rows).enumerate() {
-                    assert_eq!(a, b, "{name} {lang:?}: row {i}");
+                    assert!(a.len() == b.len() && a.iter().zip(b).enumerate().all(|(c, (a, b))| same(c, a, b)), "{name} {lang:?}: row {i}: {a:?} against {b:?}");
                 }
                 assert_eq!(new.rows.len(), old.rows.len(), "{name}: rows");
                 rows += new.rows.len();
@@ -263,8 +268,7 @@ fn an_aggregate_gives_what_the_function_of_the_format_language_gives() {
 
 /// Three pages whose names are the same power twice and another one.
 fn powers() -> Project {
-    let mut prj = Project::default();
-    prj.pages = ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let prj = Project { pages: ["1 kW", "2 kW", "1000 W"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect(), ..Project::default() };
     prj
 }
 
@@ -318,8 +322,7 @@ fn a_name_the_objects_of_the_root_do_not_have_is_refused_wherever_it_stands() {
 
 #[test]
 fn a_sort_compares_all_rows_the_same_way() {
-    let mut prj = Project::default();
-    prj.pages = ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect();
+    let prj = Project { pages: ["10", "2a", "1.10", "9", "1.9", "-5", "-4x", "-3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, "", PageKind::Schematic)).collect(), ..Project::default() };
     let def = ReportDef { sorts: vec![ReportSort { format: "page.name".into(), descending: false }], columns: vec![col("Page", "page.name", 1.0)], ..ReportDef::default() };
     let names: Vec<String> = run_alone(&prj, &def).unwrap().rows.into_iter().map(|mut r| r.remove(0)).collect();
     assert_eq!(names, ["-3", "-4x", "-5", "1.9", "1.10", "2a", "9", "10"]);
@@ -367,15 +370,18 @@ fn device_and_cable_rows_lead_to_their_main_function_and_definition_line_and_col
 #[test]
 fn a_device_row_leads_where_the_row_of_the_device_list_leads() {
     let def = ReportDef { root: ReportRoot::Device, columns: vec![col("Device", "device.tag", 1.0)], ..ReportDef::default() };
+    let mut compared = 0;
+    // The office lighting example has no device on a page, so its device list is empty.
     for prj in std::iter::once(demo_project()).chain(EXAMPLES.iter().map(|e| (e.build)())) {
         let list = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
         let t = run_alone(&prj, &def).unwrap();
         let places: HashMap<&str, Target> = t.rows.iter().zip(&t.targets).map(|(r, target)| (r[0].as_str(), *target)).collect();
-        assert!(!list.rows.is_empty());
         for (row, target) in list.rows.iter().zip(&list.targets) {
             assert_eq!(places.get(row[0].as_str()), Some(target), "{}", row[0]);
+            compared += 1;
         }
     }
+    assert!(compared > 0);
 }
 
 #[test]
@@ -393,8 +399,7 @@ fn a_header_of_the_catalog_is_translated_and_the_same_text_of_a_user_is_not() {
 
 #[test]
 fn the_target_moves_with_its_row_and_a_group_leads_to_its_first_object() {
-    let mut prj = Project::default();
-    prj.pages = ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect();
+    let prj = Project { pages: ["2", "1", "3"].iter().zip(1..).map(|(n, id)| Page::new(id, n, if *n == "2" { "b" } else { "a" }, PageKind::Schematic)).collect(), ..Project::default() };
     let sorts = vec![ReportSort { format: "page.name".into(), descending: false }];
     let def = ReportDef { sorts, columns: vec![col("Page", "page.name", 1.0)], total: true, ..ReportDef::default() };
     assert_eq!(run_alone(&prj, &def).unwrap().targets, [Some((1, 0)), Some((0, 0)), Some((2, 0)), None]);
@@ -464,7 +469,9 @@ fn names_are_checked_at_the_elements_and_a_set_that_fails_is_said() {
     let def = |root, each: &str, format: &str| ReportDef { root, each: each.into(), columns: vec![col("Value", format, 1.0)], ..ReportDef::default() };
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number")).is_ok());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "number -- of the point")).is_ok());
-    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "number")).is_err(), "no property of a device");
+    // Not `number`: at a device that is the number of its part.
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "kind")).is_ok());
+    assert!(run_alone(&prj, &def(ReportRoot::Device, "", "kind")).is_err(), "no property of a device");
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points", "nubmer")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "connection_points[knid = 1]", "number")).is_err());
     assert!(run_alone(&prj, &def(ReportRoot::Device, "device.tag", "device.tag")).is_err(), "a property is no set");
@@ -655,10 +662,174 @@ fn expected(prj: &Project, an: &Analysis, k: ReportKind) -> Table {
         }
         ReportKind::TerminalConnections => terminal_table(prj, &an.connections),
         ReportKind::PinConnections => pin_table(prj, &an.connections),
-        ReportKind::DeviceConnections => device_table(prj, &an.index, &an.connections),
+        ReportKind::DeviceConnections => device_table(prj, &an.connections),
         ReportKind::CableConnections => cable_table(prj, &an.connections),
+        ReportKind::RoutingList => routing_table(prj, &an.routing),
+        ReportKind::BundleList => bundle_table(&an.routing),
         _ => panic!("{k:?} is shipped: write down its table here"),
     }
+}
+
+fn routing_table(prj: &Project, r: &openecraft_core::routing3d::Routing) -> Table {
+    let mut t = Table::with_widths(&[
+        ("Kind", 0.5),
+        ("Designation", 1.2),
+        ("From", 1.0),
+        ("To", 1.0),
+        ("Class", 0.6),
+        ("Enclosures", 0.9),
+        ("Length (mm)", 0.7),
+        ("Cut length (mm)", 0.7),
+        ("Free air (mm)", 0.6),
+        ("Bundles", 0.5),
+        ("Status", 1.2),
+    ]);
+    for (i, it) in r.items.iter().enumerate() {
+        let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
+        let routed = it.routed();
+        let mm = |v: f32| if routed { format!("{v:.0}") } else { "–".into() };
+        let cells = vec![
+            it.kind.title().into(),
+            it.label.clone(),
+            it.ends[0].tag.clone(),
+            it.ends[1].tag.clone(),
+            it.class.title().into(),
+            names.join(" / "),
+            mm(it.length),
+            mm(it.cut),
+            mm(it.free),
+            r.bundles_of(i).len().to_string(),
+            it.status_text(),
+        ];
+        t.push(cells, None);
+    }
+    t
+}
+
+fn bundle_table(r: &openecraft_core::routing3d::Routing) -> Table {
+    let mut t = Table::with_widths(&[("Bundle", 0.5), ("Items", 0.5), ("Diameter (mm)", 0.7), ("Length (mm)", 0.7), ("Classes", 1.0), ("Branches", 0.6), ("Cable ties", 0.6), ("Contents", 3.0)]);
+    for (bi, b) in r.bundles.iter().enumerate() {
+        let classes: Vec<&str> = b.classes.iter().map(|c| c.title()).collect();
+        let branches = r.branches.iter().filter(|x| x.bundles.contains(&bi)).count();
+        let labels: Vec<&str> = b.items.iter().map(|&i| r.items[i].label.as_str()).collect();
+        let cells = vec![format!("B{}", bi + 1), b.items.len().to_string(), format!("{:.1}", b.diameter), format!("{:.0}", b.length), classes.join(", "), branches.to_string(), b.ties.len().to_string(), labels.join(", ")];
+        t.push(cells, None);
+    }
+    t
+}
+
+/// The field cable routing as a definition: it keeps its function, which is more than twice as fast.
+fn field_routing() -> ReportDef {
+    ReportDef {
+        name: "field_routing".into(),
+        root: ReportRoot::FieldCable,
+        columns: vec![
+            col("Cable", "cable", 0.8),
+            col("From", "from", 1.0),
+            col("To", "to", 1.0),
+            col("Class", "class", 0.6),
+            col("Route", "route", 2.6),
+            col("Network (m)", "network_text", 0.7),
+            col("Length (m)", "length_text", 0.7),
+            col("Cut length (m)", "cut_length_text", 0.7),
+            col("Status", "status", 1.4),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+/// The equipotential bonding as a definition: it keeps its function, which is more than twice as fast.
+fn bonding() -> ReportDef {
+    ReportDef {
+        name: "bonding".into(),
+        root: ReportRoot::Bonding,
+        columns: vec![
+            col("From", "from", 1.2),
+            col("To", "to", 1.2),
+            col("Kind", "kind", 1.2),
+            col("Cross-section", "cross_section", 0.7),
+            col("Length (m)", "length_text", 0.6),
+            col("Part", "if(point, state, part)", 1.0),
+        ],
+        ..ReportDef::default()
+    }
+}
+
+#[test]
+fn the_field_routing_and_the_bonding_run_from_definitions_equal_to_their_functions() {
+    use openecraft_i18n::{with_lang, Lang};
+    let prj = field_plant();
+    let an = Analysis::build(&prj);
+    for (k, def) in [(ReportKind::FieldRouting, field_routing()), (ReportKind::Bonding, bonding())] {
+        assert!(shipped(k).is_none(), "{k:?} keeps its function");
+        assert_same(&def, k);
+        for lang in [Lang::En, Lang::De] {
+            let (new, old) = with_lang(lang, || (run(&prj, &an, &def).unwrap(), table(&prj, &an, k)));
+            assert!(!old.rows.is_empty(), "{k:?}");
+            assert_eq!(new, old, "{k:?} {lang:?}");
+        }
+    }
+}
+
+/// The times behind which reports of routes run from definitions: the routing and bundle lists on the example with the
+/// most routes, the field cable routing and the bonding on [`field_plant`] with 3000 cables and bonds. Median of three.
+/// `cargo test -p openecraft-analysis --lib route_reports_against -- --ignored --nocapture` (add `--release` for an
+/// optimised build).
+#[test]
+#[ignore = "timing, run by hand"]
+fn time_the_route_reports_against_their_functions() {
+    use std::time::Instant;
+    let ms = |f: &dyn Fn() -> Table| {
+        let mut times: Vec<f64> = (0..3).map(|_| {
+            let at = Instant::now();
+            drop(f());
+            at.elapsed().as_secs_f64() * 1000.0
+        }).collect();
+        times.sort_by(f64::total_cmp);
+        times[1]
+    };
+    let (prj, an) = EXAMPLES.iter().map(|e| {
+        let p = (e.build)();
+        let an = Analysis::build(&p);
+        (p, an)
+    }).max_by_key(|(_, an)| an.routing.items.len()).unwrap();
+    for k in [ReportKind::RoutingList, ReportKind::BundleList] {
+        let def = shipped(k).unwrap();
+        let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| expected(&prj, &an, k)));
+        println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", expected(&prj, &an, k).rows.len(), new / old);
+    }
+    let mut prj = field_plant();
+    let bond = prj.field.bonds[0].clone();
+    prj.field.bonds = (0..3000).map(|i| openecraft_core::field::Bond { id: i + 1, ..bond.clone() }).collect();
+    let mut an = Analysis::build(&prj);
+    an.field.cables = vec![an.field.cables[0].clone(); 3000];
+    for (k, def) in [(ReportKind::FieldRouting, field_routing()), (ReportKind::Bonding, bonding())] {
+        let (new, old) = (ms(&|| run(&prj, &an, &def).unwrap()), ms(&|| table(&prj, &an, k)));
+        println!("{k:?}: {} rows, definition {new:.1} ms, function {old:.1} ms, {:.2}x", table(&prj, &an, k).rows.len(), new / old);
+    }
+}
+
+/// The demo with a route network: a tray and a free run from +CAB1 to the motor -M1, which a field cable takes, a bond
+/// and a conductive outline that no bond reaches.
+fn field_plant() -> Project {
+    use openecraft_core::field::{Bond, BondKind, Node, Outline, Place, Segment, SegmentKind};
+    let mut prj = demo_project();
+    let node = |prj: &mut Project, name: &str, x: f32, z: f32| {
+        let id = prj.new_id();
+        prj.field.nodes.push(Node { id, name: name.into(), x, y: 0.0, z });
+        id
+    };
+    let (cab, j, m) = (node(&mut prj, "CAB", 0.0, 0.0), node(&mut prj, "J1", 10.0, 0.0), node(&mut prj, "M", 10.0, 2.0));
+    for (name, a, b, kind) in [("T1", cab, j, SegmentKind::Tray), ("F1", j, m, SegmentKind::Free)] {
+        let id = prj.new_id();
+        prj.field.segments.push(Segment { id, name: name.into(), a, b, kind, ..Default::default() });
+    }
+    prj.field.places.push(Place { tag: "+CAB1".into(), node: cab, drop: 0.0 });
+    prj.field.places.push(Place { tag: "-M1".into(), node: m, drop: 1.0 });
+    let outline = prj.new_id();
+    prj.field.outlines.push(Outline { id: outline, name: "+M1".into(), points: vec![[8.0, -2.0], [12.0, -2.0], [12.0, 2.0], [8.0, 2.0]], conductive: true });
+    prj.field.bonds.push(Bond { id: 1, a: "MET".into(), b: "+CAB1".into(), kind: BondKind::Main, cross_section: "16".into(), length: 3.04, part: "H07V-K 16".into() });
+    prj
 }
 
 /// The columns of a connection report at connection points.
@@ -725,14 +896,17 @@ fn pin_table(prj: &Project, conns: &[Connection]) -> Table {
     t
 }
 
-fn device_table(prj: &Project, idx: &Index, conns: &[Connection]) -> Table {
+fn device_table(prj: &Project, conns: &[Connection]) -> Table {
     use openecraft_core::symbols::Func;
     let mut t = point_columns([("Device", 0.8), ("Connection point", 0.8), ("Function", 1.2)]);
-    for tag in idx.sorted_tags() {
+    let mut tags: Vec<&String> = prj.pages.iter().filter(|p| prj.analysed(p)).flat_map(|p| &p.symbols).map(|s| &s.tag).filter(|t| !t.is_empty()).collect();
+    tags.sort_by(|a, b| openecraft_core::model::natural_cmp(a, b).then(a.cmp(b)));
+    tags.dedup();
+    for tag in tags {
         for (page, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
             for (sym, s) in pg.symbols.iter().enumerate().filter(|(_, s)| &s.tag == tag) {
                 let Some(def) = prj.symbol(&s.sym) else { continue };
-                if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption) {
+                if matches!(def.func, Func::Terminal | Func::Plug(_) | Func::Overview | Func::Potential | Func::Interruption | Func::Junction | Func::Graphic) {
                     continue;
                 }
                 for pin in 0..def.pins.len() {
@@ -777,7 +951,7 @@ fn cable_table(prj: &Project, conns: &[Connection]) -> Table {
             }
             for c in on_core {
                 let cs = if c.cross_section.is_empty() { &cable.cross_section } else { &c.cross_section };
-                let cells = [pin_designation(prj, c.a), core.clone(), pin_designation(prj, c.b), c.number.clone(), c.net.clone(), cs.clone()];
+                let cells = [pin_designation(prj, c.a), core.clone(), pin_designation(prj, c.b), c.number.clone(), c.potential.clone(), cs.clone()];
                 t.push(lead.iter().cloned().chain(cells).collect(), crate::reports::connection_target(prj, c));
             }
         }
@@ -882,7 +1056,8 @@ fn the_connection_reports_have_the_unused_points_and_leave_the_pages_outside_the
     assert_eq!(keys.iter().filter(|k| **k == "2").count(), 3, "two clamps outside, one wire inside: {keys:?}");
     assert!(keys.contains(&"98") && keys.contains(&"5") && keys.contains(&"5@2") && !keys.contains(&"99"), "{keys:?}");
     assert_eq!(cells(&terminals, "1", [0, 2, 3]), [["-X1", "", ""]], "a terminal without a wire");
-    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["External", "=+24V", ""], ["Internal", "-K1:A1", "-W1"]]);
+    // The connections leave potentials out (`netlist::chained_pins`), so the wire from +24V is no row of its own.
+    assert_eq!(cells(&terminals, "10", [2, 3, 5]), [["Internal", "-K1:A1", "-W1"]]);
     let pins = rows(ReportKind::PinConnections);
     assert_eq!(cells(&pins, "2", [0, 2, 3]), [["-X10", "Socket side", "-K7:A2"], ["-X10", "Pin side", "-K8:A1"]], "both halves of a pin");
     assert_eq!(cells(&pins, "3", [0, 2, 3]), [["-X10", "", ""]]);
@@ -912,6 +1087,38 @@ fn the_data_at_connection_points_and_cores_is_the_same_in_every_language() {
         assert_eq!(found(ReportRoot::CableCore, "cable = \"-W10\" and core = \"1\"", "length"), ["0.1 m"], "{lang:?}");
     }
     for (root, other) in [(ReportRoot::Terminal, "plug"), (ReportRoot::PlugPin, "strip"), (ReportRoot::ConnectionPoint, "side"), (ReportRoot::CableCore, "page")] {
+        let kind = root.derived().unwrap();
+        let with = |format: &str| check(&prj, &ReportDef { root: root.clone(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() });
+        for name in kind.names() {
+            assert!(with(name).is_ok() && with(&format!("{}.{name}", kind.key())).is_ok(), "{root:?} {name}");
+        }
+        assert!(with(other).is_err() && with("net.name").is_err(), "{root:?}");
+    }
+}
+
+#[test]
+fn the_data_of_routes_field_cables_and_the_bonding_is_the_same_in_every_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let prj = field_plant();
+    let an = Analysis::build(&prj);
+    let routed = EXAMPLES.iter().map(|e| (e.build)()).find(|p| !Analysis::build(p).routing.bundles.is_empty()).expect("an example with bundles");
+    let routed_an = Analysis::build(&routed);
+    for lang in [Lang::En, Lang::De] {
+        let found = |prj: &Project, an: &Analysis, root: ReportRoot, filter: &str, format: &str| {
+            let def = ReportDef { root, filter: filter.into(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() };
+            with_lang(lang, || run(prj, an, &def)).unwrap().rows.concat()
+        };
+        assert_eq!(found(&prj, &an, ReportRoot::FieldCable, "routed and length > 10 m", "field_cable.cable"), ["-W1"], "{lang:?}");
+        assert_eq!(found(&prj, &an, ReportRoot::Bonding, "point = false", "bonding.from"), ["MET"], "{lang:?}");
+        assert_eq!(found(&prj, &an, ReportRoot::Bonding, "point and bonded = false", "from"), ["+M1", "T1"], "{lang:?}");
+        assert_eq!(found(&prj, &an, ReportRoot::Bonding, "length > 3 m", "length_text"), ["3.0"], "{lang:?}");
+        let in_bundles = found(&routed, &routed_an, ReportRoot::Route, "routed and bundles > 0", "route.designation");
+        assert!(!in_bundles.is_empty(), "{lang:?}");
+        let items = found(&routed, &routed_an, ReportRoot::Bundle, "", "items");
+        let contents = found(&routed, &routed_an, ReportRoot::Bundle, "", "count(contents)");
+        assert_eq!(items, contents, "{lang:?}");
+    }
+    for (root, other) in [(ReportRoot::Route, "core"), (ReportRoot::Bundle, "designation"), (ReportRoot::FieldCable, "enclosures"), (ReportRoot::Bonding, "status")] {
         let kind = root.derived().unwrap();
         let with = |format: &str| check(&prj, &ReportDef { root: root.clone(), columns: vec![col("X", format, 1.0)], ..ReportDef::default() });
         for name in kind.names() {
@@ -968,7 +1175,7 @@ fn every_shipped_definition_gives_the_table_of_its_function_and_declares_its_rea
         assert!(r.reads.is_some() && r.key.is_some(), "{}", k.name());
         assert_eq!(r.areas, areas(&def), "{}", k.name());
     }
-    assert!(shipped_kinds >= 7);
+    assert!(shipped_kinds >= 9);
 }
 
 #[test]
@@ -1069,7 +1276,8 @@ fn hose_list() -> ReportDef {
             col("Medium", "medium", 1.1),
             col("Nominal size", "size", 0.8),
             col("Colour", "color", 0.6),
-            col("Length (m)", "if(length, format(value_of(length), \"0.00\"), \"–\")", 0.7),
+            // As the list rounds it: a format rounds a tie (7.895) the other way.
+            col("Length (m)", "length_text", 0.7),
             col("Page", "page", 0.6),
         ],
         ..ReportDef::default()
@@ -1088,7 +1296,10 @@ fn without_total(mut t: Table) -> Table {
 
 #[test]
 fn the_hose_list_runs_from_a_definition_equal_to_its_function() {
-    assert!(assert_same_with(&hose_list(), ReportKind::HoseList, without_total) > 0, "some project has a hose");
+    // A length on a rounding tie (7.895 m): the format rounds the decimal, the function the stored binary number.
+    let tie = |a: &str, b: &str| matches!((a.parse::<f64>(), b.parse::<f64>()), (Ok(a), Ok(b)) if (a - b).abs() < 0.0101);
+    let rows = assert_same_by(&hose_list(), ReportKind::HoseList, without_total, |column, a, b| a == b || column == 6 && tie(a, b));
+    assert!(rows > 0, "some project has a hose");
 }
 
 #[test]
@@ -1376,7 +1587,7 @@ fn a_connection_root_runs_alone_as_with_its_analysis_and_refuses_unknown_names()
     let tag = |p: openecraft_core::netlist::PinRef| prj.pages[p.page].symbols[p.sym].tag.clone();
     let i = an.connections.iter().position(|c| !c.harness.is_empty() && tag(c.a) != tag(c.b)).unwrap();
     let (c, at) = (&an.connections[i], Object::Derived(DerivedKind::Connection, i as u32));
-    assert_eq!((read(&at, "key").text(), read(&at, "potential").text()), (c.key.to_string(), c.net.clone()));
+    assert_eq!((read(&at, "key").text(), read(&at, "potential").text()), (c.key.to_string(), c.potential.clone()));
     assert_eq!((read(&at, "from_device").text(), read(&at, "to_device").text(), read(&at, "harness").text()), (tag(c.a), tag(c.b), c.harness.clone()));
     assert_eq!(read(&at, "to_page").text(), crate::reports::loc_str(&prj, c.b.page, prj.pages[c.b.page].symbols[c.b.sym].pos), "the place of the target end");
     assert_eq!(read(&at, "connection.from"), read(&at, "from"));

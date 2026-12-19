@@ -134,7 +134,7 @@ fn of_inactive_types(prj: &Project) -> Vec<(usize, u64, String, &'static str)> {
 }
 
 fn check_representation_types(found: &[(usize, u64, String, &'static str)]) -> Vec<Issue> {
-    found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty)).collect()
+    found.iter().map(|(page, id, tag, ty)| openecraft_core::issue!(Severity::Warning, Some((*page, *id)), "{}: the representation type {} is not active in this project", tag, ty).discriminated(*ty)).collect()
 }
 
 /// Pages whose full name (designation and number, `structure::page_full_name`) a page before them has: cross
@@ -145,7 +145,7 @@ fn check_page_numbers(prj: &Project) -> Vec<Issue> {
     for (pi, pg) in prj.pages.iter().enumerate() {
         let full = openecraft_core::structure::page_full_name(pg);
         if !seen.insert(full.clone()) {
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full));
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page name {} is used more than once: cross references are ambiguous", full).about([pg.id]).discriminated(""));
         }
     }
     v
@@ -173,21 +173,22 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
             let target = Some((l.page, l.sym_id));
             let set = openecraft_core::references::chain_direction(s);
             if l.page == first && set == Some(false) {
-                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label));
+                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label).discriminated(""));
                 continue;
             }
             if l.page == last && set == Some(true) {
-                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to outgoing, but no later page has a point of its name", s.label));
+                v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to outgoing, but no later page has a point of its name", s.label).discriminated(""));
                 continue;
             }
             let (there, other_way) = chain_targets(prj, &all, at);
             if let Some(t) = there.first().filter(|_| !other_way) {
                 let page = &prj.pages[t.page].name;
-                v.push(if t.page > l.page {
+                let found = if t.page > l.page {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' goes on at page {}, where no point of its name comes in", s.label, page)
                 } else {
                     openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' comes from page {}, where no point of its name goes out", s.label, page)
-                });
+                };
+                v.push(found.about([prj.pages[t.page].id]).discriminated(""));
             }
         }
     }
@@ -258,6 +259,9 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
             let (at, t) = (Some((page_i, f.item.0)), &d.texts[f.text]);
             let this = name(f.item, Some(f.text), t.at);
             let place = openecraft_core::frame::reference(prj, page_i, t.at);
+            // Which text and what it runs into, not their names or places: the key stays when they are renamed or moved.
+            let own = d.texts[..f.text].iter().filter(|o| (o.owner, o.symbol) == f.item).count();
+            let by = format!("{own}|{}|{}", f.other.0, u8::from(f.other.1));
             let i = match f.clash {
                 Clash::Text => issue!(Severity::Warning, at, "A text of {} overlaps a text of {}", this, name(f.other, f.other_text, t.at)),
                 Clash::Symbol => issue!(Severity::Warning, at, "A text of {} lies on the symbol {}", this, name(f.other, None, t.at)),
@@ -268,7 +272,7 @@ fn readability_on(prj: &Project, idx: &Index, nets: &Netlist, open: &Netlist, pa
                 },
             };
             if seen.insert((f.item.0, format!("{:?}", i.text))) {
-                v.push(i);
+                v.push(i.discriminated(by));
             }
         }
     }
@@ -375,14 +379,14 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         let dev = &idx.devices[tag];
         let t = |l: &openecraft_core::index::Loc| Some((l.page, l.sym_id));
         if dev.mains.is_empty() && !dev.auxs.is_empty() {
-            v.push(openecraft_core::issue!(Severity::Error, t(&dev.auxs[0]), "{}: auxiliary function(s) without main function", tag));
+            v.push(openecraft_core::issue!(Severity::Error, t(&dev.auxs[0]), "{}: auxiliary function(s) without main function", tag).discriminated(""));
         }
         let mains = mains_of_main_parts(prj, tag, &dev.mains);
         if mains.len() > 1 && !poles_of_one_device(prj, tag, &mains) {
-            v.push(openecraft_core::issue!(Severity::Error, t(&mains[1]), "{}: main function placed {} times", tag, mains.len()));
+            v.push(openecraft_core::issue!(Severity::Error, t(&mains[1]), "{}: main function placed {} times", tag, mains.len()).discriminated(mains.len().to_string()));
         }
         if let Some(l) = dev.boxes.first().filter(|_| dev.mains.is_empty()) {
-            v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: device box extends or shows a device that is not placed", tag));
+            v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: device box extends or shows a device that is not placed", tag).discriminated(""));
         }
         if !dev.others.is_empty() {
             // Duplicate terminal numbers / PLC addresses / device connection points (plug
@@ -404,14 +408,14 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                     };
                     if openecraft_core::device_boxes::is_view_point(prj, &prj.pages[l.page], s) {
                         if !pins.get_or_insert_with(|| openecraft_core::device_boxes::device_pins(prj, tag)).contains(&designation) {
-                            v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: device box shows connection point '{}' that the device does not have", tag, designation));
+                            v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: device box shows connection point '{}' that the device does not have", tag, designation).discriminated(designation.clone()));
                         }
                         continue;
                     }
                     let c = seen.entry(designation.clone()).or_default();
                     *c += 1 + usize::from(*c == 0 && func == Some(Func::Connection) && function_pins.contains(&&designation));
                     if *c == 2 {
-                        v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: designation '{}' used more than once", tag, designation));
+                        v.push(openecraft_core::issue!(Severity::Warning, t(l), "{}: designation '{}' used more than once", tag, designation).discriminated(designation.clone()));
                     }
                 }
             }
@@ -420,7 +424,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
         for r in data.map(|d| d.parts.as_slice()).unwrap_or(&[]) {
             if !prj.parts.iter().any(|p| p.number == r.number) && !prj.placeholder(&r.number) {
                 let l = dev.mains.first().or(dev.others.first()).or(dev.auxs.first());
-                v.push(openecraft_core::issue!(Severity::Error, l.and_then(t), "{}: part {} is not in the project parts (Parts management › synchronize)", tag, r.number));
+                v.push(openecraft_core::issue!(Severity::Error, l.and_then(t), "{}: part {} is not in the project parts (Parts management › synchronize)", tag, r.number).discriminated(r.number.clone()));
             }
         }
         // Function templates: more functions placed than the parts provide? Not known
@@ -432,24 +436,24 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             for (kind, (placed, avail)) in &usage {
                 if !matches!(kind, openecraft_core::parts::FnKind::Terminal | openecraft_core::parts::FnKind::PlugPin) && placed > avail {
                     let l = dev.mains.first().or(dev.auxs.first()).or(dev.others.first());
-                    v.push(openecraft_core::issue!(Severity::Warning, l.and_then(t), "{}: {}× {} placed, assigned parts provide {}", tag, placed, tr(kind.title()), avail));
+                    v.push(openecraft_core::issue!(Severity::Warning, l.and_then(t), "{}: {}× {} placed, assigned parts provide {}", tag, placed, tr(kind.title()), avail).discriminated(format!("{}|{placed}|{avail}", kind.title())));
                 }
             }
         }
         let has_part = data.map(|d| !d.parts.is_empty()).unwrap_or(false);
         if !has_part && (!dev.mains.is_empty() || !dev.others.is_empty()) {
             let l = dev.mains.first().or(dev.others.first()).unwrap();
-            v.push(openecraft_core::issue!(Severity::Info, t(l), "{}: no part assigned", tag));
+            v.push(openecraft_core::issue!(Severity::Info, t(l), "{}: no part assigned", tag).discriminated(""));
         }
     }
     for (name, locs) in &idx.interruptions {
         let label = &prj.pages[locs[0].page].symbols.iter().find(|s| s.id == locs[0].sym_id).unwrap().label;
         if locs.len() == 1 {
-            v.push(openecraft_core::issue!(Severity::Warning, Some((locs[0].page, locs[0].sym_id)), "Interruption point '{}' has no counterpart", label));
+            v.push(openecraft_core::issue!(Severity::Warning, Some((locs[0].page, locs[0].sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
         } else if prj.xref.interruptions == InterruptionMode::Pairs {
             // In pairs the last point of an odd number has no partner.
             if let Some(l) = locs.iter().find(|l| idx.interruption_targets(prj, name, l.sym_id).is_empty()) {
-                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label));
+                v.push(openecraft_core::issue!(Severity::Warning, Some((l.page, l.sym_id)), "Interruption point '{}' has no counterpart", label).discriminated(""));
             }
         }
     }
@@ -461,11 +465,11 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 continue;
             };
             if def.func.has_tag() && s.tag.trim().is_empty() {
-                v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{} without device tag on page {}", def.name, pg.name));
+                v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{} without device tag on page {}", def.name, pg.name).discriminated(def.name.to_string()));
             }
             if !(0.0..=w).contains(&s.pos.x) || !(0.0..=h).contains(&s.pos.y) {
                 let name = if s.tag.is_empty() { def.name.to_string() } else { s.tag.clone() };
-                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, s.id)), "{} lies outside page {}", name, pg.name));
+                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, s.id)), "{} lies outside page {}", name, pg.name).discriminated(""));
             }
         }
     }
@@ -483,7 +487,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                 }
             }
             let d = pin_designation(prj, PinRef { page: pi, sym: si, pin });
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)));
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)).discriminated(pin.to_string()));
         }
     }
     for net in &nl.nets {
@@ -502,7 +506,7 @@ fn check_function_parts(prj: &Project) -> Vec<Issue> {
         for s in page.symbols.iter().filter(|s| !s.is_placement()) {
             if let Some(number) = s.values.get("function.part_number") {
                 if s.selected_part_number(prj).is_none() {
-                    issues.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: selected part {} is no longer assigned to this device", s.tag, number));
+                    issues.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: selected part {} is no longer assigned to this device", s.tag, number).discriminated(number.clone()));
                 }
             }
         }
@@ -518,7 +522,7 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         .filter(|(tag, _)| !prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| prj.placeholder(&r.number))))
         .map(|(tag, number)| {
             let target = idx.devices.get(&tag).and_then(|d| d.mains.first().or(d.auxs.first()).or(d.others.first())).map(|l| (l.page, l.sym_id));
-            openecraft_core::issue!(Severity::Warning, target, "{}: accessory {} fits none of the device's parts", tag, number)
+            openecraft_core::issue!(Severity::Warning, target, "{}: accessory {} fits none of the device's parts", tag, number).discriminated(number.clone())
         })
         .collect()
 }
@@ -538,7 +542,7 @@ fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index
             *spare.entry(f.kind).or_default() += r.quantity() as usize;
         }
     }
-    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::parts::kind_of_symbol(&s.sym));
+    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::functions::kind_of(prj, s));
     mains
         .iter()
         .filter(|l| match kind(l).and_then(|k| spare.get_mut(&k)).filter(|n| **n > 0) {
@@ -553,7 +557,7 @@ fn mains_of_main_parts(prj: &Project, tag: &str, mains: &[openecraft_core::index
 }
 
 fn poles_of_one_device(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]) -> bool {
-    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::parts::kind_of_symbol(&s.sym));
+    let kind = |l: &openecraft_core::index::Loc| prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id).and_then(|s| openecraft_core::functions::kind_of(prj, s));
     let Some(first) = mains.first().and_then(kind) else { return false };
     let provided = openecraft_core::parts::available_functions(prj, None, tag).iter().filter(|f| f.kind == first).count();
     mains.iter().all(|l| kind(l) == Some(first)) && provided >= mains.len()
@@ -566,7 +570,7 @@ fn check_layout(prj: &Project) -> Vec<Issue> {
     for (pi, pg) in prj.pages.iter().enumerate() {
         if let Some(id) = pg.kind.enclosure() {
             if !prj.layout.enclosures.iter().any(|e| e.id == id) {
-                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page {}: its enclosure no longer exists", pg.name));
+                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, 0)), "Page {}: its enclosure no longer exists", pg.name).about([pg.id]).discriminated(id.to_string()));
             }
         }
     }
@@ -575,7 +579,7 @@ fn check_layout(prj: &Project) -> Vec<Issue> {
     }
     for d in panel::devices_to_place(prj) {
         let target = prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.tag == d.tag).map(|s| (pi, s.id)));
-        v.push(openecraft_core::issue!(Severity::Info, target, "{}: not placed in the panel layout", d.tag));
+        v.push(openecraft_core::issue!(Severity::Info, target, "{}: not placed in the panel layout", d.tag).discriminated(""));
     }
     v
 }
@@ -590,10 +594,16 @@ fn check_open_wire_ends(prj: &Project) -> Vec<Issue> {
         let area = openecraft_core::frame::of_page(prj, pi).area();
         let at_edge = |x: f32| x - area.min.x <= EDGE || area.max.x - x <= EDGE;
         for (id, q) in openecraft_core::netlist::open_wire_ends(prj, pg).into_iter().filter(|(_, q)| !at_edge(q.x)) {
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, id)), "Wire ends open at {}", loc_str(prj, pi, q)));
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, id)), "Wire ends open at {}", loc_str(prj, pi, q)).discriminated(wire_end(pg, id, q)));
         }
     }
     v
+}
+
+/// Which end of wire `id` lies at `q` (`a` or `b`): what tells the open ends of a wire apart in the key of a finding,
+/// unlike their place or their order, which change when the wire moves or its other end is connected.
+fn wire_end(pg: &Page, id: u64, q: openecraft_core::geom::P) -> &'static str {
+    if pg.wires.iter().find(|w| w.id == id).is_some_and(|w| !w.a.same(q) && w.b.same(q)) { "b" } else { "a" }
 }
 
 /// The block properties whose format is estimated to take more steps than
@@ -615,7 +625,7 @@ pub fn check_moved_lines(prj: &Project) -> Vec<Issue> {
         let open = openecraft_core::netlist::open_wire_ends(prj, pg);
         for m in &pg.moved_lines {
             if open.iter().any(|(id, q)| *id == m.wire && q.same(m.at)) {
-                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, m.wire)), "Line left open at {} after its device moved", loc_str(prj, pi, m.at)));
+                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, m.wire)), "Line left open at {} after its device moved", loc_str(prj, pi, m.at)).discriminated(wire_end(pg, m.wire, m.at)));
             }
         }
     }
@@ -630,12 +640,12 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for c in &prj.cables {
         *tags.entry(c.tag.as_str()).or_default() += 1;
         if c.tag.trim().is_empty() {
-            v.push(openecraft_core::issue!(Severity::Error, None, "Cable without tag"));
+            v.push(openecraft_core::issue!(Severity::Error, None, "Cable without tag").about([c.id]));
         }
         if (!c.length.is_finite() || c.length <= 0.0)
             && prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m")
         {
-            v.push(openecraft_core::issue!(Severity::Warning, None, "{}: cable length is missing; material quantity is unknown", c.tag));
+            v.push(openecraft_core::issue!(Severity::Warning, None, "{}: cable length is missing; material quantity is unknown", c.tag).about([c.id]).discriminated(""));
         }
     }
     for (tag, n) in tags.iter().filter(|(t, n)| **n > 1 && !t.is_empty()) {
@@ -652,9 +662,9 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             let at = Some((*pi, w.id));
             match prj.cable(&w.cable) {
                 None => v.push(openecraft_core::issue!(Severity::Error, at, "Wire assigned to unknown cable {}", w.cable)),
-                Some(_) if w.core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", w.cable)),
+                Some(_) if w.core.is_empty() => v.push(openecraft_core::issue!(Severity::Warning, at, "{}: wire without core designation", w.cable).discriminated("")),
                 Some(c) if !c.core_list().contains(&w.core) => {
-                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", w.cable, w.core, c.cores))
+                    v.push(openecraft_core::issue!(Severity::Warning, at, "{}: core {} is not a core of the cable ({})", w.cable, w.core, c.cores).discriminated(w.core.clone()))
                 }
                 Some(_) => {}
             }
@@ -667,7 +677,7 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for ((cable, core), nets) in &core_use {
         if nets.len() > 1 && !core.is_empty() {
             let at = open.nets[nets[1]].wires.first().copied();
-            v.push(openecraft_core::issue!(Severity::Error, at, "{}: core {} used for {} connections", cable, core, nets.len()));
+            v.push(openecraft_core::issue!(Severity::Error, at, "{}: core {} used for {} connections", cable, core, nets.len()).discriminated(core.clone()));
         }
     }
     // Wire numbers: one per connection (or wire), not shared by different potentials.
@@ -694,7 +704,7 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     for (pi, pg) in prj.pages.iter().enumerate() {
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
             if openecraft_core::structure::Dt::parse(&s.tag).name.is_empty() {
-                v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: device tag without device name", s.tag));
+                v.push(openecraft_core::issue!(Severity::Error, Some((pi, s.id)), "{}: device tag without device name", s.tag).discriminated(""));
             }
         }
     }
@@ -731,6 +741,7 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
             v.push(openecraft_core::issue!(Severity::Warning, Some((pi, w.id)), "Wire refers to unknown connection class {}", w.class));
         }
     }
+    v.extend(check_pole_pairs(prj));
     // Each run of a connection: a value set on a wire reaches only the wires joined to it.
     let mut parts = Vec::new();
     for net in open.nets.iter().filter(|n| !n.fluid && !n.wires.is_empty()) {
@@ -774,6 +785,30 @@ fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     v
 }
 
+/// Protective and switching devices whose function definition passes the potential on but has no
+/// pair for the connection points of the symbol: the wires after them fall back to the project
+/// default. One issue per definition and symbol, at the first device. Only an assigned definition
+/// can miss them: the symbols of the built-in ones have their pairs. Single-line symbols have no
+/// poles to pair.
+fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
+    use openecraft_core::functions::{of_symbol, passes_potential_by_default, passes_through};
+    use openecraft_core::parts::FnKind;
+    let mut v = Vec::new();
+    let mut seen: BTreeSet<(&str, &str)> = BTreeSet::new();
+    for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
+        for s in pg.symbols.iter().filter(|s| !s.is_placement() && !prj.function_of(s).function_def.is_empty()) {
+            let protective = |k: FnKind| passes_potential_by_default(k) && !passes_through(k) && k != FnKind::CurrentTransformer;
+            let Some(d) = of_symbol(prj, s).filter(|d| protective(d.kind) && d.passes_potential()) else { continue };
+            let Some(def) = prj.symbol(&s.sym).filter(|def| def.pins.len() > 1 && def.category != openecraft_core::symbols::Category::SingleLine) else { continue };
+            let paired = (0..def.pins.len()).any(|pin| openecraft_core::potentials::potential_partner(prj, s, pin).is_some());
+            if !paired && seen.insert((d.key.as_str(), s.sym.as_str())) {
+                v.push(openecraft_core::issue!(Severity::Warning, Some((pi, s.id)), "{}: function definition {} declares no pairs that fit the connection points, the potential stops there", s.tag, d.title()).discriminated(d.key.clone()));
+            }
+        }
+    }
+    v
+}
+
 /// Jumpers on missing terminals, PLC addresses used more than once.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
@@ -797,9 +832,9 @@ fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
         let mut cards: Vec<&str> = points.iter().map(|p| p.card.as_str()).collect();
         cards.dedup();
         if cards.len() > 1 {
-            v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used on several cards: {}", addr, cards.join(", ")));
+            v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used on several cards: {}", addr, cards.join(", ")).discriminated(addr.to_string()));
         } else {
-            v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used {} times on card {}", addr, points.len(), cards[0]));
+            v.push(openecraft_core::issue!(Severity::Error, Some((points[1].page, points[1].id)), "PLC address {} used {} times on card {}", addr, points.len(), cards[0]).discriminated(format!("{addr}|{}", points.len())));
         }
     }
     v
@@ -849,7 +884,15 @@ fn check_climate(prj: &Project) -> Vec<Issue> {
     for e in prj.layout.enclosures.iter().filter(|e| !e.is_room()) {
         let r = openecraft_core::climate::calculate(prj, e);
         if r.cooling != Cooling::None {
-            v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed", e.name, format!("{:.0}", r.loss), format!("{:.0}", r.inside), format!("{:.0}", e.climate.inside_max), r.cooling.text()));
+            // The kind of cooling, not the name of the enclosure or the translated text: the key stays after a rename and in every language.
+            let kind = match r.cooling {
+                Cooling::None => "",
+                Cooling::Fan(_) => "fan",
+                Cooling::HeatExchanger(_) => "heat_exchanger",
+                Cooling::CoolingUnit(_) => "cooling_unit",
+            };
+            let found = openecraft_core::issue!(Severity::Warning, None, "{}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed", e.name, format!("{:.0}", r.loss), format!("{:.0}", r.inside), format!("{:.0}", e.climate.inside_max), r.cooling.text());
+            v.push(found.about([e.id]).discriminated(kind));
         }
     }
     v
@@ -865,7 +908,8 @@ fn check_enclosure_models(prj: &Project) -> Vec<Issue> {
         .filter_map(|e| {
             let size = panel::unused_model_size(prj, e)?;
             let target = prj.pages.iter().position(|pg| pg.kind.enclosure() == Some(e.id)).map(|pi| (pi, 0));
-            Some(openecraft_core::issue!(Severity::Warning, target, "{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls", e.name, e.part, mm(size), mm([e.width, e.height, e.depth])))
+            let found = openecraft_core::issue!(Severity::Warning, target, "{}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls", e.name, e.part, mm(size), mm([e.width, e.height, e.depth]));
+            Some(found.about([e.id]).discriminated(format!("{}|{}|{}", e.part, mm(size), mm([e.width, e.height, e.depth]))))
         })
         .collect()
 }
@@ -1000,8 +1044,10 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
     let mut v = Vec::new();
     for (at, (point, target, wires)) in points {
         let target = Some(target);
+        // The point of its device without the tag (`X80.1`, `5 (2)`): the key stays when the device is renamed.
+        let clamp = at.split_once(':').map_or(at.as_str(), |(_, c)| c).to_string();
         if point.max_wires > 0 && wires.len() > point.max_wires as usize {
-            v.push(openecraft_core::issue!(Severity::Warning, target, "{}: {} wires end there, the connection point takes {}", at, wires.len(), point.max_wires));
+            v.push(openecraft_core::issue!(Severity::Warning, target, "{}: {} wires end there, the connection point takes {}", at, wires.len(), point.max_wires).discriminated(format!("{clamp}|{}", wires.len())));
         }
         let mut seen = BTreeSet::new();
         for cs in wires {
@@ -1010,9 +1056,9 @@ fn check_clamp_wires(prj: &Project, conns: &[openecraft_core::netlist::Connectio
                 continue;
             }
             if point.min_cross_section > 0.0 && mm2 < point.min_cross_section - 1e-4 {
-                v.push(openecraft_core::issue!(Severity::Warning, target, "{}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)", at, mm2, point.min_cross_section));
+                v.push(openecraft_core::issue!(Severity::Warning, target, "{}: a wire of {} mm² is thinner than the connection point takes (at least {} mm²)", at, mm2, point.min_cross_section).discriminated(format!("{clamp}|{cs}")));
             } else if point.max_cross_section > 0.0 && mm2 > point.max_cross_section + 1e-4 {
-                v.push(openecraft_core::issue!(Severity::Warning, target, "{}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)", at, mm2, point.max_cross_section));
+                v.push(openecraft_core::issue!(Severity::Warning, target, "{}: a wire of {} mm² is thicker than the connection point takes (at most {} mm²)", at, mm2, point.max_cross_section).discriminated(format!("{clamp}|{cs}")));
             }
         }
     }
@@ -1048,7 +1094,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
         }
         let s = &prj.pages[page].symbols[sym];
         let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, s.terminal_key(), clamp_name(&d, pin))).unwrap_or_default();
-        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n));
+        v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n).discriminated(format!("{pin}|{n}")));
     }
     v
 }
@@ -1061,10 +1107,11 @@ fn check_mounting_marks(prj: &Project) -> Vec<Issue> {
     for e in &prj.layout.enclosures {
         for it in &e.items {
             match mounting::status(prj, it) {
-                Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} changed after it was mounted", e.name, mounting::item_title(it))),
+                // The item, not its title (its tag, translated) or the name of the enclosure: the key stays after a rename and in every language.
+                Status::Changed => v.push(openecraft_core::issue!(Severity::Warning, None, "{}: {} changed after it was mounted", e.name, mounting::item_title(it)).about([it.id]).discriminated("")),
                 Status::Problem => {
                     let note = mounting::mark_of(prj, it.id).map(|m| m.note.clone()).unwrap_or_default();
-                    v.push(openecraft_core::issue!(Severity::Warning, None, "{}: mounting problem {}: {}", e.name, mounting::item_title(it), note));
+                    v.push(openecraft_core::issue!(Severity::Warning, None, "{}: mounting problem {}: {}", e.name, mounting::item_title(it), note).about([it.id]).discriminated(""));
                 }
                 _ => {}
             }
@@ -1080,16 +1127,22 @@ fn check_mounting_marks(prj: &Project) -> Vec<Issue> {
 /// Assigned connections that no longer exist, harnesses without wires.
 fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
     let mut v = Vec::new();
+    // The harness and the arguments after its tag, the first one: the key stays when the harness is renamed.
+    let named = |i: Issue, id: Option<u64>| {
+        let by = i.args()[1..].join("|");
+        i.about(id).discriminated(by)
+    };
     for (tag, [a, b]) in openecraft_core::harness::stale(prj, an) {
-        v.push(openecraft_core::issue!(Severity::Warning, None, "Harness {}: connection {} – {} does not exist in the schematic", tag, a, b));
+        let id = prj.harnesses.iter().find(|h| h.tag == tag).map(|h| h.id);
+        v.push(named(openecraft_core::issue!(Severity::Warning, None, "Harness {}: connection {} – {} does not exist in the schematic", tag, a, b), id));
     }
     for h in &prj.harnesses {
         if !an.connections.iter().any(|c| c.harness == h.tag) {
-            v.push(openecraft_core::issue!(Severity::Info, None, "Harness {} has no wires", h.tag));
+            v.push(named(openecraft_core::issue!(Severity::Info, None, "Harness {} has no wires", h.tag), Some(h.id)));
         }
         use openecraft_core::harness::topology::Problem;
         for p in openecraft_core::harness::topology::problems(prj, an, h) {
-            v.push(match p {
+            v.push(named(match p {
                 Problem::DuplicateId(id) => openecraft_core::issue!(Severity::Error, None, "Harness {}: the id {} is used more than once", h.tag, id),
                 Problem::UnknownNode(seg, node) => openecraft_core::issue!(Severity::Error, None, "Harness {}: segment {} ends at node {}, which does not exist", h.tag, seg, node),
                 Problem::UnknownSegment(id, seg) => openecraft_core::issue!(Severity::Error, None, "Harness {}: {} lies on segment {}, which does not exist", h.tag, id, seg),
@@ -1097,7 +1150,7 @@ fn check_harnesses(prj: &Project, an: &Analysis) -> Vec<Issue> {
                 Problem::ConnectorWithoutNode(dev) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: connector {} is at no node of the topology", h.tag, dev),
                 Problem::NotRouted(number, a, b) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: wire {} ({} – {}) has no way through the segments", h.tag, number, a, b),
                 Problem::BendRadius(node, r, min) => openecraft_core::issue!(Severity::Warning, None, "Harness {}: bend radius {} mm at node {} is below the smallest bend radius {} mm of the bundle", h.tag, format!("{r:.0}"), node, format!("{min:.0}")),
-            });
+            }, Some(h.id)));
         }
     }
     v

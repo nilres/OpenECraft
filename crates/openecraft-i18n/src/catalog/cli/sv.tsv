@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopierar projekt till en mapp, hela projektet eller en del av det (scope); utan files kopieras det öppna projektet
 Creates a new project (optionally the demo project) and saves it if a path is given	Skapar ett nytt projekt (valfritt demoprojektet) och sparar det om en sökväg anges
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Skapar eller ändrar en katalog på artikelservern (ID, namn, tillverkare, version, beskrivning)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Skapar eller ändrar ett rapportblock (rapportsidor som genereras tillsammans, t.ex. ett plintschema per plintrad)
 Creates or changes a user of the parts server (administrators only)	Skapar eller ändrar en användare på artikelservern (endast administratörer)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Skapar eller ersätter en artikel på artikelservern (samma JSON som parts_get; saknade fält är tomma)
-Creates or replaces a report scheme	Skapar eller ersätter ett rapportschema
 DWG file	DWG-fil
 DXF file	DXF-fil
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnamn)
@@ -104,12 +102,9 @@ Folder id (default root)	Mapp-ID (standard root)
 Folder the copies go into	Mapp som kopiorna hamnar i
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funktion (=) för de genererade sidorna
 Further parameters of the export as name=value, separated by commas	Ytterligare parametrar för exporten som namn=värde, kommaavgränsade
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererar en schemasida för varje planerad apparat som har ett sidmakro och ännu inte finns i kretsschemat
-Generates the pages of the report blocks again (replacing the pages they generated before)	Genererar sidorna för rapportblocken på nytt (ersätter de sidor de genererade tidigare)
 Git revision of the other side (default: the upstream branch of the current one)	Git-revision för den andra sidan (standard: uppströmsgrenen för den aktuella)
 Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Ange projektet (path) eller dess fi
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Ger en artikel i projektet tillverkarens ljusfördelning från en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberäkningen använder den för varje armatur med denna artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Ger tomten väderåret i en väderfil (EPW) för rummens dagsljus över ett år (calculate_daylight_year); ger tomtens dagsljus som set_weather gör
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Lämnar en arbetsyta i en fil med arbetsytor till redigeraren på den här datorn, som öppnar den vid nästa start och behåller den som sparad arbetsyta
 History entries kept per part (default: the setting of the server)	Historikposter som behålls per artikel (standard: serverns inställning)
 Id of a file (file_id of vault_browse) that gets a new version	ID för en fil (file_id från vault_browse) som får en ny version
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importerar de kommentarer som en granskare gjort i en PDF-export av projektet (anteckningar, textrutor, markeringar, former, svar) till granskningslagret; kommentarer som importerats tidigare hoppas över
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Infogar ett makro från en makrobiblioteksfil: ett fönstermakro på en sida som makroruta, ett sidmakro som en ny sida efter den
 Inserts an edited subproject: its pages replace the pages taken out	Infogar ett redigerat delprojekt: dess sidor ersätter de utlyfta sidorna
-Invalid form: {}	Ogiltigt formulär: {}
 Keep the file checked out after the check-in	Behåll filen utcheckad efter incheckningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Typ av server: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: endast sökning och läsning, token är EPLAN-kontots personliga åtkomsttoken)
 LDT or IES file	LDT- eller IES-fil
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Inlästa plugins (inbyggda och från plugin-mapparna i --plugins / OPENECRAFT_PLUGINS) med deras kommandon, kontroller, rapporter och exporter; aktiverar eller inaktiverar en för den här sessionen
 Local file to put into the vault	Lokal fil som ska läggas i valvet
 Local groups of the user, separated by commas	Användarens lokala grupper, åtskilda med kommatecken
-Location (+) of the generated pages	Placering (+) för de genererade sidorna
 Macro library file (JSON, exported by the editor)	Makrobiblioteksfil (JSON, exporterad av redigeraren)
 Macro library file (JSON; created if missing)	Makrobiblioteksfil (JSON; skapas om den saknas)
 Macro {} is a page macro	Makro {} är ett sidmakro
@@ -177,9 +169,7 @@ Name of the workspace	Arbetsytans namn
 Names of the workspaces, separated by commas (default: all)	Arbetsytornas namn, åtskilda med kommatecken (standard: alla)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nya konton väntar på godkännande av en administratör (true) eller loggar in direkt (false)
 New file name (save as)	Nytt filnamn (spara som)
-New pages for every value of the group column (default true)	Nya sidor för varje värde i grupperingskolumnen (standard true)
 New part number	Nytt artikelnummer
-New report block {} needs a kind	Nytt rapportblock {} kräver en kind
 No grant of {} found	Ingen tilldelning för {} hittades
 No importer named {} (importers: {})	Ingen importör med namnet {} (importörer: {})
 No importer reads {} (importers: {})	Ingen importör läser {} (importörer: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Antal träffar att hoppa över
 Only show the changes, write nothing	Visa bara ändringarna, skriv ingenting
 Only the pages of this report block; default all report pages	Endast sidorna i det här rapportblocket; standard alla rapportsidor
 Only the projects that match these search terms	Endast de projekt som matchar de här söktermerna
-Only this block	Endast det här blocket
 Only this device	Endast den här apparaten
 Only this further variant (default: the whole macro)	Endast denna ytterligare variant (standard: hela makrot)
 Only those whose file changed since it was read (default: false)	Bara de vars fil har ändrats sedan den lästes (standard: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Ersätt projektartiklar
 Replacement text	Ersättningstext
 Replaces the content of the macro boxes whose macro changed in a macro library file	Ersätter innehållet i de makrorutor vars makro har ändrats i en makrobiblioteksfil
 Replaces the pages generated before by the page macros of the rules whose condition holds	Ersätter de tidigare genererade sidorna med sidmakrona från de regler vars villkor är uppfyllt
-Report scheme; empty: the form of the report	Rapportschema; tomt: rapportens formulär
-Report the scheme belongs to	Rapport som schemat hör till
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, t.ex. terminal_diagram, terminal_lineup, cable_connections (krävs för ett nytt block)
 Return all part data instead of a summary	Returnera alla artikeldata i stället för en sammanfattning
 Revision of the change; returns the part as it was	Ändringens revision; returnerar artikeln som den var då
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Behörigheter åtskilda med kommatecken: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Delprojektfil som ska skrivas (.oec)
 Take the changes over (otherwise only a preview)	Överför ändringarna (annars endast förhandsgranskning)
 Take the rights of the role away instead	Ta i stället bort rollens behörigheter
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Lyfter ut sidor som en delprojektfil; de förblir låsta här tills delprojektet infogas igen
-Takes the checks switched off and the message levels of a check scheme file	Överför de avstängda kontrollerna och meddelandenivåerna från en kontrollschemafil
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Överför de avstängda kontrollerna och meddelandenivåerna från en kontrollschemafil till ett kontrollschema i projektet, som projektet sedan använder
 Takes the settings a settings scheme file carries	Överför de inställningar som en inställningsschemafil innehåller
 Target folder id (root for the top folder); default the folder the project was opened from	Målmappens ID (root för den översta mappen); standard är mappen som projektet öppnades från
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Tekniska data som måste matcha, t.ex. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}

@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Projeleri bir klasöre kopyalar, projenin tamamını veya bir bölümünü (scope); files verilmezse açık proje kopyalanır
 Creates a new project (optionally the demo project) and saves it if a path is given	Yeni bir proje oluşturur (isteğe bağlı olarak demo projeyi) ve bir yol verilmişse kaydeder
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Parça sunucusunda bir katalog oluşturur veya değiştirir (kimlik, ad, üretici, sürüm, açıklama)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Bir rapor bloğu (birlikte oluşturulan rapor sayfaları, ör. şerit başına bir klemens şeması) oluşturur veya değiştirir
 Creates or changes a user of the parts server (administrators only)	Parça sunucusunun bir kullanıcısını oluşturur veya değiştirir (yalnızca yöneticiler)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Parça sunucusunda bir parça oluşturur veya değiştirir (parts_get ile aynı JSON; eksik alanlar boş kalır)
-Creates or replaces a report scheme	Bir rapor düzeni oluşturur veya değiştirir
 DWG file	DWG dosyası
 DXF file	DXF dosyası
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro veya Other (varsayılan: dosya adına göre)
@@ -104,12 +102,9 @@ Folder id (default root)	Klasör kimliği (varsayılan root)
 Folder the copies go into	Kopyaların gideceği klasör
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Oluşturulan sayfaların fonksiyonu (=)
 Further parameters of the export as name=value, separated by commas	Dışa aktarımın ek parametreleri ad=değer biçiminde, virgülle ayrılmış
 GSDML or ESI file	GSDML veya ESI dosyası
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Sayfa makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası oluşturur
-Generates the pages of the report blocks again (replacing the pages they generated before)	Rapor bloklarının sayfalarını yeniden oluşturur (daha önce oluşturdukları sayfaları değiştirerek)
 Git revision of the other side (default: the upstream branch of the current one)	Diğer tarafın git revizyonu (varsayılan: geçerli dalın upstream dalı)
 Give a device tag	Bir cihaz etiketi belirtin
 Give either template or path	template veya path parametrelerinden birini verin
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Projeyi (path) veya dosyalarını (
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Projenin bir parçasına üreticisinin ışık dağılımını bir EULUMDAT (.ldt) veya IES (.ies) dosyasından verir; aydınlatma hesaplaması bunu bu parçayı kullanan her armatür için kullanır
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Bir kullanıcıya veya gruba parça sunucusunun bir üreticisi (kapsam) için bir rol verir, deny ile haklarını geri alır, revoke ile yetki atamalarını kaldırır (yalnızca yöneticiler)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Arsaya odaların bir yıl boyunca gün ışığı için bir hava durumu dosyasının (EPW) hava durumu yılını verir (calculate_daylight_year); arsanın gün ışığını set_weather gibi verir
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Bir çalışma alanı dosyasındaki bir çalışma alanını bu bilgisayarın düzenleyicisine verir; düzenleyici onu bir sonraki başlatmada açar ve kayıtlı çalışma alanı olarak tutar
 History entries kept per part (default: the setting of the server)	Parça başına tutulan geçmiş kaydı sayısı (varsayılan: sunucunun ayarı)
 Id of a file (file_id of vault_browse) that gets a new version	Yeni sürüm alan bir dosyanın kimliği (vault_browse çıktısındaki file_id)
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Bir incelemecinin projenin PDF dışa aktarımına eklediği yorumları (notlar, metin kutuları, vurgular, şekiller, yanıtlar) inceleme katmanına içe aktarır; daha önce içe aktarılmış yorumlar atlanır
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Bir makro kütüphanesi dosyasındaki makroyu ekler: pencere makrosunu bir sayfaya makro kutusu olarak, sayfa makrosunu ondan sonra yeni bir sayfa olarak
 Inserts an edited subproject: its pages replace the pages taken out	Düzenlenmiş bir alt projeyi ekler: sayfaları dışarı alınan sayfaların yerini alır
-Invalid form: {}	Geçersiz form: {}
 Keep the file checked out after the check-in	İadeden sonra dosyayı kullanımda tut
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Sunucu türü: OpenECraft (parça sunucusu) veya Eplan (EPLAN Data Portal: yalnızca arama ve okuma, belirteç EPLAN hesabının kişisel erişim belirtecidir)
 LDT or IES file	LDT veya IES dosyası
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Yüklenen eklentiler (yerleşik olanlar ve --plugins / OPENECRAFT_PLUGINS eklenti klasörlerinden gelenler), komutları, kontrolleri, raporları ve dışa aktarımlarıyla; bu oturum için birini etkinleştirir veya devre dışı bırakır
 Local file to put into the vault	Kasaya konacak yerel dosya
 Local groups of the user, separated by commas	Kullanıcının yerel grupları, virgülle ayrılmış
-Location (+) of the generated pages	Oluşturulan sayfaların konumu (+)
 Macro library file (JSON, exported by the editor)	Makro kütüphanesi dosyası (JSON, düzenleyici tarafından dışa aktarılmış)
 Macro library file (JSON; created if missing)	Makro kütüphanesi dosyası (JSON; yoksa oluşturulur)
 Macro {} is a page macro	{} makrosu bir sayfa makrosudur
@@ -177,9 +169,7 @@ Name of the workspace	Çalışma alanı adı
 Names of the workspaces, separated by commas (default: all)	Virgülle ayrılmış çalışma alanı adları (varsayılan: tümü)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Yeni hesaplar bir yöneticinin onayını bekler (true) veya hemen oturum açar (false)
 New file name (save as)	Yeni dosya adı (farklı kaydet)
-New pages for every value of the group column (default true)	Gruplama sütununun her değeri için yeni sayfalar (varsayılan true)
 New part number	Yeni parça numarası
-New report block {} needs a kind	Yeni rapor bloğu {} bir rapor türü (kind) gerektirir
 No grant of {} found	{} için yetki ataması bulunamadı
 No importer named {} (importers: {})	{} adında içe aktarıcı yok (içe aktarıcılar: {})
 No importer reads {} (importers: {})	Hiçbir içe aktarıcı {} dosyasını okumuyor (içe aktarıcılar: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Atlanacak isabet sayısı
 Only show the changes, write nothing	Yalnızca değişiklikleri göster, hiçbir şey yazma
 Only the pages of this report block; default all report pages	Yalnızca bu rapor bloğunun sayfaları; varsayılan tüm rapor sayfaları
 Only the projects that match these search terms	Yalnızca bu arama terimleriyle eşleşen projeler
-Only this block	Yalnızca bu blok
 Only this device	Yalnızca bu cihaz
 Only this further variant (default: the whole macro)	Yalnızca bu ek varyant (varsayılan: makronun tamamı)
 Only those whose file changed since it was read (default: false)	Yalnızca dosyası okunduktan sonra değişenler (varsayılan: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Proje parçalarını da
 Replacement text	Yeni metin
 Replaces the content of the macro boxes whose macro changed in a macro library file	Makrosu bir makro kütüphanesi dosyasında değişen makro kutularının içeriğini değiştirir
 Replaces the pages generated before by the page macros of the rules whose condition holds	Daha önce oluşturulan sayfaları, koşulu sağlanan kuralların sayfa makrolarıyla değiştirir
-Report scheme; empty: the form of the report	Rapor düzeni; boş: raporun formu
-Report the scheme belongs to	Düzenin ait olduğu rapor
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapor, ör. terminal_diagram, terminal_lineup, cable_connections (yeni bir blok için gerekli)
 Return all part data instead of a summary	Özet yerine tüm parça verilerini döndür
 Revision of the change; returns the part as it was	Değişikliğin revizyonu; parçayı o andaki haliyle döndürür
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Virgülle ayrılmış haklar: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Yazılacak alt proje dosyası (.oec)
 Take the changes over (otherwise only a preview)	Değişiklikleri devral (aksi halde yalnızca önizleme)
 Take the rights of the role away instead	Bunun yerine rolün haklarını geri al
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Sayfaları alt proje dosyası olarak dışarı alır; alt proje yeniden eklenene kadar burada kilitli kalırlar
-Takes the checks switched off and the message levels of a check scheme file	Bir kontrol şeması dosyasındaki kapatılan kontrolleri ve mesaj seviyelerini devralır
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Bir kontrol şeması dosyasındaki kapatılan kontrolleri ve mesaj seviyelerini projenin bir kontrol şemasına alır; proje daha sonra bu şemayı kullanır
 Takes the settings a settings scheme file carries	Bir ayar şeması dosyasının içerdiği ayarları devralır
 Target folder id (root for the top folder); default the folder the project was opened from	Hedef klasör kimliği (en üst klasör için root); varsayılan, projenin açıldığı klasör
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Eşleşmesi gereken teknik veriler, ör. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}

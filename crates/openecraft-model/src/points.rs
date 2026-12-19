@@ -200,6 +200,11 @@ impl Project {
     /// placement has those of its function) and a designation for each pin.
     pub fn fit_symbol_points(&mut self) {
         let symbols = self.symbol_table();
+        self.fit_symbol_points_in(&symbols);
+    }
+
+    /// [`Project::fit_symbol_points`] with the symbol table `symbols` of the project.
+    pub(crate) fn fit_symbol_points_in(&mut self, symbols: &crate::symlib::Symbols) {
         for s in self.pages.iter_mut().flat_map(|pg| &mut pg.symbols) {
             let Some(def) = symbols.get(&s.sym) else { continue };
             if !s.is_placement() {

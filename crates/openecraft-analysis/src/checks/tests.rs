@@ -99,8 +99,8 @@ fn check_schemes_are_exchanged_without_the_accepted_messages() {
     let mut b = openecraft_core::sample::demo_project();
     b.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: "y".into(), ..Default::default() });
     apply_scheme(&mut b, &json).unwrap();
-    assert_eq!(b.check_settings.disabled, vec!["cables".to_string()]);
-    assert_eq!(b.check_settings.levels.len(), 1);
+    assert_eq!(b.check_settings.disabled_checks(), vec!["cables".to_string()]);
+    assert_eq!(b.check_settings.message_levels().len(), 1);
     assert_eq!(b.check_settings.accepted.len(), 1, "own acceptances stay");
     assert!(apply_scheme(&mut b, "[1, 2]").is_err());
 }
@@ -116,9 +116,9 @@ fn other_json_objects_are_no_check_scheme() {
         let err = apply_scheme(&mut prj, json).unwrap_err();
         assert!(err.contains("Not a check scheme"), "{err}");
     }
-    assert_eq!(prj.check_settings.disabled, vec!["cables".to_string()], "unchanged");
+    assert_eq!(prj.check_settings.disabled_checks(), vec!["cables".to_string()], "unchanged");
     apply_scheme(&mut prj, "{}").unwrap();
-    assert!(prj.check_settings.disabled.is_empty(), "an empty scheme switches every check on");
+    assert!(prj.check_settings.disabled_checks().is_empty(), "an empty scheme switches every check on");
 }
 
 #[test]
@@ -871,4 +871,106 @@ fn the_entries_per_page_find_what_the_whole_checks_find_on_each_page() {
         assert_eq!(one(&prj, &an, &all).unwrap(), whole, "{} on all pages at once", c.name);
         assert!(!whole.is_empty() || c.name != "readability");
     }
+}
+
+/// Roadmap 2.34 PR 2: the findings about a device name it by its object and a discriminator of their own, so a
+/// finding accepted stays accepted after the device is renamed and moved, though its message names the new tag and place.
+#[test]
+fn an_accepted_finding_stays_accepted_after_its_device_is_renamed_and_moved() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let about = |prj: &Project| run_builtin(prj, &Analysis::build(prj)).into_iter().filter(|i| i.target.is_some_and(|t| t.1 == id)).collect::<Vec<_>>();
+    let found = about(&prj);
+    assert!(found.iter().any(|i| i.key() == Some("Open connection point {} ({})")) && found.iter().any(|i| i.key() == Some("{}: no part assigned")), "{found:?}");
+    for i in &found {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    let s = &mut prj.pages[0].symbols[0];
+    (s.tag, s.pos) = ("-K2".into(), openecraft_core::geom::P { x: 160.0, y: 120.0 });
+    let after = about(&prj);
+    assert_eq!(after.len(), found.len());
+    assert!(after.iter().all(|i| i.accepted), "{:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    assert!(after.iter().any(|i| i.message().contains("-K2")), "the messages name the device as it is now");
+}
+
+/// The open ends of a wire are told apart by which end they are, not by their order: an accepted one stays accepted
+/// when the other end of its wire gets connected.
+#[test]
+fn an_accepted_open_wire_end_stays_accepted_when_the_other_end_is_connected() {
+    let mut prj = demo_project();
+    let pi = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.wires.is_empty()).unwrap();
+    let id = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(320.0, 200.0), ..Default::default() });
+    let ends = |prj: &Project| check_open_wire_ends(prj).into_iter().filter(|i| i.target == Some((pi, id))).collect::<Vec<_>>();
+    let found = ends(&prj);
+    assert_eq!(found.len(), 2, "both ends of a lone wire");
+    assert_ne!(found[0].finding_key(), found[1].finding_key());
+    let b = found.iter().find(|i| i.discriminator.as_deref() == Some("b")).expect("end b");
+    accept(&mut prj, b, true, "", "", "");
+    let other = prj.new_id();
+    prj.pages[pi].wires.push(Wire { id: other, a: openecraft_core::geom::p(300.0, 200.0), b: openecraft_core::geom::p(300.0, 220.0), ..Default::default() });
+    let after = apply_settings(&prj, ends(&prj));
+    assert_eq!(after.len(), 1, "end a is connected");
+    assert!(after[0].accepted, "end b keeps its key");
+}
+
+/// The mounting marks, the climate and the harnesses name their objects instead of keying by their names and translated
+/// texts: an accepted finding stays accepted after a rename and in another language.
+#[test]
+fn findings_of_enclosures_items_and_harnesses_stay_accepted_after_a_rename_and_in_another_language() {
+    use openecraft_i18n::{with_lang, Lang};
+    let mut prj = Project::default();
+    let item = openecraft_core::panel::PanelItem { id: 2, kind: openecraft_core::panel::ItemKind::Device, tag: "-K1".into(), x: 10.0, ..Default::default() };
+    prj.layout.enclosures.push(openecraft_core::panel::Enclosure { id: 1, name: "+A".into(), items: vec![item], ..Default::default() });
+    prj.mounting_marks.push(openecraft_core::mounting::MountingMark { item: 2, mark: openecraft_core::model::wiring::Mark::Done, note: String::new(), x: 0.0, y: 0.0, part: String::new() });
+    prj.harnesses.push(openecraft_core::model::harness::Harness { id: 3, tag: "=A1-WH1".into(), ..Default::default() });
+    let found = |prj: &Project| {
+        let an = Analysis::build(prj);
+        let mut v = check_mounting_marks(prj);
+        v.extend(check_harnesses(prj, &an).into_iter().filter(|i| i.key() == Some("Harness {} has no wires")));
+        v
+    };
+    let before = with_lang(Lang::En, || found(&prj));
+    assert_eq!(before.len(), 2, "{before:?}");
+    for i in &before {
+        accept(&mut prj, i, true, "", "", "");
+    }
+    prj.layout.enclosures[0].name = "+B".into();
+    prj.layout.enclosures[0].items[0].tag = "-K2".into();
+    prj.harnesses[0].tag = "=A1-WH2".into();
+    for lang in [Lang::En, Lang::De] {
+        let after = apply_settings(&prj, with_lang(lang, || found(&prj)));
+        assert_eq!(after.len(), 2);
+        assert!(after.iter().all(|i| i.accepted), "{lang:?}: {:?}", after.iter().filter(|i| !i.accepted).map(Issue::message).collect::<Vec<_>>());
+    }
+}
+
+/// Roadmap 2.34 PR 2: every finding whose key changed with its discriminator or its objects is still accepted by the key
+/// earlier versions stored, is not listed as stale, and gets its new key once; on every example, the demo and the demo
+/// with what no example has.
+#[test]
+fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys() {
+    let mut changed = 0;
+    for (name, mut prj) in projects().into_iter().filter(|(name, _)| name != "benchmark") {
+        // The accepted messages are no part of the analysis: one build serves every run.
+        let an = Analysis::build(&prj);
+        let issues = run_builtin(&prj, &an);
+        let former: Vec<String> = issues.iter().filter_map(Issue::former_key).collect();
+        changed += former.len();
+        prj.check_settings.accepted = former.iter().map(|id| openecraft_core::model::checks::Accepted { id: id.clone(), ..Default::default() }).collect();
+        let issues = run_builtin(&prj, &an);
+        let missed: Vec<String> = issues.iter().filter(|i| i.former_key().is_some() && !i.accepted).map(Issue::message).collect();
+        assert!(missed.is_empty(), "{name}: {missed:?}");
+        assert!(stale_accepted(&prj, &issues).is_empty(), "{name}");
+        follow_former_keys(&mut prj, &issues);
+        let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
+        let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
+        assert_eq!(stored, keys, "{name}");
+        assert!(former.is_empty() || prj.file_format() == openecraft_core::model::NEWEST_FORMAT, "{name}");
+        let again = run_builtin(&prj, &an);
+        assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
+        assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
+    }
+    assert!(changed > 10, "the projects have findings whose key changed: {changed}");
 }

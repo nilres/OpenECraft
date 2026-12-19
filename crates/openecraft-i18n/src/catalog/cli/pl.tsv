@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopiuje projekty do folderu, cały projekt lub jego część (scope); bez files kopiowany jest otwarty projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Tworzy nowy projekt (opcjonalnie projekt demonstracyjny) i zapisuje go, jeśli podano ścieżkę
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Tworzy lub zmienia katalog na serwerze artykułów (identyfikator, nazwa, producent, wersja, opis)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Tworzy lub zmienia blok raportu (strony raportów generowane razem, np. jeden schemat zacisków na listwę)
 Creates or changes a user of the parts server (administrators only)	Tworzy lub zmienia użytkownika serwera artykułów (tylko administratorzy)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Tworzy lub zastępuje artykuł na serwerze artykułów (ten sam JSON co parts_get; brakujące pola są puste)
-Creates or replaces a report scheme	Tworzy lub zastępuje wzorzec raportu
 DWG file	Plik DWG
 DXF file	Plik DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro lub Other (domyślnie: według nazwy pliku)
@@ -104,12 +102,9 @@ Folder id (default root)	Identyfikator folderu (domyślnie root)
 Folder the copies go into	Folder, do którego trafiają kopie
 Folder with project files	Folder z plikami projektów
 Folder with project files (instead of a database; default: the current folder)	Folder z plikami projektów (zamiast bazy danych; domyślnie: bieżący folder)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formularz: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schematy zacisków i kabli jako rysunki), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funkcja (=) generowanych stron
 Further parameters of the export as name=value, separated by commas	Dalsze parametry eksportu jako nazwa=wartość, rozdzielone przecinkami
 GSDML or ESI file	Plik GSDML lub ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generuje stronę schematu dla każdego zaplanowanego urządzenia, które ma makro strony i nie występuje jeszcze na schemacie
-Generates the pages of the report blocks again (replacing the pages they generated before)	Ponownie generuje strony bloków raportów (zastępując wcześniej wygenerowane strony)
 Git revision of the other side (default: the upstream branch of the current one)	Rewizja git drugiej strony (domyślnie: gałąź upstream bieżącej)
 Give a device tag	Podaj oznaczenie urządzenia
 Give either template or path	Podaj template lub path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Podaj projekt (path) lub jego pliki
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Nadaje artykułowi projektu rozsył światła jego producenta z pliku EULUMDAT (.ldt) lub IES (.ies); obliczenia oświetlenia używają go dla każdej oprawy z tym artykułem
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Nadaje użytkownikowi lub grupie rolę dla producenta (zakresu) serwera artykułów, z deny odbiera jej uprawnienia, z revoke usuwa przydziały (tylko administratorzy)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Nadaje działce rok pogodowy z pliku pogodowego (EPW) dla światła dziennego pomieszczeń w ciągu roku (calculate_daylight_year); podaje światło dzienne działki tak jak set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupy do wygenerowania, symbole wieloznaczne dozwolone (-X*, -W1); puste: wszystkie
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Przekazuje obszar roboczy z pliku obszarów roboczych do edytora na tym komputerze, który otwiera go przy następnym uruchomieniu i zachowuje jako zapisany obszar roboczy
 History entries kept per part (default: the setting of the server)	Liczba wpisów historii zachowywanych na artykuł (domyślnie: ustawienie serwera)
 Id of a file (file_id of vault_browse) that gets a new version	Identyfikator pliku (file_id z vault_browse), który otrzyma nową wersję
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importuje komentarze recenzenta z eksportu PDF projektu (notatki, pola tekstowe, wyróżnienia, kształty, odpowiedzi) do warstwy przeglądu; komentarze zaimportowane wcześniej są pomijane
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Wstawia makro z pliku biblioteki makr: makro okna na stronie jako ramkę makra, makro strony jako nową stronę po niej
 Inserts an edited subproject: its pages replace the pages taken out	Wstawia edytowany podprojekt: jego strony zastępują wydzielone strony
-Invalid form: {}	Nieprawidłowy formularz: {}
 Keep the file checked out after the check-in	Pozostaw plik wyewidencjonowany po zaewidencjonowaniu
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Rodzaj serwera: OpenECraft (serwer artykułów) lub Eplan (EPLAN Data Portal: tylko wyszukiwanie i odczyt, token to osobisty token dostępu konta EPLAN)
 LDT or IES file	Plik LDT lub IES
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Załadowane wtyczki (wbudowane i z folderów wtyczek z --plugins / OPENECRAFT_PLUGINS) z ich poleceniami, kontrolami, raportami i eksportami; włącza lub wyłącza wtyczkę dla tej sesji
 Local file to put into the vault	Plik lokalny do umieszczenia w magazynie Vault
 Local groups of the user, separated by commas	Grupy lokalne użytkownika, rozdzielone przecinkami
-Location (+) of the generated pages	Miejsce montażu (+) generowanych stron
 Macro library file (JSON, exported by the editor)	Plik biblioteki makr (JSON, wyeksportowany przez edytor)
 Macro library file (JSON; created if missing)	Plik biblioteki makr (JSON; tworzony, jeśli nie istnieje)
 Macro {} is a page macro	Makro {} jest makrem strony
@@ -177,9 +169,7 @@ Name of the workspace	Nazwa dla obszaru roboczego
 Names of the workspaces, separated by commas (default: all)	Nazwy obszarów roboczych, oddzielone przecinkami (domyślnie: wszystkie)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nowe konta czekają na zatwierdzenie przez administratora (true) lub logują się od razu (false)
 New file name (save as)	Nowa nazwa pliku (zapisz jako)
-New pages for every value of the group column (default true)	Nowe strony dla każdej wartości kolumny grupowania (domyślnie true)
 New part number	Nowy numer artykułu
-New report block {} needs a kind	Nowy blok raportu {} wymaga rodzaju (kind)
 No grant of {} found	Nie znaleziono przydziału dla {}
 No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
 No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Liczba wyników do pominięcia
 Only show the changes, write nothing	Tylko pokaż zmiany, niczego nie zapisuj
 Only the pages of this report block; default all report pages	Tylko strony tego bloku raportu; domyślnie wszystkie strony raportów
 Only the projects that match these search terms	Tylko projekty pasujące do tych terminów wyszukiwania
-Only this block	Tylko ten blok
 Only this device	Tylko to urządzenie
 Only this further variant (default: the whole macro)	Tylko ten kolejny wariant (domyślnie: całe makro)
 Only those whose file changed since it was read (default: false)	Tylko te, których plik zmienił się od wczytania (domyślnie: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Zastąp artykuły proje
 Replacement text	Tekst zastępczy
 Replaces the content of the macro boxes whose macro changed in a macro library file	Zastępuje zawartość ramek makr, których makro zmieniło się w pliku biblioteki makr
 Replaces the pages generated before by the page macros of the rules whose condition holds	Zastępuje wcześniej wygenerowane strony makrami stron z reguł, których warunek jest spełniony
-Report scheme; empty: the form of the report	Wzorzec raportu; puste: formularz raportu
-Report the scheme belongs to	Raport, do którego należy wzorzec
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Raport, np. terminal_diagram, terminal_lineup, cable_connections (wymagany dla nowego bloku)
 Return all part data instead of a summary	Zwróć wszystkie dane artykułu zamiast podsumowania
 Revision of the change; returns the part as it was	Rewizja zmiany; zwraca artykuł w tym stanie
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Uprawnienia rozdzielone przecinkami: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Plik podprojektu do zapisania (.oec)
 Take the changes over (otherwise only a preview)	Przejmij zmiany (w przeciwnym razie tylko podgląd)
 Take the rights of the role away instead	Zamiast tego odbierz uprawnienia roli
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Wydziela strony jako plik podprojektu; pozostają one tutaj zablokowane, dopóki podprojekt nie zostanie ponownie wstawiony
-Takes the checks switched off and the message levels of a check scheme file	Przejmuje wyłączone kontrole i poziomy komunikatów z pliku schematu kontroli
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Przejmuje wyłączone kontrole i poziomy komunikatów z pliku schematu kontroli do schematu kontroli projektu, którego projekt następnie używa
 Takes the settings a settings scheme file carries	Przejmuje ustawienia zawarte w pliku schematu ustawień
 Target folder id (root for the top folder); default the folder the project was opened from	Identyfikator folderu docelowego (root dla folderu najwyższego poziomu); domyślnie folder, z którego otwarto projekt
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Dane techniczne, które muszą się zgadzać, np. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
