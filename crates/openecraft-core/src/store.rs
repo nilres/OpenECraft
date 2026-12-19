@@ -19,10 +19,12 @@ pub mod cache;
 pub mod conformance;
 pub mod fold;
 pub mod history;
+pub mod journal_history;
 pub mod integrity;
 pub mod journal;
 pub mod layout;
 pub mod library_sync;
+pub mod local;
 pub mod parts_index;
 pub mod replay;
 
