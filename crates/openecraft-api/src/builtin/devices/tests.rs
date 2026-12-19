@@ -364,6 +364,16 @@ fn part_numbers(prj: &Project, tag: &str) -> Vec<String> {
     prj.devices.get(tag).map(|d| d.parts.iter().map(|p| p.number.clone()).collect()).unwrap_or_default()
 }
 
+/// The devices of the bill of materials line of `part`.
+fn bom_devices(prj: &Project, part: &str) -> String {
+    let tool = crate::output::find("report").unwrap();
+    let a = json!({ "kind": "bill_of_materials" });
+    let bom = (tool.run)(&crate::Plugins::new(Vec::<String>::new()), Some(&mut prj.clone()), &Args(a.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    let rows = bom["rows"].as_array().unwrap();
+    let row = rows.iter().find(|r| r.as_array().unwrap().iter().any(|c| c == part)).unwrap_or_else(|| panic!("no line of {part}: {rows:?}"));
+    row[7].as_str().unwrap().to_string()
+}
+
 fn panel_tags(prj: &Project) -> Vec<String> {
     prj.layout.enclosures.iter().flat_map(|e| &e.items).map(|it| it.tag.to_string()).collect()
 }
@@ -400,6 +410,7 @@ fn retagging_the_main_function_takes_its_part_and_panel_item_along() {
     assert_eq!((c.device_id("-Q1"), tag_of(&c, main), tag_of(&c, aux)), (Some(q1), "-Q3", "-Q1"));
     assert_eq!((part_numbers(&c, "-Q3"), part_numbers(&c, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
     assert_eq!(panel_tags(&c), ["-Q3"]);
+    assert_eq!(bom_devices(&c, "5SY6316"), "-Q3", "the bill of materials counts the part under the new tag (#1077)");
     assert_eq!(c.layout.enclosures[0].items[0].device.id(), Some(q3), "the panel item is bound to the new device");
     assert!(openecraft_core::panel::locate(&c, "-Q1").is_none());
     let idx = Index::build(&c);
@@ -429,6 +440,13 @@ fn the_only_function_of_a_device_moved_to_a_free_tag_renames_the_device() {
     let q2 = a.device_id("-Q2").unwrap();
     let moved = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q5" }));
     assert_eq!((moved.device_id("-Q5"), moved.device_id("-Q2"), tag_of(&moved, main)), (Some(q2), None, "-Q1"));
+    // The only function of -Q1 moves too: the device follows with its part and panel item (#1077).
+    let whole = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q6" }));
+    let whole = retag_step(&p, &whole, "update_symbol", json!({ "page": page_of(&whole, aux), "id": aux, "tag": "-Q6" }));
+    assert_eq!((part_numbers(&whole, "-Q6"), part_numbers(&whole, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&whole), ["-Q6"]);
+    assert_eq!(bom_devices(&whole, "5SY6316"), "-Q6");
+    assert!(!whole.devices.contains_key("-Q1"));
 }
 
 #[test]
