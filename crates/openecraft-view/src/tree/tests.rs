@@ -340,7 +340,8 @@ fn check_refuses_what_a_view_cannot_hold() {
 
 #[test]
 fn the_shipped_views_are_local_and_formats_beyond_the_device_are_not() {
-    assert!(shipped().iter().all(is_local));
+    // Those of the devices: the numbering units and the cables are evaluated whole.
+    assert!(shipped().iter().all(|v| is_local(v) == (v.root == ReportRoot::Device)));
     assert!(is_local(&by(&[format("device.tag"), format(FURTHER_DESIGNATIONS)])));
     assert!(!is_local(&by(&[format("device.function_text")])));
     let mut sorted = by(&[LevelKey::Structure]);
@@ -354,7 +355,7 @@ fn the_shipped_views_are_local_and_formats_beyond_the_device_are_not() {
 #[test]
 fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
     let (mut prj, mut idx) = project(&["-K10", "-K2", "=A1-K1", "-F1", "+C1-X3"]);
-    for def in shipped() {
+    for def in shipped().into_iter().filter(is_local) {
         let mut rows = rows(&prj, &idx, &def).unwrap();
         let names = |t: &[&str]| t.iter().map(|t| t.to_string()).collect::<BTreeSet<String>>();
         // Added, removed, changed and a tag that is in neither.
