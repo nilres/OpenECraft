@@ -75,6 +75,35 @@ fn an_accepted_message_goes_with_its_object_in_one_undo_step() {
     assert!(s.prj.check_settings.accepted.is_empty());
 }
 
+/// Roadmap 2.34 PR 2: a message accepted by the key its finding had before the check named its object gets the key it
+/// has now once the checks ran, in the undo step before rather than in a step of its own.
+#[test]
+fn a_message_accepted_by_its_former_key_gets_its_new_key_in_the_step_before() {
+    use openecraft_core::engine::Origin;
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: openecraft_core::geom::P { x: 100.0, y: 100.0 }, ..Default::default() });
+    let mut found = openecraft_core::issue!(openecraft_core::issue::Severity::Info, Some((0, id)), "{}: no part assigned", "-K1");
+    found.check = "devices".into();
+    let former = found.finding_key();
+    let now = found.discriminated("").finding_key();
+    assert_ne!(former, now);
+    prj.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: former, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    s.edit(Origin::default(), "rename_project", |p| p.info.name = "Renamed".into());
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    s.refresh(&plugins, false);
+    assert_eq!(s.prj.check_settings.accepted.iter().map(|a| a.id.as_str()).collect::<Vec<_>>(), [now.as_str()]);
+    assert_eq!(s.history.undo_steps(), 1, "in the step of the edit before");
+    s.refresh(&plugins, false);
+    assert!(s.analysis.issues.iter().any(|i| i.finding_key() == now && i.accepted));
+    // The issues are read once, not in every frame.
+    s.refresh(&plugins, false);
+    assert!(s.issues_current() && s.keys_followed.is_some() && s.keys_followed == s.issues_of);
+}
+
 #[test]
 fn a_commit_writes_the_change_to_the_project_folder_and_undo_writes_it_back() {
     let (_dir, manifest) = project_folder("per-op");
@@ -1161,9 +1190,9 @@ mod queries {
         s.commit(true);
     }
 
-    fn counts(s: &Session) -> (usize, usize, usize, usize) {
+    fn counts(s: &Session) -> (usize, usize, usize) {
         let q = s.queries();
-        (q.recomputed("page_index"), q.recomputed("project_index"), q.recomputed("page_scan"), q.reports_recomputed())
+        (q.recomputed("page_index"), q.recomputed("page_scan"), q.reports_recomputed())
     }
 
     fn same_as_fresh(s: &Session) {
@@ -1230,13 +1259,13 @@ mod queries {
     #[test]
     fn an_edit_computes_only_what_it_touches() {
         let (mut s, plugins) = simple();
-        let (id, (pages, merged, scans, _)) = (s.analysis.id, counts(&s));
+        let (id, (pages, scans, _)) = (s.analysis.id, counts(&s));
         assert!(s.prj.pages.iter().filter(|p| !p.symbols.is_empty()).count() > 0);
         clear_page(&mut s);
         s.refresh(&plugins, false);
-        let (now_pages, now_merged, now_scans, _) = counts(&s);
+        let (now_pages, now_scans, _) = counts(&s);
         assert_ne!(s.analysis.id, id);
-        assert_eq!((now_pages - pages, now_merged - merged), (1, 1));
+        assert_eq!(now_pages - pages, 1, "the index reads the page again and patches its merge");
         assert!(now_scans - scans <= 2, "one page is scanned for each of the two netlists");
         same_as_fresh(&s);
     }
@@ -1256,13 +1285,13 @@ mod queries {
     fn a_language_switch_computes_the_reports_again_and_nothing_else() {
         let (mut s, plugins) = simple();
         s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-        let (pages, merged, scans, tables) = counts(&s);
+        let (pages, scans, tables) = counts(&s);
         assert!(tables > 0);
         let other = if openecraft_i18n::lang() == Lang::De { Lang::En } else { Lang::De };
         openecraft_i18n::with_lang(other, || {
             s.refresh(&plugins, false);
             s.analysis.report(&s.prj, ReportKind::ALL[0]).unwrap();
-            assert_eq!(counts(&s), (pages, merged, scans, tables + 1));
+            assert_eq!(counts(&s), (pages, scans, tables + 1));
         });
     }
 
@@ -2865,7 +2894,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     // Accepting a message that points at a place, and a text added: the places change.
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false });
         p.pages[0].texts.push(Default::default());
     });
     s.refresh(&plugins, false);
@@ -2904,7 +2933,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     opened(&mut s, &plugins);
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().finding_key();
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
-        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new(), keyed: false });
     });
     s.refresh(&plugins, false);
     assert!(s.issues_current() && s.stale_accepted().is_some_and(|v| v.is_empty()));

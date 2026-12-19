@@ -1,11 +1,11 @@
 //! What a transaction changed, as a set of inputs of the query engine
 //! (`openecraft-query`, roadmap 2.4): pages and enclosures by their hidden id, the other
-//! top-level fields of the project as coarse areas. Found from the patch of the
-//! transaction, the one diff of the engine; no analysis reads it yet.
+//! top-level fields of the project as coarse areas, the rows of the device table by their tag
+//! beside their area. Found from the patch of the transaction, the one diff of the engine.
 
 use std::collections::{BTreeSet, HashMap};
 
-use openecraft_query::Key;
+use openecraft_query::{Key, StableKey};
 
 use crate::engine::{Change, FieldValue, Object, Op, Patch, TypedOp, PROJECT};
 use crate::model::options::Item;
@@ -26,6 +26,9 @@ pub enum Input {
     Layout,
     /// Any other top-level field of the project, by its name (library, settings, side tables).
     Area(&'static str),
+    /// A row of the device table, by the hash of its tag ([`Input::device`]), always beside
+    /// `Area("devices")`; 0: any row (a change that names none).
+    Device(u64),
     /// Everything: the history no longer knows the changes.
     All,
 }
@@ -39,8 +42,16 @@ impl Input {
             Input::Enclosure(id) => Key::new("enclosure", id),
             Input::Layout => Key::new("layout", &()),
             Input::Area(name) => Key::new("area", *name),
+            Input::Device(hash) => Key::new("device", hash),
             Input::All => Key::new("all", &()),
         }
+    }
+
+    /// The input of the device row `tag`: the stable hash of the tag, never 0.
+    pub fn device(tag: &str) -> Input {
+        let mut h = openecraft_query::Fnv::new();
+        tag.feed(&mut h);
+        Input::Device(h.finish().max(1))
     }
 }
 
@@ -60,6 +71,16 @@ impl ChangeSet {
             match (&*c.before, &*c.after) {
                 (FieldValue::pages(a), FieldValue::pages(b)) => by_id(a, b, |p: &Page| p.id, Input::Page, Input::Pages, &mut out),
                 (FieldValue::layout(a), FieldValue::layout(b)) => layout(a, b, &mut out),
+                (FieldValue::devices(a), FieldValue::devices(b)) => {
+                    let mut rows: BTreeSet<Input> = a.iter().filter(|(tag, row)| b.get(tag.as_str()) != Some(*row)).map(|(tag, _)| Input::device(tag)).collect();
+                    rows.extend(b.keys().filter(|tag| a.get(tag.as_str()).is_none()).map(|tag| Input::device(tag)));
+                    // The field differs beyond its rows (their ids): no row named, any may differ.
+                    if rows.is_empty() {
+                        rows.insert(Input::Device(0));
+                    }
+                    out.insert(Input::Area("devices"));
+                    out.extend(rows);
+                }
                 _ => {
                     out.insert(Input::Area(c.field()));
                 }
@@ -137,11 +158,14 @@ impl ChangeSet {
                 page(self, from.parent);
                 page(self, to.parent);
             }
-            TypedOp::Device { .. } => {
-                self.0.insert(Input::Area("devices"));
+            TypedOp::Device { tag, .. } => {
+                self.0.extend([Input::Area("devices"), Input::device(tag)]);
             }
-            TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } => {
-                self.0.extend([Input::Area("devices"), Input::Area("names")]);
+            TypedOp::DeviceId { tag, .. } => {
+                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(tag)]);
+            }
+            TypedOp::RenameDevice { before, after, .. } => {
+                self.0.extend([Input::Area("devices"), Input::Area("names"), Input::device(before), Input::device(after)]);
             }
             TypedOp::PartRow { .. } => {
                 self.0.insert(Input::Area("parts"));
@@ -198,11 +222,26 @@ impl ChangeSet {
         for input in self.iter() {
             match input {
                 Input::Page(id) => pages.push(id),
-                Input::Pages | Input::All | Input::Area("devices" | "names" | "parts" | "pages") => return None,
+                Input::Pages | Input::All | Input::Device(_) | Input::Area("devices" | "names" | "parts" | "pages") => return None,
                 Input::Enclosure(_) | Input::Layout | Input::Area(_) => {}
             }
         }
         Some(pages)
+    }
+
+    /// The device rows that may differ, by the hashes of their tags ([`Input::device`]); `None`: any.
+    pub fn devices(&self) -> Option<BTreeSet<u64>> {
+        let mut out = BTreeSet::new();
+        for input in self.iter() {
+            match input {
+                Input::All | Input::Device(0) => return None,
+                Input::Device(hash) => {
+                    out.insert(hash);
+                }
+                _ => {}
+            }
+        }
+        Some(out)
     }
 
     pub fn iter(&self) -> impl Iterator<Item = Input> + '_ {

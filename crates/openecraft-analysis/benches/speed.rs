@@ -2,7 +2,9 @@
 //! folder with the open cache, and one page of a drawn copy of it shown from the cache: the page and graphics files read, the drawings loaded and memory), an edit with
 //! the analysis refresh, drawing and switching a page and the full checks on the benchmark projects of
 //! `sample::bench_project` and fails when one is over its budget; before them an own edit on 500 pages
-//! (with `all` and `scaling` also on 2,000, which fails when its time grows with the project).
+//! (with `all` and `scaling` also on 2,000, which fails when its time grows with the project); and the device
+//! view on the structured variant of the project (`sample::structured_bench_project`, roadmap 2.41): opened, brought
+//! up to date after an edit and filtered, with the grouping of the navigator today timed beside it.
 //!
 //!     cargo bench -p openecraft-analysis --bench speed               # 1,000 pages
 //!     cargo bench -p openecraft-analysis --bench speed -- all        # 1,000 and 5,000 pages
@@ -24,7 +26,9 @@ use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
 use openecraft_jobs::Runner;
 use openecraft_session::session::Session;
-use openecraft_core::sample::{bench_project, BENCH_SEED, BENCH_SIZES};
+use openecraft_core::sample::{bench_project, structured_bench_project, BENCH_SEED, BENCH_SIZES};
+use openecraft_core::index::Index;
+use openecraft_view::{device_groups_in, structure_tree, ViewParams};
 use openecraft_core::store::cache::{self, Context};
 use openecraft_core::store::layout::with_open_cache;
 use openecraft_core::fsys::{self, Entry, FileSystem, Fs, Stat};
@@ -69,6 +73,15 @@ const COLLAB: Budget = Budget { name: "collab changes (property rows)", target_m
 const SYNC: Budget = Budget { name: "sync ids (current)", target_ms: None, limit_ms: [1_000.0, 10_000.0] };
 const SYNC_STRUCTURE: Budget = Budget { name: "  of it: structure rows", target_ms: None, limit_ms: [500.0, 5_000.0] };
 const CHECKS: Budget = Budget { name: "full checks", target_ms: None, limit_ms: [15_000.0, 120_000.0] };
+const VIEW_OPEN: Budget = Budget { name: "open device tree", target_ms: Some(100.0), limit_ms: [LIMIT_VIEW_OPEN, 10.0 * LIMIT_VIEW_OPEN] };
+const VIEW_OPEN_TODAY: Budget = Budget { name: "  today: grouping", target_ms: None, limit_ms: [f64::INFINITY, f64::INFINITY] };
+const VIEW_EDIT: Budget = Budget { name: "edit, view updated", target_ms: Some(10.0), limit_ms: [LIMIT_VIEW_EDIT, 10.0 * LIMIT_VIEW_EDIT] };
+const VIEW_FILTER: Budget = Budget { name: "filter keystroke", target_ms: Some(16.0), limit_ms: [LIMIT_VIEW_FILTER, 10.0 * LIMIT_VIEW_FILTER] };
+const VIEW_FILTER_TODAY: Budget = Budget { name: "  today: filtered grouping", target_ms: None, limit_ms: [f64::INFINITY, f64::INFINITY] };
+/// The limits of the device view on 1,000 pages; 5,000 pages get ten times as much.
+const LIMIT_VIEW_OPEN: f64 = 2_000.0;
+const LIMIT_VIEW_EDIT: f64 = 500.0;
+const LIMIT_VIEW_FILTER: f64 = 500.0;
 
 /// The global allocator, counting the bytes allocated and freed while [`COUNTING`] is on: what
 /// an open project holds is what dropping it frees (plan 3.27, done-when 5). Off, an allocation
@@ -397,6 +410,62 @@ fn longest_frame(s: &mut Session, plugins: &Plugins, edits: usize, checks_on_wor
     longest
 }
 
+/// The grouping of the Devices navigator today, on every frame: the tags whose tag or further designations
+/// hold `text`, grouped by structure.
+fn today(prj: &Project, idx: &Index, text: &str) -> usize {
+    let holds = |t: &String| t.to_lowercase().contains(text) || openecraft_core::structure::further_designations(prj, t).iter().any(|d| d.to_lowercase().contains(text));
+    let groups = device_groups_in(prj, idx.sorted_tags().into_iter().filter(|t| holds(t)));
+    structure_tree(prj, groups).len()
+}
+
+/// The device view of roadmap 2.41 on the structured benchmark project: opened (index, rows and tree), after an edit of
+/// one symbol (the index patched and the rows of that page's devices evaluated) and on a keystroke in its filter (no
+/// row evaluated), each beside the grouping of today's navigator.
+fn view_budgets(pages: usize, size: usize, runs: impl Fn(usize) -> usize) -> bool {
+    let prj = structured_bench_project(pages, BENCH_SEED);
+    let plugins = Plugins::new(Vec::<String>::new());
+    let name = "devices_by_structure";
+    let def = plugins.view_of(&prj, name).expect("shipped view");
+    let params = ViewParams::default();
+    let mut ok = report(pages, size, &VIEW_OPEN, median_ms(runs(3), || {
+        let idx = Index::build(&prj);
+        let rows = openecraft_view::rows(&prj, &idx, &def).expect("rows");
+        assert!(openecraft_view::tree(&prj, &def, &rows, &params).expect("tree").count > 0);
+    }));
+    let idx = Index::build(&prj);
+    report(pages, size, &VIEW_OPEN_TODAY, median_ms(runs(3), || assert!(today(&prj, &idx, "") > 0)));
+
+    let mut s = Session::new(prj, None);
+    s.view(&plugins, name, &params).expect("view");
+    let page = pages / 2;
+    let sym = s.prj.pages[page].symbols[3].id;
+    let on_page = s.prj.pages[page].symbols.iter().filter(|x| !x.tag.is_empty()).count();
+    let mut times = Vec::new();
+    for k in 0..runs(9) {
+        let op = Op::Typed(TypedOp::set(&s.prj, sym, PropRef::SymbolPos, Value::Pos(P { x: 50.0 + 2.0 * k as f32, y: 7.0 })).expect("symbol"));
+        s.edit_ops(openecraft_core::engine::Origin::default(), "move", vec![op]).expect("op");
+        let evaluated = s.views_evaluated();
+        let at = Instant::now();
+        s.view(&plugins, name, &params).expect("view");
+        times.push(at.elapsed().as_secs_f64() * 1000.0);
+        assert!(s.views_evaluated() - evaluated <= on_page, "an edit of one page evaluates only its devices");
+    }
+    ok &= report(pages, size, &VIEW_EDIT, median(times));
+
+    let (mut k, evaluated) = (0, s.views_evaluated());
+    ok &= report(pages, size, &VIEW_FILTER, median_ms(9, || {
+        k += 1;
+        let typed = ViewParams { inputs: [("text".to_string(), format!("-k{k}"))].into(), area: None };
+        s.view(&plugins, name, &typed).expect("view");
+    }));
+    assert_eq!(s.views_evaluated(), evaluated, "typing evaluates no row");
+    report(pages, size, &VIEW_FILTER_TODAY, median_ms(9, || {
+        k += 1;
+        today(&s.prj, &s.index, &format!("-k{k}"));
+    }));
+    ok
+}
+
 /// The sizes of [`own_edit_budgets`]: four times the pages.
 const SCALING_SIZES: [usize; 2] = [500, 2000];
 
@@ -517,6 +586,7 @@ fn main() {
         ok &= report(pages, size, &COLLAB, median_ms(runs(5), || assert_eq!(openecraft_core::collab::changes(&prj, &other).len(), 1)));
 
         ok &= report(pages, size, &CHECKS, median_ms(runs(3), || drop(openecraft_analysis::checks::run_builtin(&prj, &an))));
+        ok &= view_budgets(pages, size, runs);
     }
     if !ok {
         eprintln!("speed budget exceeded");

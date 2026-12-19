@@ -3247,6 +3247,7 @@ yellow	gelb	jaune	amarillo
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
+{} is an accessory: add it to a part of the device	{} ist ein Zubehör: fügen Sie es einem Artikel des Geräts hinzu	{} est un accessoire : ajoutez-le à un article de l'appareil	{} es un accesorio: añádalo a un artículo del dispositivo
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} liegt im Stammverzeichnis eines Laufwerks: daneben kann keine Kopie des Originals erhalten bleiben; verschieben Sie das Projekt zuerst in einen eigenen Ordner	{} est à la racine d'un lecteur : aucune copie de l'original ne peut être conservée à côté ; déplacez d'abord le projet dans un dossier à lui	{} está en la raíz de una unidad: no se puede conservar una copia del original al lado; mueva primero el proyecto a una carpeta propia
 {} is computed by its format and cannot be changed for a single object	{} wird von seinem Format berechnet und lässt sich nicht für ein einzelnes Objekt ändern	{} est calculé par son format et ne peut pas être modifié pour un seul objet	{} se calcula con su formato y no se puede cambiar para un solo objeto
 {} is damaged: {}	{} ist beschädigt: {}	{} est endommagé : {}	{} está dañado: {}

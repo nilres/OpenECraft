@@ -337,3 +337,38 @@ fn check_refuses_what_a_view_cannot_hold() {
         assert_eq!(rows(&prj, &idx, &def).unwrap_err(), message);
     }
 }
+
+#[test]
+fn the_shipped_views_are_local_and_formats_beyond_the_device_are_not() {
+    assert!(shipped().iter().all(is_local));
+    assert!(is_local(&by(&[format("device.tag"), format(FURTHER_DESIGNATIONS)])));
+    assert!(!is_local(&by(&[format("device.function_text")])));
+    let mut sorted = by(&[LevelKey::Structure]);
+    sorted.sorts = vec![ReportSort { format: "device.tag".into(), descending: true }];
+    assert!(!is_local(&sorted), "a sort of its own: rows move on any change");
+    let mut filtered = by(&[LevelKey::Type]);
+    filtered.filter = "device.part_number".into();
+    assert!(!is_local(&filtered));
+}
+
+#[test]
+fn updated_rows_equal_fresh_ones_and_only_the_named_tags_are_evaluated() {
+    let (mut prj, mut idx) = project(&["-K10", "-K2", "=A1-K1", "-F1", "+C1-X3"]);
+    for def in shipped() {
+        let mut rows = rows(&prj, &idx, &def).unwrap();
+        let names = |t: &[&str]| t.iter().map(|t| t.to_string()).collect::<BTreeSet<String>>();
+        // Added, removed, changed and a tag that is in neither.
+        idx.devices.insert("-K3".into(), Default::default());
+        idx.devices.remove("-F1");
+        designate(&mut prj, "-K2", "=B7-K2");
+        let before = EVALUATED.with(|n| n.get());
+        let evaluated = update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1", "-K2", "-Q9"]));
+        assert_eq!(evaluated, 2, "{}: -K3 and -K2", def.name);
+        assert!(EVALUATED.with(|n| n.get()) - before <= 2 * 2, "{}: the inputs of two rows", def.name);
+        assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{}", def.name);
+        idx.devices.insert("-F1".into(), Default::default());
+        idx.devices.remove("-K3");
+        update_rows(&prj, &idx, &def, &mut rows, &names(&["-K3", "-F1"]));
+        assert_eq!(rows, super::rows(&prj, &idx, &def).unwrap(), "{} back", def.name);
+    }
+}
