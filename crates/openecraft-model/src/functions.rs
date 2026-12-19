@@ -509,7 +509,7 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
 /// placement), else that of its symbol; a generic definition says nothing about it.
 pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
     let key = &prj.function_of(s).function_def;
-    let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| d.kind).filter(|k| *k != FnKind::Generic) };
+    let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
     assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
 }
 
