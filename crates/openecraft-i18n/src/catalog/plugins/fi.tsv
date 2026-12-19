@@ -561,7 +561,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Valittuina piirretyt kohteet, jotka centre_view näyttää (editorissa: oletuksena valinta)
 Its name	Sen nimi
 Jumper number	Siltanumero
-Jumper number (terminals with the same number are bridged); 0 removes it	Siltanumero (samanumeroiset riviliittimet on silloitettu); 0 poistaa sen
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Säilytä liitännät (oletus): liitetyt johdot venyvät, siirretyt johdot pysyvät liitäntäpisteissä ja johdoissa, joihin ne päättyvät; false irrottaa ne
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Säilytä kotelointiluokka: lämmönsiirrin tai jäähdytyslaite suodatinpuhaltimien sijaan
 Key figures of the project and a list of its device tags	Projektin tunnusluvut ja luettelo sen laitetunnuksista

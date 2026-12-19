@@ -2859,7 +2859,6 @@ yellow	geel
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
 {}: jumper {} includes a PE terminal	{}: brug {} omvat een PE-klem
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: brug {} heeft {} polen nodig, het langste brugartikel heeft er {}
-{}: jumper {} on terminal {}, which is not placed	{}: brug {} op klem {}, die niet is geplaatst
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: laat {} A²s door, kabel {} verdraagt {} A²s
 {}: linked electrical device {} is not in the schematic	{}: gekoppeld elektrisch apparaat {} staat niet in het schema
 {}: linked fluid device is not in the schematic	{}: gekoppeld vloeistoftechnisch apparaat staat niet in het schema

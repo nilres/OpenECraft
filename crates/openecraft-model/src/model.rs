@@ -41,6 +41,7 @@ pub mod macro_box;
 pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
+pub mod jumper_links;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -98,6 +99,7 @@ pub mod extra;
 pub mod page_graphics;
 pub mod file_format;
 pub use file_format::FileFormat;
+pub use jumper_links::{JumperEnd, JumperLink};
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
@@ -2497,10 +2499,14 @@ pub struct StripData {
     /// the terminals on load ([`terminal_order::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
-    /// Terminal designation -> jumper (bridge) number; terminals with the same
-    /// number are connected.
+    /// Terminal key -> jumper (bridge) number of an older file or clip: turned into
+    /// [`StripData::links`] on load ([`jumper_links::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumpers: BTreeMap<String, u32>,
+    /// The jumpers: links between connection points of terminals of the strip; a jumper over n
+    /// terminals is a chain of n-1 links (roadmap 2.21 PR 4).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<JumperLink>,
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
@@ -2513,7 +2519,8 @@ pub struct StripData {
     /// ([`terminal_blocks::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, u8>,
-    /// Jumper number -> kind of jumper (missing = plug-in jumper).
+    /// Jumper number -> kind of jumper (missing = plug-in jumper) of an older file or clip,
+    /// which the upgrade puts on the links.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumper_kinds: BTreeMap<u32, JumperKind>,
     /// The PE terminals of the strip contact the mounting rail: they are connected with
@@ -4022,8 +4029,8 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`])
-    /// or settings of device tags of its own (formats of the format language),
+    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
+    /// jumpers as links ([`StripData::links`]) or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
@@ -4042,7 +4049,8 @@ impl Project {
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        if tags || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        let linked = self.strips.values().any(|d| !d.links.is_empty());
+        if tags || linked || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4116,6 +4124,7 @@ impl Project {
             crate::phases::time("pins", || self.normalize_pins(&symbols));
             self.upgrade_terminal_order(&symbols);
             self.upgrade_terminal_blocks(&symbols);
+            self.upgrade_jumpers(&symbols);
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
@@ -4172,6 +4181,23 @@ impl Project {
                 terminal_order::follow(&mut pg.symbols, &keys);
             }
         }
+    }
+
+    /// Turns the jumpers by number of older files into links between their terminals
+    /// ([`jumper_links::upgrade`], roadmap 2.21 PR 4), after the order is on the keys; a baseline
+    /// turns its own.
+    fn upgrade_jumpers(&mut self, symbols: &crate::symlib::Symbols) {
+        for b in self.baselines.iter_mut().filter(|b| b.project.0.strips.values().any(jumper_links::is_legacy)) {
+            std::sync::Arc::make_mut(&mut b.project.0).upgrade_jumpers(symbols);
+        }
+        if !self.strips.values().any(jumper_links::is_legacy) {
+            return;
+        }
+        // After the blocks are on the terminals: a terminal on the block of another designation is
+        // named by its designation alone, as before.
+        let keys: std::collections::HashMap<u64, String> = self.pages.iter().flat_map(|p| &p.symbols).filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
+        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).collect();
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s) == Some(true), |s| keys.get(&s.id).cloned().unwrap_or_default());
     }
 
     /// Turns the levels by designation of the strips of older files into levels and blocks on

@@ -412,7 +412,9 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let upstream = r#"{ "format": 3, "info": { "name": "Upstream" },
         "pages": [ { "id": 1, "name": "1", "symbols": [
             { "id": 10, "sym": "coil", "tag": "-K1", "pos": { "x": 200.0, "y": 100.0 }, "pins": ["A1", "A2"],
-              "contact_image_place": "symbol", "contact_image_offset": { "x": 20.0, "y": 30.0 } } ] } ],
+              "contact_image_place": "symbol", "contact_image_offset": { "x": 20.0, "y": 30.0 } },
+            { "id": 11, "sym": "term", "tag": "-X1", "label": "1", "pos": { "x": 100.0, "y": 200.0 } },
+            { "id": 12, "sym": "term", "tag": "-X1", "label": "2", "pos": { "x": 120.0, "y": 200.0 } } ] } ],
         "xref": { "contact_image_place": "page_bottom" },
         "strips": { "-X1": { "jumpers": { "1": 1, "2": 1 }, "jumper_kinds": { "1": "Busbar" }, "pe_rail": true } },
         "layout": { "enclosures": [ { "id": 5, "name": "+A1", "width": 600.0, "height": 800.0, "depth": 250.0,
@@ -420,7 +422,7 @@ fn an_upstream_format_file_with_its_new_data_loads() {
                         { "id": 7, "name": "Frame", "kind": "swing_frame", "w": 200.0, "h": 300.0 } ] } ] },
         "simulation": { "program": "Valve := Part_present;", "cycle_ms": 20,
             "scenarios": [ { "name": "Start", "steps": [ { "Set": { "device": "-S1", "on": true } } ] } ] },
-        "next_id": 11 }"#;
+        "next_id": 13 }"#;
     let check = |prj: &Project| {
         let planes = &prj.layout.enclosures[0].planes;
         assert_eq!(planes.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Plate 2", "Frame"]);
@@ -430,7 +432,8 @@ fn an_upstream_format_file_with_its_new_data_loads() {
         let coil = &prj.pages[0].symbols[0];
         assert_eq!((coil.contact_image_place, coil.contact_image_offset), (Some(ContactImagePlace::Symbol), Some(crate::geom::p(20.0, 30.0))));
         let strip = &prj.strips["-X1"];
-        assert!(strip.pe_rail && strip.jumper_kinds[&1] == JumperKind::Busbar && strip.jumpers.len() == 2);
+        // The jumper by number is a link between the two terminals now (roadmap 2.21 PR 4).
+        assert!(strip.pe_rail && strip.jumpers.is_empty() && strip.links == [crate::model::JumperLink::new(11, 12, JumperKind::Busbar)]);
     };
     let (prj, conv) = convert(upstream).unwrap();
     assert_eq!(conv.from, 3);
@@ -443,7 +446,8 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let mut files = crate::storage::split(&prj).unwrap();
     let index = files.get_mut(crate::storage::INDEX).unwrap();
     let mut v: serde_json::Value = serde_json::from_slice(index).unwrap();
-    assert_eq!(v["project"]["format"], crate::model::FORMAT);
+    // Its jumpers are links now, which only the newest format holds.
+    assert_eq!(v["project"]["format"], crate::model::NEWEST_FORMAT);
     v["project"]["format"] = 3.into();
     *index = serde_json::to_vec(&v).unwrap();
     let (joined, conv) = crate::storage::join(&files).unwrap();

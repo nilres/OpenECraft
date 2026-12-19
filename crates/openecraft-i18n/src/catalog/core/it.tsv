@@ -2858,7 +2858,6 @@ yellow	giallo
 {}: jumper {} crosses an end plate or end bracket	{}: il ponticello {} attraversa un coperchio terminale o un supporto terminale
 {}: jumper {} includes a PE terminal	{}: il ponticello {} include un morsetto PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: il ponticello {} richiede {} poli, l'articolo ponticello più lungo ne ha {}
-{}: jumper {} on terminal {}, which is not placed	{}: ponticello {} sul morsetto {}, che non è posizionato
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: lascia passare {} A²s, il cavo {} sopporta {} A²s
 {}: linked electrical device {} is not in the schematic	{}: il dispositivo elettrico collegato {} non è nello schema
 {}: linked fluid device is not in the schematic	{}: il dispositivo fluidico collegato non è nello schema

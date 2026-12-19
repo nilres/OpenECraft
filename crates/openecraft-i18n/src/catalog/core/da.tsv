@@ -2857,7 +2857,6 @@ yellow	gul
 {}: jumper {} crosses an end plate or end bracket	{}: Broen {} krydser en endeplade eller endeholder
 {}: jumper {} includes a PE terminal	{}: Broen {} omfatter en PE-klemme
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: Broen {} kræver {} poler, den længste broartikel har {}
-{}: jumper {} on terminal {}, which is not placed	{}: bro {} på klemme {}, som ikke er placeret
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: slipper {} A²s igennem, kablet {} tåler {} A²s
 {}: linked electrical device {} is not in the schematic	{}: Den tilknyttede elektriske enhed {} er ikke i diagrammet
 {}: linked fluid device is not in the schematic	{}: Den tilknyttede fluidenhed er ikke i diagrammet

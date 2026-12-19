@@ -2758,7 +2758,6 @@ yellow	노랑
 {}: jumper {} crosses an end plate or end bracket	{}: 점퍼 {}이(가) 엔드 플레이트 또는 엔드 브래킷을 가로지릅니다
 {}: jumper {} includes a PE terminal	{}: 점퍼 {}에 PE 단자가 포함되어 있습니다
 {}: jumper {} needs {} poles, the longest jumper part has {}	{0}: 점퍼 {1}에 {2}극이 필요하지만 가장 긴 점퍼 부품은 {3}극입니다
-{}: jumper {} on terminal {}, which is not placed	{0}: 배치되지 않은 단자 {2}의 점퍼 {1}
 {}: lets through {} A²s, cable {} withstands {} A²s	{0}: 통과 에너지 {1} A²s, 케이블 {2}의 허용치 {3} A²s
 {}: linked electrical device {} is not in the schematic	{0}: 연결된 전기 장치 {1}이(가) 회로도에 없습니다
 {}: linked fluid device is not in the schematic	{}: 연결된 유체 장치가 회로도에 없습니다

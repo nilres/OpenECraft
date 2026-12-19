@@ -386,6 +386,8 @@ Le numéro d'une connexion est sur ses points de définition de liaison, `conn_d
 
 L'ordre des bornes d'un bornier et des broches d'un connecteur est sur leurs symboles, `pages[].symbols[].sort_key` (feuille de route 2.21) : une clé comme celles de `structures` ; un symbole sans clé se range par sa désignation parmi ceux qui en ont une. `strips[].order` et `plugs[].order` n'existent plus ; un projet par lequel répond un plugin écrit pour l'API 1 les voit changés en clés. `API_VERSION` vaut 2 à partir de ce changement. L'étage d'une borne d'un bloc à plusieurs étages est `pages[].symbols[].level` (2 à 9 ; absent : 1), et `block` l'identifiant caché de la borne sur le bloc de laquelle elle se trouve (absent : aucun) ; `strips[].levels` n'existe plus non plus et est changé de la même façon en étages et en blocs.
 
+Les ponts d'un bornier sont des liaisons entre ses bornes, `strips[].links` (feuille de route 2.21) : chacune a les extrémités `a` et `b` (`symbol`, l'id du symbole de la borne, et `point`, l'id de son point de connexion, omis pour la borne entière) et `kind` (`PlugIn`, `Saddle`, `Wire` ou `Busbar`, omis pour `PlugIn`). Les bornes reliées par des liaisons forment un pont ; le numéro que montre `get_strip` est compté 1 … n dans l'ordre du bornier et n'est pas enregistré. `strips[].jumpers` et `strips[].jumper_kinds` (ponts par numéro) sont lus dans les projets plus anciens et dans la réponse d'un plugin et changés en liaisons. `API_VERSION` reste 2.
+
 Chaque page de `project` a un type `kind` : `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` ou `"Document"`, et pour une page qui montre quelque chose du projet, ce
 qu'elle montre : `{"Report": "terminal_diagram"}` (un rapport par son nom dans

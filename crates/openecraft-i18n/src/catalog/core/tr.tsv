@@ -2857,7 +2857,6 @@ yellow	sarı
 {}: jumper {} crosses an end plate or end bracket	{}: {} köprüsü bir uç kapağını veya klemens stoperini geçiyor
 {}: jumper {} includes a PE terminal	{}: {} köprüsü bir PE klemensi içeriyor
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: {} köprüsü {} kutup gerektiriyor, en uzun köprü parçası {} kutuplu
-{}: jumper {} on terminal {}, which is not placed	{}: {} köprüsü, yerleştirilmemiş {} klemensinde
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s geçiriyor, {} kablosu {} A²s dayanıyor
 {}: linked electrical device {} is not in the schematic	{}: ilişkilendirilmiş elektrik cihazı {} şemada değil
 {}: linked fluid device is not in the schematic	{}: ilişkilendirilmiş akışkan cihazı şemada değil

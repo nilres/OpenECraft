@@ -2748,7 +2748,6 @@ yellow	黄色
 {}: jumper {} crosses an end plate or end bracket	{}：跳线 {} 跨越终端盖板或终端固定件
 {}: jumper {} includes a PE terminal	{}：跳线 {} 包含 PE 端子
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}：跳线 {} 需要 {} 极，最长的跳线部件只有 {} 极
-{}: jumper {} on terminal {}, which is not placed	{}：跳线 {} 位于未放置的端子 {} 上
 {}: lets through {} A²s, cable {} withstands {} A²s	{}：允通 {} A²s，电缆 {} 可承受 {} A²s
 {}: linked electrical device {} is not in the schematic	{}：关联的电气设备 {} 不在原理图中
 {}: linked fluid device is not in the schematic	{}：关联的流体设备不在原理图中

@@ -2858,7 +2858,6 @@ yellow	gul
 {}: jumper {} crosses an end plate or end bracket	{}: bygel {} korsar en gavelplatta eller ett ändstopp
 {}: jumper {} includes a PE terminal	{}: bygel {} omfattar en PE-plint
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: bygel {} behöver {} poler, den längsta bygelartikeln har {}
-{}: jumper {} on terminal {}, which is not placed	{}: bygel {} på plint {}, som inte är placerad
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: släpper igenom {} A²s, kabeln {} tål {} A²s
 {}: linked electrical device {} is not in the schematic	{}: den länkade elektriska apparaten {} finns inte i schemat
 {}: linked fluid device is not in the schematic	{}: den länkade fluidapparaten finns inte i schemat
