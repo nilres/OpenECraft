@@ -1055,7 +1055,6 @@ Favorite	Favori
 Favorites (JSON)	Favoriler (JSON)
 Field	Alan
 Field (name, description, company, creator, date, revision) or project property	Alan (name, description, company, creator, date, revision) veya proje özelliği
-Field cables	Saha kabloları
 Field length	Alan uzunluğu
 Field of luminaires	Armatür alanı
 Field widths and rows of meter and distribution cabinets	Sayaç ve dağıtım panolarının alan genişlikleri ve sıraları
@@ -1683,6 +1682,8 @@ Name the inspector in the report data first.	Önce rapor verilerinde denetçiyi 
 Name, parameters, formulas and page conditions of the project as a template	Projenin şablon olarak adı, parametreleri, formülleri ve sayfa koşulları
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Ad; Veri tipi; Mantıksal adres; Açıklama – PLC programlama araçları için
 Named copy of this form, for report blocks	Rapor blokları için bu formun adlandırılmış kopyası
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Adlar: letter (tanım harfleri), n (sayaç), page, column ve row (cihazın yerleştirildiği yer), & ile birleştirilir; pad_digits(page, 2) sayfa 9'u 09 olarak yazar. n olmadan aynı yerdeki ikinci cihaz .2 alır.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Adlar: letter (tanım harfleri), n (sayaç), page, column ve row (ana işlevin bulunduğu yer), & ile birleştirilir
 Navigators	Gezginler
 Neutral exchange file…	Nötr değişim dosyası…
 New	Yeni
@@ -2134,7 +2135,6 @@ Placed: not connected to the mains, so not into the schematic	Yerleştirildi: ş
 Placeholders	Yer tutucular
 Placeholders are filled, e.g. a link with {project} and {page}	Yer tutucular doldurulur, ör. {project} ve {page} içeren bir bağlantı
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Etiketlerdeki, metinlerdeki ve fonksiyon metinlerindeki {MOTOR} gibi yer tutucular ekleme sırasında doldurulur.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Yer tutucular: {letter} tanıtıcı harf, {n} sayaç, {page} sayfa, {column} / {row} ana fonksiyonun bulunduğu yer
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Yer tutucular: {n} sayaç (metnin geri kalanının her değeri için ayrı sayılır), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n} olmadan aynı metne sahip bağlantılar aynı numarayı paylaşır.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Yer tutucular: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Yerleştirme şemaları
@@ -3526,6 +3526,7 @@ not translated into {}	{} diline çevrilmedi
 only here: taking over removes it	yalnızca burada: aktarmak onu kaldırır
 only there: taking over adds it	yalnızca orada: aktarmak onu ekler
 own class	kendi sınıfı
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) sayfa 9'u 09 olarak, pad(n, 3) sayacı üç basamakla yazar.
 part number	parça numarası
 part {} not found	{} parçası bulunamadı
 per designation (&EFS/1 and &EMA/1)	tanım başına (&EFS/1 ve &EMA/1)

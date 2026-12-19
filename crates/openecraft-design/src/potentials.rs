@@ -215,6 +215,19 @@ fn potential_and_passed(prj: &Project, nl: &Netlist, net: &Net, memo: &mut HashM
     }
 }
 
+/// The potential of net `i` of the bridged netlist: its own, else the one passed on to it
+/// ([`passed_potential`]); none for a net with neither.
+pub fn potential_at(prj: &Project, nl: &Netlist, i: usize) -> Option<String> {
+    let net = &nl.nets[i];
+    if net.named { Some(net.name.clone()) } else { passed_potential(prj, nl, i) }
+}
+
+/// The name shown for net `i` of the bridged netlist: [`potential_at`], else the generated
+/// name of the net (`N14`).
+pub fn name_at(prj: &Project, nl: &Netlist, i: usize) -> String {
+    potential_at(prj, nl, i).unwrap_or_else(|| nl.nets[i].name.clone())
+}
+
 /// The potential net `start` of the bridged netlist takes through the poles of devices
 /// that pass it on ([`potential_partner`]), when it has none of its own: the nearest one
 /// across poles, through other nets without a potential; none where two different

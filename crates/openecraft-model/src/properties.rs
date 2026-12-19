@@ -830,6 +830,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
+        f.settle_kind(&prj.symbol_table());
         // Pairs written right are normalised; others stay as written, marked where shown.
         if let Ok(t) = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)) {
             f.through = t;
@@ -1082,7 +1083,7 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1106,6 +1107,14 @@ pub enum DerivedKind {
     ConnectionPoint,
     /// A connection on a core of a cable, or a core without one.
     CableCore,
+    /// A wire, cable or tube routed in 3D.
+    Route,
+    /// A bundle of the 3D routing.
+    Bundle,
+    /// A field cable planned through the route network.
+    FieldCable,
+    /// A bonding conductor or a bonding point.
+    Bonding,
 }
 
 impl DerivedKind {
@@ -1123,6 +1132,10 @@ impl DerivedKind {
             DerivedKind::PlugPin => "plug_pin",
             DerivedKind::ConnectionPoint => "connection_point",
             DerivedKind::CableCore => "cable_core",
+            DerivedKind::Route => "route",
+            DerivedKind::Bundle => "bundle",
+            DerivedKind::FieldCable => "field_cable",
+            DerivedKind::Bonding => "bonding",
         }
     }
 
@@ -1152,6 +1165,15 @@ impl DerivedKind {
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
+            DerivedKind::Route => &[
+                "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
+                "bundles", "routed", "status",
+            ],
+            DerivedKind::Bundle => &["name", "items", "diameter", "diameter_text", "length", "length_text", "classes", "branches", "cable_ties", "contents"],
+            DerivedKind::FieldCable => &[
+                "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
+            ],
+            DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
         }
     }
 
@@ -1193,6 +1215,10 @@ impl Object {
             Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
             Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
+            Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
+            Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
+            Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
+            Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
         }
     }
 

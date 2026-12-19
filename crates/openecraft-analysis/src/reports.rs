@@ -58,8 +58,6 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::HoseConfiguration => fluid_reports::configuration(prj, open),
         ReportKind::FluidDeviceGroups => fluid_reports::groups(prj, idx),
         ReportKind::ElectroFluid => fluid_reports::electro_fluid(prj, idx),
-        ReportKind::RoutingList => routing_list(prj, &an.routing),
-        ReportKind::BundleList => bundle_list(&an.routing),
         ReportKind::ShortCircuit => electrical_reports::short_circuit(prj, netlist, conns),
         ReportKind::Selectivity => electrical_reports::selectivity(prj, netlist, conns),
         ReportKind::LoadCalculation => electrical_reports::load_calculation(prj, netlist),
@@ -87,7 +85,9 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         | ReportKind::TerminalConnections
         | ReportKind::PinConnections
         | ReportKind::DeviceConnections
-        | ReportKind::CableConnections) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
+        | ReportKind::CableConnections
+        | ReportKind::RoutingList
+        | ReportKind::BundleList) => crate::report_def::run(prj, an, &crate::report_def::shipped(k).unwrap()).unwrap_or_else(crate::report_def::error_table),
     }
 }
 
@@ -303,46 +303,6 @@ pub(crate) fn hose_cells(prj: &Project, h: &openecraft_core::fluid::Hose) -> [St
     [h.number.clone(), h.from.clone(), h.to.clone(), h.medium.title().into(), h.size.clone(), h.color.clone(), length, page]
 }
 
-/// Routing list: every routed wire, cable and tube with its ends, class, enclosures,
-/// lengths and how it is routed (cut lengths for production).
-fn routing_list(prj: &Project, r: &openecraft_core::routing3d::Routing) -> Table {
-    let mut t = Table::with_widths(&[
-        (tr_const!("Kind"), 0.5),
-        (tr_const!("Designation"), 1.2),
-        (tr_const!("From"), 1.0),
-        (tr_const!("To"), 1.0),
-        (tr_const!("Class"), 0.6),
-        (tr_const!("Enclosures"), 0.9),
-        (tr_const!("Length (mm)"), 0.7),
-        (tr_const!("Cut length (mm)"), 0.7),
-        (tr_const!("Free air (mm)"), 0.6),
-        (tr_const!("Bundles"), 0.5),
-        (tr_const!("Status"), 1.2),
-    ]);
-    for (i, it) in r.items.iter().enumerate() {
-        let names: Vec<&str> = it.enclosures.iter().filter_map(|&k| prj.layout.enclosures.get(k)).map(|e| e.name.as_str()).collect();
-        let routed = it.routed();
-        let mm = |v: f32| if routed { format!("{v:.0}") } else { "–".into() };
-        t.push(
-            vec![
-                it.kind.title().into(),
-                it.label.clone(),
-                it.ends[0].tag.clone(),
-                it.ends[1].tag.clone(),
-                it.class.title().into(),
-                names.join(" / "),
-                mm(it.length),
-                mm(it.cut),
-                mm(it.free),
-                r.bundles_of(i).len().to_string(),
-                it.status_text(),
-            ],
-            None,
-        );
-    }
-    t
-}
-
 /// Field cables: ends, route through the network, lengths and status.
 fn field_routing(prj: &Project, plan: &openecraft_core::field::Plan) -> Table {
     let f = &prj.field;
@@ -511,32 +471,6 @@ fn bonding_list(prj: &Project) -> Table {
     for p in openecraft_core::field::bonding::points(prj) {
         let state = if p.bonded { tr("bonded") } else { tr("not bonded") };
         t.push(vec![p.name, String::new(), p.kind.title().into(), String::new(), String::new(), state.into()], None);
-    }
-    t
-}
-
-/// Bundles: stretches shared by several wires, cables and tubes, with their
-/// diameter, the branches at their ends and the cable ties that hold those which run
-/// freely.
-fn bundle_list(r: &openecraft_core::routing3d::Routing) -> Table {
-    let mut t = Table::with_widths(&[(tr_const!("Bundle"), 0.5), (tr_const!("Items"), 0.5), (tr_const!("Diameter (mm)"), 0.7), (tr_const!("Length (mm)"), 0.7), (tr_const!("Classes"), 1.0), (tr_const!("Branches"), 0.6), (tr_const!("Cable ties"), 0.6), (tr_const!("Contents"), 3.0)]);
-    for (bi, b) in r.bundles.iter().enumerate() {
-        let classes: Vec<&str> = b.classes.iter().map(|c| c.title()).collect();
-        let branches = r.branches.iter().filter(|x| x.bundles.contains(&bi)).count();
-        let labels: Vec<&str> = b.items.iter().map(|&i| r.items[i].label.as_str()).collect();
-        t.push(
-            vec![
-                format!("B{}", bi + 1),
-                b.items.len().to_string(),
-                format!("{:.1}", b.diameter),
-                format!("{:.0}", b.length),
-                classes.join(", "),
-                branches.to_string(),
-                b.ties.len().to_string(),
-                labels.join(", "),
-            ],
-            None,
-        );
     }
     t
 }
@@ -972,7 +906,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
                 w.number.clone(),
                 w.from.clone(),
                 w.to.clone(),
-                w.net.clone(),
+                w.potential.clone(),
                 w.color.clone(),
                 w.cross_section.clone(),
                 format!("{:.0}", w.length),
@@ -989,7 +923,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
     }
     for w in open {
         t.push(
-            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.net.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
+            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.potential.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
             None,
         );
     }
@@ -1235,7 +1169,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                         core.clone(),
                         pin_designation(prj, c.a),
                         pin_designation(prj, c.b),
-                        c.net.clone(),
+                        c.potential.clone(),
                         c.number.clone(),
                         cs,
                     ],

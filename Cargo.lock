@@ -3673,6 +3673,7 @@ dependencies = [
  "openecraft-parts",
  "openecraft-query",
  "openecraft-session",
+ "openecraft-view",
  "serde",
  "serde_json",
 ]
@@ -3690,6 +3691,7 @@ dependencies = [
  "openecraft-i18n",
  "openecraft-integration",
  "openecraft-kicad",
+ "openecraft-pdf",
  "openecraft-view",
  "serde",
  "serde_json",
@@ -4167,6 +4169,7 @@ dependencies = [
  "openecraft-core",
  "openecraft-i18n",
  "openecraft-jobs",
+ "openecraft-view",
  "serde",
  "serde_json",
 ]
