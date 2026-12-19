@@ -35,7 +35,7 @@
 //! files ([`crate::store::fold`]): the fold writes the last folded number into [`SEQ_FILE`]
 //! with the files and then drops the folded segments of its session ([`drop_folded`]).
 //! Opening the folder replays the lines after the folded number ([`crate::store::replay`]).
-//! The lines of a segment that goes are kept in the history first ([`crate::store::history`]).
+//! The lines of a segment that goes are kept in the history first ([`crate::store::journal_history`]).
 
 use crate::engine::journal::{self as lines, Line, LineError};
 use crate::engine::Txn;
