@@ -891,6 +891,8 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> cra
             Input::Pages => e.areas.push("pages".into()),
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
+            // Beside `Area("devices")`, which the event names.
+            Input::Device(_) => {}
             Input::All => e.everything = true,
         }
     }
