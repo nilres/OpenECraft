@@ -22,7 +22,7 @@ openecraft-parts ─┼─► openecraft-jt / openecraft-xt / openecraft-step / 
                            └─► project-server, view, session, ... (no acadrust, no fonts)
                            │                 ▲
 openecraft-client ─► openecraft-ui ──────────┘ (editor, parts-manager)
-openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, editor, project-server
+openecraft-core ─► openecraft-view (read-only project views, view definitions) ─► openecraft-api, openecraft-session, editor, project-server
 openecraft-core ─► openecraft-step (SolidCraft designs), openecraft-edz (ZIP packages)
 openecraft-ui ─► openecraft-shell (commands, ribbon, panes, keys, gestures, colours) ─┐
 openecraft-api ─► openecraft-session (project, undo, analysis) ─────────────────────────┼─► editor, website
@@ -598,8 +598,11 @@ reads no page or graphics file and the page shown one, and prints the memory the
 global allocator that counts only while the project is dropped), and saved whole, which writes it
 again; the benchmark is
 built without a build ID and gives the cache with `store::layout::with_open_cache`), an edit of a symbol with the
-analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end) and
-all built-in checks. Each result has a *target*, the budget above, which is only reported,
+analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end),
+all built-in checks and the device view of roadmap 2.41 on the same project with structure in its tags
+(`sample::structured_bench_project`): opened (index, rows and tree), after the edit of one symbol
+(`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a
+keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
 targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
 machines; they are lowered towards the targets as the architecture lands, and a limit never

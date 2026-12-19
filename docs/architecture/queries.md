@@ -85,6 +85,14 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   expands lazily: only the groups on screen are built, so a project of 5,000 pages opens a tree in the time of one
   level. Filters run on indexes where the criterion is a plain property comparison, otherwise on the objects in view
   order, visible first.
+- **Deltas.** A session keeps the rows of each view asked for and brings them up to date only when it is asked
+  again, so a view no pane shows costs nothing (`Session::view`). The device index patches its merge with the pages
+  that changed and names the tags whose entries differ (`IndexDb::changed_tags`; another list of pages or other
+  symbols merge in full, as `Loc::page` is a position); a change set names the rows of the device table by the hash
+  of their tag (`Input::Device`, beside `Area("devices")`). A *local* view, whose levels, filter and inputs read
+  nothing but the device's tag, its row and the parts (`is_local`: the shipped ones), evaluates the rows of those
+  tags only; any other view evaluates all its rows once after a change, until formats record their reads
+  ([plan 2.41](../roadmap/plans/2-41-views.md), PR 9).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 
