@@ -228,6 +228,7 @@ Face	面
 Failed	失败
 Fastening	紧固
 Favorites	收藏夹
+Field cables	现场电缆
 Field wiring	现场接线
 File	文件
 Files	文件
@@ -409,11 +410,9 @@ NC contact	常闭触点
 NO contact	常开触点
 Name	名称
 Name (default: the name of the file)	名称（默认：文件名）
-Name of the block	块名称
 Name of the copy	副本名称
 Name of the plot, e.g. the cadastral parcel	场地名称，例如地籍宗地
 Name of the point, e.g. a survey point	点的名称，例如测量点
-Name of the scheme	方案名称
 Name of the template	模板名称
 Net	网络
 Never	从不
@@ -832,7 +831,6 @@ The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	场地的参考点没有纬度和经度：无法确定太阳的位置
 The required values are not reached	未达到要求值
 The required values are reached	已达到要求值
-The scheme names columns the report does not have: {}	方案指定了报表中没有的列：{}
 The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
 The template has no parameter {}	模板没有参数 {}
@@ -885,6 +883,7 @@ Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
+Unknown view: {}	未知视图：{}
 Update	更新
 Uploading {}…	正在上传 {}…
 Use	用途

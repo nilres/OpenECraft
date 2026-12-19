@@ -233,6 +233,7 @@ Face	Faccia
 Failed	Non riuscito
 Fastening	Fissaggio
 Favorites	Preferiti
+Field cables	Cavi di campo
 Field wiring	Cablatura di campo
 File	File
 Files	File
@@ -415,11 +416,9 @@ NC contact	Contatto NC
 NO contact	Contatto NA
 Name	Nome
 Name (default: the name of the file)	Nome (predefinito: il nome del file)
-Name of the block	Nome del blocco
 Name of the copy	Nome della copia
 Name of the plot, e.g. the cadastral parcel	Nome del lotto, p. es. la particella catastale
 Name of the point, e.g. a survey point	Nome del punto, p. es. un caposaldo
-Name of the scheme	Nome dello schema
 Name of the template	Nome del modello
 Net	Rete
 Never	Mai
@@ -839,7 +838,6 @@ The reference drawing {} has no linked file	Il disegno di riferimento {} non ha 
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Il punto di riferimento del lotto non ha latitudine e longitudine: il sole non può essere collocato
 The required values are not reached	I valori richiesti non sono raggiunti
 The required values are reached	I valori richiesti sono raggiunti
-The scheme names columns the report does not have: {}	Lo schema indica colonne che il report non ha: {}
 The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
 The template has no parameter {}	Il modello non ha il parametro {}
@@ -892,6 +890,7 @@ Unknown segment: {}	Tratto sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}
+Unknown view: {}	Vista sconosciuta: {}
 Update	Aggiorna
 Uploading {}…	Caricamento di {}…
 Use	Uso

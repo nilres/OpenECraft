@@ -1054,7 +1054,6 @@ Favorite	Избранное
 Favorites (JSON)	Избранное (JSON)
 Field	Поле
 Field (name, description, company, creator, date, revision) or project property	Поле (name, description, company, creator, date, revision) или свойство проекта
-Field cables	Полевые кабели
 Field length	Длина поля
 Field of luminaires	Поле светильников
 Field widths and rows of meter and distribution cabinets	Ширина полей и ряды счётчиковых и распределительных шкафов
@@ -1414,6 +1413,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлист
 Keep the degree of protection	Сохранять степень защиты
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
 Keep the luminaires on the ceiling	Оставить светильники на потолке
+Keep the values	Оставить значения
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Kept changes	Сохранённые изменения
@@ -1681,6 +1681,8 @@ Name the inspector in the report data first.	Сначала укажите пр�
 Name, parameters, formulas and page conditions of the project as a template	Имя, параметры, формулы и условия листов проекта как шаблона
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Имя; тип данных; логический адрес; комментарий – для средств программирования ПЛК
 Named copy of this form, for report blocks	Именованная копия этой формы для блоков отчётов
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
 Neutral exchange file…	Нейтральный файл обмена…
 New	Создать
@@ -2132,7 +2134,6 @@ Placed: not connected to the mains, so not into the schematic	Размещено
 Placeholders	Заполнители
 Placeholders are filled, e.g. a link with {project} and {page}	Заполнители заполняются, например ссылка с {project} и {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заполнители, например {MOTOR}, в обозначениях, текстах и текстах функций заполняются при вставке.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Заполнители: {letter} буквенный код, {n} счётчик, {page} лист, {column} / {row} место главной функции
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заполнители: {n} счётчик (отдельно для каждого значения остального текста), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} соединения с одинаковым текстом получают общий номер.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заполнители: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Схемы размещения
@@ -2551,6 +2552,8 @@ Saving the project access…	Сохранение доступа к проект
 Saving the properties of {}…	Сохранение свойств {}…
 Saving to the project server…	Сохранение на сервере проектов…
 Scale 1 :	Масштаб 1 :
+Scale and round to 0.1 mm	Масштабировать и округлить до 0,1 мм
+Scale to keep the printed height	Масштабировать, сохранив высоту при печати
 Schematic crosshair	Перекрестие курсора схемы
 Scheme	Схема
 Scheme name	Имя схемы
@@ -3173,6 +3176,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Этот лист с состоянием симуляции (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Эта папка проекта похожа на копию {}. Присвоить ей новый ID проекта?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Этот проект – подпроект {} проекта {} (вынесен {}). Сохраните его и после завершения работы вставьте в основной проект.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Этот проект создан до того, как размеры текстов стали высотами прописных букв (ISO 3098): его тексты теперь печатаются примерно на 11 % крупнее. Что сделать с размерами его текстов?
 This value is no longer followed	Это значение больше не отслеживается
 This value is set by hand	Это значение задано вручную
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Это окно показывает панели нескольких проектов: перетащите проект в главное окно или в окно проекта
@@ -3523,6 +3527,7 @@ not translated into {}	не переведено на {}
 only here: taking over removes it	только здесь: при переносе удаляется
 only there: taking over adds it	только там: при переносе добавляется
 own class	собственный класс
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) записывает страницу 9 как 09, pad(n, 3) — счётчик тремя цифрами.
 part number	номер изделия
 part {} not found	изделие {} не найдено
 per designation (&EFS/1 and &EMA/1)	по обозначениям (&EFS/1 и &EMA/1)

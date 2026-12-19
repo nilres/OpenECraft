@@ -49,7 +49,7 @@ impl TagsDraft {
 }
 
 /// What a device of the letter `K` gets by `format` on page 3 in column 4, row B, counted first: `-K03.4B` for
-/// `{letter}{page:2}.{column}{row}`; the reason when the format cannot be read.
+/// `letter & pad_digits(page, 2) & "." & column & row`; the reason when the format cannot be read.
 pub fn tag_example(format: &str) -> Result<String, String> {
     let filled = TagFormat::parse(format)?.fill("K", "3", "4", "B");
     Ok(match filled.counter {

@@ -109,10 +109,11 @@ impl OnDisk {
         name == self.index || !hidden && file_check::checked(&name)
     }
 
-    /// The JSON files of the project: the index, the pages, the data and the library.
+    /// The JSON files of the project: the index, the pages, the data, the library and the lists of
+    /// the snapshots of a folder.
     fn files(&self) -> Vec<PathBuf> {
         let mut files: Vec<PathBuf> = [self.dir.join(&self.index)].into_iter().filter(|p| p.is_file()).collect();
-        let mut dirs = vec![self.dir.join("pages"), self.dir.join("data"), self.dir.join(library::DIR)];
+        let mut dirs = vec![self.dir.join("pages"), self.dir.join("data"), self.dir.join(library::DIR), self.dir.join(storage::snapshots::DIR)];
         while let Some(dir) = dirs.pop() {
             for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
                 // Not through a link: it may lead out of the project.

@@ -50,6 +50,11 @@ pub struct Accepted {
     pub user: String,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub date: String,
+    /// The key names the objects of the finding and its discriminator (`Issue::former_key`
+    /// differs, roadmap 2.34): the builds of format 10 find another key for the finding, so the
+    /// project is written in [`crate::model::NEWEST_FORMAT`].
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub keyed: bool,
 }
 
 /// The name of the scheme the checks switched off and the message levels of a project of an

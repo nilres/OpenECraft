@@ -117,8 +117,8 @@ impl Project {
     /// The keys of the library items by kind, as the library files of a project folder
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
-    /// labeling scheme, a report definition, a check scheme and a view definition by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 21] {
+    /// labeling scheme, a report definition, a check scheme, a view definition and a revision style by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 22] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -145,6 +145,7 @@ impl Project {
             ("report_definition", names(&forms.report_defs, |r| &r.name)),
             ("check_scheme", names(&self.check_settings.schemes, |s| &s.name)),
             ("view_definition", names(&forms.view_defs, |v| &v.name)),
+            ("revision_style", names(&self.revision_marking.styles, |s| &s.name)),
         ]
     }
 

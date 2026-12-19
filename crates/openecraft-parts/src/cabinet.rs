@@ -300,7 +300,7 @@ pub fn poles(p: &Part) -> u32 {
     if let Some(n) = crate::count_value(p, "Poles") {
         return n;
     }
-    for (k, n) in [(FnKind::Breaker1, 1), (FnKind::Breaker2, 2), (FnKind::Breaker3, 3), (FnKind::Breaker4, 4), (FnKind::Disconnector3, 3)] {
+    for (k, n) in [(FnKind::Breaker1, 1), (FnKind::Breaker2, 2), (FnKind::Breaker3, 3), (FnKind::Breaker4, 4), (FnKind::Disconnector3, 3), (FnKind::Disconnector4, 4)] {
         if kinds(p, &[k]) > 0 {
             return n;
         }
@@ -366,7 +366,7 @@ pub fn fills(p: &Part, need: &Need) -> Option<u32> {
             Some((n - need.poles) * 10 + u32::from(lightning && !need.lightning))
         }
         Role::MainSwitch => {
-            let ok = kinds(p, &[FnKind::Disconnector3]) > 0 && on_rail && poles(p) == need.poles && current(p) + 0.01 >= need.current;
+            let ok = kinds(p, &[FnKind::Disconnector3, FnKind::Disconnector4]) > 0 && on_rail && poles(p) == need.poles && current(p) + 0.01 >= need.current;
             ok.then(|| (current(p) - need.current).round() as u32)
         }
     }
@@ -393,7 +393,7 @@ pub fn manufacturers_for<'a>(parts: impl IntoIterator<Item = &'a Part>, role: Ro
             Role::Breaker => kinds(p, &[FnKind::Breaker1, FnKind::Breaker3]) > 0 && !is_selective(p),
             Role::ResidualCurrent => kinds(p, &[FnKind::ResidualCurrent]) > 0,
             Role::Surge => kinds(p, &[FnKind::SurgeProtection]) >= 3 && p.tech_value("Max. PV voltage").is_none(),
-            Role::MainSwitch => kinds(p, &[FnKind::Disconnector3]) > 0,
+            Role::MainSwitch => kinds(p, &[FnKind::Disconnector3, FnKind::Disconnector4]) > 0,
         };
         if fits && !p.manufacturer.is_empty() && !out.iter().any(|m| m.eq_ignore_ascii_case(&p.manufacturer)) {
             out.push(p.manufacturer.clone());

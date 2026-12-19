@@ -53,6 +53,7 @@ Plant A/
     acme/                      a client's standard
   documents/                 embedded documents: datasheets, PDFs, pictures, DWG pages
   models/                    3D models of the parts, one folder per manufacturer
+  revisions/                 snapshots of the revisions and baselines: lists of file hashes, the files by hash
   output/                    exports made from the project: PDF, DXF, reports; can be deleted
   history/                   the full history: folded operations as JSON lines, one segment per client, editing
                              session and day (UTC); committed to git, like the rest of the project
@@ -114,8 +115,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
   (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
-  (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`) and the view
-  definitions (`view_definition`)
+  (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`), the view
+  definitions (`view_definition`) and the revision styles (`revision_style`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -202,9 +203,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the index names the scheme the project uses by it (`check_settings/scheme_id`), so a rename changes nothing else,
   while the file stays keyed by the name as every other kind. A copy of a scheme of a master library keeps its ID
   and the level it came from (`origin`: `company` or a standard), so the project checks without the library and a
-  library sync matches the copy by its ID. Folders of layouts 14 and 15 written before name the scheme by its name
+  library sync matches the copy by its ID. Folders of layouts 14 to 17 written before name the scheme by its name
   and hold no IDs in the items: the load gives each scheme the ID its library file has and resolves the name once
-  (`CheckSettings::resolve_ids`). No release read check schemes, so the layout stays 15.
+  (`CheckSettings::resolve_ids`). No release read check schemes, so the layout stays 17.
 - Sixth slice (folder layout 15): the view definitions of the project (`forms.view_defs`, its navigators, trees and
   lists, roadmap 2.41) are a kind of their own, `view_definition`, keyed by their name, as one file each in
   `library/general/view_definition/<stem>.json` with the order in `library/general/view_definition.order.json`. No
@@ -212,11 +213,30 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   layout, and the mark of the index stays `"library": 2`. Like the report definitions they are not traced in the
   index. Older builds refuse a folder of layout 15 by its layout and an archive of it by the archive version 10
   (versions 1 to 9 are still read).
+- Snapshots (folder layout 16, plan 3.19 PR 1): the pages of each revision and the project of each baseline are a
+  snapshot in `revisions/`: `revisions/<snapshot>.json` lists the files of what it keeps (as the split format names
+  them, `models/` beside them) by their BLAKE3 hash, and the files are in `revisions/files/<h2>/<hash>.<ext>`, each
+  written once, so a second release stores only the files that changed. The snapshot is named by the hash of its
+  list. The records in `data/revisions.json` and `data/baselines/` name their snapshot (`snapshot`) instead of
+  holding the pages or the project; reading fills them again, so in memory nothing changes, and a split project, an
+  archive written from memory and the project server keep the pages in the records. `revisions/` is committed; no
+  save removes a file of it (the history clean-up of 3.15 removes those no snapshot names). An older folder converts
+  with its first save or commit. Older builds refuse a folder of layout 16 by its layout and its daily backup by the
+  archive version 11.
+- Seventh slice (folder layout 17): the revision styles (`revision_marking.styles`, roadmap 3.19: how the changes
+  since a revision are marked, one rule per kind of change and marks per kind of object) are the kind
+  `revision_style`, keyed by their name, taken out of the revision marking of the index (`revision_marking/styles`,
+  as the check schemes are out of `check_settings/schemes`). The index keeps the style the project uses by its
+  library ID (`revision_marking.style`, #1126), so that a rename keeps the choice; none, or an ID no style has, is the
+  built-in default, which is never stored and draws the marks as before. No earlier version knew them: the first
+  save or commit of a folder of layout 16 only raises its layout, and the mark of the index stays `"library": 2`.
+  Older builds refuse a folder of layout 17 by its layout and an archive of it by the archive version 12 (versions 1
+  to 11 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements or auxiliary functions format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
@@ -640,7 +660,10 @@ the program default and the project. Commands `list_settings`, `get_setting`, `s
 `set_setting_level`. The first setting is `project.warn_moved` (1.25); its old field `wire_settings.warn_moved`
 is read while the project has no value and cleared when the setting is written, nothing is written when a project
 is opened. The other settings move by the same recipe: a row of `properties/builtin.rs` marked `.setting()`, a line
-in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`.
+in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`. Still plain
+fields of the project, to move by it: the page separator of `Structures` (`page_separator`,
+[#854](https://github.com/nilres/OpenECraft/issues/854)) and the row separator of `CrossRefs` (`row_separator`,
+[#1025](https://github.com/nilres/OpenECraft/issues/1025)).
 
 - **Schemes.** A settings scheme is a `schemes/settings` item holding values for a set of settings; applying one is a
   batch that sets those properties. Comparison schemes for settings ([queries.md](queries.md#comparison)) read the
@@ -774,7 +797,26 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
   at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
-  `take_replayed`), and a project restored with unsaved changes does not replay.
+  `take_replayed`), and a project restored with unsaved changes does not replay. Changes the files lack that the user
+  discards (they wait for the newest file format, or a fold failed) leave the journal when the project is closed or
+  replaced (`Session::discard_unfolded`, `journal::discard`): the lines of the session and those this client replayed,
+  never those of another client.
+  Built (3.26 PR 4): before a fold or a replay drops a segment of `journal/`, its lines go to the history
+  (`store::journal_history::keep`), `history/<client>/<date>-<session>.jsonl`, by the client, session and day (UTC) of
+  each line, in the order of their numbers; a line at or below the highest number of its segment is there already
+  (a repeat after a crash), and a torn last line is cut before the next lines. Each history segment is flushed
+  before the journal segment goes; a history that cannot be written keeps the journal segment. The first line of a
+  segment is its header: the segments of the same client it follows, those with lines no other segment follows
+  (one, several after a merge of branches), each with the length of its whole lines then and their BLAKE3 hash, so
+  a segment may grow after another followed it and the segments form a graph, as commits do. `journal_history::check`
+  names a followed segment that is missing or changed (also by converted line ends), a header or a line that
+  cannot be read; `journal_history::ordered` rebuilds the order of the lines of all clients (a segment after the lines it
+  saw of those it follows, others by their numbers). A run of the command line keeps the steps it wrote in one
+  segment per client, day and branch of git (`cli-<branch>`, `journal_history::run_session`, the branch read from
+  `.git/HEAD`), numbered after the journal and that segment, and records the number as folded when no journal
+  line waits. Limits: the newest segment of a branch is covered by the chain only once a later one follows it; a
+  new segment reads the headers of all segments of its client; library revisions are no entries of their own yet,
+  and nothing shows the history or its check yet (3.15).
 
 ## Speed of the storage layer
 

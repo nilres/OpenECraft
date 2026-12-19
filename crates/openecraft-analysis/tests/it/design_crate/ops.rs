@@ -1080,7 +1080,7 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
     for id in 1..=3 {
         place(&mut src, id, "plug_pair", "-X10", &id.to_string(), None);
     }
-    src.plugs.insert("-X10".into(), openecraft_core::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()] });
+    src.plugs.insert("-X10".into(), openecraft_core::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()], mate: None });
     src.devices.insert("-X10".into(), DeviceData { description: "Motor connector".into(), ..Default::default() });
     let clip = copy_all(&src);
 
@@ -1426,6 +1426,21 @@ fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
     cleanup_wires(&mut prj.pages[0]);
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
     assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}
+
+#[test]
+fn a_further_placement_given_another_symbol_drops_no_points_of_its_function() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), pos: p(60., 100.), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    // A further placement is drawn on an overview page.
+    prj.pages.push(Page::new(2, "2", "", PageKind::Overview));
+    prj.pages[1].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120., 100.), tag: "-K1".into(), function: 1, pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols[0].set_point_value(1, "direction", "out").unwrap();
+    prj.fix_next_id();
+    assert_eq!(replace_symbol(&mut prj, 1, 2, "plc_in").unwrap(), [], "the points are those of the function");
+    let (function, placement) = (&prj.pages[0].symbols[0], &prj.pages[1].symbols[0]);
+    assert_eq!((placement.sym.as_str(), placement.point_max, placement.point_ids.len()), ("plc_in", 0, 0));
+    assert_eq!((function.point_id(1), function.point_values.len()), (2, 1));
 }
 
 /// Regression: the wires left keep an automatic number when the wire that holds its point goes, but

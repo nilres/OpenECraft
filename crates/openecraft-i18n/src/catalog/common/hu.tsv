@@ -235,6 +235,7 @@ Face	Felület
 Failed	Sikertelen
 Fastening	Rögzítés
 Favorites	Kedvencek
+Field cables	Terepi kábelek
 Field wiring	Terepi huzalozás
 File	Fájl
 Files	Fájlok
@@ -417,11 +418,9 @@ NC contact	Nyitóérintkező
 NO contact	Záróérintkező
 Name	Név
 Name (default: the name of the file)	Név (alapértelmezés: a fájl neve)
-Name of the block	A blokk neve
 Name of the copy	A másolat neve
 Name of the plot, e.g. the cadastral parcel	A telek neve, pl. a helyrajzi szám
 Name of the point, e.g. a survey point	A pont neve, pl. egy geodéziai pont
-Name of the scheme	A séma neve
 Name of the template	A sablon neve
 Net	Hálózat
 Never	Soha
@@ -842,7 +841,6 @@ The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapc
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	A telek vonatkoztatási pontjának nincs szélessége és hosszúsága: a nap nem helyezhető el
 The required values are not reached	Az előírt értékek nincsenek elérve
 The required values are reached	Az előírt értékek el vannak érve
-The scheme names columns the report does not have: {}	A séma olyan oszlopokat nevez meg, amelyek nincsenek a kimutatásban: {}
 The scheme needs a name	A sémához név szükséges
 The sign-in was cancelled	A bejelentkezés megszakadt
 The template has no parameter {}	A sablonnak nincs {} paramétere
@@ -895,6 +893,7 @@ Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
+Unknown view: {}	Ismeretlen nézet: {}
 Update	Frissítés
 Uploading {}…	{} feltöltése…
 Use	Használat

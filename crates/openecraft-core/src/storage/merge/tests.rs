@@ -147,9 +147,12 @@ fn an_index_of_a_newer_layout_is_not_merged() {
 #[test]
 fn an_index_of_a_newer_format_is_not_merged() {
     use crate::model::{FORMAT, NEWEST_FORMAT};
-    let index = |format: u32, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let named = |format: &str, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
+    let index = |format: crate::model::FileFormat, name: &str| named(&format.number().to_string(), name);
     let (base, ours) = (index(FORMAT, "A"), index(FORMAT, "B"));
     let newer = index(NEWEST_FORMAT + 1, "C");
+    // A dated format, by number or as a text, and a text that names no format.
+    let (dated, as_text, unknown) = (named("20990115", "D"), named(r#""2099.01.15""#, "E"), named(r#""soon""#, "F"));
     // The index of a split project and `project.json` of a project folder.
     for file in ["p.oecp", "project.json"] {
         assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), ours.as_bytes()).is_ok(), "{file}");
@@ -157,6 +160,11 @@ fn an_index_of_a_newer_format_is_not_merged() {
             let err = merge_file(file, base.as_bytes(), o.as_bytes(), t.as_bytes()).unwrap_err();
             assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{file}: {err}");
         }
+        for theirs in [&dated, &as_text] {
+            let err = merge_file(file, base.as_bytes(), ours.as_bytes(), theirs.as_bytes()).unwrap_err();
+            assert!(err.contains("format 2099.01.15") && err.contains("release of 2099.01.15"), "{file}: {err}");
+        }
+        assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), unknown.as_bytes()).is_err(), "{file}");
     }
     // The other files do not name the format of the project.
     assert!(merge_file("pages/1.json", b"{}", br#"{"project":{"format":99}}"#, br#"{"project":{"format":99},"a":1}"#).is_ok());
@@ -1265,6 +1273,42 @@ fn two_branches_that_change_different_view_definitions_merge_cleanly() {
     let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
     assert_eq!(conflicts.len(), 1, "{conflicts:?}");
     assert!(conflicts[0].starts_with("library/general/view_definition/"), "{conflicts:?}");
+}
+
+fn revision_style(name: &str) -> crate::model::revision_style::RevisionStyle {
+    crate::model::revision_style::RevisionStyle { name: name.into(), ..crate::model::revision_style::RevisionStyle::builtin() }
+}
+
+#[test]
+fn two_branches_that_change_different_revision_styles_merge_cleanly() {
+    use crate::model::revision_style::{Deleted, PageMarker};
+    let mut base = demo_project();
+    base.revision_marking.styles = vec![revision_style("a"), revision_style("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.revision_marking.styles[0].deleted = Deleted::Outline;
+    theirs.revision_marking.styles[1].page_marker = PageMarker::Margin;
+    // A style each side adds is a file of its own; one side chooses a style by its ID.
+    ours.revision_marking.styles.push(revision_style("ours"));
+    ours.sync_library_ids(&base);
+    theirs.revision_marking.styles.push(revision_style("theirs"));
+    theirs.sync_library_ids(&base);
+    let b = theirs.library_id("revision_style", "b");
+    theirs.choose_revision_style(&b).unwrap();
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.revision_marking.styles.iter().map(|s| s.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours", "theirs"]);
+    assert_eq!(merged.revision_marking.styles.iter().find(|s| s.name == "a").unwrap().deleted, Deleted::Outline);
+    assert_eq!(merged.revision_style().name, "b");
+    assert_eq!(merged.revision_style().page_marker, PageMarker::Margin);
+    // The same style changed on both sides is a conflict of its file.
+    theirs.revision_marking.styles[0].deleted = Deleted::StruckThrough;
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/revision_style/"), "{conflicts:?}");
 }
 
 #[test]
