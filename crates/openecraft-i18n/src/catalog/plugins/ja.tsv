@@ -405,6 +405,8 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	デバイス名の書式: {letter}、{n} (カウンター)、{page}、{column}、{row}。既定は {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	数式: 数値、\"テキスト\"、名前、+ - * / ^、比較、& と sqrt、abs、round、ceil、floor、min、max、if、step
@@ -1355,6 +1357,7 @@ Symbol {} has no connection point {}	シンボル {} に接続ポイント {} �
 Symbols, wires, texts, cable and connection definitions on schematic pages	回路図ページ上のシンボル、電線、テキスト、ケーブル定義と接続定義
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
+Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します

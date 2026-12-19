@@ -1643,6 +1643,8 @@ Name the inspector in the report data first.	먼저 보고서 데이터에 검�
 Name, parameters, formulas and page conditions of the project as a template	템플릿으로서 프로젝트의 이름, 매개 변수, 수식 및 페이지 조건
 Name; Data Type; Logical Address; Comment – for PLC programming tools	이름; 데이터 유형; 논리 주소; 주석 – PLC 프로그래밍 도구용
 Named copy of this form, for report blocks	보고서 블록용으로 이 양식에 이름을 지정한 복사본
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	이름: letter(식별 문자), n(카운터), page, column 및 row(장치가 배치되는 위치)를 &로 연결; pad_digits(page, 2)는 페이지 9를 09로 씁니다. n이 없으면 같은 위치의 두 번째 장치는 .2를 받습니다.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	이름: letter(식별 문자), n(카운터), page, column 및 row(주 기능의 위치)를 &로 연결
 Navigators	탐색기
 Neutral exchange file…	중립 교환 파일…
 New	새로 만들기
@@ -2082,7 +2084,6 @@ Placed: not connected to the mains, so not into the schematic	배치됨: 전원�
 Placeholders	자리 표시자
 Placeholders are filled, e.g. a link with {project} and {page}	자리 표시자가 채워집니다(예: {project}와 {page}가 포함된 링크)
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	태그, 텍스트 및 기능 텍스트의 {MOTOR}와 같은 자리 표시자는 삽입 시 채워집니다.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	자리 표시자: {letter} 식별 문자, {n} 카운터, {page} 페이지, {column} / {row} 주 기능의 위치
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	자리 표시자: {n} 카운터(나머지 값별로 카운트), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. {n}이 없으면 텍스트가 같은 연결은 번호를 공유합니다.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	자리 표시자: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	배치 스키마
@@ -3430,6 +3431,7 @@ not translated into {}	{}(으)로 번역되지 않음
 only here: taking over removes it	여기에만 있음: 가져오면 제거됨
 only there: taking over adds it	저기에만 있음: 가져오면 추가됨
 own class	자체 클래스
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2)는 페이지 9를 09로, pad(n, 3)는 카운터를 세 자리로 씁니다.
 part number	부품 번호
 part {} not found	부품 {}을(를) 찾을 수 없음
 per designation (&EFS/1 and &EMA/1)	식별자별(&EFS/1 및 &EMA/1)

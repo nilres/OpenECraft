@@ -1680,6 +1680,8 @@ Name the inspector in the report data first.	Сначала укажите пр�
 Name, parameters, formulas and page conditions of the project as a template	Имя, параметры, формулы и условия листов проекта как шаблона
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Имя; тип данных; логический адрес; комментарий – для средств программирования ПЛК
 Named copy of this form, for report blocks	Именованная копия этой формы для блоков отчётов
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Имена: letter (буквенный код), n (счётчик), page, column и row (место размещения устройства), соединённые знаком &; pad_digits(page, 2) записывает страницу 9 как 09. Без n второе устройство в том же месте получает .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Имена: letter (буквенный код), n (счётчик), page, column и row (место главной функции), соединённые знаком &
 Navigators	Навигаторы
 Neutral exchange file…	Нейтральный файл обмена…
 New	Создать
@@ -2131,7 +2133,6 @@ Placed: not connected to the mains, so not into the schematic	Размещено
 Placeholders	Заполнители
 Placeholders are filled, e.g. a link with {project} and {page}	Заполнители заполняются, например ссылка с {project} и {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Заполнители, например {MOTOR}, в обозначениях, текстах и текстах функций заполняются при вставке.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Заполнители: {letter} буквенный код, {n} счётчик, {page} лист, {column} / {row} место главной функции
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Заполнители: {n} счётчик (отдельно для каждого значения остального текста), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Без {n} соединения с одинаковым текстом получают общий номер.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Заполнители: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Схемы размещения
@@ -3522,6 +3523,7 @@ not translated into {}	не переведено на {}
 only here: taking over removes it	только здесь: при переносе удаляется
 only there: taking over adds it	только там: при переносе добавляется
 own class	собственный класс
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) записывает страницу 9 как 09, pad(n, 3) — счётчик тремя цифрами.
 part number	номер изделия
 part {} not found	изделие {} не найдено
 per designation (&EFS/1 and &EMA/1)	по обозначениям (&EFS/1 и &EMA/1)
