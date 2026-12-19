@@ -535,6 +535,7 @@ Terminators, filters	Avslutningar, filter
 Test	Testa
 Test accessories	Testtillbehör
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal erbjuder endast sökning och läsning av artiklar
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Artikelns EPLAN-makro {} finns i filen men är inget fönstermakro som den här versionen kan läsa
 The EPLAN macro {} of the part is not in the file	Artikelns EPLAN-makro {} finns inte i filen
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	ZIP-arkivet är inget kapslingspaket: det innehåller ingen stycklista (bill-of-material.csv)
 The access settings would leave nobody who manages users	Med dessa åtkomstinställningar skulle ingen kunna hantera användare

@@ -535,6 +535,7 @@ Terminators, filters	Terminatory, filtry
 Test	Testuj
 Test accessories	Akcesoria testowe
 The EPLAN Data Portal only offers searching and reading parts	EPLAN Data Portal umożliwia tylko wyszukiwanie i odczyt artykułów
+The EPLAN macro {} of the part is in the file but is not a window macro this version can read	Makro EPLAN {} artykułu jest w pliku, ale nie jest makrem okna, które ta wersja potrafi odczytać
 The EPLAN macro {} of the part is not in the file	Makra EPLAN {} artykułu nie ma w pliku
 The ZIP archive is no enclosure package: it has no bill of materials (bill-of-material.csv)	Archiwum ZIP nie jest pakietem obudowy: nie zawiera zestawienia materiałów (bill-of-material.csv)
 The access settings would leave nobody who manages users	Przy tych ustawieniach dostępu nikt nie mógłby zarządzać użytkownikami

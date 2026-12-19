@@ -4,7 +4,7 @@
 //! its macros). No UI; the texts are translated where they are shown, the details of
 //! a bug report are English.
 
-use crate::archive::{file_name, text, unpack};
+use crate::archive::{file_name, is_macro, text, unpack};
 use openecraft_core::symlib::FrontViews;
 use openecraft_i18n::{tr, tr_fmt, with_lang, Lang};
 use openecraft_parts::Part;
@@ -159,6 +159,8 @@ pub enum Problem {
     Unresolved(usize),
     /// The macro the part names is not in the file.
     MacroMissing(String),
+    /// A macro file of the part is in the file but is no EPLAN macro this version reads.
+    MacroUnreadable(String),
 }
 
 impl Problem {
@@ -167,6 +169,7 @@ impl Problem {
             Problem::Macro { file, error } => tr_fmt!("The macro {} was not read completely: {}", file, error),
             Problem::Unresolved(n) => tr_fmt!("{} connections of the EPLAN macro are missing in its symbols", n),
             Problem::MacroMissing(name) => tr_fmt!("The EPLAN macro {} of the part is not in the file", name),
+            Problem::MacroUnreadable(name) => tr_fmt!("The EPLAN macro {} of the part is in the file but is not a window macro this version can read", name),
         }
     }
 }
@@ -225,7 +228,13 @@ impl PartFacts {
         let mut problems: Vec<Problem> = part
             .eplan_variants
             .iter()
-            .filter_map(|v| Some(Problem::Macro { file: v["source"].as_str().unwrap_or_default().to_string(), error: v["error"].as_str()?.to_string() }))
+            .filter_map(|v| {
+                let file = v["source"].as_str().unwrap_or_default().to_string();
+                if v["unreadable"] == true {
+                    return Some(Problem::MacroUnreadable(file));
+                }
+                Some(Problem::Macro { file, error: v["error"].as_str()?.to_string() })
+            })
             .collect();
         let unresolved: usize = part.eplan_variants.iter().filter_map(|v| v["unresolved"].as_array()).map(Vec::len).sum();
         if unresolved > 0 {
@@ -348,7 +357,7 @@ fn archive_details(out: &mut String, files: &[(String, Vec<u8>)]) {
     let _ = writeln!(out, "\n#### Archive: {} files, {} bytes unpacked", files.len(), total);
     for (path, data) in files.iter().take(LISTED_FILES) {
         let _ = write!(out, "- `{path}` ({})", data.len());
-        if path.to_ascii_lowercase().ends_with(".ema") {
+        if is_macro(data) {
             let _ = write!(out, ": {}", macro_facts(&text(data)));
         }
         out.push('\n');

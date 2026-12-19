@@ -734,7 +734,7 @@ fn every_older_file_keeps_the_texts_of_its_pages_and_boxes_after_the_upgrade() {
     for (from, text) in files.into_iter().enumerate() {
         let old: Value = serde_json::from_str(text).unwrap();
         let (prj, conv) = openecraft_core::archive::convert(text).unwrap();
-        assert_eq!(conv.from as usize, from);
+        assert_eq!(conv.from.number() as usize, from);
         let now = exchange(&prj);
         for (i, pg) in old["pages"].as_array().into_iter().flatten().enumerate() {
             for key in KEYS {

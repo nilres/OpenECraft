@@ -109,7 +109,8 @@ pub(super) fn split(d: &Drawing, map: &AttMap) -> (Vec<Entity>, Vec<Insert>) {
     (rest, inserts)
 }
 
-/// The symbol of a block: its geometry around the base point, `scale` as on the page.
+/// The symbol of a block: its geometry around the base point, `scale` as on the page; the height
+/// of a text (that of its capitals) is its size.
 fn definition(d: &Drawing, name: &str, scale: f32) -> UserSymbol {
     let (base, ents) = &d.blocks[name];
     let tf = Tf { at: p(-base.x, -base.y), ..Tf::ID }.then(&Tf::new(d.unit, d.unit, 0.0, p(0.0, 0.0)));

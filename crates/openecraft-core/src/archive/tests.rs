@@ -354,7 +354,7 @@ fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
     prj.layout.enclosures.push(crate::panel::Enclosure { id: 1, ..Default::default() });
     prj.layout.enclosures[0].items.push(crate::panel::PanelItem { id: 2, face: crate::panel::Face::Door, ..Default::default() });
     let text = prj.to_json().replace("\"Door\"", "{ \"Hatch\": [7, 0] }");
-    let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let newer = text.replacen(&format!("\"format\": {},", prj.file_format().number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     let err = convert(&newer).unwrap_err();
     assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)) && !err.contains("Hatch"), "{err}");
     // So is a recovery copy.
@@ -369,7 +369,7 @@ fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
 #[test]
 fn every_reader_refuses_a_newer_format() {
     let prj = demo_project();
-    let newer = |text: &str| text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let newer = |text: &str| text.replacen(&format!("\"format\": {},", prj.file_format().number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
     let text = newer(&prj.to_json());
     refused(convert(&text).unwrap_err());
@@ -456,7 +456,7 @@ fn file_format_reads_the_top_level_format() {
     assert_eq!(file_format(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#), 0);
     assert_eq!(file_format(crate::model::Project::default().to_json().as_bytes()), crate::model::FORMAT);
     assert_eq!(file_format(b"PK not json"), 0);
-    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::NEWEST_FORMAT + 1).as_bytes()).is_err());
+    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", (crate::model::NEWEST_FORMAT + 1).number()).as_bytes()).is_err());
 }
 
 #[test]
@@ -526,7 +526,7 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
         held[5].1.page_templates.push(template);
         for (at, prj) in held {
             assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
-            assert!(prj.to_json().contains(&format!("\"format\": {NEWEST_FORMAT},")), "{at}");
+            assert!(prj.to_json().contains(&format!("\"format\": {},", NEWEST_FORMAT.number())), "{at}");
         }
     }
 }
@@ -622,4 +622,52 @@ fn points_of_an_older_file_take_the_number_shown() {
     bound.pages[0].conn_defs[0].number = "W7".into();
     let (again, _) = read_project(bound.to_json().as_bytes()).unwrap();
     assert_eq!(again.pages[0].conn_defs[0].number, "W7");
+}
+
+/// A file names its format by number (`11`, `20261218`) or as a text (`"2026.12.18"`).
+#[test]
+fn reads_a_format_named_by_number_or_by_date() {
+    let prj = demo_project();
+    let text = prj.to_json();
+    let stored = format!("\"format\": {},", prj.file_format().number());
+    let named = |f: &str| text.replacen(&stored, &format!("\"format\": {f},"), 1);
+    assert_eq!(convert(&named(&NEWEST_FORMAT.number().to_string())).unwrap().1.from, NEWEST_FORMAT);
+    assert_eq!(convert(&named(&format!("\"{NEWEST_FORMAT}\""))).unwrap().1.from, NEWEST_FORMAT);
+    assert_eq!(file_format(named("\"10\"").as_bytes()), FileFormat::counted(10));
+    // A text that names no format is not taken for format 0.
+    let err = convert(&named("\"soon\"")).unwrap_err();
+    assert!(err.contains("Not a valid project file"), "{err}");
+    assert!(refuse_newer_file(named("\"soon\"").as_bytes()).is_err());
+}
+
+#[test]
+fn a_newer_dated_format_is_refused_and_names_its_release() {
+    let dated = FileFormat::dated(2099, 1, 15);
+    assert!(dated > NEWEST_FORMAT);
+    let prj = demo_project();
+    let text = prj.to_json().replacen(&format!("\"format\": {},", prj.file_format().number()), "\"format\": 20990115,", 1);
+    let err = convert(&text).unwrap_err();
+    assert!(err.contains("newer version") && err.contains("file format 2099.01.15") && err.contains("release of 2099.01.15"), "{err}");
+    assert_eq!(file_format(text.as_bytes()), dated);
+    assert!(refuse_newer_file(text.as_bytes()).is_err());
+    assert!(refuse_newer_file(prj.to_json().replacen(&format!("\"format\": {},", prj.file_format().number()), "\"format\": \"2099.01.15\",", 1).as_bytes()).is_err());
+    // A build whose newest format is dated opens every counted one and refuses a later date.
+    let newest = FileFormat::dated(2027, 1, 15);
+    assert!(refuse_newer_than(FileFormat::counted(11), newest).is_ok() && refuse_newer_than(newest, newest).is_ok());
+    let err = refuse_newer_than(FileFormat::dated(2027, 1, 16), newest).unwrap_err();
+    assert!(err.contains("up to 2027.01.15") && err.contains("release of 2027.01.16"), "{err}");
+    let err = refuse_newer_than(FileFormat::counted(11), FileFormat::counted(10)).unwrap_err();
+    assert!(err.contains("file format 11") && !err.contains("release of"), "{err}");
+}
+
+#[test]
+fn the_backup_of_a_dated_format_is_named_by_its_date() {
+    let dir = std::env::temp_dir().join(format!("oec-dated-backup-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let file = dir.join("plant.oec");
+    assert_eq!(backup_path(&file, FileFormat::dated(2026, 12, 18), b"x").file_name().unwrap(), "plant.oec.format2026.12.18.bak");
+    assert_eq!(backup_path(&file, FileFormat::counted(11), b"x").file_name().unwrap(), "plant.oec.format11.bak");
+    std::fs::write(dir.join("plant.oec.format2026.12.18.bak"), b"other").unwrap();
+    assert_eq!(backup_path(&file, FileFormat::dated(2026, 12, 18), b"x").file_name().unwrap(), "plant.oec.format2026.12.18.1.bak");
+    std::fs::remove_dir_all(&dir).unwrap();
 }

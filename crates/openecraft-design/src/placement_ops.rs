@@ -308,5 +308,5 @@ pub fn replace_symbol(prj: &mut Project, id: u64, key: &str) -> Result<(), Strin
         }
     }
     released(prj, [page])?;
-    ops::replace_symbol(prj, page, id, key)
+    ops::replace_symbol(prj, page, id, key).map(|_| ())
 }

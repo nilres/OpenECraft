@@ -272,7 +272,7 @@ pub fn rows(prj: &Project, nl: &Netlist, open: &Netlist, kind: TableKind) -> Vec
                 ends.sort_by(|a, b| natural_cmp(a, b));
                 ends.dedup();
                 let first = |f: fn(&Wire) -> &String| wires.iter().map(|w| f(w)).find(|v| !v.is_empty()).cloned().unwrap_or_default();
-                let potential = net.wires.first().and_then(|w| nl.net_of_wire(w.1)).filter(|n| n.named).map(|n| n.name.clone()).unwrap_or_default();
+                let potential = crate::potentials::potential_of(prj, nl, net);
                 let page = net.wires.iter().map(|w| w.0).min().unwrap_or(0);
                 out.push(Row {
                     key: net_key(net),

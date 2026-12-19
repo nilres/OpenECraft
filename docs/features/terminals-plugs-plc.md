@@ -101,6 +101,14 @@ than one wire ends at one clamp of a terminal whose part tells nothing about its
 symbol *Terminal with four connection points* has two clamps on each side: one wire at
 each, the terminal diagram names both wires of a side.
 
+**Same wire number on both sides** (strip window, `set_strip same_number=true`): the
+terminals of the strip are feed-through terminals for the wire numbers. When the
+connections are numbered, the wires on both sides of a terminal get one number, that of the
+first of them; a number set by hand on one side is taken by the others. With *One number
+per wire (between two connection points)* a side looped on to another wire keeps its own
+numbers. The check *Cables and wire numbers* warns when the sides carry different numbers,
+e.g. after the option was switched on and before the connections are numbered again.
+
 **Connection point designations** of a terminal (e.g. `a` / `b`, `a` … `d` on the
 terminal with four connection points) are entered in *Properties › Connection points*
 and drawn at the ends of its leads, placed like those of other symbols; the reports and
@@ -113,7 +121,9 @@ one without as before (`-X1:3`) (#796).
 connection points), male pin and female socket (one each); tag = plug (`-X10`),
 designation = pin. Male and female pins of the same designation are mated: the
 potential passes through, the two sides are separate connections (wire numbers,
-cables). Pins are numbered per plug when placed; the plug window and the *plug
+cables). A plug can be coupled to a counterpart plug with another tag (`couple_plugs`, `uncouple_plugs`; `get_plug` names the
+counterpart): their pins of the same designation mate in the same way, and the check reports a counterpart that is no
+plug, is gone or is not coupled back. Pins are numbered per plug when placed; the plug window and the *plug
 diagram* report list the pins in plug order (`move_plug_pin`, `sort_plug_pins`; a new pin takes its place by designation) with the socket side, the pin side and
 the potential; parts with `Plug pin` functions give the pin count (unused pins are
 listed as spare). The check reports pins placed twice and more pins than the plug

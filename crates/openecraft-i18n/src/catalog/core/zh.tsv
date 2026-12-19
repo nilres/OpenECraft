@@ -50,6 +50,11 @@ A section number consists of letters and digits and does not start with 0	分节
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
 A task area is at least 100 mm wide and deep	任务区的宽度和深度至少为 100 mm
 A task area lies between the floor and the ceiling at {} mm	任务区位于地面与天花板之间，高度为 {} mm
+A text of {} is closer than {} mm to a text of {}	{} 的文本与另一文本的距离小于 {} mm：{}
+A text of {} is {} mm high, less than the least height of {} mm	{} 的文本高度为 {} mm，小于高度下限 {} mm
+A text of {} is {} mm high, less than {} mm	{} 的文本高度为 {} mm，小于 {} mm
+A text of {} leaves the drawing area	{} 的文本超出绘图区域
+A text of {} runs into the title block	{} 的文本进入标题栏
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	带互锁接触器、可双向运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	星形启动、三角形运行的三相电机：主电路和控制电路按电机功率选型，可选报表页
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	直接启动的三相电机：主电路和控制电路按电机功率选型，可选端子图、连接列表、设备列表和物料清单
@@ -167,6 +172,7 @@ Blinds are lowered at {} of the {} windows to the sky	{} 个通向天空的窗�
 Bonding conductor {} refers to the unknown bonding point {}	等电位联结导体 {} 引用了未知联结点 {}
 Bonding conductor {} – {} has no cross-section	等电位联结导体 {} – {} 没有截面积
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	等电位联结导体 {} – {} 为 {} mm²，至少需要 {} mm²
+Bonding {}	等电位联结 {}
 Both ends	两端
 Bounce time	弹跳时间
 Brake (electromagnetic)	制动器（电磁）
@@ -187,6 +193,7 @@ Building (levels and rooms as locations)	建筑（楼层和房间作为位置）
 Building 1	建筑 1
 Bundle	线缆束
 Bundle list	线缆束列表
+Bundle {}	线缆束 {}
 Bundle Ø {} mm	线束 Ø {} mm
 Buried	直埋
 Bus address	总线地址
@@ -291,6 +298,7 @@ Circular milling	圆周铣削
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 版按固有功能划分的类别：-KF1 继电器、-QA1 接触器、-SJ1 按钮
 Classroom	教室
 Clear sky	晴空
+Clearance between the texts on the pages	页面上文本之间的间距
 Clip / snap-on	卡扣 / 卡装
 Clockwise	顺时针
 Cloud	云线
@@ -667,6 +675,7 @@ Ferrule from	起点端冷压端子
 Ferrule to	终点端冷压端子
 Ferrule {} mm² {}	管型端子 {} mm² {}
 Field cable routing	现场电缆布线
+Field cable {}	现场电缆 {}
 Field cable {} cannot be routed from {} to {}	现场电缆 {} 无法从 {} 敷设到 {}
 Field cable {}: {} is not placed in the plant layout	现场电缆 {}：{} 未放置在工厂布局中
 Field devices	现场设备
@@ -981,6 +990,7 @@ Latitude is within ±90° and longitude within ±180°	纬度在 ±90° 以内�
 Lead time (days)	交货期（天）
 Leakage current	泄漏电流
 Leakage line	泄漏管路
+Least height of the texts on the pages	页面上文本的高度下限
 Left door leaf	左门扇
 Left door leaf (front view)	左门扇（正视图）
 Left side panel	左侧板
@@ -1113,6 +1123,7 @@ Minimum ambient temperature	最低环境温度
 Minimum bending radius	最小弯曲半径
 Minimum clearance	最小间距
 Minimum conductor cross-section	最小导体截面积
+Minimum height of the texts on the pages	页面上文本的最小高度
 Minimum operating temperature	最低工作温度
 Minute	分
 Mirror contacts	镜像触点
@@ -1232,6 +1243,7 @@ No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No reference drawing {} on the page	页上没有参考图纸 {}
 No report block at or below {}	{} 及其下层没有报表块
+No revision style with the ID {}	没有 ID 为 {} 的修订样式
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
@@ -1758,6 +1770,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	用于 DIALux 和 Relux 的房�
 Rooms and luminaires for DIALux and Relux (STF)	用于 DIALux 和 Relux 的房间和灯具 (STF)
 Rooms without a level	没有楼层的房间
 Round punch	圆形冲头
+Route {}	布线 {}
 Route {} has no control point {}	布线 {} 没有控制点 {}
 Routing list (3D)	布线列表 (3D)
 Row {} not found	未找到行 {}
@@ -1966,6 +1979,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	直通：
 Strain relief	拉力释放
 Stretched	拉伸
 Strip (mm)	剥线 (mm)
+Strip element {}	端子排元件 {}
+Strip elements	端子排元件
 Strip {} already has {} spare terminals	端子排 {} 已有 {} 个备用端子
 Stripping from (mm)	起点端剥线长度 (mm)
 Stripping to (mm)	终点端剥线长度 (mm)
@@ -2062,12 +2077,14 @@ Terminal of the motor circuit	电机电路的端子
 Terminal parts	端子物料
 Terminal strip data of {} without terminals	{} 的端子排数据没有端子
 Terminal strip overview	端子排概览
+Terminal strip {}	端子排 {}
 Terminal strips and PLC addresses	端子排和 PLC 地址
 Terminal {}	端子 {}
 Terminal, square (CH)	方形端子 (CH)
 Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
+Text sizes are heights of the capitals (ISO 3098)	文本尺寸为大写字母高度 (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	附加放置的文本已丢弃, 因为其功能有其他文本: {}
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
@@ -2653,6 +2670,7 @@ yellow	黄色
 {} stands outside the plot boundary	{} 位于场地边界之外
 {} symbols, {} wires, {} texts / graphics	{} 个符号、{} 条导线、{} 个文本 / 图形
 {} takes a colour written #rrggbb, not {}	{} 接受 #rrggbb 格式的颜色，而不是 {}
+{} takes a number from {} to {}	{} 需要从 {} 到 {} 的数值
 {} takes a whole number from {} to {}	{} 需要从 {} 到 {} 的整数
 {} takes {} values	{} 需要 {} 个值
 {} texts are not translated into {}	{} 个文本未翻译为 {}

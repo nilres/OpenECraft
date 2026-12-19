@@ -430,7 +430,9 @@ regleta de bornes), alineación a la izquierda / centrada / a la derecha, un anc
 vertical, ajuste de línea a una anchura fijada, un factor de anchura de las letras
 (0,8: rotulación estrecha; se dibuja así en pantalla y en las exportaciones SVG, PDF y
 DXF / DWG), negrita / cursiva / subrayado, un borde y un fondo opaco, y un hipervínculo
-(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Los **textos
+(Ctrl + clic lo abre; se puede pulsar en la exportación PDF y SVG). Un doble clic en un
+texto libre lo edita en la página: Intro o un clic al lado conserva el texto (un paso de
+deshacer), Mayús + Intro parte la línea, Esc lo deja como estaba. Los **textos
 especiales** muestran propiedades del proyecto y de la página en cualquier lugar de una
 página: los marcadores de posición como `{page}`, `{project}` o `{prop:Name}` (los
 mismos que en los cajetines, Insertar › Texto especial) se rellenan cuando se dibuja la
@@ -563,6 +565,19 @@ y 7 quedan en una fila donde, si no, algo apartaría a uno de ellos. El lado gir
 refleja con cada símbolo colocado; los textos o hilos que estorban siguen desplazando una
 designación, y un lado elegido en un símbolo colocado tiene prioridad. Comando:
 `set_pin_designation_side`.
+
+Cada punto de conexión de una función colocada tiene un identificador estable que conserva
+cuando el símbolo se sustituye por otro, cuando su símbolo de biblioteca gana o pierde
+puntos de conexión y cuando el proyecto se guarda y se vuelve a abrir (un símbolo de
+biblioteca mantiene cada punto en el pin de su designación); un punto que el nuevo símbolo
+no tiene se elimina, una sustitución del símbolo lo notifica, y su identificador no se
+vuelve a asignar.
+Un punto lleva además atributos lógicos: su designación, una descripción, su tipo
+(eléctrico, fluido o interno, según el símbolo), el tipo de señal y de potencial, la
+dirección (in, out, both, none), la terminación, cuántas conexiones admite, los tipos de
+puente que acepta, la transferencia de potencial y el tipo de puerto fluido. Los formatos
+los leen como propiedades de `connection_points` (por ejemplo `id` o `direction`).
+Comandos: `list_points`, `set_point_property`, `reset_point_property`.
 
 Colocado automáticamente, el bloque de identificador queda a la izquierda de un símbolo
 vertical y encima de uno horizontal. Donde allí chocaría con un símbolo vecino, pasa al
