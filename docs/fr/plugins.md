@@ -348,8 +348,10 @@ elles ; un événement `everything` arrive à chaque plugin. `steps` liste les �
 qui ont fait la modification, la plus ancienne d'abord : `kind` (`do`, `undo` ou `redo`),
 `origin` (`editor`, `cli`, `mcp`, `plugin` ou `import`) et `command` (vide pour une
 modification dans l'éditeur). Un plugin intégré s'abonne avec
-`reg.on_change_of(name, &["layout"], |prj, event| …)`. Un hôte plus ancien ignore `areas` et
-n'envoie pas de `steps` ; `API_VERSION` reste le même.
+`reg.on_change_of(name, &["layout"], |prj, event| …)`. Un hôte plus ancien ne connaît pas la
+forme objet et refuse tout le `describe` : un plugin qui l'utilise déclare `"api": 2` dans
+`plugin.json`, afin qu'un hôte antérieur à l'API 2 indique qu'il faut un OpenECraft plus récent.
+Un hôte plus ancien n'envoie pas de `steps` ; `API_VERSION` reste le même.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte

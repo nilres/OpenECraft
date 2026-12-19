@@ -351,8 +351,10 @@ plugin is then told only of those areas, `pages` (the page ids and the list of p
 to every plugin. `steps` lists the steps of the log that made the change, oldest first: `kind`
 (`do`, `undo` or `redo`), `origin` (`editor`, `cli`, `mcp`, `plugin` or `import`) and
 `command` (empty for an edit in the editor). A built-in plugin subscribes with
-`reg.on_change_of(name, &["layout"], |prj, event| …)`. A host before it ignores `areas` and
-sends no `steps`; `API_VERSION` stays the same.
+`reg.on_change_of(name, &["layout"], |prj, event| …)`. A host before it does not know the object
+form and refuses the whole `describe`: a plugin that uses it declares `"api": 2` in `plugin.json`,
+so that a host before API 2 says it needs a newer OpenECraft. A host before it sends no `steps`;
+`API_VERSION` stays the same.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it

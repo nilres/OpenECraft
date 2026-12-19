@@ -349,7 +349,9 @@ Seiten), `layout` (die IDs der Gehäuse und der Aufbau) oder dem Namen eines Fel
 gemacht haben, die ältesten zuerst: `kind` (`do`, `undo` oder `redo`), `origin` (`editor`, `cli`,
 `mcp`, `plugin` oder `import`) und `command` (leer für eine Bearbeitung im Editor). Ein
 eingebautes Plugin abonniert mit `reg.on_change_of(name, &["layout"], |prj, event| …)`. Ein Host
-davor ignoriert `areas` und sendet keine `steps`; `API_VERSION` bleibt gleich.
+davor kennt die Objektform nicht und weist das ganze `describe` ab: ein Plugin, das sie nutzt,
+gibt `"api": 2` in `plugin.json` an, damit ein Host vor API 2 meldet, dass es ein neueres
+OpenECraft braucht. Ein Host davor sendet keine `steps`; `API_VERSION` bleibt gleich.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es
