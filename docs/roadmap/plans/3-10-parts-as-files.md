@@ -1,0 +1,147 @@
+# Plan 3.10: Parts as files
+
+Roadmap item [3.10](../phase-3-project-file.md#3-10): the parts database as one JSON file per part, with a rebuildable
+search index in `.cache/`. Issue #1071 widens it to every place parts live (bundled catalogs, the editor's parts
+database, the parts server's export) and adds one quality gate for every route parts come in by. Design:
+[storage.md](../../architecture/storage.md) ("Part files"). Needs 3.2 and 3.4 (merged). Cited code is `master` at
+`66a30c51e`.
+
+Written by lane A.
+
+## Done-when
+
+1. Bundled catalogs, the editor's parts database and the parts server's export are one JSON file per part, with
+   their files beside them.
+2. One check program runs in CI, on approval of a suggestion on the parts server and on every import.
+3. The data of #414 is corrected.
+4. 3.10: deleting the index of a parts folder and opening it again rebuilds the index from the part files, and a
+   search returns the same hits.
+
+## What exists today
+
+- **Part files of a project folder (built).** `crates/openecraft-core/src/storage/part_file.rs` names the file of a
+  part number: `<prefix>/<rest>.json`, ASCII, reserved names escaped, a BLAKE3 suffix for lower case or long numbers.
+  Readers take the number from the file, never from its name. Files are written by `storage::canonical` (one property
+  per line). Project folders keep them in `data/parts/` and `library/general/part/`.
+- **Search index of a project folder (built, #668).** `crates/openecraft-core/src/store/parts_index.rs` keeps
+  `.cache/parts-index.json` (number and searched text per file, with its stamp). It is rebuilt when missing or stale,
+  and only narrows a search: the hits are those of the search without it.
+- **Bundled catalogs.** 24 files `crates/openecraft-parts/catalogs/<id>.json` (927 KB, about 740 parts; Striebel &
+  John alone 405 parts in 440 KB), each `{ catalog, part_links, parts }`. `bundled.rs` embeds them with
+  `include_str!` and fills `catalog`, links and generated models on load. `bundled/tests.rs` checks numbers, groups,
+  manufacturer and catalog fields.
+- **The editor's parts database.** `openecraft_parts::PartsDb { parts: Vec<Part> }` (`part.rs:784`), kept whole as
+  one JSON value under the key `parts_db` of the app's store (`openecraft-panes/src/autosave.rs`, `shutdown.rs`;
+  IndexedDB in the browser). About 70 places read `.parts` directly, 400 lines name `PartsDb`.
+- **Parts server.** SQLite or JSON backend (`parts-server/src/storage.rs`), an in-memory search index (#754), exports
+  as CSV and JSON (`/export.csv`, `/export.json`).
+- **Quality gate (started).** `openecraft_parts::quality::problems(part, manufacturers)` checks required fields,
+  licence, one manufacturer spelling, plausible sizes, units of voltage, current and power, and the datasheet. Only
+  the parts server's `check_suggestion` runs it, on suggestion and on approval. The bundled catalogs do not pass it
+  (no licence, `Schneider electric`).
+- **Files of a part.** The 3D model (`model_3d: Mesh3d`), the 2D model and the picture (base64 JPEG) are inside the
+  part. Datasheets and other files are server attachments (`Part::attachments`) or links.
+- **#414 data.** `schneider_electric.json` spells the manufacturer `Schneider electric` (also in its catalog name);
+  `SCH.TM251MESE` and its two siblings have `"current": "50 A"` (their inrush current; they draw about 1.5 A).
+  `catalogs/logos/README.md` credits the Schneider logo to "Siemens AG", and four rows read "Unknown authorUnknown
+  author".
+- **#756.** `portal::series` (`portal.rs:525`) guesses a series from the type number, with a rule that fits only
+  Siemens order numbers.
+
+## Decisions
+
+From the project owner (2.22, 2026-12-19):
+
+1. The part rows of a device stay inside the device record and name parts by number. The part data is in the part
+   files of this plan: a folder with one file per part.
+2. A part variant is stored as `variant_of` plus the fields that differ, in its own part file, and resolved on read
+   (2.22 PR 5 adds the field). A part file therefore holds the part as stored, never resolved.
+
+Further design decisions (lane A, open to change):
+
+3. **One part file shape everywhere.** A part file is an `openecraft_parts::Part` written by `storage::canonical` and
+   named by `part_file::stem`, as in a project's `data/parts/`. Bundled catalogs, parts folders and server exports
+   use exactly this shape, so a file moves between them unchanged. Fields 2.22 adds (`variant_of`,
+   `required_accessories`) are left out when empty, so the files of parts without them do not change.
+4. **A parts folder** is the unit for catalogs, the editor's database and exports:
+
+   ```
+   <folder>/
+     catalog.json              catalog data: id, name, manufacturer, version, links, part_links, licence
+     parts/<prefix>/<rest>.json one file per part, named as in a project's data/parts/
+     parts/<prefix>/<rest>.jpg  its picture, when it has one
+     parts/<prefix>/<rest>.mesh.json  its 3D model, when it has one
+     files/<prefix>/<rest>/<name>     its other files (datasheets, manuals)
+     .cache/parts-index.json   the search index (3.10), never in git
+   ```
+
+   `parts/` has the relative paths of a project's `data/parts/`, so it can be copied in either direction as it is.
+   A database without one catalog has no `catalog.json`.
+5. **Files beside the part, one part in memory.** The reader fills `picture`, `model_3d` and attachments from the
+   files beside the part; the writer splits them out. `Part` in memory does not change, so none of its readers
+   change. A part file names no path: the files are found by its stem.
+6. **Bundled catalogs are built in from their folders.** A `build.rs` of `openecraft-parts` lists
+   `catalogs/<id>/` and writes the `include_str!` table into `OUT_DIR`. `bundled::load`, `ids` and `all` keep their
+   signatures. No new dependency; the web build embeds the same text as today.
+7. **The licence of a catalog** is set once in `catalog.json` and given to every part on load, as `catalog` is today.
+   A part file may state its own.
+8. **The gate is one function over a parts folder.** `openecraft_core::parts_folder::check(fs, dir)` reads every
+   file and reports, per file:
+   - errors (a part is refused where the route can refuse): the file does not read as a part, its name is not
+     `part_file::stem` of its number, it is not in canonical form, two numbers differ only in case, a file beside it
+     belongs to no part, a variant's base is missing or forms a cycle, and every finding of `quality::problems`
+     on the resolved part;
+   - warnings (reported, never refused): a value that is plausible by its unit but not with the others, such as a
+     current far above power over voltage (the `50 A` of `SCH.TM251MESE`).
+
+   `quality::problems` stays the check of one part (no file system), so the parts server keeps calling it for
+   suggestions; the folder checks are added on approval and on import. A new check goes into one of the two.
+9. **Routes in:**
+   - CI: a test of `openecraft-core` runs the gate over every bundled catalog folder; a failure names the file.
+   - Command line and MCP: the tool `check_parts <folder>` (`cli/src/tools/parts.rs`) prints the findings and exits
+     with an error when there is one, so a manufacturer's own repository can run it in its CI (C.4).
+   - Parts server: approval of a suggestion runs the gate (as today) plus the checks of the part's files.
+   - Imports (CSV, JSON, BMEcat, EDZ, EPLAN parts) in the editor and the parts manager: the parts are imported, and
+     the parts with findings are listed in the import report (#1071: "imports report what fails").
+10. **The editor's parts database becomes a parts folder** (decision 4) chosen in the settings: a list of parts
+    folders, one active. "Reset" creates and activates a new empty folder; the old one stays and can be switched back
+    to (EPLAN E-13-157). The first start of a new version writes the stored `parts_db` value into a new folder and
+    leaves the stored value until the next version. Desktop default: `parts/default/` in the app's data folder; any
+    folder can be added (a git checkout, a share). Web: a folder of the private file system (OPFS). Platform code
+    stays in `openecraft_ui::io`.
+11. **Parts on demand (3.10).** The database opens from its index (`parts_index`, extended from a project folder to
+    a parts folder) and reads a part file when the part is used. `PartsDb` keeps `get`, `search` and `upsert`; the
+    direct `.parts` readers move to them or to an iterator that reads the files in turn.
+12. **The parts server exports and imports parts folders** (a zip of decision 4's layout, and a folder through the
+    server's command line), and rebuilds its index from an imported folder. Its storage backends stay.
+
+## PRs
+
+| PR | Content | Tests |
+| --- | --- | --- |
+| 1 | **The gate.** `parts_folder::check` (decision 8) with the warning of decision 8, `check_parts` tool (command line, MCP), CI test over the bundled catalogs in today's single files (part-level checks only until PR 2). #414 data: `Schneider Electric`, the three currents, the logo credits, a licence per catalog. | Each finding on a small folder in `MemoryFs`; the tool's exit code and MCP answer; every bundled catalog passes |
+| 2 | **Bundled catalogs as part files.** Decision 4, 6, 7: `catalogs/<id>/catalog.json` and `parts/…`, `build.rs`, converter (an example of `openecraft-core`, run once, kept to rewrite the files canonically). The CI test checks names and canonical form. storage.md documents the parts folder for manufacturers (C.4). | `bundled::all()` equals its result before the move; gate passes on every folder |
+| 3 | **Files beside the part.** Decision 5 for parts folders: picture, 3D model and attachments as files, read and written by the folder reader. | A part with picture and model round-trips through a folder; a stray file is a finding |
+| 4 | **The editor's parts database as a parts folder.** Decision 10: settings, switching, reset to a new folder, migration of `parts_db`, imports report the gate's findings. The parts manager's local imports alike. | Migration keeps every part; reset leaves the old folder; switching back finds its parts; an import with a bad part lists it |
+| 5 | **Parts on demand (3.10 done-when).** Decision 11: the index of a parts folder, `PartsDb` reading parts as used, readers moved off `.parts`. | Deleting the index rebuilds it and a search returns the same hits; opening a folder of 50,000 parts reads no part file until one is used (benchmark) |
+| 6 | **Parts server.** Decision 12: export and import of parts folders, the gate's file checks on approval and import. #756: drop the Siemens-only series guess and list its pseudo attributes in F13.12's row. | Export, then import into an empty server gives the same parts; a suggestion with a missing file is refused |
+
+Each PR has its texts in the four languages and, where possible, the 16 further ones, a changelog fragment and the
+documentation it changes (storage.md, `docs/features/parts.md` and its translations, `docs/command-line.md`).
+
+## Coordination with 2.22
+
+2.22 (#1077, another lane) changes the part data, this plan its files. They meet only in the part file shape
+(decision 3): 2.22 adds fields to `Part`, this plan writes `Part` as it is. Two points to settle with 2.22 PR 5:
+
+- The merge of a variant with its base (`variant_of`) belongs in `openecraft-parts` (a function on two `Part`s), so
+  the gate resolves variants with the same rule as `parts::resolved` in the model.
+- A variant's base may be in another folder (a company variant of a bundled part). The gate looks for it in the
+  folder, then in the bundled catalogs; one found nowhere is an error.
+
+## Left out
+
+- A parts server backend that keeps its parts in a parts folder (decision 12 keeps SQLite and JSON).
+- Editing a parts folder through the 3.5 file watcher: a parts folder changed by another program is read again when
+  the editor opens it or switches to it.
+- Part pictures and models of projects (`models/`): project folders keep their layout.
