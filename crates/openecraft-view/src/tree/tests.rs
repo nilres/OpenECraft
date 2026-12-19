@@ -404,7 +404,7 @@ fn the_rows_of_numbering_units_read_their_names_and_lead_to_their_first_wire() {
     for (row, unit) in found.rows.iter().zip(&units) {
         assert_eq!(row.object, Object::Wire(unit.wires[0].1));
         assert_eq!(row_title(&prj, &def, row, false), unit.number);
-        assert_eq!(cells(&prj, &def, row), [unit.points.clone()]);
+        assert_eq!(cells(&prj, &def, row), std::slice::from_ref(&unit.points));
         assert_eq!(target(&idx, row), Some(unit.wires[0]));
     }
     let root = tree(&prj, &def, &found, &ViewParams::default()).unwrap();

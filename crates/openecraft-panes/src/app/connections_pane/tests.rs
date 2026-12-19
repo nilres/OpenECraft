@@ -21,11 +21,14 @@ fn samples() -> Vec<(String, Project)> {
     out
 }
 
+/// The wires of a unit as page and id.
+type Wires = Vec<(usize, u64)>;
+
 /// The lines (title and wires) the pane drew before it drew the view: made from the analysis on
 /// every frame.
-fn navigator_lines(prj: &Project, an: &Analysis, filter: &str) -> Vec<(String, Vec<(usize, u64)>)> {
+fn navigator_lines(prj: &Project, an: &Analysis, filter: &str) -> Vec<(String, Wires)> {
     let f = filter.to_lowercase();
-    let mut rows: Vec<(String, String, Vec<(usize, u64)>)> = Vec::new();
+    let mut rows: Vec<(String, String, Wires)> = Vec::new();
     let points = conndef::Index::all(prj);
     for net in wirenum::units(prj, &an.open).iter().filter(|n| !n.wires.is_empty()) {
         let number = wirenum::number_in(prj, &points, net);
@@ -43,7 +46,7 @@ fn navigator_lines(prj: &Project, an: &Analysis, filter: &str) -> Vec<(String, V
 }
 
 /// The lines the pane draws now.
-fn pane_lines(pane: &ConnectionsPane) -> Vec<(String, Vec<(usize, u64)>)> {
+fn pane_lines(pane: &ConnectionsPane) -> Vec<(String, Wires)> {
     pane.units().iter().map(|u| (u.title(), u.wires.clone())).collect()
 }
 

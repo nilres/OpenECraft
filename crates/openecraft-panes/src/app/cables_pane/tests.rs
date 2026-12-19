@@ -17,10 +17,13 @@ fn the_wires_of_a_repeated_core_designation_are_listed_once() {
     assert_eq!(rows[0][0].2, 7);
 }
 
+/// The wire of a core: its designation, page and id.
+type Core = (String, usize, u64);
+
 /// The cables with the wires of their cores (core, page, wire id) as the pane listed them before
 /// it drew the view: the wires of every page read on every frame.
-fn navigator_cables(prj: &Project) -> Vec<(String, Vec<(String, usize, u64)>)> {
-    let mut cores: std::collections::HashMap<&str, Vec<(String, usize, u64)>> = Default::default();
+fn navigator_cables(prj: &Project) -> Vec<(String, Vec<Core>)> {
+    let mut cores: std::collections::HashMap<&str, Vec<Core>> = Default::default();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for w in pg.wires.iter().filter(|w| !w.cable.is_empty()) {
             cores.entry(w.cable.as_str()).or_default().push((w.core.clone(), pi, w.id));
@@ -30,7 +33,7 @@ fn navigator_cables(prj: &Project) -> Vec<(String, Vec<(String, usize, u64)>)> {
 }
 
 /// The cables the pane lists now, with the wires of their cores from the index.
-fn pane_cables(pane: &CablesPane, idx: &Index) -> Vec<(String, Vec<(String, usize, u64)>)> {
+fn pane_cables(pane: &CablesPane, idx: &Index) -> Vec<(String, Vec<Core>)> {
     pane.tags().iter().map(|t| (t.clone(), idx.cable_cores.get(t).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect())).collect()
 }
 
