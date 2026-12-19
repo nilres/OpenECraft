@@ -3,7 +3,7 @@
 //! terminals and the order.
 
 use crate::builtin::common::{int_in};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, param_values, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
@@ -69,7 +69,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_jumper_kind",
         help: tr_const!("Sets how the terminals of a jumper are bridged"),
-        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")), param("kind", Kind::Str, tr_const!("plug_in, saddle, wire or busbar"))],
+        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")), param_values("kind", tr_const!("plug_in, saddle, wire or busbar"), &JumperKind::KEYS)],
         run: set_jumper_kind,
     },
     CtxSpec {

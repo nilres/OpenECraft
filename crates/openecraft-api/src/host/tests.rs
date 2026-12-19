@@ -1749,3 +1749,41 @@ fn a_plugin_view_is_listed_before_those_of_the_project_and_keeps_its_name() {
     p.set_enabled("viewer", false);
     assert_eq!(listed(&p), ["Own", "Of the project"], "a disabled plugin hides no view");
 }
+
+#[test]
+fn dynamic_batch_joins_1000_steps_rolls_back_and_supports_dry_run_diff() {
+    let mut plugins = Plugins::default();
+    plugins.add(&crate::builtin::terminals::Terminals, Origin::BuiltIn).unwrap();
+    let mut prj = Project::default();
+    let mut history = History::new(&prj);
+
+    let add_strip = plugins.command("add_strip").unwrap().clone();
+    let add_spare = plugins.command("add_spare_terminal").unwrap().clone();
+    let get_strip = plugins.command("get_strip").unwrap().clone();
+
+    let state_before = history.state();
+    let before_snap = prj.clone();
+
+    let mut dry = DynamicBatch::begin(&mut history, &mut prj, EngineOrigin::Mcp, true, false);
+    dry.step_command(&plugins, &add_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    let read_in_flight = dry.step_command(&plugins, &get_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    assert_eq!(read_in_flight["strip"], "-X1", "reads inside dynamic batch see prior mutations");
+    let dry_changes = openecraft_core::compare::changes::changes(&before_snap, dry.project());
+    assert!(!dry_changes.is_empty(), "dry run produces structured object changes");
+    dry.rollback();
+
+    assert_eq!(history.state(), state_before, "dry run rollback leaves history unchanged");
+    assert!(!prj.strips.contains_key("-X1"), "dry run rollback leaves project unchanged");
+
+    let mut batch = DynamicBatch::begin(&mut history, &mut prj, EngineOrigin::Mcp, true, false);
+    batch.step_command(&plugins, &add_strip, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    for _ in 0..1000 {
+        batch.step_command(&plugins, &add_spare, json!({ "strip": "-X1" }).as_object().unwrap()).unwrap();
+    }
+    batch.commit("run_code");
+
+    assert_eq!(prj.strips["-X1"].spares, 1000);
+    assert_eq!(history.undo_steps(), 1, "1001 dynamic steps collapse into one undo step");
+    assert_eq!(history.undo(&mut prj), None, "single undo reverts all 1001 steps");
+    assert!(!prj.strips.contains_key("-X1"));
+}

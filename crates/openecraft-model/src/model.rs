@@ -2628,7 +2628,7 @@ impl JumperKind {
     pub const RAIL: &'static str = "rail";
 
     /// Name in commands, files and the hidden columns of reports (not translated).
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             JumperKind::PlugIn => "plug_in",
             JumperKind::Saddle => "saddle",
@@ -2637,8 +2637,16 @@ impl JumperKind {
         }
     }
 
+    /// Alias of [`JumperKind::code`] for [`openecraft_base::enum_keys!`].
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    /// All jumper kind codes in [`JumperKind::ALL`] order, for parameter metadata.
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<JumperKind> {
-        JumperKind::ALL.into_iter().find(|k| k.code() == code)
+        JumperKind::ALL.into_iter().find(|k| k.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
