@@ -368,19 +368,20 @@ fn with_what_the_checks_of_the_layout_and_the_plugs_find() -> Vec<(String, Proje
 fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
     use openecraft_core::sample::{demo_project, example};
     // Each check with a project that has none of its issues and the edits of what it reads that make them, one after the
-    // other.
-    let cases: Vec<(&str, Project, Vec<Edit>)> = vec![
-        ("accessories", demo_project(), vec![with_a_loose_accessory, with_the_placeholder_defined]),
-        ("busbars", example("building_services").unwrap(), vec![with_busbars_apart]),
-        ("potentials", demo_project(), vec![with_a_potential_defined_twice]),
-        ("plugs", example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
-        ("connectors", example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
-        ("temperature_rise", example("building_services").unwrap(), vec![with_partitioned_cabinets]),
-        ("separation", example("building_services").unwrap(), vec![with_separated_cabinets]),
-        ("loads", example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
+    // other. The cases run side by side: each analysis of building_services takes seconds.
+    let cases: Vec<Case> = vec![
+        ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
+        ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
+        ("potentials", demo_project, vec![with_a_potential_defined_twice]),
+        ("plugs", || example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
+        ("connectors", || example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
+        ("temperature_rise", || example("building_services").unwrap(), vec![with_partitioned_cabinets]),
+        ("separation", || example("building_services").unwrap(), vec![with_separated_cabinets]),
+        ("loads", || example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
     ];
-    let all = builtin();
-    for (name, mut prj, edits) in cases {
+    openecraft_core::parallel::par_map(&cases, |&(name, project, ref edits)| {
+        let mut prj = project();
+        let all = builtin();
         let check = all.iter().find(|c| c.name == name).unwrap();
         assert!(matches!(&check.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty()), "{name} declares its areas");
         let mut cache = openecraft_core::analysis::QueryDb::default();
@@ -401,7 +402,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
             assert_eq!(cache.checks_mut().recomputed(), ran + 1, "{name}: computed again");
             (before, ran) = (found, ran + 1);
         }
-    }
+    });
 }
 
 /// The functions of the checks that declare their areas, on the whole project (as they ran when they read
@@ -531,6 +532,8 @@ fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project
 
 /// An edit of a project.
 type Edit = fn(&mut Project);
+/// A check, the project it runs on and the edits of what it reads.
+type Case = (&'static str, fn() -> Project, Vec<Edit>);
 
 /// The issues of `check` in `prj` analysed with `cache`, through the queries of the cache, with no undeclared read.
 fn ask(cache: &mut openecraft_core::analysis::QueryDb, check: &Check, prj: &Project) -> Vec<Issue> {
