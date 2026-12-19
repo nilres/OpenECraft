@@ -140,3 +140,52 @@ fn a_power_that_is_no_number_is_imported_as_0() {
     let powers: Vec<f32> = prj.preplanning.segments[0].devices.iter().map(|d| d.power).collect();
     assert_eq!(powers, [0.0, 0.0, 0.0, 1.5]);
 }
+
+#[test]
+fn a_planned_device_is_refined_into_a_device_and_keeps_its_id_and_data() {
+    let mut prj = demo_project();
+    let mut m = from_page(&prj.pages[1], "Motor DOL");
+    let first = m.clip.symbols.iter().map(|s| s.tag.clone()).find(|t| !t.is_empty()).unwrap();
+    for s in m.clip.symbols.iter_mut().filter(|s| s.tag == first) {
+        s.set_tag("{TAG}".to_string());
+    }
+    let lib = MacroLibrary { macros: vec![m] };
+    let seg = add_segment(&mut prj, 0, "Plant");
+    {
+        let s = segment_mut(&mut prj, seg).unwrap();
+        s.function = "A9".into();
+        s.devices.push(PlannedDevice { macro_name: "Motor DOL".into(), part: "PLAN.M60".into(), ..device("-M60", 3.0) });
+    }
+    let (new, _) = generate(&mut prj, seg, &lib);
+    assert_eq!(new.len(), 1);
+    let d = segment(&prj, seg).unwrap().devices[0].clone();
+    assert_ne!(d.id, 0, "the planned device got its id");
+    assert_eq!(Some(d.refined), prj.device_id("=A9-M60"), "linked to the device by id");
+    let data = prj.devices.get("=A9-M60").unwrap();
+    assert_eq!(data.description, "Drive -M60");
+    assert_eq!(data.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["PLAN.M60"]);
+    assert!(prj.object_ids().contains(&d.id));
+    assert_eq!(generate(&mut prj, seg, &lib).0.len(), 0, "a refined device is not generated again");
+    crate::ops::rename_device(&mut prj, "=A9-M60", "=A9-M61");
+    let idx = Index::build(&prj);
+    let d2 = segment(&prj, seg).unwrap().devices[0].clone();
+    assert_eq!(d2.id, d.id, "the planned device keeps its id");
+    assert_eq!(refined_tag(&prj, &d2), Some("=A9-M61"));
+    assert_eq!(rows(&prj, &idx)[0].state, State::Engineered, "found by id after the rename");
+    assert_eq!(generate(&mut prj, seg, &lib).0.len(), 0);
+}
+
+#[test]
+fn templates_and_imports_do_not_copy_or_drop_the_ids() {
+    let mut prj = demo_project();
+    let a = add_segment(&mut prj, 0, "A");
+    let b = add_segment(&mut prj, 0, "B");
+    segment_mut(&mut prj, a).unwrap().devices = vec![PlannedDevice { id: 77, refined: 78, ..device("-M1", 1.0) }];
+    save_template(&mut prj, a, "Drive").unwrap();
+    assert_eq!(prj.preplanning.templates[0].devices[0].id, 0);
+    apply_template(&mut prj, b, "Drive").unwrap();
+    assert_eq!((segment(&prj, b).unwrap().devices[0].id, segment(&prj, b).unwrap().devices[0].refined), (0, 0));
+    let rows = sheet(&prj);
+    assert_eq!(import_rows(&mut prj, &rows).unwrap(), (0, 0, 0));
+    assert_eq!(segment(&prj, a).unwrap().devices[0].id, 77);
+}
