@@ -2122,7 +2122,7 @@ impl Editor {
                     };
                     // The strip or tag it adopts in the search direction, `-X?` for a new one.
                     if let Some(tag) = ops::preview_tag(prj, page_i, &def, sn).filter(|_| self.place_tag.is_none()) {
-                        inst.tag = tag;
+                        inst.set_tag(tag);
                     }
                     // A tinted box behind it: the symbol stays visible on a page zoomed out.
                     let b = inst.bounds(&def);

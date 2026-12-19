@@ -224,7 +224,7 @@ pub fn letters(n: usize) -> String {
     String::from_utf8(out).unwrap_or_default()
 }
 
-/// The key of a page's own search direction; none: the project's ([`crate::settings::SEARCH_DIRECTION`]).
+/// The key of a page's own search direction; none: the project's setting `project.search_direction`.
 pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
 
 /// The direction in which a new terminal or a function without a tag of its own looks for the
@@ -232,7 +232,8 @@ pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
 /// on the page (y down). `None` while neither names one: it joins the one placed last.
 pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
     let own = prj.pages.get(page).and_then(|p| p.values.get(PAGE_SEARCH_DIRECTION)).filter(|v| !v.is_empty()).cloned();
-    let value = own.unwrap_or_else(|| crate::settings::resolve(prj, crate::settings::SEARCH_DIRECTION).0);
+    // The setting resolved through its levels (`settings::SEARCH_DIRECTION`).
+    let value = own.unwrap_or_else(|| crate::properties::get(prj, &crate::properties::Object::Project, "project.search_direction"));
     match value.to_ascii_lowercase().as_str() {
         "left" => Some(crate::geom::p(-1.0, 0.0)),
         "right" => Some(crate::geom::p(1.0, 0.0)),
