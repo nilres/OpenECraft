@@ -312,3 +312,20 @@ fn the_check_scheme_is_json_in_the_editor() {
     let scheme = host_params("check", check.params).into_iter().find(|p| p.name == "scheme").unwrap();
     assert!(scheme.help.contains("headless server"));
 }
+
+#[test]
+fn the_editor_host_sets_and_generates_report_blocks() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let mut host = EditorHost::new(&plugins, &mut prj, 0, Vec::new());
+    for name in ["set_report_scheme", "set_report_block", "generate_report_blocks"] {
+        assert!(host.tools().iter().any(|t| t.name == name), "{name} is offered");
+        assert_eq!(elsewhere(host.elsewhere(), name), None, "{name}");
+        assert_eq!(host.effect(name, &Map::new()), Some(Effect::Change), "{name}");
+    }
+    host.call("set_report_scheme", &args(json!({ "name": "Short", "kind": "cable_connections", "form": { "rows": 2 } }))).unwrap();
+    host.call("set_report_block", &args(json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }))).unwrap();
+    assert_eq!(host.call("generate_report_blocks", &Map::new()).unwrap(), json!({ "pages": 2 }));
+    assert!(host.project.changed);
+    assert_eq!(prj.pages.iter().filter(|p| p.report.as_ref().is_some_and(|r| r.block == "Cables")).count(), 2);
+}

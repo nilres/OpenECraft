@@ -144,7 +144,7 @@ pub fn passes_potential_by_default(kind: FnKind) -> bool {
     use FnKind as K;
     matches!(
         kind,
-        K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::ResidualCurrent | K::MotorProtection | K::Overload | K::Fuse | K::Fuse3 | K::Disconnector3 | K::MainContacts3 | K::MainContacts4 | K::MainContact | K::CurrentTransformer | K::Meter
+        K::Breaker1 | K::Breaker2 | K::Breaker3 | K::Breaker4 | K::ResidualCurrent | K::MotorProtection | K::Overload | K::Fuse | K::Fuse3 | K::Disconnector3 | K::Disconnector4 | K::MainContacts3 | K::MainContacts4 | K::MainContact | K::CurrentTransformer | K::Meter
     )
 }
 
@@ -179,7 +179,7 @@ const ROWS: &[Row] = {
         ("fn.selector_nc", tr_const!("Selector switch NC"), C::Switches, K::SwitchNc, "S", &["sel_nc"], "1.20.10.40.2.0"),
         ("fn.key_switch", tr_const!("Key switch NO"), C::Switches, K::SwitchNo, "S", &["key_no"], "1.20.10.30.2.0"),
         ("fn.main_switch", tr_const!("Main switch 3-pole"), C::Switches, K::Disconnector3, "Q", &["disc3", "nfpa_disc3"], "1.20.10.50.6.0"),
-        ("fn.main_switch4", tr_const!("Main switch 4-pole"), C::Switches, K::Disconnector3, "Q", &["isol4", "isol4_lock", "swdisc4", "swdisc4_trip", "swdisc4_turn"], "1.20.10.50.8.0"),
+        ("fn.main_switch4", tr_const!("Main switch 4-pole"), C::Switches, K::Disconnector4, "Q", &["isol4", "isol4_lock", "swdisc4", "swdisc4_trip", "swdisc4_turn"], "1.20.10.50.8.0"),
         ("fn.proximity", tr_const!("Proximity sensor"), C::Sensors, K::Sensor, "B", &["prox"], "1.100.10.10.n.0"),
         ("fn.position", tr_const!("Position switch NO"), C::Sensors, K::Sensor, "B", &["limit", "nfpa_ls_no"], "1.100.10.10.2.0"),
         ("fn.position_nc", tr_const!("Position switch NC"), C::Sensors, K::SensorNc, "B", &["limit_nc", "nfpa_ls_nc"], "1.100.10.20.2.0"),
@@ -517,6 +517,7 @@ pub fn builtin() -> &'static [FunctionDef] {
                 letter: letter.into(),
                 symbol: syms.first().map(|s| s.to_string()).unwrap_or_default(),
                 through: THROUGH.iter().find(|t| t.0 == key).map(|t| t.1.to_string()),
+                residual_release: matches!(key, "fn.rcbo2" | "fn.rcbo4").then_some(true),
                 builtin: true,
                 ..Default::default()
             })
@@ -586,6 +587,48 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
     Some(default_for_symbol(prj, &s.sym))
 }
 
+/// The kind of function of a placed symbol, which says what the device is in calculations,
+/// checks and reports: that of the definition assigned to it (to its function, for a further
+/// placement), else that of its symbol; a generic definition says nothing about it.
+pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
+    let key = &prj.function_of(s).function_def;
+    let assigned = if key.is_empty() { None } else { get(prj, key).map(|d| if d.kind == FnKind::Disconnector3 { d.settled_kind(&prj.symbol_table()) } else { d.kind }).filter(|k| *k != FnKind::Generic) };
+    assigned.or_else(|| crate::parts::kind_of_symbol(&s.sym))
+}
+
+/// Whether a placed symbol has a residual current release by its function definition: a
+/// residual current device or a circuit breaker with one (RCBO, whose kind is that of the
+/// circuit breaker: [`FunctionDef::residual_release`]).
+pub fn residual_release(prj: &Project, s: &SymbolInst) -> bool {
+    match kind_of(prj, s) {
+        Some(FnKind::ResidualCurrent) => true,
+        Some(k) if may_release_residual(k) => {
+            match of_symbol(prj, s).filter(|d| d.kind != FnKind::Generic) {
+                Some(d) => releases_residual(prj, d, &s.sym),
+                None => default_for_symbol(prj, &s.sym).residual_release == Some(true),
+            }
+        }
+        _ => false,
+    }
+}
+
+/// Whether a circuit breaker of the definition has a residual current release (RCBO): as set
+/// on it, else as the built-in definition of its symbol has it (`sym`, the placed one, for a
+/// definition without a symbol).
+pub fn releases_residual(prj: &Project, d: &FunctionDef, sym: &str) -> bool {
+    match d.residual_release {
+        _ if d.builtin => d.residual_release == Some(true),
+        Some(own) => own,
+        None => default_for_symbol(prj, if d.symbol.is_empty() { sym } else { &d.symbol }).residual_release == Some(true),
+    }
+}
+
+/// Whether a definition of the kind can have a residual current release of its own: a circuit
+/// breaker ([`FunctionDef::residual_release`]).
+pub fn may_release_residual(kind: FnKind) -> bool {
+    matches!(kind, FnKind::Breaker1 | FnKind::Breaker2 | FnKind::Breaker3 | FnKind::Breaker4)
+}
+
 /// Definitions a symbol can take: those for the same kind of function (built-in
 /// ones of its symbol family and the project's ones with the same kind or symbol).
 /// A symbol of no known kind (a user symbol, a copy of a built-in one) can take every
@@ -629,6 +672,7 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
+    d.settle_kind(&prj.symbol_table());
     // Pairs that no longer fit stay as written, marked where shown; the command refuses an
     // edit that sets or moves them (`define_function`).
     if let Ok(t) = refit_through(&d, &through_points(prj, &d)) {

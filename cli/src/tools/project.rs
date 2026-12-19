@@ -182,6 +182,10 @@ fn open_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     add_changed(s, &mut out)?;
     add_copy(s, &mut out);
+    // Not asked here: the command that takes the sizes over is named.
+    if !openecraft_core::text_sizes::is_iso(s.project()?) {
+        out["text_heights"] = json!(tr("This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers"));
+    }
     Ok(out)
 }
 

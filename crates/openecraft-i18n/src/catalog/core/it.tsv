@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Un numero di sezione non pu�
 A segment of the operation journal cannot be read and stays: {}	Un segmento del giornale delle operazioni non può essere letto e viene mantenuto: {}
 A task area is at least 100 mm wide and deep	Un'area del compito visivo è larga e profonda almeno 100 mm
 A task area lies between the floor and the ceiling at {} mm	Un'area del compito visivo si trova tra il pavimento e il soffitto a {} mm
+A text of {} is closer than {} mm to a text of {}	Un testo di {} è a meno di {} mm da un testo di {}
+A text of {} is {} mm high, less than the least height of {} mm	Un testo di {} è alto {} mm, meno dell'altezza più piccola di {} mm
+A text of {} is {} mm high, less than {} mm	Un testo di {} è alto {} mm, meno di {} mm
+A text of {} leaves the drawing area	Un testo di {} esce dall'area di disegno
+A text of {} runs into the title block	Un testo di {} invade il cartiglio
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motore trifase nei due sensi di rotazione con contattori interbloccati: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motore trifase avviato a stella e in marcia a triangolo: circuito di potenza e di comando dimensionati in base alla potenza del motore, pagine di report opzionali
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motore trifase ad avviamento diretto: circuito di potenza e di comando dimensionati in base alla potenza del motore, schema morsetti, lista collegamenti, lista dispositivi e distinta base opzionali
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Corpi mantenuti dei modelli 3D im
 Bonding conductor {} refers to the unknown bonding point {}	Il conduttore equipotenziale {} fa riferimento al punto di collegamento equipotenziale sconosciuto {}
 Bonding conductor {} – {} has no cross-section	Il conduttore equipotenziale {} – {} non ha sezione
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Il conduttore equipotenziale {} – {} ha {} mm², sono richiesti almeno {} mm²
+Bonding {}	Collegamento equipotenziale {}
 Both ends	Entrambe le estremità
 Bounce time	Tempo di rimbalzo
 Brake (electromagnetic)	Freno (elettromagnetico)
@@ -200,6 +206,7 @@ Building 1	Edificio 1
 Buildings, levels and shafts	Edifici, piani e cavedi
 Bundle	Fascio
 Bundle list	Lista fasci
+Bundle {}	Fascio {}
 Bundle Ø {} mm	Ø fascio {} mm
 Buried	Interrato
 Bus address	Indirizzo bus
@@ -311,6 +318,7 @@ Circular milling	Fresatura circolare
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classi dell'edizione 2019 secondo la funzione intrinseca: -KF1 relè, -QA1 contattore, -SJ1 pulsante
 Classroom	Aula
 Clear sky	Cielo sereno
+Clearance between the texts on the pages	Distanza tra i testi sulle pagine
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Il numero client {} è registrato al computer {} su questo lato e al computer {} sull'altro: una copia di uno di questi due rami deve eseguire resolve_client_clash prima del merge
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Il numero client {} di questa copia di lavoro è stato abbandonato risolvendo una collisione: riaprire il progetto
 Clip / snap-on	Clip / a scatto
@@ -696,6 +704,7 @@ Ferrule from	Puntalino da
 Ferrule to	Puntalino a
 Ferrule {} mm² {}	Puntalino {} mm² {}
 Field cable routing	Instradamento cavi di campo
+Field cable {}	Cavo di campo {}
 Field cable {} cannot be routed from {} to {}	Il cavo di campo {} non può essere instradato da {} a {}
 Field cable {}: {} is not placed in the plant layout	Cavo di campo {}: {} non è posizionato nel layout dell'impianto
 Field devices	Dispositivi di campo
@@ -1034,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	La latitudine è entro ±
 Lead time (days)	Tempo di consegna (giorni)
 Leakage current	Corrente di dispersione
 Leakage line	Linea di drenaggio
+Least height of the texts on the pages	Altezza più piccola dei testi sulle pagine
 Left door leaf	Anta sinistra della porta
 Left door leaf (front view)	Anta sinistra della porta (vista frontale)
 Left side panel	Parete laterale sinistra
@@ -1173,6 +1183,7 @@ Minimum ambient temperature	Temperatura ambiente minima
 Minimum bending radius	Raggio di curvatura minimo
 Minimum clearance	Distanza minima
 Minimum conductor cross-section	Sezione minima del conduttore
+Minimum height of the texts on the pages	Altezza minima dei testi sulle pagine
 Minimum operating temperature	Temperatura di esercizio minima
 Minute	Minuto
 Mirror contacts	Contatti a specchio
@@ -1262,6 +1273,7 @@ Names building level {}, which the files do not have	Nomina il piano {}, che i f
 Names enclosure {}, which the files do not have	Nomina l'armadio {}, che i file non hanno
 Names panel item {}, which the files do not have	Nomina l'elemento del quadro {}, che i file non hanno
 Names section {}, which the files do not have	Nomina la sezione {}, che i file non hanno
+Names snapshot {}, which the files do not have	Nomina lo snapshot {}, che i file non hanno
 Names structure identifier row {}, which the files do not have	Nomina la riga {} degli identificatori di struttura, che i file non hanno
 Names {}, which the files do not have	Nomina {}, che i file non hanno
 Net {}	Rete {}
@@ -1835,6 +1847,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Locali e apparecchi di illuminaz
 Rooms and luminaires for DIALux and Relux (STF)	Locali e apparecchi di illuminazione per DIALux e Relux (STF)
 Rooms without a level	Locali senza livello
 Round punch	Punzone tondo
+Route {}	Percorso {}
 Route {} has no control point {}	Il percorso {} non ha il punto di passaggio {}
 Routing list (3D)	Lista di instradamento (3D)
 Row {} not found	Riga {} non trovata
@@ -2044,6 +2057,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Dritto da
 Strain relief	Fermacavo
 Stretched	Esteso
 Strip (mm)	Spelatura (mm)
+Strip element {}	Elemento della morsettiera {}
+Strip elements	Elementi della morsettiera
 Strip {} already has {} spare terminals	La morsettiera {} ha già {} morsetti di riserva
 Stripping from (mm)	Spelatura da (mm)
 Stripping to (mm)	Spelatura a (mm)
@@ -2141,6 +2156,7 @@ Terminal of the motor circuit	Morsetto del circuito motore
 Terminal parts	Articoli delle estremità
 Terminal strip data of {} without terminals	Dati della morsettiera di {} senza morsetti
 Terminal strip overview	Panoramica morsettiere
+Terminal strip {}	Morsettiera {}
 Terminal strips and PLC addresses	Morsettiere e indirizzi PLC
 Terminal {}	Morsetto {}
 Terminal, square (CH)	Morsetto, quadrato (CH)
@@ -2148,6 +2164,7 @@ Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
 Tessellation quality of imported 3D models	Qualità di tassellazione dei modelli 3D importati
 Text file	File di testo
+Text sizes are heights of the capitals (ISO 3098)	Le dimensioni dei testi sono altezze delle maiuscole (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Testi di ulteriori posizionamenti eliminati, perché le loro funzioni ne hanno altri: {}
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro 3D {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
@@ -2762,6 +2779,7 @@ yellow	giallo
 {} stands outside the plot boundary	{} si trova fuori dal confine del lotto
 {} symbols, {} wires, {} texts / graphics	{} simboli, {} conduttori, {} testi / grafiche
 {} takes a colour written #rrggbb, not {}	{} accetta un colore scritto #rrggbb, non {}
+{} takes a number from {} to {}	{} accetta un numero da {} a {}
 {} takes a whole number from {} to {}	{} accetta un numero intero da {} a {}
 {} takes {} values	{} accetta {} valori
 {} texts are not translated into {}	{} testi non sono tradotti in {}

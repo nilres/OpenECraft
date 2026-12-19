@@ -9,7 +9,7 @@ mod app;
 mod session;
 
 /// Puts the settings levels of this computer in place (`openecraft_core::settings`), as the
-/// editor does: the 3D models of parts and EDZ archives are read with the import settings
+/// editor does: the 3D models of parts and enclosure packages are read with the import settings
 /// of 3D data of the user (`openecraft_step::import_options`).
 fn install_settings() {
     for note in openecraft_client::places::install_settings() {

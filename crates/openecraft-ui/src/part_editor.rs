@@ -1425,7 +1425,7 @@ fn paint_model_2d(painter: &egui::Painter, m: &Model2d, map: &dyn Fn([f32; 2]) -
                 });
             }
             Prim2d::Text { pos, text, size } => {
-                let px = size * zoom * 1.25;
+                let px = openecraft_base::text_height::em(*size, openecraft_base::text_height::UBUNTU_LIGHT_CAP) * zoom;
                 if px >= 3.0 {
                     painter.text(map(*pos), egui::Align2::LEFT_CENTER, text, egui::FontId::proportional(px), ink);
                 }

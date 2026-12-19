@@ -454,7 +454,7 @@ fn wiring_list(prj: &Project, a: &Args) -> Result<Value, String> {
                 "from": w.from,
                 "to": w.to,
                 "number": w.number,
-                "potential": w.net,
+                "potential": w.potential,
                 "color": w.color,
                 "cross_section": w.cross_section,
                 "length_mm": w.length.round(),

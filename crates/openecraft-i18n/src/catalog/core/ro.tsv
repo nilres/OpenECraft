@@ -56,6 +56,11 @@ A section number must not be empty or contain a dot	Un număr de secțiune nu po
 A segment of the operation journal cannot be read and stays: {}	Un segment al jurnalului operațiilor nu poate fi citit și se păstrează: {}
 A task area is at least 100 mm wide and deep	O zonă de lucru are cel puțin 100 mm lățime și adâncime
 A task area lies between the floor and the ceiling at {} mm	O zonă de lucru se află între podea și tavan, la {} mm
+A text of {} is closer than {} mm to a text of {}	Un text al {} este la mai puțin de {} mm de un text al {}
+A text of {} is {} mm high, less than the least height of {} mm	Un text al {} are înălțimea de {} mm, mai mică decât înălțimea cea mai mică de {} mm
+A text of {} is {} mm high, less than {} mm	Un text al {} are înălțimea de {} mm, mai mică de {} mm
+A text of {} leaves the drawing area	Un text al {} iese din zona de desen
+A text of {} runs into the title block	Un text al {} intră în cartuș
 A three-phase motor in both directions with interlocked contactors: power and control circuit sized from the motor power, optional report pages	Un motor trifazat în ambele sensuri de rotație cu contactoare interblocate: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor started in star and run in delta: power and control circuit sized from the motor power, optional report pages	Un motor trifazat pornit în stea și funcționând în triunghi: circuitul de putere și cel de comandă dimensionate după puterea motorului, pagini de raport opționale
 A three-phase motor switched on directly: power and control circuit sized from the motor power, optional terminal diagram, connection list, device list and bill of materials	Un motor trifazat cu pornire directă: circuitul de putere și cel de comandă dimensionate după puterea motorului, opțional schemă de borne, listă de conexiuni, listă de dispozitive și listă de materiale
@@ -179,6 +184,7 @@ Bodies kept of imported 3D models with several	Corpurile păstrate ale modelelor
 Bonding conductor {} refers to the unknown bonding point {}	Conductorul de legătură echipotențială {} face referire la punctul de legătură echipotențială necunoscut {}
 Bonding conductor {} – {} has no cross-section	Conductorul de legătură echipotențială {} – {} nu are secțiune
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Conductorul de legătură echipotențială {} – {} are {} mm², sunt necesari cel puțin {} mm²
+Bonding {}	Legătură echipotențială {}
 Both ends	Ambele capete
 Bounce time	Timp de vibrație
 Brake (electromagnetic)	Frână (electromagnetică)
@@ -200,6 +206,7 @@ Building 1	Clădirea 1
 Buildings, levels and shafts	Clădiri, niveluri și puțuri
 Bundle	Mănunchi
 Bundle list	Listă de mănunchiuri
+Bundle {}	Fascicul {}
 Bundle Ø {} mm	Fascicul Ø {} mm
 Buried	Îngropat
 Bus address	Adresă de magistrală
@@ -311,6 +318,7 @@ Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
 Classroom	Sală de clasă
 Clear sky	Cer senin
+Clearance between the texts on the pages	Distanța dintre textele de pe pagini
 Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Numărul de client {} este înregistrat la calculatorul {} pe această parte și la calculatorul {} pe cealaltă: o copie a uneia dintre cele două ramuri trebuie să ruleze resolve_client_clash înainte de îmbinare
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Numărul de client {} al acestei copii de lucru a fost abandonat la rezolvarea unui conflict: deschideți din nou proiectul
 Clip / snap-on	Clemă / fixare prin clic
@@ -696,6 +704,7 @@ Ferrule from	Manșon de capăt de la
 Ferrule to	Manșon de capăt la
 Ferrule {} mm² {}	Manșon {} mm² {}
 Field cable routing	Pozarea cablurilor de câmp
+Field cable {}	Cablu de câmp {}
 Field cable {} cannot be routed from {} to {}	Cablul de câmp {} nu poate fi pozat de la {} la {}
 Field cable {}: {} is not placed in the plant layout	Cablu de câmp {}: {} nu este plasat în planul de amplasare a instalației
 Field devices	Dispozitive de câmp
@@ -1034,6 +1043,7 @@ Latitude is within ±90° and longitude within ±180°	Latitudinea este în ±90
 Lead time (days)	Timp de livrare (zile)
 Leakage current	Curent de scurgere
 Leakage line	Conductă de scurgeri
+Least height of the texts on the pages	Înălțimea cea mai mică a textelor de pe pagini
 Left door leaf	Canatul stâng al ușii
 Left door leaf (front view)	Canatul stâng al ușii (vedere frontală)
 Left side panel	Perete lateral stânga
@@ -1173,6 +1183,7 @@ Minimum ambient temperature	Temperatură ambiantă minimă
 Minimum bending radius	Rază minimă de curbură
 Minimum clearance	Distanță minimă
 Minimum conductor cross-section	Secțiune minimă a conductorului
+Minimum height of the texts on the pages	Înălțimea minimă a textelor de pe pagini
 Minimum operating temperature	Temperatură minimă de funcționare
 Minute	Minut
 Mirror contacts	Contacte oglindă
@@ -1262,6 +1273,7 @@ Names building level {}, which the files do not have	Numește nivelul {}, pe car
 Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
 Names panel item {}, which the files do not have	Numește elementul de dulap {}, pe care fișierele nu îl au
 Names section {}, which the files do not have	Numește secțiunea {}, pe care fișierele nu o au
+Names snapshot {}, which the files do not have	Numește instantaneul {}, pe care fișierele nu îl au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
 Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
 Net {}	Rețeaua {}
@@ -1835,6 +1847,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Încăperi și corpuri de ilumin
 Rooms and luminaires for DIALux and Relux (STF)	Încăperi și corpuri de iluminat pentru DIALux și Relux (STF)
 Rooms without a level	Încăperi fără nivel
 Round punch	Poanson rotund
+Route {}	Traseu {}
 Route {} has no control point {}	Traseul {} nu are punctul de trecere {}
 Routing list (3D)	Listă de pozare (3D)
 Row {} not found	Rândul {} nu a fost găsit
@@ -2044,6 +2057,8 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Drept în
 Strain relief	Detensionare
 Stretched	Întins
 Strip (mm)	Dezizolare (mm)
+Strip element {}	Element al șirului de borne {}
+Strip elements	Elemente ale șirului de borne
 Strip {} already has {} spare terminals	Șirul de borne {} are deja {} borne de rezervă
 Stripping from (mm)	Dezizolare de la (mm)
 Stripping to (mm)	Dezizolare la (mm)
@@ -2141,6 +2156,7 @@ Terminal of the motor circuit	Borna circuitului motorului
 Terminal parts	Articole capete
 Terminal strip data of {} without terminals	Date de șir de borne pentru {} fără borne
 Terminal strip overview	Prezentare șiruri de borne
+Terminal strip {}	Șir de borne {}
 Terminal strips and PLC addresses	Șiruri de borne și adrese PLC
 Terminal {}	Bornă {}
 Terminal, square (CH)	Bornă, pătrată (CH)
@@ -2148,6 +2164,7 @@ Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Tessellation quality of imported 3D models	Calitatea teselării modelelor 3D importate
 Text file	Fișier text
+Text sizes are heights of the capitals (ISO 3098)	Dimensiunile textelor sunt înălțimi ale majusculelor (ISO 3098)
 Texts of further placements dropped, as their functions have others: {}	Textele unor plasări suplimentare au fost eliminate, deoarece funcțiile lor au altele: {}
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
@@ -2762,6 +2779,7 @@ yellow	galben
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
 {} takes a colour written #rrggbb, not {}	{} acceptă o culoare scrisă #rrggbb, nu {}
+{} takes a number from {} to {}	{} acceptă un număr de la {} la {}
 {} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
