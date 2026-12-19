@@ -23,6 +23,7 @@ fn wire(cross_section: &str, runs: &[(f32, f32)]) -> RoutedWire {
         from: "-K1:13".into(),
         to: "-K2:14".into(),
         net: String::new(),
+        potential: String::new(),
         color: String::new(),
         cross_section: cross_section.into(),
         number: String::new(),

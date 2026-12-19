@@ -181,12 +181,13 @@ fn the_confirmation_of_a_bulk_delete_is_drawn_in_the_pane() {
     let mut at = None;
     for _ in 0..3 {
         let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
-        let out = ctx.run_ui(input, |ui| {
+        let mut out = ctx.run_ui(input, |ui| {
             ui.scope_builder(egui::UiBuilder::new().max_rect(pane), |ui| {
                 parts_ui.manager(ui, &mut db, &mut prj, None);
             });
         });
         at = text_at(&out.shapes, "Delete the 2 checked parts?");
+        out.textures_delta.clear();
     }
     let at = at.expect("confirmation shown");
     assert!(pane.contains(at), "{at:?} outside {pane:?}");

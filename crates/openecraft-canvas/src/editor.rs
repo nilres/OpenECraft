@@ -2090,8 +2090,8 @@ impl Editor {
                     if let Some(sym) = page.symbols.iter().find(|s| s.id == id) {
                         let name = prj.symbol(&sym.sym).map(|d| tr(d.name)).unwrap_or("?");
                         s += &format!("   |  {} {} {}", sym.tag, name, prj.function_of(sym).label);
-                    } else if let Some(net) = an.netlist.net_of_wire(id) {
-                        s += &tr_fmt!("   |  Potential {}", net.name);
+                    } else if let Some(&net) = an.netlist.wire_net.get(&id) {
+                        s += &tr_fmt!("   |  Potential {}", openecraft_core::potentials::name_at(prj, &an.netlist, net));
                     } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
                         s += &format!("   |  {}", graphics::dim_text(dm));
                     } else if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {

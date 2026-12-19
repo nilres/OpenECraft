@@ -508,9 +508,9 @@ fn the_paths_the_category_tree_and_the_backup_resolve_from_the_levels_of_this_co
 fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its_choices() {
     use openecraft_parts::import3d::{Bodies, ImportOptions, ModelUnit, Tessellation, UpAxis};
     assert_eq!(import_options(), ImportOptions::default());
-    let levels = Levels { company: values(&[(IMPORT_UNIT, "in")]), ..user(&[(IMPORT_TESSELLATION, "fine"), (IMPORT_BODIES, "largest"), (IMPORT_UP_AXIS, "y")]) };
+    let levels = Levels { company: values(&[(IMPORT_UNIT, "in")]), ..user(&[(IMPORT_TESSELLATION, "fine"), (IMPORT_BODIES, "largest"), (IMPORT_UP_AXIS, "z")]) };
     let options = with_levels(levels, import_options);
-    assert_eq!(options, ImportOptions { tessellation: Tessellation::Fine, unit: ModelUnit::Inch, bodies: Bodies::Largest, up: UpAxis::Y });
+    assert_eq!(options, ImportOptions { tessellation: Tessellation::Fine, unit: ModelUnit::Inch, bodies: Bodies::Largest, up: UpAxis::Z });
     let mut prj = Project::default();
     for key in IMPORT {
         assert!(machine_only(key), "{key}");

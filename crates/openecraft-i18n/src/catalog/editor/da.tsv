@@ -1055,7 +1055,6 @@ Favorite	Favorit
 Favorites (JSON)	Favoritter (JSON)
 Field	Felt
 Field (name, description, company, creator, date, revision) or project property	Felt (name, description, company, creator, date, revision) eller projektegenskab
-Field cables	Feltkabler
 Field length	Feltlængde
 Field of luminaires	Armaturfelt
 Field widths and rows of meter and distribution cabinets	Feltbredder og rækker i måler- og fordelingsskabe
@@ -1683,6 +1682,8 @@ Name the inspector in the report data first.	Angiv først kontrolløren i rappor
 Name, parameters, formulas and page conditions of the project as a template	Projektets navn, parametre, formler og sidebetingelser som skabelon
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Navn; datatype; logisk adresse; kommentar – til PLC-programmeringsværktøjer
 Named copy of this form, for report blocks	Navngiven kopi af denne formular til rapportblokke
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor enheden placeres), forbundet med &; pad_digits(page, 2) skriver side 9 som 09. Uden n får en anden enhed på samme sted .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Navne: letter (kendingsbogstaver), n (tæller), page, column og row (hvor hovedfunktionen står), forbundet med &
 Navigators	Navigatorer
 Neutral exchange file…	Neutral udvekslingsfil…
 New	Ny
@@ -2134,7 +2135,6 @@ Placed: not connected to the mains, so not into the schematic	Placeret: tilslutt
 Placeholders	Pladsholdere
 Placeholders are filled, e.g. a link with {project} and {page}	Pladsholdere udfyldes, f.eks. et link med {project} og {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	Pladsholdere som {MOTOR} i mærkninger, tekster og funktionstekster udfyldes ved indsættelse.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Pladsholdere: {letter} kendebogstav, {n} tæller, {page} side, {column} / {row} hvor hovedfunktionen står
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Pladsholdere: {n} tæller (tælles pr. værdi af resten), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Uden {n} deler forbindelser med samme tekst nummeret.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Pladsholdere: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Placeringsskemaer
@@ -3528,6 +3528,7 @@ not translated into {}	ikke oversat til {}
 only here: taking over removes it	kun her: Overtagelse fjerner det
 only there: taking over adds it	kun der: Overtagelse tilføjer det
 own class	egen klasse
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) skriver side 9 som 09, pad(n, 3) tælleren med tre cifre.
 part number	artikelnummer
 part {} not found	artiklen {} blev ikke fundet
 per designation (&EFS/1 and &EMA/1)	pr. betegnelse (&EFS/1 og &EMA/1)

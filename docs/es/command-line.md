@@ -76,7 +76,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
   El mismo consentimiento hace falta cuando un proyecto de los formatos de archivo 8 a 10
   necesita el formato 11 (números de conexión, conexiones planificadas, colocaciones adicionales
-  o funciones auxiliares de un dispositivo), que OpenECraft 0.1.6 y anteriores no pueden
+  o funciones auxiliares de un dispositivo, mensajes aceptados por los objetos de su hallazgo), que OpenECraft 0.1.6 y anteriores no pueden
   abrir. Un proyecto que esta sesión guardó primero se escribe sin él.
 - **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
   varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
@@ -168,10 +168,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `in`) es la unidad de los archivos STEP sin unidad de longitud y de los archivos STL y
   OBJ; `project.import_bodies` (`all`, `largest`) conserva todos los cuerpos de un modelo
   o solo el más grande (las partes que no lo tocan se dejan fuera);
-  `project.import_up_axis` (`z`, `y`, `x`) nombra el eje que el archivo orienta hacia
-  arriba y gira el modelo para que se apoye en Z. Se aplican a los modelos 3D de
-  artículos y archivos EDZ leídos después. Son ajustes de este equipo:
-  `set_setting_level --level user --key import_up_axis --value y` guarda uno, y *Ajustes ›
+  `project.import_up_axis` (`y`, `z`, `x`) nombra el eje que el archivo orienta hacia
+  arriba y gira el modelo para que su altura siga Y, como en las vistas 3D; `y`, el
+  valor predeterminado, lo deja como está. Se aplican a los modelos 3D de
+  artículos y a los modelos STEP de los paquetes de armario (ZIP) leídos después; las
+  macros 3D de los archivos EDZ conservan su propia geometría. Son ajustes de este equipo:
+  `set_setting_level --level user --key import_up_axis --value z` guarda uno, y *Ajustes ›
   Importación de datos 3D* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel

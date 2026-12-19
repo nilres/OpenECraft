@@ -160,7 +160,8 @@ fn accept(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         accepted.retain(|x| x.id != id);
         if a.value("accept").and_then(Value::as_bool).unwrap_or(true) {
             let s = |n: &str| a.str(n).unwrap_or_default().to_string();
-            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date") });
+            // Whether the key is one of format 11 (`Accepted::keyed`) shows once the checks ran (`checks::follow_former_keys`).
+            accepted.push(Accepted { id, message: s("message"), note: s("note"), user: s("user"), date: s("date"), keyed: false });
         }
         show(prj, a)
     })

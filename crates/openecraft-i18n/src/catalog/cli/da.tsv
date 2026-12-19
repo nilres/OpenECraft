@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopierer projekter til en mappe, hele projektet eller en del af det (scope); uden files kopieres det åbne projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Opretter et nyt projekt (eventuelt demoprojektet) og gemmer det, hvis der er angivet en sti
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Opretter eller ændrer et katalog på artikelserveren (id, navn, producent, version, beskrivelse)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Opretter eller ændrer en rapportblok (rapportsider, der genereres samlet, f.eks. ét klemdiagram pr. klemrække)
 Creates or changes a user of the parts server (administrators only)	Opretter eller ændrer en bruger af artikelserveren (kun administratorer)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Opretter eller erstatter en artikel på artikelserveren (samme JSON som parts_get; manglende felter er tomme)
-Creates or replaces a report scheme	Opretter eller erstatter et rapportskema
 DWG file	DWG-fil
 DXF file	DXF-fil
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnavn)
@@ -104,12 +102,9 @@ Folder id (default root)	Mappe-id (standard root)
 Folder the copies go into	Mappe, som kopierne lægges i
 Folder with project files	Mappe med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mappe med projektfiler (i stedet for en database; standard: den aktuelle mappe)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klemme- og kabeldiagrammer som tegninger), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	Funktion (=) for de genererede sider
 Further parameters of the export as name=value, separated by commas	Yderligere parametre for eksporten som navn=værdi, adskilt af kommaer
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererer en diagramside pr. planlagt enhed, der har en sidemakro og endnu ikke er i diagrammet
-Generates the pages of the report blocks again (replacing the pages they generated before)	Genererer siderne for rapportblokkene igen (erstatter de sider, de tidligere har genereret)
 Git revision of the other side (default: the upstream branch of the current one)	Git-revision for den anden side (standard: upstream-grenen for den aktuelle)
 Give a device tag	Angiv en enhedsmærkning
 Give either template or path	Angiv enten template eller path
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Angiv projektet (path) eller dets f
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Giver en artikel i projektet producentens lysfordeling fra en EULUMDAT-fil (.ldt) eller IES-fil (.ies); belysningsberegningen bruger den for hver armatur med denne artikel
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Giver en bruger eller gruppe en rolle for en producent (område) på artikelserveren, fratager med deny dens rettigheder, fjerner med revoke tildelinger (kun administratorer)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	Giver grunden vejråret fra en vejrfil (EPW) til rummenes dagslys over et år (calculate_daylight_year); giver grundens dagslys, som set_weather gør
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper, der skal genereres, jokertegn tilladt (-X*, -W1); tom: alle
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Giver et arbejdsområde i en fil med arbejdsområder til editoren på denne computer, som åbner det ved næste start og beholder det som gemt arbejdsområde
 History entries kept per part (default: the setting of the server)	Historikposter, der beholdes pr. artikel (standard: serverens indstilling)
 Id of a file (file_id of vault_browse) that gets a new version	Id for en fil (file_id fra vault_browse), der får en ny version
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	Importerer de kommentarer, som en korrekturlæser har lavet i en PDF-eksport af projektet (noter, tekstfelter, fremhævninger, figurer, svar), i gennemsynslaget; tidligere importerede kommentarer springes over
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Indsætter en makro fra en makrobiblioteksfil: en vinduesmakro på en side som makroboks, en sidemakro som en ny side efter den
 Inserts an edited subproject: its pages replace the pages taken out	Indsætter et redigeret delprojekt: dets sider erstatter de udtagne sider
-Invalid form: {}	Ugyldig formular: {}
 Keep the file checked out after the check-in	Behold filen tjekket ud efter indtjekningen
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	Servertype: OpenECraft (artikelserver) eller Eplan (EPLAN Data Portal: kun søgning og læsning, tokenet er EPLAN-kontoens personlige adgangstoken)
 LDT or IES file	LDT- eller IES-fil
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Indlæste plugins (indbyggede og fra plugin-mapperne i --plugins / OPENECRAFT_PLUGINS) med deres kommandoer, kontroller, rapporter og eksporter; aktiverer eller deaktiverer et for denne session
 Local file to put into the vault	Lokal fil, der skal lægges i vaulten
 Local groups of the user, separated by commas	Brugerens lokale grupper, adskilt af kommaer
-Location (+) of the generated pages	Placering (+) for de genererede sider
 Macro library file (JSON, exported by the editor)	Makrobiblioteksfil (JSON, eksporteret af editoren)
 Macro library file (JSON; created if missing)	Makrobiblioteksfil (JSON; oprettes, hvis den mangler)
 Macro {} is a page macro	Makroen {} er en sidemakro
@@ -177,9 +169,7 @@ Name of the workspace	Navn på arbejdsområdet
 Names of the workspaces, separated by commas (default: all)	Arbejdsområdernes navne, adskilt af kommaer (standard: alle)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nye konti venter på godkendelse af en administrator (true) eller logger på med det samme (false)
 New file name (save as)	Nyt filnavn (gem som)
-New pages for every value of the group column (default true)	Nye sider for hver værdi i grupperingskolonnen (standard true)
 New part number	Nyt artikelnummer
-New report block {} needs a kind	Den nye rapportblok {} kræver en kind
 No grant of {} found	Ingen tildeling for {} fundet
 No importer named {} (importers: {})	Ingen importør med navnet {} (importører: {})
 No importer reads {} (importers: {})	Ingen importør læser {} (importører: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Antal resultater, der skal springes over
 Only show the changes, write nothing	Vis kun ændringerne, skriv intet
 Only the pages of this report block; default all report pages	Kun siderne i denne rapportblok; standard alle rapportsider
 Only the projects that match these search terms	Kun de projekter, der matcher disse søgetermer
-Only this block	Kun denne blok
 Only this device	Kun denne enhed
 Only this further variant (default: the whole macro)	Kun denne yderligere variant (standard: hele makroen)
 Only those whose file changed since it was read (default: false)	Kun dem, hvis fil er ændret, siden den blev læst (standard: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	Erstat projektartiklern
 Replacement text	Erstatningstekst
 Replaces the content of the macro boxes whose macro changed in a macro library file	Erstatter indholdet af de makrobokse, hvis makro er ændret i en makrobiblioteksfil
 Replaces the pages generated before by the page macros of the rules whose condition holds	Erstatter de tidligere genererede sider med sidemakroerne fra de regler, hvis betingelse er opfyldt
-Report scheme; empty: the form of the report	Rapportskema; tom: rapportens formular
-Report the scheme belongs to	Rapport, som skemaet hører til
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Rapport, f.eks. terminal_diagram, terminal_lineup, cable_connections (påkrævet for en ny blok)
 Return all part data instead of a summary	Returner alle artikeldata i stedet for et resumé
 Revision of the change; returns the part as it was	Ændringens revision; returnerer artiklen, som den var
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Rettigheder adskilt af kommaer: read, edit_parts, delete_parts, edit_catalogs, administer

@@ -442,7 +442,7 @@ pub const IMPORT_TESSELLATION: &str = "project.import_tessellation";
 pub const IMPORT_UNIT: &str = "project.import_unit";
 /// The bodies kept of an imported 3D model with several: all or the largest; none: all.
 pub const IMPORT_BODIES: &str = "project.import_bodies";
-/// The axis of an imported 3D model's file that points up, turned to Z; none: Z.
+/// The axis of an imported 3D model's file that points up, turned to Y; none: Y.
 pub const IMPORT_UP_AXIS: &str = "project.import_up_axis";
 
 /// The import settings of 3D data of the user (roadmap F27B.9), in the order the settings

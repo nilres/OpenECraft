@@ -33,7 +33,6 @@
 9 · Electrical room	9 · Elektroraum	9 · Local électrique	9 · Sala eléctrica
 < 10	< 10	< 10	< 10
 A blind is lowered by 0 to 1 of its window	Ein Sonnenschutz ist um 0 bis 1 seines Fensters heruntergelassen	Un store est descendu de 0 à 1 de sa fenêtre	Una persiana está bajada de 0 a 1 de su ventana
-A brace of the format is not closed	Eine Klammer des Formats ist nicht geschlossen	Une accolade du format n'est pas fermée	Una llave del formato no está cerrada
 A building keeps at least one level	Ein Gebäude behält mindestens eine Ebene	Un bâtiment garde au moins un niveau	Un edificio conserva al menos un nivel
 A building needs a name	Ein Gebäude braucht einen Namen	Un bâtiment a besoin d'un nom	Un edificio necesita un nombre
 A column of a view has only a header, a format and a width	Eine Spalte einer Ansicht hat nur eine Überschrift, ein Format und eine Breite	Une colonne d'une vue n'a qu'un en-tête, un format et une largeur	Una columna de una vista solo tiene un encabezado, un formato y un ancho
@@ -247,6 +246,7 @@ Bodies kept of imported 3D models with several	Behaltene Körper importierter 3D
 Bonding conductor {} refers to the unknown bonding point {}	Potentialausgleichsleiter {} verweist auf den unbekannten Anschlusspunkt {}	Le conducteur d'équipotentialité {} fait référence au point inconnu {}	El conductor equipotencial {} hace referencia al punto desconocido {}
 Bonding conductor {} – {} has no cross-section	Potentialausgleichsleiter {} – {} hat keinen Querschnitt	Le conducteur d'équipotentialité {} – {} n'a pas de section	El conductor equipotencial {} – {} no tiene sección
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialausgleichsleiter {} – {} hat {} mm², mindestens {} mm² sind erforderlich	Le conducteur d'équipotentialité {} – {} a {} mm², au moins {} mm² sont requis	El conductor equipotencial {} – {} tiene {} mm², se requieren al menos {} mm²
+Bonding {}	Potentialausgleich {}	Liaison équipotentielle {}	Conexión equipotencial {}
 Both ends	Beide Enden	Les deux extrémités	Ambos extremos
 Bounce time	Prellzeit	Temps de rebond	Tiempo de rebote
 Bracket	Halter	Support	Soporte
@@ -274,6 +274,7 @@ Building {} is defined more than once	Gebäude {} ist mehrfach definiert	Le bât
 Buildings, levels and shafts	Gebäude, Ebenen und Schächte	Bâtiments, niveaux et gaines	Edificios, niveles y patinillos
 Bundle	Bündel	Faisceau	Haz
 Bundle list	Bündelliste	Liste des faisceaux	Lista de haces
+Bundle {}	Bündel {}	Faisceau {}	Haz {}
 Bundle Ø {} mm	Bündel-Ø {} mm	Ø du faisceau {} mm	Ø del mazo {} mm
 Buried	Erdverlegt	Enterré	Enterrado
 Bus address	Busadresse	Adresse bus	Dirección de bus
@@ -833,6 +834,7 @@ Ferrule sizes	Aderendhülsengrößen	Tailles d'embouts	Tamaños de punteras
 Ferrule to	Aderendhülse nach	Embout fin	Puntera destino
 Ferrule {} mm² {}	Aderendhülse {} mm² {}	Embout {} mm² {}	Puntera {} mm² {}
 Field cable routing	Feldkabel-Trassierung	Cheminement des câbles de terrain	Recorrido de cables de campo
+Field cable {}	Feldkabel {}	Câble de terrain {}	Cable de campo {}
 Field cable {} cannot be routed from {} to {}	Feldkabel {} kann nicht von {} nach {} verlegt werden	Le câble de terrain {} ne peut pas être acheminé de {} à {}	El cable de campo {} no se puede tender de {} a {}
 Field cable {}: {} is not placed in the plant layout	Feldkabel {}: {} ist nicht im Anlagenlayout platziert	Câble de terrain {} : {} n'est pas placé dans le plan d'installation	Cable de campo {}: {} no está colocado en el plano de la instalación
 Field devices	Feldgeräte	Appareils de terrain	Dispositivos de campo
@@ -1497,6 +1499,7 @@ Names building level {}, which the files do not have	Nennt die Gebäudeebene {},
 Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
 Names panel item {}, which the files do not have	Nennt das Aufbauelement {}, das die Dateien nicht haben	Nomme l'élément d'implantation {}, que les fichiers n'ont pas	Nombra el elemento de montaje {}, que los archivos no tienen
 Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Dateien nicht haben	Nomme la section {}, que les fichiers n'ont pas	Nombra la sección {}, que los archivos no tienen
+Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
 Net {}	Netz {}	Réseau {}	Red {}
@@ -2163,6 +2166,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Räume und Leuchten für DIALux 
 Rooms and luminaires for DIALux and Relux (STF)	Räume und Leuchten für DIALux und Relux (STF)	Salles et luminaires pour DIALux et Relux (STF)	Salas y luminarias para DIALux y Relux (STF)
 Rooms without a level	Räume ohne Etage	Salles sans niveau	Salas sin nivel
 Round punch	Rundstempel	Poinçon rond	Punzón redondo
+Route {}	Route {}	Tracé {}	Ruta {}
 Route {} has no control point {}	Verlegung {} hat keinen Stützpunkt {}	Le tracé {} n'a pas de point de passage {}	El recorrido {} no tiene punto de paso {}
 Routing cables and pipes in 3D	Kabel und Rohre werden in 3D verlegt	Routage des câbles et tuyaux en 3D	Trazando cables y tuberías en 3D
 Routing list (3D)	Verlegeliste (3D)	Liste de routage (3D)	Lista de tendido (3D)
@@ -2569,6 +2573,7 @@ The conveyor after its first release: a released and locked revision, changes ma
 The coordinates of the reference point must be numbers	Die Koordinaten des Bezugspunkts müssen Zahlen sein	Les coordonnées du point de référence doivent être des nombres	Las coordenadas del punto de referencia deben ser números
 The coordinates of the reference point {} are not valid	Die Koordinaten des Bezugspunkts {} sind ungültig	Les coordonnées du point de référence {} ne sont pas valides	Las coordenadas del punto de referencia {} no son válidas
 The corners of the plot boundary must be numbers	Die Ecken der Grundstücksgrenze müssen Zahlen sein	Les sommets de la limite du terrain doivent être des nombres	Las esquinas del límite de la parcela deben ser números
+The counter n stands alone in the format or as pad(n, width)	Der Zähler n steht im Format allein oder als pad(n, width)	Le compteur n figure seul dans le format ou comme pad(n, width)	El contador n va solo en el formato o como pad(n, width)
 The date is outside the years 1 to 9999	Das Datum liegt außerhalb der Jahre 1 bis 9999	La date est en dehors des années 1 à 9999	La fecha está fuera de los años 1 a 9999
 The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed	Das Tageslicht des Grundstücks ist auf einen Zeitpunkt gestellt, und sein Bezugspunkt hat keine Breite und Länge: Die Sonne lässt sich nicht einordnen	La lumière du jour du terrain est réglée sur un moment, et son point de référence n'a ni latitude ni longitude : le soleil ne peut pas être situé	La luz diurna de la parcela está ajustada a un momento, y su punto de referencia no tiene latitud ni longitud: no se puede situar el sol
 The demo project: PLC inputs and outputs, panel layout of the enclosure with rails, ducts and door devices, door harness and motor cable.	Das Demoprojekt: SPS-Ein- und -Ausgänge, Aufbauplan des Gehäuses mit Tragschienen, Kabelkanälen und Türgeräten, Türkabelbaum und Motorkabel.	Le projet de démonstration : entrées et sorties d'automate, implantation de l'armoire avec rails, goulottes et appareils de porte, faisceau de porte et câble moteur.	El proyecto de demostración: entradas y salidas del PLC, disposición del armario con carriles, canaletas y equipos de puerta, mazo de puerta y cable del motor.
@@ -3252,6 +3257,7 @@ yellow	gelb	jaune	amarillo
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido
 {} is ambiguous: {} and {}	{} ist mehrdeutig: {} und {}	{} est ambigu : {} et {}	{} es ambiguo: {} y {}
+{} is an accessory: add it to a part of the device	{} ist ein Zubehör: fügen Sie es einem Artikel des Geräts hinzu	{} est un accessoire : ajoutez-le à un article de l'appareil	{} es un accesorio: añádalo a un artículo del dispositivo
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} liegt im Stammverzeichnis eines Laufwerks: daneben kann keine Kopie des Originals erhalten bleiben; verschieben Sie das Projekt zuerst in einen eigenen Ordner	{} est à la racine d'un lecteur : aucune copie de l'original ne peut être conservée à côté ; déplacez d'abord le projet dans un dossier à lui	{} está en la raíz de una unidad: no se puede conservar una copia del original al lado; mueva primero el proyecto a una carpeta propia
 {} is computed by its format and cannot be changed for a single object	{} wird von seinem Format berechnet und lässt sich nicht für ein einzelnes Objekt ändern	{} est calculé par son format et ne peut pas être modifié pour un seul objet	{} se calcula con su formato y no se puede cambiar para un solo objeto
 {} is damaged: {}	{} ist beschädigt: {}	{} est endommagé : {}	{} está dañado: {}
