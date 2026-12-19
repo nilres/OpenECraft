@@ -1667,3 +1667,33 @@ fn an_older_clip_names_a_terminal_on_the_block_of_another_designation_by_its_des
     assert!(clip.strips["-X1"].jumpers.is_empty());
     assert_eq!(clip.strips["-X1"].links, [JumperLink::new(1, 2, JumperKind::PlugIn)]);
 }
+
+#[test]
+fn copy_symbol_for_all_draws_every_placement_with_the_copy() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (0, 2), (1, 3)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    prj.pages[1].symbols.push(SymbolInst { id: 4, sym: "lamp".into(), ..Default::default() });
+    let key = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "Heater 1 kW").unwrap();
+    let copy = prj.symbols.iter().find(|u| u.key == key).unwrap();
+    assert_eq!((copy.name.as_str(), copy.based_on.as_str()), ("Heater 1 kW", "heater"));
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, [key.as_str(), key.as_str(), key.as_str(), "lamp"]);
+    // The functions keep what the built-in symbol stood for.
+    assert!(prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == key).all(|s| !prj.function_of(s).function_def.is_empty()));
+}
+
+#[test]
+fn copying_a_symbol_twice_gives_two_names() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    copy_symbol_to_project(&mut prj, 0, &[1]).unwrap();
+    copy_symbol_to_project(&mut prj, 0, &[2]).unwrap();
+    let names: Vec<&str> = prj.symbols.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2"]);
+}

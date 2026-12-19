@@ -16,6 +16,7 @@ impl App {
         let ctx = &ui.ctx().clone();
         let mut action = None;
         let (prj, se): (&openecraft_core::model::Project, _) = (&self.session.prj, &mut self.symed);
+        se.shown(ui.ctx(), ui.ctx().cumulative_frame_nr());
         let mut written = None;
         let state = self.session.history.state();
         if se.usage.as_ref().is_none_or(|(at, _)| *at != state) {
@@ -23,7 +24,7 @@ impl App {
         }
         let counts = se.usage.as_ref().map(|(_, c)| c.clone()).unwrap_or_default();
         // A built-in symbol stays selected while the pages use it.
-        let builtin_sel = se.sel.as_deref().filter(|k| !prj.symbols.iter().any(|u| &u.key == k) && counts.get(*k).is_some_and(|n| *n > 0)).and_then(symbols::builtin);
+        let builtin_sel = se.sel.as_deref().filter(|k| !prj.symbols.iter().any(|u| &u.key == k) && counts.get(*k).is_some_and(|n| *n > 0)).and_then(builtin_def);
         if builtin_sel.is_none() && se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
             se.sel = prj.symbols.first().map(|u| u.key.clone());
             se.hit = None;
@@ -65,10 +66,6 @@ impl App {
                 });
                 se.props = panel.response.rect;
             } else if let Some(def) = builtin_sel {
-                if se.copy_of.as_ref().is_none_or(|(k, ..)| k != def.key) {
-                    let copy = symlib::from_def(def, &prj.symbols);
-                    se.copy_of = Some((def.key.to_string(), copy.name, copy.library));
-                }
                 let (min, default, _) = PROPS_WIDTH;
                 let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
@@ -83,8 +80,8 @@ impl App {
                     }
                     ui.separator();
                     ui.horizontal_wrapped(|ui| {
-                        if icons::text_button(ui, Icon::SymbolEditor, tr("Edit")).on_hover_text(tr("Copies the built-in symbol into the project to change it")).clicked() {
-                            se.ask_edit = true;
+                        if icons::text_button(ui, Icon::SymbolEditor, tr("Copy symbol into project and edit")).on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
+                            action = Some(Action::EditBuiltin(def.key.to_string(), String::new()));
                         }
                         if icons::text_button(ui, Icon::Markup, tr("Place in schematic")).clicked() {
                             action = Some(Action::Place(def.key.to_string()));
@@ -92,51 +89,6 @@ impl App {
                     });
                 });
                 se.props = panel.response.rect;
-                if se.ask_edit {
-                    let placed = counts.get(def.key).copied().unwrap_or(0);
-                    let mut answer = None;
-                    egui::Modal::new(egui::Id::unique("symed_edit_builtin")).show(ui.ctx(), |ui| {
-                        ui.set_width(420.0);
-                        ui.label(RichText::new(tr_fmt!("Edit {}", tr(def.name))).strong());
-                        ui.label(tr_fmt!("The symbol is placed {}× in the project. Should these placements use the copy, so that your changes show on them?", placed));
-                        ui.add_space(6.0);
-                        // The library of the copy is the one of new symbols; its properties change it.
-                        if let Some((_, name, _)) = se.copy_of.as_mut() {
-                            ui.horizontal(|ui| {
-                                ui.label(tr("Name"));
-                                ui.text_edit_singleline(name);
-                            });
-                        }
-                        ui.add_space(8.0);
-                        ui.horizontal(|ui| {
-                            if ui.button(tr_fmt!("Yes, all {}", placed)).clicked() {
-                                answer = Some(Some(true));
-                            }
-                            if ui.button(tr("No, new symbol only")).clicked() {
-                                answer = Some(Some(false));
-                            }
-                            if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                                answer = Some(None);
-                            }
-                        });
-                    });
-                    if let Some(all) = answer {
-                        se.ask_edit = false;
-                        let mut u = symlib::from_def(def, &prj.symbols);
-                        if let Some((_, name, _)) = se.copy_of.as_ref().filter(|(_, n, _)| !n.trim().is_empty()) {
-                            u.name = name.trim().to_string();
-                            u.key = symlib::new_key(&prj.symbols, &u.name);
-                        }
-                        if u.class.is_empty() {
-                            u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
-                        }
-                        match all {
-                            Some(true) => action = Some(Action::EditBuiltin(Box::new(u))),
-                            Some(false) => action = Some(Action::Add("copy_builtin_symbol", Box::new(u))),
-                            None => {}
-                        }
-                    }
-                }
             }
             ui.allocate_ui_with_layout(ui.available_size(), egui::Layout::left_to_right(egui::Align::Min), |ui| {
                 // ------------------------------------------------ symbol list
@@ -193,8 +145,16 @@ impl App {
                     });
                     ui.separator();
                     openecraft_ui::ui_kit::segmented_tabs(ui, "symlist_filter", &UsageFilter::ALL.map(|(f, t)| (f, tr(t))), &mut se.filter);
+                    // The search with its reset at the right.
+                    let row = egui::vec2(ui.available_width(), ui.spacing().interact_size.y);
+                    ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui.add_enabled_ui(!se.list_query.is_empty(), |ui| icons::button(ui, Icon::Close, tr("Reset filter"))).inner.clicked() {
+                            se.list_query.clear();
+                        }
+                        ui.add(egui::TextEdit::singleline(&mut se.list_query).hint_text(tr("Filter")).desired_width(f32::INFINITY));
+                    });
                     egui::ScrollArea::vertical().id_salt("symlist").max_height(420.0).show(ui, |ui| {
-                        let groups = list_groups(prj, &counts, se.filter);
+                        let groups = list_groups(prj, &counts, se.filter, &se.list_query);
                         let mut pick = None;
                         for (group, rows) in &groups {
                             ui.label(RichText::new(group).strong());
@@ -204,7 +164,7 @@ impl App {
                                 let row = ui.selectable_label(se.sel.as_ref() == Some(&r.key), text);
                                 let row = if r.builtin {
                                     row.on_hover_text(tr("Built-in symbol: read only. Copy it into the project to change it."))
-                                } else if let Some(d) = symbols::builtin(&r.based_on) {
+                                } else if let Some(d) = builtin_def(&r.based_on) {
                                     row.on_hover_text(tr_fmt!("Based on the built-in symbol {} ({})", tr(d.name), d.key))
                                 } else {
                                     row
@@ -282,7 +242,7 @@ impl App {
             Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),
             Some(Action::Delete(index, key)) => self.symbol_step(ctx, Step::Remove { index, key }),
             Some(Action::Add(command, symbol)) => self.symbol_step(ctx, Step::Add { command, symbol }),
-            Some(Action::EditBuiltin(symbol)) => self.symbol_step(ctx, Step::EditBuiltin { symbol }),
+            Some(Action::EditBuiltin(key, name)) => self.symbol_step(ctx, Step::EditBuiltin { key, name }),
             Some(Action::FallbackImage) => {
                 // The picture is chosen later (on the web while the page goes on): the target is the one of now.
                 self.symed.picture_target = self.session.prj.symbols.iter().find(|u| Some(&u.key) == self.symed.sel.as_ref()).and_then(|u| self.symed.selected(u).map(|i| (u.key.clone(), i)));

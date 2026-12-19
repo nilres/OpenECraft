@@ -59,3 +59,17 @@ fn usage_counts_count_every_symbol_at_any_scale() {
     assert_eq!(counts.get("heater"), Some(&1));
     assert_eq!(counts.get("user:a").copied(), Some(usage(&prj, "user:a")));
 }
+
+#[test]
+fn copies_of_a_symbol_get_names_of_their_own() {
+    let def = crate::symbols::builtin("heater").unwrap();
+    let mut symbols = Vec::new();
+    for _ in 0..3 {
+        let copy = from_def(def, &symbols);
+        symbols.push(copy);
+    }
+    let names: Vec<&str> = symbols.iter().map(|u| u.name.as_str()).collect();
+    assert_eq!(names, ["Heating element (copy)", "Heating element (copy) 2", "Heating element (copy) 3"]);
+    assert_eq!(unique_name(&symbols, "User", " Lamp "), "Lamp");
+    assert_eq!(unique_name(&symbols, "Plant", "Heating element (copy)"), "Heating element (copy)", "another library");
+}

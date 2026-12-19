@@ -657,26 +657,40 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
         [] => return Err(tr("Select a placed symbol").to_string()),
         _ => return Err(tr("The selected symbols are drawn with different symbols").to_string()),
     };
+    let placed: Vec<(usize, u64)> = ids.iter().map(|id| (page, *id)).collect();
+    copy_and_draw(prj, &key, &placed, None)
+}
+
+/// [`copy_symbol_to_project`] for every placement of the symbol `key` in the project, the copy named `name` (empty:
+/// as [`crate::symlib::from_def`] names it): so that a change of the copy shows wherever the symbol is drawn.
+pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str) -> Result<String, String> {
+    let placed: Vec<(usize, u64)> =
+        prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(move |s| (i, s.id))).collect();
+    copy_and_draw(prj, key, &placed, Some(name).filter(|n| !n.trim().is_empty()))
+}
+
+/// Copies the symbol `key` into the user symbols of the project (named `name`, else as a copy) and draws the placed
+/// symbols `placed` (page, id) with the copy ([`copy_symbol_to_project`]).
+fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Option<&str>) -> Result<String, String> {
     // The functions keep what they are: the built-in definition the symbol stood for is assigned to them, the copy
     // stands for none.
     let builtin = !prj.symbols.iter().any(|u| u.key == key);
-    let own: Vec<(u64, String)> = pg
-        .symbols
+    let own: Vec<(u64, String)> = placed
         .iter()
-        .filter(|s| builtin && ids.contains(&s.id) && prj.function_of(s).id == s.id && prj.function_of(s).function_def.is_empty())
-        .map(|s| (s.id, crate::functions::default_for_symbol(prj, &key).key.clone()))
+        .filter_map(|(page, id)| prj.pages.get(*page)?.symbols.iter().find(|s| s.id == *id))
+        .filter(|s| builtin && prj.function_of(s).id == s.id && prj.function_of(s).function_def.is_empty())
+        .map(|s| (s.id, crate::functions::default_for_symbol(prj, key).key.clone()))
         .filter(|(_, d)| d != "fn.generic")
         .collect();
-    let copy = match prj.symbols.iter().find(|u| u.key == key) {
+    let mut copy = match prj.symbols.iter().find(|u| u.key == key) {
         Some(u) => {
             let mut copy = u.clone();
             copy.name = format!("{} (copy)", u.name);
-            copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
             copy.sort_key.clear();
             copy
         }
         None => {
-            let def = crate::symbols::builtin(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+            let def = crate::symbols::builtin(key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
             let mut copy = crate::symlib::from_def(def, &prj.symbols);
             if copy.class.is_empty() {
                 copy.class = crate::letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
@@ -684,10 +698,15 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
             copy
         }
     };
+    if let Some(name) = name {
+        copy.name = name.to_string();
+    }
+    copy.name = crate::symlib::unique_name(&prj.symbols, &copy.library, &copy.name);
+    copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
     let new = copy.key.clone();
     prj.symbols.push(copy);
-    for id in ids {
-        replace_symbol(prj, page, *id, &new)?;
+    for (page, id) in placed {
+        replace_symbol(prj, *page, *id, &new)?;
     }
     for (id, d) in own {
         crate::functions::assign(prj, id, &d)?;
