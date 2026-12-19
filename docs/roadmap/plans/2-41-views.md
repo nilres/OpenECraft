@@ -2,7 +2,7 @@
 
 Roadmap item [2.41](../phase-2-object-model.md#2-41) (M, needs 2.4). Design: [queries.md](../../architecture/queries.md#views) ("Views", AG-25). Cited code is `feat/view-definitions` at `daded512b`, on the report definition stack of 3.20, read and not run. **No time in this plan is measured**; the targets are for PR 2 to check. "Map" marks a claim taken from the preparatory reading and not re-read.
 
-**Status.** PR 1 merged (#1115). PR 2 (deltas) built: `Input::Device`, `IndexDb::changed_tags` with a patched merge, `Session::view`, the property test (`crates/openecraft-session/src/views/tests.rs`) and the view rows of `speed.rs` on `sample::structured_bench_project`. A local view sorts by nothing of its own (`ViewDef::sorts` empty): a sort makes it evaluate all rows after a change.
+**Status.** PR 1 merged (#1115). PR 2 (deltas) built: `Input::Device`, `IndexDb::changed_tags` with a patched merge, `Session::view`, the property test (`crates/openecraft-session/src/views/tests.rs`) and the view rows of `speed.rs` on `sample::structured_bench_project`. A local view sorts by nothing of its own (`ViewDef::sorts` empty): a sort makes it evaluate all rows after a change. PR 3 (Devices pane) built: `openecraft_panes::app::devices_pane` draws the shipped views from `Session::view` as lines of one height, only those on screen, asked again only when the project, the filter, the work area or the language changed; the project server's page groups its devices with the same view (further designations included).
 
 Short names:
 
