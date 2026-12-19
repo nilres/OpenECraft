@@ -909,7 +909,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
                 w.number.clone(),
                 w.from.clone(),
                 w.to.clone(),
-                w.net.clone(),
+                w.potential.clone(),
                 w.color.clone(),
                 w.cross_section.clone(),
                 format!("{:.0}", w.length),
@@ -926,7 +926,7 @@ fn panel_wiring(prj: &Project, wiring: &[RoutedWire], open: &[OpenWire]) -> Tabl
     }
     for w in open {
         t.push(
-            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.net.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
+            vec![String::new(), w.number.clone(), w.from.clone(), w.to.clone(), w.potential.clone(), String::new(), String::new(), "–".into(), w.reason.into()],
             None,
         );
     }
@@ -1032,7 +1032,7 @@ fn connection_list(prj: &Project, conns: &[Connection]) -> Table {
 pub(crate) fn connection_cells(prj: &Project, c: &Connection) -> [String; 10] {
     [
         c.number.clone(),
-        c.net.clone(),
+        c.potential.clone(),
         pin_designation(prj, c.a),
         pin_designation(prj, c.b),
         pin_place(prj, c.a),
@@ -1172,7 +1172,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
                         core.clone(),
                         pin_designation(prj, c.a),
                         pin_designation(prj, c.b),
-                        c.net.clone(),
+                        c.potential.clone(),
                         c.number.clone(),
                         cs,
                     ],

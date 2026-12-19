@@ -137,3 +137,82 @@ fn check_names_wires_of_an_unknown_connection_class() {
     wire_mut(&mut prj, w1).class = "Gone".into();
     assert!(messages(&prj).iter().any(|(s, m)| *s == Severity::Warning && m == "Wire refers to unknown connection class Gone"));
 }
+
+#[test]
+fn a_protective_definition_without_pairs_that_fit_is_reported() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    let mut own = openecraft_core::symlib::from_def(&prj.symbol("cb1").unwrap(), &prj.symbols);
+    (own.pins[0].label, own.pins[1].label) = ("A".into(), "B".into());
+    let key = own.key.clone();
+    prj.symbols.push(own);
+    sym(&mut prj, &key, 100.0, 120.0, "-F3", "");
+    sym(&mut prj, &key, 200.0, 120.0, "-F4", "");
+    sym(&mut prj, "cb3", 300.0, 120.0, "-Q1", "");
+    let behind = wire(&mut prj, 100.0, 124.0, 100.0, 140.0);
+    let assign = |prj: &mut Project, def: &str| prj.pages[0].symbols.iter_mut().filter(|s| s.sym == key).for_each(|s| s.function_def = def.into());
+    let reported = |prj: &Project| messages(prj).into_iter().filter(|(_, m)| m.contains("declares no pairs")).collect::<Vec<_>>();
+    assign(&mut prj, "fn.cb1");
+    // Once for the definition on the symbol, at its first device.
+    let text = "-F3: function definition Circuit breaker 1-pole declares no pairs that fit the connection points, the potential stops there";
+    assert_eq!(reported(&prj), [(Severity::Warning, text.to_string())]);
+    // A definition of the project with the pair, and one that keeps its potential.
+    let base = openecraft_core::functions::derive(&prj, openecraft_core::functions::builtin_def("fn.cb1").unwrap());
+    let paired = openecraft_core::functions::FunctionDef { symbol: key.clone(), through: Some("A:B".into()), ..base.clone() };
+    openecraft_core::functions::define(&mut prj, paired).unwrap();
+    assign(&mut prj, &base.key);
+    assert!(reported(&prj).is_empty());
+    let (nl, open) = (openecraft_core::netlist::Netlist::build(&prj, true), openecraft_core::netlist::Netlist::build(&prj, false));
+    assert_eq!(props_of_wire(&prj, &nl, &open, behind).potential, "L1");
+    openecraft_core::functions::define(&mut prj, openecraft_core::functions::FunctionDef { pass_potential: Some(false), ..base }).unwrap();
+    assert!(reported(&prj).is_empty());
+}
+
+#[test]
+fn the_connection_list_shows_the_potential_passed_on() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    sym(&mut prj, "cb1", 100.0, 120.0, "-F3", "");
+    let behind = wire(&mut prj, 100.0, 124.0, 100.0, 140.0);
+    sym(&mut prj, "coil", 100.0, 144.0, "-K1", "");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let c = an.connections.iter().find(|c| c.wires.iter().any(|w| w.1 == behind)).unwrap();
+    assert_eq!(c.potential, "L1");
+    assert_ne!(c.net, "L1", "still a net of its own");
+    let table = an.report(&prj, ReportKind::ConnectionList).unwrap();
+    assert!(table.rows.iter().any(|r| r[1] == "L1" && r[5] == "BK" && (r[2] == "-F3:2" || r[3] == "-F3:2")), "{:?}", table.rows);
+}
+
+/// Issue #1141: the columns of the potential show the one passed on through the poles of a
+/// breaker labelled L1 / T1, not the generated name of the net behind it.
+#[test]
+fn the_potential_columns_show_the_potential_passed_on() {
+    let mut prj = Project::new_default();
+    sym(&mut prj, "pot_l1", 100.0, 96.0, "", "L1");
+    wire(&mut prj, 100.0, 100.0, 100.0, 116.0);
+    sym(&mut prj, "cb1", 100.0, 120.0, "-F3", "");
+    prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-F3").unwrap().pins = vec!["L1".into(), "T1".into()];
+    let behind = wire(&mut prj, 100.0, 124.0, 100.0, 136.0);
+    sym(&mut prj, "term", 100.0, 140.0, "-X1", "1");
+    wire(&mut prj, 100.0, 144.0, 100.0, 156.0);
+    sym(&mut prj, "coil", 100.0, 160.0, "-K1", "");
+    let an = openecraft_analysis::checked_analysis(&prj);
+    let c = an.connections.iter().find(|c| c.wires.iter().any(|w| w.1 == behind)).unwrap();
+    assert_eq!(c.potential, "L1");
+    assert_ne!(c.net, "L1", "still a net of its own");
+    // The wire properties, the status line and the connections of a symbol in the editor.
+    assert_eq!(name_at(&prj, &an.netlist, an.netlist.wire_net[&behind]), "L1");
+    let strip = openecraft_core::strips::rows(&prj, "-X1", &an.netlist, &an.open);
+    assert_eq!(strip.iter().map(|r| r.potential.as_str()).collect::<Vec<_>>(), ["L1"]);
+    let diagram = an.report(&prj, ReportKind::TerminalDiagram).unwrap();
+    assert!(diagram.rows.iter().any(|r| r[1] == "1" && r[6] == "L1"), "{:?}", diagram.rows);
+    let wire_list = openecraft_core::exporters::wire_list::production_wire_list(&prj, &an);
+    assert!(wire_list.rows.iter().any(|r| r.last().is_some_and(|p| p == "L1")), "{:?}", wire_list.rows);
+    let rows = openecraft_core::tables::rows(&prj, &an.netlist, &an.open, openecraft_core::tables::TableKind::Connections);
+    assert!(rows.iter().any(|r| r.cells[2] == "L1"), "{:?}", rows.iter().map(|r| &r.cells).collect::<Vec<_>>());
+    let items = openecraft_core::rules::items(&prj, &an.connections, openecraft_core::rules::Scope::Connection);
+    assert!(items.iter().any(|i| i.get("potential") == "L1" && i.get("kind") == "L"), "{:?}", items.iter().map(|i| &i.fields).collect::<Vec<_>>());
+    assert!(!items.iter().any(|i| i.get("potential").starts_with('N')));
+}

@@ -1,6 +1,7 @@
 //! The Messages pane (the messages of the project check as a sortable table with
 //! filters, accepting, levels) and the check settings (checks switched off, changed
-//! levels, accepted messages).
+//! levels, accepted messages), the check scheme in use and the messages grouped by the category
+//! the scheme gives their check.
 
 use openecraft_i18n::tr;
 use super::{edit_copy, plugins_ui};
@@ -66,6 +67,29 @@ pub enum Step {
     RemoveStale(Vec<String>),
     /// Takes the checks switched off and the message levels of a check scheme file (its text).
     ApplyScheme(String),
+    /// Lets the project use the check scheme of the name; empty: none.
+    UseScheme(String),
+}
+
+/// The messages `rows` grouped by the category the check scheme in use gives their check (`check` of a row):
+/// the categories in natural order, the messages without one last under an empty name, each group in the order of
+/// `rows`. Without any category one group of all, which the pane shows without a heading.
+pub fn by_category<T>(settings: &CheckSettings, rows: Vec<T>, check: impl Fn(&T) -> &str) -> Vec<(String, Vec<T>)> {
+    let mut groups: Vec<(String, Vec<T>)> = Vec::new();
+    for row in rows {
+        let category = settings.category(check(&row)).to_string();
+        match groups.iter_mut().find(|(c, _)| *c == category) {
+            Some((_, list)) => list.push(row),
+            None => groups.push((category, vec![row])),
+        }
+    }
+    groups.sort_by(|a, b| a.0.is_empty().cmp(&b.0.is_empty()).then_with(|| openecraft_core::model::natural_cmp(&a.0, &b.0)));
+    groups
+}
+
+/// The names of the check schemes of the project, in their order, and the one in use (empty: none).
+pub fn schemes(settings: &CheckSettings) -> (Vec<String>, String) {
+    (settings.schemes.iter().map(|s| s.name.clone()).collect(), settings.active().map(|s| s.name.clone()).unwrap_or_default())
 }
 
 /// The settings `after` (the project's, with a note typed) instead of the project's, as an edit that stays open while the
@@ -81,7 +105,7 @@ pub fn open_check_settings(session: &mut Session, after: CheckSettings) -> Resul
 
 /// The commands of the check settings plugin are there (the plugin is switched on).
 pub fn commands_on(plugins: &Plugins) -> bool {
-    ["accept_message", "set_message_level", "set_check"].iter().all(|c| plugins.command(c).is_some())
+    ["accept_message", "set_message_level", "set_check", "use_check_scheme"].iter().all(|c| plugins.command(c).is_some())
 }
 
 /// Why the clicks that run its commands are unavailable.
@@ -94,13 +118,13 @@ pub fn plugin_off() -> &'static str {
 /// switched off they give [`plugin_off`] and change nothing (the pane disables them); taking back what no check reports any more and
 /// importing a check scheme have no command and are steps of the pane.
 pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<(), String> {
-    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..));
+    let command_step = matches!(step, Step::Accept { .. } | Step::Level(..) | Step::Check(..) | Step::UseScheme(..));
     if command_step && !commands_on(plugins) {
         return Err(plugin_off().to_string());
     }
     match step {
         Step::Accept { issue, on, user, date } => {
-            let args = json!({ "fingerprint": issue.fingerprint(), "accept": on, "message": issue.message(), "user": user, "date": date });
+            let args = json!({ "fingerprint": issue.finding_key(), "accept": on, "message": issue.message(), "user": user, "date": date });
             plugins_ui::run_named(session, plugins, "accept_message", args).map(|_| ())
         }
         // The stored key as it is: the commands trim and validate, and a scheme file may hold any key.
@@ -109,7 +133,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
             Ok(())
         }),
         Step::RemoveLevel(code) => edit_copy(session, "remove_message_level", |prj| {
-            prj.check_settings.levels.remove(&code);
+            prj.check_settings.set_level(&code, None);
             Ok(())
         }),
         Step::Level(code, level) => {
@@ -117,6 +141,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
             plugins_ui::run_named(session, plugins, "set_message_level", json!({ "code": code, "level": level })).map(|_| ())
         }
         Step::Check(name, enabled) => plugins_ui::run_named(session, plugins, "set_check", json!({ "name": name, "enabled": enabled })).map(|_| ()),
+        Step::UseScheme(name) => plugins_ui::run_named(session, plugins, "use_check_scheme", json!({ "name": name })).map(|_| ()),
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));
