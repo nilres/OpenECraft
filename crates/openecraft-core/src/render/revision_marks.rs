@@ -152,20 +152,25 @@ pub fn draw_deleted_and_clouds(d: &mut dyn Draw, prj: &Project, idx: &Index, an:
         if mark.cloud == Some(true) {
             if removed { &mut deleted_clouds } else { &mut clouds }.insert(c.id, mark.clone());
         }
-        if removed && style.deleted != Deleted::Hidden {
+        if removed && style.deleted != Deleted::Hidden && style.rules.contains_key(&Change::Deleted) {
             deleted.insert(c.id, mark);
         }
     }
+    if deleted.is_empty() && deleted_clouds.is_empty() && clouds.is_empty() {
+        return;
+    }
+    // Marks, not items of the drawing.
+    d.item(None);
     if !deleted.is_empty() || !deleted_clouds.is_empty() {
         let page_id = prj.pages[page_i].id;
         if let Some(old) = revision::last_released(prj).and_then(|r| r.pages.0.iter().find(|pg| pg.id == page_id)) {
-            // The page of the revision in place of today's: the device index points into the pages.
-            let mut was = prj.clone();
-            was.pages[page_i] = old.clone();
+            // The page of the revision alone, without the device index (cross references) of today's pages.
+            let mut was = prj.without_pages();
+            was.pages.push(old.clone());
             let mut ids: HashMap<u64, Mark> = deleted_clouds.clone();
             ids.extend(deleted.iter().map(|(id, m)| (*id, m.clone())));
             let mut pick = Pick::new(Some(d), &ids, style.deleted, &deleted);
-            draw_sheet(&mut pick, &was, idx, an, page_i, opts);
+            draw_sheet(&mut pick, &was, &Index::default(), an, 0, opts);
             let bounds = pick.finish();
             if style.deleted == Deleted::StruckThrough {
                 for (id, mark) in &deleted {
