@@ -120,6 +120,47 @@ fn function_kind(category: u32, group: u32, id: u32, description: &str) -> FnKin
     }
 }
 
+/// The EPLAN product subgroup of circuit breakers.
+const CIRCUIT_BREAKER: u16 = 194;
+
+/// The contacts of a circuit breaker given as one function without a kind, an input and
+/// an output each (`N1 N2 1 2 3 4 5 6`), or as such a function for each pole (`1 2`,
+/// `3 4`, `5 6`), become a breaker of as many poles: inputs, then outputs. A number
+/// written twice where its pair asks for the odd one before it (`1 2 2 4` for `1 2 3 4`)
+/// is corrected; other data is left as it is.
+fn breaker(functions: &mut Vec<FunctionTemplate>) {
+    let poles = functions.len() > 1 && functions.len() <= 4 && functions.iter().all(|f| f.kind == FnKind::Generic && f.pin_list().len() == 2);
+    if poles {
+        let pins = functions.iter().map(|f| f.pins.trim()).collect::<Vec<_>>().join(" ");
+        functions.truncate(1);
+        functions[0].pins = pins;
+    }
+    let [f] = functions.as_mut_slice() else { return };
+    let mut pins = f.pin_list();
+    if f.kind != FnKind::Generic || pins.is_empty() || pins.len() > 8 || pins.len() % 2 != 0 {
+        return;
+    }
+    for i in (0..pins.len()).step_by(2) {
+        let twice = pins.iter().filter(|p| **p == pins[i]).count() > 1;
+        if let Some(before) = pins[i + 1].parse::<u32>().ok().filter(|n| twice && n % 2 == 0).and_then(|n| n.checked_sub(1)).map(|n| n.to_string()) {
+            if !pins.contains(&before) {
+                pins[i] = before;
+            }
+        }
+    }
+    if (1..pins.len()).any(|i| pins[..i].contains(&pins[i])) {
+        return;
+    }
+    f.kind = match pins.len() / 2 {
+        1 => FnKind::Breaker1,
+        2 => FnKind::Breaker2,
+        3 => FnKind::Breaker3,
+        _ => FnKind::Breaker4,
+    };
+    let (inputs, outputs): (Vec<_>, Vec<_>) = pins.chunks(2).map(|pair| (pair[0].as_str(), pair[1].as_str())).unzip();
+    f.pins = [inputs, outputs].concat().join(" ");
+}
+
 /// A function template with a connection point; main functions without one (PLC box,
 /// black box) are left out.
 fn function_template(el: &Element) -> Option<FunctionTemplate> {
@@ -442,6 +483,10 @@ fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>
     part.current = text("P_ARTICLE_ELECTRICALCURRENT");
     part.power = text("P_ARTICLE_ELECTRICALPOWER");
     part.certificates = text("P_ARTICLE_CERTIFICATE");
+    let ul = text("P_ARTICLE_CERTIFICATE_UL");
+    if !ul.is_empty() && !part.certificates.contains(&ul) {
+        part.certificates = [part.certificates.trim_end(), &format!("UL: {ul}")].iter().filter(|t| !t.is_empty()).copied().collect::<Vec<_>>().join("\n");
+    }
     // A number is one of EPLAN's mounting sites, 0 none.
     part.mounting = text("P_ARTICLE_MOUNTINGSITE");
     part.mounting_data.rail.center_offset = num(get("P_ARTICLE_MIDDLEOFFSET"));
@@ -463,8 +508,20 @@ fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>
             tech.push(if name.is_empty() { v } else { format!("{name}: {v}") });
         }
     }
-    if text("P_ARTICLE_IDENTTYPE").eq_ignore_ascii_case("GTIN") && !text("P_ARTICLE_IDENTCODE").is_empty() {
-        tech.push(format!("GTIN: {}", text("P_ARTICLE_IDENTCODE")));
+    // An EAN is a GTIN too; some manufacturers give their own codes as EAN.
+    let ident = text("P_ARTICLE_IDENTCODE");
+    let gtin = match text("P_ARTICLE_IDENTTYPE").to_ascii_uppercase().as_str() {
+        "GTIN" => !ident.is_empty(),
+        "EAN" => matches!(ident.len(), 8 | 12 | 13 | 14) && ident.bytes().all(|b| b.is_ascii_digit()),
+        _ => false,
+    };
+    if gtin {
+        tech.push(format!("GTIN: {ident}"));
+    }
+    // The product series EPLAN groups the parts by.
+    let series = text("P_ARTICLE_GROUPNUMBER");
+    if !series.trim().is_empty() {
+        tech.push(format!("{}: {}", crate::portal::SERIES, series.trim()));
     }
     part.tech_data = tech.join("\n");
     for l in (1..=MAX_DOCUMENTS).filter_map(|i| get(&format!("P_ARTICLE_EXTERNAL_DOCUMENT_{i}")).and_then(external_document)) {
@@ -487,8 +544,12 @@ fn part_from<'a>(get: &dyn Fn(&str) -> Option<&'a str>, templates: Vec<&Element>
         subgroup: num(get("P_ARTICLE_PRODUCTSUBGROUP")) as u16,
     };
     productgroups::apply(&mut part, c);
+    if c.subgroup == CIRCUIT_BREAKER {
+        breaker(&mut part.functions);
+    }
     let texts = [part.description.clone(), part.note.clone()];
     crate::filter::complete_enclosure(&mut part, &[&texts[0], &texts[1]]);
+    crate::tidy::part(&mut part);
     Some(part)
 }
 

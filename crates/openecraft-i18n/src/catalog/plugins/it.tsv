@@ -562,7 +562,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementi disegnati selezionati, che centre_view mostra (nell'editor: predefinita la selezione)
 Its name	Il suo nome
 Jumper number	Numero di ponticello
-Jumper number (terminals with the same number are bridged); 0 removes it	Numero di ponticello (i morsetti con lo stesso numero sono ponticellati); 0 lo rimuove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
@@ -780,6 +779,7 @@ Name (default F1, F2, …)	Nome (predefinito F1, F2, …)
 Name at least one page	Indicare almeno una pagina
 Name both the building and the roof, or neither for a freestanding PV array	Indicare sia l'edificio sia il tetto, oppure nessuno dei due per un campo FV a terra
 Name in the list of templates	Nome nell'elenco dei modelli
+Name of a revision or checkpoint of the project to compare with instead	Nome di una revisione o di un punto di controllo del progetto con cui confrontare invece
 Name of a scenario of the project to play	Nome di uno scenario del progetto da eseguire
 Name of the assembly	Nome dell'assieme
 Name of the bar, e.g. L1 -Q1	Nome della barra, ad es. L1 -Q1
@@ -860,7 +860,6 @@ No project function definition {}	Nessuna definizione di funzione di progetto {}
 No reference drawing {}	Nessun disegno di riferimento {}
 No region with id {}	Nessuna regione con id {}
 No report definition named {}	Nessuna definizione di report con il nome {}
-No revision style {}	Nessuno stile di revisione {}
 No routed item {}	Nessun elemento instradato {}
 No routing path or reservation {}	Nessun percorso di instradamento o spazio riservato {}
 No rule for {} and {}	Nessuna regola per {} e {}

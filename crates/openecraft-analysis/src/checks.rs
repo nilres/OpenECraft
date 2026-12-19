@@ -913,17 +913,19 @@ fn check_pole_pairs(prj: &Project) -> Vec<Issue> {
     v
 }
 
-/// Jumpers on missing terminals, PLC addresses used more than once.
+/// Jumper links that are loose, run in a circle or have a kind their terminal does not take,
+/// PLC addresses used more than once.
 fn check_strips_and_plc(prj: &Project, nl: &Netlist) -> Vec<Issue> {
+    use openecraft_core::strips::LinkProblem;
     let mut v = Vec::new();
-    for (strip, data) in &prj.strips {
-        // Jumpers know a terminal by its key, as the netlist does: its designation or, on
-        // an upper level set on its symbol, `designation@level`.
-        let labels: Vec<String> = openecraft_core::strips::terminals(prj, strip).into_iter().map(|t| t.key).collect();
-        for (label, j) in data.jumpers.iter().filter(|(_, j)| **j > 0) {
-            if !labels.contains(label) {
-                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: jumper {} on terminal {}, which is not placed", strip, j, label));
-            }
+    for strip in prj.strips.keys() {
+        for p in openecraft_core::strips::link_problems(prj, strip) {
+            v.push(match p {
+                LinkProblem::Loose { key: Some(key), ids } => openecraft_core::issue!(Severity::Warning, None, "{}: a jumper of terminal {} ends at a terminal that is not on the strip", strip, key).about(ids).discriminated("loose"),
+                LinkProblem::Loose { key: None, .. } => openecraft_core::issue!(Severity::Warning, None, "{}: a jumper joins no terminals of the strip", strip).discriminated(format!("{strip}|loose")),
+                LinkProblem::Cycle { number, ids } => openecraft_core::issue!(Severity::Warning, None, "{}: the links of jumper {} run in a circle", strip, number).about(ids).discriminated("cycle"),
+                LinkProblem::Refused { key, kind, id } => openecraft_core::issue!(Severity::Warning, None, "{}: terminal {} does not take jumpers of kind {}", strip, key, kind.code()).about([id]).discriminated(kind.code()),
+            });
         }
         for j in openecraft_core::strips::strip_jumpers(prj, strip) {
             let Some(message) = j.problem_text(strip) else { continue };

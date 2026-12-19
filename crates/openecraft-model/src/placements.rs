@@ -540,9 +540,9 @@ pub fn remap(page: &mut Page, new: impl Fn(u64) -> Option<u64>) {
     }
 }
 
-/// After symbols got new hidden ids (`new`: the new id of each old one): their placements and the
-/// terminals on their blocks name the new ids, unless another symbol has the old one now, and the
-/// placements take the device tags of their functions.
+/// After symbols got new hidden ids (`new`: the new id of each old one): their placements, the
+/// terminals on their blocks and the jumpers of their strips name the new ids, unless another
+/// symbol has the old one now, and the placements take the device tags of their functions.
 pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
     let taken: HashSet<u64> = every(prj).map(|s| s.id).filter(|id| new.contains_key(id)).collect();
     for s in every_mut(prj).filter(|s| s.is_placement() && !taken.contains(&s.function)) {
@@ -550,6 +550,11 @@ pub fn renumbered(prj: &mut Project, new: &BTreeMap<u64, u64>) {
     }
     for s in every_mut(prj).filter(|s| s.block != 0 && !taken.contains(&s.block)) {
         s.block = new.get(&s.block).copied().unwrap_or(s.block);
+    }
+    // A link the paste of a macro made again beside the one that now names the new id is there once.
+    for data in prj.strips.values_mut().filter(|d| !d.links.is_empty()) {
+        data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(if taken.contains(&id) { id } else { new.get(&id).copied().unwrap_or(id) }));
+        crate::model::jumper_links::dedup(&mut data.links);
     }
     let tags: HashMap<u64, String> = by_id(prj, &new.values().copied().collect()).into_iter().map(|(id, s)| (id, s.tag.clone())).collect();
     for s in every_mut(prj).filter(|s| s.is_placement()) {

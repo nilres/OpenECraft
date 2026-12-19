@@ -558,7 +558,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	선택된 상태로 그려지는 항목, centre_view가 표시합니다(편집기에서: 기본값은 선택 항목)
 Its name	이름
 Jumper number	점퍼 번호
-Jumper number (terminals with the same number are bridged); 0 removes it	점퍼 번호(번호가 같은 단자는 서로 연결됨). 0이면 제거
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	보호 등급 유지: 필터 팬 대신 열교환기 또는 냉각 장치
 Key figures of the project and a list of its device tags	프로젝트의 주요 지표 및 장치 태그 목록
@@ -772,6 +771,7 @@ Name (default F1, F2, …)	이름 (기본값 F1, F2, …)
 Name at least one page	페이지를 하나 이상 지정하십시오
 Name both the building and the roof, or neither for a freestanding PV array	건물과 지붕을 모두 지정하거나, 지상형 태양광 어레이에는 둘 다 지정하지 마십시오
 Name in the list of templates	템플릿 목록의 이름
+Name of a revision or checkpoint of the project to compare with instead	대신 비교할 프로젝트의 개정 또는 체크포인트 이름
 Name of a scenario of the project to play	실행할 프로젝트 시나리오의 이름
 Name of the assembly	어셈블리 이름
 Name of the bar, e.g. L1 -Q1	바 이름(예: L1 -Q1)
@@ -852,7 +852,6 @@ No project function definition {}	프로젝트 기능 정의 {}이(가) 없습�
 No reference drawing {}	참조 도면 {}이(가) 없습니다
 No region with id {}	id가 {}인 영역이 없습니다
 No report definition named {}	{}이라는 이름의 보고서 정의가 없습니다
-No revision style {}	리비전 스타일 {} 없음
 No routed item {}	배선 경로가 지정된 항목 {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
 No rule for {} and {}	{}과(와) {}에 대한 규칙이 없습니다

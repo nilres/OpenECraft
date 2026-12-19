@@ -3,8 +3,9 @@
 //! point symbol, connection definition points without graphic connection definition
 //! points and structure boxes structure boxes. The arms of a connection symbol are the
 //! directions of the connection points of its SPECIAL definition
-//! (`user:eplan-lib:SPECIAL:<number>:<variant>`, read from a project export), turned
-//! with the placement; their order names the source, the first and the second target.
+//! (`user:eplan-lib:SPECIAL:<number>:<variant>`, read from a project export; an angle
+//! without one has its own), turned with the placement; their order names the source, the
+//! first and the second target.
 use super::{xy, Frame, Variant};
 use crate::geom::{p, P};
 use crate::model::structure::{Dt, StructureBox};
@@ -44,14 +45,14 @@ impl super::Reader<'_> {
         match number {
             "8" => {
                 c.interruptions.push(interruption(el, f));
-                self.interruption_directions.push(def.and_then(|d| directions(d, f)).unwrap_or_default());
+                self.interruption_directions.push(def.and_then(|d| directions(&d, f)).unwrap_or_default());
             }
             "45" => c.conn_defs.push(conn_def(f)),
             "2" => match structure_box(el, f) {
                 Some(b) => c.structure_boxes.push(b),
                 None => return false,
             },
-            _ => match def.and_then(|d| junction(d, f)) {
+            _ => match def.and_then(|d| junction(&d, f)) {
                 Some(j) => c.junctions.push(j),
                 None => return false,
             },
@@ -60,10 +61,30 @@ impl super::Reader<'_> {
     }
 }
 
-/// The SPECIAL definition of a connection record (SPECIAL `number`).
-fn definition<'a>(el: &Element, number: &str, mappings: &'a [UserSymbol]) -> Option<&'a UserSymbol> {
-    let key = format!("user:eplan-lib:SPECIAL:{number}:{}", el.attribute("A1263").unwrap_or("0"));
-    mappings.iter().find(|s| s.key == key)
+/// The SPECIAL definition of a connection record (SPECIAL `number`): the mapped one, else
+/// for an angle (70) its built-in one ([`angle`]).
+fn definition(el: &Element, number: &str, mappings: &[UserSymbol]) -> Option<UserSymbol> {
+    let variant = el.attribute("A1263").unwrap_or("0");
+    let key = format!("user:eplan-lib:SPECIAL:{number}:{variant}");
+    mappings.iter().find(|s| s.key == key).cloned().or_else(|| (number == "70").then(|| angle(variant)).flatten())
+}
+
+/// The angle (SPECIAL 70) of variants A to D: right and down, right and up, up and left, left
+/// and down, as Festo's macros connect them. The mirrored variants are not known.
+fn angle(variant: &str) -> Option<UserSymbol> {
+    let arms: [u8; 2] = match variant {
+        "0" => [2, 4],
+        "1" => [2, 1],
+        "2" => [1, 8],
+        "3" => [8, 4],
+        _ => return None,
+    };
+    Some(UserSymbol {
+        key: format!("eplan:SPECIAL:70:{variant}"),
+        pins: (1..=2).map(|i| crate::symlib::UserPin { pos: P::default(), label: i.to_string(), internal: false }).collect(),
+        pin_directions: arms.into_iter().enumerate().collect(),
+        ..Default::default()
+    })
 }
 
 /// Whether [`super::Reader::connection`] maps a connection record (SPECIAL `number`)
@@ -73,14 +94,14 @@ pub(super) fn resolves(el: &Element, number: &str, mappings: &[UserSymbol]) -> b
     match number {
         "8" | "45" => true,
         "2" => structure_box(el, f).is_some(),
-        _ => definition(el, number, mappings).and_then(|d| junction(d, f)).is_some(),
+        _ => definition(el, number, mappings).and_then(|d| junction(&d, f)).is_some(),
     }
 }
 
 /// SPECIAL symbols that become native objects: T-nodes, angle, double junction,
 /// interruption point, connection definition point without graphic, structure box.
 pub(super) fn native(number: &str) -> bool {
-    matches!(number, "64" | "67" | "72" | "70" | "69" | "8" | "45" | "2")
+    matches!(number, "64" | "66" | "67" | "72" | "70" | "69" | "8" | "45" | "2")
 }
 
 /// The page direction of a direction of a definition (up 1, right 2, down 4, left 8)
