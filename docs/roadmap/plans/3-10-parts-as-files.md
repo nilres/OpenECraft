@@ -10,7 +10,7 @@ Written by lane A.
 
 ## Done-when
 
-1. Bundled catalogs, the editor's parts database and the parts server's export are one JSON file per part, with
+1. Bundled catalogs, the editor's parts database and the parts server's parts are one JSON file per part, with
    their files beside them.
 2. One check program runs in CI, on approval of a suggestion on the parts server and on every import.
 3. The data of #414 is corrected.
@@ -50,14 +50,15 @@ Written by lane A.
 
 ## Decisions
 
-From the project owner (2.22, 2026-12-19):
+The project owner decided on 2026-12-19: decisions 1 and 2 (for 2.22), and for this plan the layout of decision 4,
+the files beside the part (5), the licence (7), the two severities (8), imports (9), the parts folders of the editor
+(10) and the parts server keeping its parts as parts folders (12). The others are lane A's, open to change.
+
 
 1. The part rows of a device stay inside the device record and name parts by number. The part data is in the part
    files of this plan: a folder with one file per part.
 2. A part variant is stored as `variant_of` plus the fields that differ, in its own part file, and resolved on read
    (2.22 PR 5 adds the field). A part file therefore holds the part as stored, never resolved.
-
-Further design decisions (lane A, open to change):
 
 3. **One part file shape everywhere.** A part file is an `openecraft_parts::Part` written by `storage::canonical` and
    named by `part_file::stem`, as in a project's `data/parts/`. Bundled catalogs, parts folders and server exports
@@ -112,8 +113,21 @@ Further design decisions (lane A, open to change):
 11. **Parts on demand (3.10).** The database opens from its index (`parts_index`, extended from a project folder to
     a parts folder) and reads a part file when the part is used. `PartsDb` keeps `get`, `search` and `upsert`; the
     direct `.parts` readers move to them or to an iterator that reads the files in turn.
-12. **The parts server exports and imports parts folders** (a zip of decision 4's layout, and a folder through the
-    server's command line), and rebuilds its index from an imported folder. Its storage backends stay.
+12. **The parts server keeps its parts as parts folders**, as everywhere else, and only indexes them:
+    - Its data folder holds one parts folder per catalog (`catalogs/<id>/`, as a bundled catalog; `catalogs/_/` for
+      parts without one). Installing a bundled catalog copies its folder; moving a part to another catalog moves its
+      file. Part numbers stay unique across the folders.
+    - The search index (today in memory, #754) is built from the part files and can always be rebuilt from them.
+    - The SQLite and JSON backends no longer hold parts and catalogs. They keep what is no part data: accounts and
+      roles, history, favorites, libraries, submissions, notes and the revision counter.
+    - A part's attachments are files beside it (decision 5). The file store keeps the files of older versions that
+      the history refers to, and no longer the current ones.
+    - A change writes the part file first (temporary file, then rename) and its history entry after. A part file
+      changed outside the server (an edit, a `git pull`) is found when the index is refreshed and gets a history
+      entry naming no user.
+    - Export and import are a zip of the parts folders, or a folder through the server's command line.
+    - An existing server's database is migrated once, on start: its parts and catalogs are written out as parts
+      folders, then removed from the database, which keeps the rest.
 
 ## PRs
 
@@ -124,7 +138,9 @@ Further design decisions (lane A, open to change):
 | 3 | **Files beside the part.** Decision 5 for parts folders: picture, 3D model and attachments as files, read and written by the folder reader. | A part with picture and model round-trips through a folder; a stray file is a finding |
 | 4 | **The editor's parts database as a parts folder.** Decision 10: settings, switching, reset to a new folder, migration of `parts_db`, imports report the gate's findings. The parts manager's local imports alike. | Migration keeps every part; reset leaves the old folder; switching back finds its parts; an import with a bad part lists it |
 | 5 | **Parts on demand (3.10 done-when).** Decision 11: the index of a parts folder, `PartsDb` reading parts as used, readers moved off `.parts`. | Deleting the index rebuilds it and a search returns the same hits; opening a folder of 50,000 parts reads no part file until one is used (benchmark) |
-| 6 | **Parts server.** Decision 12: export and import of parts folders, the gate's file checks on approval and import. #756: drop the Siemens-only series guess and list its pseudo attributes in F13.12's row. | Export, then import into an empty server gives the same parts; a suggestion with a missing file is refused |
+| 6 | **Parts server on parts folders.** Decision 12 for a new server: parts and catalogs in parts folders, the index built from them, the backends keeping the rest, attachments beside the part, changes outside the server found on refresh, export and import of parts folders, the gate's file checks on approval and import. | A new server installs the bundled catalogs as folders; a search returns the hits of today's search; deleting the index rebuilds it; a part file edited on disk gets a history entry; a suggestion with a missing file is refused |
+| 7 | **Migration of an existing server.** Decision 12: on start, a database of SQLite or JSON with parts writes them and their catalogs and current attachments out as parts folders and removes them from it; the history keeps its files. | A database of today's tests migrates with every part, catalog, attachment and history entry; a second start does nothing; a failed write leaves the database unchanged |
+| 8 | **#756.** Drop the Siemens-only series guess (`portal::series`) and list the pseudo attributes of the portal filters in F13.12's row, to be redone as properties. | Series of the remaining rules |
 
 Each PR has its texts in the four languages and, where possible, the 16 further ones, a changelog fragment and the
 documentation it changes (storage.md, `docs/features/parts.md` and its translations, `docs/command-line.md`).
@@ -141,7 +157,6 @@ documentation it changes (storage.md, `docs/features/parts.md` and its translati
 
 ## Left out
 
-- A parts server backend that keeps its parts in a parts folder (decision 12 keeps SQLite and JSON).
 - Editing a parts folder through the 3.5 file watcher: a parts folder changed by another program is read again when
   the editor opens it or switches to it.
 - Part pictures and models of projects (`models/`): project folders keep their layout.
