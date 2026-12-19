@@ -67,6 +67,12 @@ pub struct Fix {
 }
 
 impl Fix {
+    /// The fix that runs `command` with the item ids `ids` (name and id) as its arguments.
+    pub fn with_ids(text: IssueText, command: impl Into<String>, ids: &[(&str, u64)]) -> Fix {
+        let args = ids.iter().map(|(name, id)| (name.to_string(), serde_json::Value::from(*id))).collect();
+        Fix { text, command: command.into(), args: serde_json::Value::Object(args) }
+    }
+
     /// What the fix does, in the current language.
     pub fn title(&self) -> String {
         self.text.text()

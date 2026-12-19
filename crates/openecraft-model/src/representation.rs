@@ -89,6 +89,15 @@ pub fn placed_type(prj: &Project, page: usize, s: &SymbolInst) -> &'static Repre
     }
 }
 
+/// Whether the symbol `except`, a further placement of `function` drawn as `sym` on page `page`, is its pair
+/// cross-reference ([`crate::placements::can_be_pair`]).
+fn pairs(prj: &Project, function: u64, page: usize, sym: &str, except: u64) -> bool {
+    let placed = |id: u64| prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|s| s.id == id).map(|s| (i, s)));
+    let (Some((_, s)), Some((at, f))) = (placed(except), placed(function)) else { return false };
+    let s = SymbolInst { sym: sym.to_string(), ..s.clone() };
+    crate::placements::can_be_pair(prj, page, &s, at, f)
+}
+
 /// Whether the project uses the representation type.
 pub fn is_active(prj: &Project, ty: &RepresentationType) -> bool {
     let (list, _) = crate::settings::resolve(prj, ACTIVE_TYPES);
@@ -109,7 +118,7 @@ pub fn check_active(list: &str) -> Result<(), String> {
 /// in multi-line is a [`pair_cross_reference`].
 pub fn check_place(prj: &Project, function: u64, page: usize, sym: &str, except: u64) -> Result<&'static RepresentationType, String> {
     let ty = match symbol_type(prj, page, sym) {
-        ty if ty.key == "multi_line" && except != 0 && except != function => pair_cross_reference(),
+        ty if ty.key == "multi_line" && except != function && pairs(prj, function, page, sym, except) => pair_cross_reference(),
         ty => ty,
     };
     let name = &prj.pages[page].name;

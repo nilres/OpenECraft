@@ -568,10 +568,13 @@ type FunctionAt = (usize, u64, bool);
 /// them. Functions that are all main functions are left to "main function placed {} times".
 fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc], auxs: &[openecraft_core::index::Loc]) -> Vec<Issue> {
     let mut users: BTreeMap<(&str, &str), Vec<FunctionAt>> = BTreeMap::new();
+    // The designations in the order of the symbol that has them first.
+    let mut order: HashMap<&str, usize> = HashMap::new();
     for (l, main) in mains.iter().map(|l| (l, true)).chain(auxs.iter().map(|l| (l, false))) {
         let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
         let ty = openecraft_core::representation::symbol_type(prj, l.page, &s.sym).key;
-        for pin in s.pins.iter().filter(|p| !p.is_empty()) {
+        for (k, pin) in s.pins.iter().enumerate().filter(|(_, p)| !p.is_empty()) {
+            order.entry(pin.as_str()).or_insert(k);
             let at = users.entry((ty, pin.as_str())).or_default();
             if !at.iter().any(|(_, id, _)| *id == s.id) {
                 at.push((l.page, s.id, main));
@@ -585,7 +588,8 @@ fn shared_points(prj: &Project, tag: &str, mains: &[openecraft_core::index::Loc]
     }
     sets.into_iter()
         .filter(|(at, _)| !at.iter().all(|(.., main)| *main))
-        .map(|(at, pins)| {
+        .map(|(at, mut pins)| {
+            pins.sort_by_key(|p| order.get(p).copied().unwrap_or(usize::MAX));
             let (page, id, _) = at[at.len() - 1];
             let mut pages: Vec<&str> = at.iter().map(|(p, ..)| prj.pages[*p].name.as_str()).collect();
             pages.dedup();
@@ -614,11 +618,8 @@ fn link_fix(prj: &Project, first: (usize, u64), second: (usize, u64)) -> Option<
         (true, true) => return None,
     };
     let text = if pair { tr_const!("Make the drawing on page {} a pair cross-reference of the function on page {}") } else { tr_const!("Make the drawing on page {} a further placement of the function on page {}") };
-    Some(openecraft_core::issue::Fix {
-        text: openecraft_core::issue::IssueText::Template { key: text, args: vec![prj.pages[page].name.clone(), prj.pages[at].name.clone()] },
-        command: "link_placement".into(),
-        args: serde_json::json!({ "id": id, "function": function }),
-    })
+    let text = openecraft_core::issue::IssueText::Template { key: text, args: vec![prj.pages[page].name.clone(), prj.pages[at].name.clone()] };
+    Some(openecraft_core::issue::Fix::with_ids(text, "link_placement", &[("id", id), ("function", function)]))
 }
 
 /// Several main functions of one device are its poles or channels drawn one by one
