@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Behållna kroppar i importerade 3
 Bonding conductor {} refers to the unknown bonding point {}	Potentialutjämningsledare {} hänvisar till den okända anslutningspunkten {}
 Bonding conductor {} – {} has no cross-section	Potentialutjämningsledare {} – {} har ingen area
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Potentialutjämningsledare {} – {} har {} mm², minst {} mm² krävs
+Bonding {}	Potentialutjämning {}
 Both ends	Båda ändar
 Bounce time	Studstid
 Brake (electromagnetic)	Broms (elektromagnetisk)
@@ -200,6 +201,7 @@ Building 1	Byggnad 1
 Buildings, levels and shafts	Byggnader, våningar och schakt
 Bundle	Knippe
 Bundle list	Knippelista
+Bundle {}	Knippe {}
 Bundle Ø {} mm	Knippe Ø {} mm
 Buried	Markförlagd
 Bus address	Bussadress
@@ -696,6 +698,7 @@ Ferrule from	Ändhylsa från
 Ferrule to	Ändhylsa till
 Ferrule {} mm² {}	Ändhylsa {} mm² {}
 Field cable routing	Kabelvägar för fältkablar
+Field cable {}	Fältkabel {}
 Field cable {} cannot be routed from {} to {}	Fältkabel {} kan inte dras från {} till {}
 Field cable {}: {} is not placed in the plant layout	Fältkabel {}: {} är inte placerad i anläggningslayouten
 Field devices	Fältapparater
@@ -1262,6 +1265,7 @@ Names building level {}, which the files do not have	Nämner våningen {}, som f
 Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
 Names section {}, which the files do not have	Nämner avsnittet {}, som filerna inte har
+Names snapshot {}, which the files do not have	Nämner ögonblicksbilden {}, som filerna inte har
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
 Names {}, which the files do not have	Nämner {}, som filerna inte har
 Net {}	Nät {}
@@ -1834,6 +1838,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Rum och armaturer för DIALux oc
 Rooms and luminaires for DIALux and Relux (STF)	Rum och armaturer för DIALux och Relux (STF)
 Rooms without a level	Rum utan nivå
 Round punch	Rund stans
+Route {}	Dragning {}
 Route {} has no control point {}	Dragningen {} har ingen stödpunkt {}
 Routing list (3D)	Dragningslista (3D)
 Row {} not found	Raden {} hittades inte

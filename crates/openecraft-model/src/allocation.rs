@@ -2,7 +2,7 @@
 //! in the project per group and scope key, a preview of the next value, reuse of freed values when the
 //! counter allows it, and a mark of every value given automatically, which the engine turns into a
 //! `TypedOp::Allocate` of the step. The tags of new devices follow the project's tag format
-//! ([`DeviceTags`]): `{letter}{page:2}.{column}{row}` gives `-Q09.2B` to a breaker on page 9, column 2, row B.
+//! ([`DeviceTags`]), an expression of the format language: `letter & pad_digits(page, 2) & "." & column & row` gives `-Q09.2B` to a breaker on page 9, column 2, row B.
 
 use std::collections::BTreeSet;
 

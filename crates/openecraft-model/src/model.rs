@@ -111,11 +111,15 @@ pub const REGIONS_FORMAT: u32 = 10;
 /// The newest file format this version reads and writes: 11 holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
-/// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]) and the counterparts of plugs
-/// ([`plugs::PlugData::mate`]). The builds of format 10 (0.1.6)
+/// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
+/// that names the objects of the finding ([`checks::Accepted::keyed`]) and the counterparts of
+/// plugs ([`plugs::PlugData::mate`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
-/// of the planned connections, take a further placement for a function of its own and drop the
-/// couplings of plugs, so they refuse the file. A project without them is still written in
+/// of the planned connections, take a further placement for a function of its own, show the
+/// accepted messages as open again and drop the couplings of plugs, so they refuse the file.
+/// Settings of device tags of their own
+/// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
+/// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
@@ -3960,7 +3964,9 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too), else [`REGIONS_FORMAT`] while a page (parked
+    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`])
+    /// or settings of device tags of its own (formats of the format language),
+    /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
@@ -3974,8 +3980,11 @@ impl Project {
             _ => false,
         });
         let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
+        let keyed = self.check_settings.accepted.iter().any(|a| a.keyed);
+        // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
+        let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        if self.pages.iter().any(newest) || parked_newest || kept() || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if tags || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4044,6 +4053,7 @@ impl Project {
             });
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));
+            self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
                 self.refresh_rail_mounts();

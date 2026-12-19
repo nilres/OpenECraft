@@ -179,6 +179,7 @@ Bodies kept of imported 3D models with several	Ponechaná tělesa importovaných
 Bonding conductor {} refers to the unknown bonding point {}	Vodič pospojování {} odkazuje na neznámý bod pospojování {}
 Bonding conductor {} – {} has no cross-section	Vodič pospojování {} – {} nemá průřez
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Vodič pospojování {} – {} má {} mm², vyžaduje se alespoň {} mm²
+Bonding {}	Pospojování {}
 Both ends	Oba konce
 Bounce time	Doba zákmitů
 Brake (electromagnetic)	Brzda (elektromagnetická)
@@ -200,6 +201,7 @@ Building 1	Budova 1
 Buildings, levels and shafts	Budovy, podlaží a šachty
 Bundle	Svazek
 Bundle list	Seznam svazků
+Bundle {}	Svazek {}
 Bundle Ø {} mm	Ø svazku {} mm
 Buried	Uloženo v zemi
 Bus address	Adresa na sběrnici
@@ -696,6 +698,7 @@ Ferrule from	Dutinka od
 Ferrule to	Dutinka do
 Ferrule {} mm² {}	Dutinka {} mm² {}
 Field cable routing	Trasování polních kabelů
+Field cable {}	Polní kabel {}
 Field cable {} cannot be routed from {} to {}	Polní kabel {} nelze vést z {} do {}
 Field cable {}: {} is not placed in the plant layout	Polní kabel {}: {} není umístěno v dispozici zařízení
 Field devices	Polní přístroje
@@ -1262,6 +1265,7 @@ Names building level {}, which the files do not have	Odkazuje na podlaží {}, k
 Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
 Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {}, který soubory nemají
 Names section {}, which the files do not have	Odkazuje na oddíl {}, který soubory nemají
+Names snapshot {}, which the files do not have	Odkazuje na snímek {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
 Names {}, which the files do not have	Odkazuje na {}, který soubory nemají
 Net {}	Síť {}
@@ -1834,6 +1838,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Místnosti a svítidla pro DIALu
 Rooms and luminaires for DIALux and Relux (STF)	Místnosti a svítidla pro DIALux a Relux (STF)
 Rooms without a level	Místnosti bez podlaží
 Round punch	Kruhový razník
+Route {}	Trasa {}
 Route {} has no control point {}	Trasa {} nemá průchozí bod {}
 Routing list (3D)	Seznam vedení (3D)
 Row {} not found	Řádek {} nenalezen

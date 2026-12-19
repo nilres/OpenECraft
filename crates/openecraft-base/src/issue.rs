@@ -126,6 +126,22 @@ impl Issue {
         key_of(&self.code(), hash(&what), &self.object_ids())
     }
 
+    /// The key the finding had before its check named its objects and gave a discriminator of its
+    /// own: the arguments (or the text) and the item of its target. `None` while it is
+    /// [`Issue::finding_key`]. A state stored by it is taken once and rewritten
+    /// (`checks::follow_former_keys`).
+    pub fn former_key(&self) -> Option<String> {
+        if self.discriminator.is_none() && self.objects.is_empty() {
+            return None;
+        }
+        let what = match &self.text {
+            IssueText::Template { args, .. } => args.join("|"),
+            IssueText::Plain(text) => text.clone(),
+        };
+        let ids: Vec<u64> = self.target.map(|t| t.1).filter(|id| *id != 0).into_iter().collect();
+        Some(key_of(&self.code(), hash(&what), &ids)).filter(|k| *k != self.finding_key())
+    }
+
     /// The message in the current language.
     pub fn message(&self) -> String {
         match &self.text {

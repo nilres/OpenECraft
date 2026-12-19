@@ -39,7 +39,7 @@ impl App {
             egui::Grid::new("devnum").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Format"));
                 ui.horizontal(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut st.devices.format).desired_width(160.0).font(egui::TextStyle::Monospace));
+                    ui.add(egui::TextEdit::singleline(&mut st.devices.format).desired_width(280.0).font(egui::TextStyle::Monospace));
                     egui::ComboBox::from_id_salt("devfmt").selected_text("…").width(30.0).show_ui(ui, |ui| {
                         for (f, example) in DEVICE_FORMATS {
                             if ui.button(format!("{f}   {example}")).clicked() {
@@ -61,8 +61,8 @@ impl App {
             });
             ui.checkbox(&mut st.current_page, tr("Only devices on the current page"));
             ui.checkbox(&mut st.devices.skip_terminals, tr("Terminal strips, plugs and PLC cards keep their tags"));
-            ui.label(RichText::new(tr("Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands")).weak());
-            ui.label(RichText::new(tr("A width writes leading zeros: {page:2} gives 09 for page 9.")).weak());
+            ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &")).weak());
+            ui.label(RichText::new(tr("pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.")).weak());
             ui.separator();
             if plan.is_empty() {
                 ui.label(tr("All devices are numbered already."));
@@ -186,7 +186,7 @@ impl App {
                     });
                     ui.end_row();
                 });
-                ui.label(RichText::new(tr("Fields: {letter} identifying letter, {n} counter, {page} page, {column} and {row} where the device is placed; a width writes leading zeros ({page:2} gives 09 for page 9). Without {n}, a second device in the same place gets .2.")).weak());
+                ui.label(RichText::new(tr("Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.")).weak());
             });
         });
         openecraft_ui::ui_kit::card(ui, |ui| {
