@@ -299,10 +299,12 @@ fn a_new_identifier_in_a_keyed_level_does_not_make_a_later_move_conflict() {
 }
 
 #[test]
+#[allow(deprecated)]
 fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     use crate::strips::{move_before, terminals};
     let mut base = demo_project();
-    // Terminals 2 and 3 of -X1 make a strip -X2 of their own; both strips have a stored order.
+    // Terminals 2 and 3 of -X1 make a strip -X2 of their own; both strips have a stored order,
+    // as an older file has it, which the open turns into keys.
     for t in terminals(&base, "-X1").into_iter().filter(|t| t.label == "2" || t.label == "3") {
         base.pages[t.page].symbols[t.sym].tag = "-X2".into();
     }
@@ -313,12 +315,13 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "PE", Some("1")).unwrap();
     move_before(&mut theirs, "-X2", "3", Some("2")).unwrap();
-    // They also draw a terminal 0 on -X1: no order is written, it takes its place by designation,
-    // right before the first listed number (`manual_rank`).
+    // They also draw a terminal 0 on -X1: it has no key and takes its place by designation,
+    // right before the first keyed number (`manual_rank`).
     let t = terminals(&theirs, "-X1")[0].clone();
     let mut new = theirs.pages[t.page].symbols[t.sym].clone();
     new.id = theirs.new_id();
     new.label = "0".into();
+    new.sort_key.clear();
     new.pos.x += 300.0;
     theirs.pages[t.page].symbols.push(new);
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
@@ -327,19 +330,19 @@ fn moves_in_two_strips_and_a_new_terminal_merge_without_conflicts() {
     assert_eq!(labels(&merged, "-X2"), ["3", "2"]);
 }
 
-/// The known limit: a move writes the whole order of its strip (or plug), so two sides
-/// that each move a terminal of one strip conflict in the merge driver (ours is kept).
+/// A move changes the key of the moved terminal alone (roadmap 2.21), so two sides that each
+/// move a terminal of one strip merge without a conflict, and both moves are kept.
 #[test]
-fn two_moves_in_one_strip_conflict() {
-    use crate::strips::move_before;
+fn two_moves_in_one_strip_merge_without_conflicts() {
+    use crate::strips::{move_before, set_order, terminals};
     let mut base = demo_project();
-    base.strips.entry("-X1".into()).or_default().order = vec!["1".into(), "2".into(), "3".into(), "PE".into()];
+    set_order(&mut base, "-X1", &["1", "2", "3", "PE"].map(String::from));
     let (mut ours, mut theirs) = (base.clone(), base.clone());
     move_before(&mut ours, "-X1", "3", Some("1")).unwrap();
     move_before(&mut theirs, "-X1", "PE", Some("2")).unwrap();
     let (merged, conflicts) = merge_projects(&base, &ours, &theirs);
-    assert!(!conflicts.is_empty() && conflicts.iter().all(|c| c.ends_with("order")), "{conflicts:?}");
-    assert_eq!(merged.strips["-X1"].order, ours.strips["-X1"].order, "ours is kept");
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!(terminals(&merged, "-X1").into_iter().map(|t| t.label).collect::<Vec<_>>(), ["3", "1", "PE", "2"]);
 }
 
 /// A page of the demo as layout 2 wrote it: on one line, every value at its default spelled out.

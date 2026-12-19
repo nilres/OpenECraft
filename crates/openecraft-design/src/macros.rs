@@ -404,7 +404,9 @@ impl Macro {
         set.into_iter().collect()
     }
 
-    /// The macro's items with the placeholders filled in (unknown ones stay).
+    /// The macro's items with the placeholders filled in (unknown ones stay); also in the
+    /// orders by designation of an older macro, which the paste turns into keys.
+    #[allow(deprecated)]
     pub fn resolve(&self, values: &BTreeMap<String, String>) -> Clip {
         let mut clip = self.clip.clone();
         for t in texts_mut(&mut clip) {
@@ -419,7 +421,7 @@ impl Macro {
             levels: s.levels.into_iter().map(|(l, n)| (fill(&l, values), n)).collect(),
             ..s
         })).collect();
-        clip.plugs = clip.plugs.into_iter().map(|(tag, p)| (fill(&tag, values), crate::model::plugs::PlugData { order: labels(p.order) })).collect();
+        clip.plugs = clip.plugs.into_iter().map(|(tag, p)| (fill(&tag, values), crate::model::plugs::PlugData { order: labels(p.order), ..p })).collect();
         clip.plc_cards = clip.plc_cards.into_iter().map(|(tag, card)| (fill(&tag, values), card)).collect();
         clip.device_part_additions=clip.device_part_additions.into_iter().map(|(tag,numbers)|(fill(&tag,values),numbers.into_iter().map(|number|fill(&number,values)).collect())).collect();
         clip

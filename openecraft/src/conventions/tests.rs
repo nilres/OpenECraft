@@ -1808,3 +1808,26 @@ fn overviews_are_asked_of_the_placed_symbol() {
         .collect();
     assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
 }
+
+/// Roadmap 2.21 decision 5: the order of a strip or a plug is on its terminals and pins
+/// (`SymbolInst::sort_key`). `StripData::order` and `PlugData::order` stay deprecated, so that the
+/// compiler refuses a use, and are read where older files and clips are upgraded alone.
+#[test]
+fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
+    let model = root().join("crates/openecraft-model/src");
+    for (file, note) in [("model.rs", "the order of a strip is on its terminals"), ("model/plugs.rs", "the order of a plug is on its pins")] {
+        let text = std::fs::read_to_string(model.join(file)).unwrap();
+        assert!(text.contains(&format!("#[deprecated(note = \"{note}")), "{file}: the order of a strip or plug lost its deprecation");
+    }
+    const UPGRADE: [&str; 4] = ["crates/openecraft-model/src/model.rs", "crates/openecraft-model/src/model/ops.rs", "crates/openecraft-model/src/model/terminal_order.rs", "crates/openecraft-design/src/macros.rs"];
+    let reads = |code: &str| (code.contains(".order") || code.contains("order:")) && ["strips", "plugs", "StripData", "PlugData"].iter().any(|t| code.contains(t));
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| reads(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "the order of a strip or plug is on its symbols: use `strips::terminals`, `move_before`, `set_order` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
+}

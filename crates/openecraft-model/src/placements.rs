@@ -28,9 +28,10 @@ impl SymbolInst {
     }
 
     /// Whether the builds of the file formats before [`crate::model::NEWEST_FORMAT`] would read it
-    /// wrongly: a further placement, or an auxiliary function.
+    /// wrongly: a further placement, an auxiliary function, or a terminal or plug pin with a key of
+    /// its place (roadmap 2.21, which those builds would sort by designation).
     pub fn newest_format(&self) -> bool {
-        self.is_placement() || self.auxiliary
+        self.is_placement() || self.auxiliary || !self.sort_key.is_empty()
     }
 
     /// What the symbol is in the evaluation: the function of its definition, an overview

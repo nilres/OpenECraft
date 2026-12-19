@@ -151,11 +151,14 @@ fn a_pin_moves_before_another_or_to_the_end_and_a_new_one_takes_its_place_by_des
 
 /// #561 review: a lettered pin not in the order goes after it, not after the highest number.
 #[test]
+#[allow(deprecated)]
 fn a_new_pin_of_a_kind_not_listed_goes_last() {
     let mut prj = Project::default();
     for (i, label) in ["1", "2", "3", "PE"].into_iter().enumerate() {
         sym(&mut prj, "plug_pair", 100.0 + 40.0 * i as f32, 100.0, "-X10", label);
     }
+    // An older file with the order 3, 1, 2: its pins are keyed in the order they were shown.
     prj.plugs.entry("-X10".into()).or_default().order = vec!["3".into(), "1".into(), "2".into()];
+    prj.normalize();
     assert_eq!(designations(&prj, "-X10"), ["3", "1", "2", "PE"]);
 }

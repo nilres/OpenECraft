@@ -283,7 +283,7 @@ fn set_strip(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             data.same_number = same;
         }
         if let Some(order) = order {
-            panel::refitting(prj, &strip, |prj| prj.strips.entry(strip.clone()).or_default().order = order);
+            panel::refitting(prj, &strip, |prj| strips::set_order(prj, &strip, &order));
         }
         get_strip(prj, a)
     })

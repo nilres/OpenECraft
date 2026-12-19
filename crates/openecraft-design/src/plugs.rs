@@ -31,8 +31,9 @@ pub fn plug_tags(prj: &Project) -> Vec<String> {
     v
 }
 
-/// Pin symbols of a plug in plug order: the stored order, a pin not listed in it placed
-/// by designation among the listed ones ([`manual_rank`]), then schematic order.
+/// Pin symbols of a plug in plug order: by the keys of their symbols ([`SymbolInst::sort_key`]),
+/// a pin without one placed by designation among the keyed ones ([`terminal_order::sort`]),
+/// then schematic order.
 pub fn pins(prj: &Project, plug: &str) -> Vec<Pin> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)) {
@@ -42,9 +43,35 @@ pub fn pins(prj: &Project, plug: &str) -> Vec<Pin> {
             }
         }
     }
-    let order = prj.plugs.get(plug).map(|d| d.order.as_slice()).unwrap_or(&[]);
-    sort_manually(&mut v, order, |p| &p.label, |a, b| natural_cmp(&a.label, &b.label).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+    sort_pins(prj, &mut v);
     v
+}
+
+/// Sorts pins in plug order ([`pins`]).
+fn sort_pins(prj: &Project, v: &mut Vec<Pin>) {
+    terminal_order::sort(v, |p| prj.pages[p.page].symbols[p.sym].sort_key.as_str(), |p| &p.label, |a, b| natural_cmp(&a.label, &b.label).then((a.page, a.sym).cmp(&(b.page, b.sym))));
+}
+
+/// Gives the symbols of `order` (in their new order) the keys after a move of the `moved` ones.
+fn store_order(prj: &mut Project, order: &[Pin], moved: &[bool]) {
+    let keys: Vec<String> = order.iter().map(|p| prj.pages[p.page].symbols[p.sym].sort_key.clone()).collect();
+    for (p, key) in order.iter().zip(terminal_order::keys_after_move(&keys, moved)) {
+        prj.pages[p.page].symbols[p.sym].sort_key = key;
+    }
+}
+
+/// Puts the pins `pasted` (symbol IDs) of `plug` after the ones it had, in the order they came
+/// with, as [`crate::strips::order_pasted`] does for terminals.
+pub fn order_pasted(prj: &mut Project, plug: &str, pasted: &std::collections::BTreeSet<u64>) {
+    let (mut new, mut old): (Vec<Pin>, Vec<Pin>) = pins(prj, plug).into_iter().partition(|p| pasted.contains(&p.id));
+    if new.iter().all(|p| prj.pages[p.page].symbols[p.sym].sort_key.is_empty()) {
+        return;
+    }
+    sort_pins(prj, &mut old);
+    sort_pins(prj, &mut new);
+    let moved: Vec<bool> = old.iter().map(|_| false).chain(new.iter().map(|_| true)).collect();
+    old.extend(new);
+    store_order(prj, &old, &moved);
 }
 
 /// Pin designations in plug order (each once).
@@ -64,9 +91,10 @@ fn find_pin<'a>(labels: &'a [String], pin: &str, plug: &str) -> Result<&'a Strin
     labels.iter().find(|l| *l == pin).or_else(|| labels.iter().find(|l| l.trim() == pin.trim())).ok_or_else(|| tr_fmt!("No pin {} on plug {}", pin, plug))
 }
 
-/// Moves pin `pin` before pin `before`, or to the end of the plug (`None`), and stores
-/// the order; nothing is renumbered. A pin is found by its designation as written, else
-/// by the one without blanks around it.
+/// Moves pin `pin` before pin `before`, or to the end of the plug (`None`); nothing is
+/// renumbered, and only the keys of the moved pin's symbols change (and those of pins without
+/// a key, which keep their places). A pin is found by its designation as written, else by the
+/// one without blanks around it.
 pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) -> Result<(), String> {
     let mut labels = designations(prj, plug);
     let pin = find_pin(&labels, pin, plug)?.clone();
@@ -74,7 +102,10 @@ pub fn move_pin(prj: &mut Project, plug: &str, pin: &str, before: Option<&str>) 
     let i = labels.iter().position(|x| *x == pin).unwrap_or_default();
     let at = before.and_then(|b| labels.iter().position(|x| *x == b));
     if move_in_list(&mut labels, i, at) {
-        prj.plugs.entry(plug.to_string()).or_default().order = labels;
+        let mut order = pins(prj, plug);
+        order.sort_by_key(|p| labels.iter().position(|l| *l == p.label));
+        let moved: Vec<bool> = order.iter().map(|p| p.label == pin).collect();
+        store_order(prj, &order, &moved);
     }
     Ok(())
 }
@@ -85,9 +116,11 @@ pub fn step(prj: &Project, plug: &str, index: usize, up: bool) -> Option<(String
     list_step(&designations(prj, plug), index, up)
 }
 
-/// Forgets the stored order: pins sorted by designation.
+/// Forgets the order: the pins lose their keys and are sorted by designation.
 pub fn sort(prj: &mut Project, plug: &str) {
-    prj.plugs.remove(plug);
+    for p in pins(prj, plug) {
+        prj.pages[p.page].symbols[p.sym].sort_key.clear();
+    }
 }
 
 /// Number of pins of the plug's parts (the part with the most `Plug pin` functions,
