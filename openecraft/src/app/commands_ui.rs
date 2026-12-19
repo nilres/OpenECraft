@@ -87,6 +87,7 @@ impl App {
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
+            Cmd::PlaceInAnotherRepresentation => !self.view_only() && self.plugins.command("place_function").is_some() && self.another_representation().is_some(),
             Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
@@ -319,6 +320,21 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The one selected symbol of a function and the symbol that draws it once more:
+    /// its single-line or multi-line counterpart, otherwise its own (overview pages).
+    pub(super) fn another_representation(&self) -> Option<(u64, &'static str)> {
+        let page = self.session.prj.pages.get(self.session.page)?;
+        let mut selected = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id));
+        let s = selected.next().filter(|s| !s.tag.is_empty() && self.editor.selection.len() == 1)?;
+        let prj = &self.session.prj;
+        let own = prj.symbol(&s.sym)?;
+        if !own.func.has_tag() {
+            return None;
+        }
+        let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
+        Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }
 
     /// The user symbol of the project the selection is placed with, if any: its
@@ -730,6 +746,12 @@ impl App {
                 }
             }
             Cmd::ReplaceSymbol => self.open_replace_symbol(ctx),
+            Cmd::PlaceInAnotherRepresentation => {
+                if let Some((id, key)) = self.another_representation() {
+                    self.set_tool(Tool::Place(key));
+                    self.editor.place_function = Some(id);
+                }
+            }
             Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
                 if self.page_pick().is_empty() {

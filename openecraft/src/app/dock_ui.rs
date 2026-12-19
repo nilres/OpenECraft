@@ -787,7 +787,7 @@ impl App {
                 }
             }
             // The definition of the placed symbol, in the symbol editor; another symbol for it.
-            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
+            let symbol: Vec<Cmd> = [Cmd::EditSymbol, Cmd::CopySymbolToProject, Cmd::ReplaceSymbol, Cmd::PlaceInAnotherRepresentation].into_iter().filter(|c| self.cmd_enabled(*c)).collect();
             for c in &symbol {
                 self.cmd_button(ui, *c);
             }

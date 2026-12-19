@@ -120,6 +120,12 @@ nouveau symbole est supprimée. Les potentiels, points d'interruption, jonctions
 graphiques ne sont échangés qu'avec des symboles de leur propre type, car leur
 désignation nomme le réseau ; les boîtes d'appareil et les symboles dont le propre
 symbole de bibliothèque manque ne sont pas échangés.
+**Placer dans une autre représentation** (menu contextuel d'un symbole sélectionné d'un
+appareil, ou le ruban à côté de **Remplacer le symbole…**) dessine sa fonction une fois de
+plus : le clic suivant sur une page place le symbole unifilaire d'un symbole multifilaire
+(ou l'inverse), sur une page de vue d'ensemble le propre symbole de la fonction. Le nouveau
+symbole affiche les données de la fonction (`place_function`) ; un refus (un type déjà
+dessiné, une page qui ne l'admet pas) est affiché et l'outil reste.
 La valeur d'une ligne d'un bloc d'attributs peut être calculée : une **propriété de bloc**
 du projet a un format. **Format…** (dans la ligne du bloc d'attributs, dans la **Base de
 propriétés** ou dans le ruban) le modifie comme texte ou, dans l'onglet **Éléments**,

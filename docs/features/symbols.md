@@ -101,6 +101,12 @@ symbol does not have leave their wires open; a function definition that does not
 the new symbol is cleared. Potentials, interruption points, junctions and graphics are
 only exchanged with symbols of their own kind, since their designation names the net;
 device boxes and symbols whose own library symbol is missing are not exchanged.
+**Place in another representation** (right-click menu of a selected symbol of a device, or
+the ribbon beside **Replace symbol…**) draws its function once more: the next click on a
+page places the single-line symbol of a multi-line one (or the other way round), on an
+overview page the function's own symbol. The new symbol shows the data of the function
+(`place_function`); a refusal (a type drawn already, a page that does not allow it) is
+shown and the tool stays.
 The value of a row of an attribute block can be computed: a **block property** of the
 project has a format. **Format…** (in the row of the attribute block, in the **Property
 database** or on the ribbon) edits it as text or, on the tab **Elements**, as a list of

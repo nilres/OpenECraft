@@ -120,6 +120,12 @@ símbolo se elimina. Los potenciales, puntos de interrupción, nodos de conexió
 gráficos solo se intercambian con símbolos de su propio tipo, ya que su designación
 nombra la red; las cajas de dispositivo y los símbolos cuyo propio símbolo de biblioteca
 falta no se intercambian.
+**Colocar en otra representación** (menú contextual de un símbolo seleccionado de un
+equipo, o la cinta junto a **Reemplazar símbolo…**) dibuja su función una vez más: el
+siguiente clic en una página coloca el símbolo unifilar de uno multifilar (o al revés), en
+una página de vista general el propio símbolo de la función. El nuevo símbolo muestra los
+datos de la función (`place_function`); un rechazo (un tipo ya dibujado, una página que no
+lo admite) se muestra y la herramienta sigue activa.
 El valor de una fila de un bloque de atributos puede calcularse: una **propiedad de
 bloque** del proyecto tiene un formato. **Formato…** (en la fila del bloque de atributos,
 en la **Base de propiedades** o en la cinta) lo edita como texto o, en la pestaña

@@ -725,6 +725,9 @@ pub struct Editor {
     /// Device tag of the next symbols placed (navigator: place a function); ends with
     /// the Place tool.
     pub place_tag: Option<String>,
+    /// Function (or one of its placements) the next symbol placed draws once more, in
+    /// another representation (roadmap 2.19); the tool returns to Select afterwards.
+    pub place_function: Option<u64>,
     /// Part of the next symbol placed (Insert center): goes to its device.
     pub place_part: Option<String>,
     /// The page is locked by another user of a shared project.
@@ -933,6 +936,7 @@ impl Default for Editor {
             views: views::Views::default(),
             text_proto: None,
             place_once: None,
+            place_function: None,
             keys_active: true,
             clip: None,
             clip_text: String::new(),
@@ -1053,6 +1057,7 @@ impl Editor {
         self.wire_start = None;
         self.text_proto = None;
         self.place_once = None;
+        self.place_function = None;
         self.place_part = None;
         self.pts.clear();
         self.coords.picking_base = false;
@@ -1088,6 +1093,11 @@ impl Editor {
                 self.cmd_key(Cmd::Rotate)
             ),
             Tool::DeviceBox => tr("Click two corners of the device box, then place device connection points on its outline · Esc or right click to finish").to_string(),
+            Tool::Place(_) if self.place_function.is_some() => tr_fmt!(
+                "Click on a page to draw the function once more, e.g. on a single-line or overview page · {} rotate · {} mirror · Esc or right click to cancel",
+                self.cmd_key(Cmd::Rotate),
+                self.cmd_key(Cmd::Mirror)
+            ),
             Tool::Place(_) => match &self.place_tag {
                 Some(tag) => tr_fmt!("Click to place for device {} · {} rotate · {} mirror · Esc or right click to finish", tag, self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
                 None => tr_fmt!("Click to place · {} rotate · {} mirror · Esc or right click to finish", self.cmd_key(Cmd::Rotate), self.cmd_key(Cmd::Mirror)),
@@ -1381,6 +1391,7 @@ impl Editor {
         to.text_proto = self.text_proto.take();
         to.place_once = self.place_once.take();
         to.place_tag = self.place_tag.take();
+        to.place_function = self.place_function.take();
         to.place_part = self.place_part.take();
         to.linked.clear();
         if to.tool != Tool::Select {
@@ -2714,6 +2725,9 @@ impl Editor {
 
     fn place_at(&mut self, prj: &mut Project, page_i: usize, key: &str, sn: P, out: &mut CanvasOutput) {
         let Some(def) = prj.symbol(key) else { return };
+        if let Some(function) = self.place_function {
+            return self.place_placement(prj, page_i, function, &def, sn, out);
+        }
         let mut ctx = self.place_ctx.clone();
         ctx.plc_article.clone_from(&self.place_part);
         ctx.tag_given = self.place_tag.is_some();
@@ -2758,6 +2772,26 @@ impl Editor {
             if let Some(next) = prj.next_picker_symbol(key) {
                 self.tool = Tool::Place(next);
             }
+        }
+    }
+
+    /// Draws `function` once more at `sn` (Place in another representation): on an overview
+    /// page with its own symbol, elsewhere with `def`. A refusal is shown and the tool stays.
+    fn place_placement(&mut self, prj: &mut Project, page_i: usize, function: u64, def: &SymbolDef, sn: P, out: &mut CanvasOutput) {
+        let overview = prj.pages[page_i].kind == PageKind::Overview;
+        let own = prj.function_id(function).ok().and_then(|id| openecraft_core::properties::find_symbol(prj, id)).map(|(_, s)| s.sym.clone());
+        let key = match own {
+            Some(own) if overview => own,
+            _ => def.key.to_string(),
+        };
+        let rot = self.place_rotation(prj, &prj.pages[page_i], def, sn);
+        match openecraft_core::placement_ops::place(prj, function, page_i, &key, sn, rot, self.place_mirror) {
+            Ok(placed) => {
+                out.placed = Some(placed.id);
+                self.set_tool(Tool::Select);
+                self.selection.insert(placed.id);
+            }
+            Err(e) => out.message = Some(e),
         }
     }
 

@@ -825,6 +825,26 @@ fn replace_symbol_opens_the_picker_and_replaces_the_selected_symbols() {
 }
 
 #[test]
+fn place_in_another_representation_arms_the_place_tool_with_the_counterpart() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "cb3".into(), tag: "-Q1".into(), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 8, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    let (mut app, ctx) = app_with(prj);
+    app.session.page = 0;
+    assert!(!app.cmd_enabled(Cmd::PlaceInAnotherRepresentation), "nothing selected");
+    app.editor.selection = [7, 8].into();
+    assert!(!app.cmd_enabled(Cmd::PlaceInAnotherRepresentation), "one function at a time");
+    app.editor.selection = [7].into();
+    assert!(app.cmd_enabled(Cmd::PlaceInAnotherRepresentation));
+    no_step(&mut app, "place_in_another_representation", |app| app.exec(&ctx, Cmd::PlaceInAnotherRepresentation));
+    assert_eq!((app.editor.tool.clone(), app.editor.place_function), (Tool::Place("sl_cb"), Some(7)), "the single-line symbol of a breaker");
+    app.editor.selection = [8].into();
+    app.exec(&ctx, Cmd::PlaceInAnotherRepresentation);
+    assert_eq!((app.editor.tool.clone(), app.editor.place_function), (Tool::Place("coil"), Some(8)), "no counterpart: its own symbol");
+}
+
+#[test]
 fn copy_symbol_to_project_copies_a_built_in_symbol_and_opens_the_copy() {
     use openecraft_core::model::SymbolInst;
     let mut prj = Project::default();

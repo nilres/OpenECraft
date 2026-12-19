@@ -115,6 +115,13 @@ nicht zum neuen Symbol passt, wird entfernt. Potenziale, Unterbrechungsstellen,
 Verbindungsknoten und Grafiken werden nur mit Symbolen ihrer eigenen Art getauscht, da
 ihre Bezeichnung das Netz benennt; Geräteboxen und Symbole, deren eigenes
 Bibliothekssymbol fehlt, werden nicht getauscht.
+**In anderer Darstellungsart platzieren** (Kontextmenü eines ausgewählten Symbols eines
+Betriebsmittels oder die Multifunktionsleiste neben **Symbol ersetzen…**) zeichnet seine
+Funktion ein weiteres Mal: Der nächste Klick auf eine Seite platziert das Einliniensymbol
+eines Mehrliniensymbols (oder umgekehrt), auf einer Übersichtsseite das eigene Symbol der
+Funktion. Das neue Symbol zeigt die Daten der Funktion (`place_function`); eine Ablehnung
+(eine schon gezeichnete Art, eine Seite, die sie nicht zulässt) wird gezeigt, und das
+Werkzeug bleibt.
 Der Wert einer Zeile eines Attributblocks kann berechnet werden: Eine **Blockeigenschaft**
 des Projekts hat ein Format. **Format…** (in der Zeile des Attributblocks, in der
 **Eigenschaftsdatenbank** oder im Menüband) bearbeitet es als Text oder, auf der
