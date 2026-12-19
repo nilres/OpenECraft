@@ -54,10 +54,8 @@ Copies pages of another project file into this project with new ids, drawn in th
 Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Projekteket másol egy mappába, a teljes projektet vagy annak egy részét (scope); files nélkül a megnyitott projektet másolja
 Creates a new project (optionally the demo project) and saves it if a path is given	Új projektet hoz létre (igény szerint a bemutatóprojektet), és ha meg van adva elérési út, menti
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Katalógust hoz létre vagy módosít az alkatrészszerveren (azonosító, név, gyártó, verzió, leírás)
-Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Kimutatásblokkot (együtt generált kimutatásoldalak, pl. lécenként egy sorkapocsterv) hoz létre vagy módosít
 Creates or changes a user of the parts server (administrators only)	Az alkatrészszerver felhasználóját hozza létre vagy módosítja (csak rendszergazdák)
 Creates or replaces a part on the parts server (same JSON as parts_get; missing fields are empty)	Alkatrészt hoz létre vagy cserél le az alkatrészszerveren (ugyanaz a JSON, mint a parts_get esetén; a hiányzó mezők üresek)
-Creates or replaces a report scheme	Kimutatássémát hoz létre vagy cserél le
 DWG file	DWG-fájl
 DXF file	DXF-fájl
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro vagy Other (alapértelmezés: fájlnév szerint)
@@ -104,12 +102,9 @@ Folder id (default root)	Mappaazonosító (alapértelmezés: root)
 Folder the copies go into	A mappa, amelybe a másolatok kerülnek
 Folder with project files	Projektfájlokat tartalmazó mappa
 Folder with project files (instead of a database; default: the current folder)	Projektfájlokat tartalmazó mappa (adatbázis helyett; alapértelmezés: az aktuális mappa)
-Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
-Function (=) of the generated pages	A generált oldalak funkciója (=)
 Further parameters of the export as name=value, separated by commas	Az export további paraméterei név=érték formában, vesszővel elválasztva
 GSDML or ESI file	GSDML- vagy ESI-fájl
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Oldalmakróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként generál egy kapcsolásirajz-oldalt
-Generates the pages of the report blocks again (replacing the pages they generated before)	Újragenerálja a kimutatásblokkok oldalait (lecseréli a korábban generált oldalakat)
 Git revision of the other side (default: the upstream branch of the current one)	A másik oldal git-revíziója (alapértelmezés: az aktuális ág upstream ága)
 Give a device tag	Adjon meg egy készülékazonosítót
 Give either template or path	Adja meg vagy a template, vagy a path paramétert
@@ -118,7 +113,6 @@ Give the project (path) or its files (files)	Adja meg a projektet (path) vagy a 
 Gives a part of the project the light distribution of its manufacturer from an EULUMDAT (.ldt) or IES (.ies) file; the lighting calculation uses it for every luminaire with this part	Egy alkatrésznek a projektben megadja a gyártója fényeloszlását egy EULUMDAT (.ldt) vagy IES (.ies) fájlból; a világításszámítás ezt használja minden ilyen alkatrészű lámpatesthez
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Szerepkört ad egy felhasználónak vagy csoportnak az alkatrészszerver egy gyártójára (hatókörére), deny esetén visszavonja a jogosultságait, revoke esetén eltávolítja a hozzárendeléseket (csak rendszergazdák)
 Gives the plot the year of weather of a weather file (EPW) for the daylight of the rooms over a year (calculate_daylight_year); gives the daylight of the plot as set_weather does	A telek számára megadja egy időjárási fájl (EPW) időjárási évét a helyiségek egy évnyi nappali fényéhez (calculate_daylight_year); a telek nappali fényét úgy adja meg, ahogy a set_weather
-Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
 Hands a workspace of a workspace file to the editor of this computer, which opens it at its next start and keeps it as a saved workspace	Átadja egy munkaterület-fájl munkaterületét a számítógép szerkesztőjének, amely a következő indításkor megnyitja, és mentett munkaterületként megtartja
 History entries kept per part (default: the setting of the server)	Alkatrészenként megtartott előzménybejegyzések (alapértelmezés: a szerver beállítása)
 Id of a file (file_id of vault_browse) that gets a new version	Az új verziót kapó fájl azonosítója (a vault_browse file_id mezője)
@@ -135,7 +129,6 @@ Imports pre-planning segments and planned devices from CSV or Excel (columns Seg
 Imports the comments a reviewer made in a PDF export of the project (notes, text boxes, highlights, shapes, replies) into the review layer; comments imported before are skipped	A véleményezési rétegbe importálja azokat a megjegyzéseket, amelyeket egy véleményező a projekt PDF-exportjában készített (jegyzetek, szövegdobozok, kiemelések, alakzatok, válaszok); a korábban importált megjegyzéseket kihagyja
 Inserts a macro of a macro library file: a window macro on a page as a macro box, a page macro as a new page after it	Makrót szúr be egy makrókönyvtár-fájlból: ablakmakrót egy oldalra makródobozként, oldalmakrót új oldalként utána
 Inserts an edited subproject: its pages replace the pages taken out	Beilleszt egy szerkesztett alprojektet: oldalai felváltják a kiemelt oldalakat
-Invalid form: {}	Érvénytelen űrlap: {}
 Keep the file checked out after the check-in	A fájl a beadás után is kivett állapotban marad
 Kind of server: OpenECraft (parts server) or Eplan (EPLAN Data Portal: searching and reading only, the token is the personal access token of the EPLAN account)	A szerver típusa: OpenECraft (alkatrészszerver) vagy Eplan (EPLAN Data Portal: csak keresés és olvasás, a token az EPLAN-fiók személyes hozzáférési tokenje)
 LDT or IES file	LDT vagy IES fájl
@@ -156,7 +149,6 @@ Lists the workspaces of a workspace file with their built-in workspace and descr
 Loaded plugins (built-in and from the plugin folders of --plugins / OPENECRAFT_PLUGINS) with their commands, checks, reports and exports; enables or disables one for this session	Betöltött bővítmények (beépítettek és a --plugins / OPENECRAFT_PLUGINS bővítménymappáiból származók) a parancsaikkal, ellenőrzéseikkel, kimutatásaikkal és exportjaikkal; egyet engedélyez vagy letilt ebben a munkamenetben
 Local file to put into the vault	A vaultba helyezendő helyi fájl
 Local groups of the user, separated by commas	A felhasználó helyi csoportjai, vesszővel elválasztva
-Location (+) of the generated pages	A generált oldalak szerelési helye (+)
 Macro library file (JSON, exported by the editor)	Makrókönyvtár-fájl (JSON, a szerkesztő exportálta)
 Macro library file (JSON; created if missing)	Makrókönyvtár-fájl (JSON; létrejön, ha hiányzik)
 Macro {} is a page macro	A(z) {} makró oldalmakró
@@ -177,9 +169,7 @@ Name of the workspace	Munkaterület neve
 Names of the workspaces, separated by commas (default: all)	A munkaterületek nevei vesszővel elválasztva (alapértelmezés: mind)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
 New file name (save as)	Új fájlnév (mentés másként)
-New pages for every value of the group column (default true)	Új oldalak a csoportosító oszlop minden értékéhez (alapértelmezés: true)
 New part number	Új cikkszám
-New report block {} needs a kind	Az új {} kimutatásblokkhoz kimutatás (kind) szükséges
 No grant of {} found	Nem található hozzárendelés ehhez: {}
 No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})
@@ -197,7 +187,6 @@ Number of hits to skip	Kihagyandó találatok száma
 Only show the changes, write nothing	Csak a változások megjelenítése, semmi nem íródik ki
 Only the pages of this report block; default all report pages	Csak ennek a kimutatásblokknak az oldalai; alapértelmezés: az összes kimutatásoldal
 Only the projects that match these search terms	Csak az ezeknek a keresési kifejezéseknek megfelelő projektek
-Only this block	Csak ez a blokk
 Only this device	Csak ez a készülék
 Only this further variant (default: the whole macro)	Csak ez a további változat (alapértelmezés: a teljes makró)
 Only those whose file changed since it was read (default: false)	Csak azok, amelyek fájlja a beolvasás óta megváltozott (alapértelmezés: false)
@@ -263,9 +252,6 @@ Replace the project parts by their newer server versions	A projektalkatrészek l
 Replacement text	Csereszöveg
 Replaces the content of the macro boxes whose macro changed in a macro library file	Lecseréli azoknak a makródobozoknak a tartalmát, amelyek makrója megváltozott egy makrókönyvtár-fájlban
 Replaces the pages generated before by the page macros of the rules whose condition holds	A korábban generált oldalakat azon szabályok oldalmakróira cseréli, amelyek feltétele teljesül
-Report scheme; empty: the form of the report	Kimutatásséma; üres: a kimutatás űrlapja
-Report the scheme belongs to	A kimutatás, amelyhez a séma tartozik
-Report, e.g. terminal_diagram, terminal_lineup, cable_connections (required for a new block)	Kimutatás, pl. terminal_diagram, terminal_lineup, cable_connections (új blokkhoz kötelező)
 Return all part data instead of a summary	Az összes alkatrészadat visszaadása összefoglaló helyett
 Revision of the change; returns the part as it was	A módosítás revíziója; az alkatrészt az akkori állapotában adja vissza
 Rights separated by commas: read, edit_parts, delete_parts, edit_catalogs, administer	Jogosultságok vesszővel elválasztva: read, edit_parts, delete_parts, edit_catalogs, administer
@@ -306,7 +292,7 @@ Subproject file to write (.oec)	Írandó alprojektfájl (.oec)
 Take the changes over (otherwise only a preview)	A változások átvétele (különben csak előnézet)
 Take the rights of the role away instead	Ehelyett a szerepkör jogosultságainak visszavonása
 Takes pages out as a subproject file; they stay locked here until the subproject is inserted again	Oldalakat emel ki alprojektfájlként; ezek itt zárolva maradnak, amíg az alprojektet vissza nem illesztik
-Takes the checks switched off and the message levels of a check scheme file	Átveszi egy ellenőrzésiséma-fájl kikapcsolt ellenőrzéseit és üzenetszintjeit
+Takes the checks switched off and the message levels of a check scheme file into a check scheme of the project, which the project then uses	Átveszi egy ellenőrzésiséma-fájl kikapcsolt ellenőrzéseit és üzenetszintjeit a projekt egy ellenőrzési sémájába, amelyet a projekt ezután használ
 Takes the settings a settings scheme file carries	Átveszi egy beállításséma-fájl beállításait
 Target folder id (root for the top folder); default the folder the project was opened from	A célmappa azonosítója (root a legfelső mappához); alapértelmezés: az a mappa, amelyből a projektet megnyitották
 Technical data that must match, e.g. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}	Műszaki adatok, amelyeknek egyezniük kell, pl. {\"Voltage\": \"24 V DC\", \"Poles\": \"3\"}
@@ -327,6 +313,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	A t�
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Ez a projekt abból az időből való, amikor a szövegméretek még nem a nagybetűk magasságai voltak (ISO 3098): szövegei kb. 11 %-kal nagyobban nyomtatódnak. Az upgrade_text_heights --mode scale megtartja a nyomtatott magasságukat, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lerövidíti az alkatrészszerver összes alkatrészének előzményeit, eltávolítja a már nem használt fájlokat, és tömöríti az adatbázist (csak rendszergazdák)
 Unknown command: {}. Run openecraft-cli help for a list.	Ismeretlen parancs: {}. A listát az openecraft-cli help parancs jeleníti meg.
 Unknown example {}: see list_examples	Ismeretlen példa: {}; lásd list_examples

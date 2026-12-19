@@ -36,6 +36,29 @@ fn a_spline_is_written_as_cubic_curves() {
     assert!(!paths[0].contains("fill=\"none\""), "{paths:?}");
 }
 
+#[test]
+fn arrow_heads_are_written_as_polygons_beside_the_line() {
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, a: p(20.0, 20.0), b: p(60.0, 20.0), start_arrow: LineEnd::Open, end_arrow: LineEnd::Filled, ..Default::default() });
+    let svg = page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0);
+    assert!(svg.contains("<polyline points=\"22.50,19.17 20.00,20.00 22.50,20.83\" fill=\"none\""), "{svg}");
+    let filled: Vec<&str> = svg.lines().filter(|l| l.starts_with("<polygon points=\"57.50,20.83 60.00,20.00 57.50,19.17\"")).collect();
+    assert_eq!(filled.len(), 2, "the fill and the outline: {svg}");
+    assert!(svg.contains("<line x1=\"20.00\" y1=\"20.00\" x2=\"57.50\" y2=\"20.00\""), "{svg}");
+}
+
+#[test]
+fn a_line_type_of_the_table_is_written_as_its_strokes() {
+    let mut prj = Project::default();
+    prj.line_types.push(crate::graphics::LineTypeDef { name: "Long".into(), pattern: vec![3.0, -1.0], ..Default::default() });
+    let id = prj.new_id();
+    prj.pages[0].graphics_mut().shapes_mut().push(Shape { id, a: p(20.0, 20.0), b: p(60.0, 20.0), line_type: "Long".into(), dashed: true, ..Default::default() });
+    let svg = page_svg_with(&prj, &crate::analysis::Analysis::build(&prj), 0);
+    assert!(svg.contains("<polyline points=\"20.00,20.00 23.00,20.00\""), "{svg}");
+    assert!(svg.contains("<polyline points=\"56.00,20.00 59.00,20.00\""), "{svg}");
+}
+
 /// The demo with a note on a layer that is not printed on the page of the main function
 /// of a device whose contacts are on other pages, that page and the symbol of the main function.
 fn page_with_cross_references() -> (Project, usize, u64) {
@@ -118,4 +141,39 @@ fn designations_on_the_preferred_side_are_written_where_the_editor_draws_them() 
         let at = format!("<text x=\"{:.2}\" y=\"{:.2}\"", l.pos.x, l.pos.y + crate::render::SMALL_SIZE * crate::render::baseline(l.v));
         assert!(svg.lines().any(|line| line.starts_with(&at) && line.ends_with(&format!(">{}</text>", l.text))), "{at} {}", l.text);
     }
+}
+
+#[test]
+fn the_builtin_revision_style_draws_the_marks_as_before_byte_for_byte() {
+    use crate::analysis::Analysis;
+    use crate::model::revision_style::RevisionStyle;
+    let mut prj = crate::sample::demo_project();
+    crate::revision::create(&mut prj, "A", "2026-10-20", "NS", "first release", false);
+    let pg = &mut prj.pages[1];
+    pg.symbols[0].function_text = "changed".into();
+    pg.wires.remove(0);
+    pg.texts.push(TextItem { id: 9999, text: "note".into(), pos: p(40.0, 40.0), ..Default::default() });
+    let svg = |prj: &Project| page_svg_with(prj, &Analysis::build(prj), 1);
+    // The project as it was before revision styles: no style, no choice.
+    let before = svg(&prj);
+    let an = Analysis::build(&prj);
+    let unmarked = page_svg_drawn(&prj, &an, 1, &crate::render::Opts { hide_revision_marks: true, ..Default::default() }, &|_| {});
+    assert_ne!(before, unmarked, "the page has revision marks");
+    assert!(before.contains(">B</text>"), "the marks name the next revision");
+    // Styles stored, none chosen; a copy of the built-in style chosen by its ID, after a save and a reload.
+    let was = prj.clone();
+    prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), ..RevisionStyle::default() });
+    prj.revision_marking.styles.push(RevisionStyle { name: "Copy".into(), ..RevisionStyle::builtin() });
+    prj.sync_library_ids(&was);
+    assert_eq!(svg(&prj), before);
+    let id = prj.library_id("revision_style", "Copy");
+    prj.choose_revision_style(&id).unwrap();
+    let read = crate::storage::join(&crate::storage::split(&prj).unwrap()).unwrap().0;
+    assert_eq!(read.revision_marking.style, id);
+    assert_eq!(*read.revision_style(), RevisionStyle { name: "Copy".into(), ..RevisionStyle::builtin() });
+    assert_eq!(svg(&read), before);
+    // The built-in style chosen again.
+    prj.choose_revision_style("").unwrap();
+    assert_eq!(*prj.revision_style(), RevisionStyle::builtin());
+    assert_eq!(svg(&prj), before);
 }

@@ -44,6 +44,8 @@ fn drawing_commands_make_only_typed_ops() {
     go(&mut prj, "add_corner", json!({"page": pg, "x": 220, "y": 30}));
     go(&mut prj, "add_crossing", json!({"page": pg, "x": 240, "y": 40}));
     go(&mut prj, "add_bridge", json!({"page": pg, "x": 260, "y": 50}));
+    go(&mut prj, "set_point_property", json!({"page": pg, "id": sym, "point": "A1", "attribute": "direction", "value": "in"}));
+    go(&mut prj, "reset_point_property", json!({"page": pg, "id": sym, "point": "A1", "attribute": "direction"}));
     go(&mut prj, "delete_items", json!({"page": pg, "ids": [text]}));
 }
 
@@ -718,6 +720,61 @@ fn texts_with_style_placeholders_and_links() {
     assert!(item.path_function && item.link == "https://example.org" && item.width == 40.0);
     assert_eq!(run(&mut s, "update_text", json!({ "page": "1", "id": 999 })).unwrap_err(), "No text with id 999");
 }
+
+#[test]
+fn arrow_heads_are_set_at_the_ends_of_open_shapes() {
+    let mut s = new_session();
+    let page = &mut s.project_mut().unwrap().pages[0];
+    let line = Shape { id: 9001, b: p(40.0, 0.0), ..Default::default() };
+    let rect = Shape { id: 9002, kind: ShapeKind::Rect, b: p(40.0, 20.0), ..Default::default() };
+    page.graphics_mut().shapes_mut().extend([line, rect]);
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "end": "Filled" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("none"), Some("filled")));
+    let r = run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "open" })).unwrap();
+    assert_eq!((r["start"].as_str(), r["end"].as_str()), (Some("open"), Some("filled")));
+    let shape = |s: &crate::builtin::testing::Session| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == 9001).cloned().unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::Open, LineEnd::Filled));
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "barbed" })).unwrap_err().contains("barbed"));
+    assert_eq!(shape(&s).start_arrow, LineEnd::Open, "a refused call changes nothing");
+    assert!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9002, "end": "open" })).is_err());
+    assert_eq!(run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 999, "end": "open" })).unwrap_err(), "No shape with id 999");
+    run(&mut s, "set_shape_arrows", json!({ "page": "1", "id": 9001, "start": "none", "end": "none" })).unwrap();
+    assert_eq!((shape(&s).start_arrow, shape(&s).end_arrow), (LineEnd::None, LineEnd::None));
+}
+#[test]
+fn the_segment_table_of_a_shape_is_read_and_typed() {
+    let mut s = new_session();
+    let page = &mut s.project_mut().unwrap().pages[0];
+    let poly = Shape { id: 9001, kind: ShapeKind::Polyline, pts: vec![p(10.0, 10.0), p(40.0, 10.0), p(40.0, 30.0)], ..Default::default() };
+    let arc = Shape { id: 9002, kind: ShapeKind::Arc, a: p(100.0, 100.0), b: p(110.0, 100.0), sweep: 90.0, ..Default::default() };
+    let rect = Shape { id: 9003, kind: ShapeKind::Rect, a: p(200.0, 100.0), b: p(240.0, 120.0), ..Default::default() };
+    page.graphics_mut().shapes_mut().extend([poly, arc, rect]);
+    let t = run(&mut s, "get_shape_segments", json!({ "page": "1", "id": 9001 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 3);
+    assert_eq!((t["segments"][1]["length"].as_f64(), t["segments"][1]["angle"].as_f64()), (Some(20.0), Some(270.0)));
+    let t = run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9001, "segment": 1, "length": 20, "angle": 90 })).unwrap();
+    assert_eq!((t["points"][1]["x"].as_f64(), t["points"][1]["y"].as_f64()), (Some(10.0), Some(-10.0)));
+    let t = run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9001, "point": 3, "x": 50, "y": 50 })).unwrap();
+    assert_eq!(t["points"][2]["x"].as_f64(), Some(50.0));
+    let t = run(&mut s, "insert_shape_point", json!({ "page": "1", "id": 9001, "segment": 1 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 4);
+    let t = run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 2 })).unwrap();
+    assert_eq!(t["points"].as_array().unwrap().len(), 3);
+    assert_eq!(run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9001, "point": 4, "x": 0, "y": 0 })).unwrap_err(), "No point 4 (1 to 3)");
+    assert_eq!(run(&mut s, "insert_shape_point", json!({ "page": "1", "id": 9001, "segment": 0 })).unwrap_err(), "No segment 0 (1 to 2)");
+    run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 1 })).unwrap();
+    assert!(run(&mut s, "remove_shape_point", json!({ "page": "1", "id": 9001, "point": 1 })).is_err(), "two points stay");
+    // Arcs take their angles.
+    let t = run(&mut s, "set_arc_angles", json!({ "page": "1", "id": 9002, "start": 90, "end": 180 })).unwrap();
+    assert_eq!((t["start_angle"].as_f64(), t["end_angle"].as_f64(), t["sweep"].as_f64()), (Some(90.0), Some(180.0), Some(90.0)));
+    assert!(run(&mut s, "set_arc_angles", json!({ "page": "1", "id": 9001, "start": 0 })).is_err());
+    // The sides of a rectangle follow its corners.
+    assert!(run(&mut s, "set_shape_segment", json!({ "page": "1", "id": 9003, "segment": 1, "length": 10 })).is_err());
+    let t = run(&mut s, "set_shape_point", json!({ "page": "1", "id": 9003, "point": 1, "x": 0, "y": 0 })).unwrap();
+    assert_eq!((t["points"][1]["x"].as_f64(), t["points"][1]["y"].as_f64()), (Some(-20.0), Some(-10.0)));
+    assert_eq!(run(&mut s, "get_shape_segments", json!({ "page": "1", "id": 999 })).unwrap_err(), "No shape with id 999");
+}
+
 
 #[test]
 fn align_distribute_and_copy() {
@@ -1768,6 +1825,42 @@ fn the_layer_commands_answer_with_the_layers_only_items_use() {
     assert_eq!(out["layers"], json!(["A", "C", "Notes"]));
     let out = crate::builtin::testing::run(&mut s, "move_layer", json!({ "layer": "Notes", "before": "A" })).unwrap();
     assert_eq!(out["layers"], json!(["Notes", "A", "C"]));
+}
+
+#[test]
+fn line_types_are_defined_and_set_on_shapes_and_layers() {
+    let mut s = new_session();
+    let r = run(&mut s, "list_line_types", json!({})).unwrap();
+    let names: Vec<&str> = r["line_types"].as_array().unwrap().iter().filter_map(|t| t["name"].as_str()).collect();
+    assert_eq!(names, ["solid", "dashed", "dash_dot", "dotted", "dash_dot_dot"]);
+    let r = run(&mut s, "set_line_type", json!({ "name": "Phantom", "pattern": "10 -2 2 -2", "color_index": 5, "projection": "Continuous" })).unwrap();
+    assert_eq!((r["pattern"].as_str(), r["length"].as_f64(), r["color_index"].as_u64(), r["projection"].as_str()), (Some("10 -2 2 -2"), Some(16.0), Some(5), Some("continuous")));
+    run(&mut s, "set_line_type", json!({ "name": "Phantom", "length": 8 })).unwrap();
+    let t = s.project().unwrap().line_types[0].clone();
+    assert_eq!((t.length, t.pattern.len(), t.color_index), (8.0, 4, 5), "only the given values change");
+    assert!(run(&mut s, "set_line_type", json!({ "name": "dashed" })).unwrap_err().contains("built in"));
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "pattern": "1 y" })).is_err());
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "color_index": 300 })).is_err());
+    assert!(run(&mut s, "set_line_type", json!({ "name": "X", "projection": "sideways" })).is_err());
+
+    s.project_mut().unwrap().pages[0].graphics_mut().shapes_mut().push(Shape { id: 9001, b: p(40.0, 0.0), ..Default::default() });
+    let r = run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "line_type": "Phantom", "pattern_length": 20 })).unwrap();
+    assert_eq!((r["line_type"].as_str(), r["pattern_length"].as_f64()), (Some("Phantom"), Some(20.0)));
+    let shape = |s: &crate::builtin::testing::Session| s.project().unwrap().pages[0].graphics().shapes().iter().find(|x| x.id == 9001).cloned().unwrap();
+    assert!(shape(&s).dashed, "dashed for older versions");
+    assert!(run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "line_type": "Nope" })).unwrap_err().contains("Nope"));
+    assert!(run(&mut s, "set_shape_line_type", json!({ "page": "1", "id": 9001, "pattern_length": -1 })).is_err());
+    assert_eq!(shape(&s).line_type, "Phantom", "a refused call changes nothing");
+
+    s.project_mut().unwrap().layers.push(graphics::Layer::new("Hidden"));
+    let r = run(&mut s, "set_layer_line_type", json!({ "layer": "Hidden", "line_type": "Phantom" })).unwrap();
+    assert_eq!(r["line_type"].as_str(), Some("Phantom"));
+    assert!(run(&mut s, "set_layer_line_type", json!({ "layer": "Nowhere", "line_type": "dashed" })).is_err());
+
+    let r = run(&mut s, "remove_line_type", json!({ "name": "Phantom" })).unwrap();
+    assert_eq!(r["users"].as_u64(), Some(2));
+    assert!(shape(&s).line_type.is_empty() && shape(&s).dashed);
+    assert!(s.project().unwrap().layers[0].line_type_name.is_empty());
 }
 
 #[test]
@@ -2869,6 +2962,36 @@ fn polylines_and_polygons_become_splines_by_an_option() {
         let e = pl.run(pl.command(cmd).unwrap(), &mut p, args.as_object().unwrap()).unwrap_err();
         assert!(e.contains(text), "{args}: {e}");
     }
+}
+
+/// The done-when of roadmap 2.43: a connection point keeps its id and its logic attributes
+/// when its symbol is replaced; the points the new symbol lacks are reported.
+#[test]
+fn connection_points_keep_their_ids_and_attributes_through_symbol_changes() {
+    let mut s = new_session();
+    let coil = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1" })).unwrap();
+    let id = coil["id"].clone();
+    let set = run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "A2", "attribute": "direction", "value": "out" })).unwrap();
+    assert_eq!((&set["id"], &set["value"]), (&json!(2), &json!("out")));
+    run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "#1", "attribute": "description", "value": "Coil +" })).unwrap();
+    assert!(run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "A2", "attribute": "type", "value": "fluid" })).is_err());
+    assert!(run(&mut s, "set_point_property", json!({ "page": "1", "id": id, "point": "B7", "attribute": "direction", "value": "in" })).is_err());
+
+    let point = |s: &mut Session, pin: usize| run(s, "list_points", json!({ "page": "1", "id": id })).unwrap()["points"][pin].clone();
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "no" })).unwrap();
+    let (a1, a2) = (point(&mut s, 0), point(&mut s, 1));
+    assert_eq!((&a1["id"], &a1["designation"], &a1["description"]), (&json!(1), &json!("A1"), &json!("Coil +")));
+    assert_eq!((&a2["id"], &a2["designation"], &a2["direction"], &a2["type"]), (&json!(2), &json!("A2"), &json!("out"), &json!("electrical")));
+
+    let fewer = run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "plc_in" })).unwrap();
+    assert_eq!(fewer["dropped_points"], json!([{ "id": 2, "designation": "A2" }]));
+    assert_eq!(point(&mut s, 0)["description"], "Coil +");
+    run(&mut s, "update_symbol", json!({ "page": "1", "id": id, "symbol": "coil" })).unwrap();
+    let again = point(&mut s, 1);
+    assert_eq!((&again["id"], &again["direction"]), (&json!(3), &json!("")), "a new point, not the dropped one");
+
+    run(&mut s, "reset_point_property", json!({ "page": "1", "id": id, "point": "A1", "attribute": "description" })).unwrap();
+    assert_eq!(point(&mut s, 0)["set"], json!([]));
 }
 
 #[test]

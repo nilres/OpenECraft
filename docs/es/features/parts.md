@@ -141,6 +141,14 @@ una sala.
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que
   proporcionan los artículos, artículos que faltan en el proyecto).
+- **Selección de dispositivo en la línea de comandos / MCP:** `select_part` hace de un
+  artículo el artículo principal de un dispositivo y asigna sus plantillas de función a
+  las funciones colocadas: una función conserva la plantilla de sus designaciones de
+  puntos de conexión, las demás toman la siguiente plantilla de su tipo y sus
+  designaciones. Lista las plantillas que quedan libres (funciones de reserva por
+  colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
+  artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
+  designaciones propias reemplaza aparecen con las designaciones que tenían.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

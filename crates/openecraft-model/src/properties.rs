@@ -11,6 +11,7 @@
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::functions::{self, FunctionDef};
 use crate::model::*;
+use crate::model::page_types::DeviceScope;
 use crate::symbols::{Func, SymbolDef};
 use std::collections::{BTreeMap, HashMap};
 use std::sync::OnceLock;
@@ -829,6 +830,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
+        f.settle_kind(&prj.symbol_table());
         // Pairs written right are normalised; others stay as written, marked where shown.
         if let Ok(t) = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)) {
             f.through = t;
@@ -1081,7 +1083,7 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
-    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core): its kind and its index among the rows of one
+    /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
 }
@@ -1105,6 +1107,18 @@ pub enum DerivedKind {
     ConnectionPoint,
     /// A connection on a core of a cable, or a core without one.
     CableCore,
+    /// A terminal strip.
+    TerminalStrip,
+    /// An element of a terminal strip on the rail: a terminal, a spare terminal, an end bracket or an end plate.
+    StripElement,
+    /// A wire, cable or tube routed in 3D.
+    Route,
+    /// A bundle of the 3D routing.
+    Bundle,
+    /// A field cable planned through the route network.
+    FieldCable,
+    /// A bonding conductor or a bonding point.
+    Bonding,
 }
 
 impl DerivedKind {
@@ -1122,6 +1136,12 @@ impl DerivedKind {
             DerivedKind::PlugPin => "plug_pin",
             DerivedKind::ConnectionPoint => "connection_point",
             DerivedKind::CableCore => "cable_core",
+            DerivedKind::TerminalStrip => "terminal_strip",
+            DerivedKind::StripElement => "strip_element",
+            DerivedKind::Route => "route",
+            DerivedKind::Bundle => "bundle",
+            DerivedKind::FieldCable => "field_cable",
+            DerivedKind::Bonding => "bonding",
         }
     }
 
@@ -1136,7 +1156,7 @@ impl DerivedKind {
             ],
             DerivedKind::Hose => &[
                 "number", "from", "to", "medium", "medium_code", "size", "color", "length", "page", "routed", "cut_length", "type", "kind", "part", "fitting_from",
-                "fitting_to", "pressure", "bends",
+                "fitting_to", "pressure", "bends", "length_text",
             ],
             DerivedKind::Tubing => &["type", "kind", "size", "medium", "medium_code", "part", "pieces", "length", "length_text", "bends", "fittings"],
             DerivedKind::Loop => &["name", "description", "functions", "variable", "range", "devices", "status", "status_code", "variable_code", "defined", "missing"],
@@ -1151,6 +1171,17 @@ impl DerivedKind {
             DerivedKind::CableCore => &[
                 "cable", "type", "length", "length_text", "source", "core", "target", "number", "potential", "cross_section", "reserve",
             ],
+            DerivedKind::TerminalStrip => &["strip", "description", "enclosure", "terminals", "spares", "connected", "jumpers", "length", "length_text", "parts", "pages"],
+            DerivedKind::StripElement => &["strip", "number", "element", "kind", "designation", "jumper", "part", "width", "width_text", "start", "end", "place"],
+            DerivedKind::Route => &[
+                "kind", "designation", "from", "to", "class", "enclosures", "length", "cut_length", "free_air", "length_text", "cut_length_text", "free_air_text",
+                "bundles", "routed", "status",
+            ],
+            DerivedKind::Bundle => &["name", "items", "diameter", "diameter_text", "length", "length_text", "classes", "branches", "cable_ties", "contents"],
+            DerivedKind::FieldCable => &[
+                "cable", "from", "to", "class", "route", "network", "length", "cut_length", "network_text", "length_text", "cut_length_text", "routed", "status",
+            ],
+            DerivedKind::Bonding => &["from", "to", "kind", "cross_section", "length", "length_text", "part", "point", "bonded", "state"],
         }
     }
 
@@ -1192,6 +1223,12 @@ impl Object {
             Object::Derived(DerivedKind::PlugPin, i) => tr_fmt!("Plug pin {}", i + 1),
             Object::Derived(DerivedKind::ConnectionPoint, i) => tr_fmt!("Connection point {}", i + 1),
             Object::Derived(DerivedKind::CableCore, i) => tr_fmt!("Core {}", i + 1),
+            Object::Derived(DerivedKind::TerminalStrip, i) => tr_fmt!("Terminal strip {}", i + 1),
+            Object::Derived(DerivedKind::StripElement, i) => tr_fmt!("Strip element {}", i + 1),
+            Object::Derived(DerivedKind::Route, i) => tr_fmt!("Route {}", i + 1),
+            Object::Derived(DerivedKind::Bundle, i) => tr_fmt!("Bundle {}", i + 1),
+            Object::Derived(DerivedKind::FieldCable, i) => tr_fmt!("Field cable {}", i + 1),
+            Object::Derived(DerivedKind::Bonding, i) => tr_fmt!("Bonding {}", i + 1),
         }
     }
 
@@ -2183,11 +2220,16 @@ pub enum DeviceRole {
     Box,
 }
 
-/// The role of a symbol on a page of `kind`; none without a device tag, for a symbol that is no function of a
-/// device, and on a page that does not count: only schematic pages and the overview symbols of overview pages do.
-pub fn device_role(kind: PageKind, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
+/// The role of a symbol on a page of which the devices have `scope` ([`Project::device_scope`]); none without a device
+/// tag, for a symbol that is no function of a device, and for one its page does not count.
+pub fn device_role(scope: DeviceScope, def: &SymbolDef, s: &SymbolInst) -> Option<DeviceRole> {
     let func = s.func(def);
-    if s.tag.is_empty() || !matches!(kind, PageKind::Schematic | PageKind::Overview) || (kind == PageKind::Overview && func != Func::Overview) {
+    let counts = match scope {
+        DeviceScope::Functions => true,
+        DeviceScope::Overviews => func == Func::Overview,
+        DeviceScope::Nothing => false,
+    };
+    if s.tag.is_empty() || !counts {
         return None;
     }
     Some(match func {
@@ -2232,7 +2274,7 @@ fn listed_functions<'a>(prj: &Project, symbols: &[(usize, &'a SymbolInst)]) -> V
     let mut v: Vec<(u8, usize, &'a SymbolInst)> = Vec::new();
     for &(pi, s) in symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
-        let rank = match device_role(prj.pages[pi].kind, &def, s) {
+        let rank = match device_role(prj.device_scope(&prj.pages[pi]), &def, s) {
             Some(DeviceRole::Main) => 0,
             Some(DeviceRole::Plc | DeviceRole::Other) => 1,
             Some(DeviceRole::Aux) => 2,

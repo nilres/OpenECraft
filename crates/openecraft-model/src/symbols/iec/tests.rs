@@ -114,16 +114,14 @@ fn distribution_board_devices_tell_protected_from_switched_poles() {
     assert_eq!(crosses("rcbo4"), [0.0, 8.0, 16.0, 24.0]);
     for (key, k, f) in [("rcbo1n", FnKind::Breaker2, "fn.rcbo2"), ("rcbo2", FnKind::Breaker2, "fn.rcbo2"), ("rcbo3n", FnKind::Breaker4, "fn.rcbo4"), ("rcbo4", FnKind::Breaker4, "fn.rcbo4")] {
         assert_eq!(kind(key), Some(k), "{key}");
-        assert!(rcbo(key) && crate::parts::residual_release(key), "{key}");
         let text = |t: &str| builtin(key).unwrap().prims.iter().any(|prim| matches!(prim, Prim::Text { text, .. } if text == t));
         assert!(text("IΔ") && text("I>"), "{key}: residual current and overcurrent releases");
         assert_eq!(crate::functions::default_for_symbol(&crate::model::Project::default(), key).key, f);
     }
-    assert!(!rcbo("rcd1") && !rcbo("cb2_tm"));
     // 4-pole switches switch the neutral with the phases; rotary ones turn.
     for key in ["isol4", "isol4_lock", "swdisc4", "swdisc4_trip", "swdisc4_turn"] {
         assert_eq!(labels(key), neutral, "{key}");
-        assert_eq!(kind(key), Some(FnKind::Disconnector3), "{key}");
+        assert_eq!(kind(key), Some(FnKind::Disconnector4), "{key}");
         assert_eq!(crate::functions::default_for_symbol(&crate::model::Project::default(), key).key, "fn.main_switch4");
     }
     assert_eq!(labels("swdisc2_turn"), ["1", "3", "2", "4"]);

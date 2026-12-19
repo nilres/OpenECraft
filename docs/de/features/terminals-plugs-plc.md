@@ -53,9 +53,13 @@ und eine Etage in der Projektdatei, die nicht 1 bis 9 ist (sie gilt wie 0 als ke
 Etage; eine, die keine ganze Zahl bis 255 ist, fällt beim Speichern weg).
 Eine Brücke gehört zum Schlüssel einer Klemme und überbrückt genau die Klemmen ihrer
 Schlüssel, auch auf einer Etage über mehrere Blöcke; sie folgt ihrer Klemme auf eine
-andere Etage, es sei denn, ein anderes Symbol behält den alten Schlüssel. Im Fenster
-Klemmenleisten und im Feld *Klemmenetage* bekommt eine Bezeichnung mit Etagen an ihren
-Symbolen die neue Etage am Symbol, jede andere wie bisher durch die Leiste. Umnummerieren
+andere Etage, es sei denn, ein anderes Symbol behält den alten Schlüssel. Im Fenster Klemmenleisten und im Feld *Klemmenetage* bekommt eine Klemme, deren
+Bezeichnung auch eine andere Klemme des Schaltplans hat, die neue Etage an ihrem eigenen
+Symbol, sodass als `3`, `3`, `3` platzierte Klemmen eine nach der anderen die Etagen
+eines Blocks werden (eine weitere Platzierung einer Klemme ist dieselbe Klemme); eine
+Bezeichnung mit Etagen an ihren Symbolen bekommt sie am Symbol der Zeile, jede andere wie
+bisher durch die Leiste. Eine Bezeichnung, die ihre Etage von der Leiste hat, behält sie
+dort: Etage 1 nimmt sie zuerst zurück. Umnummerieren
 und Kopieren eines Blocks halten seine Etagen unter einer Nummer, und die Revisionsliste
 nennt eine geänderte Etage. Eine im Aufbauplan als Ganzes platzierte Leiste nimmt die
 Länge ihrer Blöcke an nach einer Änderung der Etage (`set_terminal`, `set_properties`, `place_symbol`,
@@ -119,7 +123,9 @@ Kennzeichen = Stecker (`-X10`),
 Bezeichnung = Pin. Stift und Buchse derselben Bezeichnung sind gesteckt: Das
 Potenzial geht hindurch, die beiden Seiten sind getrennte Verbindungen
 (Verbindungsnummern,
-Kabel). Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
+Kabel). Ein Stecker kann mit einem Gegenstecker anderer Kennzeichnung gekoppelt werden (`couple_plugs`, `uncouple_plugs`; `get_plug`
+nennt den Gegenstecker): Ihre Pins derselben Bezeichnung sind ebenso gesteckt, und die Prüfung meldet einen Gegenstecker,
+der kein Stecker ist, fehlt oder nicht zurück gekoppelt ist. Pins werden beim Platzieren je Stecker nummeriert; das Steckerfenster und der
 Bericht *Steckerplan* listen die Pins in Steckerreihenfolge (`move_plug_pin`, `sort_plug_pins`; ein neuer Pin kommt nach seiner Bezeichnung an seinen Platz) mit der Buchsenseite, der
 Stiftseite und
 dem Potenzial; Artikel mit Funktionen `Plug pin` geben die Pinzahl vor (unbenutzte Pins

@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::store::ProjectStore;
 // uses of the module
 
 /// The editor with the demo project open on its second page.
@@ -55,7 +56,7 @@ fn opening_a_newer_project_keeps_the_open_one() {
     let (mut app, ctx) = app();
     app.session.file_name = Some("open.oec".into());
     let prj = openecraft_core::sample::demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {NEWEST_FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {},", NEWEST_FORMAT.number()), &format!("\"format\": {},", (NEWEST_FORMAT + 1).number()), 1);
     // A project file, and a folder picked in the browser.
     let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
         .map(|(name, content)| {
@@ -257,6 +258,8 @@ fn a_project_file_or_folder_dropped_onto_the_window_opens() {
     // A dropped folder opens the project folder in it.
     app.open_dropped(&ctx, vec![dropped(dir.join("folder"))], None);
     app.poll_loaded(&ctx);
+    assert!(app.reading.is_some(), "a project folder is read beside the window");
+    app.finish_reading(&ctx);
     assert_eq!(app.session.prj.info.name, "Dropped folder");
     assert_eq!(app.session.file_name.as_deref(), Some(manifest.display().to_string().as_str()));
 
@@ -765,6 +768,71 @@ fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure
     assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
 
+#[test]
+fn a_folder_opened_in_a_project_window_replaces_that_project_after_the_read() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-open-window-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Opened folder".into();
+    let manifest = dir.join("folder").join("Opened.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    app.session.prj.test_edit().info.company = "Unsaved in the main window".into();
+    app.session.commit(true);
+    let main = app.session.prj.info.name.clone();
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    app.bring_to_front(n);
+    // File › Open in the window of the second project, which has no unsaved changes.
+    let loaded = Loaded { purpose: Purpose::Project, name: manifest.display().to_string(), bytes: Vec::new(), folder: None, handle: None };
+    app.file_loaded(&ctx, loaded);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // The main window comes to the front while the folder is read.
+    app.bring_to_front(MAIN);
+    app.finish_reading(&ctx);
+    assert_eq!(app.current, n);
+    assert_eq!(app.project_label(n), "Opened folder");
+    assert_eq!(app.project_label(MAIN), format!("{main} *"));
+    app.bring_to_front(MAIN);
+    assert_eq!(app.session.prj.info.company, "Unsaved in the main window", "the main project keeps its changes");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_project_dropped_while_a_folder_is_read_opens_after_it() {
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-reading-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.info.name = "Read folder".into();
+    let manifest = dir.join("folder").join("Read.oecproj");
+    openecraft_core::store::ProjectFolderStore::create(&manifest, &prj).unwrap();
+    prj.info.name = "Dropped later".into();
+    let file = dir.join("later.oec");
+    std::fs::write(&file, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.take_opens(&ctx, vec![dropped(dir.join("folder"))]);
+    assert!(app.reading.is_some(), "the folder is read beside the window");
+    // A project dropped meanwhile waits: the read must not replace it afterwards.
+    let before = app.session.prj.info.name.clone();
+    app.take_opens(&ctx, vec![dropped(file.clone())]);
+    assert_eq!(app.session.prj.info.name, before);
+    assert!(app.reading.is_some());
+    app.finish_reading(&ctx);
+    assert_eq!(app.session.prj.info.name, "Read folder");
+    // The last choice wins.
+    app.take_opens(&ctx, Vec::new());
+    assert_eq!(app.session.prj.info.name, "Dropped later");
+    assert_eq!(app.session.file_name.as_deref(), Some(file.display().to_string().as_str()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// The editor with a project folder on a file system of its own (the browser's private one,
 /// here in memory), as a folder kept in the browser is opened.
 fn app_on_own_file_system() -> (App, egui::Context, openecraft_core::fsys::Fs) {
@@ -892,4 +960,25 @@ fn saving_in_the_newest_format_asks_and_keeps_the_original() {
     app.save(&ctx, false);
     assert!(app.raised.is_empty());
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// Discard changes takes those that wait for the newest file format out of the journal of the
+/// folder: the next open does not replay them.
+#[test]
+fn discard_changes_takes_them_out_of_the_journal() {
+    use openecraft_core::model::{Project, SymbolInst};
+    use openecraft_core::store::{journal, ProjectFolderStore};
+    let (mut app, ctx) = app();
+    let fs: openecraft_core::fsys::Fs = openecraft_core::fsys::MemoryFs::shared();
+    let manifest = std::path::PathBuf::from("/projects/plant/plant.oecproj");
+    ProjectFolderStore::create_in(&fs, &manifest, &Project::default()).unwrap();
+    let project = ProjectFolderStore::open_in(&fs, &manifest).unwrap().load().unwrap().project;
+    app.replace_project_in(Some(fs.clone()), false, project, Some(manifest.display().to_string()));
+    app.session.prj.test_edit().pages[0].symbols.extend([false, true].map(|auxiliary| SymbolInst { id: 900_001 + u64::from(auxiliary), sym: "coil".into(), tag: "-K1".into(), auxiliary, ..Default::default() }));
+    app.session.commit(true);
+    let segments = || journal::segments(&*fs, manifest.parent().unwrap()).unwrap().segments.len();
+    app.request_replace(&ctx, crate::app::Replace::Project(Box::new(Project::new_default()), None));
+    assert!(app.discard.pending().is_some() && segments() == 1);
+    app.discard_changes(&ctx, false);
+    assert!(app.discard.pending().is_none() && segments() == 0);
 }

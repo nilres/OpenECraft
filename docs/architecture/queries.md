@@ -72,7 +72,7 @@ Navigators, filters, tree views and property overviews are one stored item, the 
 | --- | --- |
 | Root kind | The kind of object listed: pages, devices, functions, terminals, connections, parts and so on |
 | Filter | A format expression over the root object, or a reference to a `schemes/filters` item. The editor shows it as lines of criteria (property, operator, value, active, negated, language), joined by AND with an OR line starting an alternative ([E-23-052](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)); lines and expression are the same parsed tree |
-| Grouping | Ordered levels, each a format that gives the group key and a block format for the group node; a leaf format per object type ([E-23-063](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)). No levels is a list view |
+| Grouping | Ordered levels, each a built-in key (`structure`, nested by the identifiers of the structure, or `type`, the type designation), which runs no format, or a format that gives the group key, and a block format for the group node; a leaf format per object type ([E-23-063](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)). No levels is a list view |
 | Sort | Formats with direction, per level |
 | Columns | A format and a width each, in order; the property configuration scheme of the property overview is a view with columns only ([E-23-070](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)) |
 | Quick inputs | Named parameters of the filter that the pane shows as input boxes; several may be used at once ([E-23-130](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/23-ui.md)) |
@@ -85,6 +85,14 @@ Navigators, filters, tree views and property overviews are one stored item, the 
   expands lazily: only the groups on screen are built, so a project of 5,000 pages opens a tree in the time of one
   level. Filters run on indexes where the criterion is a plain property comparison, otherwise on the objects in view
   order, visible first.
+- **Deltas.** A session keeps the rows of each view asked for and brings them up to date only when it is asked
+  again, so a view no pane shows costs nothing (`Session::view`). The device index patches its merge with the pages
+  that changed and names the tags whose entries differ (`IndexDb::changed_tags`; another list of pages or other
+  symbols merge in full, as `Loc::page` is a position); a change set names the rows of the device table by the hash
+  of their tag (`Input::Device`, beside `Area("devices")`). A *local* view, whose levels, filter and inputs read
+  nothing but the device's tag, its row and the parts (`is_local`: the shipped ones), evaluates the rows of those
+  tags only; any other view evaluates all its rows once after a change, until formats record their reads
+  ([plan 2.41](../roadmap/plans/2-41-views.md), PR 9).
 - **Written once.** Names in a view are bound to property IDs, as formats are, so renaming a property does not break
   a stored view.
 

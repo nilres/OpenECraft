@@ -157,7 +157,7 @@ fn files_of_the_formats_one_and_two_convert_on_open() {
         assert_eq!(opened.clients, Clients::default());
         assert!(unique(&opened));
         // Only the format its numbered wires need is written.
-        assert!(opened.to_json().contains(&format!("\"format\": {NEWEST_FORMAT},")));
+        assert!(opened.to_json().contains(&format!("\"format\": {},", NEWEST_FORMAT.number())));
     }
     let (current, conv) = archive::convert(&prj.to_json()).unwrap();
     assert!(!conv.converted() && current == prj);

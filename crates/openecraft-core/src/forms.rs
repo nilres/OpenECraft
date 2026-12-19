@@ -14,7 +14,10 @@ use crate::symbols::Anchor;
 use serde::{Deserialize, Serialize};
 use std::borrow::Cow;
 use std::collections::BTreeMap;
-pub use crate::model::forms::{Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp};
+pub use crate::model::forms::{
+    Aggregate, FilterOp, Form, FormItem, FormLayout, Forms, LevelKey, Picture, ReportColumn, ReportDef, ReportForm, ReportRoot, ReportScheme, ReportSort, RowFilter, Show, SortKey, Stamp, ViewDef, ViewInput,
+    ViewLevel,
+};
 
 /// Size of the title block area (origin at its top left corner).
 pub const AREA_W: f32 = crate::frame::TITLE_W;
@@ -484,7 +487,7 @@ pub fn draw_stamp(d: &mut dyn Draw, prj: &Project, page_i: usize) {
     // Fitted: the longest line along 70 % of the page's diagonal at the angle.
     let (sin, cos) = s.angle.to_radians().sin_cos();
     let reach = (area.width() / cos.abs().max(0.01)).min(area.height() / sin.abs().max(0.01)) * 0.7;
-    let size = if s.size > 0.0 { s.size } else { (reach / (longest * 0.62)).clamp(5.0, 80.0) };
+    let size = if s.size > 0.0 { s.size } else { (reach / (longest * crate::text::LETTER)).clamp(5.0, 80.0) };
     let style = crate::render::TextStyle { angle: s.angle, bold: true, ..crate::render::TextStyle::plain(size, Anchor::Center, VAnchor::Middle) };
     let c = area.center();
     for (i, l) in text.lines().enumerate() {

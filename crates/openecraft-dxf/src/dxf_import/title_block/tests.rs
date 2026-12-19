@@ -94,7 +94,7 @@ fn a_block_becomes_a_title_block() {
     let t = texts(&tb);
     // The label keeps its narrow style and its place, the middle of its line.
     let scale = t.iter().find(|x| x.1 == "SCALE").unwrap();
-    assert!(near(scale.0, p(225.0, 4.25)) && (scale.2 - 1.5 / 0.9).abs() < 1e-4 && scale.4 == 0.8, "{scale:?}");
+    assert!(near(scale.0, p(225.0, 4.25)) && (scale.2 - 1.5).abs() < 1e-4 && scale.4 == 0.8, "{scale:?}");
     // Fields and texts become placeholders, by tag (any case) and by text.
     let title = t.iter().find(|x| x.1 == "{page.description}").unwrap();
     assert!(near(title.0, p(300.0, 25.0)) && title.3 == Anchor::Center && title.4 == 0.8, "{title:?}");

@@ -50,9 +50,13 @@ comprobación notifica una designación con niveles de ambos sitios, un bloque c
 bornes en un nivel y un nivel en el archivo del proyecto que no es de 1 a 9 (cuenta como ningún nivel, igual
 que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente pertenece a la clave de un borne y une exactamente los bornes
 de sus claves, también en un mismo nivel de un bloque a otro; sigue a su borne a otro
-nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de
-bornes y en el campo *Nivel de borne*, una designación con niveles en sus símbolos recibe
-el nuevo nivel en el símbolo, cualquier otra por la regleta, como antes. La renumeración
+nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
+designación tiene también otro borne del esquema recibe el nuevo nivel en su propio
+símbolo, de modo que bornes colocados como `3`, `3`, `3` pasan a ser uno a uno los
+niveles de un bloque (una colocación adicional de un borne es el mismo borne); una
+designación con niveles en sus símbolos lo recibe en el símbolo de la fila, cualquier
+otra por la regleta, como antes. Una designación que toma su nivel de la regleta lo
+conserva allí: el nivel 1 lo quita primero. La renumeración
 y la copia de un bloque mantienen sus niveles bajo un mismo número, y la lista de
 revisiones nombra un nivel cambiado. Una regleta colocada entera en el plano de montaje
 toma la longitud de sus bloques tras un cambio de nivel (`set_terminal`, `set_properties`, `place_symbol`,
@@ -115,7 +119,9 @@ informes y las listas nombran un punto de conexión con designación tras el nú
 hembra (pareja acoplada, dos puntos de conexión), pin macho y hembra (uno cada uno);
 identificador = conector (`-X10`), designación = pin. Los pines macho y hembra de la
 misma designación están acoplados: el potencial pasa a través, los dos lados son
-conexiones distintas (números de hilo, cables). Los pines se numeran por conector al
+conexiones distintas (números de hilo, cables). Un conector puede acoplarse a un conector complementario de otra identificación (`couple_plugs`, `uncouple_plugs`;
+`get_plug` nombra el complementario): sus pines de la misma designación se acoplan igual, y la comprobación notifica un
+complementario que no es un conector, ya no existe o no está acoplado de vuelta. Los pines se numeran por conector al
 colocarlos; la ventana de conectores y el informe *esquema de conectores* listan los
 pines en el orden del conector (`move_plug_pin`, `sort_plug_pins`; un pin nuevo ocupa su lugar según su designación) con el lado hembra, el lado macho y el potencial; los
 artículos con funciones `Plug pin` dan el número de pines (los pines no usados se listan

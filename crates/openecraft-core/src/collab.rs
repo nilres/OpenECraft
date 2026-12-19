@@ -1012,6 +1012,7 @@ fn with_data(out: &mut Project, src: &Project) {
         page_templates,
         page_types,
         layers,
+        line_types,
         default_layers,
         plot_table,
         workflow,
@@ -1026,6 +1027,7 @@ fn with_data(out: &mut Project, src: &Project) {
         model_options,
         integration,
         check_settings,
+        revision_marking,
         protection,
         simulation,
         xref,
@@ -1083,6 +1085,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.page_templates = page_templates.clone();
     out.page_types = page_types.clone();
     out.layers = layers.clone();
+    out.line_types = line_types.clone();
     out.default_layers = default_layers.clone();
     out.plot_table = plot_table.clone();
     out.workflow = workflow.clone();
@@ -1102,6 +1105,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.property_rows = property_rows.clone();
     out.extra = extra.clone();
     out.check_settings = check_settings.clone();
+    out.revision_marking = revision_marking.clone();
     out.protection = protection.clone();
     out.simulation = simulation.clone();
     out.xref = xref.clone();
@@ -1152,6 +1156,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         page_templates,
         page_types,
         layers,
+        line_types,
         default_layers,
         plot_table,
         workflow,
@@ -1166,6 +1171,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         format: _,
         integration,
         check_settings,
+        revision_marking,
         protection,
         simulation,
         xref,
@@ -1222,6 +1228,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *page_templates == b.page_templates
         && *page_types == b.page_types
         && *layers == b.layers
+        && *line_types == b.line_types
         && *default_layers == b.default_layers
         && *plot_table == b.plot_table
         && *workflow == b.workflow
@@ -1238,6 +1245,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *extra == b.extra
         && *standards == b.standards
         && *check_settings == b.check_settings
+        && *revision_marking == b.revision_marking
         && *protection == b.protection
         && *simulation == b.simulation
         && *xref == b.xref

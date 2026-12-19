@@ -228,8 +228,8 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
     // Its sections are of a kind this version cannot read: the format is checked first.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", NEWEST_FORMAT + 1), 1);
-    assert!(text.contains(&format!("\"format\": {},", NEWEST_FORMAT + 1)));
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", (NEWEST_FORMAT + 1).number()), 1);
+    assert!(text.contains(&format!("\"format\": {},", (NEWEST_FORMAT + 1).number())));
     assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();

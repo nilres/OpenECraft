@@ -614,6 +614,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
     c.step("remove_replacement_table", json!({ "name": "colours" }));
     c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5" } }));
+    c.step("define_function", json!({ "key": "user.rcbo", "from": "fn.cb2", "residual_release": true }));
     c.step("assign_function_definition", json!({ "id": id, "function": "user.pump_motor" }));
     c.step("remove_function_definition", json!({ "key": "user.pump_motor" }));
     c.step("place_property", json!({ "id": id, "key": "device.rated_power", "name": true }));
@@ -903,4 +904,25 @@ fn function_definitions_say_whether_the_potential_continues_through_their_poles(
     assert_eq!(s.project().unwrap().property_db.functions[0].pass_potential, Some(false));
     let d = run(&mut s, "define_function", json!({ "key": "user.cb", "name": "Breaker" })).unwrap();
     assert_eq!(d["pass_potential"], false, "kept by another change");
+    // Its poles: those of its symbol, else its own.
+    assert_eq!((d["through"].as_str(), d["through_inherited"].as_bool()), (Some("1:2"), Some(true)));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "pins": "L1 T1", "through": "L1:T1" })).unwrap();
+    assert_eq!((d["through"].as_str(), d["through_inherited"].as_bool()), (Some("L1:T1"), Some(false)));
+}
+
+#[test]
+fn function_definitions_say_whether_a_circuit_breaker_has_a_residual_current_release() {
+    let (mut s, _) = motor_session();
+    let list = run(&mut s, "list_function_definitions", json!({ "filter": "fn." })).unwrap();
+    let releases = |key: &str| list.as_array().unwrap().iter().find(|d| d["key"] == key).unwrap()["residual_release"].as_bool();
+    assert_eq!((releases("fn.cb2"), releases("fn.rcbo2"), releases("fn.motor3")), (Some(false), Some(true), Some(false)));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "from": "fn.cb2" })).unwrap();
+    assert_eq!(d["residual_release"], false, "from its symbol");
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "residual_release": true })).unwrap();
+    assert_eq!(d["residual_release"], true);
+    assert_eq!(s.project().unwrap().property_db.functions[0].residual_release, Some(true));
+    let d = run(&mut s, "define_function", json!({ "key": "user.cb", "name": "RCBO" })).unwrap();
+    assert_eq!(d["residual_release"], true, "kept by another change");
+    // Only a circuit breaker has one of its own.
+    assert!(run(&mut s, "define_function", json!({ "key": "user.motor", "from": "fn.motor3", "residual_release": true })).is_err());
 }

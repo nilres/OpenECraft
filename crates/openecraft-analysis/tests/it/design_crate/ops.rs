@@ -1080,7 +1080,7 @@ fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() 
     for id in 1..=3 {
         place(&mut src, id, "plug_pair", "-X10", &id.to_string(), None);
     }
-    src.plugs.insert("-X10".into(), openecraft_core::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()] });
+    src.plugs.insert("-X10".into(), openecraft_core::model::plugs::PlugData { order: vec!["3".into(), "1".into(), "2".into()], mate: None });
     src.devices.insert("-X10".into(), DeviceData { description: "Motor connector".into(), ..Default::default() });
     let clip = copy_all(&src);
 
@@ -1338,6 +1338,46 @@ fn devices_placed_by_format_are_tagged_by_page_column_and_row() {
 }
 
 #[test]
+fn renaming_a_location_keeps_its_counter_and_no_deleted_tag_is_given_again() {
+    // The example of #1062: `=A1-K7` deleted, `=A1` renamed `=PUMP`, a new contactor gets `-K8`.
+    let mut prj = Project::default();
+    // No sync in between: the counter is given before `=A1` has a row.
+    prj.pages[0].function = "A1".into();
+    let coil = prj.symbol("coil").unwrap();
+    for i in 0..7 {
+        let k = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, p(40.0 + 20.0 * i as f32, 40.0), 0, false);
+        prj.pages[0].symbols.push(k);
+    }
+    assert_eq!(prj.pages[0].symbols.last().unwrap().tag, "=A1-K7");
+    prj.pages[0].symbols.retain(|s| s.tag != "=A1-K7");
+    rename_level(&mut prj, Aspect::Function, "A1", "PUMP").unwrap();
+    let k = new_symbol(&mut prj, 0, &PlaceCtx::default(), &coil, p(40.0, 120.0), 0, false);
+    assert_eq!(k.tag, "=PUMP-K8");
+}
+
+#[test]
+fn renaming_a_location_onto_one_that_exists_keeps_the_higher_counter() {
+    let mut prj = Project::default();
+    prj.pages[0].function = "A1".into();
+    let id = prj.new_id();
+    let mut b1 = Page::new(id, "2", "", PageKind::Schematic);
+    b1.function = "B1".into();
+    prj.pages.push(b1);
+    let coil = prj.symbol("coil").unwrap();
+    for (page, count) in [(0, 7), (1, 2)] {
+        for i in 0..count {
+            let k = new_symbol(&mut prj, page, &PlaceCtx::default(), &coil, p(40.0 + 20.0 * i as f32, 40.0), 0, false);
+            prj.pages[page].symbols.push(k);
+        }
+    }
+    // `=A1` keeps `-K3` … `-K6`, its counter stands at 8; `=B1` has `-K1` and `-K2`.
+    prj.pages[0].symbols.retain(|s| !["=A1-K1", "=A1-K2", "=A1-K7"].contains(&s.tag.as_str()));
+    rename_level(&mut prj, Aspect::Function, "A1", "B1").unwrap();
+    let k = new_symbol(&mut prj, 1, &PlaceCtx::default(), &coil, p(40.0, 120.0), 0, false);
+    assert_eq!(k.tag, "=B1-K8");
+}
+
+#[test]
 fn placing_by_ops_marks_the_tag_as_given_automatically_and_undo_gives_it_again() {
     let mut prj = Project::default();
     let coil = prj.symbol("coil").unwrap();
@@ -1386,6 +1426,21 @@ fn the_points_of_a_duplicate_wire_go_to_the_wire_kept() {
     cleanup_wires(&mut prj.pages[0]);
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.id).collect::<Vec<_>>(), [9, 10]);
     assert_eq!((prj.pages[0].conn_defs[0].line, prj.pages[0].conn_defs[0].t), (10, 0.25));
+}
+
+#[test]
+fn a_further_placement_given_another_symbol_drops_no_points_of_its_function() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "coil".into(), pos: p(60., 100.), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    // A further placement is drawn on an overview page.
+    prj.pages.push(Page::new(2, "2", "", PageKind::Overview));
+    prj.pages[1].symbols.push(SymbolInst { id: 2, sym: "coil".into(), pos: p(120., 100.), tag: "-K1".into(), function: 1, pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages[0].symbols[0].set_point_value(1, "direction", "out").unwrap();
+    prj.fix_next_id();
+    assert_eq!(replace_symbol(&mut prj, 1, 2, "plc_in").unwrap(), [], "the points are those of the function");
+    let (function, placement) = (&prj.pages[0].symbols[0], &prj.pages[1].symbols[0]);
+    assert_eq!((placement.sym.as_str(), placement.point_max, placement.point_ids.len()), ("plc_in", 0, 0));
+    assert_eq!((function.point_id(1), function.point_values.len()), (2, 1));
 }
 
 /// Regression: the wires left keep an automatic number when the wire that holds its point goes, but

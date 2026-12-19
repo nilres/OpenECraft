@@ -210,5 +210,7 @@ fn the_device_tag_settings_are_written_once_they_can_be_read_and_follow_undo() {
 fn examples_of_tag_formats() {
     assert_eq!(tag_example("{letter}{page:2}.{column}{row}").as_deref(), Ok("-K03.4B"));
     assert_eq!(tag_example("{letter}{n:3}").as_deref(), Ok("-K001"));
+    assert_eq!(tag_example("letter & pad_digits(page, 2) & \".\" & column & row").as_deref(), Ok("-K03.4B"));
+    assert_eq!(tag_example("letter & pad(n, 3)").as_deref(), Ok("-K001"));
     assert!(tag_example("{page}").is_err());
 }

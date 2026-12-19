@@ -5,6 +5,7 @@ use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Impor
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
+use openecraft_core::forms::ViewDef;
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
@@ -93,13 +94,15 @@ pub struct Plugins {
     pub today: Option<fn() -> String>,
     /// The device models of the enabled plugins, for the built-in simulation.
     models: crate::builtin::simulation::Models,
+    /// The reports of the enabled plugins, for the built-in report blocks.
+    reports: crate::builtin::reports::Reports,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -169,14 +172,17 @@ impl Plugins {
             e.run = std::sync::Arc::new(move |prj: &Project, an: &Analysis, args: &Args| openecraft_core::model::page_graphics::drawings_read(|| run(prj, an, args))?);
         }
         self.loaded.push(Loaded { info, origin, enabled: true, registry });
-        self.share_models();
+        self.share();
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation.
-    fn share_models(&self) {
+    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
+        }
+        if let Ok(mut reports) = self.reports.write() {
+            *reports = self.report_list();
         }
     }
 
@@ -221,7 +227,7 @@ impl Plugins {
         if let Some(l) = self.loaded.iter_mut().find(|l| l.info.id == id) {
             l.enabled = enabled;
         }
-        self.share_models();
+        self.share();
     }
 
     /// Ids of the disabled plugins (stored by the editor).
@@ -378,6 +384,28 @@ impl Plugins {
         self.letter_schemes().find(|s| s.name == name)
     }
 
+    /// The views the plugins register (the built-in ones first).
+    pub fn views(&self) -> impl Iterator<Item = &ViewDef> {
+        self.enabled().flat_map(|r| &r.views)
+    }
+
+    /// The views for a project: the registered ones, then its own. A name already listed is left
+    /// out, so a project's view never hides a registered one; so is a view without a name.
+    pub fn views_of(&self, prj: &Project) -> Vec<ViewDef> {
+        let mut out: Vec<ViewDef> = self.views().cloned().collect();
+        for v in &prj.forms.view_defs {
+            if !v.name.is_empty() && !out.iter().any(|o| o.name == v.name) {
+                out.push(v.clone());
+            }
+        }
+        out
+    }
+
+    /// A view of [`Plugins::views_of`] by its name.
+    pub fn view_of(&self, prj: &Project, name: &str) -> Option<ViewDef> {
+        self.views().chain(&prj.forms.view_defs).find(|v| !v.name.is_empty() && v.name == name).cloned()
+    }
+
     /// The device models of the simulation, the built-in ones first; the simulation
     /// asks the last one first.
     pub fn device_models(&self) -> impl Iterator<Item = &DeviceModel> {
@@ -488,6 +516,7 @@ impl Plugins {
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
             openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::checks::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
             if sync_ids {
                 prj.sync_device_ids();
@@ -657,6 +686,8 @@ impl Plugins {
                     let edited = ctx.edit(|p| {
                         let kept = if named.is_some() { Vec::new() } else { openecraft_core::structure_boxes::follow(p, before) };
                         let glands = openecraft_core::routing3d::glands::follow(p, before, named.as_deref());
+                        // The accepted messages of what the step deleted go with it (beside the pages).
+                        openecraft_core::checks::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
@@ -794,10 +825,10 @@ pub(crate) fn is_failure(i: &Issue) -> bool {
     i.key() == Some(FAILED)
 }
 
-/// The name of the check that found an accepted issue, from its stored id (`code:hash:item`, the
-/// code `check.template` or `check`).
+/// The name of the check that found an accepted issue, from its stored finding key
+/// (`Issue::finding_key`, the code `check.template` or `check`).
 pub fn accepted_check(id: &str) -> &str {
-    id.split(':').next().unwrap_or_default().split('.').next().unwrap_or_default()
+    openecraft_core::issue::key_check(id)
 }
 
 /// A check run of a scope (roadmap F15.3) with the project's settings applied: the issues
@@ -805,7 +836,9 @@ pub fn accepted_check(id: &str) -> &str {
 ///
 /// - A local check with an entry per page ([`Check::pages`]) is asked about the pages of the
 ///   scope only; every other check runs whole and keeps the issues in the scope
-///   ([`CheckRun::covers`]: an issue without a target lies in no scope but the project).
+///   ([`CheckRun::covering`]: by its target or any of its objects; an issue without either
+///   lies in no scope but the project). Of a check asked about some pages only, the scope
+///   holds its issues on those pages: it was not asked about the others.
 /// - The issues of `previous` outside the scope stay as they are; those inside are replaced.
 /// - Completed only: only the checks with an accepted issue run, and only the accepted
 ///   issues of the scope are replaced: those still found stay, the others are gone, and
@@ -830,7 +863,10 @@ pub fn run_check<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project,
     // A check that failed is reported whatever the scope, in place of its failure before.
     let ran: std::collections::BTreeSet<&str> = checks.iter().map(|c| c.name.as_str()).collect();
     let failure = is_failure;
-    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (run.covers(i) && (!run.completed_only || i.accepted));
+    let covers = run.covering(prj);
+    let paged: std::collections::BTreeSet<&str> = checks.iter().filter(|c| c.pages.is_some() && pages.is_some()).map(|c| c.name.as_str()).collect();
+    let asked = |i: &Issue| !paged.contains(i.check.as_str()) || i.target.is_some_and(|t| pages.as_ref().is_some_and(|p| p.contains(&t.0)));
+    let replaced = |i: &Issue| (failure(i) && ran.contains(i.check.as_str())) || (covers(i) && asked(i) && (!run.completed_only || i.accepted));
     let fresh = openecraft_core::checks::apply_settings(prj, labelled.collect()).into_iter().filter(|i| failure(i) || replaced(i));
     let mut issues: Vec<Issue> = previous.iter().filter(|i| !replaced(i)).cloned().chain(fresh).collect();
     issues.sort_by_key(|i| i.severity);
@@ -860,6 +896,8 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> cra
             Input::Pages => e.areas.push("pages".into()),
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
+            // Beside `Area("devices")`, which the event names.
+            Input::Device(_) => {}
             Input::All => e.everything = true,
         }
     }

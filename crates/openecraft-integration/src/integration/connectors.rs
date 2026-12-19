@@ -154,7 +154,7 @@ fn connections(prj: &Project, an: &Analysis) -> Vec<Row> {
         .iter()
         .map(|c| {
             vec![
-                (Field::Net, c.net.clone()),
+                (Field::Net, c.potential.clone()),
                 (Field::WireNumber, c.number.clone()),
                 (Field::From, pin_designation(prj, c.a)),
                 (Field::To, pin_designation(prj, c.b)),
@@ -190,7 +190,7 @@ fn wires(prj: &Project, an: &Analysis) -> Vec<Row> {
                 (Field::WireNumber, w.number.clone()),
                 (Field::From, w.from.clone()),
                 (Field::To, w.to.clone()),
-                (Field::Net, w.net.clone()),
+                (Field::Net, w.potential.clone()),
                 (Field::Color, w.color.clone()),
                 (Field::CrossSection, w.cross_section.clone()),
                 (Field::Length, format!("{:.0}", w.length)),

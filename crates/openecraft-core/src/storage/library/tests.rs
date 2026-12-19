@@ -90,6 +90,9 @@ fn with_every_kind() -> Project {
     with_further_kinds(&mut prj);
     with_labeling_schemes(&mut prj);
     with_report_definitions(&mut prj);
+    with_check_schemes(&mut prj);
+    with_view_definitions(&mut prj);
+    with_revision_styles(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -106,6 +109,14 @@ fn with_further_kinds(prj: &mut Project) {
 }
 
 /// Gives `prj` two report definitions, the kind of folder layout 13 (roadmap 3.20).
+fn with_check_schemes(prj: &mut Project) {
+    use crate::model::checks::{CheckEntry, CheckScheme, Level};
+    let entry = CheckEntry { enabled: false, severity: Some(Level::Info), category: "Cables".into() };
+    prj.check_settings.schemes.push(CheckScheme { name: "strict".into(), checks: [("cables".to_string(), entry)].into(), ..Default::default() });
+    prj.check_settings.schemes.push(CheckScheme { name: "loose".into(), ..Default::default() });
+    prj.check_settings.scheme = "strict".into();
+}
+
 fn with_report_definitions(prj: &mut Project) {
     use crate::model::forms::{Aggregate, ReportColumn, ReportDef, ReportRoot};
     let col = |header: &'static str, format: &str| ReportColumn { header: header.into(), format: format.into(), ..Default::default() };
@@ -119,6 +130,39 @@ fn with_report_definitions(prj: &mut Project) {
         total: true,
         ..Default::default()
     });
+}
+
+/// Gives `prj` two view definitions, the kind of folder layout 15 (roadmap 2.41).
+fn with_view_definitions(prj: &mut Project) {
+    use crate::model::forms::{LevelKey, ReportRoot, ViewDef, ViewInput, ViewLevel};
+    prj.forms.view_defs.push(ViewDef {
+        name: "devices_by_place".into(),
+        title: "Devices by place".into(),
+        root: ReportRoot::Device,
+        levels: vec![ViewLevel { by: LevelKey::Structure }, ViewLevel { by: LevelKey::Format("device.location".into()) }],
+        inputs: vec![ViewInput { name: "text".into(), label: "Filter".into(), of: vec!["device.tag".into()] }],
+        ..Default::default()
+    });
+    prj.forms.view_defs.push(ViewDef { name: "all_devices".into(), root: ReportRoot::Device, ..Default::default() });
+}
+
+/// Gives `prj` two revision styles, the kind of folder layout 17 (roadmap 3.19). The project names
+/// the one it uses by its ID, which `with_every_kind` gives it: [`chosen_style`].
+fn with_revision_styles(prj: &mut Project) {
+    use crate::model::revision_style::{Change, Mark, Object, RevisionStyle, Rule};
+    let mut red = RevisionStyle::builtin();
+    red.name = "Red wires".into();
+    red.rules.get_mut(&Change::Added).unwrap().objects.insert(Object::Wire, Mark { color: Some([255, 0, 0]), ..Mark::default() });
+    prj.revision_marking.styles.push(red);
+    prj.revision_marking.styles.push(RevisionStyle { name: "Clouds".into(), rules: [(Change::Changed, Rule { mark: Mark { cloud: Some(true), ..Mark::default() }, ..Rule::default() })].into(), ..RevisionStyle::default() });
+}
+
+/// `with_every_kind` choosing its revision style "Red wires" by its ID.
+fn chosen_style() -> Project {
+    let mut prj = with_every_kind();
+    let id = prj.library_id("revision_style", "Red wires");
+    prj.choose_revision_style(&id).unwrap();
+    prj
 }
 
 /// Gives `prj` two labeling schemes, the kind the third slice of 3.4 added.
@@ -153,6 +197,19 @@ fn the_kinds_are_those_the_project_keeps_ids_of() {
             assert_eq!(keys, [*key], "{kind}");
         }
     }
+}
+
+/// A library sync puts the items of every kind into the project, also of a kind added later.
+#[test]
+fn the_items_of_every_kind_can_be_taken() {
+    let from = with_every_kind();
+    let mut out = demo_project();
+    assert_ne!(out.library_keys(), from.library_keys());
+    for kind in kinds() {
+        take_kind(&mut out, &from, kind);
+    }
+    assert_eq!(out.library_keys(), from.library_keys());
+    assert_eq!(out.library_ids, from.library_ids);
 }
 
 #[test]
@@ -728,6 +785,28 @@ fn no_schemes_in_the_index(files: &Files) -> bool {
 }
 
 #[test]
+fn a_check_scheme_is_a_file_of_its_own_that_leaves_the_check_settings() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("check_scheme", "strict")]).unwrap();
+    assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("check_scheme", "strict"));
+    assert_eq!(envelope.id, prj.library_id("check_scheme", "strict"));
+    assert!(envelope.item.get().contains("Cables"), "{}", envelope.item.get());
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/check_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["strict", "loose"].map(storage::file_stem));
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    let settings = &index["project"]["check_settings"];
+    assert_eq!(settings["scheme"], "strict", "the project names its scheme in the index");
+    assert!(settings.get("schemes").is_none(), "{settings}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.check_settings, prj.check_settings);
+    assert_eq!(read.library_ids["check_scheme"], prj.library_ids["check_scheme"]);
+}
+
+#[test]
 fn a_report_definition_is_a_file_of_its_own_that_leaves_the_forms() {
     let prj = with_every_kind();
     let mut files = storage::split(&prj).unwrap();
@@ -746,6 +825,50 @@ fn a_report_definition_is_a_file_of_its_own_that_leaves_the_forms() {
     let old = layout_12_files(&prj);
     assert!(!old.keys().any(|p| p.starts_with("library/general/report_definition")));
     assert!(String::from_utf8_lossy(&old["data/forms.json"]).contains("parts_by_number"));
+}
+
+#[test]
+fn a_view_definition_is_a_file_of_its_own_that_leaves_the_forms() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("devices_by_place", "device.location"), ("all_devices", "\"device\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("view_definition", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("view_definition", key));
+        assert_eq!(envelope.id, prj.library_id("view_definition", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/view_definition.order.json"]).unwrap();
+    assert_eq!(order, ["devices_by_place", "all_devices"].map(storage::file_stem));
+    let forms = String::from_utf8_lossy(&files["data/forms.json"]);
+    assert!(!forms.contains("view_defs"), "{forms}");
+}
+
+#[test]
+fn a_revision_style_is_a_file_of_its_own_that_leaves_the_index_which_names_the_one_used_by_id() {
+    let prj = chosen_style();
+    let id = prj.library_id("revision_style", "Red wires");
+    assert!(crate::uuid::is_v7(&id), "{id}");
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("Red wires", "255"), ("Clouds", "\"cloud\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("revision_style", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("revision_style", key));
+        assert_eq!(envelope.id, prj.library_id("revision_style", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/revision_style.order.json"]).unwrap();
+    assert_eq!(order, ["Red wires", "Clouds"].map(storage::file_stem));
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    let marking = &index["project"]["revision_marking"];
+    assert_eq!(marking["style"], id.as_str(), "the project names its style in the index by its ID");
+    assert!(marking.get("styles").is_none(), "{marking}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.revision_marking, prj.revision_marking);
+    assert_eq!(read.library_ids["revision_style"], prj.library_ids["revision_style"]);
+    assert_eq!(read.revision_style().name, "Red wires");
 }
 
 #[test]
@@ -846,10 +969,13 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
     let mut without = prj.clone();
-    // The report definitions of layout 13 are in the forms of these files, without IDs too.
+    // The report and view definitions of layouts 13 and 15 are in the forms of these files, without IDs too.
     without.library_ids.remove("labeling_scheme");
     without.library_ids.remove("page_type");
     without.library_ids.remove("report_definition");
+    without.library_ids.remove("check_scheme");
+    without.library_ids.remove("view_definition");
+    without.library_ids.remove("revision_style");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
