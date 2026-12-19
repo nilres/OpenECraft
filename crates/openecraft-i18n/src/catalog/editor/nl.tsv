@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Gebouw {} op x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Gebouw {} op x {} m, z {} m, {}° gedraaid
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebouw {} op x {} m, z {} m, {}° gedraaid: het staat buiten de perceelgrens
 Built-in frames cannot be changed; copy one to adapt it.	Ingebouwde kaders kunnen niet worden gewijzigd; kopieer er een om het aan te passen.
+Built-in style	Ingebouwde stijl
 Built-in title blocks are read only – use “Copy as new” to make your own.	Ingebouwde titelblokken zijn alleen-lezen – gebruik ‘Als nieuw kopiëren’ om je eigen titelblok te maken.
 Bundle Ø	Bundel-Ø
 Bus	Bus
@@ -1445,6 +1446,7 @@ Large dot	Grote punt
 Larger texts and buttons for a touch screen at the workbench	Grotere teksten en knoppen voor een aanraakscherm aan de werkbank
 Largest	Grootste
 Largest mesh	Grootste maas
+Last released revision	Laatst vrijgegeven revisie
 Last save confirmed by the project server: {}	Laatste door de projectserver bevestigde opslag: {}
 Last {} s	Laatste {} s
 Later in the order of the pages	Later in de volgorde van de pagina's
@@ -1580,6 +1582,7 @@ Marker material	Markeringsmateriaal
 Marking…	Markering…
 Marks of items that no longer exist	Markeringen van elementen die niet meer bestaan
 Marks of wires that no longer exist	Markeringen van draden die niet meer bestaan
+Marks since	Markeringen sinds
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Markeert het gebruikte venster als hoofdwerkvenster, waar de pagina's die u opent terechtkomen; is een venster met panelen gemarkeerd, dan zet Pagina in nieuw venster de pagina daar ook
 Markup	Markering
 Markup on this page	Markeringen op deze pagina
@@ -1770,6 +1773,7 @@ No cable passage to {}: wires to it are not routed	Geen kabeldoorvoer naar {}: d
 No cables defined.	Geen kabels gedefinieerd.
 No cables yet. Draw a cable definition across wires or add a cable.	Nog geen kabels. Teken een kabeldefinitie over draden of voeg een kabel toe.
 No change requests yet.	Nog geen wijzigingsverzoeken.
+No changes since revision {}.	Geen wijzigingen sinds revisie {}.
 No changes since the last revision.	Geen wijzigingen sinds de laatste revisie.
 No data of other systems imported yet.	Nog geen gegevens van andere systemen geïmporteerd.
 No device has its main function in the box.	Geen apparaat heeft zijn hoofdfunctie in het kader.
@@ -2424,6 +2428,7 @@ Review	Review
 Review ({})	Review ({})
 Revision marks	Revisiemarkeringen
 Revision overview	Revisieoverzicht
+Revision style	Revisiestijl
 Revision {} approved by {}	Revisie {} goedgekeurd door {}
 Revision {} created	Revisie {} gemaakt
 Revision {} rejected by {}	Revisie {} afgewezen door {}

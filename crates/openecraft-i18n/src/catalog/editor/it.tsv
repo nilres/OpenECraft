@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Edificio {} a x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edificio {} a x {} m, z {} m, ruotato di {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Edificio {} a x {} m, z {} m, ruotato di {}°: si trova fuori dal confine del lotto
 Built-in frames cannot be changed; copy one to adapt it.	Le cornici integrate non possono essere modificate; copiane una per adattarla.
+Built-in style	Stile integrato
 Built-in title blocks are read only – use “Copy as new” to make your own.	I cartigli integrati sono di sola lettura: usa “Copia come nuovo” per crearne uno personalizzato.
 Bundle Ø	Ø fascio
 Bus	Bus
@@ -1445,6 +1446,7 @@ Large dot	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Testi e pulsanti più grandi per un touch screen al banco di lavoro
 Largest	Massimo
 Largest mesh	Maglia massima
+Last released revision	Ultima revisione rilasciata
 Last save confirmed by the project server: {}	Ultimo salvataggio confermato dal server di progetto: {}
 Last {} s	Ultimi {} s
 Later in the order of the pages	Dopo nell'ordine delle pagine
@@ -1580,6 +1582,7 @@ Marker material	Materiale di marcatura
 Marking…	Marcatura…
 Marks of items that no longer exist	Contrassegni di elementi che non esistono più
 Marks of wires that no longer exist	Contrassegni di conduttori che non esistono più
+Marks since	Marcature da
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Contrassegna la finestra in uso come finestra di lavoro principale, dove vanno le pagine che apri; se è contrassegnata una finestra di riquadri, anche Pagina in una nuova finestra vi mette la pagina
 Markup	Marcatura
 Markup on this page	Annotazioni su questa pagina
@@ -1770,6 +1773,7 @@ No cable passage to {}: wires to it are not routed	Nessun passaggio cavi verso {
 No cables defined.	Nessun cavo definito.
 No cables yet. Draw a cable definition across wires or add a cable.	Ancora nessun cavo. Traccia una definizione cavo attraverso i conduttori o aggiungi un cavo.
 No change requests yet.	Ancora nessuna richiesta di modifica.
+No changes since revision {}.	Nessuna modifica dalla revisione {}.
 No changes since the last revision.	Nessuna modifica dall'ultima revisione.
 No data of other systems imported yet.	Nessun dato di altri sistemi ancora importato.
 No device has its main function in the box.	Nessun dispositivo ha la sua funzione principale nel riquadro.
@@ -2424,6 +2428,7 @@ Review	Riesame
 Review ({})	Riesame ({})
 Revision marks	Contrassegni di revisione
 Revision overview	Panoramica revisioni
+Revision style	Stile di revisione
 Revision {} approved by {}	Revisione {} approvata da {}
 Revision {} created	Revisione {} creata
 Revision {} rejected by {}	Revisione {} rifiutata da {}
