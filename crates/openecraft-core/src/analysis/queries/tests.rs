@@ -164,3 +164,17 @@ fn a_released_revision_makes_the_changes_depend_on_the_pages() {
     prj.pages[2].name.push('x');
     assert_queries(&mut q, &prj, "edited");
 }
+
+#[test]
+fn changes_marked_since_a_draft_follow_the_pages_without_a_released_revision() {
+    let mut prj = crate::sample::demo_project();
+    crate::revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let mut q = PanelQueries::default();
+    assert_queries(&mut q, &prj, "released");
+    // The release of A undone: no revision is released, the changes are marked since the draft A.
+    prj.revisions[0].state = crate::revision::State::Draft;
+    prj.revision_marking.since = "A".into();
+    prj.pages[0].name.push('x');
+    assert!(!crate::revision::pending(&prj).is_empty());
+    assert_queries(&mut q, &prj, "since the draft");
+}

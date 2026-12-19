@@ -1190,7 +1190,7 @@ pub(crate) fn plc_cells(p: &openecraft_core::plc::Point) -> [String; 6] {
 }
 
 fn revision_overview(prj: &Project) -> Table {
-    let since = openecraft_core::revision::last_released(prj).map(|r| r.name.as_str()).unwrap_or("-");
+    let since = openecraft_core::revision::marked_index(prj).map(|i| prj.revisions[i].name.as_str()).unwrap_or("-");
     let mut t = Table::with_widths(&[(tr_const!("Page"), 0.8), (tr_const!("Change"), 0.8), (tr_const!("Item"), 0.8), (if since.is_empty() { tr_const!("Description") } else { tr_const!("Description (since last revision)") }, 3.0)]);
     for (page, kind, what, label, target) in openecraft_core::revision::overview(prj) {
         t.push(vec![page, kind, what, label], target);

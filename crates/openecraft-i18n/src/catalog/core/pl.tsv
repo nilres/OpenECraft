@@ -2836,6 +2836,7 @@ yellow	żółty
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: element sterowniczy {} znajduje się {} mm nad podłogą, zalecane {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: iglica odgromowa {} stoi poza dachami
 {}: auxiliary function(s) without main function	{}: funkcje pomocnicze bez funkcji głównej
+{}: block {} has no terminal on level {}	{}: blok {} nie ma zacisku na piętrze {}
 {}: block {} has two terminals on level {}	{}: blok {} ma dwa zaciski na piętrze {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: zdolność wyłączania {} kA poniżej prądu zwarciowego {} kA
 {}: busbar {} passes terminals {} without them: a busbar touches every terminal it lies on (two busbars, or the terminals elsewhere)	{}: szyna zbiorcza {} przechodzi nad zaciskami {}, które do niej nie należą: szyna zbiorcza styka się z każdym zaciskiem, na którym leży (dwie szyny zbiorcze albo zaciski w innym miejscu)
@@ -2936,12 +2937,14 @@ yellow	żółty
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} nie przedstawia funkcji głównej; najpierw wymień symbol
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} ma punkty połączeń w liczbie {}, a narysowany symbol: {}
 {}: symbol {} is no function of this device	{}: symbol {} nie jest funkcją tego urządzenia
+{}: terminal {} does not stand next to its block {}	{}: zacisk {} nie stoi obok swojego bloku {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: zacisk {} już istnieje; drugi symbol na tym piętrze byłby tym samym zaciskiem
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: zacisk {} ma w pliku projektu piętro spoza 1 do 9; liczy się jako brak piętra
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: zacisk {} ma piętro z listwy; zmień je tam (set_terminal bez id) albo najpierw ustaw 1
 {}: terminal {} has its levels on its symbols; change them there	{}: zacisk {} ma piętra na swoich symbolach; zmień je tam
 {}: terminal {} has levels both from the strip and on its symbols	{}: zacisk {} ma piętra zarówno z listwy, jak i na swoich symbolach
 {}: terminal {} is on level {}, but no terminal block is before it	{}: zacisk {} znajduje się na piętrze {}, ale przed nim nie ma bloku zacisków
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: zacisk {} stoi na bloku zacisku, którego nie ma na listwie
 {}: terminal {} uses {} levels, its part {} has {}	{}: zacisk {} wykorzystuje {} pięter, jego artykuł {} ma {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: zaciski {} znajdują się {} mm nad podłogą, wymagane co najmniej {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: model 3D {} ma {} mm, obudowa {} mm: nie jest używany, widok 3D pokazuje proste ściany

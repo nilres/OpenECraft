@@ -1157,8 +1157,8 @@ fn next_plc_address(prj: &Project, def: &SymbolDef, card: &str) -> String {
     crate::plc_hw::next_address(prj, card, input, analog.is_some())
 }
 
-/// Adds the data of a pasted strip: the order and levels of its terminals and its
-/// jumpers under new jumper numbers; spare terminals and accessories only to a new strip.
+/// Adds the data of a pasted strip: its jumpers under new jumper numbers; spare terminals
+/// and accessories only to a new strip.
 fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&str) -> String, new: bool) {
     let strip = prj.strips.entry(tag.to_string()).or_default();
     if new {
@@ -1173,9 +1173,6 @@ fn paste_strip(prj: &mut Project, tag: &str, data: &StripData, label: impl Fn(&s
     }
     for (n, kind) in data.jumper_kinds.iter().filter(|(n, _)| numbers.contains(n)) {
         strip.jumper_kinds.insert(number(*n), *kind);
-    }
-    for (l, level) in &data.levels {
-        strip.levels.insert(label(l), *level);
     }
     if *strip == StripData::default() {
         prj.strips.remove(tag);
@@ -1369,6 +1366,8 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         symbols_out.push(s.id);
     }
     link_pasted(prj, page_i, &new_ids, &symbols_out);
+    let copied = |old: u64| new_ids.iter().rev().find(|(from, _)| *from == old).map(|(_, to)| *to);
+    crate::model::terminal_blocks::remap(prj.pages[page_i].symbols.iter_mut().filter(|s| symbols_out.contains(&s.id)), copied);
     paste_devices(prj,clip,&source,&target,&rename);
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids.iter().map(|(_, id)| *id).collect());

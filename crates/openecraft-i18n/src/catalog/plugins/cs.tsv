@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Zkontrolovat celý projekt bez 
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Zkontroluje rozvržení rozváděče: kolize, odstupy (montážní, větrací, EMC), servisní prostor, výšky nad podlahou, třídy kolizí, teploty a vyrobitelnost
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Zkontroluje projekt (chyby, upozornění, tipy) nebo jeho část: stránky, uzel struktury, zařízení nebo objekty
 Checks the project and explains its errors and warnings	Zkontroluje projekt a vysvětlí jeho chyby a varování
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Volí, jak se změny od revize označují na stránkách a v exportech: styl revize podle názvu (prázdné: vestavěný styl) a revizi, od které se označují (prázdné: poslední uvolněná). Bez parametrů jen oznámí nastavení
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Volí zakončení konců vodičů: odizolované, s dutinkou nebo lisovaným okem; v připojovacím bodě, ve všech připojovacích bodech zařízení nebo jen pro jeden vodič
 Chosen value	Zvolená hodnota
 Class name	Název třídy
@@ -796,6 +797,8 @@ Name of the prompt	Název promptu
 Name of the region	Název oblasti
 Name of the report definition	Název definice výkazu
 Name of the report scheme (empty: the standard form of the report)	Název schématu výkazu (prázdné: standardní formulář výkazu)
+Name of the revision style; empty: the built-in style	Název stylu revize; prázdné: vestavěný styl
+Name of the revision the changes are marked since; empty: the last released one	Název revize, od které se změny označují; prázdné: poslední uvolněná
 Name of the safety function to remove	Název bezpečnostní funkce k odebrání
 Name of the scenario	Název scénáře
 Name of the scheme	Název schématu
@@ -856,6 +859,7 @@ No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
 No region with id {}	Žádná oblast s id {}
 No report definition named {}	Žádná definice výkazu s názvem {}
+No revision style {}	Žádný styl revize {}
 No routed item {}	Žádný vedený prvek {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}

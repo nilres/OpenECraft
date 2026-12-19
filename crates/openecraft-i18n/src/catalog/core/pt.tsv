@@ -2818,6 +2818,7 @@ yellow	amarelo
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: o atuador {} está a {} mm acima do piso, recomendado {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: o captor tipo haste {} está fora dos telhados
 {}: auxiliary function(s) without main function	{}: função(ões) auxiliar(es) sem função principal
+{}: block {} has no terminal on level {}	{}: o bloco {} não tem borne no nível {}
 {}: block {} has two terminals on level {}	{}: o bloco {} tem dois bornes no nível {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: capacidade de interrupção {} kA abaixo da corrente de curto-circuito {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: canaleta em {} mm ocupada {} % (limite {} %)
@@ -2912,12 +2913,14 @@ yellow	amarelo
 {}: symbol {} draws no main function; exchange the symbol first	{}: o símbolo {} não desenha uma função principal; troque o símbolo primeiro
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: o símbolo {} tem {} pontos de conexão, o símbolo desenhado tem {}
 {}: symbol {} is no function of this device	{}: o símbolo {} não é uma função deste dispositivo
+{}: terminal {} does not stand next to its block {}	{}: o borne {} não está ao lado do seu bloco {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: o borne {} já existe; um segundo símbolo nesse nível seria o mesmo borne
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: o borne {} tem no arquivo do projeto um nível que não é de 1 a 9; conta como nenhum nível
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: o borne {} tem o nível da régua; altere-o lá (set_terminal sem id) ou ponha-o antes em 1
 {}: terminal {} has its levels on its symbols; change them there	{}: o borne {} tem os níveis nos seus símbolos; altere-os lá
 {}: terminal {} has levels both from the strip and on its symbols	{}: o borne {} tem níveis tanto da régua como nos seus símbolos
 {}: terminal {} is on level {}, but no terminal block is before it	{}: o borne {} está no nível {}, mas não há bloco de bornes antes dele
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: o borne {} está no bloco de um borne que não está na régua
 {}: terminal {} uses {} levels, its part {} has {}	{}: o borne {} usa {} níveis, sua peça {} tem {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: os bornes {} estão a {} mm acima do piso, são necessários pelo menos {} mm
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: o modelo 3D de {} mede {} mm, o gabinete {} mm: não é usado, a vista 3D mostra paredes simples

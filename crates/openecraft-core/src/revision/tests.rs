@@ -524,3 +524,17 @@ fn a_release_names_its_baseline() {
     assert_eq!(prj.baselines[0].revision, "A");
     assert!(crate::compare::release_baseline(&prj, 0).is_some_and(|b| *crate::properties::pages_with_rows(&b.project.0) == *prj.revisions[0].pages.0));
 }
+
+#[test]
+fn the_changes_are_marked_since_the_chosen_revision_or_the_last_released_one() {
+    let mut prj = crate::sample::demo_project();
+    assert_eq!(marked_index(&prj), None);
+    create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    assert_eq!(marked_index(&prj), Some(1));
+    prj.revision_marking.since = "A".into();
+    assert_eq!(marked_index(&prj), Some(0));
+    // A name no revision has: the last released one.
+    prj.revision_marking.since = "Q".into();
+    assert_eq!(marked_index(&prj), Some(1));
+}

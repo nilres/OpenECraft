@@ -2818,6 +2818,7 @@ yellow	gul
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: manöverdonet {} ligger {} mm över golvet, rekommenderat {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: spetsledare {} står utanför taken
 {}: auxiliary function(s) without main function	{}: hjälpfunktion(er) utan huvudfunktion
+{}: block {} has no terminal on level {}	{}: block {} har ingen plint på våning {}
 {}: block {} has two terminals on level {}	{}: block {} har två plintar på våning {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: brytförmåga {} kA under kortslutningsströmmen {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelkanal vid {} mm fylld till {} % (gräns {} %)
@@ -2912,12 +2913,14 @@ yellow	gul
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbol {} ritar ingen huvudfunktion; byt symbolen först
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbol {} har {} anslutningspunkter, den ritade symbolen har {}
 {}: symbol {} is no function of this device	{}: symbolen {} är ingen funktion hos denna apparat
+{}: terminal {} does not stand next to its block {}	{}: plint {} står inte bredvid sitt block {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: plint {} finns redan; en andra symbol på den våningen vore samma plint
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: plint {} har i projektfilen en våning som inte är 1 till 9; den räknas som ingen våning
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: plint {} har sin våning från plintraden; ändra den där (set_terminal utan id) eller sätt den först till 1
 {}: terminal {} has its levels on its symbols; change them there	{}: plint {} har sina våningar på sina symboler; ändra dem där
 {}: terminal {} has levels both from the strip and on its symbols	{}: plint {} har våningar både från plintraden och på sina symboler
 {}: terminal {} is on level {}, but no terminal block is before it	{}: plint {} ligger på våning {}, men det finns inget plintblock före den
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: plint {} står på blocket av en plint som inte finns på plintraden
 {}: terminal {} uses {} levels, its part {} has {}	{}: plint {} använder {} våningar, dess artikel {} har {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: plintarna {} ligger {} mm över golvet, minst {} mm krävs
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: 3D-modellen av {} är {} mm, kapslingen {} mm: den används inte, 3D-vyn visar enkla väggar

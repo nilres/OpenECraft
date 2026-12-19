@@ -434,7 +434,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
                     // Terminals by their key: the levels of one block are terminals of their own.
                     let designation = match func {
                         Some(Func::Connection) => s.pins.first().cloned().unwrap_or_default(),
-                        Some(Func::Terminal) => s.terminal_key(),
+                        Some(Func::Terminal) => prj.terminal_key(s),
                         _ => s.label.clone(),
                     };
                     if openecraft_core::device_boxes::is_view_point(prj, &prj.pages[l.page], s) {
@@ -1084,7 +1084,7 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
         Func::Terminal => {
             let side = terminal_side(&def, end.pin).to_string();
             let part = openecraft_core::strips::terminal_part(prj, &s.tag, openecraft_core::strips::is_pe_symbol(&s.sym))?;
-            let at = format!("{}:{} ({})", s.tag, s.terminal_key(), clamp_name(&def, end.pin));
+            let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
             (vec![part], side, at)
         }
         _ => {
@@ -1163,7 +1163,7 @@ fn check_terminal_clamps(prj: &Project, conns: &[openecraft_core::netlist::Conne
             continue;
         }
         let s = &prj.pages[page].symbols[sym];
-        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, s.terminal_key(), clamp_name(&d, pin))).unwrap_or_default();
+        let at = prj.symbol(&s.sym).map(|d| format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&d, pin))).unwrap_or_default();
         v.push(openecraft_core::issue!(Severity::Info, Some((page, s.id)), "{}: {} wires at one clamp of the terminal; use a terminal with more connection points, a jumper or a twin ferrule", at, n).discriminated(format!("{pin}|{n}")));
     }
     v

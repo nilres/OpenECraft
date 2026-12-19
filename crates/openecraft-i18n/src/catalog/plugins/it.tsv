@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Verificare l'intero progetto qu
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifica il layout del quadro: collisioni, distanze (montaggio, ventilazione, EMC), spazio di servizio, altezze dal pavimento, classi di collisione, temperature e producibilità
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Verifica il progetto (errori, avvisi, suggerimenti) o una sua parte: pagine, un nodo di struttura, un dispositivo o oggetti
 Checks the project and explains its errors and warnings	Verifica il progetto e ne spiega errori e avvisi
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Sceglie come sono marcate le modifiche da una revisione nelle pagine e nelle esportazioni: lo stile di revisione per nome (vuoto: lo stile integrato) e la revisione da cui sono marcate (vuoto: l'ultima rilasciata). Senza parametri riporta solo l'impostazione
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Sceglie come sono terminate le estremità dei fili: spelate, con puntalino o capocorda crimpato; a un punto di connessione, a tutti i punti di connessione di un dispositivo o solo per un filo
 Chosen value	Valore scelto
 Class name	Nome della classe
@@ -796,6 +797,8 @@ Name of the prompt	Nome del prompt
 Name of the region	Nome della regione
 Name of the report definition	Nome della definizione di report
 Name of the report scheme (empty: the standard form of the report)	Nome dello schema di report (vuoto: il modulo standard del report)
+Name of the revision style; empty: the built-in style	Nome dello stile di revisione; vuoto: lo stile integrato
+Name of the revision the changes are marked since; empty: the last released one	Nome della revisione da cui sono marcate le modifiche; vuoto: l'ultima rilasciata
 Name of the safety function to remove	Nome della funzione di sicurezza da rimuovere
 Name of the scenario	Nome dello scenario
 Name of the scheme	Nome dello schema
@@ -856,6 +859,7 @@ No project function definition {}	Nessuna definizione di funzione di progetto {}
 No reference drawing {}	Nessun disegno di riferimento {}
 No region with id {}	Nessuna regione con id {}
 No report definition named {}	Nessuna definizione di report con il nome {}
+No revision style {}	Nessuno stile di revisione {}
 No routed item {}	Nessun elemento instradato {}
 No routing path or reservation {}	Nessun percorso di instradamento o spazio riservato {}
 No rule for {} and {}	Nessuna regola per {} e {}
