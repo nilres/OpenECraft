@@ -68,7 +68,7 @@ fn page_aspects_are_written_only_when_used() {
     // As the split files and in archives.
     let files = storage::split(&prj).unwrap();
     let texts: Vec<String> = files.values().map(|f| String::from_utf8_lossy(f).replace(' ', "")).collect();
-    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{NEWEST_FORMAT}"))));
+    assert!(texts.iter().any(|t| t.contains(&format!("\"format\":{}", NEWEST_FORMAT.number()))));
     let bytes = archive(&prj, &ArchiveOptions::default()).unwrap();
     let (restored, _, conv) = restore(&bytes).unwrap();
     assert_eq!((conv.from, restored.pages[1].designation.len()), (NEWEST_FORMAT, 1));
