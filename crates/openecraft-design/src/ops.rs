@@ -1044,7 +1044,7 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
         } else {tag.clone()};
         reserved.insert(new_tag.clone());rename.insert(tag,new_tag.clone());
         cable_tags.insert(cable.tag.clone(),new_tag.clone());
-        let mut incoming=cable.clone();incoming.id=prj.new_id();incoming.tag=new_tag;
+        let mut incoming=cable.copied(||prj.new_id());incoming.tag=new_tag;
         prj.cables.push(incoming);
     }
     cable_tags
@@ -1907,7 +1907,9 @@ pub fn apply_project_cable_part(prj:&mut Project,index:usize,part:&Part)->bool {
 /// "1 2 3 4" becomes "BN BK GY GNYE". All wires of one core keep sharing it. Returns
 /// the number of wires changed.
 pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
-    let Some(new)=prj.cable(tag).map(Cable::core_list) else {return 0};
+    let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) else {return 0};
+    cable.rename_core_rows(old);
+    let new=cable.core_list();
     let cores:BTreeSet<String>=prj.pages.iter().flat_map(|page|&page.wires).filter(|w|w.cable==tag && !w.core.is_empty()).map(|w|w.core.clone()).collect();
     let mut free:Vec<&String>=new.iter().filter(|c|!cores.contains(*c)).collect();
     let mut gone:Vec<&String>=cores.iter().filter(|c|!new.contains(c)).collect();

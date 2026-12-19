@@ -9,7 +9,10 @@ use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
+use openecraft_core::model::connection::ConnectionKey;
+use openecraft_core::model::line::{Shield, ShieldExtent};
 use openecraft_core::model::{Cable, Project};
+use openecraft_core::netlist::Netlist;
 use openecraft_core::parts::Part;
 use openecraft_core::routing3d::{self, Class, InstallationZone, Laying, PathKind, ReserveMode, Reservation, RoutingPath, ShieldEnds, ZoneKind};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -214,6 +217,49 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Changes type, cores, cross-section, length or description of a cable; wires keep their place when the cores are renamed"),
         params: &[param("cable", Kind::Str, tr_const!("Cable tag")), CABLE_TYPE, CORES, CROSS_SECTION, LENGTH, DESCRIPTION],
         run: set_cable,
+    },
+    CtxSpec {
+        name: "list_cable_cores",
+        help: tr_const!("Lists the cores of a cable with their ids, the connections they carry, spare marks and shields"),
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag"))],
+        run: |c, a| list_cable_cores(c.project(), a),
+    },
+    CtxSpec {
+        name: "assign_core",
+        help: tr_const!("Assigns a core of a cable to a connection, or frees it; a connection is carried by one core only"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            param("core", Kind::Str, tr_const!("Core designation")),
+            optional("connection", Kind::Str, tr_const!("Key of the connection as list_connections gives it; without it the core is freed")),
+        ],
+        run: assign_core,
+    },
+    CtxSpec {
+        name: "set_core_spare",
+        help: tr_const!("Marks a core of a cable as spare (reserved, not used) or clears the mark"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            param("core", Kind::Str, tr_const!("Core designation")),
+            param("spare", Kind::Bool, tr_const!("The core is a spare")),
+        ],
+        run: set_core_spare,
+    },
+    CtxSpec {
+        name: "add_shield",
+        help: tr_const!("Adds a shield to a cable: over all cores, over a group of cores or external"),
+        params: &[
+            param("cable", Kind::Str, tr_const!("Cable tag")),
+            optional("extent", Kind::Str, tr_const!("What the shield covers: all, group or external")),
+            optional("cores", Kind::Str, tr_const!("Core designations a group shield covers, separated by blanks")),
+            optional("name", Kind::Str, tr_const!("Name of the shield")),
+        ],
+        run: add_shield,
+    },
+    CtxSpec {
+        name: "remove_shield",
+        help: tr_const!("Removes a shield of a cable"),
+        params: &[param("cable", Kind::Str, tr_const!("Cable tag")), param("shield", Kind::Num, tr_const!("Id of the shield"))],
+        run: remove_shield,
     },
     CtxSpec {
         name: "move_cable_core",
@@ -643,6 +689,103 @@ fn list_cable_parts(prj: &Project, _a: &Args) -> Result<Value, String> {
         "diameter_mm":part.dimension_mm("Outer diameter").filter(|d|*d>0.0),
     })).collect();
     Ok(json!(choices))
+}
+
+fn cable_index(prj: &Project, tag: &str) -> Result<usize, String> {
+    prj.cables.iter().position(|c| c.tag == tag).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No cable {}", tag)))
+}
+
+fn no_core(core: &str, tag: &str) -> String {
+    crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No core {} on cable {}", core.trim(), tag))
+}
+
+fn list_cable_cores(prj: &Project, a: &Args) -> Result<Value, String> {
+    let c = &prj.cables[cable_index(prj, a.req("cable"))?];
+    let cores: Vec<Value> = c.core_list().iter().map(|name| {
+        let row = c.core_row(name);
+        json!({ "core": name, "id": row.map(|r| r.id), "connection": row.and_then(|r| r.connection).map(|k| k.to_string()), "spare": row.is_some_and(|r| r.spare) })
+    }).collect();
+    let shields: Vec<Value> = c.shields.iter().map(|s| {
+        let cores: Vec<&str> = s.cores.iter().filter_map(|id| c.core_rows.iter().find(|r| r.id == *id)).map(|r| r.name.as_str()).collect();
+        json!({ "id": s.id, "name": s.name, "extent": s.extent.key(), "cores": cores })
+    }).collect();
+    Ok(json!({ "cable": c.tag, "cores": cores, "shields": shields }))
+}
+
+fn assign_core(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let key = match a.str("connection").map(str::trim).filter(|k| !k.is_empty()) {
+        None => None,
+        Some(text) => {
+            let key: ConnectionKey = text.parse().map_err(|()| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)))?;
+            let prj = ctx.project();
+            let (potentials, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
+            if !openecraft_core::netlist::connections(prj, &potentials, &open).iter().any(|c| c.key == key) {
+                return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No connection {}", text)));
+            }
+            Some(key)
+        }
+    };
+    ctx.edit(|prj| {
+        let (tag, core) = (a.req("cable"), a.req("core"));
+        let index = cable_index(prj, tag)?;
+        if let Some(key) = key {
+            let other = prj.cables.iter().find_map(|c| c.core_of(key).map(|r| (c, r))).filter(|(c, r)| !(c.tag == tag && r.name == core.trim()));
+            if let Some((c, r)) = other {
+                return Err(tr_fmt!("Connection {} is already carried by core {} of cable {}", key, r.name, c.tag));
+            }
+        }
+        let id = prj.new_id();
+        let row = prj.cables[index].core_row_mut(core, || id).ok_or_else(|| no_core(core, tag))?;
+        row.connection = key;
+        let id = row.id;
+        Ok(json!({ "cable": tag, "core": core.trim(), "id": id, "connection": key.map(|k| k.to_string()) }))
+    })
+}
+
+fn set_core_spare(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (tag, core) = (a.req("cable"), a.req("core"));
+        let index = cable_index(prj, tag)?;
+        let id = prj.new_id();
+        let row = prj.cables[index].core_row_mut(core, || id).ok_or_else(|| no_core(core, tag))?;
+        row.spare = a.value("spare").and_then(Value::as_bool).unwrap_or_default();
+        Ok(json!({ "cable": tag, "core": core.trim(), "id": row.id, "spare": row.spare }))
+    })
+}
+
+fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("cable");
+        let index = cable_index(prj, tag)?;
+        let extent = match a.str("extent") {
+            None => ShieldExtent::All,
+            Some(e) => ShieldExtent::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield extent: {}", e)))?,
+        };
+        let mut cores = Vec::new();
+        for name in a.str("cores").unwrap_or_default().split_whitespace() {
+            let id = prj.new_id();
+            cores.push(prj.cables[index].core_row_mut(name, || id).ok_or_else(|| no_core(name, tag))?.id);
+        }
+        if extent != ShieldExtent::Group {
+            cores.clear();
+        }
+        let id = prj.new_id();
+        let name = a.str("name").map(str::trim).unwrap_or_default().to_string();
+        prj.cables[index].shields.push(Shield { id, name, extent, cores });
+        Ok(json!({ "cable": tag, "shield": id, "extent": extent.key() }))
+    })
+}
+
+fn remove_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let tag = a.req("cable");
+        let index = cable_index(prj, tag)?;
+        let id = a.value("shield").and_then(Value::as_u64).unwrap_or_default();
+        let shields = &mut prj.cables[index].shields;
+        let at = shields.iter().position(|s| s.id == id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No shield {} on cable {}", id, tag)))?;
+        shields.remove(at);
+        Ok(json!({ "cable": tag, "removed": id }))
+    })
 }
 
 #[cfg(test)]

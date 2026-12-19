@@ -435,6 +435,8 @@ No cable {}	Nincs {} kábel
 No circuit {}	Nincs {} áramkör
 No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
+No connection {}	Nincs {} összeköttetés
+No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
 No escape route {}	Nincs ilyen menekülési útvonal: {}

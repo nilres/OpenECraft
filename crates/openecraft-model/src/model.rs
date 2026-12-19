@@ -62,6 +62,7 @@ pub mod released;
 pub mod protection;
 pub mod compare;
 pub mod connection;
+pub mod line;
 pub mod properties;
 pub mod prop_value;
 pub mod prop_rows;
@@ -2406,6 +2407,12 @@ pub struct Cable {
     /// Cable property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
+    /// The cores that carry data, by id (roadmap 2.29, [`line::Core`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub core_rows: Vec<line::Core>,
+    /// The shields of the cable as rows ([`line::Shield`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub shields: Vec<line::Shield>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,

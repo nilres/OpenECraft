@@ -50,6 +50,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
             v
         }),
+        reading("cable_cores", tr_const!("Cable cores and shields"), &[Area::Rest, Area::Connections], |prj, rd| check_cable_cores(prj, rd.connections())),
         reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
@@ -751,6 +752,36 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
 }
 
 /// Potential definitions and the colours / cross-sections of the connections.
+/// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
+/// not drawn, a connection carried by two cores and a group shield over a core the cable lacks.
+fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
+    let drawn: BTreeSet<connection::ConnectionKey> = connections.iter().map(|c| c.key).collect();
+    let mut carried: BTreeMap<connection::ConnectionKey, Vec<u64>> = BTreeMap::new();
+    let mut v = Vec::new();
+    for c in &prj.cables {
+        let names = c.core_list();
+        for r in &c.core_rows {
+            if !names.contains(&r.name) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} has data but is not a core of the cable", c.tag, r.name).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            let Some(key) = r.connection else { continue };
+            if !drawn.contains(&key) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: core {} carries connection {}, which is not drawn", c.tag, r.name, key).about([c.id, r.id]).discriminated(r.id.to_string()));
+            }
+            carried.entry(key).or_default().push(r.id);
+        }
+        for s in c.shields.iter().filter(|s| s.extent == line::ShieldExtent::Group) {
+            if s.cores.iter().any(|id| !c.core_rows.iter().any(|r| r.id == *id && names.contains(&r.name))) {
+                v.push(openecraft_core::issue!(Severity::Warning, None, "{}: shield {} covers a core the cable does not have", c.tag, s.id).about([c.id, s.id]).discriminated(s.id.to_string()));
+            }
+        }
+    }
+    for (key, cores) in carried.iter().filter(|(_, cores)| cores.len() > 1) {
+        v.push(openecraft_core::issue!(Severity::Error, None, "Connection {} is carried by {} cores", key, cores.len()).about(cores.iter().copied()).discriminated(key.to_string()));
+    }
+    v
+}
+
 fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     use openecraft_core::potentials::{is_protective, normalize_color, props_of, runs, sets_values, Source};
     let mut v = Vec::new();

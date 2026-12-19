@@ -437,6 +437,8 @@ No cable {}	Brak kabla {}
 No circuit {}	Brak obwodu {}
 No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
+No connection {}	Brak połączenia {}
+No core {} on cable {}	Brak żyły {} w kablu {}
 No device {}	Brak urządzenia {}
 No enclosure {}	Brak obudowy {}
 No escape route {}	Brak drogi ewakuacyjnej {}

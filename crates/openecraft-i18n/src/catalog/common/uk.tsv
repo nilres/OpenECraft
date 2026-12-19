@@ -433,6 +433,8 @@ No cable {}	Немає кабелю {}
 No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
+No connection {}	Немає з’єднання {}
+No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}

@@ -685,6 +685,15 @@ ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma 
 su punto; un punto planificado cuya conexión está dibujada lo informa
 `conflicting_definition_points`. La numeración automática no da su número a
 otra conexión.
+Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): `assign_core`
+(`cable`, `core`, `connection` como la `key` de `list_connections`; sin ella, el conductor
+queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
+conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre, o
+`external`) y `remove_shield` editan las pantallas, y `list_cable_cores` lista conductores y
+pantallas con sus ID. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
+informa de un conductor cuya conexión no está dibujada, una conexión que llevan dos
+conductores, y datos o una pantalla de grupo en un conductor que el cable no tiene. Los hilos
+conservan `cable` y `core` hasta que se lean los conductores en su lugar.
 El número de una conexión está en sus puntos de definición (los puntos colocados primero:
 en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
 hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de

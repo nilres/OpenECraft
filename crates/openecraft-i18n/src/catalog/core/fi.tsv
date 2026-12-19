@@ -1288,8 +1288,6 @@ Nibbling	Nakerrus
 No blind is \"{}\": {}	Ei ole kaihdinta \"{}\": {}
 No client number is left for this working copy	Tälle työkopiolle ei ole jäljellä asiakasnumeroa
 No connection between {} and {}	Ei liitäntää välillä {} ja {}
-No connection {}	Ei yhteyttä {}
-No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No devices to add to the single-line diagram	Ei laitteita lisättäväksi yksinapaiseen kaavioon
 No document embedded - choose a file in the page properties	Dokumenttia ei ole upotettu - valitse tiedosto sivun ominaisuuksissa
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Pinnoilla, joiden kautta kaapeli voi lähteä, ei ole vapaata paikkaa läpiviennille: tee tilaa tai lisää kaapelinsisäänvientilaippa

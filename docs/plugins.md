@@ -655,6 +655,14 @@ is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
 `conflicting_definition_points`. Automatic numbering does not give its number to
 another connection.
+The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
+`connection` as the `key` of `list_connections`; without it the core is freed) refuses a
+connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
+`all`, `group` with the `cores` it covers, or `external`) and `remove_shield` edit the shields,
+and `list_cable_cores` lists cores and shields with their IDs. A pasted cable carries no
+connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
+carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
+their `cable` and `core` until the cores are read instead.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
