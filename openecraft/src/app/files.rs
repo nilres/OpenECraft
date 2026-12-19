@@ -972,7 +972,7 @@ impl App {
             Purpose::Symbols | Purpose::Macros if openecraft_edz::is_edz(&loaded.bytes) => {
                 self.import_parts(ctx, &loaded.name, &loaded.bytes);
             }
-            Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") => {
+            Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
             }
             Purpose::Macros => self.import_macros(ctx, &loaded.text()),
