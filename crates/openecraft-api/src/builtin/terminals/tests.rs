@@ -186,17 +186,15 @@ fn a_symbol_is_found_by_its_id_and_its_key() {
 }
 
 #[test]
-fn a_symbol_level_under_a_level_of_the_strip_says_so() {
-    // An older project: designation 3 on level 2 by the strip. A level by id is refused
-    // and says where the level comes from; without id it goes to the designation.
+fn a_level_of_the_strip_of_an_older_file_is_one_of_its_symbol() {
+    // An older project: designation 3 on level 2 by the strip, on the block of 2 once
+    // loaded. Level 1 by id or by designation takes it off that block.
     let (mut s, _) = three_ones(|prj| {
         prj.strips.entry("-X1".into()).or_default().levels.insert("3".into(), 2);
+        prj.normalize();
     });
     let three = strips::terminals(s.project().unwrap(), "-X1").into_iter().find(|t| t.label == "3").unwrap();
-    let before = s.project().unwrap().clone();
-    let err = run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "3", "id": three.id, "level": 1 })).unwrap_err();
-    assert!(err.contains("has its level from the strip"), "{err}");
-    assert_eq!(s.project().unwrap(), &before);
+    assert_eq!((three.level, three.key.as_str()), (2, "3"));
     let strip = run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "3", "level": 1 })).unwrap();
     let row = strip["terminals"].as_array().unwrap().iter().find(|t| t["id"] == three.id).unwrap().clone();
     assert_eq!((row["level"].clone(), row["key"].clone()), (json!(1), json!("3")));
@@ -288,8 +286,8 @@ fn set_properties_takes_a_terminal_number_with_a_level_as_its_key() {
 #[test]
 fn level_one_for_a_mixed_designation_is_set_as_the_window_sets_it() {
     // p2: designation 2 on level 3 by the strip and a copy of it on level 2 by its symbol
-    // (a mixed project file): level 1 without id clears the level of the strip, as the
-    // terminal strip window does.
+    // (a mixed project file): level 1 by its key without id sets it as the terminal strip
+    // window does.
     let mut prj = openecraft_core::sample::demo_project();
     let t = strips::terminals(&prj, "-X1").into_iter().find(|t| t.label == "2").unwrap();
     let mut copy = prj.pages[t.page].symbols[t.sym].clone();
@@ -298,12 +296,15 @@ fn level_one_for_a_mixed_designation_is_set_as_the_window_sets_it() {
     copy.level = Some(2);
     prj.pages[t.page].symbols.push(copy);
     prj.strips.entry("-X1".into()).or_default().levels.insert("2".into(), 3);
+    prj.normalize();
+    let t = strips::terminals(&prj, "-X1").into_iter().find(|x| x.id == t.id).unwrap();
     let mut window = prj.clone();
     strips::set_level(&mut window, "-X1", &t, 1).unwrap();
     let mut s = with_project(prj);
-    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "level": 1 })).unwrap();
-    assert_eq!(s.project().unwrap().strips["-X1"].levels, window.strips["-X1"].levels);
-    assert!(!s.project().unwrap().strips["-X1"].levels.contains_key("2"));
+    run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": t.key, "level": 1 })).unwrap();
+    let levels = |prj: &Project| strips::terminals(prj, "-X1").into_iter().map(|t| (t.id, t.level)).collect::<Vec<_>>();
+    assert_eq!(levels(s.project().unwrap()), levels(&window));
+    assert!(s.project().unwrap().strips["-X1"].levels.is_empty());
 }
 
 #[test]

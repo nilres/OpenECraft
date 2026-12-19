@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Kontrollera hela projektet oavs
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Kontrollerar skåplayouten: kollisioner, avstånd (montering, ventilation, EMC), serviceutrymme, höjder över golvet, kollisionsklasser, temperaturer och tillverkningsbarhet
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Kontrollerar projektet (fel, varningar, tips) eller en del av det: sidor, en strukturnod, en enhet eller objekt
 Checks the project and explains its errors and warnings	Kontrollerar projektet och förklarar dess fel och varningar
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Väljer hur ändringarna sedan en revision markeras på sidorna och i exporterna: revisionsstilen efter namn (tomt: den inbyggda stilen) och revisionen de markeras sedan (tomt: den senast frisläppta). Utan parametrar rapporterar den bara inställningen
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Väljer hur ledarändar avslutas: avskalade, med ändhylsa eller pressad kabelsko; vid en anslutningspunkt, vid alla anslutningspunkter på en enhet eller bara för en ledare
 Chosen value	Valt värde
 Class name	Klassnamn
@@ -796,6 +797,8 @@ Name of the prompt	Promptens namn
 Name of the region	Områdets namn
 Name of the report definition	Rapportdefinitionens namn
 Name of the report scheme (empty: the standard form of the report)	Rapportschemats namn (tomt: rapportens standardformulär)
+Name of the revision style; empty: the built-in style	Revisionsstilens namn; tomt: den inbyggda stilen
+Name of the revision the changes are marked since; empty: the last released one	Namn på revisionen som ändringarna markeras sedan; tomt: den senast frisläppta
 Name of the safety function to remove	Namn på säkerhetsfunktionen som ska tas bort
 Name of the scenario	Scenariots namn
 Name of the scheme	Schemats namn
@@ -856,6 +859,7 @@ No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referensritning {}
 No region with id {}	Inget område med id {}
 No report definition named {}	Ingen rapportdefinition med namnet {}
+No revision style {}	Ingen revisionsstil {}
 No routed item {}	Inget draget objekt {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
 No rule for {} and {}	Ingen regel för {} och {}

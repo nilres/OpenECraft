@@ -161,6 +161,7 @@ Check the entire project whatever the scope says	检查整个项目，不论范�
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	检查安装板布局：碰撞、间距（安装、通风、EMC）、维护空间、离地高度、碰撞类别、温度和可制造性
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	检查项目（错误、警告、提示）或其中一部分：页、结构节点、设备或对象
 Checks the project and explains its errors and warnings	检查项目并解释其错误和警告
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	选择如何在页面和导出中标记自某个修订以来的更改：按名称选择修订样式（空：内置样式），以及标记所依据的修订（空：最后发布的修订）。不带参数时仅报告设置
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	选择导线端头的端接方式：剥线、管型端子或压接端子；用于一个连接点、设备的所有连接点或仅一根导线
 Chosen value	所选值
 Class name	类别名称
@@ -788,6 +789,8 @@ Name of the prompt	提示词名称
 Name of the region	区域的名称
 Name of the report definition	报表定义的名称
 Name of the report scheme (empty: the standard form of the report)	报表方案名称（空：报表的标准表单）
+Name of the revision style; empty: the built-in style	修订样式的名称；空：内置样式
+Name of the revision the changes are marked since; empty: the last released one	标记更改所依据的修订的名称；空：最后发布的修订
 Name of the safety function to remove	要移除的安全功能的名称
 Name of the scenario	场景名称
 Name of the scheme	方案名称
@@ -848,6 +851,7 @@ No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No region with id {}	没有 id 为 {} 的区域
 No report definition named {}	没有名为 {} 的报表定义
+No revision style {}	没有修订样式 {}
 No routed item {}	没有已布线的元素 {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则

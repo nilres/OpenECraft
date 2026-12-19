@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Het hele project controleren, o
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Controleert de kastlay-out: botsingen, afstanden (montage, ventilatie, EMC), serviceruimte, hoogten boven de vloer, botsingsklassen, temperaturen en maakbaarheid
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Controleert het project (fouten, waarschuwingen, tips) of een deel ervan: pagina's, een structuurknooppunt, een apparaat of objecten
 Checks the project and explains its errors and warnings	Controleert het project en legt de fouten en waarschuwingen uit
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Kiest hoe de wijzigingen sinds een revisie op de pagina's en in de exports worden gemarkeerd: de revisiestijl op naam (leeg: de ingebouwde stijl) en de revisie waarsinds ze worden gemarkeerd (leeg: de laatst vrijgegeven). Zonder parameters meldt het alleen de instelling
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Kiest hoe draadeinden worden afgewerkt: blank, met adereindhuls of gekrimpte kabelschoen; op een aansluitpunt, op alle aansluitpunten van een apparaat of alleen voor één draad
 Chosen value	Gekozen waarde
 Class name	Klassenaam
@@ -796,6 +797,8 @@ Name of the prompt	Naam van de prompt
 Name of the region	Naam van het gebied
 Name of the report definition	Naam van de rapportdefinitie
 Name of the report scheme (empty: the standard form of the report)	Naam van het rapportschema (leeg: het standaardformulier van het rapport)
+Name of the revision style; empty: the built-in style	Naam van de revisiestijl; leeg: de ingebouwde stijl
+Name of the revision the changes are marked since; empty: the last released one	Naam van de revisie waarsinds de wijzigingen worden gemarkeerd; leeg: de laatst vrijgegeven
 Name of the safety function to remove	Naam van de te verwijderen veiligheidsfunctie
 Name of the scenario	Naam van het scenario
 Name of the scheme	Naam van het schema
@@ -856,6 +859,7 @@ No project function definition {}	Geen projectfunctiedefinitie {}
 No reference drawing {}	Geen referentietekening {}
 No region with id {}	Geen gebied met id {}
 No report definition named {}	Geen rapportdefinitie met de naam {}
+No revision style {}	Geen revisiestijl {}
 No routed item {}	Geen gerouteerd element {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
 No rule for {} and {}	Geen regel voor {} en {}
