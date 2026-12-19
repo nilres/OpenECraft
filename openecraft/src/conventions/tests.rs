@@ -503,6 +503,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("structure", &["geom", "model", "ops", "sections", "sort_key"]),
     ("sections", &["model"]),
     ("placements", &["engine", "model", "representation", "symbols"]),
+    ("points", &["model", "symbols", "symlib"]),
     ("representation", &["model", "settings", "symbols"]),
     ("placement_ops", &["device_boxes", "geom", "model", "ops", "panel", "placements", "properties", "representation", "routing", "symbols"]),
     ("engine", &["geom", "model", "objectid"]),
@@ -533,7 +534,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("settings", &["history", "model", "properties", "representation", "text_height"]),
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
-    ("schema", &["block_format", "model", "properties", "units"]),
+    ("schema", &["block_format", "model", "points", "properties", "units"]),
     ("props", &["draw", "frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),

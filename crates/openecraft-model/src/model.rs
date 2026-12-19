@@ -56,6 +56,7 @@ pub mod subproject;
 pub mod review;
 pub mod inspection;
 pub mod revision;
+pub mod revision_style;
 pub mod released;
 pub mod protection;
 pub mod compare;
@@ -310,6 +311,9 @@ pub struct Project {
     /// Checks switched off, message levels and accepted messages of the project check.
     #[serde(skip_serializing_if = "checks::CheckSettings::is_default")]
     pub check_settings: checks::CheckSettings,
+    /// The revision styles and the one the project marks its changes with (roadmap 3.19).
+    #[serde(skip_serializing_if = "revision_style::RevisionMarking::is_default")]
+    pub revision_marking: revision_style::RevisionMarking,
     /// Protected objects and devices (roadmap 2.36).
     #[serde(skip_serializing_if = "protection::Protections::is_empty")]
     pub protection: protection::Protections,
@@ -370,7 +374,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, foreign_keys, devices, layout, cables, wire_numbering, device_tags, numbering, potentials, wire_defaults, connection_classes, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, page_types, layers, line_types, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, revision_marking, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, function_places, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -428,6 +432,7 @@ impl Project {
             model_options: model_options.clone(),
             xref: xref.clone(),
             check_settings: check_settings.clone(),
+            revision_marking: revision_marking.clone(),
             protection: protection.clone(),
             simulation: simulation.clone(),
             integration: integration.clone(),
@@ -504,6 +509,7 @@ impl Default for Project {
             subprojects: Default::default(),
             model_options: Default::default(),
             check_settings: Default::default(),
+            revision_marking: Default::default(),
             protection: protection::Protections::default(),
             xref: Default::default(),
             accept_properties_from_macros: Default::default(),
@@ -1656,6 +1662,17 @@ pub struct SymbolInst {
     /// Connection point designations, one per symbol pin.
     #[serde(skip_serializing_if = "stored_default")]
     pub pins: Vec<String>,
+    /// Stable numbers of the connection points, one per symbol pin (roadmap 2.43,
+    /// module `points`); empty: 1, 2, 3 … in the order of the pins.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub point_ids: Vec<u32>,
+    /// The highest connection point number given out, so that the number of a dropped point
+    /// is not given again; 0: none beyond the points there are.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub point_max: u32,
+    /// Logic attributes set on connection points, by point number (`points::ATTRIBUTES`).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub point_values: BTreeMap<u32, properties::Values>,
     /// Tag block placed by hand: position of its top-left corner relative to `pos`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tag_offset: Option<P>,
@@ -1903,6 +1920,9 @@ impl Default for SymbolInst {
             label: String::new(),
             function_text: String::new(),
             pins: Vec::new(),
+            point_ids: Vec::new(),
+            point_max: 0,
+            point_values: BTreeMap::new(),
             tag_offset: None,
             contact_image_place: None,
             contact_image_offset: None,
@@ -4082,20 +4102,13 @@ impl Project {
         })
     }
 
-    /// Gives each placed symbol a designation for each pin of its symbol in `symbols`, and
-    /// migrates what older files held on a symbol.
+    /// Gives each placed symbol a designation and a connection point for each pin of its symbol
+    /// in `symbols`, and migrates what older files held on a symbol.
     fn normalize_pins(&mut self, symbols: &crate::symlib::Symbols) {
+        self.fit_symbol_points_in(symbols);
         for pg in &mut self.pages {
             pg.bind_points();
-            for s in &mut pg.symbols {
-                if let Some(def) = symbols.get(&s.sym) {
-                    while s.pins.len() < def.pins.len() {
-                        s.pins.push(def.pins[s.pins.len()].label.to_string());
-                    }
-                    s.pins.truncate(def.pins.len());
-                }
-                migrate(s);
-            }
+            pg.symbols.iter_mut().for_each(migrate);
         }
     }
 

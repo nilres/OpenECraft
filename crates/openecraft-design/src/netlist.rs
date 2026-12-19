@@ -307,9 +307,12 @@ pub fn wire_ends(page: &Page) -> HashMap<(i64, i64), (P, usize)> {
 }
 
 /// Positions where a connection dot must be drawn (three or more connections; the
-/// point of a crossing or bridge counts as one).
+/// point of a crossing or bridge counts as one), in the order of their grid keys, so that
+/// an export draws them in the same order every time.
 pub fn junctions(prj: &Project, page: &Page) -> Vec<P> {
-    end_counts(prj, page).into_values().filter(|(_, n)| *n >= 3).map(|(q, _)| q).collect()
+    let mut dots: Vec<((i64, i64), P)> = end_counts(prj, page).into_iter().filter(|(_, (_, n))| *n >= 3).map(|(key, (q, _))| (key, q)).collect();
+    dots.sort_unstable_by_key(|(key, _)| *key);
+    dots.into_iter().map(|(_, q)| q).collect()
 }
 
 /// Wire ends that touch nothing: no other wire, no connection point (wire id, end).

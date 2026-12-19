@@ -768,6 +768,18 @@ fn the_functions_and_connection_points_of_a_device() {
     assert_eq!(text(&prj, &motor(), "connection_points[1].number"), "1");
 }
 
+/// Roadmap 2.43: the stable id and the logic attributes of a connection point are read like its name.
+#[test]
+fn the_logic_attributes_of_connection_points() {
+    let mut prj = star_delta();
+    let (page, at) = prj.pages.iter().enumerate().find_map(|(page, p)| p.symbols.iter().position(|s| s.tag == "-M1").map(|at| (page, at))).unwrap();
+    assert_eq!(text(&prj, &motor(), "count(connection_points[direction = \"out\"])"), "0");
+    prj.pages[page].symbols[at].set_point_value(0, "direction", "out").unwrap();
+    assert_eq!(text(&prj, &motor(), "count(connection_points[direction = \"out\"])"), "1");
+    assert_eq!(text(&prj, &motor(), "connection_points[1].id"), "1");
+    assert_eq!(text(&prj, &motor(), "connection_points[1].type"), "electrical");
+}
+
 #[test]
 fn a_connection_point_reaches_its_targets_through_the_wires() {
     let prj = star_delta();

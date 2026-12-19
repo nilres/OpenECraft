@@ -1880,9 +1880,9 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// types (roadmap 2.38); 13 those of the report definitions (roadmap 3.20); 14 those of the check
 /// schemes (roadmap 2.34); 15 those of the view definitions (roadmap 2.41); 16 the snapshots of the
 /// revisions and baselines in `revisions/`, their records naming them (`storage::snapshots`, plan
-/// 3.19). A save or commit of an older folder raises it and writes every file: the versions before
-/// do not take the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 16;
+/// 3.19); 17 the library files of the revision styles (roadmap 3.19). A save or commit of an older
+/// folder raises it and writes every file: the versions before do not take the files of this one.
+pub(crate) const FOLDER_LAYOUT: u32 = 17;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.

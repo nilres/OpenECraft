@@ -2780,6 +2780,113 @@ fn an_archive_of_a_folder_with_view_definitions_needs_archive_version_10() {
     let _ = std::fs::remove_dir_all(&base);
 }
 
+/// `prj` with two revision styles, the kind folder layout 17 added, using the first by its ID.
+fn with_revision_styles(mut prj: Project) -> Project {
+    use crate::model::revision_style::{Change, Mark, Object, RevisionStyle};
+    let was = prj.clone();
+    let mut red = RevisionStyle::builtin();
+    red.name = "Red wires".into();
+    red.rules.get_mut(&Change::Added).unwrap().objects.insert(Object::Wire, Mark { color: Some([255, 0, 0]), ..Mark::default() });
+    prj.revision_marking.styles.push(red);
+    prj.revision_marking.styles.push(RevisionStyle { name: "Plain".into(), ..RevisionStyle::default() });
+    prj.sync_library_ids(&was);
+    let id = prj.library_id("revision_style", "Red wires");
+    prj.choose_revision_style(&id).unwrap();
+    prj
+}
+
+/// The library files of the kind folder layout 17 added.
+fn revision_style_files(files: &BTreeMap<String, Vec<u8>>) -> Vec<&String> {
+    files.keys().filter(|rel| rel.starts_with("library/general/revision_style")).collect()
+}
+
+#[test]
+fn a_folder_of_layout_16_opens_and_its_first_save_or_commit_raises_the_layout() {
+    use crate::store::ProjectStore;
+    let prj = with_view_definitions(demo_project());
+    let with_styles = with_revision_styles(prj.clone());
+    for commit in [false, true] {
+        let dir = temp_dir(if commit { "layout-16-commit" } else { "layout-16-save" }).join("plant");
+        let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+        std::fs::write(&manifest, r#"{"layout": 16}"#).unwrap();
+        let before = disk(&dir);
+        assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, 16);
+        if commit {
+            let mut store = ProjectFolderStore::open(&manifest).unwrap();
+            let base = store.load().unwrap().project;
+            assert!(base == prj);
+            let stale = store.pages_stale(&base).unwrap();
+            assert!(stale, "files of an older layout");
+            let set = store.changes(Some(&base), &with_styles, stale).unwrap();
+            store.commit(&set).unwrap();
+        } else {
+            let folder = ProjectFolder::open(&manifest).unwrap();
+            assert!(folder.load().unwrap().project == prj);
+            folder.save(&prj).unwrap();
+            assert_eq!(json_files(&disk(&dir)), json_files(&before));
+            ProjectFolder::open(&manifest).unwrap().save(&with_styles).unwrap();
+        }
+        assert_eq!(ProjectFolder::open(&manifest).unwrap().manifest.layout, FOLDER_LAYOUT);
+        assert_eq!(revision_style_files(&disk(&dir)).len(), 3, "{:?}", revision_style_files(&disk(&dir)));
+        assert!(ProjectFolder::open(&manifest).unwrap().load().unwrap().project == with_styles);
+        let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    }
+}
+
+#[test]
+fn a_revision_style_and_the_choice_of_it_survive_save_rename_and_reload() {
+    use crate::store::ProjectStore;
+    let prj = with_revision_styles(demo_project());
+    let id = prj.library_id("revision_style", "Red wires");
+    assert!(crate::uuid::is_v7(&id), "{id}");
+    let dir = temp_dir("revision-style-rename").join("plant");
+    let manifest = ProjectFolder::create(&dir, &prj).unwrap().manifest_path;
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert!(base == prj);
+    assert_eq!(*base.revision_style(), prj.revision_marking.styles[0]);
+    // A rename keeps the ID, and so the choice.
+    let mut renamed = base.clone();
+    renamed.revision_marking.styles[0].name = "Red".into();
+    renamed.sync_library_ids(&base);
+    let set = store.changes(Some(&base), &renamed, false).unwrap();
+    store.commit(&set).unwrap();
+    let read = ProjectFolderStore::open(&manifest).unwrap().load().unwrap().project;
+    assert!(read == renamed);
+    assert_eq!(read.library_id("revision_style", "Red"), id);
+    assert_eq!(read.revision_marking.style, id);
+    assert_eq!(read.revision_style().name, "Red");
+    // The single project file holds them too.
+    let single: Project = serde_json::from_slice(&serde_json::to_vec(&read).unwrap()).unwrap();
+    assert_eq!(single.revision_marking, read.revision_marking);
+    // The last one removed takes its file and the order along; the project falls back to the built-in style.
+    let mut fewer = renamed.clone();
+    fewer.revision_marking.styles.clear();
+    fewer.sync_library_ids(&renamed);
+    let set = store.changes(Some(&renamed), &fewer, false).unwrap();
+    store.commit(&set).unwrap();
+    assert!(revision_style_files(&disk(&dir)).is_empty(), "{:?}", revision_style_files(&disk(&dir)));
+    let read = store.load().unwrap().project;
+    assert!(read == fewer);
+    assert_eq!(*read.revision_style(), crate::model::revision_style::RevisionStyle::builtin());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
+fn an_archive_of_a_folder_with_revision_styles_needs_archive_version_12() {
+    // Builds of folder layout 16 read archives up to version 11, and would read this one without the styles.
+    const { assert!(FOLDER_LAYOUT >= 17 && archive::ARCHIVE_VERSION >= 12) };
+    let base = temp_dir("layout-17-oecz");
+    let prj = with_revision_styles(demo_project());
+    let folder = ProjectFolder::create(&base.join("plant"), &prj).unwrap();
+    let bytes = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    assert_eq!(archive::manifest(&bytes).unwrap().version, archive::ARCHIVE_VERSION);
+    let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert!(names.iter().any(|n| n.starts_with("library/general/revision_style/")), "{names:?}");
+    assert!(archive::restore(&bytes).unwrap().0 == prj);
+    let _ = std::fs::remove_dir_all(&base);
+}
+
 /// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
 fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
     let mut out = BTreeMap::new();
