@@ -370,6 +370,7 @@ Building {} at x {} m, z {} m	Будівля {} у x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Будівля {} у x {} м, z {} м, повернута на {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Будівля {} у x {} м, z {} м, повернута на {}°: вона стоїть за межею ділянки
 Built-in frames cannot be changed; copy one to adapt it.	Вбудовані рамки не можна змінити; скопіюйте рамку, щоб адаптувати її.
+Built-in style	Вбудований стиль
 Built-in title blocks are read only – use “Copy as new” to make your own.	Вбудовані основні написи доступні лише для читання – скористайтеся «Копіювати як новий», щоб створити власний.
 Bundle Ø	Ø пучка
 Bus	Шина
@@ -1444,6 +1445,7 @@ Large dot	Велика крапка
 Larger texts and buttons for a touch screen at the workbench	Більші тексти й кнопки для сенсорного екрана на робочому місці
 Largest	Найбільше
 Largest mesh	Найбільша комірка
+Last released revision	Остання випущена ревізія
 Last save confirmed by the project server: {}	Останнє збереження, підтверджене сервером проєктів: {}
 Last {} s	Останні {} s
 Later in the order of the pages	Пізніше в порядку сторінок
@@ -1578,6 +1580,7 @@ Marker material	Матеріал маркерів
 Marking…	Маркування…
 Marks of items that no longer exist	Позначки елементів, яких більше не існує
 Marks of wires that no longer exist	Позначки проводів, яких більше не існує
+Marks since	Позначки з
 Marks the window in use as the main working window, where the pages you open go; when a window of panes is marked, Page in new window puts the page there too	Позначає вікно, що використовується, як головне робоче вікно, куди потрапляють сторінки, які ви відкриваєте; якщо позначено вікно панелей, Сторінка в новому вікні теж розміщує сторінку там
 Markup	Позначки
 Markup on this page	Розмітка на цій сторінці
@@ -1768,6 +1771,7 @@ No cable passage to {}: wires to it are not routed	Немає кабельног
 No cables defined.	Кабелі не визначено.
 No cables yet. Draw a cable definition across wires or add a cable.	Кабелів ще немає. Намалюйте визначення кабелю через проводи або додайте кабель.
 No change requests yet.	Запитів на зміни ще немає.
+No changes since revision {}.	Немає змін з ревізії {}.
 No changes since the last revision.	Немає змін після останньої ревізії.
 No data of other systems imported yet.	Дані інших систем ще не імпортовано.
 No device has its main function in the box.	Жоден пристрій не має головної функції в рамці.
@@ -2422,6 +2426,7 @@ Review	Коментарі
 Review ({})	Коментарі ({})
 Revision marks	Позначки ревізій
 Revision overview	Огляд ревізій
+Revision style	Стиль ревізії
 Revision {} approved by {}	Ревізію {} погоджено користувачем {}
 Revision {} created	Ревізію {} створено
 Revision {} rejected by {}	Ревізію {} відхилено користувачем {}

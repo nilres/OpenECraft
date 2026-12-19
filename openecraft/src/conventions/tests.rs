@@ -641,7 +641,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 8 project files, sharing, verification
     ("collab", &["inspection", "model", "placements", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "error_kind", "ext", "fsys", "model", "pdf", "storage", "zip"]),
-    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases"]),
+    ("storage", &["archive", "document", "error_kind", "fsys", "model", "objectid", "parallel", "phases", "properties"]),
     ("store", &["archive", "changes", "engine", "error_kind", "fsys", "model", "parallel", "phases", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("project_copy", &["archive", "model", "projects", "store"]),
@@ -1814,13 +1814,20 @@ fn overviews_are_asked_of_the_placed_symbol() {
     assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
 }
 
-/// Roadmap 2.21 decision 5: the order of a strip or a plug is on its terminals and pins
-/// (`SymbolInst::sort_key`). `StripData::order` and `PlugData::order` of older files and clips are
-/// read where they are upgraded alone: a line that names a strip or plug and reads `.order` or
-/// builds the row with `order:`.
+/// Roadmap 2.21 decision 5: the order of a strip or a plug and the blocks of a strip are on its
+/// terminals and pins (`SymbolInst::sort_key`, `level`, `block`). `StripData::order`,
+/// `StripData::levels` and `PlugData::order` of older files and clips are read where they are
+/// upgraded alone: a line that names a strip or plug and reads `.order` or `.levels`, or builds
+/// the row with `order:` or `levels:`.
 #[test]
 fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 4] = ["crates/openecraft-model/src/model.rs", "crates/openecraft-model/src/model/ops.rs", "crates/openecraft-model/src/model/terminal_order.rs", "crates/openecraft-design/src/macros.rs"];
+    const UPGRADE: [&str; 5] = [
+        "crates/openecraft-model/src/model.rs",
+        "crates/openecraft-model/src/model/ops.rs",
+        "crates/openecraft-model/src/model/terminal_order.rs",
+        "crates/openecraft-model/src/model/terminal_blocks.rs",
+        "crates/openecraft-design/src/macros.rs",
+    ];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
         .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
@@ -1829,13 +1836,18 @@ fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
             text.lines().enumerate().filter(|(_, l)| reads_strip_order(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
         })
         .collect();
-    assert!(problems.is_empty(), "the order of a strip or plug is on its symbols: use `strips::terminals`, `move_before`, `set_order` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
+    assert!(problems.is_empty(), "the order of a strip or plug and the blocks of a strip are on its symbols: use `strips::terminals`, `move_before`, `set_order`, `set_level` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
 }
 
-/// Whether a line of code reads the order of a strip or plug row ([`the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone`]).
+/// Whether a line of code reads the order of a strip or plug row or the levels of a strip row
+/// ([`the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone`]).
 fn reads_strip_order(code: &str) -> bool {
-    let field = code.match_indices(".order").any(|(i, _)| !code[i + 6..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
-    (field && ["strips", "plugs", "StripData", "PlugData"].iter().any(|t| code.contains(t))) || (code.contains("order:") && ["StripData {", "PlugData {"].iter().any(|t| code.contains(t)))
+    let field = |name: &str| code.match_indices(name).any(|(i, _)| !code[i + name.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
+    let names = |rows: &[&str]| rows.iter().any(|t| code.contains(t));
+    (field(".order") && names(&["strips", "plugs", "StripData", "PlugData"]))
+        || (field(".levels") && names(&["strips", "StripData"]))
+        || (code.contains("order:") && names(&["StripData {", "PlugData {"]))
+        || (field("levels") && names(&["StripData {"]))
 }
 
 #[test]
@@ -1844,4 +1856,8 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
     assert!(reads_strip_order("plugs.insert(t, PlugData { order: v });"));
     assert!(!reads_strip_order("let order: Vec<String> = crate::plugs::designations(prj, plug);"));
     assert!(!reads_strip_order("prj.strips.get(t).map(|d| d.order_number)"));
+    assert!(reads_strip_order("prj.strips.entry(t).or_default().levels.insert(l, 2);"));
+    assert!(reads_strip_order("strips.insert(t, StripData { levels, ..d });"));
+    assert!(!reads_strip_order("let top = e.levels.iter().max();"));
+    assert!(!reads_strip_order("bld::level_index(b, key).map(|li| b.levels[li].id)"));
 }

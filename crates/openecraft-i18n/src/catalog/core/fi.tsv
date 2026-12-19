@@ -1,6 +1,7 @@
 # English<TAB>Suomi – openecraft-core: project model, checks, reports, exports (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (any)	(mikä tahansa)
 (missing main function)	(päätoiminto puuttuu)
+(no part)	(ei osaa)
 // branch not to scale	// haara ei mittakaavassa
 1 · First circuit: push buttons and lamps	1 · Ensimmäinen piiri: painikkeet ja merkkivalot
 10 · Pump room	10 · Pumppuhuone
@@ -2821,6 +2822,7 @@ yellow	keltainen
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: käyttöelin {} on {} mm lattian yläpuolella, suositus {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: ukkosenjohdatintanko {} on kattojen ulkopuolella
 {}: auxiliary function(s) without main function	{}: aputoiminto(ja) ilman päätoimintoa
+{}: block {} has no terminal on level {}	{}: lohkossa {} ei ole riviliitintä kerroksessa {}
 {}: block {} has two terminals on level {}	{}: lohkossa {} on kaksi riviliitintä kerroksessa {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: katkaisukyky {} kA alle oikosulkuvirran {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: johtokouru kohdassa {} mm täynnä {} % (raja {} %)
@@ -2915,12 +2917,14 @@ yellow	keltainen
 {}: symbol {} draws no main function; exchange the symbol first	{}: symboli {} ei esitä päätoimintoa; vaihda ensin symboli
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbolissa {} on {} liitäntäpistettä, piirretyssä symbolissa {}
 {}: symbol {} is no function of this device	{}: symboli {} ei ole tämän laitteen toiminto
+{}: terminal {} does not stand next to its block {}	{}: riviliitin {} ei ole lohkonsa {} vieressä
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: riviliitin {} on jo olemassa; toinen symboli tässä kerroksessa olisi sama riviliitin
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: riviliittimellä {} on projektitiedostossa kerros, joka ei ole 1–9; sitä pidetään kerroksettomana
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: riviliitin {} saa kerroksensa riviltä; muuta se siellä (set_terminal ilman id:tä) tai aseta ensin 1
 {}: terminal {} has its levels on its symbols; change them there	{}: riviliittimen {} kerrokset ovat sen symboleissa; muuta ne siellä
 {}: terminal {} has levels both from the strip and on its symbols	{}: riviliittimellä {} on kerroksia sekä riviltä että symboleissaan
 {}: terminal {} is on level {}, but no terminal block is before it	{}: riviliitin {} on kerroksessa {}, mutta sitä ennen ei ole riviliitinlohkoa
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: riviliitin {} on sellaisen riviliittimen lohkossa, joka ei ole rimassa
 {}: terminal {} uses {} levels, its part {} has {}	{}: riviliitin {} käyttää {} kerrosta, sen osassa {} on {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: riviliittimet {} ovat {} mm lattian yläpuolella, vähintään {} mm vaaditaan
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: kohteen {} 3D-malli on {} mm, kotelo {} mm: sitä ei käytetä, 3D-näkymä näyttää pelkät seinät

@@ -178,7 +178,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, page_i: usize, selected: Option<Hit
 }
 
 /// Revision cloud: arcs along the rectangle, bulging outwards.
-fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
+pub(crate) fn cloud(d: &mut dyn Draw, r: R, w: f32, ink: Ink) {
     let corners = [p(r.min.x, r.min.y), p(r.max.x, r.min.y), p(r.max.x, r.max.y), p(r.min.x, r.max.y)];
     let center = r.center();
     for i in 0..4 {

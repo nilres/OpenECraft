@@ -377,7 +377,7 @@ fn pin_text(prj: &Project, pin: PinRef) -> String {
     let s = &prj.pages[pin.page].symbols[pin.sym];
     let designation = s.pins.get(pin.pin).map(String::as_str).unwrap_or("");
     let point = match prj.symbol(&s.sym).map(|d| (s.func(&d), d.plc_channel.is_none() && d.plc_channels.is_empty())) {
-        Some((Func::Terminal, _)) => s.terminal_key(),
+        Some((Func::Terminal, _)) => prj.terminal_key(s),
         Some((Func::Plug(_), _)) | Some((Func::Plc, true)) => s.label.clone(),
         _ => return designation.to_string(),
     };

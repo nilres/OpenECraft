@@ -1,7 +1,6 @@
 # English<TAB>Português – texts shown by several areas (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (all)	(todos)
 (no entries)	(sem entradas)
-(no part)	(sem peça)
 (no structure)	(sem estrutura)
 (none)	(nenhum)
 (optional)	(opcional)
