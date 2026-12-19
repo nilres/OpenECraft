@@ -468,7 +468,7 @@ pub fn class_of_symbol(def: &SymbolDef) -> Option<&'static str> {
         FnKind::SurgeProtection => "surge_protection",
         FnKind::MotorProtection => "motor_protection",
         FnKind::Overload => "overload_relay",
-        FnKind::Disconnector3 => "disconnector",
+        FnKind::Disconnector3 | FnKind::Disconnector4 => "disconnector",
         FnKind::Motor3 | FnKind::Motor1 | FnKind::MotorDc => "motor",
         FnKind::FrequencyConverter => "frequency_converter",
         FnKind::SoftStarter => "soft_starter",

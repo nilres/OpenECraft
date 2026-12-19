@@ -180,6 +180,7 @@ Bodies kept of imported 3D models with several	Збережені тіла ім�
 Bonding conductor {} refers to the unknown bonding point {}	Провідник вирівнювання потенціалів {} посилається на невідому точку підключення {}
 Bonding conductor {} – {} has no cross-section	Провідник вирівнювання потенціалів {} – {} не має перерізу
 Bonding conductor {} – {} has {} mm², at least {} mm² are required	Провідник вирівнювання потенціалів {} – {} має {} мм², потрібно щонайменше {} мм²
+Bonding {}	Вирівнювання потенціалів {}
 Both ends	Обидва кінці
 Bounce time	Час брязкоту
 Brake (electromagnetic)	Гальмо (електромагнітне)
@@ -201,6 +202,7 @@ Building 1	Будівля 1
 Buildings, levels and shafts	Будівлі, поверхи та шахти
 Bundle	Пучок
 Bundle list	Перелік пучків
+Bundle {}	Джгут {}
 Bundle Ø {} mm	Ø джгута {} мм
 Buried	У землі
 Bus address	Адреса на шині
@@ -697,6 +699,7 @@ Ferrule from	Наконечник від
 Ferrule to	Наконечник до
 Ferrule {} mm² {}	Наконечник-гільза {} мм² {}
 Field cable routing	Трасування польових кабелів
+Field cable {}	Польовий кабель {}
 Field cable {} cannot be routed from {} to {}	Польовий кабель {} неможливо прокласти від {} до {}
 Field cable {}: {} is not placed in the plant layout	Польовий кабель {}: {} не розміщено на плані установки
 Field devices	Польові пристрої
@@ -1835,6 +1838,7 @@ Rooms and luminaires for DIALux and Relux (IFC)	Приміщення та сві
 Rooms and luminaires for DIALux and Relux (STF)	Приміщення та світильники для DIALux і Relux (STF)
 Rooms without a level	Приміщення без рівня
 Round punch	Круглий пуансон
+Route {}	Траса {}
 Route {} has no control point {}	Траса {} не має опорної точки {}
 Routing list (3D)	Перелік прокладання (3D)
 Row {} not found	Рядок {} не знайдено
