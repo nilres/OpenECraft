@@ -287,8 +287,12 @@ impl DxfDraw {
         let out = self.target();
         let _ = write!(out, "0\n{kind}\n8\n{name}\n");
         // A colour of its own (a coloured wire, a revision mark): the nearest colour index and the true colour.
+        // Black only as index 7, which CAD programs show in the line colour of their background.
         if let Ink::Color(rgb @ [r, g, b]) = ink {
-            let _ = write!(out, "62\n{}\n420\n{}\n", crate::graphics::aci_of(rgb), (r as u32) << 16 | (g as u32) << 8 | b as u32);
+            match crate::graphics::aci_of(rgb) {
+                7 => out.push_str("62\n7\n"),
+                aci => { let _ = write!(out, "62\n{aci}\n420\n{}\n", (r as u32) << 16 | (g as u32) << 8 | b as u32); }
+            }
         }
         if dashed {
             out.push_str("6\nDASHED\n");

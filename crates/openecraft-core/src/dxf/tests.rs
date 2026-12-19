@@ -411,3 +411,14 @@ fn an_example_without_a_colouring_revision_style_keeps_its_wire_colours() {
     let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &pages, false);
     assert!(dxf.split("\n0\n").any(|e| !e.starts_with("LAYER\n") && e.contains("\n420\n")));
 }
+
+#[test]
+fn black_wires_take_the_line_colour_of_the_background() {
+    let mut prj = crate::model::Project { wire_colors: true, ..Default::default() };
+    let id = prj.new_id();
+    prj.pages[0].wires.push(crate::model::Wire { id, a: P { x: 20.0, y: 40.0 }, b: P { x: 80.0, y: 40.0 }, color: "BK".into(), ..Default::default() });
+    let dxf = pages_dxf_with(&prj, &Analysis::build(&prj), &[0], false);
+    let wires: Vec<&str> = dxf.split("\n0\n").filter(|e| e.starts_with("LINE\n") && e.contains("\n62\n")).collect();
+    assert_eq!(wires.len(), 1, "{dxf}");
+    assert!(wires[0].contains("\n62\n7\n") && !wires[0].contains("\n420\n"), "{}", wires[0]);
+}
