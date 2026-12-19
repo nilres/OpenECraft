@@ -1492,6 +1492,7 @@ Level {} added to building {}; new rooms go onto it	Piano {} aggiunto all'edific
 Level {} of building {}	Piano {} dell'edificio {}
 Levels	Piani
 Library	Libreria
+Library files changed by another program were applied ({}): {}	Sono stati applicati file di libreria modificati da un altro programma ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Calcolo dell'illuminazione: i locali di un livello con i loro apparecchi di illuminazione e l'illuminamento calcolato come mappa
 Lighting data	Dati di illuminazione
 Lighting results	Risultati di illuminazione

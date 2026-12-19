@@ -2230,6 +2230,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
+The library files could not be applied: {}	Biblioteksfilerne kunne ikke anvendes: {}
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
 The light transmittance of a glass is above 0 and at most 1	Et glas' lystransmittans er over 0 og højst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen af en kontoretage: et storrumskontor, en korridor og et mødelokale med deres anvendelser, LED-paneler med egen lysfordeling og downlights som de felter, området Belysning arrangerer til den belysningsstyrke, hver anvendelse kræver; niveauets luxkort, rapporten over rummene med det, de kræver og når, armaturerne på installationsplanen.
@@ -2725,6 +2726,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
 {} is no luminaire for the ceiling	{} er ikke en loftarmatur
+{} is no valid library item of the kind {}: it was not applied	{} er ikke et gyldigt bibliotekselement af typen {}: det blev ikke anvendt
 {} is no valid name: letters, digits and _, not starting with a digit	{} er ikke et gyldigt navn: bogstaver, cifre og _, må ikke begynde med et ciffer
 {} is not a busbar machine	{} er ikke en skinnebearbejdningsmaskine
 {} is not a column of the report	{} er ikke en kolonne i rapporten
@@ -2784,6 +2786,7 @@ yellow	gul
 {} takes {} values	{} tager {} værdier
 {} texts are not translated into {}	{} tekster er ikke oversat til {}
 {} unused device data records removed	{} ubrugte enhedsdataposter fjernet
+{} was not applied: {}	{} blev ikke anvendt: {}
 {} wiring marks belong to wires that no longer exist	{} ledningsføringsmarkeringer hører til ledninger, der ikke længere findes
 {} without device tag on page {}	{} uden enhedsmærkning på side {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan ikke føres gennem sit støttepunkt {}: ingen vej, der holder halvdelen af tykkelsen fri af alt og bøjer med radius {} mm. Den føres uden sine støttepunkter; flyt støttepunktet.

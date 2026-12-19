@@ -1492,6 +1492,7 @@ Level {} added to building {}; new rooms go onto it	Piso {} adicionado ao edifí
 Level {} of building {}	Pavimento {} do edifício {}
 Levels	Pavimentos
 Library	Biblioteca
+Library files changed by another program were applied ({}): {}	Arquivos de biblioteca alterados por outro programa foram aplicados ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Cálculo de iluminação: as salas de um nível com suas luminárias e a iluminância calculada como um mapa
 Lighting data	Dados de iluminação
 Lighting results	Resultados de iluminação

@@ -1491,6 +1491,7 @@ Level {} added to building {}; new rooms go onto it	Этаж {} добавлен
 Level {} of building {}	Этаж {} здания {}
 Levels	Уровни
 Library	Библиотека
+Library files changed by another program were applied ({}): {}	Применены файлы библиотеки, изменённые другой программой ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Расчёт освещения: помещения уровня с их светильниками и рассчитанная освещённость в виде карты
 Lighting data	Данные освещения
 Lighting results	Результаты освещения
