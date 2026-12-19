@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 전기실
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	블라인드는 창문의 0~1만큼 내려집니다
+A checkpoint needs a name	체크포인트에는 이름이 필요합니다
 A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다

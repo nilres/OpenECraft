@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 電気室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
+A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています

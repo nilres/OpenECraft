@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 电气室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
+A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm

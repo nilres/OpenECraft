@@ -65,16 +65,17 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "compare_projects",
-        help: tr_const!("Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a baseline of the project or with another project"),
+        help: tr_const!("Lists what changed from another state of the project to this one, by object id: added, removed, changed and moved objects, one entry per changed property; devices pair by their id, so a renamed device is changed. Compares with a revision or checkpoint of the project or with another project"),
         params: &[
             optional("other", Kind::Object, tr_const!("The project compared with, as the JSON of a project file")),
-            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to compare with instead")),
+            optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to compare with instead")),
+            optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
         ],
         run: |c, a| compare_projects(c.project(), a),
     },
     CtxSpec {
         name: "revision_changes",
-        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision whose release stored the project, the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
+        help: tr_const!("Lists what changed since a revision: the changed items of each page and, for a revision that keeps the whole project (a release or a checkpoint), the changed devices, strips, cables, parts and settings. Without a name it is the last released revision"),
         params: &[optional("revision", Kind::Str, tr_const!("Name of the revision; the last released one when left out"))],
         run: |c, a| revision_changes(c.project(), a),
     },
@@ -92,7 +93,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Verifies this project as an incoming project against a reference, without changing either: what changed from the reference, the findings of the data check, the check findings the reference does not have and the violated planning rules"),
         params: &[
             optional("reference", Kind::Object, tr_const!("The reference project, as the JSON of a project file")),
-            optional("baseline", Kind::Str, tr_const!("Name of a baseline of the project to use as the reference instead")),
+            optional("revision", Kind::Str, tr_const!("Name of a revision or checkpoint of the project to use as the reference instead")),
+            optional("baseline", Kind::Str, tr_const!("Former name of the parameter revision")),
         ],
         run: |c, a| verify_incoming(c.project(), a),
     },
@@ -211,14 +213,19 @@ fn verification_json(prj: &Project, v: &verify::Verification, repaired: Vec<Stri
     json!({ "passed": v.passed(), "findings": findings, "check_errors": v.check_errors, "check_warnings": v.check_warnings, "repaired": repaired })
 }
 
-/// The project a comparison starts from: a baseline by name or a project given as JSON in `param`.
+/// The project a comparison starts from: a revision or checkpoint by name (`baseline` its former
+/// name, #1178) or a project given as JSON in `param`.
 fn other_state(prj: &Project, a: &Args, param: &str) -> Result<(String, Arc<Project>), String> {
-    let baseline = a.str("baseline").map(str::trim).filter(|b| !b.is_empty());
-    match (a.value(param).filter(|v| !v.is_null()), baseline) {
-        (Some(_), Some(_)) => Err(tr_fmt!("Give either {} or {}", param, "baseline")),
+    use openecraft_core::{compare, revision};
+    let named = |key: &str| a.str(key).map(str::trim).filter(|b| !b.is_empty());
+    match (a.value(param).filter(|v| !v.is_null()), named("revision").or_else(|| named("baseline"))) {
+        (Some(_), Some(_)) => Err(tr_fmt!("Give either {} or {}", param, "revision")),
         (Some(v), None) => Project::from_json(&v.to_string()).map(|p| (String::new(), Arc::new(p))).map_err(|e| tr_fmt!("Invalid value for {}: {}", param, e)),
-        (None, Some(name)) => prj.baselines.iter().find(|b| b.name == name).map(|b| (b.name.clone(), b.project.0.clone())).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No baseline {}", name))),
-        (None, None) => Err(tr_fmt!("Missing parameter: {}", format!("{param} / baseline"))),
+        (None, Some(name)) => {
+            let at = revision::by_name(prj, name).and_then(|i| compare::at_revision(prj, i));
+            at.map(|p| (name.to_string(), p)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No revision {}", name)))
+        }
+        (None, None) => Err(tr_fmt!("Missing parameter: {}", format!("{param} / revision"))),
     }
 }
 
@@ -233,9 +240,11 @@ fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Val
 }
 
 fn compare_projects(prj: &Project, a: &Args) -> Result<Value, String> {
-    let (baseline, other) = other_state(prj, a, "other")?;
+    let (revision, other) = other_state(prj, a, "other")?;
     let mut out = changes_json(prj, &other, &changes(&other, prj));
-    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    // `baseline`: the key before #1178.
+    out["revision"] = json!(Some(revision).filter(|b| !b.is_empty()));
+    out["baseline"] = out["revision"].clone();
     Ok(out)
 }
 
@@ -251,7 +260,7 @@ fn revision_changes(prj: &Project, a: &Args) -> Result<Value, String> {
             pc.changes.iter().map(|c| json!({ "page": pc.name, "kind": format!("{:?}", c.kind).to_lowercase(), "object": c.what, "id": c.id, "label": c.label, "details": c.details_text() }))
         })
         .collect();
-    let whole = openecraft_core::compare::release_baseline(prj, i).map(|b| b.project.0.clone());
+    let whole = openecraft_core::compare::kept_project(prj, i);
     let objects = whole.as_ref().map(|old| changes_json(prj, old, &openecraft_core::compare::since_revision(prj, i)));
     Ok(json!({ "revision": prj.revisions[i].name, "pages": pages, "objects": objects, "project_at_release": whole.is_some() }))
 }
@@ -273,11 +282,12 @@ fn set_revision_marking(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 }
 
 fn verify_incoming(prj: &Project, a: &Args) -> Result<Value, String> {
-    let (baseline, reference) = other_state(prj, a, "reference")?;
+    let (revision, reference) = other_state(prj, a, "reference")?;
     let v = openecraft_analysis::incoming::verify_incoming(prj, &reference);
     let mut out = verification_json(prj, &v.data, Vec::new());
     out["passed"] = json!(v.passed());
-    out["baseline"] = json!(Some(baseline).filter(|b| !b.is_empty()));
+    out["revision"] = json!(Some(revision).filter(|b| !b.is_empty()));
+    out["baseline"] = out["revision"].clone();
     out["comparison"] = changes_json(prj, &reference, &v.changes);
     out["new_findings"] = v
         .new_findings

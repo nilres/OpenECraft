@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Sähkötila
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Kaihdin lasketaan 0–1 ikkunansa korkeudesta
+A checkpoint needs a name	Tarkistuspisteellä on oltava nimi
 A column of a view has only a header, a format and a width	Näkymän sarakkeella on vain otsikko, muotoilu ja leveys
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
 A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta

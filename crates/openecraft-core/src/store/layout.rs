@@ -673,13 +673,13 @@ impl ProjectFolder {
     /// [`ProjectFolder::refresh_cache`]).
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
-        // The revisions and baselines whose records name their snapshots get their pages and projects.
+        // The revisions whose records name their snapshots get their pages and projects.
         let (dir, fs) = (self.dir(), &*self.fs);
         snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files));
         Ok(((loaded, seen), opened))
     }
 
-    /// [`ProjectFolder::read_cached`] with the records of the revisions and baselines as the files have them.
+    /// [`ProjectFolder::read_cached`] with the records of the revisions as the files have them.
     fn read_cached_records(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         // A fold a crash stopped is finished before the files are read.
@@ -1231,7 +1231,7 @@ impl ProjectFolder {
         let stay_drawn: BTreeSet<String> = prj.pages.iter().filter(|pg| drawn::stays(pg, &source)).map(|pg| storage::graphics::path(pg.id)).collect();
         let mut files = graphics_left_on(&source, || storage::split_in(&prj, &|name| fs.is_file(&dir.join(disk_name(name)))))?;
         library::extract(&mut files)?;
-        // The revisions and baselines name their snapshots (`storage::snapshots`).
+        // The revisions name their snapshots (`storage::snapshots`).
         let snapshots = snapshots::fold(&prj, &mut files, &|| models_of(fs, dir), &|name| fs.is_file(&dir.join(name)))?;
         // A backup that fails (a damaged file, a full disk) does not stop the save.
         let _ = self.backup_at(now(&*self.fs));
@@ -1398,6 +1398,10 @@ impl ProjectFolder {
         let on_disk = |dir: &str| seen.stamps.range(dir.to_string()..).next().is_some_and(|(rel, _)| rel.starts_with(dir));
         removed.extend(library::extract_with(&mut records, on_disk)?);
         removed.extend(library::removals(&changes.removed));
+        // The baselines of an older layout went into the revisions (#1178): they go with the revisions written.
+        if records.contains_key("data/revisions.json") {
+            removed.extend(seen.stamps.keys().filter(|rel| rel.starts_with("data/baselines/")).cloned());
+        }
         removed.extend(library::stale(&records, &changes.records, &changes.removed, seen.stamps.keys()));
         // The empty group files of a kind that has no records left go with its order.
         removed.extend(storage::groups_of_emptied_kinds(seen.stamps.keys(), &changes.removed, &records));
@@ -1573,7 +1577,7 @@ impl ProjectFolder {
         prj.sync_device_ids();
         prj.format = prj.file_format();
         if opts.compact {
-            prj.baselines.clear();
+            prj.leave_out_kept_states();
             prj.wiring_marks.clear();
         }
         // The files as the folder has them: a large record in the file of its own it has there.
@@ -1882,9 +1886,11 @@ pub fn files_of(manifest: &Path) -> Result<Files, String> {
 /// revisions and baselines in `revisions/`, their records naming them (`storage::snapshots`, plan
 /// 3.19); 17 the library files of the revision styles (roadmap 3.19); 18 a released revision and the
 /// baseline of its release as one snapshot of the whole project, both records naming it (plan 3.19
-/// PR 2). A save or commit of an older
-/// folder raises it and writes every file: the versions before do not take the files of this one.
-pub(crate) const FOLDER_LAYOUT: u32 = 18;
+/// PR 2); 19 no baselines: a release or a checkpoint keeps the whole
+/// project in its revision, whose record names the snapshot of the project (#1178). A save or
+/// commit of an older folder raises it and writes every file: the versions before do not take
+/// the files of this one.
+pub(crate) const FOLDER_LAYOUT: u32 = 19;
 
 /// Library files first, the index last, the rest between: the record files lose their
 /// items, so a failure after them must not leave the items nowhere.
@@ -2408,7 +2414,7 @@ impl ProjectFolderStore {
         parts_index::open(&*self.folder.fs, self.folder.dir())
     }
 
-    /// `set` of `new` with the records of the revisions and baselines naming their snapshots, and
+    /// `set` of `new` with the records of the revisions naming their snapshots, and
     /// the files of the snapshots the folder lacks (`storage::snapshots`).
     fn with_snapshots(&self, new: &Project, mut set: Changeset) -> Result<Changeset, String> {
         let (fs, dir) = (&*self.folder.fs, self.folder.dir());
