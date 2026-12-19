@@ -36,7 +36,6 @@ struct Stamp {
 
 /// The view as last asked for.
 struct Kept {
-    stamp: Stamp,
     tree: TreeNode,
     /// The devices of the rows of the view.
     tags: Vec<String>,
@@ -51,6 +50,9 @@ pub struct DevicesPane {
     pub by_type: bool,
     /// Drawn since the last [`DevicesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
+    /// What the view was last asked for, also when it could not be had: the error holds until
+    /// something changes.
+    asked: Option<Stamp>,
     kept: Option<Kept>,
     error: Option<String>,
     /// The node `*` was pressed on: it opens the nodes below when the lines are made again.
@@ -87,7 +89,7 @@ impl DevicesPane {
     /// Whether the lines are those of the project, the filter, the work area `area` and the
     /// language of the moment.
     pub fn is_current(&self, session: &Session, area: &str) -> bool {
-        self.kept.as_ref().is_some_and(|k| k.stamp == self.stamp(session, area))
+        self.asked.as_ref().is_some_and(|s| *s == self.stamp(session, area))
     }
 
     /// Brings the lines up to date, if the pane was drawn since the last call; before the panes
@@ -96,14 +98,14 @@ impl DevicesPane {
         if !std::mem::take(&mut self.shown) || self.is_current(session, area) {
             return;
         }
-        let stamp = self.stamp(session, area);
+        self.asked = Some(self.stamp(session, area));
         let input = plugins.view_of(&session.prj, self.view_name()).and_then(|def| def.inputs.first().map(|i| i.name.clone()));
         let work = session.prj.structures.work_area(area).cloned();
         let params = ViewParams { inputs: input.map(|i| (i, self.filter.clone())).into_iter().collect(), area: work.as_ref() };
         match session.view(plugins, self.view_name(), &params) {
             Ok((tree, rows)) => {
                 let tags = rows.rows.iter().map(|r| if let Object::Device(t) = &r.object { t.clone() } else { String::new() }).collect();
-                let mut kept = Kept { stamp, tree, tags, lines: Vec::new() };
+                let mut kept = Kept { tree, tags, lines: Vec::new() };
                 kept.lines = self.lines(ctx, &session.prj, &session.index, &kept.tree, &kept.tags);
                 self.kept = Some(kept);
                 self.error = None;

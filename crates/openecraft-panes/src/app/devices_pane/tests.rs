@@ -209,3 +209,22 @@ fn pane_texts(pane: &DevicesPane, s: &Session) -> Vec<String> {
     let kept = pane.kept.as_ref().unwrap();
     texts(&s.prj, &s.index, &kept.tags, &kept.lines)
 }
+
+#[test]
+fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
+    let ctx = egui::Context::default();
+    let mut s = Session::new(sample::demo_project(), None);
+    let mut plugins = plugins();
+    plugins.set_enabled("project_views", false);
+    let mut pane = DevicesPane::default();
+    pane.shown = true;
+    pane.update(&ctx, &mut s, &plugins, "");
+    assert!(pane.kept.is_none() && pane.error.is_some());
+    assert!(pane.is_current(&s, ""), "the error holds: no repaint and no new request every frame");
+    pane.filter = "k".into();
+    assert!(!pane.is_current(&s, ""));
+    plugins.set_enabled("project_views", true);
+    pane.shown = true;
+    pane.update(&ctx, &mut s, &plugins, "");
+    assert!(pane.kept.is_some() && pane.error.is_none());
+}
