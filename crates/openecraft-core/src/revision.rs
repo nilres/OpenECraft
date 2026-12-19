@@ -365,10 +365,16 @@ pub fn compare_drawn(old: &[Page], new: &[Page], drawn: &mut Drawn) -> Vec<PageC
     out
 }
 
-/// Changes since the last released revision (empty without one). The hashes of the drawings of
-/// the released pages are computed once per revision ([`RELEASED`]).
+/// Changes since the last released revision (empty without one): [`pending_since`].
 pub fn pending(prj: &Project) -> Vec<PageChanges> {
-    let Some(r) = last_released(prj) else { return Vec::new() };
+    last_released_index(prj).map(|i| pending_since(prj, i)).unwrap_or_default()
+}
+
+/// The changes of the pages since revision `i` (empty without it): the pages it keeps compared
+/// with those of now. The hashes of the drawings of the pages of a revision are computed once
+/// per revision ([`RELEASED`]). The rest of the project: [`crate::compare::since_revision`].
+pub fn pending_since(prj: &Project, i: usize) -> Vec<PageChanges> {
+    let Some(r) = prj.revisions.get(i) else { return Vec::new() };
     let mut cache = RELEASED.lock().unwrap_or_else(|e| e.into_inner());
     cache.retain(|(of, _)| of.strong_count() > 0);
     let of = Arc::downgrade(&r.pages.0);
@@ -382,11 +388,21 @@ pub fn pending(prj: &Project) -> Vec<PageChanges> {
     compare_drawn(&r.pages.0, &crate::properties::pages_with_rows(prj), &mut cache[at].1)
 }
 
-/// What [`pending`] keeps of each released revision it compared with, while the revision lives.
+/// What [`pending_since`] keeps of each revision it compared with, while the revision lives.
 static RELEASED: Mutex<Vec<(Weak<Vec<Page>>, Drawn)>> = Mutex::new(Vec::new());
 
 pub fn last_released(prj: &Project) -> Option<&Revision> {
-    prj.revisions.iter().rev().find(|r| r.state == State::Released)
+    last_released_index(prj).map(|i| &prj.revisions[i])
+}
+
+/// The index of the last released revision.
+pub fn last_released_index(prj: &Project) -> Option<usize> {
+    prj.revisions.iter().rposition(|r| r.state == State::Released)
+}
+
+/// The index of the revision named `name` (the last one of that name).
+pub fn by_name(prj: &Project, name: &str) -> Option<usize> {
+    prj.revisions.iter().rposition(|r| r.name == name.trim())
 }
 
 /// The revision being prepared (draft or in review), if any.
@@ -537,6 +553,11 @@ fn finish_release(prj: &mut Project, i: usize, lock: bool) {
     let (name, date, author, description) = (r.name.clone(), r.date.clone(), r.author.clone(), r.description.clone());
     prj.info.revision = name.clone();
     crate::compare::add_baseline(prj, &tr_fmt!("Revision {}", name), &date, &author, &description);
+    // The baseline is the project of the release: a project folder keeps it as the snapshot of
+    // the revision (plan 3.19 PR 2).
+    if let Some(b) = prj.baselines.last_mut() {
+        b.revision = name;
+    }
 }
 
 /// Decisions of the current review round of revision `i`, the latest per user.
@@ -662,10 +683,15 @@ pub fn release(prj: &mut Project, i: usize, lock: bool) -> Result<(), String> {
 /// Report row: page, kind, item, description and jump target.
 pub type OverviewRow = (String, String, String, String, Option<(usize, u64)>);
 
-/// Report rows of the changes since the last revision.
+/// Report rows of the changes since the last released revision.
 pub fn overview(prj: &Project) -> Vec<OverviewRow> {
+    last_released_index(prj).map(|i| overview_since(prj, i)).unwrap_or_default()
+}
+
+/// Report rows of the changes of the pages since revision `i`.
+pub fn overview_since(prj: &Project, i: usize) -> Vec<OverviewRow> {
     let mut rows = Vec::new();
-    let mut pages = pending(prj);
+    let mut pages = pending_since(prj, i);
     pages.sort_by(|a, b| a.page.unwrap_or(usize::MAX).cmp(&b.page.unwrap_or(usize::MAX)).then_with(|| natural_cmp(&a.name, &b.name)));
     for pc in pages {
         for c in &pc.changes {
