@@ -7,7 +7,7 @@ use crate::model::*;
 use crate::netlist::{pin_designation, Netlist};
 use crate::parts::FnKind;
 use crate::symbols::{Func, PinKind};
-pub use crate::model::plugs::{Pin, PlugData};
+pub use crate::model::plugs::{counterpart, coupled, Pin, PlugData};
 
 fn pin_kind(prj: &Project, s: &SymbolInst) -> Option<PinKind> {
     match prj.symbol(&s.sym).map(|d| s.func(&d)) {
@@ -93,27 +93,6 @@ pub fn sort(prj: &mut Project, plug: &str) {
             prj.plugs.remove(plug);
         }
     }
-}
-
-/// The tag of the counterpart plug of `plug` (E-08-098), as its row names it; also one coupled
-/// one way only or no plug any more ([`problems`] reports those).
-pub fn counterpart(prj: &Project, plug: &str) -> Option<String> {
-    let id = prj.plugs.get(plug)?.mate?;
-    prj.names.tag_of(id).map(String::from)
-}
-
-/// The plugs coupled both ways, each pair once (the smaller tag first): their pins of the same
-/// designation mate.
-pub fn coupled(prj: &Project) -> Vec<(String, String)> {
-    let mut v = Vec::new();
-    for (tag, _) in prj.plugs.iter() {
-        if let Some(other) = counterpart(prj, tag) {
-            if natural_cmp(tag, &other).is_lt() && counterpart(prj, &other).as_deref() == Some(tag.as_str()) {
-                v.push((tag.clone(), other));
-            }
-        }
-    }
-    v
 }
 
 /// Couples `plug` and `other` (E-08-098): each row holds the device id of the other, and their

@@ -1,6 +1,7 @@
 //! Data of `crate::plugs` that the project file holds (see `docs/architecture.md`).
 
 
+use super::{natural_cmp, Project};
 use crate::symbols::PinKind;
 use serde::{Deserialize, Serialize};
 
@@ -27,4 +28,25 @@ pub struct Pin {
     pub id: u64,
     pub label: String,
     pub kind: PinKind,
+}
+
+/// The tag of the counterpart plug of `plug` (E-08-098), as its row names it; also one coupled
+/// one way only or no plug any more (`plugs::problems` reports those).
+pub fn counterpart(prj: &Project, plug: &str) -> Option<String> {
+    let id = prj.plugs.get(plug)?.mate?;
+    prj.names.tag_of(id).map(String::from)
+}
+
+/// The plugs coupled both ways, each pair once (the smaller tag first): their pins of the same
+/// designation mate.
+pub fn coupled(prj: &Project) -> Vec<(String, String)> {
+    let mut v = Vec::new();
+    for (tag, _) in prj.plugs.iter() {
+        if let Some(other) = counterpart(prj, tag) {
+            if natural_cmp(tag, &other).is_lt() && counterpart(prj, &other).as_deref() == Some(tag.as_str()) {
+                v.push((tag.clone(), other));
+            }
+        }
+    }
+    v
 }

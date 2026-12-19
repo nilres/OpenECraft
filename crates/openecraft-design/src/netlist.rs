@@ -409,14 +409,14 @@ impl Netlist {
             prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
-        let mates = if bridge_terminals { crate::plugs::coupled(prj) } else { Vec::new() };
+        let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
         Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails, &mates)
     }
 
     /// Joins the scans of the schematic pages (page index, scan) into the netlist.
     /// `page_at` gives the page of an index, `jumpers` the terminals of each strip that
     /// are bridged (empty when the sides are kept apart), `mates` the plugs coupled to a
-    /// counterpart ([`crate::plugs::coupled`]), whose pins of one designation mate.
+    /// counterpart ([`crate::model::plugs::coupled`]), whose pins of one designation mate.
     fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>], mates: &[(String, String)]) -> Netlist {
         let mut uf = Uf { parent: Vec::new() };
         let mut named: HashMap<String, usize> = HashMap::new();

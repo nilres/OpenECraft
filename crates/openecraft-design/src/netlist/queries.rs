@@ -160,7 +160,7 @@ impl NetQueries {
         if beyond {
             self.db.set_input("rest", &(), prj.without_pages(), Durability::High);
             self.db.set_input("jumpers", &(), crate::strips::jumper_groups(prj), Durability::High);
-            self.db.set_input("plug_mates", &(), crate::plugs::coupled(prj), Durability::High);
+            self.db.set_input("plug_mates", &(), crate::model::plugs::coupled(prj), Durability::High);
         }
         // The terminals of a PE rail are on the pages: looked at after every change (equal: no new revision).
         self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);
