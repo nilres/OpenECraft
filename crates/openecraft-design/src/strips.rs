@@ -596,7 +596,7 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
             jumper: data.jumpers.get(&t.key).copied().unwrap_or(0),
             external: side(false),
             internal: side(true),
-            potential: nl.pin_net.get(&(s.id, 0)).map(|&n| nl.nets[n].name.clone()).unwrap_or_default(),
+            potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::potential_at(prj, nl, n).unwrap_or_else(|| nl.nets[n].name.clone())).unwrap_or_default(),
             location: crate::frame::reference(prj, t.page, s.pos),
             function_text: crate::text::function_text(prj, t.page, s).replace('\n', " "),
             terminal: Some(t),

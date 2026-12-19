@@ -64,7 +64,7 @@ pub fn production_wire_list(prj: &Project, an: &Analysis) -> Table {
                 both(&|e| if e.shared { "–".into() } else { e.part() }),
                 c.cable.clone(),
                 c.core.clone(),
-                c.net.clone(),
+                c.potential.clone(),
             ],
             target,
         ));

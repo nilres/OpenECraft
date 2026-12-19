@@ -787,7 +787,7 @@ fn cable_table(prj: &Project, conns: &[Connection]) -> Table {
             }
             for c in on_core {
                 let cs = if c.cross_section.is_empty() { &cable.cross_section } else { &c.cross_section };
-                let cells = [pin_designation(prj, c.a), core.clone(), pin_designation(prj, c.b), c.number.clone(), c.net.clone(), cs.clone()];
+                let cells = [pin_designation(prj, c.a), core.clone(), pin_designation(prj, c.b), c.number.clone(), c.potential.clone(), cs.clone()];
                 t.push(lead.iter().cloned().chain(cells).collect(), crate::reports::connection_target(prj, c));
             }
         }
