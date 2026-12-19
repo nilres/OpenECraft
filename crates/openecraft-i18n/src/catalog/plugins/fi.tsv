@@ -408,6 +408,8 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Tasakatot ja maa-asennus: suunta, johon moduulit osoittavat, asteina, vastapäivään ylhäältä katsottuna (0: kohti +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Unohtaa pistoliittimen nastojen käsin annetun järjestyksen: ne seuraavat nimityksiään
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Laitteen nimen muoto, muotokielen lauseke: letter, n (laskuri, yksin tai muodossa pad(n, width)), page, column ja row yhdistettynä merkillä &; oletuksena projektin tunnusmuoto (device_tags), muuten letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Laitteen nimen muoto, muotokielen lauseke: letter, n (laskuri, yksin tai muodossa pad(n, width)), page, column ja row yhdistettynä merkillä &; esim. letter & pad_digits(page, 2) & \".\" & column & row antaa -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Laitteen nimen muoto: {letter}, {n} (laskuri), {page}, {column}, {row}; oletus {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Skeeman format muoto: {n} (laskuri), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Kaava: luvut, \"tekstit\", nimet, + - * / ^, vertailut, & sekä sqrt, abs, round, ceil, floor, min, max, if, step
@@ -1365,6 +1367,7 @@ Symbol {} has no connection point {}	Symbolilla {} ei ole liitäntäpistettä {}
 Symbols, wires, texts, cable and connection definitions on schematic pages	Symbolit, johdot, tekstit, kaapeli- ja yhteysmäärittelyt piirikaaviosivuilla
 T-connections: dot, large_dot or none	T-liitokset: dot, large_dot tai none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T-haara: rungon suunta; silta: sivu, jolta liitos tulee (left, right, up tai down)
+Tag new devices by the format (default off: letter & n)	Tunnista uudet laitteet muodon mukaan (oletuksena pois: letter & n)
 Tag of the terminal strip, e.g. -X1	Riviliitinriman tunnus, esim. -X1
 Tags of the devices that move it back	Sitä takaisin liikuttavien laitteiden tunnukset
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Niiden laitteiden tunnukset, jotka liikuttavat sitä eteenpäin ollessaan päällä tai toiminnassa, välilyönneillä erotettuina; taaksepäin pyörivä moottori liikuttaa sitä takaisin
@@ -1379,6 +1382,7 @@ Takes an observer out of its room	Poistaa tarkkailijan sen tilasta
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Ottaa käyttöön kotelovalmistajan konfiguraattorissa konfiguroidun kotelon (JSON): järjestelmä, koko, komponentit, tarvikkeet ja aukot
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
 Target language code	Kohdekielen koodi
 Target languages separated by commas or blanks, e.g. de, fr	Kohdekielet pilkuilla tai välilyönneillä erotettuina, esim. de, fr
 Task area: its id as list_lighting shows it	Tehtäväalue: sen tunnus, kuten list_lighting sen näyttää
@@ -1699,6 +1703,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable tai part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<nimi>, device:<tunnus>, function:<symbolin ID>, cable:<tunnus> tai part:<numero>
 pvc or xlpe	pvc tai xlpe
+scale, scale_round or keep	scale, scale_round tai keep
 sequential, page_column, potential or format	sequential, page_column, potential tai format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium tai plastic
 source, target or none	source (lähde), target (kohde) tai none (ei mitään)
@@ -1743,6 +1748,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} names several reference drawings; give its id	{} nimeää useita viitepiirustuksia; anna sen id
 {} of job {} changed since the hand-off	Työn {1} {0} on muuttunut luovutuksen jälkeen
 {} segments need {} bends	{} osuutta tarvitsee {} taivutusta
+{} takes one of {}, not {}	{} hyväksyy yhden arvoista {}, ei {}
 {} would stand outside the room {}	{} jäisi tilan {} ulkopuolelle
 {}: part {} is being phased out	{}: osa {} on poistumassa
 {}: part {} is being phased out, successor {}	{}: osa {} on poistumassa, seuraaja {}

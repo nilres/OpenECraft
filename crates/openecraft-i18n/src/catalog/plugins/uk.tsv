@@ -408,6 +408,8 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	Пласкі дахи й наземні поля: напрямок, куди звернені модулі, у градусах, проти годинникової стрілки, якщо дивитися згори (0: до +z)
 Forgets the manual order of the pins of a plug: they follow their designations	Забуває ручний порядок контактів штекера: вони йдуть за своїми позначеннями
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; за замовчуванням формат позначень проєкту (device_tags), інакше letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	Формат імені пристрою, вираз мови форматів: letter, n (лічильник, окремо або як pad(n, width)), page, column і row, з'єднані знаком &; наприклад, letter & pad_digits(page, 2) & \".\" & column & row дає -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	Формат назви пристрою: {letter}, {n} (лічильник), {page}, {column}, {row}; за замовчуванням {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	Формат для схеми format: {n} (лічильник), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	Формула: числа, \"тексти\", назви, + - * / ^, порівняння, & і sqrt, abs, round, ceil, floor, min, max, if, step
@@ -1365,6 +1367,7 @@ Symbol {} has no connection point {}	Символ {} не має точки пі
 Symbols, wires, texts, cable and connection definitions on schematic pages	Символи, проводи, тексти, визначення кабелів і з’єднань на сторінках схем
 T-connections: dot, large_dot or none	T-з'єднання: dot, large_dot або none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	Т-подібний вузол: напрямок ніжки; міст: бік, з якого надходить з'єднання (left, right, up або down)
+Tag new devices by the format (default off: letter & n)	Позначати нові пристрої за форматом (за замовчуванням вимкнено: letter & n)
 Tag of the terminal strip, e.g. -X1	Позначення клемної колодки, напр. -X1
 Tags of the devices that move it back	Позначення пристроїв, які рухають його назад
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	Позначення пристроїв, які рухають його вперед, поки вони ввімкнені або працюють, через пробіл; двигун, що обертається у зворотному напрямку, рухає його назад
@@ -1379,6 +1382,7 @@ Takes an observer out of its room	Вилучає спостерігача з й�
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводить розміри текстів проєкту, створеного до того, як вони стали висотами великих літер (ISO 3098): scale зберігає висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа (тексти друкуються приблизно на 11 % більшими)
 Target language code	Код цільової мови
 Target languages separated by commas or blanks, e.g. de, fr	Цільові мови, розділені комами або пробілами, напр. de, fr
 Task area: its id as list_lighting shows it	Зона зорової задачі: її id, як його показує list_lighting
@@ -1699,6 +1703,7 @@ project, page, device, function, terminal, plc or cable	project, page, device, f
 project, page, device, function, terminal, plc, cable or part	project, page, device, function, terminal, plc, cable або part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project, page:<назва>, device:<позначення>, function:<ідентифікатор символу>, cable:<позначення> або part:<номер>
 pvc or xlpe	pvc або xlpe
+scale, scale_round or keep	scale, scale_round або keep
 sequential, page_column, potential or format	sequential, page_column, potential або format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel, stainless_steel, aluminium або plastic
 source, target or none	source (джерело), target (ціль) або none (немає)
@@ -1743,6 +1748,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} names several reference drawings; give its id	{} позначає кілька опорних креслень; вкажіть id
 {} of job {} changed since the hand-off	{} завдання {} змінено після передачі
 {} segments need {} bends	Для {} ділянок потрібно {} згинів
+{} takes one of {}, not {}	{} приймає одне зі значень {}, а не {}
 {} would stand outside the room {}	{} опинився б за межами приміщення {}
 {}: part {} is being phased out	{}: виріб {} знімається з виробництва
 {}: part {} is being phased out, successor {}	{}: виріб {} знімається з виробництва, наступник {}

@@ -437,9 +437,11 @@ fn a_legend_line_as_long_as_the_column_is_wrapped_too() {
 
 #[test]
 fn font_sizes_are_points_as_printed() {
-    // 10 pt as printed: a text of 2.82 mm height (the exports print 1.25 × the height).
-    assert!((pt_to_mm(10.0) * 1.25 * 72.0 / 25.4 - 10.0).abs() < 1e-4);
-    assert!((pt_to_mm(PlanView::default().tag_size) - 1.8).abs() < 0.05, "the default looks as before");
+    // 10 pt as printed: capitals of 2.53 mm (Helvetica's are 0.718 of the em).
+    assert!((pt_to_mm(10.0) / crate::text_height::HELVETICA_CAP * 72.0 / 25.4 - 10.0).abs() < 1e-4);
+    // The default prints as before: a size of 1.8 drawn at 1.25 × 1.8 em.
+    let before = 1.8 * 1.25 * crate::text_height::HELVETICA_CAP;
+    assert!((pt_to_mm(PlanView::default().tag_size) - before).abs() < 0.05, "the default looks as before");
 }
 
 #[test]

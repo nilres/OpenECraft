@@ -288,3 +288,28 @@ one item never count against each other: a symbol draws its connection point
 designations at its pins and its texts inside it by design. The message names the
 item (its tag or its text) and what it runs into: a text, a symbol, a wire by its
 number, or a line by where it is; a click selects the item.
+
+The check also warns where a text runs into the title block or leaves the drawing area:
+the inside of the border and of the column and row strips, above the title block, down to
+the border on a page without a title block. On a page whose plot frame is hidden it is the
+whole sheet; in a frame with a drawing of its own it is everything inside the margins. The
+texts of the plot frame and the title block are never reported. A text smaller than the
+minimum height is reported too, once per item with its smallest text: below the least height
+as an error, below the minimum as a warning. The texts that are part of the graphics of a
+symbol (qualifiers such as `I>` or the letters of a meter, IEC 60617) are held to the least
+height only. Three settings hold the limits, for the project or a level above it
+([settings levels](../command-line.md)): `project.min_text_height_floor` (the least height in
+mm, 1 without a value), `project.min_text_height` (the minimum in mm, 1.8 without a value: the
+smallest nominal height of ISO 3098; 0 switches either off; a least height above the minimum
+wins) and `project.text_clearance` (the space in mm the texts of two items must keep, 0
+without a value: only overlaps are reported). They are among the properties of the project.
+
+The size of a text is its nominal height h of ISO 3098: the height of its capitals in mm on
+paper. The editor, the SVG, PDF and DXF exports draw every font so that its capitals are that
+high (Helvetica and Arial at about 1.39 times the size as their font size, egui's Ubuntu at
+about 1.44 times). A project made before text sizes were heights of the
+capitals asks once on opening what becomes of its sizes: scaled so that the texts print as
+high as before (each size times 0.8975, 1.25 × 0.718), scaled and rounded to 0.1 mm, or kept
+(the texts then print about 11 % larger). The answer is one step of the undo history; the
+command line names the command `upgrade_text_heights` (`mode` `scale`, `scale_round` or
+`keep`) instead of asking.

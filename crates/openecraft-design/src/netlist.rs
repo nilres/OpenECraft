@@ -409,13 +409,15 @@ impl Netlist {
             prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
-        Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails)
+        let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
+        Netlist::assemble(bridge_terminals, &pages, &|pi| &prj.pages[pi], &jumpers, &rails, &mates)
     }
 
     /// Joins the scans of the schematic pages (page index, scan) into the netlist.
     /// `page_at` gives the page of an index, `jumpers` the terminals of each strip that
-    /// are bridged (empty when the sides are kept apart).
-    fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>]) -> Netlist {
+    /// are bridged (empty when the sides are kept apart), `mates` the plugs coupled to a
+    /// counterpart ([`crate::model::plugs::coupled`]), whose pins of one designation mate.
+    fn assemble<'p>(bridge_terminals: bool, pages: &[(usize, Arc<PageScan>)], page_at: &dyn Fn(usize) -> &'p Page, jumpers: &[(String, Vec<String>)], rails: &[Vec<(String, String)>], mates: &[(String, String)]) -> Netlist {
         let mut uf = Uf { parent: Vec::new() };
         let mut named: HashMap<String, usize> = HashMap::new();
         // (page index, scan, first node of the page)
@@ -432,8 +434,10 @@ impl Netlist {
             for (key, n) in &scan.terminals {
                 terminals.insert(key.clone(), first + n);
             }
-            for (key, n) in &scan.plug_pins {
-                plug_pins.entry(key.clone()).or_default().push(first + n);
+            for ((plug, pin), n) in &scan.plug_pins {
+                // A counterpart's pins are kept under the tag of the plug it is coupled to.
+                let plug = mates.iter().find(|(_, b)| b == plug).map_or(plug, |(a, _)| a);
+                plug_pins.entry((plug.clone(), pin.clone())).or_default().push(first + n);
             }
             for (name, n) in &scan.named {
                 let node = match named.get(name) {

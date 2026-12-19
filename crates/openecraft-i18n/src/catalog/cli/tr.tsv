@@ -313,6 +313,7 @@ The table a pane of a plugin shows of the open project (the panes: plugins)	Bir 
 The value; empty removes the value of the level	Değer; boş bırakılırsa düzeyin değeri kaldırılır
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
 This computer keeps no record of its working copies	Bu bilgisayar çalışma kopyalarının kaydını tutmuyor
+This project is from before text sizes were heights of the capitals (ISO 3098): its texts print about 11 % larger. upgrade_text_heights --mode scale keeps their printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers	Bu proje, metin boyutları büyük harf yükseklikleri olmadan önceki döneme ait (ISO 3098): metinleri yaklaşık %11 daha büyük basılır. upgrade_text_heights --mode scale basılı yüksekliklerini korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Parça sunucusundaki tüm parçaların geçmişini kısaltır, artık kullanılmayan dosyaları kaldırır ve veritabanını sıkıştırır (yalnızca yöneticiler)
 Unknown command: {}. Run openecraft-cli help for a list.	Bilinmeyen komut: {}. Liste için openecraft-cli help komutunu çalıştırın.
 Unknown example {}: see list_examples	Bilinmeyen örnek {}: bkz. list_examples

@@ -507,8 +507,9 @@ fn texts_keep_their_justification() {
     assert_eq!(text("9", "6ES7"), (p(2., 2. - 0.7), Anchor::Right));
     assert_eq!(text("2", "X10"), (p(2., 2. + 1.1), Anchor::Center));
     assert_eq!(text("0", "X10"), (p(2., 2.), Anchor::Left));
-    // The last line of a bottom justified text stands on the point.
-    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.5));
+    // The last line of a bottom justified text stands on the point, a line (1.4 sizes) below
+    // the first.
+    assert_eq!(text("7", "CPU 1212C&#10;DC/DC/RLY").0, p(2., 2. - 0.7 - 2.8));
 }
 
 #[test]

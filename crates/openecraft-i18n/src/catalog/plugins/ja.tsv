@@ -405,6 +405,8 @@ Flags separated by commas: analysed, autoconnect, report, graphic, planning, top
 Flat roofs and freestanding: direction the modules face in degrees, counter-clockwise seen from above (0: towards +z)	陸屋根と野立て：モジュールが向く方向 (度)、上から見て反時計回り (0：+z 方向)
 Forgets the manual order of the pins of a plug: they follow their designations	プラグのピンの手動の順序を破棄します。ピンは名称の順に並びます
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], hide_sums, shade_rows, align {column: Left, Center or Right}
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。既定はプロジェクトのタグ形式（device_tags）、なければ letter & n
+Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B	デバイス名の形式、フォーマット言語の式：letter、n（カウンター、単独または pad(n, width)）、page、column と row を & で連結。例：letter & pad_digits(page, 2) & \".\" & column & row は -Q09.2B
 Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}; default {letter}{n}	デバイス名の書式: {letter}、{n} (カウンター)、{page}、{column}、{row}。既定は {letter}{n}
 Format of the scheme format: {n} (counter), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}	スキーム format の書式: {n} (カウンター)、{page}、{column}、{row}、{potential}、{kind}、{color}、{cross_section}
 Formula: numbers, \"texts\", names, + - * / ^, comparisons, & and sqrt, abs, round, ceil, floor, min, max, if, step	数式: 数値、\"テキスト\"、名前、+ - * / ^、比較、& と sqrt、abs、round、ceil、floor、min、max、if、step
@@ -1355,6 +1357,7 @@ Symbol {} has no connection point {}	シンボル {} に接続ポイント {} �
 Symbols, wires, texts, cable and connection definitions on schematic pages	回路図ページ上のシンボル、電線、テキスト、ケーブル定義と接続定義
 T-connections: dot, large_dot or none	T 接続: dot、large_dot または none
 T-junction: direction of the stem; bridge: side the connection comes from (left, right, up or down)	T分岐：軸の方向。ブリッジ：接続が入ってくる側（left、right、up または down）
+Tag new devices by the format (default off: letter & n)	新しいデバイスに形式でタグを付ける（既定はオフ：letter & n）
 Tag of the terminal strip, e.g. -X1	端子台のタグ (例: -X1)
 Tags of the devices that move it back	戻すデバイスのタグ
 Tags of the devices that move it forward while they are on or work, separated by spaces; a motor that turns in reverse moves it back	オンまたは動作中に前進させるデバイスのタグ (スペース区切り)。逆転するモーターは戻します
@@ -1369,6 +1372,7 @@ Takes an observer out of its room	観測者を部屋から取り除きます
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
 Takes pages or page items out of their project option (hidden content is shown again)	ページまたはページアイテムをプロジェクトオプションから外します (非表示の内容が再表示されます)
+Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	テキストサイズが大文字の高さ (ISO 3098) になる前に作成されたプロジェクトのテキストサイズを引き継ぎます: scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします (テキストは約 11 % 大きく印刷されます)
 Target language code	ターゲット言語コード
 Target languages separated by commas or blanks, e.g. de, fr	ターゲット言語 (カンマまたはスペース区切り、例: de, fr)
 Task area: its id as list_lighting shows it	作業領域: list_lighting が示す ID
@@ -1684,6 +1688,7 @@ project, page, device, function, terminal, plc or cable	project、page、device�
 project, page, device, function, terminal, plc, cable or part	project、page、device、function、terminal、plc、cable または part
 project, page:<name>, device:<tag>, function:<symbol id>, cable:<tag> or part:<number>	project、page:<名前>、device:<タグ>、function:<シンボル ID>、cable:<タグ> または part:<番号>
 pvc or xlpe	pvc または xlpe
+scale, scale_round or keep	scale、scale_round または keep
 sequential, page_column, potential or format	sequential、page_column、potential または format
 sheet_steel, stainless_steel, aluminium or plastic	sheet_steel、stainless_steel、aluminium、または plastic
 source, target or none	source（ソース）、target（接続先）または none（なし）
@@ -1728,6 +1733,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください
 {} of job {} changed since the hand-off	ジョブ {1} の {0} は引き渡し後に変更されました
 {} segments need {} bends	{} 区間には {} 箇所の曲げが必要です
+{} takes one of {}, not {}	{} は {} のいずれかを受け取ります。{} ではありません
 {} would stand outside the room {}	{} は部屋 {} の外に置かれてしまいます
 {}: part {} is being phased out	{}: 部品 {} は生産終了予定です
 {}: part {} is being phased out, successor {}	{}: 部品 {} は生産終了予定です。後継品 {}

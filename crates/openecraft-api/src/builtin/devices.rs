@@ -4,7 +4,7 @@ use crate::builtin::common::{int_in, num_in, page_index};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::allocation::{DeviceTags, Reuse, TagFormat};
+use openecraft_core::allocation::{upgrade, DeviceTags, Reuse, TagFormat};
 use openecraft_core::geom::p;
 use openecraft_core::index::Index;
 use openecraft_core::letter_codes;
@@ -118,7 +118,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
-            optional("format", Kind::Str, tr_const!("Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}, a least width as {page:2}; default the project's tag format (device_tags), else {letter}{n}")),
+            optional("format", Kind::Str, tr_const!("Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; default the project's tag format (device_tags), else letter & n")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
             optional("step", Kind::Int, tr_const!("Counting step (default 1)")),
             optional("pages", Kind::Str, tr_const!("Only devices on these pages (names separated by commas)")),
@@ -133,8 +133,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "device_tags",
         help: tr_const!("Sets how new devices get their tags (only the given settings) and shows it: by the format, which may name the page, column and row where the device is placed, or by identifying letters and a counter"),
         params: &[
-            optional("by_format", Kind::Bool, tr_const!("Tag new devices by the format (default off: {letter}{n})")),
-            optional("format", Kind::Str, tr_const!("Format of the device name: {letter}, {n} (counter), {page}, {column}, {row}, a least width as {page:2}; e.g. {letter}{page:2}.{column}{row} gives -Q09.2B")),
+            optional("by_format", Kind::Bool, tr_const!("Tag new devices by the format (default off: letter & n)")),
+            optional("format", Kind::Str, tr_const!("Format of the device name, an expression of the format language: letter, n (counter, alone or as pad(n, width)), page, column and row joined with &; e.g. letter & pad_digits(page, 2) & \".\" & column & row gives -Q09.2B")),
             optional("letter", Kind::Str, tr_const!("Identifying letters whose own format letter_format sets (e.g. Q)")),
             optional("letter_format", Kind::Str, tr_const!("Format of the identifying letters of letter; empty: the general format")),
             optional("start", Kind::Int, tr_const!("First counter value (default 1)")),
@@ -172,12 +172,14 @@ fn device_tags(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.value("by_format") {
         s.by_format = v.as_bool().unwrap_or_default();
     }
+    // A format in the syntax of older versions is stored as the expression it stands for.
+    let expr = |f: &str| upgrade(f).unwrap_or_else(|| f.to_string());
     if let Some(v) = a.str("format") {
-        s.format = v.trim().to_string();
+        s.format = expr(v.trim());
     }
     match (a.str("letter").map(str::trim), a.str("letter_format").map(str::trim)) {
         (Some(letter), Some("")) => _ = s.letters.remove(letter),
-        (Some(letter), Some(f)) => _ = s.letters.insert(letter.to_string(), f.to_string()),
+        (Some(letter), Some(f)) => _ = s.letters.insert(letter.to_string(), expr(f)),
         (None, None) => {}
         _ => return Err(tr("Give letter and letter_format together").into()),
     }

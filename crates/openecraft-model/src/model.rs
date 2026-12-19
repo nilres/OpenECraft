@@ -16,6 +16,11 @@ use std::collections::{BTreeMap, HashSet};
 use std::fmt;
 use std::sync::{Mutex, OnceLock};
 
+/// The project property that marks the text sizes of a project as heights of the capitals
+/// (ISO 3098): set in every new project, missing in a file of an older version
+/// (`text_sizes`).
+pub const ISO_TEXT_HEIGHTS: &str = "project.iso_text_heights";
+
 /// Version of the project file format written by this program (see
 /// [`crate::archive::convert`]).
 pub mod allocation;
@@ -111,11 +116,15 @@ pub const REGIONS_FORMAT: u32 = 10;
 /// The newest file format this version reads and writes: 11 holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
-/// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]) and messages accepted by a key
-/// that names the objects of the finding ([`checks::Accepted::keyed`]). The builds of format 10 (0.1.6)
+/// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
+/// that names the objects of the finding ([`checks::Accepted::keyed`]) and the counterparts of
+/// plugs ([`plugs::PlugData::mate`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
-/// of the planned connections, take a further placement for a function of its own and show the
-/// accepted messages as open again, so they refuse the file. A project without them is still written in
+/// of the planned connections, take a further placement for a function of its own, show the
+/// accepted messages as open again and drop the couplings of plugs, so they refuse the file.
+/// Settings of device tags of their own
+/// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
+/// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 pub const NEWEST_FORMAT: u32 = 11;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
@@ -527,7 +536,8 @@ pub struct ProjectInfo {
     pub revision: String,
     /// Project property values ([`crate::properties`]) and free project properties,
     /// shown in title blocks as `{prop:Name}`.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    /// Empty when a file has none, without the mark of a new project's [`ISO_TEXT_HEIGHTS`].
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub properties: BTreeMap<String, String>,
     /// Logo of the project (e.g. the customer's): shown on the cover page and by the
     /// image elements of title blocks and report forms that have no picture.
@@ -559,7 +569,8 @@ impl Default for ProjectInfo {
             creator: String::new(),
             date: String::new(),
             revision: "A".into(),
-            properties: BTreeMap::new(),
+            // New: its text sizes are heights of the capitals (`text_sizes`).
+            properties: BTreeMap::from([(ISO_TEXT_HEIGHTS.to_string(), "true".to_string())]),
             logo: None,
             cover_logo: None,
         }
@@ -3974,7 +3985,8 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too) or a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
+    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`])
+    /// or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
@@ -3990,7 +4002,10 @@ impl Project {
         });
         let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
         let keyed = self.check_settings.accepted.iter().any(|a| a.keyed);
-        if self.pages.iter().any(newest) || parked_newest || kept() || keyed || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
+        let tags = !self.device_tags.is_default();
+        let coupled = self.plugs.values().any(|p| p.mate.is_some());
+        if tags || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));

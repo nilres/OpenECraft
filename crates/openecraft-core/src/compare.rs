@@ -26,7 +26,7 @@ pub fn stored_copy(prj: &Project) -> Project {
 
 pub fn add_baseline(prj: &mut Project, name: &str, date: &str, author: &str, description: &str) {
     let project = Stored(Arc::new(stored_copy(prj)));
-    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project });
+    prj.baselines.push(Baseline { name: name.into(), date: date.into(), author: author.into(), description: description.into(), project, snapshot: String::new() });
 }
 
 /// The project with the pages of revision `i` (for comparing with a revision).

@@ -322,3 +322,30 @@ unos contra otros: un símbolo dibuja las designaciones de sus puntos de conexi�
 sus conexiones y sus textos dentro de él a propósito. El mensaje nombra el elemento (su
 identificador o su texto) y aquello con lo que choca: un texto, un símbolo, un cable
 por su número o una línea por su posición; un clic selecciona el elemento.
+
+La comprobación también avisa donde un texto invade el cajetín o sale del área de dibujo: el
+interior del borde y de las franjas de columnas y filas, por encima del cajetín, hasta el
+borde en una página sin cajetín. En una página con el marco oculto es toda la
+hoja; en un marco con dibujo propio, todo lo que está dentro de los márgenes. Los textos del
+marco y del cajetín nunca se notifican. También se notifica un texto más pequeño que la
+altura mínima, una vez por elemento con su texto más pequeño: bajo la altura más pequeña como
+error, bajo la mínima como aviso. Los textos que forman parte del gráfico de un símbolo
+(calificadores como `I>` o las letras de un instrumento de medida, IEC 60617) solo deben
+respetar la altura más pequeña. Tres ajustes contienen los límites, para el proyecto o un
+nivel superior ([niveles de ajustes](../command-line.md)): `project.min_text_height_floor`
+(la altura más pequeña en mm, 1 sin valor), `project.min_text_height` (la mínima en mm, 1,8
+sin valor: la altura nominal más pequeña de la ISO 3098; 0 desactiva cualquiera de ellas; una
+altura más pequeña por encima de la mínima gana) y `project.text_clearance` (el espacio en mm
+que deben guardar los textos de dos elementos, 0 sin valor: solo se notifican las
+superposiciones). Están entre las propiedades del proyecto.
+
+El tamaño de un texto es su altura nominal h de la ISO 3098: la altura de sus mayúsculas en mm
+sobre el papel. El editor y las exportaciones SVG, PDF y DXF dibujan cada fuente de modo que
+sus mayúsculas tengan esa altura (Helvetica y Arial a unas 1,39 veces el tamaño como tamaño
+de fuente, Ubuntu de egui a unas 1,44 veces). Un
+proyecto creado antes de que los tamaños de los textos fueran alturas de las mayúsculas
+pregunta una vez al abrirlo qué pasa con sus tamaños: escalados para que los textos se
+impriman tan altos como antes (cada tamaño por 0,8975, 1,25 × 0,718), escalados y redondeados
+a 0,1 mm, o mantenidos (los textos se imprimen entonces un 11 % más grandes). La respuesta es
+un paso del historial de deshacer; la línea de comandos nombra el comando
+`upgrade_text_heights` (`mode` `scale`, `scale_round` o `keep`) en lugar de preguntar.

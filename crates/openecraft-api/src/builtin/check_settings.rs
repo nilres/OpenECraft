@@ -69,12 +69,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
+    use openecraft_core::settings::{min_text_height, min_text_height_floor, text_clearance};
     let s = &prj.check_settings;
+    let mm = |v: f32| (f64::from(v) * 1000.0).round() / 1000.0;
     Ok(json!({
         "scheme": s.scheme,
         "disabled": s.disabled_checks(),
         "levels": s.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date })).collect::<Vec<_>>(),
+        "limits": {
+            "min_text_height": mm(min_text_height(prj)),
+            "min_text_height_floor": mm(min_text_height_floor(prj)),
+            "text_clearance": mm(text_clearance(prj)),
+        },
     }))
 }
 
