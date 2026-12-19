@@ -126,6 +126,7 @@ Connection class {} already exists	Клас з’єднання {} уже існ
 Connection point	Точка підключення
 Connection point {}	Точка підключення {}
 Connection points	Точки підключення
+Connection points: {}	Точки підключення: {}
 Connections	З’єднання
 Connector	Роз’єм
 Contact voltage UB (V)	Напруга дотику UB (В)

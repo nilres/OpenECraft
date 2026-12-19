@@ -126,6 +126,7 @@ Connection class {} already exists	{} bağlantı sınıfı zaten var
 Connection point	Bağlantı noktası
 Connection point {}	Bağlantı noktası {}
 Connection points	Bağlantı noktaları
+Connection points: {}	Bağlantı noktaları: {}
 Connections	Bağlantılar
 Connector	Konnektör
 Contact voltage UB (V)	Dokunma gerilimi UB (V)

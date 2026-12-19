@@ -4,7 +4,7 @@ OpenECraft se amplía mediante el crate `openecraft-api`. Un plugin añade
 
 | Extensión | Qué es | Editor | Línea de comandos / MCP |
 | --- | --- | --- | --- |
-| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros) y la búsqueda de comandos | un comando / una herramienta propios |
+| Comando | función sobre el proyecto con parámetros tipados, devuelve JSON | panel *Comandos de plugin* (pestaña *Plugins*: cada comando por plugin con una búsqueda; favoritos, en el orden que les dan *Subir* / *Bajar* en el panel, comandos usados recientemente y un menú por plugin externo en la pestaña; un formulario para los parámetros, cuyos parámetros obligatorios `page`, `id` e `ids` rellenan la página mostrada y su selección; las propiedades de un símbolo muestran su id de elemento) y la búsqueda de comandos | un comando / una herramienta propios |
 | Comprobación | añade incidencias a la comprobación del proyecto | panel *Mensajes* | `check` |
 | Informe | tabla generada a partir del proyecto, o una que depende del proyecto (`reg.report_source(…)`), o un paso de código de definiciones de informe (`reg.report_step(…)`) | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
 | Exportador | archivo generado a partir del proyecto | *Archivo › Exportación* | `export --format <name>` |

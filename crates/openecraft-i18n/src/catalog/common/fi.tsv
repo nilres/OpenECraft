@@ -126,6 +126,7 @@ Connection class {} already exists	Yhteysluokka {} on jo olemassa
 Connection point	Liitäntäpiste
 Connection point {}	Liitäntäpiste {}
 Connection points	Liitäntäpisteet
+Connection points: {}	Liitäntäpisteet: {}
 Connections	Yhteydet
 Connector	Liitin
 Contact voltage UB (V)	Kosketusjännite UB (V)
