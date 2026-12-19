@@ -1414,6 +1414,7 @@ Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1
 Keep the degree of protection	Mantieni il grado di protezione
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
 Keep the luminaires on the ceiling	Mantieni gli apparecchi di illuminazione a soffitto
+Keep the values	Mantieni i valori
 Keep this route when recalculating, as long as it is still possible	Mantieni questo percorso durante il ricalcolo, finché è ancora possibile
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantiene la pagina dov'è: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Kept changes	Modifiche conservate
@@ -1681,6 +1682,8 @@ Name the inspector in the report data first.	Indicare prima l'ispettore nei dati
 Name, parameters, formulas and page conditions of the project as a template	Nome, parametri, formule e condizioni di pagina del progetto come modello
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Nome; Tipo di dati; Indirizzo logico; Commento – per strumenti di programmazione PLC
 Named copy of this form, for report blocks	Copia con nome di questo modulo, per i blocchi di report
+Names: letter (identifying letters), n (counter), page, column and row (where the device is placed), joined with &; pad_digits(page, 2) writes page 9 as 09. Without n, a second device in the same place gets .2.	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove viene posizionato il dispositivo), uniti con &; pad_digits(page, 2) scrive la pagina 9 come 09. Senza n, un secondo dispositivo nello stesso punto riceve .2.
+Names: letter (identifying letters), n (counter), page, column and row (where the main function stands), joined with &	Nomi: letter (lettere identificative), n (contatore), page, column e row (dove si trova la funzione principale), uniti con &
 Navigators	Navigatori
 Neutral exchange file…	File di scambio neutro…
 New	Nuovo
@@ -2132,7 +2135,6 @@ Placed: not connected to the mains, so not into the schematic	Posizionato: non c
 Placeholders	Segnaposto
 Placeholders are filled, e.g. a link with {project} and {page}	I segnaposto vengono compilati, ad es. un link con {project} e {page}
 Placeholders like {MOTOR} in tags, texts and function texts are filled in when inserting.	I segnaposto come {MOTOR} in sigle, testi e testi funzione vengono compilati durante l'inserimento.
-Placeholders: {letter} identifying letter, {n} counter, {page} page, {column} / {row} where the main function stands	Segnaposto: {letter} lettera identificativa, {n} contatore, {page} pagina, {column} / {row} posizione della funzione principale
 Placeholders: {n} counter (counted per value of the rest), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Without {n}, connections with the same text share the number.	Segnaposto: {n} contatore (conteggiato per ogni valore del resto), {page}, {column}, {row}, {potential}, {kind}, {color}, {cross_section}. Senza {n} i collegamenti con lo stesso testo condividono il numero.
 Placeholders: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}	Segnaposto: {ref}, {page}, {column}, {device}, {device.short}, {pin}, {label}
 Placement schemes	Schemi di posizionamento
@@ -2551,6 +2553,8 @@ Saving the project access…	Salvataggio dell'accesso al progetto…
 Saving the properties of {}…	Salvataggio delle proprietà di {}…
 Saving to the project server…	Salvataggio sul server di progetto…
 Scale 1 :	Scala 1 :
+Scale and round to 0.1 mm	Scala e arrotonda a 0,1 mm
+Scale to keep the printed height	Scala per mantenere l'altezza stampata
 Schematic crosshair	Mirino dello schema elettrico
 Scheme	Schema
 Scheme name	Nome dello schema
@@ -3173,6 +3177,7 @@ This page contains schematic content which is not evaluated on non-schematic pag
 This page in the simulated state (SVG)	Questa pagina nello stato simulato (SVG)
 This project folder looks like a copy of {}. Give it a new project ID?	Questa cartella di progetto sembra una copia di {}. Assegnarle un nuovo ID progetto?
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Questo progetto è il sottoprogetto {} di {} (estratto {}). Salvalo e inseriscilo nel progetto principale al termine del lavoro.
+This project was made before text sizes were heights of the capitals (ISO 3098): its texts now print about 11 % larger. What becomes of its text sizes?	Questo progetto è stato creato prima che le dimensioni dei testi fossero altezze delle maiuscole (ISO 3098): i suoi testi ora vengono stampati circa l'11 % più grandi. Che cosa succede alle dimensioni dei suoi testi?
 This value is no longer followed	Questo valore non viene più seguito
 This value is set by hand	Questo valore è impostato a mano
 This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Questa finestra mostra riquadri di più progetti: rilasciare il progetto sulla finestra principale o sulla finestra di un progetto
@@ -3523,6 +3528,7 @@ not translated into {}	non tradotto in {}
 only here: taking over removes it	solo qui: l'acquisizione lo rimuove
 only there: taking over adds it	solo lì: l'acquisizione lo aggiunge
 own class	classe propria
+pad_digits(page, 2) writes page 9 as 09, pad(n, 3) the counter with three digits.	pad_digits(page, 2) scrive la pagina 9 come 09, pad(n, 3) il contatore con tre cifre.
 part number	codice articolo
 part {} not found	articolo {} non trovato
 per designation (&EFS/1 and &EMA/1)	per designazione (&EFS/1 e &EMA/1)

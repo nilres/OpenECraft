@@ -416,11 +416,9 @@ NC contact	NK kontak
 NO contact	NA kontak
 Name	Ad
 Name (default: the name of the file)	Ad (varsayılan: dosyanın adı)
-Name of the block	Bloğun adı
 Name of the copy	Kopyanın adı
 Name of the plot, e.g. the cadastral parcel	Arsanın adı, ör. kadastro parseli
 Name of the point, e.g. a survey point	Noktanın adı, ör. bir ölçüm noktası
-Name of the scheme	Düzenin adı
 Name of the template	Şablonun adı
 Net	Ağ
 Never	Hiçbir zaman
@@ -840,7 +838,6 @@ The reference drawing {} has no linked file	{} referans çiziminin ilişkilendir
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Arsanın referans noktasının enlemi ve boylamı yok: güneş konumlandırılamaz
 The required values are not reached	Gerekli değerlere ulaşılmadı
 The required values are reached	Gerekli değerlere ulaşıldı
-The scheme names columns the report does not have: {}	Düzen, raporda olmayan sütunları adlandırıyor: {}
 The scheme needs a name	Şema için bir ad gerekli
 The sign-in was cancelled	Oturum açma iptal edildi
 The template has no parameter {}	Şablonda {} parametresi yok
@@ -884,7 +881,6 @@ Unknown option {}	Bilinmeyen seçenek {}
 Unknown parameter: {}	Bilinmeyen parametre: {}
 Unknown part: {}	Bilinmeyen parça: {}
 Unknown property: {}	Bilinmeyen özellik: {}
-Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown report step: {}	Bilinmeyen rapor adımı: {}
 Unknown report: {}	Bilinmeyen rapor: {}
 Unknown scheme: {}	Bilinmeyen şema: {}
@@ -917,6 +913,7 @@ Warning	Uyarı
 Warnings	Uyarılar
 Weather file (EPW)	Hava durumu dosyası (EPW)
 Weight	Ağırlık
+Why the message is accepted	Mesajın neden kabul edildiği
 Width	Genişlik
 Width and height must be greater than 0	Genişlik ve yükseklik 0'dan büyük olmalıdır
 Window	Pencere

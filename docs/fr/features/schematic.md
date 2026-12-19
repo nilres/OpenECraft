@@ -433,7 +433,9 @@ bornier), alignement à gauche / centré / à droite, un ancrage vertical, retou
 à une largeur fixée, un facteur de largeur des lettres (0,8 : écriture étroite ; dessinée
 ainsi à l'écran et dans les exports SVG, PDF et DXF / DWG), gras / italique / souligné,
 une bordure et un arrière-plan opaque, et un hyperlien
-(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Les **textes spéciaux**
+(Ctrl + clic l'ouvre ; cliquable dans l'export PDF et SVG). Un double-clic sur un texte
+libre le modifie sur la page : Entrée ou un clic à côté garde le texte (une étape
+d'annulation), Maj + Entrée coupe la ligne, Échap le laisse tel qu'il était. Les **textes spéciaux**
 montrent des propriétés du projet et de la page n'importe où sur une page : les
 espaces réservés tels que `{page}`, `{project}` ou `{prop:Name}` (les mêmes que dans les
 cartouches, Insertion › Texte spécial) sont remplis quand la page est dessinée. Un
@@ -570,6 +572,19 @@ tétrapolaire, et 1, 3, 5 et 7 restent sur une ligne là où quelque chose en é
 sinon une. Le côté tourne et se reflète avec chaque symbole placé ; des textes ou des fils
 gênants déplacent toujours une désignation, et un côté choisi sur un symbole placé passe
 en premier. Commande : `set_pin_designation_side`.
+
+Chaque point de connexion d'une fonction placée a un identifiant stable qu'il garde quand
+le symbole est remplacé par un autre, quand son symbole de bibliothèque gagne ou perd des
+points de connexion et quand le projet est enregistré puis rouvert (un symbole de
+bibliothèque garde chaque point sur la broche de sa désignation) ; un point que le nouveau
+symbole n'a pas est supprimé, un remplacement du symbole le signale, et son identifiant
+n'est jamais redonné.
+Un point porte aussi des attributs logiques : sa désignation, une description, son type
+(électrique, fluide ou interne, d'après le symbole), le type de signal et de potentiel, le
+sens (in, out, both, none), le raccordement, le nombre de connexions qu'il accepte, les
+types de pont qu'il accepte, le report de potentiel et le type de raccord fluide. Les
+formats les lisent comme propriétés de `connection_points` (par exemple `id` ou
+`direction`). Commandes : `list_points`, `set_point_property`, `reset_point_property`.
 
 Placé automatiquement, le bloc de repère se trouve à gauche d'un symbole vertical et
 au-dessus d'un symbole horizontal. Là où il heurterait un symbole voisin, il passe de

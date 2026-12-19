@@ -602,16 +602,31 @@ pub fn kind_of(prj: &Project, s: &SymbolInst) -> Option<FnKind> {
 pub fn residual_release(prj: &Project, s: &SymbolInst) -> bool {
     match kind_of(prj, s) {
         Some(FnKind::ResidualCurrent) => true,
-        Some(FnKind::Breaker1 | FnKind::Breaker2 | FnKind::Breaker3 | FnKind::Breaker4) => {
-            let of_default = |sym: &str| default_for_symbol(prj, sym).residual_release == Some(true);
+        Some(k) if may_release_residual(k) => {
             match of_symbol(prj, s).filter(|d| d.kind != FnKind::Generic) {
-                Some(d) if d.builtin => d.residual_release == Some(true),
-                Some(d) => d.residual_release.unwrap_or_else(|| of_default(if d.symbol.is_empty() { &s.sym } else { &d.symbol })),
-                None => of_default(&s.sym),
+                Some(d) => releases_residual(prj, d, &s.sym),
+                None => default_for_symbol(prj, &s.sym).residual_release == Some(true),
             }
         }
         _ => false,
     }
+}
+
+/// Whether a circuit breaker of the definition has a residual current release (RCBO): as set
+/// on it, else as the built-in definition of its symbol has it (`sym`, the placed one, for a
+/// definition without a symbol).
+pub fn releases_residual(prj: &Project, d: &FunctionDef, sym: &str) -> bool {
+    match d.residual_release {
+        _ if d.builtin => d.residual_release == Some(true),
+        Some(own) => own,
+        None => default_for_symbol(prj, if d.symbol.is_empty() { sym } else { &d.symbol }).residual_release == Some(true),
+    }
+}
+
+/// Whether a definition of the kind can have a residual current release of its own: a circuit
+/// breaker ([`FunctionDef::residual_release`]).
+pub fn may_release_residual(kind: FnKind) -> bool {
+    matches!(kind, FnKind::Breaker1 | FnKind::Breaker2 | FnKind::Breaker3 | FnKind::Breaker4)
 }
 
 /// Definitions a symbol can take: those for the same kind of function (built-in

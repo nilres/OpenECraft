@@ -254,6 +254,7 @@ Failed	Fehlgeschlagen	Échoué	Fallido
 Fan	Lüfter	Ventilateur	Ventilador
 Fastening	Befestigung	Fixation	Fijación
 Favorites	Favoriten	Favoris	Favoritos
+Feed-through terminals: the wires on both sides of a terminal get the same wire number when the connections are numbered	Durchgangsklemmen: Die Leitungen auf beiden Seiten einer Klemme erhalten beim Nummerieren der Verbindungen dieselbe Leitungsnummer	Bornes de passage : les fils des deux côtés d'une borne reçoivent le même numéro de fil lors de la numérotation des liaisons	Bornes de paso: los hilos a ambos lados de un borne reciben el mismo número de hilo al numerar las conexiones
 Field cables	Feldkabel	Câbles de terrain	Cables de campo
 Field wiring	Feldverdrahtung	Câblage de terrain	Cableado de campo
 File	Datei	Fichier	Archivo
@@ -458,11 +459,9 @@ NC contact	Öffner	Contact NF	Contacto NC
 NO contact	Schließer	Contact NO	Contacto NA
 Name	Name	Nom	Nombre
 Name (default: the name of the file)	Name (Standard: der Name der Datei)	Nom (par défaut : le nom du fichier)	Nombre (por defecto: el nombre del archivo)
-Name of the block	Name des Blocks	Nom du bloc	Nombre del bloque
 Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot, e.g. the cadastral parcel	Name des Grundstücks, z. B. das Flurstück	Nom du terrain, p. ex. la parcelle cadastrale	Nombre de la parcela, p. ej. la parcela catastral
 Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspunkt	Nom du point, p. ex. un point géodésique	Nombre del punto, p. ej. un punto topográfico
-Name of the scheme	Name des Schemas	Nom du schéma	Nombre del esquema
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
 Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
@@ -909,7 +908,6 @@ The reference point of the plot has no latitude and longitude: the sun cannot be
 The required values are not reached	Die geforderten Werte werden nicht erreicht	Les valeurs requises ne sont pas atteintes	No se alcanzan los valores requeridos
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
-The scheme names columns the report does not have: {}	Das Schema nennt Spalten, die die Auswertung nicht hat: {}	Le schéma nomme des colonnes que le rapport n'a pas : {}	El esquema nombra columnas que el informe no tiene: {}
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
 The sign-in was cancelled	Die Anmeldung wurde abgebrochen	La connexion a été annulée	Se canceló el inicio de sesión
 The template has no parameter {}	Die Vorlage hat keinen Parameter {}	Le modèle n'a pas de paramètre {}	La plantilla no tiene ningún parámetro {}
@@ -956,7 +954,6 @@ Unknown page: {}	Unbekannte Seite: {}	Page inconnue : {}	Página desconocida: {}
 Unknown parameter: {}	Unbekannter Parameter: {}	Paramètre inconnu : {}	Parámetro desconocido: {}
 Unknown part: {}	Unbekannter Artikel: {}	Article inconnu : {}	Artículo desconocido: {}
 Unknown property: {}	Unbekannte Eigenschaft: {}	Propriété inconnue : {}	Propiedad desconocida: {}
-Unknown report scheme: {}	Unbekanntes Auswertungsschema: {}	Schéma de rapport inconnu : {}	Esquema de informe desconocido: {}
 Unknown report step: {}	Unbekannter Auswertungsschritt: {}	Étape de rapport inconnue : {}	Paso de informe desconocido: {}
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
@@ -991,6 +988,7 @@ Warning	Warnung	Avertissement	Advertencia
 Warnings	Warnungen	Avertissements	Advertencias
 Weather file (EPW)	Wetterdatei (EPW)	Fichier météo (EPW)	Archivo meteorológico (EPW)
 Weight	Gewicht	Poids	Peso
+Why the message is accepted	Warum die Meldung akzeptiert ist	Pourquoi le message est accepté	Por qué se acepta el mensaje
 Width	Breite	Largeur	Ancho
 Width and height must be greater than 0	Breite und Höhe müssen größer als 0 sein	La largeur et la hauteur doivent être supérieures à 0	El ancho y la altura deben ser mayores que 0
 Window	Fenster	Fenêtre	Ventana

@@ -52,7 +52,7 @@ pub(super) fn control(prj: &mut Project, section: u64) {
     let mut g = Pg { prj, page };
     g.dc_rails();
     for (x, ch, tag, text) in [(40.0, "DO4", "-K2", "Circulating pump heat pump"), (80.0, "DO5", "-K3", "Hot water circulation"), (120.0, "DO6", "-K1", "Heat pump enable")] {
-        g.sym("plc_out", x, 120.0, 0, "=CTL-A12", ch, text).w(x, 124.0, x, 196.0);
+        g.sym("plc_out", x, 120.0, 0, "=CTL-A12", ch, text).tag_at(-5.0, -9.5).w(x, 124.0, x, 196.0);
         g.sym("coil", x, 200.0, 0, tag, "", "").w(x, 204.0, x, 236.0);
     }
     // Enable: the relay contact between SG1 and SG2 of the heat pump.
@@ -79,8 +79,9 @@ pub(super) fn measurements(prj: &mut Project, section: u64) {
         (40.0, "+TR-BT1", "=CTL-A14", "AI1", "Buffer tank top\n0 - 100 °C"),
         (100.0, "+TR-BT2", "=CTL-A14", "AI2", "Buffer tank bottom\n0 - 100 °C"),
         (160.0, "+TR-BT3", "=CTL-A14", "AI3", "Hot water flow\n0 - 100 °C"),
-        (220.0, "+TR-BP1", "=CTL-A14", "AI4", "Hot water pressure\n0 - 10 bar"),
-        (280.0, "+TR-BT4", "=CTL+CC1-A4", "IW70", "Outside air\n-40 - 60 °C"),
+        // Its long text clear of the line of the one before.
+        (224.0, "+TR-BP1", "=CTL-A14", "AI4", "Hot water pressure\n0 - 10 bar"),
+        (284.0, "+TR-BT4", "=CTL+CC1-A4", "IW70", "Outside air\n-40 - 60 °C"),
     ] {
         g.sym("transmitter", x, 80.0, 0, tag, "", text).w(x, 24.0, x, 76.0);
         g.path(&[(x + 8.0, 76.0), (x + 8.0, 68.0), (x + 32.0, 68.0), (x + 32.0, 120.0)]);
@@ -97,7 +98,7 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     let mut g = Pg { prj, page };
     // Heating circuit: heat pump, buffer tank, circulating pump.
     g.sym("pid_heat_pump", 60.0, 120.0, 0, "-EQ1", "", "Heat pump 12 kW");
-    g.sym("pid_instrument", 40.0, 92.0, 0, "-BT4", "TI 5", "");
+    g.sym("pid_instrument", 44.0, 92.0, 0, "-BT4", "TI 5", "");
     // Tags of the tank and the instrument right of them, of valves above, clear of pipes.
     g.sym("pid_buffer", 160.0, 120.0, 0, "-CM1", "", "Buffer tank 500 l").tag_at(10.0, -4.0);
     g.w(68.0, 116.0, 152.0, 116.0);
@@ -115,12 +116,13 @@ pub(super) fn pid(prj: &mut Project, section: u64) {
     g.sym("pid_instrument", 252.0, 72.0, 0, "-BT3", "TI 3", "");
     g.sym("pid_instrument", 204.0, 72.0, 0, "-BP1", "PI 4", "");
     // Cold water from the distribution manifold of the water supply (4.3).
-    g.sym("pid_connection", 40.0, 160.0, 0, "=WAT-UM2", "", "Cold water").pins(&["OUT1"]);
-    g.sym("pid_valve", 64.0, 160.0, 0, "-QM2", "", "");
-    g.sym("pid_check_valve", 88.0, 160.0, 0, "-RM1", "", "");
+    // The pipe to the valve long enough for its number beside the connection point OUT1.
+    g.sym("pid_connection", 44.0, 160.0, 0, "=WAT-UM2", "", "Cold water").pins(&["OUT1"]);
+    g.sym("pid_valve", 72.0, 160.0, 0, "-QM2", "", "").tag_at(-4.0, -10.0);
+    g.sym("pid_check_valve", 96.0, 160.0, 0, "-RM1", "", "");
     let cold = g.prj.pages[page].wires.len();
-    g.w(48.0, 160.0, 56.0, 160.0).w(72.0, 160.0, 80.0, 160.0);
-    g.path(&[(96.0, 160.0), (160.0, 160.0), (160.0, 136.0)]);
+    g.w(52.0, 160.0, 64.0, 160.0).w(80.0, 160.0, 88.0, 160.0);
+    g.path(&[(104.0, 160.0), (160.0, 160.0), (160.0, 136.0)]);
     // Circulation return into the cold water inlet of the buffer tank.
     g.sym("pid_connection", 236.0, 184.0, 0, "-UM2", "", "Circulation return").mirror();
     g.sym("pid_pump", 212.0, 184.0, 0, "-GP2", "", "Circulation").mirror();

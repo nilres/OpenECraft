@@ -7,16 +7,18 @@ use crate::model::{ImageItem, SymbolInst, VAnchor};
 use crate::symbols::{Anchor, SymbolDef};
 use crate::text::TextStyle;
 
-/// Height of capitals in sizes of a text, as the SVG and PDF exports draw them (Arial).
-pub const CAP_HEIGHT: f32 = 0.9;
+/// Height of capitals in sizes of a text: a size is the height of the capitals (ISO 3098,
+/// [`crate::text_height`]).
+pub const CAP_HEIGHT: f32 = 1.0;
 
 /// Offset of the baseline of a text below its anchor point, in sizes of the text, as
-/// the SVG and PDF exports draw it.
+/// the SVG and PDF exports draw it (in ems of the reference font).
 pub const fn baseline(v: VAnchor) -> f32 {
+    use crate::text_height::EM;
     match v {
-        VAnchor::Top => 0.95,
-        VAnchor::Middle => 0.35,
-        VAnchor::Bottom => -0.1,
+        VAnchor::Top => 0.76 * EM,
+        VAnchor::Middle => 0.28 * EM,
+        VAnchor::Bottom => -0.08 * EM,
     }
 }
 
@@ -124,6 +126,9 @@ pub trait Draw {
     /// The following texts show the field `name` of the symbol, such as `TAG` or
     /// `PIN_1` (DXF / DWG: attributes); None = plain texts.
     fn field(&mut self, _name: Option<&str>) {}
+    /// The following texts up to `graphic(false)` are part of the graphics of a symbol (its
+    /// qualifiers, IEC 60617), not texts it shows (tag, properties, connection points).
+    fn graphic(&mut self, _on: bool) {}
 }
 
 /// Frame with crossed diagonals and the file name in place of a bitmap.

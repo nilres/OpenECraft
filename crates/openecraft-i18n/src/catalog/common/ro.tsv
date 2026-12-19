@@ -416,11 +416,9 @@ NC contact	Contact normal închis
 NO contact	Contact normal deschis
 Name	Nume
 Name (default: the name of the file)	Nume (implicit: numele fișierului)
-Name of the block	Numele blocului
 Name of the copy	Numele copiei
 Name of the plot, e.g. the cadastral parcel	Numele terenului, de ex. parcela cadastrală
 Name of the point, e.g. a survey point	Numele punctului, de ex. un punct geodezic
-Name of the scheme	Numele schemei
 Name of the template	Numele șablonului
 Net	Rețea
 Never	Niciodată
@@ -840,7 +838,6 @@ The reference drawing {} has no linked file	Desenul de referință {} nu are fi�
 The reference point of the plot has no latitude and longitude: the sun cannot be placed	Punctul de referință al terenului nu are latitudine și longitudine: soarele nu poate fi poziționat
 The required values are not reached	Valorile necesare nu sunt atinse
 The required values are reached	Valorile necesare sunt atinse
-The scheme names columns the report does not have: {}	Schema numește coloane pe care raportul nu le are: {}
 The scheme needs a name	Schema necesită un nume
 The sign-in was cancelled	Autentificarea a fost anulată
 The template has no parameter {}	Șablonul nu are parametrul {}
@@ -884,7 +881,6 @@ Unknown option {}	Opțiune necunoscută {}
 Unknown parameter: {}	Parametru necunoscut: {}
 Unknown part: {}	Articol necunoscut: {}
 Unknown property: {}	Proprietate necunoscută: {}
-Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report step: {}	Pas de raport necunoscut: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
@@ -917,6 +913,7 @@ Warning	Avertisment
 Warnings	Avertismente
 Weather file (EPW)	Fișier meteo (EPW)
 Weight	Greutate
+Why the message is accepted	De ce este acceptat mesajul
 Width	Lățime
 Width and height must be greater than 0	Lățimea și înălțimea trebuie să fie mai mari decât 0
 Window	Fereastră
