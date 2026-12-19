@@ -169,6 +169,52 @@ fn install_console(ctx: &mut Context, handle: StateHandle) -> Result<(), ExecErr
     Ok(())
 }
 
+fn invoke_host_command(
+    cmd_name: &str,
+    arg_val: &JsValue,
+    ctx: &mut Context,
+    handle: StateHandle,
+) -> boa_engine::JsResult<JsValue> {
+    let arg_map = parse_command_args(arg_val, ctx)?;
+    let call_result = unsafe {
+        handle.with_mut(|st| {
+            if let Some(fatal) = &st.fatal {
+                return Err(JsError::from_native(JsNativeError::error().with_message(fatal.to_string())));
+            }
+            if (st.cancelled)() {
+                st.fatal = Some(ExecError::Cancelled);
+                return Err(JsError::from_native(JsNativeError::error().with_message("cancelled")));
+            }
+            if st.calls >= st.limits.max_calls {
+                let err = ExecError::BudgetExceeded(BudgetKind::HostCalls);
+                st.fatal = Some(err.clone());
+                return Err(JsError::from_native(JsNativeError::error().with_message(err.to_string())));
+            }
+            let call_index = st.calls;
+            st.calls += 1;
+            match st.bridge.call(cmd_name, arg_map) {
+                Ok(val) => Ok(val),
+                Err(msg) => {
+                    let kind = kind_of(&msg);
+                    if kind == ErrorKind::Refused {
+                        let err = ExecError::Refused(msg.clone());
+                        st.fatal = Some(err);
+                    } else {
+                        st.last_command_error = Some(ExecError::CommandFailed {
+                            call_index,
+                            command: cmd_name.to_string(),
+                            kind,
+                            message: msg.clone(),
+                        });
+                    }
+                    Err(JsError::from_native(JsNativeError::error().with_message(msg)))
+                }
+            }
+        })
+    }?;
+    JsValue::from_json(&call_result, ctx)
+}
+
 fn install_oec(ctx: &mut Context, commands: &[CommandSpec], handle: StateHandle) -> Result<(), ExecError> {
     let mut init = ObjectInitializer::new(ctx);
     for cmd in commands {
@@ -177,53 +223,45 @@ fn install_oec(ctx: &mut Context, commands: &[CommandSpec], handle: StateHandle)
         // strictly scoped to `BoaEngine::eval` where `ctx` is dropped before `state`.
         let func = unsafe {
             NativeFunction::from_closure(move |_this, args, ctx| {
-                let arg_map = parse_command_args(args.get_or_undefined(0), ctx)?;
-
-                let call_result = handle.with_mut(|st| {
-                    if let Some(fatal) = &st.fatal {
-                        return Err(JsError::from_native(JsNativeError::error().with_message(fatal.to_string())));
-                    }
-                    if (st.cancelled)() {
-                        st.fatal = Some(ExecError::Cancelled);
-                        return Err(JsError::from_native(JsNativeError::error().with_message("cancelled")));
-                    }
-                    if st.calls >= st.limits.max_calls {
-                        let err = ExecError::BudgetExceeded(BudgetKind::HostCalls);
-                        st.fatal = Some(err.clone());
-                        return Err(JsError::from_native(JsNativeError::error().with_message(err.to_string())));
-                    }
-                    let call_index = st.calls;
-                    st.calls += 1;
-                    match st.bridge.call(&cmd_name, arg_map) {
-                        Ok(val) => Ok(val),
-                        Err(msg) => {
-                            let kind = kind_of(&msg);
-                            if kind == ErrorKind::Refused {
-                                let err = ExecError::Refused(msg.clone());
-                                st.fatal = Some(err);
-                            } else {
-                                st.last_command_error = Some(ExecError::CommandFailed {
-                                    call_index,
-                                    command: cmd_name.clone(),
-                                    kind,
-                                    message: msg.clone(),
-                                });
-                            }
-                            Err(JsError::from_native(JsNativeError::error().with_message(msg)))
-                        }
-                    }
-                })?;
-
-                JsValue::from_json(&call_result, ctx)
+                invoke_host_command(&cmd_name, args.get_or_undefined(0), ctx, handle)
             })
         };
         init.function(func, js_string!(cmd.name.as_str()), 1);
     }
 
-    let oec = init.build();
-    ctx.register_global_property(js_string!("oec"), oec, Attribute::READONLY)
-        .map_err(|e| ExecError::Runtime(format!("failed to register oec: {e}")))?;
-    ctx.eval(Source::from_bytes("Object.freeze(oec); Object.freeze(console);"))
+    let oec_target = init.build();
+    let dispatch = NativeFunction::from_copy_closure(move |_this, args, ctx| {
+        let name = args.get_or_undefined(0).to_string(ctx)?.to_std_string_escaped();
+        invoke_host_command(&name, args.get_or_undefined(1), ctx, handle)
+    });
+
+    ctx.register_global_property(js_string!("__oec_target"), oec_target, Attribute::CONFIGURABLE)
+        .map_err(|e| ExecError::Runtime(format!("failed to register oec target: {e}")))?;
+    ctx.register_global_callable(js_string!("__oec_dispatch"), 2, dispatch)
+        .map_err(|e| ExecError::Runtime(format!("failed to register oec dispatch: {e}")))?;
+    let wrap = r#"
+        (function() {
+            const target = Object.freeze(__oec_target);
+            const dispatch = __oec_dispatch;
+            delete globalThis.__oec_target;
+            delete globalThis.__oec_dispatch;
+            const proxy = new Proxy(target, {
+                get(t, prop, receiver) {
+                    if (typeof prop === "string" && !(prop in t)) {
+                        return (args) => dispatch(prop, args);
+                    }
+                    return Reflect.get(t, prop, receiver);
+                },
+            });
+            Object.defineProperty(globalThis, "oec", {
+                value: proxy,
+                writable: false,
+                configurable: false,
+            });
+            Object.freeze(console);
+        })();
+    "#;
+    ctx.eval(Source::from_bytes(wrap))
         .map_err(|e| ExecError::Runtime(format!("failed to freeze sandbox globals: {e}")))?;
     Ok(())
 }

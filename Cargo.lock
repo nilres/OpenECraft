@@ -3981,8 +3981,10 @@ name = "openecraft-assistant"
 version = "0.1.6"
 dependencies = [
  "openecraft-api",
+ "openecraft-codemode",
  "openecraft-core",
  "openecraft-i18n",
+ "openecraft-jobs",
  "serde",
  "serde_json",
 ]

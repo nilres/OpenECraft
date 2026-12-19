@@ -4,7 +4,7 @@ use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::model::*;
 use openecraft_core::sample;
-use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, SET_PROJECT_INFO, UNDO};
+use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, RUN_CODE, SET_PROJECT_INFO, UNDO};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -92,6 +92,7 @@ pub static TOOLS: &[Tool] = &[
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
     Tool { name: BATCH.name, help: BATCH.help, params: BATCH.params, needs_project: true, run: batch },
+    Tool { name: RUN_CODE.name, help: RUN_CODE.help, params: RUN_CODE.params, needs_project: true, run: run_code },
 ];
 
 fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
@@ -373,6 +374,10 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
     s.run_batch(&batch).map(openecraft_api::output::batch_json)
+}
+
+fn run_code(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.run_code(a.req("code"), a.flag("dry_run"))
 }
 
 #[cfg(test)]

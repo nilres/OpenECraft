@@ -270,6 +270,16 @@ pub const BATCH: Hosted = Hosted {
     effect: Effect::Change,
 };
 
+pub const RUN_CODE: Hosted = Hosted {
+    name: "run_code",
+    help: tr_const!("Runs a sandboxed JavaScript program against the typed command API (oec.<command>(args)) as one batch and one undo step; with dry_run true, previews the structured diff without applying changes. Every command called inside is checked against the caller's rights and tool allowlist"),
+    params: &[
+        param("code", Kind::Str, tr_const!("JavaScript program calling oec.<command>(args)")),
+        optional("dry_run", Kind::Bool, tr_const!("Preview changes as a structured diff without applying them (default: false)")),
+    ],
+    effect: Effect::Change,
+};
+
 /// The commands of the `steps` of a call of [`BATCH`] ([`Plugins::batch`]).
 pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate::Batch, String> {
     plugins.batch(args.get("steps").and_then(Value::as_array).map_or(&[][..], Vec::as_slice))
@@ -291,7 +301,7 @@ pub fn batch_step_schema() -> Value {
 }
 
 /// The tools of [`Hosted`].
-pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH];
+pub static HOSTED: &[Hosted] = &[UNDO, REDO, PROJECT_INFO, SET_PROJECT_INFO, ASSIGN_PART, ADD_TITLE_BLOCK_IMAGE, BATCH, RUN_CODE];
 
 /// The project of `project_info` with the counts of `issues` (its check); the front end
 /// adds its file and undo history.
