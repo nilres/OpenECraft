@@ -6,7 +6,8 @@
 //! [`Watch::scan`] lists `library/` through the file system layer and compares every library
 //! file whose size or time changed since the last look with the hash the process last read or
 //! wrote it with (the files the folder's saves track): a file this process wrote is never a
-//! change. [`apply`] gives the project with the changes, read as an open reads them
+//! change. A file whose stamp of that read still holds is not read: the first look after an
+//! open reads no file again. [`apply`] gives the project with the changes, read as an open reads them
 //! (`storage::library::with_files`); a file that is no library item, or one the project cannot
 //! read, is named in [`Applied::invalid`] and not applied. [`see`] marks the files applied as
 //! the project's, so that the next save neither keeps them as another program's nor reports
@@ -15,10 +16,12 @@
 use crate::fsys::{Fs, Stat};
 use crate::model::Project;
 use crate::storage::library;
+use crate::storage::stamps::{self, Stamp};
 use crate::storage::Files;
 use openecraft_i18n::tr_fmt;
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 /// The library files another program changed: their content now, and those removed.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -55,20 +58,22 @@ impl Watch {
         let mut changes = Changes::default();
         let Some(seen) = super::layout::seen_library(fs, manifest) else { return changes };
         let dir = manifest.parent().unwrap_or(Path::new(""));
+        let listed: Vec<(String, PathBuf, Stat)> = super::layout::walk_listed(&**fs, &dir.join(library::DIR))
+            .into_iter()
+            .map(|(path, stat)| (super::layout::rel_path(dir, &path), path, stat))
+            .filter(|(rel, _, _)| library::is_file(rel))
+            .collect();
+        let resolution = stamps::resolution(listed.iter().map(|(_, _, stat)| stat));
         let mut stats = BTreeMap::new();
-        for (path, stat) in super::layout::walk_listed(&**fs, &dir.join(library::DIR)) {
-            let rel = super::layout::rel_path(dir, &path);
-            if !library::is_file(&rel) {
-                continue;
-            }
-            let unchanged = self.stats.get(&rel) == Some(&stat);
+        for (rel, path, stat) in listed {
+            let same = unchanged(self.stats.get(&rel), seen.get(&rel), &stat, resolution);
             stats.insert(rel.clone(), stat);
-            if unchanged {
+            if same {
                 continue;
             }
             // shortcut: a change that keeps size and times within their step (one write in the same tick) waits for the next one, a hash of every file each look would see it.
             let Ok(content) = fs.read(&path) else { continue };
-            if seen.get(&rel) != Some(&crate::storage::stamps::hash(&content)) {
+            if seen.get(&rel).map(|s| &s.hash) != Some(&stamps::hash(&content)) {
                 changes.changed.insert(rel, content);
             }
         }
@@ -77,6 +82,12 @@ impl Watch {
         self.stats = stats;
         changes
     }
+}
+
+/// The file listed as `stat` is as it was without reading it: as at the last look (`last`), or as
+/// the process last read or wrote it (`seen`: a stamp that holds, never a racy one).
+fn unchanged(last: Option<&Stat>, seen: Option<&Stamp>, stat: &Stat, resolution: Duration) -> bool {
+    last == Some(stat) || seen.is_some_and(|stamp| stamp.holds(stat, resolution))
 }
 
 /// What [`apply`] made of the changes.

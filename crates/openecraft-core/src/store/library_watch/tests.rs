@@ -65,6 +65,21 @@ fn a_file_changed_by_another_program_is_read_into_the_project_once() {
 }
 
 #[test]
+fn a_file_whose_stamp_holds_is_not_read_again() {
+    let at = std::time::UNIX_EPOCH + Duration::from_secs(1_000);
+    let stat = Stat { len: 10, modified: Some(at), ..Stat::default() };
+    let resolution = Duration::from_millis(1);
+    let held = Stamp::new(&stat, "h".into(), Some(at + Duration::from_secs(5)));
+    assert!(unchanged(None, Some(&held), &stat, resolution), "the first look after an open reads no file the open read");
+    let racy = Stamp::new(&stat, "h".into(), Some(at));
+    assert!(!unchanged(None, Some(&racy), &stat, resolution), "a stamp taken in the step of the file's time");
+    let longer = Stat { len: 11, ..stat };
+    assert!(!unchanged(None, Some(&held), &longer, resolution));
+    assert!(unchanged(Some(&longer), Some(&held), &longer, resolution), "as at the last look");
+    assert!(!unchanged(None, None, &stat, resolution));
+}
+
+#[test]
 fn what_a_save_of_the_process_writes_is_no_change() {
     let (fs, manifest, prj) = folder("own");
     let mut watch = Watch::default();

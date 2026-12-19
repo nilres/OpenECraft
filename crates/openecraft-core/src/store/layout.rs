@@ -2102,12 +2102,12 @@ fn remember(manifest: Key, seen: Seen) {
     }
 }
 
-/// The BLAKE3 hashes of the library files of the folder of `manifest` on `fs` by path, as this
-/// process last read or wrote them; none when it did neither (`store::library_watch`).
-pub(super) fn seen_library(fs: &Fs, manifest: &Path) -> Option<BTreeMap<String, String>> {
+/// The stamps (with their BLAKE3 hashes) of the library files of the folder of `manifest` on `fs`
+/// by path, as this process last read or wrote them; none when it did neither (`store::library_watch`).
+pub(super) fn seen_library(fs: &Fs, manifest: &Path) -> Option<BTreeMap<String, Stamp>> {
     let all = SEEN.lock().ok()?;
     let seen = all.get(&(fs.id(), manifest.to_path_buf()))?;
-    Some(seen.stamps.iter().filter(|(rel, _)| library::is_file(rel)).map(|(rel, s)| (rel.clone(), s.hash.clone())).collect())
+    Some(seen.stamps.iter().filter(|(rel, _)| library::is_file(rel)).map(|(rel, s)| (rel.clone(), s.clone())).collect())
 }
 
 /// The library files `files` of the folder of `manifest` seen as they hold now and those of
