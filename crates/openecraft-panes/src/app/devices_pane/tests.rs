@@ -216,8 +216,7 @@ fn a_view_that_cannot_be_had_is_asked_for_again_only_after_a_change() {
     let mut s = Session::new(sample::demo_project(), None);
     let mut plugins = plugins();
     plugins.set_enabled("project_views", false);
-    let mut pane = DevicesPane::default();
-    pane.shown = true;
+    let mut pane = DevicesPane { shown: true, ..Default::default() };
     pane.update(&ctx, &mut s, &plugins, "");
     assert!(pane.kept.is_none() && pane.error.is_some());
     assert!(pane.is_current(&s, ""), "the error holds: no repaint and no new request every frame");

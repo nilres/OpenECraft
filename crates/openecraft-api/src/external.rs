@@ -666,7 +666,7 @@ fn issue(d: IssueDesc, pages: usize) -> Issue {
     let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
     let mut found = Issue::plain(severity, d.message, target).about(d.objects);
-    found.fix = d.fix.map(|f| Fix { text: IssueText::Plain(f.title), command: f.command, args: f.args });
+    found.fix = d.fix.map(|f| Box::new(Fix { text: IssueText::Plain(f.title), command: f.command, args: f.args }));
     match d.discriminator {
         Some(by) => found.discriminated(by),
         None => found,

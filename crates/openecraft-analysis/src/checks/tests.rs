@@ -1042,7 +1042,7 @@ fn connection_points_used_by_two_functions_of_a_device_are_reported() {
     assert!(shared(&prj).is_empty(), "{:?}", shared(&prj).iter().map(Issue::message).collect::<Vec<_>>());
     // A contact of a device, and a schematic page it is not on.
     let idx = openecraft_core::index::Index::build(&prj);
-    let (tag, at) = idx.sorted_tags().into_iter().find_map(|t| idx.devices[t].auxs.iter().find(|l| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && s.pins.iter().all(|p| !p.is_empty()))).map(|l| (t.clone(), l.clone()))).unwrap();
+    let (tag, at) = idx.sorted_tags().into_iter().find_map(|t| idx.devices[t].auxs.iter().find(|l| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && s.pins.iter().all(|p| !p.is_empty()))).map(|l| (t.clone(), *l))).unwrap();
     let contact = prj.pages[at.page].symbols.iter().find(|s| s.id == at.sym_id).unwrap().clone();
     let other = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && prj.analysed(p) && !p.symbols.iter().any(|s| s.tag == tag)).unwrap();
     let mut second = SymbolInst { id: prj.new_id(), pos: openecraft_core::geom::p(380.0, 60.0), ..contact.clone() };

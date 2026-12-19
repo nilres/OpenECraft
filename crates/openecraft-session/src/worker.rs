@@ -184,7 +184,7 @@ pub fn read_issues(text: &str) -> Result<Vec<Issue>, String> {
     sent.into_iter()
         .map(|s| {
             let severity = Severity::from_key(&s.severity).ok_or_else(|| format!("unknown severity: {}", s.severity))?;
-            let fix = s.fix.map(|f| Fix { text: read_text(f.key, f.args), command: f.command, args: f.command_args });
+            let fix = s.fix.map(|f| Box::new(Fix { text: read_text(f.key, f.args), command: f.command, args: f.command_args }));
             Ok(Issue { severity, text: read_text(s.key, s.args), target: s.target, check: s.check, accepted: s.accepted, objects: s.objects, discriminator: s.discriminator, fix })
         })
         .collect()

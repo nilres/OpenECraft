@@ -258,7 +258,7 @@ fn the_quick_fix_of_a_message_runs_its_command_as_one_step() {
     let mut prj = openecraft_core::sample::demo_project();
     // A contact of the demo drawn once more, without wires, on another page.
     let idx = openecraft_core::index::Index::build(&prj);
-    let at = idx.devices.values().flat_map(|d| &d.auxs).next().unwrap().clone();
+    let at = *idx.devices.values().flat_map(|d| &d.auxs).next().unwrap();
     let contact = prj.pages[at.page].symbols.iter().find(|s| s.id == at.sym_id).unwrap().clone();
     let other = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic && prj.analysed(p) && !p.symbols.iter().any(|s| s.tag == contact.tag)).unwrap();
     let second = openecraft_core::model::SymbolInst { id: prj.new_id(), pos: openecraft_core::geom::p(380.0, 60.0), ..contact.clone() };

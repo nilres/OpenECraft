@@ -89,7 +89,7 @@ pub struct Issue {
     /// arguments of the message (or its text).
     pub discriminator: Option<String>,
     /// A command that removes the finding.
-    pub fix: Option<Fix>,
+    pub fix: Option<Box<Fix>>,
 }
 
 /// FNV-1a hash of a text (stable across versions and platforms).
@@ -135,7 +135,7 @@ impl Issue {
 
     /// Offers the command `fix` as a quick fix of the finding.
     pub fn fixed_by(mut self, fix: Fix) -> Issue {
-        self.fix = Some(fix);
+        self.fix = Some(Box::new(fix));
         self
     }
 
