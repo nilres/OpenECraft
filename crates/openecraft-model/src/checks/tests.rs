@@ -93,7 +93,7 @@ fn a_finding_accepted_by_its_former_key_stays_accepted_and_gets_its_new_key() {
     let issues = apply_settings(&prj, vec![a.clone(), b.clone()]);
     assert!(issues.iter().all(|i| i.accepted));
     assert!(stale_accepted(&prj, &issues).is_empty());
-    assert_eq!(follow_former_keys(&mut prj, &issues), 2);
+    assert_eq!(follow_former_keys(&mut prj, &issues), 3, "rewritten, dropped, the new key marked");
     assert_eq!(kept(&prj), [a.finding_key(), b.finding_key()]);
     assert_eq!(follow_former_keys(&mut prj, &issues), 0, "once");
     assert!(apply_settings(&prj, vec![a.clone(), b]).iter().all(|i| i.accepted));
@@ -145,7 +145,7 @@ fn following_the_former_keys_marks_them_for_format_11() {
     assert_eq!(prj.file_format(), FORMAT, "not known before the checks ran");
     let issues = [a.clone(), b.clone()];
     assert!(former_keys_to_follow(&prj, &issues));
-    assert_eq!(follow_former_keys(&mut prj, &issues), 3);
+    assert_eq!(follow_former_keys(&mut prj, &issues), 2);
     assert!(prj.check_settings.accepted.iter().all(|x| x.keyed));
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
     assert!(!former_keys_to_follow(&prj, &issues));

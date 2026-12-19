@@ -113,7 +113,7 @@ pub fn follow_former_keys(prj: &mut Project, issues: &[Issue]) -> usize {
             if accepted.iter().any(|a| a.id == key) {
                 accepted.remove(at);
             } else {
-                accepted[at].id = key.clone();
+                (accepted[at].id, accepted[at].keyed) = (key.clone(), true);
             }
             changed += 1;
         }
