@@ -55,18 +55,42 @@ fn the_records_of_a_folder_name_their_snapshots_and_fill_again() {
     assert!(records.contains("\"snapshot\"") && !records.contains("\"pages\""), "{records}");
     let baseline = files.iter().find(|(name, _)| name.starts_with("data/baselines/") && !name.ends_with("order.json")).unwrap().1;
     let baseline = String::from_utf8(baseline.clone()).unwrap();
-    // The baseline of the release is the snapshot of its revision.
-    assert!(baseline.contains("\"revision\": \"A\"") && !baseline.contains("\"snapshot\"") && !baseline.contains("\"project\""), "{baseline}");
+    assert!(baseline.contains("\"revision\": \"A\"") && baseline.contains("\"snapshot\"") && !baseline.contains("\"project\""), "{baseline}");
+    // The baseline of the release and its revision name one snapshot, of the whole project.
+    assert_eq!(taken.keys().filter(|name| is_list(name)).count(), 1);
     // Folded again: the snapshots are known, nothing is taken.
     let mut again = super::super::split(&prj).unwrap();
     assert!(fold(&prj, &mut again, &Files::new, &|name| on_disk.contains_key(name)).unwrap().is_empty());
     assert_eq!(again, files);
     let mut read = join(&files).unwrap();
     assert!(read.revisions[0].pages.0.is_empty() && read.baselines[0].project.is_default());
+    assert_eq!(read.revisions[0].snapshot, read.baselines[0].snapshot);
     fill(&mut read, &reader(&on_disk), &join);
     assert_eq!(read.revisions[0].pages, prj.revisions[0].pages);
     assert!(*read.baselines[0].project.0 == *prj.baselines[0].project.0);
-    assert!(!read.revisions[0].snapshot.is_empty());
+    assert!(!read.revisions[0].snapshot.is_empty() && !read.baselines[0].snapshot.is_empty());
+}
+
+#[test]
+fn a_release_baseline_keeps_its_project_when_a_commit_writes_only_the_revisions_after_they_part() {
+    let mut prj = released(demo_project());
+    let mut folder = super::super::split(&prj).unwrap();
+    let taken = fold(&prj, &mut folder, &Files::new, &|_| false).unwrap();
+    let mut on_disk = folder.clone();
+    on_disk.extend(taken);
+    // A page added to the released revision: a commit writes the record of the revisions only.
+    let page = Page::new(prj.new_id(), "99", "added later", crate::model::PageKind::Schematic);
+    prj.pages.push(page.clone());
+    crate::revision::start_next(&mut prj, &[page.id], "2026-12-19", "ann").unwrap();
+    let mut records: Files = super::super::split(&prj).unwrap().into_iter().filter(|(name, _)| name == REVISIONS).collect();
+    let taken = fold(&prj, &mut records, &Files::new, &|name| on_disk.contains_key(name)).unwrap();
+    folder.extend(records.clone());
+    on_disk.extend(records);
+    on_disk.extend(taken);
+    let mut read = join(&folder).unwrap();
+    fill(&mut read, &reader(&on_disk), &join);
+    assert_eq!(read.revisions[0].pages, prj.revisions[0].pages);
+    assert!(*read.baselines[0].project.0 == *prj.baselines[0].project.0, "the baseline keeps the project at release");
 }
 
 #[test]

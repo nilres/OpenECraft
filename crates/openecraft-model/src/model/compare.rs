@@ -22,8 +22,8 @@ pub struct Baseline {
     #[serde(skip_serializing_if = "String::is_empty")]
     pub snapshot: String,
     /// The name of the revision whose release stored it (plan 3.19 PR 2); empty for one made by
-    /// hand. In a project folder the released revision names the snapshot of the project and the
-    /// record of the baseline holds neither project nor snapshot.
+    /// hand. In a project folder the records of the released revision and of the baseline name
+    /// the same snapshot, of the project.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub revision: String,
 }

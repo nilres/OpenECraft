@@ -234,11 +234,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   to 11 are still read).
 - Release snapshots (folder layout 18, plan 3.19 PR 2): releasing a revision still stores a baseline, which now
   names its revision (`Baseline::revision`). In a folder the two keep one snapshot, of the whole project at release:
-  the record of the revision names it, the record of the baseline keeps its name, date, author, description and
-  revision but neither project nor snapshot, and reading gives the baseline the project and the revision its pages
-  with their rows. They part, each with a snapshot of its own, when the pages differ (a page `start_next` added to the
-  released revision) or the names do not pair once each; a baseline deleted leaves the revision a snapshot of its
-  pages. Release baselines stored before name no revision and keep their own snapshots. Older builds refuse a folder
+  the records of both name it (a commit may write one of them only), and reading gives the baseline the project and
+  the revision its pages with their rows. They part, the revision taking a snapshot of its pages, when the pages
+  differ (a page `start_next` added to the released revision) or the names do not pair once each. Release baselines stored before name no revision and keep their own snapshots. Older builds refuse a folder
   of layout 18 by its layout and an archive of it by the archive version 13.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
