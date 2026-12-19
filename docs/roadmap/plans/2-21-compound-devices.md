@@ -55,13 +55,11 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
 
 ## Design decisions
 
-1. **Terminals stay functions of the strip device (step 1).** A terminal block, EPLAN's terminal device (E-08-035), is
-   a group of level functions, not a device row of its own yet. As in 2.19 decision 2, a second step can give the
-   block a device row (`-X1:3`, AG-03) once functions have rows (3.25). The readers already go through `strips::`, so
-   that step changes only the model. Making each block a device now would change the bill of materials, the device
-   index and every `ByDevice` reader in one go (open question 1).
+1. **Terminals are functions of the strip device**, as in EPLAN (E-08-030). A terminal block, EPLAN's terminal device
+   (E-08-035), is a group of level functions, not a device row of its own, and none is planned (decision A below).
+   The bill of materials, the device index and the `ByDevice` readers stay as they are.
 2. **Order and membership by hidden ID, on the function.** The function row of domain-model.md has `level` and
-   `sort_key`; step 1 puts them on the symbol, as 2.19 put `function` there:
+   `sort_key`; until functions have rows (3.25) they are on the symbol, as 2.19 put `function` there:
    - `SymbolInst::sort_key` gives the order among the functions of the strip or plug. It is a text key
      (`openecraft_base::sort_key`) of [manual order](../../architecture/object-model.md#manual-order). An empty key
      ranks by designation, as `manual_rank` does today.
@@ -145,7 +143,7 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
 - `SymbolInst::block`. The upgrade step from `StripData::levels` and from symbol levels; `levels` goes.
   `terminal_elements`, `order_blocks`, `set_level` and `set_key` read and write `block`. `set_designation_level` goes,
   together with the strip-level rule of `set_level`.
-- The level checks of decision 8. The domain-model.md correction of E-08-043.
+- The level checks of decision 8.
 - Tests:
   - `strip_layout` and the blocks are identical before and after the upgrade for the demo strip, the #1047 project
     (`1`, `1@2`, `1@3`) and a strip-level block `1`, `1+`, `1-`;
@@ -197,20 +195,21 @@ A terminal strip with multi-level terminals, jumpers and a plug is stored and re
   change inside `strips.rs` and `plugs.rs`. The copy paths (paste, macros, transfer, working copy, merge) are the
   ones that break silently, and each gets a test.
 - **Deleting a terminal.** With text keys, a terminal deleted and drawn again with the same number got its jumper and
-  place back. With IDs it does not: its ends are reported as missing (open question 2).
+  place back. With IDs it does not: deleting a terminal deletes its links (decision B).
 - **Projects with jumpers to a key drawn twice** convert to the first symbol. The duplicate is already reported (E-08-004).
 - **External plugins** read the project as JSON. If `order`, `levels` and the jumper map change shape there, that
-  breaks them (open question 3).
+  breaks them; the exchange form moves to IDs with an `API_VERSION` raise (decision C).
 - **Format 11 is shared** with 2.19 and 2.20. If 0.1.7 is released first, the conversion takes the next format.
 
-## Open questions for the maintainer
+## Decisions
 
-1. Is step 1 of decision 1 acceptable: terminals stay functions of the strip, and a block is a group of functions with
-   `block` and `level`? The alternative is a device row per terminal block now (AG-03 as written), which changes the
-   bill of materials, the device index and every `ByDevice` reader at once.
-2. When a terminal is deleted, should its jumper links go with it in the same operation, or stay and be reported until
-   removed (as a definition point without a line is, AG-02)?
-3. Should the exchange form for external plugins and MCP keep showing strips by designation (`order`, `jumpers` by
-   key) beside the IDs, or move to IDs with an `API_VERSION` raise?
-4. Are distributed terminals, entered accessories and independent areas rightly left to F08.9, F08.4 and F08.5, with
-   2.21 fixing only their model? The roadmap row names distributed and accessory terminals, but the done-when does not.
+Decided by the maintainer on #1148:
+
+- **A. Terminals are functions of their strip device**, just as in EPLAN (E-08-030). This is permanent: no later step
+  gives a terminal block a device row of its own. domain-model.md's "Compound devices" is corrected to match.
+- **B. Deleting a terminal deletes its jumper links** in the same undo step. A terminal in the middle of a chain (`a-b`,
+  `b-c`) leaves `a-c` when deleted (PR 4).
+- **C. The exchange form for external plugins and MCP uses IDs only.** `API_VERSION` is raised when the strip form
+  changes (`docs/plugins.md`).
+- **D. Distributed terminals, entered accessories and independent areas** stay with F08.9, F08.4 and F08.5; 2.21
+  fixes only their model.
