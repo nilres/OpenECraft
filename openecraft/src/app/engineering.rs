@@ -491,9 +491,6 @@ impl App {
                     if ui.add_enabled(commands, egui::Button::new(tr("Sort by designation"))).on_disabled_hover_text(&off).clicked() {
                         clicks.push(Step::Sort(strip.clone()));
                     }
-                    if ui.add_enabled(commands, egui::Button::new(tr("Renumber jumpers 1 … n"))).on_hover_text(tr("In strip order, so that the first jumper is 1; their kinds go with them")).on_disabled_hover_text(&off).clicked() {
-                        clicks.push(Step::RenumberJumpers(strip.clone()));
-                    }
                     ui.separator();
                     let mut auto = !data.manual_accessories;
                     if ui

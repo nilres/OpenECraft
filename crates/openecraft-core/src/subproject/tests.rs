@@ -249,3 +249,22 @@ fn a_page_type_defined_in_the_subproject_comes_with_its_pages() {
     assert_eq!(prj.page_types.iter().map(|t| t.key.as_str()).collect::<Vec<_>>(), ["draft"]);
     assert!(!prj.analysed(prj.pages.iter().find(|p| p.type_key == "draft").unwrap()));
 }
+
+#[test]
+fn a_jumper_follows_a_terminal_whose_id_collides() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["4".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "PLC", "", &ids, "").unwrap();
+    // A hand-edited file gives a terminal with a jumper the id of a symbol of another page.
+    let other = prj.pages[1].symbols[0].id;
+    let mine = sub.new_id();
+    for (id, label) in [(mine, "1"), (other, "2")] {
+        sub.pages[0].symbols.push(SymbolInst { id, tag: "-X99".into(), label: label.into(), ..Default::default() });
+    }
+    sub.strips.insert("-X99".into(), StripData { links: vec![JumperLink::new(mine, other, JumperKind::Wire)], ..Default::default() });
+    let r = insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(r.renumbered, 1);
+    let new = prj.pages[3].symbols.iter().find(|s| s.tag == "-X99" && s.label == "2").unwrap().id;
+    assert_ne!(new, other);
+    assert_eq!(prj.strips["-X99"].links, [JumperLink::new(mine, new, JumperKind::Wire)]);
+}

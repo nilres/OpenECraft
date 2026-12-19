@@ -63,8 +63,6 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = még nincs a kapcsolási rajzon
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Más szakág DXF- vagy DWG-fájlja a rajz alatt: a fájljához kapcsolva, beágyazott másolatként tárolva, az eredeténél fogva elhelyezve
-A baseline needs a name	Az alapállapotnak nevet kell adni
-A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Az alapállapot a teljes projektet tárolja (oldalak, készülékek, alkatrészek, beállítások). Egy revízió kiadása létrehoz egyet.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	KiCadben tervezett NYÁK eszközdobozként, csatlakozóinak minden érintkezőjéhez egy csatlakozási ponttal, a hálózati listája alapján
 A box that shades the light and reflects it	Egy doboz, amely árnyékolja és visszaveri a fényt
 A bug report takes along what the import knows about the file; the file itself is not sent.	A hibajelentés tartalmazza, amit az importálás a fájlról tud; maga a fájl nem kerül elküldésre.
@@ -72,6 +70,7 @@ A cable gland for every cable that leaves an enclosure and finds no free gland t
 A cable of the bus type for every connection without cable	Bustípusú kábel minden kábel nélküli kapcsolathoz
 A cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall	A szekrényből kilépő kábel, amely nem talál szabad tömszelencét, a méretének megfelelőt kap: a tetőbe a helyiségben lévő készülékhez, a fenékbe a terephez vagy a falon függő szekrénynél
 A changed code makes the scheme the project's own; a project template passes it on. Devices keep their tags until they are renamed.	A módosított kód a sémát a projekt saját sémájává teszi; a projektsablon továbbadja. Az eszközök megtartják a jelölésüket, amíg át nem nevezik őket.
+A checkpoint keeps the whole project (pages, devices, parts, settings) without releasing a revision. Releasing a revision keeps it too.	Az ellenőrzőpont a teljes projektet megőrzi (oldalak, készülékek, alkatrészek, beállítások) revízió kiadása nélkül. Egy revízió kiadása is megőrzi.
 A connection point set as source or target is that end of each of its connections, whatever the project option says	A forrásként vagy célként beállított csatlakozási pont minden kapcsolatának az a vége, bármit mond a projekt beállítása
 A connection point set as source or target wins; Exchange source and target on a wire turns one connection round.	A forrásként vagy célként beállított csatlakozási pont élvez elsőbbséget; a Forrás és cél felcserélése egy vezetéken megfordít egy kapcsolatot.
 A conveyor: direct-on-line motor starter with control circuit and PLC inputs and outputs.	Szállítószalag: motor közvetlen indítása vezérlőáramkörrel és PLC-be- és kimenetekkel.
@@ -81,6 +80,7 @@ A cutout of the same size at the same place in the neighbour's side wall: togeth
 A drag to the side turns the 3D view the other way round	Oldalra húzás a 3D nézetet a másik irányba forgatja
 A drag up or down tilts the 3D view the other way round	Felfelé vagy lefelé húzás a 3D nézetet a másik irányba dönti
 A file of the same name in the folder gets a new version (checked out and in), otherwise the file is added	A mappában lévő azonos nevű fájl új verziót kap (kivétel és beadás), különben a fájl hozzáadódik
+A folder of EPLAN symbol library exports (.esl, Master data › Symbols › Export); an import takes the definitions its macros lack from it	EPLAN-szimbólumkönyvtár exportok mappája (.esl, Törzsadatok › Szimbólumok › Exportálás); az import innen veszi a makróiból hiányzó definíciókat
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Mappa oldalanként, készülékenként és cikkenként egy kis fájllal egyetlen projektfájl helyett, verziókezeléshez, például githez
 A format that gives true for the objects listed; empty: all of them	Formátum, amely igazat ad a felsorolt objektumokra; üres: mindegyik
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
@@ -223,7 +223,7 @@ Allow	Engedélyezés
 Allow in this chat	Engedélyezés ebben a csevegésben
 Allow until the editor closes	Engedélyezés a szerkesztő bezárásáig
 Along:	Mellékelve:
-Also copy revisions, baselines and review records	A revíziók, alapállapotok és felülvizsgálati bejegyzések másolása is
+Also copy revisions, checkpoints and review records	A revíziók, ellenőrzőpontok és felülvizsgálati bejegyzések másolása is
 Also for other devices with auxiliary contacts	Más, segédérintkezős készülékekhez is
 Also the groups that do not fit the function definition	A funkciódefiníciónak nem megfelelő csoportok is
 Alt+click follows this value in the timing diagram	Az Alt+kattintás követi ezt az értéket az idődiagramon
@@ -269,6 +269,7 @@ Arrow at the end	Nyíl a végén
 Arrow at the start	Nyíl az elején
 As a click on the page: a switch changes over, a push button is pressed for a moment	Mint egy kattintás az oldalon: a kapcsoló átvált, a nyomógomb rövid időre lenyomódik
 As defined by the check	Ahogy az ellenőrzés meghatározza
+As in the project	Ahogy a projektben
 As set all year	Egész évben a beállítás szerint
 As set for the device	Az eszköz beállítása szerint
 As set for the project	A projekt beállítása szerint
@@ -324,10 +325,6 @@ Ballast	Ballaszt
 Ballast per module	Ballaszt modulonként
 Base point: page origin	Bázispont: a lap origója
 Base point: {} / {} mm	Bázispont: {} / {} mm
-Baseline {}	{} alapállapot
-Baseline {} created	A(z) {} alapállapot létrehozva
-Baseline {} {}	{} {} alapállapot
-Baselines ({})	Alapállapotok ({})
 Basement	Pince
 Bayed	Sorolt
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	A szomszédos szekrényhez sorolva: oldalfal helyett sorolókészlet
@@ -462,9 +459,9 @@ Checks the project data (ids, references, device data, options, subprojects) tog
 Choices	Választható értékek
 Choices (separated by commas)	Választható értékek (vesszővel elválasztva)
 Choose	Kiválasztás
-Choose a baseline, a revision or a project file to compare the project with.	Válasszon egy alapállapotot, revíziót vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a cabinet first: mounting planes divide its inside.	Előbb válasszon szekrényt: a szerelősíkok a belsejét osztják fel.
 Choose a model of the service	Válassza ki a szolgáltatás egy modelljét
+Choose a revision, a checkpoint or a project file to compare the project with.	Válasszon egy revíziót, ellenőrzőpontot vagy projektfájlt, amellyel a projektet össze kívánja hasonlítani.
 Choose a room first: floor-standing parts go on its floor.	Először válasszon helyiséget: a padlón álló alkatrészek a padlójára kerülnek.
 Choose another project	Másik projekt választása
 Choose file…	Fájl kiválasztása…
@@ -585,9 +582,9 @@ Comments a reviewer made in a PDF export of the project (Acrobat or another PDF 
 Comments and markup	Megjegyzések és jelölések
 Company library	Céges könyvtár
 Compare	Összehasonlítás
-Compare and baselines	Összehasonlítás és alapállapotok
+Compare and checkpoints	Összehasonlítás és ellenőrzőpontok
 Compare with	Összehasonlítás ezzel
-Compare with a baseline, a revision or another project file and take differences over	Összehasonlítás egy alapállapottal, revízióval vagy másik projektfájllal, és a különbségek átvétele
+Compare with a revision, a checkpoint or another project file and take differences over	Összehasonlítás egy revízióval, ellenőrzőponttal vagy másik projektfájllal, és a különbségek átvétele
 Compartments: {}	Rekeszek: {}
 Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.	Teljes azonosító: {}\nAz itt hiányzó aspektusok az oldalról (=funkció +szerelési hely) vagy abból a struktúrakeretből származnak, amelyben a szimbólum van.
 Concrete base	Betontalp
@@ -671,7 +668,6 @@ Create a building with rooms in the layout first.	Először hozzon létre egy é
 Create an enclosure in the panel layout first.	Először hozzon létre egy szekrényt a szekrényelrendezésben.
 Create an enclosure or a room (Layout space › New enclosure, New room) to start the panel layout.	A szerelési elrendezés megkezdéséhez hozzon létre egy szekrényt vagy helyiséget (Szerelési tér › Új szekrény, Új helyiség).
 Create and open	Létrehozás és megnyitás
-Create baseline	Alapállapot létrehozása
 Create bus cables	Buszkábelek létrehozása
 Create draft	Piszkozat létrehozása
 Create revision	Revízió létrehozása
@@ -937,6 +933,8 @@ Drop {} onto {} to add it to the device	Ejtse a(z) {} elemet a(z) {} eszközre a
 Duct fill	Csatornatöltöttség
 Duct fill limit	Csatornatöltöttség határértéke
 Duplicate	Kettőzés
+EPLAN master data: {}	EPLAN-törzsadatok: {}
+EPLAN symbol libraries	EPLAN szimbólumkönyvtárak
 Each device tag of the column links to its device on a report page	Az oszlop minden eszközjele egy jelentésoldalon az eszközére mutat
 Each example builds on the one before and shows more of the features.	Minden példa az előzőre épül, és több funkciót mutat be.
 Each point-to-point connection can belong to a harness	Minden pont-pont összeköttetés tartozhat egy kábelköteghez
@@ -1492,6 +1490,7 @@ Level {} added to building {}; new rooms go onto it	A(z) {0} szint hozzáadva a(
 Level {} of building {}	{1} épület {0} szintje
 Levels	Szintek
 Library	Könyvtár
+Library files changed by another program were applied ({}): {}	Egy másik program által módosított könyvtárfájlok alkalmazva ({}): {}
 Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map	Világításszámítás: egy szint helyiségei a lámpatesteikkel és a számított megvilágítás térképként
 Lighting data	Világítási adatok
 Lighting results	Világítási eredmények
@@ -1760,6 +1759,7 @@ Next pane	Következő panel
 Next row	Következő sor
 Next tab	Következő lap
 Next wire	Következő vezeték
+No EPLAN master data folder: symbols that macros only name stay unmapped.	Nincs EPLAN-törzsadat mappa: a makrók által csak megnevezett szimbólumok feloldatlanok maradnak.
 No PLC cards in the project.	Nincsenek PLC-kártyák a projektben.
 No PLC inputs / outputs placed.	Nincsenek elhelyezett PLC-bemenetek / -kimenetek.
 No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable.	Nincsenek tartozékok: a tömszelencék, csatlakozók, árnyékolásbilincsek … bekerülnek az anyagjegyzékbe, és a kábelhez képest ellenőrzésre kerülnek.
@@ -1825,6 +1825,7 @@ No single-line symbols and no power devices in the schematic.	Nincsenek egyvonal
 No stations: add one or use the automatic configuration.	Nincsenek állomások: adjon hozzá egyet, vagy használja az automatikus konfigurációt.
 No string yet: the modules are not connected.	Még nincs string: a modulok nincsenek bekötve.
 No subprojects were taken out of this project.	Ebből a projektből nem emeltek ki alprojektet.
+No symbol found	Nem található szimbólum
 No terminal strips: place terminals in a schematic first.	Nincsenek sorkapocslécek: először helyezzen el sorkapcsokat egy kapcsolási rajzon.
 No user symbols yet. Create one or copy a built-in symbol.	Még nincsenek felhasználói szimbólumok. Hozzon létre egyet, vagy másoljon egy beépített szimbólumot.
 No voltage: no source reaches this wire	Nincs feszültség: egyetlen forrás sem éri el ezt a vezetéket
@@ -1846,6 +1847,7 @@ Not declared	Nincs megadva
 Not every setting of the settings files of this computer could be read	A számítógép beállításfájljainak nem minden beállítása volt olvasható
 Not found: {}	Nem található: {}
 Not imported, as a standard of the project has them: {}	Nincs importálva, mert a projekt egyik szabványában megvannak: {}
+Not in the EPLAN master data: {}	Nincs az EPLAN-törzsadatokban: {}
 Not in the project parts – synchronize in parts management	Nincs a projekt alkatrészei között – szinkronizálja az alkatrészkezelésben
 Not known until the project is checked again	Nem ismert, amíg a projektet újra nem ellenőrzik
 Not led through its control points: see the messages	Nem halad át a támpontjain: lásd az üzeneteket
@@ -2264,6 +2266,7 @@ Puts the DXF / DWG drawing of another trade under the page, linked to its file a
 Puts the page back into the main window	Visszateszi az oldalt a főablakba
 Puts the project into the folder it was opened from	A projektet abba a mappába helyezi, amelyből megnyitották
 Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Ennek a lámpatestnek a legkisebb szabályos mezőjét, amely eléri az előírt megvilágítást, a helyiség mennyezetére teszi
+Quick fix: one undo step	Gyorsjavítás: egy visszavonási lépés
 Quick guide	Gyors útmutató
 Quit	Kilépés
 R/X of the supply	A betáplálás R/X aránya
@@ -2319,7 +2322,7 @@ Released on {}	Megjelent: {}
 Released page – read only	Kiadott oldal – csak olvasható
 Released pages in it keep their names	A benne lévő kiadott oldalak megtartják a nevüket
 Released pages keep their name.	A kiadott oldalak megtartják a nevüket.
-Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Az eredeti kiadott revíziói, alapállapotai, megjegyzései, jelölései, jóváhagyásai és módosítási kérelmei. Nélkülük a másolat új projektként indul.
+Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project.	Az eredeti kiadott revíziói, ellenőrzőpontjai, megjegyzései, jelölései, jóváhagyásai és módosítási kérelmei. Nélkülük a másolat új projektként indul.
 Releases all locks; the project stays open as a local copy	Feloldja az összes zárolást; a projekt helyi másolatként nyitva marad
 Releasing…	Zárolás feloldása…
 Reload from…	Újratöltés innen…
@@ -2549,7 +2552,7 @@ Saves the layers with their settings as a settings scheme for other projects	Elm
 Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
 Saves the project without revisions, baselines, review and wiring marks as a template for new projects	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez
-Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Revíziók, alapállapotok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez, a sablonmappába a mellékeltek mellé
+Saves the project without revisions, checkpoints, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones	Revíziók, ellenőrzőpontok, véleményezés és huzalozási jelölések nélkül menti a projektet sablonként új projektekhez, a sablonmappába a mellékeltek mellé
 Saves the project's own properties, function definitions and schemes for other projects	Elmenti a projekt saját tulajdonságait, funkciódefinícióit és sémáit más projektek számára
 Saves the workspace, the arrangement of the panels and the open windows	Menti a munkaterületet, a panelek elrendezését és a megnyitott ablakokat
 Saves your version of the whole project as a project file	Az egész projekt Ön által módosított változatát projektfájlba menti
@@ -2868,7 +2871,7 @@ Switches the options with a condition by the configurator options	A feltétellel
 Switches to this workspace with its panes at their default places	Átvált erre a munkaterületre, a panelek az alapértelmezett helyükön
 Switches, push buttons and room thermostats	Kapcsolók, nyomógombok és szobatermosztátok
 Symbol editor	Szimbólumszerkesztő
-Symbol library (JSON, EMA, EDZ, KiCad)	Szimbólumkönyvtár (JSON, EMA, EDZ, KiCad)
+Symbol library (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)	Szimbólumkönyvtár (JSON, EMA, EDZ, KiCad, EPLAN ESL / EPJ)
 Symbol table import failed: {}	Sikertelen szimbólumtábla-importálás: {}
 Symbols and wires on this page are drawn but not evaluated (no devices, connections or reports).	Az oldal szimbólumai és vezetékei megjelennek, de nincsenek kiértékelve (nincsenek készülékek, összeköttetések vagy kimutatások).
 Symbols placed next get this device tag (contacts are numbered on)	A következőként elhelyezett szimbólumok ezt a készülékazonosítót kapják (az érintkezők számozása folytatódik)
@@ -2928,6 +2931,7 @@ Text contrast	Szövegkontraszt
 Text offset	Szöveg eltolása
 Text size	Szövegméret
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Az EPLAN Data Portal csak alkatrészek keresését és olvasását kínálja: alkatrészeinek hozzáadásához nyissa meg az adatportál ablakát.
+The EPLAN master data could not be read: {}	Az EPLAN-törzsadatok nem olvashatók: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	A beszúrási központ szimbólumokat, makrókat, készülékeket és el nem helyezett funkciókat talál; a kedvencek és a legutóbb használtak kerülnek előre.
 The PLC runs: {} cycles of {} ms	A PLC fut: {} ciklus, egyenként {} ms
 The PLC stopped in line {}: {}	A PLC megállt a(z) {}. sorban: {}
@@ -2941,13 +2945,13 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Az asszisztens az Ön által csatlakoztatott MI-szolgáltatást használja, az Ön saját kulcsával. A kulcsok a rendszer hitelesítőadat-tárolójában (Windows) vagy csak erre a munkamenetre maradnak meg; soha nem a beállításokban vagy a projektben.
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
 The band of 500 mm around the task area, as far as it lies in the room	Az 500 mm-es sáv a látási feladat területe körül, amennyire a helyiségben fekszik
-The baselines changed meanwhile	Az alapállapotok időközben megváltoztak
 The browser keeps no settings file: the environment keeps the program default.	A böngészőnek nincs beállításfájlja: a környezet a program alapértékét tartja meg.
 The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	A böngésző nem tárol beállításfájlt: a név és a legutóbbi projektek a program alapértelmezését tartják meg; a visszavonási lépések száma a projektből vagy a program alapértelmezéséből jön.
 The browser's file system cannot be used	A böngésző fájlrendszere nem használható
 The change request is gone	A módosítási kérelem már nincs meg
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
+The checkpoints changed meanwhile	Az ellenőrzőpontok időközben megváltoztak
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The column holds device tags	Az oszlop készülékazonosítókat tartalmaz
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
@@ -3066,6 +3070,7 @@ The plugin Properties is switched off	A Tulajdonságok bővítmény ki van kapcs
 The plugin of integration is switched off	Az integráció bővítménye ki van kapcsolva
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of properties is switched off	A tulajdonságok bővítménye ki van kapcsolva
+The plugin of the quick fix is switched off	A gyorsjavítás bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The plugin of this command is switched off	A parancs bővítménye ki van kapcsolva
 The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
@@ -3263,7 +3268,6 @@ Upgrade	Átalakítás
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? A mentés felülírja az eredetit: nem készül biztonsági másolat.
 Upgrade {} from file format {} to {}? The original is kept as {}.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti {} néven megmarad.
 Upgrade {} from file format {} to {}? The original stays as it is.	Átalakítja a(z) {} projektet a(z) {} fájlformátumról {} formátumra? Az eredeti változatlan marad.
-Upload	Feltöltés
 Upload database ({})	Adatbázis feltöltése ({})
 Upload selected part	Kijelölt alkatrész feltöltése
 Upload the current project as a new shared project:	Az aktuális projekt feltöltése új megosztott projektként:
@@ -3592,6 +3596,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} (unused)	{} (nem használt)
 {} ({} open)	{} ({} nyitott)
 {} / {} mm  (column {})	{} / {} mm  ({}. oszlop)
+{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.	{} EPLAN-szimbólumdefiníció beolvasva, {} nincs a fájlban. Importáld újra az alkatrészeket, hogy használják őket.
 {} PLC function texts updated	{} PLC-funkciószöveg frissítve
 {} Vault items found for the project parts	{} Vault-elem található a projektalkatrészekhez
 {} Vault items found: review the changes in the integration window	{} Vault-elem található: tekintse át a változásokat az integrációs ablakban
@@ -3780,6 +3785,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} stations, {} bus systems, {} cards assigned, {} addresses changed, {} connections, {} cables	{} állomás, {} buszrendszer, {} kártya hozzárendelve, {} cím módosítva, {} kapcsolat, {} kábel
 {} stopped with an error: {}	{} hibával leállt: {}
 {} structure identifiers added	{} struktúraazonosító hozzáadva
+{} symbol definitions taken from the EPLAN master data	{} szimbólumdefiníció az EPLAN-törzsadatokból
 {} symbols added, {} replaced	{} szimbólum hozzáadva, {} lecserélve
 {} symbols and {} wires generated on page {}	{} szimbólum és {} vezeték generálva a(z) {} oldalon
 {} symbols of the plugins added to the project library	A bővítmények {} szimbóluma hozzáadva a projektkönyvtárhoz

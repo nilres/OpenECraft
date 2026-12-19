@@ -5,9 +5,8 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Netlist};
 
 fn jumper(prj: &mut Project, number: u32, labels: &[&str]) {
-    let data = prj.strips.entry("-X1".into()).or_default();
     for l in labels {
-        data.jumpers.insert(l.to_string(), number);
+        set_jumper(prj, "-X1", l, number);
     }
 }
 
@@ -70,10 +69,8 @@ fn a_block_drawn_only_on_upper_levels_has_no_terminal_on_level_one() {
     assert_eq!((two.designations(), two.at_level(1)), (vec!["2@2", "2@3"], None));
     assert_eq!(two.kind.title(), "2", "the designation still names the block");
     // A plug-in jumper on level 1 across it breaks off the tooth at block 2.
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 5);
-    data.jumpers.insert("3".into(), 5);
-    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 5).unwrap();
+    jumper(&mut prj, 5, &["1", "3"]);
+    let j = strip_jumpers(&prj, "-X1").into_iter().find(|j| j.number == 1).unwrap();
     assert_eq!((j.span.len(), j.broken.clone()), (3, vec!["2".to_string()]));
     // A terminal placed by hand for block 2 is the block, not one more terminal.
     let (ei, _) = prj.layout.find_device("-X1").unwrap();
@@ -126,15 +123,18 @@ fn a_designation_drawn_only_on_upper_levels_is_a_block_of_its_own() {
 #[test]
 fn a_jumper_by_designation_on_upper_levels_only_is_not_placed() {
     // Terminal 2 is drawn on levels 2 and 3 only: a jumper on the bare designation 2
-    // bridges nothing.
+    // bridges nothing, also from an older file.
     let mut prj = demo_project();
     on_levels(&mut prj, "2", Some(2), &[3]);
-    let data = prj.strips.entry("-X1".into()).or_default();
+    jumper(&mut prj, 5, &["1", "2"]);
+    assert_eq!(jumper_numbers(&prj, "-X1").into_iter().collect::<Vec<_>>(), [("1".to_string(), 1)]);
+    let mut old = demo_project();
+    on_levels(&mut old, "2", Some(2), &[3]);
+    let data = old.strips.entry("-X1".into()).or_default();
     data.jumpers.insert("1".into(), 5);
     data.jumpers.insert("2".into(), 5);
-    let an = openecraft_analysis::checked_analysis(&prj);
-    let messages: Vec<String> = an.issues.iter().map(|i| i.message()).collect();
-    assert!(messages.iter().any(|m| m.contains("jumper 5 on terminal 2, which is not placed")), "{messages:?}");
+    old.normalize();
+    assert!(jumper_groups(&old).is_empty());
 }
 
 #[test]
@@ -229,10 +229,16 @@ fn jumpers_get_the_shortest_fitting_part() {
     jumper(&mut prj, 1, &["1", "3"]);
     let j = &strip_jumpers(&prj, "-X1")[0];
     assert_eq!((j.part.as_str(), j.broken.clone()), ("GEN.JMP-2.5-3", vec!["2".to_string()]));
-    // Four spares in a row: no 4-pole part, the 10-pole one is cut.
+    // Four terminals in a row: no 4-pole part, the 10-pole one is cut.
     let mut prj = demo_project();
-    prj.strips.entry("-X1".into()).or_default().spares = 4;
-    jumper(&mut prj, 2, &["4", "7"]);
+    let three = terminals(&prj, "-X1").into_iter().find(|t| t.label == "3").unwrap();
+    for (label, dx) in [("4", 40.0), ("5", 80.0)] {
+        let mut s = prj.pages[three.page].symbols[three.sym].clone();
+        (s.id, s.label) = (prj.new_id(), label.into());
+        s.pos.x += dx;
+        prj.pages[three.page].symbols.push(s);
+    }
+    jumper(&mut prj, 2, &["2", "5"]);
     let j = &strip_jumpers(&prj, "-X1")[0];
     assert_eq!((j.part.as_str(), j.poles, j.span.len()), ("GEN.JMP-2.5-10", 10, 4));
     // In the bill of materials.
@@ -317,14 +323,13 @@ fn one_designation_on_several_levels() {
 #[test]
 fn rows_include_jumpers_and_spares() {
     let mut prj = demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.spares = 2;
-    data.jumpers.insert("1".into(), 4);
+    prj.strips.entry("-X1".into()).or_default().spares = 2;
+    jumper(&mut prj, 4, &["1"]);
     let nl = Netlist::build(&prj, true);
     let open = Netlist::build(&prj, false);
     let rows = rows(&prj, "-X1", &nl, &open);
     assert_eq!(rows.len(), 6);
-    assert_eq!(rows[0].jumper, 4);
+    assert_eq!(rows[0].jumper, 1);
     assert!(rows[0].internal.contains("-M1:U1"), "{}", rows[0].internal);
     assert_eq!((rows[4].label.as_str(), rows[5].label.as_str()), ("4", "5"));
     assert!(rows[5].terminal.is_none());
@@ -354,7 +359,7 @@ fn busbars_skip_no_terminal_and_are_counted_by_length() {
     let p = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap();
     p.tech_data.push_str("\nBusbar: GEN.TB-BUSBAR-10X3");
     jumper(&mut prj, 1, &["1", "3"]);
-    prj.strips.get_mut("-X1").unwrap().jumper_kinds.insert(1, JumperKind::Busbar);
+    set_jumper_kind(&mut prj, "-X1", 1, JumperKind::Busbar).unwrap();
     let j = &strip_jumpers(&prj, "-X1")[0];
     assert_eq!(j.problem, Some(JumperProblem::Skips(vec!["2".into()])));
     let an = openecraft_analysis::checked_analysis(&prj);

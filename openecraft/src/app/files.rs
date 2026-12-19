@@ -569,6 +569,7 @@ impl App {
     /// The window with the parameters of an export.
     pub(super) fn export_form_window(&mut self, ctx: &egui::Context) {
         let Some((e, lang, mut texts)) = self.export_form.take() else { return };
+        let marking = marking_choices(&self.session.prj);
         let (window, esc) = self.dialogs.window(ctx, text(&e.title).to_string(), "export_parameters", None);
         let mut open = !esc;
         let mut run = false;
@@ -576,6 +577,12 @@ impl App {
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("export_params").num_columns(2).show(ui, |ui| {
                 for (p, t) in e.params.iter().zip(texts.iter_mut()).filter(|(p, _)| p.name != "file") {
+                    if let Some((label, choices)) = marking_param(&e, &p.name, &marking) {
+                        ui.label(label).on_hover_text(text(&p.help));
+                        marking_combo(ui, &p.name, choices, t);
+                        ui.end_row();
+                        continue;
+                    }
                     let name = super::ribbon_ui::humanize(&p.name);
                     let name = if p.required { format!("{name} *") } else { name };
                     ui.label(name).on_hover_text(text(&p.help));
@@ -621,7 +628,13 @@ impl App {
     fn export_form_args(&self, e: &openecraft_api::Exporter, lang: Option<&str>, texts: &[String]) -> Result<(String, Map<String, serde_json::Value>), String> {
         let params: Vec<openecraft_api::params::Param> = e.params.iter().filter(|p| p.name != "file").cloned().collect();
         let shown: Vec<String> = e.params.iter().zip(texts).filter(|(p, _)| p.name != "file").map(|(_, t)| t.clone()).collect();
-        let args = super::plugins_ui::form_args(&params, &shown)?;
+        // A revision marking chosen in the form is given also when empty (the built-in style, the last released revision);
+        // the other texts stay as typed (`=A1` is a designation).
+        let marking = |p: &openecraft_api::params::Param| marks_revisions(e) && matches!(p.name.as_ref(), "style" | "since");
+        let chosen: Vec<(String, String)> = params.iter().zip(&shown).filter(|(p, _)| marking(p)).filter_map(|(p, t)| Some((p.name.to_string(), t.strip_prefix(CHOSEN)?.to_string()))).collect();
+        let shown: Vec<String> = params.iter().zip(shown).map(|(p, t)| if marking(p) { String::new() } else { t }).collect();
+        let mut args = super::plugins_ui::form_args(&params, &shown)?;
+        args.extend(chosen.into_iter().map(|(k, v)| (k, serde_json::Value::String(v))));
         Ok(self.export_args(e, lang, args, false))
     }
 
@@ -703,7 +716,13 @@ impl App {
                 }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => self.model_read(ctx, &name, model),
-                Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
+                Ok(Done::Parts { list, merge, source, found }) => {
+                    self.add_found(ctx, &found);
+                    self.add_parts(ctx, list, merge, source);
+                    if let Some(import) = &mut self.parts_import {
+                        import.found = found;
+                    }
+                }
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
                     let msg = self.buildings_ui.floor.read(&mut self.session, &self.plugins, level, name, sheets);
                     self.notify(ctx, msg);
@@ -971,6 +990,9 @@ impl App {
             },
             Purpose::Symbols | Purpose::Macros if openecraft_edz::is_edz(&loaded.bytes) => {
                 self.import_parts(ctx, &loaded.name, &loaded.bytes);
+            }
+            Purpose::Symbols if openecraft_core::symlib::ema::definitions::is_definitions_export(&openecraft_edz::decode_text(&loaded.bytes[..loaded.bytes.len().min(4096)])) => {
+                self.import_eplan_definitions(ctx, &loaded);
             }
             Purpose::Symbols | Purpose::Macros if loaded.name.to_ascii_lowercase().ends_with(".ema") || openecraft_edz::is_macro(&loaded.bytes) => {
                 self.import_ema(ctx, &loaded);
@@ -1431,14 +1453,21 @@ impl App {
         let bytes = data.to_vec();
         let path = name.to_owned();
         let mappings: Vec<_> = self.session.prj.symbols.iter().filter(|s| s.key.starts_with("user:eplan-lib:")).cloned().collect();
+        let master = self.master_data.as_ref().map(|(_, m)| m.clone());
         self.jobs.push(Job::start(tr("Reading the parts file").to_string(), ctx, move || {
+            let mut found = openecraft_edz::master_data::Found::default();
             let source = openecraft_edz::report::Source::read(&path, &bytes);
             // A reader that stops on a file is a failed import its dialog reports.
             let package = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                 if openecraft_edz::package::is_zip(&bytes) {
                     openecraft_edz::package::read(&bytes, Some(openecraft_step::parse_step_without))
                 } else {
-                    openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, &mappings)
+                    let mut guard = master.as_ref().and_then(|m| m.lock().ok());
+                    let read = |mappings: &[openecraft_core::symlib::UserSymbol]| openecraft_edz::folder::read_with_library(std::path::Path::new(&path), &bytes, mappings);
+                    openecraft_edz::master_data::read_with(&mappings, guard.as_deref_mut(), read).map(|(package, f)| {
+                        found = f;
+                        package
+                    })
                 }
             }))
             .unwrap_or_else(|panic| {
@@ -1446,7 +1475,7 @@ impl App {
                 Err(format!("the reader stopped with an error: {text}"))
             });
             let merge = openecraft_edz::is_edz(&bytes) || openecraft_edz::package::is_zip(&bytes) || parts::is_eplan_xml(&openecraft_edz::decode_text(&bytes));
-            Done::Parts { list: package.map(|package| package.parts), merge, source }
+            Done::Parts { list: package.map(|package| package.parts), merge, source, found }
         }));
     }
 
@@ -1510,10 +1539,22 @@ impl App {
     fn import_ema(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let xml = openecraft_edz::decode_text(&loaded.bytes);
         // Read here for the macro library and the warnings; the command reads it again into the project.
-        let variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+        let mut variants = match openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
             Ok(variants) => variants,
             Err(e) => return self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
         };
+        // The symbols it only names, from the EPLAN master data.
+        if let Some(found) = self.master_data_for(&variants) {
+            self.add_found(ctx, &found);
+            if !found.definitions.is_empty() {
+                if let Ok(again) = openecraft_core::symlib::ema::decode_with_library(&xml, &self.session.prj.symbols) {
+                    variants = again;
+                }
+            }
+            if let Some(error) = found.error {
+                self.notify_error(ctx, tr_fmt!("The EPLAN master data could not be read: {}", error));
+            }
+        }
         let ran = self.command_on("import_ema", tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, "import_ema", serde_json::json!({ "xml": xml })));
         let n = match ran {
             Ok(answer) => answer["added"].as_u64().unwrap_or_default(),
@@ -1529,6 +1570,20 @@ impl App {
         let issues = variants.iter().filter(|v| !v.warnings.is_empty()).count();
         self.symed.open = true;
         self.notify(ctx, tr_fmt!("Added {} symbols. {} variants have unresolved graphics or functions.", n, issues));
+    }
+
+    /// The definitions of the EPLAN symbols the project's parts could not map, from a project
+    /// export or the export of a symbol library (`.esl`).
+    fn import_eplan_definitions(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let args = serde_json::json!({ "xml": openecraft_edz::decode_text(&loaded.bytes) });
+        let name = "import_eplan_symbol_definitions";
+        match self.command_on(name, tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args)) {
+            Ok(answer) => {
+                let count = |key: &str| answer[key].as_array().map_or(0, Vec::len);
+                self.notify(ctx, tr_fmt!("{} EPLAN symbol definitions read, {} not in the file. Import the parts again to use them.", count("keys"), count("not_found")));
+            }
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     /// Whether the command `name` runs: refused, naming the `plugin` (its shown name), when that plugin is switched off.
@@ -1598,6 +1653,59 @@ impl App {
             Err(e) => self.notify_error(ctx, tr_fmt!("KiCad import failed: {}", e)),
         }
     }
+}
+
+/// Marks the text of a revision marking chosen in the export form ([`marking_combo`]); without it the export follows the
+/// project.
+const CHOSEN: &str = "=";
+
+/// The revision styles and the revisions of the project, by name, for the export form.
+fn marking_choices(prj: &openecraft_core::model::Project) -> [Vec<String>; 2] {
+    let mut revisions: Vec<String> = Vec::new();
+    for r in prj.revisions.iter().filter(|r| !r.name.is_empty()) {
+        if !revisions.contains(&r.name) {
+            revisions.push(r.name.clone());
+        }
+    }
+    [prj.revision_marking.styles.iter().map(|s| s.name.clone()).filter(|n| !n.is_empty()).collect(), revisions]
+}
+
+/// The label and the choices of the parameter `name` of the export `e` when it is one of its revision marking
+/// (`style`, `since` of `openecraft_core::exporters`).
+fn marking_param<'a>(e: &openecraft_api::Exporter, name: &str, choices: &'a [Vec<String>; 2]) -> Option<(&'static str, (&'static str, &'a [String]))> {
+    match name {
+        "style" if marks_revisions(e) => Some((tr("Revision style"), (tr("Built-in style"), &choices[0]))),
+        "since" if marks_revisions(e) => Some((tr("Marks since"), (tr("Last released revision"), &choices[1]))),
+        _ => None,
+    }
+}
+
+/// Whether the export `e` takes a revision marking of its own (`style` and `since`).
+fn marks_revisions(e: &openecraft_api::Exporter) -> bool {
+    e.params.iter().any(|p| p.name == "style") && e.params.iter().any(|p| p.name == "since")
+}
+
+/// A revision marking of an export: as in the project (empty text), the default (`CHOSEN` alone) or a name.
+fn marking_combo(ui: &mut egui::Ui, id: &str, (default, names): (&str, &[String]), t: &mut String) {
+    let shown = match t.strip_prefix(CHOSEN) {
+        None => tr("As in the project").to_string(),
+        Some("") => default.to_string(),
+        Some(name) => name.to_string(),
+    };
+    egui::ComboBox::from_id_salt(("export_marking", id)).selected_text(shown).width(320.0).show_ui(ui, |ui| {
+        if ui.selectable_label(t.is_empty(), tr("As in the project")).clicked() {
+            t.clear();
+        }
+        if ui.selectable_label(t.as_str() == CHOSEN, default).clicked() {
+            *t = CHOSEN.to_string();
+        }
+        for name in names {
+            let value = format!("{CHOSEN}{name}");
+            if ui.selectable_label(*t == value, name).clicked() {
+                *t = value;
+            }
+        }
+    });
 }
 
 #[cfg(test)]
