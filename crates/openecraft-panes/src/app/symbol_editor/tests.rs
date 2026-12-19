@@ -58,3 +58,55 @@ fn the_index_finds_every_built_in_symbol_as_the_library_does() {
     }
     assert!(builtin_def("no such symbol").is_none());
 }
+
+/// A project with the user symbols `user:used` (placed twice) and `user:spare`, and the built-in `heater` placed once.
+fn usage_project() -> Project {
+    let mut prj = Project::default();
+    for (key, name) in [("user:used", "Used one"), ("user:spare", "Spare one")] {
+        prj.symbols.push(UserSymbol { key: key.into(), name: name.into(), library: "Plant".into(), ..Default::default() });
+    }
+    for (id, sym) in [(1, "user:used"), (2, "user:used"), (3, "heater")] {
+        prj.pages[0].symbols.push(SymbolInst { id, sym: sym.into(), ..Default::default() });
+    }
+    prj
+}
+
+fn rows(groups: &[(String, Vec<ListRow>)]) -> Vec<(&str, usize, bool)> {
+    groups.iter().flat_map(|(_, rows)| rows.iter().map(|r| (r.key.as_str(), r.count, r.builtin))).collect()
+}
+
+#[test]
+fn the_list_shows_the_placed_built_in_symbols_with_their_count() {
+    let prj = usage_project();
+    let counts = symlib::usage_counts(&prj);
+    let all = list_groups(&prj, &counts, UsageFilter::All);
+    assert_eq!(rows(&all), [("user:used", 2, false), ("user:spare", 0, false), ("heater", 1, true)]);
+    assert_eq!(all.last().map(|(g, _)| g.as_str()), Some(tr("Built-in symbols")));
+    assert_eq!(rows(&list_groups(&prj, &counts, UsageFilter::Used)), [("user:used", 2, false), ("heater", 1, true)]);
+    assert_eq!(rows(&list_groups(&prj, &counts, UsageFilter::Unused)), [("user:spare", 0, false)]);
+}
+
+#[test]
+fn a_built_in_symbol_leaves_the_list_with_its_last_placement() {
+    let mut prj = usage_project();
+    prj.pages[0].symbols.retain(|s| s.sym != "heater");
+    let counts = symlib::usage_counts(&prj);
+    assert!(rows(&list_groups(&prj, &counts, UsageFilter::All)).iter().all(|(key, ..)| *key != "heater"));
+    assert!(rows(&list_groups(&prj, &counts, UsageFilter::Unused)).iter().all(|(key, ..)| *key != "heater"));
+}
+
+#[test]
+fn a_copy_of_a_built_in_symbol_is_based_on_it_and_listed_as_a_project_symbol() {
+    let mut prj = usage_project();
+    let def = openecraft_core::symbols::builtin("heater").unwrap();
+    let copy = symlib::from_def(def, &prj.symbols);
+    prj.symbols.push(copy);
+    let copy = prj.symbols.last().unwrap();
+    assert_eq!(copy.based_on, "heater");
+    assert!(copy.key.starts_with("user:") && copy.key != "heater");
+    let counts = symlib::usage_counts(&prj);
+    let all = list_groups(&prj, &counts, UsageFilter::All);
+    let row = all.iter().flat_map(|(_, rows)| rows).find(|r| r.key == copy.key).unwrap();
+    assert!(!row.builtin);
+    assert_eq!(row.based_on, "heater");
+}

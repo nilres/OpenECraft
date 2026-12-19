@@ -87,6 +87,7 @@ impl Default for UserSymbol {
             key: String::new(),
             ema_revision: None,
             source_data: None,
+            based_on: String::new(),
             plc_point: None,
             plc_channel: None,
             plc_channels: Vec::new(),
@@ -432,6 +433,7 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
         key: new_key(existing, &name),
         ema_revision: None,
         source_data: None,
+        based_on: def.key.to_string(),
         name,
         library: "User".into(),
         sort_key: String::new(),
@@ -466,6 +468,16 @@ pub fn from_def(def: &SymbolDef, existing: &[UserSymbol]) -> UserSymbol {
 /// Number of placed instances of a symbol, at any scale.
 pub fn usage(prj: &Project, key: &str) -> usize {
     prj.pages.iter().flat_map(|pg| pg.symbols.iter()).filter(|s| scale_of(&s.sym).0 == key).count()
+}
+
+/// The number of placed instances of every symbol the pages use, at any scale ([`usage`] of all of them in one
+/// pass): the keys of user and built-in symbols alike.
+pub fn usage_counts(prj: &Project) -> HashMap<String, usize> {
+    let mut counts = HashMap::new();
+    for s in prj.pages.iter().flat_map(|pg| pg.symbols.iter()) {
+        *counts.entry(scale_of(&s.sym).0.to_string()).or_insert(0) += 1;
+    }
+    counts
 }
 
 /// The key of the user symbol of `prj` that a symbol selected on page `page` is placed

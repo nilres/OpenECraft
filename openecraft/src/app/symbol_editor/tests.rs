@@ -345,3 +345,24 @@ fn a_copy_and_a_symbol_of_another_library_have_no_place_in_the_manual_order() {
     open_symbol(&mut app.session, 0, u).unwrap();
     assert!(app.session.prj.symbols[0].sort_key.is_empty());
 }
+
+#[test]
+fn editing_a_built_in_symbol_puts_its_copy_in_the_place_of_all_its_placements() {
+    let (ctx, mut app) = app_with_symbols();
+    let page = app.session.prj.pages[0].id;
+    app.session.edit(openecraft_core::engine::Origin::Editor, "place", |prj| {
+        for id in [901, 902] {
+            prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+        }
+    });
+    let copy = symlib::from_def(symbols::builtin("heater").unwrap(), &app.session.prj.symbols);
+    let key = copy.key.clone();
+    one_step(&mut app, "edit_builtin_symbol", |app| app.symbol_step(&ctx, Step::EditBuiltin { symbol: Box::new(copy) }));
+    let pg = app.session.prj.pages.iter().find(|p| p.id == page).unwrap();
+    assert!(pg.symbols.iter().filter(|s| [901, 902].contains(&s.id)).all(|s| s.sym == key));
+    assert_eq!(symlib::usage(&app.session.prj, "heater"), 0);
+    assert_eq!(app.symed.sel.as_deref(), Some(key.as_str()));
+    app.undo(1);
+    assert_eq!(symlib::usage(&app.session.prj, "heater"), 2);
+    assert!(app.session.prj.symbols.iter().all(|u| u.key != key));
+}

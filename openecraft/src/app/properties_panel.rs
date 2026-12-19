@@ -687,6 +687,8 @@ impl App {
         if replace {
             self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
         }
+        // Which symbol it is: the key tells a copy in the project (`user:…`) from the built-in one of the same name.
+        ui.weak(tr_fmt!("Symbol: {}", openecraft_core::symlib::scale_of(&s.sym).0));
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;

@@ -429,6 +429,7 @@ Ballast per module	Ballast je Modul	Lest par module	Lastre por módulo
 Base point	Basispunkt	Point de base	Punto base
 Base point: page origin	Basispunkt: Ursprung der Seite	Point de base : origine de la page	Punto base: origen de la página
 Base point: {} / {} mm	Basispunkt: {} / {} mm	Point de base : {} / {} mm	Punto base: {} / {} mm
+Based on the built-in symbol {} ({})	Basiert auf dem integrierten Symbol {} ({})	Basé sur le symbole intégré {} ({})	Basado en el símbolo integrado {} ({})
 Baseline	Grundlinie	Ligne de base	Línea base
 Basement	Untergeschoss	Sous-sol	Sótano
 Bayed	Angereiht	Juxtaposé	Ensamblado
@@ -479,6 +480,8 @@ Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	
 Buildings of the plant: levels with their rooms, shafts through the levels, links between buildings and the site plan	Gebäude der Anlage: Ebenen mit ihren Räumen, Schächte durch die Ebenen, Verbindungen zwischen Gebäuden und der Lageplan	Bâtiments de l'installation : niveaux avec leurs pièces, gaines à travers les niveaux, liaisons entre bâtiments et plan de masse	Edificios de la instalación: niveles con sus salas, patinillos a través de los niveles, enlaces entre edificios y el plano de situación
 Built-in frames cannot be changed; copy one to adapt it.	Eingebaute Rahmen sind nicht änderbar; zum Anpassen kopieren.	Les cadres intégrés ne sont pas modifiables ; copiez-en un pour l'adapter.	Los marcos integrados no se pueden cambiar; copie uno para adaptarlo.
 Built-in style	Eingebauter Stil	Style intégré	Estilo integrado
+Built-in symbol: read only. Copy it into the project to change it.	Integriertes Symbol: schreibgeschützt. Kopieren Sie es in das Projekt, um es zu ändern.	Symbole intégré : en lecture seule. Copiez-le dans le projet pour le modifier.	Símbolo integrado: solo lectura. Cópielo en el proyecto para modificarlo.
+Built-in symbols	Integrierte Symbole	Symboles intégrés	Símbolos integrados
 Built-in title blocks are read only – use “Copy as new” to make your own.	Eingebaute Schriftfelder sind schreibgeschützt – nutzen Sie „Als neu kopieren“, um ein eigenes zu erstellen.	Les cartouches intégrés sont en lecture seule – utilisez « Copier comme nouveau » pour créer le vôtre.	Los cajetines incorporados son de solo lectura: usa «Copiar como nuevo» para crear el tuyo.
 Bundle Ø	Bündel-Ø	Ø faisceau	Ø del haz
 Bus	Bus	Bus	Bus
@@ -842,6 +845,9 @@ Copies an address of the web editor that holds the whole project: whoever opens 
 Copies function texts between both representations where one is empty	Kopiert Funktionstexte zwischen beiden Darstellungen, wo eine leer ist	Copie les textes de fonction entre les deux représentations lorsque l'une est vide	Copia los textos de función entre ambas representaciones cuando una está vacía
 Copies in rows and columns	Kopien in Zeilen und Spalten	Copies en lignes et colonnes	Copias en filas y columnas
 Copies the built-in symbol of the selection into the symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor	Kopiert das eingebaute Symbol der Auswahl in die Symbole des Projekts, zeichnet die ausgewählten Symbole mit der Kopie und öffnet sie im Symboleditor	Copie le symbole intégré de la sélection dans les symboles du projet, dessine les symboles sélectionnés avec la copie et l’ouvre dans l’éditeur de symboles	Copia el símbolo integrado de la selección en los símbolos del proyecto, dibuja los símbolos seleccionados con la copia y la abre en el editor de símbolos
+Copies the built-in symbol into the project and puts the copy in the place of all its placements, so that a change of the copy shows on them	Kopiert das integrierte Symbol in das Projekt und setzt die Kopie an die Stelle aller seiner Platzierungen, sodass eine Änderung der Kopie dort sichtbar wird	Copie le symbole intégré dans le projet et met la copie à la place de tous ses placements, de sorte qu'une modification de la copie s'y voie	Copia el símbolo integrado en el proyecto y pone la copia en lugar de todas sus colocaciones, de modo que un cambio de la copia se vea en ellas
+Copies the built-in symbol into the project as a user symbol; the placed symbols keep the built-in one	Kopiert das integrierte Symbol als Benutzersymbol in das Projekt; die platzierten Symbole behalten das integrierte	Copie le symbole intégré dans le projet comme symbole utilisateur ; les symboles placés gardent le symbole intégré	Copia el símbolo integrado en el proyecto como símbolo de usuario; los símbolos colocados conservan el integrado
+Copies the built-in symbol into the project to change it	Kopiert das integrierte Symbol in das Projekt, um es zu ändern	Copie le symbole intégré dans le projet pour le modifier	Copia el símbolo integrado en el proyecto para modificarlo
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiert die Auswertungsseiten als feste Seiten in eine andere Projektdatei; früher aus diesem Projekt ausgegebene Seiten werden ersetzt	Copie les pages de rapport comme pages fixes dans un autre fichier de projet ; les pages sorties auparavant de ce projet sont remplacées	Copia las páginas de informe como páginas fijas en otro archivo de proyecto; las páginas emitidas antes desde este proyecto se reemplazan
 Copies the saved workspaces, describes them, exports them one by one or puts a built-in workspace in their place	Kopiert die gespeicherten Arbeitsbereiche, beschreibt sie, exportiert sie einzeln oder setzt einen eingebauten Arbeitsbereich an ihre Stelle	Copie les espaces de travail enregistrés, les décrit, les exporte un par un ou met un espace de travail intégré à leur place	Copia los espacios de trabajo guardados, los describe, los exporta uno a uno o pone un espacio de trabajo integrado en su lugar
 Copies the selected pages of the page list (Ctrl+C there)	Kopiert die ausgewählten Seiten der Seitenliste (dort Strg+C)	Copie les pages sélectionnées de la liste des pages (Ctrl+C dans celle-ci)	Copia las páginas seleccionadas de la lista de páginas (Ctrl+C en ella)
@@ -1248,6 +1254,7 @@ Edit scheme…	Schema bearbeiten…	Modifier le schéma…	Editar esquema…
 Edit symbol	Symbol bearbeiten	Modifier le symbole	Editar símbolo
 Edit template	Vorlage bearbeiten	Modifier le modèle	Editar plantilla
 Edit the cable's core list or select another cable, then assign the crossed wires. Existing assignments must be changed explicitly in the wire properties.	Aderliste des Kabels bearbeiten oder anderes Kabel wählen, dann die gekreuzten Drähte zuordnen. Vorhandene Zuordnungen müssen ausdrücklich in den Drahteigenschaften geändert werden.	Modifiez la liste des conducteurs du câble ou sélectionnez un autre câble, puis affectez les fils croisés. Les affectations existantes doivent être modifiées explicitement dans les propriétés des fils.	Edite la lista de conductores del cable o seleccione otro cable y después asigne los hilos cruzados. Las asignaciones existentes deben modificarse expresamente en las propiedades de los hilos.
+Edit {}	{} bearbeiten	Modifier {}	Editar {}
 Editable copy of this plot frame	Bearbeitbare Kopie dieses Plotrahmens	Copie modifiable de ce cadre	Copia editable de este marco
 Editable copy of this title block	Bearbeitbare Kopie dieses Schriftfelds	Copie modifiable de ce cartouche	Copia editable de este cajetín
 Edits the definition of the symbol the selection is placed with	Bearbeitet die Definition des Symbols, mit dem die Auswahl gesetzt wurde	Modifie la définition du symbole avec lequel la sélection a été posée	Edita la definición del símbolo con el que se colocó la selección
@@ -1302,6 +1309,7 @@ Every group on pages of its own	Jede Gruppe auf eigenen Seiten	Chaque groupe sur
 Every item of the scope that meets the conditions must meet the requirement.	Jedes Element des Bereichs, das die Bedingungen erfüllt, muss die Anforderung erfüllen.	Chaque élément de la portée qui remplit les conditions doit remplir l'exigence.	Cada elemento del ámbito que cumple las condiciones debe cumplir el requisito.
 Every project without a value of its own takes this one	Jedes Projekt ohne eigenen Wert übernimmt diesen	Chaque projet sans valeur propre prend celle-ci	Cada proyecto sin valor propio toma este
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Jeder Start beginnt ohne Projekt: zuletzt verwendete Projekte, die Demo- und die Beispielprojekte und das Tutorial	Chaque démarrage commence sans projet : projets récents, le projet de démonstration et les exemples, et le tutoriel	Cada inicio comienza sin proyecto: proyectos recientes, el proyecto de demostración y los de ejemplo, y el tutorial
+Every symbol of the project is placed	Jedes Symbol des Projekts ist platziert	Chaque symbole du projet est placé	Todos los símbolos del proyecto están colocados
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jedes Werkzeug ist ein Fenster: seine Registerkarte neben die Seite, zu den Navigatoren oder als eigenes Fenster ziehen.	Chaque outil est un panneau : faites glisser son onglet à côté de la page, dans les navigateurs ou hors de la fenêtre.	Cada herramienta es un panel: arrastre su pestaña junto a la página, a los navegadores o fuera como ventana.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jede Leitung zwischen zwei Anschlüssen erhält eine eigene Nummer, z. B. für vorkonfektionierte Leitungen: Eine Verbindung von A über B nach C erhält zwei.	Chaque fil entre deux points de raccordement reçoit son propre numéro, p. ex. pour des fils précoupés : une liaison bouclée de A par B vers C en reçoit deux.	Cada hilo entre dos puntos de conexión recibe su propio número, p. ej. para hilos precortados: una conexión puenteada de A por B a C recibe dos.
 Everything	Alles	Tout	Todo
@@ -2318,9 +2326,11 @@ No string yet: the modules are not connected.	Noch kein String: die Module sind 
 No subprojects were taken out of this project.	Aus diesem Projekt wurden keine Teilprojekte ausgelagert.	Aucun sous-projet n'a été extrait de ce projet.	No se ha extraído ningún subproyecto de este proyecto.
 No symbol found	Kein Symbol gefunden	Aucun symbole trouvé	Ningún símbolo encontrado
 No symbol found. Change the search, or show the symbols with other numbers of connection points.	Kein Symbol gefunden. Ändern Sie die Suche oder zeigen Sie die Symbole mit anderer Anschlusszahl.	Aucun symbole trouvé. Modifiez la recherche ou affichez les symboles ayant un autre nombre de points de connexion.	No se encontró ningún símbolo. Cambie la búsqueda o muestre los símbolos con otro número de puntos de conexión.
+No symbol is placed in the project	Im Projekt ist kein Symbol platziert	Aucun symbole n'est placé dans le projet	No hay ningún símbolo colocado en el proyecto
 No terminal strips: place terminals in a schematic first.	Keine Klemmenleisten: Platzieren Sie zuerst Klemmen in einem Schaltplan.	Aucun bornier : placez d'abord des bornes dans un schéma.	No hay regletas de bornes: coloca primero bornes en un esquema.
 No user symbols yet. Create one or copy a built-in symbol.	Noch keine Benutzersymbole. Erstellen Sie eines oder kopieren Sie ein eingebautes Symbol.	Aucun symbole utilisateur pour l'instant. Créez-en un ou copiez un symbole intégré.	Aún no hay símbolos de usuario. Crea uno o copia un símbolo incorporado.
 No voltage: no source reaches this wire	Keine Spannung: Keine Quelle erreicht diesen Draht	Pas de tension : aucune source n'atteint ce fil	Sin tensión: ninguna fuente llega a este cable
+No, new symbol only	Nein, nur neues Symbol	Non, nouveau symbole seulement	No, solo símbolo nuevo
 Node	Knoten	Nœud	Nodo
 Nodes	Knoten	Nœuds	Nodos
 None – draw it with the redline / greenline tools of the toolbar.	Keine – mit den Redline- / Greenline-Werkzeugen der Werkzeugleiste zeichnen.	Aucune – à dessiner avec les outils redline / greenline de la barre d'outils.	Ninguna – dibújelas con las herramientas redline / greenline de la barra de herramientas.
@@ -2790,6 +2800,7 @@ Project (newer)	Projekt (neuer)	Projet (plus récent)	Proyecto (más reciente)
 Project access	Projektzugriff	Accès au projet	Acceso al proyecto
 Project and user settings in one dialog	Projekt- und Benutzereinstellungen in einem Dialog	Paramètres du projet et de l'utilisateur dans une seule boîte de dialogue	Ajustes del proyecto y del usuario en un solo diálogo
 Project compressed	Projekt komprimiert	Projet compressé	Proyecto comprimido
+Project copies: {}	Kopien im Projekt: {}	Copies dans le projet : {}	Copias en el proyecto: {}
 Project database	Projektdatenbank	Base de données de projets	Base de datos de proyectos
 Project database, batch changes of project properties, subprojects, options, archives and verification	Projektdatenbank, Sammeländerungen von Projekteigenschaften, Teilprojekte, Optionen, Archive und Prüfung	Base de données de projets, modifications groupées des propriétés de projet, sous-projets, options, archives et vérification	Base de datos de proyectos, cambios en bloque de propiedades de proyecto, subproyectos, opciones, archivos comprimidos y verificación
 Project default: {}	Projektstandard: {}	Par défaut du projet : {}	Predeterminado del proyecto: {}
@@ -3960,6 +3971,7 @@ The sun is below the horizon	Die Sonne steht unter dem Horizont	Le soleil est so
 The sun is seen from a seat	Von einem Sitzplatz aus ist die Sonne zu sehen	Le soleil est vu depuis une place	El sol se ve desde un puesto
 The symbol is no longer in the library	Das Symbol ist nicht mehr in der Bibliothek	Le symbole n'est plus dans la bibliothèque	El símbolo ya no está en la biblioteca
 The symbol is placed in the project	Das Symbol wird im Projekt verwendet	Le symbole est utilisé dans le projet	El símbolo se usa en el proyecto
+The symbol is placed {}× in the project. Should these placements use the copy, so that your changes show on them?	Das Symbol ist {}× im Projekt platziert. Sollen diese Platzierungen die Kopie verwenden, damit Ihre Änderungen dort sichtbar werden?	Le symbole est placé {}× dans le projet. Ces placements doivent-ils utiliser la copie, pour que vos modifications s'y voient ?	El símbolo está colocado {}× en el proyecto. ¿Deben estas colocaciones usar la copia, para que sus cambios se vean en ellas?
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Das System gibt nicht an, wo die Fenster liegen: Kopieren Sie die Seite über ihr Kontextmenü › In Projekt kopieren.	Le système n'indique pas où se trouvent les fenêtres : copiez la page par son menu contextuel › Copier dans le projet.	El sistema no indica dónde están las ventanas: copie la página con su menú contextual › Copiar al proyecto.
 The tables the plugins show of the open project, up to date after every change	Die Tabellen, die die Plugins zum geöffneten Projekt zeigen, nach jeder Änderung aktuell	Les tableaux que les plugins affichent du projet ouvert, à jour après chaque modification	Las tablas que los plugins muestran del proyecto abierto, actualizadas tras cada cambio
 The target languages changed meanwhile	Die Zielsprachen wurden inzwischen geändert	Les langues cibles ont changé entre-temps	Los idiomas de destino cambiaron entretanto
@@ -4099,6 +4111,7 @@ Unplaced	Nicht platziert	Non placés	No colocados
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
 Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non résolus ({})	Colocaciones sin resolver ({})
+Unused	Unbenutzt	Inutilisés	Sin usar
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
@@ -4318,6 +4331,7 @@ YYYY-MM-DD	JJJJ-MM-TT	AAAA-MM-JJ	AAAA-MM-DD
 Year	Jahr	Année	Año
 Year of weather of {} read	Wetterjahr von {} gelesen	Année météorologique de {} lue	Año meteorológico de {} leído
 Year-month-day	Jahr-Monat-Tag	Année-mois-jour	Año-mes-día
+Yes, all {}	Ja, alle {}	Oui, les {}	Sí, las {}
 Yesterday	Gestern	Hier	Ayer
 You are responsible for the data	Sie sind für die Daten verantwortlich	Vous êtes responsable des données	Usted es responsable de los datos
 You may only view this project.	Sie dürfen dieses Projekt nur ansehen.	Vous pouvez seulement consulter ce projet.	Solo puede ver este proyecto.

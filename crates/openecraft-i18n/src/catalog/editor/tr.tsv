@@ -324,6 +324,11 @@ Ballast	Balast
 Ballast per module	Modül başına balast
 Base point: page origin	Temel nokta: sayfa başlangıcı
 Base point: {} / {} mm	Temel nokta: {} / {} mm
+Based on the built-in symbol {} ({})	{} yerleşik sembolüne dayanır ({})
+Baseline {}	Referans sürüm {}
+Baseline {} created	Referans sürüm {} oluşturuldu
+Baseline {} {}	Referans sürüm {} {}
+Baselines ({})	Referans sürümler ({})
 Basement	Bodrum
 Bayed	Yan yana bağlı
 Bayed to the neighbouring enclosure: no side panel, a baying kit instead	Komşu panoya yan yana bağlı: yan panel yok, bunun yerine bir yan yana bağlama kiti
@@ -367,6 +372,8 @@ Building {} at x {} m, z {} m, turned {}°	Bina {}: x {} m, z {} m, {}° döndü
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Bina {}: x {} m, z {} m, {}° döndürülmüş: arsa sınırının dışında duruyor
 Built-in frames cannot be changed; copy one to adapt it.	Yerleşik çerçeveler değiştirilemez; uyarlamak için birini kopyalayın.
 Built-in style	Yerleşik stil
+Built-in symbol: read only. Copy it into the project to change it.	Yerleşik sembol: salt okunur. Değiştirmek için projeye kopyalayın.
+Built-in symbols	Yerleşik semboller
 Built-in title blocks are read only – use “Copy as new” to make your own.	Yerleşik antetler salt okunurdur – kendi antetinizi oluşturmak için “Yeni olarak kopyala” komutunu kullanın.
 Bundle Ø	Demet Ø
 Bus	Bus
@@ -630,6 +637,9 @@ Copied the project to {}	Proje {} konumuna kopyalandı
 Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
 Copies in rows and columns	Satır ve sütunlar halinde kopyalar
+Copies the built-in symbol into the project and puts the copy in the place of all its placements, so that a change of the copy shows on them	Yerleşik sembolü projeye kopyalar ve kopyayı tüm yerleşimlerinin yerine koyar; kopyadaki değişiklik hepsinde görünür
+Copies the built-in symbol into the project as a user symbol; the placed symbols keep the built-in one	Yerleşik sembolü projeye kullanıcı sembolü olarak kopyalar; yerleştirilmiş semboller yerleşik olanı kullanmaya devam eder
+Copies the built-in symbol into the project to change it	Değiştirmek için yerleşik sembolü projeye kopyalar
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rapor sayfalarını sabit sayfalar olarak başka bir proje dosyasına kopyalar; bu projeden daha önce çıktısı alınan sayfalar değiştirilir
 Copies the saved workspaces, describes them, exports them one by one or puts a built-in workspace in their place	Kaydedilen çalışma alanlarını kopyalar, açıklar, tek tek dışa aktarır veya yerlerine yerleşik bir çalışma alanı koyar
 Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
@@ -957,6 +967,7 @@ Edit in table	Tabloda düzenle
 Edit in table…	Tabloda düzenle…
 Edit mode: drag the buildings to their places in the site plan and turn them; a click on a room no longer opens it	Düzenleme modu: binaları vaziyet planında yerlerine sürükleyin ve döndürün; bir odaya tıklamak artık onu açmaz
 Edit template	Şablonu düzenle
+Edit {}	{} düzenle
 Editable copy of this plot frame	Bu çizim çerçevesinin düzenlenebilir kopyası
 Editable copy of this title block	Bu antetin düzenlenebilir kopyası
 Edits the format of a block property as text or as a list of elements	Bir blok özelliğinin biçimini metin veya öğe listesi olarak düzenler
@@ -999,6 +1010,7 @@ Every connection gets one number for all its wires; the two sides of a terminal 
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
 Every start begins without a project: recent projects, the demo and example projects and the tutorial	Her başlangıç projesiz başlar: son projeler, tanıtım ve örnek projeler ve eğitim
+Every symbol of the project is placed	Projenin tüm sembolleri yerleştirilmiş
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
@@ -1823,9 +1835,11 @@ No stations: add one or use the automatic configuration.	İstasyon yok: bir ista
 No string yet: the modules are not connected.	Henüz dizi yok: modüller bağlı değil.
 No subprojects were taken out of this project.	Bu projeden hiçbir alt proje dışarı alınmadı.
 No symbol found	Sembol bulunamadı
+No symbol is placed in the project	Projede yerleştirilmiş sembol yok
 No terminal strips: place terminals in a schematic first.	Klemens şeridi yok: önce bir şemaya klemens yerleştirin.
 No user symbols yet. Create one or copy a built-in symbol.	Henüz kullanıcı sembolü yok. Bir tane oluşturun veya yerleşik bir sembolü kopyalayın.
 No voltage: no source reaches this wire	Gerilim yok: bu tele hiçbir kaynak ulaşmıyor
+No, new symbol only	Hayır, yalnızca yeni sembol
 Node	Düğüm
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
@@ -2215,6 +2229,7 @@ Profile name	Profil adı
 Profiles	Profiller
 Project access	Proje erişimi
 Project and user settings in one dialog	Proje ve kullanıcı ayarları tek iletişim kutusunda
+Project copies: {}	Projedeki kopyalar: {}
 Project database	Proje veritabanı
 Project database, batch changes of project properties, subprojects, options, archives and verification	Proje veritabanı, proje özelliklerinde toplu değişiklikler, alt projeler, seçenekler, arşivler ve doğrulama
 Project default: {}	Proje varsayılanı: {}
@@ -3145,6 +3160,7 @@ The sun is below the horizon	Güneş ufkun altında
 The sun is seen from a seat	Güneş bir oturma yerinden görülür
 The symbol is no longer in the library	Sembol artık kütüphanede değil
 The symbol is placed in the project	Sembol projede kullanılıyor
+The symbol is placed {}× in the project. Should these placements use the copy, so that your changes show on them?	Sembol projede {}× yerleştirilmiş. Değişiklikleriniz görünsün diye bu yerleşimler kopyayı kullansın mı?
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Sistem pencerelerin nerede olduğunu bildirmiyor: sayfayı sağ tık menüsünden › Projeye kopyala ile kopyalayın.
 The tables the plugins show of the open project, up to date after every change	Eklentilerin açık projeden gösterdiği tablolar, her değişiklikten sonra güncel
 The target languages changed meanwhile	Hedef diller bu arada değişti
@@ -3253,6 +3269,7 @@ Unlock all	Tümünün kilidini aç
 Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
 Unplaced	Yerleştirilmemiş
 Unplaced ({})	Yerleştirilmemiş ({})
+Unused	Kullanılmayan
 Update all	Tümünü güncelle
 Update part links from Vault items	Parça bağlantılarını Vault öğelerinden güncelle
 Update report blocks	Rapor bloklarını güncelle
@@ -3439,6 +3456,7 @@ Y axis	Y ekseni
 YYYY-MM-DD	YYYY-AA-GG
 Year	Yıl
 Year of weather of {} read	{} hava durumu yılı okundu
+Yes, all {}	Evet, {} yerleşimin tümü
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.
 You may only view {}: nothing can be copied into it.	{} projesini yalnızca görüntüleyebilirsiniz: içine hiçbir şey kopyalanamaz.
 You may review this project: comments, markup and approvals, no other changes.	Bu projeyi inceleyebilirsiniz: yorumlar, işaretlemeler ve onaylar, başka değişiklik yok.

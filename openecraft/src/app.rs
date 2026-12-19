@@ -401,6 +401,9 @@ pub struct App {
     insert_center: crate::insert_center::InsertCenter,
     unplaced_cache: crate::insert_center::UnplacedCache,
     insert_catalog: crate::insert_center::CatalogCache,
+    /// The symbols of a part put into the project to place it, while nothing is placed: the redo steps before them
+    /// and the state of the history after them (`App::end_symbol_trial`).
+    symbol_trial: Option<(openecraft_core::history::BatchMark, u64)>,
     /// Favorite and recently used plugin commands.
     plugin_cmds: crate::plugin_commands::PluginCommands,
     help: help_pane::HelpUi,
@@ -801,6 +804,7 @@ impl App {
             insert_center,
             unplaced_cache: Default::default(),
             insert_catalog: Default::default(),
+            symbol_trial: None,
             plugin_cmds,
             help: Default::default(),
             dialogs: Default::default(),
@@ -2064,6 +2068,7 @@ impl eframe::App for App {
             self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
+        self.end_symbol_trial();
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
         self.read_graphics(frame.gl().map(|gl| gl.as_ref()));

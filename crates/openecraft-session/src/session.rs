@@ -2906,6 +2906,17 @@ impl Session {
         self.clamp_page();
     }
 
+    /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):
+    /// a step made on trial that turned out not to be wanted (the symbols of a part put into the project to place it,
+    /// then nothing placed). Gives whether there was one.
+    pub fn take_back(&mut self, mark: openecraft_core::history::BatchMark) -> bool {
+        self.prj.open.clear();
+        self.prj.changed();
+        let taken = self.history.take_back_batch(&mut self.prj.project, mark);
+        self.clamp_page();
+        taken
+    }
+
     /// Applies the step taken back last again; the current page stays inside the project as in [`Self::undo`].
     pub fn redo(&mut self) {
         self.prj.open.clear();
