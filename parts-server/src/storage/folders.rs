@@ -154,7 +154,7 @@ impl FolderBackend {
     /// indexes up to date.
     pub fn open(inner: Box<dyn Backend>, dir: &Path) -> io::Result<FolderBackend> {
         let (parts, catalogs, pending) = scan(dir)?;
-        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending, catalogs };
+        let mut backend = FolderBackend { inner, dir: dir.to_path_buf(), parts, lower: HashMap::new(), pending: pending.into_iter().collect(), catalogs };
         backend.relist();
         Ok(backend)
     }

@@ -18,7 +18,7 @@ fn database(path: &Path) -> Store {
     store.put_catalog(Catalog { id: "Acme Ü/2".into(), name: "Acme 2".into(), ..Default::default() }).unwrap();
     let mesh = Mesh3d { vertices: vec![[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.5]], triangles: vec![[0, 1, 2]], ..Default::default() };
     let parts = vec![
-        Part { picture: base64::encode(b"\xff\xd8 not quite a jpeg"), model_3d: Some(Shared::new(mesh)), voltage: "24 V".into(), price: Some(12.5), ..part("ACME.K1", "acme") },
+        Part { picture: base64::encode(b"\xff\xd8 not quite a jpeg"), model_3d: Some(Shared::new(mesh)), voltage: "24 V".into(), price: 12.5, ..part("ACME.K1", "acme") },
         part("ACME.k2", "acme"),
         part("ACME.K3", "Acme Ü/2"),
         part("LOOSE.1", ""),
@@ -37,8 +37,8 @@ fn queries() -> Vec<PartQuery> {
         q("acme k1"),
         q("changed"),
         q("nothing like it"),
-        PartQuery { catalogs: vec!["acme".into()], limit: Some(50), ..Default::default() },
-        PartQuery { manufacturers: vec!["Acme".into()], limit: Some(2), offset: Some(1), ..Default::default() },
+        PartQuery { catalog: Some("acme".into()), limit: Some(50), ..Default::default() },
+        PartQuery { manufacturer: Some("Acme".into()), limit: Some(2), offset: Some(1), ..Default::default() },
     ]
 }
 
@@ -141,12 +141,12 @@ fn a_part_file_edited_on_disk_is_served_after_reindex() {
     let mut store = on_folders(&path, &dir);
     assert_eq!(store.reindex().unwrap(), 0, "the server's own files");
     let revision = store.revision;
-    edit(&dir.join("acme/parts/ACME/K1.json"), "Relay ACME.K1", "Relay ACME.K1 edited by hand");
-    let found = |store: &Store| store.search(&PartQuery { q: Some("hand".into()), ..Default::default() }).unwrap().parts.into_iter().map(|p| p.number).collect::<Vec<_>>();
+    edit(&dir.join("acme/parts/ACME/K1.json"), "Relay ACME.K1", "Relay ACME.K1 edited by xyzhand");
+    let found = |store: &Store| store.search(&PartQuery { q: Some("xyzhand".into()), ..Default::default() }).unwrap().parts.into_iter().map(|p| p.number).collect::<Vec<_>>();
     assert!(found(&store).is_empty(), "not before the files are read again");
     assert_eq!(store.reindex().unwrap(), 1);
     assert_eq!(store.revision, revision + 1);
-    assert_eq!(store.get("ACME.K1").unwrap().unwrap().description, "Relay ACME.K1 edited by hand");
+    assert_eq!(store.get("ACME.K1").unwrap().unwrap().description, "Relay ACME.K1 edited by xyzhand");
     assert_eq!(found(&store), ["ACME.K1"]);
     let entry = &store.history("ACME.K1").unwrap()[0];
     assert_eq!((entry.user.as_str(), entry.change, entry.revision), ("", ChangeKind::Changed, revision + 1), "a history entry naming no user");
@@ -158,7 +158,7 @@ fn a_part_file_edited_on_disk_is_served_after_reindex() {
     // Edited while the server was stopped; its own changes before the stop are no edits.
     store.put_parts("ann", vec![part("NEW.1", "acme")]).unwrap();
     drop(store);
-    edit(&dir.join("acme/parts/ACME/K1.json"), "edited by hand", "edited again");
+    edit(&dir.join("acme/parts/ACME/K1.json"), "edited by xyzhand", "edited again");
     let mut store = on_folders(&path, &dir);
     assert_eq!(store.reindex().unwrap(), 1);
     assert_eq!(store.history("ACME.K1").unwrap()[0].user, "");
