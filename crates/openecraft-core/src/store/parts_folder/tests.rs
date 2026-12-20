@@ -106,6 +106,20 @@ fn a_file_of_no_part_and_a_picture_in_the_part_file_are_errors() {
     assert!(checks(&fs, dir).contains(&("parts/ACME/K2.json".into(), "beside")));
 }
 
+#[test]
+fn parts_that_would_take_one_file_are_refused_and_reported() {
+    // `ACME.K1.mesh` would be written over the model of `ACME.K1` and read as it.
+    let fs = MemoryFs::new();
+    let dir = Path::new("/catalog");
+    assert!(write(&fs, dir, &[with_files(), part("ACME.K1.mesh")]).unwrap_err().contains("ACME.K1.mesh"));
+    assert!(write(&fs, dir, &[part("ACME.K1"), part("ACME.K1")]).unwrap_err().contains("same file"));
+    assert!(!fs.exists(&dir.join("parts/ACME/K1.json")), "nothing is written");
+    // Put there by another program, the part file in the model's place is named.
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    fs.write(&dir.join("parts/ACME/K1.mesh.json"), &fs.read(&dir.join("parts/ACME/K1.json")).unwrap()).unwrap();
+    assert_eq!(checks(&fs, dir), vec![("parts/ACME/K1.mesh.json".into(), "clash")]);
+}
+
 /// #1071: the bundled catalogs are parts folders that pass the gate, and their parts are the
 /// ones the project's reader of part files reads from them.
 #[test]

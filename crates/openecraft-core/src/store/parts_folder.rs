@@ -94,9 +94,16 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
         }
         let model = format!("{stem}{MODEL}");
         if beside.remove(&model).is_some() {
-            match fs.read(&dir.join(&model)).map_err(|e| e.to_string()).and_then(|bytes| serde_json::from_slice::<Mesh3d>(&bytes).map_err(|e| e.to_string())) {
-                Ok(mesh) => part.model_3d = Some(Shared::new(mesh)),
-                Err(e) => scan.findings.push(error(&model, "read", &number, format!("the file is no 3D model: {e}"))),
+            match fs.read(&dir.join(&model)).map_err(|e| e.to_string()) {
+                // A part whose file name is that of a model (`ACME.K1.mesh` beside `ACME.K1`).
+                Ok(bytes) if library::read_part(&bytes).is_some() => {
+                    scan.findings.push(error(&model, "clash", &number, "the file holds a part but has the name of the 3D model of the part beside it".into()));
+                }
+                Ok(bytes) => match serde_json::from_slice::<Mesh3d>(&bytes) {
+                    Ok(mesh) => part.model_3d = Some(Shared::new(mesh)),
+                    Err(e) => scan.findings.push(error(&model, "read", &number, format!("the file is no 3D model: {e}"))),
+                },
+                Err(e) => scan.findings.push(error(&model, "read", &number, format!("the file cannot be read: {e}"))),
             }
         }
         let folder = format!("{FILES}/{}/", &stem[PARTS.len() + 1..]);
@@ -133,7 +140,8 @@ pub fn read(fs: &dyn FileSystem, dir: &Path) -> Vec<Part> {
 /// The findings of the parts folder `dir`, file by file: a file that is no part, picture or 3D
 /// model (`read`), a part file whose name is not the one of its number (`file_name`) or that is
 /// not laid out as [`canonical`] writes it (`canonical`), a picture or 3D model in the part
-/// file instead of beside it (`beside`), a file that belongs to no part (`stray`), and the
+/// file instead of beside it (`beside`), a part in a file named as a 3D model (`clash`), a file
+/// that belongs to no part (`stray`), and the
 /// findings of [`check_parts`] over the parts as [`read`] gives them.
 pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     let scan = scan(fs, dir);
@@ -145,7 +153,8 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
 /// Writes `parts` as a parts folder below `dir`: the library files of the parts as a project
 /// folder writes them, the picture and the 3D model of each beside its file. The attachments
 /// of the folder's own files (`id` below `files/`) are left out of the part file: [`read`]
-/// finds them by their folder.
+/// finds them by their folder. Refuses parts that would take the same file, or a part whose file
+/// would have the name of a 3D model (`ACME.K1.mesh`), before it writes anything.
 pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
     let put = |rel: &str, content: &[u8]| -> Result<(), String> {
         let path = dir.join(rel);
@@ -154,6 +163,19 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
         }
         fs.write(&path, content).map_err(|e| e.to_string())
     };
+    // Every file the parts take, so that no part's file is written over another's.
+    let mut taken: BTreeMap<String, &str> = BTreeMap::new();
+    for part in parts {
+        let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
+        if stem.ends_with(".mesh") {
+            return Err(format!("the file of the part '{}' would have the name of a 3D model ({stem}.json)", part.number));
+        }
+        for file in [format!("{stem}.json"), format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
+            if let Some(other) = taken.insert(file.clone(), &part.number) {
+                return Err(format!("the parts '{other}' and '{}' would have the same file {file}", part.number));
+            }
+        }
+    }
     let mut stored = Vec::with_capacity(parts.len());
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));

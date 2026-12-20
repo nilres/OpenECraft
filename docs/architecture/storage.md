@@ -582,7 +582,8 @@ holds in base64) and its 3D model (`<rest>.mesh.json`, the mesh written by `stor
 nothing that reads parts changes and a model or picture never makes a part file long. A part without a licence takes
 the one of `catalog.json`. `check` is the quality gate over a folder: a file that is no part, picture or model
 (`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
-a picture or model inside a part file (`beside`), a file of no part (`stray`), and `quality::check_parts` over the
+a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
+refuses: `ACME.K1.mesh` beside `ACME.K1`), a file of no part (`stray`), and `quality::check_parts` over the
 parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
 `build.rs` of `openecraft-parts`). Not built yet: the parts database of the editor and the parts server in parts
