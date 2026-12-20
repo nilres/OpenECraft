@@ -7,7 +7,7 @@
 use crate::model::connection::ConnectionKey;
 use crate::model::Project;
 use crate::netlist::Netlist;
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 /// Writes the key of every connection whose wires name a cable and a core into the row of
 /// that core, made where it is missing; a row that carried the key before for another core
@@ -19,7 +19,12 @@ pub fn sync(prj: &mut Project) -> bool {
     }
     let carried: Vec<(String, String, ConnectionKey)> = {
         let (nl, open) = (Netlist::build(prj, true), Netlist::build(prj, false));
-        crate::netlist::connections(prj, &nl, &open).into_iter().filter(|c| !c.cable.is_empty() && !c.core.is_empty()).map(|c| (c.cable, c.core, c.key)).collect()
+        // Only the nets of the wires that name a core, and of the pre-planned points that may name
+        // a drawn one: the connections of a whole large project cost minutes and gigabytes.
+        let wires = prj.pages.iter().flat_map(|pg| &pg.wires).filter(|w| !w.cable.is_empty() && !w.core.is_empty()).filter_map(|w| open.wire_net.get(&w.id));
+        let planned = prj.pages.iter().flat_map(|pg| &pg.conn_defs).filter_map(|cd| cd.planned()).filter_map(|(from, _)| open.pin_net.get(&(from.0, from.1)));
+        let nets: HashSet<usize> = wires.chain(planned).copied().collect();
+        crate::netlist::connections_of(prj, &nl, &open, |i| nets.contains(&i)).into_iter().filter(|c| !c.cable.is_empty() && !c.core.is_empty()).map(|c| (c.cable, c.core, c.key)).collect()
     };
     let mut changed = false;
     for (tag, core, key) in carried {
