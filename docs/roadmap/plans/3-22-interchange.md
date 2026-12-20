@@ -121,6 +121,54 @@ opening the preview, and a choice between two imports of one extension (the pane
 
 1.11 and 1.13 move onto this model in their own pull requests afterwards.
 
+## Follow-ups (#1060)
+
+Three decisions of PR 4 and PR 5 were interim or left a question open; what they waited for has landed (3.4 library
+items, 2.7 format language, the EPLAN project import filling the foreign keys). One pull request each, titled
+"3.22 follow-ups PR n":
+
+**PR 1 (S). One project identity.** Today a project folder has two IDs: the manifest's (`Manifest::id`, renewed by
+Save as and *Give new ID*, the key of the working-copy records) and `ProjectInfo::id` (copied unchanged by both, the
+base of the exchange GUIDs). Save as "Plant A" to "Plant B" gives both projects the same GUIDs, so an ERP export of B
+updates A's records. The fix keeps one ID in the project data, so that it travels with a single project file:
+
+- `ProjectInfo::id` is the project's ID; the manifest of a folder writes the same value (`ProjectFolder::save_to`)
+  instead of its own.
+- A folder opened with both IDs, or a manifest ID and none in the project, takes the manifest's ID into the project
+  (the key of its working-copy records stays as it is); a single project file without an ID gets a new one the first
+  time it is opened; an empty project file keeps none until it is saved.
+- Save as (editor, `save` with a `path` on the command line), *Give new ID* (`new_project_id`, `copies::renew`)
+  and *Copy project* (`copy_project`) renew it, so the exchange GUIDs change with it; a copy kept as the same project
+  (a clone, a backup, a working copy, *keep ID*) keeps it.
+- Tests: Save as and *Give new ID* give new GUIDs (`Project::guid`) and a manifest equal to the project's ID; a kept
+  copy gives the same GUIDs; a folder of an older version keeps its manifest ID and takes it into the project; a
+  device list exported before Save as no longer matches the new project's devices.
+
+**PR 2 (M). Import schemes and export profiles as library items.** `Integration::import_schemes` and
+`Integration::export_profiles` become the library kinds `import_scheme` and `export_profile` (`storage/library.rs`
+`KINDS`, files under `schemes/import` and `schemes/export` as `storage.md` places them), with the levels of library
+items (company, project) and the sync of 3.8. A folder of the layout before keeps them in the project data and moves
+them on the next save, as the labeling schemes did (folder layout 11). The commands `set_import_scheme`,
+`list_import_schemes`, `remove_import_scheme` and those of the export profiles stay and write the library item;
+`import_into` and `export` find a scheme or profile of the company library too. Test: a scheme of the company library
+is used in a second project, a project file with schemes in `Integration` opens and moves them.
+
+**PR 3 (S). Import conversions in the format language.** The conversion of a field of an import scheme is a
+`format_lang` expression over `value` (`upper(trim(value))`, `"X" + value`, `replace(value, "a", "b")`) instead of
+the pipe steps of PR 4a (`trim|upper|prefix:X`). A scheme with pipe steps is converted once when it is read
+(`trim` → `trim(value)`, `prefix:X` → `"X" + value`, `strip:X` and `replace:a=b` → `replace(...)`), so files of
+older versions open unchanged in their result. The preview's scheme editor shows an expression with its error, as
+other format-language fields do. Test: each pipe step gives the same value as its expression; a wrong expression is
+reported in the column status, not applied.
+
+**PR 4 (M). Foreign keys per system with a reverse index.** `Project::foreign_keys` is written to one file per
+system in the project folder (the layout PR 1 left for 4.1), and `ForeignKeys` keeps a reverse index (object →
+foreign ID per system) beside the map, so a large import matches each row without a search through every object.
+Part of the speed benchmark: a re-import of 100,000 rows.
+
+Order: PR 1 first (the smallest, and the GUIDs of 6.21 build on it); PR 2, PR 3 and PR 4 are independent of each
+other; PR 3 is easier after PR 2 but does not need it.
+
 ## Order and parallelism
 
 PR 1 first; PR 2 needs it; PR 3 and PR 4 can run in parallel after PR 2; PR 5 needs only PR 1 and 4.16 and can start
@@ -143,3 +191,5 @@ after PR 1. 4.1 can record EPLAN object IDs as soon as PR 1 is merged.
    by PR 4a: in the project, `Integration::import_schemes`.
 3. Whether `import_sources` gets a link to the object whose record it keeps (useful for 4.17), or stays keyed by
    the importer.
+4. Whether *Give new ID* also renews `ProjectInfo::id` (asked in #844). Answered by #1060: yes, one ID for the
+   project and its folder, renewed by Save as and *Give new ID* (follow-ups PR 1).
