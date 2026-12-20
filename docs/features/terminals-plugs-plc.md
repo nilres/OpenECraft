@@ -68,7 +68,10 @@ the panel layout the upper levels land on the connection points of their block (
 have no points per level), and a wire between two levels of one designation is treated
 like one between two terminals of the strip. **Jumper kinds**: plug-in
 jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers (any
-level, no part); plug-in and saddle jumpers must stay on one level. Commands:
+level, no part); plug-in and saddle jumpers must stay on one level. **No wires where a jumper is**: terminals on a jumper (other than a wire jumper), on
+a busbar or on the mounting rail are connected already, so a line drawn between two of them is
+listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
+takes no second wire to them; a cable core stays a core. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

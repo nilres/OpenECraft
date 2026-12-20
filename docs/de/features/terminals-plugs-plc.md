@@ -73,7 +73,12 @@ Klemmenleisten (Zubehör lässt sie, wie sie ist). Im Aufbauplan landen die ober
 Blocks (Artikel haben keine Punkte je Etage), und ein Draht zwischen zwei Etagen einer
 Bezeichnung wird wie einer zwischen zwei Klemmen der Leiste behandelt. **Brückenarten**: Steckbrücken
 (technische Daten `Jumper`), Sattelbrücken (`Saddle jumper`) und Drahtbrücken (jede
-Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. Befehle:
+Etage, kein Artikel); Steck- und Sattelbrücken müssen auf einer Etage bleiben. **Keine
+Drähte, wo eine Brücke ist**: Klemmen an einer Brücke (außer einer Drahtbrücke), an einer
+Sammelschiene oder auf der Tragschiene sind schon verbunden; eine Linie zwischen zweien
+von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht verdrahtet,
+abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
+Draht zu ihnen; eine Kabelader bleibt eine Ader. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

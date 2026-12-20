@@ -73,7 +73,11 @@ raccordement de leur bloc (les articles n'ont pas de points par étage), et un f
 deux étages d'une désignation est traité comme un fil entre deux bornes du bornier. **Types de pont** :
 ponts enfichables (données techniques `Jumper`), ponts à cavalier (`Saddle jumper`) et
 ponts filaires (n'importe quel étage, sans article) ; les ponts enfichables et à cavalier
-doivent rester sur un seul étage. Commandes :
+doivent rester sur un seul étage. **Pas de fil là où il y a un pont** : les bornes sur un pont (autre que
+filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une ligne entre deux
+d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
+ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
+un conducteur de câble reste un conducteur. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

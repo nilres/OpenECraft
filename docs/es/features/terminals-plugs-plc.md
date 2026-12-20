@@ -71,7 +71,11 @@ su bloque (los artículos no tienen puntos por nivel), y un cable entre dos nive
 designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
-enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
+enchufables y los de silleta deben quedarse en un mismo nivel. **Sin cables
+donde hay un puente**: los bornes en un puente (que no sea de cable), en una barra o en el
+carril de montaje ya están unidos; una línea entre dos de ellos figura por eso en la lista
+de conexiones como ese puente y no se cablea, corta ni marca, y una cadena de dispositivos
+no recibe un segundo cable hacia ellos; un conductor de cable sigue siendo un conductor. Comandos:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
