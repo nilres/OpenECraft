@@ -409,12 +409,13 @@ pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     (unused, kept)
 }
 
-/// `used` with what its parts name (accessories, components of an assembly, the successor), at any depth.
+/// `used` with what its parts name (accessories, components of an assembly, the successor, the base
+/// of a variant), at any depth.
 fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> std::collections::BTreeSet<String> {
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
-            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str()));
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str())).chain((!p.variant_of.is_empty()).then_some(p.variant_of.as_str()));
             for m in named {
                 if used.insert(m.to_string()) {
                     todo.push(m);

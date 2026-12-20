@@ -307,3 +307,16 @@ fn a_variant_of_an_accessory_is_an_accessory() {
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.ACC.RED".into(), count: 1, total: false, ..Default::default() });
     assert_eq!(loose_accessories(&prj), [("-K1".to_string(), "T.ACC.RED".to_string())]);
 }
+
+#[test]
+fn the_base_of_a_used_variant_is_no_unused_part() {
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.BASE".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.VAR".into(), variant_of: "T.BASE".into(), ..Default::default() });
+    prj.parts.push(Part { number: "T.LOOSE".into(), variant_of: "T.BASE".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.VAR".into(), count: 1, ..Default::default() });
+    assert_eq!(unused(&prj), ["T.LOOSE"]);
+    assert_eq!(purge_unused(&mut prj), 1);
+    assert_eq!(find_part(&prj, None, "T.VAR").unwrap().variant_of, "T.BASE");
+    assert!(prj.parts.iter().any(|p| p.number == "T.BASE"));
+}

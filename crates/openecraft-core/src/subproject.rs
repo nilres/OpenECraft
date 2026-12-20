@@ -77,8 +77,13 @@ pub fn extract(prj: &mut Project, name: &str, description: &str, pages: &[u64], 
     sub.strips.retain(|t, _| tags.contains(t));
     sub.plugs.retain(|t, _| tags.contains(t));
     sub.plc_cards.retain(|t, _| tags.contains(t));
-    let used: BTreeSet<&str> = sub.devices.values().flat_map(|d| d.parts.iter().map(|p| p.number.as_str())).collect();
-    sub.parts.retain(|p| used.contains(p.number.as_str()));
+    // The parts the devices use, a variant with its bases (roadmap 2.22).
+    let mut kept = Vec::new();
+    for r in sub.devices.values().flat_map(|d| &d.parts) {
+        openecraft_parts::variant::push_with_bases(&mut kept, &r.number, &|n| prj.parts.iter().find(|p| p.number == n).cloned());
+    }
+    let used: BTreeSet<String> = kept.into_iter().map(|p| p.number).collect();
+    sub.parts.retain(|p| used.contains(&p.number));
     // Panel layout, project history and plant data stay in the main project.
     sub.layout = Default::default();
     sub.revisions.clear();
