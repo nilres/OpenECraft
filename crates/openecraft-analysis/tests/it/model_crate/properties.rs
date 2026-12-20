@@ -445,7 +445,10 @@ fn merging_libraries_matches_by_id_first_then_key() {
     // An entry without an id gets one of the client's range at once.
     mine.merge(Library { properties: vec![def(0, "user.d", "D")], ..Default::default() }, 0);
     assert!(!mine.properties[3].id.is_none());
-    assert_eq!(Library { properties: vec![def(0, "user.e", "E")], ..Default::default() }.assign_ids(u16::MAX), 0);
+    // The last client number counts its own ids too (they no longer wrap into the built-in ones).
+    let mut last = Library { properties: vec![def(0, "user.e", "E")], ..Default::default() };
+    assert_eq!(last.assign_ids(u16::MAX), 1);
+    assert_eq!((last.properties[0].id.client(), last.properties[0].id.is_builtin()), (u16::MAX, false));
 }
 
 #[test]
