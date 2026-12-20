@@ -608,7 +608,7 @@ fn rows_back_to_maps(prj: &Project) -> Project {
         for (object, index, value) in prj.property_rows.of_prop(prop) {
             let key = if index > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() };
             let text = properties::to_map(d, &text_of(value));
-            let map = if object == 0 {
+            let map: &mut dyn openecraft_core::properties::ValueMap = if object == 0 {
                 &mut old.info.properties
             } else if let Some(tag) = tags.get(&object) {
                 &mut old.devices.get_mut(tag).expect("a device").values
@@ -619,7 +619,7 @@ fn rows_back_to_maps(prj: &Project) -> Project {
             } else {
                 &mut old.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == object).expect("a symbol").values
             };
-            map.insert(key, text);
+            map.put_text(key, text);
             old.property_rows.set(object, prop, index, None);
         }
     }

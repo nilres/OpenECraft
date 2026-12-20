@@ -1644,7 +1644,7 @@ fn new_page(prj: &mut Project, c: &electrical::Circuit, labels: &[String]) -> Re
     page.location = src.location.clone();
     page.product = src.product.clone();
     // Each device its own cable from the one before it.
-    page.values.insert("page.cable_per_connection".into(), "true".into());
+    page.values.set_cable_per_connection(true);
     // The labels the page is drawn with.
     page.values.insert(LABELS.into(), labels.join(" "));
     let k = crate::ops::insert_page(prj, c.page + 1, page);
@@ -2027,8 +2027,7 @@ fn draw(prj: &mut Project, page: usize, drawn: &[Drawn], breaker: &str, labels: 
         let s = &prj.pages[page].symbols[t.sym];
         let free: Vec<String> = t.ends.iter().zip(&t.pins).filter(|(e, _)| !t.out.is_some_and(|o| o.same(**e))).filter_map(|(_, &i)| s.pins.get(i).cloned()).collect();
         if !free.is_empty() {
-            let id = s.id;
-            prj.put_function_value(id, crate::netlist::UNUSED_PINS, &free.join(" "));
+            prj.pages[page].symbols[t.sym].values.set_unused_pins(&free.join(" "));
         }
     }
 }

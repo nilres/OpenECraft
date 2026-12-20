@@ -1114,8 +1114,8 @@ pub struct Page {
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub junctions: Vec<Junction>,
     /// Page property values.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub values: properties::Values,
+    #[serde(skip_serializing_if = "properties::PageValues::is_empty")]
+    pub values: properties::PageValues,
     /// Window macros placed on the page (macro boxes).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub macro_boxes: Vec<macro_box::MacroBox>,
@@ -1605,7 +1605,7 @@ impl Page {
             conn_defs: Vec::new(),
             cable_defs: Vec::new(),
             junctions: Vec::new(),
-            values: BTreeMap::new(),
+            values: Default::default(),
             macro_boxes: Vec::new(),
             structure_boxes: Vec::new(),
             regions: Vec::new(),
@@ -1755,8 +1755,8 @@ pub struct SymbolInst {
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub auxiliary: bool,
     /// Function, terminal and PLC connection point property values.
-    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
-    pub values: properties::Values,
+    #[serde(skip_serializing_if = "properties::SymbolValues::is_empty")]
+    pub values: properties::SymbolValues,
     /// Shared logical channels shown by several representations of this device.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub plc_bindings: BTreeMap<usize,plc_hw::ChannelBinding>,
@@ -1819,7 +1819,7 @@ impl SymbolInst {
     /// Whether the symbol shows the tag of a cable (its `function.cable` value is its tag):
     /// a cable symbol belongs to the cable, not to a device.
     pub fn is_cable_symbol(&self) -> bool {
-        self.values.get("function.cable").is_some_and(|v| *v == self.tag)
+        !self.values.cable().is_empty() && self.values.cable() == self.tag
     }
 
     /// The own text of a property of the symbol ([`crate::properties::own`]).
@@ -1880,7 +1880,7 @@ impl SymbolInst {
 
     /// Electrical identity of an interruption point; its displayed name stays unchanged.
     pub fn interruption_key(&self) -> String {
-        match self.values.get("function.connection_scope").filter(|scope| !scope.is_empty()) {
+        match Some(self.values.connection_scope()).filter(|scope| !scope.is_empty()) {
             Some(scope) => format!("\0{}\0{}", scope, self.label),
             None => self.label.clone(),
         }
@@ -1971,7 +1971,7 @@ impl Default for SymbolInst {
             function_def: String::new(),
             function: 0,
             auxiliary: false,
-            values: BTreeMap::new(),
+            values: Default::default(),
             plc_bindings: BTreeMap::new(),
             size: None,
             pin_label: None,
@@ -2360,7 +2360,7 @@ impl Wire {
     }
 
     pub fn requires_explicit_junctions(&self,page:&Page)->bool {
-        self.explicit_junctions.unwrap_or_else(||page.values.get("page.explicit_wire_junctions").is_some_and(|v|v=="true"))
+        self.explicit_junctions.unwrap_or_else(||page.values.explicit_wire_junctions())
     }
 
     pub fn junction_policy(&self)->&'static str {

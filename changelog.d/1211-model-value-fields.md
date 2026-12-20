@@ -1,0 +1,1 @@
+- **Property values read faster:** the wiring flags of a page, and the cable, connection scope, free connection points and PLC channel values of a function, are now kept as typed values instead of being looked up as text, and property rows are written straight to the file when a project is saved. Project files stay byte for byte the same.

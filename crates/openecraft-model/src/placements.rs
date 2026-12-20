@@ -196,7 +196,7 @@ fn is_own(key: &str) -> bool {
 
 /// Whether the symbol holds function data itself, which a further placement never does.
 fn holds_data(s: &SymbolInst) -> bool {
-    s.auxiliary || !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.keys().any(|k| !is_own(k))
+    s.auxiliary || !s.label.is_empty() || !s.function_text.is_empty() || !s.function_def.is_empty() || !s.plc_bindings.is_empty() || s.level.is_some() || s.values.iter().any(|(k, _)| !is_own(&k))
 }
 
 /// Gives `to` the function data of `from`; the values of the placement `to` stay.
@@ -212,7 +212,7 @@ fn take_data(to: &mut SymbolInst, from: &SymbolInst) {
     to.point_max = from.point_max;
     to.point_values = from.point_values.clone();
     to.values.retain(|k, _| is_own(k));
-    to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.clone(), v.clone())));
+    to.values.extend(from.values.iter().filter(|(k, _)| !is_own(k)).map(|(k, v)| (k.into_owned(), v.to_string())));
 }
 
 /// Copies the property rows of `from` in `source` to the object `to`, which has none.
@@ -590,7 +590,7 @@ pub fn detach_lone(symbols: &mut [&mut SymbolInst], from: &Project, row_texts: f
         if let Some(f) = from.function_place(source.unwrap_or(s)).map(|(_, f)| f.clone()) {
             take_data(s, &f);
             for (key, text) in row_texts(from, f.id) {
-                s.values.entry(key).or_insert(text);
+                s.values.insert_missing(key, text);
             }
         }
         s.function = 0;
@@ -709,7 +709,7 @@ pub fn repair(prj: &mut Project) -> (usize, Vec<String>) {
             f.plc_bindings = own.plc_bindings;
         }
         f.level = f.level.or(own.level);
-        for (key, text) in own.values.into_iter().filter(|(k, _)| !is_own(k)) {
+        for (key, text) in own.values.to_map().into_iter().filter(|(k, _)| !is_own(k)) {
             match f.values.get(&key) {
                 None => {
                     f.values.insert(key, text);
