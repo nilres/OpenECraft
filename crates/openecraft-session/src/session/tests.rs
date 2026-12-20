@@ -4656,3 +4656,22 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     let placed = &s.prj.pages[0].symbols[0];
     assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
 }
+
+/// Roadmap 4.11: a direct edit of the editor is checked against the rights as a command is, and taken back with its
+/// reason when the right is missing.
+#[test]
+fn a_direct_edit_without_the_right_is_taken_back() {
+    use openecraft_core::collab::{ProjectRight, Rights};
+    let mut s = Session::new(demo_project(), None);
+    let before = s.prj.project.clone();
+    s.rights = Rights { project: Some([ProjectRight::View, ProjectRight::EditProject].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.project, before, "a page needs edit_pages");
+    assert_eq!(s.refused.len(), 1);
+    assert_eq!(openecraft_core::error_kind::kind_of(&s.refused[0]), openecraft_core::error_kind::ErrorKind::Refused);
+    s.rights = Rights { project: Some([ProjectRight::EditPages].into()), functions: None };
+    s.prj.test_edit().pages[0].description = "changed".into();
+    s.commit(true);
+    assert_eq!(s.prj.pages[0].description, "changed");
+}

@@ -386,6 +386,7 @@ Unknown letter code scheme: {}	Unbekanntes Schema von Kennbuchstaben: {}	Schéma
 Unknown library: {}	Unbekannte Bibliothek: {}	Bibliothèque inconnue : {}	Biblioteca desconocida: {}
 Unknown pane: {}	Unbekanntes Fenster: {}	Panneau inconnu : {}	Panel desconocido: {}
 Unknown plugin: {}	Unbekanntes Plugin: {}	Plugin inconnu : {}	Plugin desconocido: {}
+Unknown role: {}	Unbekannte Rolle: {}	Rôle inconnu : {}	Rol desconocido: {}
 Unknown structure template: {}	Unbekannte Strukturvorlage: {}	Modèle de structure inconnu : {}	Plantilla de estructura desconocida: {}
 Unknown template {}: give a built-in one ({}) or a project file	Unbekannte Vorlage {}: geben Sie eine eingebaute ({}) oder eine Projektdatei an	Modèle inconnu {} : indiquez un modèle intégré ({}) ou un fichier de projet	Plantilla desconocida {}: indique una integrada ({}) o un archivo de proyecto
 Unknown {}: {} (possible: {})	Unbekannt für {}: {} (möglich: {})	{} inconnu : {} (possibles : {})	{} desconocido: {} (posibles: {})

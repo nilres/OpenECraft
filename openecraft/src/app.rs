@@ -2041,6 +2041,17 @@ impl App {
     }
 }
 
+impl App {
+    /// The rights on the open project (roadmap 4.11) given to the commands and the direct edits alike.
+    fn follow_rights(&mut self) {
+        let rights = self.remote.project_rights();
+        if *self.plugins.rights() != rights {
+            self.plugins.set_rights(rights.clone());
+            self.session.rights = rights;
+        }
+    }
+}
+
 impl eframe::App for App {
     /// Tab picks the next routing of the connection symbol tool while no widget has
     /// the keyboard focus, instead of moving the focus to the first widget.
@@ -2064,6 +2075,7 @@ impl eframe::App for App {
             self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
+        self.follow_rights();
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
         self.read_graphics(frame.gl().map(|gl| gl.as_ref()));

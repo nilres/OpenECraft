@@ -340,6 +340,18 @@ Recht des ganzen Servers.
 Serverweite Rechte (`administer` und `read` auf dem Artikelserver) kommen nur aus
 Zuweisungen auf `*`. Das Servertoken (`--token`) behält den vollen Zugriff.
 
+## Rechte je Operation
+
+Der Editor, die Kommandozeile und MCP prüfen jede Änderung gegen die Rechte des Benutzers am offenen Projekt, nicht nur
+die Routen des Servers: Eine Änderung einer Seite braucht *Seiten bearbeiten*, eine Änderung der Projektdaten
+*Projektdaten bearbeiten*. Fünf Rechte je Funktion schützen die Befehle ihres Bereichs: *Bibliothek bearbeiten*
+(`edit_library`: Symbole, Makros, Schemata, Schriftfelder), *Artikel bearbeiten* (`edit_parts`), *Erzeugen*
+(`generate`: Berichtsdefinitionen, erzeugte Seiten), *Freigeben* (`release`: Schutz, Revisionsmarkierung) und
+*Export* (`export`). Betrachter und Prüfer haben *Export*, Bearbeiter alle außer *Freigeben*, Projektleiter und
+Administratoren alle. Eine abgelehnte Änderung lässt das Projekt, wie es war, und nennt das fehlende Recht (Fehlerart
+`refused`). Ein aus einer Datei geöffnetes Projekt behält jedes Recht; die Kommandozeile und MCP nehmen mit
+`--as-role viewer` die Rechte einer Rolle an (sie fügt nie Rechte hinzu).
+
 ## Die Einstellungsdatei
 
 `access.json` im Datenverzeichnis des Projektservers, `<data>.access.json` neben der

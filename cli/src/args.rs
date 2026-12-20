@@ -20,6 +20,8 @@ pub struct Options {
     pub author: Option<String>,
     /// All parameters as one JSON object (`--json '{…}'`).
     pub json: Option<String>,
+    /// `--as-role viewer|reviewer|editor|manager|admin`: the commands run with the rights of that role (roadmap 4.11).
+    pub role: Option<String>,
     /// `--upgrade`: a project of an older file format may be written over.
     pub upgrade: bool,
     pub help: bool,
@@ -106,6 +108,7 @@ pub fn parse_for(argv: &[String], command_params: &[&str]) -> Result<Invocation,
             "templates" => &mut inv.options.templates,
             "author" => &mut inv.options.author,
             "json" => &mut inv.options.json,
+            "as-role" | "as_role" => &mut inv.options.role,
             _ => {
                 inv.params.push((name.replace('-', "_"), value));
                 continue;

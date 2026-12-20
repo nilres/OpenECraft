@@ -505,6 +505,17 @@ impl Remote {
         self.rights.contains(&right)
     }
 
+    /// The rights on the open project the editor checks every change against (roadmap 4.11): without a shared project
+    /// none are limited; the rights per function come from the role (all without one).
+    pub fn project_rights(&self) -> openecraft_core::collab::Rights {
+        use openecraft_core::collab::{FunctionRight, Right, Rights};
+        if self.shared.is_none() {
+            return Rights::default();
+        }
+        let functions = self.role.map_or(FunctionRight::ALL, |r| r.function_rights());
+        Rights { project: Some(ProjectRight::ALL.iter().copied().filter(|r| self.may(*r)).collect()), functions: Some(functions.iter().copied().collect()) }
+    }
+
     /// A viewer (or reviewer) may not change shared projects.
     pub fn viewer(&self) -> bool {
         self.shared.is_some() && !self.may(ProjectRight::EditPages) && !self.may(ProjectRight::EditProject)

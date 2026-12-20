@@ -441,6 +441,9 @@ pub struct Session {
     /// Edits taken back, with their reason, to be shown once: they changed a protected object or device (roadmap 2.36),
     /// or their ops did not fit the committed project.
     pub refused: Vec<String>,
+    /// The rights of the user on the project (roadmap 4.11): direct edits are checked against them when committed, as
+    /// the commands of `Plugins` (which hold the same rights) are; the default allows everything.
+    pub rights: openecraft_core::collab::Rights,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
     /// What the last look at the library folder saw ([`Session::poll_library`]).
@@ -697,6 +700,7 @@ impl Session {
             parts_narrowing: None,
             structure_kept: Vec::new(),
             refused: Vec::new(),
+            rights: Default::default(),
             probe: Default::default(),
             library_watch: Default::default(),
         }
@@ -1845,7 +1849,8 @@ impl Session {
             kept
         };
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
+        let rights = || self.rights.refused(self.history.committed(), &self.prj);
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(rights) {
             self.drop_open();
             return Err(reason);
         }

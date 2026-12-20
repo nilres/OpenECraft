@@ -339,6 +339,18 @@ Los derechos de todo el servidor (`administer`, y `read` en el servidor de artí
 proceden de asignaciones sobre `*`. El token del servidor (`--token`) conserva el acceso
 completo.
 
+## Derechos por operación
+
+El editor, la línea de comandos y MCP comprueban cada cambio frente a los derechos del usuario sobre el proyecto
+abierto, no solo las rutas del servidor: un cambio de una página necesita *Editar páginas*, un cambio de los datos del
+proyecto *Editar datos del proyecto*. Cinco derechos por función protegen los comandos de su área: *Editar la
+biblioteca* (`edit_library`: símbolos, macros, esquemas, cajetines), *Editar artículos* (`edit_parts`), *Generar*
+(`generate`: definiciones de informes, páginas generadas), *Liberar* (`release`: protección, marcado de revisiones) y
+*Exportación* (`export`). Los lectores y los revisores tienen *Exportación*, los editores todos salvo *Liberar*, los
+jefes de proyecto y los administradores todos. Un cambio rechazado deja el proyecto como estaba y nombra el derecho
+que falta (tipo de error `refused`). Un proyecto abierto desde un archivo conserva todos los derechos; la línea de
+comandos y MCP toman los derechos de un rol con `--as-role viewer` (nunca añade derechos).
+
 ## El archivo de ajustes
 
 `access.json` en el directorio de datos del servidor de proyectos, `<data>.access.json`

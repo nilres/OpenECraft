@@ -67,6 +67,10 @@ fn run_named(argv: &[String], name: &mut Option<String>) -> Result<String, Strin
         return Ok(version());
     }
     session.set_author(inv.options.author.clone());
+    if let Some(role) = &inv.options.role {
+        let role = openecraft_core::collab::ProjectRole::ALL.into_iter().find(|r| r.name().eq_ignore_ascii_case(role.trim())).ok_or_else(|| tr_fmt!("Unknown role: {}", role))?;
+        session.plugins.set_rights(openecraft_core::collab::Rights::of_role(role));
+    }
     match command {
         "help" => match inv.words.first().map(String::as_str) {
             None | Some("help") => Ok(usage(&session)),

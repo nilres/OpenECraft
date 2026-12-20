@@ -338,6 +338,19 @@ les attributions d'un catalogue dans *Administration › Catalogues › Autorisa
 Les droits à l'échelle du serveur (`administer`, et `read` sur le serveur d'articles) ne
 viennent que d'attributions sur `*`. Le jeton du serveur (`--token`) garde un accès complet.
 
+## Droits par opération
+
+L'éditeur, la ligne de commande et MCP vérifient chaque modification par rapport aux droits de l'utilisateur sur le
+projet ouvert, pas seulement les routes du serveur : une modification d'une page demande *Modifier les pages*, une
+modification des données du projet *Modifier les données du projet*. Cinq droits par fonction protègent les commandes
+de leur domaine : *Modifier la bibliothèque* (`edit_library` : symboles, macros, schémas, cartouches), *Modifier les
+articles* (`edit_parts`), *Générer* (`generate` : définitions de rapports, pages générées), *Diffuser* (`release` :
+protection, marquage des révisions) et *Export* (`export`). Les lecteurs et les réviseurs ont *Export*, les éditeurs
+tous sauf *Diffuser*, les chefs de projet et les administrateurs tous. Une modification refusée laisse le projet tel
+qu'il était et nomme le droit manquant (type d'erreur `refused`). Un projet ouvert depuis un fichier garde tous les
+droits ; la ligne de commande et MCP prennent les droits d'un rôle avec `--as-role viewer` (il n'ajoute jamais de
+droits).
+
 ## Le fichier de paramètres
 
 `access.json` dans le répertoire de données du serveur de projets, `<data>.access.json` à

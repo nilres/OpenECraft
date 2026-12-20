@@ -237,6 +237,10 @@ impl Session {
             openecraft_core::placements::changes(&next, h.committed()).apply(&mut next, h.committed());
         }
         fixups(&mut next, folder, self.history.as_ref());
+        // The tools of the command line are held to the rights of the commands (roadmap 4.11, `--as-role`).
+        if let Some(reason) = self.plugins.rights().refused(prj, &next) {
+            return Err(reason);
+        }
         if let Some(h) = &mut self.history {
             if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command).or_else(|| openecraft_core::placements::refused(h.committed(), &next)) {
                 return Err(reason);
