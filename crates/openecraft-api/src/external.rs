@@ -273,6 +273,9 @@ struct CommandDesc {
     /// project is open.
     #[serde(default = "yes")]
     needs_project: bool,
+    /// The right per function the command needs (roadmap 4.11), e.g. `edit_library`.
+    #[serde(default)]
+    right: Option<String>,
 }
 
 fn yes() -> bool {
@@ -697,6 +700,9 @@ impl Plugin for External {
             .effect(c.effect);
             if !c.needs_project {
                 reg.without_project();
+            }
+            if let Some(right) = &c.right {
+                reg.right(right);
             }
         }
         for c in desc.checks {

@@ -224,6 +224,7 @@ Equipotential bonding	Вирівнювання потенціалів
 Error	Помилка
 Errors	Помилки
 Escape route	Евакуаційний шлях
+Export	Експорт
 Export as CSV…	Експортувати як CSV…
 Export as JSON…	Експортувати як JSON…
 Export failed: {}	Помилка експорту: {}
@@ -266,6 +267,7 @@ Functional safety	Функціональна безпека
 Functions	Функції
 Fuse	Запобіжник
 General	Загальні
+Generate	Згенерувати
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторна з'єднувальна коробка (пристрій), до якої йдуть стринги, звідти головний кабель DC до кожного інвертора; порожньо: немає
 Gives up a subproject: its pages are unlocked again	Скасовує підпроєкт: його сторінки знову розблоковуються
 Gland plate	Фланцева панель
@@ -666,6 +668,7 @@ Reject	Відхилити
 Relative humidity	Відносна вологість
 Relay	Реле
 Relay, time relay, counter	Реле, реле часу, лічильник
+Release	Затвердити
 Released	Затверджено
 Released pages cannot be moved	Затверджені сторінки не можна переміщувати
 Remark	Примітка

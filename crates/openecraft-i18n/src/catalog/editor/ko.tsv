@@ -1,6 +1,6 @@
+# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  전위 {}
   (built-in)	  (기본 제공)
-# English<TAB>한국어 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(방과 같음)
 (choose a part)	(부품 선택)
 (choose)	(선택)
@@ -988,7 +988,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP, PD
 Explain the selected items and how they are connected.	선택한 항목과 그 연결 방식을 설명해 주십시오.
 Explain this message of the project check and how to fix it: {}	프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
 Explain this message of the project check on page {} and how to fix it: {}	{} 페이지에 있는 프로젝트 검사의 이 메시지와 해결 방법을 설명해 주십시오: {}
-Export	내보내기
 Export AutomationML…	AutomationML 내보내기…
 Export CSV	CSV 내보내기
 Export CSV…	CSV 내보내기…
@@ -1132,7 +1131,6 @@ Further project settings	기타 프로젝트 설정
 Gap	간격
 Gap between devices	장치 간 간격
 Gather windows	창 모으기
-Generate	생성
 Generate all	모두 생성
 Generate pages	페이지 생성
 Generate pages from page macros by options and rules	옵션과 규칙에 따라 페이지 매크로에서 페이지 생성
@@ -2247,7 +2245,6 @@ Region	영역
 Rejected and closed ones too	거부 및 종료된 항목 포함
 Relative column width	상대 열 너비
 Relative to the project folder where the file lies in it or beside it	파일이 프로젝트 폴더 안이나 그 옆에 있으면 프로젝트 폴더 기준 상대 경로
-Release	릴리스
 Release all	모두 고정 해제
 Release page	릴리스 페이지
 Release route	경로 고정 해제

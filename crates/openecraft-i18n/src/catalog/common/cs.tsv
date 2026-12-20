@@ -224,6 +224,7 @@ Equipotential bonding	Ochranné pospojování
 Error	Chyba
 Errors	Chyby
 Escape route	Úniková cesta
+Export	Export
 Export as CSV…	Exportovat jako CSV…
 Export as JSON…	Exportovat jako JSON…
 Export failed: {}	Export se nezdařil: {}
@@ -266,6 +267,7 @@ Functional safety	Funkční bezpečnost
 Functions	Funkce
 Fuse	Pojistka
 General	Obecné
+Generate	Vytvořit
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generátorová přípojková skříň (zařízení), ke které vedou stringy, odtud hlavní kabel DC ke každému střídači; prázdné: žádná
 Gives up a subproject: its pages are unlocked again	Zruší podprojekt: jeho stránky se opět odemknou
 Gland plate	Přírubová deska
@@ -666,6 +668,7 @@ Reject	Zamítnout
 Relative humidity	Relativní vlhkost vzduchu
 Relay	Relé
 Relay, time relay, counter	Relé, časové relé, čítač
+Release	Uvolnit
 Released	Uvolněno
 Released pages cannot be moved	Uvolněné stránky nelze přesouvat
 Remark	Poznámka

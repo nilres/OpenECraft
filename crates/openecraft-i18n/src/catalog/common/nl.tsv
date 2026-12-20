@@ -224,6 +224,7 @@ Equipotential bonding	Potentiaalvereffening
 Error	Fout
 Errors	Fouten
 Escape route	Vluchtroute
+Export	Exporteren
 Export as CSV…	Exporteren als CSV…
 Export as JSON…	Exporteren als JSON…
 Export failed: {}	Exporteren mislukt: {}
@@ -266,6 +267,7 @@ Functional safety	Functionele veiligheid
 Functions	Functies
 Fuse	Zekering
 General	Algemeen
+Generate	Genereren
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatoraansluitkast (apparaat) waar de strings naartoe lopen, van daar een DC-hoofdkabel naar elke omvormer; leeg: geen
 Gives up a subproject: its pages are unlocked again	Verwerpt een deelproject: de pagina's ervan worden weer ontgrendeld
 Gland plate	Wartelplaat
@@ -666,6 +668,7 @@ Reject	Afwijzen
 Relative humidity	Relatieve luchtvochtigheid
 Relay	Relais
 Relay, time relay, counter	Relais, tijdrelais, teller
+Release	Vrijgeven
 Released	Vrijgegeven
 Released pages cannot be moved	Vrijgegeven pagina's kunnen niet worden verplaatst
 Remark	Opmerking

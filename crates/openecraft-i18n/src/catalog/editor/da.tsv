@@ -1,6 +1,6 @@
+# English<TAB>Dansk – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiale {}
   (built-in)	  (indbygget)
-# English<TAB>Dansk – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(som rummet)
 (choose a part)	(vælg en artikel)
 (choose)	(vælg)
@@ -1011,7 +1011,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Udveksl
 Explain the selected items and how they are connected.	Forklar de markerede elementer, og hvordan de er forbundet.
 Explain this message of the project check and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen, og hvordan den rettes: {}
 Explain this message of the project check on page {} and how to fix it: {}	Forklar denne meddelelse fra projektkontrollen på side {}, og hvordan den rettes: {}
-Export	Eksport
 Export AutomationML…	Eksportér AutomationML…
 Export CSV	Eksportér CSV
 Export CSV…	Eksportér CSV…
@@ -1159,7 +1158,6 @@ Further project settings	Øvrige projektindstillinger
 Gap	Mellemrum
 Gap between devices	Afstand mellem enheder
 Gather windows	Saml vinduerne
-Generate	Generer
 Generate all	Generer alle
 Generate pages	Generer sider
 Generate pages from page macros by options and rules	Generer sider fra sidemakroer efter indstillinger og regler
@@ -2307,7 +2305,6 @@ Region	Område
 Rejected and closed ones too	Også afviste og lukkede
 Relative column width	Relativ kolonnebredde
 Relative to the project folder where the file lies in it or beside it	Relativ til projektmappen, når filen ligger i den eller ved siden af den
-Release	Frigiv
 Release all	Frigiv alle
 Release page	Versionens side
 Release route	Frigiv føring

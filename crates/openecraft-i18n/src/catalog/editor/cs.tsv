@@ -1,6 +1,6 @@
+# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál {}
   (built-in)	  (vestavěné)
-# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(jako místnost)
 (choose a part)	(vyberte artikl)
 (choose)	(vyberte)
@@ -1011,7 +1011,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Výměn
 Explain the selected items and how they are connected.	Vysvětli vybrané prvky a jak jsou propojeny.
 Explain this message of the project check and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu a jak ji odstranit: {}
 Explain this message of the project check on page {} and how to fix it: {}	Vysvětli tuto zprávu kontroly projektu na stránce {} a jak ji odstranit: {}
-Export	Export
 Export AutomationML…	Exportovat AutomationML…
 Export CSV	Exportovat CSV
 Export CSV…	Exportovat CSV…
@@ -1159,7 +1158,6 @@ Further project settings	Další nastavení projektu
 Gap	Mezera
 Gap between devices	Mezera mezi přístroji
 Gather windows	Shromáždit okna
-Generate	Vytvořit
 Generate all	Vytvořit vše
 Generate pages	Generovat stránky
 Generate pages from page macros by options and rules	Vytvořit stránky z maker stránek podle voleb a pravidel
@@ -2307,7 +2305,6 @@ Region	Oblast
 Rejected and closed ones too	I zamítnuté a uzavřené
 Relative column width	Relativní šířka sloupce
 Relative to the project folder where the file lies in it or beside it	Relativní ke složce projektu, pokud soubor leží v ní nebo vedle ní
-Release	Uvolnit
 Release all	Uvolnit vše
 Release page	Stránka vydání
 Release route	Uvolnit trasu

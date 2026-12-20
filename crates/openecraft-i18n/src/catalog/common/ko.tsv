@@ -219,6 +219,7 @@ Equipotential bonding	등전위 본딩
 Error	오류
 Errors	오류
 Escape route	피난 경로
+Export	내보내기
 Export as CSV…	CSV로 내보내기…
 Export as JSON…	JSON으로 내보내기…
 Export failed: {}	내보내기 실패: {}
@@ -261,6 +262,7 @@ Functional safety	기능 안전
 Functions	기능
 Fuse	퓨즈
 General	일반
+Generate	생성
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	스트링이 연결되는 접속함 (장치), 거기서 각 인버터로 직류 간선이 갑니다; 비어 있음: 없음
 Gives up a subproject: its pages are unlocked again	하위 프로젝트를 포기합니다. 해당 페이지의 잠금이 다시 해제됩니다
 Gland plate	글랜드 플레이트
@@ -659,6 +661,7 @@ Reject	거부
 Relative humidity	상대 습도
 Relay	릴레이
 Relay, time relay, counter	릴레이, 타이머 릴레이, 카운터
+Release	릴리스
 Released	릴리스됨
 Released pages cannot be moved	릴리스된 페이지는 이동할 수 없습니다
 Remark	비고

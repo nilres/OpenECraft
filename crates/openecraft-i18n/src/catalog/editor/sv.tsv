@@ -1,6 +1,6 @@
+# English<TAB>Svenska – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potential {}
   (built-in)	  (inbyggd)
-# English<TAB>Svenska – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(som rummet)
 (choose a part)	(välj en artikel)
 (choose)	(välj)
@@ -1011,7 +1011,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Utbyte 
 Explain the selected items and how they are connected.	Förklara de markerade objekten och hur de är anslutna.
 Explain this message of the project check and how to fix it: {}	Förklara det här meddelandet från projektkontrollen och hur det åtgärdas: {}
 Explain this message of the project check on page {} and how to fix it: {}	Förklara det här meddelandet från projektkontrollen på sida {} och hur det åtgärdas: {}
-Export	Export
 Export AutomationML…	Exportera AutomationML…
 Export CSV	Exportera CSV
 Export CSV…	Exportera CSV…
@@ -1159,7 +1158,6 @@ Further project settings	Övriga projektinställningar
 Gap	Mellanrum
 Gap between devices	Avstånd mellan apparater
 Gather windows	Samla fönstren
-Generate	Generera
 Generate all	Generera alla
 Generate pages	Generera sidor
 Generate pages from page macros by options and rules	Generera sidor från sidmakron utifrån alternativ och regler
@@ -2307,7 +2305,6 @@ Region	Område
 Rejected and closed ones too	Även avvisade och stängda
 Relative column width	Relativ kolumnbredd
 Relative to the project folder where the file lies in it or beside it	Relativ till projektmappen när filen ligger i den eller bredvid den
-Release	Frisläpp
 Release all	Frigör alla
 Release page	Versionens sida
 Release route	Frigör dragning

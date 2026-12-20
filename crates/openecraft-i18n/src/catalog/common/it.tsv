@@ -224,6 +224,7 @@ Equipotential bonding	Collegamento equipotenziale
 Error	Errore
 Errors	Errori
 Escape route	Via di fuga
+Export	Esportazione
 Export as CSV…	Esporta come CSV…
 Export as JSON…	Esporta come JSON…
 Export failed: {}	Esportazione non riuscita: {}
@@ -266,6 +267,7 @@ Functional safety	Sicurezza funzionale
 Functions	Funzioni
 Fuse	Fusibile
 General	Generale
+Generate	Genera
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Quadro di campo (apparecchio) a cui vanno le stringhe, da lì un cavo principale DC verso ogni inverter; vuoto: nessuno
 Gives up a subproject: its pages are unlocked again	Abbandona un sottoprogetto: le sue pagine vengono sbloccate di nuovo
 Gland plate	Piastra passacavi
@@ -666,6 +668,7 @@ Reject	Rifiuta
 Relative humidity	Umidità relativa
 Relay	Relè
 Relay, time relay, counter	Relè, relè temporizzato, contatore
+Release	Rilascia
 Released	Rilasciato
 Released pages cannot be moved	Le pagine rilasciate non possono essere spostate
 Remark	Osservazione

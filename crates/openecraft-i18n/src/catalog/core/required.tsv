@@ -735,7 +735,9 @@ Earth electrode	Erder	Prise de terre	Electrodo de tierra
 Earth rod	Tiefenerder	Piquet de terre	Pica de tierra
 East-west on a flat roof	Ost-West auf einem Flachdach	Est-ouest sur un toit plat	Este-oeste en una cubierta plana
 Edit pages	Seiten bearbeiten	Modifier les pages	Editar páginas
+Edit parts	Artikel bearbeiten	Modifier les articles	Editar artículos
 Edit project data	Projektdaten bearbeiten	Modifier les données du projet	Editar datos del proyecto
+Edit the library	Bibliothek bearbeiten	Modifier la bibliothèque	Editar la biblioteca
 Efficiency	Wirkungsgrad	Rendement	Rendimiento
 Efficiency class	Effizienzklasse	Classe de rendement	Clase de eficiencia
 Electrical data	Elektrische Daten	Données électriques	Datos eléctricos
@@ -1509,6 +1511,7 @@ Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Da
 Names snapshot {}, which the files do not have	Nennt den Snapshot {}, den die Dateien nicht haben	Nomme l'instantané {}, que les fichiers n'ont pas	Nombra la instantánea {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
 Names {}, which the files do not have	Nennt {}, das die Dateien nicht haben	Nomme {}, que les fichiers n'ont pas	Nombra {}, que los archivos no tienen
+Needs the right {}	Benötigt das Recht {}	Nécessite le droit {}	Requiere el derecho {}
 Net {}	Netz {}	Réseau {}	Red {}
 Nets	Netze	Réseaux	Redes
 Network (m)	Netz (m)	Réseau (m)	Red (m)

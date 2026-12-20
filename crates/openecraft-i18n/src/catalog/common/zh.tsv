@@ -219,6 +219,7 @@ Equipotential bonding	等电位联结
 Error	错误
 Errors	错误
 Escape route	疏散路线
+Export	导出
 Export as CSV…	导出为 CSV…
 Export as JSON…	导出为 JSON…
 Export failed: {}	导出失败：{}
@@ -261,6 +262,7 @@ Functional safety	功能安全
 Functions	功能
 Fuse	熔断器
 General	常规
+Generate	生成
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	组串所连接的光伏汇流箱（设备），从那里有一根直流主电缆通往每台逆变器；空：无
 Gives up a subproject: its pages are unlocked again	放弃子项目：其页重新解锁
 Gland plate	法兰板
@@ -659,6 +661,7 @@ Reject	拒绝
 Relative humidity	相对湿度
 Relay	继电器
 Relay, time relay, counter	继电器、时间继电器、计数器
+Release	发布
 Released	已发布
 Released pages cannot be moved	无法移动已发布页
 Remark	备注

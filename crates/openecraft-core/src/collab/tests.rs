@@ -600,3 +600,64 @@ fn equal_names_with_two_ids_are_joined_into_the_id_of_theirs() {
     assert!(out.device_tables_agree());
     assert_eq!(out.devices.len(), 1);
 }
+
+#[test]
+fn roles_give_their_rights_per_function() {
+    use FunctionRight::*;
+    assert_eq!(ProjectRole::Viewer.function_rights(), [Export]);
+    assert_eq!(ProjectRole::Reviewer.function_rights(), [Export]);
+    assert_eq!(ProjectRole::Editor.function_rights(), [EditLibrary, EditParts, Generate, Export]);
+    assert_eq!(ProjectRole::Manager.function_rights(), FunctionRight::ALL);
+    assert_eq!(ProjectRole::Admin.function_rights(), FunctionRight::ALL);
+    for role in ProjectRole::ALL {
+        assert_eq!(FunctionRight::role(role.name()), Some(role.function_rights()));
+        assert_eq!(FunctionRight::role(&format!(" {} ", role.name().to_uppercase())), Some(role.function_rights()), "the name of a role in any case");
+        let rights = Rights::of_role(role);
+        assert!(FunctionRight::ALL.iter().all(|r| rights.may_function(*r) == role.function_rights().contains(r)));
+        assert!(ProjectRight::ALL.iter().all(|r| rights.may(*r) == role.rights().contains(r)));
+    }
+    assert_eq!(FunctionRight::ROLES, ProjectRight::ROLES);
+    assert!(FunctionRight::role("nobody").is_none());
+    assert!(FunctionRight::ALL.iter().all(|r| !r.server_wide()));
+}
+
+#[test]
+fn function_rights_are_found_by_their_names() {
+    for r in FunctionRight::ALL {
+        assert_eq!(FunctionRight::from_name(r.name()), Some(*r));
+        assert_eq!(serde_json::to_string(r).unwrap(), format!("\"{}\"", r.name()), "stored by the name it is found by");
+        assert_eq!(serde_json::from_str::<FunctionRight>(&format!("\"{}\"", r.name())).unwrap(), *r);
+    }
+    assert!(FunctionRight::from_name("no_such_right").is_none());
+}
+
+#[test]
+fn rights_by_default_allow_everything() {
+    let rights = Rights::default();
+    assert!(ProjectRight::ALL.iter().all(|r| rights.may(*r)));
+    assert!(FunctionRight::ALL.iter().all(|r| rights.may_function(*r)));
+    let before = project();
+    let mut after = before.clone();
+    after.info.name = "Changed".into();
+    after.pages[0].description = "Changed".into();
+    assert!(rights.refused(&before, &after).is_none());
+}
+
+#[test]
+fn a_change_needs_the_right_of_what_it_changes() {
+    let only = |r: &[ProjectRight]| Rights { project: Some(r.iter().copied().collect()), functions: None };
+    let before = project();
+    let mut page = before.clone();
+    page.pages[0].description = "Changed".into();
+    let mut info = before.clone();
+    info.info.name = "Changed".into();
+    let pages = only(&[ProjectRight::EditPages]);
+    let data = only(&[ProjectRight::EditProject]);
+    assert!(pages.refused(&before, &page).is_none());
+    assert!(data.refused(&before, &info).is_none());
+    let e = data.refused(&before, &page).expect("a page needs edit_pages");
+    assert_eq!(crate::error_kind::kind_of(&e), crate::error_kind::ErrorKind::Refused);
+    assert!(pages.refused(&before, &info).is_some(), "the project data needs edit_project");
+    assert!(only(&[]).refused(&before, &before).is_none(), "no change needs no right");
+    assert_eq!(crate::error_kind::kind_of(&refusal(FunctionRight::Export.title())), crate::error_kind::ErrorKind::Refused);
+}

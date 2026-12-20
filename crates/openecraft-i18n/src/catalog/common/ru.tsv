@@ -224,6 +224,7 @@ Equipotential bonding	Уравнивание потенциалов
 Error	Ошибка
 Errors	Ошибки
 Escape route	Эвакуационный путь
+Export	Экспорт
 Export as CSV…	Экспортировать в CSV…
 Export as JSON…	Экспортировать в JSON…
 Export failed: {}	Ошибка экспорта: {}
@@ -266,6 +267,7 @@ Functional safety	Функциональная безопасность
 Functions	Функции
 Fuse	Предохранитель
 General	Общие
+Generate	Создать
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Генераторная соединительная коробка (устройство), к которой идут стринги, оттуда главный кабель DC к каждому инвертору; пусто: нет
 Gives up a subproject: its pages are unlocked again	Отменяет подпроект: его листы снова разблокируются
 Gland plate	Кабельный ввод (фланец)
@@ -666,6 +668,7 @@ Reject	Отклонить
 Relative humidity	Относительная влажность
 Relay	Реле
 Relay, time relay, counter	Реле, реле времени, счётчик
+Release	Выпустить
 Released	Выпущено
 Released pages cannot be moved	Выпущенные листы нельзя перемещать
 Remark	Примечание

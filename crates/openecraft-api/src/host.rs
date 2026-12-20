@@ -9,6 +9,7 @@ use openecraft_core::forms::ViewDef;
 use openecraft_core::history::History;
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
+use openecraft_core::collab::{refusal, FunctionRight, ProjectRight, Right, Rights};
 use openecraft_core::ext::{CheckQueries, ReportSourceFn};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
@@ -110,6 +111,8 @@ pub struct Plugins {
     models: crate::builtin::simulation::Models,
     /// The reports of the enabled plugins, for the built-in report blocks.
     reports: crate::builtin::reports::Reports,
+    /// The rights of the user on the open project (roadmap 4.11); the default allows everything.
+    rights: Rights,
 }
 
 impl Plugins {
@@ -142,10 +145,16 @@ impl Plugins {
                 if c.effect == crate::Effect::Change && !c.params.iter().any(|p| p.name == START_REVISION) {
                     c.params.push(params::optional(START_REVISION, params::Kind::Bool, openecraft_i18n::tr_const!("Starts the next revision when the change would edit released pages: they are unlocked and the revision keeps what they look like now")));
                 }
+                if c.right.is_none() {
+                    c.right = crate::builtin::right(&c.name).map(|r| r.name().to_string());
+                }
                 if c.ctx.is_none() && crate::builtin::TYPED.contains(&c.name.as_str()) {
                     return Err(tr_fmt!("Plugin {}: command {} is listed in builtin::TYPED but has no context body", info.id, c.name));
                 }
             }
+        }
+        if let Some((c, right)) = registry.commands.iter().find_map(|c| c.right.as_ref().filter(|r| FunctionRight::from_name(r).is_none()).map(|r| (c, r))) {
+            return Err(tr_fmt!("Plugin {}: command {} needs the right {}, which does not exist", info.id, c.name, right));
         }
         // Without a project a command runs on an empty one that is thrown away: only one that
         // reads may say it needs none, so that no change is lost without a word.
@@ -440,6 +449,36 @@ impl Plugins {
         (prompt.run)(prj, &Args(args))
     }
 
+    /// The rights of the user on the open project, checked per operation (roadmap 4.11): the front end sets them when it
+    /// opens a project (a shared one: from the project server), [`Rights::default`] allows everything.
+    pub fn set_rights(&mut self, rights: Rights) {
+        self.rights = rights;
+    }
+
+    pub fn rights(&self) -> &Rights {
+        &self.rights
+    }
+
+    /// The right per function `command` needs, if any.
+    pub fn command_right(&self, command: &str) -> Option<FunctionRight> {
+        self.command(command)?.right.as_deref().and_then(FunctionRight::from_name)
+    }
+
+    /// Whether the rights allow `command` before it runs: its right per function and, for a command that changes the
+    /// project, a right to edit it. What a step changed is checked after it ([`Rights::refused`]), so a command cannot
+    /// do more than its caller may.
+    pub fn allowed(&self, command: &Command) -> Result<(), String> {
+        // Reading needs no right per function, except exporting what is read.
+        let right = command.right.as_deref().and_then(FunctionRight::from_name).filter(|r| command.effect != crate::Effect::Read || *r == FunctionRight::Export);
+        if let Some(right) = right.filter(|r| !self.rights.may_function(*r)) {
+            return Err(refusal(right.title()));
+        }
+        if command.effect == crate::Effect::Change && !self.rights.may(ProjectRight::EditPages) && !self.rights.may(ProjectRight::EditProject) {
+            return Err(refusal(ProjectRight::EditProject.title()));
+        }
+        Ok(())
+    }
+
     /// Checks the arguments (renamed parameters are also taken by their old names) and
     /// runs the command. A command that fails leaves the project as it was. The change
     /// is not recorded anywhere: front ends with a history use [`Plugins::run_txn`].
@@ -447,11 +486,15 @@ impl Plugins {
         let args = crate::builtin::current_names(&command.name, args);
         error_kind::clear();
         params::check(&command.params, &args)?;
+        self.allowed(command)?;
         let before = prj.clone();
         openecraft_core::model::released::clear();
         let symbols = self.symbols_named(command, prj, &args);
         add_symbols(prj, &symbols);
-        let result = (command.run)(prj, &Args(&args));
+        let result = (command.run)(prj, &Args(&args)).and_then(|v| match self.rights.refused(&before, prj) {
+            Some(reason) => Err(reason),
+            None => Ok(v),
+        });
         if result.is_err() {
             *prj = before;
         }
@@ -464,6 +507,7 @@ impl Plugins {
         let args = crate::builtin::current_names(&command.name, args);
         error_kind::clear();
         params::check(&command.params, &args)?;
+        self.allowed(command)?;
         openecraft_core::model::released::clear();
         (command.run)(&mut prj.clone(), &Args(&args)).map_err(command_error)
     }
@@ -479,6 +523,7 @@ impl Plugins {
         let args = crate::builtin::current_names(&command.name, args);
         error_kind::clear();
         params::check(&command.params, &args)?;
+        self.allowed(command)?;
         // A command with a context takes its ops back when it fails: its project is copied only for the run that may start the next revision.
         let again = args.get(START_REVISION).and_then(Value::as_bool).unwrap_or(false);
         // A symbol of a plugin that the command names goes into the project's library in the same step.
@@ -501,7 +546,7 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)))) {
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -550,7 +595,7 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj))) {
+        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj))) {
             if let Some(before) = before {
                 *prj = before;
             }

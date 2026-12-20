@@ -1,6 +1,6 @@
+# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  電位 {}
   (built-in)	  (組み込み)
-# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(部屋と同じ)
 (choose a part)	(部品を選択)
 (choose)	(選択)
@@ -990,7 +990,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	ERP、P
 Explain the selected items and how they are connected.	選択した項目と、それらの接続方法を説明してください。
 Explain this message of the project check and how to fix it: {}	プロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
 Explain this message of the project check on page {} and how to fix it: {}	ページ {} のプロジェクトチェックのこのメッセージと、その修正方法を説明してください: {}
-Export	エクスポート
 Export AutomationML…	AutomationML をエクスポート…
 Export CSV	CSV をエクスポート
 Export CSV…	CSV をエクスポート…
@@ -1134,7 +1133,6 @@ Further project settings	その他のプロジェクト設定
 Gap	間隔
 Gap between devices	デバイス間の間隔
 Gather windows	ウィンドウを集める
-Generate	生成
 Generate all	すべて生成
 Generate pages	ページを生成
 Generate pages from page macros by options and rules	オプションとルールに基づいてページマクロからページを生成
@@ -2250,7 +2248,6 @@ Region	領域
 Rejected and closed ones too	却下済みとクローズ済みも表示
 Relative column width	相対列幅
 Relative to the project folder where the file lies in it or beside it	ファイルがプロジェクトフォルダー内または隣にある場合は、プロジェクトフォルダーからの相対パス
-Release	リリース
 Release all	すべて解除
 Release page	リリースページ
 Release route	ルートの固定を解除

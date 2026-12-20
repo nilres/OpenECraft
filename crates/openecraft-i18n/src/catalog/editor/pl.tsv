@@ -1,6 +1,6 @@
+# English<TAB>Polski – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potencjał {}
   (built-in)	  (wbudowany)
-# English<TAB>Polski – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(jak pomieszczenie)
 (choose a part)	(wybierz artykuł)
 (choose)	(wybierz)
@@ -1011,7 +1011,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Wymiana
 Explain the selected items and how they are connected.	Wyjaśnij zaznaczone elementy i sposób ich połączenia.
 Explain this message of the project check and how to fix it: {}	Wyjaśnij ten komunikat kontroli projektu i jak to naprawić: {}
 Explain this message of the project check on page {} and how to fix it: {}	Wyjaśnij ten komunikat kontroli projektu na stronie {} i jak to naprawić: {}
-Export	Eksport
 Export AutomationML…	Eksportuj AutomationML…
 Export CSV	Eksportuj CSV
 Export CSV…	Eksportuj CSV…
@@ -1159,7 +1158,6 @@ Further project settings	Dalsze ustawienia projektu
 Gap	Odstęp
 Gap between devices	Odstęp między urządzeniami
 Gather windows	Zbierz okna
-Generate	Generuj
 Generate all	Generuj wszystko
 Generate pages	Generuj strony
 Generate pages from page macros by options and rules	Generuj strony z makr stron według opcji i reguł
@@ -2308,7 +2306,6 @@ Region	Obszar
 Rejected and closed ones too	Także odrzucone i zamknięte
 Relative column width	Względna szerokość kolumny
 Relative to the project folder where the file lies in it or beside it	Względem folderu projektu, gdy plik leży w nim lub obok
-Release	Wydaj
 Release all	Zwolnij wszystkie
 Release page	Strona wydania
 Release route	Zwolnij trasę

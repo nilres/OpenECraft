@@ -224,6 +224,7 @@ Equipotential bonding	Potentialudligning
 Error	Fejl
 Errors	Fejl
 Escape route	Flugtvej
+Export	Eksport
 Export as CSV…	Eksportér som CSV…
 Export as JSON…	Eksportér som JSON…
 Export failed: {}	Eksporten mislykkedes: {}
@@ -266,6 +267,7 @@ Functional safety	Funktionel sikkerhed
 Functions	Funktioner
 Fuse	Sikring
 General	Generelt
+Generate	Generer
 Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none	Generatortilslutningsboks (apparat), som strengene går til, derfra et DC-hovedkabel til hver inverter; tom: ingen
 Gives up a subproject: its pages are unlocked again	Opgiver et delprojekt: dets sider låses op igen
 Gland plate	Flangeplade
@@ -666,6 +668,7 @@ Reject	Afvis
 Relative humidity	Relativ luftfugtighed
 Relay	Relæ
 Relay, time relay, counter	Relæ, tidsrelæ, tæller
+Release	Frigiv
 Released	Frigivet
 Released pages cannot be moved	Frigivne sider kan ikke flyttes
 Remark	Bemærkning

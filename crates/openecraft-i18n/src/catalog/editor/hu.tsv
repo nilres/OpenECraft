@@ -1,6 +1,6 @@
+# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál: {}
   (built-in)	  (beépített)
-# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(mint a helyiség)
 (choose a part)	(válasszon alkatrészt)
 (choose)	(válasszon)
@@ -1014,7 +1014,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Adatcse
 Explain the selected items and how they are connected.	Magyarázd el a kijelölt elemeket és azt, hogyan kapcsolódnak.
 Explain this message of the project check and how to fix it: {}	Magyarázd el a projektellenőrzés ezen üzenetét és a javítás módját: {}
 Explain this message of the project check on page {} and how to fix it: {}	Magyarázd el a projektellenőrzés ezen üzenetét a(z) {} oldalon és a javítás módját: {}
-Export	Exportálás
 Export AutomationML…	AutomationML exportálása…
 Export CSV	CSV exportálása
 Export CSV…	CSV exportálása…
@@ -1162,7 +1161,6 @@ Further project settings	További projektbeállítások
 Gap	Hézag
 Gap between devices	Készülékek közötti távolság
 Gather windows	Ablakok összegyűjtése
-Generate	Generálás
 Generate all	Összes generálása
 Generate pages	Oldalak generálása
 Generate pages from page macros by options and rules	Oldalak generálása oldalmakrókból opciók és szabályok alapján
@@ -2312,7 +2310,6 @@ Region	Tartomány
 Rejected and closed ones too	Az elutasítottak és lezártak is
 Relative column width	Relatív oszlopszélesség
 Relative to the project folder where the file lies in it or beside it	A projektmappához képest relatív, ha a fájl abban vagy mellette van
-Release	Kiadás
 Release all	Összes feloldása
 Release page	A kiadás oldala
 Release route	Nyomvonal feloldása

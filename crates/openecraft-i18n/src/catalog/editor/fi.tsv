@@ -1,6 +1,6 @@
+# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potentiaali {}
   (built-in)	  (sisäinen)
-# English<TAB>Suomi – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(kuten tila)
 (choose a part)	(valitse osa)
 (choose)	(valitse)
@@ -1022,7 +1022,6 @@ Exchange with ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines	Tiedons
 Explain the selected items and how they are connected.	Selitä valitut kohteet ja miten ne on kytketty.
 Explain this message of the project check and how to fix it: {}	Selitä tämä projektin tarkistuksen viesti ja miten se korjataan: {}
 Explain this message of the project check on page {} and how to fix it: {}	Selitä tämä projektin tarkistuksen viesti sivulla {} ja miten se korjataan: {}
-Export	Vienti
 Export AutomationML…	Vie AutomationML…
 Export CSV	Vie CSV
 Export CSV…	Vie CSV…
@@ -1170,7 +1169,6 @@ Further project settings	Muut projektin asetukset
 Gap	Väli
 Gap between devices	Laitteiden välinen rako
 Gather windows	Kokoa ikkunat
-Generate	Luo
 Generate all	Luo kaikki
 Generate pages	Luo sivut
 Generate pages from page macros by options and rules	Luo sivuja sivumakroista vaihtoehtojen ja sääntöjen mukaan
@@ -2328,7 +2326,6 @@ Region	Alue
 Rejected and closed ones too	Myös hylätyt ja suljetut
 Relative column width	Suhteellinen sarakeleveys
 Relative to the project folder where the file lies in it or beside it	Suhteessa projektikansioon, kun tiedosto on siinä tai sen vieressä
-Release	Vapauta
 Release all	Vapauta kaikki
 Release page	Julkaisun sivu
 Release route	Vapauta reitti
