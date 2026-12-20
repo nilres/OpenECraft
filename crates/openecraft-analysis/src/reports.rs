@@ -162,6 +162,11 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::FluidDeviceGroups => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::groups(&rd.view(&project), rd.index()))))),
         ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open()))))),
         ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
+        // The enclosure of a marker is where its device is placed (`panel::locate`).
+        ReportKind::Marking => Some((
+            vec![Pages, Rest, Layout, Index, Connections],
+            Arc::new(move |rd: &Reader| Ok(marking_report(&openecraft_core::marking::markers(&rd.view(&[Pages, Rest, Layout]), rd.index(), rd.connections())))),
+        )),
         _ => None,
     }
 }
