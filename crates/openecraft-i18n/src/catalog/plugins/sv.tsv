@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Inbyggd rapport, t.ex. device_list
 Bus system name	Bussystemets namn
 Bus system name, e.g. PN/IE_1	Bussystemets namn, t.ex. PN/IE_1
+Bus system {} exists already	Bussystemet {} finns redan
 Busbar machine program (CSV)	Program för skenbearbetningsmaskin (CSV)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-program för borr-, fräs- och stansmaskiner, bockning av kopparskenor, kapslingskonfigurator, överlämning till produktionen och återkoppling från produktionen
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollera endast meddelanden som godkänts som kontrollerade: de som fortfarande hittas finns kvar, de andra listas som lösta
-Check scheme for this run only: a check scheme file, or its JSON	Kontrollschema endast för denna körning: en kontrollschemafil eller dess JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrollschema endast för denna körning: ett av projektets efter namn eller ID, en kontrollschemafil eller dess JSON
 Check the entire project whatever the scope says	Kontrollera hela projektet oavsett omfång
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Kontrollerar skåplayouten: kollisioner, avstånd (montering, ventilation, EMC), serviceutrymme, höjder över golvet, kollisionsklasser, temperaturer och tillverkningsbarhet
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Kontrollerar projektet (fel, varningar, tips) eller en del av det: sidor, en strukturnod, en enhet eller objekt
@@ -1015,6 +1016,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Människor går över rummet utan markerad väg: dess golv måste behålla 0.5 lx vid nöddrift
 Pin designation	Stiftets beteckning
 Pin designation to put it before; without it: at the end	Beteckning på stiftet det ska placeras före; utan: sist
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fäster ett biblioteksobjekt vid projektets revision: en bibliotekssynkronisering listar det som fäst och varken ersätter eller tar bort det, även när källan är nyare, tills det lossas
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fäster ett biblioteksobjekt vid en standard i dess typs lista, så att dess nyckel löses därifrån vad som än står före
 Placed by hand: X offset of its first contact from the insertion point in mm	Placerad manuellt: X-förskjutning för den första kontakten från insättningspunkten i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placerad manuellt: Y-förskjutning för den första kontakten från insättningspunkten i mm
@@ -1055,6 +1057,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: namnet '{}' är 
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: menyfliksknappen {} startar kommandot {}, som pluginet inte har
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: symbolnyckeln '{}' måste börja med user: och vara egen
 Plugin {}: unknown event {}	Plugin {}: okänd händelse {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: okänd typ av ändring eller objekt {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift
 Points in between: [[x, y], …]	Mellanliggande punkter: [[x, y], …]
@@ -1164,6 +1167,7 @@ Renames a device with all its functions	Byter namn på en apparat med alla dess 
 Renames a layer together with the layer of its items	Byter namn på ett lager tillsammans med lagret för dess objekt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Byter namn på en strukturbeteckning i hela projektet: sidor, apparater, kablar, definition och arbetsområden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Byter namn på en namnruta i projektet; sidor, sidmallar, ritningsramar och sidtyper som valde den följer med
+Renames the bus system	Byter namn på bussystemet
 Renames the station	Byter namn på stationen
 Repair the repairable findings	Reparera de reparerbara avvikelserna
 Replacement	Ersättning
@@ -1386,6 +1390,7 @@ Takes an observer out of its room	Tar bort en observatör från dess rum
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Överför en kapsling som konfigurerats i kapslingstillverkarens konfigurator (JSON): system, storlek, komponenter, tillbehör och urtag
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Överför återkoppling från produktionen (CSV eller JSON): order, program, operation, objekt, status, avvikelser, tid, meddelande
 Takes pages or page items out of their project option (hidden content is shown again)	Tar ut sidor eller sidobjekt ur deras projektalternativ (dolt innehåll visas igen)
+Takes the pin back: a sync offers newer copies of the item again	Tar bort fästningen: en synkronisering erbjuder nyare kopior av objektet igen
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Tar över textstorlekarna i ett projekt som gjordes innan de var versalhöjder (ISO 3098): scale behåller den utskrivna höjden, scale_round avrundar den till 0,1 mm, keep lämnar talen (texterna skrivs ut cirka 11 % större)
 Target language code	Målspråkskod
 Target languages separated by commas or blanks, e.g. de, fr	Målspråk åtskilda med kommatecken eller blanksteg, t.ex. de, fr
@@ -1425,7 +1430,7 @@ The counters this computer kept for the project, by client number	Räknarna som 
 The counting step must be at least 1	Räknesteget måste vara minst 1
 The cross references (default: shown)	Korsreferenserna (standard: visas)
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med namn (snake_case) och titel: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (ett objekts titel som format), sorts (format, descending), columns (header, format, width) och inputs (name, label, of: formaten som genomsöks)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med namn (snake_case) och titel: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (ett objekts titel som format), sorts (format, descending), columns (header, format, width) och inputs (name, label, of: formaten som genomsöks)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dess namn (snake_case) och titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (ett steg från list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) och columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
@@ -1438,7 +1443,9 @@ The format xlsx needs a path	Formatet xlsx kräver en sökväg
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen som visas: dess path från ett tidigare svar (standard: de yttersta grupperna)
 The items of General are the project's own: edit them where they are	Objekten i General är projektets egna: redigera dem där de finns
 The items would leave the page	Objekten skulle hamna utanför sidan
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Objektets nyckel; för att lossa även fästningens ID, som list_library_items anger det
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
+The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The length must not be negative	Längden får inte vara negativ
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
@@ -1462,7 +1469,9 @@ The plugin program failed: {}	Plugin-programmet misslyckades: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterna på dess mittlinje i rummets planritning (x, z i mm), från start till utgång; utan: från rummets mitt till dess dörr
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialen fortsätter genom polerna (1 till 2, 3 till 4, N till N'): ledningarna efter dem får dess färg och tvärsnitt; utan angivelse som funktionsmallen har det
 The program as Structured Text	Programmet som strukturerad text
+The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
+The project has no library item {} of the kind {}	Projektet har inget biblioteksobjekt {} av typen {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Sammanslagningsbasens projekt, som JSON för en projektfil (inget: inget delades)
 The project of the other side, as the JSON of a project file	Den andra sidans projekt, som JSON för en projektfil
 The reference drawing {} has no layer {}	Referensritningen {} har inget lager {}

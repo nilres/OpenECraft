@@ -111,7 +111,7 @@ fn devices(prj: &mut Project, devices: &[(&str, &[&str])]) {
         for n in parts.iter().filter(|n| !n.contains('{')) {
             crate::parts::ensure_in_project(prj, &db, n);
         }
-        let parts = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false }).collect();
+        let parts = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false, ..Default::default() }).collect();
         prj.devices.insert(tag.to_string(), DeviceData { parts, ..Default::default() });
     }
 }

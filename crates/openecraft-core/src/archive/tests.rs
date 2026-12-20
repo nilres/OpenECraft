@@ -103,13 +103,15 @@ fn old_files_are_converted() {
     assert!(conv.converted());
     assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
-    assert_eq!(prj.format, FORMAT);
+    // Its part references have ids now, which only the newest format keeps (roadmap 2.22).
+    assert_eq!(prj.format, NEWEST_FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    assert!(prj.to_json().contains(&format!("\"format\": {FORMAT}")));
+    let written = format!("\"format\": {}", NEWEST_FORMAT.shown());
+    assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
-    let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
+    assert_eq!(current, Conversion { from: NEWEST_FORMAT, steps: Vec::new() });
+    let newer = prj.to_json().replace(&written, "\"format\": 99");
     let err = convert(&newer).unwrap_err();
     assert!(err.contains("format 99"), "{err}");
     assert!(convert("{ nope").is_err());
@@ -187,10 +189,12 @@ fn every_old_fixture_upgrades_on_open() {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
             assert_eq!(conv.from, from);
             assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
-            assert_eq!(prj.format, FORMAT);
+            // The newest format for a fixture with part references (roadmap 2.22).
+            assert_eq!(prj.format, prj.file_format());
+            assert!(prj.format == FORMAT || prj.format == NEWEST_FORMAT, "format {from}");
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
-            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
+            assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new() });
             assert!(again == prj, "format {from}");
         }
     }

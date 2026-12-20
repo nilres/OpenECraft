@@ -97,3 +97,16 @@ fn an_entry_that_says_nothing_goes() {
     let id = crate::model::Project::derived_library_id("check_scheme", OWN);
     assert_eq!(serde_json::to_string(&s.active().unwrap()).unwrap(), format!(r#"{{"id":"{id}","name":"project"}}"#));
 }
+
+#[test]
+fn a_check_off_by_default_runs_where_its_scheme_switches_it_on() {
+    let check = OFF_BY_DEFAULT[0];
+    let mut s = CheckSettings::default();
+    assert!(!s.is_enabled(check) && s.is_enabled("cables"));
+    s.set_enabled(check, true);
+    assert!(s.is_enabled(check));
+    let back: CheckSettings = serde_json::from_str(&serde_json::to_string(&s).unwrap()).unwrap();
+    assert!(back.is_enabled(check));
+    s.set_enabled(check, false);
+    assert!(!s.is_enabled(check) && s.active().unwrap().checks.is_empty());
+}

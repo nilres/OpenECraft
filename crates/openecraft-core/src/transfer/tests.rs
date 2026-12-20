@@ -666,9 +666,9 @@ fn a_copied_station_brings_its_bus_system_and_controller_and_no_head_of_the_targ
     use crate::model::plc_hw::{BusSystem, Station};
     let (mut src, pages) = across_pages();
     src.pages[0].symbols[0].tag = "-A2".into();
-    src.plc.networks.push(BusSystem { name: "PN1".into(), subnet: "192.168.0.0".into(), ..Default::default() });
-    src.plc.stations.push(Station { name: "CPU1".into(), network: "PN1".into(), address: "192.168.0.1".into(), ..Default::default() });
-    src.plc.stations.push(Station { name: "ET1".into(), network: "PN1".into(), controller: "CPU1".into(), tag: "-A9".into(), address: "192.168.0.20".into(), ..Default::default() });
+    src.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), subnet: "192.168.0.0".into(), ..Default::default() });
+    src.plc.stations.push(Station { name: "CPU1".into(), bus: 7, address: "192.168.0.1".into(), ..Default::default() });
+    src.plc.stations.push(Station { name: "ET1".into(), bus: 7, controller: "CPU1".into(), tag: "-A9".into(), address: "192.168.0.20".into(), ..Default::default() });
     src.plc_cards.insert("-A2".into(), PlcCard { station: "ET1".into(), ..Default::default() });
     // The target has another CPU1 and a device -A9 of its own.
     let mut to = Project::new_default();
@@ -678,6 +678,7 @@ fn a_copied_station_brings_its_bus_system_and_controller_and_no_head_of_the_targ
     assert_eq!(r.networks, ["PN1"]);
     assert!(to.plc.network("PN1").is_some());
     let et = to.plc.stations.iter().find(|s| s.name == "ET1").unwrap();
+    assert_eq!(to.plc.bus_name(et.bus), "PN1", "the station refers to the copy of its bus system");
     assert_eq!(et.controller, "CPU1 2", "the controller came along under a free name");
     assert_eq!(et.tag, "", "the target's -A9 is no head of it");
     assert_eq!(to.plc.stations.iter().find(|s| s.name == "CPU1 2").unwrap().address, "192.168.0.1");
@@ -910,4 +911,30 @@ fn a_planned_connection_is_copied_with_both_its_symbols() {
     let alone = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
     assert!(alone.conn_defs.is_empty());
     assert!(crate::conndef::orphans(&to).is_empty());
+}
+
+/// Regression: a duplicated cable gets new ids for its core rows and shields, and its cores carry the
+/// connections between the copies, not those of the originals.
+#[test]
+fn copied_cables_get_new_row_ids_and_carry_the_connections_of_the_copies() {
+    use crate::model::connection::ConnectionKey;
+    use crate::model::line::{Shield, ShieldExtent};
+    let (mut prj, _) = across_pages();
+    let [a, b] = [0, 1].map(|i| prj.pages[i].symbols[0].id);
+    let key = ConnectionKey::new((a, 0), (b, 1));
+    let (row, spare, shield) = (prj.new_id(), prj.new_id(), prj.new_id());
+    let w1 = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
+    w1.core_row_mut("BN", || row).unwrap().connection = Some(key);
+    w1.core_row_mut("BK", || spare).unwrap().connection = Some(ConnectionKey::new((a, 1), (999_999, 0)));
+    w1.shields.push(Shield { id: shield, extent: ShieldExtent::Group, cores: vec![row], ..Default::default() });
+    let r = duplicate_pages(&mut prj, &[0, 1], None).unwrap();
+    let ids = prj.object_ids();
+    assert_eq!(ids.len(), ids.iter().collect::<BTreeSet<_>>().len(), "no id twice");
+    let [one, two] = [0, 1].map(|i| prj.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    let copy = prj.cables.iter().find(|c| c.tag == one.wires[0].cable).unwrap();
+    assert_ne!(copy.tag, "-W1");
+    assert_eq!(copy.core_row("BN").and_then(|c| c.connection), Some(ConnectionKey::new((one.symbols[0].id, 0), (two.symbols[0].id, 1))));
+    assert_eq!(copy.core_row("BK").and_then(|c| c.connection), None, "an end not copied frees the core");
+    assert_eq!(copy.shields[0].cores, vec![copy.core_row("BN").unwrap().id]);
+    assert!(prj.cable("-W1").unwrap().core_of(key).is_some(), "the original keeps its connection");
 }

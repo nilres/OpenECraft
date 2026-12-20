@@ -1,7 +1,7 @@
 # UX workplan: an EPLAN-style editor shell
 
 > **History.** All ten packages were carried out in October 2026 (see Status). It is kept as the record; open
-> work on the user interface is in [roadmap/phase-4-parity/23-ui.md](roadmap/phase-4-parity/23-ui.md).
+> work on the user interface is in [roadmap/phase-4-parity/23-ui.md](../roadmap/phase-4-parity/23-ui.md).
 
 Date: 2026-10-25. Baseline: `master` at 545e6be. Branch: `worktree-ux-refactoring`.
 

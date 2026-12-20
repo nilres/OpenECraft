@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Sisäinen raportti, esim. device_list
 Bus system name	Väyläjärjestelmän nimi
 Bus system name, e.g. PN/IE_1	Väyläjärjestelmän nimi, esim. PN/IE_1
+Bus system {} exists already	Väyläjärjestelmä {} on jo olemassa
 Busbar machine program (CSV)	Kiskontyöstökoneen ohjelma (CSV)
 CNC operations	CNC-työvaiheet
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-ohjelmat pora-, jyrsin- ja lävistyskoneille, kuparikiskojen taivutus, kotelokonfiguraattori, luovutus tuotantoon ja tuotannon palaute
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Muuttaa johdon ominaisuuksia
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Muuttaa kotelon järjestelmää, kokoa ja komponentteja (sokkeli, rivitetyt sivut, läpivientilevy); ankkuroidut kohteet seuraavat
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Tarkista vain tarkistetuiksi hyväksytyt ilmoitukset: yhä löytyvät jäävät, muut luetellaan ratkaistuina
-Check scheme for this run only: a check scheme file, or its JSON	Tarkistusskeema vain tälle ajolle: tarkistusskeematiedosto tai sen JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Tarkistusskeema vain tälle ajolle: projektin skeema nimen tai ID:n mukaan, tarkistusskeematiedosto tai sen JSON
 Check the entire project whatever the scope says	Tarkista koko projekti rajauksesta riippumatta
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Tarkistaa kaappiasennuksen: törmäykset, etäisyydet (asennus, tuuletus, EMC), huoltotilan, korkeudet lattiasta, törmäysluokat, lämpötilat ja valmistettavuuden
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Tarkistaa projektin (virheet, varoitukset, vihjeet) tai sen osan: sivut, rakennesolmun, laitteen tai kohteet
@@ -1015,6 +1016,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Ihmiset kulkevat tilan läpi ilman merkittyä reittiä: sen lattian on pidettävä 0,5 lx hätäkäytössä
 Pin designation	Nastan nimitys
 Pin designation to put it before; without it: at the end	Sen nastan nimitys, jonka eteen se sijoitetaan; ilman: loppuun
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Kiinnittää kirjastokohteen projektin revisioon: kirjaston synkronointi luettelee sen kiinnitettynä eikä korvaa tai poista sitä, vaikka lähde olisi uudempi, ennen kuin se irrotetaan
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Kiinnittää kirjaston kohteen lajinsa listan standardiin, jotta sen avain löytyy sieltä riippumatta siitä, mitä edellä on
 Placed by hand: X offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen X-siirtymä lisäyspisteestä mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen Y-siirtymä lisäyspisteestä mm
@@ -1055,6 +1057,7 @@ Plugin {}: the name '{}' is invalid or already taken	Laajennus {}: nimi '{}' on 
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Laajennus {}: valintanauhan painike {} käynnistää komennon {}, jota laajennuksella ei ole
 Plugin {}: the symbol key '{}' must start with user: and be its own	Laajennus {}: symboliavaimen '{}' on alettava user: ja oltava oma
 Plugin {}: unknown event {}	Laajennus {}: tuntematon tapahtuma {}
+Plugin {}: unknown kind of change or object {}	Laajennus {}: tuntematon muutoksen tai objektin laji {}
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
 Points in between: [[x, y], …]	Välipisteet: [[x, y], …]
@@ -1164,6 +1167,7 @@ Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toi
 Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat
+Renames the bus system	Nimeää väyläjärjestelmän uudelleen
 Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replacement	Korvaava teksti
@@ -1386,6 +1390,7 @@ Takes an observer out of its room	Poistaa tarkkailijan sen tilasta
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Ottaa käyttöön kotelovalmistajan konfiguraattorissa konfiguroidun kotelon (JSON): järjestelmä, koko, komponentit, tarvikkeet ja aukot
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
+Takes the pin back: a sync offers newer copies of the item again	Poistaa kiinnityksen: synkronointi tarjoaa taas kohteen uudempia kopioita
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
 Target language code	Kohdekielen koodi
 Target languages separated by commas or blanks, e.g. de, fr	Kohdekielet pilkuilla tai välilyönneillä erotettuina, esim. de, fr
@@ -1425,7 +1430,7 @@ The counters this computer kept for the project, by client number	Laskurit, jotk
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cross references (default: shown)	Ristiviittaukset (oletus: näytetään)
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Määritys JSON-muodossa nimineen (snake_case) ja otsikoineen: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout tai {\"format\": \"…\"}), leaf (kohteen otsikko muotoiluna), sorts (format, descending), columns (header, format, width) ja inputs (name, label, of: haettavat muotoilut)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Määritys JSON-muodossa nimineen (snake_case) ja otsikoineen: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout tai {\"format\": \"…\"}), leaf (kohteen otsikko muotoiluna), sorts (format, descending), columns (header, format, width) ja inputs (name, label, of: haettavat muotoilut)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Määritys JSON-muodossa nimineen (snake_case) ja otsikkoineen: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip tai strip_element), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps-komennon vaihe)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Määritys JSON-muodossa: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip tai strip_element), filter, each, sorts (format, descending) ja columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
@@ -1438,7 +1443,9 @@ The format xlsx needs a path	Muoto xlsx vaatii polun
 The group to show: its path from an earlier answer (default: the outermost groups)	Näytettävä ryhmä: sen path aiemmasta vastauksesta (oletus: uloimmat ryhmät)
 The items of General are the project's own: edit them where they are	Generalin kohteet ovat projektin omia: muokkaa niitä siellä, missä ne ovat
 The items would leave the page	Kohteet joutuisivat sivun ulkopuolelle
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Kohteen avain; irrotettaessa myös kiinnityksen tunnus, kuten list_library_items sen antaa
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektin avain tämän tietokoneen tietueessa, jonka alle luovutetut numerot kirjataan (oletus: projekti, johon tietokoneen tunnus kuuluu)
+The kind of the item, e.g. part, symbol or title_block	Kohteen laji, esim. part, symbol tai title_block
 The length must not be negative	Pituus ei saa olla negatiivinen
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
@@ -1462,7 +1469,9 @@ The plugin program failed: {}	Laajennusohjelma epäonnistui: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Sen keskilinjan pisteet tilan pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille; ilman: tilan keskeltä sen ovelle
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentiaali jatkuu napojen läpi (1 ja 2, 3 ja 4, N ja N'): niiden jälkeiset johdot saavat sen värin ja poikkipinta-alan; ilman arvoa kuten toimintomallissa
 The program as Structured Text	Ohjelma rakenteisena tekstinä
+The project has no check scheme {}, and it cannot be read as a file: {}	Projektissa ei ole tarkistusskeemaa {}, eikä sitä voi lukea tiedostona: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
+The project has no library item {} of the kind {}	Projektissa ei ole kirjastokohdetta {} lajia {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}

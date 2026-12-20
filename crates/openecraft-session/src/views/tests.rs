@@ -207,3 +207,28 @@ fn the_view_of_the_pages_is_evaluated_once_per_change_and_follows_a_new_section(
     let section = root.children.iter().find(|c| c.id() == "5").expect("the new section");
     assert_eq!(section.rows.len(), 1);
 }
+
+#[test]
+fn a_view_of_the_numbering_units_is_built_once_per_analysis() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut s = Session::new(demo_project(), None);
+    s.wait_opened(&plugins);
+    let params = ViewParams::default();
+    let units = s.view(&plugins, "connections", &params).unwrap().1.rows.len();
+    assert!(units > 0 && s.views_evaluated() == units, "{units}");
+    // Asked again, with a filter typed and after an edit the analysis has not followed yet: no build.
+    let typed = ViewParams { inputs: [("text".to_string(), "-k".to_string())].into(), ..Default::default() };
+    let (root, _) = s.view(&plugins, "connections", &typed).unwrap();
+    assert!(root.count < units);
+    let page = s.prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    s.edit(Origin::default(), "move", |p| p.pages[page].symbols[0].pos.x += 8.0);
+    s.view(&plugins, "connections", &params).unwrap();
+    assert_eq!(s.views_evaluated(), units);
+    // The analysis of the edit: one build, then none.
+    s.refresh(&plugins, false);
+    let rows = s.view(&plugins, "connections", &params).unwrap().1.clone();
+    let now = rows.rows.len();
+    assert_eq!(rows, openecraft_view::rows_in(&s.prj, &s.index, Some(&s.analysis), &plugins.view_of(&s.prj, "connections").unwrap()).unwrap());
+    s.view(&plugins, "connections", &params).unwrap();
+    assert_eq!(s.views_evaluated(), units + now);
+}

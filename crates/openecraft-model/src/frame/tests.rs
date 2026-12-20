@@ -17,6 +17,26 @@ fn the_default_frame_keeps_the_a3_geometry() {
 }
 
 #[test]
+fn path_areas_replace_the_even_columns_and_rows() {
+    let even = PlotFrame::default();
+    // The even grid written as areas names every position the same.
+    let spans = |n: usize, span: &dyn Fn(usize) -> (f32, f32)| (0..n).map(|i| span(i).into()).collect::<Vec<[f32; 2]>>();
+    let areas = PlotFrame { column_areas: spans(10, &|c| even.column_span(c)), row_areas: spans(6, &|r| even.row_span(r)), ..Default::default() };
+    for pos in [p(16.0, 16.0), p(100.0, 120.0), p(409.0, 254.0), p(0.0, 0.0), p(500.0, 300.0)] {
+        assert_eq!((areas.column_index(pos), areas.row_index(pos)), (even.column_index(pos), even.row_index(pos)), "{pos:?}");
+    }
+    // Uneven areas of a freely drawn frame, with a gap: a position in the gap or outside takes the nearest area.
+    let free = PlotFrame { column_areas: vec![[20.0, 100.0], [120.0, 30.0], [200.0, 50.0]], row_areas: vec![[20.0, 50.0], [70.0, 150.0]], ..Default::default() };
+    assert_eq!((free.column_count(), free.row_count(), free.column_span(1)), (3, 2, (120.0, 30.0)));
+    assert_eq!([10.0, 119.0, 125.0, 160.0, 190.0, 400.0].map(|x| free.column_index(p(x, 0.0))), [0, 0, 1, 1, 2, 2]);
+    assert_eq!(free.row_of(p(0.0, 80.0)), "B");
+    // Even frames write no areas; areas read back.
+    assert!(!serde_json::to_string(&even).unwrap().contains("areas"));
+    let back: PlotFrame = serde_json::from_str(&serde_json::to_string(&free).unwrap()).unwrap();
+    assert!(back.same(&free) && !back.same(&even));
+}
+
+#[test]
 fn formats_orientation_and_labels() {
     let a4 = find(&Project::default(), "A4 portrait");
     assert_eq!(a4.size(), (210.0, 297.0));

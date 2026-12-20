@@ -84,7 +84,7 @@ fn the_leads_run_down_onto_the_inverter_and_the_busbar() {
     }
     for (tag, part) in [("=PV-T1", "GEN.INV-PV-10KW"), ("=PV-PE1", "GEN.MET-BAR-10")] {
         let mut d = crate::model::DeviceData::default();
-        d.parts.push(crate::parts::PartRef { number: part.into(), count: 1, total: false });
+        d.parts.push(crate::parts::PartRef { number: part.into(), count: 1, total: false, ..Default::default() });
         prj.devices.insert(tag.into(), d);
         if let Some(p) = crate::parts::catalog().iter().find(|p| p.number == part) {
             prj.parts.push(p.clone());
@@ -122,7 +122,7 @@ fn strings_run_to_the_generator_junction_box_and_a_main_cable_on_to_the_inverter
     }
     for (tag, part) in [("=PV-T1", "GEN.INV-PV-10KW"), ("=PV-U1", "GEN.GAK-2S")] {
         let mut d = crate::model::DeviceData::default();
-        d.parts.push(crate::parts::PartRef { number: part.into(), count: 1, total: false });
+        d.parts.push(crate::parts::PartRef { number: part.into(), count: 1, total: false, ..Default::default() });
         prj.devices.insert(tag.into(), d);
         prj.parts.push(crate::parts::catalog().iter().find(|p| p.number == part).unwrap().clone());
     }
@@ -158,7 +158,7 @@ fn freestanding_leads_run_in_a_trench_to_the_device() {
     let level = prj.layout.buildings[bi].levels[0].id;
     let ri = crate::panel::buildings::add_room(&mut prj, "+R1", Some(level)).unwrap();
     let mut d = crate::model::DeviceData::default();
-    d.parts.push(crate::parts::PartRef { number: "GEN.GAK-2S".into(), count: 1, total: false });
+    d.parts.push(crate::parts::PartRef { number: "GEN.GAK-2S".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=PV-U1".into(), d);
     prj.parts.push(crate::parts::catalog().iter().find(|p| p.number == "GEN.GAK-2S").unwrap().clone());
     let h = prj.layout.enclosures[ri].height;

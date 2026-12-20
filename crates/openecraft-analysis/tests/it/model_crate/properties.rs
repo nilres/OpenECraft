@@ -41,7 +41,7 @@ fn sheet_frames_follow_numbered_sections_after_inserting_renaming_and_deleting_p
 fn project() -> Project {
     let mut prj = Project::default();
     prj.parts.push(Part { number: "GEN.MOTOR".into(), voltage: "400".into(), weight: 12.5, datasheet: "motor.pdf".into(), ..Default::default() });
-    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "GEN.MOTOR".into(), count: 2, total:false }], ..Default::default() });
+    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "GEN.MOTOR".into(), count: 2, total:false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 10, sym: "motor3".into(), tag: "-M1".into(), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 11, sym: "term".into(), tag: "-X1".into(), label: "3".into(), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 12, sym: "plc_in".into(), tag: "-A1".into(), label: "I0.0".into(), ..Default::default() });
@@ -53,7 +53,7 @@ fn project() -> Project {
 fn function_part_selection_is_local_live_and_does_not_change_device_aggregates() {
     let mut prj = project();
     prj.parts.push(Part { number: "SECOND".into(), manufacturer: "Maker two".into(), ..Default::default() });
-    prj.devices.get_mut("-M1").unwrap().parts.push(PartRef { number: "SECOND".into(), count: 1, total:false });
+    prj.devices.get_mut("-M1").unwrap().parts.push(PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() });
     let function = Object::Function(10);
     assert_eq!(get(&prj, &function, "part.number"), "GEN.MOTOR");
     assert_eq!(get(&prj, &function, "function.part_index"), "1");
@@ -85,7 +85,7 @@ fn function_part_selection_is_local_live_and_does_not_change_device_aggregates()
 fn removing_a_selected_part_cannot_silently_bind_to_another_part() {
     let mut prj = project();
     let function = Object::Function(10);
-    prj.devices.get_mut("-M1").unwrap().parts.extend([PartRef { number: "SECOND".into(), count: 1, total:false }, PartRef { number: "THIRD".into(), count: 1, total:false }]);
+    prj.devices.get_mut("-M1").unwrap().parts.extend([PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() }, PartRef { number: "THIRD".into(), count: 1, total:false, ..Default::default() }]);
     set(&mut prj, &function, "function.part_index", "2").unwrap();
     prj.devices.get_mut("-M1").unwrap().parts.remove(0);
     assert_eq!(get(&prj, &function, "part.number"), "SECOND");
@@ -802,6 +802,53 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
 }
 
 #[test]
+fn the_walk_skips_a_function_default_once_the_definition_no_longer_allows_the_function_level() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "F".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    functions::assign(&mut prj, 10, &k).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("F".to_string(), Origin::FunctionDefinition));
+    define(&mut prj, PropDef { override_levels: vec!["object".into()], ..d.clone() }).unwrap();
+    assert_eq!(get_origin(&prj, &dev, "custom.zone"), ("A".to_string(), Origin::Default));
+    assert_eq!(inherited(&prj, &dev, "custom.zone").as_deref(), Some("A"));
+    define(&mut prj, PropDef { override_levels: Vec::new(), ..d }).unwrap();
+    assert_eq!(get(&prj, &dev, "custom.zone"), "F", "the default of the function definition was kept");
+}
+
+#[test]
+fn a_value_kept_at_a_level_no_longer_allowed_is_reported_and_keeps_no_other_edit_from_being_saved() {
+    let mut prj = project();
+    let dev = Object::Device("-M1".into());
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, default: "A".into(), ..Default::default() };
+    define(&mut prj, d.clone()).unwrap();
+    set(&mut prj, &dev, "custom.zone", "Z").unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone"), None, "an own value that applies is not reported");
+    let mut f = functions::derive(&prj, functions::builtin_def("fn.motor3").unwrap());
+    f.defaults.insert("custom.zone".into(), "F".into());
+    let k = f.key.clone();
+    functions::define(&mut prj, f).unwrap();
+    define(&mut prj, PropDef { override_levels: vec!["project".into()], ..d }).unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone").as_deref(), Some("Z"));
+    assert_eq!(get(&prj, &dev, "custom.zone"), "A");
+    // The function definition keeps its default at the level and can still be changed otherwise.
+    let mut f = prj.property_db.functions.iter().find(|x| x.key == k).unwrap().clone();
+    f.description = "Fan".into();
+    functions::define(&mut prj, f.clone()).unwrap();
+    let saved = prj.property_db.functions.iter().find(|x| x.key == k).unwrap();
+    assert_eq!((saved.description.as_str(), saved.defaults.get("custom.zone").map(String::as_str)), ("Fan", Some("F")));
+    f.defaults.insert("custom.zone".into(), "G".into());
+    assert!(functions::define(&mut prj, f).is_err(), "a changed default at the level is still refused");
+    // The kept own value can be removed.
+    set(&mut prj, &dev, "custom.zone", "").unwrap();
+    assert_eq!(unapplied(&prj, &dev, "custom.zone"), None);
+}
+
+#[test]
 fn a_project_default_keeps_the_unit_group_of_a_quantity() {
     let mut prj = project();
     let d = PropDef { key: "user.power".into(), name: "Power".into(), class: ObjectClass::Device, ty: DataType::Quantity, unit_group: "power".into(), ..Default::default() };
@@ -1012,4 +1059,16 @@ fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
     assert_eq!(values(), plain);
     drop(kept);
     assert_eq!(values(), plain);
+}
+
+/// Regression: core designations renamed through the property keep their rows at their places.
+#[test]
+fn renamed_cable_cores_keep_their_rows() {
+    let mut prj = Project::default();
+    let (id, row) = (prj.new_id(), prj.new_id());
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "1 2 3".into(), ..Default::default() });
+    prj.cables[0].core_row_mut("2", || row).unwrap().spare = true;
+    set(&mut prj, &Object::Cable("-W1".into()), "cable.cores", "BN BK GY").unwrap();
+    assert_eq!(prj.cables[0].cores, "BN BK GY");
+    assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
 }
