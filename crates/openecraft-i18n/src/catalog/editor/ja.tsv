@@ -1043,7 +1043,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファ�
 Fill	入力
 Filled	塗りつぶし
 Filled arrow	塗りつぶし矢印
-Filter connections…	接続をフィルター…
 Filter…	フィルター…
 Find	検索
 Find a command	コマンドを検索
@@ -2313,8 +2312,10 @@ Reopen last project	前回のプロジェクトを再度開く
 Repair {} findings	検出事項 {} 件を修復
 Replace	置換
 Replace all	すべて置換
+Replace part…	部品を置換…
 Replace text	テキストを置換
 Replace with	置換後の文字列
+Replace {}	{} を置換
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	プロジェクトサーバーの版に置き換えられました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Replaced when the configurator generates again; switch off to keep the page	コンフィギュレーターで再生成すると置き換えられます。ページを保持するにはオフにしてください
 Replaced while you held no lock	ロックを持っていない間に置き換えられました

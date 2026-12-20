@@ -1041,7 +1041,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	다른 시스템의 파일(CS
 Fill	채우기
 Filled	채움
 Filled arrow	채운 화살표
-Filter connections…	연결 필터…
 Filter…	필터…
 Find	찾기
 Find a command	명령 찾기
@@ -2310,8 +2309,10 @@ Reopen last project	마지막 프로젝트 다시 열기
 Repair {} findings	결과 {}개 복구
 Replace	바꾸기
 Replace all	모두 바꾸기
+Replace part…	부품 바꾸기…
 Replace text	텍스트 바꾸기
 Replace with	바꿀 텍스트
+Replace {}	{} 바꾸기
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	프로젝트 서버의 버전으로 교체됨: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Replaced when the configurator generates again; switch off to keep the page	컨피규레이터가 다시 생성하면 교체됩니다. 페이지를 유지하려면 끄세요
 Replaced while you held no lock	잠금이 없는 동안 교체됨

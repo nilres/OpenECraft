@@ -162,6 +162,7 @@ Add task area	Taakgebied toevoegen
 Add the facing cutout in {}	De tegenoverliggende uitsparing in {} toevoegen
 Add the missing ones	Ontbrekende toevoegen
 Add to device	Aan apparaat toevoegen
+Add to the device's parts	Toevoegen aan de artikelen van het apparaat
 Add to the pre-planning	Aan de voorplanning toevoegen
 Add user	Gebruiker toevoegen
 Add view	Aanzicht toevoegen
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Bestanden van andere systemen
 Fill	Vullen
 Filled	Gevuld
 Filled arrow	Gevulde pijl
-Filter connections…	Verbindingen filteren…
 Filter…	Filter…
 Find	Zoeken
 Find a command	Een opdracht zoeken
@@ -2373,8 +2373,10 @@ Reopen last project	Laatste project opnieuw openen
 Repair {} findings	{} bevindingen herstellen
 Replace	Vervangen
 Replace all	Alles vervangen
+Replace part…	Artikel vervangen…
 Replace text	Tekst vervangen
 Replace with	Vervangen door
+Replace {}	{} vervangen
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Vervangen door de versie op de projectserver: {}. Je versie blijft bewaard in het deelvenster Projectserver.
 Replaced when the configurator generates again; switch off to keep the page	Wordt vervangen wanneer de configurator opnieuw genereert; schakel uit om de pagina te behouden
 Replaced while you held no lock	Vervangen terwijl je geen vergrendeling had
@@ -2601,6 +2603,7 @@ Select a file to import it	Selecteer een bestand om het te importeren
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecteer een functiedefinitie. Projectdefinities (vet) kunnen worden gewijzigd en worden in eigenschappenbibliotheken opgeslagen.
 Select a macro.	Selecteer een macro.
 Select a part. Double click adds it to the device.	Selecteer een artikel. Dubbelklikken voegt het toe aan het apparaat.
+Select a part. Double click puts it in place of {}.	Selecteer een artikel. Dubbelklikken zet het in de plaats van {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecteer een plaatsingsschema. Een schema plaatst eigenschappen naast symbolen; symbolen die het gebruiken, worden bijgewerkt wanneer het wijzigt.
 Select a project in the list	Selecteer een project in de lijst
 Select a report block.	Selecteer een rapportblok.

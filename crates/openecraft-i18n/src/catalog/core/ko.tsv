@@ -496,6 +496,7 @@ Device list	장치 목록
 Device marker	장치 마커
 Device model {}: the symbols or the paths are missing	장치 모델 {}: 심볼 또는 경로가 없습니다
 Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}에는 공백이나 구분 기호 ; | , : 를 사용할 수 없습니다
+Device tag {} must not contain the reserved character {}	장치 태그 {}에는 예약 문자 {}를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} already exists	장치 {}이(가) 이미 있습니다
 Device {} does not exist	장치 {}이(가) 없습니다
@@ -1236,8 +1237,6 @@ New own item of the visual inspection	외관 검사의 새 자체 항목
 Nibbling	니블링
 No blind is \"{}\": {}	\"{}\"은(는) 블라인드가 아닙니다: {}
 No connection between {} and {}	{}와 {} 사이에 연결이 없습니다
-No connection {}	연결 {} 없음
-No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No devices to add to the single-line diagram	단선도에 추가할 장치가 없습니다
 No document embedded - choose a file in the page properties	포함된 문서 없음 - 페이지 속성에서 파일을 선택하세요
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	케이블이 나갈 수 있는 면에 케이블 글랜드를 놓을 빈 자리가 없습니다: 자리를 만들거나 케이블 인입 플랜지를 추가하십시오
@@ -2004,6 +2003,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	구조 식별자 {}에 페이지 측면의 기호 {}가 포함되어 있습니다: 이를 포함한 페이지 식별자는 모호합니다
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
 Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
+Structure identifier {} must not contain the reserved character {}	구조 식별자 {}에는 예약 문자 {}를 사용할 수 없습니다
 Structure identifiers	구조 식별자
 Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼

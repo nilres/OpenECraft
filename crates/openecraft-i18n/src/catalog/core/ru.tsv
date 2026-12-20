@@ -521,6 +521,7 @@ Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
 Device tag {} must not contain blanks or the separators ; | , :	Обозначение {} не должно содержать пробелы и разделители ; | , :
+Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
@@ -1291,8 +1292,6 @@ Nibbling	Высечка
 No blind is \"{}\": {}	Жалюзи не бывает \"{}\": {}
 No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection between {} and {}	Нет соединения между {} и {}
-No connection {}	Нет соединения {}
-No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
 No document embedded - choose a file in the page properties	Документ не встроен – выберите файл в свойствах листа
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Нет свободного места для кабельного ввода на сторонах, через которые может выйти кабель: освободите место или добавьте фланец кабельного ввода
@@ -1398,6 +1397,7 @@ Only {}	Только {}
 Open	Открытые
 Open area	Открытая зона
 Open connection point {} ({})	Неподключённая точка подключения {} ({})
+Open connection points of terminals on a jumper	Неподключённые точки клемм на перемычке
 OpenDocument file	Файл OpenDocument
 Operating hours	Наработка в часах
 Operating range of the coil	Рабочий диапазон катушки
@@ -2075,6 +2075,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Идентификатор структуры {} содержит знак {} аспекта листа: обозначения листов с ним неоднозначны
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Идентификатор структуры {} не должен содержать зарезервированный знак {}
 Structure identifiers	Идентификаторы структуры
 Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
@@ -2705,6 +2706,7 @@ yellow	жёлтый
 {} has no door or window {}	У {} нет двери или окна {}
 {} has no input or output {}	У {} нет входа или выхода {}
 {} has no input {}	У {} нет входа {}
+{} has no part {}	У {} нет изделия {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID

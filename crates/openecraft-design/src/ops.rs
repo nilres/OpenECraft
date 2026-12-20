@@ -1135,7 +1135,7 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
         } else {tag.clone()};
         reserved.insert(new_tag.clone());rename.insert(tag,new_tag.clone());
         cable_tags.insert(cable.tag.clone(),new_tag.clone());
-        let mut incoming=cable.clone();incoming.id=prj.new_id();incoming.tag=new_tag;
+        let mut incoming=cable.copied(||prj.new_id());incoming.tag=new_tag;
         prj.cables.push(incoming);
     }
     cable_tags
@@ -1278,7 +1278,14 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         }
         if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station && !s.name.is_empty()) {
             if !prj.plc.stations.iter().any(|s| s.name == station.name) {
-                prj.plc.stations.push(station.clone());
+                // The clip names the bus system: the target's of that name, otherwise the name stays and is reported.
+                let mut station = station.clone();
+                let bus = prj.plc.bus_id(&station.network_name);
+                if !station.network_name.is_empty() && bus != 0 {
+                    station.bus = bus;
+                    station.network_name.clear();
+                }
+                prj.plc.stations.push(station);
             }
         }
         prj.plc_cards.insert(to, card.clone());
@@ -1590,8 +1597,9 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
 }
 
 /// A device tag starts with its prefix (`-K1`, or with its structure `=A1+CAB1-K1`)
-/// and holds no blanks, list separators or `:` (which separates the pin of a connection point,
-/// [`crate::model::device_ref::point_tag`]); the message says what is wrong.
+/// and holds no blanks, list separators, `:` (which separates the pin of a connection point,
+/// [`crate::model::device_ref::point_tag`]) or reserved characters ([`crate::structure::RESERVED`]);
+/// the message says what is wrong.
 pub fn check_tag(tag: &str) -> Result<(), String> {
     if tag.trim().is_empty() {
         return Err(openecraft_i18n::tr("A device tag must not be empty").to_string());
@@ -1601,6 +1609,9 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
     }
     if tag.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | '|' | ',' | ':')) {
         return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain blanks or the separators ; | , :", tag));
+    }
+    if let Some(c) = crate::structure::reserved_in(tag) {
+        return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c));
     }
     Ok(())
 }
@@ -1983,7 +1994,9 @@ pub fn apply_project_cable_part(prj:&mut Project,index:usize,part:&Part)->bool {
 /// "1 2 3 4" becomes "BN BK GY GNYE". All wires of one core keep sharing it. Returns
 /// the number of wires changed.
 pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
-    let Some(new)=prj.cable(tag).map(Cable::core_list) else {return 0};
+    let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) else {return 0};
+    cable.rename_core_rows(old);
+    let new=cable.core_list();
     let cores:BTreeSet<String>=prj.pages.iter().flat_map(|page|&page.wires).filter(|w|w.cable==tag && !w.core.is_empty()).map(|w|w.core.clone()).collect();
     let mut free:Vec<&String>=new.iter().filter(|c|!cores.contains(*c)).collect();
     let mut gone:Vec<&String>=cores.iter().filter(|c|!new.contains(c)).collect();
@@ -2145,6 +2158,8 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     if old.is_empty() || new.is_empty() {
         return Err(tr("The identifier must not be empty").into());
     }
+    // The new identifier is typed: the rules of a new one ([`crate::structure::check_identifier`]).
+    let new = crate::structure::check_identifier(aspect, &new)?;
     if old == new {
         return Ok(0);
     }
