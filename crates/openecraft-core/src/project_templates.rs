@@ -156,13 +156,25 @@ pub fn builtin(name: &str) -> Option<Project> {
                 add(&mut prj, &n, k.title(), PageKind::Report(k.into()), "", "");
             }
         }
-        3 => prj = starters::direct_on_line(),
-        4 => prj = starters::star_delta(),
-        _ => prj = starters::reversing(),
+        3 => prj = starters::direct_on_line(true),
+        4 => prj = starters::star_delta(true),
+        _ => prj = starters::reversing(true),
     }
     prj.template.name = BUILTIN[i].0.into();
     prj.template.description = BUILTIN[i].1.into();
     Some(prj)
+}
+
+/// A motor starter of the built-in templates (by name, as [`builtin`]) whose mains and
+/// 24 V DC come from the interruption points of a supply page instead of its own supply:
+/// a feeder of a generated project ([`crate::design_spec`]).
+pub fn starter_feeder(name: &str) -> Option<Project> {
+    match BUILTIN.iter().position(|(n, _)| named(n, name))? {
+        3 => Some(starters::direct_on_line(false)),
+        4 => Some(starters::star_delta(false)),
+        5 => Some(starters::reversing(false)),
+        _ => None,
+    }
 }
 
 /// The bundled templates.

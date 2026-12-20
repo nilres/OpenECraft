@@ -1283,6 +1283,9 @@ Litre per minute	Liter pro Minute	Litre par minute	Litro por minuto
 Litre per second	Liter pro Sekunde	Litre par seconde	Litro por segundo
 Living room	Wohnzimmer	Séjour	Salón
 Load calculation	Lastberechnung	Bilan de puissance	Cálculo de cargas
+Load tag '{}': letters and digits, not SUP	Kennzeichen des Verbrauchers '{}': Buchstaben und Ziffern, nicht SUP	Repère de la charge « {} » : lettres et chiffres, pas SUP	Identificador de la carga '{}': letras y cifras, no SUP
+Load tag {} is used twice	Kennzeichen des Verbrauchers {} kommt zweimal vor	Le repère de charge {} est utilisé deux fois	El identificador de carga {} se usa dos veces
+Load {}: power {} kW is not above 0 and up to {} kW	Verbraucher {}: Leistung {} kW liegt nicht über 0 und bis {} kW	Charge {} : la puissance {} kW n'est pas supérieure à 0 et jusqu'à {} kW	Carga {}: la potencia {} kW no es mayor que 0 y hasta {} kW
 Loads and power supplies	Verbraucher und Stromversorgungen	Charges et alimentations	Cargas y fuentes de alimentación
 Loads behind it: {}	Nachgeschaltete Verbraucher: {}	Charges en aval : {}	Cargas aguas abajo: {}
 Local page number	Lokale Seitennummer	Numéro de page local	Número de página local
@@ -1570,6 +1573,7 @@ No surge protective device at the supply (IEC 60364-4-44)	Kein Überspannungssch
 No symbol libraries in the EPLAN project export	Keine Symbolbibliotheken im EPLAN-Projektexport	Aucune bibliothèque de symboles dans l'export de projet EPLAN	No hay bibliotecas de símbolos en la exportación de proyecto de EPLAN
 No symbol {} in the project	Kein Symbol {} im Projekt	Aucun symbole {} dans le projet	Ningún símbolo {} en el proyecto
 No template of the user is named {}	Keine Vorlage des Benutzers heißt {}	Aucun modèle de l'utilisateur ne s'appelle {}	Ninguna plantilla del usuario se llama {}
+No template {}	Keine Vorlage {}	Aucun modèle {}	No hay plantilla {}
 No terminal {}	Keine Klemme {}	Aucune borne {}	No hay borne {}
 No twin ferrule for {} at {} (wire to {})	Keine Zwillingsaderendhülse für {} an {} (Leitung nach {})	Aucun embout double pour {} en {} (fil vers {})	Ninguna puntera doble para {} en {} (cable hacia {})
 No wall near the point	Keine Wand in der Nähe des Punkts	Aucun mur près du point	No hay ninguna pared cerca del punto
@@ -2759,6 +2763,7 @@ The selected symbols are drawn with different symbols	Die ausgewählten Symbole 
 The separator of join stays its first argument	Das Trennzeichen von join bleibt sein erstes Argument	Le séparateur de join reste son premier argument	El separador de join sigue siendo su primer argumento
 The slanted walls of {} rooms: they got corners at right angles	Die schrägen Wände von {} Räumen: sie haben rechtwinklige Ecken bekommen	Les murs en biais de {} salles : ils ont reçu des angles droits	Las paredes oblicuas de {} salas: han recibido esquinas en ángulo recto
 The source has no file of the library item {}	Die Quelle hat keine Datei des Bibliothekselements {}	La source n'a pas de fichier de l'élément de bibliothèque {}	El origen no tiene ningún archivo del elemento de biblioteca {}
+The specification has no loads	Die Spezifikation hat keine Verbraucher	La spécification n'a aucune charge	La especificación no tiene cargas
 The step must be 1 or more	Der Schritt muss 1 oder mehr sein	Le pas doit être d'au moins 1	El paso debe ser 1 o más
 The subproject needs a name	Das Teilprojekt braucht einen Namen	Le sous-projet doit avoir un nom	El subproyecto necesita un nombre
 The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, der Netzbetreiber stellt ein {} bereit ({})	L'alimentation est en {}, le gestionnaire de réseau fournit un {} ({})	La alimentación es {}, la distribuidora ofrece un {} ({})

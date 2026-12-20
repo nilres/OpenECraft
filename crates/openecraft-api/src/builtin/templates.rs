@@ -1,12 +1,14 @@
 //! Project template commands: the name, parameters and formulas of the open project
-//! as a template, with the conditions of its pages (`set_page --condition`).
+//! as a template, with the conditions of its pages (`set_page --condition`), and the
+//! project generated from a design specification with the motor starter templates.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates, TemplateFormula, TemplateParameter};
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_core::design_spec::{self, Spec};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
 
@@ -72,6 +74,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[NAME],
         run: remove_template_parameter,
     },
+    CtxSpec {
+        name: "generate_from_specification",
+        help: tr_const!("Replaces the open project with the project a design specification yields: cover sheet, supply page, the power and control pages of each motor under its own function, sized from its power, and report pages"),
+        params: &[param(
+            "specification",
+            Kind::Object,
+            tr_const!("Design specification: name, description, company, date and loads [{tag (M1), description, starter (direct_on_line, star_delta, reversing), power_kw (up to 15)}]"),
+        )],
+        run: |c, a| c.edit(|prj| generate_from_specification(prj, a)),
+    },
 ];
 
 fn template_json(prj: &Project) -> Value {
@@ -89,6 +101,23 @@ fn template_json(prj: &Project) -> Value {
 
 fn get_template(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(template_json(prj))
+}
+
+fn generate_from_specification(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let v = a.value("specification").cloned().unwrap_or(Value::Null);
+    let spec: Spec = serde_json::from_value(v).map_err(|e| tr_fmt!("Not a valid design specification: {}", e))?;
+    // The step that replaces the project cannot name objects whose ids repeat: they are repaired first.
+    let mut seen = std::collections::HashSet::new();
+    if !prj.object_ids().into_iter().all(|id| seen.insert(id)) {
+        return Err(tr("Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)").into());
+    }
+    let generated = design_spec::build(&spec)?;
+    let copy = prj.working_copy();
+    *prj = generated;
+    crate::sign_new_project(prj);
+    // A new project in the place of a working copy creates its objects as it did.
+    prj.go_on_as(&copy);
+    Ok(json!({ "name": prj.info.name, "pages": prj.pages.iter().map(|p| json!({ "page": p.name, "description": p.description })).collect::<Vec<_>>(), "devices": prj.devices.len() }))
 }
 
 /// The changed template, refused with its first mistake.

@@ -118,6 +118,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Entwurfsspezifikation**: `generate_from_specification --specification '{"name":
+  "Line 3", "loads": [{"tag": "M1", "description": "Conveyor", "starter":
+  "direct_on_line", "power_kw": 2.2}]}'` ersetzt das offene Projekt durch das Projekt,
+  das die Spezifikation ergibt: ein Deckblatt, eine Einspeiseseite mit dem Netz und den
+  24 V DC, die Leistungs- und Steuerseiten jedes Motors unter seiner eigenen Funktion
+  (`=M1`), gezeichnet von den Motorstarter-Vorlagen und aus seiner Leistung bemessen
+  (`direct_on_line`, `star_delta`, `reversing`, bis 15 kW), und die Auswertungsseiten;
+  ein Schritt zum Rückgängigmachen.
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der als Ersteller
   eines neuen Projekts, als Autor einer neuen Revision und von Kommentaren, Markierungen
   und Freigaben geschrieben und mit den Freigebenden verglichen wird, solange kein Name
