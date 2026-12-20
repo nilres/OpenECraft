@@ -121,6 +121,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Yerleşik rapor, örn. device_list
 Bus system name	Bus sistemi adı
 Bus system name, e.g. PN/IE_1	Bus sistemi adı, ör. PN/IE_1
+Bus system {} exists already	{} bus sistemi zaten var
 Busbar machine program (CSV)	Bara işleme makinesi programı (CSV)
 CNC operations	CNC işlemleri
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Delme, frezeleme ve zımbalama makineleri için CNC programları, bakır bara bükme, pano yapılandırıcısı, üretime teslim ve üretim geri bildirimi
@@ -160,7 +161,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Bir telin özelliklerini değiştirir
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Bir panonun sistemini, boyutunu ve bileşenlerini (kaide, yan yana bağlı taraflar, rakor plakası) değiştirir; ankrajlı öğeler izler
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Yalnızca kontrol edildi olarak kabul edilen mesajları kontrol et: hâlâ bulunanlar kalır, diğerleri çözülmüş olarak listelenir
-Check scheme for this run only: a check scheme file, or its JSON	Yalnızca bu çalıştırma için kontrol şeması: bir kontrol şeması dosyası veya JSON'u
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Yalnızca bu çalıştırma için kontrol şeması: adına veya ID'sine göre projenin bir şeması, bir kontrol şeması dosyası veya JSON'u
 Check the entire project whatever the scope says	Kapsam ne olursa olsun tüm projeyi kontrol et
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Pano yerleşimini kontrol eder: çakışmalar, mesafeler (montaj, havalandırma, EMC), servis alanı, zeminden yükseklikler, çakışma sınıfları, sıcaklıklar ve üretilebilirlik
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Projeyi (hatalar, uyarılar, ipuçları) veya bir bölümünü kontrol eder: sayfalar, bir yapı düğümü, bir cihaz veya nesneler
@@ -1059,6 +1060,7 @@ Plugin {}: the name '{}' is invalid or already taken	{} eklentisi: '{}' adı ge�
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Eklenti {0}: şerit düğmesi {1}, eklentide olmayan {2} komutunu başlatıyor
 Plugin {}: the symbol key '{}' must start with user: and be its own	Eklenti {0}: sembol anahtarı '{1}' user: ile başlamalı ve kendine ait olmalıdır
 Plugin {}: unknown event {}	Eklenti {}: bilinmeyen olay {}
+Plugin {}: unknown kind of change or object {}	Eklenti {}: bilinmeyen değişiklik veya nesne türü {}
 Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
@@ -1168,6 +1170,7 @@ Renames a device with all its functions	Bir cihazı tüm fonksiyonlarıyla birli
 Renames a layer together with the layer of its items	Bir katmanı, öğelerinin katmanıyla birlikte yeniden adlandırır
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Bir yapı tanımlayıcısını tüm projede yeniden adlandırır: sayfalar, cihazlar, kablolar, tanım ve çalışma alanları
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Projenin bir antedini yeniden adlandırır; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri onu izler
+Renames the bus system	Bus sistemini yeniden adlandırır
 Renames the station	İstasyonu yeniden adlandırır
 Repair the repairable findings	Onarılabilir bulguları onar
 Replacement	Yeni değer
@@ -1469,6 +1472,7 @@ The plugin program failed: {}	Eklenti programı başarısız oldu: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Orta çizgisinin odanın kat planındaki noktaları (x, z mm cinsinden), başlangıçtan çıkışa; verilmezse: odanın ortasından kapısına
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
+The project has no check scheme {}, and it cannot be read as a file: {}	Projede {} kontrol şeması yok ve dosya olarak okunamıyor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
 The project has no library item {} of the kind {}	Projede {} kütüphane öğesi ({} türünde) yok
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)

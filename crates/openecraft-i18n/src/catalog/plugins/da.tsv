@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Indbygget rapport, f.eks. device_list
 Bus system name	Bussystemets navn
 Bus system name, e.g. PN/IE_1	Bussystemets navn, f.eks. PN/IE_1
+Bus system {} exists already	Bussystemet {} findes allerede
 Busbar machine program (CSV)	Program til skinnebearbejdningsmaskine (CSV)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programmer til bore-, fræse- og stansemaskiner, bukning af kobberskinner, kapslingskonfigurator, overdragelse til produktionen og tilbagemelding fra produktionen
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Ændrer egenskaberne for en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ændrer system, størrelse og komponenter for en kapsling (sokkel, sammenbyggede sider, flangeplade); forankrede elementer følger med
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollér kun de meddelelser, der er accepteret som kontrolleret: de, der stadig findes, bliver, de andre vises som løst
-Check scheme for this run only: a check scheme file, or its JSON	Kontrolskema kun for denne kørsel: en kontrolskemafil eller dens JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrolskema kun for denne kørsel: et af projektets efter navn eller ID, en kontrolskemafil eller dens JSON
 Check the entire project whatever the scope says	Kontrollér hele projektet uanset omfanget
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Kontrollerer tavlelayoutet: kollisioner, afstande (montering, ventilation, EMC), serviceområde, højder over gulvet, kollisionsklasser, temperaturer og producerbarhed
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Kontrollerer projektet (fejl, advarsler, tip) eller en del af det: sider, en strukturknude, en enhed eller objekter
@@ -1056,6 +1057,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: navnet '{}' er u
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: båndknappen {} starter kommandoen {}, som pluginet ikke har
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: symbolnøglen '{}' skal begynde med user: og være dens egen
 Plugin {}: unknown event {}	Plugin {}: ukendt hændelse {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: ukendt type ændring eller objekt {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]
@@ -1165,6 +1167,7 @@ Renames a device with all its functions	Omdøber en enhed med alle dens funktion
 Renames a layer together with the layer of its items	Omdøber et lag sammen med laget for dets elementer
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Omdøber en strukturbetegnelse i hele projektet: sider, enheder, kabler, definition og arbejdsområder
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Omdøber et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, følger med
+Renames the bus system	Omdøber bussystemet
 Renames the station	Omdøber stationen
 Repair the repairable findings	Reparér de fund, der kan repareres
 Replacement	Erstatning
@@ -1466,6 +1469,7 @@ The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
+The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
 The project has no library item {} of the kind {}	Projektet har intet bibliotekselement {} af arten {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Fletningsbasens projekt som JSON for en projektfil (intet: intet blev delt)

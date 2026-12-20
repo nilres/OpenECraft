@@ -42,6 +42,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod part_refs;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -3964,10 +3965,16 @@ impl Project {
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
     /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
-        let id = crate::objectid::make(self.client, self.next_id);
-        self.next_id += 1;
+        let (id, next) = self.peek_id();
+        self.next_id = next;
         id
+    }
+
+    /// The ID [`Project::new_id`] gives next and the counter after it, for an edit that
+    /// builds its ops from the project without changing it.
+    pub fn peek_id(&self) -> (u64, u64) {
+        let n = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
+        (crate::objectid::make(self.client, n), n + 1)
     }
 
     /// In a project template, a text holding a placeholder `{NAME}` of its parameters
@@ -4054,10 +4061,14 @@ impl Project {
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
+        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
+        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
         let linked = self.strips.values().any(|d| !d.links.is_empty());
         // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
         let refined = self.preplanning.newest_format();
-        if tags || linked || refined || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
+        let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4125,6 +4136,7 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
+                self.upgrade_bus_ids();
                 let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
                 self.property_db.assign_ids_above(self.client, floor);
             });
@@ -4136,6 +4148,8 @@ impl Project {
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
+                // After the migration: its rows get their ids and roles too (roadmap 2.22).
+                self.settle_part_refs();
                 self.refresh_rail_mounts();
             });
             if self.pages.is_empty() {
@@ -4155,6 +4169,29 @@ impl Project {
             pg.bind_points();
             pg.symbols.iter_mut().for_each(migrate);
         }
+    }
+
+    /// Gives the bus systems of older files their hidden IDs and resolves the names that stations
+    /// and connections refer to them by (roadmap 2.30 PR 1); a baseline takes the IDs of the
+    /// bus systems of the same name here, so that it still equals what it was taken of.
+    fn upgrade_bus_ids(&mut self) {
+        for i in 0..self.plc.networks.len() {
+            if self.plc.networks[i].id == 0 {
+                self.plc.networks[i].id = self.new_id();
+            }
+        }
+        let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+        self.plc.resolve_bus_names(|name| ids.get(name).copied());
+        let mut baselines = std::mem::take(&mut self.baselines);
+        for b in baselines.iter_mut().filter(|b| b.project.0.plc.networks.iter().any(|n| n.id == 0)) {
+            let hw = &mut std::sync::Arc::make_mut(&mut b.project.0).plc;
+            for n in hw.networks.iter_mut().filter(|n| n.id == 0) {
+                n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            let own: BTreeMap<String, u64> = hw.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+            hw.resolve_bus_names(|name| own.get(name).copied());
+        }
+        self.baselines = baselines;
     }
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their
@@ -4369,7 +4406,7 @@ impl Project {
             } else {
                 legacy
             };
-            dev.parts.push(PartRef { number, count: 1, total:false });
+            dev.parts.push(PartRef { number, count: 1, total:false, ..Default::default() });
         }
         for (old, new) in remapped {
             self.parts.retain(|p| p.number != old);

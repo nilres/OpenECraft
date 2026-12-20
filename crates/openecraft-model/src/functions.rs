@@ -683,13 +683,13 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));
         };
-        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
-            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
-        }
-        // A default kept as it is is no change: locking its property or bounds given later
-        // do not keep the rest of the definition from being changed.
+        // A default kept as it is is no change: locking its property, narrowing its levels or
+        // bounds given later do not keep the rest of the definition from being changed.
         if old.and_then(|o| o.get(k)).is_some_and(|o| o.trim() == d.defaults[k].trim()) {
             continue;
+        }
+        if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
+            return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
         if !d.defaults[k].trim().is_empty() && pd.locked() {
             return Err(tr_fmt!("{} is locked and cannot be changed", pd.title()));
