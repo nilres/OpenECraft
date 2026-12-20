@@ -11,8 +11,14 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus
@@ -65,6 +71,12 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
   componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
   contiene a sí mismo a través de sus conjuntos.
+- **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
+  *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
+  cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
+  base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
+  campo. Elegir una variante trae su artículo base al proyecto; la comprobación
+  `variant_cycle` informa de un artículo que es una variante de sí mismo.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
@@ -162,7 +174,10 @@ una sala.
   designaciones. Lista las plantillas que quedan libres (funciones de reserva por
   colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
   artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
-  designaciones propias reemplaza aparecen con las designaciones que tenían.
+  designaciones propias reemplaza aparecen con las designaciones que tenían. Una función
+  conserva la plantilla con la que se emparejó; `open_templates`, `unpaired_functions` y
+  `place_open_template` listan las plantillas libres y las funciones sin ninguna y colocan una
+  función a partir de una plantilla libre.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

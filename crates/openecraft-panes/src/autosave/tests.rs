@@ -668,3 +668,34 @@ fn a_project_with_a_drawing_that_cannot_be_read_leaves_no_copy_without_it() {
     autosave.finish();
     assert!(autosave.backup().is_none(), "no recovery copy is claimed");
 }
+
+/// Parts folders on `disk` as the first start of the version with them finds them (no list).
+fn with_parts_folders(store: &Store, disk: &std::sync::Arc<openecraft_core::fsys::MemoryFs>) -> Autosave {
+    let folders = crate::parts_folders::PartsFolders::new(None, std::path::PathBuf::from("/parts"), Box::new(crate::parts_folders::Native(disk.clone())));
+    Autosave::start(store.clone(), &egui::Context::default(), &PartsDb::default()).with_parts_folders(folders)
+}
+
+#[test]
+fn the_stored_parts_database_moves_into_a_parts_folder_and_stays_in_the_store() {
+    let store = store("parts-folder");
+    let stored = PartsDb { parts: vec![openecraft_parts::Part { number: "ACME.K1".into(), description: "Contactor".into(), ..Default::default() }] };
+    store.store(PARTS, stored.to_json().into_bytes());
+    let disk = openecraft_core::fsys::MemoryFs::shared();
+    let mut autosave = with_parts_folders(&store, &disk);
+    let mut session = Session::new(named("start"), None);
+    let mut parts = PartsDb::default();
+    assert!(!autosave.save(&session, &parts), "nothing is written before the stored values arrived");
+    autosave.poll(&mut session, &mut parts);
+    assert_eq!(parts, stored);
+    assert!(!autosave.parts_in_store());
+    // An edit goes to the folder; the store keeps the value of the earlier version.
+    parts.upsert(openecraft_parts::Part { number: "ACME.K2".into(), ..Default::default() });
+    autosave.save(&session, &parts);
+    autosave.finish();
+    let dir = std::path::Path::new("/parts").join(crate::parts_folders::DEFAULT);
+    assert_eq!(crate::parts_folders::open(&*disk, &dir), parts);
+    let mut earlier = Autosave::start(store.clone(), &egui::Context::default(), &PartsDb::default());
+    let mut again = PartsDb::default();
+    earlier.poll(&mut session, &mut again);
+    assert_eq!(again, stored);
+}

@@ -286,7 +286,7 @@ impl InstallationUi {
                 return;
             };
             // Data and antenna outlets and smoke alarms only into the room.
-            let mains = inst::find_part(prj, &self.part).and_then(inst::kind_of).is_none_or(inst::Kind::mains);
+            let mains = inst::find_part(prj, &self.part).and_then(|p| inst::kind_of(&p)).is_none_or(inst::Kind::mains);
             steps.push(Step::PutIn {
                 part: self.part.clone(),
                 room: At::new(ri, prj.layout.enclosures[ri].id),

@@ -121,7 +121,7 @@ fn three_point_meters_get_their_main_switches() {
         let q2 = e.items.iter().find(|i| i.tag == tag(&m.function, "Q2")).expect("main switch placed");
         let rail = e.items.iter().find(|r| r.kind == openecraft_core::model::panel::ItemKind::Rail && r.rect().contains(q2.center())).expect("on a rail");
         let panel = e.item(rail.mounted_on).unwrap();
-        assert!(openecraft_core::panel::part_by_number(&prj, &panel.part).and_then(cabinet::panel).is_some_and(|d| d.role == PanelRole::Meter), "{}", panel.part);
+        assert!(openecraft_core::panel::part_by_number(&prj, &panel.part).and_then(|p| cabinet::panel(&p)).is_some_and(|d| d.role == PanelRole::Meter), "{}", panel.part);
         assert!(q2.center().y < panel.y + 300.0);
     }
 }

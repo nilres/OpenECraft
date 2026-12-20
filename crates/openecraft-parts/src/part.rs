@@ -527,6 +527,10 @@ pub struct Part {
     /// Part number of the part replacing this one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub successor: String,
+    /// The part this one is a variant of (roadmap 2.22): it stores only what differs and takes
+    /// every field left at its default from the base ([`crate::variant::resolve`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub variant_of: String,
     /// Files stored on the parts server (datasheets, images, models, macros).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub attachments: Vec<Attachment>,
@@ -639,6 +643,7 @@ impl Default for Part {
             catalog: String::new(),
             lifecycle: Lifecycle::Active,
             successor: String::new(),
+            variant_of: String::new(),
             attachments: Vec::new(),
             revision: 0,
             modified: 0,

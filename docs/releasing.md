@@ -58,7 +58,7 @@ them. The release is drafted only when every job has passed.
 
 | Job | Needs | Does |
 | --- | --- | --- |
-| `test` | | `cargo test` and `cargo clippy` on Windows, Linux and macOS (debug profile) |
+| `test` | | `cargo test` and `cargo clippy` on Windows, Linux and macOS (debug profile); for a release tag without the time limits of tests (`openecraft_base::timing`) |
 | `build-windows` | | the programs with a static C runtime (`installer/windows/build.ps1 -Programs`), artifact `programs-windows` |
 | `build-linux` | | the programs in Debian 12 (`installer/linux/build.sh programs`) and `THIRD-PARTY-LICENSES.html`, artifact `programs-linux` |
 | `build-macos` | | the programs for Apple silicon and Intel (`installer/macos/build.sh programs`), artifact `programs-macos` |

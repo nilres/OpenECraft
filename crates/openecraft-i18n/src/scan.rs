@@ -15,7 +15,7 @@ use std::path::{Path, PathBuf};
 pub use crate::catalog::AREAS;
 
 /// The crates of the editor apart from its binary: the shell, the session, the views and the panes.
-const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "remote", "panes"];
+const EDITOR_CRATES: &[&str] = &["session", "shell", "canvas", "assistant", "codemode", "remote", "panes"];
 
 /// The crates of the project model: core, the crates it is split into and those built on it
 /// that hold its checks, reports and formats.
