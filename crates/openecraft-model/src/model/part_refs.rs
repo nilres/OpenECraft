@@ -78,7 +78,7 @@ fn attach<'a>(rows: &mut [PartRef], parts: &dyn Fn(&str) -> Option<&'a Part>) {
     let holders: Vec<(u64, String)> = rows.iter().filter(|r| r.role != PartRole::Accessory).map(|r| (r.id, r.number.clone())).collect();
     for r in rows.iter_mut().filter(|r| r.role == PartRole::Accessory && !holders.iter().any(|(id, _)| *id == r.accessory_of)) {
         let fits = |number: &str| {
-            parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(|p| p.accessories.iter().any(|a| *a == r.number))
+            parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(|p| p.accessories.contains(&r.number))
         };
         match holders.iter().find(|(_, n)| fits(n)).or(holders.first()) {
             Some((id, _)) => r.accessory_of = *id,
@@ -88,6 +88,25 @@ fn attach<'a>(rows: &mut [PartRef], parts: &dyn Fn(&str) -> Option<&'a Part>) {
             }
         }
     }
+}
+
+/// Gives the rows of a device copied into a project new ids, their accessories following them; the
+/// rows of the original keep theirs. Rows without an id stay so ([`settle`] gives them one).
+pub fn renew(rows: &mut [PartRef], new_id: &mut dyn FnMut() -> u64) {
+    let ids: BTreeMap<u64, u64> = rows.iter().filter(|r| r.id != 0).map(|r| (r.id, new_id())).collect();
+    for r in rows.iter_mut() {
+        r.id = ids.get(&r.id).copied().unwrap_or(r.id);
+        r.accessory_of = ids.get(&r.accessory_of).copied().unwrap_or(r.accessory_of);
+    }
+}
+
+/// Removes the row `id` with its accessories ([`with_accessories`]); gives the part numbers removed,
+/// none for an id the rows do not have. The one way the command line and the editor remove a row.
+pub fn remove(rows: &mut Vec<PartRef>, id: u64) -> Vec<String> {
+    let gone = with_accessories(rows, id);
+    let removed = rows.iter().filter(|r| r.id != 0 && gone.contains(&r.id)).map(|r| r.number.clone()).collect();
+    rows.retain(|r| r.id == 0 || !gone.contains(&r.id));
+    removed
 }
 
 /// The accessories of the row `id`, at any depth, and the row itself: what removing it removes.

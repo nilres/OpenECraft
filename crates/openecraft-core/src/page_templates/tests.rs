@@ -114,5 +114,5 @@ fn a_template_keeps_the_parts_of_its_devices() {
     let at = insert(&mut prj, &t, 1);
     let tag = &prj.pages[at].symbols[0].tag;
     assert_ne!(tag, "-K1");
-    assert_eq!(prj.devices.get(tag).map(|d| &d.parts), Some(&parts));
+    assert_eq!(prj.devices.get(tag).map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
 }

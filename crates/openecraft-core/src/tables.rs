@@ -523,7 +523,11 @@ fn set(prj: &mut Project, open: &Netlist, kind: TableKind, key: &str, column: us
                         (Some(n), _) if n == value => return Ok(false),
                         (None, true) => return Ok(false),
                         (Some(_), true) => {
-                            d.parts.remove(0);
+                            // The row goes with its accessories (roadmap 2.22).
+                            match d.parts[0].id {
+                                0 => drop(d.parts.remove(0)),
+                                id => drop(crate::model::part_refs::remove(&mut d.parts, id)),
+                            }
                         }
                         (Some(_), false) => d.parts[0].number = value.to_string(),
                         (None, false) => d.parts.push(PartRef { number: value.to_string(), count: 1, total:false, ..Default::default() }),

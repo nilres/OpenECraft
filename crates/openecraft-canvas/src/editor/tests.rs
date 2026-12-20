@@ -2073,11 +2073,11 @@ fn ctrl_c_and_ctrl_v_keep_the_parts_of_a_device() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Copy]);
     let text = ed.clip_text.clone();
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text.clone())]);
-    assert_eq!(prj.devices.get("-K2").map(|d| &d.parts), Some(&parts));
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(prj.devices.get("-K2").map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
     let mut other = Project::default();
     frame(&mut Editor::default(), &ctx, &mut other, 0, vec![Event::Paste(text)]);
-    assert_eq!(other.devices.get("-K1").map(|d| &d.parts), Some(&parts));
+    assert_eq!(other.devices.get("-K1").map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
     assert_eq!(other.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["X.1", "X.2"]);
 }
 
@@ -2099,7 +2099,7 @@ fn a_contact_copied_without_its_coil_brings_no_parts() {
     let copy = prj.pages[0].symbols.iter().find(|s| ed.selection.contains(&s.id)).unwrap().tag.clone();
     assert_ne!(copy, "-K1");
     assert!(prj.devices.get(&copy).is_none_or(|d| d.parts.is_empty()));
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
 /// Review of #863: Ctrl + X and Ctrl + V in one project move the items: the device keeps
@@ -2123,7 +2123,7 @@ fn ctrl_x_and_ctrl_v_move_a_device_and_the_wires_of_a_cable() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
     assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1"]);
     assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
     assert_eq!(prj.cables.iter().map(|c| c.tag.as_str()).collect::<Vec<_>>(), ["-W1"]);
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.cable.as_str()).collect::<Vec<_>>(), ["-W1"]);
 }
@@ -2145,7 +2145,7 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
     assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1", "-K1"]);
     assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
 /// A main function cut beside an auxiliary one of its device comes back as the main function of the same device, though

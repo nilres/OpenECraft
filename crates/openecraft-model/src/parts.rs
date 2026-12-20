@@ -185,6 +185,8 @@ pub fn add_to_device(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, c
         Some(r) => r.count += count,
         None => dev.parts.push(PartRef { number: number.into(), count, total:false, ..Default::default() }),
     }
+    // The new row gets its id and role now (roadmap 2.22).
+    prj.settle_part_refs();
 }
 
 /// Keep the primary assignment and its function bindings with a changed physical part.
@@ -741,6 +743,7 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> 
     apply_designations(prj, Some(db), tag);
     let after = own(&*prj);
     let replaced = before.into_iter().filter(|(id, pins)| after.get(id) != Some(pins)).collect();
+    prj.settle_part_refs();
     Ok(Selection { pairing: pair_templates(prj, Some(db), tag), replaced })
 }
 

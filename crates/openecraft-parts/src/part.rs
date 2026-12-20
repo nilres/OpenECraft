@@ -812,6 +812,12 @@ impl Default for PartRef {
 }
 
 impl PartRef {
+    /// What the rows count, without their ids and roles: part number, count and counting mode.
+    /// A copy of a device's rows counts the same with new ids.
+    pub fn materials(rows: &[PartRef]) -> Vec<(&str, u32, bool)> {
+        rows.iter().map(|r| (r.number.as_str(), r.count, r.total)).collect()
+    }
+
     pub fn quantity(&self)->u32 {
         if self.total {self.count} else {self.count.max(1)}
     }

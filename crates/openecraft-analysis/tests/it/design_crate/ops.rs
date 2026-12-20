@@ -21,13 +21,13 @@ fn explicit_macro_accessories_do_not_replace_local_articles_or_add_automatic_par
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("LOCAL",4,false)],..Default::default()});
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("INCOMING",1,false),part("ACCESSORY",2,true)],..Default::default()});
     paste(&mut prj,0,&clip,p(20.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false)]));
     clip.device_part_additions.insert("-X1".into(),BTreeSet::from(["INCOMING".into(),"ACCESSORY".into(),"UNASSIGNED".into()]));
     paste(&mut prj,0,&clip,p(40.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false),part("ACCESSORY",2,true)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false),part("ACCESSORY",2,true)]));
     prj.devices.get_mut("-X1").unwrap().parts[1].count=7;
     paste(&mut prj,0,&clip,p(60.,20.));
-    assert_eq!(prj.devices["-X1"].parts,[part("LOCAL",4,false),part("ACCESSORY",7,true)]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("LOCAL",4,false),part("ACCESSORY",7,true)]));
 }
 
 #[test]
@@ -322,7 +322,7 @@ fn portable_material_counts_and_properties_survive_insertion_and_fresh_device_re
                               ("device.material_owner".into(),"-Outside".into())]),..Default::default()};
     clip.devices.insert("-K1".into(),data.clone());
     paste(&mut prj,0,&clip,p(80.,40.));
-    assert_eq!(prj.devices["-K2"].parts,data.parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K2"].parts),PartRef::materials(&data.parts));
     assert_eq!(prj.devices["-K2"].values["device.rated_power"],"7.5");
     assert_eq!(prj.devices["-K2"].values["device.exclude_from_bom"],"true");
     assert!(prj.devices["-K2"].values["device.material_owner"].is_empty());
@@ -357,14 +357,14 @@ fn pasting_a_device_keeps_the_articles_of_an_existing_one_and_fills_an_empty_one
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![part("WDU2.5")],..Default::default()});
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![part("PT2.5")],..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("PT2.5")]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("PT2.5")]));
     clip.symbols[0].values.insert("function.part_number".into(),"WDU2.5".into());
     paste(&mut prj,0,&clip,p(100.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("PT2.5"),part("WDU2.5")],"a selected article stays resolvable");
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("PT2.5"),part("WDU2.5")]),"a selected article stays resolvable");
     clip.symbols[0].values.clear();
     prj.devices.get_mut("-X1").unwrap().parts.clear();
     paste(&mut prj,0,&clip,p(120.,40.));
-    assert_eq!(prj.devices["-X1"].parts,[part("WDU2.5")]);
+    assert_eq!(PartRef::materials(&prj.devices["-X1"].parts),PartRef::materials(&[part("WDU2.5")]));
 }
 
 #[test]

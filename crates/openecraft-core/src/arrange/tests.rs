@@ -78,7 +78,7 @@ fn multiple_copies_keep_the_parts() {
     prj.devices.insert(tag, DeviceData { parts: parts.clone(), ..Default::default() });
     let ids = multiple_copy(&mut prj, 0, &first, 2, p(0.0, 40.0));
     for s in prj.pages[0].symbols.iter().filter(|s| ids.contains(&s.id)) {
-        assert_eq!(prj.devices.get(&s.tag).map(|d| &d.parts), Some(&parts), "{}", s.tag);
+        assert_eq!(prj.devices.get(&s.tag).map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)), "{}", s.tag);
     }
 }
 
@@ -95,7 +95,7 @@ fn multiple_copies_of_a_contact_bring_no_parts() {
         assert_ne!(s.tag, "-K1");
         assert!(prj.devices.get(&s.tag).is_none_or(|d| d.parts.is_empty()), "{}", s.tag);
     }
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
 #[test]

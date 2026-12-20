@@ -45,6 +45,7 @@ impl Project {
         ids.extend(f.bonds.iter().map(|x| x.id).chain(f.accessories.iter().map(|x| x.id)));
         ids.extend(self.model_options.ids());
         ids.extend(self.names.values());
+        ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
         ids
     }
@@ -114,13 +115,14 @@ impl Project {
 
     /// Gives the part references without an id, or with one another row has, an id and a role
     /// ([`crate::model::part_refs::settle`], roadmap 2.22).
-    fn settle_part_refs(&mut self) {
+    pub fn settle_part_refs(&mut self) {
         if crate::model::part_refs::settled(self.devices.values()) {
             return;
         }
         let mut devices = std::mem::take(&mut self.devices);
         let parts = std::mem::take(&mut self.parts);
-        let find = |n: &str| parts.iter().chain(crate::parts::catalog()).find(|p| p.number == n);
+        // The parts of the project: an assigned part is copied into it (`parts::ensure_in_project`).
+        let find = |n: &str| parts.iter().find(|p| p.number == n);
         crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
         self.parts = parts;
         self.devices = devices;

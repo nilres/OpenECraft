@@ -1109,7 +1109,7 @@ impl App {
                     }
                 });
                 if let Some(i) = remove {
-                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), index: i, number: data.parts[i].number.clone() });
+                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), id: data.parts[i].id });
                 }
                 if let Some(n) = show_part {
                     self.parts_ui.show_part(&n, true);

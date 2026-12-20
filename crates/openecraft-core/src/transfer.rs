@@ -400,7 +400,9 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
             parts.extend(d.parts.iter().map(|p| p.number.clone()));
-            to.devices.insert(t.clone(), d.clone());
+            let mut d = d.clone();
+            crate::model::part_refs::renew(&mut d.parts, &mut || to.new_id());
+            to.devices.insert(t.clone(), d);
         }
         if let Some(s) = stage.strips.get(t) {
             to.strips.insert(t.clone(), s.clone());

@@ -98,3 +98,32 @@ fn a_project_with_part_references_is_written_in_the_newest_format() {
     prj.devices.entry("-K1".into()).or_default().parts = vec![row("K")];
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
 }
+
+#[test]
+fn a_legacy_part_gets_its_id_in_one_normalize_and_a_second_takes_no_id() {
+    let mut prj = project();
+    prj.devices.entry("-K1".into()).or_default().part = "K".into();
+    prj.normalize();
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!((rows.len(), rows[0].role), (1, PartRole::Main));
+    assert!(rows[0].id != 0 && prj.device_ids_current());
+    let next = prj.next_id;
+    prj.normalize();
+    assert_eq!((prj.next_id, &prj.devices["-K1"].parts), (next, &rows), "normalizing again changes nothing");
+}
+
+#[test]
+fn a_copy_gets_new_ids_and_the_original_keeps_its_own() {
+    let mut prj = project();
+    prj.devices.entry("-K5".into()).or_default().parts = vec![row("K"), row("AUX")];
+    prj.sync_device_ids();
+    let original = prj.devices["-K5"].parts.clone();
+    // The copy sorts before the original: it must not take the original's ids.
+    let mut copy = original.clone();
+    renew(&mut copy, &mut || prj.new_id());
+    prj.devices.entry("-K0".into()).or_default().parts = copy;
+    prj.sync_device_ids();
+    assert_eq!(prj.devices["-K5"].parts, original);
+    let copy = &prj.devices["-K0"].parts;
+    assert!(copy[0].id != original[0].id && copy[1].accessory_of == copy[0].id);
+}

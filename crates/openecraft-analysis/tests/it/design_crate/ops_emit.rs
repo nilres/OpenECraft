@@ -16,7 +16,8 @@ use std::collections::HashMap;
 use openecraft_core::model::ops::Clip;
 use openecraft_core::ops::emit::{delete_ops, emit, move_ops, paste_ops, place_symbol_ops, rotate_ops};
 // uses of the module
-use openecraft_core::ops::*;
+use openecraft_core::ops::*;
+
 use openecraft_core::engine::{copy_objects, diff, page_ops, Op};
 use openecraft_core::engine::TypedOp;
 use openecraft_core::geom::p;
@@ -127,7 +128,7 @@ fn pasted_parts_are_undone_exactly() {
     let (_, ops) = paste_ops(&before, 0, &clip, p(300.0, 40.0)).unwrap();
     let mut done = before.clone();
     run(&mut done, &ops);
-    assert_eq!(done.devices.get("-F1").map(|d| &d.parts), Some(&parts));
+    assert_eq!(done.devices.get("-F1").map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
     assert!(done.parts.iter().any(|p| p.number == "X.1"));
     ops.iter().rev().for_each(|o| o.inverse().apply(&mut done).unwrap());
     assert_eq!(done, before);

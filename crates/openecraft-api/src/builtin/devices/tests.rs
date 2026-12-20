@@ -86,6 +86,8 @@ fn part_references_have_ids_and_roles_and_are_replaced_and_removed_by_id() {
     prj.parts.push(parts::Part { number: "T.K1".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
     prj.parts.push(parts::Part { number: "T.K2".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
     prj.parts.push(parts::Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into(), "T.K2".into()], ..Default::default() });
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "no".into(), tag: "-K1".into(), ..Default::default() });
     let mut s = with_project(prj);
     let main = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap()["part"].clone();
     let aux = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap()["part"].clone();

@@ -4134,6 +4134,8 @@ impl Project {
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
+                // After the migration: its rows get their ids and roles too (roadmap 2.22).
+                self.settle_part_refs();
                 self.refresh_rail_mounts();
             });
             if self.pages.is_empty() {

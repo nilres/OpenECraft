@@ -180,6 +180,8 @@ pub const EXAMPLES: [Example; 19] = [
 /// The project with the hidden ids of its devices.
 fn synced(mut prj: Project) -> Project {
     prj.sync_device_ids();
+    // In the format it is written in: part references need the newest (roadmap 2.22).
+    prj.format = prj.format.max(prj.file_format());
     prj
 }
 
