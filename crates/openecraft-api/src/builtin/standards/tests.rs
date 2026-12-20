@@ -221,3 +221,13 @@ fn generals_master_library_is_set_and_taken_back() {
     run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
     assert!(s.project().unwrap().standards.masters.is_empty());
 }
+
+#[test]
+fn setting_the_master_library_is_a_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    assert!(crate::builtin::TYPED.contains(&"set_library_master") && p.command("set_library_master").unwrap().ctx.is_some());
+    let set = step(&p, &prj, "set_library_master", json!({ "folder": "//share/company/library" }), true, &[]);
+    assert_eq!(set.standards.master(GENERAL), Some("//share/company/library"));
+    step(&p, &set, "set_library_master", json!({ "folder": "" }), true, &[]);
+}
