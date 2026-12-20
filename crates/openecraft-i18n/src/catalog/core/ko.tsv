@@ -496,6 +496,7 @@ Device list	장치 목록
 Device marker	장치 마커
 Device model {}: the symbols or the paths are missing	장치 모델 {}: 심볼 또는 경로가 없습니다
 Device tag {} must not contain blanks or the separators ; | , :	장치 태그 {}에는 공백이나 구분 기호 ; | , : 를 사용할 수 없습니다
+Device tag {} must not contain the reserved character {}	장치 태그 {}에는 예약 문자 {}를 사용할 수 없습니다
 Device tag {} must start with -, =, + or #	장치 태그 {}은(는) -, =, + 또는 #(으)로 시작해야 합니다
 Device {} already exists	장치 {}이(가) 이미 있습니다
 Device {} does not exist	장치 {}이(가) 없습니다
@@ -2004,6 +2005,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	구조 식별자 {}에 페이지 측면의 기호 {}가 포함되어 있습니다: 이를 포함한 페이지 식별자는 모호합니다
 Structure identifier {} is not defined in the structure management	구조 식별자 {}이(가) 구조 관리에 정의되어 있지 않습니다
 Structure identifier {} must not contain blanks or the signs = + - & # / :	구조 식별자 {}에는 공백이나 기호 = + - & # / :를 사용할 수 없습니다
+Structure identifier {} must not contain the reserved character {}	구조 식별자 {}에는 예약 문자 {}를 사용할 수 없습니다
 Structure identifiers	구조 식별자
 Structure overview	구조 개요
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009년판 하위 클래스: -KF1 릴레이, -QA1 접촉기, -SF1 푸시 버튼

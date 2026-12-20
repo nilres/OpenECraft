@@ -1040,7 +1040,6 @@ File {}	文件 {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	其他系统的文件 (CSV, JSON, KiCad, FreeCAD)
 Fill	填充
 Filled	已填充
-Filter connections…	筛选连接…
 Filter…	筛选…
 Find	查找
 Find a command	查找命令
@@ -2308,8 +2307,10 @@ Reopen last project	重新打开上一个项目
 Repair {} findings	修复 {} 个问题
 Replace	替换
 Replace all	全部替换
+Replace part…	替换部件…
 Replace text	替换文本
 Replace with	替换为
+Replace {}	替换 {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	已被项目服务器上的版本替换：{}。你的版本保留在项目服务器窗格中。
 Replaced when the configurator generates again; switch off to keep the page	配置器再次生成时将被替换；关闭此选项可保留该页
 Replaced while you held no lock	在你没有锁定时被替换

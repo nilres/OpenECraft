@@ -173,6 +173,8 @@ fn with_document() -> Project {
 fn with_standards() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
     prj.standards.order = vec!["iec".into()];

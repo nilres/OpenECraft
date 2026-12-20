@@ -8,6 +8,8 @@ Pages, appareils et leur structure, renvois en direct, outils d'édition, naviga
 
 Pages de schéma multifilaires (A3, 10 colonnes / 6 lignes, cartouche),
 page de garde et pages de rapport générées. Navigateur de pages avec réorganisation.
+Un cadre dessiné librement peut définir ses propres zones de chemin (colonnes et lignes de
+largeur quelconque) ; ses textes, les renvois et les numéros de chemin les suivent.
 
 ## Conception orientée appareil
 

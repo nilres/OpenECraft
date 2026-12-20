@@ -162,6 +162,7 @@ Add task area	Lisää tehtäväalue
 Add the facing cutout in {}	Lisää vastakkainen aukko kohteeseen {}
 Add the missing ones	Lisää puuttuvat
 Add to device	Lisää laitteeseen
+Add to the device's parts	Lisää laitteen osiin
 Add to the pre-planning	Lisää esisuunnitteluun
 Add user	Lisää käyttäjä
 Add view	Lisää näkymä
@@ -1076,7 +1077,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Muiden järjestelmien tiedost
 Fill	Täytä
 Filled	Täytetty
 Filled arrow	Täytetty nuoli
-Filter connections…	Suodata yhteyksiä…
 Filter…	Suodatin…
 Find	Etsi
 Find a command	Etsi komento
@@ -2396,8 +2396,10 @@ Reopen last project	Avaa viimeisin projekti uudelleen
 Repair {} findings	Korjaa {} havaintoa
 Replace	Korvaa
 Replace all	Korvaa kaikki
+Replace part…	Korvaa osa…
 Replace text	Korvaa teksti
 Replace with	Korvaa tekstillä
+Replace {}	Korvaa {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Korvattu projektipalvelimen versiolla: {}. Versiosi säilyy Projektipalvelin-ruudussa.
 Replaced when the configurator generates again; switch off to keep the page	Korvataan, kun konfiguraattori luo uudelleen; poista käytöstä säilyttääksesi sivun
 Replaced while you held no lock	Korvattu, kun sinulla ei ollut lukitusta
@@ -2625,6 +2627,7 @@ Select a file to import it	Valitse tuotava tiedosto
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Valitse toimintomäärittely. Projektin määrittelyjä (lihavoitu) voi muuttaa, ja ne tallennetaan ominaisuuskirjastoihin.
 Select a macro.	Valitse makro.
 Select a part. Double click adds it to the device.	Valitse osa. Kaksoisnapsautus lisää sen laitteeseen.
+Select a part. Double click puts it in place of {}.	Valitse osa. Kaksoisnapsautus vaihtaa sen osan {} tilalle.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Valitse sijoitteluskeema. Skeema sijoittaa ominaisuuksia symbolien viereen; sitä käyttävät symbolit päivittyvät, kun skeema muuttuu.
 Select a project in the list	Valitse projekti luettelosta
 Select a report block.	Valitse raporttilohko.

@@ -239,6 +239,8 @@ fn empty_data_has_no_files() {
 fn without_points() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     prj.format = prj.file_format();
     prj
 }

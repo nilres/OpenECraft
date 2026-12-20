@@ -149,7 +149,7 @@ impl App {
                 egui::ScrollArea::vertical().id_salt("review_tab").auto_shrink([false, false]).show(ui, |ui| self.review_tab(ui));
             }
             LeftTab::Connections => self.connections_tab(ui),
-            LeftTab::Cables => self.cables_tab(ui),
+            LeftTab::Cables => self.cables_tab(ui, idx),
             LeftTab::Layers => self.layers_tab(ui),
             LeftTab::Check => self.check_tab(ui),
             LeftTab::Unplaced => self.unplaced_tab(ui),

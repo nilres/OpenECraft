@@ -162,6 +162,7 @@ Add task area	Lägg till synuppgiftsområde
 Add the facing cutout in {}	Lägg till motstående urtag i {}
 Add the missing ones	Lägg till de som saknas
 Add to device	Lägg till i apparat
+Add to the device's parts	Lägg till i apparatens artiklar
 Add to the pre-planning	Lägg till i förprojekteringen
 Add user	Lägg till användare
 Add view	Lägg till vy
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer från andra system (CSV
 Fill	Fyll
 Filled	Fylld
 Filled arrow	Fylld pil
-Filter connections…	Filtrera förbindelser…
 Filter…	Filtrera…
 Find	Sök
 Find a command	Sök ett kommando
@@ -2373,8 +2373,10 @@ Reopen last project	Öppna senaste projektet igen
 Repair {} findings	Reparera {} avvikelser
 Replace	Ersätt
 Replace all	Ersätt alla
+Replace part…	Ersätt artikel…
 Replace text	Ersätt text
 Replace with	Ersätt med
+Replace {}	Ersätt {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Ersatt av versionen på projektservern: {}. Din version sparas i fönstret Projektserver.
 Replaced when the configurator generates again; switch off to keep the page	Ersätts när konfiguratorn genererar igen; stäng av för att behålla sidan
 Replaced while you held no lock	Ersatt medan du inte hade något lås
@@ -2601,6 +2603,7 @@ Select a file to import it	Välj en fil för att importera den
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Välj en funktionsdefinition. Projektdefinitioner (fetstil) kan ändras och sparas i egenskapsbibliotek.
 Select a macro.	Välj ett makro.
 Select a part. Double click adds it to the device.	Välj en artikel. Dubbelklick lägger till den i apparaten.
+Select a part. Double click puts it in place of {}.	Välj en artikel. Dubbelklick sätter den i stället för {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Välj ett placeringsschema. Ett schema placerar egenskaper bredvid symboler; symboler som använder det uppdateras när det ändras.
 Select a project in the list	Välj ett projekt i listan
 Select a report block.	Välj ett rapportblock.

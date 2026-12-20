@@ -240,6 +240,7 @@ Files	Filer
 Fill level	Fyllnadsgrad
 Filter	Filter
 Filter circuits…	Filtrera kretsar…
+Filter connections…	Filtrera förbindelser…
 Filter devices…	Filtrera apparater…
 First fault current Id (A)	Felström vid första fel Id (A)
 Fit	Anpassa
@@ -425,6 +426,7 @@ Never	Aldrig
 New group	Ny grupp
 New installation	Ny installation
 New name	Nytt namn
+New part number	Nytt artikelnummer
 Next	Nästa
 Next inspection	Nästa besiktning
 Next page	Nästa sida

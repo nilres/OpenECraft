@@ -4,6 +4,7 @@
     "name": "JinkoSolar",
     "manufacturer": "JinkoSolar",
     "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of JinkoSolar",
     "description": "PV modules Tiger Neo N-type 54HL4-B all black (108 half-cut N-type cells, 1722 x 1134 x 30 mm) for roofs. Electrical values at STC from the manufacturer's data sheet JKM405-420N-54HL4-B; check against the current manufacturer data before ordering.",
     "links": [
       {
