@@ -687,6 +687,7 @@ lo nombra en su respuesta (`"code"`, véase [plugins](plugins.md#protocolo)).
 | `out_of_range` | 14 | un valor fuera de su rango |
 | `needs_upgrade` | 15 | el archivo o el plugin se escribió para una versión más reciente |
 | `cancelled` | 16 | detenido antes de terminar: un plugin que no respondió a tiempo, una petición que el usuario del editor detuvo |
+| `conflict` | 17 | el cambio produce un mensaje de un tipo que el esquema de comprobación fija en impedir errores (`set_message_type`) |
 
 `OPENECRAFT_LOG` nombra un archivo de registro de la línea de comandos y del servidor MCP:
 recibe el nombre y el código de cada comando fallido y los pánicos (también los debug

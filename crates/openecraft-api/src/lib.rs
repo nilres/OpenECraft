@@ -12,6 +12,7 @@ pub mod builtin;
 pub mod external;
 mod host;
 pub mod output;
+pub mod prevent;
 
 /// Typed parameters of commands (`openecraft_core::params`).
 pub mod params {

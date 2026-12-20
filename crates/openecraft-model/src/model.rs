@@ -4143,6 +4143,7 @@ impl Project {
                 // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
                 let ids = self.library_ids.get("check_scheme").cloned().unwrap_or_default();
                 self.check_settings.resolve_ids(|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id("check_scheme", name)));
+                self.check_settings.schemes.iter_mut().for_each(crate::model::checks::CheckScheme::fold_none);
                 // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
                 let cs = &mut self.check_settings;
                 for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {

@@ -696,6 +696,7 @@ plugin le nomme dans sa réponse (`"code"`, voir [plugins](plugins.md#protocole)
 | `out_of_range` | 14 | une valeur hors de sa plage |
 | `needs_upgrade` | 15 | le fichier ou le plugin a été écrit pour une version plus récente |
 | `cancelled` | 16 | arrêté avant d'être terminé : un plugin qui n'a pas répondu à temps, une requête que l'utilisateur de l'éditeur a arrêtée |
+| `conflict` | 17 | la modification produit un message d'un type que le schéma de vérification règle sur empêcher les erreurs (`set_message_type`) |
 
 `OPENECRAFT_LOG` nomme un fichier journal de la ligne de commande et du serveur MCP : il
 reçoit le nom et le code de chaque commande échouée et les paniques (aussi les debug

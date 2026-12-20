@@ -416,6 +416,9 @@ pub struct Session {
     checks_offered: bool,
     /// The worker refused a job of this project (it has other checks): its checks run here.
     checks_refused: bool,
+    /// The checks of the plugins with a kind of message set to prevent errors (F15.2), taken at the last refresh: a commit
+    /// that makes a new message of such a kind is refused ([`openecraft_api::prevent::prevented`]).
+    prevent_checks: Vec<Check>,
     /// The history revision and language whose checks are to be sent to the worker
     /// ([`Session::check_request`]).
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
@@ -687,6 +690,7 @@ impl Session {
             checks_elsewhere: false,
             checks_offered: false,
             checks_refused: false,
+            prevent_checks: Vec::new(),
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
@@ -1845,7 +1849,8 @@ impl Session {
             kept
         };
         let placed = || touched.then(|| openecraft_core::placements::refused(self.history.committed(), &self.prj)).flatten();
-        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed) {
+        let prevented = || openecraft_api::prevent::prevented(&self.prevent_checks, self.history.committed(), &self.prj);
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command).or_else(placed).or_else(prevented) {
             self.drop_open();
             return Err(reason);
         }
@@ -2021,6 +2026,7 @@ impl Session {
     /// front end that holds the index while it draws (and puts it back afterwards)
     /// has the next `refresh` build it.
     pub fn refresh_analysis(&mut self, plugins: &Plugins) {
+        self.prevent_checks = openecraft_api::prevent::guarding(plugins.checks(), &self.prj).into_iter().cloned().collect();
         self.take_opened();
         self.take_routed();
         self.take_rebuilt(plugins);
