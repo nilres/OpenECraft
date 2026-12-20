@@ -169,7 +169,6 @@ Name of the workspace	Nazwa dla obszaru roboczego
 Names of the workspaces, separated by commas (default: all)	Nazwy obszarów roboczych, oddzielone przecinkami (domyślnie: wszystkie)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nowe konta czekają na zatwierdzenie przez administratora (true) lub logują się od razu (false)
 New file name (save as)	Nowa nazwa pliku (zapisz jako)
-New part number	Nowy numer artykułu
 No grant of {} found	Nie znaleziono przydziału dla {}
 No importer named {} (importers: {})	Brak importera o nazwie {} (importery: {})
 No importer reads {} (importers: {})	Żaden importer nie czyta {} (importery: {})
