@@ -626,7 +626,9 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
     let paths = paths::Paths::new(prj, open);
     let pos = crate::panel::positions(&prj.layout);
     let points = crate::model::connection::Index::all(prj);
+    let mut passed = HashMap::new();
     for net in open.nets.iter().filter(|n| !n.fluid) {
+        let values: HashMap<u64, crate::potentials::WireProps> = crate::potentials::net_values(prj, nl, net, &mut passed).into_iter().collect();
         let on = tees.on_net(prj, net);
         let traced = paths.trace(prj, open, net, &on);
         let sourced = if traced.is_none() && on.is_empty() { sourced_pairs(prj, net) } else { None };
@@ -667,9 +669,6 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             let scoped = route.filter(|r| !r.is_empty()).map(|wires| Net {wires:wires.clone(),..Default::default()});
             let physical = scoped.as_ref().unwrap_or(net);
             let wires = crate::wirenum::wires_of(prj, physical);
-            let props = crate::potentials::props_at(prj, nl, physical, pair);
-            let shown = if props.passed { props.potential } else { potential.clone() };
-            let (color,cross_section) = (props.color,props.cross_section);
             let at_pin = |p: PinRef| -> Option<String> {
                 let s = &prj.pages[p.page].symbols[p.sym];
                 let q = prj.symbol(&s.sym)?.pin_world(p.pin, s.pos, s.rot, s.mirror);
@@ -677,7 +676,11 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             };
             let core_wire=own.as_ref().map_or_else(||wires.iter().copied().find(|w|!w.cable.is_empty()),|v|v[i]).filter(|_|route.is_none_or(|r|!r.is_empty()));
             let (cable,core) = core_wire.map(|w| (w.cable.clone(),w.core.clone())).unwrap_or_default();
-            let color=core_wire.filter(|w|!w.color.is_empty()).map(|w|w.color.clone()).unwrap_or(color);
+            // The values of the wire the pair runs on (#1059): its own core, else the wire at an end, else the core of the connection.
+            let at_end = |p: &PinRef| p.world(prj).and_then(|q| wires.iter().copied().find(|w| physical.wires.contains(&(p.page, w.id)) && (w.a.same(q) || w.b.same(q) || w.contact_inside(q))));
+            let props = own.as_ref().and_then(|v| v[i]).or_else(|| pair.iter().find_map(at_end)).or(core_wire).and_then(|w| values.get(&w.id).cloned()).unwrap_or_else(|| crate::potentials::props_of(prj, nl, physical));
+            let shown = if props.passed { props.potential } else { potential.clone() };
+            let (color,cross_section) = (props.color,props.cross_section);
             let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
             let unit = part.unwrap_or(physical);
             let number = crate::wirenum::wire_number(prj, unit);
