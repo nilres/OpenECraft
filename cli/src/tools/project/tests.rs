@@ -569,3 +569,29 @@ fn a_project_from_before_iso_text_heights_names_the_command_that_takes_its_sizes
     assert!((size - 1.795).abs() < 1e-4, "{size}");
     assert!(openecraft_core::text_sizes::is_iso(s.project().unwrap()));
 }
+
+#[test]
+fn a_dry_run_batch_answers_with_the_changes_and_changes_nothing() {
+    let dir = temp_dir("project-dry-batch");
+    let mut s = session();
+    let manifest = dir.join("plant").join("plant.oecproj");
+    run(&mut s, "new_project", json!({ "demo": true, "path": manifest.to_str().unwrap() })).unwrap();
+    let page = s.project().unwrap().pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let (before, state, files) = (s.project().unwrap().clone(), s.state(), folder_bytes(&dir.join("plant")));
+    let steps = json!([
+        { "command": "add_text", "args": { "page": page, "x": 20, "y": 20, "text": "dry" } },
+        { "command": "set_page", "args": { "page": page, "description": "Dry run" } },
+    ]);
+    let out = run(&mut s, "batch", json!({ "steps": steps, "dry_run": true })).unwrap();
+    assert_eq!((out["dry_run"].clone(), out["steps"].clone()), (json!(true), json!(2)), "{out}");
+    assert!(*s.project().unwrap() == before, "the project stays");
+    assert_eq!(s.state(), state, "the history stays");
+    assert_eq!(folder_bytes(&dir.join("plant")), files, "the folder stays");
+    assert_eq!(run(&mut s, "project_info", json!({})).unwrap()["unsaved"], false);
+    let changes = out["changes"]["changes"].as_array().unwrap();
+    assert!(changes.iter().any(|c| c["kind"] == "added" && c["object"] == "Text"), "{out}");
+    assert!(changes.iter().any(|c| c["kind"] == "changed" && c["object"] == "Page" && c["new"] == "Dry run"), "{out}");
+    // The same steps without dry_run make exactly these changes.
+    run(&mut s, "batch", json!({ "steps": steps })).unwrap();
+    assert_eq!(openecraft_api::output::changes_json(&before, s.project().unwrap()), out["changes"]);
+}

@@ -64,6 +64,9 @@ A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinfüh
 A luminaire turns in steps of 90°	Eine Leuchte dreht sich in Schritten von 90°	Un luminaire tourne par pas de 90°	Una luminaria gira en pasos de 90°
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
+A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
+A page named {} already exists: {}	Eine Seite mit dem Namen {} existiert bereits: {}	Une page nommée {} existe déjà : {}	Ya existe una página llamada {}: {}
+A page needs a name	Eine Seite braucht einen Namen	Une page doit avoir un nom	Una página necesita un nombre
 A pair the current passes through joins connection point {} to itself	Ein Paar, durch das der Strom fließt, verbindet den Anschlusspunkt {} mit sich selbst	Une paire que le courant traverse relie le point de connexion {} à lui-même	Un par que atraviesa la corriente une el punto de conexión {} consigo mismo
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Ein Papierbereichs-Layout je Seite (AutoCAD 2004) statt der Seiten nebeneinander im Modellbereich	Une présentation de l'espace papier par page (AutoCAD 2004) au lieu des pages côte à côte dans l'espace objet	Una presentación del espacio papel por página (AutoCAD 2004) en lugar de las páginas una junto a otra en el espacio modelo
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
@@ -1787,6 +1790,9 @@ Page / column (3.4.1)	Seite / Spalte (3.4.1)	Page / colonne (3.4.1)	Página / co
 Page designation	Seitenkennzeichnung	Désignation de page	Designación de página
 Page designation (=A1+CAB1&EFS)	Seitenkennzeichnung (=A1+CAB1&EFS)	Désignation de page (=A1+CAB1&EFS)	Designación de página (=A1+CAB1&EFS)
 Page name	Seitenname	Nom de la page	Nombre de la página
+Page name {}: a subpage is missing after a period	Seitenname {}: Nach einem Punkt fehlt die Unterseite	Nom de page {} : la sous-page manque après un point	Nombre de página {}: falta la subpágina después de un punto
+Page name {}: no /, comma or semicolon, and no structure sign at its start	Seitenname {}: kein /, Komma oder Semikolon und kein Strukturkennzeichen am Anfang	Nom de page {} : pas de /, de virgule ni de point-virgule, et pas de signe de structure au début	Nombre de página {}: sin /, coma ni punto y coma, y sin signo de estructura al principio
+Page name {}: the page number is missing before the subpage	Seitenname {}: Vor der Unterseite fehlt die Seitennummer	Nom de page {} : le numéro de page manque devant la sous-page	Nombre de página {}: falta el número de página delante de la subpágina
 Page number	Seitennummer	Numéro de page	Número de página
 Page numbers used more than once	Mehrfach vergebene Seitennummern	Numéros de page utilisés plusieurs fois	Números de página usados más de una vez
 Page order	Seitenreihenfolge	Ordre des pages	Orden de páginas

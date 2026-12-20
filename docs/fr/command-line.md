@@ -42,7 +42,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   une seule étape d'annulation, et ce qui suit une modification (les pages de rapport qui suivent le
   projet, les fichiers d'un dossier de projet, dans l'éditeur l'analyse et le dessin) suit une fois,
   après la dernière commande. Si une commande échoue, tout le lot est annulé et l'erreur indique
-  l'étape, comptée à partir de 0.
+  l'étape, comptée à partir de 0. `--dry_run` ne modifie rien : les commandes s'exécutent sur une
+  copie, et la réponse ajoute `changes`, les modifications de chaque objet telles que
+  `compare_projects` les liste (ajouté, supprimé, modifié avec la propriété et ses ancienne et
+  nouvelle valeurs).
 - **Exécutions sans surveillance :** `run_script` exécute les mêmes étapes sur plusieurs projets
   l'un après l'autre : `--files "a.oec;b.oecproj"` ou `--folder <dossier>` (avec ses
   sous-dossiers) les choisit, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -51,7 +54,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   compris ; `{project}` dans une valeur est le nom du fichier du projet sans son extension
   (`"path": "out/{project}.pdf"`). Chaque projet est ouvert dans une session à lui, les étapes
   s'y exécutent et il est réécrit ; `--dry_run` n'écrit aucun projet (pas non plus un dossier de
-  projet) et refuse `save_project`. La réponse a un résultat par projet (`ok`, les réponses des
+  projet), refuse `save_project` et liste dans le résultat de chaque projet ce que les étapes
+  modifieraient (`changes`, comme pour `batch`). La réponse a un résultat par projet (`ok`, les réponses des
   étapes et, en cas d'échec, l'erreur, son `code` et le `step`, compté à partir de 0, `write`
   pour la réécriture du projet, ou aucun si le projet ne s'est pas ouvert) et son journal, que
   `--output <dossier>` écrit aussi en `<fichier de projet>.log`, sous son chemin dans
@@ -650,7 +654,7 @@ les outils du projet, ici et à son *Assistant IA* intégré, aussi `undo` et `r
 de l'agent dans l'historique de l'éditeur (jamais par-dessus une étape de l'utilisateur ou une
 modification encore ouverte), `assign_part` (articles du
 projet et du catalogue intégré), `table_get`, `project_info`, `set_project_info` et
-`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
+`add_title_block_image` et `batch`, une étape d'annulation de l'agent qui attend que ses commandes soient autorisées (avec `dry_run`, il ne modifie rien, ne demande aucune autorisation et répond avec les modifications que les commandes apporteraient) ; il ne lit et n'écrit aucun fichier pour l'agent. Il pilote aussi
 l'éditeur : `open_page` ouvre une page par nom, par appareil (la page de sa fonction principale)
 ou par position, `close_page` ferme l'onglet d'une page (par défaut la page affichée ; `others` ferme
 plutôt tous les autres onglets, le dernier onglet reste ouvert), `save_project` enregistre le projet
