@@ -42,6 +42,7 @@ pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
 pub mod jumper_links;
+pub mod part_refs;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -64,6 +65,7 @@ pub mod released;
 pub mod protection;
 pub mod compare;
 pub mod connection;
+pub mod line;
 pub mod properties;
 pub mod prop_value;
 pub mod prop_rows;
@@ -120,27 +122,30 @@ pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
 pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
-/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// The newest file format this version reads and writes: 2026.12.20 (0.1.7, the counted format 11
+/// of its development builds named after the release) holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), and planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
-/// accepted messages as open again, drop the couplings of plugs and sort strips by designation, so
+/// accepted messages as open again, drop the couplings of plugs, sort strips by designation and
+/// drop the IDs of planned devices and their links to the devices they were refined into, so
 /// they refuse the file. Settings of device tags of their own
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 ///
-/// The one place that names the format of the unreleased work: 11, the last counted format,
-/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
-/// `docs/releasing.md`); a format raised after that release is named after the date of the
-/// change that raises it until its own release renames it. Development builds thus write a
-/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
+/// The one place that names the format of the unreleased work: the format of the last release
+/// until a change needs a new one, which is named after the date of that change until its own
+/// release renames it after the release's date (`docs/releasing.md`). Development builds thus
+/// write a format every later release reads (as older, upgraded with a backup) and no earlier
+/// one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -1507,6 +1512,11 @@ impl Default for Page {
 }
 
 impl Page {
+    /// The own text of a property of the page ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     /// Its content can be changed: a schematic, overview or graphics page that is
     /// not released. Report, cover and mounting pages are generated.
     pub fn is_editable(&self) -> bool {
@@ -1813,6 +1823,11 @@ impl SymbolInst {
         self.values.get("function.cable").is_some_and(|v| *v == self.tag)
     }
 
+    /// The own text of a property of the symbol ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     /// The key of the symbol this one places, without its scale factor
     /// ([`crate::symlib::scaled_key`]).
     pub fn library_key(&self) -> &str {
@@ -1841,8 +1856,8 @@ impl SymbolInst {
 
     /// A cable marker follows its inventory; other explicit part references never fall back.
     pub fn selected_part_number<'a>(&self, prj: &'a Project) -> Option<&'a str> {
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(number) = prj.function_of(self).values.get("function.part_number") {
             if let Some(device) = prj.devices.get(&self.tag) {
@@ -1855,8 +1870,8 @@ impl SymbolInst {
 
     pub fn assigned_part_number<'a>(&self, prj: &'a Project, index: usize) -> Option<&'a str> {
         let index = index.checked_sub(1)?;
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(device) = prj.devices.get(&self.tag) {
             return device.parts.get(index).map(|part| part.number.as_str());
@@ -2418,12 +2433,23 @@ pub struct Cable {
     /// Cable property values.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub values: properties::Values,
+    /// The cores that carry data, by id (roadmap 2.29, [`line::Core`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub core_rows: Vec<line::Core>,
+    /// The shields of the cable as rows ([`line::Shield`]).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub shields: Vec<line::Shield>,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
     pub extra: extra::Extra,
 }
 
 impl Cable {
+    /// The own text of a property of the cable ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     pub fn core_list(&self) -> Vec<String> {
         self.cores.split_whitespace().map(String::from).collect()
     }
@@ -4002,10 +4028,16 @@ impl Project {
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
     /// stands for none), that of every other client at 0.
     pub fn new_id(&mut self) -> u64 {
-        self.next_id = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
-        let id = crate::objectid::make(self.client, self.next_id);
-        self.next_id += 1;
+        let (id, next) = self.peek_id();
+        self.next_id = next;
         id
+    }
+
+    /// The ID [`Project::new_id`] gives next and the counter after it, for an edit that
+    /// builds its ops from the project without changing it.
+    pub fn peek_id(&self) -> (u64, u64) {
+        let n = self.next_id.max(self.id_floor.0).max(self.id_floor.1.floor(self.client)).max(u64::from(self.client == 0));
+        (crate::objectid::make(self.client, n), n + 1)
     }
 
     /// In a project template, a text holding a placeholder `{NAME}` of its parameters
@@ -4071,7 +4103,8 @@ impl Project {
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
     /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
-    /// jumpers as links ([`StripData::links`]) or settings of device tags of its own (formats of the format language),
+    /// jumpers as links ([`StripData::links`]), refined planned devices ([`preplanning::Preplanning::newest_format`])
+    /// or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
@@ -4091,8 +4124,18 @@ impl Project {
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
+        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
+        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
         let linked = self.strips.values().any(|d| !d.links.is_empty());
-        if tags || linked || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
+        let refined = self.preplanning.newest_format();
+        // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
+        let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
+        // The builds before read no rows of built-in properties and would show their values empty (#1211).
+        let builtin_rows = self.property_rows.any_prop(|p| p.0 < 1 << 16);
+        if tags || linked || buses || refined || part_refs || variants || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4160,8 +4203,11 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
+                self.upgrade_bus_ids();
                 let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
                 self.property_db.assign_ids_above(self.client, floor);
+                // Values of files before format 4, and of built-in quantities before #1211, become rows.
+                self.move_values_to_rows();
             });
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));
@@ -4171,6 +4217,8 @@ impl Project {
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
+                // After the migration: its rows get their ids and roles too (roadmap 2.22).
+                self.settle_part_refs();
                 self.refresh_rail_mounts();
             });
             if self.pages.is_empty() {
@@ -4190,6 +4238,29 @@ impl Project {
             pg.bind_points();
             pg.symbols.iter_mut().for_each(migrate);
         }
+    }
+
+    /// Gives the bus systems of older files their hidden IDs and resolves the names that stations
+    /// and connections refer to them by (roadmap 2.30 PR 1); a baseline takes the IDs of the
+    /// bus systems of the same name here, so that it still equals what it was taken of.
+    fn upgrade_bus_ids(&mut self) {
+        for i in 0..self.plc.networks.len() {
+            if self.plc.networks[i].id == 0 {
+                self.plc.networks[i].id = self.new_id();
+            }
+        }
+        let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+        self.plc.resolve_bus_names(|name| ids.get(name).copied());
+        let mut baselines = std::mem::take(&mut self.baselines);
+        for b in baselines.iter_mut().filter(|b| b.project.0.plc.networks.iter().any(|n| n.id == 0)) {
+            let hw = &mut std::sync::Arc::make_mut(&mut b.project.0).plc;
+            for n in hw.networks.iter_mut().filter(|n| n.id == 0) {
+                n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            let own: BTreeMap<String, u64> = hw.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
+            hw.resolve_bus_names(|name| own.get(name).copied());
+        }
+        self.baselines = baselines;
     }
 
     /// Turns the orders by designation of strips and plugs in older files into keys on their
@@ -4404,7 +4475,7 @@ impl Project {
             } else {
                 legacy
             };
-            dev.parts.push(PartRef { number, count: 1, total:false });
+            dev.parts.push(PartRef { number, count: 1, total:false, ..Default::default() });
         }
         for (old, new) in remapped {
             self.parts.retain(|p| p.number != old);

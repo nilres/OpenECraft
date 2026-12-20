@@ -169,7 +169,6 @@ Name of the workspace	Имя рабочего пространства
 Names of the workspaces, separated by commas (default: all)	Имена рабочих пространств через запятую (по умолчанию: все)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Новые учётные записи ждут одобрения администратора (true) или входят сразу (false)
 New file name (save as)	Новое имя файла (сохранить как)
-New part number	Новый номер изделия
 No grant of {} found	Назначение для {} не найдено
 No importer named {} (importers: {})	Нет импортёра с именем {} (импортёры: {})
 No importer reads {} (importers: {})	Ни один импортёр не читает {} (импортёры: {})

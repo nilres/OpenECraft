@@ -339,3 +339,46 @@ fn the_baselines_of_an_older_file_become_revisions() {
     assert_eq!(crate::revision::next_name(&back), "B");
     assert!(!back.to_json().contains("\"baselines\""));
 }
+
+#[test]
+fn a_cable_taken_with_its_page_carries_the_connection_of_its_renumbered_symbols() {
+    use crate::model::connection::ConnectionKey;
+    use crate::model::{Cable, SymbolInst};
+    let mut cur = Project::default();
+    let used = cur.pages[0].id;
+    let mut other = Project::default();
+    // Symbols whose ids the current project uses or will give.
+    let mut page = Page::new(used + 500, "2", "", crate::model::PageKind::Schematic);
+    for id in [used, used + 501] {
+        page.symbols.push(SymbolInst { id, tag: "-K1".into(), ..Default::default() });
+    }
+    other.pages.push(page);
+    let mut cable = Cable { id: used + 502, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() };
+    cable.core_row_mut("1", || used + 503).unwrap().connection = Some(ConnectionKey::new((used, 0), (used + 501, 1)));
+    other.cables.push(cable);
+    take_all(&mut cur, &other, &[Item::Cable(used + 502), Item::Page(used + 500)]);
+    let ids: Vec<u64> = cur.pages[1].symbols.iter().map(|s| s.id).collect();
+    assert_ne!(ids[0], used);
+    assert_eq!(cur.cable("-W1").and_then(|c| c.core_row("1")).and_then(|r| r.connection), Some(ConnectionKey::new((ids[0], 0), (ids[1], 1))));
+}
+
+#[test]
+fn the_plc_hardware_of_another_project_is_compared_and_taken_by_the_names_of_its_bus_systems() {
+    use crate::model::plc_hw::{BusSystem, Station};
+    let mut from = Project::default();
+    from.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
+    from.plc.stations.push(Station { name: "CPU".into(), bus: 7, ..Default::default() });
+    let mut to = Project { next_id: 20, ..Default::default() };
+    to.plc.networks.push(BusSystem { id: 30, name: "PN1".into(), ..Default::default() });
+    to.plc.stations.push(Station { name: "CPU".into(), bus: 30, ..Default::default() });
+    assert!(Section::PlcHardware.same(&from, &to), "only the IDs differ");
+    from.plc.networks.push(BusSystem { id: 8, name: "PN2".into(), ..Default::default() });
+    from.plc.stations.push(Station { name: "ET".into(), bus: 8, ..Default::default() });
+    assert!(!Section::PlcHardware.same(&from, &to));
+    Section::PlcHardware.take(&mut to, &from);
+    assert!(Section::PlcHardware.same(&from, &to));
+    assert_eq!(to.plc.bus_id("PN1"), 30, "a bus system of `to` keeps its ID");
+    let pn2 = to.plc.bus_id("PN2");
+    assert!(![0, 7, 8, 30].contains(&pn2), "a new one gets an ID of `to`: {pn2}");
+    assert_eq!((to.plc.station("CPU").unwrap().bus, to.plc.station("ET").unwrap().bus), (30, pn2));
+}

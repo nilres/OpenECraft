@@ -9,8 +9,6 @@ A copper bar needs at least one segment	En kobberskinne skal have mindst ét afs
 A mounting plane cannot be parallel to {}	Et monteringsplan kan ikke være parallelt med {}
 A new formula {} needs its formula	En ny formel {} skal have sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidetype skal have den indbyggede type, den bygger på: {}
-A page named {} already exists	Der findes allerede en side med navnet {}
-A page needs a name	En side skal have et navn
 A page type key is lower case letters, digits and _: {}	En sidetypenøgle består af små bogstaver, cifre og _: {}
 A page type that connects automatically must be analysed	En sidetype, der forbinder automatisk, skal analyseres
 A report definition named {} exists already	Der findes allerede en rapportdefinition med navnet {}
@@ -89,6 +87,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Tildeler en funktionsdefinition til et placeret symbol (betegnelser og skema overtages)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tildeler en artikel til en enhed (fra projektet, det indbyggede katalog eller artikelserveren)
 Asynchronous motors add to the short-circuit current	Asynkronmotorer bidrager til kortslutningsstrømmen
+Author (default: the signer of the project)	Forfatter (standard: projektets underskriver)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatisk hardwarekonfiguration: stationer for CPU'er og buskoblere, bussystemer, kort til stationer, slots, startadresser, punktadresser, IP-adresser og en linjetopologi
 AutomationML content	AutomationML-indhold
 Back to the default rules first	Nulstil først til standardreglerne
@@ -120,6 +119,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Indbygget rapport, f.eks. device_list
 Bus system name	Bussystemets navn
 Bus system name, e.g. PN/IE_1	Bussystemets navn, f.eks. PN/IE_1
+Bus system {} exists already	Bussystemet {} findes allerede
 Busbar machine program (CSV)	Program til skinnebearbejdningsmaskine (CSV)
 CNC operations	CNC-operationer
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programmer til bore-, fræse- og stansemaskiner, bukning af kobberskinner, kapslingskonfigurator, overdragelse til produktionen og tilbagemelding fra produktionen
@@ -159,7 +159,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Ændrer egenskaberne for en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ændrer system, størrelse og komponenter for en kapsling (sokkel, sammenbyggede sider, flangeplade); forankrede elementer følger med
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollér kun de meddelelser, der er accepteret som kontrolleret: de, der stadig findes, bliver, de andre vises som løst
-Check scheme for this run only: a check scheme file, or its JSON	Kontrolskema kun for denne kørsel: en kontrolskemafil eller dens JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrolskema kun for denne kørsel: et af projektets efter navn eller ID, en kontrolskemafil eller dens JSON
 Check the entire project whatever the scope says	Kontrollér hele projektet uanset omfanget
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Kontrollerer tavlelayoutet: kollisioner, afstande (montering, ventilation, EMC), serviceområde, højder over gulvet, kollisionsklasser, temperaturer og producerbarhed
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Kontrollerer projektet (fejl, advarsler, tip) eller en del af det: sider, en strukturknude, en enhed eller objekter
@@ -564,6 +564,7 @@ Its name	Dets navn
 Jumper number	Bronummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Gemmer hele projektet som et kontrolpunkt: vist og sammenlignet med revisionerne, uden at frigive en, låse sider eller optage et revisionsindeks; med discard fjernes kontrolpunktet med det navn. Viser kontrolpunkterne
 Key figures of the project and a list of its device tags	Projektets nøgletal og en liste over dets enhedsmærkninger
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
 Key of a project symbol (list_symbols)	Nøgle for et projektsymbol (list_symbols)
@@ -785,6 +786,7 @@ Name of the assembly	Samlingens navn
 Name of the bar, e.g. L1 -Q1	Skinnens navn, f.eks. L1 -Q1
 Name of the block	Blokkens navn
 Name of the check	Kontrollens navn
+Name of the checkpoint	Kontrolpunktets navn
 Name of the customer rule set to remove	Navn på det kunderegelsæt, der skal fjernes
 Name of the file with its extension (.ldt or .ies)	Filens navn med dens endelse (.ldt eller .ies)
 Name of the frame	Rammens navn
@@ -833,6 +835,7 @@ No air-termination rod {} on building {}	Ingen fangstang {} på bygning {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Ingen indbygget kontrol hedder {}: indstillingen gælder en kontrol i et plugin med det navn (list_checks)
 No built-in page type {}	Ingen indbygget sidetype {}
 No bus system {}	Intet bussystem {}
+No checkpoint {}	Intet kontrolpunkt {}
 No connection class {}	Ingen forbindelsesklasse {}
 No connection point {} on this page	Intet tilslutningspunkt {} på denne side
 No connection symbol with id {}	Intet forbindelsessymbol med id {}
@@ -1015,6 +1018,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Folk krydser rummet uden en afmærket vej: dets gulv skal bevare 0.5 lx i nøddrift
 Pin designation	Benets betegnelse
 Pin designation to put it before; without it: at the end	Betegnelse på benet, det skal placeres foran; uden: til sidst
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fastgør et bibliotekselement til projektets revision: en bibliotekssynkronisering viser det som fastgjort og hverken erstatter eller fjerner det, heller ikke når kilden er nyere, indtil det frigøres
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fastgør et bibliotekselement til en standard i dets types liste, så dets nøgle findes derfra, uanset hvad der står foran
 Placed by hand: X offset of its first contact from the insertion point in mm	Placeret manuelt: X-forskydning af den første kontakt fra indsætningspunktet i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placeret manuelt: Y-forskydning af den første kontakt fra indsætningspunktet i mm
@@ -1055,6 +1059,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: navnet '{}' er u
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: båndknappen {} starter kommandoen {}, som pluginet ikke har
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: symbolnøglen '{}' skal begynde med user: og være dens egen
 Plugin {}: unknown event {}	Plugin {}: ukendt hændelse {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: ukendt type ændring eller objekt {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
 Points in between: [[x, y], …]	Mellemliggende punkter: [[x, y], …]
@@ -1093,7 +1098,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Egenskabs- og funktionsdefinitioner, egenskabsværdier og placeringsskemaer
 Property key	Egenskabsnøgle
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskabsnøgler og værdier, f.eks. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Egenskabsnøgler og værdier, f.eks. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Egenskabsværdier, som objekterne indeni får, så længe de ikke har egne (egenskaber defineret med inherit_from_region), f.eks. {\"user.zone\": \"Z1\"}; en tom værdi fjerner en
 Property {} is not inherited from regions	Egenskaben {} arves ikke fra områder
 Property {} needs a text or a number	Egenskaben {} kræver en tekst eller et tal
@@ -1127,6 +1132,7 @@ Release instead of freeze	Frigiv i stedet for at fastlåse
 Released pages keep their names: {}	Frigivne sider beholder deres navne: {}
 Remote I/O: station of the controller	Decentral I/O: controllerens station
 Remove the air-termination rod	Fjern fangstangen
+Remove the checkpoint instead of creating it	Fjern kontrolpunktet i stedet for at oprette det
 Remove the earth electrode	Fjern jordelektroden
 Remove the entry of upstream and downstream	Fjern posten for upstream og downstream
 Remove the parts assigned so far	Fjern de hidtil tildelte artikler
@@ -1164,6 +1170,7 @@ Renames a device with all its functions	Omdøber en enhed med alle dens funktion
 Renames a layer together with the layer of its items	Omdøber et lag sammen med laget for dets elementer
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Omdøber en strukturbetegnelse i hele projektet: sider, enheder, kabler, definition og arbejdsområder
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Omdøber et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, følger med
+Renames the bus system	Omdøber bussystemet
 Renames the station	Omdøber stationen
 Repair the repairable findings	Reparér de fund, der kan repareres
 Replacement	Erstatning
@@ -1386,6 +1393,7 @@ Takes an observer out of its room	Fjerner en observatør fra dens rum
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Overtager en kapsling, der er konfigureret i kapslingsproducentens konfigurator (JSON): system, størrelse, komponenter, tilbehør og udskæringer
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Overtager tilbagemelding fra produktionen (CSV eller JSON): ordre, program, operation, element, status, afvigelser, tid, meddelelse
 Takes pages or page items out of their project option (hidden content is shown again)	Tager sider eller sideelementer ud af deres projektoption (skjult indhold vises igen)
+Takes the pin back: a sync offers newer copies of the item again	Fjerner fastgørelsen: en synkronisering tilbyder igen nyere kopier af elementet
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Overtager tekststørrelserne i et projekt lavet, før de var versalhøjder (ISO 3098): scale beholder den udskrevne højde, scale_round afrunder den til 0,1 mm, keep lader tallene stå (teksterne udskrives ca. 11 % større)
 Target language code	Målsprogskode
 Target languages separated by commas or blanks, e.g. de, fr	Målsprog adskilt af kommaer eller mellemrum, f.eks. de, fr
@@ -1425,7 +1433,7 @@ The counters this computer kept for the project, by client number	Tællerne, som
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cross references (default: shown)	Krydsreferencerne (standard: vist)
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definitionen som JSON med navn (snake_case) og titel: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout eller {\"format\": \"…\"}), leaf (et objekts titel som format), sorts (format, descending), columns (header, format, width) og inputs (name, label, of: de formater, der søges i)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definitionen som JSON med dens navn (snake_case) og titel: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (et trin fra list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definitionen som JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip eller strip_element), filter, each, sorts (format, descending) og columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
@@ -1438,7 +1446,9 @@ The format xlsx needs a path	Formatet xlsx kræver en sti
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen, der vises: dens path fra et tidligere svar (standard: de yderste grupper)
 The items of General are the project's own: edit them where they are	Elementerne i General er projektets egne: redigér dem, hvor de er
 The items would leave the page	Elementerne ville komme uden for siden
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Elementets nøgle; ved frigørelse også fastgørelsens ID, som list_library_items angiver det
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nøgle i denne computers register, hvorunder opgivne numre noteres (standard: det projekt, computer-ID'et hører til)
+The kind of the item, e.g. part, symbol or title_block	Elementets art, f.eks. part, symbol eller title_block
 The length must not be negative	Længden må ikke være negativ
 The library items of the project with their IDs and content hashes	Projektets bibliotekselementer med deres ID'er og indholdshashes
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
@@ -1462,7 +1472,9 @@ The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkterne på dens midterlinje i rummets plantegning (x, z i mm), fra start til udgang; uden: fra rummets midte til dets dør
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentialet fortsætter gennem polerne (1 til 2, 3 til 4, N til N'): ledningerne efter dem får dets farve og tværsnit; uden angivelse som funktionsskabelonen har det
 The program as Structured Text	Programmet som struktureret tekst
+The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har intet kontrolskema {}, og det kan ikke læses som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
+The project has no library item {} of the kind {}	Projektet har intet bibliotekselement {} af arten {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Fletningsbasens projekt som JSON for en projektfil (intet: intet blev delt)
 The project of the other side, as the JSON of a project file	Den anden sides projekt som JSON for en projektfil
 The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}

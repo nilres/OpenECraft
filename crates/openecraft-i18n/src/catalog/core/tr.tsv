@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kama
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A page named {} already exists	{} adlı bir sayfa zaten var
+A page needs a name	Bir sayfanın adı olmalı
 A pair the current passes through joins connection point {} to itself	Akımın geçtiği bir çift, {} bağlantı noktasını kendisine bağlıyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Bir planlama yardımcısıdır, bir standarda göre doğrulama değildir: odanın bakım değeri aydınlık şiddeti, armatürlerinin ışık dağılımlarından ve yüzeylerinin ile mobilyalarının yansıttığı ışıktan hesaplanır, gün ışığı olmadan
@@ -521,6 +523,7 @@ Device list	Cihaz listesi
 Device marker	Cihaz işareti
 Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
 Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşluk veya ; | , : ayırıcılarını içeremez
+Device tag {} must not contain the reserved character {}	Cihaz etiketi {} ayrılmış {} karakterini içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil
@@ -1291,8 +1294,6 @@ Nibbling	Nibbling
 No blind is \"{}\": {}	Hiçbir güneşlik \"{}\" değildir: {}
 No client number is left for this working copy	Bu çalışma kopyası için istemci numarası kalmadı
 No connection between {} and {}	{} ile {} arasında bağlantı yok
-No connection {}	{} bağlantısı yok
-No core {} on cable {}	{1} kablosunda {0} damarı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
 No document embedded - choose a file in the page properties	Gömülü belge yok - sayfa özelliklerinde bir dosya seçin
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Kablonun çıkabileceği yüzeylerde rakor için boş yer yok: yer açın veya bir kablo giriş flanşı ekleyin
@@ -1398,6 +1399,7 @@ Only {}	Yalnızca {}
 Open	Açık
 Open area	Panik önleme alanı
 Open connection point {} ({})	Açık bağlantı noktası {} ({})
+Open connection points of terminals on a jumper	Köprülü klemenslerin açık bağlantı noktaları
 OpenDocument file	OpenDocument dosyası
 Operating hours	Çalışma saatleri
 Operating range of the coil	Bobinin çalışma aralığı
@@ -2074,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Yapı tanımlayıcısı {} bir sayfa yönünün {} işaretini içeriyor: bunu içeren sayfa tanımları belirsizdir
 Structure identifier {} is not defined in the structure management	Yapı tanımlayıcısı {} yapı yönetiminde tanımlı değil
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı tanımlayıcısı {} boşluk veya = + - & # / : işaretlerini içeremez
+Structure identifier {} must not contain the reserved character {}	Yapı tanımlayıcısı {} ayrılmış {} karakterini içeremez
 Structure identifiers	Yapı tanımlayıcıları
 Structure overview	Yapı genel bakışı
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
@@ -2704,6 +2707,7 @@ yellow	sarı
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
+{} has no part {}	{} cihazında {} parçası yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
@@ -2749,6 +2753,7 @@ yellow	sarı
 {} is not on the same level as {}	{0}, {1} ile aynı seviyede değil
 {} is not placed in the plant layout	{} tesis yerleşiminde yerleştirilmemiş
 {} is on page {}, which is released: renaming it would change the page	{}, yayımlanmış {} sayfasında: yeniden adlandırmak sayfayı değiştirir
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} projenin revizyonuna sabitlendi: önce sabitlemeyi kaldırın (unpin ile pin_library_revision)
 {} is placed at the missing node {}	{}, mevcut olmayan {} düğümüne yerleştirilmiş
 {} is planned twice ({} and {})	{} iki kez planlanmış ({} ve {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)

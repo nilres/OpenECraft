@@ -373,6 +373,9 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    if a.flag("dry_run") {
+        return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
+    }
     s.run_batch(&batch).map(openecraft_api::output::batch_json)
 }
 

@@ -1,0 +1,85 @@
+{
+  "id": "dca7b47bc43c3e3b4be77cff7b4d7b14",
+  "name": "PYL.US3000C",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PYL.US3000C",
+  "item": {
+    "number": "PYL.US3000C",
+    "type_number": "US3000C",
+    "order_number": "US3000C",
+    "manufacturer": "Pylontech",
+    "supplier": "",
+    "description": "Lithium iron phosphate battery module US3000C, 48 V, 74 Ah, 3.55 kWh, 19-inch, 3 U",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Battery",
+    "identifier": "G",
+    "price": 990,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "48 V DC (44.5 - 53.5 V)",
+    "current": "37 A",
+    "power": "3.55 kWh",
+    "tech_data": "Rack units: 3\nNominal capacity: 74 Ah\nMax. current: 74 A\nCell chemistry: LiFePO4\nCycle life: > 6000 at 90 % DoD\nCommunication: CAN, RS485\nParallel modules: up to 16\nProtection: IP20",
+    "certificates": "",
+    "datasheet": "",
+    "width": 482.6,
+    "height": 133.35,
+    "depth": 420,
+    "weight": 32,
+    "mounting": "19-inch rack",
+    "mounting_data": {
+      "power_loss": 5
+    },
+    "functions": [
+      {
+        "kind": "Battery",
+        "pins": "+ -",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "CAN RS485 Link0 Link1",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "+",
+        "pos": [352.3, 81.3, 420],
+        "exit": "Front"
+      },
+      {
+        "pin": "-",
+        "pos": [246.1, 81.3, 420],
+        "exit": "Front"
+      },
+      {
+        "pin": "CAN",
+        "pos": [69.5, 34.7, 407.4],
+        "exit": "Front"
+      },
+      {
+        "pin": "RS485",
+        "pos": [86.9, 34.7, 407.4],
+        "exit": "Front"
+      },
+      {
+        "pin": "Link0",
+        "pos": [104.2, 34.7, 407.4],
+        "exit": "Front"
+      },
+      {
+        "pin": "Link1",
+        "pos": [121.6, 34.7, 407.4],
+        "exit": "Front"
+      }
+    ]
+  }
+}

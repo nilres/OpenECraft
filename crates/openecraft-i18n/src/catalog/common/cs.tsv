@@ -240,6 +240,7 @@ Files	Soubory
 Fill level	Zaplnění
 Filter	Filtr
 Filter circuits…	Filtrovat obvody…
+Filter connections…	Filtrovat spojení…
 Filter devices…	Filtrovat přístroje…
 First fault current Id (A)	Proud první poruchy Id (A)
 Fit	Přizpůsobit
@@ -425,6 +426,7 @@ Never	Nikdy
 New group	Nová skupina
 New installation	Nová instalace
 New name	Nový název
+New part number	Nové číslo artiklu
 Next	Další
 Next inspection	Příští revize
 Next page	Další stránka
@@ -434,6 +436,8 @@ No cable {}	Žádný kabel {}
 No circuit {}	Žádný obvod {}
 No circuits found	Nenalezeny žádné obvody
 No connection point {}	Žádný připojovací bod {}
+No connection {}	Žádné spojení {}
+No core {} on cable {}	Žádná žíla {} na kabelu {}
 No device {}	Přístroj {} neexistuje
 No enclosure {}	Žádná skříň {}
 No escape route {}	Žádná úniková cesta {}
@@ -688,6 +692,7 @@ Required	Požadováno
 Required illuminance	Požadovaná osvětlenost
 Required uniformity	Požadovaná rovnoměrnost
 Reserve	Rezerva
+Reset filter	Obnovit filtr
 Resistor	Rezistor
 Resolution	Rozlišení
 Responsible for the content	Odpovědný za obsah
@@ -792,6 +797,7 @@ Supply system	Napájecí síť
 Swing frame	Výklopný rám
 Symbol	Symbol
 Symbol key	Klíč symbolu
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolická adresa
 Symbols	Symboly
 System	Systém

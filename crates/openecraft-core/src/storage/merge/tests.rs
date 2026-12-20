@@ -1164,6 +1164,8 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     // Without the points placed for wire numbers, which need a newer format on their own.
     let mut plain = demo_project();
     plain.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    plain.devices.values_mut().for_each(|d| d.parts.clear());
     plain.format = plain.file_format();
     let mut base = plain.clone();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));

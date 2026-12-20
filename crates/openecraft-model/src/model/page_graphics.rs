@@ -553,7 +553,7 @@ impl Page {
     }
 
     /// The cell of a page on disk whose drawing is not loaded.
-    fn unloaded(&self) -> Option<&DiskCell> {
+    pub(crate) fn unloaded(&self) -> Option<&DiskCell> {
         self.disk.as_deref().filter(|cell| !cell.is_loaded())
     }
 

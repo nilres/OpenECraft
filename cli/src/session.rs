@@ -214,7 +214,7 @@ impl Session {
     }
 
     /// Whether the project is a project folder (its path is a manifest).
-    fn is_folder(&self) -> bool {
+    pub(crate) fn is_folder(&self) -> bool {
         self.path.as_deref().is_some_and(layout::is_manifest)
     }
 
@@ -927,7 +927,7 @@ impl Session {
         let mut batch = openecraft_api::DynamicBatch::begin(h, prj, self.origin, sync_ids, false);
         let mut confine = |name: &str, args: &mut serde_json::Map<String, serde_json::Value>| -> Result<(), String> {
             if let Some(r) = &root {
-                crate::mcp::confine_call(r, name, args)?;
+                crate::mcp::confine_call(r, None, name, args)?;
             }
             Ok(())
         };

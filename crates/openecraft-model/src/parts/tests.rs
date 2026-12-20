@@ -10,7 +10,7 @@ fn a_function_keeps_the_template_of_its_designations() {
         ..Default::default()
     };
     prj.parts.push(part);
-    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
     let no = |id: u64, x: f32, pins: &[&str]| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), pins: pins.iter().map(|p| p.to_string()).collect(), ..Default::default() };
     // The left contact has no designations, the right one those of the second template.
     prj.pages[0].symbols.extend([no(7, 10.0, &[]), no(8, 20.0, &["23", "24"])]);
@@ -45,7 +45,7 @@ fn reserve_contacts_are_the_templates_no_function_takes() {
     let mut prj = Project::default();
     let functions = vec![FunctionTemplate::new(FnKind::No, ""), FunctionTemplate::new(FnKind::No, "13 14"), FunctionTemplate::new(FnKind::Nc, "21 22"), FunctionTemplate::new(FnKind::No, "33 34")];
     prj.parts.push(Part { number: "T.K1".into(), functions, ..Default::default() });
-    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
     let no = |id: u64, x: f32| SymbolInst { id, sym: "no".into(), tag: "-K1".into(), pos: crate::geom::p(x, 0.0), ..Default::default() };
     // Contacts without designations take the templates with as many designations as
     // their connection points first, in the order of their places; a template without
@@ -69,7 +69,7 @@ fn the_channels_of_a_plc_card_pair_by_their_index() {
     prj.symbols.push(crate::symlib::UserSymbol { key: "user:card".into(), func: Func::Plc, plc_channels: vec![ch(0), ch(1)], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 5, sym: "user:card".into(), tag: "-A1".into(), ..Default::default() });
     prj.parts.push(Part { number: "T.A1".into(), functions: vec![FunctionTemplate::new(FnKind::PlcInput, "")], ..Default::default() });
-    prj.devices.entry("-A1".into()).or_default().parts.push(PartRef { number: "T.A1".into(), count: 1, total: false });
+    prj.devices.entry("-A1".into()).or_default().parts.push(PartRef { number: "T.A1".into(), count: 1, total: false, ..Default::default() });
     let pairing = pair_templates(&prj, None, "-A1");
     let paired: Vec<PlacedFn> = pairing.pairs.iter().map(|(f, _)| *f).collect();
     assert_eq!(paired, vec![PlacedFn { id: 5, channel: Some(0) }]);
@@ -100,9 +100,9 @@ fn selecting_a_part_skips_accessories_known_only_to_the_database() {
     prj.parts.push(Part { number: "T.OLD".into(), ..Default::default() });
     // An older file: the accessory is assigned, but its data is not in the project.
     let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
-    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false });
-    refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false });
-    select_part(&mut prj, &db, "-K1", "T.NEW").unwrap();
+    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false, ..Default::default() });
+    select_part(&mut prj, &db, "-K1", "T.NEW", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
 }
@@ -113,11 +113,95 @@ fn selecting_a_part_the_device_has_already_does_not_assign_it_twice() {
     let mut prj = Project::default();
     prj.parts.extend([Part { number: "T.A".into(), ..Default::default() }, Part { number: "T.B".into(), ..Default::default() }]);
     let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
-    refs.push(PartRef { number: "T.A".into(), count: 2, total: false });
-    refs.push(PartRef { number: "T.B".into(), count: 1, total: false });
-    select_part(&mut prj, &db, "-Q1", "T.B").unwrap();
+    refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
+    select_part(&mut prj, &db, "-Q1", "T.B", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.B", 2)]);
+}
+
+#[test]
+fn a_replaced_part_keeps_its_place_quantity_and_functions() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.NEW".into(), ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.extend([Part { number: "T.OLD".into(), ..Default::default() }, Part { number: "T.AUX".into(), ..Default::default() }]);
+    let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
+    refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.OLD".into(), count: 3, total: true, ..Default::default() });
+    let mut no = SymbolInst { id: 7, sym: "no".into(), tag: "-K1".into(), pins: vec!["13".into(), "14".into()], ..Default::default() };
+    no.values.insert("function.part_number".into(), "T.OLD".into());
+    prj.pages[0].symbols.push(no);
+    replace_part(&mut prj, &db, "-K1", "T.OLD", "T.NEW", true).unwrap();
+    let refs: Vec<(&str, u32, bool)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count, r.total)).collect();
+    assert_eq!(refs, vec![("T.AUX", 1, false), ("T.NEW", 3, true)]);
+    assert!(prj.parts.iter().any(|p| p.number == "T.NEW"));
+    let s = &prj.pages[0].symbols[0];
+    assert_eq!((s.values["function.part_number"].as_str(), s.pins.join(" ")), ("T.NEW", "13 14".to_string()));
+}
+
+#[test]
+fn replacing_a_part_by_one_the_device_has_adds_up_the_quantities() {
+    let db = PartsDb::default();
+    let mut prj = Project::default();
+    prj.parts.extend([Part { number: "T.A".into(), ..Default::default() }, Part { number: "T.B".into(), ..Default::default() }]);
+    let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
+    refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
+    refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
+    replace_part(&mut prj, &db, "-Q1", "T.B", "T.A", true).unwrap();
+    let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
+    assert_eq!(refs, vec![("T.A", 3)]);
+}
+
+#[test]
+fn a_row_that_joins_another_hands_it_its_accessories_and_main_role() {
+    // Roadmap 2.22: the row of the replaced part drops out, what pointed at it follows the row it joins.
+    let db = PartsDb::default();
+    let mut prj = Project::default();
+    prj.parts.extend([Part { number: "T.A".into(), ..Default::default() }, Part { number: "T.B".into(), ..Default::default() }]);
+    prj.parts.push(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.A".into(), "T.B".into()], ..Default::default() });
+    let row = |number: &str, id: u64, role: PartRole, accessory_of: u64| PartRef { number: number.into(), id, role, accessory_of, ..Default::default() };
+    prj.devices.entry("-K1".into()).or_default().parts = vec![row("T.A", 1, PartRole::Further, 0), row("T.B", 2, PartRole::Main, 0), row("T.AUX", 3, PartRole::Accessory, 2)];
+    replace_part(&mut prj, &db, "-K1", "T.B", "T.A", true).unwrap();
+    let rows: Vec<(&str, u32, u64, PartRole, u64)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count, r.id, r.role, r.accessory_of)).collect();
+    assert_eq!(rows, vec![("T.A", 2, 1, PartRole::Main, 0), ("T.AUX", 1, 3, PartRole::Accessory, 1)]);
+}
+
+#[test]
+fn a_row_replaced_by_its_id_keeps_its_id_and_moves_the_functions_bound_to_its_part() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.NEW".into(), ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.extend([Part { number: "T.OLD".into(), ..Default::default() }, Part { number: "T.AUX".into(), accessory: true, ..Default::default() }]);
+    let aux = PartRef { number: "T.AUX".into(), id: 6, role: PartRole::Accessory, accessory_of: 5, ..Default::default() };
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: "T.OLD".into(), id: 5, count: 2, ..Default::default() }, aux];
+    let mut no = SymbolInst { id: 7, sym: "no".into(), tag: "-K1".into(), ..Default::default() };
+    no.values.insert("function.part_number".into(), "T.OLD".into());
+    prj.pages[0].symbols.push(no);
+    assert!(replace_row(&mut prj, &db, "-K1", 99, "T.NEW", true).is_err(), "no row 99");
+    replace_row(&mut prj, &db, "-K1", 5, "T.NEW", true).unwrap();
+    let rows = &prj.devices["-K1"].parts;
+    assert_eq!((rows[0].id, rows[0].number.as_str(), rows[0].count, rows[1].accessory_of), (5, "T.NEW", 2, 5));
+    assert!(prj.parts.iter().any(|p| p.number == "T.NEW"));
+    assert_eq!(prj.pages[0].symbols[0].values["function.part_number"], "T.NEW");
+    // An accessory row that gets a part that is no accessory accompanies no row any more.
+    replace_row(&mut prj, &db, "-K1", 6, "T.OLD", true).unwrap();
+    let rows = &prj.devices["-K1"].parts;
+    assert_eq!((rows[1].number.as_str(), rows[1].role, rows[1].accessory_of), ("T.OLD", PartRole::Further, 0));
+}
+
+#[test]
+fn a_part_the_device_lacks_or_an_accessory_for_a_part_is_not_replaced() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.A".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.A".into(), count: 1, total: false, ..Default::default() });
+    let before = prj.devices.clone();
+    assert!(replace_part(&mut prj, &db, "-K1", "T.GONE", "T.A", true).is_err());
+    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.NONE", true).is_err());
+    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.AUX", true).is_err());
+    assert_eq!(prj.devices, before);
 }
 
 #[test]
@@ -130,9 +214,120 @@ fn selecting_a_part_lists_the_designations_it_replaced() {
     // The first contact has designations the user typed, the second those of a template,
     // the third none.
     prj.pages[0].symbols.extend([no(7, 10.0, &["97", "98"]), no(8, 20.0, &["13", "14"]), no(9, 30.0, &[])]);
-    let selection = select_part(&mut prj, &db, "-K1", "T.K1").unwrap();
+    let selection = select_part(&mut prj, &db, "-K1", "T.K1", true).unwrap();
     assert_eq!(selection.replaced, vec![(7, vec!["97".to_string(), "98".to_string()])]);
     let pins = |id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.join(" ");
     assert_eq!((pins(7), pins(8), pins(9)), ("23 24".to_string(), "13 14".to_string(), String::new()));
     assert_eq!(selection.pairing.unpaired, vec![PlacedFn { id: 9, channel: None }]);
+}
+
+/// Roadmap 2.22, decision 9: a part put in place of another brings its required accessories too.
+#[test]
+fn a_replaced_part_brings_its_required_accessories() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.NEW".into()], ..Default::default() });
+    db.upsert(Part { number: "T.NEW".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.OLD".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: "T.OLD".into(), id: 900, ..Default::default() }];
+    replace_part(&mut prj, &db, "-K1", "T.OLD", "T.NEW", true).unwrap();
+    let rows: Vec<(&str, PartRole, u64)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.role, r.accessory_of)).collect();
+    assert_eq!(rows, vec![("T.NEW", PartRole::Main, 0), ("T.AUX", PartRole::Accessory, 900)]);
+    assert!(prj.parts.iter().any(|p| p.number == "T.AUX"), "copied into the project");
+    assert!(missing_required_accessories(&prj, Some(&db), "-K1").is_empty());
+}
+
+/// Roadmap 2.22, decision 9: a selected part brings its required accessories, as accessory rows of it.
+#[test]
+fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.K".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(prj.parts.iter().any(|p| p.number == "T.AUX"), "copied into the project");
+    assert!(missing_required_accessories(&prj, Some(&db), "-K1").is_empty());
+    // Selected again: nothing is added twice.
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    assert_eq!(prj.devices["-K1"].parts, rows);
+    // Without: the device lacks it, and adding the missing ones fills the gap.
+    select_part(&mut prj, &db, "-K2", "T.K", false).unwrap();
+    let main = prj.devices["-K2"].parts[0].id;
+    assert_eq!(missing_required_accessories(&prj, Some(&db), "-K2"), [(main, "T.AUX".to_string())]);
+    assert_eq!(add_required_accessories(&mut prj, &db, "-K2", None), ["T.AUX"]);
+    assert!(add_required_accessories(&mut prj, &db, "-K2", None).is_empty());
+}
+
+/// Roadmap 2.22 PR 4: the components of an assembly at any depth, each with its way down.
+#[test]
+fn assembly_rows_name_the_assemblies_a_component_is_in() {
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    let mut prj = Project::default();
+    // Deeper than the eight levels the expansion used to stop at.
+    for i in 0..12 {
+        prj.parts.push(part(&format!("T.L{i}"), &[(&format!("T.L{}", i + 1), 1.0)]));
+    }
+    prj.parts.push(part("T.A", &[("T.B", 2.0), ("T.C", 1.0)]));
+    prj.parts.push(part("T.B", &[("T.C", 3.0)]));
+    let rows = assembly_rows(&prj, "T.A", 2.0);
+    let path = |p: &[&str]| p.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    assert_eq!(rows, vec![(path(&["T.A"]), "T.B".to_string(), 4.0), (path(&["T.A", "T.B"]), "T.C".to_string(), 12.0), (path(&["T.A"]), "T.C".to_string(), 2.0)]);
+    assert_eq!(assembly_components(&prj, "T.A", 2.0), vec![("T.B".to_string(), 4.0), ("T.C".to_string(), 14.0)]);
+    let deep = assembly_rows(&prj, "T.L0", 1.0);
+    assert_eq!(deep.last().map(|r| (r.0.len(), r.1.as_str())), Some((12, "T.L12")));
+}
+
+#[test]
+fn an_assembly_that_contains_itself_names_its_way_back() {
+    let table: BTreeMap<&str, Vec<&str>> = BTreeMap::from([("T.A", vec!["T.X", "T.B"]), ("T.B", vec!["T.C"]), ("T.C", vec!["T.A"]), ("T.X", vec![]), ("T.D", vec!["T.B"])]);
+    let components = |n: &str| table.get(n).map(|c| c.iter().map(|s| s.to_string()).collect()).unwrap_or_default();
+    assert_eq!(assembly_cycle("T.A", &components), Some(vec!["T.A".to_string(), "T.B".into(), "T.C".into()]));
+    // T.D leads into the cycle but is not part of it.
+    assert_eq!(assembly_cycle("T.D", &components), None);
+    assert_eq!(assembly_cycle("T.X", &components), None);
+    assert_eq!(assembly_cycle("T.SELF", &|_: &str| vec!["T.SELF".to_string()]), Some(vec!["T.SELF".to_string()]));
+}
+
+/// Roadmap 2.22 PR 5: a variant brings its base into the project, is resolved by `find_part`, and
+/// makes the project be written in the newest file format.
+#[test]
+fn a_variant_brings_its_base_and_is_resolved_on_read() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), width: 45.0, ..Default::default() });
+    db.upsert(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    let before = prj.file_format();
+    ensure_in_project(&mut prj, &db, "T.24V");
+    let numbers: Vec<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["T.24V", "T.BASE"]);
+    assert_eq!(prj.parts[0].manufacturer, "", "the project keeps the variant as it is stored");
+    let v = find_part(&prj, None, "T.24V").unwrap();
+    assert_eq!((v.manufacturer.as_str(), v.width, v.voltage.as_str()), ("Maker", 45.0, "24 V"));
+    assert_eq!(stored_part(&prj, None, "T.24V").unwrap().width, 0.0);
+    assert_ne!(before, crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+}
+
+/// Roadmap 2.22 PR 5: a variant of an accessory that stores only what differs is an accessory: its
+/// row accompanies the part it fits, and it is reported where it fits none.
+#[test]
+fn a_variant_of_an_accessory_is_an_accessory() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), ..Default::default() });
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.AUX.24V".into(), variant_of: "T.AUX".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", false).unwrap();
+    assert_eq!(add_accessory(&mut prj, &db, "-K1", "T.AUX.24V", 1).unwrap(), "T.K");
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX.24V", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(loose_accessories(&prj).is_empty());
+    prj.parts.push(Part { number: "T.X".into(), ..Default::default() });
+    let row = |number: &str, id: u64, role: PartRole| PartRef { number: number.into(), count: 1, id, role, ..Default::default() };
+    prj.devices.entry("-K2".into()).or_default().parts = vec![row("T.X", 900, PartRole::Main), row("T.AUX.24V", 901, PartRole::Accessory)];
+    assert_eq!(loose_accessories(&prj), [("-K2".to_string(), "T.AUX.24V".to_string())]);
 }

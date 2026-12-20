@@ -11,8 +11,14 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus
@@ -38,8 +44,12 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   artículo sobre el que se asienta cada uno; sus funciones se suman a los contactos del
   dispositivo; la comprobación `accessories` notifica un accesorio en un dispositivo sin
   un artículo al que se adapte; el diseño del armario y la vista 3D lo dibujan en su
-  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Línea
-  de comandos / MCP: `list_accessories`, `add_accessory`; servidor de artículos:
+  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Un
+  accesorio sin el que el artículo no funciona se marca como *Requerido*: elegir el
+  artículo para un dispositivo lo añade, salvo que el ajuste
+  `project.skip_required_accessories` esté activado, y la comprobación
+  `required_accessories` informa de un dispositivo al que le falta. Línea
+  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
   `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
   `P_ARTICLE_ISACCESSORY`.
@@ -56,8 +66,17 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
-  los lista bajo el conjunto (los conjuntos anidados se resuelven, con el precio como
-  incluido).
+  los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,
+  con el precio como incluido). Toma los artículos de los equipos de la relación de
+  artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
+  componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
+  contiene a sí mismo a través de sus conjuntos.
+- **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
+  *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
+  cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
+  base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
+  campo. Elegir una variante trae su artículo base al proyecto; la comprobación
+  `variant_cycle` informa de un artículo que es una variante de sí mismo.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o
@@ -137,6 +156,13 @@ una sala.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
   dispositivo con cantidad (contactor + bloque auxiliar).
+- **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
+  dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
+  en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
+  entre reemplazar y añadir. El nuevo artículo conserva el lugar, la cantidad y las
+  funciones vinculadas al anterior; las designaciones de los puntos de conexión se
+  mantienen («Aplicar designaciones» toma las del nuevo artículo). En la línea de
+  comandos / MCP: `replace_part`.
 - Las plantillas de función gobiernan los **contactos de reserva** en la imagen de
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que

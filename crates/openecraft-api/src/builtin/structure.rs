@@ -321,7 +321,7 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             if id.is_empty() {
                 return Err(tr("The identifier must not be empty").into());
             }
-            let before = a.str("before").map(|b| structure::check_code(kind, b)).transpose()?;
+            let before = a.str("before").map(|b| structure::existing_code(kind, b)).transpose()?;
             if let Some(b) = before.as_deref().filter(|b| prj.structures.code(kind.key, b).is_none()) {
                 return Err(tr_fmt!("{} is not defined", kind.format(b)));
             }
@@ -350,7 +350,7 @@ fn define_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn remove_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         if let Level::Page(kind) = level(a)? {
-            let id = structure::check_code(kind, a.req("id"))?;
+            let id = structure::existing_code(kind, a.req("id"))?;
             if !prj.structures.remove_code(kind.key, &id) {
                 return Err(tr_fmt!("{} is not defined", kind.format(&id)));
             }
@@ -369,8 +369,8 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let before = a.str("before").filter(|b| !b.trim().is_empty());
         if let Level::Page(kind) = level(a)? {
-            let id = structure::check_code(kind, a.req("id"))?;
-            let before = before.map(|b| structure::check_code(kind, b)).transpose()?;
+            let id = structure::existing_code(kind, a.req("id"))?;
+            let before = before.map(|b| structure::existing_code(kind, b)).transpose()?;
             if let Some(c) = std::iter::once(&id).chain(&before).find(|c| prj.structures.code(kind.key, c).is_none()) {
                 return Err(tr_fmt!("{} is not defined", kind.format(c)));
             }
@@ -380,8 +380,8 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Ok(json!({ "moved": kind.format(&id), "before": before.map(|b| kind.format(&b)) }));
         }
         let aspect = aspect(a)?;
-        let id = structure::check_identifier(aspect, a.req("id"))?;
-        let before = before.map(|b| structure::check_identifier(aspect, b)).transpose()?;
+        let id = structure::existing_identifier(aspect, a.req("id"))?;
+        let before = before.map(|b| structure::existing_identifier(aspect, b)).transpose()?;
         prj.structures.move_segment(aspect, &id, before.as_deref())?;
         Ok(json!({ "moved": aspect.format(&id), "before": before.map(|b| aspect.format(&b)) }))
     })
@@ -390,7 +390,7 @@ fn move_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     match level(a)? {
         Level::Page(kind) => ctx.edit(|prj| {
-            let (old, new) = (structure::check_code(kind, a.req("id"))?, structure::check_code(kind, a.req("new_id"))?);
+            let (old, new) = (structure::existing_code(kind, a.req("id"))?, structure::check_code(kind, a.req("new_id"))?);
             let known = structure::code_overview(prj);
             let exists = |id: &str| known.iter().any(|u| u.kind == kind && u.id == id);
             if !old.is_empty() && !exists(&old) {
@@ -403,7 +403,7 @@ fn rename_structure(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Ok(json!({ "renamed": n, "identifier": kind.format(&new) }))
         }),
         Level::Aspect(aspect) => {
-            let (old, new) = (structure::check_identifier(aspect, a.req("id"))?, structure::check_identifier(aspect, a.req("new_id"))?);
+            let (old, new) = (structure::existing_identifier(aspect, a.req("id"))?, structure::check_identifier(aspect, a.req("new_id"))?);
             let known = structure::overview(ctx.project());
             let exists = |id: &str| known.iter().any(|u| u.aspect == aspect && u.id == id);
             if !old.is_empty() && !exists(&old) {

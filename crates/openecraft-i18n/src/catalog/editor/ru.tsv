@@ -1,6 +1,6 @@
+# English<TAB>Русский – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Потенциал {}
   (built-in)	  (встроенный)
-# English<TAB>Русский – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(как у помещения)
 (choose a part)	(выберите изделие)
 (choose)	(выберите)
@@ -162,6 +162,7 @@ Add task area	Добавить рабочую зону
 Add the facing cutout in {}	Добавить ответный вырез в {}
 Add the missing ones	Добавить недостающие
 Add to device	Добавить к устройству
+Add to the device's parts	Добавить к изделиям устройства
 Add to the pre-planning	Добавить в предварительное проектирование
 Add user	Добавить пользователя
 Add view	Добавить вид
@@ -1064,7 +1065,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файлы других си�
 Fill	Заполнить
 Filled	С заливкой
 Filled arrow	Залитая стрелка
-Filter connections…	Фильтр соединений…
 Filter…	Фильтр…
 Find	Найти
 Find a command	Найти команду
@@ -2103,6 +2103,7 @@ Picture of	Изображение из
 Pie of a circle: centre, start point and end point	Сектор круга: центр, начальная точка и конечная точка
 Pin to the top of the list	Закрепить вверху списка
 Pin-out	Распиновка
+Pinned at the project's revision	Закреплено на ревизии проекта
 Pipe run	Трасса трубопровода
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Трасса трубопровода на стене, потолке или полу помещения, вдоль которой прокладываются шланги, трубки и трубы: щёлкните углы, двойной щелчок или Enter – завершить
 Pipe run {} mm – double-click or Enter to finish	Трасса трубопровода {} мм – двойной щелчок или Enter – завершить
@@ -2372,8 +2373,10 @@ Reopen last project	Открыть последний проект снова
 Repair {} findings	Исправить замечания ({})
 Replace	Заменить
 Replace all	Заменить все
+Replace part…	Заменить изделие…
 Replace text	Заменить текст
 Replace with	Заменить на
+Replace {}	Заменить {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Заменено версией с сервера проектов: {}. Ваша версия сохранена на панели «Сервер проектов».
 Replaced when the configurator generates again; switch off to keep the page	Заменяется при следующем создании конфигуратором; выключите, чтобы сохранить лист
 Replaced while you held no lock	Заменено, пока у вас не было блокировки
@@ -2600,6 +2603,7 @@ Select a file to import it	Выберите файл, чтобы импорти�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Выберите определение функции. Определения проекта (полужирные) можно изменять, они сохраняются в библиотеках свойств.
 Select a macro.	Выберите макрос.
 Select a part. Double click adds it to the device.	Выберите изделие. Двойной щелчок добавляет его к устройству.
+Select a part. Double click puts it in place of {}.	Выберите изделие. Двойной щелчок ставит его вместо {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Выберите схему размещения. Схема размещает свойства рядом с символами; использующие её символы обновляются при её изменении.
 Select a project in the list	Выберите проект в списке
 Select a report block.	Выберите блок отчёта.
@@ -3088,6 +3092,7 @@ The project has no reference drawings	В проекте нет опорных ч
 The project has no rooms	В проекте нет помещений
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проект анализируется и проверяется в фоновом режиме; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов виды, которым нужен анализ, остаются пустыми до его завершения.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Проект проверяется в воркере рядом со страницей; до завершения показаны результаты для более раннего состояния. После добавления или удаления страниц, устройств или проводов сообщения, указывающие на место, скрыты до повторной проверки проекта.
+The project keeps its revision of this item: unpin it to take the source's	Проект сохраняет свою ревизию этого элемента: открепите его, чтобы принять ревизию источника
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Не удалось прочитать проект последнего сеанса из файловой системы браузера. Он остаётся там и появится снова при следующем запуске, который сможет его прочитать; скачайте то, что начертите до этого.
 The project of the last session is now kept in the browser's file system.	Проект последнего сеанса теперь хранится в файловой системе браузера.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проектов не отвечает: изменения не сохраняются на нём, пока соединение не восстановится

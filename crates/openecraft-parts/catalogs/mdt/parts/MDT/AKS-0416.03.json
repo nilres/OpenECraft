@@ -1,0 +1,65 @@
+{
+  "id": "f880ed0c8ab38ee9e5ca0df938d1805f",
+  "name": "MDT.AKS-0416.03",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.AKS-0416.03",
+  "item": {
+    "number": "MDT.AKS-0416.03",
+    "type_number": "AKS-0416.03",
+    "order_number": "AKS-0416.03",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX switch actuator 4-fold, 16 A, 230 V AC, C-load, DIN rail",
+    "note": "Contact designations are the channel order, not the device marking.",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "KNX actuator",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Bus: KNX\nChannels: 4\nLoad: C-load",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX-",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "1 2",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "3 4",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "5 6",
+        "description": ""
+      },
+      {
+        "kind": "No",
+        "pins": "7 8",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

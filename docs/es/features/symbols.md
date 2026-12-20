@@ -70,7 +70,10 @@ proyecto.
 Un símbolo integrado se cambia en una copia: **Copiar el símbolo al proyecto y editarlo** en el menú contextual lo copia en los
 símbolos del proyecto, dibuja los símbolos seleccionados con la copia y la abre en el editor de símbolos
 (`copy_symbol_to_project`); conservan la definición de función del símbolo integrado, de modo que las comprobaciones, los informes y
-la simulación los tratan como antes.
+la simulación los tratan como antes. Para todas las colocaciones a la vez, el editor de símbolos lista los símbolos integrados
+que usan las páginas: **Copiar en el proyecto y editar las N colocaciones** las dibuja todas con una sola copia, en un solo paso
+de deshacer (`copy_symbol_for_all`); las colocaciones en páginas liberadas y en páginas que tiene otro usuario se quedan como
+están.
 **Desde imagen…** hace un símbolo de una imagen (PNG, JPEG) o de un dibujo SVG, con el
 nombre del archivo: una imagen se convierte en una imagen de 40 mm de ancho según su
 relación de aspecto, un dibujo SVG en sus líneas, formas y textos; la esquina superior

@@ -1,0 +1,67 @@
+{
+  "id": "10dc242774b76e9bafc136903fc59e92",
+  "name": "BECK.EL9410",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "BECK.EL9410",
+  "item": {
+    "number": "BECK.EL9410",
+    "type_number": "EL9410",
+    "order_number": "EL9410",
+    "manufacturer": "Beckhoff",
+    "supplier": "",
+    "description": "Power supply terminal for E-bus and power contacts, 24 V DC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "PLC",
+    "subgroup": "Bus coupler",
+    "identifier": "A",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "",
+    "power": "",
+    "tech_data": "Bus: EtherCAT",
+    "certificates": "",
+    "datasheet": "",
+    "width": 12,
+    "height": 100,
+    "depth": 68,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "Us 0Vs Up 0Vp",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "Us",
+        "pos": [3.6, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "0Vs",
+        "pos": [8.4, 32, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "Up",
+        "pos": [3.6, 46, 68],
+        "exit": "Front"
+      },
+      {
+        "pin": "0Vp",
+        "pos": [8.4, 46, 68],
+        "exit": "Front"
+      }
+    ]
+  }
+}

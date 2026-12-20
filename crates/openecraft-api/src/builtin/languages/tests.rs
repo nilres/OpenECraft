@@ -75,3 +75,32 @@ fn the_system_dictionary_is_named_by_missing_words_and_taken_in_one_step() {
         assert_eq!(s.project().unwrap().languages.lookup("Power supply conveyor motor", "de"), Some("Einspeisung Förderbandmotor"));
     });
 }
+
+#[test]
+fn a_machine_fills_the_missing_words_in_one_step_marked_until_a_person_sets_them() {
+    let mut s = demo();
+    run(&mut s, "set_project_languages", json!({ "source": "en", "targets": "de" })).unwrap();
+    run(&mut s, "set_translation", json!({ "text": "Power supply conveyor motor", "language": "de", "translation": "Einspeisung Förderbandmotor" })).unwrap();
+    let words: Vec<String> = run(&mut s, "missing_words", json!({ "language": "de" })).unwrap()[0]["words"].as_array().unwrap().iter().map(|w| w["text"].as_str().unwrap().to_string()).collect();
+    assert!(words.len() >= 2);
+    let mut made: Map<String, Value> = words.iter().map(|w| (w.clone(), Value::String(format!("[de] {w}")))).collect();
+    made.insert("Power supply conveyor motor".into(), "Maschine".into());
+    let v = run(&mut s, "fill_translations", json!({ "language": "de", "translations": made })).unwrap();
+    assert_eq!((v["filled"].as_u64(), v["skipped"].as_u64()), (Some(words.len() as u64), Some(1)), "a translation of a person stays");
+    assert_eq!(v["targets"][0]["untranslated"], 0);
+    let marked = run(&mut s, "list_dictionary", json!({ "machine": "de" })).unwrap();
+    assert_eq!(marked.as_array().unwrap().len(), words.len());
+    assert_eq!(marked[0]["machine"], json!(["de"]));
+    run(&mut s, "set_translation", json!({ "text": words[0], "language": "de", "translation": "Geprüft" })).unwrap();
+    assert_eq!(run(&mut s, "list_dictionary", json!({ "machine": "de" })).unwrap().as_array().unwrap().len(), words.len() - 1, "reviewed by a person");
+    assert!(run(&mut s, "fill_translations", json!({ "language": "en", "translations": {} })).unwrap_err().contains("source"));
+    assert!(run(&mut s, "fill_translations", json!({ "language": "de", "translations": { "Motor": 1 } })).is_err());
+}
+
+#[test]
+fn a_fill_is_a_typed_step_that_undoes() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "set_project_languages", json!({ "source": "en", "targets": "de" }), true, &[]);
+    step(&p, &prj, "fill_translations", json!({ "language": "de", "translations": { "Power supply conveyor motor": "Einspeisung" } }), true, &[]);
+}

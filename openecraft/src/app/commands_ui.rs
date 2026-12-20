@@ -472,7 +472,8 @@ impl App {
             Cmd::ProjectProperties => self.show_project = true,
             Cmd::ProjectMaintenance => self.open_maintenance(),
             Cmd::Settings => self.settings.open(),
-            Cmd::SyncLibrary => self.start_library_sync(ctx),
+            Cmd::PartsFolders => self.settings.open_at(settings_ui::Node::PartsFolders),
+            Cmd::SyncLibrary => self.start_library_sync(ctx, false),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
             Cmd::VersionHistory => self.help_version(None),
@@ -719,9 +720,13 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
+            // On a device with a main part the selection replaces it; the dialog can add the part instead.
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
-                    self.parts_ui.select_for(&tag);
+                    match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
+                        Some(main) => self.parts_ui.replace_for(&tag, main),
+                        None => self.parts_ui.select_for(&tag),
+                    }
                 }
             }
             Cmd::EditSymbol => {

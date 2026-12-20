@@ -156,7 +156,7 @@ pub fn representations(prj: &Project, nl: &Netlist) -> Vec<Point> {
                 connected,
                 location: crate::frame::reference(prj, pi, s.pos),
                 channel_index: None,
-                symbolic: s.values.get("plc.symbolic").cloned().unwrap_or_default(),
+                symbolic: s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default(),
                 direction: Some(input),
             });
         }
@@ -782,10 +782,11 @@ pub fn edit_point(prj:&mut Project,point:&Point,address:&str,symbolic:&str,comme
     if !is_plc(&prj.symbol_table(),s) || prj.symbol(&s.sym).is_some_and(|d|!d.plc_channels.is_empty()) {
         return Err(tr_fmt!("No connection point {}",point.id));
     }
+    let (id, own) = (s.id, s.own(prj, "plc.symbolic").map(|v| v.into_owned()).unwrap_or_default());
     let s=&mut prj.pages[pi].symbols[si];
-    let changed=s.label!=address || s.function_text!=comment || s.values.get("plc.symbolic").map(String::as_str).unwrap_or_default()!=symbolic;
+    let changed=s.label!=address || s.function_text!=comment || own!=symbolic;
     s.label=address.into();s.function_text=comment.into();
-    if symbolic.is_empty() {s.values.remove("plc.symbolic");} else {s.values.insert("plc.symbolic".into(),symbolic.into());}
+    if own != symbolic {prj.put_function_value(id, "plc.symbolic", symbolic);}
     Ok(changed)
 }
 

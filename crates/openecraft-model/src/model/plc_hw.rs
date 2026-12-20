@@ -19,6 +19,10 @@ pub struct ChannelBinding {
 
 pub mod bindings;
 
+fn is_zero(n: &u64) -> bool {
+    *n == 0
+}
+
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Hardware {
@@ -36,6 +40,9 @@ pub struct Hardware {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct BusSystem {
+    /// Hidden ID, which stations and connections refer to (roadmap 2.30 PR 1).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub id: u64,
     pub name: String,
     pub kind: BusKind,
     /// First address of the subnet, e.g. 192.168.0.0.
@@ -54,8 +61,13 @@ pub struct Station {
     /// Device description of the head (CPU, coupler).
     pub device: String,
     pub scheme: Scheme,
-    /// Bus system the station is connected to.
-    pub network: String,
+    /// Hidden ID of the bus system the station is connected to (0: none).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub bus: u64,
+    /// The bus system by name, as older files hold it: resolved to `bus` on load, kept
+    /// only when no bus system has that name.
+    #[serde(rename = "network", skip_serializing_if = "String::is_empty")]
+    pub network_name: String,
     /// IP address or bus address.
     pub address: String,
     pub device_number: u32,
@@ -101,7 +113,12 @@ pub enum StationKind {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct BusConnection {
-    pub network: String,
+    /// Hidden ID of the bus system (0: none).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub bus: u64,
+    /// The bus system by name, as older files hold it (see [`Station::network_name`]).
+    #[serde(rename = "network", skip_serializing_if = "String::is_empty")]
+    pub network_name: String,
     pub a: PortRef,
     pub b: PortRef,
     /// Cable tag (cables of the project).
@@ -215,6 +232,56 @@ impl Hardware {
         self.networks.iter().find(|n| n.name == name)
     }
 
+    /// The bus system of a hidden ID (0: none).
+    pub fn bus(&self, id: u64) -> Option<&BusSystem> {
+        self.networks.iter().find(|n| id != 0 && n.id == id)
+    }
+
+    /// The name of a bus system by its ID, empty for none.
+    pub fn bus_name(&self, id: u64) -> &str {
+        self.bus(id).map_or("", |n| n.name.as_str())
+    }
+
+    /// The ID of the bus system `name`, 0 for none.
+    pub fn bus_id(&self, name: &str) -> u64 {
+        self.network(name).map_or(0, |n| n.id)
+    }
+
+    /// Resolves the bus systems that older files name to their IDs ([`Station::network_name`]);
+    /// `id` gives the ID of a name, a name without one stays.
+    pub fn resolve_bus_names(&mut self, id: impl Fn(&str) -> Option<u64>) {
+        let refs = self.stations.iter_mut().map(|s| (&mut s.bus, &mut s.network_name));
+        for (bus, name) in refs.chain(self.connections.iter_mut().map(|c| (&mut c.bus, &mut c.network_name))) {
+            if let Some(i) = (!name.is_empty()).then(|| id(name)).flatten() {
+                *bus = i;
+                name.clear();
+            }
+        }
+    }
+
+    /// Resolves the names of [`Station::network_name`] to the bus systems of this hardware that
+    /// have them now (one made or renamed after the name was read).
+    pub fn resolve_own_names(&mut self) {
+        let ids: std::collections::BTreeMap<String, u64> = self.networks.iter().filter(|n| n.id != 0).map(|n| (n.name.clone(), n.id)).collect();
+        self.resolve_bus_names(|name| ids.get(name).copied());
+    }
+
+    /// This hardware with its bus systems referred to by name and without IDs, as another project
+    /// takes it: what [`Hardware::resolve_own_names`] turns back into IDs.
+    pub fn by_name(&self) -> Hardware {
+        let mut hw = self.clone();
+        let names: std::collections::BTreeMap<u64, String> = hw.networks.iter().filter(|n| n.id != 0).map(|n| (n.id, n.name.clone())).collect();
+        let refs = hw.stations.iter_mut().map(|s| (&mut s.bus, &mut s.network_name));
+        for (bus, name) in refs.chain(hw.connections.iter_mut().map(|c| (&mut c.bus, &mut c.network_name))) {
+            if let Some(n) = names.get(bus) {
+                *name = n.clone();
+            }
+            *bus = 0;
+        }
+        hw.networks.iter_mut().for_each(|n| n.id = 0);
+        hw
+    }
+
     /// Adds or replaces descriptions by id. Returns the number of new ones.
     pub fn add_descriptions(&mut self, list: Vec<DeviceDescription>) -> usize {
         let mut n = 0;
@@ -234,10 +301,14 @@ impl Hardware {
 impl Hardware {
     /// Removes a bus system with its connections.
     pub fn remove_network(&mut self, name: &str) {
+        let id = self.bus_id(name);
         self.networks.retain(|n| n.name != name);
-        self.connections.retain(|c| c.network != name);
-        for st in self.stations.iter_mut().filter(|s| s.network == name) {
-            st.network.clear();
+        if id == 0 {
+            return;
+        }
+        self.connections.retain(|c| c.bus != id);
+        for st in self.stations.iter_mut().filter(|s| s.bus == id) {
+            st.bus = 0;
         }
     }
 
@@ -251,18 +322,18 @@ impl Hardware {
         if a == b {
             return Err(tr("A port cannot be connected to itself").into());
         }
-        let net = |name: &str| self.station(name).map(|s| s.network.clone()).unwrap_or_default();
-        let network = if net(&a.station).is_empty() { net(&b.station) } else { net(&a.station) };
+        let net = |name: &str| self.station(name).map_or(0, |s| s.bus);
+        let bus = if net(&a.station) == 0 { net(&b.station) } else { net(&a.station) };
         self.connections.retain(|c| !((c.a == a && c.b == b) || (c.a == b && c.b == a)));
         // A full port gives up its oldest cable.
-        let limit = self.network(&network).map(|n| n.kind.cables_per_port()).unwrap_or(1);
+        let limit = self.bus(bus).map(|n| n.kind.cables_per_port()).unwrap_or(1);
         for p in [&a, &b] {
             while self.connections.iter().filter(|c| c.a == *p || c.b == *p).count() >= limit {
                 let i = self.connections.iter().position(|c| c.a == *p || c.b == *p).unwrap();
                 self.connections.remove(i);
             }
         }
-        self.connections.push(BusConnection { network, a, b, cable: cable.into() });
+        self.connections.push(BusConnection { bus, a, b, cable: cable.into(), ..Default::default() });
         Ok(())
     }
 }

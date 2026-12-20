@@ -574,16 +574,10 @@ fn set_model_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let i = unlocked(ctx.project(), a.req("page"))?;
     let id = ctx.project().pages[i].id;
-    // Leading and trailing blanks are no part of a name.
-    if let Some(name) = a.str("name").map(str::trim) {
+    if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        if name.is_empty() {
-            return Err(tr("A page needs a name").to_string());
-        }
-        if structure::name_taken(prj, Some(i), name, &structure::page_designation(&prj.pages[i])) {
-            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("A page named {} already exists", name)));
-        }
-        ctx.set(id, PropRef::PageName, Prop::Text(name.into()))?;
+        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
         ctx.set(id, PropRef::PageDescription, Prop::Text(d.into()))?;

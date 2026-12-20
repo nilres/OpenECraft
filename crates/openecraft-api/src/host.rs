@@ -69,7 +69,7 @@ fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
 /// ([`crate::ProjectEvent::only`]), on the thread of the caller. Answers their errors, one per handler.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
-    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.areas).map(|e| (id, h, e)));
+    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.of).map(|e| (id, h, e)));
     told.filter_map(|(id, h, e)| (h.run)(prj, &e).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
 }
 
@@ -419,7 +419,7 @@ impl Plugins {
             return None;
         }
         let changes = history.changes_since(told.rev);
-        (!changes.is_empty()).then(|| crate::ProjectEvent { steps: steps_since(history, told), ..event_of(&changes, history.rev) })
+        (!changes.is_empty()).then(|| crate::ProjectEvent { steps: steps_since(history, told), ..event_of(&changes, &history.objects_since(told.rev), history.rev) })
     }
 
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
@@ -1015,9 +1015,13 @@ pub(crate) fn edit_copy<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result
 }
 
 /// The event of the changes `changes`, at `revision`.
-fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> crate::ProjectEvent {
+/// The event of `changes` with the ids of `objects`; one of `everything` when the objects are not all known.
+fn event_of(changes: &openecraft_core::changes::ChangeSet, objects: &openecraft_core::changes::Objects, revision: u64) -> crate::ProjectEvent {
     use openecraft_core::changes::Input;
-    let mut e = crate::ProjectEvent { revision, ..Default::default() };
+    let mut e = crate::ProjectEvent { revision, everything: objects.partial, ..Default::default() };
+    for ((change, kind), ids) in &objects.ids {
+        e.objects.entry(change.name()).or_default().insert(*kind, ids.iter().copied().collect());
+    }
     for input in &changes.0 {
         match input {
             Input::Page(id) => e.pages.push(*id),
