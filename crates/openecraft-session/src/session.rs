@@ -599,6 +599,7 @@ impl Session {
     /// and the working copy are written before the history starts: no step undoes them.
     pub fn new(mut prj: Project, file_name: Option<String>) -> Session {
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         let tracked = track(file_name.as_deref());
         let working = work(&mut prj, file_name.as_deref(), None);
         let mut copies = CopyNotice::default();
@@ -730,6 +731,7 @@ impl Session {
         }
         let replayed = replay_journal(&fs.clone().unwrap_or_else(openecraft_core::fsys::native), file_name.as_deref(), &mut prj);
         prj.normalize();
+        openecraft_core::line::migrate(&mut prj);
         self.fs = fs;
         let read = tracked.filter(|t| file_name.as_deref().is_some_and(|f| openecraft_core::store::split_folder::is_index(std::path::Path::new(f)) && t.is_for(std::path::Path::new(f))));
         self.tracked = read.or_else(|| track(file_name.as_deref()));
@@ -1832,6 +1834,8 @@ impl Session {
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
             // Definition points follow their wires.
             openecraft_core::conndef::follow(prj, committed, pages);
+            // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+            openecraft_core::line::follow(prj, committed, pages);
             // The accepted messages of what the step deleted go with it.
             openecraft_core::checks::follow(prj, committed, pages);
             // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).

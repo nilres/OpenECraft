@@ -123,6 +123,7 @@ fn bench(pages: usize, seed: u64, structured: bool) -> Project {
         crate::ops::assign_cores(&mut prj, page, &wires, &tag);
     }
     number_wires(&mut prj);
+    crate::line::sync(&mut prj);
     prj
 }
 
