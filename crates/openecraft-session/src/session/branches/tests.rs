@@ -74,3 +74,14 @@ fn branches_need_a_folder_and_valid_names() {
     assert!(file.create_branch("a").is_err(), "a project without a folder has no branches");
     assert!(valid_name("a-1_b") && !valid_name("") && !valid_name("a b"));
 }
+
+#[test]
+fn a_branch_shown_has_nothing_to_save_and_another_project_leaves_it() {
+    let mut s = folder("dirty");
+    s.create_branch("b").unwrap();
+    s.enter_branch("b").unwrap();
+    describe(&mut s, "Branch");
+    assert!(!s.dirty(), "the step is written to the branch");
+    s.replace(demo_project(), None, None);
+    assert_eq!(s.branch_name(), None);
+}

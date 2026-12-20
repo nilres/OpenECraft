@@ -722,6 +722,11 @@ impl Session {
     /// folder first. A project folder replays the transactions of its journal that its files
     /// lack ([`replay`]): the next fold writes them.
     pub fn replace_in(&mut self, fs: Option<Fs>, mut prj: Project, file_name: Option<String>, tracked: Option<Tracked>) {
+        // Another project opened over a branch: the branch keeps its last steps, the project waited in its folder.
+        if self.on_branch.is_some() {
+            self.write_branch();
+            self.on_branch = None;
+        }
         // What the folder of the project before lacks goes there first. The same folder opened
         // again was read without it: it is read once more.
         let here = |fs: &Option<Fs>| fs.as_ref().map(|fs| fs.id());
@@ -1613,6 +1618,10 @@ impl Session {
     /// Changes since the last save (undo back to the saved state leaves none), or a write its file
     /// system has not confirmed yet ([`Session::awaiting_disk`]).
     pub fn dirty(&self) -> bool {
+        // A branch shown writes its operations after every step: nothing waits for a save.
+        if self.on_branch.is_some() {
+            return false;
+        }
         self.saved != Some(self.history.state()) || self.unconfirmed.is_some()
     }
 

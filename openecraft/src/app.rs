@@ -1344,6 +1344,10 @@ impl App {
             Replace::Vault(file) => self.vault.download(*file, crate::vault::Use::Project),
             Replace::Close { restart } => {
                 self.activate(crate::projects::MAIN);
+                // The project, not a branch of it, is reopened at the next start.
+                if self.session.branch_name().is_some() {
+                    let _ = self.switch_branch(None);
+                }
                 self.updater.restart = restart;
                 self.keep_reopen_folder();
                 if self.shutdown.is_none() {
@@ -2250,11 +2254,13 @@ impl eframe::App for App {
         // Large values go to the app's store, with eframe storage as a fallback.
         // During closing the worker prepares them and this callback only copies them.
         // A stored copy this version could not read stays, with its file (`Autosave::keeps_stored`).
-        let keep = self.autosave.keeps_stored(&self.session);
+        // A branch shown is in its folder already: the copy kept is the project's, written when the branch is left.
+        let branch = self.session.branch_name().is_some();
+        let keep = branch || self.autosave.keeps_stored(&self.session);
         if let Some(shutdown) = &self.shutdown {
             let Some(prepared) = &shutdown.prepared else { return };
             prepared.apply(storage);
-        } else if self.autosave.save(&self.session, &self.parts_db) {
+        } else if !branch && self.autosave.save(&self.session, &self.parts_db) {
             if !keep {
                 storage.set_string("project_packed", String::new());
             }

@@ -61,6 +61,10 @@ impl App {
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
         // A name being typed is saved too.
         self.forms_rename_typed(ctx);
+        // A branch is written as it is edited; the project waits beside it (Save as writes the branch as a project).
+        if let Some(name) = self.session.branch_name().filter(|_| !save_as) {
+            return self.notify_warning(ctx, tr_fmt!("The branch {} is written as you edit; go back to the project to save it", name));
+        }
         // The project folder gets what its journal holds at once (Save folds).
         self.session.fold_now();
         // The record of the counter before the files that hold the new ids: without it
