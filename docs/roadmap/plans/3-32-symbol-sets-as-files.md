@@ -64,9 +64,11 @@ Lane A's, open to change.
      from `domain` and `single_line` as today;
    - `function_kind`: the `FnKind` of `iec::KINDS` (parts and function templates);
    - `latching`: the entries of `iec::LATCHING`.
-3. **Layout.** The shipped symbols live in `crates/openecraft-model/library/<standard>/symbol/<key>.json` with
-   `library/<standard>/symbol.order.json` for the order, the relative layout of a project's `library/`. The standard
-   of a symbol is the one that defines its drawing:
+3. **Layout.** The shipped symbols live in `crates/openecraft-model/library/<standard>/symbol/<stem>.json` with
+   `library/<standard>/symbol.order.json` for the order, the relative layout of a project's `library/`; the stem is
+   the one a project gives the file of the key (`coil~<hash>`), so a file copied into a project keeps its name.
+   `library()` lists the standards one after the other, each in its own order. The standard of a symbol is the one
+   that defines its drawing:
    - `iec`: the IEC 60617 symbols, single-line included;
    - `nfpa`: the NFPA drawings;
    - `ch`: the square terminals of the Swiss set (PR 3);
@@ -96,7 +98,8 @@ Lane A's, open to change.
      their entries (`Contactor coil KM (GB)`) go with the keys.
 8. **Draws identically.** The test compares every `SymbolDef` read from the files with the one the tables build, by
    key: every primitive bit for bit (`f32::to_bits`, as `symlib::hash_prim`), connection points, directions, bridges,
-   fields, letters, flags, bounds, category, function kind and latching, and the order of `library()`.
+   fields, letters, flags, bounds, category, function kind and latching, and the order of the symbols of each
+   standard.
    `storage::canonical` writes an `f32` in its shortest form (`-0.911`), which reads back to the same bits.
 9. **Symbols resolved through the project's standards (PR 3).** The kind `symbol` joins `standards::HELD`: every path
    that reads a symbol (`Project::symbol`, `symbol_table`, the Insert center, the exports) resolves its key through
