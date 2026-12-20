@@ -5,6 +5,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
 use crate::netlist::{pin_designation, Netlist};
+use crate::panel::part_by_number;
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
@@ -747,10 +748,6 @@ pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<&'a 
     parts.iter().find(|p| is_pe_part(p) == pe).or(parts.first()).copied()
 }
 
-fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
-}
-
 /// What sits on the rail at one place of a strip.
 #[derive(Clone, Debug, PartialEq)]
 pub enum ElementKind {
@@ -818,7 +815,7 @@ fn accessory(prj: &Project, terminal_part: &str, key: &str, kind: ElementKind, d
 pub const END_BRACKET_GROUP: &str = "End bracket";
 
 /// The end bracket part in the parts list of a strip (product group `End bracket`).
-pub fn strip_end_bracket<'a>(prj: &'a Project, strip: &str) -> Option<&'a Part> {
+pub fn strip_end_bracket<'a>(prj: &'a Project, strip: &str) -> Option<std::borrow::Cow<'a, Part>> {
     let data = prj.devices.get(strip)?;
     data.parts.iter().filter_map(|r| part_by_number(prj, &r.number)).find(|p| p.subgroup.eq_ignore_ascii_case(END_BRACKET_GROUP))
 }
@@ -860,8 +857,8 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
 /// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let element = |kind, pe, number:Option<&str>| {
-        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
-        let width = part.and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
+        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe).map(std::borrow::Cow::Borrowed));
+        let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
     };
     let list = terminals(prj, strip);
@@ -1010,7 +1007,7 @@ pub fn jumper_kind_title(k: JumperKind) -> &'static str {
 
 /// Poles of a jumper part (tech data `Poles: 3`).
 fn poles(prj: &Project, number: &str) -> u32 {
-    part_by_number(prj, number).and_then(|p| p.tech_value("Poles")).and_then(|v| v.trim().parse().ok()).unwrap_or(0)
+    part_by_number(prj, number).and_then(|p| p.tech_value("Poles").and_then(|v| v.trim().parse().ok())).unwrap_or(0)
 }
 
 /// The jumpers of a strip with their parts: plug-in and saddle jumpers take the
@@ -1048,7 +1045,7 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
         };
         let broken: Vec<String> = if matches!(kind, JumperKind::Wire | JumperKind::Busbar) { Vec::new() } else { span.iter().filter(|l| !group.contains(l)).cloned().collect() };
         let first = &layout[lo].part;
-        let pe = part_by_number(prj, first).is_some_and(is_pe_part);
+        let pe = part_by_number(prj, first).is_some_and(|p| is_pe_part(&p));
         if kind == JumperKind::Wire {
             let problem = pe.then_some(JumperProblem::Pe);
             out.push(Jumper { number, kind, level, part: String::new(), poles: 0, span, broken, problem, length: 0.0 });
@@ -1057,7 +1054,7 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
         if kind == JumperKind::Busbar {
             // A busbar touches every terminal it lies on: none in between may be left out.
             let skipped: Vec<String> = span.iter().filter(|l| !group.contains(l)).cloned().collect();
-            let part = part_by_number(prj, first).and_then(|p| p.tech_value("Busbar")).map(|v| v.split(',').next().unwrap_or("").trim().to_string()).unwrap_or_default();
+            let part = part_by_number(prj, first).and_then(|p| p.tech_value("Busbar").map(|v| v.split(',').next().unwrap_or("").trim().to_string())).unwrap_or_default();
             let problem = if mixed_levels {
                 Some(JumperProblem::DifferentLevels)
             } else if !skipped.is_empty() {
@@ -1071,8 +1068,7 @@ pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
         }
         let key = if kind == JumperKind::Saddle { "Saddle jumper" } else { "Jumper" };
         let candidates: Vec<(String, u32)> = part_by_number(prj, first)
-            .and_then(|p| p.tech_value(key))
-            .map(|list| list.split(',').map(|n| n.trim().to_string()).filter(|n| !n.is_empty()).map(|n| (n.clone(), poles(prj, &n))).collect())
+            .and_then(|p| p.tech_value(key).map(|list| list.split(',').map(|n| n.trim().to_string()).filter(|n| !n.is_empty()).map(|n| (n.clone(), poles(prj, &n))).collect()))
             .unwrap_or_default();
         let needed = span.len() as u32;
         let fitting = candidates.iter().filter(|c| c.1 >= needed).min_by_key(|c| c.1);
@@ -1108,7 +1104,7 @@ pub fn level_problems(prj: &Project, strip: &str) -> Vec<String> {
     for e in &layout {
         let ElementKind::Terminal(label) = &e.kind else { continue };
         let top = e.levels.iter().map(|(l, _)| *l).max().unwrap_or(1);
-        let has = part_by_number(prj, &e.part).map_or(1, part_levels);
+        let has = part_by_number(prj, &e.part).map_or(1, |p| part_levels(&p));
         if top > has {
             v.push(tr_fmt!("{}: terminal {} uses {} levels, its part {} has {}", strip, label, top, e.part, has));
         }
@@ -1302,7 +1298,7 @@ pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn
         }
         // Terminal parts as often as the strip layout uses them (PE terminals their own part), other parts once.
         let used = layout.iter().filter(|e| matches!(e.kind, ElementKind::Terminal(_) | ElementKind::Spare(_)) && e.part == r.number).count() + undrawn_panel_terminals(prj, tag, &r.number, &layout);
-        let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(is_terminal_part);
+        let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(|p| is_terminal_part(&p));
         let per_device = if r.total { 1 } else if used > 0 || terminal_part { used } else { 1 };
         if per_device > 0 {
             out.push((r.id, r.number.clone(), (per_device * r.quantity() as usize) as f32));

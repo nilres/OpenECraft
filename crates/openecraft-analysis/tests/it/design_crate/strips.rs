@@ -1088,7 +1088,7 @@ fn a_terminal_strip_weighs_each_terminal_and_its_end_pieces() {
     // One kg more on a part of the strip: the strip weighs that much more as often as it uses the part.
     let heavier = |prj: &Project, number: &str| {
         let mut p = prj.clone();
-        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().clone();
+        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().into_owned();
         part.weight += 1.0;
         p.parts.retain(|x| x.number != number);
         p.parts.push(part);

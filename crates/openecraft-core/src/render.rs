@@ -3067,7 +3067,7 @@ fn draw_enclosure_tagged(
                             let sub = a.piece_item(it, piece);
                             let (pa, pb) = (tf(sub.x, sub.y), tf(sub.x + sub.w, sub.y + sub.h));
                             d.rect(pa, pb, 0.0, Ink::Fill, true);
-                            match prj.symbol_cache.front_view(piece.part).as_deref() {
+                            match prj.symbol_cache.front_view(&piece.part).as_deref() {
                                 Some(m) => draw_model_2d(d, m, &sub, &tf, k, ink),
                                 None => d.rect(pa, pb, 0.15, ink, false),
                             }

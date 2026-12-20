@@ -78,7 +78,7 @@ fn restricted_cutouts(prj: &Project, e: &Enclosure, face: Face, opens: &[Opening
 /// drilled with the part's own.
 pub(super) fn missing_patterns(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKind, Severity, Vec<u64>, String)) {
     for it in e.items.iter().filter(|i| !i.pattern.is_empty()) {
-        if part_by_number(prj, &it.part).and_then(|p| p.drilling_pattern(&it.pattern)).is_none() {
+        if part_by_number(prj, &it.part).is_none_or(|p| p.drilling_pattern(&it.pattern).is_none()) {
             push(
                 CheckKind::Manufacturing,
                 Severity::Warning,
@@ -237,6 +237,7 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
     }
     // Load on the mounting plate and the door (enclosure part data `Plate load: 60 kg`).
     let enclosure = part_by_number(prj, &e.part);
+    let enclosure = enclosure.as_deref();
     for (face, key) in [(Face::Plate, "Plate load"), (Face::Door, "Door load")] {
         let Some(limit) = enclosure.and_then(|p| data_number(p, key)).filter(|v| *v > 0.0) else { continue };
         let load: f32 = e
