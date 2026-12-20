@@ -103,6 +103,11 @@ impl PropRows {
         self.rows.keys().map(|k| k.1).collect()
     }
 
+    /// Whether a row has a property `pick` takes.
+    pub fn any_prop(&self, pick: impl Fn(PropId) -> bool) -> bool {
+        self.rows.keys().any(|k| pick(k.1))
+    }
+
     /// The first property id after those of rows within the id range that starts at `base`.
     pub fn next_prop_above(&self, base: u32) -> u32 {
         self.rows.keys().map(|k| k.1 .0).filter(|id| id >> 16 == base >> 16).max().map_or(0, |m| m + 1)

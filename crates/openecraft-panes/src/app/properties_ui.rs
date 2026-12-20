@@ -675,12 +675,14 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                     ui.label(pd.as_ref().map(|d| d.title_of(k)).unwrap_or_else(|| k.clone())).on_hover_text(k);
                     if let Some(v) = def.defaults.get_mut(k) {
                         let r = ui.text_edit_singleline(v);
+                        // A quantity is typed and kept in the unit of its property (#1211).
+                        let checked = |d: &PropDef, v: &str| d.check(&d.entry_text(v, &d.unit)).map(|c| properties::to_map(d, &c));
                         if r.lost_focus() {
-                            if let Some(norm) = pd.as_ref().and_then(|d| d.check(v).ok()) {
+                            if let Some(norm) = pd.as_ref().and_then(|d| checked(d, v).ok()) {
                                 *v = norm;
                             }
                         }
-                        if let Some(Err(e)) = pd.as_ref().map(|d| d.check(v)) {
+                        if let Some(Err(e)) = pd.as_ref().map(|d| checked(d, v)) {
                             r.on_hover_text(e);
                         } else if let Some(d) = pd.as_ref().filter(|d| !v.trim().is_empty() && !d.allows(OverrideLevel::Function)) {
                             r.on_hover_text(tr_fmt!("{} cannot be changed for a function definition", d.title()));

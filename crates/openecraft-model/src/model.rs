@@ -4053,7 +4053,7 @@ impl Project {
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         let linked = self.strips.values().any(|d| !d.links.is_empty());
         // The builds before read no rows of built-in properties and would show their values empty (#1211).
-        let builtin_rows = self.property_rows.props().iter().any(|p| p.0 < 1 << 16);
+        let builtin_rows = self.property_rows.any_prop(|p| p.0 < 1 << 16);
         if tags || linked || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }

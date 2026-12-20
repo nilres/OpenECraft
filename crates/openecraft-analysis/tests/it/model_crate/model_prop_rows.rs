@@ -559,3 +559,62 @@ fn built_in_numbers_with_a_unit_are_quantities() {
         assert_eq!(quantity, stored && !NO_GROUP.contains(&d.unit.as_str()), "{} ({})", d.key, d.unit);
     }
 }
+
+/// The reports, check messages and drawings of a project.
+fn outputs(prj: &Project) -> Vec<String> {
+    let an = openecraft_core::analysis::Analysis::build(prj);
+    let mut out: Vec<String> = openecraft_core::model::ReportKind::ALL.iter().map(|k| format!("{:?}", openecraft_analysis::reports::table(prj, &an, *k))).collect();
+    out.extend(an.issues.iter().map(|i| i.message()));
+    out.extend((0..prj.pages.len()).map(|i| openecraft_core::svg::page_svg_with(prj, &an, i)));
+    out
+}
+
+/// The project as a file of format 10 holds it: built-in values as text in the maps of their objects.
+fn rows_back_to_maps(prj: &Project) -> Project {
+    let mut old = prj.clone();
+    let schema = openecraft_core::schema::Schema::of(prj);
+    let tags: BTreeMap<u64, String> = prj.names.iter().map(|(t, id)| (*id, t.clone())).collect();
+    for prop in prj.property_rows.props().into_iter().filter(|p| p.0 < 1 << 16) {
+        let d = schema.by_id(prop).expect("a built-in definition");
+        for (object, index, value) in prj.property_rows.of_prop(prop) {
+            let key = if index > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() };
+            let text = properties::to_map(d, &text_of(value));
+            let map = if object == 0 {
+                &mut old.info.properties
+            } else if let Some(tag) = tags.get(&object) {
+                &mut old.devices.get_mut(tag).expect("a device").values
+            } else if let Some(c) = old.cables.iter_mut().find(|c| c.id == object) {
+                &mut c.values
+            } else if let Some(i) = old.pages.iter().position(|p| p.id == object) {
+                &mut old.pages[i].values
+            } else {
+                &mut old.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == object).expect("a symbol").values
+            };
+            map.insert(key, text);
+            old.property_rows.set(object, prop, index, None);
+        }
+    }
+    old
+}
+
+#[test]
+fn built_in_quantities_in_rows_give_the_outputs_of_the_maps() {
+    let projects = std::iter::once(openecraft_core::sample::demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for mut prj in projects {
+        let quantities: Vec<PropDef> = openecraft_core::schema::Schema::of(&prj).iter().filter(|d| d.builtin && d.unit_group().is_some()).cloned().collect();
+        let mut objects = vec![Object::Project];
+        objects.extend(prj.devices.keys().take(3).map(|t| Object::Device(t.clone())));
+        objects.extend(prj.cables.iter().take(2).map(|c| Object::Cable(c.tag.clone())));
+        objects.extend(prj.pages.iter().flat_map(|p| &p.symbols).take(5).map(|s| Object::Function(s.id)));
+        let mut set = 0;
+        for obj in &objects {
+            for d in &quantities {
+                set += usize::from(properties::set(&mut prj, obj, &d.key, &format!("3 {}", d.unit)).is_ok());
+            }
+        }
+        assert!(set > 0, "{}: no quantity set", prj.info.name);
+        let old = rows_back_to_maps(&prj);
+        assert!(!old.property_rows.props().iter().any(|p| p.0 < 1 << 16));
+        assert_eq!(outputs(&prj), outputs(&old), "{}", prj.info.name);
+    }
+}

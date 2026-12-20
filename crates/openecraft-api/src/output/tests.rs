@@ -297,3 +297,13 @@ fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
     assert_eq!(resolved(vec![(0, 3)]), 0, "one of its objects is out of the scope");
     assert_eq!(resolved(vec![(0, 3), (0, 7)]), 1);
 }
+
+#[test]
+fn project_info_takes_built_in_quantities_in_si() {
+    let mut prj = demo_project();
+    let a = args(serde_json::json!({ "properties": { "device.leakage_current": 0.03 } }));
+    set_project_info(&mut prj, &Args(&a), None).unwrap();
+    assert_eq!(openecraft_core::properties::get(&prj, &openecraft_core::properties::Object::Project, "device.leakage_current"), "0.03");
+    prj.normalize();
+    assert_eq!(openecraft_core::properties::get(&prj, &openecraft_core::properties::Object::Project, "device.leakage_current"), "0.03");
+}
