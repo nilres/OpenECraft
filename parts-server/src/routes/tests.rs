@@ -1429,3 +1429,112 @@ async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
     assert_eq!((jobs[2]["name"].as_str(), jobs[2]["state"].as_str()), (Some("big.edz"), Some("failed")));
     let _ = std::fs::remove_dir_all(dir);
 }
+
+/// A ZIP archive of the parts folder of `catalog.json` and `parts`, with the extra `files`.
+fn folder_zip(catalog: &str, parts: &[Part], files: &[(&str, &[u8])]) -> Vec<u8> {
+    use openecraft_core::fsys::{FileSystem, MemoryFs};
+    let fs = MemoryFs::new();
+    let dir = std::path::Path::new("/f");
+    fs.create_dir_all(&dir.join("parts")).unwrap();
+    fs.write(&dir.join("catalog.json"), catalog.as_bytes()).unwrap();
+    parts_folder::write(&fs, dir, parts).unwrap();
+    for (name, data) in files {
+        let path = dir.join(name);
+        fs.create_dir_all(path.parent().unwrap()).unwrap();
+        fs.write(&path, data).unwrap();
+    }
+    openecraft_core::store::parts_zip::pack(&fs, dir, "2026-12-20").unwrap()
+}
+
+fn zip_part(number: &str) -> Part {
+    Part { number: number.into(), description: format!("Relay {number}"), manufacturer: "ACME".into(), ..Default::default() }
+}
+
+#[tokio::test]
+async fn a_catalog_is_exported_and_imported_as_a_zip_of_its_parts_folder() {
+    let app = app(Some(TOKEN));
+    let body = r#"{"name": "ACME 2026", "manufacturer": "ACME", "version": "2026.1", "licence": "CC0"}"#;
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), body).await;
+    let picture = openecraft_parts::base64::encode(&[0xff, 0xd8, 0xff, 0xe0]);
+    let k1 = Part { picture, catalog: "acme".into(), ..zip_part("ACME.K1") };
+    let k2 = Part { catalog: "acme".into(), licence: "Datasheet of ACME".into(), ..zip_part("ACME.K2") };
+    for p in [&k1, &k2] {
+        call(&app, "PUT", &openecraft_parts::api::part_path(&p.number), Some(TOKEN), &serde_json::to_string(p).unwrap()).await;
+    }
+    send(&app, "POST", "/api/v1/parts/ACME.K1/attachments?name=sheet.pdf&kind=Manual", Some(TOKEN), b"%PDF-1.4".to_vec()).await;
+    let (status, headers, zip) = send(&app, "GET", "/api/v1/catalogs/acme/parts.zip", None, Vec::new()).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers[header::CONTENT_TYPE], "application/zip");
+    let names: Vec<String> = openecraft_core::zip::read_zip(&zip).unwrap().into_iter().map(|(n, _)| n).collect();
+    assert_eq!(names, ["catalog.json", "files/ACME/K1/sheet.pdf", "parts/ACME/K1.jpg", "parts/ACME/K1.json", "parts/ACME/K2.json"]);
+    assert_eq!(send(&app, "GET", "/api/v1/catalogs/nope/parts.zip", None, Vec::new()).await.0, StatusCode::NOT_FOUND);
+
+    // Imported unchanged: nothing changes.
+    let revision = json::<ServerInfo>(&app, "GET", "/api/v1/info", None, "").await.revision;
+    let (status, _, body) = send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip.clone()).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let result: ImportResult = serde_json::from_slice(&body).unwrap();
+    assert_eq!((result.imported, result.revision, result.failed.len()), (2, revision, 0));
+
+    // Into another server: the catalog from catalog.json, the parts as they were, the file.
+    let other = self::app(Some(TOKEN));
+    let (status, _, body) = send(&other, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let catalog: Catalog = json(&other, "GET", "/api/v1/catalogs/acme", None, "").await;
+    assert_eq!((catalog.name.as_str(), catalog.licence.as_str(), catalog.parts), ("ACME 2026", "CC0", 2));
+    let part: Part = json(&other, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    let original: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    let files = |p: &Part| p.attachments.iter().map(|a| (a.id.clone(), a.name.clone(), a.size)).collect::<Vec<_>>();
+    assert_eq!((part.picture.as_str(), part.licence.as_str(), files(&part)), (original.picture.as_str(), "", files(&original)));
+    assert_eq!(send(&other, "GET", &openecraft_parts::api::file_path(&part.attachments[0].id), None, Vec::new()).await.2, b"%PDF-1.4");
+}
+
+#[tokio::test]
+async fn a_zip_import_lists_the_parts_that_fail_and_imports_the_rest() {
+    let app = app(Some(TOKEN));
+    let catalog = r#"{ "catalog": { "id": "acme", "name": "ACME", "manufacturer": "ACME", "licence": "CC0" } }"#;
+    let parts = [zip_part("ACME.K1"), Part { description: String::new(), ..zip_part("ACME.K2") }, Part { successor: "ACME.K3".into(), ..zip_part("ACME.K3") }];
+    let zip = folder_zip(catalog, &parts, &[("parts/ACME/stray.jpg", b"x")]);
+    let (status, _, body) = send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), zip.clone()).await;
+    assert_eq!(status, StatusCode::OK, "{}", String::from_utf8_lossy(&body));
+    let result: ImportResult = serde_json::from_slice(&body).unwrap();
+    assert_eq!(result.imported, 1);
+    let failed: Vec<(&str, &str, &str)> = result.failed.iter().map(|f| (f.number.as_str(), f.file.as_str(), f.check.as_str())).collect();
+    assert_eq!(failed, [("", "parts/ACME/stray.jpg", "stray"), ("ACME.K2", "parts/ACME/K2.json", "part"), ("ACME.K3", "parts/ACME/K3.json", "server")]);
+    let part: Part = json(&app, "GET", "/api/v1/parts/ACME.K1", None, "").await;
+    assert_eq!(part.catalog, "acme");
+    // No archive, a name outside the folder, no right to edit.
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), b"no zip".to_vec()).await.0, StatusCode::BAD_REQUEST);
+    let mut evil = openecraft_core::zip::ZipWriter::new("2026-12-20");
+    evil.add("../catalog.json", b"{}");
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(TOKEN), evil.finish()).await.0, StatusCode::BAD_REQUEST);
+    let reader = sign_up(&app, "russ", "Reader", "").await;
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(&reader), zip.clone()).await.0, StatusCode::FORBIDDEN);
+    let other = sign_up(&app, "olga", "Manufacturer", "Other").await;
+    assert_eq!(send(&app, "POST", "/api/v1/catalogs/acme/parts.zip", Some(&other), zip).await.0, StatusCode::FORBIDDEN);
+}
+
+#[tokio::test]
+async fn the_file_checks_of_the_gate_run_on_import_and_approval() {
+    let app = app(Some(TOKEN));
+    // An import leaves out the part whose picture is no base64.
+    let body = r#"[{"number": "IMP.1"}, {"number": "IMP.2", "picture": "not base64 !"}]"#;
+    let result: ImportResult = json(&app, "POST", "/api/v1/import", Some(TOKEN), body).await;
+    assert_eq!(result.imported, 1);
+    assert_eq!(result.failed.iter().map(|f| (f.number.as_str(), f.check.as_str())).collect::<Vec<_>>(), [("IMP.2", "read")]);
+    assert_eq!(call(&app, "GET", "/api/v1/parts/IMP.2", None, "").await.0, StatusCode::NOT_FOUND);
+
+    // A suggestion takes the licence of its catalog; a file of the name of a 3D model is refused.
+    json::<Catalog>(&app, "PUT", "/api/v1/catalogs/acme", Some(TOKEN), r#"{"manufacturer": "ACME", "licence": "CC0"}"#).await;
+    let editor = sign_up(&app, "erin", "Editor", "").await;
+    let suggest = |part: &str| format!(r#"{{"kind": "NewPart", "part": {part}, "licence_confirmed": true}}"#);
+    let clash = suggest(r#"{"number": "SUB.K1.MESH", "description": "Relay", "manufacturer": "ACME", "catalog": "acme"}"#);
+    assert_eq!(call(&app, "POST", "/api/v1/submissions", Some(&editor), &clash).await.0, StatusCode::BAD_REQUEST);
+    let good = suggest(r#"{"number": "SUB.1", "description": "Relay", "manufacturer": "ACME", "catalog": "acme"}"#);
+    let (status, text) = call(&app, "POST", "/api/v1/submissions", Some(&editor), &good).await;
+    assert_eq!(status, StatusCode::CREATED, "{text}");
+    let submission: Submission = serde_json::from_str(&text).unwrap();
+    json::<Submission>(&app, "POST", &format!("/api/v1/submissions/{}/approval", submission.id), Some(TOKEN), "").await;
+    let part: Part = json(&app, "GET", "/api/v1/parts/SUB.1", None, "").await;
+    assert_eq!(part.licence, "", "stored as suggested: the catalog gives the licence");
+}

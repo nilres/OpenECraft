@@ -179,6 +179,49 @@ fn a_part_file_edited_on_disk_is_served_after_reindex() {
 }
 
 #[test]
+fn a_part_file_removed_while_the_server_was_stopped_gets_a_deleted_entry() {
+    let path = temp_file("parts.sqlite");
+    let dir = path.with_extension("parts");
+    drop(database(&path));
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 0);
+    // Deleted through the server before the stop: no second entry.
+    assert!(store.delete("ann", "ACME.k2").unwrap());
+    drop(store);
+    std::fs::remove_file(dir.join("_/parts/LOOSE/1.json")).unwrap();
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 1);
+    assert!(store.get("LOOSE.1").unwrap().is_none());
+    let history = store.history("LOOSE.1").unwrap();
+    assert_eq!((history[0].change, history[0].user.as_str()), (ChangeKind::Deleted, ""));
+    assert_eq!(store.history("ACME.k2").unwrap().iter().filter(|e| e.change == ChangeKind::Deleted).count(), 1);
+    drop(store);
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 0, "once");
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
+fn a_3d_model_added_beside_an_unchanged_part_file_is_counted() {
+    let path = temp_file("parts.sqlite");
+    let dir = path.with_extension("parts");
+    drop(database(&path));
+    let mut store = on_folders(&path, &dir);
+    store.reindex().unwrap();
+    let models = store.dashboard(0).unwrap().coverage.model_3d;
+    drop(store);
+    std::fs::copy(dir.join("acme/parts/ACME/K1.mesh.json"), dir.join("_/parts/LOOSE/1.mesh.json")).unwrap();
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 0, "the part file is unchanged");
+    assert_eq!(store.dashboard(0).unwrap().coverage.model_3d, models + 1);
+    drop(store);
+    std::fs::remove_file(dir.join("_/parts/LOOSE/1.mesh.json")).unwrap();
+    let store = on_folders(&path, &dir);
+    assert_eq!(store.dashboard(0).unwrap().coverage.model_3d, models);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
 fn changes_after_the_copy_are_kept_in_the_folders() {
     let path = temp_file("parts.sqlite");
     let dir = path.with_extension("parts");

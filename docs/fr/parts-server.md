@@ -49,10 +49,23 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   d'articles s'il est supprimé. La base garde les utilisateurs, l'historique, les
   fichiers joints, les favoris, les bibliothèques et les propositions. Un fichier
   d'article modifié hors du serveur (une édition, un `git pull`) est relu au démarrage
-  suivant et reçoit une entrée d'historique sans utilisateur. Au premier démarrage de
+  suivant et reçoit une entrée d'historique sans utilisateur ; un fichier d'article
+  supprimé pendant l'arrêt du serveur reçoit une entrée *Supprimé* (tant que l'index de son
+  dossier est conservé), et un modèle 3D posé à côté d'un fichier d'article inchangé est
+  compté dans le tableau de bord. Au premier démarrage de
   cette version, les articles d'une base existante sont copiés dans les dossiers, chaque
   article relu et comparé ; la base garde ses articles, et une copie qui échoue laisse le
   serveur sur la base (le journal en donne la raison).
+- Catalogues en archives ZIP : `GET /catalogs/{id}/parts.zip` donne un catalogue sous
+  forme d'archive ZIP de son dossier d'articles (`catalog.json`, les fichiers d'articles,
+  leurs images et modèles 3D, les fichiers joints sous `files/`),
+  `POST /catalogs/{id}/parts.zip` importe une telle archive (aussi une dont le dossier est
+  un niveau plus bas, comme un gestionnaire de fichiers la crée) dans le catalogue, créé à
+  partir de son `catalog.json` s'il manque. Le contrôle qualité (les contrôles de
+  `check_parts`, un article sans licence prenant celle de `catalog.json`) s'applique à
+  l'archive : un article en erreur et un fichier qui n'appartient à aucun article sont
+  listés dans la réponse (`failed`) et les autres articles sont importés. Un nom qui sort
+  du dossier est refusé.
 - Catalogues fournis : `crates/openecraft-parts/catalogs/<id>/` (un dossier d'articles : `catalog.json`
   et un fichier par article sous `parts/`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
@@ -198,6 +211,11 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   caractères, les autres champs au plus 256 (description, note, caractéristiques
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
+  Les contrôles de fichiers du contrôle qualité s'appliquent à chaque import : un article
+  dont l'image n'est pas en base64 ou dont le fichier porterait le nom d'un modèle 3D est
+  laissé de côté et listé dans la réponse (`failed`), les autres sont importés. Un article
+  proposé est contrôlé de nouveau à son approbation, avec la licence de son catalogue s'il
+  n'en nomme pas, et avec les contrôles de fichiers.
 - Chaque modification est une nouvelle révision ; chaque article garde sa révision, l'heure
   de la modification et les 20 dernières versions (historique ; `--history-keep <n>` ou
   `OPENECRAFT_HISTORY_KEEP`, et `--history-max-age-days <jours>` ou
@@ -303,6 +321,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   l'adresse : `q`, groupes, fabricant, catalogue, cycle de vie, tri), `GET /export.json` (la
   même chose comme liste d'articles JSON que `/import` lit), `GET /backup`, `POST /compact`,
   `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (un catalogue en archive ZIP de son dossier d'articles),
   `GET /bundled`, `POST /bundled/{id}` (installer un catalogue fourni), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (avec leurs sessions ouvertes et leur
@@ -515,6 +534,8 @@ demande avant d'abandonner des modifications non enregistrées et avant de suppr
 article. *Fichiers et historique* au-dessus de l'éditeur d'articles téléverse et retire les
 fichiers d'un article et montre ses modifications ; *Catalogues* gère les catalogues de
 fabricants (avec leurs logos : *Choisir un logo…*, *Supprimer le logo*, pour un catalogue
-sans modifications non enregistrées) et *Utilisateurs* (administrateurs) les comptes et les
+sans modifications non enregistrées ; *Exporter en ZIP…* enregistre un catalogue en archive
+ZIP de son dossier d'articles, *Importer un ZIP…* en importe une et liste les articles qui
+ont échoué) et *Utilisateurs* (administrateurs) les comptes et les
 rôles. *Logos* à côté du menu des langues affiche ou masque les logos dans la liste des
 catalogues (mémorisé).
