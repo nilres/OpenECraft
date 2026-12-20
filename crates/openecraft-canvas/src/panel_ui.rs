@@ -766,6 +766,8 @@ pub struct PanelUi {
     pattern: Option<PatternDialog>,
     /// Name of the 3D macro being saved from the selection.
     save_macro: Option<String>,
+    /// Saving it updates the placements of the macro of its name too.
+    save_updates: bool,
     /// Gap between devices lined up on a rail.
     rail_gap: f32,
     /// Parts chosen for new rails, ducts and busbars (kind, on the door).
@@ -1015,6 +1017,7 @@ impl Default for PanelUi {
             export: None,
             pattern: None,
             save_macro: None,
+            save_updates: true,
             rail_gap: 0.0,
             profile_parts: HashMap::new(),
             passage_diameter: panel::PASSAGE_DIAMETER,
@@ -3217,13 +3220,21 @@ impl PanelUi {
                 ui.text_edit_singleline(name);
             });
             ui.weak(tr("Items with an anchor keep it; the others are inserted relative to the click."));
+            let placed = panel::placements(prj, name.trim());
+            if placed > 0 {
+                ui.checkbox(&mut self.save_updates, tr_fmt!("Update its {} placements", placed));
+            }
             save = ui.add_enabled_ui(!name.trim().is_empty(), |ui| icons::text_button(ui, Icon::Check, tr("Save"))).inner.clicked();
         });
         if save {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                self.status = match panel::save_macro(prj, m) {
+                self.status = match panel::save_macro(prj, m.clone()) {
+                    Ok(()) if self.save_updates && panel::placements(prj, &name) > 0 => {
+                        let done = panel::update_placements(prj, &m);
+                        tr_fmt!("3D macro {} saved, {} placements updated in {}", name, done.groups, done.enclosures.join(", "))
+                    }
                     Ok(()) => tr_fmt!("3D macro {} saved", name),
                     Err(e) => e,
                 };

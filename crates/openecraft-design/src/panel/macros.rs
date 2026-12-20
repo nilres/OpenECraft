@@ -161,11 +161,17 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
     }
     let group = prj.new_id();
     prj.layout.enclosures[enc].groups.push(ItemGroup { id: group, name: m.title().to_string(), source: m.name.clone() });
+    fill(prj, enc, m, face, at, group, &[])
+}
+
+/// The items of `m` placed into the group `group` of the enclosure `enc`; a new item that
+/// matches one of `old` ([`same_item`], in order) keeps its id, tag and device.
+fn fill(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, at: P, group: u64, old: &[(usize, &PanelItem)]) -> Vec<u64> {
     let mut taken: HashSet<String> = HashSet::new();
     let mut ids = Vec::new();
-    let new_ids:Vec<_>=m.items.iter().map(|_|prj.new_id()).collect();
+    let new_ids: Vec<_> = m.items.iter().enumerate().map(|(n, _)| old.iter().find(|(k, _)| *k == n).map(|(_, o)| o.id).unwrap_or_else(|| prj.new_id())).collect();
     let mapping:std::collections::HashMap<_,_>=m.items.iter().zip(&new_ids).filter(|(src,_)|src.id!=0).map(|(src,id)|(src.id,*id)).collect();
-    for (src,id) in m.items.iter().zip(new_ids) {
+    for (n, (src, id)) in m.items.iter().zip(new_ids).enumerate() {
         let mut it = PanelItem { id, group, ..src.clone() };
         if it.mounted_on!=0 {it.mounted_on=mapping.get(&it.mounted_on).copied().unwrap_or(0);it.mounting_explicit=true;}
         if it.face == m.face {
@@ -177,7 +183,12 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
                 it.y += at.y;
             }
         }
-        if it.kind == ItemKind::Device {
+        let kept = old.iter().find(|(k, _)| *k == n).map(|(_, o)| *o).filter(|o| o.kind == ItemKind::Device && !o.tag.is_empty());
+        if let Some(o) = kept {
+            (it.kind, it.rail_mount) = (ItemKind::Device, o.rail_mount);
+            it.set_tag(o.tag.clone());
+            it.set_owner_device(o.owner_device.clone());
+        } else if it.kind == ItemKind::Device {
             let free = super::devices_to_place(prj).into_iter().find(|d| d.part == it.part && !taken.contains(&d.tag));
             match free {
                 Some(d) => {
@@ -198,6 +209,89 @@ pub fn insert_macro(prj: &mut Project, enc: usize, m: &PanelMacro, face: Face, a
         e.items.push(it);
     }
     ids
+}
+
+/// An item of a placement stands for an item of its macro: the same part and kind (a device
+/// of the macro may have become an accessory).
+fn same_item(placed: &PanelItem, src: &PanelItem) -> bool {
+    let kind = |k: ItemKind| if k == ItemKind::Device { ItemKind::Accessory } else { k };
+    placed.part == src.part && kind(placed.kind) == kind(src.kind)
+}
+
+/// The number of placements of the macro `name`: the groups inserted from it.
+pub fn placements(prj: &Project, name: &str) -> usize {
+    prj.layout.enclosures.iter().flat_map(|e| &e.groups).filter(|g| g.source == name).count()
+}
+
+/// What [`update_placements`] changed: the number of groups and the enclosures they are
+/// in, in the order of the layout.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Updated {
+    pub groups: usize,
+    pub enclosures: Vec<String>,
+}
+
+/// Replaces the items of every placement of `m` (a group whose source is its name) with
+/// the macro's: at the top left corner of the group's items on the face it was inserted on,
+/// so that a group moved by hand keeps its place. An item standing for the same item of
+/// the macro ([`same_item`], in order) keeps its id and its device; the others are new,
+/// items gone from the macro are removed. Group and name stay.
+pub fn update_placements(prj: &mut Project, m: &PanelMacro) -> Updated {
+    let mut done = Updated::default();
+    for ei in 0..prj.layout.enclosures.len() {
+        let groups: Vec<u64> = prj.layout.enclosures[ei].groups.iter().filter(|g| g.source == m.name).map(|g| g.id).collect();
+        for group in groups {
+            let old: Vec<PanelItem> = prj.layout.enclosures[ei].items.iter().filter(|i| i.group == group).cloned().collect();
+            let mut used = vec![false; old.len()];
+            let pairs: Vec<(usize, &PanelItem)> = m
+                .items
+                .iter()
+                .enumerate()
+                .filter_map(|(n, src)| {
+                    let k = (0..old.len()).find(|k| !used[*k] && same_item(&old[*k], src))?;
+                    used[k] = true;
+                    Some((n, &old[k]))
+                })
+                .collect();
+            // The face it was inserted on and the corner of its relative items there.
+            let face = pairs.iter().find(|(n, _)| m.items[*n].face == m.face).map(|(_, o)| o.face).unwrap_or(m.face);
+            let corner = |items: &mut dyn Iterator<Item = &PanelItem>, f: Face| {
+                let (mut x, mut y) = (f32::INFINITY, f32::INFINITY);
+                for i in items.filter(|i| i.face == f) {
+                    if i.anchor.x == Align::Free {
+                        x = x.min(i.x);
+                    }
+                    if i.anchor.y == Align::Free {
+                        y = y.min(i.y);
+                    }
+                }
+                (if x.is_finite() { x } else { 0.0 }, if y.is_finite() { y } else { 0.0 })
+            };
+            let (ox, oy) = corner(&mut old.iter(), face);
+            let (sx, sy) = corner(&mut m.items.iter(), m.face);
+            let gone: HashSet<u64> = old.iter().map(|i| i.id).filter(|id| !pairs.iter().any(|(_, o)| o.id == *id)).collect();
+            let e = &mut prj.layout.enclosures[ei];
+            e.items.retain(|i| i.group != group);
+            for i in e.items.iter_mut().filter(|i| gone.contains(&i.mounted_on)) {
+                i.mounted_on = 0;
+                i.mounting_explicit = false;
+            }
+            fill(prj, ei, m, face, P { x: ox - sx, y: oy - sy }, group, &pairs);
+            done.groups += 1;
+            let name = &prj.layout.enclosures[ei].name;
+            if !done.enclosures.contains(name) {
+                done.enclosures.push(name.clone());
+            }
+        }
+    }
+    done
+}
+
+/// The macros of `after` that differ from those of the same name in `before` and have
+/// placements in `after`: the ones whose placements [`update_placements`] can update.
+pub fn changed_with_placements(before: &Project, after: &Project) -> Vec<PanelMacro> {
+    let old = all_macros(before);
+    all_macros(after).into_iter().filter(|m| placements(after, &m.name) > 0 && old.iter().find(|o| o.name == m.name) != Some(m)).collect()
 }
 
 /// Behaviour of [`PanelMacro`] that needs more than the model.

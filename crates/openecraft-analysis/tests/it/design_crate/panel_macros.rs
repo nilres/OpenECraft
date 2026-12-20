@@ -110,3 +110,52 @@ fn macro_from_selection_and_back() {
     assert_eq!(dev.mounted_on,rail.id);
     assert_eq!(group_members(e, dev.group).len(), 2);
 }
+
+#[test]
+fn updating_a_macro_changes_every_placement_where_it_is() {
+    let mut prj = demo_project();
+    let e = &prj.layout.enclosures[0];
+    let k1 = prj.layout.find_device("-K1").unwrap().1.clone();
+    let rail = e.items.iter().find(|i| i.kind == ItemKind::Rail && i.rect().contains(k1.center())).unwrap().clone();
+    let mut m = macro_from_items(e, &[rail.id, k1.id], "Rail with contactor").unwrap();
+    save_macro(&mut prj, m.clone()).unwrap();
+    let other = find(&prj, "Cable entry 5 x M25");
+    let first = insert_macro(&mut prj, 0, &m, Face::Plate, p(50.0, 650.0));
+    let second = insert_macro(&mut prj, 0, &m, Face::Door, p(20.0, 30.0));
+    let glands = insert_macro(&mut prj, 0, &other, Face::Bottom, p(100.0, 80.0));
+    // The second placement moved by hand; the device of the first given a tag.
+    let e = &mut prj.layout.enclosures[0];
+    for id in &second {
+        e.items.iter_mut().find(|i| i.id == *id).unwrap().x += 15.0;
+    }
+    let dev = e.items.iter_mut().find(|i| first.contains(&i.id) && i.part == k1.part).unwrap();
+    (dev.kind, dev.tag) = (ItemKind::Device, "-K9".into());
+    let dev_id = dev.id;
+    let before = prj.clone();
+    // The macro gains a gland under the rail.
+    m.items.push(PanelItem { kind: ItemKind::Accessory, part: "GEN.GLAND-M25".into(), x: 0.0, y: 60.0, w: 25.0, h: 25.0, ..Default::default() });
+    save_macro(&mut prj, m.clone()).unwrap();
+    assert_eq!(changed_with_placements(&before, &prj).iter().map(|m| m.name.as_str()).collect::<Vec<_>>(), ["Rail with contactor"]);
+    let done = update_placements(&mut prj, &m);
+    assert_eq!(done, Updated { groups: 2, enclosures: vec!["+CAB1".into()] });
+    let e = &prj.layout.enclosures[0];
+    let groups: Vec<u64> = e.groups.iter().filter(|g| g.source == m.name).map(|g| g.id).collect();
+    assert_eq!(groups.len(), 2);
+    for g in &groups {
+        assert_eq!(group_members(e, *g).len(), 3);
+    }
+    // Ids and the tag kept, each where it was: the corner of the moved one moved too.
+    let kept = e.item(dev_id).unwrap();
+    assert_eq!((kept.kind, kept.tag.as_str()), (ItemKind::Device, "-K9"));
+    let corner = |ids: &[u64], e: &openecraft_core::model::panel::Enclosure| ids.iter().filter_map(|id| e.item(*id)).map(|i| (i.x, i.face)).fold((f32::INFINITY, Face::Plate), |a, b| if b.0 < a.0 { b } else { a });
+    let old = &before.layout.enclosures[0];
+    assert_eq!(corner(&first, e), corner(&first, old));
+    assert_eq!(corner(&second, e), corner(&second, old));
+    assert_eq!(corner(&second, e).1, Face::Door);
+    let gland = e.items.iter().find(|i| i.group == e.item(second[0]).unwrap().group && i.part == "GEN.GLAND-M25").unwrap();
+    assert_eq!((gland.face, gland.x), (Face::Door, corner(&second, old).0));
+    // The other macro's placement is untouched; nothing left to update.
+    assert!(glands.iter().all(|id| e.item(*id) == old.item(*id)));
+    assert!(changed_with_placements(&prj, &prj).is_empty());
+    assert_eq!(placements(&prj, &m.name), 2);
+}
