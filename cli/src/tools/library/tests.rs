@@ -167,7 +167,7 @@ fn export_symbol_file_writes_the_shipped_file_into_the_folder_of_its_standard() 
     let dir = temp_dir("export-symbol-file");
     let mut s = new_session();
     let lamp = openecraft_core::symlib::from_def(openecraft_core::symbols::builtin("lamp").unwrap(), &[]);
-    s.edit("", |p| p.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), ..lamp })).unwrap();
+    s.edit("", |p| p.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), based_on: String::new(), ..lamp })).unwrap();
     let out = run(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "standard": "iec", "category": "loads", "function_kind": "Signal" })).unwrap();
     let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&openecraft_core::symlib::shipped_symbol(s.project().unwrap(), "user:acme_lamp", None, Some(Category::Loads), Some(FnKind::Signal)).unwrap(), "iec").unwrap();
     assert_eq!(out["file"], rel.as_str());
