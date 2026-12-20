@@ -1100,7 +1100,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompter
 Property and function definitions, property values and placement schemes	Egenskaps- och funktionsdefinitioner, egenskapsvärden och placeringsscheman
 Property key	Egenskapsnyckel
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskapsnycklar och värden, t.ex. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Egenskapsnycklar och värden, t.ex. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Egenskapsvärden som objekten inuti får så länge de saknar egna (egenskaper definierade med inherit_from_region), t.ex. {\"user.zone\": \"Z1\"}; ett tomt värde tar bort ett
 Property {} is not inherited from regions	Egenskapen {} ärvs inte från områden
 Property {} needs a text or a number	Egenskapen {} kräver en text eller ett tal

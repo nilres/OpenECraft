@@ -1086,7 +1086,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	지시문
 Property and function definitions, property values and placement schemes	속성 및 기능 정의, 속성 값 및 배치 스키마
 Property key	속성 키
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5\"})
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	속성 키와 값(예: {\"device.rated_power\": \"5.5 kW\"})
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	안의 개체가 자체 값이 없는 동안 받는 속성 값(inherit_from_region으로 정의한 속성). 예: {\"user.zone\": \"Z1\"}. 빈 값은 하나를 제거합니다
 Property {} is not inherited from regions	속성 {}은(는) 영역에서 상속되지 않습니다
 Property {} needs a text or a number	속성 {}에는 텍스트나 숫자가 필요합니다

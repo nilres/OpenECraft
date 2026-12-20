@@ -163,7 +163,7 @@ fn values_are_stored_per_object() {
     set(&mut prj, &dev, "device.supplementary[7]", "spare").unwrap();
     assert_eq!(get(&prj, &dev, "device.speed"), "1450");
     assert_eq!(display(&prj, &dev, "device.speed"), "1450 rpm");
-    assert_eq!(prj.devices["-M1"].values["device.supplementary[7]"], "spare");
+    assert_eq!(prj.device_own("-M1", "device.supplementary[7]").unwrap_or_default(), "spare");
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::Stored);
     set(&mut prj, &dev, "device.speed", "").unwrap();
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::None);
@@ -182,13 +182,13 @@ fn values_are_stored_per_object() {
 
     let page = Object::Page(prj.pages[0].id);
     set(&mut prj, &page, "page.drawing_number", "D-100").unwrap();
-    assert_eq!(prj.pages[0].values["page.drawing_number"], "D-100");
+    assert_eq!(get(&prj, &page, "page.drawing_number"), "D-100");
     let cable = Object::Cable("-W1".into());
     set(&mut prj, &cable, "cable.drag_chain", "1").unwrap();
     assert_eq!(display(&prj, &cable, "cable.drag_chain"), "Yes");
     assert_eq!(get(&prj, &cable, "cable.core_count"), "4");
     set(&mut prj, &Object::Project, "project.customer", "ACME").unwrap();
-    assert_eq!(prj.info.properties["project.customer"], "ACME");
+    assert_eq!(get(&prj, &Object::Project, "project.customer"), "ACME");
 }
 
 #[test]
@@ -464,8 +464,8 @@ fn quantity_is_parsed_with_its_unit_stored_in_si_and_shown_in_the_unit_asked() {
     set(&mut prj, &dev, "user.power", "2 hp").unwrap();
     assert_eq!(get(&prj, &dev, "user.power"), "1491.399744");
     set(&mut prj, &dev, "user.power", "300").unwrap();
-    assert_eq!(get(&prj, &dev, "user.power"), "300000", "no unit means the unit of the property");
-    set(&mut prj, &dev, "user.power", "5.5").unwrap();
+    assert_eq!(get(&prj, &dev, "user.power"), "300", "no unit means SI (#1211)");
+    set(&mut prj, &dev, "user.power", "5500").unwrap();
     assert_eq!(display(&prj, &dev, "user.power"), "5.5 kW");
     set_value(&mut prj, &dev, "user.power", &PropValue::Quantity { si: 750.0, group: openecraft_core::units::UnitGroup::Power }).unwrap();
     assert_eq!(display(&prj, &dev, "user.power"), "0.75 kW");
@@ -495,8 +495,8 @@ fn temperature_quantity_converts_with_its_offset() {
     let (mut prj, dev) = typed("user.t", DataType::Quantity, "temperature", "degC");
     set(&mut prj, &dev, "user.t", "25 °C").unwrap();
     assert_eq!(get(&prj, &dev, "user.t"), "298.15");
-    assert_eq!(display(&prj, &dev, "user.t"), "25 degC");
-    assert_eq!(get_value(&prj, &dev, "user.t").display_in("degF").as_deref(), Some("77 degF"));
+    assert_eq!(display(&prj, &dev, "user.t"), "25 °C");
+    assert_eq!(get_value(&prj, &dev, "user.t").display_in("degF").as_deref(), Some("77 °F"));
 }
 
 #[test]
@@ -643,7 +643,8 @@ fn assert_chain_equals_frozen(name: &str, prj: &Project) {
         // A block property has no frozen value: its format computes it.
         for d in defs.iter().filter(|d| d.format.is_empty() && classes.contains(&d.class)) {
             let key = d.key.as_str();
-            let (old, new) = (frozen::get(prj, &obj, key), get(prj, &obj, key));
+            // The old order gave a built-in quantity in its unit; it is stored in SI now (#1211).
+            let (old, new) = (openecraft_core::properties::from_map(d, &frozen::get(prj, &obj, key)).into_owned(), get(prj, &obj, key));
             assert_eq!(new, old, "{name}: {key} of {obj:?}");
             assert_eq!(get_value(prj, &obj, key), d.parse_value(&old), "{name}: typed {key}");
             let (old_o, new_o) = (frozen::origin(prj, &obj, key), origin(prj, &obj, key));

@@ -44,8 +44,8 @@ fn material_owners_follow_rename_and_suppressed_unplaced_devices_remain_accessib
     assert_eq!(s.project().unwrap().layout.enclosures[0].items[0].owner_device,"-X9");
     run(&mut s,"set_properties",json!({"object":"device:-Owned","values":{"device.material_owner":"-K1","device.exclude_from_bom":false}})).unwrap();
     let prj=s.project().unwrap();let reopened=Project::from_json(&prj.to_json()).unwrap();
-    assert_eq!(reopened.devices["-Owned"].values["device.material_owner"],"-K1");
-    assert_eq!(reopened.devices["-Owned"].values["device.exclude_from_bom"],"false");
+    assert_eq!(reopened.device_own("-Owned", "device.material_owner").unwrap_or_default(),"-K1");
+    assert_eq!(reopened.device_own("-Owned", "device.exclude_from_bom").unwrap_or_default(),"false");
 }
 
 #[test]

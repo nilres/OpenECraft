@@ -71,7 +71,10 @@ symbole dans le projet.
 Un symbole intégré se modifie sur une copie : **Copier le symbole dans le projet et le modifier** dans le menu contextuel le copie dans les
 symboles du projet, dessine les symboles sélectionnés avec la copie et l'ouvre dans l'éditeur de symboles
 (`copy_symbol_to_project`) ; ils gardent la définition de fonction du symbole intégré, de sorte que les vérifications, les rapports et
-la simulation les traitent comme avant.
+la simulation les traitent comme avant. Pour tous les placements à la fois, l'éditeur de symboles liste les symboles intégrés
+que les pages utilisent : **Copier dans le projet et modifier les N placements** les dessine tous avec une seule copie, en une
+seule étape d'annulation (`copy_symbol_for_all`) ; les placements sur des pages libérées et sur des pages qu'un autre
+utilisateur détient restent inchangés.
 **Depuis une image…** fait un symbole d'une image (PNG, JPEG) ou d'un dessin SVG, nommé
 d'après le fichier : une image devient une image de 40 mm de large selon ses proportions,
 un dessin SVG ses lignes, formes et textes ; le coin supérieur gauche est le point

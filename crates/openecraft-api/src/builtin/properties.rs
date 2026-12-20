@@ -158,7 +158,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_properties",
         help: tr_const!("Sets property values of an object; an empty value removes it"),
-        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
+        params: &[OBJECT, param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
         run: |c, a| c.edit(|prj| set_properties(prj, a)),
     },
     CtxSpec {
@@ -186,7 +186,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
-        params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
+        params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}"))],
         run: |c, a| c.edit(|prj| set_project_defaults(prj, a)),
     },
     CtxSpec {
@@ -564,6 +564,8 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
                 "key": k,
                 "name": d.title_of(&k),
                 "value": properties::get(prj, &obj, &k),
+                // A quantity's value is in the SI unit named here (#1211).
+                "unit": d.unit_group().map(|g| g.base().symbol),
                 "display": properties::display(prj, &obj, &k),
                 "origin": origin_key(properties::origin(prj, &obj, &k)),
                 "overridden": properties::overridden(prj, &obj, &k),
@@ -666,7 +668,12 @@ fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         properties::set_project_default(prj, k, &text)?;
     }
-    Ok(json!({ "defaults": prj.property_db.project_defaults, "skipped": skipped }))
+    Ok(json!({ "defaults": si_values(prj, &prj.property_db.project_defaults), "skipped": skipped }))
+}
+
+/// Values of a map as the API gives them: a built-in quantity in SI, though the map keeps it in its unit (#1211).
+fn si_values(prj: &Project, map: &std::collections::BTreeMap<String, String>) -> Map<String, Value> {
+    map.iter().map(|(k, v)| (k.clone(), Value::String(properties::def(prj, k).map_or_else(|| v.clone(), |d| properties::from_map(d, v).into_owned())))).collect()
 }
 
 fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
@@ -683,7 +690,7 @@ fn function_json(prj: &Project, d: &FunctionDef, used: usize) -> Value {
         "through_inherited": d.through_effective().1,
         "pass_potential": d.passes_potential(),
         "residual_release": functions::may_release_residual(d.kind) && functions::releases_residual(prj, d, &d.symbol),
-        "defaults": d.defaults,
+        "defaults": si_values(prj, &d.defaults),
         "builtin": d.builtin,
         "used": used,
     })
@@ -761,7 +768,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
             if text.is_empty() {
                 d.defaults.remove(k);
             } else {
-                d.defaults.insert(k.clone(), text);
+                d.defaults.insert(k.clone(), properties::to_map(pd, &text));
             }
         }
     }

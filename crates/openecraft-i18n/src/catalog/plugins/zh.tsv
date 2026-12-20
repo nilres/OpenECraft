@@ -1086,7 +1086,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	提示词
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	属性键和值，例如 {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	属性键和值，例如 {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	其中的对象在没有自身值时取的属性值（用 inherit_from_region 定义的属性），例如 {\"user.zone\": \"Z1\"}；空值将删除一个值
 Property {} is not inherited from regions	属性 {} 不从区域继承
 Property {} needs a text or a number	属性 {} 需要文本或数字

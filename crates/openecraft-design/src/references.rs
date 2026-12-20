@@ -20,8 +20,9 @@ pub const DIRECTION_PROPERTY: &str = "function.interruption_direction";
 
 /// The direction an interruption point is given by [`DIRECTION_PROPERTY`]: `Some(true)`
 /// outgoing, `Some(false)` incoming, `None` from its arrow.
-pub fn chain_direction(symbol: &SymbolInst) -> Option<bool> {
-    let value = symbol.values.get(DIRECTION_PROPERTY)?.trim();
+pub fn chain_direction(prj: &Project, symbol: &SymbolInst) -> Option<bool> {
+    let value = symbol.own(prj, DIRECTION_PROPERTY)?;
+    let value = value.trim();
     if value.eq_ignore_ascii_case("outgoing") {
         Some(true)
     } else if value.eq_ignore_ascii_case("incoming") {
@@ -75,10 +76,11 @@ impl Display {
 pub fn display(prj: &Project, symbol: &SymbolInst) -> Display {
     let defaults = &prj.property_db.project_defaults;
     let code = |v: Option<&String>| v.and_then(|v| Display::from_code(v));
-    code(symbol.values.get(DISPLAY_PROPERTY))
+    let own = |v: Option<std::borrow::Cow<str>>| v.and_then(|v| Display::from_code(&v));
+    own(symbol.own(prj, DISPLAY_PROPERTY))
         .or_else(|| crate::functions::of_symbol(prj, symbol).and_then(|f| code(f.defaults.get(DISPLAY_PROPERTY))))
         .or_else(|| code(defaults.get(DISPLAY_PROPERTY)))
-        .or_else(|| code(prj.devices.get(&symbol.tag).and_then(|d| d.values.get(DEVICE_DISPLAY_PROPERTY))))
+        .or_else(|| own(prj.device_own(&symbol.tag, DEVICE_DISPLAY_PROPERTY)))
         .or_else(|| code(defaults.get(DEVICE_DISPLAY_PROPERTY)))
         .unwrap_or_default()
 }
@@ -341,9 +343,9 @@ pub fn fluid(prj: &Project, idx: &Index, page_i: usize, tag: &str) -> Vec<(Strin
 }
 
 /// The cross reference text of an interruption point: its own or the project's.
-pub fn interruption_pattern<'a>(prj: &'a Project, symbol: &'a SymbolInst) -> &'a str {
+pub fn interruption_pattern<'a>(prj: &'a Project, symbol: &'a SymbolInst) -> std::borrow::Cow<'a, str> {
     let project = Some(prj.xref.interruption_text.as_str()).filter(|t| !t.trim().is_empty()).unwrap_or(DEFAULT_INTERRUPTION_TEXT);
-    symbol.values.get(TEXT_PROPERTY).map(String::as_str).filter(|t| !t.trim().is_empty()).unwrap_or(project)
+    symbol.own(prj, TEXT_PROPERTY).filter(|t| !t.trim().is_empty()).unwrap_or(project.into())
 }
 
 /// The cross reference of an interruption point to one of its counterparts, as its
@@ -362,7 +364,7 @@ pub fn interruption_text(prj: &Project, idx: &Index, page_i: usize, symbol: &Sym
         let s = &prj.pages[pin.page].symbols[pin.sym];
         Some(if s.tag.is_empty() { String::new() } else { crate::structure::complete_at(&prj.pages[pin.page], s.pos, &s.tag) })
     };
-    let text = fill(interruption_pattern(prj, symbol), |name| {
+    let text = fill(&interruption_pattern(prj, symbol), |name| {
         Some(match name {
             "ref" => reference(),
             "page" => prj.pages[loc.page].name.clone(),

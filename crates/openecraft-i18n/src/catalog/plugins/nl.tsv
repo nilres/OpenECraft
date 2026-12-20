@@ -1100,7 +1100,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Eigenschaps- en functiedefinities, eigenschapswaarden en plaatsingsschema's
 Property key	Eigenschapssleutel
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Eigenschapssleutels en waarden, bijv. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Eigenschapssleutels en waarden, bijv. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Eigenschapswaarden die de objecten erin krijgen zolang ze geen eigen waarden hebben (eigenschappen gedefinieerd met inherit_from_region), bijv. {\"user.zone\": \"Z1\"}; een lege waarde verwijdert er een
 Property {} is not inherited from regions	Eigenschap {} wordt niet van gebieden geërfd
 Property {} needs a text or a number	Eigenschap {} vereist een tekst of een getal

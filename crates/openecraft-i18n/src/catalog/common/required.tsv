@@ -752,6 +752,7 @@ Required	Gefordert	Requis	Requerido
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
 Required uniformity	Geforderte Gleichmäßigkeit	Uniformité requise	Uniformidad requerida
 Reserve	Reserve	Réserve	Reserva
+Reset filter	Filter zurücksetzen	Réinitialiser le filtre	Restablecer el filtro
 Resistor	Widerstand	Résistance	Resistencia
 Resolution	Auflösung	Résolution	Resolución
 Resolution of the scan in dots per inch	Auflösung des Scans in Punkten pro Zoll	Résolution du scan en points par pouce	Resolución del escaneo en puntos por pulgada
@@ -863,6 +864,7 @@ Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
 Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
+Symbol: {}	Symbol: {}	Symbole : {}	Símbolo: {}
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica
 Symbols	Symbole	Symboles	Símbolos
 System	System	Système	Sistema

@@ -692,6 +692,7 @@ Required	Потрібно
 Required illuminance	Потрібна освітленість
 Required uniformity	Потрібна рівномірність
 Reserve	Резерв
+Reset filter	Скинути фільтр
 Resistor	Резистор
 Resolution	Роздільна здатність
 Responsible for the content	Відповідальний за зміст
@@ -796,6 +797,7 @@ Supply system	Мережа живлення
 Swing frame	Поворотна рама
 Symbol	Символ
 Symbol key	Ключ символу
+Symbol: {}	Символ: {}
 Symbolic address	Символьна адреса
 Symbols	Символи
 System	Система

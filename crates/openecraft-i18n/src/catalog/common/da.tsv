@@ -692,6 +692,7 @@ Required	Påkrævet
 Required illuminance	Krævet belysningsstyrke
 Required uniformity	Krævet jævnhed
 Reserve	Reserve
+Reset filter	Nulstil filter
 Resistor	Modstand
 Resolution	Opløsning
 Responsible for the content	Ansvarlig for indholdet
@@ -796,6 +797,7 @@ Supply system	Forsyningsnet
 Swing frame	Svingramme
 Symbol	Symbol
 Symbol key	Symbolnøgle
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolsk adresse
 Symbols	Symboler
 System	System

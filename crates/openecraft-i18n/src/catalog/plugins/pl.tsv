@@ -1101,7 +1101,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompty
 Property and function definitions, property values and placement schemes	Definicje właściwości i funkcji, wartości właściwości i schematy rozmieszczenia
 Property key	Klucz właściwości
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Klucze i wartości właściwości, np. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Klucze i wartości właściwości, np. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Wartości właściwości, które przejmują obiekty wewnątrz, dopóki nie mają własnych (właściwości zdefiniowane z inherit_from_region), np. {\"user.zone\": \"Z1\"}; pusta wartość usuwa wpis
 Property {} is not inherited from regions	Właściwość {} nie jest dziedziczona z obszarów
 Property {} needs a text or a number	Właściwość {} wymaga tekstu lub liczby

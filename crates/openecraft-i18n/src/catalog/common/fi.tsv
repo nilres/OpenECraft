@@ -692,6 +692,7 @@ Required	Vaadittu
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus
+Reset filter	Nollaa suodatin
 Resistor	Vastus
 Resolution	Erottelukyky
 Responsible for the content	Sisällöstä vastaa
@@ -796,6 +797,7 @@ Supply system	Syöttöverkko
 Swing frame	Kääntökehys
 Symbol	Symboli
 Symbol key	Symbolin avain
+Symbol: {}	Symboli: {}
 Symbolic address	Symbolinen osoite
 Symbols	Symbolit
 System	Järjestelmä

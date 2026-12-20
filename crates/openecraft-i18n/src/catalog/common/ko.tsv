@@ -685,6 +685,7 @@ Required	필요
 Required illuminance	필요 조도
 Required uniformity	필요 균제도
 Reserve	예비
+Reset filter	필터 재설정
 Resistor	저항기
 Resolution	분해능
 Responsible for the content	내용 책임자
@@ -789,6 +790,7 @@ Supply system	전원 계통
 Swing frame	회전 프레임
 Symbol	심볼
 Symbol key	심볼 키
+Symbol: {}	심볼: {}
 Symbolic address	심볼릭 주소
 Symbols	심볼
 System	시스템

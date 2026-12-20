@@ -692,6 +692,7 @@ Required	Vereist
 Required illuminance	Vereiste verlichtingssterkte
 Required uniformity	Vereiste gelijkmatigheid
 Reserve	Reserve
+Reset filter	Filter herstellen
 Resistor	Weerstand
 Resolution	Resolutie
 Responsible for the content	Verantwoordelijk voor de inhoud
@@ -796,6 +797,7 @@ Supply system	Voedingsnet
 Swing frame	Zwenkframe
 Symbol	Symbool
 Symbol key	Symboolsleutel
+Symbol: {}	Symbool: {}
 Symbolic address	Symbolisch adres
 Symbols	Symbolen
 System	Systeem

@@ -686,6 +686,7 @@ Required	必要
 Required illuminance	必要照度
 Required uniformity	必要均斉度
 Reserve	予備
+Reset filter	フィルターをリセット
 Resistor	抵抗器
 Resolution	分解能
 Responsible for the content	コンテンツ担当者
@@ -790,6 +791,7 @@ Supply system	電源系統
 Swing frame	スイングフレーム
 Symbol	シンボル
 Symbol key	シンボルキー
+Symbol: {}	シンボル: {}
 Symbolic address	シンボリックアドレス
 Symbols	シンボル
 System	システム

@@ -696,6 +696,7 @@ Required	Wymagany
 Required illuminance	Wymagane natężenie oświetlenia
 Required uniformity	Wymagana równomierność
 Reserve	Rezerwa
+Reset filter	Resetuj filtr
 Resistor	Rezystor
 Resolution	Rozdzielczość
 Responsible for the content	Odpowiedzialny za treść
@@ -800,6 +801,7 @@ Supply system	Sieć zasilająca
 Swing frame	Rama uchylna
 Symbol	Symbol
 Symbol key	Klucz symbolu
+Symbol: {}	Symbol: {}
 Symbolic address	Adres symboliczny
 Symbols	Symbole
 System	System

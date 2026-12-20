@@ -694,6 +694,7 @@ Required	Előírt
 Required illuminance	Előírt megvilágítás
 Required uniformity	Előírt egyenletesség
 Reserve	Tartalék
+Reset filter	Szűrő alaphelyzetbe állítása
 Resistor	Ellenállás
 Resolution	Felbontás
 Responsible for the content	A tartalomért felelős
@@ -799,6 +800,7 @@ Supply system	Tápláló hálózat
 Swing frame	Lengőkeret
 Symbol	Szimbólum
 Symbol key	Szimbólumkulcs
+Symbol: {}	Szimbólum: {}
 Symbolic address	Szimbolikus cím
 Symbols	Szimbólumok
 System	Rendszer

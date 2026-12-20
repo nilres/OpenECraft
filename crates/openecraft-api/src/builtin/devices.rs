@@ -493,7 +493,7 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
 fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     let idx = Index::build(prj);
     let refs = |locs: &[openecraft_core::index::Loc]| locs.iter().map(|l| l.reference(prj)).collect::<Vec<_>>();
-    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(d)).map(|(tag,_)|tag));
+    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag,_)|tag));
     tags.extend(openecraft_core::panel::material_tags(prj));tags.sort();tags.dedup();
     tags.sort_by(|a,b|openecraft_core::model::natural_cmp(a,b));
     let empty=openecraft_core::index::DeviceEntry::default();
@@ -517,7 +517,7 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
         json!({
             "tag": tag,
             "description": data.map(|d| d.description.as_str()).unwrap_or_default(),
-            "owner_device":data.and_then(|d|d.values.get("device.material_owner")).map(String::as_str).unwrap_or(""),
+            "owner_device":prj.device_own(tag,"device.material_owner").map(|v|v.into_owned()).unwrap_or_default(),
             "bom_excluded":parts::excluded_from_bom(prj,tag),
             "parts": parts,
             "main": refs(&e.mains),

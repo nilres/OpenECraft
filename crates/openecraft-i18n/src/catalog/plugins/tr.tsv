@@ -1103,7 +1103,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	İstemler
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	İçerideki nesnelerin kendi değerleri olmadığı sürece aldığı özellik değerleri (inherit_from_region ile tanımlanan özellikler), ör. {\"user.zone\": \"Z1\"}; boş bir değer birini kaldırır
 Property {} is not inherited from regions	{} özelliği bölgelerden devralınmaz
 Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektirir

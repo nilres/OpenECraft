@@ -692,6 +692,7 @@ Required	Richiesto
 Required illuminance	Illuminamento richiesto
 Required uniformity	Uniformità richiesta
 Reserve	Riserva
+Reset filter	Reimposta filtro
 Resistor	Resistore
 Resolution	Risoluzione
 Responsible for the content	Responsabile dei contenuti
@@ -796,6 +797,7 @@ Supply system	Sistema di alimentazione
 Swing frame	Telaio girevole
 Symbol	Simbolo
 Symbol key	Chiave del simbolo
+Symbol: {}	Simbolo: {}
 Symbolic address	Indirizzo simbolico
 Symbols	Simboli
 System	Sistema

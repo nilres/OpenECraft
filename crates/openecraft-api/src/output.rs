@@ -357,6 +357,12 @@ pub fn set_project_info(prj: &mut Project, a: &Args, logo: Option<Option<openecr
                 openecraft_core::settings::set(prj, &k, &v)?;
                 continue;
             }
+            // A property of the project is checked and kept as a row like every value of the API (a quantity in SI, #1211).
+            if let Some(d) = openecraft_core::properties::valid_key(prj, &k) {
+                let checked = if v.trim().is_empty() { String::new() } else { d.check(&v)? };
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Project, &k, &checked);
+                continue;
+            }
             let info = &mut prj.info;
             match v.trim() {
                 "" => info.properties.remove(&k),
