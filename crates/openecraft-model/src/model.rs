@@ -122,7 +122,8 @@ pub const STANDARDS_FORMAT: FileFormat = FileFormat::counted(9);
 /// version of an older format refuses the file instead of keeping the regions as unknown data
 /// and dropping their rows.
 pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
-/// The newest file format this version reads and writes: 11 holds connection numbers on points
+/// The newest file format this version reads and writes: 2026.12.20 (0.1.7, the counted format 11
+/// of its development builds named after the release) holds connection numbers on points
 /// placed for them ([`ConnDef::hidden`]) and points of pre-planned connections
 /// ([`ConnDef::from`], [`ConnDef::to`]), and the further placements and auxiliary functions of a
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
@@ -139,12 +140,12 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// which those builds cannot read. A project without them is still written in
 /// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
 ///
-/// The one place that names the format of the unreleased work: 11, the last counted format,
-/// until the next release, which names it after its date (`FileFormat::dated(2027, 1, 15)`,
-/// `docs/releasing.md`); a format raised after that release is named after the date of the
-/// change that raises it until its own release renames it. Development builds thus write a
-/// format every later release reads (as older, upgraded with a backup) and no earlier one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::counted(11);
+/// The one place that names the format of the unreleased work: the format of the last release
+/// until a change needs a new one, which is named after the date of that change until its own
+/// release renames it after the release's date (`docs/releasing.md`). Development builds thus
+/// write a format every later release reads (as older, upgraded with a backup) and no earlier
+/// one does.
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]

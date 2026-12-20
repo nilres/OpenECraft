@@ -3,6 +3,801 @@
 The notable changes of each OpenECraft release. The section of a version is the text of
 its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
+## [0.1.7] - 2026-12-20
+
+- **Interruption point references:** every page named in the cross reference of a multiple interruption point is now a link of its own, so a double click (or Ctrl+click) on each reference leads to that page instead of always to the first one.
+- **Reset an overfilled parts database:** parts management can now reset the parts database to the example catalog (Extras › Reset parts database…, with confirmation), and parts can be checked in the tree — or all shown parts checked at once — and deleted together, so a huge import can be undone without deleting part by part.
+- **Levels of terminals with the same number (#1047):** two or more terminals of a strip
+  placed with the same number, such as `-X1:1` drawn three times for a three-level block,
+  now take the level set in the terminal strip window or in *Terminal level* each on its
+  own, so they become the levels of one block one by one. Before, the level went to the
+  number in the strip and moved every terminal of that number. A further placement of a
+  terminal still follows it, and a number that has its level from the strip keeps it
+  there until it is set back to 1.
+- **Codex changes the project again:** the assistant with Codex (ChatGPT subscription) no longer
+  fails every change with "MCP tool call requires approval, but approval policy is never"; the
+  editor asks about the change as with the other programs, and Codex waits as long as the editor
+  does for the answer (#1050).
+- **Bug reports name the assistant:** the technical details of a bug report list the AI provider,
+  the version of its program, the mode, the approval settings and the last error of the chat
+  (#1114).
+- **Smaller PDF exports:** the drawing of every page is compressed, so a project with
+  3D panel views or mounting pages exports to a PDF of a fraction of its former size.
+- **Density:** Settings › Appearance chooses how much room rows and buttons get: compact (the desktop as before), comfortable or touch. Touch is the tablet mode; the Tablet mode button switches between it and compact, and a tablet mode chosen before stays on as touch.
+- **Density everywhere:** the comfortable and touch densities also enlarge File's entries and recent projects, the ribbon, the pages of Settings, cards, toolbars and the fields of the cable, harness and template tables; touch has the sizes of the wiring and mounting workbench.
+- **State colours readable in both designs:** the states of the review, request, revision, compare, import, integration, process, single-line, preplanning, field and parts manager panes take their colours from the shared design (new colours for work in progress, changes and neutral states), so they keep enough contrast in the light design too.
+- **Table headers:** the tables of cables, hoses, fluid groups, electro-fluid devices, PCT loops and lighting results have one header row on the header tone, as high as a row of the chosen density.
+- **Potential through poles with any designations:** the wire after a circuit breaker, fuse, main switch or main contacts stays L1 also when the connection points are called L1 / T1 or 1/L1 / 2/T1 (so far only 1 / 2 and N / N'; the NFPA main contacts now pass it too). The pole pairs come from the function definition (*Current passes through*), which a project definition can set for a symbol with other names; the check reports a protective device whose definition has no pair that fits, instead of silently taking the project default. The connection list shows the potential passed on, as the page does.
+- **Wire colours in the lists:** the connection list, the wire list, the reports and the pin-out of a connector now show a cable core in the colour and cross-section the page and the properties show (the colour of its core, the cross-section of its cable, else the potential or the project default); before, they showed nothing for it. A colour set on a core also wins in the pin-out, and a core named with a colour code of the project takes that colour on the page too.
+- **Device tags keep counting after a rename:** the counter that never gives a number twice now follows a structure identifier when it is renamed, so after renaming `=A1` to `=PUMP` a new contactor gets the next number instead of one an earlier, deleted device had. Projects saved before are converted when they are opened.
+- **Device tag formats in the format language:** the formats of *Devices › Device tags…* and *Device numbering…* are expressions of the format language, like block properties: `letter & pad_digits(page, 2) & "." & column & row` gives `-Q09.2B`, and the counter is `n` or `pad(n, 3)`. Formats written as `{letter}{page:2}.{column}{row}` are still read and converted when a project is opened; a project with tag settings of its own is saved in file format 2026.12.20. The format language gains `pad_digits`, which fills the digits a text starts with (`3.a` → `03.a`).
+- **Report blocks and schemes everywhere:** `set_report_block`, `generate_report_blocks` and
+  `set_report_scheme` are commands of the built-in plugin *Report blocks*, so the editor, its assistant and
+  its MCP server offer them too, not only the command line and the headless MCP server.
+- **Your own symbols count as what their function definition says:** a symbol of your own
+  with the function definition of an RCBO is an RCBO in the circuit list, the calculations
+  and the distribution board overview, like the RCBO symbols of the library; the same goes
+  for circuit breakers, fuses, switches, motors and the other devices. A definition chosen
+  for a library symbol counts before the symbol too: an RCBO symbol with the definition of
+  a plain circuit breaker is no RCBO.
+- **4-pole main switches:** the function *Main switch 4-pole* has a function template of its
+  own. Parts with a main switch of eight connection points get it by themselves; project
+  files and parts stay readable for older versions.
+- **Bundled catalogs as part files:** each manufacturer catalog shipped with OpenECraft is a parts folder: `catalog.json` and one file per part, the same file a project folder writes for a part in its library, so a part moves between a catalog and a project unchanged and a change of one part changes one file. The parts are the same as before. `check_parts` takes the licence of a folder's `catalog.json` for the parts that name none.
+- **Files beside the part:** in a parts folder the picture of a part (`.jpg`), its 3D model (`.mesh.json`) and its other files (`files/<prefix>/<rest>/`) are kept beside its part file, so a part file stays short and readable; reading the folder puts them back into the part. `check_parts` names a file that belongs to no part and a picture or model kept inside a part file.
+- **Quality gate of parts:** `check_parts` (command line and MCP) checks a parts folder or a catalog file with the checks of the parts server, plus part numbers given twice or in another case, a manufacturer spelled otherwise than its usual name and, as a warning of its own (`current_power`), a current far above power over voltage. Every bundled catalog passes it in the tests. The bundled catalogs name the licence of their data, which their parts take, the Schneider Electric catalog is spelled right and no longer gives the inrush current of its controllers as their current, and the credits of the catalog logos are corrected.
+- **Changes since any revision:** the command `revision_changes` (command line and MCP) lists what changed since a revision chosen by name, not only since the last released one: the changed items of each page and, for a revision released from now on, the changed devices, strips, cables, parts and settings against the project of its release. Comparing with a revision in the Compare pane uses that project too. A project folder keeps a released revision and the baseline of its release as one snapshot of the whole project; older versions refuse a folder saved so.
+- **Snapshots of revisions:** a project folder keeps the pages of its revisions and the projects of its baselines as snapshots in `revisions/`: lists of file hashes whose files are stored once each, so a second release stores only the files that changed instead of two more copies of the project. An older folder is converted by its first save; older versions refuse a converted folder.
+- **Compound terminal strips:** the example "Connectors, pin-outs and ribbon cables" brings two sensors in on three-level terminals (`1`, `1+`, `1-` on one block) through a socket coupled to its counterpart plug, the second block fed over a plug-in and a wire jumper, with a terminal diagram; `get_strip` lists the blocks of a strip and the links of its jumpers by the keys of their terminals; the parts catalogue has a three-level sensor terminal (GEN.TB-3L-1.5); the free connection point of a terminal fed by a jumper is no longer reported as open, and the new check "Open connection points of terminals on a jumper" (`jumpered_open_points`, off unless the check scheme switches it on) lists them for those who want to see them.
+- **Jumpers as links (roadmap 2.21):** a jumper of a terminal strip is now stored as links
+  between the terminals it joins instead of a number on each terminal designation. It
+  stays on its terminals when they are renumbered, relabelled or moved, and deleting a
+  terminal in the middle of a jumper joins its neighbours again in the same undo step.
+  Jumper numbers are counted 1 … n in strip order. New checks report a jumper that ends
+  at a terminal not on the strip, links that run in a circle and a terminal that does
+  not take the jumper's kind. Older projects are converted when opened.
+- **Multi-level terminal blocks:** a terminal on an upper level remembers the block it stands on, so sorting, renumbering or renaming terminals no longer changes which terminals form a block, and a block moves as a whole. The project check reports a block with a missing level, a terminal that does not stand next to its block and one on the block of a terminal that is not in the strip. Levels set on the strip in older projects, clips and macros are converted when opened; a converted project is saved in file format 2026.12.20.
+- **Terminal and pin order:** the order of a terminal strip and of a plug is kept on the terminals and pins themselves. Moving a terminal changes only that terminal, so two people who move terminals of one strip no longer conflict when their work is merged, and renumbering keeps the order. Older projects, clips and macros are converted when opened; a converted project is saved in file format 2026.12.20. External plugins get API version 2: the order is `sort_key` on the symbols instead of `order` of the strip or plug.
+- **Edit free texts on the page:** a double-click on a free text of a schematic page edits it in
+  place, without the properties dialog: Enter or a click beside it keeps the text as one undo step,
+  Shift+Enter breaks the line, Esc leaves it as it was.
+- **Accepted check messages with a reason, and back when they change:** right click a message in
+  the Messages pane and *Accept with a reason* to record why; the hover of an accepted message tells
+  who accepted it, when and why. With *Show accepted messages again when their text changes* in the
+  check settings (command `reopen_changed_messages`) an accepted message comes back as open once it
+  says something else, for example after its device or pin was renamed.
+- **AI agents close page tabs and save in the editor:** the editor's MCP server has `close_page`
+  (the tab of a page or of the page shown, or every other tab) and `save_project`, which saves the
+  open project to its own file as File › Save does once you allow it.
+- **Project file formats named after their release:** the formats after 11 are named after the date of the release that introduces them (`2026.12.20`, the format of this release), so "this project needs file format 2026.12.20" tells at once which release to install. Messages, backups (`<file>.format2026.12.20.bak`), the command line, the MCP tools, the project server and the merge driver name formats so; files of the formats 0 to 11 open as before, and older versions refuse a file of a dated format with their message to update.
+- **Library items pinned at the project's revision:** `pin_library_revision` keeps an item of the project as it is; a library sync (command line, MCP, *Synchronize library*) lists it as pinned and never replaces or removes it, also when the master library is newer, until it is unpinned.
+- **Update one macro everywhere:** a macro changed in the library can update every
+  placement of it in the project at once, from the button beside its macro box, the
+  command `update_macro` or `update_macro_boxes` with `name`; device tags and
+  placeholder values stay, it is one undo step and it lists the pages touched.
+- **Checkpoints from the command line and MCP:** the command `checkpoint` keeps the whole project as a checkpoint and, with `discard`, removes one.
+- **One system for revisions and checkpoints:** baselines are gone. A released revision keeps the whole project of its release, and a state saved by hand is a checkpoint: listed and compared with the revisions, it locks no pages and takes no revision index (*Project data › Compare and checkpoints…*). `compare_projects` and `verify_incoming` take the name of a revision or checkpoint in `revision` (`baseline` still works). Projects of earlier versions convert as they are opened: the baseline a release stored becomes the project of its revision, one saved by hand a checkpoint. Older versions refuse a project folder saved so.
+- **Pre-planning refined to detail:** a device generated from a planned device, or named with the command `refine_planned_device`, is linked to its planned device by ID: the planned device keeps its ID, still shows as engineered after the device is renamed, and gives the device its planned description and part where the device has none. A generated device gets the complete tag of its planned device, so a segment with a function or location no longer generates it a second time.
+- **Bus systems by ID:** PLC stations and bus connections refer to their bus system by a hidden ID, so `set_bus_system` can rename a bus system (`new_name`) without touching its stations and connections. Older projects are converted when opened; a station naming a bus system that does not exist keeps the name and is still reported by the PLC hardware check. `set_station` refuses a bus system that does not exist.
+- **Built-in values in SI units:** the built-in properties with a unit (rated power in kW, lengths in mm, times in ms, temperatures in °C …) are quantities now: stored in SI, shown in their unit as before, and converted in tables, placed texts and queries like custom quantities. Opening a project converts its values; it is then saved in the file format of the next release, which older releases refuse to open. The plugin API, the command line and MCP give and take these values in SI (`get_properties` names the unit).
+- **Built-in values as property rows:** every value of a built-in property of a page, function, device, cable or the project is now kept the way custom values are. Opening a project moves the values; text that does not read as its type stays unchanged. Such a project is saved in the file format of the next release, which older releases refuse to open.
+- **Reserved characters in structure identifiers and tags:** `\` and `?` are refused where a structure identifier, a document kind or a device tag is typed, as in EPLAN. The check "Structure identifiers" lists stored ones, for example from an import.
+- **A check run with another check scheme of the project:** the tool `check` (command line, MCP and the editor's AI assistant) takes the name or ID of a check scheme of the project as `scheme`, so two schemes of one project give their own messages for the same project; the project keeps the scheme it uses.
+- **Events for plugins:** a plugin can be told after every change of the project, from the editor, the command line and MCP alike, one event for a step, a batch or an undo, with the ids of what changed (`Registry::on_change`, `events` in the answer to `describe`, the request `event`).
+- **Panes of plugins:** a plugin can add a pane, a table of the open project that View › Panes › Plugin panes shows and makes again after every change (`Registry::pane`, `panes` in the answer to `describe`, answered by `pane`); `plugin_pane` reads it on the command line and in MCP.
+- **Symbols of plugins:** a plugin can bring user symbols (`Registry::symbol`, `symbols` in the answer to `describe`); placing one puts its definition into the project library in the same step, and Add plugin symbols in the Plugins tab adds all of them, so the project draws them without the plugin.
+- **Ribbon buttons of plugins:** a plugin can add buttons to the Plugins tab of the ribbon that start its commands, each with a title and a group (`Registry::ribbon_button`, `ribbon` in the answer to `describe`); the tool `plugins` lists them.
+- **Further placements of a function (groundwork):** a project file can now say that a single-line or overview symbol shows a function drawn elsewhere. Such a symbol shows that function's text, part and properties and follows its device tag, and deleting the function's symbol hands its data to the next one. The project verification finds and repairs broken links. Commands to make these links follow.
+- **Placing a function more than once:** new commands draw a function of a device once more in
+  single-line or as an overview (`place_function`), move a symbol to another page with its links
+  (`move_placement`), remove it and hand its data to the next one (`remove_placement`), choose the
+  main function of a device (`set_main_function`) and exchange a symbol for one with as many
+  connection points (`replace_symbol`). The project setting *Active representation types* says which
+  representation types a project uses; a check reports symbols of the others (roadmap 2.19).
+- A project with further placements or auxiliary functions is written in file format 2026.12.20, which
+  OpenECraft 0.1.6 and older refuse to open.
+- **Functions in the panel layout:** an item of a device in the panel layout belongs to the main
+  function of its device: `list_placements` names the function and follows a new main function.
+  `place_function` with `enclosure` places the device of a function in an enclosure, and
+  `remove_placement` takes it out again (roadmap 2.19).
+- **Selecting a function drawn more than once:** a function selected in the schematic, the panel
+  layout, the 3D view, the bill of materials or the PLC overview is highlighted in the other views
+  with every symbol it is drawn with, also with *Highlight device* switched off, and its place in the
+  panel layout is highlighted without the cross-select mode. *Show in schematic* selects the symbols
+  of such a function without the contacts, a PLC point highlights its own row only, and the device
+  tree follows the panel layout (roadmap 2.19).
+- **Delete completely at a further placement of a terminal** deletes that terminal with its
+  placements; it deleted the whole terminal strip.
+- **Cross references of a function drawn more than once:** the function lists its symbols in
+  single-line and on overview pages after its other cross references, and each of these symbols
+  refers to its function; one of a contact used to refer to the coil. With *first only* the first of
+  each representation type is listed. A click with Ctrl on a cross reference selects the symbol it
+  names, also where a device has several on that page, and `list_cross_references` gives its `id`
+  (roadmap 2.19).
+- **Further placements in the editor and the commands:** the properties pane shows where the function of
+  a further placement is drawn, and its label and function text; editing them, also through
+  `update_symbol`, changes the function. `get_page` names the function (`placement_of`), and the
+  revision overview lists a symbol that became a further placement (roadmap 2.19).
+- **Placements of a device:** the command `list_placements` lists where a device
+  appears (its symbols on pages and its items in the panel layout), each with its
+  representation type: multi-line, single-line, overview, P&I, fluid, panel layout
+  (roadmap 2.19).
+- **Contradicting definition points:** when two connection definition points of one
+  connection give different values, as after joining two wires, the point nearer the
+  source of the connection counts everywhere, and the new check *Definition points that
+  contradict each other* (`conflicting_definition_points`, it replaces
+  `connection_definitions`) reports the connection once. The wire properties show where
+  the number and the values of the points come from. The MCP command `place_definition_point` with `line` 0, `from`
+  and `to` plans a connection that is not drawn yet; `list_connections` lists it with the
+  values of its point until the connection is drawn.
+- **Connection keys:** `list_connections` gives each connection a `key`, its two
+  connection points sorted (`<symbol id>:<pin>-<symbol id>:<pin>`), which stays when the
+  ends are exchanged, a device is renamed or moved or the project is saved and opened again,
+  and changes when an end is reconnected. Plugins and scripts name a connection as the object
+  `connection:<key>`.
+- **Definition points bound to their line:** a connection definition point stays on its
+  piece of the wire when the wire is moved, stretched, bent, rerouted, split by an inserted
+  symbol or joined with a wire in line, and a pasted or duplicated point stays on the copy
+  of its wire. The new check *Definition points on no line* reports a point whose wire is
+  gone, and the command `place_definition_point` places a point by its wire and the share
+  of its length. Projects of older builds open with their points bound by their place.
+- **Numbers on definition points survive edits to the line:** the number of a connection
+  is read from its connection definition point, so it stays when the wire is moved,
+  stretched, rerouted, split by an inserted symbol (the other piece is a new connection
+  without a number), joined again, reconnected at one end or when a symbol at its end
+  is scaled. A new point shows only a number set by hand, so placing it
+  for a colour leaves the automatic number free. Placing or changing a point
+  no longer writes its number onto the wires (other numbers leave them), a number typed for
+  the connection is the point's too, automatic numbers written over those set by hand take
+  them off the points, and the check no longer reports points as not applied. Projects of
+  older versions keep the numbers they show: a point that gives another number than its
+  wire takes that one when the project is opened.
+- **Wire numbers live on definition points:** numbering, typing a number for a
+  connection and the MCP command `update_wire number=` write the number onto the
+  connection definition points of the connection; a connection without one gets a point
+  placed for its number, drawn only as the wire number and moved with its wire. Wires no
+  longer carry a number: the wire numbers of an older project move onto such points when
+  it is opened, and a number set by hand stays fixed. Hose numbers of process diagrams
+  move the same way.
+- **File format 2026.12.20:** a project with connection numbers or planned connections is written in
+  file format 2026.12.20. OpenECraft 0.1.6 and older refuse to open it, instead of losing its
+  numbers; a project without them keeps its format.
+- **Plugs with a counterpart of another tag:** a plug can now be coupled to its counterpart plug, such as a male housing `-X2` to a female housing `-X3` (`couple_plugs`, `uncouple_plugs`, command line and MCP too). Their pins of the same designation mate as the pins of one plug do: the potential passes and the plug window, the *plug diagram* and `get_plug` show the other side, and `get_plug` names the counterpart. The coupling is kept by the hidden IDs of the plugs, so renaming either keeps it. The check *Plugs* reports a counterpart that is no plug, is gone or is not coupled back. A project with a coupled plug is saved in file format 2026.12.20 (E-08-098, #1145).
+- **Bill of parts (roadmap 2.22):** the bill of materials takes the parts of the devices
+  from the new query `bill_of_parts`, one row per part reference with its device by id
+  and the components of an assembly below it, now at any depth. The new check
+  `assembly_cycle` reports a part that contains itself through its assemblies.
+- **Part references with ids (roadmap 2.22):** every part assigned to a device now has an
+  id of its own and a role: the main part, a further part or an accessory of another part of
+  the device. Replacing a part keeps its id and its accessories, and removing a part removes
+  its accessories too. The new commands `replace_device_part` and `remove_device_part` work
+  by id, and `list_devices` shows the ids and roles. A project with assigned parts is saved
+  in the newest file format, so older versions ask to update OpenECraft instead of losing
+  the ids.
+- **Device selection with function templates:** the command `select_part` makes a part
+  the main part of a device and fills its placed functions from the part's function
+  templates (a function keeps the template of its designations, the others take the
+  next one of their kind); it lists the open templates and the functions no template
+  provides. Reserve contacts and "Apply designations" use the same pairing, and a part
+  brings the parts of its assembly into the project (roadmap 2.22).
+- **Required accessories (roadmap 2.22):** the parts editor marks an accessory a part does
+  not work without as *Required*. Selecting such a part for a device, or putting it in place
+  of another part, adds its required accessories to it, unless the new setting `project.skip_required_accessories` is on. The
+  command `add_accessories` adds those a device still lacks, and the check
+  `required_accessories` reports a device without one.
+- **Compare projects by object and verify an incoming project:** the new commands `compare_projects` and `verify_incoming` (command line, MCP and the Plugins tab) list what changed from a baseline or another project object by object: added, removed, changed and moved, with every changed property and its old and new value. A renamed device shows as changed, not as removed and added. `verify_incoming` checks an incoming project against a reference without changing either, and reports its changes, the data check, the check findings that are new and the violated planning rules.
+- **The Compare pane lists the changes object by object:** one row per page, symbol, device, cable and so on with its changed properties and their old and new values, also objects moved to another page; a renamed device is one changed row, not a removed and an added one. The comparison runs beside the window, one kind of object after the other with a progress bar, and can be stopped; taking selected rows over works as before.
+- **Check schemes in the Messages pane:** the toolbar of the Messages pane chooses the check
+  scheme the project uses (one undo step), and the messages are grouped under the categories
+  the scheme gives their checks.
+- **Check schemes:** check schemes are library items of the project. A scheme says per check
+  whether it runs, the level of its messages and its category, and per kind of message its
+  level; the project names the scheme it uses (`list_check_schemes`, `define_check_scheme`,
+  `use_check_scheme`, `delete_check_scheme`; `set_check` takes a severity and a category).
+  The checks switched off and the message levels of an existing project become its scheme
+  `project` when it opens, and a check scheme file imports into a scheme. Project folders and
+  their archives saved by this version no longer open in older versions, which would read them
+  without the check schemes.
+- **Accepted messages survive renames and moves:** the built-in checks name the objects of their
+  messages and tell them apart by what does not change with a name or a place (a connection
+  point, a part number, a core), so an accepted message stays accepted after its device is
+  renamed or moved. Messages accepted in an earlier version are matched once and get their new
+  key in the step before. A project with messages accepted by such a key is saved in file
+  format 2026.12.20, so that a version before this one refuses it instead of showing them as open again.
+- **Finding keys:** a check message is accepted by its key, the check, the objects it is about
+  and what tells it apart (by default its arguments); accepted messages of earlier versions
+  keep their acceptance. External plugins may send `objects` and a `discriminator` with an
+  issue, so that an accepted message stays accepted when its text changes.
+- **Scoped check runs by every object:** a run of a page, the selection or a device checks
+  again every message about one of its objects, not only those that point at it, so that a
+  duplicate tag found on another page is found again when one of its devices is checked.
+- **Accepted messages go with their objects:** deleting the last object an accepted message is
+  about removes its acceptance in the same step, so undo brings both back; an accepted message
+  that is no longer found while its objects remain stays until the maintenance removes it.
+- **Missing words:** `missing_words` lists, for each target language of the project,
+  the lines of the project texts that have no translation yet, each with the places it
+  is used (page, symbol, device, …), from the command line, the MCP server and the
+  Plugins tab. A text property can be marked *Translate the values* in its definition
+  (`define_property --translate`): its values are then translated by the dictionary in
+  output of another language and listed among the missing words.
+- **Redo and "undo the rest" in shared sessions:** redo of a step is refused with a notice when another user changed one of its objects or properties after the undo; "undo the rest" takes back the part of a refused step that no one else changed since (roadmap 2.40).
+- **Undo in shared sessions:** undo of an own step is refused with a notice that names who changed what when another user changed one of its objects or properties later; undo after changes of other objects works as before (roadmap 2.40).
+- **View definitions in the project:** `define_view` stores a navigator, tree or list of devices
+  made of formats (a filter, levels by structure, type or a format, a sort order, columns and
+  search inputs) in the project, and `delete_view` deletes one; `list_views` lists the views and
+  `run_view` shows one group at a time, limited by a search text or a work area. The devices by
+  structure and by type are built in, and plugins can bring views, external ones with `views`. The
+  navigators of the editor do not use the definitions yet (roadmap 2.41).
+- **Newer project format:** a project folder saved by this version has layout 15 and an `.oecz`
+  archive of it version 10; earlier versions of OpenECraft refuse them (roadmap 2.41).
+- **Connection points with stable ids and logic attributes:** every connection point keeps its id when its symbol is replaced, when its library symbol gains or loses connection points (a point stays on the pin of its designation) and when the project is reopened; points a replacement symbol lacks are reported. A point carries logic attributes (description, direction, signal and potential type, termination, number of connections, jumper kinds, potential transfer, fluid port type) that formats read through `connection_points`. Commands: `list_points`, `set_point_property`, `reset_point_property`.
+- **System dictionary:** a translation dictionary shared by all projects of a computer
+  (`dictionary.csv` in the data folder, or the file `OPENECRAFT_DICTIONARY` names, e.g.
+  one of the company). `import_system_dictionary` adds the translations of a CSV to it,
+  `system_dictionary` shows it. `missing_words` names the translation it has for each
+  missing line, and `take_system_translations` copies those into the project in one
+  undo step.
+- **Revision clouds, deleted objects and page markers:** a revision style can draw a cloud around the changed objects of a kind, show deleted objects where they were (as a dashed outline or struck through, in the colour of the rule for deleted objects) and put a marker on every changed page, at the title block or in the margin. Deleted objects are drawn from the page of the last released revision as marks only: they cannot be selected and are no objects of the exports. A project without a style draws the marks as before.
+- **Choose how changes are marked:** the Revisions pane picks the revision style the changes are marked by and the revision they are marked since (the last released one by default). The pages on screen, the revision overview and every export follow the choice; the command `set_revision_marking` sets both on the command line and in MCP.
+- **Revision marks per export:** the PDF, SVG, HTML, DXF and DWG exports take a revision style and a revision to mark the changes since of their own (parameters `style` and `since`, two choices in the export window), for that export only; the project and the screen keep theirs.
+- **Revision marks by style:** the changes since the last revision are drawn by the rules of the project's revision style, on screen and in every export: added, changed and moved objects in the colour, line type, line weight and on the layer their rule gives the kind of object (symbols, wires, texts, property texts of symbols, graphics), and the revision marker only where the rule asks for it, in its colour and on its layer. A project without a style draws the marks as before. In DXF a style that colours writes the colour with each object drawn in a colour of its own.
+- **Revision styles:** a project can hold revision styles, which say how the changes since a revision are marked: a rule per kind of change (added, changed, deleted, moved, changed page) with colour, line type, line weight, layer, cloud and revision marker per kind of object, moved objects as a change of their own, deleted objects as outline, struck through or hidden, and a page marker. The project chooses its style by ID, so a rename keeps the choice; a project that chooses none keeps the built-in default, which marks changes exactly as before. Styles are stored as library files (`library/general/revision_style/`, folder layout 17, archive version 12); drawing by the rules and choosing a style in the editor follow.
+- **Report definitions over terminals, plug pins, connection points and cable cores:** a report
+  definition can have them as its rows (`"root": "terminal"`, `"plug_pin"`, `"connection_point"`,
+  `"cable_core"`), each with what is connected to it; they give the rows of the terminal, pin,
+  device and cable connection diagrams (roadmap 3.20).
+- **Connection reports keep their table:** the connection list and the terminal, pin, device and
+  cable connection diagrams are computed again only when what they read changes; the diagrams run
+  from definitions, and those of terminals and devices no longer search all connections for every
+  connection point.
+- **Report definitions over connections:** a report definition can have the point-to-point
+  connections of the analysis as its rows (`"root": "connection"`, read as `from` or
+  `connection.from`), each with its key, number, potential, both ends with their devices and
+  places, colour, cross-section, cable, core, wire type, harness and whether its wires are drawn
+  from end to end; the columns of the connection list give its rows (roadmap 3.20).
+- **Report definitions keep their table:** a report definition without a code step declares
+  what it reads (the pages, the rest of the project, the project information and the part of
+  the analysis its root takes), so its table is kept until that or the definition changes,
+  instead of being computed again for every analysis; plugins tell such reports by
+  `Report::key` (roadmap 3.20). A definition and the device list that show a setting of this
+  computer follow a change of it.
+- **Device properties for reports:** `device.main_function`, `device.shown_function_text`,
+  `device.main_reference` and `device.aux_functions` give what the device list shows of a
+  device, so formats and report definitions can show it too (roadmap 3.20, E6). A device without a main function is shown as such in the language of the editor.
+- **The parts of a device in formats:** the set `device_parts` gives a part per part
+  reference of a device (`map(device_parts, part.number)`) with the `quantity` entered at it
+  (`sum(device_parts.quantity)`), and a report definition can list a row per part with
+  `each` (roadmap 3.20).
+- **Report definitions over hoses and tubing:** a report definition can have the hoses of the
+  analysis as its rows (`"root": "hose"`), with their number, ends, medium, nominal size,
+  colour, length (a quantity, so that a total sums it), page, line type, part, fittings, cut
+  length and pressure; each row leads to the symbol at its first end, and the columns of the
+  hose list give its rows. The rows of the tubing list are a root of their own (`"root": "tubing"`: line type, size, medium, part, pieces, length,
+  bends and fittings) (roadmap 3.20).
+- **Report definitions over PCT loops:** a report definition can have the PCT loops of the
+  analysis as its rows (`"root": "pct_loop"`, read as `name` or `loop.name`), with their name,
+  description, function letters, measured variable, range, devices, status and the devices
+  that are not in the schematic yet; each row leads to the first instrument of its loop, and
+  the columns of the PCT loop list give its rows (roadmap 3.20).
+- **Report definitions over markers:** a report definition can have the markers of the
+  analysis as its rows (`"root": "marker"`, read as `text` or `marker.text`), with their
+  material, category (also as a code that is the same in every language), text, count (a number,
+  so a total or a group sums it), enclosure and what they belong to (`group`); the columns of
+  the marking report give its rows (roadmap 3.20).
+- **Length of hoses in report definitions:** hoses have
+  `length_text`, the length as the hose list shows it (`1.20`, `–` without one), so a
+  definition rounds a length as the list does (roadmap 3.20).
+- **Report definitions over nets:** a report definition can have the nets of the analysis
+  as its rows (`"root": "net"`), with their name, potential data, connection points and
+  pages; with the filter `named` it gives the rows of the potential overview (roadmap
+  3.20). The rows of the overview and of such a report lead to the potential symbol.
+- **Report definitions over PLC channels:** a report definition can have the PLC channels of
+  the analysis as its rows (`"root": "plc_channel"`), with their card, address, type,
+  function text, connected devices, location, symbolic name, data type and terminal, and the
+  controller, station, rack and slot of the card; byte and bit of the address are numbers.
+  Each row leads to its symbol, and the columns of the PLC assignment list give its rows
+  (roadmap 3.20).
+- **Report definitions, first step:** a report made of formats (the objects of one
+  kind that a filter keeps, sorted, with a column per format) runs with the command
+  `run_report_definition`; a definition can give the rows of the built-in table of
+  contents (roadmap 3.20).
+- **Report designer:** a pane (Project data › Reports › Report designer) makes report
+  definitions of the project: the objects, filter, rows per element, groups, sorts, columns
+  and code step, with a preview of the first rows; saving stores what `define_report`
+  stores (roadmap 3.20).
+- **A row per element in report definitions:** `each` names a set of every object
+  (`connection_points`, `device_functions`, with a filter if needed) and the definition
+  gives a row per element of it (roadmap 3.20).
+- **Report definitions as library files:** in a project folder, the report definitions of the project are now files of their own in `library/general/report_definition/`, with a hidden ID each that follows a rename, like the other library items; the report forms stay in `data/forms.json`. Folders of earlier versions open as before and their first save or commit moves the definitions into the new files. Earlier versions refuse the folder and its archives (archive version 8) instead of opening them without the definitions. The export and import of the title blocks and the company library of the parts server carry the definitions too.
+- **Report definitions with groups and totals:** group formats make one row of all
+  objects with the same values, with a count, sum, least, greatest, mean or list of
+  values per column, and a total row can follow (roadmap 3.20).
+- **Code steps of report definitions:** a report definition can name a code step of a
+  plugin (`code`) that turns its table into the table shown, for what formats cannot
+  express (without the plugin the report says so and its report blocks keep their pages); `list_report_steps` lists them, and external plugins declare them with
+  `report_steps` and answer the request `report_step` (roadmap 3.20). A definition of a newer version
+  does not keep the project from being opened: it is kept as it is and its report says so.
+- **Report definitions in the project:** `define_report` stores a report made of formats
+  in the project, `list_report_definitions` lists them and `delete_report` deletes one;
+  each is a report of its name in the Reports pane, the command line, report pages and
+  report blocks. Plugins can offer reports that depend on the project, external ones
+  with `report_source` and the request `list_reports` (roadmap 3.20).
+- **Report definitions lead to their objects:** a row of a report definition leads to its
+  device (its main function) or cable (its definition line), and columns can be marked as
+  device tags (`tags`, `device_links`) for report pages (roadmap 3.20).
+- **Report definitions over routes, bundles, field cables and the bonding:** a report definition
+  can have them as its rows (`"root": "route"`, `"bundle"`, `"field_cable"`, `"bonding"`); they
+  give the rows of the routing and bundle lists, the field cable routing and the equipotential
+  bonding (roadmap 3.20).
+- **Route reports keep their table:** the routing and bundle lists run from definitions and are
+  computed again only when the 3D routing or the project they read changes.
+- **Built-in reports keep their table:** the PLC assignment list, the tubing / piping list and the
+  PCT loop overview are computed again only when what they read changes, instead of for every
+  change of the project (roadmap 3.20).
+- **Code steps declare their reads:** a code step of a report definition can declare what it
+  reads (`Registry::report_step_reads`, `reads` of a step in `report_steps` of an external
+  plugin), so a definition that names it keeps its table until those areas, its own or the
+  definition change, instead of being computed again for every analysis; `list_report_steps`
+  shows the areas (roadmap 3.20). A table that failed is asked for again by the next
+  analysis, and a plugin that takes its time no longer holds up the other tables.
+- **Report definitions over terminal strips and their elements:** a report definition can have
+  the terminal strips (`"root": "terminal_strip"`) or the elements of the strips on the rail
+  (`"strip_element"`: terminals, spare terminals, end brackets and end plates) as its rows; they
+  give the rows of the terminal strip overview and the terminal line-up (roadmap 3.20).
+- **More reports keep their table:** the table of contents, the cable totals, the fluid device
+  groups, the hose configuration and the panel legend are computed again only when what they read
+  changes, instead of for every change of the project.
+- **Project folders open from their cache without reading any drawing:** the open cache
+  now keeps what the open needs of the drawing of every page (the IDs of the drawn items and
+  the files they show), so a project folder opened from its cache reads no drawing at all
+  until a page is shown; a drawing changed by git or another program since is read alone.
+- **No ID given twice after another program changed a drawing:** a drawing that git or
+  another program changed after the project was opened no longer lets a new symbol, wire or
+  shape take the ID of one of its items when its page is shown later.
+- **Drawings loaded when a page is shown:** a project folder opens without reading the
+  drawings of its pages (shapes, dimensions, pictures, reference drawings and the documents
+  of document pages); a page loads its drawing when it is shown, edited or exported, and the
+  32 pages shown last keep theirs. A save writes no drawing that was not loaded, a graphics
+  file changed or removed by git after the open is taken when its page loads and named in a
+  note, and one that cannot be read is shown on its page and never written over: Save as,
+  exports, printing and revisions then stop with a message naming the page instead of
+  copying it without its drawing, and showing the page again tries its file again.
+- **Large projects exported and saved without loading every drawing:** exports (PDF, SVG,
+  DXF, print, page pictures), archives and Save as read the drawing of each page for that
+  page only, so a project folder of thousands of pages keeps only the drawings of the pages
+  shown last in memory. The archive of the Projects pane is written beside the window like an
+  export. After Save as into a new folder the pages read their drawings from the new folder,
+  so the old one can be deleted (unless a note says to keep it), also for the drawings only undo steps hold; after Save as a
+  project file every drawing is kept in memory. An export running beside the window reads each
+  drawing as it was when the export started, even when the page is saved meanwhile. The list
+  of reference drawings loads only the pages that have one. A project with a drawing that cannot
+  be read (a damaged graphics file) is no longer saved as an empty project file or archive: the
+  save fails and names the page. When Save as cannot read a drawing that only undo needs from
+  the old folder, a note says to keep that folder.
+- **External plugins without drawings:** a command, check, report, export or prompt of an
+  external plugin that declares `"graphics": false` (in its entry of `describe`, or for the
+  whole plugin in `plugin.json`) gets the project without the drawings of its pages, also
+  those of revisions, baselines and pages parked by model options, so a project folder loads
+  none for it; the pages a command answers with keep their drawings on disk (parked and
+  snapshot pages too), a drawing such a command answers for a page it got without one is
+  refused, and an old plugin's answer is compared by hash, so a command that changes one
+  field of a page writes one page file. Plugins without the field get the whole project as
+  before.
+  A revision or baseline such a command renames, or one of two of the same name, keeps the
+  drawings of its own pages.
+- **Project folders in the web editor:** *File › Open* of a project folder (`.oecproj`) in the
+  browser asks for its folder, keeps a copy of it in the browser's private file system (OPFS)
+  and opens it there: it is saved on every change and its operation journal is written, as on
+  the desktop. The project shows as saved once the browser has written the change (the status
+  bar says *Saving…* until then), and *File › Save* downloads nothing for it.
+  *File › Open project* lists the folders kept, to open them again; a folder another tab of
+  the browser edits opens read only, and its project data cannot be changed there. The folder on
+  the computer stays as it is; a copy kept in the browser can be removed from the list.
+- **The web editor saves to the browser's file system:** the project of the session is
+  kept as a project folder in the browser's private file system (OPFS) instead of one
+  packed copy in IndexedDB, so a save writes only the files that changed. A project an
+  earlier version kept in IndexedDB moves there once, which the editor tells. A second
+  tab of the editor starts with the project of the folder and, like a browser without
+  that file system, keeps its saves in IndexedDB; the next start restores the copy changed
+  last, and a folder the page could not read keeps its project. A page closed during a save
+  keeps the project of before or the one saved, and the editor tells when the folder
+  cannot be read or written.
+- **Machine translation of project texts:** `fill_translations` takes the translations
+  of a machine (an MCP agent or a translation service) for the lines without a
+  translation into the project dictionary in one undo step. A translation a person made
+  stays. The filled ones are marked as machine-made until a person sets them, shown in
+  the warning colour in the Languages pane and listed by `list_dictionary` with
+  `machine`.
+- **EPLAN project export: cables:** the cable definition lines of an `.epj` export are imported:
+  a `SPECIAL/4` function with a line across wires becomes a cable definition, so the wires it
+  crosses become the cores of its cable, which its designation names (`-W1`) and which takes the
+  `=` and `+` texts of the structure box its line lies in; a cable drawn on a further page keeps
+  the cores of the first one and gets one for every wire it has left; a connection definition point
+  on the line names its core by the number or colour of the export; the cable takes its part,
+  cross-section and spare cores from the export; a line without a length stays
+  a connection marker; potentials and the panel layout follow in later steps (#403).
+- **EPLAN project export: wires at boxes:** the automatic connections reach the connection points
+  on the outline of a box and inside it, as in EPLAN (#403).
+- **EPLAN project export: object IDs:** the pages, placed functions and cable definition lines of
+  an `.epj` export keep their EPLAN object IDs as foreign keys of the system `eplan` (#403).
+- **EPLAN project export: parts of the devices:** every device imported from an `.epj`
+  export gets the parts its functions name (`P20100_n` of the `O17` records), each part
+  once, with their counts; also the parts of a function the export draws no symbol for,
+  when the device is drawn elsewhere (#403).
+- **EPLAN project export: function templates:** the parts of the project (`O117` records
+  of an `.epj` export) are imported with their function templates: every `S99x5` record
+  of a part becomes the function template the parts XML import reads from a part
+  (#403).
+- **Function templates with several connection points on a plug:** the import of an EPLAN parts
+  XML or project export gives every connection point its plug (`X1.13 X1.14`), not only the
+  first one (#403).
+- **EPLAN project export: parts:** the parts of the project (`O117` records of an `.epj`
+  export) are imported with their data: number, type number, order number, manufacturer,
+  description, dimensions and more (#403).
+- **EPLAN project export: terminals:** the terminal strips of an `.epj` export are imported: a
+  function of the terminal category (`A1381` 100) becomes a terminal of its strip, labelled with
+  the designation the export gives it there (`P20030`), so the strip keeps its terminals in the
+  order of their designations; potentials and the panel layout follow in later steps (#403).
+- **EPLAN window macros: terminals:** a terminal of a window macro (`.ema`) is a terminal when
+  the macro is placed, with its number (#403).
+- **Editing a placed symbol from the page (#424):** *Edit symbol* in the right-click
+  menu of a placed symbol and under *Master data › Symbols* opens the symbol editor on its definition, so a change shows
+  on every placement of the symbol in the project. It is offered only for a symbol of
+  the project: a built-in symbol has no definition to edit there, so copy one with
+  *Copy built-in…* in the symbol editor first.
+- **Replace symbol:** *Replace symbol…* in the right-click menu of placed symbols (and beside the name in their
+  properties) opens a picker with previews of every symbol that fits, those of the same category and with as many
+  connection points first, with a search; the selected symbols keep their tag, texts, properties and parts, and their
+  wires follow the connection points, in one undo step. `list_symbol_replacements` lists the symbols that fit.
+- **Copy symbol into project and edit:** changes a built-in symbol in one step: the selected symbols are drawn with a
+  copy in the project, which opens in the symbol editor (`copy_symbol_to_project`); they keep the function definition
+  of the built-in symbol, and the simulation knows timer coils, diodes and LEDs by it.
+- **Plugin commands from the page:** the form of a command fills in its page, item id and item ids from the page shown
+  and its selection, and the properties of a symbol show its item id.
+- **Symbol order in the Insert center:** the symbols of a project library keep the order
+  you give them (right click › Move up, Move down, or `move_symbol` on the command line and
+  over MCP); new symbols come after them by name.
+- **Suggestions of parts on the parts server:** signed-in users propose new parts
+  (*Suggest a new part* above the parts list, `#submit`) and ask for the removal of
+  parts whose licences are unclear (*Request removal* on a part or in the form,
+  `#remove=<number>`). A new part states the licence or source of its data, which is kept
+  with the part and shown, and passes automated checks (required fields, plausible values
+  with their units, one spelling per manufacturer, the datasheet) when it is sent and again
+  before it is approved; an administrator sees all of its data and approves or rejects the
+  suggestions in the new *Administration › Submissions* tab: approving adds the part as
+  the user who suggested it, approving a removal removes it with its older versions: the server keeps who removed it, when and
+  why, and answers `410` for its history. The API answers
+  `GET|POST /submissions`, `POST /submissions/{id}/approval` and
+  `DELETE /submissions/{id}` (#574).
+- **The project folder cache is written beside the window** ([#609](https://github.com/nilres/OpenECraft/issues/609)):
+  the editor reads a project folder and writes its cache in `.cache/` in the background, so
+  that neither the open nor a change waits for a slow disk or share; it shows that it reads
+  the folder until the project is there, and a project dropped onto the window meanwhile
+  opens after it, while a project the start opens instead (File › Start, a link) stays; closing
+  the window stops waiting for the read when it asks about unsaved changes. The cache now also follows the changes the editor writes to the folder (at
+  most once a minute, when another project is opened, the project is saved in another folder
+  or its window is closed, and when the editor closes, for every project window, which waits
+  for it a few seconds at most), always as the files hold the project, never a change not
+  written yet, so the next open takes the project from the cache. A write that is overtaken
+  by a newer one stops and leaves the cache before.
+- **Project folders open faster after a checkout or pull** ([#609](https://github.com/nilres/OpenECraft/issues/609)):
+  when files of a project folder changed since its cache in `.cache/` was kept (a git
+  checkout, pull or merge, another program, a change made in the editor), the open reads
+  only the changed files and takes the rest from the cache, instead of reading every file:
+  a changed page reads its page file, a changed drawing its graphics file, and a change of
+  another file (the page order, a record, a structure row, a library item) reads all files
+  but the pages. After a changed file of an older version, or one with merge markers,
+  every file is read as before.
+- **Keyboard cursor:** *Edit › Coordinates › Keyboard cursor* (`F9`) shows a cursor on
+  the page that the arrow keys move by the increment; without a selection the first arrow
+  key shows it. `Shift` with an arrow key jumps to the next insertion or element point
+  that way (connection points, wire ends, junctions, texts, points of shapes), `Enter`
+  clicks there with the tool in use, and `Enter` again on the point placed last ends the
+  wire or shape, so symbols, wires and shapes can be placed from the keyboard alone. The
+  status bar follows the cursor; moving the mouse over the page gives the page back to
+  the pointer. With a selection and no cursor shown, the arrow keys still move the
+  selection ([#740](https://github.com/nilres/OpenECraft/issues/740)).
+- **New terminal strips:** a terminal placed without a strip placed or selected before starts
+  a new strip at the next free tag (`-X2` when `-X1` exists) with number 1, instead of
+  adding to `-X1`; the tag follows the device tag format of the project, so a positional
+  format gives `-X01.2`. The command `place_symbol` without a tag does the same (#743).
+- **Arrow ends on shapes:** lines, arcs, polylines and open splines take an arrow head
+  at their start and at their end – open, closed or filled – chosen in their properties
+  or with the command `set_shape_arrows`. The head grows with the line width, follows a
+  curve and looks the same on screen and in the PDF, SVG and DXF / DWG export. Projects
+  without arrows are written as before; versions before this one show the line without
+  its heads (#768).
+- **Line-type table:** a project defines its own line types beside the built-in solid,
+  dashed, dash-dot, dotted and dash-dot-dot ones: a pattern of strokes, gaps and dots, a
+  pattern length, a colour index (AutoCAD colour) for lines without a colour of their own
+  and a projection (anew at every corner or continuous along the outline). Shapes and
+  layers choose one, a shape with its own pattern length too, in the Layers pane and the
+  shape properties or with the commands `list_line_types`, `set_line_type`,
+  `remove_line_type`, `set_shape_line_type` and `set_layer_line_type`. The lines look the
+  same on screen and in the PDF, SVG and DXF / DWG export; older projects read unchanged,
+  and older versions draw a line of the table dashed (#768).
+- **Segment tables and typed angles:** the properties of lines, polylines, polygons,
+  splines, rectangles, circles, ellipses, arcs and sectors list their points with typed
+  coordinates and the straight segments between them with typed lengths and angles; points
+  of polylines, polygons and splines are inserted and removed there, and arcs and sectors
+  take a typed start and end angle. The command line and MCP have the same with
+  `get_shape_segments`, `set_shape_point`, `set_shape_segment`, `set_arc_angles`,
+  `insert_shape_point` and `remove_shape_point` (#768).
+- **Spline shape:** *Insert › Graphics › Spline* draws a smooth curve through the
+  clicked points (a centripetal Catmull-Rom curve), finished like a polyline. Its grips
+  move the points it runs through, *Closed curve* in its properties closes it and a
+  closed spline can be filled. It is written as Bézier curves in the PDF and SVG export
+  and as a polyline along the curve in the DXF and DWG export. A spline is stored as a
+  polyline or polygon: versions before this one show the straight lines through its
+  points, and versions before 0.1.6 keep only them when they save. `add_shape` and
+  `update_shape` (command line, MCP) draw splines with the option `spline`. Shapes of
+  kinds a later version adds are now kept when a project is saved (#768).
+- **Page types in the checks and reports:** pages of a type that is not analysed also stay
+  out of the checks, the reports and the calculations, not only out of the netlist.
+- **Page types:** every page now has a page type, a library item with flags such as
+  *analysed*, *report* or *graphic*. A project can add its own types based on a built-in
+  one (`define_page_type`, `set_page_type`), for example draft schematics that stay out
+  of the netlist. Project folders and their archives saved by this version no longer open
+  in older versions, which would read them without the page types.
+- **Terminal connection point designations in the reports:** a terminal's connection
+  point with a designation is named by it in the connection, wiring and terminal lists,
+  the marking and the exports (`-X1:3:a`); a termination chosen for the terminal or the
+  strip still applies to it, and the commands find the point by this name (#796).
+- **Texts off the drawing area and too small:** the check *Readability of the pages* also warns of texts that run into the title block or leave the drawing area of the plot frame, and of texts below a minimum height. The minimum height and a clearance between the texts of two items (off) are settings of the project or a level above it: `project.min_text_height` and `project.text_clearance`.
+- **Feed-through terminals for wire numbers:** the strip option *Same wire number on both sides*
+  (terminal strips window, `set_strip same_number=true`) gives the wires on both sides of each
+  terminal of the strip one wire number when the connections are numbered; the check *Cables
+  and wire numbers* warns while the sides still carry different numbers (#998).
+- **Library tools of AI agents see the latest edits:** `library_history` and `sync_library` in
+  the running editor save the edits just made to the project folder before they read its
+  history, so a newer item of the project no longer shows as changed on both sides. When the
+  folder cannot be written, or the question about its newer file format is still open, they
+  say so instead of answering from old data.
+- **Plugin event subscriptions:** a plugin can ask to be told only of changes to the pages, the panel layout or other areas of the project, and every event now lists the steps that made it (done, undone or redone, from the editor, the command line or MCP, and by which command).
+- **Find a command scrolls:** the list of *Find a command* (Ctrl+Shift+P) can be
+  scrolled with the mouse wheel; it jumped back to the selected first entry before.
+- **Door with legend plates on a mounting page:** a mounting layout page can show one face alone (`set_page --mounting_face door`); it crops the face to its devices, draws it at a larger scale and puts each device's legend plate (*Legend plate text*, lines split by `|`) under it.
+- **Connection points used twice:** the project check reports connection point designations of a device that two of its functions drawn the same way use, such as a contact -K1 13/14 drawn twice (EPLAN E-15-040). Its quick fix in the Messages pane makes the drawing without wires a further placement of the other; drawn in multi-line it becomes the pair cross-reference of the contact, as in EPLAN: the contact and its pair cross-reference refer to each other. The new command `link_placement` does the same on the command line and in MCP. Plugins can offer quick fixes for their messages too.
+- **DXF export in colour:** every object drawn in a colour of its own now carries it in the DXF file: coloured wires (blue neutral, green-yellow PE with its yellow dashed over the green), circuit colours of installation plans, layer looks and pinout colours. Before, they took the colour of their layer unless the revision style coloured changes.
+- **EDZ macros saved as `.ems`:** the window macros of EDZ files from EPLAN 2025 (such as
+  Festo's servo drives), named `.ems`, are read like `.ema` ones and give the part its
+  schematic symbols (also when an `.ems` file is imported on its own); a macro file that is not a window macro this version reads is
+  reported as such instead of as missing from the file.
+- **Device connection points 391 and 392:** EPLAN macros that place their device
+  connection points with the SPECIAL symbols 391 and 392 (such as Festo's CMMT-AS
+  servo drives) give real pins, named after plug and pin (`X9A.1`) like the part's
+  function templates, instead of texts without a connection.
+- **Siemens ET 200SP and S7-1500 macros:** the L+, M and SH connection points that these
+  EPLAN macros draw with symbols of the IEC library become pins at their insertion
+  point, and the main function of a PLC box (SPECIAL 14), which has no connection point,
+  is no longer reported as a missing connection. A PLC box drawn with its channel points
+  (the I/O modules of ET 200SP) becomes a PLC module with its input and output channels,
+  shown in the PLC navigator.
+- **Festo servo drive macros:** the two-sided plug contacts of the IEC library (sockets
+  and pins designated `2:1` and `2:1i`) become a pin for their outer side instead of
+  missing connections of the import. A plug designation that a macro places at every
+  connection point of the plug is shown once, at its first point, and the designations of
+  the points sit on the side the macro gives them, so they no longer overlap.
+- **Festo valve macros:** angles of the macros (SPECIAL 70) connect without an EPLAN
+  symbol library, the two-sided connection points 393 get both of their pins, and a
+  sensor drawn as a black box with open connection points is no longer reported as a
+  missing connection. The coil of the IEC library still needs its definition.
+- **SINAMICS G120C macros:** a connection point that the macro designates with a dot
+  is named by its plug (`X21`) instead of `X21..`. The descriptions of the terminals
+  (`+24V IN`, `DI 0`) are written where and as turned as the macro places them,
+  vertically below the terminals, instead of horizontally on top of each other.
+- EPLAN symbol definitions are also read from the export of a single symbol library
+  (`.esl`, Master data › Symbols › Export), and the T-node SPECIAL 66 (up, down, right)
+  becomes a T-junction like the other T-nodes.
+- **Pictures of EPLAN macros:** the pictures a window macro embeds, such as the
+  manufacturer's logo on Festo's servo drive macros, are drawn in its symbols
+  instead of being left out; hidden ones and pictures over 1 MB are not taken.
+- **Object changes in plugin events:** every event lists the ids of the objects created, changed, moved or deleted by kind of object (symbols, wires, texts, devices …), and a plugin can subscribe to only some kinds of change or of object: a batch of 1,000 symbol moves is one event with their 1,000 ids, and a plugin listening to devices hears nothing of a text edit.
+- **Dialogs of the last session:** *Open the dialogs again that were open at exit in the
+  reopened project* (Settings › On startup, setting `project.reopen_dialogs` of the levels
+  of this computer) opens Settings on the node shown, the project and section properties,
+  device numbering, renumber pages and project maintenance again when they were open as
+  the editor ended and the last project is reopened (desktop only)
+  ([#765](https://github.com/nilres/OpenECraft/issues/765)).
+- **2D and 3D environment of the user:** *Settings › 2D and 3D environment* sets the size of the grips and of the control points of the 3D view, how near the pointer snaps to a key point and how long its marker stays, the colours of the selection, the highlight and new objects being placed in the page editor, the panel layout and the 3D view, and whether the 3D view shows its axis triad; they are kept in the settings file of the user, and the command line sets them with `set_setting_level` (roadmap F27B.9).
+- **Import of 3D data of the user:** *Settings › Import of 3D data* sets how finely the curved faces of imported STEP, IGES, Parasolid and SolidCraft models are tessellated (coarse, normal, fine), the unit of length of STEP files without one and of STL and OBJ files, whether a model with several bodies keeps all of them or only the largest, and which axis of the file points up (the model is turned so that its height lies along Y, as the 3D views have it); they are kept in the settings file of the user, apply to the 3D models of parts and the STEP models of enclosure packages (ZIP) in the editor and the parts manager, and the command line sets them with `set_setting_level` (roadmap F27B.9).
+- **Paths, category tree and backup of the user:** *Settings › Paths, categories and backup* sets the folders the dialogs of projects, templates and libraries start in, the category tree that orders the part browser (the categories named come first, in its order) and whether saving a project file keeps the older one as `<file>.bak`; they are kept in the settings file of the user, and the command line sets them with `set_setting_level` (roadmap F27B.9).
+- **Settings of the user:** *Settings › General* sets the name written as creator of new projects, as author of new revisions, comments, markups and approvals and checked against the approvers, while no name is known from the project server (the user of the open shared project, a signed-in or typed project server user, or the caller a server behind Cloudflare Access names, signs first; without a name the account name or the project's creator). It also sets the number of undo steps (a project may set its own; a new limit applies at the next change, undo and redo drop no step) and the unpinned entries in the list of recent projects. The name and the recent projects are settings of this computer; the name is read from the settings file of the user alone. The command line sets them with `set_setting_level`, and the editor shows the notes of reading the settings files at start (roadmap F27B.9).
+- **Path areas of plot frames:** a plot frame drawn freely can declare its own columns and rows of any width (`set_frame` with `column_areas` / `row_areas`); its texts, the cross references, path and wire numbers and the strips of a generated frame follow them on screen and in every export.
+- **Regions in the editor:** *Insert › Region* draws a region on the page corner by corner (a double click, Enter or a right click ends the outline; an outline that is no region is refused with the reason, and its corners stay to be continued or dropped with Esc). A region is picked at its outline, its corners are dragged by their grips (a corner that would make the outline cross itself stays where it was), and its *Properties* set its name, type, the structure identifiers it gives and the values of the properties defined with `inherit_from_region`, and list the devices that take its identifiers. Regions are drawn on screen only, with their name and identifiers; prints and exports leave them out.
+- **Contact image of devices with a shunt trip or motor operator:** an auxiliary function
+  that is no contact was drawn as a normally open contact in the contact image; it now has
+  a row with its own symbol. The contact cross leaves it to the tag block, which also lists
+  the boxes of the device on other pages (#1038).
+- **Deleting symbols with coloured wires:** deleting a symbol (such as a potential arrow) no longer crashes the editor when the page is redrawn with wire colours before the analysis has caught up with the edit.
+- **DXF and DWG in other CAD programs (#1023):** the hidden attributes of the symbols
+  (`OEC_TAG`, `OEC_SYMBOL`) are on a layer of their own, `OEC_DATA`, that is switched
+  off, so that programs that ignore the invisible mark do not draw them. Every text also
+  has the position of its baseline, for programs that ignore the alignment of texts:
+  device tags and connection point designations are no longer drawn too high there.
+- **Moving a section no longer crashes the editor:** dropping a section or a page at another place of the Pages list, moving it there with its context menu or deleting a section there ended the program in projects that draw wires in their colours.
+- **STEP models with unreadable faces:** a face of a STEP file that cannot be read is left
+  out alone instead of the body it belongs to, and the message of the import names the
+  number of such faces and what they are made of in the file (`OFFSET_SURFACE`, …).
+  Arcs and tori of a very large radius no longer end the import.
+- **Symbol editor with a field or text selected:** the properties column no longer grows over
+  the drawing and the edge of the window when a field, a text or a property block is selected (#1027).
+- **Terminal blocks in older revisions:** the revisions of older projects (and the baselines they now hold) put their multi-level terminals on blocks too when the file opens, instead of keeping the levels of the strip that nothing reads any more.
+- **Question before file format 2026.12.20:** when a project from OpenECraft 0.1.6 or older first has to
+  be saved in file format 2026.12.20 (connection numbers, planned connections, further placements or
+  auxiliary functions of a device), the editor asks first and keeps the original beside it as
+  `<name>.format<N>.bak`. Cancel writes nothing and leaves the project unsaved. In the browser,
+  where no copy can be kept, the question says so. On the command line and over MCP such a project
+  is written only with `upgrade`, which `--project` and `run_script` now take too.
+- **Devices by page type:** cross references, the device list, the numbering of devices, the PLC channels and the single-line
+  comparison now go by the type of a page, as the netlist does. A page of a type that is not analysed no longer adds its
+  devices, a page of another kind with an analysed type does, and numbering never gives a device a tag that is used on a
+  page outside the analysis.
+- **Text sizes are ISO 3098 heights:** the size of a text is now the height of its capitals in mm (the nominal height h of ISO 3098), drawn alike on screen and in the SVG, PDF and DXF exports whatever the font; texts print about 11 % larger than before at the same size. DXF texts are imported and exported at their height.
+- **Least text height:** the check *Readability of the pages* reports a text below `project.min_text_height_floor` (1 mm) as an error and one below `project.min_text_height` (now 1.8 mm, the smallest size of ISO 3098) as a warning. Qualifiers drawn as part of a symbol (`I>`, the letters of meters) are held to the least height only and keep their sizes.
+- **Projects of older versions:** a project made before ISO text heights asks once on opening whether to scale its text sizes to print as before, to scale and round them to 0.1 mm, or to keep the values; one step of the undo history, also the command `upgrade_text_heights`.
+- **Project folders written in batches:** an edit of a project folder goes to its operation
+  journal at once and to the project files a moment later: after 2 seconds without an edit,
+  after at most 10 seconds of editing, and at once on Save, when the project is closed or
+  another one is opened. Only the files of the pages that changed are written, all of them
+  as one step that a crash cannot leave half done (it is finished when the folder is next
+  opened), and a file held for a moment by a virus scanner or sync tool is tried again.
+- **History of a project folder:** the changes of the editor and of the command line
+  are kept in `history/` of the project folder, which is committed to git: one file per
+  computer, editing session and day (the runs of the command line one per day and git
+  branch), so two branches merge their history without a conflict. Each file starts with
+  the hashes of the files it follows, so a missing or changed file is found.
+- **Nothing lost when the program is ended:** a project folder opened after the editor
+  was ended before its changes reached the files (a crash, a power cut, a killed process)
+  gets them back from its operation journal, also in a command line run. Where git or
+  another program changed the files meanwhile, changes of different properties are
+  merged; where both changed the same property the files keep their value and a note
+  says how many changes of the journal conflict. Changes of an editor that has the folder
+  open right now are left to it.
+- **Library revision lines:** a change of a project folder that adds, changes, renames or
+  removes a library item now appends a line to the folder's `history/`: the item's ID, key,
+  new hash and the hash it replaced, with the time, the author, the front end (editor,
+  editor assistant, command line, MCP) and the command. Each working copy writes files of its
+  own, so git merges of `history/` never conflict; the item files stay as they are, and older
+  versions open the folder as before ([#626](https://github.com/nilres/OpenECraft/issues/626)).
+- **Library revisions shown:** *Master data › Library items* lists every library item of the
+  project with its hash, changed date and number of revisions, and the revisions of the
+  selected item (date, author, front end, command, hash and previous hash); the command line
+  and MCP tool `library_history` gives the same. Revisions are ordered by their chain of
+  hashes, so a wrong clock on one computer cannot reorder them; an item changed outside the
+  history (by an older version, a merge or by hand) is named, and `check` of a project folder
+  warns of it and of history lines that cannot be read. The name set in *Settings ›
+  General* and the command line option `--author` name the author of the revisions instead
+  of the login name.
+- **Synchronize library… in the editor:** *Master data › Synchronize library…* (desktop)
+  compares the library items of the project with those of another project folder or library
+  folder by their hashes and histories and lists every item that differs with its case, both
+  dates and a choice: items newer in the source and new ones are chosen, an item changed on
+  both sides starts at the side with the newer date. *Synchronize* takes the chosen items as
+  one undo step and records the sync in the history of the project folder.
+- **Library sync that keeps newer items:** the command line and MCP tool `sync_library` takes
+  the library items of another project folder or library folder into the project: an item
+  newer in the source or new is taken, while one the project changed later, removed, or that
+  changed on both sides is kept and reported with both dates (`dry_run` lists it all, `take`
+  takes chosen items despite their case). The take records the source's revisions and one
+  revision of `sync_library` in the history. The editor's MCP endpoint and AI assistant offer
+  `library_history` and `sync_library` for a project folder.
+- **Library files edited elsewhere:** a library item file of an open project folder changed, added or removed by another program (a text editor, a copy, git) is read back into the project within a few seconds as one undo step, and the editor names the items; a file that is no valid item is reported and left as it is.
+- **Cable cores carry connections:** a core of a cable can be assigned to a connection, marked as spare, and a cable can have shields over all cores, a group of cores or external ones (`assign_core`, `set_core_spare`, `add_shield`, `remove_shield`, `list_cable_cores` on the command line, over MCP and in the Plugins tab); the new check *Cable cores and shields* reports a core whose connection is no longer drawn and a connection carried by two cores.
+- **Reimported macros reach the project:** when a newer import of a part's EPLAN
+  macro understands more connection points, placing the part again updates its
+  symbol in a project that already held the older one, without moving the wire
+  ends of the placed devices; a definition edited in the project stays as it is.
+- **MCP server:** speaks the stateless MCP revision 2026-07-28 (`server/discover`, cache hints, paginated lists) and still the handshake revisions back to 2024-11-05; naming tools in `OPENECRAFT_MCP_TOOLS` now really limits the server to them, also through `find_tools`, `describe_tool` and `call_tool`; tool results carry structured content, and the editor endpoint checks the `Host`, protocol-version and method/name headers and mints its token from the operating system's random source.
+- **MCP server, what changes for agents and scripts:** `OPENECRAFT_MCP_TOOLS=core` now offers the core tools alone; leave it empty for the core tools with the others through `find_tools`. `find_tools` returns 100 tools at a time (`limit`, `offset`, `next_offset`). The answer of a tool is compact JSON and repeated as `structuredContent`. Wrong parameters are named with what is expected ("Parameter path must be string (got number)", "Unknown parameter: x (known: …)"); a value outside a fixed set is `not_found`, a number outside its range `out_of_range`. The editor's endpoint answers refusals as JSON-RPC errors, and a request whose `Host` is not this computer with 403.
+- **Ducts and rails on a mounting page of one face:** the size and length of an upright
+  duct, rail or busbar are written along it again instead of across its neighbours, and
+  the page shows every rail, duct and busbar of the face whole, so the label stays in it.
+- **Jumpers on multi-level terminals:** a jumper on an upper level of a terminal block whose designation differs from the bottom terminal's (`1+` of the block `1`) now joins its terminals in the editor's netlist and the checks too, also when the bottom terminal is drawn on another page; before, only a full rebuild of the netlist saw it.
+- **The open of a project folder in steps**: with `OPENECRAFT_CACHE_LOG` set, every open
+  of a project folder prints how long each of its steps took (listing, reading, decoding,
+  normalising). The cache in `.cache/` also keeps what preparing a project for editing
+  derives from its files, for later opens to take; a cache of an earlier version is
+  written anew at the next open.
+- **Pane tabs:** the tabs of the navigators and tool panes show their icon; the active
+  tab opens to its icon and as much of its title as the bar has room for, and the title
+  is no longer repeated inside the pane (*Edit in table* moved into the pane menu ⋯).
+  The navigators of the schematic workspace start wider, so all their tabs fit. Text
+  fields, combo boxes and buttons have a thin frame also at rest, so filters and value
+  fields stand out in the light and the dark theme.
+- **Pane frames:** the panes stand apart as cards on a frame of their own tone, with a
+  tab bar of another tone and an accent line on the active tab, in the light and the dark
+  theme.
+- **Window zones:** the title bar and the ribbon tabs form a band in the tone of the
+  pane tab bars, the status bar too; no lines between them.
+- **File as a mode of its own:** with a project open, File takes the whole window (the
+  ribbon tabs hide until Back or Esc), opens on *Project information*, with its rail in a
+  tone of its own and the title of the page in large type.
+- **Replace a part in the part selection:** *Part selection…* in the context menu of a device replaces its main part, *Replace part…* beside a part in the Parts tab of the properties that part, and a list in the dialog switches between replacing and adding. The new part keeps the place, the quantity and the functions bound to the old one; the command `replace_part` does the same on the command line and over MCP.
+- **EPLAN parts import, tidied data:** manufacturers given by their name (`Siemens`,
+  `Phoenix Contact`, `Weidmüller`) become their EPLAN code, so the manufacturer filter
+  lists each once, and the search finds parts by the name of their manufacturer too.
+  Voltages, currents and powers are written one way (`24`, `24V` → `24 V`,
+  `230-480` → `230–480 V`, `DC 24V` → `24 V DC`), single pieces are the quantity unit
+  `Piece`, and the series of a part (`P_ARTICLE_GROUPNUMBER`), its EAN and its UL
+  certificate are read.
+- Parts files written in the Windows code page (Pilz) keep their letters: `Stück` and
+  `60 °C` instead of `St?ck`.
+- `parts_import --master_data <folder>` takes the definitions of the symbols that
+  macros only name from a folder of EPLAN symbol library exports; placeholder objects
+  without a symbol (Pilz) and potential connection points are read.
+- **Parts server, EDZ uploads:** the web page takes EPLAN Data Portal archives of up to
+  10 GB (*Administration › Import parts › Upload EDZ files*) and imports them one after
+  the other in the background with `openecraft-cli`, showing the progress of each.
+  `--master-data` names a folder of symbol library exports for these imports; the server
+  ships no EPLAN data.
+- Archives larger than 256 MB are unpacked to a temporary folder and imported in steps of
+  2,000 parts files; a step that fails is reported and the import goes on. Their parts
+  keep their data sheets (`$(MD_DOCUMENTS)`) and 3D macros as files, as small archives
+  already did, and a part merged into a catalog the server lacks is imported without it.
+- Circuit breakers (EPLAN product group 194) whose data give only contacts, one function
+  for all poles or one per pole, become breakers of their poles (`N1 1 3 5 N2 2 4 6`)
+  instead of an empty box; designations the data repeat (`1 2 2 4` for `1 2 3 4`) are
+  corrected.
+- The folder of EPLAN symbol library exports is a setting of the editor too
+  (*Settings › General › EPLAN symbol libraries*); OpenECraft ships no such libraries.
+- **Passed potential in every potential column:** the terminal and plug diagrams, the plug pin-out, the cable diagram, the wiring list of the panel and the wiring steps, the production wire list, the connections table, the connection rules and the ERP/PLM exports now show the potential passed on through the poles of a breaker (L1 behind -F3), as the page and the connection list do, instead of the generated net name (N14).
+- **Property arrangements by ID:** a placed symbol, the default of a symbol variant and a function definition name their placement scheme by its library ID, so renaming a scheme (new command `rename_property_scheme`) keeps every symbol and default that uses it. Projects of earlier versions, which name the scheme, keep working; a rename turns those names into the ID. `list_property_schemes` gives the ID of every scheme. Drawings do not change.
+- **Override levels hold when a property definition is narrowed:** a value stored at a level the definition no longer allows (an object's own value, a project value, a default of a function definition) stops applying, so the shown value is the one the definition allows; the value stays in the project and applies again when the level is allowed again. The properties panel shows such a property like a computed one and marks an own value kept from before, which it can remove; a function definition with such a default can still be changed. `get_properties` on the command line and MCP shows the allowed `levels`, the `inherited` value and the `unapplied` own value of each property.
+- **RCBO in your own function definitions:** a function definition of a circuit breaker has the
+  field *Residual current release (RCBO)*; the command `define_function` takes it as
+  `residual_release`. A definition with it makes its circuit breakers RCBOs in the circuit
+  list, the calculations and the distribution board overview.
+- **4-pole main switches on the data portal:** the web page of the parts server shows a main
+  switch of eight connection points as *Main switch 4-pole*.
+- **Report pages after an edit:** a report page split by group no longer goes empty after an edit until the analysis is
+  ready, and the device connection list shows the devices of every page that is analysed.
+- **Tag of a placed function vs. rename of the device:** a new tag in the properties of a placed function (or `update_symbol` with `tag`) moves only that function to the device of the new tag, with what is set on it; the main function takes the parts and the panel item along, so the part list and the panel layout no longer keep the old tag (#1053). A device left without functions is deleted in the same undo step. Renaming the device in the navigator still renames every function, part and panel item (#1132).
+- **Check schemes by ID:** a check scheme has a stable ID; the project names the scheme it uses by it, so renaming a scheme keeps it in use. Projects that named the scheme by its name are resolved once when they open. A scheme copied from a master library keeps its ID and the level it came from (`company` or a standard), so the project checks without the library, and a library sync shows a later change of it as changed.
+- Symbol editor: *Copy built-in…* lists the built-in symbols in the tree of the Insert center (symbol set, trade, area, category) with a search, and shows the path and item number of a symbol as its tooltip
+- Symbol editor: the list shows the built-in symbols the pages use too (read only, with *Copy into project and edit all N placements*), the number of placements of every symbol, a filter *All* / *Used* / *Unused* and a quick filter of the list (emptied when the pane is left, reset by its button); a built-in symbol leaves the list with its last placement
+- Insert center: the symbols a part puts into the project to place it are taken back when the placing ends without placing it, so that looking at parts no longer fills the project with symbols
+- Symbol editor: *Copy into project and edit all N placements* on a built-in symbol copies it into the project and draws all its placements with the copy, so that a change shows on them; the copy remembers the built-in symbol it is based on and the Insert center lists it beside that one; placements on released pages and on pages another user of a shared project holds stay as they are and are told; the command `copy_symbol_for_all` does the same on the command line and for AI agents; the Properties of a placed symbol name its key
+- Copies of a symbol get a name of their own (`Heating element (copy) 2`) instead of the name of an earlier copy
+- Symbol editor: a name another symbol of the same library has is refused (a warning tells it for 3 seconds, in which it can be changed; then, or when the pane is closed, the name is what it was); a project that already has two symbols of one name in a library is told
+- **Search direction of terminals and contacts:** a project setting (Left, Right, Up or Down, also at the company, workstation or user level) with an override per page lets a new terminal join the strip of the nearest terminal in that direction, and a contact the device of the nearest function with its letter; while it hangs on the cursor it shows that tag, or `-X?` where it starts a new strip. Without a direction terminals join the strip placed last as before (#1064).
+- **Panes of the engineering:** lighting, terminal strips, plugs, PLC, structure, pre-planning, single-line, cables, potentials, connection classes, harnesses and field wiring are divided into cards with their buttons at the top. Wide tables scroll sideways on their own, long panes as a whole.
+- **Pre-planning:** the width of the list of segments can be dragged.
+- **Master data:** the lists of the macros, the parts, the function definitions and the placement schemes can be made wider or narrower; wide tables scroll sideways instead of being cut off, and the data portal fits into narrower panes.
+- **Forms, plugins and help:** their sections are cards, and their bars wrap in a narrow pane.
+- **Page tabs:** many open page tabs scroll sideways; *Freeze page* and *New schematic page* stay at the right end.
+- **Find:** the found texts take the whole height of the pane, under column headings.
+- **Navigators:** the bars of the messages, review, layers, devices, connections and cables wrap or fill the width of a narrow pane; every layer is a card with its settings named, and the layers for new items scroll with the list.
+- **Panel layout:** the tree of the enclosures scrolls on its own, so that a long one no longer pushes the devices to place out of the navigator; in a narrow 3D view the row of view buttons and the view cube no longer cover each other.
+- **Buildings:** the sections of the pane are cards, its wide tables (levels, shafts, stairs, links) scroll sideways instead of being cut off.
+- **Panes of the project and the tools:** reports, revisions, comparison, import preview, change requests, languages, configurator, project template, projects, AI assistant, electrical calculations, simulation, inspection, process, integration, project server and Vault are divided into cards; lists with details beside them have a border to drag, and wide tables scroll sideways on their own.
+- **Languages:** the source language of the project can be typed letter by letter; before, the field took the first letter back.
+- **Projects › Options:** a condition that cannot be evaluated no longer pushes the columns after it out of line, and its mark says why.
+- **Import preview and AI assistant:** the buttons and the input stay at the bottom of the pane, however long the list above is.
+- **Properties and page properties:** what is selected stands at the top with its symbol, place and tag; the fields below are aligned in cards, and the sides of the connection points (source or target) open on a click.
+- **Settings:** the dialog can be made larger, its pages are divided into cards.
+- **Trees:** the entries of a tree are indented a little less, so that narrow panes show more of their texts.
+- **Wiring and Mounting:** larger buttons for tablets with drawn icons, the current wire or panel item as a card, and *Export CSV* and *Remove old marks* always in sight below the checklist.
+- **Connections and Cables panes from views:** the Connections pane lists the numbering units of the view `connections`, built once per analysis instead of on every frame, and the Cables pane the cables of the view `cables` with their cores from the device index; the views `connections` and `cables` are listed by `list_views` and run by `run_view` (root `wire_unit`, objects `wire:<id>`).
+- **Devices pane drawn from a view:** the Devices pane shows the shipped device views (by structure, by type) and draws only the devices on screen, so it stays quick in large projects; an idle frame evaluates no device, and an edit evaluates again only the devices it changed.
+- **Further designations on the project server's page:** the devices of a project on the server's web page are listed like in the editor, also under the structures of their further designations.
+- **Pages as a view:** the Pages pane draws the shipped views `pages` (by section) and `pages_by_structure` (by the page tree), so `list_views` and `run_view` of the command line and the MCP server list the pages as the pane does, and a view definition can group pages by `page_tree`, `section` and `panel_layout`.
+- **Welcome page:** File › Start became the welcome page, a pane beside the page (Help ›
+  Welcome page, View › Panes): new and recent projects, the demo and the examples (a line
+  each, what they show on hover), the tutorial chapters and what is new, under the logo
+  drawn as a part of a schematic. It opens when the editor starts without a project and when the project is closed;
+  *Show the welcome page at start* (on the page and in Settings › On startup) switches
+  that off.
+- **Without a project** the workspace keeps its panes, empty, instead of File standing
+  alone; File opens on *Open project* and its Back always returns to the workspace.
+- **File › Open project** lists the recent projects by the day they were last opened
+  (pinned, today, yesterday, last 7 days, older), with the path and the day, pin and
+  remove on each row, a preview of the one pointed at, and the projects of the project
+  server beside them.
+- **Separator between column and row in cross references:** *Connections › Cross
+  references…* has a *Row separator*, so a reference can be written `/3.4B` or `/3.4-B`
+  instead of `/3.4.B`; the command `set_cross_references` takes `row_separator`.
+
 ## [0.1.6] - 2026-12-13
 
 - **Batches for scripts and agents:** the tool `batch` of the command line, the MCP server,

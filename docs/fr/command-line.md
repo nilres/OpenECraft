@@ -75,7 +75,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
   le convertir (`upgrade` ; une simulation liste ses modifications).
   Le même accord est nécessaire quand un projet des formats de fichier 8 à 10 a besoin du
-  format 11 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
+  format 2026.12.20 (numéros de connexion, connexions planifiées, placements supplémentaires ou fonctions
   auxiliaires d'un appareil, messages acceptés par les objets de leur constat), qu'OpenECraft 0.1.6 et les versions antérieures ne peuvent
   pas ouvrir. Un projet que cette session a enregistré en premier est écrit sans lui.
   Les formats après 11 portent la date de leur version : les réponses donnent un format
