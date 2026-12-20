@@ -1,14 +1,10 @@
 #![allow(unused_imports)]
 use openecraft_core::panel::points::*;
 // uses of the module
-use openecraft_core::panel::{Face, ItemKind, PanelItem};
-
-use openecraft_core::model::{Project, SymbolInst};
-
-use openecraft_core::parts::vec3::{add, norm, sub, V3};
-
-use openecraft_core::parts::{Exit, Part};
-
+use openecraft_core::panel::{Face, ItemKind, PanelItem};
+use openecraft_core::model::{Project, SymbolInst};
+use openecraft_core::parts::vec3::{add, norm, sub, V3};
+use openecraft_core::parts::{Exit, Part};
 use openecraft_core::symbols::Func;
 use openecraft_core::parts::ConnectionPoint;
 use openecraft_core::sample::demo_project;
