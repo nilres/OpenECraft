@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Beépített kimutatás, pl. device_list
 Bus system name	Buszrendszer neve
 Bus system name, e.g. PN/IE_1	Buszrendszer neve, pl. PN/IE_1
+Bus system {} exists already	A(z) {} buszrendszer már létezik
 Busbar machine program (CSV)	Sínmegmunkáló gép programja (CSV)
 CNC operations	CNC-műveletek
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programok fúró-, maró- és lyukasztógépekhez, rézsínhajlítás, szekrénykonfigurátor, átadás a gyártásnak és gyártási visszajelzés
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Csak az ellenőrzöttként elfogadott üzenetek ellenőrzése: a még megtaláltak maradnak, a többi megoldottként szerepel
-Check scheme for this run only: a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: egy ellenőrzésiséma-fájl vagy annak JSON-ja
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: a projekt egy sémája neve vagy ID-ja szerint, egy ellenőrzésiséma-fájl vagy annak JSON-ja
 Check the entire project whatever the scope says	A teljes projekt ellenőrzése a hatókörtől függetlenül
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások) vagy egy részét: oldalakat, egy struktúracsomópontot, egy eszközt vagy objektumokat
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Átnevez egy készüléket az összes fu
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
+Renames the bus system	Átnevezi a buszrendszert
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték
@@ -1462,6 +1464,7 @@ The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
+The project has no check scheme {}, and it cannot be read as a file: {}	A projektnek nincs {} ellenőrzési sémája, és fájlként sem olvasható: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként

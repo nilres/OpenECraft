@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Wbudowany raport, np. device_list
 Bus system name	Nazwa systemu magistrali
 Bus system name, e.g. PN/IE_1	Nazwa systemu magistrali, np. PN/IE_1
+Bus system {} exists already	System magistrali {} już istnieje
 Busbar machine program (CSV)	Program maszyny do obróbki szyn (CSV)
 CNC operations	Operacje CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC dla wiertarek, frezarek i wykrawarek, gięcie szyn miedzianych, konfigurator obudów, przekazanie do produkcji i informacja zwrotna z produkcji
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Zmienia właściwości przewodu
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Zmienia system, rozmiar i komponenty obudowy (cokół, szeregowane strony, płyta dławicowa); zakotwiczone elementy podążają za zmianą
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Sprawdź tylko komunikaty zaakceptowane jako sprawdzone: te nadal znalezione zostają, pozostałe są wymienione jako rozwiązane
-Check scheme for this run only: a check scheme file, or its JSON	Schemat kontroli tylko dla tego przebiegu: plik schematu kontroli lub jego JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schemat kontroli tylko dla tego przebiegu: schemat projektu według nazwy lub ID, plik schematu kontroli lub jego JSON
 Check the entire project whatever the scope says	Sprawdź cały projekt niezależnie od zakresu
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Sprawdza zabudowę szafy: kolizje, odstępy (montażowe, wentylacyjne, EMC), przestrzeń serwisową, wysokości nad podłogą, klasy kolizji, temperatury i wykonalność produkcyjną
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Sprawdza projekt (błędy, ostrzeżenia, wskazówki) lub jego część: strony, węzeł struktury, urządzenie lub obiekty
@@ -1165,6 +1166,7 @@ Renames a device with all its functions	Zmienia nazwę urządzenia wraz ze wszys
 Renames a layer together with the layer of its items	Zmienia nazwę warstwy razem z warstwą jej elementów
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Zmienia nazwę identyfikatora struktury w całym projekcie: strony, urządzenia, kable, definicja i obszary robocze
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Zmienia nazwę tabliczki rysunkowej projektu; strony, szablony stron, ramki rysunku i typy stron, które ją wybrały, podążają za nią
+Renames the bus system	Zmienia nazwę systemu magistrali
 Renames the station	Zmienia nazwę stacji
 Repair the repairable findings	Napraw usterki, które można naprawić
 Replacement	Zamiennik
@@ -1463,6 +1465,7 @@ The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punkty jej osi na rzucie pomieszczenia (x, z w mm), od początku do wyjścia; bez: od środka pomieszczenia do jego drzwi
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potencjał przechodzi przez bieguny (1 do 2, 3 do 4, N do N'): przewody za nimi przejmują jego kolor i przekrój; bez podania tak, jak ma szablon funkcji
 The program as Structured Text	Program jako tekst strukturalny
+The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nie ma schematu kontroli {}, a nie można go odczytać jako pliku: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt bazy scalania jako JSON pliku projektu (brak: nic nie było wspólne)
 The project of the other side, as the JSON of a project file	Projekt drugiej strony jako JSON pliku projektu

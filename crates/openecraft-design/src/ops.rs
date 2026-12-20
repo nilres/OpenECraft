@@ -1276,7 +1276,14 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         }
         if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station && !s.name.is_empty()) {
             if !prj.plc.stations.iter().any(|s| s.name == station.name) {
-                prj.plc.stations.push(station.clone());
+                // The clip names the bus system: the target's of that name, otherwise the name stays and is reported.
+                let mut station = station.clone();
+                let bus = prj.plc.bus_id(&station.network_name);
+                if !station.network_name.is_empty() && bus != 0 {
+                    station.bus = bus;
+                    station.network_name.clear();
+                }
+                prj.plc.stations.push(station);
             }
         }
         prj.plc_cards.insert(to, card.clone());

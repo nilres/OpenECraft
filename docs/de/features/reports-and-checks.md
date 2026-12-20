@@ -315,7 +315,8 @@ Umfang: `pages`, `structure` (die Seiten eines Strukturknotens wie `=A1+L1` oder
 `device` (die Symbole eines Geräts oder die Kabeldefinitionen eines Kabels) oder `ids`
 (Objekte), `entire_project` (das ganze Projekt unabhängig vom Umfang), `completed_only` (nur die
 akzeptierten Meldungen: die noch gefundenen bleiben, die nicht mehr gefundenen des Umfangs
-stehen unter `resolved`) und `scheme` (eine Prüfschemadatei oder ihr JSON nur für diesen Lauf).
+stehen unter `resolved`) und `scheme` (ein Prüfschema des Projekts nach Name oder ID, eine Prüfschemadatei oder ihr JSON,
+nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen).
 Eine lokale Prüfung mit einem Einstieg für einige Seiten (`readability`) wird nur für die Seiten
 des Umfangs berechnet; jede andere Prüfung läuft ganz und behält ihre Meldungen auf den Seiten
 oder Objekten des Umfangs, eine Meldung ohne Seite gehört also nur zu einem Lauf über das ganze

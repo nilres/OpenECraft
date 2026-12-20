@@ -480,7 +480,7 @@ fn odd_demo() -> Project {
     odd.cables.push(twice);
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
     odd.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
-    odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network: "NO-SUCH-BUS".into(), ..Default::default() });
+    odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network_name: "NO-SUCH-BUS".into(), ..Default::default() });
     let last = odd.pages.len() - 1;
     odd.pages[last].name = odd.pages[0].name.clone();
     odd.xref.interruptions = InterruptionMode::Chain;
