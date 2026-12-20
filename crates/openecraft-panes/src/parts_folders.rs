@@ -145,17 +145,20 @@ impl Disk for Native {
     }
 }
 
+/// Starts the folder of the private file system at a path; none where the worker cannot start.
+pub type MakeFolder = Box<dyn Fn(&Path) -> Option<Folder>>;
+
 /// The private file system of the browser: each folder read into the page by a worker of its
 /// own, under its lock ([`Folder`]).
 pub struct Private {
-    make: Box<dyn Fn(&Path) -> Option<Folder>>,
+    make: MakeFolder,
     folder: Option<Folder>,
     failure: Option<String>,
 }
 
 impl Private {
     /// `make` starts the folder at a path; none where the worker cannot start.
-    pub fn new(make: Box<dyn Fn(&Path) -> Option<Folder>>) -> Private {
+    pub fn new(make: MakeFolder) -> Private {
         Private { make, folder: None, failure: None }
     }
 }

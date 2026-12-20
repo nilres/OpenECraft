@@ -188,7 +188,7 @@ fn update_writes_the_edits_and_leaves_the_parts_others_added_or_changed() {
     assert!(read[0].picture.is_empty() && read[0].model_3d.is_none());
     // A picture that is no base64 is left out and named; the part file is written.
     let bad = Part { picture: "not base64!".into(), ..part("ACME.K6") };
-    let synced = update(&fs, dir, &[bad.clone()], &[bad], &[]).unwrap();
+    let synced = update(&fs, dir, std::slice::from_ref(&bad), std::slice::from_ref(&bad), &[]).unwrap();
     assert_eq!(synced.skipped, ["ACME.K6"]);
     assert!(fs.exists(&dir.join("parts/ACME/K6.json")));
     // Clashes among all the parts are refused before anything changes.

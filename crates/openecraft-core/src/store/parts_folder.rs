@@ -286,7 +286,7 @@ fn taken(parts: &[Part]) -> Result<(), String> {
 
 /// [`files`]; a picture that is no base64 is an error when `strict`, else left out and the number
 /// of its part given back.
-fn files_of(parts: &[Part], strict: bool) -> Result<(BTreeMap<String, Vec<u8>>, Vec<String>), String> {
+fn files_of(parts: &[Part], strict: bool) -> Result<(crate::storage::Files, Vec<String>), String> {
     taken(parts)?;
     let mut skipped = Vec::new();
     let mut out = BTreeMap::new();
