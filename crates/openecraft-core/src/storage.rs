@@ -664,6 +664,12 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
         if !rest.is_empty() {
             project.insert(ROWS_REST.into(), raw(&rest));
         }
+    } else if kept.fields.contains(&ROWS) && !prj.property_rows.is_empty() {
+        // The files of the values stay; the index with the rest is written again.
+        let (_, rest) = rows_by_object(&raw(&prj.property_rows)).map_err(unwritable)?;
+        if !rest.is_empty() {
+            project.insert(ROWS_REST.into(), raw(&rest));
+        }
     }
     for (field, rule) in RULES {
         let Some(raw) = project.remove(*field) else { continue };

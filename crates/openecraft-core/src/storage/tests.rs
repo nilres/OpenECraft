@@ -1166,6 +1166,12 @@ fn property_values_are_written_per_object_in_group_files() {
     let key = format!("\"{}\": {{\n    \"id\": {a},\n    \"values\": {{\n      \"0.12\": {{\n        \"text\": \"x\"\n      }},\n      \"3.65536[2]\": {{\n        \"int\": 7\n      }}\n    }}", id_key(a));
     assert!(group.contains(&key), "{group}");
     assert!(!files.contains_key("data/property_rows/order.json"));
+    // A save that keeps the files of the values writes the index with the rest again.
+    let mut edited = prj.clone();
+    edited.pages[1].description = "Changed".into();
+    let (since, kept) = split_since(&edited, Some(&prj)).unwrap();
+    assert!(kept.covers(&group_path("data/property_rows", a)) && !since.contains_key(&group_path("data/property_rows", a)));
+    assert_eq!(text(&since, INDEX), text(&split(&edited).unwrap(), INDEX));
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.property_rows, prj.property_rows);
     // Written by layout 6: the rows in the index.
