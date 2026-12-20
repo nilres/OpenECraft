@@ -109,6 +109,16 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   `openecraft_ui::icons`.
 - **Style:** match the surrounding code, keep comments as sparse as the existing ones.
 
+## Contributing a symbol
+
+A shipped symbol is one JSON file in `crates/openecraft-model/library/<standard>/symbol/`
+and needs no Rust change: draw it in the symbol editor of a project, save it with
+**Export as shipped symbol…** (or `openecraft-cli -p <project> export_symbol_file`),
+put the file into the folder of its standard and open a pull request with that one
+file. The clean room pledge holds for drawings as for code: draw the symbol from the
+standard, never trace a vendor's library. Details:
+[Contributing a symbol](docs/features/symbols.md#contributing-a-symbol).
+
 ## Pull requests
 
 - Branch from `master` and open the pull request against `master`; it is the only

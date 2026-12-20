@@ -1128,6 +1128,53 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
     files
 }
 
+/// The symbol `key` of the project as a shipped symbol file (roadmap 3.32): the file a project
+/// folder writes for it under the key `shipped_key` (none: `key` without `symlib::PREFIX`), in the
+/// standard `standard` with the ID of a shipped symbol, without its library, sort key and the
+/// built-in symbol it copies, in the category `category` (none: its own, else the one its domain
+/// gives). The path below the shipped library folder (`iec/symbol/<stem>.json`) and the bytes.
+pub fn shipped_symbol_file(prj: &Project, key: &str, standard: &str, shipped_key: Option<&str>, category: Option<crate::symbols::Category>) -> Result<(String, Vec<u8>), String> {
+    let snake = |s: &str| s.starts_with(|c: char| c.is_ascii_lowercase()) && s.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_');
+    if !snake(standard) {
+        return Err(tr_fmt!("{} is no name of a standard: lowercase letters, digits and _", standard));
+    }
+    let mut symbol = prj.symbols.iter().find(|s| s.key == key).cloned().ok_or_else(|| tr_fmt!("No symbol {} in the project", key))?;
+    let shipped_key = shipped_key.map(str::trim).filter(|k| !k.is_empty()).map_or_else(|| shipped_key_of(key), str::to_string);
+    if !snake(&shipped_key) {
+        return Err(tr_fmt!("{} is no key of a shipped symbol: lowercase letters, digits and _", shipped_key));
+    }
+    if crate::symbols::builtin(&shipped_key).is_some() {
+        return Err(tr_fmt!("A shipped symbol has the key {} already", shipped_key));
+    }
+    if let Some(problem) = crate::symlib::problems(&symbol).into_iter().next() {
+        return Err(problem);
+    }
+    symbol.category = Some(category.or(symbol.category).unwrap_or_else(|| crate::symlib::to_def(&symbol).category));
+    symbol.key = shipped_key.clone();
+    symbol.library.clear();
+    symbol.sort_key.clear();
+    symbol.based_on.clear();
+    let mut alone = Project::default();
+    alone.symbols.push(symbol);
+    let files = files(&alone)?;
+    let kind = KINDS.iter().find(|k| k.name == "symbol").expect("symbol kind");
+    let dir = item_dir(kind);
+    let (path, bytes) = files.iter().find(|(path, _)| path.starts_with(&dir)).ok_or_else(|| tr_fmt!("No symbol {} in the project", key))?;
+    let mut envelope: Envelope = serde_json::from_slice(bytes).map_err(|e| e.to_string())?;
+    if standard != STANDARD && standard != "iec" {
+        envelope.id = Project::derived_standard_library_id(standard, kind.name, &shipped_key);
+    }
+    envelope.standard = standard.to_string();
+    Ok((format!("{standard}/{}/{}", kind.name, &path[dir.len()..]), canonical(&envelope)?))
+}
+
+/// The key a symbol of the project `key` has as a shipped symbol by default: without
+/// `symlib::PREFIX`, in lowercase, every other character than a letter or digit a `_`.
+pub fn shipped_key_of(key: &str) -> String {
+    let key = key.strip_prefix(crate::symlib::PREFIX).unwrap_or(key);
+    key.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect()
+}
+
 /// The files of the project as a folder of layout 9 held them: the forms of the report kinds, the
 /// rule sets, the plot style table, the dictionary and the labeling schemes in their records,
 /// without IDs.

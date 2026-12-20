@@ -126,3 +126,28 @@ eine Eigenschaftsauswahl für eine Eigenschaft und Knöpfe zum Verschieben und L
 **Eigenschaft hinzufügen** fügt eine Eigenschaft als neuen Teil an, und **Hinzufügen** bietet
 Texte, Funktionen, Bedingungen, einen **Trenntext** (in einem Join) und Variablen. Fehler und
 die geschätzten Schritte erscheinen bei jeder Änderung; ein Speichern ist ein Rückgängig-Schritt.
+
+## Ein Symbol beitragen
+
+Die mitgelieferten Symbole sind Bibliotheksdateien im Quellcode, eine JSON-Datei pro Symbol im Ordner seiner Norm:
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` oder `general`). Zur Laufzeit werden sie nur
+gelesen; ein Projekt ändert eine Kopie davon. Ein neues mitgeliefertes Symbol ist eine solche Datei und braucht keine
+Änderung am Rust-Code:
+
+1. Das Symbol im Symboleditor eines Projekts zeichnen und dort prüfen (Anschlusspunkte im Raster, Funktion,
+   Kennbuchstabe).
+2. **Als mitgeliefertes Symbol exportieren…** unter seinen Eigenschaften: Norm, Schlüssel (Standard: der Schlüssel
+   ohne `user:`) und Kategorie des Einfügezentrums wählen, dann **Exportieren…**. Die Datei ist die, die ein
+   Projektordner für das Symbol unter diesem Schlüssel schreibt, ohne seine Bibliothek und seinen Sortierschlüssel.
+3. Die Datei in den Ordner ihrer Norm legen und einen Pull Request mit dieser einen Datei öffnen. Die Reihenfolgedatei
+   `symbol.order.json` daneben kann bleiben, wie sie ist: Ein Symbol, das sie nicht nennt, folgt den genannten.
+
+Die Kommandozeile macht dasselbe:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads
+```
+
+Ein Schlüssel, den ein mitgeliefertes Symbol schon hat, wird abgelehnt, ebenso ein Symbol mit Problemen, die der
+Editor zeigt. Der Name eines beigetragenen Symbols erscheint so, wie er geschrieben ist, bis die Namen der
+mitgelieferten Symbole ihre Katalogzeilen aus den Dateien bekommen.

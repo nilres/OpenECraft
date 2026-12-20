@@ -131,3 +131,28 @@ de propiedad para una propiedad y botones para moverla o eliminarla; **Añadir p
 añade una propiedad como parte nueva, y **Añadir** ofrece textos, funciones,
 condiciones, un **Texto separador** (en un join) y variables. Los errores y los pasos
 estimados se muestran con cada cambio; un guardado es un solo paso de deshacer.
+
+## Contribuir un símbolo
+
+Los símbolos incluidos son archivos de biblioteca del código fuente, un archivo JSON por símbolo en la carpeta de su
+norma: `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` o `general`). En ejecución solo se leen;
+un proyecto cambia una copia de ellos. Un nuevo símbolo incluido es uno de esos archivos y no necesita ningún cambio
+en el código Rust:
+
+1. Dibujar el símbolo en el editor de símbolos de un proyecto y comprobarlo allí (puntos de conexión en la rejilla,
+   función, letra de identificación).
+2. **Exportar como símbolo incluido…** bajo sus propiedades: elegir la norma, la clave (por defecto: la clave sin
+   `user:`) y la categoría del centro de inserción, y luego **Exportar…**. El archivo es el que una carpeta de proyecto
+   escribe para el símbolo con esa clave, sin su biblioteca ni su clave de orden.
+3. Poner el archivo en la carpeta de su norma y abrir una pull request con ese único archivo. El archivo de orden
+   `symbol.order.json` de al lado puede quedar como está: un símbolo que no nombra va después de los nombrados.
+
+La línea de comandos hace lo mismo:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads
+```
+
+Se rechaza una clave que ya tiene un símbolo incluido, y también un símbolo con problemas que muestra el editor. El
+nombre de un símbolo contribuido se muestra tal como está escrito hasta que los nombres de los símbolos incluidos
+reciban sus líneas de catálogo a partir de los archivos.

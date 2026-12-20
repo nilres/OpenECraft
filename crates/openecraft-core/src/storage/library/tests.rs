@@ -1471,3 +1471,92 @@ fn a_symbol_file_of_a_project_reads_as_a_shipped_symbol() {
     assert_eq!(standard, "general");
     assert_eq!(item, symbol);
 }
+
+/// A project with the user symbol `user:acme_lamp`, a copy of the lamp in the library ACME.
+fn project_with_a_lamp() -> Project {
+    let mut prj = Project::default();
+    let lamp = crate::symlib::from_def(crate::symbols::builtin("lamp").unwrap(), &[]);
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), library: "ACME".into(), based_on: "lamp".into(), sort_key: "m".into(), ..lamp });
+    prj
+}
+
+#[test]
+fn a_symbol_saved_as_a_shipped_file_is_the_project_file_of_its_shipped_key() {
+    let prj = project_with_a_lamp();
+    let (path, bytes) = shipped_symbol_file(&prj, "user:acme_lamp", "general", None, None).unwrap();
+    // The file a project folder writes for the symbol under its shipped key, outside a library.
+    let mut symbol = prj.symbols[0].clone();
+    symbol.key = "acme_lamp".into();
+    symbol.library.clear();
+    symbol.sort_key.clear();
+    symbol.based_on.clear();
+    symbol.category = Some(crate::symbols::Category::User);
+    let mut alone = Project::default();
+    alone.symbols.push(symbol.clone());
+    let project_files = files(&alone).unwrap();
+    assert_eq!(project_files.get(&format!("library/{path}")), Some(&bytes), "{path}");
+    assert!(path.starts_with("general/symbol/acme_lamp~"), "{path}");
+    let (standard, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
+    assert_eq!((standard.as_str(), &item), ("general", &symbol));
+    assert_eq!(format!("{:?}", crate::symlib::to_def(&item)), format!("{:?}", crate::symlib::to_def(&symbol)));
+}
+
+#[test]
+fn a_shipped_symbol_file_of_another_standard_has_its_id_and_category() {
+    let prj = project_with_a_lamp();
+    let (path, bytes) = shipped_symbol_file(&prj, "user:acme_lamp", "nfpa", Some("nfpa_acme_lamp"), Some(crate::symbols::Category::Nfpa)).unwrap();
+    assert!(path.starts_with("nfpa/symbol/nfpa_acme_lamp~"), "{path}");
+    let envelope: Envelope<Value> = serde_json::from_slice(&bytes).unwrap();
+    assert_eq!((envelope.standard.as_str(), envelope.key.as_str()), ("nfpa", "nfpa_acme_lamp"));
+    assert_eq!(envelope.id, Project::derived_standard_library_id("nfpa", "symbol", "nfpa_acme_lamp"));
+    let (_, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
+    assert_eq!(item.category, Some(crate::symbols::Category::Nfpa));
+    let (_, iec) = shipped_symbol_file(&prj, "user:acme_lamp", "iec", None, None).unwrap();
+    let envelope: Envelope<Value> = serde_json::from_slice(&iec).unwrap();
+    assert_eq!(envelope.id, Project::derived_library_id("symbol", "acme_lamp"), "iec has the ID a project file of the key gets");
+}
+
+#[test]
+fn a_symbol_is_not_saved_as_a_shipped_file_under_a_taken_or_bad_key() {
+    let mut prj = project_with_a_lamp();
+    assert!(shipped_symbol_file(&prj, "user:other", "general", None, None).is_err(), "not in the project");
+    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", Some("lamp"), None).is_err(), "a shipped key");
+    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", Some("user:lamp"), None).is_err(), "a key of a user symbol");
+    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "IEC", None, None).is_err(), "no standard");
+    prj.symbols[0].pins.clear();
+    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", None, None).is_err(), "a symbol with problems");
+    assert_eq!(shipped_key_of("user:ACME Lamp-2"), "acme_lamp_2");
+}
+
+/// Every file of the shipped symbols, those contributed as files included: canonical, of the kind
+/// symbol, of the standard of its folder and named as a project names the file of its key.
+#[test]
+fn every_shipped_symbol_file_is_canonical_and_named_by_its_key() {
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library");
+    let mut problems = Vec::new();
+    let mut read = 0;
+    for folder in std::fs::read_dir(&root).unwrap().map(|e| e.unwrap().path()) {
+        let standard = folder.file_name().unwrap().to_string_lossy().to_string();
+        let Ok(entries) = std::fs::read_dir(folder.join("symbol")) else { continue };
+        for path in entries.map(|e| e.unwrap().path()) {
+            let bytes = std::fs::read(&path).unwrap();
+            let name = format!("{standard}/symbol/{}", path.file_name().unwrap().to_string_lossy());
+            let Ok(envelope) = serde_json::from_slice::<Envelope>(&bytes) else {
+                problems.push(format!("{name} is no library file"));
+                continue;
+            };
+            read += 1;
+            if canonical(&envelope).unwrap() != bytes {
+                problems.push(format!("{name} is not canonical"));
+            }
+            if envelope.kind != "symbol" || envelope.standard != standard {
+                problems.push(format!("{name} is of the kind {} and the standard {}", envelope.kind, envelope.standard));
+            }
+            if path.file_stem().unwrap().to_string_lossy() != stem_of(&envelope.key) {
+                problems.push(format!("{name} is not named as the file of {}: {}.json", envelope.key, stem_of(&envelope.key)));
+            }
+        }
+    }
+    assert!(problems.is_empty(), "{}", problems.join("\n"));
+    assert!(read > 400, "{read}");
+}

@@ -111,3 +111,26 @@ buttons to move or delete it; **Add property** adds a property as a new part, an
 **Add** offers texts, functions, conditions, a **Separator text** (in a join) and
 variables. Errors and the estimated steps show as it changes; one save is one undo
 step.
+
+## Contributing a symbol
+
+The shipped symbols are library files in the source code, one JSON file per symbol in the folder of its standard:
+`crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` or `general`). At run time they are read only; a
+project changes a copy of them. A new shipped symbol is one such file and needs no Rust change:
+
+1. Draw the symbol in the symbol editor of a project and check it there (connection points on the grid, function,
+   identifying letter).
+2. **Export as shipped symbol…** under its properties: choose the standard, the key (default: the key without
+   `user:`) and the category of the Insert center, then **Export…**. The file is the one a project folder writes for
+   the symbol under that key, without its library and sort key.
+3. Put the file into the folder of its standard and open a pull request with that one file. The order file
+   `symbol.order.json` beside it may stay as it is: a symbol it does not list comes after the listed ones.
+
+The command line does the same:
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads
+```
+
+A key a shipped symbol has already is refused, and so is a symbol with problems the editor shows. The name of a
+contributed symbol is shown as it is written until the names of the shipped symbols get catalog lines from the files.

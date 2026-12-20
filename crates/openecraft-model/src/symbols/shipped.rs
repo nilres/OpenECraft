@@ -36,7 +36,7 @@ pub(super) struct Shipped {
 
 pub(super) fn get() -> &'static Shipped {
     static SHIPPED: OnceLock<Shipped> = OnceLock::new();
-    SHIPPED.get_or_init(load)
+    SHIPPED.get_or_init(|| load(FILES))
 }
 
 /// The symbol of a library file of the kind `symbol`, with its standard.
@@ -49,9 +49,10 @@ pub fn read_file(text: &str) -> Result<(String, UserSymbol), String> {
 }
 
 /// The folders in the order of [`STANDARDS`], each with its files in the order of its order
-/// file, the files it does not name after them by stem.
-fn files() -> Vec<(&'static str, &'static str, &'static str)> {
-    let mut folders: Vec<&Folder> = FILES.iter().collect();
+/// file, the files it does not name after them by stem: a file added without an entry in the
+/// order file (a contributed symbol) is read as well.
+fn files(all: &[Folder]) -> Vec<(&'static str, &'static str, &'static str)> {
+    let mut folders: Vec<&Folder> = all.iter().collect();
     folders.sort_by_key(|f| STANDARDS.iter().position(|s| *s == f.0).unwrap_or(STANDARDS.len()));
     let mut out = Vec::new();
     for &(standard, order, files) in folders {
@@ -64,9 +65,9 @@ fn files() -> Vec<(&'static str, &'static str, &'static str)> {
     out
 }
 
-fn load() -> Shipped {
+fn load(all: &[Folder]) -> Shipped {
     let mut shipped = Shipped { defs: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
-    for (folder, stem, text) in files() {
+    for (folder, stem, text) in files(all) {
         let (standard, item) = read_file(text).unwrap_or_else(|e| panic!("library/{folder}/symbol/{stem}.json: {e}"));
         assert_eq!(standard, folder, "library/{folder}/symbol/{stem}.json names another standard");
         let def = to_def(&item);

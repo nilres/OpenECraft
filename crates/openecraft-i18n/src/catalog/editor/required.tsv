@@ -1341,6 +1341,7 @@ Export all pages as PDF in {}	Alle Seiten als PDF in {} exportieren	Exporter tou
 Export as EPLAN parts XML…	Als EPLAN-Artikel-XML exportieren…	Exporter en XML d'articles EPLAN…	Exportar como XML de artículos EPLAN…
 Export as PDF in language	Als PDF in Sprache exportieren	Exporter en PDF dans la langue	Exportar como PDF en idioma
 Export as file…	Als Datei exportieren…	Exporter comme fichier…	Exportar como archivo…
+Export as shipped symbol…	Als mitgeliefertes Symbol exportieren…	Exporter comme symbole livré…	Exportar como símbolo incluido…
 Export check scheme…	Prüfschema exportieren…	Exporter le schéma de vérification…	Exportar el esquema de comprobación…
 Export favorites…	Favoriten exportieren…	Exporter les favoris…	Exportar favoritos…
 Export library…	Bibliothek exportieren…	Exporter la bibliothèque…	Exportar biblioteca…
@@ -2418,6 +2419,7 @@ On the centre line, straight from the luminaires that shine in emergency operati
 On the roof, joined to the air-termination conductors; move it to its place	Auf dem Dach, mit den Fangleitungen verbunden; an ihren Platz verschieben	Sur le toit, reliée aux conducteurs de capture ; la déplacer à sa place	En el tejado, unida a los conductores captadores; muévala a su lugar
 One KBL file (VDA 4964) per harness	Eine KBL-Datei (VDA 4964) je Kabelbaum	Un fichier KBL (VDA 4964) par faisceau	Un archivo KBL (VDA 4964) por mazo de cables
 One category a line, shown first in this order	Eine Kategorie pro Zeile, in dieser Reihenfolge zuerst gezeigt	Une catégorie par ligne, affichées en premier dans cet ordre	Una categoría por línea, mostradas primero en este orden
+One file for crates/openecraft-model/library/{}/symbol/ of the source code: a complete contribution of the symbol	Eine Datei für crates/openecraft-model/library/{}/symbol/ des Quellcodes: ein vollständiger Beitrag des Symbols	Un fichier pour crates/openecraft-model/library/{}/symbol/ du code source : une contribution complète du symbole	Un archivo para crates/openecraft-model/library/{}/symbol/ del código fuente: una contribución completa del símbolo
 One format per line: objects equal in all of them share a row	Ein Format je Zeile: Objekte, die in allen gleich sind, teilen sich eine Zeile	Un format par ligne : les objets égaux dans tous partagent une ligne	Un formato por línea: los objetos iguales en todos comparten una fila
 One leaf	Ein Flügel	Un vantail	Una hoja
 One level down	Eine Ebene tiefer	Un niveau plus bas	Un nivel más abajo
@@ -2477,6 +2479,7 @@ OpenECraft rule sets (JSON)	OpenECraft-Regelwerke (JSON)	Jeux de règles OpenECr
 OpenECraft split project	Geteiltes OpenECraft-Projekt	Projet fractionné OpenECraft	Proyecto dividido de OpenECraft
 OpenECraft structure template	OpenECraft-Strukturvorlage	Modèle de structure OpenECraft	Plantilla de estructura de OpenECraft
 OpenECraft structure template (JSON)	OpenECraft-Strukturvorlage (JSON)	Modèle de structure OpenECraft (JSON)	Plantilla de estructura de OpenECraft (JSON)
+OpenECraft symbol file	OpenECraft-Symboldatei	Fichier de symbole OpenECraft	Archivo de símbolo de OpenECraft
 OpenECraft symbol library	OpenECraft-Symbolbibliothek	Bibliothèque de symboles OpenECraft	Biblioteca de símbolos de OpenECraft
 OpenECraft title blocks	OpenECraft-Schriftfelder	Cartouches OpenECraft	Cajetines de OpenECraft
 OpenECraft title blocks and report schemes (JSON)	OpenECraft-Schriftfelder und Auswertungsschemata (JSON)	Cartouches et schémas de rapport OpenECraft (JSON)	Cajetines y esquemas de informe de OpenECraft (JSON)
@@ -3699,6 +3702,7 @@ Text box	Textfeld	Zone de texte	Cuadro de texto
 Text contrast	Textkontrast	Contraste du texte	Contraste del texto
 Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
+That of the symbol	Die des Symbols	Celle du symbole	La del símbolo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln: Öffnen Sie das Datenportal-Fenster, um seine Artikel zu übernehmen.	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles : ouvrez la fenêtre du portail de données pour ajouter ses articles.	El EPLAN Data Portal solo permite buscar y leer artículos: abra la ventana del portal de datos para añadir sus artículos.
 The EPLAN master data could not be read: {}	Die EPLAN-Stammdaten konnten nicht gelesen werden: {}	Les données de base EPLAN n'ont pas pu être lues : {}	No se pudieron leer los datos maestros de EPLAN: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Das Einfügezentrum findet Symbole, Makros, Betriebsmittel und nicht platzierte Funktionen; Favoriten und zuletzt verwendete stehen vorn.	Le centre d'insertion trouve symboles, macros, appareils et fonctions non placées ; les favoris et les éléments récents viennent en premier.	El centro de inserción encuentra símbolos, macros, dispositivos y funciones no colocadas; los favoritos y los usados recientemente aparecen primero.

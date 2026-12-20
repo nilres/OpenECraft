@@ -131,3 +131,28 @@ pour une propriété et des boutons pour la déplacer ou la supprimer ; **Ajoute
 ajoute une propriété comme nouvelle partie, et **Ajouter** propose textes, fonctions,
 conditions, un **Texte de séparation** (dans un join) et variables. Les erreurs et les étapes
 estimées s'affichent à chaque modification ; un enregistrement est une seule étape d'annulation.
+
+## Contribuer un symbole
+
+Les symboles livrés sont des fichiers de bibliothèque du code source, un fichier JSON par symbole dans le dossier de
+sa norme : `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` ou `general`). À l'exécution, ils sont
+en lecture seule ; un projet en modifie une copie. Un nouveau symbole livré est un tel fichier et ne demande aucune
+modification du code Rust :
+
+1. Dessiner le symbole dans l'éditeur de symboles d'un projet et l'y vérifier (points de connexion sur la grille,
+   fonction, lettre d'identification).
+2. **Exporter comme symbole livré…** sous ses propriétés : choisir la norme, la clé (par défaut : la clé sans
+   `user:`) et la catégorie du centre d'insertion, puis **Exporter…**. Le fichier est celui qu'un dossier de projet
+   écrit pour le symbole sous cette clé, sans sa bibliothèque ni sa clé de tri.
+3. Placer le fichier dans le dossier de sa norme et ouvrir une pull request avec ce seul fichier. Le fichier d'ordre
+   `symbol.order.json` à côté peut rester tel quel : un symbole qu'il ne nomme pas vient après ceux qu'il nomme.
+
+La ligne de commande fait de même :
+
+```
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads
+```
+
+Une clé qu'un symbole livré a déjà est refusée, de même qu'un symbole avec des problèmes que l'éditeur affiche. Le nom
+d'un symbole contribué s'affiche tel qu'il est écrit jusqu'à ce que les noms des symboles livrés reçoivent leurs
+lignes de catalogue à partir des fichiers.

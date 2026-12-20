@@ -94,6 +94,66 @@ pub struct SymbolEditor {
     /// (`Prj::generation`, which changes with every change, also another project opened): counted again when it
     /// changes, not in every frame.
     pub usage: Option<(u64, std::sync::Arc<std::collections::HashMap<String, usize>>)>,
+    /// The choices of *Export as shipped symbol…*.
+    pub ship: ShipForm,
+}
+
+/// How *Export as shipped symbol…* saves a symbol of the project as a shipped symbol file (roadmap 3.32):
+/// `openecraft_core::storage::library::shipped_symbol_file`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShipForm {
+    /// The standard whose folder the file goes to.
+    pub standard: &'static str,
+    /// The key of the shipped symbol (empty: the default of the key in the project).
+    pub key: String,
+    /// The category of the Insert center (none: that of the symbol).
+    pub category: Option<symbols::Category>,
+}
+
+impl Default for ShipForm {
+    fn default() -> Self {
+        ShipForm { standard: "general", key: String::new(), category: None }
+    }
+}
+
+impl ShipForm {
+    /// The standards a symbol is saved to.
+    pub const STANDARDS: [&'static str; 3] = ["iec", "nfpa", "general"];
+}
+
+/// *Export as shipped symbol…* of the symbol `key`: the standard, the key and the category of the file; whether *Export…*
+/// was clicked.
+pub fn ship_menu(ui: &mut egui::Ui, form: &mut ShipForm, key: &str) -> bool {
+    let mut save = false;
+    egui::containers::menu::MenuButton::new(tr("Export as shipped symbol…")).ui(ui, |ui| {
+        egui::Grid::new("symed_ship").num_columns(2).show(ui, |ui| {
+            ui.label(tr("Standard"));
+            egui::ComboBox::from_id_salt("symed_ship_standard").selected_text(form.standard).show_ui(ui, |ui| {
+                for standard in ShipForm::STANDARDS {
+                    ui.selectable_value(&mut form.standard, standard, standard);
+                }
+            });
+            ui.end_row();
+            ui.label(tr("Key"));
+            ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(openecraft_core::storage::library::shipped_key_of(key)));
+            ui.end_row();
+            ui.label(tr("Category"));
+            let shown = form.category.map_or_else(|| tr("That of the symbol"), symbols::Category::title);
+            egui::ComboBox::from_id_salt("symed_ship_category").selected_text(shown).show_ui(ui, |ui| {
+                ui.selectable_value(&mut form.category, None, tr("That of the symbol"));
+                for category in symbols::Category::ALL {
+                    ui.selectable_value(&mut form.category, Some(category), category.title());
+                }
+            });
+            ui.end_row();
+        });
+        ui.weak(tr_fmt!("One file for crates/openecraft-model/library/{}/symbol/ of the source code: a complete contribution of the symbol", form.standard));
+        if ui.button(tr("Export…")).clicked() {
+            save = true;
+            ui.close();
+        }
+    });
+    save
 }
 
 /// Which symbols the list of the symbol editor shows.
@@ -174,7 +234,7 @@ pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usi
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default() }
     }
 }
 
@@ -448,6 +508,8 @@ pub enum Action {
     /// The symbol at the row and its key.
     Duplicate(usize, String),
     Delete(usize, String),
+    /// Save the symbol (key) as a shipped symbol file ([`ShipForm`]).
+    SaveShipped(String),
     /// Choose the fallback image of the selected part picture.
     FallbackImage,
     /// Add the new symbol (a step: `new_user_symbol`, `copy_builtin_symbol`).

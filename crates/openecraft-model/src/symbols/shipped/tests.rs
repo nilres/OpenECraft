@@ -60,3 +60,24 @@ fn no_two_shipped_symbols_share_an_id() {
         }
     }
 }
+
+/// A contributed symbol is one file in the folder of its standard (3.32 PR 2): read without an
+/// entry in the order file, after the symbols it lists.
+#[test]
+fn a_symbol_file_without_an_entry_in_the_order_file_is_read_after_the_listed_ones() {
+    let &(_, order, general) = FILES.iter().find(|f| f.0 == "general").unwrap();
+    let source = read_file(general[0].1).unwrap().1;
+    let mut value: serde_json::Value = serde_json::from_str(general[0].1).unwrap();
+    value["key"] = "acme_lamp".into();
+    value["item"]["key"] = "acme_lamp".into();
+    let text: &'static str = Box::leak(value.to_string().into_boxed_str());
+    let mut files = general.to_vec();
+    files.push(("acme_lamp~00000000", text));
+    let files: &'static [(&str, &str)] = Box::leak(files.into_boxed_slice());
+    let all: Vec<Folder> = FILES.iter().map(|f| if f.0 == "general" { ("general", order, files) } else { *f }).collect();
+    let shipped = load(&all);
+    let read = all.iter().map(|f| f.2.len()).sum::<usize>();
+    assert_eq!(shipped.defs[read - 1].key, "acme_lamp", "the last of the files");
+    let want = format!("{:?}", to_def(&source)).replacen(&format!("key: {:?}", source.key), "key: \"acme_lamp\"", 1);
+    assert_eq!(format!("{:?}", shipped.defs[read - 1]), want);
+}
