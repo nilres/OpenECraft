@@ -752,6 +752,15 @@ accessory rows of it, unless the setting `project.skip_required_accessories` is 
 lists them as `accessories`; `add_accessories` adds those a device still lacks; the check
 `required_accessories` reports a part without one.
 
+A function keeps the function template it was paired with: `template` of its symbol, the
+template's number among the templates of the device's parts (from 1; 0 or missing is none).
+The pairing takes it before the connection point designations, and `select_part` sets it on
+the functions it pairs. `open_templates` lists the templates no function fills, each with its
+`template` number; `unpaired_functions` lists the functions no template provides;
+`place_open_template` places a function from an open template (without `template` the first
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+project with such a function is written in the newest file format.
+
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by
 the physical layout, with additional literal articles counted separately. Changing

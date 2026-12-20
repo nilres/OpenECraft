@@ -1723,6 +1723,10 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// The function template of its device's parts it was paired with: its place in the
+    /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub template: u32,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1951,6 +1955,7 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            template: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,

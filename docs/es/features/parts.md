@@ -161,7 +161,10 @@ una sala.
   designaciones. Lista las plantillas que quedan libres (funciones de reserva por
   colocar) y las funciones que ninguna plantilla proporciona. Los accesorios de un
   artículo y los artículos de un conjunto llegan con él al proyecto. Las funciones cuyas
-  designaciones propias reemplaza aparecen con las designaciones que tenían.
+  designaciones propias reemplaza aparecen con las designaciones que tenían. Una función
+  conserva la plantilla con la que se emparejó; `open_templates`, `unpaired_functions` y
+  `place_open_template` listan las plantillas libres y las funciones sin ninguna y colocan una
+  función a partir de una plantilla libre.
 - **Números de artículo que solo difieren en mayúsculas y minúsculas** (`SIE.3RT2015` y
   `Sie.3rt2015`): la comprobación `part_number_case` avisa de ellos.
 

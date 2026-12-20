@@ -788,6 +788,16 @@ accesorio de ella, salvo que el ajuste `project.skip_required_accessories` esté
 los lista en `accessories`; `add_accessories` añade los que aún le faltan a un dispositivo;
 la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
 
+Una función conserva la plantilla de funciones con la que se emparejó: `template` de su
+símbolo, el número de la plantilla entre las plantillas de los artículos del dispositivo (desde
+1; 0 o ausente es ninguna). El emparejamiento la toma antes que las designaciones de puntos de
+conexión, y `select_part` la fija en las funciones que empareja. `open_templates` lista las
+plantillas que ninguna función completa, cada una con su número `template`;
+`unpaired_functions` lista las funciones que ninguna plantilla proporciona;
+`place_open_template` coloca una función a partir de una plantilla libre (sin `template`, la
+primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`. Un
+proyecto con una función así se escribe en el formato de archivo más reciente.
+
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta
 el diseño físico, y los artículos literales adicionales se cuentan por separado. Cambiar el

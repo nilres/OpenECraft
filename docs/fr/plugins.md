@@ -790,6 +790,16 @@ lignes d'accessoire, sauf si le réglage `project.skip_required_accessories` est
 les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore à un
 appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
 
+Une fonction garde le modèle de fonctions auquel elle a été associée : `template` de son
+symbole, le numéro du modèle parmi les modèles des articles de l'appareil (à partir de 1 ; 0 ou
+absent signifie aucun). L'association le prend avant les désignations de points de connexion,
+et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste les modèles
+qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
+les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
+d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
+modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+fichier le plus récent.
+
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté
 par l'implantation physique, les articles littéraux supplémentaires étant comptés à part.

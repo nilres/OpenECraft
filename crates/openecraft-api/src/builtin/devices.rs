@@ -137,6 +137,30 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: add_accessories,
     },
     CtxSpec {
+        name: "open_templates",
+        help: tr_const!("Lists the function templates of a device's parts that no placed function fills, each with its number among the templates of the parts"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| open_templates(c.project(), a),
+    },
+    CtxSpec {
+        name: "unpaired_functions",
+        help: tr_const!("Lists the placed functions of a device that no function template of its parts provides"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: |c, a| unpaired_functions(c.project(), a),
+    },
+    CtxSpec {
+        name: "place_open_template",
+        help: tr_const!("Places a function of a device from a function template no placed function fills yet, with the template's connection point designations; the function keeps the template"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            optional("template", Kind::Int, tr_const!("Number of the template as open_templates lists it (default: the first open one)")),
+            crate::builtin::common::PAGE,
+            param("x", Kind::Num, tr_const!("X position in mm")),
+            param("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
+        ],
+        run: |c, a| c.edit(|p| place_open_template(p, a)),
+    },
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -385,6 +409,56 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
     Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced, "accessories": accessories }))
     })
+}
+
+/// A device with functions or with parts (roadmap 2.22: templates can be open before a function is placed).
+fn check_device(prj: &Project, tag: &str) -> Result<(), String> {
+    if prj.devices.contains_key(tag) { Ok(()) } else { check_tag(prj, tag) }
+}
+
+fn open_json(open: &[(u32, parts::FunctionTemplate)]) -> Value {
+    Value::Array(open.iter().map(|(n, t)| json!({ "template": n, "kind": t.kind, "pins": t.pins })).collect())
+}
+
+fn open_templates(prj: &Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    Ok(open_json(&parts::open_templates(prj, Some(&accessory_db()), tag)))
+}
+
+fn unpaired_functions(prj: &Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let function = |f: &parts::PlacedFn| match f.channel {
+        Some(c) => json!({ "id": f.id, "channel": c }),
+        None => json!({ "id": f.id }),
+    };
+    Ok(Value::Array(parts::unpaired_functions(prj, Some(&accessory_db()), tag).iter().map(function).collect()))
+}
+
+fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let tag = a.req("tag").trim();
+    check_device(prj, tag)?;
+    let db = accessory_db();
+    let open = parts::open_templates(prj, Some(&db), tag);
+    let (n, t) = match a.int("template") {
+        Some(n) => open.iter().find(|(i, _)| i64::from(*i) == n).ok_or_else(|| tr_fmt!("Template {} of {} is not open", n, tag))?,
+        None => open.first().ok_or_else(|| tr_fmt!("{} has no open function template", tag))?,
+    };
+    let (n, pins) = (*n, t.pin_list());
+    let symbol = openecraft_core::unplaced::symbol_with_pins(t.kind, pins.len()).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), pins.len()))?;
+    let mut args = serde_json::Map::new();
+    for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(",")))] {
+        args.insert(k.into(), v);
+    }
+    let mut out = super::drawing::place_symbol(prj, &Args(&args))?;
+    let id = out["id"].as_u64().ok_or("placed symbol without id")?;
+    if let Some(s) = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id) {
+        s.template = n;
+    }
+    out["template"] = json!(n);
+    out["open"] = open_json(&parts::open_templates(prj, Some(&db), tag));
+    Ok(out)
 }
 
 fn list_unplaced(prj: &Project, _: &Args) -> Result<Value, String> {

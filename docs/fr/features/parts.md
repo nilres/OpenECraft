@@ -162,7 +162,10 @@ pièce.
   liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
   qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
   ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
-  désignations propres sont listées avec les désignations qu'elles avaient.
+  désignations propres sont listées avec les désignations qu'elles avaient. Une fonction garde
+  le modèle auquel elle a été associée ; `open_templates`, `unpaired_functions` et
+  `place_open_template` listent les modèles libres et les fonctions sans modèle et placent une
+  fonction à partir d'un modèle libre.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 

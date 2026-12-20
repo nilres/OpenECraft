@@ -622,23 +622,27 @@ struct Placed {
     points: usize,
     /// Where it sits: page, then x and y (order of pairing and of designations).
     at: (usize, f32, f32),
+    /// The template it keeps ([`SymbolInst::template`](crate::model::SymbolInst::template)); 0 for
+    /// the channels of a PLC card, which share the card's symbol.
+    template: u32,
 }
 
 fn placed_in_order(prj: &Project, tag: &str) -> Vec<Placed> {
-    let mut at: BTreeMap<u64, (usize, f32, f32, Option<usize>)> = BTreeMap::new();
+    let mut at: BTreeMap<u64, (usize, f32, f32, Option<usize>, u32)> = BTreeMap::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         for s in pg.symbols.iter().filter(|s| s.tag == tag && !s.is_placement()) {
             // A PLC channel of a card counts its own connection points, not the card's.
             let points = kind_of_symbol(&s.sym).and_then(|_| prj.symbol(&s.sym)).map(|d| d.pins.len());
-            at.entry(s.id).or_insert((pi, s.pos.x, s.pos.y, points));
+            at.entry(s.id).or_insert((pi, s.pos.x, s.pos.y, points, s.template));
         }
     }
     let mut v: Vec<Placed> = all_placed_functions(prj, Some(tag))
         .into_iter()
         .map(|(_, kind, pins, id, channel)| {
-            let (page, x, y, points) = at.get(&id).copied().unwrap_or((usize::MAX, 0.0, 0.0, None));
+            let (page, x, y, points, template) = at.get(&id).copied().unwrap_or((usize::MAX, 0.0, 0.0, None, 0));
             let points = points.unwrap_or(pins.len());
-            Placed { kind, pins, id, channel, points, at: (page, x, y) }
+            let template = if channel.is_some() { 0 } else { template };
+            Placed { kind, pins, id, channel, points, at: (page, x, y), template }
         })
         .collect();
     v.sort_by(|a, b| a.at.0.cmp(&b.at.0).then(a.at.1.total_cmp(&b.at.1)).then(a.at.2.total_cmp(&b.at.2)));
@@ -647,31 +651,81 @@ fn placed_in_order(prj: &Project, tag: &str) -> Vec<Placed> {
 
 /// Pairs the function templates of a device's parts with its placed functions (further
 /// placements of a function are not functions of their own). A function keeps the
-/// template whose connection point designations it already has; the others take, in
+/// template it was paired with ([`SymbolInst::template`](crate::model::SymbolInst::template)),
+/// then the one whose connection point designations it already has; the others take, in
 /// the order of their places, the first template of their kind with as many designations
 /// as their symbol has connection points, then any of their kind.
 pub fn pair_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Pairing {
-    let mut open = available_functions(prj, db, tag);
-    let placed = placed_in_order(prj, tag);
-    let mut paired: Vec<Option<FunctionTemplate>> = vec![None; placed.len()];
-    type Fits = fn(&Placed, &FunctionTemplate) -> bool;
-    let passes: [Fits; 3] = [|f, t| !f.pins.is_empty() && t.pin_list() == f.pins, |f, t| t.pin_list().len() == f.points, |_, _| true];
-    for fits in passes {
-        for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
-            if let Some(i) = open.iter().position(|t| t.kind == f.kind && fits(f, t)) {
-                *slot = Some(open.remove(i));
-            }
-        }
-    }
-    let mut out = Pairing { open, ..Default::default() };
+    let (templates, placed, paired) = pair_indexed(prj, db, tag);
+    let mut taken = vec![false; templates.len()];
+    let mut out = Pairing::default();
     for (f, slot) in placed.iter().zip(paired) {
         let at = PlacedFn { id: f.id, channel: f.channel };
         match slot {
-            Some(t) => out.pairs.push((at, t)),
+            Some(i) => {
+                taken[i] = true;
+                out.pairs.push((at, templates[i].clone()));
+            }
             None => out.unpaired.push(at),
         }
     }
+    out.open = templates.into_iter().zip(taken).filter(|(_, t)| !t).map(|(t, _)| t).collect();
     out
+}
+
+/// The templates of the device ([`available_functions`]), its placed functions in order and the
+/// index of the template each one is paired with.
+fn pair_indexed(prj: &Project, db: Option<&PartsDb>, tag: &str) -> (Vec<FunctionTemplate>, Vec<Placed>, Vec<Option<usize>>) {
+    let templates = available_functions(prj, db, tag);
+    let placed = placed_in_order(prj, tag);
+    let mut taken = vec![false; templates.len()];
+    let mut paired: Vec<Option<usize>> = vec![None; placed.len()];
+    type Fits = fn(&Placed, usize, &FunctionTemplate) -> bool;
+    let passes: [Fits; 4] = [
+        |f, i, _| f.template as usize == i + 1,
+        |f, _, t| !f.pins.is_empty() && t.pin_list() == f.pins,
+        |f, _, t| t.pin_list().len() == f.points,
+        |_, _, _| true,
+    ];
+    for fits in passes {
+        for (f, slot) in placed.iter().zip(paired.iter_mut()).filter(|(_, slot)| slot.is_none()) {
+            if let Some(i) = (0..templates.len()).find(|&i| !taken[i] && templates[i].kind == f.kind && fits(f, i, &templates[i])) {
+                taken[i] = true;
+                *slot = Some(i);
+            }
+        }
+    }
+    (templates, placed, paired)
+}
+
+/// The templates no function of device `tag` fills, each with its place in the templates of the
+/// device's parts (from 1, as [`SymbolInst::template`](crate::model::SymbolInst::template) keeps
+/// it): the functions the device can still place.
+pub fn open_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(u32, FunctionTemplate)> {
+    let (templates, _, paired) = pair_indexed(prj, db, tag);
+    templates.into_iter().enumerate().filter(|(i, _)| !paired.contains(&Some(*i))).map(|(i, t)| (i as u32 + 1, t)).collect()
+}
+
+/// The functions of device `tag` no template of its parts provides.
+pub fn unpaired_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<PlacedFn> {
+    pair_templates(prj, db, tag).unpaired
+}
+
+/// Lets every function of device `tag` keep the template it is paired with now
+/// ([`SymbolInst::template`](crate::model::SymbolInst::template)); a function without one keeps
+/// none. Returns how many changed.
+pub fn keep_templates(prj: &mut Project, db: Option<&PartsDb>, tag: &str) -> usize {
+    let (_, placed, paired) = pair_indexed(prj, db, tag);
+    let kept: BTreeMap<u64, u32> = placed.iter().zip(&paired).filter(|(f, _)| f.channel.is_none()).map(|(f, i)| (f.id, i.map_or(0, |i| i as u32 + 1))).collect();
+    let mut changed = 0;
+    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.tag == tag && !s.is_placement()) {
+        let template = kept.get(&s.id).copied().unwrap_or(0);
+        if s.template != template {
+            s.template = template;
+            changed += 1;
+        }
+    }
+    changed
 }
 
 /// Per function kind: (placed, available) for devices that have parts assigned.
@@ -790,7 +844,12 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, req
         prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && !s.is_placement() && s.pins.iter().any(|p| !p.is_empty())).map(|s| (s.id, s.pins.clone())).collect()
     };
     let before = own(&*prj);
+    // The templates kept belong to the part before: the functions pair anew.
+    for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).filter(|s| s.tag == tag) {
+        s.template = 0;
+    }
     apply_designations(prj, Some(db), tag);
+    keep_templates(prj, Some(db), tag);
     let after = own(&*prj);
     let replaced = before.into_iter().filter(|(id, pins)| after.get(id) != Some(pins)).collect();
     prj.settle_part_refs();

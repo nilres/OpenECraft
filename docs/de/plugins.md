@@ -790,6 +790,16 @@ seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
 `add_accessories` fügt die hinzu, die einem Gerät noch fehlen; die Prüfung
 `required_accessories` meldet einen Artikel ohne eines davon.
 
+Eine Funktion behält die Funktionsschablone, mit der sie gepaart wurde: `template` ihres
+Symbols, die Nummer der Schablone unter den Schablonen der Artikel des Geräts (ab 1; 0 oder
+fehlend heißt keine). Die Paarung nimmt sie vor den Anschlussbezeichnungen, und `select_part`
+setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablonen, die keine
+Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
+Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
+einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
+Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+wird im neuesten Dateiformat geschrieben.
+
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des
 Schaltschrankaufbaus. Ihr primärer automatischer Artikel wird vom physischen Layout
