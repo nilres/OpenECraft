@@ -54,6 +54,7 @@ use openecraft_parts::Shared;
 use serde::ser::{Impossible, SerializeMap, SerializeStruct};
 use serde::{Deserialize, Serialize, Serializer};
 use serde_json::value::RawValue;
+use serde_json::Value;
 use sha2::{Digest, Sha256};
 use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
@@ -76,13 +77,25 @@ pub const INDEX: &str = "project.oecp";
 /// layout 4 and before are read as before.
 /// 6: one file per part named by its number, `data/parts/<prefix>/<rest>.json`
 /// ([`Rule::Part`], [`part_file`]); the part files of layout 5 and before are read as before.
-pub const LAYOUT: u32 = 6;
+/// 7: the property values of an object as one JSON object keyed by property id, in a record
+/// per object in group files by its id (`data/property_rows/0.16-31.json`, [`ROWS`]); the
+/// property rows of the index of layout 6 and before are read as before.
+pub const LAYOUT: u32 = 7;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
 /// The layout that put records in group files by id.
 const GROUP_LAYOUT: u32 = 5;
 /// The layout that named the file of a part by its number.
 const PART_LAYOUT: u32 = 6;
+/// The layout that put the property values of an object in a record of its own.
+const ROWS_LAYOUT: u32 = 7;
+/// The field of the property rows ([`crate::model::prop_rows`]): in the split files a record per
+/// object, `{"id": <object>, "values": {"<property>": <value>, "<property>[<index>]": <value>}}`,
+/// in group files by the id of the object ([`Rule::Group`]), without an order file.
+const ROWS: &str = "property_rows";
+/// The rows that are no value of an object as [`ROWS`] writes it (a record of a newer version,
+/// an object id `client.counter` does not hold): in the index as they were read.
+const ROWS_REST: &str = "property_rows_rest";
 /// Records of a kind per group file: an aligned range of the counter of their ids.
 pub const GROUP: u64 = 16;
 /// A record whose canonical file is larger than this leaves its group for a file of its own ...
@@ -157,6 +170,7 @@ const RULES: &[(&str, Rule)] = &[
     ("plugs", Rule::Map),
     ("preplanning", Rule::Whole),
     ("property_db", Rule::Whole),
+    (ROWS, Rule::Group),
     ("report_blocks", Rule::Whole),
     ("review", Rule::Whole),
     ("revisions", Rule::Whole),
@@ -180,7 +194,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
     }
     same!(
         baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
-        preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
+        preplanning, property_db, property_rows, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
 
@@ -312,13 +326,16 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 /// before 4: such a page file holds the graphics of the page too. Not the index and the files
 /// of the grouped kinds of a layout before 5: the builds of such an index read a graphics
 /// file as a page and a group file as one record. Not the index and the part files of a layout
-/// before 6: the builds of such an index look for a part by the stem of an older name.
+/// before 6: the builds of such an index look for a part by the stem of an older name. Not the
+/// index and the files of the property values of a layout before 7: the builds of such an index
+/// read the rows from it alone.
 pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
     let layout = head(index).map_or(0, |(layout, _)| layout);
     let pages = layout >= GRAPHICS_LAYOUT || !name.starts_with("pages/");
     let grouped = layout >= GROUP_LAYOUT || !(name == INDEX || group_kind(name).is_some());
     let parts = layout >= PART_LAYOUT || !(name == INDEX || name.starts_with(PARTS_FOLDER));
-    pages && grouped && parts
+    let rows = layout >= ROWS_LAYOUT || !(name == INDEX || group_kind(name) == Some(ROWS));
+    pages && grouped && parts && rows
 }
 
 /// The kind of a file in the folder of a grouped kind (`data/cables/…`).
@@ -639,6 +656,15 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
     if prj.client != 0 {
         project.remove(NEXT_ID);
     }
+    if let Some(rows) = project.remove(ROWS) {
+        let (objects, rest) = rows_by_object(&rows).map_err(unwritable)?;
+        if !objects.is_empty() {
+            project.insert(ROWS.into(), raw(&objects));
+        }
+        if !rest.is_empty() {
+            project.insert(ROWS_REST.into(), raw(&rest));
+        }
+    }
     for (field, rule) in RULES {
         let Some(raw) = project.remove(*field) else { continue };
         let folder = format!("data/{field}");
@@ -656,7 +682,8 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Op
             Rule::Numbered(key) => split_numbered(&raw, key, &folder),
             Rule::Group => match split_group(&raw, &folder, present) {
                 Some((mut records, order)) => {
-                    if !order.is_empty() {
+                    // The records of the values are in the order of their objects.
+                    if !order.is_empty() && *field != ROWS {
                         records.insert(format!("{folder}/{ORDER}.json"), canonical(&order)?);
                     }
                     Some(records)
@@ -943,7 +970,87 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
             project.insert((*field).into(), value);
         }
     }
+    // The values of the objects are rows again; the rest is added as it is.
+    let objects = project.remove(ROWS).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
+    let rest = project.remove(ROWS_REST).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
+    if objects.is_some() || rest.is_some() {
+        let mut rows = objects.map(rows_of_objects).unwrap_or_default();
+        rows.extend(rest.into_iter().flatten());
+        project.insert(ROWS.into(), raw(&rows));
+    }
     Ok(())
+}
+
+/// The records of the property rows `rows` (as `PropRows` writes them) as a record per object
+/// ([`ROWS`]) and the rows that are none ([`ROWS_REST`]).
+fn rows_by_object(rows: &RawValue) -> Result<(Vec<Value>, Vec<Value>), serde_json::Error> {
+    use crate::model::properties::PropId;
+    let list: Vec<Value> = serde_json::from_str(rows.get())?;
+    let mut objects: BTreeMap<u64, Vec<(PropId, u16, Value)>> = BTreeMap::new();
+    let mut rest = Vec::new();
+    for record in list {
+        let Some(fields) = record.as_object().filter(|f| f.keys().all(|k| matches!(k.as_str(), "object" | "prop" | "index" | "value"))) else {
+            rest.push(record);
+            continue;
+        };
+        let object = fields.get("object").and_then(Value::as_u64).filter(|id| keyed(*id));
+        let prop = fields.get("prop").and_then(|p| serde_json::from_value::<PropId>(p.clone()).ok()).filter(|p| !p.is_none());
+        let index = match fields.get("index") {
+            None => Some(0),
+            Some(i) => i.as_u64().and_then(|i| u16::try_from(i).ok()),
+        };
+        match (object, prop, index, fields.get("value")) {
+            (Some(object), Some(prop), Some(index), Some(value)) => objects.entry(object).or_default().push((prop, index, value.clone())),
+            _ => rest.push(record),
+        }
+    }
+    let objects = objects
+        .into_iter()
+        .map(|(object, mut values)| {
+            values.sort_by_key(|(prop, index, _)| (*prop, *index));
+            let values: serde_json::Map<String, Value> = values.into_iter().map(|(prop, index, value)| (value_key(prop, index), value)).collect();
+            serde_json::json!({ "id": object, "values": values })
+        })
+        .collect();
+    Ok((objects, rest))
+}
+
+/// The key of a value in the record of its object: the property id, with the index (from 1) in brackets.
+fn value_key(prop: crate::model::properties::PropId, index: u16) -> String {
+    if index == 0 { prop.to_string() } else { format!("{prop}[{index}]") }
+}
+
+/// The rows of the records per object of the split files ([`rows_by_object`]); a value whose key
+/// is no property id is kept under that key, so nothing is lost.
+fn rows_of_objects(objects: Vec<Value>) -> Vec<Value> {
+    let mut rows = Vec::new();
+    for record in objects {
+        let (Some(object), Some(values)) = (record.get("id").cloned(), record.get("values").and_then(Value::as_object)) else {
+            rows.push(record);
+            continue;
+        };
+        for (key, value) in values {
+            let (prop, index) = match key.strip_suffix(']').and_then(|k| k.split_once('[')) {
+                Some((prop, index)) => (prop, index.parse::<u16>().ok()),
+                None => (key.as_str(), Some(0)),
+            };
+            let mut row = serde_json::Map::new();
+            match index {
+                Some(0) => {}
+                Some(index) => {
+                    row.insert("index".into(), index.into());
+                }
+                None => {
+                    row.insert("key".into(), key.clone().into());
+                }
+            }
+            row.insert("object".into(), object.clone());
+            row.insert("prop".into(), prop.into());
+            row.insert("value".into(), value.clone());
+            rows.push(Value::Object(row));
+        }
+    }
+    rows
 }
 
 /// The index `content` when its files can be taken one by one (the open cache, plan 3.27,
