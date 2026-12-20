@@ -543,6 +543,7 @@ fn declared_and_wrapped_checks_run_like_the_plain_functions() {
             &prj,
             checks
                 .iter()
+                .filter(|c| openecraft_core::checks::is_enabled(&prj, &c.name))
                 .flat_map(|c| {
                     (c.run)(&prj, &an).unwrap_or_default().into_iter().map(|mut i| {
                         i.check = c.name.clone();

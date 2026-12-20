@@ -31,6 +31,7 @@ fn reading(name: &'static str, title: &'static str, areas: &'static [Area], run:
 pub fn builtin() -> Vec<Check> {
     vec![
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
+        reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
@@ -402,6 +403,36 @@ fn check_translations(counts: &[(String, usize)]) -> Vec<Issue> {
         .collect()
 }
 
+/// The open connection points of the netlist `nl`. A terminal that a jumper joins to others is fed
+/// by it, so its free clamps are listed only with `on_jumpers` (check `jumpered_open_points`,
+/// off by default) and the other open points only without (roadmap 2.21).
+fn open_points(prj: &Project, nl: &Netlist, on_jumpers: bool) -> Vec<Issue> {
+    let mut v = Vec::new();
+    let mut unconnected: Vec<_> = nl.unconnected.clone();
+    unconnected.sort();
+    let jumpered = openecraft_core::strips::jumpered_terminals(prj);
+    for &(pi, sid, pin) in &unconnected {
+        if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
+            if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
+                continue; // reported by the fluid check
+            }
+            let terminal = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len());
+            if (terminal.is_some() && jumpered.contains(&(pi, si))) != on_jumpers {
+                continue;
+            }
+            // A free clamp beside a wired one on the same side of a terminal is no open end.
+            if let Some(def) = terminal {
+                if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
+                    continue;
+                }
+            }
+            let d = pin_designation(prj, PinRef { page: pi, sym: si, pin });
+            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)).discriminated(pin.to_string()));
+        }
+    }
+    v
+}
+
 /// Project check ("Prüfläufe"): finds typical engineering mistakes.
 pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
     let mut v = check_function_parts(prj);
@@ -507,23 +538,7 @@ pub fn check(prj: &Project, idx: &Index, nl: &Netlist) -> Vec<Issue> {
             }
         }
     }
-    let mut unconnected: Vec<_> = nl.unconnected.clone();
-    unconnected.sort();
-    for &(pi, sid, pin) in &unconnected {
-        if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
-            if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
-                continue; // reported by the fluid check
-            }
-            // A free clamp beside a wired one on the same side of a terminal is no open end.
-            if let Some(def) = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len()) {
-                if def.side_pins(def.pins[pin].pos.y > 0.0).iter().any(|&o| !unconnected.contains(&(pi, sid, o))) {
-                    continue;
-                }
-            }
-            let d = pin_designation(prj, PinRef { page: pi, sym: si, pin });
-            v.push(openecraft_core::issue!(Severity::Warning, Some((pi, sid)), "Open connection point {} ({})", d, loc_str(prj, pi, s.pos)).discriminated(pin.to_string()));
-        }
-    }
+    v.extend(open_points(prj, nl, false));
     for net in &nl.nets {
         if net.name.contains(" / ") {
             let target = net.pins.first().map(|p| (p.page, prj.pages[p.page].symbols[p.sym].id));
