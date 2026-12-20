@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Bir bakır bara için en az bir segment 
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
 A new page type needs the built-in type it is based on: {}	Yeni bir sayfa tipi, dayandığı yerleşik tipe ihtiyaç duyar: {}
-A page named {} already exists	{} adlı bir sayfa zaten var
-A page needs a name	Bir sayfanın adı olmalı
 A page type key is lower case letters, digits and _: {}	Bir sayfa tipi anahtarı küçük harf, rakam ve _ içerir: {}
 A page type that connects automatically must be analysed	Otomatik bağlayan bir sayfa tipi analiz edilmelidir
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var
@@ -89,6 +87,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Yerleştirilmiş bir sembole fonksiyon tanımı atar (tanımlar ve şema alınır)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Bir cihaza parça atar (projeden, yerleşik katalogdan veya parça sunucusundan)
 Asynchronous motors add to the short-circuit current	Asenkron motorlar kısa devre akımına katkıda bulunur
+Author (default: the signer of the project)	Yazar (varsayılan: projenin imzalayanı)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Otomatik donanım yapılandırması: CPU'lar ve bus kuplörleri için istasyonlar, bus sistemleri, kartların istasyonlara atanması, slotlar, başlangıç adresleri, nokta adresleri, IP adresleri ve hat topolojisi
 AutomationML content	AutomationML içeriği
 Back to the default rules first	Önce varsayılan kurallara dön
@@ -121,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Yerleşik rapor, örn. device_list
 Bus system name	Bus sistemi adı
 Bus system name, e.g. PN/IE_1	Bus sistemi adı, ör. PN/IE_1
+Bus system {} exists already	{} bus sistemi zaten var
 Busbar machine program (CSV)	Bara işleme makinesi programı (CSV)
 CNC operations	CNC işlemleri
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Delme, frezeleme ve zımbalama makineleri için CNC programları, bakır bara bükme, pano yapılandırıcısı, üretime teslim ve üretim geri bildirimi
@@ -160,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Bir telin özelliklerini değiştirir
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Bir panonun sistemini, boyutunu ve bileşenlerini (kaide, yan yana bağlı taraflar, rakor plakası) değiştirir; ankrajlı öğeler izler
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Yalnızca kontrol edildi olarak kabul edilen mesajları kontrol et: hâlâ bulunanlar kalır, diğerleri çözülmüş olarak listelenir
-Check scheme for this run only: a check scheme file, or its JSON	Yalnızca bu çalıştırma için kontrol şeması: bir kontrol şeması dosyası veya JSON'u
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Yalnızca bu çalıştırma için kontrol şeması: adına veya ID'sine göre projenin bir şeması, bir kontrol şeması dosyası veya JSON'u
 Check the entire project whatever the scope says	Kapsam ne olursa olsun tüm projeyi kontrol et
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Pano yerleşimini kontrol eder: çakışmalar, mesafeler (montaj, havalandırma, EMC), servis alanı, zeminden yükseklikler, çakışma sınıfları, sıcaklıklar ve üretilebilirlik
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Projeyi (hatalar, uyarılar, ipuçları) veya bir bölümünü kontrol eder: sayfalar, bir yapı düğümü, bir cihaz veya nesneler
@@ -565,6 +565,7 @@ Its name	Adı
 Jumper number	Köprü numarası
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bağlantıları koru (varsayılan): bağlı teller uzar, taşınan teller bittikleri bağlantı noktalarında ve tellerde kalır; false onları ayırır
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Koruma derecesini koru: filtreli fanlar yerine ısı eşanjörü veya soğutma ünitesi
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Projenin tamamını bir kontrol noktası olarak saklar: revizyonlarla birlikte listelenir ve karşılaştırılır, hiçbirini yayımlamadan, sayfaları kilitlemeden veya bir revizyon dizini almadan; discard ile bu addaki kontrol noktasını kaldırır. Kontrol noktalarını listeler
 Key figures of the project and a list of its device tags	Projenin temel göstergeleri ve cihaz etiketlerinin listesi
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projenin temel göstergeleri: sayfalar, semboller, teller, cihazlar, parçalar, kablolar ve kontrol sonuçları
 Key of a project symbol (list_symbols)	Bir proje sembolünün anahtarı (list_symbols)
@@ -787,6 +788,7 @@ Name of the assembly	Montaj grubunun adı
 Name of the bar, e.g. L1 -Q1	Baranın adı, ör. L1 -Q1
 Name of the block	Bloğun adı
 Name of the check	Kontrolün adı
+Name of the checkpoint	Kontrol noktasının adı
 Name of the customer rule set to remove	Kaldırılacak müşteri kural setinin adı
 Name of the file with its extension (.ldt or .ies)	Dosyanın uzantısıyla birlikte adı (.ldt veya .ies)
 Name of the frame	Çerçevenin adı
@@ -835,6 +837,7 @@ No air-termination rod {} on building {}	{1} binasında {0} paratoner çubuğu y
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	{} adlı yerleşik bir kontrol yok: ayar, bu adı taşıyan bir eklenti kontrolü için geçerlidir (list_checks)
 No built-in page type {}	Yerleşik sayfa tipi {} yok
 No bus system {}	{} bus sistemi yok
+No checkpoint {}	Kontrol noktası yok: {}
 No connection class {}	{} bağlantı sınıfı yok
 No connection point {} on this page	Bu sayfada {} bağlantı noktası yok
 No connection symbol with id {}	{} kimlikli bağlantı sembolü yok
@@ -1018,6 +1021,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	İnsanlar odayı işaretli bir yol olmadan geçer: tabanı acil durum işletiminde 0.5 lx korumalıdır
 Pin designation	Pin tanımı
 Pin designation to put it before; without it: at the end	Önüne konacağı pinin tanımı; olmadan: sona
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Bir kütüphane öğesini projenin revizyonuna sabitler: kütüphane eşitlemesi onu sabitlenmiş olarak listeler ve kaynak daha yeni olsa bile, sabitleme kaldırılana kadar onu değiştirmez veya kaldırmaz
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Bir kütüphane öğesini türünün listesindeki bir standarda sabitler, böylece önünde ne olursa olsun anahtarı oradan çözülür
 Placed by hand: X offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından X kayması, mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından Y kayması, mm
@@ -1058,6 +1062,7 @@ Plugin {}: the name '{}' is invalid or already taken	{} eklentisi: '{}' adı ge�
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Eklenti {0}: şerit düğmesi {1}, eklentide olmayan {2} komutunu başlatıyor
 Plugin {}: the symbol key '{}' must start with user: and be its own	Eklenti {0}: sembol anahtarı '{1}' user: ile başlamalı ve kendine ait olmalıdır
 Plugin {}: unknown event {}	Eklenti {}: bilinmeyen olay {}
+Plugin {}: unknown kind of change or object {}	Eklenti {}: bilinmeyen değişiklik veya nesne türü {}
 Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
 Points in between: [[x, y], …]	Aradaki noktalar: [[x, y], …]
@@ -1096,7 +1101,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	İstemler
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	İçerideki nesnelerin kendi değerleri olmadığı sürece aldığı özellik değerleri (inherit_from_region ile tanımlanan özellikler), ör. {\"user.zone\": \"Z1\"}; boş bir değer birini kaldırır
 Property {} is not inherited from regions	{} özelliği bölgelerden devralınmaz
 Property {} needs a text or a number	{} özelliği bir metin veya sayı gerektirir
@@ -1130,6 +1135,7 @@ Release instead of freeze	Dondurmak yerine serbest bırak
 Released pages keep their names: {}	Yayımlanmış sayfalar adlarını korur: {}
 Remote I/O: station of the controller	Uzak I/O: kontrolörün istasyonu
 Remove the air-termination rod	Paratoner çubuğunu kaldır
+Remove the checkpoint instead of creating it	Kontrol noktasını oluşturmak yerine kaldır
 Remove the earth electrode	Topraklama elektrodunu kaldır
 Remove the entry of upstream and downstream	upstream ve downstream girişini kaldır
 Remove the parts assigned so far	Şimdiye kadar atanan parçaları kaldır
@@ -1167,6 +1173,7 @@ Renames a device with all its functions	Bir cihazı tüm fonksiyonlarıyla birli
 Renames a layer together with the layer of its items	Bir katmanı, öğelerinin katmanıyla birlikte yeniden adlandırır
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Bir yapı tanımlayıcısını tüm projede yeniden adlandırır: sayfalar, cihazlar, kablolar, tanım ve çalışma alanları
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Projenin bir antedini yeniden adlandırır; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri onu izler
+Renames the bus system	Bus sistemini yeniden adlandırır
 Renames the station	İstasyonu yeniden adlandırır
 Repair the repairable findings	Onarılabilir bulguları onar
 Replacement	Yeni değer
@@ -1389,6 +1396,7 @@ Takes an observer out of its room	Bir gözlemciyi odasından çıkarır
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
+Takes the pin back: a sync offers newer copies of the item again	Sabitlemeyi geri alır: eşitleme öğenin daha yeni kopyalarını yeniden sunar
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu
 Target languages separated by commas or blanks, e.g. de, fr	Virgül veya boşlukla ayrılmış hedef diller, ör. de, fr
@@ -1428,7 +1436,7 @@ The counters this computer kept for the project, by client number	Bu bilgisayar�
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
 The cross references (default: shown)	Çapraz referanslar (varsayılan: gösterilir)
 The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Adı (snake_case) ve başlığıyla JSON olarak tanım: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout veya {\"format\": \"…\"}), leaf (bir nesnenin biçim olarak başlığı), sorts (format, descending), columns (header, format, width) ve inputs (name, label, of: aranan biçimler)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Adı (snake_case) ve başlığıyla JSON olarak tanım: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout veya {\"format\": \"…\"}), leaf (bir nesnenin biçim olarak başlığı), sorts (format, descending), columns (header, format, width) ve inputs (name, label, of: aranan biçimler)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON olarak tanım, adı (snake_case) ve başlığıyla: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip veya strip_element), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (list_report_steps adımı)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON olarak tanım: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip veya strip_element), filter, each, sorts (format, descending) ve columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
@@ -1441,7 +1449,9 @@ The format xlsx needs a path	xlsx formatı için bir yol gerekli
 The group to show: its path from an earlier answer (default: the outermost groups)	Gösterilecek grup: önceki bir yanıttaki path değeri (varsayılan: en dıştaki gruplar)
 The items of General are the project's own: edit them where they are	General öğeleri projenin kendisine aittir: onları bulundukları yerde düzenleyin
 The items would leave the page	Öğeler sayfanın dışına çıkar
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Öğenin anahtarı; sabitlemeyi kaldırmak için list_library_items'ın verdiği sabitleme kimliği de
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
+The kind of the item, e.g. part, symbol or title_block	Öğenin türü, örn. part, symbol veya title_block
 The length must not be negative	Uzunluk negatif olamaz
 The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
@@ -1465,7 +1475,9 @@ The plugin program failed: {}	Eklenti programı başarısız oldu: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Orta çizgisinin odanın kat planındaki noktaları (x, z mm cinsinden), başlangıçtan çıkışa; verilmezse: odanın ortasından kapısına
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
+The project has no check scheme {}, and it cannot be read as a file: {}	Projede {} kontrol şeması yok ve dosya olarak okunamıyor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
+The project has no library item {} of the kind {}	Projede {} kütüphane öğesi ({} türünde) yok
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
 The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok

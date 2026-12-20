@@ -1,7 +1,7 @@
 //! Page commands: list, show, add, change and delete pages and page sections.
 
 use crate::builtin::common::*;
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, optional_values, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::engine::{PropRef, Value as Prop};
@@ -70,8 +70,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("interruption_text", Kind::Str, tr_const!("Cross reference text of interruption points with placeholders: {ref} (default), {page}, {column}, {device}, {device.short}, {pin}, {label}")),
             optional("contact_image", Kind::Bool, tr_const!("Draw the contact image of coils and overload relays (default true)")),
             optional("contact_image_devices", Kind::Bool, tr_const!("Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)")),
-            optional("contact_image_place", Kind::Str, tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)")),
-            optional("contact_image_form", Kind::Str, tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)")),
+            optional_values("contact_image_place", tr_const!("Where contact images are drawn: symbol (below the symbol, default) or bottom (at the bottom of the page)"), &ContactImagePlace::KEYS),
+            optional_values("contact_image_form", tr_const!("How contact images are drawn: mirror (the contacts with their connection points, default) or cross (the cross references below a normally open and a normally closed contact)"), &ContactImageForm::KEYS),
             optional("first_only", Kind::Bool, tr_const!("Show only the first cross reference to each representation type: the first main function, device box (default false)")),
         ],
         run: set_cross_references,
@@ -574,16 +574,10 @@ fn set_model_view(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let i = unlocked(ctx.project(), a.req("page"))?;
     let id = ctx.project().pages[i].id;
-    // Leading and trailing blanks are no part of a name.
-    if let Some(name) = a.str("name").map(str::trim) {
+    if let Some(name) = a.str("name") {
         let prj = ctx.project();
-        if name.is_empty() {
-            return Err(tr("A page needs a name").to_string());
-        }
-        if structure::name_taken(prj, Some(i), name, &structure::page_designation(&prj.pages[i])) {
-            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("A page named {} already exists", name)));
-        }
-        ctx.set(id, PropRef::PageName, Prop::Text(name.into()))?;
+        let name = structure::page_name::check(prj, Some(i), name, &structure::page_designation(&prj.pages[i]))?;
+        ctx.set(id, PropRef::PageName, Prop::Text(name))?;
     }
     if let Some(d) = a.str("description") {
         ctx.set(id, PropRef::PageDescription, Prop::Text(d.into()))?;

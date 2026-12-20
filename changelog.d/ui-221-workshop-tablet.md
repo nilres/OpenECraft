@@ -1,1 +1,0 @@
-- **Wiring and Mounting:** larger buttons for tablets with drawn icons, the current wire or panel item as a card, and *Export CSV* and *Remove old marks* always in sight below the checklist.

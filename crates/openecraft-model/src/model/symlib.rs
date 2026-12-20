@@ -111,6 +111,9 @@ pub struct UserSymbol {
     /// Stable source identifiers and vendor properties retained by importers.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub source_data: Option<Shared<serde_json::Value>>,
+    /// The key of the built-in symbol this one is a copy of (empty: none): the Insert center lists it beside that one.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub based_on: String,
     pub name: String,
     /// Library (group in the symbol list), e.g. the company name.
     pub library: String,

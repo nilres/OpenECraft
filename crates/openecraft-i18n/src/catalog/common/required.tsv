@@ -262,6 +262,7 @@ Files	Dateien	Fichiers	Archivos
 Fill level	Füllgrad	Taux de remplissage	Grado de llenado
 Filter	Filter	Filtre	Filtro
 Filter circuits…	Stromkreise filtern…	Filtrer les circuits…	Filtrar circuitos…
+Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter devices…	Betriebsmittel filtern …	Filtrer les appareils…	Filtrar dispositivos…
 First fault current Id (A)	Fehlerstrom beim ersten Fehler Id (A)	Courant de premier défaut Id (A)	Corriente del primer defecto Id (A)
 Fit	Einpassen	Ajuster	Ajustar
@@ -470,6 +471,7 @@ Never	Nie	Jamais	Nunca
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
 New installation	Neuanlage	Installation neuve	Instalación nueva
 New name	Neuer Name	Nouveau nom	Nuevo nombre
+New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
 Next	Weiter	Suivant	Siguiente
 Next inspection	Nächste Prüfung	Prochaine inspection	Próxima inspección
 Next page	Nächste Seite	Page suivante	Página siguiente
@@ -480,6 +482,8 @@ No cable {}	Kein Kabel {}	Aucun câble {}	No hay manguera {}
 No circuit {}	Kein Stromkreis {}	Aucun circuit {}	Ningún circuito {}
 No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontraron circuitos
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
+No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
+No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
 No escape route {}	Kein Rettungsweg {}	Pas de chemin d'évacuation {}	No hay ruta de evacuación {}
@@ -748,6 +752,7 @@ Required	Gefordert	Requis	Requerido
 Required illuminance	Geforderte Beleuchtungsstärke	Éclairement requis	Iluminancia requerida
 Required uniformity	Geforderte Gleichmäßigkeit	Uniformité requise	Uniformidad requerida
 Reserve	Reserve	Réserve	Reserva
+Reset filter	Filter zurücksetzen	Réinitialiser le filtre	Restablecer el filtro
 Resistor	Widerstand	Résistance	Resistencia
 Resolution	Auflösung	Résolution	Resolución
 Resolution of the scan in dots per inch	Auflösung des Scans in Punkten pro Zoll	Résolution du scan en points par pouce	Resolución del escaneo en puntos por pulgada
@@ -859,6 +864,7 @@ Surge arrester	Überspannungsableiter	Parafoudre	Descargador de sobretensiones
 Swing frame	Schwenkrahmen	Cadre pivotant	Bastidor pivotante
 Symbol	Symbol	Symbole	Símbolo
 Symbol key	Symbolschlüssel	Clé du symbole	Clave del símbolo
+Symbol: {}	Symbol: {}	Symbole : {}	Símbolo: {}
 Symbolic address	Symbolische Adresse	Adresse symbolique	Dirección simbólica
 Symbols	Symbole	Symboles	Símbolos
 System	System	Système	Sistema

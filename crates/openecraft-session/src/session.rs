@@ -1725,6 +1725,40 @@ impl Session {
         Ok(values)
     }
 
+    /// Runs an imperative dynamic batch (e.g. `run_code`): commits and flushes to disk only when
+    /// the callback returns `Ok((value, true))`; rolls back cleanly without flushing on `false`
+    /// (`dry_run`) or `Err`.
+    pub fn with_dynamic_batch<T>(
+        &mut self,
+        origin: openecraft_core::engine::Origin,
+        step_name: &str,
+        f: impl FnOnce(&mut openecraft_api::DynamicBatch<'_>) -> Result<(T, bool), String>,
+    ) -> Result<T, String> {
+        self.commit(true);
+        let known = self.prj.open.is_empty();
+        let mut batch = openecraft_api::DynamicBatch::begin(&mut self.history, &mut self.prj.project, origin, true, known);
+        match f(&mut batch) {
+            Ok((value, true)) => {
+                let made = batch.made();
+                let kept = batch.commit(step_name);
+                if made {
+                    self.prj.changed();
+                    self.structure_kept.extend(kept);
+                    self.flush_store();
+                }
+                Ok(value)
+            }
+            Ok((value, false)) => {
+                batch.rollback();
+                Ok(value)
+            }
+            Err(e) => {
+                batch.rollback();
+                Err(e)
+            }
+        }
+    }
+
     /// How many times the project was written to its project folder since the session began: once per change, once
     /// per batch.
     pub fn store_writes(&self) -> u64 {
@@ -1921,13 +1955,14 @@ impl Session {
     /// The view `name` of the plugins or the project ([`Plugins::view_of`]) with what the user
     /// chose: the groups it shows and the rows they index. Its rows are kept and brought up to date
     /// here, not when the project changes: a view no pane shows costs nothing. The index is built
-    /// first if a committed change has not reached it ([`Session::refresh`]).
+    /// first if a committed change has not reached it ([`Session::refresh`]); a view of the analysis
+    /// (the numbering units) reads the analysis of the moment and is built again once per analysis.
     pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
         self.refresh_index(false);
         let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
-        let rows = self.views.rows(&self.prj, &self.index, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
     }
@@ -2904,6 +2939,17 @@ impl Session {
             self.refused.extend(self.history.undo(&mut self.prj.project));
         }
         self.clamp_page();
+    }
+
+    /// Takes the newest step back for good, the redo steps as they were at `mark` ([`History::take_back_batch`]):
+    /// a step made on trial that turned out not to be wanted (the symbols of a part put into the project to place it,
+    /// then nothing placed). Gives whether there was one.
+    pub fn take_back(&mut self, mark: openecraft_core::history::BatchMark) -> bool {
+        self.prj.open.clear();
+        self.prj.changed();
+        let taken = self.history.take_back_batch(&mut self.prj.project, mark);
+        self.clamp_page();
+        taken
     }
 
     /// Applies the step taken back last again; the current page stays inside the project as in [`Self::undo`].

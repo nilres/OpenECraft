@@ -14,5 +14,8 @@ website/*.sh text eol=lf
 # (the catalog tests catch a text added twice).
 crates/openecraft-i18n/src/catalog/**/*.tsv merge=union
 
-# The shipped symbol files are written canonically with \n line ends (roadmap 3.32).
-crates/openecraft-model/library/**/*.json -text
+# The bundled catalogs: part files as a project folder writes them (canonical form, \n line ends).
+crates/openecraft-parts/catalogs/*/**/*.json text eol=lf
+
+# The shipped symbol files, written canonically with \n line ends (roadmap 3.32).
+crates/openecraft-model/library/**/*.json text eol=lf

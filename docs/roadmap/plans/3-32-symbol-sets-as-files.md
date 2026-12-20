@@ -56,14 +56,23 @@ Written by lane A.
 Lane A's, open to change.
 
 1. **One symbol file shape.** A shipped symbol is the library file a project folder writes for a symbol: the
-   envelope of `kind` `symbol` with the `UserSymbol` as its `item`, written by `storage::canonical`. A file moves
-   between the shipped folders and a project's `library/<standard>/symbol/` unchanged.
+   envelope of `kind` `symbol` with the `UserSymbol` as its `item`, written by `storage::canonical`. The item moves
+   between the shipped folders and a project unchanged. The envelope's `standard` names the folder of the file, and the
+   reader refuses a file whose `standard` is another. A project folder writes and reads only `library/general/` today
+   (`storage::library::is_file`), so a shipped symbol copied into a project goes to `library/general/symbol/` with
+   `standard` `general` until project folders write their other standards; the export of PR 2 writes the standard it
+   is exported to.
 2. **What the item lacks today is added to `UserSymbol`,** each left out when at its default, so no project file
    changes:
    - `category`: the `Category` of the Insert center (`coils`, `contacts`, `nfpa`, …); absent, `to_def` derives it
      from `domain` and `single_line` as today;
-   - `function_kind`: the `FnKind` of `iec::KINDS` (parts and function templates);
+   - `function_kind`: the `FnKind` that `parts::kind_of_symbol` gives today (its match over keys, then `iec::KINDS`;
+     parts and function templates);
    - `latching`: the entries of `iec::LATCHING`.
+
+   The existing field `class` takes the letter-code class of `letter_codes::SYMBOLS`. `kind_of_symbol`,
+   `class_of_symbol` and `latching` read the symbol first; their key tables stay as the test reference until PR 4, so
+   a new symbol needs no Rust change. `Category` gets its serde derive (snake_case).
 3. **Layout.** The shipped symbols live in `crates/openecraft-model/library/<standard>/symbol/<stem>.json` with
    `library/<standard>/symbol.order.json` for the order, the relative layout of a project's `library/`; the stem is
    the one a project gives the file of the key (`coil~<hash>`), so a file copied into a project keeps its name.
@@ -77,8 +86,13 @@ Lane A's, open to change.
 
    GB, GOST and JIS hold no symbol files (decision 7).
 4. **The key stays today's string key** (`coil`, `term`), the key of every placement. The structured item number of
-   ADR 0006 stays derived (3.7 slice 1); making it the key is 3.7 slice 2, not this plan. The hidden ID is the one
-   derived from standard, kind and key, as for a project item without its own.
+   ADR 0006 stays derived (3.7 slice 1); making it the key is 3.7 slice 2, not this plan. The hidden ID stands in the
+   file's envelope and is read from there. `Project::derived_library_id` hashes `general/<kind>/<key>` whatever the
+   standard, so the IDs are written once by the generating test: for `iec` and `general` the derived ID (the one a
+   project file of the key gets), for the other standards a hash over `<standard>/symbol/<key>`, so that the drawings
+   of one key in `iec`, `nfpa` and `ch` never share an ID (what goes by ID: property arrangements, revision pins,
+   library sync). An ID once written never changes, also not when PR 3 moves an NFPA drawing to the IEC key; a test
+   fails for two shipped symbols with one ID.
 5. **Embedded through `build.rs`.** A `build.rs` of `openecraft-model` lists `library/*/symbol*` and writes the
    `include_str!` table into `OUT_DIR`, as #1232 does for catalogs. `library()` parses the files once (`OnceLock`) and
    reads the envelope itself, as `bundled::read_part` does, since the model cannot depend on core. The web build
@@ -94,7 +108,8 @@ Lane A's, open to change.
    - NFPA: each NFPA symbol with an IEC twin (the twin of `symbols.tsv`) becomes the `nfpa` drawing of the twin's
      key; one without a twin keeps its key in `nfpa`.
    - GB, GOST and JIS draw like IEC. Their difference is the device letter (GB/T 7159, GOST 2.710, JIS C 0401), so
-     they become letter-code schemes of `letter_codes::BUILTIN`, and their standards hold no symbols. The names of
+     they become letter-code schemes of `letter_codes::BUILTIN`, each a new column of `CLASSES` (a scheme gives a code
+     per object class, not per symbol), and their standards hold no symbols. The names of
      their entries (`Contactor coil KM (GB)`) go with the keys.
 8. **Draws identically.** The test compares every `SymbolDef` read from the files with the one the tables build, by
    key: every primitive bit for bit (`f32::to_bits`, as `symlib::hash_prim`), connection points, directions, bridges,
@@ -116,14 +131,14 @@ Lane A's, open to change.
 11. **Names and glyphs stay checked.** When the tables go (PR 4), the scan of `def("key", "Name"` is replaced by a
     test over the loaded files: every symbol name and text has a catalog line, and every character is in the
     bundled fonts. Until then the source scans keep covering them.
-12. **Line ends.** `.gitattributes` keeps `\n` in `crates/openecraft-model/library/**/*.json` (`-text`), as #1232 does
-    for the part files, so the canonical check holds on Windows checkouts.
+12. **Line ends.** `.gitattributes` keeps `\n` in `crates/openecraft-model/library/**/*.json` (`text eol=lf`), as #1232
+    does for the part files, so the canonical check holds on Windows checkouts.
 
 ## PRs
 
 | PR | Content | Tests |
 | --- | --- | --- |
-| 1 | **IEC, NFPA, general as files.** Decisions 1 to 6, 8, 12: the `UserSymbol` fields, the files of every symbol of `build_library` and `iec::add` in `iec/`, `nfpa/` and `general/` (NFPA still under its own keys), the order files, `build.rs`, `library()` and `iec::kind` / `latching` read from the files, the tables under `#[cfg(test)]`, `national::add` still deriving the national sets from the loaded IEC symbols. Nothing changes for the user. | Every symbol draws identically and in the same order; every file is canonical and named by its key; a table symbol without a file is named; a project symbol file reads as a shipped one; the first `library()` call is timed |
+| 1 | **IEC, NFPA, general as files.** Decisions 1 to 6, 8, 12: the `UserSymbol` fields, the files of every symbol of `build_library` and `iec::add` in `iec/`, `nfpa/` and `general/` (NFPA still under its own keys), the order files, `build.rs`, `library()`, `iec::kind`, `latching`, `parts::kind_of_symbol` and `letter_codes::class_of_symbol` read from the files, the tables under `#[cfg(test)]`, `national::add` still deriving the national sets from the loaded IEC symbols. Nothing changes for the user. | Every symbol draws identically and in the same order; every file is canonical and named by its key; no two shipped symbols share an ID; a table symbol without a file is named; a project symbol file reads as a shipped one; the first `library()` call is timed |
 | 2 | **Contribution path.** A symbol of a project can be saved as a shipped symbol file (the symbol editor and a command `export_symbol_file`, command line and MCP), `docs/plugins.md` / `CONTRIBUTING.md` describe "draw, save, one file per PR". | The exported file equals the project folder's file of the symbol and loads as a shipped symbol |
 | 3 | **Symbols resolved through standards; national sets as standards.** Decisions 7, 9, 10: the kind `symbol` in `HELD`, the `ch` drawings, the NFPA drawings under the IEC keys, the GB, GOST and JIS letter-code schemes, the aliases, the command `adopt_standard_keys`, the check `standards` for symbols. `docs/architecture/standards.md` and the feature documentation in four languages. | Switching IEC to CH turns every terminal square and keeps every wire connected; a project saved before with `gb_coil_km` and `ch_term` draws as before; adopting keys rewrites a single-set project and refuses a mixed one; the check lists an IEC symbol in an NFPA project |
 | 4 | **Tables deleted.** Decision 6 and 11: the reference tables and `national.rs` go, the draws-identically test goes with them, the name and glyph scans read the loaded files. | Every shipped name is in the catalog; every character of the shipped names and texts is in the fonts |
@@ -138,8 +153,9 @@ Open questions of the issue, each with the choice taken; the owner can overturn 
 - **Where fluid power and P&ID live:** in `general`, since no shipped standard draws them differently; C.3 adds the
   rest there. Alternative: standards `iso_1219` and `iso_10628`, which every project would have to list.
 - **The device letters of GB, GOST and JIS** become letter-code schemes, not symbol files; a symbol of these
-  standards no longer brings its own default letter (`gb_coil_ka` brought `KA` where `coil` brings `K`). Projects
-  saved before keep their tags, and their aliases keep the letter.
+  standards no longer brings its own default letter. A scheme gives one code per object class: `coil` is class
+  `relay`, so under the GB scheme a new coil gets `KA`, and the `KM` of `gb_coil_km` comes only from a device class or
+  a part of class `contactor`. Projects saved before keep their tags, and their aliases keep the letter.
 - **The default list of new projects** stays empty (everything resolves as today); a project template for NFPA lists
   `nfpa`, `iec`, `general`, so that IEC fills what NFPA lacks and the check shows it.
 - **Old keys are aliases, never rewritten on open** (decision 10), until per-object pins exist.

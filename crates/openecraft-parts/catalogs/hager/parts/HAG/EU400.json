@@ -1,0 +1,58 @@
+{
+  "id": "2c1c4611c23573fbc6b6dec264999567",
+  "name": "HAG.EU400",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.EU400",
+  "item": {
+    "number": "HAG.EU400",
+    "type_number": "EU400",
+    "order_number": "EU400",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Voltage and frequency relay for grid and system protection (NA protection) after VDE-AR-N 4105 / 4110, 3-phase, 2 output relays",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "System monitoring",
+    "identifier": "K",
+    "price": 1349.8,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "3 x 230/400 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Standard: VDE-AR-N 4105:2018-11, VDE-AR-N 4110:2018-11\nTest standard: VDE 0124-100\nModules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 90,
+    "depth": 65,
+    "weight": 0.3,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 3
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "L1 L2 L3 N",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "21 22 24",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "21259efbbae412a026a051c0c08923be",
+  "name": "HAG.HXT041H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HXT041H",
+  "item": {
+    "number": "HAG.HXT041H",
+    "type_number": "HXT041H",
+    "order_number": "HXT041H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Motor operator for h3+ P250, 230 V AC, with automatic reset",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Motor operator",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Frame: h3+ P250\nReset: automatic",
+    "certificates": "",
+    "datasheet": "",
+    "width": 140,
+    "height": 165,
+    "depth": 95,
+    "weight": 2,
+    "mounting": "Mounting plate",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Front",
+    "fits": [
+      "HAG.HNT161GR"
+    ]
+  }
+}

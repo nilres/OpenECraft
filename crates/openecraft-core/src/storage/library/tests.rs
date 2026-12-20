@@ -1375,6 +1375,22 @@ fn the_normal_form_writes_numbers_in_the_documented_form() {
     assert_ne!(item_hash(&serde_json::from_str("[-0.0]").unwrap()), item_hash(&serde_json::from_str("[0]").unwrap()));
 }
 
+#[test]
+fn a_dictionary_taken_from_the_library_keeps_only_the_machine_marks_of_translations_it_left_as_they_were() {
+    let mut prj = Project::default();
+    prj.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Maschine".to_string()), ("fr".to_string(), "Moteur".to_string())]));
+    prj.languages.dictionary.insert("Pump".into(), BTreeMap::from([("de".to_string(), "Pumpe".to_string())]));
+    prj.languages.machine.insert("Motor".into(), BTreeSet::from(["de".to_string(), "fr".to_string()]));
+    prj.languages.machine.insert("Pump".into(), BTreeSet::from(["de".to_string()]));
+    let mut from = prj.clone();
+    from.languages.machine.clear();
+    from.languages.dictionary.get_mut("Motor").unwrap().insert("de".into(), "Motor".into());
+    from.languages.dictionary.remove("Pump");
+    take_kind(&mut prj, &from, "dictionary");
+    assert_eq!(prj.languages.dictionary, from.languages.dictionary);
+    assert_eq!(prj.languages.machine, BTreeMap::from([("Motor".to_string(), BTreeSet::from(["fr".to_string()]))]), "the replaced and the dropped translations lose their marks");
+}
+
 /// The library files of the shipped symbols (roadmap 3.32), written from the Rust tables:
 /// `UPDATE_GOLDEN=1` writes them and removes files no symbol has.
 #[test]

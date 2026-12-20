@@ -35,7 +35,7 @@ fn assign(prj: &mut Project, tag: &str, number: &str, kind: FnKind, pins: &str, 
         functions: vec![FunctionTemplate::new(kind, pins)],
         ..Default::default()
     };
-    prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: number.into(), count: 1, total:false });
+    prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: number.into(), count: 1, total:false, ..Default::default() });
     prj.parts.push(part);
 }
 

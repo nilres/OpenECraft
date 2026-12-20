@@ -60,6 +60,10 @@ diseñado, artículo distinto; también una comprobación y el informe *Preplani
 páginas de esquema generadas a partir de las macros de página de los dispositivos aún no
 diseñados, y el intercambio como CSV / Excel (comandos `preplanning`, `add_segment`,
 `plan_device`, …; herramientas `import_preplanning`, `generate_preplanning_pages`).
+Un dispositivo generado, o el que nombra el comando `refine_planned_device`, es el
+detalle de su dispositivo planificado: el dispositivo planificado conserva su ID, queda
+vinculado al dispositivo por ID (también tras renombrar el dispositivo) y le da su
+descripción y su artículo donde el dispositivo no los tiene.
 
 ## Ingeniería unifilar / multifilar
 

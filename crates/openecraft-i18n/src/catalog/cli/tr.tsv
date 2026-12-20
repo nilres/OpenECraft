@@ -169,7 +169,6 @@ Name of the workspace	Çalışma alanı adı
 Names of the workspaces, separated by commas (default: all)	Virgülle ayrılmış çalışma alanı adları (varsayılan: tümü)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Yeni hesaplar bir yöneticinin onayını bekler (true) veya hemen oturum açar (false)
 New file name (save as)	Yeni dosya adı (farklı kaydet)
-New part number	Yeni parça numarası
 No grant of {} found	{} için yetki ataması bulunamadı
 No importer named {} (importers: {})	{} adında içe aktarıcı yok (içe aktarıcılar: {})
 No importer reads {} (importers: {})	Hiçbir içe aktarıcı {} dosyasını okumuyor (içe aktarıcılar: {})

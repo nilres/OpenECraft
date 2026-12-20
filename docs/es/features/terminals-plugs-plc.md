@@ -50,9 +50,10 @@ que los mezclaría, o un cambio de nivel que daría una misma clave a dos símbo
 rechaza con el motivo, y solo los bornes en páginas de esquema tienen niveles. La
 comprobación notifica una designación con niveles de ambos sitios, un bloque con dos
 bornes en un nivel y un nivel en el archivo del proyecto que no es de 1 a 9 (cuenta como ningún nivel, igual
-que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente pertenece a la clave de un borne y une exactamente los bornes
-de sus claves, también en un mismo nivel de un bloque a otro; sigue a su borne a otro
-nivel salvo que otro símbolo conserve la clave antigua. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
+que 0; uno que no es un número entero hasta 255 se pierde al guardar). Un puente es una cadena de enlaces entre
+bornes: une exactamente los bornes que enlaza, también en un mismo nivel de un bloque a
+otro, y se queda en ellos cuando cambian de designación, nivel o lugar; borrar un borne en
+medio de un puente une a sus vecinos. En la ventana de regletas de bornes y en el campo *Nivel de borne*, un borne cuya
 designación tiene también otro borne del esquema recibe el nuevo nivel en su propio
 símbolo, de modo que bornes colocados como `3`, `3`, `3` pasan a ser uno a uno los
 niveles de un bloque (una colocación adicional de un borne es el mismo borne); una
@@ -96,8 +97,10 @@ permitidos, sin artículo de puente; una barra N interrumpida es una barra por t
 Una barra toca cada borne sobre el que descansa: una que pasa un borne que no le pertenece
 la señala la verificación de las regletas; la lista de materiales cuenta su longitud en
 metros (dato técnico `Busbar` del artículo de borne: el artículo de la barra, los anchos
-de los bornes su longitud). *Renumerar puentes 1 … n* en la ventana de la regleta numera
-los puentes en el orden de la regleta desde 1.
+de los bornes su longitud). Los números de
+puente no se guardan: las cadenas se numeran 1 … n por sí solas en el orden de la regleta,
+así que *Renumerar puentes 1 … n* en la ventana de la regleta (`renumber_jumpers`) no
+cambia nada.
 **PE por el carril de montaje** (ventana de la regleta, `set_strip pe_rail=true`): los
 bornes PE de la regleta tocan el carril de montaje y están unidos entre sí y con los de
 las demás regletas así del mismo cuadro (el armario donde están colocadas, si no sus

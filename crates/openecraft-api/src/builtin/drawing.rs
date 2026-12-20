@@ -135,6 +135,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
     CtxSpec {
+        name: "update_macro",
+        help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
+        params: &[
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+        ],
+        run: |c, a| c.edit(|p| update_macro(p, a)),
+    },
+    CtxSpec {
         name: "make_macro",
         help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
         params: &[
@@ -254,6 +263,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
         params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
         run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
+    },
+    CtxSpec {
+        name: "copy_symbol_for_all",
+        help: tr_const!("Copies a symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them; placements on released pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), optional("name", Kind::Str, tr_const!("Name of the copy"))],
+        run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -1207,7 +1222,7 @@ fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<St
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
-fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
@@ -1402,6 +1417,13 @@ fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> 
     Ok(json!({ "symbol": key, "ids": ids }))
 }
 
+fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let done = ops::copy_symbol_for_all(prj, key, a.str("name").unwrap_or_default(), &BTreeSet::new())?;
+    Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
+}
+
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
     let items=a.value("definitions").and_then(|v|v.get("items")).filter(|v|v.is_array())
         .ok_or_else(||tr("Symbol definitions need an items array").to_string())?;
@@ -1472,6 +1494,13 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
     let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
+}
+
+fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let name = lib.pick(a.str("name"), "")?.name;
+    let done = macro_boxes::update_macro(prj, &lib, Some(&name));
+    Ok(json!({ "macro": name, "updated": done.updated, "locked": done.locked, "pages": done.pages }))
 }
 
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
