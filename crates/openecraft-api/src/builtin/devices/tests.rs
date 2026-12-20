@@ -440,12 +440,22 @@ fn the_only_function_of_a_device_moved_to_a_free_tag_renames_the_device() {
     let q2 = a.device_id("-Q2").unwrap();
     let moved = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q5" }));
     assert_eq!((moved.device_id("-Q5"), moved.device_id("-Q2"), tag_of(&moved, main)), (Some(q2), None, "-Q1"));
-    // The only function of -Q1 moves too: the device follows with its part and panel item (#1077).
-    let whole = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q6" }));
-    let whole = retag_step(&p, &whole, "update_symbol", json!({ "page": page_of(&whole, aux), "id": aux, "tag": "-Q6" }));
-    assert_eq!((part_numbers(&whole, "-Q6"), part_numbers(&whole, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
-    assert_eq!(panel_tags(&whole), ["-Q6"]);
-    assert_eq!(bom_devices(&whole, "5SY6316"), "-Q6");
+    // The main function, now the only function of -Q1, moves to a free tag: the device is renamed and keeps its id,
+    // part, panel item and bill of materials line (#1077).
+    let q1 = prj.device_id("-Q1").unwrap();
+    let renamed = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, main), "id": main, "tag": "-Q6" }));
+    assert_eq!((renamed.device_id("-Q6"), renamed.device_id("-Q1"), tag_of(&renamed, main)), (Some(q1), None, "-Q6"));
+    assert_eq!(part_numbers(&renamed, "-Q6"), ["5SY6316"]);
+    assert_eq!(panel_tags(&renamed), ["-Q6"]);
+    assert_eq!(bom_devices(&renamed, "5SY6316"), "-Q6");
+    assert!(!renamed.devices.contains_key("-Q1"));
+    // Both functions move to -Q7 one after the other: the main function takes the part and panel item to a new device,
+    // the contact joins it and -Q1, left without a function, is deleted.
+    let whole = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q7" }));
+    let whole = retag_step(&p, &whole, "update_symbol", json!({ "page": page_of(&whole, aux), "id": aux, "tag": "-Q7" }));
+    assert_eq!((part_numbers(&whole, "-Q7"), part_numbers(&whole, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&whole), ["-Q7"]);
+    assert_eq!(bom_devices(&whole, "5SY6316"), "-Q7");
     assert!(!whole.devices.contains_key("-Q1"));
 }
 
