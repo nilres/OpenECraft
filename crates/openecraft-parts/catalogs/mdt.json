@@ -4,6 +4,7 @@
     "name": "MDT",
     "manufacturer": "MDT",
     "version": "2026.3",
+    "licence": "Compiled by the OpenECraft contributors from public data of MDT",
     "description": "KNX switch actuators, IP interface, IP router and KNX power supply, KNX push buttons Plus and Smart 55, glass push button II Smart and room temperature controller Smart 55 for flush mounting. Curated from public data sheets; check against the manufacturer data before ordering.",
     "links": [
       {

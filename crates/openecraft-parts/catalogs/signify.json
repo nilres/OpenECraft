@@ -4,6 +4,7 @@
     "name": "Signify (Philips)",
     "manufacturer": "Signify",
     "version": "2026.1",
+    "licence": "Compiled by the OpenECraft contributors from public data of Signify",
     "description": "Philips CoreLine LED luminaires: the recessed downlight DN140B, the recessed panel RC132V, the waterproof batten WT120C and the wall-mounted light WL120V. Curated from the manufacturer's public data sheets; check against the manufacturer data before ordering. Mounting heights are usual installation heights, not product data."
   },
   "parts": [

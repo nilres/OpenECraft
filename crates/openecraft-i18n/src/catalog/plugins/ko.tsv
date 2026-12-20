@@ -157,7 +157,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	전선의 속성을 변경합니다
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	외함의 시스템, 크기 및 구성 요소(받침대, 결합된 측면, 글랜드 플레이트)를 변경합니다. 앵커가 있는 항목이 따라갑니다
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	확인됨으로 승인된 메시지만 검사: 여전히 발견되는 메시지는 남고 나머지는 해결됨으로 나열됩니다
-Check scheme for this run only: a check scheme file, or its JSON	이번 실행에만 쓰는 검사 스키마: 검사 스키마 파일 또는 그 JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	이번 실행에만 쓰는 검사 스키마: 프로젝트의 스키마(이름 또는 ID), 검사 스키마 파일 또는 그 JSON
 Check the entire project whatever the scope says	범위와 관계없이 전체 프로젝트 검사
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	패널 레이아웃을 검사합니다(충돌, 이격 거리(장착, 환기, EMC), 서비스 공간, 바닥으로부터의 높이, 충돌 클래스, 온도 및 제조 가능성)
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	프로젝트(오류, 경고, 힌트) 또는 그 일부를 검사합니다: 페이지, 구조 노드, 장치 또는 개체
@@ -1451,6 +1451,7 @@ The plugin program failed: {}	플러그인 프로그램이 실패했습니다: {
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	방 평면도에서 중심선의 점(x, z, mm), 시작점부터 출구까지; 없으면: 방 중앙에서 도어까지
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	전위가 극을 통과합니다(1에서 2, 3에서 4, N에서 N'): 그 뒤의 전선은 색상과 단면적을 이어받습니다. 지정하지 않으면 기능 템플릿을 따릅니다
 The program as Structured Text	구조화 텍스트로 작성한 프로그램
+The project has no check scheme {}, and it cannot be read as a file: {}	프로젝트에 검사 스키마 {}이(가) 없고 파일로도 읽을 수 없습니다: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	프로젝트에 문자 코드가 없습니다. 스키마를 선택하거나 클래스의 코드를 설정하십시오
 The reference drawing {} has no layer {}	참조 도면 {}에 레이어 {}이(가) 없습니다
 The reference point of the plot has no latitude and longitude: give both	부지의 기준점에 위도와 경도가 없습니다: 둘 다 지정하세요

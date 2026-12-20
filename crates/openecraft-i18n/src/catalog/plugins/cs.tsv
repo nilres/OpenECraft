@@ -160,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Změní vlastnosti vodiče
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Změní systém, velikost a komponenty skříně (sokl, strany spojené do řady, přírubová deska); ukotvené prvky se přizpůsobí
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Zkontrolovat jen hlášení přijatá jako zkontrolovaná: ta stále nalezená zůstanou, ostatní jsou uvedena jako vyřešená
-Check scheme for this run only: a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: soubor schématu kontroly nebo jeho JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: schéma projektu podle názvu nebo ID, soubor schématu kontroly nebo jeho JSON
 Check the entire project whatever the scope says	Zkontrolovat celý projekt bez ohledu na rozsah
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Zkontroluje rozvržení rozváděče: kolize, odstupy (montážní, větrací, EMC), servisní prostor, výšky nad podlahou, třídy kolizí, teploty a vyrobitelnost
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Zkontroluje projekt (chyby, upozornění, tipy) nebo jeho část: stránky, uzel struktury, zařízení nebo objekty
@@ -1056,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je n
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
 Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
@@ -1464,6 +1465,7 @@ The plugin program failed: {}	Program pluginu selhal: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
+The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu

@@ -160,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Muuttaa johdon ominaisuuksia
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Muuttaa kotelon järjestelmää, kokoa ja komponentteja (sokkeli, rivitetyt sivut, läpivientilevy); ankkuroidut kohteet seuraavat
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Tarkista vain tarkistetuiksi hyväksytyt ilmoitukset: yhä löytyvät jäävät, muut luetellaan ratkaistuina
-Check scheme for this run only: a check scheme file, or its JSON	Tarkistusskeema vain tälle ajolle: tarkistusskeematiedosto tai sen JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Tarkistusskeema vain tälle ajolle: projektin skeema nimen tai ID:n mukaan, tarkistusskeematiedosto tai sen JSON
 Check the entire project whatever the scope says	Tarkista koko projekti rajauksesta riippumatta
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Tarkistaa kaappiasennuksen: törmäykset, etäisyydet (asennus, tuuletus, EMC), huoltotilan, korkeudet lattiasta, törmäysluokat, lämpötilat ja valmistettavuuden
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Tarkistaa projektin (virheet, varoitukset, vihjeet) tai sen osan: sivut, rakennesolmun, laitteen tai kohteet
@@ -1056,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Laajennus {}: nimi '{}' on 
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Laajennus {}: valintanauhan painike {} käynnistää komennon {}, jota laajennuksella ei ole
 Plugin {}: the symbol key '{}' must start with user: and be its own	Laajennus {}: symboliavaimen '{}' on alettava user: ja oltava oma
 Plugin {}: unknown event {}	Laajennus {}: tuntematon tapahtuma {}
+Plugin {}: unknown kind of change or object {}	Laajennus {}: tuntematon muutoksen tai objektin laji {}
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat
 Points in between: [[x, y], …]	Välipisteet: [[x, y], …]
@@ -1464,6 +1465,7 @@ The plugin program failed: {}	Laajennusohjelma epäonnistui: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Sen keskilinjan pisteet tilan pohjapiirroksessa (x, z mm:nä), alusta uloskäynnille; ilman: tilan keskeltä sen ovelle
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentiaali jatkuu napojen läpi (1 ja 2, 3 ja 4, N ja N'): niiden jälkeiset johdot saavat sen värin ja poikkipinta-alan; ilman arvoa kuten toimintomallissa
 The program as Structured Text	Ohjelma rakenteisena tekstinä
+The project has no check scheme {}, and it cannot be read as a file: {}	Projektissa ei ole tarkistusskeemaa {}, eikä sitä voi lukea tiedostona: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
