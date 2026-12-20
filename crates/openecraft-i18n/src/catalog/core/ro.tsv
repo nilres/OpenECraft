@@ -521,6 +521,7 @@ Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu poate conține spații sau separatorii ; | , :
+Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
@@ -2075,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identificatorul de structură {} conține semnul {} al unui aspect de pagină: denumirile de pagină care îl conțin sunt ambigue
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identificatorul de structură {} nu trebuie să conțină caracterul rezervat {}
 Structure identifiers	Identificatori de structură
 Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton

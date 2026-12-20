@@ -521,6 +521,7 @@ Device list	Lista dispositivi
 Device marker	Targhetta dispositivo
 Device model {}: the symbols or the paths are missing	Modello di dispositivo {}: mancano i simboli o i percorsi
 Device tag {} must not contain blanks or the separators ; | , :	La sigla {} non deve contenere spazi né i separatori ; | , :
+Device tag {} must not contain the reserved character {}	La sigla {} non deve contenere il carattere riservato {}
 Device tag {} must start with -, =, + or #	La sigla {} deve iniziare con -, =, + o #
 Device {} already exists	Il dispositivo {} esiste già
 Device {} does not exist	Il dispositivo {} non esiste
@@ -2075,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	L'identificatore di struttura {} contiene il segno {} di un aspetto di pagina: le designazioni di pagina che lo usano sono ambigue
 Structure identifier {} is not defined in the structure management	L'identificatore di struttura {} non è definito nella gestione strutture
 Structure identifier {} must not contain blanks or the signs = + - & # / :	L'identificatore di struttura {} non deve contenere spazi né i segni = + - & # / :
+Structure identifier {} must not contain the reserved character {}	L'identificatore di struttura {} non deve contenere il carattere riservato {}
 Structure identifiers	Identificatori di struttura
 Structure overview	Panoramica strutture
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Sottoclassi dell'edizione 2009: -KF1 relè, -QA1 contattore, -SF1 pulsante

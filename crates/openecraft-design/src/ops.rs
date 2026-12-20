@@ -1588,8 +1588,9 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
 }
 
 /// A device tag starts with its prefix (`-K1`, or with its structure `=A1+CAB1-K1`)
-/// and holds no blanks, list separators or `:` (which separates the pin of a connection point,
-/// [`crate::model::device_ref::point_tag`]); the message says what is wrong.
+/// and holds no blanks, list separators, `:` (which separates the pin of a connection point,
+/// [`crate::model::device_ref::point_tag`]) or reserved characters ([`crate::structure::RESERVED`]);
+/// the message says what is wrong.
 pub fn check_tag(tag: &str) -> Result<(), String> {
     if tag.trim().is_empty() {
         return Err(openecraft_i18n::tr("A device tag must not be empty").to_string());
@@ -1599,6 +1600,9 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
     }
     if tag.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | '|' | ',' | ':')) {
         return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain blanks or the separators ; | , :", tag));
+    }
+    if let Some(c) = crate::structure::reserved_in(tag) {
+        return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c));
     }
     Ok(())
 }

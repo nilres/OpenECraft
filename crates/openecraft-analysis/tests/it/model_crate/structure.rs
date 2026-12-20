@@ -187,6 +187,38 @@ fn identifiers_keep_no_blanks_or_separators() {
     assert_eq!(check_identifier(Aspect::Location, "").unwrap(), "");
 }
 
+/// `\\` and `?` are reserved (EPLAN E-03-010): refused where identifiers, codes and tags
+/// are typed, listed where they were stored, but not in the program's own marks (`?12`).
+#[test]
+fn reserved_characters_occur_only_in_the_marks_of_the_program() {
+    for bad in ["CAB\\1", "CAB?"] {
+        assert!(check_identifier(Aspect::Location, bad).unwrap_err().contains("reserved"), "{bad}");
+        assert!(check_code(document(), bad).unwrap_err().contains("reserved"), "{bad}");
+        assert!(openecraft_core::ops::check_tag(&format!("-{bad}")).unwrap_err().contains("reserved"), "{bad}");
+    }
+    assert_eq!(reserved_in("=A1-K1"), None);
+
+    let mut prj = project();
+    assert!(problems(&prj).is_empty());
+    prj.pages[0].symbols[1].tag = "=A2+CAB1-K?1".into();
+    prj.pages[0].designation.insert("document".into(), "E\\S".into());
+    prj.pages.push(Page::new(9, "4", "", PageKind::Schematic));
+    prj.pages[1].location = "CAB?".into();
+    prj.pages[1].function = openecraft_core::model::structure_refs::missing_row_text(12);
+    let id = prj.new_id();
+    prj.pages[1].symbols.push(openecraft_core::model::SymbolInst { id, sym: "coil".into(), tag: "=?12-K2".into(), ..Default::default() });
+    let found = problems(&prj);
+    assert_eq!(
+        found,
+        [
+            "Structure identifier +CAB? must not contain the reserved character ?",
+            "Structure identifier &E\\S must not contain the reserved character \\",
+            "Device tag =A2+CAB1-K?1 must not contain the reserved character ?",
+        ],
+        "{found:?}"
+    );
+}
+
 fn document() -> &'static PageAspectKind {
     page_aspect("document").unwrap()
 }
