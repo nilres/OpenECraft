@@ -108,10 +108,10 @@ fn a_file_of_no_part_and_a_picture_in_the_part_file_are_errors() {
 
 #[test]
 fn parts_that_would_take_one_file_are_refused_and_reported() {
-    // `ACME.K1.mesh` would be written over the model of `ACME.K1` and read as it.
+    // `ACME.K1.MESH` would be written over the model of `ACME.K1` where case is ignored.
     let fs = MemoryFs::new();
     let dir = Path::new("/catalog");
-    assert!(write(&fs, dir, &[with_files(), part("ACME.K1.mesh")]).unwrap_err().contains("ACME.K1.mesh"));
+    assert!(write(&fs, dir, &[with_files(), part("ACME.K1.MESH")]).unwrap_err().contains("ACME.K1.MESH"));
     assert!(write(&fs, dir, &[part("ACME.K1"), part("ACME.K1")]).unwrap_err().contains("same file"));
     assert!(!fs.exists(&dir.join("parts/ACME/K1.json")), "nothing is written");
     // Put there by another program, the part file in the model's place is named.

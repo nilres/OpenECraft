@@ -154,7 +154,7 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
 /// folder writes them, the picture and the 3D model of each beside its file. The attachments
 /// of the folder's own files (`id` below `files/`) are left out of the part file: [`read`]
 /// finds them by their folder. Refuses parts that would take the same file, or a part whose file
-/// would have the name of a 3D model (`ACME.K1.mesh`), before it writes anything.
+/// would have the name of a 3D model (`ACME.K1.MESH`), before it writes anything.
 pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
     let put = |rel: &str, content: &[u8]| -> Result<(), String> {
         let path = dir.join(rel);
@@ -163,15 +163,16 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
         }
         fs.write(&path, content).map_err(|e| e.to_string())
     };
-    // Every file the parts take, so that no part's file is written over another's.
+    // Every file the parts take, so that no part's file is written over another's, also where
+    // case is ignored (a number with a lower-case letter gets a hash in its name: `ACME.K1.MESH`).
     let mut taken: BTreeMap<String, &str> = BTreeMap::new();
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
-        if stem.ends_with(".mesh") {
+        if stem.to_lowercase().ends_with(".mesh") {
             return Err(format!("the file of the part '{}' would have the name of a 3D model ({stem}.json)", part.number));
         }
         for file in [format!("{stem}.json"), format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
-            if let Some(other) = taken.insert(file.clone(), &part.number) {
+            if let Some(other) = taken.insert(file.to_lowercase(), &part.number) {
                 return Err(format!("the parts '{other}' and '{}' would have the same file {file}", part.number));
             }
         }
