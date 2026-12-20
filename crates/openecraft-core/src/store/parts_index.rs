@@ -24,7 +24,7 @@ use crate::fsys::FileSystem;
 use crate::storage::library;
 use crate::storage::stamps::{self, Listed, Stamp};
 use openecraft_parts::api::{PartQuery, SearchResult};
-use openecraft_parts::{Part, TopGroup, TEXT_FIELDS};
+use openecraft_parts::{FunctionTemplate, Part, Shared, TopGroup, TEXT_FIELDS};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
 use std::path::Path;
@@ -57,8 +57,8 @@ impl Entry {
     }
 }
 
-/// What a part tree, its filter, the search, the update check of the data portal and the choice of
-/// accessories read of a part ([`openecraft_parts::PartFilter`]), beside its number: a parts folder shows its parts from it without reading their files.
+/// What a part tree, its filter, the search, the update check of the data portal, the choice of
+/// accessories and the insert center read of a part ([`openecraft_parts::PartFilter`]), beside its number: a parts folder shows its parts from it without reading their files.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Summary {
@@ -81,6 +81,11 @@ pub struct Summary {
     pub portal_id: String,
     /// The main parts an accessory fits ([`openecraft_parts::accessory::fits`]).
     pub fits: Vec<String>,
+    /// The function templates: whether the part is a device and its main function.
+    pub functions: Vec<FunctionTemplate>,
+    /// Of each EPLAN representation the key of its symbol and its PLC channel
+    /// ([`Part::has_eplan_representations`], the symbols of PLC cards).
+    pub representations: Vec<serde_json::Value>,
 }
 
 impl Summary {
@@ -102,6 +107,13 @@ impl Summary {
             revision: p.revision,
             portal_id: p.portal_id.clone(),
             fits: p.fits.clone(),
+            functions: p.functions.clone(),
+            representations: p
+                .eplan_variants
+                .iter()
+                .filter(|v| v["symbol"].is_object())
+                .map(|v| serde_json::json!({ "symbol": { "key": v["symbol"]["key"], "plc_channel": v["symbol"]["plc_channel"] } }))
+                .collect(),
         }
     }
 
@@ -124,6 +136,8 @@ impl Summary {
             revision: s.revision,
             portal_id: s.portal_id,
             fits: s.fits,
+            functions: s.functions,
+            eplan_variants: s.representations.into_iter().map(Shared::new).collect(),
             ..Default::default()
         };
         part.mounting_data.wall_mount = s.wall;

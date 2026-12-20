@@ -410,6 +410,10 @@ impl PartsFolders {
             },
             None => open(&fs, &dir),
         };
+        // The index the opening wrote goes to the disk (the browser's private file system).
+        if self.disk.writable() {
+            self.disk.hand_over();
+        }
         if !self.disk.writable() {
             self.trouble = Some("another tab holds the parts folder: changes of the parts in this tab are not kept".into());
         }

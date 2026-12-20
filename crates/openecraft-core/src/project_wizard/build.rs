@@ -364,7 +364,7 @@ fn cabinets(prj: &mut Project, db: &PartsDb, plan: &Plan) {
             crate::parts::ensure_in_project(prj, db, number);
             let r = R::from_points(p(k as f32 * cw, 0.0), p((k + 1) as f32 * cw, rows as f32 * ch));
             let Ok(id) = panel::fit::put(prj, db, ei, number, &Place::Slot(r), r.center()) else { continue };
-            let data = db.iter().find(|p| &p.number == number).and_then(cabinet::panel);
+            let data = db.get(number).and_then(cabinet::panel);
             match data {
                 Some(d) if d.role == PanelRole::Meter => {
                     set_class(prj, ei, id, METER_PANEL);

@@ -138,9 +138,10 @@ impl PartsDb {
     /// The parts as far as they are known without reading them: whole, or the summary of a part
     /// not read yet, which holds its number and the fields of [`Part::text_fields`], the supplier,
     /// the top group, the accessory flag, whether it is mounted on a wall or the floor, the
-    /// revision, the id on the data portal and the parts an accessory fits. Enough for a part
-    /// tree, its filter, the search, the update check and finding accessories; anything else
-    /// reads the part.
+    /// revision, the id on the data portal, the parts an accessory fits, the function templates
+    /// and the symbol key and PLC channel of each EPLAN representation. Enough for a part tree,
+    /// its filter, the search, the update check, finding accessories and the insert center;
+    /// anything else reads the part.
     pub fn summaries(&self) -> &[Part] {
         &self.parts
     }

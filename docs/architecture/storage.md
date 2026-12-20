@@ -595,7 +595,7 @@ active, `parts/default/` of the app's data first (a folder of the private file s
 start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
 value; *Reset* starts a new empty folder. A parts folder opens from its search index (`store::parts_index::open_in`
 over `parts/`, which also keeps a summary of each part: the fields of the tree, its filter, the search, the update
-check of the data portal and the choice of accessories) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
+check of the data portal, the choice of accessories and the insert center) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
 save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. Not
 built yet: the parts server in parts folders, the variants of 2.22.
 

@@ -279,6 +279,24 @@ fn deleting_the_index_of_a_parts_folder_rebuilds_it_and_a_search_returns_the_sam
     assert_eq!(queries(&db), first);
 }
 
+#[test]
+fn the_insert_center_reads_no_part_of_the_database() {
+    let memory = MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let dir = PathBuf::from("/data/parts/default");
+    let representation = serde_json::json!({ "symbol": { "key": "EMA.CARD", "name": "Card", "plc_channel": { "designation": "1" } } });
+    let card = Part { functions: vec![openecraft_parts::FunctionTemplate::default()], eplan_variants: vec![Shared::new(representation)], ..part("ACME.CARD") };
+    parts_folder::write(&*fs, &dir, &[card, part("ACME.K1")]).unwrap();
+    memory.advance(std::time::Duration::from_secs(1));
+    open(&fs, &dir);
+    memory.advance(std::time::Duration::from_secs(1));
+    let db = open(&fs, &dir);
+    let summary = &db.summaries()[0];
+    assert!(!summary.functions.is_empty() && summary.has_eplan_representations(), "a device with a PLC card's symbol, known from the index");
+    crate::insert_center::symbol_tree(&openecraft_core::model::Project::default(), &db, &crate::insert_center::InsertCenter::default());
+    assert!(db.numbers().all(|n| !db.is_read(n)));
+}
+
 /// The speed of opening a large parts folder (plan 3.10, PR 5): the bundled parts 70 times under
 /// numbers of their own, about 50,000 parts with their 3D models beside them, in the folder
 /// `OPENECRAFT_BENCH_DIR` (written on the first run). `OPENECRAFT_BENCH_MODE=whole` reads every
