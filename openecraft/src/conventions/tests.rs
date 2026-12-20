@@ -493,7 +493,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     // 1 foundations: the modules of `openecraft-base` (see `base_modules`), which cannot
     // refer to core at all; the compiler enforces that
     // 2 symbols
-    ("symbols", &["geom"]),
+    // the shipped symbols are read as the symbol files of a project (`symlib::to_def`, roadmap 3.32)
+    ("symbols", &["geom", "symlib"]),
     ("symlib", &["geom", "model", "symbols", "text"]),
     // 3 the project file format (data only)
     ("model", &["geom", "graphics", "objectid", "phases", "placements", "properties", "sort_key", "structure", "symbols", "symlib", "units", "uuid"]),
