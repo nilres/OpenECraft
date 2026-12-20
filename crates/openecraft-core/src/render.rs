@@ -1856,7 +1856,7 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     let dev = idx.devices.get(&s.tag)?;
     // A main function without a contact image of its own lists only its contacts.
     let contacts_only = !matches!(def.func, Func::Main { mirror: true });
-    let rows = contact_rows(prj, page_i, &s.tag, &references::aux_order(prj, &s.tag, &dev.auxs), contacts_only);
+    let rows = contact_rows(prj, page_i, &s.tag, &references::main_auxs(prj, &s.tag, dev), contacts_only);
     if rows.is_empty() {
         return None;
     }

@@ -154,12 +154,13 @@ pub fn move_to(prj: &mut Project, id: u64, page: usize, pos: P) -> Result<usize,
     let d = pos - s.pos;
     let function = prj.function_id(id).unwrap_or(id);
     // Within its page a symbol stays what it is.
-    let ty = if page == from { representation::symbol_type(prj, page, &s.sym) } else { representation::check_place(prj, function, page, &s.sym, id)? };
+    let ty = if page == from { representation::placed_type(prj, page, s) } else { representation::check_place(prj, function, page, &s.sym, id)? };
     if page != from && !s.is_placement() && !ty.main_allowed && main_candidates(prj, &s.tag) == [id] {
         return Err(tr_fmt!("{}: the function itself cannot be drawn on overview page {}; place it there with place_function", s.tag, prj.pages[page].name));
     }
-    // A multi-line symbol is a placement on an overview page only.
-    if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) {
+    // A multi-line symbol is a placement on an overview page, or a pair cross-reference on a page the evaluation reads.
+    let pair = || drawn(prj, function).is_ok_and(|(at, f, _)| placements::can_be_pair(prj, page, s, at, f));
+    if page != from && s.is_placement() && !can_be_placement(prj, page, &s.sym) && !pair() {
         return Err(placements::no_placement(&s.tag));
     }
     released(prj, [from, page])?;

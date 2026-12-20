@@ -94,6 +94,16 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   veröffentlichen und laden. Jeder, der Artikel lesen darf, liest sie; sie zu ändern
   braucht das Recht, Kataloge für den ganzen Server zu bearbeiten (Bearbeiter,
   Administratoren).
+- EDZ-Uploads: Wer Artikel bearbeiten darf, lädt Archive des EPLAN Data Portal von je bis
+  zu 10 GB in *Verwaltung › Artikel importieren › EDZ-Dateien hochladen* hoch
+  (`POST /api/v1/uploads?name=`, `GET` listet die Uploads mit ihrem Zustand). Der Server
+  schreibt jede Datei beim Empfang in den Ordner `<data>.uploads` und importiert sie
+  nacheinander im Hintergrund mit dem Kommandozeilenprogramm (`--importer`, standardmäßig
+  `openecraft-cli` neben dem Server; ohne es kann nichts hochgeladen werden) und den
+  Rechten des Benutzers, der sie hochgeladen hat. `--master-data <Ordner>` gibt dem Import
+  einen Ordner mit Exporten von EPLAN-Symbolbibliotheken (.esl) für die Symbole, die die
+  Makros nur nennen; der Server liefert keine solchen Daten mit. `--max-upload-gb` ändert
+  die Grenze; ein Reverse Proxy vor dem Server muss Anfragen dieser Größe durchlassen.
 - Benutzer: Leser führen Favoriten, Hersteller ändern die Artikel und Kataloge ihres
   eigenen Herstellers, Bearbeiter alle Artikel, Administratoren verwalten außerdem die
   Benutzer. Das `--token` (oder `OPENECRAFT_TOKEN`) ist das Administratortoken;

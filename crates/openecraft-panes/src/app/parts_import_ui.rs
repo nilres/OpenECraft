@@ -19,13 +19,15 @@ pub struct PartsImport {
     pub report: Report,
     /// The part whose facts are shown.
     pub selected: usize,
+    /// What the import took from the EPLAN master data folder.
+    pub found: openecraft_edz::master_data::Found,
 }
 
 impl PartsImport {
     pub fn new(report: Report) -> PartsImport {
         // The first part with a problem is what the user has to see.
         let selected = report.outcome.as_ref().ok().and_then(|parts| parts.iter().position(|p| !p.problems.is_empty())).unwrap_or(0);
-        PartsImport { report, selected }
+        PartsImport { report, selected, found: Default::default() }
     }
 }
 
@@ -36,6 +38,8 @@ pub enum Chosen {
     /// Show this part in the parts management.
     Show(String),
     ReportBug,
+    /// Choose the EPLAN master data folder, or (false) stop using one.
+    MasterData(bool),
     Close,
 }
 
@@ -120,7 +124,35 @@ pub fn part_facts(ui: &mut egui::Ui, part: &PartFacts, warning: Color32) {
     }
 }
 
-pub fn form(ui: &mut egui::Ui, import: &mut PartsImport) -> Chosen {
+/// The EPLAN master data folder (desktop): which one, what the import took from it and
+/// what it lacks.
+pub fn master_data(ui: &mut egui::Ui, folder: Option<&std::path::Path>, found: &openecraft_edz::master_data::Found, warning: Color32) -> Chosen {
+    let mut chosen = Chosen::Nothing;
+    ui.horizontal_wrapped(|ui| {
+        match folder {
+            Some(folder) => ui.label(tr_fmt!("EPLAN master data: {}", folder.display())),
+            None => ui.weak(tr("No EPLAN master data folder: symbols that macros only name stay unmapped.")),
+        }
+        .on_hover_text(tr("A folder of EPLAN symbol library exports (.esl, Master data › Symbols › Export); an import takes the definitions its macros lack from it"));
+        if ui.small_button(tr("Choose folder…")).clicked() {
+            chosen = Chosen::MasterData(true);
+        }
+        if folder.is_some() && ui.small_button(tr("Remove")).clicked() {
+            chosen = Chosen::MasterData(false);
+        }
+    });
+    if !found.definitions.is_empty() {
+        ui.label(tr_fmt!("{} symbol definitions taken from the EPLAN master data", found.definitions.len()));
+    }
+    if let Some(error) = &found.error {
+        ui.label(RichText::new(tr_fmt!("The EPLAN master data could not be read: {}", error)).color(warning));
+    } else if folder.is_some() && !found.missing.is_empty() {
+        ui.label(RichText::new(tr_fmt!("Not in the EPLAN master data: {}", found.missing.join(", "))).color(warning));
+    }
+    chosen
+}
+
+pub fn form(ui: &mut egui::Ui, import: &mut PartsImport, folder: Option<Option<&std::path::Path>>) -> Chosen {
     let dark = ui.visuals().dark_mode;
     let normal = ui.visuals().text_color();
     let warning = Level::Warning.color(dark, normal);
@@ -165,6 +197,13 @@ pub fn form(ui: &mut egui::Ui, import: &mut PartsImport) -> Chosen {
             }
         }
     }
+    if let Some(folder) = folder {
+        ui.add_space(4.0);
+        if let c @ Chosen::MasterData(_) = master_data(ui, folder, &import.found, warning) {
+            chosen = c;
+        }
+    }
+    let report = &import.report;
     if report.reportable() {
         ui.add_space(4.0);
         ui.weak(tr("A bug report takes along what the import knows about the file; the file itself is not sent."));

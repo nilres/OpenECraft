@@ -1397,3 +1397,35 @@ fn the_removal_text_does_not_promise_too_much() {
     assert!(web::SUBMIT_SCRIPT.contains("Signed-in users may ask for a part to be removed"));
     assert!(!web::SUBMIT_SCRIPT.contains("Anyone may ask"));
 }
+
+#[tokio::test]
+async fn edz_files_are_uploaded_to_disk_and_queued_by_those_who_may_import() {
+    // Without an importer nothing can be uploaded.
+    let (status, _) = call(&app(Some(TOKEN)), "GET", "/api/v1/uploads", Some(TOKEN), "").await;
+    assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
+    let dir = std::env::temp_dir().join(format!("openecraft-upload-route-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let max = openecraft_parts::api::MAX_BODY as u64 + 1000;
+    let config = crate::uploads::Config { dir: dir.clone(), importer: dir.join("no-importer"), master_data: None, max_bytes: max, server: "http://127.0.0.1:1".into() };
+    let app = router(state(Some(TOKEN)).with_uploads(crate::uploads::Uploads::new(config).unwrap()));
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", None, "7z").await;
+    assert_eq!(status, StatusCode::UNAUTHORIZED);
+    let reader = sign_up(&app, "reader", "Reader", "").await;
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=a.edz", Some(&reader), "7z").await;
+    assert_eq!(status, StatusCode::FORBIDDEN);
+    let (status, _) = call(&app, "POST", "/api/v1/uploads?name=parts.csv", Some(TOKEN), "7z").await;
+    assert_eq!(status, StatusCode::BAD_REQUEST);
+    let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=big.edz", Some(TOKEN), vec![0; max as usize + 1]).await;
+    assert_eq!(status, StatusCode::PAYLOAD_TOO_LARGE);
+    // Larger than other requests may be, within the limit of uploads.
+    let (status, _, _) = send(&app, "POST", "/api/v1/uploads?name=large.edz", Some(TOKEN), vec![0; max as usize]).await;
+    assert_eq!(status, StatusCode::OK);
+    let job: serde_json::Value = json(&app, "POST", "/api/v1/uploads?name=C%3A%5Cx%5CPilz.edz", Some(TOKEN), "7z-data").await;
+    assert_eq!((job["name"].as_str(), job["user"].as_str(), job["bytes"].as_u64()), (Some("Pilz.edz"), Some("admin"), Some(7)));
+    let list: serde_json::Value = json(&app, "GET", "/api/v1/uploads", Some(TOKEN), "").await;
+    assert_eq!(list["max_bytes"], max);
+    let jobs = list["jobs"].as_array().unwrap();
+    assert_eq!(jobs.len(), 3, "the refused one and the two taken");
+    assert_eq!((jobs[2]["name"].as_str(), jobs[2]["state"].as_str()), (Some("big.edz"), Some("failed")));
+    let _ = std::fs::remove_dir_all(dir);
+}

@@ -497,3 +497,17 @@ fn commit(h: &mut openecraft_core::history::History, prj: &Project) -> bool {
     let ops = openecraft_core::engine::diff(h.committed(), prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
     h.track_ops(prj, ops, "")
 }
+
+#[test]
+fn builtin_tree_has_the_paths_of_the_insert_center() {
+    // The symbol editor's *Copy built-in…* finds a symbol where the Insert center shows it.
+    let center = InsertCenter::default();
+    let heater = Entry::Symbol("heater".into());
+    let all = symbol_tree(&Project::default(), &no_parts(), &center);
+    let builtin = builtin_symbol_tree(&center);
+    assert_eq!(path_of(&builtin, &heater), path_of(&all, &heater));
+    assert!(path_of(&builtin, &heater).is_some_and(|p| p.iter().any(|s| s == "1.180.10")));
+    let center = InsertCenter { query: "heating".into(), ..Default::default() };
+    let found: Vec<Entry> = builtin_symbol_tree(&center).iter().flat_map(entries).collect();
+    assert!(found.contains(&heater) && found.iter().all(|e| matches!(e, Entry::Symbol(_))));
+}

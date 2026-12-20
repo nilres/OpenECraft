@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 전기실
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	블라인드는 창문의 0~1만큼 내려집니다
+A checkpoint needs a name	체크포인트에는 이름이 필요합니다
 A column of a view has only a header, a format and a width	보기의 열에는 머리글, 형식 및 너비만 있습니다
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
@@ -1076,6 +1077,8 @@ Mains frequency	전원 주파수
 Mains voltage	전원 전압
 Maintenance	유지보수
 Maintenance interval	유지보수 주기
+Make the drawing on page {} a further placement of the function on page {}	페이지 {}의 도면을 페이지 {} 기능의 추가 배치로 만들기
+Make the drawing on page {} a pair cross-reference of the function on page {}	페이지 {}의 도면을 페이지 {} 기능의 쌍 상호 참조로 만들기
 Manage project access	프로젝트 액세스 관리
 Manifold	매니폴드
 Manual	매뉴얼
@@ -1253,6 +1256,7 @@ No plugs	플러그 없음
 No reference drawing {} on the page	페이지에 참조 도면 {}이(가) 없습니다
 No report block at or below {}	{} 이하에 보고서 블록이 없습니다
 No revision style with the ID {}	ID가 {}인 개정 스타일이 없습니다
+No revision style {}	리비전 스타일 {} 없음
 No room has luminaires or asks for light	조명기구가 있거나 빛이 요구되는 방이 없습니다
 No routed wire, cable or tube {}	배선된 전선, 케이블 또는 튜브 {} 없음
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
@@ -1738,10 +1742,12 @@ Response time	응답 시간
 Results	결과
 Return / exhaust line	리턴 / 배기 라인
 Revision overview (changes)	개정 개요(변경 내용)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	이 내보내기에서 변경 사항을 표시하는 리비전 스타일(이름). 비어 있음: 기본 제공 스타일(기본값: 프로젝트의 선택)
 Revision table: author of the last revision (2: the one before …)	개정 표: 마지막 개정의 작성자(2: 그 이전 …)
 Revision table: date of the last revision (2: the one before …)	개정 표: 마지막 개정의 날짜(2: 그 이전 …)
 Revision table: description of the last revision (2: the one before …)	개정 표: 마지막 개정의 설명(2: 그 이전 …)
 Revision table: index of the last revision (2: the one before …)	개정 표: 마지막 개정의 색인(2: 그 이전 …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	이 내보내기에서 변경 사항을 표시하는 기준 리비전(이름). 비어 있음: 마지막으로 릴리스된 리비전(기본값: 프로젝트의 선택)
 Right door leaf	오른쪽 도어 날개
 Right door leaf (front view)	오른쪽 도어 날개(정면도)
 Right side panel	오른쪽 측면 패널
@@ -2730,6 +2736,8 @@ yellow	노랑
 {}: category {} needs a DCavg of at least 60 %	{0}: 카테고리 {1}에는 60 % 이상의 DCavg가 필요합니다
 {}: category {} needs measures against common cause failure	{0}: 카테고리 {1}에는 공통 원인 고장에 대한 대책이 필요합니다
 {}: compression method not supported	{}: 지원되지 않는 압축 방식입니다
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: 심볼의 연결 지점 {}이(가) 배선되어 있습니다. 배선이 없는 도면만 쌍 상호 참조가 될 수 있습니다
+{}: connection points {} used by {} functions (pages {})	{}: 연결 지점 {}이(가) {}개 기능에서 사용됨 (페이지 {})
 {}: core {} is not a core of the cable ({})	{}: 심선 {}은(는) 케이블({})의 심선이 아닙니다
 {}: core {} of flat cable {} lands on pin {}	{}: 심선 {} (리본 케이블 {})이(가) 핀 {}에 연결됩니다
 {}: core {} used for {} connections	{0}: 심선 {1}이(가) 연결 {2}개에 사용됨
@@ -2758,7 +2766,6 @@ yellow	노랑
 {}: jumper {} crosses an end plate or end bracket	{}: 점퍼 {}이(가) 엔드 플레이트 또는 엔드 브래킷을 가로지릅니다
 {}: jumper {} includes a PE terminal	{}: 점퍼 {}에 PE 단자가 포함되어 있습니다
 {}: jumper {} needs {} poles, the longest jumper part has {}	{0}: 점퍼 {1}에 {2}극이 필요하지만 가장 긴 점퍼 부품은 {3}극입니다
-{}: jumper {} on terminal {}, which is not placed	{0}: 배치되지 않은 단자 {2}의 점퍼 {1}
 {}: lets through {} A²s, cable {} withstands {} A²s	{0}: 통과 에너지 {1} A²s, 케이블 {2}의 허용치 {3} A²s
 {}: linked electrical device {} is not in the schematic	{0}: 연결된 전기 장치 {1}이(가) 회로도에 없습니다
 {}: linked fluid device is not in the schematic	{}: 연결된 유체 장치가 회로도에 없습니다
