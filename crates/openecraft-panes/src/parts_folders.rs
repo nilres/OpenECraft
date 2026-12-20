@@ -235,9 +235,11 @@ impl Write {
         let now: std::collections::HashSet<&str> = db.parts.iter().map(|p| p.number.as_str()).collect();
         let changed: Vec<openecraft_parts::Part> = db.parts.iter().filter(|p| base.get(p.number.as_str()) != Some(p)).cloned().collect();
         let removed: Vec<String> = self.base.parts.iter().filter(|p| !now.contains(p.number.as_str())).map(|p| p.number.clone()).collect();
+        // A failure not taken yet keeps its base, which is older: the next write takes the edits of both.
         let tell = |why: String, base: Option<PartsDb>| {
             if let Ok(mut told) = self.told.lock() {
-                *told = Some((why, base));
+                let older = told.take().and_then(|(_, older)| older);
+                *told = Some((why, older.or(base)));
             }
         };
         match parts_folder::update(&*self.fs, &self.dir, &db.parts, &changed, &removed) {
@@ -404,6 +406,8 @@ impl PartsFolders {
     /// The write of `db` into the active folder, if it changed since it was read or written
     /// last; called by every save. The caller runs it, then [`PartsFolders::written`].
     pub fn writer(&mut self, db: &PartsDb) -> Option<Write> {
+        // A write that failed since gives back the parts before it.
+        self.take_told();
         if self.state != State::Open || !self.disk.writable() || self.saved.as_ref() == Some(db) {
             return None;
         }
