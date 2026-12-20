@@ -2459,6 +2459,17 @@ pub enum NumberScheme {
 impl NumberScheme {
     pub const ALL: [NumberScheme; 4] = [NumberScheme::Sequential, NumberScheme::PageColumn, NumberScheme::Potential, NumberScheme::Format];
 
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberScheme::Sequential => "sequential",
+            NumberScheme::PageColumn => "page_column",
+            NumberScheme::Potential => "potential",
+            NumberScheme::Format => "format",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn title(self) -> &'static str {
         match self {
             NumberScheme::Sequential => tr("Sequential (1, 2, 3 …)"),
@@ -2483,6 +2494,15 @@ pub enum NumberPer {
 
 impl NumberPer {
     pub const ALL: [NumberPer; 2] = [NumberPer::Connection, NumberPer::Wire];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberPer::Connection => "connection",
+            NumberPer::Wire => "wire",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
 
     pub fn title(self) -> &'static str {
         match self {
@@ -2793,15 +2813,21 @@ impl ContactImagePlace {
     pub const ALL: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImagePlace::Symbol => "symbol",
             ContactImagePlace::PageBottom => "bottom",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImagePlace> {
-        Self::ALL.into_iter().find(|p| p.code() == code)
+        Self::ALL.into_iter().find(|p| p.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -2822,15 +2848,21 @@ impl ContactImageForm {
     pub const ALL: [ContactImageForm; 2] = [ContactImageForm::Mirror, ContactImageForm::Cross];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImageForm::Mirror => "mirror",
             ContactImageForm::Cross => "cross",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImageForm> {
-        Self::ALL.into_iter().find(|f| f.code() == code)
+        Self::ALL.into_iter().find(|f| f.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 

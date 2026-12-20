@@ -61,15 +61,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             STRIP,
             param("terminal", Kind::Str, tr_const!("Terminal designation, or the key of a terminal on a level set on its symbol (3@2)")),
             optional("id", Kind::Int, tr_const!("Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)")),
-            optional("level", Kind::Int, tr_const!("Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before; with id, or for a designation with levels on its symbols, it is the level of the symbol, on the block of its own designation")),
-            optional("jumper", Kind::Int, tr_const!("Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper")),
+            optional("level", Kind::Int, tr_const!("Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before; with id, or for a designation with levels on its symbols, it is the level of the symbol, on the block of its own designation")).range(1, 9),
+            optional("jumper", Kind::Int, tr_const!("Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper")).range(0, u32::MAX as i64),
         ],
         run: set_terminal,
     },
     CtxSpec {
         name: "set_jumper_kind",
         help: tr_const!("Sets how the terminals of a jumper are bridged"),
-        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")), param_values("kind", tr_const!("plug_in, saddle, wire or busbar"), &JumperKind::KEYS)],
+        params: &[STRIP, param("jumper", Kind::Int, tr_const!("Jumper number")).range(0, u32::MAX as i64), param_values("kind", tr_const!("plug_in, saddle, wire or busbar"), &JumperKind::KEYS)],
         run: set_jumper_kind,
     },
     CtxSpec {
@@ -77,7 +77,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Sets the spare terminals of a strip and whether its accessories are added automatically"),
         params: &[
             STRIP,
-            optional("spares", Kind::Int, tr_const!("Spare terminals at the end of the strip")),
+            optional("spares", Kind::Int, tr_const!("Spare terminals at the end of the strip")).range(0, strips::MAX_SPARES as i64),
             optional("automatic_accessories", Kind::Bool, tr_const!("End brackets and end plates from the tech data of the terminal parts")),
             optional("order", Kind::Str, tr_const!("Terminal designations in strip order, separated by commas")),
             optional("pe_rail", Kind::Bool, tr_const!("The PE terminals contact the mounting rail: connected with each other and with those of the other such strips of the board")),
