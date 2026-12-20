@@ -46,8 +46,11 @@ dossiers d'articles y déplace la base qu'une version antérieure conservait.
   aux contacts de l'appareil ; la vérification `accessories` signale un accessoire sur un
   appareil sans article auquel il convient ; l'implantation d'armoire et la vue 3D le
   dessinent à sa place avec ses propres bornes, et l'appareil devient plus large ou plus
-  profond. Ligne de commande / MCP :
-  `list_accessories`, `add_accessory` ; serveur d'articles :
+  profond. Un accessoire sans lequel l'article ne fonctionne pas est marqué *Requis* :
+  choisir l'article pour un appareil l'ajoute, sauf si le réglage
+  `project.skip_required_accessories` est activé, et la vérification
+  `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
+  `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
   colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
   `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
@@ -64,7 +67,11 @@ dossiers d'articles y déplace la base qu'une version antérieure conservait.
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et écrits comme liens.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
-  liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).
+  liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
+  comme inclus). Elle prend les articles des appareils dans le relevé des articles, une
+  ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
+  d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
+  lui-même par ses ensembles.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -144,6 +151,13 @@ pièce.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire).
+- **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
+  remplace son article principal, *Remplacer l'article…* à côté d'un article dans
+  l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue
+  passe du remplacement à l'ajout. Le nouvel article garde la place, la quantité et les
+  fonctions liées à l'ancien ; les désignations des points de connexion restent
+  (« Appliquer les désignations » prend celles du nouvel article). En ligne de commande /
+  MCP : `replace_part`.
 - Les modèles de fonction pilotent les **contacts de réserve** dans l'image de contacts,
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,

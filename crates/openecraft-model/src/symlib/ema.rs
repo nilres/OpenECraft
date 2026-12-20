@@ -142,7 +142,7 @@ pub fn part_refs(el: &Element) -> Vec<PartRef> {
                 return None;
             }
             let count = props.attribute(&format!("P20101_{n}")).and_then(|c| c.trim().parse::<u32>().ok()).filter(|c| *c > 0).unwrap_or(1);
-            Some((n, PartRef { number: number.to_string(), count, total: false }))
+            Some((n, PartRef { number: number.to_string(), count, total: false, ..Default::default() }))
         })
         .collect();
     refs.sort_by_key(|(n, _)| *n);

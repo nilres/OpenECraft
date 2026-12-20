@@ -240,6 +240,7 @@ Files	Tiedostot
 Fill level	Täyttöaste
 Filter	Suodatin
 Filter circuits…	Suodata virtapiirejä…
+Filter connections…	Suodata yhteyksiä…
 Filter devices…	Suodata laitteita…
 First fault current Id (A)	Ensimmäisen vian virta Id (A)
 Fit	Sovita
@@ -425,6 +426,7 @@ Never	Ei koskaan
 New group	Uusi ryhmä
 New installation	Uusi asennus
 New name	Uusi nimi
+New part number	Uusi osanumero
 Next	Seuraava
 Next inspection	Seuraava tarkastus
 Next page	Seuraava sivu
@@ -434,6 +436,8 @@ No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
+No connection {}	Ei yhteyttä {}
+No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
 No escape route {}	Ei poistumisreittiä {}
@@ -688,6 +692,7 @@ Required	Vaadittu
 Required illuminance	Vaadittu valaistusvoimakkuus
 Required uniformity	Vaadittu tasaisuus
 Reserve	Varaus
+Reset filter	Nollaa suodatin
 Resistor	Vastus
 Resolution	Erottelukyky
 Responsible for the content	Sisällöstä vastaa
@@ -792,6 +797,7 @@ Supply system	Syöttöverkko
 Swing frame	Kääntökehys
 Symbol	Symboli
 Symbol key	Symbolin avain
+Symbol: {}	Symboli: {}
 Symbolic address	Symbolinen osoite
 Symbols	Symbolit
 System	Järjestelmä

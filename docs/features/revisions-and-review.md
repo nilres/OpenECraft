@@ -55,7 +55,8 @@ project with a revision, a checkpoint or another project file: added / removed /
 (with the changed items), devices, parts, potentials, cables, harnesses, enclosures, terminal
 strips, plugs, PLC cards and settings sections. Selected differences are taken over. A project
 of an earlier version converts as it is opened: the baseline a release stored becomes the
-project of its revision, a baseline saved by hand a checkpoint.
+project of its revision, a baseline saved by hand a checkpoint. On the command line and in MCP
+the command `checkpoint` creates a checkpoint and, with `discard`, removes it.
 
 The commands `compare_projects` and `verify_incoming` (command line, MCP, the Plugins tab;
 the parameter `revision` names a revision or checkpoint, `baseline` is its former name) list

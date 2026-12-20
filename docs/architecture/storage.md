@@ -588,13 +588,14 @@ parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`).
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
 `build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
 whose content differs (`\r\n` of a checkout counts as `\n`), through a temporary file, and removes the part files,
-pictures and models of parts gone; `catalog.json`, `.cache/` and `files/` stay. `update` writes only the edits of a list since a base (the parts
-changed, the numbers removed), so parts another program added or changed meanwhile stay. The editor keeps its parts database
-in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one active, `parts/default/` of the
-app's data first (a folder of the private file system in the browser); the first start moves the database of the
-app's store there, checks that every part reads back as it was and leaves the stored value; *Reset* starts a new
-empty folder. Its saves use `update` from the parts it read or wrote last. Not built yet: the parts server in parts folders, the search index of a parts folder (the editor
-reads the whole folder at start), the variants of 2.22.
+pictures and models of parts gone; `catalog.json`, `.cache/` and `files/` stay. `update` writes only the edits of a
+list since a base (the parts changed, the numbers removed), so parts another program added or changed meanwhile stay.
+The editor keeps its parts database in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one
+active, `parts/default/` of the app's data first (a folder of the private file system in the browser); the first
+start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
+value; *Reset* starts a new empty folder. Its saves use `update` from the parts it read or wrote last. Not built yet:
+the parts server in parts folders, the search index of a parts folder (the editor reads the whole folder at start),
+the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

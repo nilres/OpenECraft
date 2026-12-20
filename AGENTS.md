@@ -33,6 +33,13 @@ documentation](docs/agents/docs.md), [website](docs/agents/website.md), [parts
 manager](docs/agents/parts-manager.md), [egui, wgpu and axum](docs/agents/dependency-apis.md),
 [packaging](docs/agents/packaging.md).
 
+## Documents
+
+[docs/README.md](docs/README.md#for-agents) says which documents to read for a task and which to skip. Keep these
+apart: today's code (`docs/architecture.md`, `docs/code-structure.md`), the target design the code is moving to
+(`docs/architecture/`, `docs/adr/`: mostly not built yet, check the code before assuming anything it names exists)
+and the plan (`docs/roadmap/`). `docs/archive/` holds finished plans: do not read it for current work.
+
 ## Where code goes
 
 - `docs/architecture.md` describes the crate graph, the layers inside `openecraft-core`

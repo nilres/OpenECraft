@@ -69,3 +69,20 @@ fn the_context_commands_of_the_area_are_typed() {
     let name = "preplanning";
     assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
 }
+
+#[test]
+fn a_planned_device_is_refined_into_an_existing_device_in_one_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let tag = prj.device_tags().into_iter().next().unwrap().to_string();
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "plan_device", json!({ "segment": "Plant", "tag": "-X1", "description": "Planned drive" }), true, &[]);
+    let mut prj = step(&p, &prj, "refine_planned_device", json!({ "segment": "Plant", "tag": "-X1", "device": tag }), true, &[]);
+    let d = prj.preplanning.segments[0].devices[0].clone();
+    assert_ne!(d.id, 0);
+    assert_eq!(Some(d.refined), prj.device_id(&tag));
+    let tree = run(&p, &mut prj, "preplanning", json!({})).unwrap();
+    assert_eq!(tree["segments"][0]["devices"][0]["refined"], tag.as_str());
+    assert_eq!(tree["segments"][0]["devices"][0]["state"], "engineered");
+    assert!(run(&p, &mut prj, "refine_planned_device", json!({ "segment": "Plant", "tag": "-X1", "device": "=NO-SUCH" })).is_err());
+}

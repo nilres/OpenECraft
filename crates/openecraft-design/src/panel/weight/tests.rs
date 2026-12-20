@@ -19,7 +19,7 @@ fn project() -> Project {
     for k in 1..=5u64 {
         let (tag, number) = (format!("-K{k}"), format!("P{k}"));
         prj.parts.push(part(&number, k as f32 * 0.5));
-        prj.devices.insert(tag.clone(), DeviceData { parts: vec![PartRef { number, count: 1, total: false }], ..Default::default() });
+        prj.devices.insert(tag.clone(), DeviceData { parts: vec![PartRef { number, count: 1, total: false, ..Default::default() }], ..Default::default() });
         items.push(device(k, &tag));
     }
     prj.layout.enclosures.push(Enclosure { part: "BODY".into(), items, ..Default::default() });
@@ -50,7 +50,7 @@ fn swapping_a_part_changes_the_total() {
 #[test]
 fn a_device_counts_once_with_all_its_parts_and_their_counts() {
     let mut prj = project();
-    prj.devices.get_mut("-K2").unwrap().parts.push(PartRef { number: "P1".into(), count: 3, total: false });
+    prj.devices.get_mut("-K2").unwrap().parts.push(PartRef { number: "P1".into(), count: 3, total: false, ..Default::default() });
     // A terminal of the device placed on its own is the same device.
     prj.layout.enclosures[0].items.push(PanelItem { terminal: "1".into(), ..device(6, "-K2") });
     assert_eq!(weight(&prj).mounted, 7.5 + 3.0 * 0.5);
@@ -62,7 +62,7 @@ fn parts_without_a_weight_count_as_nothing_and_are_listed() {
     prj.parts.push(part("LIGHT", 0.0));
     prj.devices.get_mut("-K3").unwrap().parts[0].number = "LIGHT".into();
     prj.devices.get_mut("-K4").unwrap().parts[0].number = "UNKNOWN".into();
-    prj.devices.get_mut("-K5").unwrap().parts.push(PartRef { number: "LIGHT".into(), count: 1, total: false });
+    prj.devices.get_mut("-K5").unwrap().parts.push(PartRef { number: "LIGHT".into(), count: 1, total: false, ..Default::default() });
     let w = weight(&prj);
     assert_eq!(w.mounted, 0.5 + 1.0 + 2.5);
     assert_eq!(w.without_weight, ["LIGHT", "UNKNOWN"]);
@@ -132,7 +132,7 @@ fn an_enclosure_without_a_part_is_listed() {
 fn a_part_an_item_stands_for_is_not_weighed_again_with_its_device() {
     let mut prj = project();
     prj.parts.push(part("PLATE", 6.0));
-    prj.devices.get_mut("-K1").unwrap().parts.push(PartRef { number: "PLATE".into(), count: 1, total: false });
+    prj.devices.get_mut("-K1").unwrap().parts.push(PartRef { number: "PLATE".into(), count: 1, total: false, ..Default::default() });
     prj.layout.enclosures[0].items.push(PanelItem { id: 20, kind: ItemKind::MountingPlate, tag: "-K1".into(), part: "PLATE".into(), w: 100.0, h: 100.0, ..Default::default() });
     assert_eq!(weight(&prj).mounted, 7.5 + 6.0);
 }

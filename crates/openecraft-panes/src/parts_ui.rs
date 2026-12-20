@@ -93,6 +93,17 @@ const SELECTOR: &str = "part_selection";
 
 struct SelectRequest {
     tag: String,
+    /// The assigned part the chosen one replaces; `None` adds it to the device.
+    replace: Option<String>,
+}
+
+/// The part chosen in the part selection: `number` for the device `tag`, in place of its part
+/// `replace` or beside its parts.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Choice {
+    pub tag: String,
+    pub number: String,
+    pub replace: Option<String>,
 }
 
 /// A destructive parts action waiting for its confirmation.
@@ -331,10 +342,21 @@ impl PartsUi {
         self.selected = Some(number.to_string());
     }
 
-    /// Opens the part selection dialog for a device.
+    /// Opens the part selection dialog for a device, to add a part to it.
     pub fn select_for(&mut self, tag: &str) {
-        self.select = Some(SelectRequest { tag: tag.to_string() });
+        self.select = Some(SelectRequest { tag: tag.to_string(), replace: None });
         self.sel_part = None;
+    }
+
+    /// Opens the part selection dialog for a device, to replace its part `old`.
+    pub fn replace_for(&mut self, tag: &str, old: &str) {
+        self.select = Some(SelectRequest { tag: tag.to_string(), replace: Some(old.to_string()) });
+        self.sel_part = None;
+    }
+
+    /// The assigned part the open part selection replaces, if it replaces one.
+    pub fn replacing(&self) -> Option<&str> {
+        self.select.as_ref().and_then(|r| r.replace.as_deref())
     }
 
     /// `index`: the search index of the project's parts, which the filter text of the
@@ -623,10 +645,19 @@ impl PartsUi {
         self.select.is_some()
     }
 
-    /// Part selection dialog for a device. Gives the device's tag and the part chosen to add to it.
-    pub fn selector(&mut self, ctx: &egui::Context, db: &PartsDb, prj: &Project) -> Option<(String, String)> {
+    /// Part selection dialog for a device: gives the part chosen to add to it or to replace one of its parts with.
+    #[allow(clippy::too_many_lines)]
+    pub fn selector(&mut self, ctx: &egui::Context, db: &PartsDb, prj: &Project) -> Option<Choice> {
         let req = self.select.as_ref()?;
         let tag = req.tag.clone();
+        let mut replace = req.replace.clone();
+        // The parts assigned to the device, each once: one of them can be replaced.
+        let mut assigned: Vec<&str> = Vec::new();
+        for r in prj.devices.get(&tag).map(|d| d.parts.as_slice()).unwrap_or_default() {
+            if !assigned.contains(&r.number.as_str()) {
+                assigned.push(&r.number);
+            }
+        }
         let mut open = true;
         let mut chosen: Option<String> = None;
         // Database parts plus parts that exist only in the project, by reference:
@@ -647,12 +678,34 @@ impl PartsUi {
         let max = vec2(screen.width() * 0.95, screen.height() * 0.9);
         window.open(&mut open).default_size([760.0, 480.0]).max_size(max).constrain(true).collapsible(false).show(ctx, |ui| {
             egui::Panel::top("sel_options").show(ui, |ui| {
-                ui.checkbox(&mut self.sel_matching, tr("Device selection"))
-                    .on_hover_text(tr("Only parts whose function template provides the device's main function"));
+                ui.horizontal_wrapped(|ui| {
+                    ui.checkbox(&mut self.sel_matching, tr("Device selection"))
+                        .on_hover_text(tr("Only parts whose function template provides the device's main function"));
+                    if !assigned.is_empty() || replace.is_some() {
+                        ui.separator();
+                        let mode = |r: &Option<String>| r.as_ref().map_or_else(|| tr("Add to the device's parts").to_string(), |n| tr_fmt!("Replace {}", n));
+                        egui::ComboBox::from_id_salt("sel_replace")
+                            .selected_text(mode(&replace))
+                            .show_ui(ui, |ui| {
+                                ui.selectable_value(&mut replace, None, mode(&None));
+                                for n in &assigned {
+                                    let n = Some(n.to_string());
+                                    let text = mode(&n);
+                                    ui.selectable_value(&mut replace, n, text);
+                                }
+                            })
+                            .response
+                            .on_hover_text(tr("Whether the chosen part is added to the device or replaces one of its parts"));
+                    }
+                });
             });
             egui::Panel::bottom("sel_buttons").show(ui, |ui| {
                 ui.horizontal(|ui| {
-                    if ui.add_enabled_ui(self.sel_part.is_some(), |ui| icons::text_button(ui, Icon::Check, tr("Add to device"))).inner.clicked() {
+                    let button = |ui: &mut egui::Ui| match &replace {
+                        Some(old) => icons::text_button(ui, Icon::ReplaceSymbol, &tr_fmt!("Replace {}", old)),
+                        None => icons::text_button(ui, Icon::Check, tr("Add to device")),
+                    };
+                    if ui.add_enabled_ui(self.sel_part.is_some(), button).inner.clicked() {
                         chosen = self.sel_part.clone();
                     }
                     if ui.button(tr("Cancel")).clicked() {
@@ -681,7 +734,10 @@ impl PartsUi {
                         match self.sel_part.as_ref().and_then(|n| all.iter().copied().find(|p| &p.number == n)) {
                             Some(p) => pe::part_summary(ui, p),
                             None => {
-                                ui.weak(tr("Select a part. Double click adds it to the device."));
+                                ui.weak(match &replace {
+                                    Some(old) => tr_fmt!("Select a part. Double click puts it in place of {}.", old),
+                                    None => tr("Select a part. Double click adds it to the device.").to_string(),
+                                });
                             }
                         }
                     });
@@ -690,8 +746,10 @@ impl PartsUi {
         });
         if !open || chosen.is_some() {
             self.select = None;
+        } else if let Some(req) = &mut self.select {
+            req.replace.clone_from(&replace);
         }
-        chosen.map(|number| (tag, number))
+        chosen.map(|number| Choice { tag, number, replace })
     }
 }
 

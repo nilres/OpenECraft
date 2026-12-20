@@ -1,6 +1,6 @@
+# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  電位 {}
   (built-in)	  (組み込み)
-# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(部屋と同じ)
 (choose a part)	(部品を選択)
 (choose)	(選択)
@@ -1043,7 +1043,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	他のシステムのファ�
 Fill	入力
 Filled	塗りつぶし
 Filled arrow	塗りつぶし矢印
-Filter connections…	接続をフィルター…
 Filter…	フィルター…
 Find	検索
 Find a command	コマンドを検索
@@ -2057,6 +2056,7 @@ Picture of	画像の元
 Pie of a circle: centre, start point and end point	おうぎ形：中心、始点、終点
 Pin to the top of the list	リストの先頭に固定
 Pin-out	ピン配置
+Pinned at the project's revision	プロジェクトのリビジョンに固定
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
 Pipe run {} mm – double-click or Enter to finish	配管ルート {} mm – ダブルクリックまたは Enter で終了
@@ -2313,8 +2313,10 @@ Reopen last project	前回のプロジェクトを再度開く
 Repair {} findings	検出事項 {} 件を修復
 Replace	置換
 Replace all	すべて置換
+Replace part…	部品を置換…
 Replace text	テキストを置換
 Replace with	置換後の文字列
+Replace {}	{} を置換
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	プロジェクトサーバーの版に置き換えられました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Replaced when the configurator generates again; switch off to keep the page	コンフィギュレーターで再生成すると置き換えられます。ページを保持するにはオフにしてください
 Replaced while you held no lock	ロックを持っていない間に置き換えられました
@@ -3009,6 +3011,7 @@ The project has no reference drawings	プロジェクトに参照図面はあり
 The project has no rooms	プロジェクトに部屋がありません
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後は、場所を指すメッセージはプロジェクトが再度チェックされるまで非表示になります。
+The project keeps its revision of this item: unpin it to take the source's	プロジェクトはこの項目のリビジョンを保持します：ソースのものを取り込むには固定を解除してください
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。

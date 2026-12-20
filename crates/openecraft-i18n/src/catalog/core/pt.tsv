@@ -135,6 +135,7 @@ Approvals	Homologações
 Approved by	Liberado por
 Areas filled with a colour of their own are filled in the colour of their line.	Áreas preenchidas com uma cor própria são preenchidas com a cor da sua linha.
 Arms {} and {}	Braços {} e {}
+Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
 Author of the last revision	Autor da última revisão
@@ -521,6 +522,7 @@ Device list	Lista de dispositivos
 Device marker	Marcador de dispositivo
 Device model {}: the symbols or the paths are missing	Modelo de dispositivo {}: faltam os símbolos ou os caminhos
 Device tag {} must not contain blanks or the separators ; | , :	A identificação {} não pode conter espaços nem os separadores ; | , :
+Device tag {} must not contain the reserved character {}	A identificação {} não pode conter o caractere reservado {}
 Device tag {} must start with -, =, + or #	A identificação {} deve começar com -, =, + ou #
 Device {} already exists	O dispositivo {} já existe
 Device {} does not exist	O dispositivo {} não existe
@@ -1291,8 +1293,6 @@ Nibbling	Roedura
 No blind is \"{}\": {}	Nenhuma persiana é \"{}\": {}
 No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
 No connection between {} and {}	Nenhuma conexão entre {} e {}
-No connection {}	Nenhuma conexão {}
-No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
 No document embedded - choose a file in the page properties	Nenhum documento incorporado - escolha um arquivo nas propriedades da página
 No free place for a cable gland on the faces the cable can leave through: make room or add a cable entry flange	Não há lugar livre para um prensa-cabo nas faces por onde o cabo pode sair: abra espaço ou adicione uma flange de entrada de cabos
@@ -1398,6 +1398,7 @@ Only {}	Somente {}
 Open	Aberto
 Open area	Área aberta
 Open connection point {} ({})	Ponto de conexão aberto {} ({})
+Open connection points of terminals on a jumper	Pontos de conexão abertos de bornes em um jumper
 OpenDocument file	Arquivo OpenDocument
 Operating hours	Horas de operação
 Operating range of the coil	Faixa de operação da bobina
@@ -1535,6 +1536,7 @@ Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
+Part {} contains itself: {}	A peça {} contém a si mesma: {}
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}
@@ -2075,6 +2077,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	O identificador de estrutura {} contém o sinal {} de um aspecto de página: as designações de página com ele são ambíguas
 Structure identifier {} is not defined in the structure management	O identificador de estrutura {} não está definido no gerenciamento de estruturas
 Structure identifier {} must not contain blanks or the signs = + - & # / :	O identificador de estrutura {} não pode conter espaços nem os sinais = + - & # / :
+Structure identifier {} must not contain the reserved character {}	O identificador de estrutura {} não pode conter o caractere reservado {}
 Structure identifiers	Identificadores de estrutura
 Structure overview	Visão geral da estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
@@ -2705,6 +2708,7 @@ yellow	amarelo
 {} has no door or window {}	{} não tem porta nem janela {}
 {} has no input or output {}	{} não tem nenhuma entrada ou saída {}
 {} has no input {}	{} não tem nenhuma entrada {}
+{} has no part {}	{} não tem a peça {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash numa cópia de um dos dois ramos, faça commit e mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase); configure o driver de mesclagem; ficar com uma versão manteria IDs usados duas vezes
@@ -2750,6 +2754,7 @@ yellow	amarelo
 {} is not on the same level as {}	{} não está no mesmo nível que {}
 {} is not placed in the plant layout	{} não está posicionado no layout da planta
 {} is on page {}, which is released: renaming it would change the page	{} está na página {}, que está liberada: renomeá-lo alteraria a página
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} está fixado na revisão do projeto: solte-o primeiro (pin_library_revision com unpin)
 {} is placed at the missing node {}	{} está posicionado no nó ausente {}
 {} is planned twice ({} and {})	{} está planejado duas vezes ({} e {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)

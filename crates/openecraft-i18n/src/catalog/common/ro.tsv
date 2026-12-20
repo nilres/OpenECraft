@@ -240,6 +240,7 @@ Files	Fișiere
 Fill level	Grad de umplere
 Filter	Filtru
 Filter circuits…	Filtrează circuitele…
+Filter connections…	Filtrare conexiuni…
 Filter devices…	Filtrare dispozitive…
 First fault current Id (A)	Curentul primului defect Id (A)
 Fit	Încadrare
@@ -425,6 +426,7 @@ Never	Niciodată
 New group	Grup nou
 New installation	Instalație nouă
 New name	Nume nou
+New part number	Număr de articol nou
 Next	Următorul
 Next inspection	Următoarea inspecție
 Next page	Pagina următoare
@@ -434,6 +436,8 @@ No cable {}	Niciun cablu {}
 No circuit {}	Niciun circuit {}
 No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
+No connection {}	Nicio conexiune {}
+No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
@@ -688,6 +692,7 @@ Required	Necesar
 Required illuminance	Iluminare necesară
 Required uniformity	Uniformitate necesară
 Reserve	Rezervă
+Reset filter	Resetare filtru
 Resistor	Rezistor
 Resolution	Rezoluție
 Responsible for the content	Responsabil pentru conținut
@@ -792,6 +797,7 @@ Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
 Symbol	Simbol
 Symbol key	Cheie simbol
+Symbol: {}	Simbol: {}
 Symbolic address	Adresă simbolică
 Symbols	Simboluri
 System	Sistem

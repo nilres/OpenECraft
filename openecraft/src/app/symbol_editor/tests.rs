@@ -345,3 +345,44 @@ fn a_copy_and_a_symbol_of_another_library_have_no_place_in_the_manual_order() {
     open_symbol(&mut app.session, 0, u).unwrap();
     assert!(app.session.prj.symbols[0].sort_key.is_empty());
 }
+
+#[test]
+fn editing_a_built_in_symbol_puts_its_copy_in_the_place_of_all_its_placements() {
+    let (ctx, mut app) = app_with_symbols();
+    let page = app.session.prj.pages[0].id;
+    app.session.edit(openecraft_core::engine::Origin::Editor, "place", |prj| {
+        for id in [901, 902] {
+            prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+        }
+    });
+    one_step(&mut app, "edit_builtin_symbol", |app| app.symbol_step(&ctx, Step::EditBuiltin { key: "heater".into(), name: "Heater 1 kW".into(), held: Default::default() }));
+    let key = app.symed.sel.clone().unwrap();
+    assert_eq!(app.session.prj.symbols.iter().find(|u| u.key == key).map(|u| (u.name.as_str(), u.based_on.as_str())), Some(("Heater 1 kW", "heater")));
+    let pg = app.session.prj.pages.iter().find(|p| p.id == page).unwrap();
+    assert!(pg.symbols.iter().filter(|s| [901, 902].contains(&s.id)).all(|s| s.sym == key));
+    assert_eq!(symlib::usage(&app.session.prj, "heater"), 0);
+    assert_eq!(app.symed.sel.as_deref(), Some(key.as_str()));
+    app.undo(1);
+    assert_eq!(symlib::usage(&app.session.prj, "heater"), 2);
+    assert!(app.session.prj.symbols.iter().all(|u| u.key != key));
+}
+
+#[test]
+fn a_name_another_symbol_has_is_refused() {
+    let (_, mut app) = app_with_symbols();
+    let mut other = app.session.prj.symbols[1].clone();
+    other.name = "Heater 1 kW".into();
+    open_symbol(&mut app.session, 1, other).unwrap();
+    app.session.commit(true);
+    let before = app.session.prj.clone();
+    let mut u = app.session.prj.symbols[0].clone();
+    u.name = " Heater 1 kW ".into();
+    assert!(open_symbol(&mut app.session, 0, u.clone()).is_err());
+    assert_eq!(app.session.prj, before);
+    // The name in another library, and a change that keeps the name, are taken.
+    u.library = "Other".into();
+    open_symbol(&mut app.session, 0, u).unwrap();
+    let mut same = app.session.prj.symbols[1].clone();
+    same.letter = "E".into();
+    open_symbol(&mut app.session, 1, same).unwrap();
+}

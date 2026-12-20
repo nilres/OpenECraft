@@ -43,8 +43,12 @@ die eine frühere Version hielt, dorthin.
   sitzt; seine Funktionen kommen zu den Kontakten des Betriebsmittels hinzu; die Prüfung
   `accessories` meldet ein Zubehör an einem Betriebsmittel ohne einen Artikel, zu dem es
   passt; der Schaltschrankaufbau und die 3D-Ansicht zeichnen es an seinem Platz mit
-  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Befehlszeile / MCP:
-  `list_accessories`, `add_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
+  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Zubehör, ohne das der
+  Artikel nicht arbeitet, ist als *Gefordert* markiert: Die Auswahl des Artikels für ein
+  Betriebsmittel fügt es hinzu, außer die Einstellung `project.skip_required_accessories`
+  ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
+  Befehlszeile / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
   CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
   `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
 - **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und
@@ -59,7 +63,11 @@ die eine frühere Version hielt, dorthin.
   von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
-  sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).
+  sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis
+  enthalten). Sie nimmt die Artikel der Betriebsmittel aus der Artikelaufstellung, eine Zeile
+  je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
+  einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
+  Baugruppen selbst enthält.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
@@ -139,6 +147,12 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).
+- **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
+  seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
+  Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
+  Hinzufügen. Der neue Artikel behält den Platz, die Menge und die an den alten
+  gebundenen Funktionen; die Anschlussbezeichnungen bleiben („Bezeichnungen übernehmen“
+  nimmt die des neuen Artikels). Auf der Kommandozeile / MCP: `replace_part`.
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).

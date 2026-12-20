@@ -46,6 +46,17 @@ fn a_file_not_laid_out_as_a_project_writes_it_is_an_error() {
 }
 
 #[test]
+fn a_file_with_the_line_ends_of_windows_is_written_as_a_project_writes_it() {
+    // A checkout by git with `core.autocrlf` (Git for Windows) writes `\r\n`.
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    let path = dir.join("parts/ACME/K1.json");
+    let text = String::from_utf8(fs.read(&path).unwrap()).unwrap();
+    assert!(text.contains('\n') && !text.contains('\r'));
+    fs.write(&path, text.replace('\n', "\r\n").as_bytes()).unwrap();
+    assert_eq!(check(&fs, dir), Vec::new());
+}
+
+#[test]
 fn the_findings_of_the_parts_name_their_files() {
     let (fs, dir) = folder(&[part("ACME.K1"), Part { licence: String::new(), ..part("ACME.K2") }]);
     let found = check(&fs, dir);
@@ -120,6 +131,46 @@ fn parts_that_would_take_one_file_are_refused_and_reported() {
     assert_eq!(checks(&fs, dir), vec![("parts/ACME/K1.mesh.json".into(), "clash")]);
 }
 
+#[test]
+fn the_parts_take_the_licence_of_the_catalog_and_a_catalog_that_does_not_read_is_named() {
+    let (fs, dir) = folder(&[Part { licence: String::new(), ..part("ACME.K1") }]);
+    fs.write(&dir.join(CATALOG), br#"{ "catalog": { "id": "acme", "licence": "Datasheets of ACME" } }"#).unwrap();
+    assert_eq!(check(&fs, dir), Vec::new());
+    fs.write(&dir.join(CATALOG), b"{ \"catalog\": ").unwrap();
+    assert_eq!(checks(&fs, dir), vec![(CATALOG.to_string(), "read"), ("parts/ACME/K1.json".into(), "part")]);
+}
+
+#[test]
+fn a_path_named_in_a_part_file_is_not_taken() {
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    // Put there by hand or by another program: write never names a file of the folder.
+    let secret = Attachment { id: "files/../../secret".into(), name: "secret".into(), kind: AttachmentKind::Other, size: 1 };
+    let named = Project { parts: vec![Part { attachments: vec![secret], ..part("ACME.K2") }], ..Default::default() };
+    let mut files = split(&named).unwrap();
+    library::extract(&mut files).unwrap();
+    fs.write(&dir.join("parts/ACME/K2.json"), &files[&format!("{}ACME/K2.json", library::part_dir())]).unwrap();
+    assert_eq!(checks(&fs, dir), vec![("parts/ACME/K2.json".into(), "beside")]);
+    assert!(read(&fs, dir).iter().all(|p| p.attachments.is_empty()));
+}
+
+#[test]
+fn a_file_of_the_folder_that_is_not_in_it_is_refused_on_write() {
+    // Left out of the part file, it would be lost.
+    let fs = MemoryFs::new();
+    let dir = Path::new("/catalog");
+    let sheet = Attachment { id: "files/ACME/K1/sheet.pdf".into(), name: "sheet.pdf".into(), kind: AttachmentKind::Datasheet, size: 5 };
+    let k1 = Part { attachments: vec![sheet], ..part("ACME.K1") };
+    assert!(write(&fs, dir, std::slice::from_ref(&k1)).unwrap_err().contains("files/ACME/K1/sheet.pdf"));
+    assert!(!fs.exists(&dir.join("parts/ACME/K1.json")), "nothing is written");
+    // Another part's folder is not this part's.
+    let k2 = Part { attachments: k1.attachments.clone(), ..part("ACME.K2") };
+    fs.create_dir_all(&dir.join("files/ACME/K1")).unwrap();
+    fs.write(&dir.join("files/ACME/K1/sheet.pdf"), b"%PDF-").unwrap();
+    assert!(write(&fs, dir, &[k2]).is_err());
+    write(&fs, dir, &[k1]).unwrap();
+    assert_eq!(read(&fs, dir)[0].attachments.len(), 1);
+}
+
 /// #1071: the bundled catalogs are parts folders that pass the gate, and their parts are the
 /// ones the project's reader of part files reads from them.
 #[test]
@@ -129,6 +180,10 @@ fn the_bundled_catalogs_are_parts_folders_that_pass() {
         let dir = root.join(id);
         let found = check(&crate::fsys::Native, &dir);
         assert!(found.is_empty(), "{id}: {found:?}");
+        // `bundled::load` and `build.rs` take the part files only: a picture, model or other file
+        // beside a bundled part would be lost until they read them too.
+        let beside = read(&crate::fsys::Native, &dir).into_iter().filter(|p| !p.picture.is_empty() || p.model_3d.is_some() || p.attachments.iter().any(|a| a.id.starts_with(FILES))).map(|p| p.number).collect::<Vec<_>>();
+        assert!(beside.is_empty(), "{id}: bundled::load does not read the files beside these parts yet: {beside:?}");
         let mut read: Vec<String> = walk_listed(&crate::fsys::Native, &dir.join(PARTS)).into_iter().filter_map(|(path, _)| library::read_part(&std::fs::read(path).unwrap())).map(|p| p.number).collect();
         let mut loaded: Vec<String> = openecraft_parts::bundled::load(id).unwrap().parts.into_iter().map(|p| p.number).collect();
         read.sort();

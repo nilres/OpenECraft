@@ -93,6 +93,14 @@ fn a_manufacturer_is_spelled_as_its_code_or_as_most_parts_of_the_set() {
 }
 
 #[test]
+fn a_finding_keeps_its_text_and_values_to_be_translated() {
+    let found = check_parts(&[good(), Part { width: -1.0, ..good() }]);
+    let texts: Vec<(&str, Vec<String>, String)> = found.into_iter().map(|(_, f)| (f.template, f.args, f.message)).collect();
+    assert_eq!(texts, vec![(WIDTH, vec!["-1".to_string()], "the width -1 is not plausible".to_string()), (TWICE, vec!["ACME.1".to_string()], "the part number 'ACME.1' is given twice".to_string())]);
+    assert!(texts.iter().all(|(text, ..)| TEXTS.contains(text)));
+}
+
+#[test]
 fn a_current_far_above_power_over_voltage_is_a_warning() {
     // #1071: the Modicon M251 with its inrush current as its current.
     let plc = Part { voltage: "20,4…28,8 V".into(), current: "50 A".into(), power: "32,6…40,4 W".into(), ..good() };

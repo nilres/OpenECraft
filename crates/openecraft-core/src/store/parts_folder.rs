@@ -13,6 +13,7 @@ use crate::storage::canonical::{written, Node};
 use crate::storage::{canonical, library, part_file, split};
 use openecraft_parts::portal::{Attachment, AttachmentKind};
 use openecraft_parts::quality::{check_parts, Finding};
+use openecraft_i18n::{tr_const, tr_fmt};
 use openecraft_parts::{base64, Mesh3d, Part, Shared};
 use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
@@ -28,6 +29,9 @@ pub const FILES: &str = "files";
 const PICTURE: &str = ".jpg";
 /// The 3D model of a part beside its part file: the [`Mesh3d`] written by [`canonical`].
 const MODEL: &str = ".mesh.json";
+
+/// The checks of the files of a parts folder, beside [`openecraft_parts::quality::CHECKS`].
+pub const CHECKS: &[&str] = &["read", "file_name", "canonical", "beside", "clash", "stray"];
 
 #[derive(Deserialize)]
 struct Head {
@@ -59,37 +63,46 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
     let mut others = listed(FILES);
     let part_files: Vec<String> = beside.keys().filter(|rel| rel.ends_with(".json") && !rel.ends_with(MODEL)).cloned().collect();
     let mut scan = Scan { files: Vec::new(), parts: Vec::new(), findings: Vec::new() };
-    let error = |file: &str, check, number: &str, message: String| FileFinding { file: file.into(), number: number.into(), finding: Finding::error(check, message) };
+    let error = |file: &str, check, number: &str, text, args| FileFinding { file: file.into(), number: number.into(), finding: Finding::error(check, text, args) };
     for rel in part_files {
         beside.remove(&rel);
         let bytes = match fs.read(&dir.join(&rel)) {
             Ok(bytes) => bytes,
             Err(e) => {
-                scan.findings.push(error(&rel, "read", "", format!("the file cannot be read: {e}")));
+                scan.findings.push(error(&rel, "read", "", tr_const!("the file cannot be read: {}"), vec![e.to_string()]));
                 continue;
             }
         };
         let Some(mut part) = library::read_part(&bytes) else {
-            scan.findings.push(error(&rel, "read", "", "the file holds no part".into()));
+            scan.findings.push(error(&rel, "read", "", tr_const!("the file holds no part"), Vec::new()));
             continue;
         };
         let number = part.number.clone();
         let expected = format!("{PARTS}/{}.json", part_file::stem(&number));
         if rel != expected {
-            scan.findings.push(error(&rel, "file_name", &number, format!("the file of the part '{number}' is {expected}")));
+            scan.findings.push(error(&rel, "file_name", &number, tr_const!("the file of the part '{}' is {}"), vec![number.clone(), expected]));
         }
-        if serde_json::from_slice::<Node>(&bytes).is_ok_and(|node| written(&node) != bytes) {
-            scan.findings.push(error(&rel, "canonical", &number, "the file is not written as a project writes it (one property per line)".into()));
+        // Line ends of Windows are those of a checkout by git with `core.autocrlf`, not of the writer.
+        let lf = unix_line_ends(&bytes);
+        if serde_json::from_slice::<Node>(&lf).is_ok_and(|node| written(&node) != lf) {
+            scan.findings.push(error(&rel, "canonical", &number, tr_const!("the file is not written as a project writes it (one property per line)"), Vec::new()));
         }
         if !part.picture.is_empty() || part.model_3d.is_some() {
-            scan.findings.push(error(&rel, "beside", &number, "the picture or the 3D model is in the part file: it belongs in a file beside it".into()));
+            scan.findings.push(error(&rel, "beside", &number, tr_const!("the picture or the 3D model is in the part file: it belongs in a file beside it"), Vec::new()));
+        }
+        // A part file names no path (plan 3.10, decision 5): an id below `files/` in it is not
+        // taken, so no reader opens a path a part file chose (`files/../..`).
+        let named = part.attachments.len();
+        part.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/")));
+        if part.attachments.len() != named {
+            scan.findings.push(error(&rel, "beside", &number, tr_const!("the part file names a file of the folder: the files of a part are found by its folder"), Vec::new()));
         }
         let stem = &rel[..rel.len() - ".json".len()];
         let picture = format!("{stem}{PICTURE}");
         if beside.remove(&picture).is_some() {
             match fs.read(&dir.join(&picture)) {
                 Ok(bytes) => part.picture = base64::encode(&bytes),
-                Err(e) => scan.findings.push(error(&picture, "read", &number, format!("the file cannot be read: {e}"))),
+                Err(e) => scan.findings.push(error(&picture, "read", &number, tr_const!("the file cannot be read: {}"), vec![e.to_string()])),
             }
         }
         let model = format!("{stem}{MODEL}");
@@ -97,13 +110,13 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
             match fs.read(&dir.join(&model)).map_err(|e| e.to_string()) {
                 // A part whose file name is that of a model (`ACME.K1.mesh` beside `ACME.K1`).
                 Ok(bytes) if library::read_part(&bytes).is_some() => {
-                    scan.findings.push(error(&model, "clash", &number, "the file holds a part but has the name of the 3D model of the part beside it".into()));
+                    scan.findings.push(error(&model, "clash", &number, tr_const!("the file holds a part but has the name of the 3D model of the part beside it"), Vec::new()));
                 }
                 Ok(bytes) => match serde_json::from_slice::<Mesh3d>(&bytes) {
                     Ok(mesh) => part.model_3d = Some(Shared::new(mesh)),
-                    Err(e) => scan.findings.push(error(&model, "read", &number, format!("the file is no 3D model: {e}"))),
+                    Err(e) => scan.findings.push(error(&model, "read", &number, tr_const!("the file is no 3D model: {}"), vec![e.to_string()])),
                 },
-                Err(e) => scan.findings.push(error(&model, "read", &number, format!("the file cannot be read: {e}"))),
+                Err(e) => scan.findings.push(error(&model, "read", &number, tr_const!("the file cannot be read: {}"), vec![e])),
             }
         }
         let folder = format!("{FILES}/{}/", &stem[PARTS.len() + 1..]);
@@ -119,10 +132,18 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
         scan.parts.push(part);
     }
     for rel in beside.into_keys().chain(others.into_keys()) {
-        scan.findings.push(error(&rel, "stray", "", "the file belongs to no part (a part file of the same name, or the folder of its files)".into()));
+        scan.findings.push(error(&rel, "stray", "", tr_const!("the file belongs to no part (a part file of the same name, or the folder of its files)"), Vec::new()));
     }
     // The licence of the catalog is the one of its parts that name none (plan 3.10, decision 7).
-    let licence = fs.read(&dir.join(CATALOG)).ok().and_then(|bytes| serde_json::from_slice::<Head>(&bytes).ok()).map(|head| head.catalog.licence).unwrap_or_default();
+    // A catalog.json that does not read is named, not taken as one without a licence.
+    let licence = match fs.read(&dir.join(CATALOG)).map(|bytes| serde_json::from_slice::<Head>(&bytes)) {
+        Ok(Ok(head)) => head.catalog.licence,
+        Ok(Err(e)) => {
+            scan.findings.push(error(CATALOG, "read", "", tr_const!("the catalog cannot be read: {}"), vec![e.to_string()]));
+            String::new()
+        }
+        Err(_) => String::new(),
+    };
     for part in scan.parts.iter_mut().filter(|part| part.licence.trim().is_empty()) {
         part.licence = licence.clone();
     }
@@ -150,13 +171,26 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     out
 }
 
+/// `bytes` with each `\r\n` as `\n`.
+fn unix_line_ends(bytes: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(bytes.len());
+    for (i, b) in bytes.iter().enumerate() {
+        if *b != b'\r' || bytes.get(i + 1) != Some(&b'\n') {
+            out.push(*b);
+        }
+    }
+    out
+}
+
 /// Writes `parts` as a parts folder below `dir`: the library files of the parts as a project
 /// folder writes them, the picture and the 3D model of each beside its file. The attachments
 /// of the folder's own files (`id` below `files/`) are left out of the part file: [`read`]
-/// finds them by their folder. Refuses parts that would take the same file, or a part whose file
-/// would have the name of a 3D model (`ACME.K1.MESH`), before it writes anything.
+/// finds them by their folder, so such a file has to be in the part's folder of `dir` already
+/// (written by the caller). Refuses parts that would take the same file, a part whose file
+/// would have the name of a 3D model (`ACME.K1.MESH`) and an attachment of the folder that is
+/// not in it, before it writes anything.
 pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
-    for (rel, content) in files(parts)? {
+    for (rel, content) in files_of(fs, dir, parts, true)?.0 {
         put(fs, dir, &rel, &content, false)?;
     }
     Ok(())
@@ -178,11 +212,10 @@ pub struct Synced {
 /// `catalog.json`, `.cache/`, the folders of the other files below `files/` and other files
 /// below `parts/` stay.
 pub fn sync(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<Synced, String> {
-    let wanted = files(parts)?;
+    let (wanted, _) = files_of(fs, dir, parts, true)?;
     let mut synced = Synced::default();
     for (rel, content) in &wanted {
-        let same = fs.read(&dir.join(rel)).is_ok_and(|old| old == *content || without_cr(&old) == *content);
-        if !same {
+        if !same(fs, &dir.join(rel), content) {
             put(fs, dir, rel, content, true)?;
             synced.written += 1;
         }
@@ -207,7 +240,7 @@ pub fn sync(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<Synced, S
 /// is no base64 is left out and named in [`Synced::skipped`].
 pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], removed: &[String]) -> Result<Synced, String> {
     taken(all)?;
-    let (wanted, skipped) = files_of(changed, false)?;
+    let (wanted, skipped) = files_of(fs, dir, changed, false)?;
     let mut removed_files = 0;
     let mut remove = |rel: String| -> Result<(), String> {
         let path = dir.join(&rel);
@@ -233,8 +266,7 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
     }
     let mut synced = Synced { removed: removed_files, skipped, ..Synced::default() };
     for (rel, content) in &wanted {
-        let same = fs.read(&dir.join(rel)).is_ok_and(|old| old == *content || without_cr(&old) == *content);
-        if !same {
+        if !same(fs, &dir.join(rel), content) {
             put(fs, dir, rel, content, true)?;
             synced.written += 1;
         }
@@ -242,14 +274,9 @@ pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], r
     Ok(synced)
 }
 
-fn without_cr(bytes: &[u8]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(bytes.len());
-    for (i, b) in bytes.iter().enumerate() {
-        if !(*b == b'\r' && bytes.get(i + 1) == Some(&b'\n')) {
-            out.push(*b);
-        }
-    }
-    out
+/// Whether the file `path` holds `content`, its line ends `\r\n` taken as `\n`.
+fn same(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> bool {
+    fs.read(path).is_ok_and(|old| old == content || unix_line_ends(&old) == content)
 }
 
 fn put(fs: &dyn FileSystem, dir: &Path, rel: &str, content: &[u8], atomic: bool) -> Result<(), String> {
@@ -260,11 +287,6 @@ fn put(fs: &dyn FileSystem, dir: &Path, rel: &str, content: &[u8], atomic: bool)
     if atomic { fs.write_atomic(&path, content) } else { fs.write(&path, content) }.map_err(|e| e.to_string())
 }
 
-/// The files of `parts` in a parts folder, by their path in it: part files, pictures and models.
-fn files(parts: &[Part]) -> Result<BTreeMap<String, Vec<u8>>, String> {
-    files_of(parts, true).map(|(files, _)| files)
-}
-
 /// Refuses parts that would take the same file, or a part whose file would have the name of a 3D
 /// model, so that no part's file is written over another's, also where case is ignored (a number
 /// with a lower-case letter gets a hash in its name: `ACME.K1.MESH`).
@@ -273,23 +295,34 @@ fn taken(parts: &[Part]) -> Result<(), String> {
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
         if stem.to_lowercase().ends_with(".mesh") {
-            return Err(format!("the file of the part '{}' would have the name of a 3D model ({stem}.json)", part.number));
+            return Err(tr_fmt!("the file of the part '{}' would have the name of a 3D model ({})", part.number, format!("{stem}.json")));
         }
         for file in [format!("{stem}.json"), format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
             if let Some(other) = taken.insert(file.to_lowercase(), &part.number) {
-                return Err(format!("the parts '{other}' and '{}' would have the same file {file}", part.number));
+                return Err(tr_fmt!("the parts '{}' and '{}' would have the same file {}", other, part.number, file));
             }
         }
     }
     Ok(())
 }
 
-/// [`files`]; a picture that is no base64 is an error when `strict`, else left out and the number
-/// of its part given back.
-fn files_of(parts: &[Part], strict: bool) -> Result<(crate::storage::Files, Vec<String>), String> {
+/// The files of `parts` in the parts folder `dir`, by their path in it: part files, pictures and
+/// models ([`write`] tells what it refuses). A picture that is no base64 is an error when
+/// `strict`, else left out and the number of its part given back.
+fn files_of(fs: &dyn FileSystem, dir: &Path, parts: &[Part], strict: bool) -> Result<(crate::storage::Files, Vec<String>), String> {
     taken(parts)?;
+    for part in parts {
+        // Left out of the part file, a file of the folder that is not in the part's folder would
+        // be lost: read finds the files of a part only there.
+        let folder = format!("{FILES}/{}/", part_file::stem(&part.number));
+        for a in part.attachments.iter().filter(|a| a.id.starts_with(&format!("{FILES}/"))) {
+            if !a.id.starts_with(&folder) || a.id.contains("..") || !fs.exists(&dir.join(&a.id)) {
+                return Err(tr_fmt!("the file {} of the part '{}' is not in its folder {} of the parts folder", a.id, part.number, folder));
+            }
+        }
+    }
     let mut skipped = Vec::new();
-    let mut out = BTreeMap::new();
+    let mut out = crate::storage::Files::new();
     let mut stored = Vec::with_capacity(parts.len());
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
@@ -298,7 +331,7 @@ fn files_of(parts: &[Part], strict: bool) -> Result<(crate::storage::Files, Vec<
                 Some(bytes) => {
                     out.insert(format!("{stem}{PICTURE}"), bytes);
                 }
-                None if strict => return Err(format!("the picture of the part '{}' is no base64", part.number)),
+                None if strict => return Err(tr_fmt!("the picture of the part '{}' is no base64", part.number)),
                 None => skipped.push(part.number.clone()),
             }
         }
