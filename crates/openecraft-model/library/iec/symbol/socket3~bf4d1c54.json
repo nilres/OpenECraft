@@ -1,0 +1,114 @@
+{
+  "id": "b5f162e0a3265af1c04b93a1032d0f1b",
+  "name": "Socket outlet three-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "socket3",
+  "item": {
+    "name": "Socket outlet three-phase",
+    "key": "socket3",
+    "library": "",
+    "letter": "X",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": 34, "y": 2},
+            {"x": 33.386665, "y": 6.658743},
+            {"x": 31.588457, "y": 11},
+            {"x": 28.72792, "y": 14.7279215},
+            {"x": 25, "y": 17.588459},
+            {"x": 20.658743, "y": 19.386665},
+            {"x": 15.999999, "y": 20},
+            {"x": 11.341257, "y": 19.386665},
+            {"x": 6.999999, "y": 17.588457},
+            {"x": 3.2720785, "y": 14.7279215},
+            {"x": 0.4115429, "y": 11.000001},
+            {"x": -1.3866653, "y": 6.6587443},
+            {"x": -2, "y": 1.9999985}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 32, "y": -4},
+          "b": {"x": 32, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 16, "y": -1.5},
+          "text": "3~",
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "L2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "L3"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 32, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "0e3db03e3652fdab3d34110d7cfa1cd4",
+  "name": "Emergency stop, mushroom head (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_estop",
+  "item": {
+    "name": "Emergency stop, mushroom head (NFPA)",
+    "key": "nfpa_estop",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3.1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3.1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.6, "y": -3.2},
+          "b": {"x": 0.6, "y": 3.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.6, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5.5, "y": 1.5},
+            {"x": -5.8882284, "y": 1.4488888},
+            {"x": -6.25, "y": 1.299038},
+            {"x": -6.5606604, "y": 1.0606601},
+            {"x": -6.799038, "y": 0.7500001},
+            {"x": -6.948889, "y": 0.3882287},
+            {"x": -7, "y": -1.3113416e-7},
+            {"x": -6.948889, "y": -0.3882286},
+            {"x": -6.799038, "y": -0.75},
+            {"x": -6.5606604, "y": -1.0606601},
+            {"x": -6.25, "y": -1.2990382},
+            {"x": -5.8882284, "y": -1.4488888},
+            {"x": -5.5, "y": -1.5}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5.5, "y": -1.5},
+          "b": {"x": -5.5, "y": 1.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "12"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "id": "b8bbf1fc705dfb3d20b221bf71a571a2",
+  "name": "Cylinder, double-acting",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_cylinder",
+  "item": {
+    "name": "Cylinder, double-acting",
+    "key": "fl_cylinder",
+    "library": "",
+    "letter": "MM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -6},
+            {"x": 20, "y": -6},
+            {"x": 20, "y": 0},
+            {"x": -4, "y": 0}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -6},
+          "b": {"x": 4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -3},
+          "b": {"x": 28, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 0},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid"
+  }
+}

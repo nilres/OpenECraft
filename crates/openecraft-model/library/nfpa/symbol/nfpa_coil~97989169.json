@@ -1,0 +1,59 @@
+{
+  "id": "356685dd1143456cb301c416dff065b2",
+  "name": "Relay coil (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_coil",
+  "item": {
+    "name": "Relay coil (NFPA)",
+    "key": "nfpa_coil",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 3,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}

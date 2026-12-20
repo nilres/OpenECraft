@@ -1,0 +1,75 @@
+{
+  "id": "7b022f41738a163a94c0346f68f16a1d",
+  "name": "Changeover contact",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co",
+  "item": {
+    "name": "Changeover contact",
+    "key": "co",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Changeover"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts"
+  }
+}

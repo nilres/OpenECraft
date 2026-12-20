@@ -1,0 +1,106 @@
+{
+  "id": "7027304d09f91051950bfc1185b49d18",
+  "name": "Photodiode",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "photodiode",
+  "item": {
+    "name": "Photodiode",
+    "key": "photodiode",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.8, "y": -1.5},
+            {"x": 1.8, "y": -1.5},
+            {"x": 0, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.8, "y": 1.5},
+          "b": {"x": 1.8, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -3},
+          "b": {"x": 2.4, "y": -1.6},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 2.2, "y": -1.4},
+            {"x": 2.7700002, "y": -2.567},
+            {"x": 3.43, "y": -1.8169999}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -1.4},
+          "b": {"x": 2.4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 2.2, "y": 0.2},
+            {"x": 2.7700002, "y": -0.96700007},
+            {"x": 3.43, "y": -0.21700007}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "K"
+      }
+    ],
+    "bridges": [],
+    "category": "semiconductors"
+  }
+}

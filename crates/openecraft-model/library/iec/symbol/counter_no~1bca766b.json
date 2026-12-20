@@ -1,0 +1,92 @@
+{
+  "id": "b14c00ecc80abf94e7c33c5d7c0668c2",
+  "name": "Counter contact NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "counter_no",
+  "item": {
+    "name": "Counter contact NO",
+    "key": "counter_no",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "No"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8, "y": -1.5},
+            {"x": -5, "y": -1.5},
+            {"x": -5, "y": 1.5},
+            {"x": -8, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -6.5, "y": -2.6},
+          "text": "n",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "No"
+  }
+}

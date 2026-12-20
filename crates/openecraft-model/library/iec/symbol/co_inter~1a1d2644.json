@@ -1,0 +1,103 @@
+{
+  "id": "f3358910e68ced1007c18b5b5976f2b2",
+  "name": "Intermediate switch, manually operated",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co_inter",
+  "item": {
+    "name": "Intermediate switch, manually operated",
+    "key": "co_inter",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 4},
+          "b": {"x": 4, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 4, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 4, "y": 4},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Changeover"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "id": "81faf42c1f31ca1d6cdcda16f1c8e843",
+  "name": "Fan 3-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "fan3",
+  "item": {
+    "name": "Fan 3-phase",
+    "key": "fan3",
+    "library": "",
+    "letter": "M",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 3.757359, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 0},
+          "b": {"x": 12.242641, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 8},
+          "r": 6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 6.8},
+          "text": "M",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 10.4},
+          "text": "3~",
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 6, "y": 14},
+            {"x": 10, "y": 14},
+            {"x": 10, "y": 18},
+            {"x": 6, "y": 18}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 16},
+          "b": {"x": 6.6, "y": 14.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 16},
+          "b": {"x": 9.4, "y": 17.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 16},
+          "r": 0.4,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 8},
+          "b": {"x": 14, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "PE"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "U"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "V"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "W"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Motor3"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "id": "4aecd0d06ff0c4f83aa0f12024385058",
+  "name": "Bell",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_bell",
+  "item": {
+    "name": "Bell",
+    "key": "inst_bell",
+    "library": "",
+    "letter": "P",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.6, "y": 1.9999998},
+            {"x": -2.5114071, "y": 1.3270705},
+            {"x": -2.2516658, "y": 0.70000005},
+            {"x": -1.8384777, "y": 0.16152263},
+            {"x": -1.2999997, "y": -0.25166607},
+            {"x": -0.67292935, "y": -0.51140714},
+            {"x": 3.100469e-8, "y": -0.5999999},
+            {"x": 0.6729294, "y": -0.51140714},
+            {"x": 1.2999997, "y": -0.25166607},
+            {"x": 1.8384774, "y": 0.16152215},
+            {"x": 2.2516658, "y": 0.6999996},
+            {"x": 2.511407, "y": 1.3270699},
+            {"x": 2.6, "y": 2.0000005}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.6, "y": 2},
+          "b": {"x": 2.6, "y": 2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

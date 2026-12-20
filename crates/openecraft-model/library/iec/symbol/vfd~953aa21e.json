@@ -1,0 +1,142 @@
+{
+  "id": "c7e1bc0bd847b6576d01aab2287928a1",
+  "name": "Frequency converter",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "vfd",
+  "item": {
+    "name": "Frequency converter",
+    "key": "vfd",
+    "library": "",
+    "letter": "T",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 27, "y": 0},
+            {"x": 27, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 12},
+          "b": {"x": 27, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4, "y": 3.5},
+          "text": "~",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 20, "y": 8.5},
+          "text": "~",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 12},
+          "b": {"x": 16, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "L2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "L3"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "PE"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "U"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "V"
+      },
+      {
+        "pos": {"x": 16, "y": 16},
+        "label": "W"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

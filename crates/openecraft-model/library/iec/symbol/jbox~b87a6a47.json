@@ -1,0 +1,96 @@
+{
+  "id": "8b418e54ce644c7d9dc295923c7df4c7",
+  "name": "Junction box with terminals",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "jbox",
+  "item": {
+    "name": "Junction box with terminals",
+    "key": "jbox",
+    "library": "",
+    "letter": "X",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -1},
+            {"x": 19, "y": -1},
+            {"x": 19, "y": 5},
+            {"x": -3, "y": 5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 2},
+          "r": 0.8,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 2},
+          "r": 0.8,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 16, "y": 2},
+          "r": 0.8,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

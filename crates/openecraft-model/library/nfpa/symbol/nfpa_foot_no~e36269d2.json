@@ -1,0 +1,92 @@
+{
+  "id": "752652155ebbd54b898a77e9df88ccb6",
+  "name": "Foot switch NO (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_foot_no",
+  "item": {
+    "name": "Foot switch NO (NFPA)",
+    "key": "nfpa_foot_no",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3.1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 2.5},
+          "r": 0.6,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3.1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.5, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -0.4},
+          "b": {"x": -4, "y": -0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -0.4},
+            {"x": -5.5, "y": -1.6},
+            {"x": -6, "y": 0.6},
+            {"x": -4.5, "y": 0.8}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}

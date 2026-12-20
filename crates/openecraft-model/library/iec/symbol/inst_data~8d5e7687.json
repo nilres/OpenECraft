@@ -1,0 +1,52 @@
+{
+  "id": "a08b6d28d81651b2c807ac68129bc6e7",
+  "name": "Data outlet",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_data",
+  "item": {
+    "name": "Data outlet",
+    "key": "inst_data",
+    "library": "",
+    "letter": "X",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.6, "y": -1},
+            {"x": 2.6, "y": -1},
+            {"x": 0, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

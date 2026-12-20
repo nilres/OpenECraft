@@ -1,0 +1,102 @@
+{
+  "id": "3da46fa0f9e3b122a1b5eb690800a624",
+  "name": "Relay coil with suppressor diode",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "coil_suppressor",
+  "item": {
+    "name": "Relay coil with suppressor diode",
+    "key": "coil_suppressor",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": -2},
+            {"x": -3, "y": -2},
+            {"x": -3, "y": 2},
+            {"x": -6, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4.5, "y": -0.7},
+            {"x": -3.7, "y": 0.7},
+            {"x": -5.3, "y": 0.7}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3.7, "y": -0.7},
+          "b": {"x": -5.3, "y": -0.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4.5, "y": -2},
+          "b": {"x": -4.5, "y": 2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "aa7b601f7275805f74c962ff82590d82",
+  "name": "Changeover switch, roller operated",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co_roller",
+  "item": {
+    "name": "Changeover switch, roller operated",
+    "key": "co_roller",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 1.5,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Sensor"
+  }
+}

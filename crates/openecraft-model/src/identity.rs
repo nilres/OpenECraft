@@ -153,8 +153,13 @@ impl Project {
     /// from the standard `general`, the kind and the key, as the library files of the first
     /// version named every item (`storage::library`).
     pub fn derived_library_id(kind: &str, key: &str) -> String {
+        Project::derived_standard_library_id("general", kind, key)
+    }
+
+    /// The ID derived from a standard, a kind and a key: that of a shipped symbol (roadmap 3.32).
+    pub fn derived_standard_library_id(standard: &str, kind: &str, key: &str) -> String {
         use sha2::{Digest, Sha256};
-        Sha256::digest(format!("general/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
+        Sha256::digest(format!("{standard}/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
     }
 
     /// The hidden ID of the library item `key` of `kind`: its own, or else the derived one.

@@ -1,0 +1,79 @@
+{
+  "id": "6d12364c90b196fbc1db4ac64255826f",
+  "name": "Thermal overload relay 1-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "ol1",
+  "item": {
+    "name": "Thermal overload relay 1-pole",
+    "key": "ol1",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2, "y": -2.5},
+            {"x": 2, "y": -2.5},
+            {"x": 2, "y": 2.5},
+            {"x": -2, "y": 2.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -2.5},
+            {"x": 0, "y": -1},
+            {"x": 1.2, "y": -1},
+            {"x": 1.2, "y": 1},
+            {"x": 0, "y": 1},
+            {"x": 0, "y": 2.5}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "Overload"
+  }
+}

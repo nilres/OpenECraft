@@ -1,0 +1,150 @@
+{
+  "id": "a68714d80f2073245371d030f430e86b",
+  "name": "Rectifier / inverter AC/DC, bidirectional",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "psu_bidir",
+  "item": {
+    "name": "Rectifier / inverter AC/DC, bidirectional",
+    "key": "psu_bidir",
+    "library": "",
+    "letter": "T",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 19, "y": 0},
+            {"x": 19, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 12},
+          "b": {"x": 19, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 1.5, "y": 3.5},
+          "text": "~",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 14.5, "y": 8.5},
+          "text": "=",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.8, "y": 10.8},
+          "b": {"x": 4.2, "y": 10.8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": 10.8},
+            {"x": 0.9, "y": 10.395},
+            {"x": 0.9, "y": 11.205}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 5, "y": 10.8},
+            {"x": 4.1, "y": 11.205},
+            {"x": 4.1, "y": 10.395}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "PE"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "L+"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "M"
+      }
+    ],
+    "bridges": [],
+    "category": "power",
+    "function_kind": "PowerSupply"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "83e43a3d4966953eb9f863b5de85f509",
+  "name": "Push button (installation)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_push",
+  "item": {
+    "name": "Push button (installation)",
+    "key": "inst_push",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.6},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 1.6,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 0.5,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

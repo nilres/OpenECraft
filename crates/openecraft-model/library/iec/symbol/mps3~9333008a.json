@@ -1,0 +1,186 @@
+{
+  "id": "e6bc5b70da36e6cfb1819dbb3f323c52",
+  "name": "Motor protection switch",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "mps3",
+  "item": {
+    "name": "Motor protection switch",
+    "key": "mps3",
+    "library": "",
+    "letter": "Q",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -2.7},
+          "b": {"x": 0.7, "y": -1.3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -1.3},
+          "b": {"x": 0.7, "y": -2.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 6, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.3, "y": -2.7},
+          "b": {"x": 8.7, "y": -1.3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.3, "y": -1.3},
+          "b": {"x": 8.7, "y": -2.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 14, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 15.3, "y": -2.7},
+          "b": {"x": 16.7, "y": -1.3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 15.3, "y": -1.3},
+          "b": {"x": 16.7, "y": -2.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": 15.1, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -13, "y": -1.5},
+            {"x": -5, "y": -1.5},
+            {"x": -5, "y": 1.5},
+            {"x": -13, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -9, "y": 0},
+          "text": "I>  θ>",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "6"
+      }
+    ],
+    "bridges": [],
+    "category": "protection"
+  }
+}

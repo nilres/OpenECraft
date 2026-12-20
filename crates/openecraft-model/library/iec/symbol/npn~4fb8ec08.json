@@ -1,0 +1,102 @@
+{
+  "id": "e582487d28a8fe76470388bd87f540ed",
+  "name": "Transistor NPN",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "npn",
+  "item": {
+    "name": "Transistor NPN",
+    "key": "npn",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 3.2,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 0},
+          "b": {"x": -1.2, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": -2},
+          "b": {"x": -1.2, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": -0.9},
+          "b": {"x": 0, "y": -2.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2.2},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": 0.9},
+          "b": {"x": 0, "y": 2.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": 2.2},
+            {"x": -1.181, "y": 1.664},
+            {"x": -0.45100003, "y": 0.98399997}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -4, "y": 0},
+        "label": "B"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "C"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "E"
+      }
+    ],
+    "bridges": [],
+    "category": "semiconductors"
+  }
+}

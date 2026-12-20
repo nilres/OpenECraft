@@ -1,0 +1,109 @@
+{
+  "id": "992f2aaa361254422b53db4dbf6d255a",
+  "name": "Cam switch NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "cam_nc",
+  "item": {
+    "name": "Cam switch NC",
+    "key": "cam_nc",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5.2712717, "y": 0.8603647},
+            {"x": -5.731186, "y": 1.2879927},
+            {"x": -6.3258605, "y": 1.4898574},
+            {"x": -6.951059, "y": 1.4305754},
+            {"x": -7.4971933, "y": 1.1205379},
+            {"x": -7.868538, "y": 0.6140881},
+            {"x": -8, "y": -1.3113416e-7},
+            {"x": -7.868538, "y": -0.6140887},
+            {"x": -7.497194, "y": -1.1205376},
+            {"x": -6.951059, "y": -1.4305754},
+            {"x": -6.3258605, "y": -1.4898574},
+            {"x": -5.7311864, "y": -1.2879928},
+            {"x": -5.271272, "y": -0.86036485}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -5.2712717, "y": 0.8603647},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -5.2712717, "y": -0.8603647},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "12"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SensorNc"
+  }
+}

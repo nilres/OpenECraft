@@ -1,0 +1,67 @@
+{
+  "id": "61e324e40ddcb2102f94a4c90ab6bd4f",
+  "name": "Flow meter",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_flow_meter",
+  "item": {
+    "name": "Flow meter",
+    "key": "pid_flow_meter",
+    "library": "",
+    "letter": "BF",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Process",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": -8, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 4,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 0},
+          "text": "FQ",
+          "size": 2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "process"
+  }
+}

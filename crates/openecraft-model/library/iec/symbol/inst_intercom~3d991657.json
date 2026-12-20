@@ -1,0 +1,77 @@
+{
+  "id": "d8c645a8f39852f43d6fdc0946fa9182",
+  "name": "Door intercom",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_intercom",
+  "item": {
+    "name": "Door intercom",
+    "key": "inst_intercom",
+    "library": "",
+    "letter": "P",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.8, "y": -1.2},
+            {"x": 2.8, "y": -1.2},
+            {"x": 2.8, "y": 2.8},
+            {"x": -2.8, "y": 2.8}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.6, "y": 0.2},
+            {"x": -0.6, "y": 0.2},
+            {"x": -0.6, "y": 1.4},
+            {"x": -1.6, "y": 1.4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -0.6, "y": 0.2},
+            {"x": 1.2, "y": -0.6},
+            {"x": 1.2, "y": 2.2},
+            {"x": -0.6, "y": 1.4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

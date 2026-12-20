@@ -1,0 +1,94 @@
+{
+  "id": "7e96b663323e6eb42e55138b183fbbcd",
+  "name": "Push button NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "pb_no",
+  "item": {
+    "name": "Push button NO",
+    "key": "pb_no",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": -1.5},
+          "b": {"x": -6, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": -1.5},
+          "b": {"x": -5, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6, "y": 1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": -6, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches"
+  }
+}

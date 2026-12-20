@@ -1,0 +1,84 @@
+{
+  "id": "03b6021cd9093515859130b0fd6ae5df",
+  "name": "Zener diode",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "zener",
+  "item": {
+    "name": "Zener diode",
+    "key": "zener",
+    "library": "",
+    "letter": "R",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.8, "y": -1.5},
+            {"x": 1.8, "y": -1.5},
+            {"x": 0, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.8, "y": 2.2},
+          "b": {"x": -1.8, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.8, "y": 1.5},
+          "b": {"x": 1.8, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.8, "y": 1.5},
+          "b": {"x": 1.8, "y": 0.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "K"
+      }
+    ],
+    "bridges": [],
+    "category": "semiconductors"
+  }
+}

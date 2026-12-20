@@ -1,0 +1,125 @@
+{
+  "id": "fd31e7f3173d4511332ea3b664a5bf36",
+  "name": "Terminal with four connection points",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "term_4",
+  "item": {
+    "name": "Terminal with four connection points",
+    "key": "term_4",
+    "library": "",
+    "letter": "X",
+    "func": "Terminal",
+    "domain": "Electrical",
+    "default_label": "1",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": -4, "y": -4},
+          "b": {"x": -4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": -2},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 1,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 2},
+          "b": {"x": 4, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 2},
+          "b": {"x": -4, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 2},
+          "b": {"x": 4, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": -1.6, "y": 0},
+          "size": 2,
+          "anchor": "Right"
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 1.6, "y": 0},
+          "size": 2.2,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -4, "y": -4},
+        "label": ""
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": ""
+      },
+      {
+        "pos": {"x": -4, "y": 4},
+        "label": ""
+      },
+      {
+        "pos": {"x": 4, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [
+      [0, 1],
+      [2, 3],
+      [0, 2]
+    ],
+    "category": "terminals"
+  }
+}

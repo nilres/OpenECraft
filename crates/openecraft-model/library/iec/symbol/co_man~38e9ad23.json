@@ -1,0 +1,92 @@
+{
+  "id": "c4a2ed71accec8aeac9adf97c68ce476",
+  "name": "Changeover switch, manually operated",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "co_man",
+  "item": {
+    "name": "Changeover switch, manually operated",
+    "key": "co_man",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 4, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 4, "y": -4},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Changeover"
+  }
+}

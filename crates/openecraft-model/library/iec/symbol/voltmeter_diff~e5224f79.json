@@ -1,0 +1,76 @@
+{
+  "id": "c9983f3ecfdbdcb29f22cf6446e2636b",
+  "name": "Voltmeter, differential",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "voltmeter_diff",
+  "item": {
+    "name": "Voltmeter, differential",
+    "key": "voltmeter_diff",
+    "library": "",
+    "letter": "P",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 3,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": -0.8},
+          "text": "V",
+          "size": 2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 1.3},
+          "text": "ΔU",
+          "size": 1.1,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "measuring",
+    "function_kind": "Meter"
+  }
+}

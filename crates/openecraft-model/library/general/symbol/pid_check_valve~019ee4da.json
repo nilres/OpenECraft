@@ -1,0 +1,82 @@
+{
+  "id": "816d448031b18ed829d1561dd87a2573",
+  "name": "Check valve",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_check_valve",
+  "item": {
+    "name": "Check valve",
+    "key": "pid_check_valve",
+    "library": "",
+    "letter": "RM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Process",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": -8, "y": 0},
+          "b": {"x": -3, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 3, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2.5},
+            {"x": 3, "y": -2.5},
+            {"x": 3, "y": 2.5},
+            {"x": -3, "y": 2.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 2.5},
+          "b": {"x": 3, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1, "y": -1.6},
+            {"x": 3, "y": -2.5},
+            {"x": 2.2, "y": -0.6}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "process"
+  }
+}

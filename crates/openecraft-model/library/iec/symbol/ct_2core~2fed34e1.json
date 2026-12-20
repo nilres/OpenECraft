@@ -1,0 +1,132 @@
+{
+  "id": "44b368897ea9a7b96878dee2f2a0d952",
+  "name": "Current transformer, 2 cores",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "ct_2core",
+  "item": {
+    "name": "Current transformer, 2 cores",
+    "key": "ct_2core",
+    "library": "",
+    "letter": "T",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -16},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -5},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 5},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.2403474, "y": -7.170608},
+          "b": {"x": 4, "y": -12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -12},
+          "b": {"x": 8, "y": -12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.4253564, "y": -4.393661},
+          "b": {"x": 4, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -4},
+          "b": {"x": 8, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 2.4253564, "y": 4.393661},
+          "b": {"x": 4, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 4},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.2403474, "y": 7.170608},
+          "b": {"x": 4, "y": 12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 12},
+          "b": {"x": 8, "y": 12},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -16},
+        "label": "P1"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "P2"
+      },
+      {
+        "pos": {"x": 8, "y": -12},
+        "label": "1S1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "1S2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "2S1"
+      },
+      {
+        "pos": {"x": 8, "y": 12},
+        "label": "2S2"
+      }
+    ],
+    "bridges": [],
+    "category": "measuring",
+    "function_kind": "CurrentTransformer"
+  }
+}

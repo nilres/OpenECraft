@@ -1,0 +1,189 @@
+{
+  "id": "93c65de5195e556a78f703e743918996",
+  "name": "Transformer 3-phase, multiple taps",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "trafo3_taps",
+  "item": {
+    "name": "Transformer 3-phase, multiple taps",
+    "key": "trafo3_taps",
+    "library": "",
+    "letter": "T",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 8, "y": -3.5},
+          "r": 5,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 3.5},
+          "r": 5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4.5731764, "y": -7.141},
+          "b": {"x": 0, "y": -12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -12},
+          "b": {"x": 0, "y": -16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4.5731764, "y": 7.141},
+          "b": {"x": 0, "y": 12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -8.5},
+          "b": {"x": 8, "y": -12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -12},
+          "b": {"x": 8, "y": -16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 8.5},
+          "b": {"x": 8, "y": 12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 11.426824, "y": -7.141},
+          "b": {"x": 16, "y": -12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -12},
+          "b": {"x": 16, "y": -16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 11.426824, "y": 7.141},
+          "b": {"x": 16, "y": 12},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 12},
+          "b": {"x": 16, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 12.681646, "y": -5.255617},
+          "b": {"x": 20, "y": -8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 20, "y": -8},
+          "b": {"x": 24, "y": -8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 12.995666, "y": -3.7081528},
+          "b": {"x": 20, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 20, "y": -4},
+          "b": {"x": 24, "y": -4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -16},
+        "label": "1U"
+      },
+      {
+        "pos": {"x": 8, "y": -16},
+        "label": "1V"
+      },
+      {
+        "pos": {"x": 16, "y": -16},
+        "label": "1W"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "2U"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "2V"
+      },
+      {
+        "pos": {"x": 16, "y": 16},
+        "label": "2W"
+      },
+      {
+        "pos": {"x": 24, "y": -8},
+        "label": "1T1"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "1T2"
+      }
+    ],
+    "bridges": [],
+    "category": "power",
+    "function_kind": "Transformer"
+  }
+}

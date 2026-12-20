@@ -1,0 +1,56 @@
+{
+  "id": "b0ba160bbdcd041e73cfc42c05125ea4",
+  "name": "Potential N",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "pot_n",
+  "item": {
+    "name": "Potential N",
+    "key": "pot_n",
+    "library": "",
+    "letter": "",
+    "func": "Potential",
+    "domain": "Electrical",
+    "default_label": "N",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": 0},
+            {"x": 1.2, "y": 0},
+            {"x": 0, "y": 2}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": -1.6},
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "potentials"
+  }
+}

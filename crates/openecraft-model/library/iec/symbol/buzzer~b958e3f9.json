@@ -1,0 +1,81 @@
+{
+  "id": "878eddeb9338ea5cff1f8f9a36fd64c8",
+  "name": "Buzzer",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "buzzer",
+  "item": {
+    "name": "Buzzer",
+    "key": "buzzer",
+    "library": "",
+    "letter": "P",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2.5},
+          "b": {"x": 1, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.5},
+          "b": {"x": 1, "y": 2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1, "y": -2.5},
+            {"x": 1.6470475, "y": -2.4148145},
+            {"x": 2.2499998, "y": -2.1650636},
+            {"x": 2.7677667, "y": -1.7677672},
+            {"x": 3.1650634, "y": -1.2500005},
+            {"x": 3.4148145, "y": -0.64704823},
+            {"x": 3.5, "y": 4.371139e-7},
+            {"x": 3.4148145, "y": 0.6470479},
+            {"x": 3.1650634, "y": 1.2500001},
+            {"x": 2.767767, "y": 1.767767},
+            {"x": 2.25, "y": 2.1650634},
+            {"x": 1.6470478, "y": 2.4148145},
+            {"x": 1.0000004, "y": 2.5}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Signal"
+  }
+}

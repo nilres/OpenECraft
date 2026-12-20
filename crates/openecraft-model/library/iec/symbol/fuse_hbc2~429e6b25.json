@@ -1,0 +1,113 @@
+{
+  "id": "91df03065f17196ba4c0da580b25c900",
+  "name": "Fuse, LV HBC, 2-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "fuse_hbc2",
+  "item": {
+    "name": "Fuse, LV HBC, 2-pole",
+    "key": "fuse_hbc2",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": -2.6},
+            {"x": 1.2, "y": -2.6},
+            {"x": 1.2, "y": 2.6},
+            {"x": -1.2, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": -1.8},
+          "b": {"x": 1.2, "y": -1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": 1.8},
+          "b": {"x": 1.2, "y": 1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 6.8, "y": -2.6},
+            {"x": 9.2, "y": -2.6},
+            {"x": 9.2, "y": 2.6},
+            {"x": 6.8, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6.8, "y": -1.8},
+          "b": {"x": 9.2, "y": -1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6.8, "y": 1.8},
+          "b": {"x": 9.2, "y": 1.8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "Fuse"
+  }
+}

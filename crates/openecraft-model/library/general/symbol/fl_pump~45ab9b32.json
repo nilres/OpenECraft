@@ -1,0 +1,70 @@
+{
+  "id": "53384c97bb246ef06ba6a949751db153",
+  "name": "Hydraulic pump",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_pump",
+  "item": {
+    "name": "Hydraulic pump",
+    "key": "fl_pump",
+    "library": "",
+    "letter": "GP",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 4,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -4},
+            {"x": -1.6, "y": -1.4},
+            {"x": 1.6, "y": -1.4}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "P"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "S"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid"
+  }
+}

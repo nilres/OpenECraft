@@ -1,0 +1,118 @@
+{
+  "id": "79f97bfcb45f94e5452e0b945d4217e9",
+  "name": "Motor protection switch (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_mps",
+  "item": {
+    "name": "Motor protection switch (single-line)",
+    "key": "sl_mps",
+    "library": "",
+    "letter": "Q",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -2.7},
+          "b": {"x": 0.7, "y": -1.3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.7, "y": -1.3},
+          "b": {"x": 0.7, "y": -2.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -11, "y": -1.5},
+            {"x": -4, "y": -1.5},
+            {"x": -4, "y": 1.5},
+            {"x": -11, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -7.5, "y": 0},
+          "text": "I> θ>",
+          "size": 1.4,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -6.2},
+          "b": {"x": 1, "y": -7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -5.2},
+          "b": {"x": 1, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -4.2},
+          "b": {"x": 1, "y": -5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

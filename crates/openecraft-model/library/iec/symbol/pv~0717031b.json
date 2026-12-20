@@ -1,0 +1,115 @@
+{
+  "id": "a7ad7577447717592e894172d9c03b54",
+  "name": "PV generator",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "pv",
+  "item": {
+    "name": "PV generator",
+    "key": "pv",
+    "library": "",
+    "letter": "G",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": 0},
+            {"x": 4, "y": 0},
+            {"x": 4, "y": 12},
+            {"x": -4, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 12},
+          "b": {"x": 4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -10, "y": -3},
+          "b": {"x": -6, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": 1},
+            {"x": -7.6, "y": 0.6},
+            {"x": -6.4, "y": -0.6}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -10, "y": 1},
+          "b": {"x": -6, "y": 5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": 5},
+            {"x": -7.6, "y": 4.6},
+            {"x": -6.4, "y": 3.4}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 2, "y": -2.4},
+          "text": "+",
+          "size": 1.8,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "+"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "-"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

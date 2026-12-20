@@ -1,0 +1,88 @@
+{
+  "id": "5dbd614ea8d9a7f3eb7f072e9ce41af7",
+  "name": "Bimetal switch NC",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "thermo_nc",
+  "item": {
+    "name": "Bimetal switch NC",
+    "key": "thermo_nc",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -2},
+          "b": {"x": 1.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 2.3, "y": -2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0.96, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5, "y": 0},
+            {"x": -6, "y": 0},
+            {"x": -6, "y": -1.2},
+            {"x": -7.2, "y": -1.2},
+            {"x": -7.2, "y": 0},
+            {"x": -8, "y": 0}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "12"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SensorNc"
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "id": "e6da8844d1af342c0649a31556ba974e",
+  "name": "Through-beam receiver, 3-wire",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "photo_rx3",
+  "item": {
+    "name": "Through-beam receiver, 3-wire",
+    "key": "photo_rx3",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -5},
+            {"x": 8, "y": -5},
+            {"x": 8, "y": 5},
+            {"x": -3, "y": 5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1, "y": -3.8},
+            {"x": 2.6, "y": -2.2},
+            {"x": 1, "y": -0.6},
+            {"x": -0.6, "y": -2.2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 2.2},
+          "b": {"x": -0.6, "y": 2.2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1, "y": 2.2},
+            {"x": -0.19999999, "y": 1.84},
+            {"x": -0.19999999, "y": 2.56}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 5},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 0},
+          "b": {"x": 12, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5, "y": 0},
+          "b": {"x": 6, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": 0},
+          "b": {"x": 7.4, "y": -1.2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.4, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "BN"
+      },
+      {
+        "pos": {"x": 12, "y": 0},
+        "label": "BK"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "BU"
+      }
+    ],
+    "bridges": [],
+    "category": "sensors",
+    "function_kind": "Sensor"
+  }
+}

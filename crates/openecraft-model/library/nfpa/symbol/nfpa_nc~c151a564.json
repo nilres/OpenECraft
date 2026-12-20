@@ -1,0 +1,71 @@
+{
+  "id": "91ef56705c4dd72893a69189be783725",
+  "name": "NC contact (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_nc",
+  "item": {
+    "name": "NC contact (NFPA)",
+    "key": "nfpa_nc",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "Nc"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": -1},
+          "b": {"x": 2.2, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.2, "y": 1},
+          "b": {"x": 2.2, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.4, "y": 2.4},
+          "b": {"x": 2.4, "y": -2.4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "21"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "22"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa"
+  }
+}

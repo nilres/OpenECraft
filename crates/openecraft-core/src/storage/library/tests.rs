@@ -1374,3 +1374,65 @@ fn the_normal_form_writes_numbers_in_the_documented_form() {
     // -0.0 keeps its sign, so its hash is not that of 0.
     assert_ne!(item_hash(&serde_json::from_str("[-0.0]").unwrap()), item_hash(&serde_json::from_str("[0]").unwrap()));
 }
+
+/// The library files of the shipped symbols (roadmap 3.32), written from the Rust tables:
+/// `UPDATE_GOLDEN=1` writes them and removes files no symbol has.
+#[test]
+fn the_shipped_symbols_are_the_tables_as_canonical_library_files() {
+    use crate::symbols::tables;
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-model/library");
+    let mut want: BTreeMap<std::path::PathBuf, Vec<u8>> = BTreeMap::new();
+    let mut orders: BTreeMap<&str, Vec<String>> = BTreeMap::new();
+    for def in tables::reference() {
+        let standard = tables::standard(def);
+        let stem = stem_of(def.key);
+        let envelope = Envelope { format: VERSION, id: Project::derived_standard_library_id(standard, "symbol", def.key), kind: "symbol".into(), standard: standard.into(), key: def.key.into(), name: def.name.into(), item: tables::item(def) };
+        want.insert(root.join(standard).join("symbol").join(format!("{stem}.json")), crate::model::split_form(|| canonical(&envelope)).unwrap());
+        orders.entry(standard).or_default().push(stem);
+    }
+    for (standard, stems) in orders {
+        want.insert(root.join(standard).join("symbol.order.json"), order_file(&stems).unwrap());
+    }
+    let mut found = BTreeSet::new();
+    for folder in std::fs::read_dir(&root).map(|d| d.flatten().map(|e| e.path()).collect::<Vec<_>>()).unwrap_or_default() {
+        found.extend(std::fs::read_dir(folder.join("symbol")).into_iter().flatten().flatten().map(|e| e.path()));
+        let order = folder.join("symbol.order.json");
+        if order.is_file() {
+            found.insert(order);
+        }
+    }
+    if std::env::var_os("UPDATE_GOLDEN").is_some() {
+        for path in found.iter().filter(|p| !want.contains_key(*p)) {
+            std::fs::remove_file(path).unwrap();
+        }
+        for (path, bytes) in &want {
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            if std::fs::read(path).ok().as_ref() != Some(bytes) {
+                std::fs::write(path, bytes).unwrap();
+            }
+        }
+        found = want.keys().cloned().collect();
+    }
+    let mut problems = Vec::new();
+    for (path, bytes) in &want {
+        match std::fs::read(path) {
+            Ok(got) if got == *bytes => {}
+            Ok(_) => problems.push(format!("{} differs from the tables or is not canonical", path.display())),
+            Err(_) => problems.push(format!("{} is missing", path.display())),
+        }
+    }
+    problems.extend(found.iter().filter(|p| !want.contains_key(*p)).map(|p| format!("{} belongs to no symbol of the tables", p.display())));
+    assert!(problems.is_empty(), "the shipped symbol files (UPDATE_GOLDEN=1 writes them):\n{}", problems.join("\n"));
+}
+
+#[test]
+fn a_symbol_file_of_a_project_reads_as_a_shipped_symbol() {
+    let mut prj = Project::default();
+    let symbol = crate::symlib::UserSymbol { key: "user:lamp".into(), name: "Lamp".into(), library: "ACME".into(), letter: "P".into(), ..crate::symlib::from_def(crate::symbols::builtin("lamp").unwrap(), &[]) };
+    prj.symbols.push(symbol.clone());
+    let files = storage::split(&prj).unwrap();
+    let (path, text) = files.iter().find(|(path, _)| path.starts_with("library/general/symbol/") && !path.ends_with(".order.json")).expect("the symbol's library file");
+    let (standard, item) = crate::symbols::read_file(std::str::from_utf8(text).unwrap()).unwrap_or_else(|e| panic!("{path}: {e}"));
+    assert_eq!(standard, "general");
+    assert_eq!(item, symbol);
+}

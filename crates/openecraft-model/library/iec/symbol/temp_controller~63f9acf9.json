@@ -1,0 +1,127 @@
+{
+  "id": "2b91590c2b6909cf893ea7a40c3344bd",
+  "name": "Temperature controller",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "temp_controller",
+  "item": {
+    "name": "Temperature controller",
+    "key": "temp_controller",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -4},
+            {"x": 20, "y": -4},
+            {"x": 20, "y": 4},
+            {"x": -4, "y": 4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 0},
+          "text": "θ",
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -8},
+          "b": {"x": 4, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 12, "y": -8},
+          "b": {"x": 12, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -8},
+          "b": {"x": 16, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 4},
+          "b": {"x": 8, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 4},
+          "b": {"x": 16, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "L"
+      },
+      {
+        "pos": {"x": 4, "y": -8},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 12, "y": -8},
+        "label": "T1"
+      },
+      {
+        "pos": {"x": 16, "y": -8},
+        "label": "T2"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "11"
+      },
+      {
+        "pos": {"x": 8, "y": 8},
+        "label": "12"
+      },
+      {
+        "pos": {"x": 16, "y": 8},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "sensors"
+  }
+}

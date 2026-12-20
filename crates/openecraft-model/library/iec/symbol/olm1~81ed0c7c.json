@@ -1,0 +1,94 @@
+{
+  "id": "29ce8ec63fa04f3bc7df75d95c32a2ea",
+  "name": "Overload relay 1-pole, thermal and magnetic",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "olm1",
+  "item": {
+    "name": "Overload relay 1-pole, thermal and magnetic",
+    "key": "olm1",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -3},
+            {"x": 3, "y": -3},
+            {"x": 3, "y": 3},
+            {"x": -3, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": 0},
+          "b": {"x": 3, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1, "y": -1},
+            {"x": -0.2, "y": -1},
+            {"x": -0.2, "y": -2.2},
+            {"x": 0.8, "y": -2.2},
+            {"x": 0.8, "y": -1},
+            {"x": 1.6, "y": -1}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 1.5},
+          "text": "I>",
+          "size": 1.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "Overload"
+  }
+}

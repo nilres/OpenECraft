@@ -1,0 +1,99 @@
+{
+  "id": "a32ad164b04bae1966a502a3dea67f33",
+  "name": "Triac",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "triac",
+  "item": {
+    "name": "Triac",
+    "key": "triac",
+    "library": "",
+    "letter": "Q",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.6, "y": -1.5},
+          "b": {"x": 2.6, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2.6, "y": 1.5},
+          "b": {"x": 2.6, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -2.6, "y": -1.5},
+            {"x": 0, "y": -1.5},
+            {"x": -1.3, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": 1.5},
+            {"x": 2.6, "y": 1.5},
+            {"x": 1.3, "y": -1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.3, "y": 1.5},
+          "b": {"x": 4, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      },
+      {
+        "pos": {"x": 4, "y": 4},
+        "label": "G"
+      }
+    ],
+    "bridges": [],
+    "category": "semiconductors"
+  }
+}

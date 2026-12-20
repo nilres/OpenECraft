@@ -1,0 +1,238 @@
+{
+  "id": "3da737c2843d56be81c8aabeb214cef1",
+  "name": "Switch-disconnector 4-pole, rotary operated",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "swdisc4_turn",
+  "item": {
+    "name": "Switch-disconnector 4-pole, rotary operated",
+    "key": "swdisc4_turn",
+    "library": "",
+    "letter": "Q",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.8, "y": -2},
+          "b": {"x": 0.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 6, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.2, "y": -2},
+          "b": {"x": 8.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 14, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 15.2, "y": -2},
+          "b": {"x": 16.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 16, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 2},
+          "b": {"x": 24, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 2},
+          "b": {"x": 22, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 23.2, "y": -2},
+          "b": {"x": 24.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 24, "y": -2.7},
+          "r": 0.7,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -4, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 1.5},
+          "b": {"x": -6, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": 23.1, "y": 0},
+          "dashed": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "N"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "6"
+      },
+      {
+        "pos": {"x": 24, "y": 4},
+        "label": "N'"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "Disconnector3"
+  }
+}

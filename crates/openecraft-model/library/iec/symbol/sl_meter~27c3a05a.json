@@ -1,0 +1,90 @@
+{
+  "id": "ae2ebdbf9097202111290c5667235d26",
+  "name": "Energy meter (single-line)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sl_meter",
+  "item": {
+    "name": "Energy meter (single-line)",
+    "key": "sl_meter",
+    "library": "",
+    "letter": "P",
+    "func": "Overview",
+    "domain": "Electrical",
+    "single_line": true,
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -3},
+            {"x": 3, "y": -3},
+            {"x": 3, "y": 3},
+            {"x": -3, "y": 3}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 0, "y": 0},
+          "text": "Wh",
+          "size": 1.8,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -6.2},
+          "b": {"x": 1, "y": -7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -5.2},
+          "b": {"x": 1, "y": -6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": -4.2},
+          "b": {"x": 1, "y": -5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": ""
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "single_line"
+  }
+}

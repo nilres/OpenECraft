@@ -1,0 +1,77 @@
+{
+  "id": "85436fc89c1fb00be4e8e7970c5fb0a4",
+  "name": "PLC digital output",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "plc_out",
+  "item": {
+    "name": "PLC digital output",
+    "key": "plc_out",
+    "library": "",
+    "letter": "A",
+    "func": "Plc",
+    "domain": "Electrical",
+    "plc_point": "digital_output",
+    "default_label": "Q0.0",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5, "y": -6},
+            {"x": 5, "y": -6},
+            {"x": 5, "y": 0},
+            {"x": -5, "y": 0}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3.5, "y": -6},
+            {"x": -5, "y": -4.5},
+            {"x": -3.5, "y": -3}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": -2.8},
+          "size": 2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": 5.6, "y": -4.5},
+          "size": 1.8,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "plc"
+  }
+}

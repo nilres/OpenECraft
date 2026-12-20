@@ -1,0 +1,101 @@
+{
+  "id": "10a95028c9abfa8b89f5e7313259ef9a",
+  "name": "Motor, electronically commutated (brushless DC)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "motor_ec",
+  "item": {
+    "name": "Motor, electronically commutated (brushless DC)",
+    "key": "motor_ec",
+    "library": "",
+    "letter": "M",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 3.757359, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 0},
+          "b": {"x": 12.242641, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 8},
+          "r": 6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 6.8},
+          "text": "M",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 10.4},
+          "text": "EC",
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "U"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "V"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "W"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "MotorDc"
+  }
+}

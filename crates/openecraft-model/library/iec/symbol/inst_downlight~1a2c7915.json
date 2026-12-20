@@ -1,0 +1,69 @@
+{
+  "id": "f36e125fdeb8b205d053496fbf4edfa6",
+  "name": "Recessed light",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_downlight",
+  "item": {
+    "name": "Recessed light",
+    "key": "inst_downlight",
+    "library": "",
+    "letter": "E",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -3.2},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.4142135, "y": -1.4142135},
+          "b": {"x": 1.4142135, "y": 1.4142135},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.4142135, "y": 1.4142135},
+          "b": {"x": 1.4142135, "y": -1.4142135},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 3.2,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation"
+  }
+}

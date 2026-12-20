@@ -1,0 +1,70 @@
+{
+  "id": "92cd1749a79098d49be08bb37408443b",
+  "name": "Compressor",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_compressor",
+  "item": {
+    "name": "Compressor",
+    "key": "fl_compressor",
+    "library": "",
+    "letter": "GQ",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 4,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -4},
+            {"x": -1.6, "y": -1.4},
+            {"x": 1.6, "y": -1.4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "P"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "S"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid"
+  }
+}

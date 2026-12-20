@@ -1,0 +1,78 @@
+{
+  "id": "5c624037e59f5a02d5ba1fa5eb00ec2f",
+  "name": "Proximity sensor NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "prox",
+  "item": {
+    "name": "Proximity sensor NO",
+    "key": "prox",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5, "y": 0},
+            {"x": -6.5, "y": -1.5},
+            {"x": -8, "y": 0},
+            {"x": -6.5, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "BN"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "BK"
+      }
+    ],
+    "bridges": [],
+    "category": "switches"
+  }
+}

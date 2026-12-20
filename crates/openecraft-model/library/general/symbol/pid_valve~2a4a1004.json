@@ -1,0 +1,74 @@
+{
+  "id": "0afc7df0419ddc419b9c1cdb5b782001",
+  "name": "Shut-off valve",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "pid_valve",
+  "item": {
+    "name": "Shut-off valve",
+    "key": "pid_valve",
+    "library": "",
+    "letter": "QM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Process",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -4, "y": -2.5},
+            {"x": 0, "y": 0},
+            {"x": -4, "y": 2.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 4, "y": -2.5},
+            {"x": 0, "y": 0},
+            {"x": 4, "y": 2.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -8, "y": 0},
+          "b": {"x": -4, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 0},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": -8, "y": 0},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": 0},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "process"
+  }
+}

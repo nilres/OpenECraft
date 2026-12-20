@@ -1,0 +1,128 @@
+{
+  "id": "45d4a5bd5eade3ce0b61c151c24cf701",
+  "name": "Residual current device 2-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "rcd2",
+  "item": {
+    "name": "Residual current device 2-pole",
+    "key": "rcd2",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 6, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.5, "y": 2.6},
+            {"x": 9.5, "y": 2.6},
+            {"x": 9.5, "y": 3.4},
+            {"x": -1.5, "y": 3.4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": 7.1, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -11, "y": -1.5},
+            {"x": -5, "y": -1.5},
+            {"x": -5, "y": 1.5},
+            {"x": -11, "y": 1.5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": -8, "y": 0},
+          "text": "IΔ",
+          "size": 1.6,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "ResidualCurrent"
+  }
+}

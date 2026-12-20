@@ -1,0 +1,154 @@
+{
+  "id": "9f55ade93b784a9b477272a84d52dc66",
+  "name": "Fuse, LV HBC, 3-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "fuse_hbc3",
+  "item": {
+    "name": "Fuse, LV HBC, 3-pole",
+    "key": "fuse_hbc3",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": -2.6},
+            {"x": 1.2, "y": -2.6},
+            {"x": 1.2, "y": 2.6},
+            {"x": -1.2, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": -1.8},
+          "b": {"x": 1.2, "y": -1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.2, "y": 1.8},
+          "b": {"x": 1.2, "y": 1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 6.8, "y": -2.6},
+            {"x": 9.2, "y": -2.6},
+            {"x": 9.2, "y": 2.6},
+            {"x": 6.8, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6.8, "y": -1.8},
+          "b": {"x": 9.2, "y": -1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6.8, "y": 1.8},
+          "b": {"x": 9.2, "y": 1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 14.8, "y": -2.6},
+            {"x": 17.2, "y": -2.6},
+            {"x": 17.2, "y": 2.6},
+            {"x": 14.8, "y": 2.6}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 14.8, "y": -1.8},
+          "b": {"x": 17.2, "y": -1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 14.8, "y": 1.8},
+          "b": {"x": 17.2, "y": 1.8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "6"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "Fuse3"
+  }
+}

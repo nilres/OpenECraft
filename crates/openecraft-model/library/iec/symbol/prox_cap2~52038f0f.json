@@ -1,0 +1,105 @@
+{
+  "id": "69b543d8fb8add6d2bac92093c1ad757",
+  "name": "Capacitive sensor, 2-wire",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "prox_cap2",
+  "item": {
+    "name": "Capacitive sensor, 2-wire",
+    "key": "prox_cap2",
+    "library": "",
+    "letter": "B",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -5},
+            {"x": 8, "y": -5},
+            {"x": 8, "y": 5},
+            {"x": -3, "y": 5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1, "y": -3.8},
+            {"x": 2.6, "y": -2.2},
+            {"x": 1, "y": -0.6},
+            {"x": -0.6, "y": -2.2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": 1.4},
+          "b": {"x": 3, "y": 1.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1, "y": 2.6},
+          "b": {"x": 3, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 5},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5, "y": -2},
+          "b": {"x": 6, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": -2},
+          "b": {"x": 7.4, "y": -3.2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "BN"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "BU"
+      }
+    ],
+    "bridges": [],
+    "category": "sensors",
+    "function_kind": "Sensor"
+  }
+}

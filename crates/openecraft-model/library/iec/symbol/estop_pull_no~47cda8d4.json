@@ -1,0 +1,135 @@
+{
+  "id": "1142b344858d737e7232f7ca88a1e61d",
+  "name": "Emergency stop NO, pull to reset",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "estop_pull_no",
+  "item": {
+    "name": "Emergency stop NO, pull to reset",
+    "key": "estop_pull_no",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3.6, "y": -1},
+            {"x": -3, "y": 0},
+            {"x": -2.4, "y": -1}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.8},
+          "b": {"x": -5, "y": 1.8},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -5, "y": 1.8},
+            {"x": -5.465874, "y": 1.7386664},
+            {"x": -5.9, "y": 1.5588456},
+            {"x": -6.272792, "y": 1.2727921},
+            {"x": -6.5588455, "y": 0.9000001},
+            {"x": -6.7386665, "y": 0.46587443},
+            {"x": -6.8, "y": -1.57361e-7},
+            {"x": -6.7386665, "y": -0.4658743},
+            {"x": -6.5588455, "y": -0.9},
+            {"x": -6.2727923, "y": -1.2727921},
+            {"x": -5.8999996, "y": -1.5588458},
+            {"x": -5.465874, "y": -1.7386665},
+            {"x": -5, "y": -1.8}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.8, "y": 0},
+          "b": {"x": -7.6, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -7.6, "y": -1.5},
+          "b": {"x": -7.6, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -7.6, "y": -1.5},
+          "b": {"x": -8.6, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -7.6, "y": 1.5},
+          "b": {"x": -8.6, "y": 1.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "PushbuttonNo",
+    "latching": true
+  }
+}

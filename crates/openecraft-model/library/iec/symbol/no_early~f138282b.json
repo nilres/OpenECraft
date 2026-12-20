@@ -1,0 +1,65 @@
+{
+  "id": "25914f70709af4ea2eba69474b01a4bf",
+  "name": "NO contact, early closing",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "no_early",
+  "item": {
+    "name": "NO contact, early closing",
+    "key": "no_early",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "No"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -2, "y": -2.4},
+          "b": {"x": -3, "y": -1.2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "No"
+  }
+}

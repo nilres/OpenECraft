@@ -1,0 +1,150 @@
+{
+  "id": "7bab7c96f45cc74d595ef24cb9509963",
+  "name": "Selector switch 3 positions NO, latching",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "sel3_no_m",
+  "item": {
+    "name": "Selector switch 3 positions NO, latching",
+    "key": "sel3_no_m",
+    "library": "",
+    "letter": "S",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -11, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -11, "y": -1.5},
+          "b": {"x": -11, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -11, "y": -1.5},
+          "b": {"x": -10, "y": -1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -11, "y": 1.5},
+          "b": {"x": -12, "y": 1.5},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3.6, "y": -1},
+            {"x": -3, "y": 0},
+            {"x": -2.4, "y": -1}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6.2, "y": -1},
+            {"x": -5.6, "y": 0},
+            {"x": -5, "y": -1}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8.8, "y": -1},
+            {"x": -8.2, "y": 0},
+            {"x": -7.6, "y": -1}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -12, "y": -2.5},
+          "b": {"x": -13.555635, "y": -4.055635},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -12, "y": -2.5},
+          "b": {"x": -12, "y": -4.7},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -12, "y": -2.5},
+          "b": {"x": -10.444365, "y": -4.055635},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -10.161523, "y": -4.3384776},
+          "r": 0.35,
+          "fill": true
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "switches",
+    "function_kind": "SwitchNo",
+    "latching": true
+  }
+}

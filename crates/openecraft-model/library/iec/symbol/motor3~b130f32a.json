@@ -1,0 +1,118 @@
+{
+  "id": "2c03d7f71c32c6e6132c610a2f90d3cf",
+  "name": "Motor 3-phase",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "motor3",
+  "item": {
+    "name": "Motor 3-phase",
+    "key": "motor3",
+    "library": "",
+    "letter": "M",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 3.757359, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 0},
+          "b": {"x": 12.242641, "y": 3.757359},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 8},
+          "b": {"x": 14, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 8},
+          "r": 6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 6.8},
+          "text": "M",
+          "size": 3.5,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 10.4},
+          "text": "3~",
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "U1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "V1"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "W1"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "PE"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

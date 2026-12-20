@@ -1,0 +1,74 @@
+{
+  "id": "412ac3f85ba0fe001753211e3daed530",
+  "name": "Battery",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "battery",
+  "item": {
+    "name": "Battery",
+    "key": "battery",
+    "library": "",
+    "letter": "G",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -3, "y": -1},
+          "b": {"x": 3, "y": -1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.5, "y": 1},
+          "b": {"x": 1.5, "y": 1},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 1},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 3, "y": -2.6},
+          "text": "+",
+          "size": 1.8,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "+"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "-"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

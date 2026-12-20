@@ -1,0 +1,102 @@
+{
+  "id": "382d6710312a7222e79b1c461c9da517",
+  "name": "Black box 2 + 2 connections",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "box2",
+  "item": {
+    "name": "Black box 2 + 2 connections",
+    "key": "box2",
+    "library": "",
+    "letter": "A",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": -4, "y": -4},
+          "b": {"x": 12, "y": -4},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 12, "y": -4},
+          "b": {"x": 12, "y": 4},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 12, "y": 4},
+          "b": {"x": -4, "y": 4},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 4},
+          "b": {"x": -4, "y": -4},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -8},
+          "b": {"x": 8, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 4},
+          "b": {"x": 8, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -8},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 8, "y": 8},
+        "label": "4"
+      }
+    ],
+    "bridges": [],
+    "category": "black_box"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "2a8bfd90dbd71ab14846bfadf366f162",
+  "name": "Motor 1-phase, 2 terminals",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "motor1_2",
+  "item": {
+    "name": "Motor 1-phase, 2 terminals",
+    "key": "motor1_2",
+    "library": "",
+    "letter": "M",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 3},
+          "b": {"x": 0.8765249, "y": 4.0956564},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 3},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 3},
+          "b": {"x": 7.123475, "y": 4.0956564},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 4, "y": 8},
+          "r": 5,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4, "y": 7},
+          "text": "M",
+          "size": 3,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 4, "y": 10},
+          "text": "1~",
+          "size": 2,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Motor1"
+  }
+}

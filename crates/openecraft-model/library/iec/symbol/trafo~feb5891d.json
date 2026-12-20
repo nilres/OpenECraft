@@ -1,0 +1,130 @@
+{
+  "id": "65fba941b821b130d18e05b656f6c5a6",
+  "name": "Control transformer",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "trafo",
+  "item": {
+    "name": "Control transformer",
+    "key": "trafo",
+    "library": "",
+    "letter": "T",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 4, "y": 3},
+          "r": 3.6,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 4, "y": 7},
+          "r": 3.6,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 1.6, "y": 0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 0},
+          "b": {"x": 6.4, "y": 0.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 14},
+          "b": {"x": 0, "y": 10},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 10},
+          "b": {"x": 1.6, "y": 9.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 14},
+          "b": {"x": 8, "y": 10},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 10},
+          "b": {"x": 6.4, "y": 9.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 14},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 14},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1.1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "1.2"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "2.1"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "2.2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads"
+  }
+}

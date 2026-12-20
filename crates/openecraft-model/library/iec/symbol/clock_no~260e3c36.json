@@ -1,0 +1,86 @@
+{
+  "id": "6c1408061f4505fd63bd309639fecde4",
+  "name": "Time switch contact NO",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "clock_no",
+  "item": {
+    "name": "Time switch contact NO",
+    "key": "clock_no",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "No"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.9, "y": 0},
+          "b": {"x": -5, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -6.5, "y": 0},
+          "r": 1.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -6.5, "y": -1.125},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -6.5, "y": 0},
+          "b": {"x": -5.675, "y": 0.45000002},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "No"
+  }
+}

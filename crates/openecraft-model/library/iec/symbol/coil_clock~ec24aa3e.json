@@ -1,0 +1,98 @@
+{
+  "id": "e32d302bad5e1ed1ec03235dce094b2a",
+  "name": "Time switch (electronic)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "coil_clock",
+  "item": {
+    "name": "Time switch (electronic)",
+    "key": "coil_clock",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Main": {
+        "mirror": true
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -2},
+            {"x": 3, "y": -2},
+            {"x": 3, "y": 2},
+            {"x": -3, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -6, "y": -2},
+            {"x": -3, "y": -2},
+            {"x": -3, "y": 2},
+            {"x": -6, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": -4.5, "y": 0},
+          "r": 1.1,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4.5, "y": 0},
+          "b": {"x": -4.5, "y": -0.82500005},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4.5, "y": 0},
+          "b": {"x": -3.895, "y": 0.33},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "A1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "A2"
+      }
+    ],
+    "bridges": [],
+    "category": "coils",
+    "function_kind": "Coil"
+  }
+}

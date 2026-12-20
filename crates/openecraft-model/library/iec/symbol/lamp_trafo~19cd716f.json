@@ -1,0 +1,81 @@
+{
+  "id": "4de0ea8b20df1b778bcbb5e56a8dd668",
+  "name": "Indicator lamp with transformer",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "lamp_trafo",
+  "item": {
+    "name": "Indicator lamp with transformer",
+    "key": "lamp_trafo",
+    "library": "",
+    "letter": "P",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 3, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.232233, "y": -1.767767},
+          "b": {"x": 4.767767, "y": 1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 1.232233, "y": 1.767767},
+          "b": {"x": 4.767767, "y": -1.767767},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2.5},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "X1"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "X2"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "Signal"
+  }
+}

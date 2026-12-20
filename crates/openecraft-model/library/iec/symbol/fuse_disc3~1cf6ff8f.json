@@ -1,0 +1,189 @@
+{
+  "id": "31885deac1801c10bfe251cdf5904b7b",
+  "name": "Fuse disconnector 3-pole",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "fuse_disc3",
+  "item": {
+    "name": "Fuse disconnector 3-pole",
+    "key": "fuse_disc3",
+    "library": "",
+    "letter": "F",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.0248282, "y": -1.9462484},
+            {"x": 0.2993412, "y": 0.9669243},
+            {"x": -0.9751718, "y": 1.5462483},
+            {"x": -2.2993412, "y": -1.3669244}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -0.8, "y": -2},
+          "b": {"x": 0.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 8, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 2},
+          "b": {"x": 6, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 6.975172, "y": -1.9462484},
+            {"x": 8.299341, "y": 0.9669243},
+            {"x": 7.024828, "y": 1.5462483},
+            {"x": 5.700659, "y": -1.3669244}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 7.2, "y": -2},
+          "b": {"x": 8.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 16, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 2},
+          "b": {"x": 14, "y": -2.4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 14.975172, "y": -1.9462484},
+            {"x": 16.299341, "y": 0.9669243},
+            {"x": 15.024828, "y": 1.5462483},
+            {"x": 13.700659, "y": -1.3669244}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 15.2, "y": -2},
+          "b": {"x": 16.8, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 0},
+          "b": {"x": 14.4, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": -1.5},
+          "b": {"x": -5, "y": 1.5},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 8, "y": 4},
+        "label": "4"
+      },
+      {
+        "pos": {"x": 16, "y": 4},
+        "label": "6"
+      }
+    ],
+    "bridges": [],
+    "category": "protection",
+    "function_kind": "Fuse3"
+  }
+}
