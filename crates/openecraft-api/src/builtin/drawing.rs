@@ -135,6 +135,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
     CtxSpec {
+        name: "update_macro",
+        help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
+        params: &[
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+        ],
+        run: |c, a| c.edit(|p| update_macro(p, a)),
+    },
+    CtxSpec {
         name: "make_macro",
         help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
         params: &[
@@ -1472,6 +1481,13 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
     let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
+}
+
+fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let name = lib.pick(a.str("name"), "")?.name;
+    let done = macro_boxes::update_macro(prj, &lib, Some(&name));
+    Ok(json!({ "macro": name, "updated": done.updated, "locked": done.locked, "pages": done.pages }))
 }
 
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {
