@@ -1,0 +1,50 @@
+{
+  "id": "61a3bbd2d84f3a72b433e8215fbf4f8e",
+  "name": "WEI.1122770000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WEI.1122770000",
+  "item": {
+    "number": "WEI.1122770000",
+    "type_number": "TRS 24VDC 1CO",
+    "order_number": "1122770000",
+    "manufacturer": "Weidmüller",
+    "supplier": "",
+    "description": "Relay module TERMSERIES TRS 24VDC 1CO, 24 V DC, 1 CO",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Relay",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "24 V DC",
+    "current": "",
+    "power": "",
+    "tech_data": "Contacts: 1 CO",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "Changeover",
+        "pins": "11 12 14",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

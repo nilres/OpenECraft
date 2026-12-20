@@ -1,0 +1,1 @@
+- **Path areas of plot frames:** a plot frame drawn freely can declare its own columns and rows of any width (`set_frame` with `column_areas` / `row_areas`); its texts, the cross references, path and wire numbers and the strips of a generated frame follow them on screen and in every export.

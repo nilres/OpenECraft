@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Atribuie o definiție de funcție unui simbol plasat (denumirile și schema sunt preluate)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribuie un articol unui dispozitiv (din proiect, din catalogul integrat sau de pe serverul de articole)
 Asynchronous motors add to the short-circuit current	Motoarele asincrone contribuie la curentul de scurtcircuit
+Author (default: the signer of the project)	Autor (implicit: semnatarul proiectului)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configurare hardware automată: stații pentru CPU-uri și cuploare de magistrală, sisteme de magistrală, carduri la stații, sloturi, adrese de start, adrese de puncte, adrese IP și o topologie liniară
 AutomationML content	Conținut AutomationML
 Back to the default rules first	Mai întâi revenire la regulile implicite
@@ -120,6 +121,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Raport integrat, de ex. device_list
 Bus system name	Nume sistem de magistrală
 Bus system name, e.g. PN/IE_1	Nume sistem de magistrală, de ex. PN/IE_1
+Bus system {} exists already	Sistemul de magistrală {} există deja
 Busbar machine program (CSV)	Programul mașinii de prelucrare a barelor (CSV)
 CNC operations	Operații CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programe CNC pentru mașini de găurit, frezat și poansonat, îndoirea barelor de cupru, configurator de carcase, predarea către producție și confirmarea producției
@@ -159,7 +161,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Modifică proprietățile unui conductor
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifică sistemul, dimensiunea și componentele unei carcase (soclu, părți alăturate, placă pentru presetupe); elementele ancorate urmează
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificare doar a mesajelor acceptate ca verificate: cele găsite în continuare rămân, celelalte sunt listate ca rezolvate
-Check scheme for this run only: a check scheme file, or its JSON	Schemă de verificare doar pentru această rulare: un fișier de schemă de verificare sau JSON-ul lui
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schemă de verificare doar pentru această rulare: una a proiectului după nume sau ID, un fișier de schemă de verificare sau JSON-ul lui
 Check the entire project whatever the scope says	Verificare a întregului proiect indiferent de domeniu
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifică amplasarea în tablou: coliziuni, distanțe (montaj, ventilație, CEM), spațiu de service, înălțimi deasupra podelei, clase de coliziune, temperaturi și fabricabilitate
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Verifică proiectul (erori, avertismente, indicații) sau o parte a lui: pagini, un nod de structură, un dispozitiv sau obiecte
@@ -564,6 +566,7 @@ Its name	Numele său
 Jumper number	Număr de punte
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Păstrează conexiunile (implicit): conductoarele conectate se întind, conductoarele mutate rămân pe punctele de conexiune și conductoarele unde se termină; false le deconectează
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Menținerea gradului de protecție: schimbător de căldură sau agregat de răcire în locul ventilatoarelor cu filtru
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Păstrează întregul proiect ca punct de control: listat și comparat cu reviziile, fără a elibera vreuna, a bloca pagini sau a ocupa un index de revizie; cu discard elimină punctul de control cu acel nume. Listează punctele de control
 Key figures of the project and a list of its device tags	Indicatorii proiectului și o listă a identificatorilor săi de dispozitiv
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatorii proiectului: pagini, simboluri, conductoare, dispozitive, articole, cabluri și rezultatele verificărilor
 Key of a project symbol (list_symbols)	Cheia unui simbol al proiectului (list_symbols)
@@ -785,6 +788,7 @@ Name of the assembly	Numele ansamblului
 Name of the bar, e.g. L1 -Q1	Numele barei, de ex. L1 -Q1
 Name of the block	Numele blocului
 Name of the check	Numele verificării
+Name of the checkpoint	Numele punctului de control
 Name of the customer rule set to remove	Numele setului de reguli al clientului de eliminat
 Name of the file with its extension (.ldt or .ies)	Numele fișierului cu extensia sa (.ldt sau .ies)
 Name of the frame	Numele chenarului
@@ -833,6 +837,7 @@ No air-termination rod {} on building {}	Nicio tijă de captare {} pe clădirea 
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nicio verificare integrată nu se numește {}: setarea se aplică unei verificări a unui plugin cu acest nume (list_checks)
 No built-in page type {}	Niciun tip de pagină încorporat {}
 No bus system {}	Niciun sistem de magistrală {}
+No checkpoint {}	Niciun punct de control {}
 No connection class {}	Nu există clasa de conexiune {}
 No connection point {} on this page	Niciun punct de conexiune {} pe această pagină
 No connection symbol with id {}	Niciun simbol de conexiune cu id {}
@@ -1015,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Oamenii traversează încăperea fără o cale marcată: podeaua ei trebuie să păstreze 0.5 lx în funcționare de siguranță
 Pin designation	Denumirea pinului
 Pin designation to put it before; without it: at the end	Denumirea pinului înaintea căruia să fie plasat; fără: la sfârșit
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fixează un element de bibliotecă la revizia proiectului: o sincronizare a bibliotecii îl listează ca fixat și nici nu îl înlocuiește, nici nu îl elimină, chiar dacă sursa este mai nouă, până când fixarea este anulată
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fixează un element de bibliotecă la un standard din lista tipului său, astfel încât cheia sa să fie rezolvată de acolo, orice ar sta înaintea lui
 Placed by hand: X offset of its first contact from the insertion point in mm	Plasat manual: decalajul X al primului contact față de punctul de inserare în mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Plasat manual: decalajul Y al primului contact față de punctul de inserare în mm
@@ -1055,6 +1061,7 @@ Plugin {}: the name '{}' is invalid or already taken	Pluginul {}: numele '{}' es
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: butonul panglicii {} pornește comanda {}, pe care pluginul nu o are
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: cheia simbolului '{}' trebuie să înceapă cu user: și să fie proprie
 Plugin {}: unknown event {}	Plugin {}: eveniment necunoscut {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: tip de modificare sau de obiect necunoscut {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Conectori și pinii lor
 Points in between: [[x, y], …]	Puncte intermediare: [[x, y], …]
@@ -1093,7 +1100,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Valorile proprietăților pe care le preiau obiectele din interior cât timp nu au valori proprii (proprietăți definite cu inherit_from_region), de ex. {\"user.zone\": \"Z1\"}; o valoare goală elimină una
 Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr
@@ -1127,6 +1134,7 @@ Release instead of freeze	Eliberare în loc de fixare
 Released pages keep their names: {}	Paginile aprobate își păstrează numele: {}
 Remote I/O: station of the controller	I/O descentralizate: stația controlerului
 Remove the air-termination rod	Elimină tija de captare
+Remove the checkpoint instead of creating it	Elimină punctul de control în loc să-l creeze
 Remove the earth electrode	Elimină priza de pământ
 Remove the entry of upstream and downstream	Eliminarea intrării pentru upstream și downstream
 Remove the parts assigned so far	Eliminare articole atribuite până acum
@@ -1164,6 +1172,7 @@ Renames a device with all its functions	Redenumește un dispozitiv cu toate func
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
+Renames the bus system	Redenumește sistemul de magistrală
 Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor
@@ -1386,6 +1395,7 @@ Takes an observer out of its room	Scoate un observator din încăperea sa
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Preia o carcasă configurată în configuratorul producătorului de carcase (JSON): sistem, mărime, componente, accesorii și decupaje
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Preia confirmările producției (CSV sau JSON): comandă de lucru, program, operație, element, stare, abateri, timp, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Scoate pagini sau elemente de pagină din opțiunea lor de proiect (conținutul ascuns este afișat din nou)
+Takes the pin back: a sync offers newer copies of the item again	Anulează fixarea: o sincronizare oferă din nou copiile mai noi ale elementului
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Preia dimensiunile textelor unui proiect creat înainte ca acestea să fie înălțimi ale majusculelor (ISO 3098): scale păstrează înălțimea tipărită, scale_round o rotunjește la 0,1 mm, keep lasă numerele (textele se tipăresc cu aproximativ 11 % mai mari)
 Target language code	Cod limbă țintă
 Target languages separated by commas or blanks, e.g. de, fr	Limbi țintă separate prin virgule sau spații, de ex. de, fr
@@ -1425,7 +1435,7 @@ The counters this computer kept for the project, by client number	Contoarele pă
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
 The cross references (default: shown)	Referințele încrucișate (implicit: afișate)
 The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout sau {\"format\": \"…\"}), leaf (titlul unui obiect ca format), sorts (format, descending), columns (header, format, width) și inputs (name, label, of: formatele în care se caută)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout sau {\"format\": \"…\"}), leaf (titlul unui obiect ca format), sorts (format, descending), columns (header, format, width) și inputs (name, label, of: formatele în care se caută)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definiția ca JSON cu numele (snake_case) și titlul ei: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip sau strip_element), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (un pas din list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definiția ca JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip sau strip_element), filter, each, sorts (format, descending) și columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
@@ -1438,7 +1448,9 @@ The format xlsx needs a path	Formatul xlsx necesită o cale
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupul de afișat: valoarea path dintr-un răspuns anterior (implicit: grupurile exterioare)
 The items of General are the project's own: edit them where they are	Elementele din General sunt ale proiectului: editați-le acolo unde sunt
 The items would leave the page	Elementele ar ieși din pagină
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Cheia elementului; la anularea fixării și ID-ul fixării, așa cum îl dă list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
+The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
@@ -1462,7 +1474,9 @@ The plugin program failed: {}	Programul pluginului a eșuat: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Punctele axei sale în planul încăperii (x, z în mm), de la început până la ieșire; fără: de la mijlocul încăperii până la ușa ei
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
+The project has no check scheme {}, and it cannot be read as a file: {}	Proiectul nu are schema de verificare {}, și nu poate fi citită ca fișier: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
+The project has no library item {} of the kind {}	Proiectul nu are niciun element de bibliotecă {} de tipul {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
 The project of the other side, as the JSON of a project file	Proiectul celeilalte părți, ca JSON al unui fișier de proiect
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}

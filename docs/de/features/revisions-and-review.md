@@ -62,7 +62,8 @@ Zwischenstand oder einer anderen Projektdatei: hinzugefügte / entfernte / geän
 Gehäuse, Klemmenleisten, Stecker, SPS-Karten und Abschnitte der Einstellungen. Ausgewählte
 Unterschiede werden übernommen. Ein Projekt einer früheren Version wird beim Öffnen
 umgewandelt: Die Baseline, die eine Freigabe gespeichert hat, wird zum Projekt ihrer Revision,
-eine von Hand gespeicherte Baseline zu einem Zwischenstand.
+eine von Hand gespeicherte Baseline zu einem Zwischenstand. In der Kommandozeile und in MCP legt
+der Befehl `checkpoint` einen Zwischenstand an und entfernt ihn mit `discard`.
 
 Die Befehle `compare_projects` und `verify_incoming` (Kommandozeile, MCP, die Registerkarte
 Plugins; der Parameter `revision` nennt eine Revision oder einen Zwischenstand, `baseline` ist

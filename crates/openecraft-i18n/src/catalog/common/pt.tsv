@@ -240,6 +240,7 @@ Files	Arquivos
 Fill level	Grau de ocupação
 Filter	Filtro
 Filter circuits…	Filtrar circuitos…
+Filter connections…	Filtrar conexões…
 Filter devices…	Filtrar dispositivos…
 First fault current Id (A)	Corrente da primeira falta Id (A)
 Fit	Ajustar
@@ -425,6 +426,7 @@ Never	Nunca
 New group	Novo grupo
 New installation	Instalação nova
 New name	Novo nome
+New part number	Novo número de peça
 Next	Próximo
 Next inspection	Próxima inspeção
 Next page	Próxima página
@@ -434,6 +436,8 @@ No cable {}	Nenhum cabo {}
 No circuit {}	Nenhum circuito {}
 No circuits found	Nenhum circuito encontrado
 No connection point {}	Nenhum ponto de conexão {}
+No connection {}	Nenhuma conexão {}
+No core {} on cable {}	Nenhuma veia {} no cabo {}
 No device {}	Nenhum dispositivo {}
 No enclosure {}	Nenhum gabinete {}
 No escape route {}	Nenhuma rota de fuga {}

@@ -61,7 +61,7 @@ pub static TOOLS: &[Tool] = &[
             optional("ids", Kind::Ids, tr_const!("Only these objects (ids of page items)")),
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
-            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: a check scheme file, or its JSON")),
+            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -357,6 +357,11 @@ pub fn set_project_info(prj: &mut Project, a: &Args, logo: Option<Option<openecr
                 openecraft_core::settings::set(prj, &k, &v)?;
                 continue;
             }
+            // A built-in quantity is given in SI like every value of the API; the map keeps its unit (#1211).
+            let v = match openecraft_core::properties::valid_key(prj, &k).filter(|d| d.builtin && d.unit_group().is_some() && !v.trim().is_empty()) {
+                Some(d) => openecraft_core::properties::to_map(d, &d.check(&v)?),
+                None => v,
+            };
             let info = &mut prj.info;
             match v.trim() {
                 "" => info.properties.remove(&k),
@@ -514,13 +519,22 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));
     };
+    // The scheme applies to this run only: the project keeps its own.
+    let mut with_scheme = prj.clone();
+    let named = (!scheme.starts_with('{')).then(|| prj.check_settings.find(scheme)).flatten();
+    if let Some(named) = named {
+        // Checks switched off by a file of an earlier version stay with the scheme the project uses.
+        with_scheme.check_settings.upgrade();
+        with_scheme.check_settings.scheme_id = named.id.clone();
+        return Ok(check_run_json(plugins, &with_scheme, &run));
+    }
     let text = if scheme.starts_with('{') {
         scheme.to_string()
     } else {
-        String::from_utf8(files.read(scheme)?).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
+        // A name no scheme of the project has is a file.
+        let bytes = files.read(scheme).map_err(|e| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no check scheme {}, and it cannot be read as a file: {}", scheme, e)))?;
+        String::from_utf8(bytes).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
     };
-    // The scheme applies to this run only: the project keeps its own.
-    let mut with_scheme = prj.clone();
     openecraft_core::checks::apply_scheme(&mut with_scheme, &text)?;
     Ok(check_run_json(plugins, &with_scheme, &run))
 }
@@ -596,7 +610,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let found = openecraft_view::rows(prj, &idx, &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| Analysis::build(prj));
+    let found = openecraft_view::rows_in(prj, &idx, an.as_ref(), &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;

@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Призначає визначення функції розміщеному символу (позначення та схема переносяться)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Призначає виріб пристрою (із проєкту, вбудованого каталогу або сервера виробів)
 Asynchronous motors add to the short-circuit current	Асинхронні двигуни збільшують струм короткого замикання
+Author (default: the signer of the project)	Автор (типово: підписант проєкту)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Автоматична апаратна конфігурація: станції для CPU і шинних з’єднувачів, шинні системи, плати до станцій, слоти, початкові адреси, адреси точок, IP-адреси та лінійна топологія
 AutomationML content	Вміст AutomationML
 Back to the default rules first	Спочатку повернутися до стандартних правил
@@ -120,6 +121,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Вбудований звіт, наприклад device_list
 Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
+Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
 CNC operations	Операції ЧПК
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
@@ -159,7 +161,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Перевірити лише повідомлення, прийняті як перевірені: знайдені знову залишаються, решта наводиться як усунені
-Check scheme for this run only: a check scheme file, or its JSON	Схема перевірки лише для цього запуску: файл схеми перевірки або його JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема перевірки лише для цього запуску: схема проєкту за назвою або ID, файл схеми перевірки або його JSON
 Check the entire project whatever the scope says	Перевірити весь проєкт незалежно від області
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Перевіряє компонування шафи: колізії, відстані (монтажні, для вентиляції, ЕМС), простір для обслуговування, висоти над підлогою, класи колізій, температури та технологічність
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Перевіряє проєкт (помилки, попередження, підказки) або його частину: сторінки, вузол структури, пристрій чи об'єкти
@@ -564,6 +566,7 @@ Its name	Його назва
 Jumper number	Номер перемички
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Зберігати з'єднання (за замовчуванням): приєднані проводи розтягуються, переміщувані проводи залишаються на точках підключення та проводах, де вони закінчуються; false від'єднує їх
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Зберігає весь проєкт як контрольну точку: вона показується й порівнюється разом із ревізіями, не випускаючи жодної, не блокуючи сторінки й не займаючи індекс ревізії; з discard видаляє контрольну точку з цією назвою. Перелічує контрольні точки
 Key figures of the project and a list of its device tags	Ключові показники проєкту та список позначень його пристроїв
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключові показники проєкту: сторінки, символи, проводи, пристрої, вироби, кабелі та результати перевірок
 Key of a project symbol (list_symbols)	Ключ символу проєкту (list_symbols)
@@ -785,6 +788,7 @@ Name of the assembly	Назва збірки
 Name of the bar, e.g. L1 -Q1	Назва шини, напр. L1 -Q1
 Name of the block	Назва блоку
 Name of the check	Назва перевірки
+Name of the checkpoint	Назва контрольної точки
 Name of the customer rule set to remove	Назва набору правил замовника для вилучення
 Name of the file with its extension (.ldt or .ies)	Назва файлу з розширенням (.ldt або .ies)
 Name of the frame	Назва рамки
@@ -833,6 +837,7 @@ No air-termination rod {} on building {}	Немає блискавкоприйм
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Вбудованої перевірки з назвою {} немає: налаштування стосується перевірки плагіна з цією назвою (list_checks)
 No built-in page type {}	Немає вбудованого типу сторінки {}
 No bus system {}	Немає шинної системи {}
+No checkpoint {}	Немає контрольної точки {}
 No connection class {}	Немає класу з’єднання {}
 No connection point {} on this page	На цій сторінці немає точки підключення {}
 No connection symbol with id {}	Немає символу з'єднання з id {}
@@ -1015,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Люди перетинають приміщення без позначеного шляху: його підлога має зберігати 0.5 lx в аварійному режимі
 Pin designation	Позначення контакту
 Pin designation to put it before; without it: at the end	Позначення контакту, перед яким його поставити; без нього: в кінець
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Закріплює елемент бібліотеки на ревізії проєкту: синхронізація бібліотеки показує його як закріплений і не замінює та не видаляє його, навіть якщо джерело новіше, доки його не відкріплять
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Закріплює елемент бібліотеки за стандартом зі списку його виду, щоб його ключ знаходився там незалежно від того, що стоїть перед ним
 Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
@@ -1055,6 +1061,7 @@ Plugin {}: the name '{}' is invalid or already taken	Плагін {}: назва
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Плагін {}: кнопка стрічки {} запускає команду {}, якої в плагіна немає
 Plugin {}: the symbol key '{}' must start with user: and be its own	Плагін {}: ключ символу '{}' має починатися з user: і бути власним
 Plugin {}: unknown event {}	Плагін {}: невідома подія {}
+Plugin {}: unknown kind of change or object {}	Плагін {}: невідомий вид зміни або об’єкта {}
 Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти
 Points in between: [[x, y], …]	Проміжні точки: [[x, y], …]
@@ -1093,7 +1100,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Промпти
 Property and function definitions, property values and placement schemes	Визначення властивостей і функцій, значення властивостей і схеми розміщення
 Property key	Ключ властивості
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ключі та значення властивостей, напр. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Ключі та значення властивостей, напр. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Значення властивостей, які отримують об'єкти всередині, поки не мають власних (властивості, визначені з inherit_from_region), наприклад {\"user.zone\": \"Z1\"}; порожнє значення видаляє запис
 Property {} is not inherited from regions	Властивість {} не успадковується від областей
 Property {} needs a text or a number	Властивості {} потрібен текст або число
@@ -1127,6 +1134,7 @@ Release instead of freeze	Розблокувати замість фіксаці
 Released pages keep their names: {}	Затверджені сторінки зберігають свої назви: {}
 Remote I/O: station of the controller	Розподілений ввід/вивід: станція контролера
 Remove the air-termination rod	Видалити блискавкоприймальний стрижень
+Remove the checkpoint instead of creating it	Видалити контрольну точку замість її створення
 Remove the earth electrode	Видалити заземлювач
 Remove the entry of upstream and downstream	Вилучити запис для upstream і downstream
 Remove the parts assigned so far	Вилучити досі призначені вироби
@@ -1164,6 +1172,7 @@ Renames a device with all its functions	Перейменовує пристрі�
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
+Renames the bus system	Перейменовує шинну систему
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна
@@ -1386,6 +1395,7 @@ Takes an observer out of its room	Вилучає спостерігача з й�
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
+Takes the pin back: a sync offers newer copies of the item again	Знімає закріплення: синхронізація знову пропонує новіші копії елемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводить розміри текстів проєкту, створеного до того, як вони стали висотами великих літер (ISO 3098): scale зберігає висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа (тексти друкуються приблизно на 11 % більшими)
 Target language code	Код цільової мови
 Target languages separated by commas or blanks, e.g. de, fr	Цільові мови, розділені комами або пробілами, напр. de, fr
@@ -1425,7 +1435,7 @@ The counters this computer kept for the project, by client number	Лічильн
 The counting step must be at least 1	Крок лічби має бути щонайменше 1
 The cross references (default: shown)	Перехресні посилання (типово: показані)
 The cycle time has to be between 1 and 10000 ms	Час циклу має бути від 1 до 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Визначення у форматі JSON з назвою (snake_case) і заголовком: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout або {\"format\": \"…\"}), leaf (заголовок об'єкта як формат), sorts (format, descending), columns (header, format, width) та inputs (name, label, of: формати, у яких ведеться пошук)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Визначення у форматі JSON з назвою (snake_case) і заголовком: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout або {\"format\": \"…\"}), leaf (заголовок об'єкта як формат), sorts (format, descending), columns (header, format, width) та inputs (name, label, of: формати, у яких ведеться пошук)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Визначення у форматі JSON з назвою (snake_case) і заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip або strip_element), filter, each, sorts (format, descending) і columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (крок із list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Визначення у форматі JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip або strip_element), filter, each, sorts (format, descending) і columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Пристрої не вміщуються на рейці {}
@@ -1438,7 +1448,9 @@ The format xlsx needs a path	Для формату xlsx потрібен шля�
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
 The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є
 The items would leave the page	Елементи вийшли б за межі сторінки
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Ключ елемента; для відкріплення також ID закріплення, як його видає list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
+The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The length must not be negative	Довжина не може бути від'ємною
 The library items of the project with their IDs and content hashes	Елементи бібліотеки проєкту з їхніми ID та хешами вмісту
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
@@ -1462,7 +1474,9 @@ The plugin program failed: {}	Помилка програми плагіна: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки його осьової лінії на плані приміщення (x, z у mm), від початку до виходу; без: від середини приміщення до його дверей
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
+The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
+The project has no library item {} of the kind {}	У проєкті немає елемента бібліотеки {} виду {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}

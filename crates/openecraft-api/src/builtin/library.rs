@@ -24,12 +24,47 @@ impl Plugin for Library {
     }
 }
 
-pub static CTX_COMMANDS: &[CtxSpec] = &[CtxSpec {
-    name: "list_library_items",
-    help: tr_const!("Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name"),
-    params: &[optional("kind", Kind::Str, tr_const!("Only the items of this kind, e.g. part, symbol or title_block"))],
-    run: |c, a| list(c.project(), a),
-}];
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "list_library_items",
+        help: tr_const!("Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name"),
+        params: &[optional("kind", Kind::Str, tr_const!("Only the items of this kind, e.g. part, symbol or title_block"))],
+        run: |c, a| list(c.project(), a),
+    },
+    CtxSpec {
+        name: "pin_library_revision",
+        help: tr_const!("Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned"),
+        params: &[
+            param("kind", Kind::Str, tr_const!("The kind of the item, e.g. part, symbol or title_block")),
+            param("key", Kind::Str, tr_const!("The key of the item; to unpin also the ID of the pin, as list_library_items gives it")),
+            optional("unpin", Kind::Bool, tr_const!("Takes the pin back: a sync offers newer copies of the item again")),
+        ],
+        run: |c, a| c.edit(|p| pin_revision(p, a)),
+    },
+];
+
+/// [`CTX_COMMANDS`]' `pin_library_revision`: the pin by the item's ID, so that it follows a rename.
+fn pin_revision(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let (kind, key) = (a.req("kind").trim(), a.req("key").trim());
+    let id = library::items(prj)?.items.into_iter().find(|i| i.kind == kind && i.key == key).map(|i| i.id);
+    let pins = &mut prj.standards.revision_pins;
+    if a.flag("unpin") {
+        // The item's ID, the one derived from the key, or the key given as the ID of the pin: a
+        // pin whose item is gone (renamed before, or with an ID of its own) is found by no key.
+        let held = |id: &String| pins.get(kind).is_some_and(|ids| ids.contains(id));
+        let Some(id) = [id, Some(Project::derived_library_id(kind, key)), Some(key.to_string())].into_iter().flatten().find(held) else {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No {} {} is pinned", kind, key)));
+        };
+        if let Some(ids) = pins.get_mut(kind) {
+            ids.remove(&id);
+        }
+        pins.retain(|_, ids| !ids.is_empty());
+    } else {
+        let id = id.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no library item {} of the kind {}", key, kind)))?;
+        pins.entry(kind.to_string()).or_default().insert(id);
+    }
+    Ok(json!({ "revision_pins": prj.standards.revision_pins }))
+}
 
 fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     let kind = a.str("kind").filter(|k| !k.is_empty());
@@ -40,7 +75,7 @@ fn list(prj: &Project, a: &Args) -> Result<Value, String> {
     let listed = library::items(prj)?;
     let items: Vec<Value> = listed.items.into_iter().filter(|i| kind.is_none_or(|k| i.kind == k)).map(|i| json!(i)).collect();
     let skipped: Vec<Value> = listed.skipped.into_iter().filter(|s| kind.is_none_or(|k| s.kind == k)).map(|s| json!(s)).collect();
-    Ok(json!({ "items": items, "skipped": skipped }))
+    Ok(json!({ "items": items, "skipped": skipped, "revision_pins": prj.standards.revision_pins }))
 }
 
 /// A tool on the project folder, offered by the hosts that have one: the command line's tool

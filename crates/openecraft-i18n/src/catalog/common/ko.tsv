@@ -235,6 +235,7 @@ Files	파일
 Fill level	충전율
 Filter	필터
 Filter circuits…	회로 필터…
+Filter connections…	연결 필터…
 Filter devices…	장치 필터…
 First fault current Id (A)	1선 지락 전류 Id (A)
 Fit	맞춤
@@ -419,6 +420,7 @@ Never	안 함
 New group	새 그룹
 New installation	신규 설치
 New name	새 이름
+New part number	새 부품 번호
 Next	다음
 Next inspection	다음 점검
 Next page	다음 페이지
@@ -428,6 +430,8 @@ No cable {}	케이블 {} 없음
 No circuit {}	회로 {} 없음
 No circuits found	회로를 찾을 수 없음
 No connection point {}	연결 지점 {} 없음
+No connection {}	연결 {} 없음
+No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No device {}	장치 {} 없음
 No enclosure {}	외함 {} 없음
 No escape route {}	피난 경로 {} 없음

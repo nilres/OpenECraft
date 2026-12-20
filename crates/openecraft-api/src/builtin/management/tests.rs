@@ -93,7 +93,7 @@ fn the_management_reads_run_through_a_context_and_change_nothing() {
 #[test]
 fn the_context_commands_of_the_area_are_typed() {
     let p = crate::Plugins::new(Vec::<String>::new());
-    for name in ["share_link", "list_subprojects", "list_model_options"] {
+    for name in ["share_link", "list_subprojects", "list_model_options", "checkpoint"] {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
 }
@@ -216,4 +216,39 @@ fn set_revision_marking_chooses_the_style_and_the_revision_the_changes_are_marke
     assert_eq!(revision::marked_index(&step(&p, &since_a, "set_revision_marking", json!({ "since": "" }), true, &[])), Some(1));
     assert!(run(&prj, json!({ "style": "Blue" })).is_err());
     assert!(run(&prj, json!({ "since": "Q" })).is_err());
+}
+
+#[test]
+fn checkpoint_keeps_the_project_and_discard_removes_it() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::model::revision::State;
+    use openecraft_core::revision;
+    let (p, mut prj) = setup();
+    revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    let kept = step(&p, &prj, "checkpoint", json!({ "name": " Before rework ", "date": "2026-12-19", "author": "bob", "description": "as quoted" }), true, &[]);
+    let r = kept.revisions.last().unwrap();
+    assert_eq!((r.name.as_str(), r.state, r.date.as_str(), r.author.as_str()), ("Before rework", State::Checkpoint, "2026-12-19", "bob"));
+    assert!(!r.project.is_default());
+    // No revision index taken, no page locked: the next revision follows A.
+    assert_eq!(revision::next_name(&kept), revision::next_name(&prj));
+    assert!(kept.pages.iter().zip(&prj.pages).all(|(k, p)| k.locked == p.locked));
+    // Compared with like a revision.
+    let compared = p.run(p.command("compare_projects").unwrap(), &mut kept.clone(), json!({ "revision": "Before rework" }).as_object().unwrap()).unwrap();
+    assert_eq!(compared["revision"], "Before rework");
+    let run = |prj: &openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("checkpoint").unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    assert!(run(&kept, json!({ "name": "Before rework" })).is_err(), "a name taken");
+    assert!(run(&kept, json!({ "name": "A" })).is_err(), "the name of a revision");
+    assert!(run(&kept, json!({ "name": " " })).is_err());
+    // Discard removes a checkpoint only, never a released revision.
+    let gone = step(&p, &kept, "checkpoint", json!({ "name": "Before rework", "discard": true }), true, &[]);
+    assert_eq!(gone.revisions.len(), prj.revisions.len());
+    assert!(run(&kept, json!({ "name": "A", "discard": true })).is_err());
+    assert!(run(&kept, json!({ "name": "Q", "discard": true })).is_err());
+    // A revision released later under the checkpoint's name does not hide the checkpoint.
+    let mut both = kept.clone();
+    revision::create(&mut both, "Before rework", "2026-12-20", "ann", "second", false);
+    let gone = step(&p, &both, "checkpoint", json!({ "name": "Before rework", "discard": true }), true, &[]);
+    assert_eq!(gone.revisions.len(), both.revisions.len() - 1);
+    assert!(gone.revisions.iter().all(|r| r.state != State::Checkpoint));
+    assert_eq!(gone.revisions.last().unwrap().state, State::Released);
 }

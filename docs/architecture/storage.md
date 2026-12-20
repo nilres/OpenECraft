@@ -571,6 +571,24 @@ are compared, never a model or picture. The editor keeps the index read from dis
 narrowing too until an edit not committed yet changes the searched text of a part (`Narrowing::fits`). The command line and MCP (`parts_search` without a server) and
 the text filter of the project's parts in the editor's parts pane use it.
 
+**Parts folders (built, 3.10, #1071).** `store::parts_folder`: the parts of a manufacturer catalog, of a parts database
+or of an export, outside a project, in the same part files. `catalog.json` holds the catalog (`catalog`: id, name,
+manufacturer, version, licence, links) and the links every part gets (`part_links`); `parts/<prefix>/<rest>.json`
+is the library file of a part as a project folder writes it below `library/general/part/`, so a part file moves
+between a project and a parts folder as it is. Beside a part file are its picture (`<rest>.jpg`, the JPEG the part
+holds in base64) and its 3D model (`<rest>.mesh.json`, the mesh written by `storage::canonical`); its other files
+(datasheets, manuals) are in `files/<prefix>/<rest>/<name>`. `read` puts them into the part in memory (picture,
+`model_3d`, an attachment per file of its folder with the path as its `id`), and `write` takes them out again, so
+nothing that reads parts changes and a model or picture never makes a part file long. A part without a licence takes
+the one of `catalog.json`. `check` is the quality gate over a folder: a file that is no part, picture or model
+(`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
+a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
+refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
+parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
+`check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
+`build.rs` of `openecraft-parts`). Not built yet: the parts database of the editor and the parts server in parts
+folders, the search index of a parts folder, the variants of 2.22.
+
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
 point per line, and length never changes the layout. Moving a symbol or renaming a device is a one-line diff and the merge

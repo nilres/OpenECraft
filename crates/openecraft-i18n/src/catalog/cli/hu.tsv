@@ -170,7 +170,6 @@ Name of the workspace	Munkaterület neve
 Names of the workspaces, separated by commas (default: all)	A munkaterületek nevei vesszővel elválasztva (alapértelmezés: mind)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
 New file name (save as)	Új fájlnév (mentés másként)
-New part number	Új cikkszám
 No grant of {} found	Nem található hozzárendelés ehhez: {}
 No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})

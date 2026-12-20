@@ -35,7 +35,7 @@ fn part_pictures_are_exported_and_follow_the_part() {
     prj.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:picture".into(), show_tag: false,
         prims: vec![openecraft_core::symbols::Prim::PartPicture { source: Default::default(), corners, name: String::new(), data: Default::default() }], ..Default::default() });
     prj.parts.push(Part { number: "P1".into(), picture: picture(400), ..Default::default() });
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 1, sym: "user:picture".into(), tag: "-K1".into(), pos: p(40., 40.), ..Default::default() });
     let svg = page_svg(&prj, 0);
     assert!(svg.contains(&format!("data:image/png;base64,{}", picture(400))), "{svg}");

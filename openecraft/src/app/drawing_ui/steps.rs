@@ -50,7 +50,7 @@ pub(in crate::app) enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
-    /// The placement scheme (name) placed again at the symbol with the id.
+    /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
     SaveScheme(u64, String),
@@ -345,6 +345,8 @@ pub(in crate::app) fn drawing_step(session: &mut Session, plugins: &Plugins, ste
 
 fn region_value(session: &mut Session, plugins: &Plugins, page: usize, id: u64, key: String, value: String) -> Result<Done, String> {
     check(&session.prj, page, id, |pg| pg.regions.as_slice(), |r| r.id)?;
+    // A quantity typed as a bare number is in the unit of its property; the command reads SI (#1211).
+    let value = openecraft_core::properties::valid_key(&session.prj, &key).map_or(value.clone(), |d| d.entry_text(&value, &d.unit));
     let args = json!({ "page": page_name(&session.prj, page)?, "id": id, "values": { (key): value } });
     run_named(session, plugins, "update_region", args)?;
     Ok(Done::Nothing)

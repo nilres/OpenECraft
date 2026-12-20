@@ -1,0 +1,45 @@
+{
+  "id": "76d5924d365cb6e632e825e6a48802af",
+  "name": "HAG.NCN106",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.NCN106",
+  "item": {
+    "number": "HAG.NCN106",
+    "type_number": "NCN106",
+    "order_number": "NCN106",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Miniature circuit breaker 1P C6, 10 kA (15 kA after IEC 60947-2), 230/400 V AC, 1 module",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "6 A",
+    "power": "",
+    "tech_data": "Characteristic: C\nBreaking capacity: 10 kA\nPoles: 1\nModules: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 17.5,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.12,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Breaker1",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

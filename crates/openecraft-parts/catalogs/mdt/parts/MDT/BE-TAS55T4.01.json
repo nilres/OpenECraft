@@ -1,0 +1,48 @@
+{
+  "id": "6b511a2b1e574aab0b736a530726301a",
+  "name": "MDT.BE-TAS55T4.01",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.BE-TAS55T4.01",
+  "item": {
+    "number": "MDT.BE-TAS55T4.01",
+    "type_number": "BE-TAS55T4.01",
+    "order_number": "BE-TAS55T4.01",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX push button Smart 55 4-fold with colour display, temperature and humidity sensor, pure white glossy, flush-mounted",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Sensors, switches, pushbuttons",
+    "subgroup": "Push button",
+    "identifier": "SF",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "30 V DC (KNX)",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nRockers: 4\nBus: KNX\nSensors: temperature, humidity\nDesign: 55 mm (frames of the 55 mm ranges)\nDimensions: with frame",
+    "certificates": "",
+    "datasheet": "",
+    "width": 80,
+    "height": 80,
+    "depth": 14,
+    "weight": 0.06,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX-",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

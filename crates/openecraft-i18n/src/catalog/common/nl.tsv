@@ -240,6 +240,7 @@ Files	Bestanden
 Fill level	Vullingsgraad
 Filter	Filter
 Filter circuits…	Stroomkringen filteren…
+Filter connections…	Verbindingen filteren…
 Filter devices…	Apparaten filteren…
 First fault current Id (A)	Foutstroom bij de eerste fout Id (A)
 Fit	Passend maken
@@ -425,6 +426,7 @@ Never	Nooit
 New group	Nieuwe groep
 New installation	Nieuwe installatie
 New name	Nieuwe naam
+New part number	Nieuw artikelnummer
 Next	Volgende
 Next inspection	Volgende keuring
 Next page	Volgende pagina
@@ -434,6 +436,8 @@ No cable {}	Geen kabel {}
 No circuit {}	Geen stroomkring {}
 No circuits found	Geen stroomkringen gevonden
 No connection point {}	Geen aansluitpunt {}
+No connection {}	Geen verbinding {}
+No core {} on cable {}	Geen ader {} op kabel {}
 No device {}	Geen apparaat {}
 No enclosure {}	Geen behuizing {}
 No escape route {}	Geen vluchtroute {}
