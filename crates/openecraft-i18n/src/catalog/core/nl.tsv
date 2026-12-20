@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Een 
 A luminaire turns in steps of 90°	Een armatuur draait in stappen van 90°
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A page named {} already exists	Er bestaat al een pagina met de naam {}
+A page needs a name	Een pagina heeft een naam nodig
 A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Een planningshulp, geen verificatie volgens een norm: de onderhoudsverlichtingssterkte van de ruimte uit de lichtverdelingen van de armaturen en het licht dat hun oppervlakken en hun meubilair weerkaatsen, zonder daglicht

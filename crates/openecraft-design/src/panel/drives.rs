@@ -113,7 +113,7 @@ fn centre(it: &PanelItem) -> V3 {
 /// middle of the end of its longer side towards `toward`, half way up.
 fn shaft_end(prj: &Project, it: &PanelItem, toward: V3) -> End {
     let part = part_by_number(prj, &it.part);
-    if let Some((s, mesh)) = part.and_then(|p| Some((crate::parts::shaft(p)?, p.model_3d.as_deref()?))) {
+    if let Some((s, mesh)) = part.as_deref().and_then(|p| Some((crate::parts::shaft(p)?, p.model_3d.as_deref()?))) {
         let a = place_point(mesh, it, s.at);
         let b = place_point(mesh, it, add(s.at, s.dir));
         return End { at: a, dir: norm(sub(b, a)) };

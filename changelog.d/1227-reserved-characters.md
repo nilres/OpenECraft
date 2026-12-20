@@ -1,1 +1,0 @@
-- **Reserved characters in structure identifiers and tags:** `\` and `?` are refused where a structure identifier, a document kind or a device tag is typed, as in EPLAN. The check "Structure identifiers" lists stored ones, for example from an import.
