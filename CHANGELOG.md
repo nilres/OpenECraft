@@ -5,6 +5,7 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
 
 ## [0.1.7] - 2026-12-20
 
+- **Downloads for app launchers:** every release also has a portable ZIP of the Windows programs (`OpenECraft-<version>-windows-x64-portable.zip`, no setup: unpack and start `openecraft.exe`) and the macOS disk image and the AppImage under a second name (`OpenECraft-<version>-macos-universal.dmg`, `OpenECraft-<version>-linux-x86_64.AppImage`), so that launchers such as ArtCraft Launcher find them. The existing file names stay.
 - **Interruption point references:** every page named in the cross reference of a multiple interruption point is now a link of its own, so a double click (or Ctrl+click) on each reference leads to that page instead of always to the first one.
 - **Reset an overfilled parts database:** parts management can now reset the parts database to the example catalog (Extras › Reset parts database…, with confirmation), and parts can be checked in the tree — or all shown parts checked at once — and deleted together, so a huge import can be undone without deleting part by part.
 - **Levels of terminals with the same number (#1047):** two or more terminals of a strip
