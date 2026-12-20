@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Pomieszczenie elektryczne
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Osłona jest opuszczona o 0 do 1 wysokości okna
+A checkpoint needs a name	Punkt kontrolny wymaga nazwy
 A column of a view has only a header, a format and a width	Kolumna widoku ma tylko nagłówek, format i szerokość
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
 A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
@@ -527,6 +528,7 @@ Device list	Lista urządzeń
 Device marker	Oznacznik urządzenia
 Device model {}: the symbols or the paths are missing	Model urządzenia {}: brak symboli lub ścieżek
 Device tag {} must not contain blanks or the separators ; | , :	Oznaczenie {} nie może zawierać spacji ani separatorów ; | , :
+Device tag {} must not contain the reserved character {}	Oznaczenie urządzenia {} nie może zawierać zastrzeżonego znaku {}
 Device tag {} must start with -, =, + or #	Oznaczenie {} musi zaczynać się od -, =, + lub #
 Device {} already exists	Urządzenie {} już istnieje
 Device {} does not exist	Urządzenie {} nie istnieje
@@ -1136,6 +1138,8 @@ Mains frequency	Częstotliwość sieci
 Mains voltage	Napięcie sieci
 Maintenance	Konserwacja
 Maintenance interval	Interwał konserwacji
+Make the drawing on page {} a further placement of the function on page {}	Zmień rysunek na stronie {} w dodatkowe umieszczenie funkcji ze strony {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Zmień rysunek na stronie {} w odsyłacz parowy funkcji ze strony {}
 Maker's enclosure models	Modele obudów producenta
 Manage project access	Zarządzanie dostępem do projektów
 Manifold	Blok rozdzielczy
@@ -1319,6 +1323,7 @@ No plugs	Brak złączy
 No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
 No report block at or below {}	Brak bloku raportów na poziomie {} lub poniżej
 No revision style with the ID {}	Brak stylu rewizji o identyfikatorze {}
+No revision style {}	Brak stylu rewizji {}
 No room has luminaires or asks for light	Żadne pomieszczenie nie ma opraw ani nie wymaga światła
 No routed wire, cable or tube {}	Brak poprowadzonego przewodu, kabla lub węża {}
 No segment template named {}	Brak szablonu segmentu o nazwie {}
@@ -1817,10 +1822,12 @@ Response time	Czas reakcji
 Results	Wyniki
 Return / exhaust line	Przewód powrotny / odpowietrzający
 Revision overview (changes)	Przegląd rewizji (zmiany)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Styl rewizji, którym oznaczane są zmiany w tym eksporcie, według nazwy; pusty: styl wbudowany (domyślnie: wybór projektu)
 Revision table: author of the last revision (2: the one before …)	Tabela rewizji: autor ostatniej rewizji (2: poprzedniej …)
 Revision table: date of the last revision (2: the one before …)	Tabela rewizji: data ostatniej rewizji (2: poprzedniej …)
 Revision table: description of the last revision (2: the one before …)	Tabela rewizji: opis ostatniej rewizji (2: poprzedniej …)
 Revision table: index of the last revision (2: the one before …)	Tabela rewizji: indeks ostatniej rewizji (2: poprzedniej …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Rewizja, od której oznaczane są zmiany w tym eksporcie, według nazwy; pusta: ostatnia zwolniona (domyślnie: wybór projektu)
 Right door leaf	Prawe skrzydło drzwi
 Right door leaf (front view)	Prawe skrzydło drzwi (widok z przodu)
 Right side panel	Prawa ściana boczna
@@ -2084,6 +2091,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identyfikator struktury {} zawiera znak {} aspektu strony: oznaczenia stron z nim są niejednoznaczne
 Structure identifier {} is not defined in the structure management	Identyfikator struktury {} nie jest zdefiniowany w zarządzaniu strukturą
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identyfikator struktury {} nie może zawierać spacji ani znaków = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identyfikator struktury {} nie może zawierać zastrzeżonego znaku {}
 Structure identifiers	Identyfikatory struktury
 Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
@@ -2247,6 +2255,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Nie można usunąć ostatniej strony
 The letter code scheme needs a name	System kodów literowych musi mieć nazwę
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Poziomy zacisków wielopoziomowych: zaciski o tym samym numerze umieszczono na poziomach w ich kolejności
+The library files could not be applied: {}	Nie można zastosować plików biblioteki: {}
 The library holds {} macros; name one	Liczba makr w bibliotece: {}; podaj nazwę jednego z nich
 The light transmittance of a glass is above 0 and at most 1	Współczynnik przepuszczania światła przez szybę jest powyżej 0 i co najwyżej 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Oświetlenie piętra biurowego: biuro typu open space, korytarz i sala konferencyjna z ich przeznaczeniami, panele LED z własnym rozsyłem światła i downlighty jako pola, które obszar Oświetlenie rozmieszcza dla natężenia oświetlenia wymaganego przez każde przeznaczenie; mapa luksów poziomu, raport pomieszczeń z tym, czego wymagają i co osiągają, oprawy na planie instalacji.
@@ -2716,6 +2725,7 @@ yellow	żółty
 {} has no door or window {}	{} nie ma drzwi ani okna {}
 {} has no input or output {}	{} nie ma wejścia ani wyjścia {}
 {} has no input {}	{} nie ma wejścia {}
+{} has no part {}	{} nie ma artykułu {}
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has three phases: it needs a three-phase protective device	{} ma trzy fazy: wymaga trójfazowego urządzenia zabezpieczającego
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} zawiera konflikt scalania git: dwie kopie robocze wzięły ten sam numer klienta. Przerwij scalanie (git merge --abort), uruchom resolve_client_clash w kopii jednej z dwóch gałęzi, zatwierdź i scal ponownie (scalanie, nie rebase: git pull --no-rebase); skonfiguruj sterownik scalania; wybór jednej wersji pozostawiłby identyfikatory użyte dwukrotnie
@@ -2744,6 +2754,7 @@ yellow	żółty
 {} is no ID: an ID is a whole number of a client and a counter	{} nie jest ID: ID to liczba całkowita złożona z klienta i licznika
 {} is no cabinet: only cabinets have mounting planes	{} nie jest szafą: tylko szafy mają płaszczyzny montażowe
 {} is no luminaire for the ceiling	{} nie jest oprawą sufitową
+{} is no valid library item of the kind {}: it was not applied	{} nie jest prawidłowym elementem biblioteki rodzaju {}: nie został zastosowany
 {} is no valid name: letters, digits and _, not starting with a digit	{} nie jest prawidłową nazwą: litery, cyfry i _, bez cyfry na początku
 {} is not a busbar machine	{} nie jest maszyną do obróbki szyn
 {} is not a column of the report	{} nie jest kolumną raportu
@@ -2803,6 +2814,7 @@ yellow	żółty
 {} takes {} values	Liczba wartości przyjmowanych przez {}: {}
 {} texts are not translated into {}	Teksty nieprzetłumaczone na {1}: {0}
 {} unused device data records removed	Usunięto nieużywane rekordy danych urządzeń: {}
+{} was not applied: {}	{} nie został zastosowany: {}
 {} wiring marks belong to wires that no longer exist	Znaczniki okablowania należące do przewodów, które już nie istnieją: {}
 {} without device tag on page {}	{} bez oznaczenia urządzenia na stronie {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nie może zostać poprowadzony przez swój punkt pośredni {}: brak drogi, która zachowuje połowę grubości od wszystkiego i zagina się z promieniem {} mm. Jest prowadzony bez punktów pośrednich; przesuń punkt pośredni.
@@ -2849,6 +2861,8 @@ yellow	żółty
 {}: category {} needs a DCavg of at least 60 %	{}: kategoria {} wymaga DCavg co najmniej 60 %
 {}: category {} needs measures against common cause failure	{}: kategoria {} wymaga środków przeciwko uszkodzeniom spowodowanym wspólną przyczyną
 {}: compression method not supported	{}: metoda kompresji nie jest obsługiwana
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punkty przyłączeniowe {} symbolu są podłączone; tylko rysunek bez przewodów może być odsyłaczem parowym
+{}: connection points {} used by {} functions (pages {})	{}: punkty przyłączeniowe {} używane przez {} funkcje (strony {})
 {}: copper bar {} collides with copper bar {}	{}: szyna miedziana {} koliduje z szyną miedzianą {}
 {}: copper bar {} collides with {}	{}: szyna miedziana {} koliduje z {}
 {}: copper bar {} reaches out of the enclosure or into the door clearance	{}: szyna miedziana {} wystaje poza obudowę lub w przestrzeń drzwi
@@ -2882,7 +2896,6 @@ yellow	żółty
 {}: jumper {} crosses an end plate or end bracket	{}: mostek {} przechodzi przez pokrywę końcową lub uchwyt końcowy
 {}: jumper {} includes a PE terminal	{}: mostek {} obejmuje zacisk PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: mostek {} wymaga {} biegunów, najdłuższy artykuł mostka ma {}
-{}: jumper {} on terminal {}, which is not placed	{}: mostek {} na zacisku {}, który nie jest umieszczony
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: przepuszcza {} A²s, kabel {} wytrzymuje {} A²s
 {}: linked electrical device {} is not in the schematic	{}: powiązane urządzenie elektryczne {} nie jest na schemacie
 {}: linked fluid device is not in the schematic	{}: powiązane urządzenie płynowe nie jest na schemacie

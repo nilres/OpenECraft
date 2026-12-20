@@ -97,6 +97,18 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   la ligne de commande publient et chargent. Quiconque peut lire les articles les lit ; les
   modifier demande le droit de modifier les catalogues pour tout le serveur (éditeurs,
   administrateurs).
+- Téléversements EDZ : quiconque peut modifier les articles téléverse des archives de
+  l'EPLAN Data Portal de 10 Go au plus chacune dans *Administration › Importer des articles ›
+  Téléverser des fichiers EDZ* (`POST /api/v1/uploads?name=`, `GET` liste les
+  téléversements avec leur état). Le serveur écrit chaque fichier dans le dossier
+  `<data>.uploads` pendant qu'il arrive et les importe l'un après l'autre en arrière-plan
+  avec le programme en ligne de commande (`--importer`, par défaut `openecraft-cli` à côté
+  du serveur ; sans lui rien ne peut être téléversé) et les droits de l'utilisateur qui l'a
+  téléversé. `--master-data <dossier>` donne à l'import un dossier d'exports de
+  bibliothèques de symboles EPLAN (.esl) pour les symboles que les macros ne font que
+  nommer ; le serveur ne fournit pas de telles données. `--max-upload-gb` change la
+  limite ; un proxy inverse devant le serveur doit laisser passer des requêtes de cette
+  taille.
 - Utilisateurs : les lecteurs gardent des favoris, les fabricants modifient les articles et
   les catalogues de leur propre fabricant, les éditeurs tous les articles, les
   administrateurs gèrent aussi les utilisateurs. Le `--token` (ou `OPENECRAFT_TOKEN`) est le

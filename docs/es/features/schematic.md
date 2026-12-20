@@ -8,6 +8,8 @@ Páginas, dispositivos y su estructura, referencias cruzadas en vivo, herramient
 
 Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
+Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
+cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
 
 ## Ingeniería orientada a dispositivos
 
@@ -658,7 +660,7 @@ los encabezados de informe en inglés).
 esquema estructuradas y páginas de informe; cuadro de distribución con vista general
 unifilar e informes de climatización y de cortocircuito) o de cualquier archivo de
 proyecto; *Guardar como plantilla de proyecto…* escribe el proyecto actual sin
-revisiones, líneas base, comentarios, marcas de cableado ni mensajes de comprobación
+revisiones, puntos de control, comentarios, marcas de cableado ni mensajes de comprobación
 aceptados. Línea de comandos: `new_project --template Machine` (o un archivo);
 `new_project --example <name>` parte de un
 [proyecto de ejemplo](../../../README.md#example-projects).

@@ -552,6 +552,7 @@ Invalid view definition: {}	Definizione di vista non valida: {}
 It goes back by itself while nothing moves it forward	Torna indietro da solo finché nulla lo muove in avanti
 Item id	ID elemento
 Item id of the frame	Id dell'elemento del telaio
+Item id of the function it shows; 0: a function of its own	Id dell'elemento della funzione che mostra; 0: una funzione propria
 Item id of the symbol (list_placements)	ID elemento del simbolo (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID elemento del simbolo della funzione o di uno dei suoi posizionamenti (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID elemento del simbolo o dell'elemento del layout del quadro (list_placements)
@@ -561,7 +562,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementi disegnati selezionati, che centre_view mostra (nell'editor: predefinita la selezione)
 Its name	Il suo nome
 Jumper number	Numero di ponticello
-Jumper number (terminals with the same number are bridged); 0 removes it	Numero di ponticello (i morsetti con lo stesso numero sono ponticellati); 0 lo rimuove
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
@@ -779,6 +779,7 @@ Name (default F1, F2, …)	Nome (predefinito F1, F2, …)
 Name at least one page	Indicare almeno una pagina
 Name both the building and the roof, or neither for a freestanding PV array	Indicare sia l'edificio sia il tetto, oppure nessuno dei due per un campo FV a terra
 Name in the list of templates	Nome nell'elenco dei modelli
+Name of a revision or checkpoint of the project to compare with instead	Nome di una revisione o di un punto di controllo del progetto con cui confrontare invece
 Name of a scenario of the project to play	Nome di uno scenario del progetto da eseguire
 Name of the assembly	Nome dell'assieme
 Name of the bar, e.g. L1 -Q1	Nome della barra, ad es. L1 -Q1
@@ -859,7 +860,6 @@ No project function definition {}	Nessuna definizione di funzione di progetto {}
 No reference drawing {}	Nessun disegno di riferimento {}
 No region with id {}	Nessuna regione con id {}
 No report definition named {}	Nessuna definizione di report con il nome {}
-No revision style {}	Nessuno stile di revisione {}
 No routed item {}	Nessun elemento instradato {}
 No routing path or reservation {}	Nessun percorso di instradamento o spazio riservato {}
 No rule for {} and {}	Nessuna regola per {} e {}
@@ -1425,7 +1425,7 @@ The counters this computer kept for the project, by client number	I contatori ch
 The counting step must be at least 1	Il passo di conteggio deve essere almeno 1
 The cross references (default: shown)	I riferimenti incrociati (predefinito: mostrati)
 The cycle time has to be between 1 and 10000 ms	Il tempo di ciclo deve essere compreso tra 1 e 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	La definizione come JSON con il suo nome (snake_case) e titolo: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout o {\"format\": \"…\"}), leaf (il titolo di un oggetto come formato), sorts (format, descending), columns (header, format, width) e inputs (name, label, of: i formati in cui si cerca)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	La definizione come JSON con il suo nome (snake_case) e titolo: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout o {\"format\": \"…\"}), leaf (il titolo di un oggetto come formato), sorts (format, descending), columns (header, format, width) e inputs (name, label, of: i formati in cui si cerca)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	La definizione in JSON con il suo nome (snake_case) e titolo: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip o strip_element), filter, each, sorts (format, descending) e columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (un passo di list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	La definizione in JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip o strip_element), filter, each, sorts (format, descending) e columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	I dispositivi non entrano sulla guida {}

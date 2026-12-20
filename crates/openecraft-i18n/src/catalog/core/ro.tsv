@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Cameră electrică
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	O jaluzea este coborâtă cu 0 până la 1 din fereastra sa
+A checkpoint needs a name	Un punct de control are nevoie de un nume
 A column of a view has only a header, a format and a width	O coloană a unei vizualizări are doar un antet, un format și o lățime
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
@@ -520,6 +521,7 @@ Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu poate conține spații sau separatorii ; | , :
+Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
@@ -1126,6 +1128,8 @@ Mains frequency	Frecvența rețelei
 Mains voltage	Tensiunea rețelei
 Maintenance	Întreținere
 Maintenance interval	Interval de întreținere
+Make the drawing on page {} a further placement of the function on page {}	Fă din desenul de pe pagina {} o plasare suplimentară a funcției de pe pagina {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Fă din desenul de pe pagina {} o referință încrucișată de pereche a funcției de pe pagina {}
 Maker's enclosure models	Modelele de carcase ale producătorului
 Manage project access	Gestionare acces la proiect
 Manifold	Bloc distribuitor
@@ -1308,6 +1312,7 @@ No plugs	Niciun conector
 No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No report block at or below {}	Niciun bloc de raport pe sau sub {}
 No revision style with the ID {}	Niciun stil de revizie cu ID-ul {}
+No revision style {}	Niciun stil de revizie {}
 No room has luminaires or asks for light	Nicio încăpere nu are corpuri de iluminat sau nu cere lumină
 No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
@@ -1805,10 +1810,12 @@ Response time	Timp de răspuns
 Results	Rezultate
 Return / exhaust line	Conductă de retur / evacuare
 Revision overview (changes)	Prezentare revizii (modificări)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Stilul de revizie cu care sunt marcate modificările în acest export, după nume; gol: stilul integrat (implicit: alegerea proiectului)
 Revision table: author of the last revision (2: the one before …)	Tabel de revizii: autorul ultimei revizii (2: a celei dinainte …)
 Revision table: date of the last revision (2: the one before …)	Tabel de revizii: data ultimei revizii (2: a celei dinainte …)
 Revision table: description of the last revision (2: the one before …)	Tabel de revizii: descrierea ultimei revizii (2: a celei dinainte …)
 Revision table: index of the last revision (2: the one before …)	Tabel de revizii: indicele ultimei revizii (2: a celei dinainte …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revizia de la care sunt marcate modificările în acest export, după nume; gol: ultima eliberată (implicit: alegerea proiectului)
 Right door leaf	Canatul drept al ușii
 Right door leaf (front view)	Canatul drept al ușii (vedere frontală)
 Right side panel	Perete lateral dreapta
@@ -2069,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identificatorul de structură {} conține semnul {} al unui aspect de pagină: denumirile de pagină care îl conțin sunt ambigue
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identificatorul de structură {} nu trebuie să conțină caracterul rezervat {}
 Structure identifiers	Identificatori de structură
 Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
@@ -2230,6 +2238,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Nivelurile bornelor cu mai multe niveluri: bornele cu același număr au fost puse pe niveluri în ordinea lor
+The library files could not be applied: {}	Fișierele bibliotecii nu au putut fi aplicate: {}
 The library holds {} macros; name one	Biblioteca conține {} macro-uri; indicați unul
 The light transmittance of a glass is above 0 and at most 1	Factorul de transmisie luminoasă al unei sticle este peste 0 și cel mult 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Iluminatul unui etaj de birouri: un birou open-space, un coridor și o sală de ședințe cu utilizările lor, panouri LED cu o distribuție luminoasă proprie și downlight-uri drept câmpurile pe care zona Iluminat le dispune pentru iluminarea cerută de fiecare utilizare; harta de lux a nivelului, raportul încăperilor cu ce cer și ce ating, corpurile de iluminat pe planul de instalare.
@@ -2698,6 +2707,7 @@ yellow	galben
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}
+{} has no part {}	{} nu are articolul {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri, faceți commit și îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase); configurați driverul de îmbinare; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
@@ -2726,6 +2736,7 @@ yellow	galben
 {} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no luminaire for the ceiling	{} nu este un corp de iluminat de tavan
+{} is no valid library item of the kind {}: it was not applied	{} nu este un element de bibliotecă valid de tipul {}: nu a fost aplicat
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
 {} is not a column of the report	{} nu este o coloană a raportului
@@ -2785,6 +2796,7 @@ yellow	galben
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate
+{} was not applied: {}	{} nu a fost aplicat: {}
 {} wiring marks belong to wires that no longer exist	{} marcaje de cablare aparțin unor conductoare care nu mai există
 {} without device tag on page {}	{} fără identificator de dispozitiv pe pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nu poate fi pozat prin punctul său de trecere {}: nicio cale care păstrează jumătate din grosime liberă de tot și se curbează cu raza de {} mm. Este pozat fără punctele de trecere; mutați punctul de trecere.
@@ -2830,6 +2842,8 @@ yellow	galben
 {}: category {} needs a DCavg of at least 60 %	{}: categoria {} necesită un DCavg de cel puțin 60 %
 {}: category {} needs measures against common cause failure	{}: categoria {} necesită măsuri împotriva defectelor de cauză comună
 {}: compression method not supported	{}: metoda de comprimare nu este acceptată
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: punctele de conexiune {} ale simbolului sunt cablate; doar un desen fără fire poate fi o referință încrucișată de pereche
+{}: connection points {} used by {} functions (pages {})	{}: punctele de conexiune {} folosite de {} funcții (paginile {})
 {}: core {} is not a core of the cable ({})	{}: firul {} nu este un fir al cablului ({})
 {}: core {} of flat cable {} lands on pin {}	{}: conductorul {} al cablului plat {} ajunge pe pinul {}
 {}: core {} used for {} connections	{}: firul {} este folosit pentru {} conexiuni
@@ -2858,7 +2872,6 @@ yellow	galben
 {}: jumper {} crosses an end plate or end bracket	{}: puntea {} traversează o placă de capăt sau un opritor de capăt
 {}: jumper {} includes a PE terminal	{}: puntea {} include o bornă PE
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: puntea {} necesită {} poli, cel mai lung articol de punte are {}
-{}: jumper {} on terminal {}, which is not placed	{}: puntea {} la borna {}, care nu este plasată
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: lasă să treacă {} A²s, cablul {} suportă {} A²s
 {}: linked electrical device {} is not in the schematic	{}: dispozitivul electric legat {} nu este în schemă
 {}: linked fluid device is not in the schematic	{}: dispozitivul de fluid legat nu este în schemă

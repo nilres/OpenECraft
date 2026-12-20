@@ -1856,7 +1856,7 @@ pub fn contact_image(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef,
     let dev = idx.devices.get(&s.tag)?;
     // A main function without a contact image of its own lists only its contacts.
     let contacts_only = !matches!(def.func, Func::Main { mirror: true });
-    let rows = contact_rows(prj, page_i, &s.tag, &references::aux_order(prj, &s.tag, &dev.auxs), contacts_only);
+    let rows = contact_rows(prj, page_i, &s.tag, &references::main_auxs(prj, &s.tag, dev), contacts_only);
     if rows.is_empty() {
         return None;
     }
@@ -2079,9 +2079,8 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
             d.line(p(b.min.x, a.max.y), p(b.max.x, a.max.y), 0.25, fi, false);
             d.line(p(b.min.x, y), p(b.max.x, y), 0.25, fi, false);
         }
-        let cw = f.column_width();
-        for c in 0..f.columns.max(1) {
-            let x = a.min.x + c as f32 * cw;
+        for c in 0..f.column_count() {
+            let (x, cw) = f.column_span(c);
             if c > 0 {
                 d.line(p(x, b.min.y), p(x, a.min.y), 0.25, fi, false);
                 d.line(p(x, a.max.y - if bottom.is_some() { 0.0 } else { 2.0 }), p(x, low), 0.25, fi, false);
@@ -2092,9 +2091,8 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                 d.text(p(x + cw / 2.0, (a.max.y + y) / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             }
         }
-        let rh = f.row_height();
-        for r in 0..f.rows.max(1) {
-            let y = a.min.y + r as f32 * rh;
+        for r in 0..f.row_count() {
+            let (y, rh) = f.row_span(r);
             if r > 0 {
                 d.line(p(b.min.x, y), p(a.min.x, y), 0.25, fi, false);
                 if let Some(x) = right {

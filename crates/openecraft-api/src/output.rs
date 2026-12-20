@@ -409,6 +409,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "args": i.args(),
                 "page": i.target.map(|(pg, _)| prj.pages[pg].name.clone()),
                 "id": i.target.map(|(_, id)| id).filter(|id| *id != 0),
+                "fix": i.fix.as_ref().map(|f| json!({ "title": f.title(), "command": f.command, "args": f.args })),
             })
         })
         .collect();
@@ -595,7 +596,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let found = openecraft_view::rows(prj, &idx, &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| Analysis::build(prj));
+    let found = openecraft_view::rows_in(prj, &idx, an.as_ref(), &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;

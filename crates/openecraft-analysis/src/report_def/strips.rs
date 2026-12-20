@@ -64,7 +64,7 @@ pub(super) fn strips(prj: &Project, nl: &Netlist, open: &Netlist) -> DerivedRows
 pub(super) fn strip_elements(prj: &Project) -> DerivedRows {
     let mut rows = Vec::new();
     for strip in strips::strip_tags(prj) {
-        let data = prj.strips.get(&strip).cloned().unwrap_or_default();
+        let numbers = strips::jumper_numbers(prj, &strip);
         let terms = strips::terminals(prj, &strip);
         let mut x = 0.0;
         for (i, e) in strips::strip_layout(prj, &strip).into_iter().enumerate() {
@@ -74,7 +74,7 @@ pub(super) fn strip_elements(prj: &Project) -> DerivedRows {
                 ElementKind::EndBracket => (tr("End bracket"), "end_bracket", String::new(), None),
                 ElementKind::EndPlate => (tr("End plate"), "end_plate", String::new(), None),
             };
-            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
+            let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let values = vec![
                 text_value(&strip),
                 count((i + 1) as f64),

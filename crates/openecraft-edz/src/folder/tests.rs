@@ -2,7 +2,7 @@ use super::*;
 
 #[test]
 fn references_only_select_indexed_macros_and_ambiguity_is_reported() {
-    let folder = Folder { macros: vec!["catalog/a/test.ema".into(), "catalog/b/test.ema".into()], xml: Vec::new(), pictures: Vec::new() };
+    let folder = Folder { macros: vec!["catalog/a/test.ema".into(), "catalog/b/test.ema".into()], xml: Vec::new(), pictures: Vec::new(), documents: Vec::new() };
     assert_eq!(folder.resolve("$(MD_MACROS)\\b\\TEST.ema", Path::new("catalog/db.xml")).unwrap(), Path::new("catalog/b/test.ema"));
     assert!(folder.resolve("test.ema", Path::new("catalog/db.xml")).is_err());
     assert!(folder.resolve("../missing.ema", Path::new("catalog/db.xml")).is_err());
@@ -54,7 +54,7 @@ fn a_part_file_of_an_unpacked_edz_is_read_with_its_points_drilling_and_picture()
     assert_eq!(p.mounting_data.cutouts[0].shape, openecraft_parts::Cutout::Rect { w: 197.0, h: 141.0 });
     assert!(!p.picture.is_empty(), "a small copy of the picture");
     assert_eq!(p.model_3d.as_ref().map(|m| m.size()), Some([214.0, 158.0, 40.0]), "from the 3D macro");
-    assert_eq!(edz.files.iter().map(|f| (f.name.as_str(), f.kind)).collect::<Vec<_>>(), [("hmi.png", AttachmentKind::Image)]);
+    assert_eq!(edz.files.iter().map(|f| (f.name.as_str(), f.kind)).collect::<Vec<_>>(), [("hmi.png", AttachmentKind::Image), ("hmi_3D.ema", AttachmentKind::Other)], "the picture and the 3D macro, as an EDZ file attaches them");
     // The same when the article is picked from the indexed folder.
     let single = index(&root).unwrap().part("SIE.HMI").unwrap();
     assert_eq!(single.parts[0].connection_points, p.connection_points);
@@ -330,7 +330,10 @@ fn the_kept_macros_follow_the_reference_and_the_mappings() {
     std::fs::remove_file(root.join("Family.ema")).unwrap();
     assert_eq!(key(&article.load(&[2], &[]).unwrap()), first);
     let mapping = openecraft_core::symlib::UserSymbol { key: "mapped".into(), ..Default::default() };
-    assert!(article.load(&[2], &[mapping]).is_err());
+    // The macro is gone: the part notes it, the others of a catalog are still read.
+    let again = article.load(&[2], &[mapping]).unwrap();
+    assert!(again.parts[0].eplan_variants[0]["error"].as_str().is_some_and(|e| !e.is_empty()));
+    assert!(again.files.is_empty());
     std::fs::remove_dir_all(root).unwrap();
 }
 

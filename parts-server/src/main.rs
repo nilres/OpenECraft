@@ -32,6 +32,7 @@ mod groups;
 mod routes;
 mod settings;
 mod storage;
+mod uploads;
 mod web;
 
 use clap::Parser;
@@ -183,7 +184,24 @@ async fn main() {
     if let Some(shown) = args.dashboard {
         log::info!("dashboard {} (start options)", if shown { "shown" } else { "hidden" });
     }
-    let state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_legal(args.legal).with_trusted_proxies(args.trusted_proxies);
+    let mut state = routes::AppState::new(store, token, access).with_registration(args.registration).with_dashboard(args.dashboard).with_legal(args.legal).with_trusted_proxies(args.trusted_proxies);
+    let importer = args.importer.clone().unwrap_or_else(uploads::default_importer);
+    if importer.is_file() {
+        let config = uploads::Config {
+            dir: args.data.with_extension("uploads"),
+            importer,
+            master_data: args.master_data.clone(),
+            max_bytes: args.max_upload_gb << 30,
+            server: uploads::local_address(args.bind),
+        };
+        log::info!("EDZ files of at most {} GB can be uploaded, imported by {}{}", args.max_upload_gb, config.importer.display(), config.master_data.as_ref().map_or(String::new(), |d| format!(" with the master data of {}", d.display())));
+        match uploads::Uploads::new(config) {
+            Ok(u) => state = state.with_uploads(u),
+            Err(e) => log::warn!("uploads not possible: {e}"),
+        }
+    } else {
+        log::info!("no importer at {}: EDZ files cannot be uploaded", importer.display());
+    }
     if let Some(verifier) = state.cloudflare.clone() {
         tokio::spawn(async move { verifier.prefetch().await });
     }

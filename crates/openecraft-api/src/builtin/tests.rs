@@ -697,6 +697,23 @@ fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
 }
 
 #[test]
+fn frames_take_path_areas_of_their_own() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::model::Project::default();
+    let mut run = |name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    let f = run("set_frame", serde_json::json!({ "name": "Free", "column_areas": "20:200, 220:40,260:140", "row_areas": "20:30,50:200" })).unwrap();
+    assert_eq!(f["column_areas"], serde_json::json!([[20.0, 200.0], [220.0, 40.0], [260.0, 140.0]]));
+    assert_eq!(f["row_areas"].as_array().map(Vec::len), Some(2));
+    for bad in ["20", "20:0", "x:5", "-1:5"] {
+        assert!(run("set_frame", serde_json::json!({ "name": "Free", "column_areas": bad })).is_err(), "{bad}");
+    }
+    let f = run("set_frame", serde_json::json!({ "name": "Free", "column_areas": "" })).unwrap();
+    assert_eq!(f["column_areas"], serde_json::json!([]));
+    let frame = prj.forms.frames.iter().find(|f| f.name == "Free").unwrap();
+    assert_eq!((frame.column_count(), frame.row_count()), (10, 2));
+}
+
+#[test]
 fn the_statistics_run_through_a_context_and_change_nothing() {
     use crate::builtin::step_testing::attempt;
     let p = Plugins::new(Vec::<String>::new());
