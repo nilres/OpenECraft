@@ -152,7 +152,7 @@ fn selected_function_parts_are_editable_and_batch_read_through_the_plugin_regist
     let (mut s, id) = motor_session();
     let prj = s.project_mut().unwrap();
     prj.parts.extend([Part { number: "FIRST".into(), ..Default::default() }, Part { number: "SECOND".into(), manufacturer: "Maker".into(), ..Default::default() }]);
-    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "FIRST".into(), count: 1, total:false }, PartRef { number: "SECOND".into(), count: 1, total:false }], ..Default::default() });
+    prj.devices.insert("-M1".into(), DeviceData { parts: vec![PartRef { number: "FIRST".into(), count: 1, total:false, ..Default::default() }, PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() }], ..Default::default() });
     run(&mut s, "set_properties", json!({"object":format!("function:{id}"),"values":{"function.part_index":2,"function.selection_text":"Source variant*","function.supplementary[3]":"Additional note"}})).unwrap();
     let list = run(&mut s, "list_function_parts", json!({})).unwrap();
     let function = list.as_array().unwrap().iter().find(|v| v["symbol"] == id).unwrap();
@@ -295,6 +295,13 @@ fn properties_are_placed_and_schemes_reused() {
     let mine = list.as_array().unwrap().iter().find(|x| x["name"] == "Motor plate").unwrap();
     assert_eq!(mine["used"], 2);
     assert!(run(&mut s, "apply_property_scheme", json!({ "name": "Nope" })).is_err());
+
+    // A rename keeps the symbols using it; the listing gives the ID they hold.
+    let renamed = run(&mut s, "rename_property_scheme", json!({ "name": mine["id"], "new_name": "Plate" })).unwrap();
+    assert_eq!((renamed["id"].clone(), renamed["name"].clone(), renamed["used"].clone()), (mine["id"].clone(), json!("Plate"), json!(2)));
+    let r = run(&mut s, "apply_property_scheme", json!({ "name": "Plate" })).unwrap();
+    assert_eq!(r["symbols"], 2);
+    assert!(run(&mut s, "rename_property_scheme", json!({ "name": "Description", "new_name": "Mine" })).is_err());
 }
 
 #[test]
@@ -385,7 +392,7 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     let m3 = run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "motor3", "x": 240, "y": 100 })).unwrap()["id"].as_u64().unwrap();
     let prj = s.project_mut().unwrap();
     let placed = prj.pages[0].symbols.iter().find(|x| x.id == m3).unwrap();
-    assert_eq!((placed.scheme.as_str(), placed.props.len()), ("Plate", 2));
+    assert_eq!((placed.scheme.clone(), placed.props.len()), (prj.library_id(openecraft_core::props::KIND, "Plate"), 2));
     assert!(placed.pin_text.is_some() && placed.contact_text.is_some());
     let an = openecraft_analysis::builtin_analysis(prj);
     let issues = s.plugins.check(s.project().unwrap(), &an);
@@ -629,6 +636,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("apply_property_scheme", json!({ "name": "Plate", "ids": [m2] }));
     c.step("edit_property_schemes", json!({ "schemes": "Plate", "settings": { "italic": true } }));
     c.step("set_default_property_scheme", json!({ "symbol": "motor3", "scheme": "Plate" }));
+    c.step("rename_property_scheme", json!({ "name": "Plate", "new_name": "Motor plate" }));
     c.covers(CTX_COMMANDS);
     // The commands that read make no step.
     let reads = [

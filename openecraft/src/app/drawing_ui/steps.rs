@@ -50,7 +50,7 @@ pub(in crate::app) enum Step {
     /// Interruption points made incoming or outgoing in a chain (`Incoming`, `Outgoing`), or with an empty value taken
     /// from their arrows again (page row, symbol rows and ids).
     InterruptionDirection(usize, Vec<(usize, u64)>, String),
-    /// The placement scheme (name) placed again at the symbol with the id.
+    /// The placement scheme (ID or name) placed again at the symbol with the id.
     ApplyScheme(u64, String),
     /// The properties placed at the symbol with the id saved as a scheme of the name.
     SaveScheme(u64, String),

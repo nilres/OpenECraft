@@ -4,6 +4,7 @@
     "name": "COSMO",
     "manufacturer": "COSMO",
     "version": "2026.1",
+    "licence": "Compiled by the OpenECraft contributors from public data of COSMO",
     "description": "Stainless steel heating circuit manifolds Standard (2 - 14 circuits) and Balance (2 - 12 circuits) with flow indicators, single-room control boxes RTL, TH and RTL + TH for underfloor heating. Curated from public data sheets; dimensions are approximate, check against the manufacturer data before ordering."
   },
   "parts": [

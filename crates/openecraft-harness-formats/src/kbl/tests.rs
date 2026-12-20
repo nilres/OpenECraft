@@ -370,7 +370,7 @@ mod plug_housing {
     }
 
     fn assign(prj: &mut Project, tag: &str, part: Part) {
-        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: part.number.clone(), count: 1, total:false });
+        prj.devices.entry(tag.into()).or_default().parts.push(PartRef { number: part.number.clone(), count: 1, total:false, ..Default::default() });
         prj.parts.push(part);
     }
 

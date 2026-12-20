@@ -521,6 +521,7 @@ Device list	Seznam přístrojů
 Device marker	Štítek přístroje
 Device model {}: the symbols or the paths are missing	Model přístroje {}: chybí symboly nebo cesty
 Device tag {} must not contain blanks or the separators ; | , :	Označení {} nesmí obsahovat mezery ani oddělovače ; | , :
+Device tag {} must not contain the reserved character {}	Označení přístroje {} nesmí obsahovat vyhrazený znak {}
 Device tag {} must start with -, =, + or #	Označení {} musí začínat znakem -, =, + nebo #
 Device {} already exists	Přístroj {} již existuje
 Device {} does not exist	Přístroj {} neexistuje
@@ -1398,6 +1399,7 @@ Only {}	Jen {}
 Open	Otevřené
 Open area	Protipanická oblast
 Open connection point {} ({})	Otevřený přípojný bod {} ({})
+Open connection points of terminals on a jumper	Otevřené přípojné body svorek na propojce
 OpenDocument file	Soubor OpenDocument
 Operating hours	Provozní hodiny
 Operating range of the coil	Pracovní rozsah cívky
@@ -2075,6 +2077,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identifikátor struktury {} obsahuje znak {} aspektu stránky: označení stránek s ním jsou nejednoznačná
 Structure identifier {} is not defined in the structure management	Identifikátor struktury {} není definován ve správě struktury
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identifikátor struktury {} nesmí obsahovat mezery ani znaky = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identifikátor struktury {} nesmí obsahovat vyhrazený znak {}
 Structure identifiers	Identifikátory struktury
 Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko
@@ -2705,6 +2708,7 @@ yellow	žlutá
 {} has no door or window {}	{} nemá dveře ani okno {}
 {} has no input or output {}	{} nemá vstup ani výstup {}
 {} has no input {}	{} nemá vstup {}
+{} has no part {}	{} nemá artikl {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash v kopii jedné ze dvou větví, proveďte commit a slučte znovu (sloučení, ne rebase: git pull --no-rebase); nastavte ovladač sloučení; ponechání jedné verze by zachovalo dvakrát použitá ID

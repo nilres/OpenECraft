@@ -46,7 +46,7 @@ fn the_device_list_shows_the_order_data_of_every_part_of_a_device() {
     prj.parts.push(Part { number: "ACME.2".into(), manufacturer: "ACME".into(), order_number: "100-2".into(), description: "Auxiliary block".into(), ..Default::default() });
     let data = prj.devices.entry(tag.clone()).or_default();
     data.description.clear();
-    data.parts = vec![PartRef { number: "ACME.1".into(), count: 1, total: false }, PartRef { number: "ACME.2".into(), count: 2, total: false }];
+    data.parts = vec![PartRef { number: "ACME.1".into(), count: 1, total: false, ..Default::default() }, PartRef { number: "ACME.2".into(), count: 2, total: false, ..Default::default() }];
     let t = table(&prj, &Analysis::build(&prj), ReportKind::DeviceList);
     let col = |h: &str| t.column(h).unwrap();
     assert_eq!(t.header_texts()[5..9], ["Part number", "Manufacturer", "Type number", "Order number"]);
@@ -143,11 +143,11 @@ fn cabinet_only_device_material_is_independent_of_additional_articles() {
     use openecraft_core::parts::{Part,PartRef};use openecraft_core::panel::{Enclosure,PanelItem,ItemKind};
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.push(Part {number:"GLAND".into(),..Default::default()});
-    prj.devices.entry("-S1".into()).or_default().parts.push(PartRef {number:"GLAND".into(),count:1,total:false});
+    prj.devices.entry("-S1".into()).or_default().parts.push(PartRef {number:"GLAND".into(),count:1,total:false, ..Default::default()});
     prj.layout.enclosures.push(Enclosure {no_implicit_plate:true,items:vec![PanelItem {id:1,kind:ItemKind::Device,
         tag:"-S1".into(),part:"GLAND".into(),single_part:true,w:20.,h:30.,..Default::default()}],..Default::default()});
     assert_eq!(material_quantity(&prj,"GLAND"),1.);
-    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef {number:"GLAND".into(),count:0,total:true});
+    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef {number:"GLAND".into(),count:0,total:true, ..Default::default()});
     assert_eq!(material_quantity(&prj,"GLAND"),1.);
     prj.devices.get_mut("-S1").unwrap().parts.pop();assert_eq!(material_quantity(&prj,"GLAND"),1.);
     let mut duplicate=prj.layout.enclosures[0].items[0].clone();duplicate.id=2;
@@ -176,9 +176,9 @@ fn excluded_physical_duplicates_keep_geometry_and_material_owner_counts() {
     use openecraft_core::parts::{Part,PartRef};use openecraft_core::panel::{Enclosure,PanelItem,ItemKind};
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.push(Part {number:"END".into(),..Default::default()});
-    prj.devices.entry("-X1".into()).or_default().parts.push(PartRef {number:"END".into(),count:2,total:true});
+    prj.devices.entry("-X1".into()).or_default().parts.push(PartRef {number:"END".into(),count:2,total:true, ..Default::default()});
     let child=prj.devices.entry("-X1_1".into()).or_default();
-    child.parts.push(PartRef {number:"END".into(),count:1,total:false});
+    child.parts.push(PartRef {number:"END".into(),count:1,total:false, ..Default::default()});
     child.values.insert("device.material_owner".into(),"-X1".into());
     child.values.insert("device.exclude_from_bom".into(),"true".into());
     prj.layout.enclosures.push(Enclosure {no_implicit_plate:true,items:vec![PanelItem {id:1,kind:ItemKind::Accessory,
@@ -201,7 +201,7 @@ fn literal_terminal_extras_do_not_multiply_with_the_strip_and_new_terminals_stil
     let mut prj=demo_project();prj.layout.hardware=false;
     let number=openecraft_core::strips::terminal_part(&prj,"-X1",false).unwrap().number.clone();
     let before=material_quantity(&prj,&number);
-    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:number.clone(),count:2,total:true});
+    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:number.clone(),count:2,total:true, ..Default::default()});
     assert_eq!(material_quantity(&prj,&number),before+2.);
     let terminal=openecraft_core::strips::terminals(&prj,"-X1").into_iter().find(|t|t.label=="1").unwrap();
     let mut symbol=prj.pages[terminal.page].symbols[terminal.sym].clone();symbol.id=prj.new_id();symbol.label="99".into();
@@ -218,10 +218,10 @@ fn physical_primary_articles_count_once_and_literal_only_devices_and_zero_quanti
     let mut prj=Project::default();prj.layout.hardware=false;
     prj.parts.extend([Part {number:"BODY".into(),..Default::default()},Part {number:"PLATE".into(),..Default::default()},Part {number:"EXTRA".into(),..Default::default()},Part {number:"ZERO".into(),..Default::default()}]);
     for (tag,part) in [("-U1","BODY"),("-U2","PLATE")] {
-        prj.devices.entry(tag.into()).or_default().parts.extend([PartRef {number:part.into(),count:1,total:false},PartRef {number:part.into(),count:3,total:true}]);
+        prj.devices.entry(tag.into()).or_default().parts.extend([PartRef {number:part.into(),count:1,total:false, ..Default::default()},PartRef {number:part.into(),count:3,total:true, ..Default::default()}]);
     }
-    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"EXTRA".into(),count:4,total:true});
-    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"ZERO".into(),count:0,total:true});
+    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"EXTRA".into(),count:4,total:true, ..Default::default()});
+    prj.devices.entry("-OnlyMaterial".into()).or_default().parts.push(PartRef {number:"ZERO".into(),count:0,total:true, ..Default::default()});
     prj.layout.enclosures.push(Enclosure {device_tag:"-U1".into(),part:"BODY".into(),no_implicit_plate:true,
         items:vec![PanelItem {id:1,kind:ItemKind::MountingPlate,tag:"-U2".into(),part:"PLATE".into(),w:300.,h:400.,d:2.,..Default::default()}],..Default::default()});
     assert_eq!(material_quantity(&prj,"BODY"),4.);assert_eq!(material_quantity(&prj,"PLATE"),4.);

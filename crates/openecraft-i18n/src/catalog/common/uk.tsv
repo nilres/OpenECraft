@@ -240,6 +240,7 @@ Files	Файли
 Fill level	Ступінь заповнення
 Filter	Фільтр
 Filter circuits…	Фільтр кіл…
+Filter connections…	Фільтрувати з’єднання…
 Filter devices…	Фільтрувати пристрої…
 First fault current Id (A)	Струм першого замикання Id (А)
 Fit	Умістити
@@ -425,6 +426,7 @@ Never	Ніколи
 New group	Нова група
 New installation	Нова установка
 New name	Нова назва
+New part number	Новий номер виробу
 Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка

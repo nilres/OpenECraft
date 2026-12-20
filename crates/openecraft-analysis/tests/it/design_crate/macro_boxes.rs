@@ -86,6 +86,26 @@ fn missing_macros_locked_pages_and_empty_boxes() {
     assert!(prj.pages[pi].macro_boxes.is_empty());
 }
 
+/// Boxes on pages another user of a shared project has locked are left as they are and counted.
+#[test]
+fn boxes_on_pages_held_by_another_user_are_left_and_counted() {
+    let (mut prj, lib) = setup();
+    let pi = prj.pages.len() - 1;
+    let m = lib.get("Unit").unwrap().clone();
+    place(&mut prj, pi, &m, &BTreeMap::new(), p(50.0, 50.0));
+    let mut other = lib.clone();
+    let mut changed = m.clone();
+    changed.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "X".into(), size: 3.0, ..Default::default() });
+    other.upsert(changed);
+    let boxes = prj.pages[pi].macro_boxes.clone();
+    let held = BTreeSet::from([prj.pages[pi].id]);
+    let res = update_except(&mut prj, &other, Some("Unit"), &held);
+    assert_eq!((res.updated, res.held, res.locked, res.pages.len()), (0, 1, 0, 0));
+    assert_eq!(prj.pages[pi].macro_boxes, boxes);
+    let res = update_except(&mut prj, &other, Some("Unit"), &BTreeSet::new());
+    assert_eq!((res.updated, res.held, res.pages.clone()), (1, 0, vec![prj.pages[pi].name.clone()]));
+}
+
 #[test]
 fn renamed_devices_keep_their_tags_when_updated() {
     let (mut prj, mut lib) = setup();

@@ -244,6 +244,7 @@ Files	Pliki
 Fill level	Stopień wypełnienia
 Filter	Filtr
 Filter circuits…	Filtruj obwody…
+Filter connections…	Filtruj połączenia…
 Filter devices…	Filtruj urządzenia…
 First fault current Id (A)	Prąd pierwszego zwarcia Id (A)
 Fit	Dopasuj
@@ -429,6 +430,7 @@ Never	Nigdy
 New group	Nowa grupa
 New installation	Nowa instalacja
 New name	Nowa nazwa
+New part number	Nowy numer artykułu
 Next	Dalej
 Next inspection	Następna kontrola
 Next page	Następna strona
