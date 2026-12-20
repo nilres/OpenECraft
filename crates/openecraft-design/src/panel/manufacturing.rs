@@ -237,9 +237,8 @@ pub(super) fn check(prj: &Project, e: &Enclosure, push: &mut impl FnMut(CheckKin
     }
     // Load on the mounting plate and the door (enclosure part data `Plate load: 60 kg`).
     let enclosure = part_by_number(prj, &e.part);
-    let enclosure = enclosure.as_deref();
     for (face, key) in [(Face::Plate, "Plate load"), (Face::Door, "Door load")] {
-        let Some(limit) = enclosure.and_then(|p| data_number(p, key)).filter(|v| *v > 0.0) else { continue };
+        let Some(limit) = enclosure.as_deref().and_then(|p| data_number(p, key)).filter(|v| *v > 0.0) else { continue };
         let load: f32 = e
             .items
             .iter()
