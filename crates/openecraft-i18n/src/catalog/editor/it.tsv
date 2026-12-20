@@ -1,6 +1,6 @@
+# English<TAB>Italiano – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenziale {}
   (built-in)	  (integrato)
-# English<TAB>Italiano – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(come il locale)
 (choose a part)	(scegli un articolo)
 (choose)	(scegli)
@@ -162,6 +162,7 @@ Add task area	Aggiungi area del compito visivo
 Add the facing cutout in {}	Aggiungi l'apertura affacciata in {}
 Add the missing ones	Aggiungi quelli mancanti
 Add to device	Aggiungi al dispositivo
+Add to the device's parts	Aggiungi agli articoli del dispositivo
 Add to the pre-planning	Aggiungi alla preprogettazione
 Add user	Aggiungi utente
 Add view	Aggiungi vista
@@ -2373,8 +2374,10 @@ Reopen last project	Riapri l'ultimo progetto
 Repair {} findings	Ripara {} risultati
 Replace	Sostituisci
 Replace all	Sostituisci tutto
+Replace part…	Sostituisci articolo…
 Replace text	Sostituisci testo
 Replace with	Sostituisci con
+Replace {}	Sostituisci {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Sostituito dalla versione sul server di progetto: {}. La tua versione resta nel pannello Server di progetto.
 Replaced when the configurator generates again; switch off to keep the page	Viene sostituita quando il configuratore genera di nuovo; disattiva per mantenere la pagina
 Replaced while you held no lock	Sostituito mentre non avevi alcun blocco
@@ -2601,6 +2604,7 @@ Select a file to import it	Seleziona un file per importarlo
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Seleziona una definizione di funzione. Le definizioni di progetto (in grassetto) possono essere modificate e vengono salvate nelle librerie delle proprietà.
 Select a macro.	Seleziona una macro.
 Select a part. Double click adds it to the device.	Seleziona un articolo. Il doppio clic lo aggiunge al dispositivo.
+Select a part. Double click puts it in place of {}.	Seleziona un articolo. Il doppio clic lo mette al posto di {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Seleziona uno schema di posizionamento. Uno schema posiziona le proprietà accanto ai simboli; i simboli che lo utilizzano vengono aggiornati quando cambia.
 Select a project in the list	Seleziona un progetto nell'elenco
 Select a report block.	Seleziona un blocco di report.

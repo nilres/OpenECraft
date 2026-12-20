@@ -1,6 +1,6 @@
+# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  電位 {}
   (built-in)	  (組み込み)
-# English<TAB>日本語 – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(部屋と同じ)
 (choose a part)	(部品を選択)
 (choose)	(選択)
@@ -2313,8 +2313,10 @@ Reopen last project	前回のプロジェクトを再度開く
 Repair {} findings	検出事項 {} 件を修復
 Replace	置換
 Replace all	すべて置換
+Replace part…	部品を置換…
 Replace text	テキストを置換
 Replace with	置換後の文字列
+Replace {}	{} を置換
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	プロジェクトサーバーの版に置き換えられました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Replaced when the configurator generates again; switch off to keep the page	コンフィギュレーターで再生成すると置き換えられます。ページを保持するにはオフにしてください
 Replaced while you held no lock	ロックを持っていない間に置き換えられました

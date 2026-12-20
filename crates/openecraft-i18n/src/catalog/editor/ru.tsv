@@ -1,6 +1,6 @@
+# English<TAB>Русский – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Потенциал {}
   (built-in)	  (встроенный)
-# English<TAB>Русский – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(как у помещения)
 (choose a part)	(выберите изделие)
 (choose)	(выберите)
@@ -162,6 +162,7 @@ Add task area	Добавить рабочую зону
 Add the facing cutout in {}	Добавить ответный вырез в {}
 Add the missing ones	Добавить недостающие
 Add to device	Добавить к устройству
+Add to the device's parts	Добавить к изделиям устройства
 Add to the pre-planning	Добавить в предварительное проектирование
 Add user	Добавить пользователя
 Add view	Добавить вид
@@ -2372,8 +2373,10 @@ Reopen last project	Открыть последний проект снова
 Repair {} findings	Исправить замечания ({})
 Replace	Заменить
 Replace all	Заменить все
+Replace part…	Заменить изделие…
 Replace text	Заменить текст
 Replace with	Заменить на
+Replace {}	Заменить {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Заменено версией с сервера проектов: {}. Ваша версия сохранена на панели «Сервер проектов».
 Replaced when the configurator generates again; switch off to keep the page	Заменяется при следующем создании конфигуратором; выключите, чтобы сохранить лист
 Replaced while you held no lock	Заменено, пока у вас не было блокировки
@@ -2600,6 +2603,7 @@ Select a file to import it	Выберите файл, чтобы импорти�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Выберите определение функции. Определения проекта (полужирные) можно изменять, они сохраняются в библиотеках свойств.
 Select a macro.	Выберите макрос.
 Select a part. Double click adds it to the device.	Выберите изделие. Двойной щелчок добавляет его к устройству.
+Select a part. Double click puts it in place of {}.	Выберите изделие. Двойной щелчок ставит его вместо {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Выберите схему размещения. Схема размещает свойства рядом с символами; использующие её символы обновляются при её изменении.
 Select a project in the list	Выберите проект в списке
 Select a report block.	Выберите блок отчёта.

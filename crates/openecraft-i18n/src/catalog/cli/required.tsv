@@ -193,7 +193,6 @@ Name the project folder with path or open it first	Den Projektordner mit path an
 Names of the workspaces, separated by commas (default: all)	Namen der Arbeitsbereiche, durch Kommas getrennt (Standard: alle)	Noms des espaces de travail, séparés par des virgules (par défaut : tous)	Nombres de los espacios de trabajo, separados por comas (predeterminado: todos)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Neue Konten warten auf die Freigabe eines Administrators (true) oder melden sich sofort an (false)	Les nouveaux comptes attendent l'approbation d'un administrateur (true) ou se connectent aussitôt (false)	Las cuentas nuevas esperan la aprobación de un administrador (true) o inician sesión de inmediato (false)
 New file name (save as)	Neuer Dateiname (speichern unter)	Nouveau nom de fichier (enregistrer sous)	Nuevo nombre de archivo (guardar como)
-New part number	Neue Artikelnummer	Nouveau numéro d'article	Nuevo número de artículo
 No grant of {} found	Keine Zuweisung für {} gefunden	Aucune attribution pour {} trouvée	No se encontró ninguna asignación de {}
 No import named {} (imports: {})	Kein Import namens {} (Importe: {})	Aucun import nommé {} (imports : {})	Ninguna importación llamada {} (importaciones: {})
 No import reads {} (imports: {})	Kein Import liest {} (Importe: {})	Aucun import ne lit {} (imports : {})	Ninguna importación lee {} (importaciones: {})

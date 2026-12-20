@@ -1,6 +1,6 @@
+# English<TAB>Polski – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potencjał {}
   (built-in)	  (wbudowany)
-# English<TAB>Polski – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(jak pomieszczenie)
 (choose a part)	(wybierz artykuł)
 (choose)	(wybierz)
@@ -162,6 +162,7 @@ Add task area	Dodaj obszar zadania wzrokowego
 Add the facing cutout in {}	Dodaj przeciwległe wycięcie w {}
 Add the missing ones	Dodaj brakujące
 Add to device	Dodaj do urządzenia
+Add to the device's parts	Dodaj do artykułów urządzenia
 Add to the pre-planning	Dodaj do planowania wstępnego
 Add user	Dodaj użytkownika
 Add view	Dodaj widok
@@ -2374,8 +2375,10 @@ Reopen last project	Otwórz ponownie ostatni projekt
 Repair {} findings	Napraw usterki ({})
 Replace	Zastąp
 Replace all	Zamień wszystko
+Replace part…	Zastąp artykuł…
 Replace text	Zamień tekst
 Replace with	Zastąp przez
+Replace {}	Zastąp {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Zastąpiono wersją z serwera projektów: {}. Twoja wersja jest przechowywana w panelu Serwer projektów.
 Replaced when the configurator generates again; switch off to keep the page	Zastępowana przy ponownym generowaniu przez konfigurator; wyłącz, aby zachować stronę
 Replaced while you held no lock	Zastąpiono, gdy nie miałeś blokady
@@ -2602,6 +2605,7 @@ Select a file to import it	Wybierz plik, aby go zaimportować
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Wybierz definicję funkcji. Definicje projektu (pogrubione) można zmieniać i są zapisywane w bibliotekach właściwości.
 Select a macro.	Wybierz makro.
 Select a part. Double click adds it to the device.	Wybierz artykuł. Dwukrotne kliknięcie dodaje go do urządzenia.
+Select a part. Double click puts it in place of {}.	Wybierz artykuł. Dwukrotne kliknięcie wstawia go w miejsce {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Wybierz schemat rozmieszczenia. Schemat umieszcza właściwości obok symboli; symbole, które go używają, są aktualizowane po jego zmianie.
 Select a project in the list	Wybierz projekt z listy
 Select a report block.	Wybierz blok raportu.
