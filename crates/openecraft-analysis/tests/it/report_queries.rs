@@ -469,7 +469,7 @@ fn two_blocks_of_one_report_compute_its_table_once() {
 }
 
 /// The reports of the third batch of E3 that declare their reads (`reads_everything.txt`).
-const E3_REPORTS: [ReportKind; 3] = [ReportKind::ElectroFluid, ReportKind::PotentialList, ReportKind::Marking];
+const E3_REPORTS: [ReportKind; 4] = [ReportKind::ElectroFluid, ReportKind::PotentialList, ReportKind::Marking, ReportKind::BillOfMaterials];
 
 /// The first example in which the table of `k` has rows.
 fn example_with_rows(k: ReportKind) -> Project {
@@ -521,6 +521,7 @@ fn edit_own_area(k: ReportKind, prj: &mut Project, table: &openecraft_core::tabl
             }
         }
         ReportKind::Marking => prj.marking.device_material = "X999".into(),
+        ReportKind::BillOfMaterials => prj.parts.iter_mut().for_each(|p| p.description.push('x')),
         _ => unreachable!(),
     }
 }

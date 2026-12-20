@@ -62,6 +62,8 @@ pub enum Area {
     Routing,
     /// `Analysis::field`: the field cables planned through the route network.
     Field,
+    /// `Analysis::wiring`: the virtual wiring of the panel layout.
+    Wiring,
 }
 
 /// The pages, the sections and the page types, one input.
@@ -171,7 +173,7 @@ impl<'a> Reader<'a> {
     /// [`Area::Forms`] or [`Area::Template`], one that reads the project information [`Area::Info`], one that
     /// prints the pages with their layers and revisions [`Area::Printing`]. The areas of
     /// the analysis are read by [`Reader::netlist`], [`Reader::open`], [`Reader::connections`], [`Reader::index`],
-    /// [`Reader::ends`], [`Reader::routing`] and [`Reader::field`].
+    /// [`Reader::ends`], [`Reader::routing`], [`Reader::field`] and [`Reader::wiring`].
     pub fn view(&self, areas: &[Area]) -> Project {
         areas.iter().for_each(|a| self.read(*a));
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
@@ -184,7 +186,7 @@ impl<'a> Reader<'a> {
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Info => view.info = self.prj.info.clone(),
                 Area::Printing => (view.layers, view.default_layers, view.revisions) = (self.prj.layers.clone(), self.prj.default_layers.clone(), self.prj.revisions.clone()),
-                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field => {}
+                Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends | Area::Routing | Area::Field | Area::Wiring => {}
             }
         }
         view
@@ -230,6 +232,12 @@ impl<'a> Reader<'a> {
     pub fn field(&self) -> &'a crate::field::Plan {
         self.read(Area::Field);
         &self.an.field
+    }
+
+    /// The virtual wiring of the panel layout.
+    pub fn wiring(&self) -> &'a [crate::panel::RoutedWire] {
+        self.read(Area::Wiring);
+        &self.an.wiring
     }
 
     /// The part of the project a check made with [`crate::ext::Check::declared`] reads.
@@ -333,6 +341,7 @@ struct Copies {
     printing: Option<Arc<Printing>>,
     routing: Option<Arc<crate::routing3d::Routing>>,
     field: Option<Arc<crate::field::Plan>>,
+    wiring: Option<Arc<Vec<crate::panel::RoutedWire>>>,
 }
 
 /// What [`Area::Printing`] holds: the layers, the default layers and the revisions.
@@ -400,6 +409,7 @@ impl Areas {
                 Area::Printing => keep(&mut c.printing, |(l, d, r)| *l == prj.layers && *d == prj.default_layers && *r == prj.revisions, || (prj.layers.clone(), prj.default_layers.clone(), prj.revisions.clone())),
                 Area::Routing => keep(&mut c.routing, |v| *v == an.routing, || an.routing.clone()),
                 Area::Field => keep(&mut c.field, |v| *v == an.field, || an.field.clone()),
+                Area::Wiring => keep(&mut c.wiring, |v| *v == an.wiring, || an.wiring.clone()),
             };
             if new {
                 *self.numbers.entry(*area).or_default() += 1;

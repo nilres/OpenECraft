@@ -133,7 +133,7 @@ pub fn builtin() -> Vec<Report> {
 /// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, Index, Info, Layout, Netlist, Open, Pages, Parts, Rest};
+    use Area::{Connections, Forms, Index, Info, Layout, Netlist, Open, Pages, Parts, Rest, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -162,6 +162,11 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::FluidDeviceGroups => Some((vec![Pages, Rest, Index], Arc::new(move |rd: &Reader| Ok(fluid_reports::groups(&rd.view(&project), rd.index()))))),
         ReportKind::HoseConfiguration => Some((vec![Pages, Rest, Open], Arc::new(move |rd: &Reader| Ok(fluid_reports::configuration(&rd.view(&project), rd.open()))))),
         ReportKind::PanelLegend => Some((vec![Rest, Index], Arc::new(|rd: &Reader| Ok(diagrams::panel_legend(&rd.view(&[Rest]), rd.index()))))),
+        // The report forms name the part columns; the layout gives enclosures, rails and ducts, the wiring its ferrules.
+        ReportKind::BillOfMaterials => Some((
+            vec![Pages, Rest, Layout, Parts, Forms, Index, Connections, Wiring],
+            Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[Pages, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.connections()))),
+        )),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
         ReportKind::Marking => Some((
             vec![Pages, Rest, Layout, Index, Connections],
