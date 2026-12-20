@@ -83,7 +83,9 @@ pub fn check(prj: &Project, except: Option<usize>, name: &str, designation: &str
         return Err(PageNameError::Empty);
     }
     let mut signs = Aspect::ALL.iter().map(|a| a.prefix()).chain(PAGE_ASPECTS.iter().map(|k| k.prefix));
-    if name.contains(['/', ',', ';']) || signs.any(|s| name.starts_with(s)) {
+    // The project's own separator of section and page number may be `,` or `;` (`C,1`).
+    let sep = crate::sections::page_separator(prj);
+    if name.chars().any(|c| c == '/' || (matches!(c, ',' | ';') && !sep.starts_with(c))) || signs.any(|s| name.starts_with(s)) {
         return Err(PageNameError::IncorrectParts(name.into()));
     }
     if name.starts_with('.') {

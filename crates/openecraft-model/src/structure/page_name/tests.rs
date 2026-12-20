@@ -53,3 +53,12 @@ fn the_form_of_a_name_is_checked_with_its_own_kind() {
         assert_eq!(check(&prj, None, name, "").as_deref(), Ok(name));
     }
 }
+
+#[test]
+fn the_page_separator_of_the_project_is_part_of_a_name() {
+    let mut prj = project(&[]);
+    prj.structures.page_separator = Some(",".into());
+    assert_eq!(check(&prj, None, "C,1", "").as_deref(), Ok("C,1"));
+    assert_eq!(check(&prj, None, "C;1", ""), Err(PageNameError::IncorrectParts("C;1".into())));
+    assert_eq!(check(&prj, None, "C/1", ""), Err(PageNameError::IncorrectParts("C/1".into())));
+}
