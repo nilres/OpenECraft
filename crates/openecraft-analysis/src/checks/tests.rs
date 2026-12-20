@@ -308,6 +308,15 @@ fn with_a_loose_accessory(prj: &mut Project) {
     prj.devices.entry("-ZZ-F1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: number.into(), count: 1, total: false, ..Default::default() });
 }
 
+/// A device whose part lacks the accessory it requires (roadmap 2.22).
+fn with_a_missing_required_accessory(prj: &mut Project) {
+    use openecraft_core::parts::Part;
+    prj.parts.push(Part { number: "ZZ.K".into(), required_accessories: vec!["ZZ.AUX".into()], ..Default::default() });
+    prj.parts.push(Part { number: "ZZ.AUX".into(), accessory: true, fits: vec!["ZZ.K".into()], ..Default::default() });
+    let id = prj.new_id();
+    prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "ZZ.K".into(), id, ..Default::default() });
+}
+
 /// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
 fn with_the_placeholder_defined(prj: &mut Project) {
     prj.template.parameters.push(openecraft_core::model::project_template::TemplateParameter { name: "size".into(), ..Default::default() });
@@ -371,6 +380,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
     // other. The cases run side by side: each analysis of building_services takes seconds.
     let cases: Vec<Case> = vec![
         ("accessories", demo_project, vec![with_a_loose_accessory, with_the_placeholder_defined]),
+        ("required_accessories", demo_project, vec![with_a_missing_required_accessory]),
         ("busbars", || example("building_services").unwrap(), vec![with_busbars_apart]),
         ("potentials", demo_project, vec![with_a_potential_defined_twice]),
         ("plugs", || example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
@@ -412,6 +422,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "devices" => check(prj, &an.index, &an.netlist),
         "jumpered_open_points" => open_points(prj, &an.netlist, true),
         "accessories" => check_accessories(prj, &an.index),
+        "required_accessories" => check_required_accessories(prj, &an.index),
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
         "potentials" => check_potentials(prj, &an.netlist, &an.open),
         "plugs" => openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect(),
@@ -496,6 +507,7 @@ fn odd_demo() -> Project {
         let id = odd.new_id();
         odd.pages[page].texts.push(openecraft_core::model::TextItem { id, pos: openecraft_core::geom::P { x: 150.0 + dx, y: 240.0 }, text: "Overlapping note".into(), ..Default::default() });
     }
+    with_a_missing_required_accessory(&mut odd);
     odd
 }
 
@@ -515,7 +527,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "required_accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads", "page_numbers", "interruption_directions", "readability", "orphan_definition_point", "conflicting_definition_points", "cable_cores"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -1126,4 +1138,20 @@ fn two_kinds_of_contact_with_the_same_connection_points_get_no_quick_fix() {
     assert_eq!(found.len(), 1, "{:?}", found.iter().map(Issue::message).collect::<Vec<_>>());
     assert!(found[0].fix.is_none(), "link_placement refuses it: {:?}", found[0].fix);
     assert!(!openecraft_core::placements::can_link(&prj, nc.id, contact.id) && !openecraft_core::placements::can_link(&prj, contact.id, nc.id));
+}
+
+/// Roadmap 2.22, decision 9: a part without the accessory it requires is reported until the
+/// accessory accompanies it.
+#[test]
+fn a_part_without_its_required_accessory_is_reported() {
+    use openecraft_core::parts::PartRole;
+    let mut prj = demo_project();
+    let report = |prj: &Project| check_required_accessories(prj, &openecraft_core::index::Index::build(prj)).iter().map(Issue::message).collect::<Vec<_>>();
+    assert!(report(&prj).is_empty(), "{:?}", report(&prj));
+    with_a_missing_required_accessory(&mut prj);
+    assert_eq!(report(&prj), ["-ZZ-K1: part ZZ.K lacks its required accessory ZZ.AUX"]);
+    let id = prj.devices["-ZZ-K1"].parts[0].id;
+    let aux = openecraft_core::model::PartRef { number: "ZZ.AUX".into(), id: prj.new_id(), role: PartRole::Accessory, accessory_of: id, ..Default::default() };
+    prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(aux);
+    assert!(report(&prj).is_empty());
 }

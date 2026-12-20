@@ -809,7 +809,13 @@ Jeder `PartRef` ist eine Zeile seines Geräts mit einer eigenen `id` (Roadmap 2.
 Projekt seine IDs abgleicht, mit ihrer Rolle aus den Artikeldaten. `list_devices` gibt `id`
 und `role` jeder Zeile aus. `replace_device_part` gibt einer Zeile einen anderen Artikel und
 behält ihre ID; `remove_device_part` entfernt eine Zeile mit ihrem Zubehör. Ein Projekt mit
-Artikelreferenzen wird im neuesten Dateiformat geschrieben.
+Artikelreferenzen wird im neuesten Dateiformat geschrieben. Die `required_accessories` eines
+Artikels (eine Teilmenge seiner `accessories`) kommen mit ihm: `select_part` fügt die, die
+seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
+`project.skip_required_accessories` ist an, und gibt sie als `accessories` aus;
+`add_accessories` fügt die hinzu, die einem Gerät noch fehlen; die Prüfung
+`required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
+`replace_device_part` fügen die des neuen Artikels ebenso hinzu.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des

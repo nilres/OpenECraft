@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Funkciódefiníciót rendel egy elhelyezett szimbólumhoz (a megnevezések és a séma átvételre kerülnek)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Alkatrészt rendel egy készülékhez (a projektből, a beépített katalógusból vagy az alkatrészszerverről)
 Asynchronous motors add to the short-circuit current	Az aszinkronmotorok hozzájárulnak a zárlati áramhoz
+Author (default: the signer of the project)	Szerző (alapértelmezés: a projekt aláírója)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatikus hardverkonfiguráció: állomások a CPU-khoz és buszcsatolókhoz, buszrendszerek, kártyák állomásokhoz rendelése, slotok, kezdőcímek, pontcímek, IP-címek és vonali topológia
 AutomationML content	AutomationML-tartalom
 Back to the default rules first	Előbb visszaállítás az alapértelmezett szabályokra
@@ -565,6 +566,7 @@ Its name	Neve
 Jumper number	Áthidalásszám
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	A teljes projektet ellenőrzőpontként őrzi meg: a revíziókkal együtt listázva és összehasonlítva, anélkül hogy kiadna egyet, oldalakat zárolna vagy revízióindexet foglalna; a discard az adott nevű ellenőrzőpontot eltávolítja. Listázza az ellenőrzőpontokat
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	A projekt mutatói: oldalak, szimbólumok, vezetékek, készülékek, alkatrészek, kábelek és ellenőrzési eredmények
 Key of a project symbol (list_symbols)	Projektszimbólum kulcsa (list_symbols)
@@ -786,6 +788,7 @@ Name of the assembly	A szerelvény neve
 Name of the bar, e.g. L1 -Q1	A sín neve, pl. L1 -Q1
 Name of the block	A blokk neve
 Name of the check	Az ellenőrzés neve
+Name of the checkpoint	Az ellenőrzőpont neve
 Name of the customer rule set to remove	Az eltávolítandó ügyfél-szabálykészlet neve
 Name of the file with its extension (.ldt or .ies)	A fájl neve a kiterjesztésével (.ldt vagy .ies)
 Name of the frame	A keret neve
@@ -834,6 +837,7 @@ No air-termination rod {} on building {}	Nincs {} felfogórúd a(z) {} épülete
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nincs {} nevű beépített ellenőrzés: a beállítás egy ilyen nevű bővítmény ellenőrzésére vonatkozik (list_checks)
 No built-in page type {}	Nincs {} beépített oldaltípus
 No bus system {}	Nincs {} buszrendszer
+No checkpoint {}	Nincs ellenőrzőpont: {}
 No connection class {}	Nincs {} összeköttetési osztály
 No connection point {} on this page	Nincs {} csatlakozási pont ezen az oldalon
 No connection symbol with id {}	Nincs {} azonosítójú kapcsolati szimbólum
@@ -1130,6 +1134,7 @@ Release instead of freeze	Feloldás rögzítés helyett
 Released pages keep their names: {}	A kiadott oldalak megtartják a nevüket: {}
 Remote I/O: station of the controller	Decentralizált periféria: a vezérlő állomása
 Remove the air-termination rod	Felfogórúd eltávolítása
+Remove the checkpoint instead of creating it	Az ellenőrzőpont eltávolítása létrehozás helyett
 Remove the earth electrode	Földelő eltávolítása
 Remove the entry of upstream and downstream	Az upstream és downstream bejegyzésének eltávolítása
 Remove the parts assigned so far	Az eddig hozzárendelt alkatrészek eltávolítása

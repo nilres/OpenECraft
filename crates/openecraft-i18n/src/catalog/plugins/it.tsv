@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Assegna una definizione di funzione a un simbolo posizionato (designazioni e schema vengono acquisiti)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Assegna un articolo a un dispositivo (dal progetto, dal catalogo integrato o dal server articoli)
 Asynchronous motors add to the short-circuit current	I motori asincroni contribuiscono alla corrente di cortocircuito
+Author (default: the signer of the project)	Autore (predefinito: il firmatario del progetto)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configurazione hardware automatica: stazioni per CPU e accoppiatori bus, sistemi bus, schede alle stazioni, slot, indirizzi iniziali, indirizzi dei punti, indirizzi IP e una topologia in linea
 AutomationML content	Contenuto AutomationML
 Back to the default rules first	Ripristina prima le regole predefinite
@@ -565,6 +566,7 @@ Its name	Il suo nome
 Jumper number	Numero di ponticello
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Conserva l'intero progetto come punto di controllo: elencato e confrontato con le revisioni, senza rilasciarne una, bloccare pagine o occupare un indice di revisione; con discard rimuove il punto di controllo con quel nome. Elenca i punti di controllo
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
 Key of a project symbol (list_symbols)	Chiave di un simbolo del progetto (list_symbols)
@@ -786,6 +788,7 @@ Name of the assembly	Nome dell'assieme
 Name of the bar, e.g. L1 -Q1	Nome della barra, ad es. L1 -Q1
 Name of the block	Nome del blocco
 Name of the check	Nome della verifica
+Name of the checkpoint	Nome del punto di controllo
 Name of the customer rule set to remove	Nome del set di regole del cliente da rimuovere
 Name of the file with its extension (.ldt or .ies)	Nome del file con la sua estensione (.ldt o .ies)
 Name of the frame	Nome della cornice
@@ -834,6 +837,7 @@ No air-termination rod {} on building {}	Nessuna asta di captazione {} sull'edif
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nessuna verifica integrata si chiama {}: l'impostazione vale per una verifica di un plugin con questo nome (list_checks)
 No built-in page type {}	Nessun tipo di pagina predefinito {}
 No bus system {}	Nessun sistema bus {}
+No checkpoint {}	Nessun punto di controllo {}
 No connection class {}	Nessuna classe di collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
 No connection symbol with id {}	Nessun simbolo di collegamento con id {}
@@ -1130,6 +1134,7 @@ Release instead of freeze	Sblocca invece di congelare
 Released pages keep their names: {}	Le pagine rilasciate mantengono il loro nome: {}
 Remote I/O: station of the controller	I/O decentrati: stazione del controllore
 Remove the air-termination rod	Rimuovi l'asta di captazione
+Remove the checkpoint instead of creating it	Rimuovi il punto di controllo invece di crearlo
 Remove the earth electrode	Rimuovi il dispersore
 Remove the entry of upstream and downstream	Rimuovi la voce di upstream e downstream
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora

@@ -59,7 +59,8 @@ páginas añadidas / eliminadas / modificadas (con los elementos modificados), d
 artículos, potenciales, cables, mazos, envolventes, regleteros, conectores, tarjetas de PLC y
 secciones de ajustes. Las diferencias seleccionadas se adoptan. Un proyecto de una versión
 anterior se convierte al abrirlo: la línea base que guardó una liberación pasa a ser el proyecto
-de su revisión, una línea base guardada a mano un punto de control.
+de su revisión, una línea base guardada a mano un punto de control. En la línea de comandos y en
+MCP, el comando `checkpoint` crea un punto de control y, con `discard`, lo elimina.
 
 Los comandos `compare_projects` y `verify_incoming` (línea de comandos, MCP, la pestaña
 Plugins; el parámetro `revision` nombra una revisión o un punto de control, `baseline` es su

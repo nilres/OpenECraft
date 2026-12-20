@@ -483,6 +483,10 @@ pub struct Part {
     pub picture: String,
     /// Part numbers of accessories.
     pub accessories: Vec<String>,
+    /// The accessories the part does not work without (roadmap 2.22): selecting the part for a
+    /// device adds them, and a check reports a device that lacks one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub required_accessories: Vec<String>,
     /// The part is an accessory: it only works attached to one of the parts it fits
     /// (see [`crate::accessory`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -623,6 +627,7 @@ impl Default for Part {
             eplan_variants: Vec::new(),
             picture: String::new(),
             accessories: Vec::new(),
+            required_accessories: Vec::new(),
             accessory: false,
             accessory_mount: AccessoryMount::Auto,
             fits: Vec::new(),

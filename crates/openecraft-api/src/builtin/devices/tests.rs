@@ -170,7 +170,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part", "remove_device_part", "replace_device_part"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part", "remove_device_part", "replace_device_part", "add_accessories"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -561,4 +561,32 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert_eq!(numbers, vec!["T.K1", "T.AUX"]);
     assert!(run(&mut s, "replace_part", json!({ "tag": "-K1", "old": "T.K2", "part": "T.K1" })).is_err());
     assert!(run(&mut s, "replace_part", json!({ "tag": "-K9", "old": "T.K1", "part": "T.K2" })).is_err());
+}
+
+/// Roadmap 2.22, decision 9: required accessories come with a selected part unless the project
+/// setting says not to; `add_accessories` adds those still missing.
+#[test]
+fn a_selected_part_brings_its_required_accessories_and_the_setting_turns_this_off() {
+    use parts::Part;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(Part { number: "T.K1".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into()], ..Default::default() });
+    for tag in ["-K1", "-K2"] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: tag.into(), ..Default::default() });
+    }
+    let r = run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap();
+    assert_eq!(r["accessories"], json!(["T.AUX"]));
+    let rows = &s.project().unwrap().devices["-K1"].parts;
+    assert_eq!((rows[1].role, rows[1].accessory_of), (parts::PartRole::Accessory, rows[0].id));
+
+    run(&mut s, "set_setting", json!({ "key": "skip_required_accessories", "value": "true" })).unwrap();
+    let r = run(&mut s, "select_part", json!({ "tag": "-K2", "part": "T.K1" })).unwrap();
+    assert_eq!(r["accessories"], json!([]));
+    assert_eq!(s.project().unwrap().devices["-K2"].parts.len(), 1);
+    let r = run(&mut s, "add_accessories", json!({ "tag": "-K2" })).unwrap();
+    assert_eq!(r["added"], json!(["T.AUX"]));
+    assert_eq!(run(&mut s, "add_accessories", json!({ "tag": "-K2" })).unwrap()["added"], json!([]));
+    assert!(run(&mut s, "add_accessories", json!({ "tag": "-K9" })).is_err());
 }

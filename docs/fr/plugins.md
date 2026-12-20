@@ -810,7 +810,12 @@ reçoit un quand le projet synchronise ses ID, avec son rôle tiré des données
 `list_devices` donne `id` et `role` pour chaque ligne. `replace_device_part` donne un autre
 article à une ligne et garde son ID ; `remove_device_part` supprime une ligne avec ses
 accessoires. Un projet avec des références d'article est écrit dans le format de fichier le
-plus récent.
+plus récent. Les `required_accessories` d'un article (un sous-ensemble de ses `accessories`)
+viennent avec lui : `select_part` ajoute ceux qui manquent à sa ligne principale comme ses
+lignes d'accessoire, sauf si le réglage `project.skip_required_accessories` est activé, et
+les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore à un
+appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
+`replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté

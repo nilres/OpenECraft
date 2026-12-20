@@ -808,7 +808,12 @@ recibe uno cuando el proyecto sincroniza sus ID, con su rol tomado de los datos 
 artículo. `list_devices` da `id` y `role` de cada fila. `replace_device_part` da otro
 artículo a una fila y conserva su ID; `remove_device_part` elimina una fila con sus
 accesorios. Un proyecto con referencias de artículo se escribe en el formato de archivo más
-reciente.
+reciente. Los `required_accessories` de un artículo (un subconjunto de sus `accessories`)
+vienen con él: `select_part` añade los que le faltan a su fila principal como filas de
+accesorio de ella, salvo que el ajuste `project.skip_required_accessories` esté activado, y
+los lista en `accessories`; `add_accessories` añade los que aún le faltan a un dispositivo;
+la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
+`replace_part` y `replace_device_part` añaden del mismo modo los del nuevo artículo.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta

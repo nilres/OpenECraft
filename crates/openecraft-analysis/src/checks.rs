@@ -33,6 +33,7 @@ pub fn builtin() -> Vec<Check> {
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
+        reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
@@ -574,6 +575,23 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
             openecraft_core::issue!(Severity::Warning, target, "{}: accessory {} fits none of the device's parts", tag, number).discriminated(number.clone())
         })
         .collect()
+}
+
+/// A part of a device without an accessory it does not work without (roadmap 2.22, decision 9).
+fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
+    // Most projects have no part that requires an accessory: their devices are not walked.
+    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| !p.required_accessories.is_empty()) {
+        return Vec::new();
+    }
+    let mut issues = Vec::new();
+    for (tag, data) in &prj.devices {
+        for (of, number) in openecraft_core::parts::missing_required_accessories(prj, None, tag) {
+            let part = data.parts.iter().find(|r| r.id == of).map_or("", |r| r.number.as_str());
+            let target = idx.devices.get(tag.as_str()).and_then(|d| d.mains.first().or(d.auxs.first()).or(d.others.first())).map(|l| (l.page, l.sym_id));
+            issues.push(openecraft_core::issue!(Severity::Warning, target, "{}: part {} lacks its required accessory {}", tag, part, number).discriminated(format!("{part} {number}")));
+        }
+    }
+    issues
 }
 
 /// A function of a device: page, symbol id and whether it is a main function.
