@@ -1235,7 +1235,8 @@ la révision du projet : `sync_library` et la boîte de dialogue *Synchroniser l
 listent avec le cas `pinned` et ne le remplacent ni ne le suppriment, même si la source est plus
 récente, et un `take` de cet élément est refusé. Les épinglages sont gardés dans
 `standards.revision_pins` (par type, les ID des éléments, de sorte qu'un épinglage suit un
-renommage) ; `list_library_items` les donne comme `revision_pins`.
+renommage) ; `list_library_items` les donne comme `revision_pins`. `unpin` accepte aussi un tel ID
+comme `key` : l'épinglage d'un élément qui n'existe plus n'est trouvé par aucune clé.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet

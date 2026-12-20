@@ -2753,6 +2753,7 @@ yellow	gul
 {} is not on the same level as {}	{} är inte på samma nivå som {}
 {} is not placed in the plant layout	{} är inte placerad i anläggningslayouten
 {} is on page {}, which is released: renaming it would change the page	{} finns på sidan {}, som är frisläppt: att byta namn skulle ändra sidan
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} är fäst vid projektets revision: lossa den först (pin_library_revision med unpin)
 {} is placed at the missing node {}	{} är placerad vid den saknade noden {}
 {} is planned twice ({} and {})	{} är planerad två gånger ({} och {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)

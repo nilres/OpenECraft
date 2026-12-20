@@ -1018,6 +1018,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	İnsanlar odayı işaretli bir yol olmadan geçer: tabanı acil durum işletiminde 0.5 lx korumalıdır
 Pin designation	Pin tanımı
 Pin designation to put it before; without it: at the end	Önüne konacağı pinin tanımı; olmadan: sona
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Bir kütüphane öğesini projenin revizyonuna sabitler: kütüphane eşitlemesi onu sabitlenmiş olarak listeler ve kaynak daha yeni olsa bile, sabitleme kaldırılana kadar onu değiştirmez veya kaldırmaz
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Bir kütüphane öğesini türünün listesindeki bir standarda sabitler, böylece önünde ne olursa olsun anahtarı oradan çözülür
 Placed by hand: X offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından X kayması, mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Elle yerleştirildi: ilk kontağın ekleme noktasından Y kayması, mm
@@ -1389,6 +1390,7 @@ Takes an observer out of its room	Bir gözlemciyi odasından çıkarır
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Pano üreticisinin yapılandırıcısında yapılandırılmış bir panoyu devralır (JSON): sistem, boyut, bileşenler, aksesuarlar ve kesimler
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Üretimden gelen geri bildirimi devralır (CSV veya JSON): iş emri, program, işlem, öğe, durum, sapmalar, süre, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Sayfaları veya sayfa öğelerini proje seçeneklerinden çıkarır (gizli içerik yeniden gösterilir)
+Takes the pin back: a sync offers newer copies of the item again	Sabitlemeyi geri alır: eşitleme öğenin daha yeni kopyalarını yeniden sunar
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Metin boyutları büyük harf yükseklikleri olmadan önce oluşturulmuş bir projenin metin boyutlarını devralır (ISO 3098): scale basılı yüksekliği korur, scale_round onu 0,1 mm'ye yuvarlar, keep sayıları bırakır (metinler yaklaşık %11 daha büyük basılır)
 Target language code	Hedef dil kodu
 Target languages separated by commas or blanks, e.g. de, fr	Virgül veya boşlukla ayrılmış hedef diller, ör. de, fr
@@ -1441,7 +1443,9 @@ The format xlsx needs a path	xlsx formatı için bir yol gerekli
 The group to show: its path from an earlier answer (default: the outermost groups)	Gösterilecek grup: önceki bir yanıttaki path değeri (varsayılan: en dıştaki gruplar)
 The items of General are the project's own: edit them where they are	General öğeleri projenin kendisine aittir: onları bulundukları yerde düzenleyin
 The items would leave the page	Öğeler sayfanın dışına çıkar
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Öğenin anahtarı; sabitlemeyi kaldırmak için list_library_items'ın verdiği sabitleme kimliği de
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
+The kind of the item, e.g. part, symbol or title_block	Öğenin türü, örn. part, symbol veya title_block
 The length must not be negative	Uzunluk negatif olamaz
 The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
@@ -1466,6 +1470,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potansiyel kutuplardan geçer (1 ile 2, 3 ile 4, N ile N'): sonraki teller rengini ve kesitini alır; belirtilmezse fonksiyon şablonundaki gibi
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
+The project has no library item {} of the kind {}	Projede {} kütüphane öğesi ({} türünde) yok
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
 The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok

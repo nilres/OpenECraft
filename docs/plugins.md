@@ -1146,7 +1146,8 @@ lists these.
 project's revision: `sync_library` and the *Synchronize library* dialog list it with the case
 `pinned` and neither replace nor remove it, also when the source is newer, and a `take` of it is
 refused. The pins are kept in `standards.revision_pins` (by kind, the IDs of the items, so that a
-pin follows a rename); `list_library_items` gives them as `revision_pins`.
+pin follows a rename); `list_library_items` gives them as `revision_pins`. `unpin` also takes such an ID as `key`: the
+pin of an item that is gone is found by no key.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
 `item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8

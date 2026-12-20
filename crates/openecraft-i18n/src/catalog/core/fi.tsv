@@ -2755,6 +2755,7 @@ yellow	keltainen
 {} is not on the same level as {}	{} ei ole samalla tasolla kuin {}
 {} is not placed in the plant layout	{} ei ole sijoitettu laitoksen sijoituskuvaan
 {} is on page {}, which is released: renaming it would change the page	{} on vapautetulla sivulla {}: uudelleennimeäminen muuttaisi sivua
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} on kiinnitetty projektin revisioon: irrota se ensin (pin_library_revision ja unpin)
 {} is placed at the missing node {}	{} on sijoitettu puuttuvaan solmuun {}
 {} is planned twice ({} and {})	{} on suunniteltu kahdesti ({} ja {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} on selektiivinen kohteeseen {} vain {} A:iin asti (oikosulkuvirta {} A)

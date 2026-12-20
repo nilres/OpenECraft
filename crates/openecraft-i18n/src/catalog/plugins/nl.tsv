@@ -1015,6 +1015,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Mensen steken de ruimte over zonder gemarkeerde route: de vloer moet in noodbedrijf 0,5 lx behouden
 Pin designation	Aanduiding van de pin
 Pin designation to put it before; without it: at the end	Aanduiding van de pin waarvóór hij komt; zonder: aan het einde
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Zet een bibliotheekelement vast op de revisie van het project: een bibliotheeksynchronisatie toont het als vastgezet en vervangt of verwijdert het niet, ook als de bron nieuwer is, totdat het wordt losgemaakt
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Zet een bibliotheekitem vast aan een norm van de lijst van zijn soort, zodat de sleutel daaruit wordt opgelost, wat er ook voor staat
 Placed by hand: X offset of its first contact from the insertion point in mm	Handmatig geplaatst: X-verschuiving van het eerste contact vanaf het invoegpunt in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Handmatig geplaatst: Y-verschuiving van het eerste contact vanaf het invoegpunt in mm
@@ -1386,6 +1387,7 @@ Takes an observer out of its room	Haalt een waarnemer uit zijn ruimte
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Neemt een in de configurator van de behuizingsfabrikant geconfigureerde behuizing over (JSON): systeem, maat, componenten, toebehoren en uitsparingen
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Neemt terugmeldingen van de productie over (CSV of JSON): opdracht, programma, bewerking, element, status, afwijkingen, tijd, melding
 Takes pages or page items out of their project option (hidden content is shown again)	Haalt pagina's of pagina-elementen uit hun projectoptie (verborgen inhoud wordt weer weergegeven)
+Takes the pin back: a sync offers newer copies of the item again	Maakt het vastzetten ongedaan: een synchronisatie biedt nieuwere kopieën van het element weer aan
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Neemt de tekstgrootten over van een project dat is gemaakt voordat ze hoogten van de hoofdletters waren (ISO 3098): scale behoudt de afgedrukte hoogte, scale_round rondt die af op 0,1 mm, keep laat de getallen staan (de teksten worden ongeveer 11 % groter afgedrukt)
 Target language code	Code van de doeltaal
 Target languages separated by commas or blanks, e.g. de, fr	Doeltalen gescheiden door komma's of spaties, bijv. de, fr
@@ -1438,7 +1440,9 @@ The format xlsx needs a path	De indeling xlsx vereist een pad
 The group to show: its path from an earlier answer (default: the outermost groups)	De te tonen groep: haar path uit een eerder antwoord (standaard: de buitenste groepen)
 The items of General are the project's own: edit them where they are	De items van General zijn die van het project zelf: bewerk ze waar ze staan
 The items would leave the page	De elementen zouden buiten de pagina komen
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	De sleutel van het element; om los te maken ook de ID van de vastzetting, zoals list_library_items die geeft
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	De sleutel van het project in het register van deze computer, waaronder de opgegeven nummers worden vastgelegd (standaard: het project waartoe de computer-ID behoort)
+The kind of the item, e.g. part, symbol or title_block	De soort van het element, bijv. part, symbol of title_block
 The length must not be negative	De lengte mag niet negatief zijn
 The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
@@ -1463,6 +1467,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
+The project has no library item {} of the kind {}	Het project heeft geen bibliotheekelement {} van de soort {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Het project van de mergebasis, als de JSON van een projectbestand (geen: er werd niets gedeeld)
 The project of the other side, as the JSON of a project file	Het project van de andere kant, als de JSON van een projectbestand
 The reference drawing {} has no layer {}	De referentietekening {} heeft geen laag {}

@@ -2754,6 +2754,7 @@ yellow	geel
 {} is not on the same level as {}	{} staat niet op hetzelfde niveau als {}
 {} is not placed in the plant layout	{} is niet geplaatst in de installatielay-out
 {} is on page {}, which is released: renaming it would change the page	{} staat op pagina {}, die is vrijgegeven: hernoemen zou de pagina wijzigen
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} is vastgezet op de revisie van het project: maak het eerst los (pin_library_revision met unpin)
 {} is placed at the missing node {}	{} is geplaatst bij het ontbrekende knooppunt {}
 {} is planned twice ({} and {})	{} is twee keer gepland ({} en {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)

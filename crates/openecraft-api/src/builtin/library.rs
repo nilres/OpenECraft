@@ -36,7 +36,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned"),
         params: &[
             param("kind", Kind::Str, tr_const!("The kind of the item, e.g. part, symbol or title_block")),
-            param("key", Kind::Str, tr_const!("The key of the item")),
+            param("key", Kind::Str, tr_const!("The key of the item; to unpin also the ID of the pin, as list_library_items gives it")),
             optional("unpin", Kind::Bool, tr_const!("Takes the pin back: a sync offers newer copies of the item again")),
         ],
         run: |c, a| c.edit(|p| pin_revision(p, a)),
@@ -49,9 +49,14 @@ fn pin_revision(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = library::items(prj)?.items.into_iter().find(|i| i.kind == kind && i.key == key).map(|i| i.id);
     let pins = &mut prj.standards.revision_pins;
     if a.flag("unpin") {
-        let id = id.unwrap_or_else(|| Project::derived_library_id(kind, key));
-        if !pins.get_mut(kind).is_some_and(|ids| ids.remove(&id)) {
+        // The item's ID, the one derived from the key, or the key given as the ID of the pin: a
+        // pin whose item is gone (renamed before, or with an ID of its own) is found by no key.
+        let held = |id: &String| pins.get(kind).is_some_and(|ids| ids.contains(id));
+        let Some(id) = [id, Some(Project::derived_library_id(kind, key)), Some(key.to_string())].into_iter().flatten().find(held) else {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No {} {} is pinned", kind, key)));
+        };
+        if let Some(ids) = pins.get_mut(kind) {
+            ids.remove(&id);
         }
         pins.retain(|_, ids| !ids.is_empty());
     } else {

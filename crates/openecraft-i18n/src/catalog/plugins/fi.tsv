@@ -1015,6 +1015,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Ihmiset kulkevat tilan läpi ilman merkittyä reittiä: sen lattian on pidettävä 0,5 lx hätäkäytössä
 Pin designation	Nastan nimitys
 Pin designation to put it before; without it: at the end	Sen nastan nimitys, jonka eteen se sijoitetaan; ilman: loppuun
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Kiinnittää kirjastokohteen projektin revisioon: kirjaston synkronointi luettelee sen kiinnitettynä eikä korvaa tai poista sitä, vaikka lähde olisi uudempi, ennen kuin se irrotetaan
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Kiinnittää kirjaston kohteen lajinsa listan standardiin, jotta sen avain löytyy sieltä riippumatta siitä, mitä edellä on
 Placed by hand: X offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen X-siirtymä lisäyspisteestä mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Sijoitettu käsin: ensimmäisen koskettimen Y-siirtymä lisäyspisteestä mm
@@ -1386,6 +1387,7 @@ Takes an observer out of its room	Poistaa tarkkailijan sen tilasta
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Ottaa käyttöön kotelovalmistajan konfiguraattorissa konfiguroidun kotelon (JSON): järjestelmä, koko, komponentit, tarvikkeet ja aukot
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Ottaa käyttöön tuotannon palautteen (CSV tai JSON): työ, ohjelma, työvaihe, kohde, tila, poikkeamat, aika, viesti
 Takes pages or page items out of their project option (hidden content is shown again)	Poistaa sivut tai sivun kohteet projektivaihtoehdostaan (piilotettu sisältö näytetään taas)
+Takes the pin back: a sync offers newer copies of the item again	Poistaa kiinnityksen: synkronointi tarjoaa taas kohteen uudempia kopioita
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Ottaa käyttöön tekstikoot projektista, joka on tehty ennen kuin ne olivat versaalikorkeuksia (ISO 3098): scale säilyttää tulostetun korkeuden, scale_round pyöristää sen 0,1 mm:iin, keep jättää luvut (tekstit tulostuvat noin 11 % suurempina)
 Target language code	Kohdekielen koodi
 Target languages separated by commas or blanks, e.g. de, fr	Kohdekielet pilkuilla tai välilyönneillä erotettuina, esim. de, fr
@@ -1438,7 +1440,9 @@ The format xlsx needs a path	Muoto xlsx vaatii polun
 The group to show: its path from an earlier answer (default: the outermost groups)	Näytettävä ryhmä: sen path aiemmasta vastauksesta (oletus: uloimmat ryhmät)
 The items of General are the project's own: edit them where they are	Generalin kohteet ovat projektin omia: muokkaa niitä siellä, missä ne ovat
 The items would leave the page	Kohteet joutuisivat sivun ulkopuolelle
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Kohteen avain; irrotettaessa myös kiinnityksen tunnus, kuten list_library_items sen antaa
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektin avain tämän tietokoneen tietueessa, jonka alle luovutetut numerot kirjataan (oletus: projekti, johon tietokoneen tunnus kuuluu)
+The kind of the item, e.g. part, symbol or title_block	Kohteen laji, esim. part, symbol tai title_block
 The length must not be negative	Pituus ei saa olla negatiivinen
 The library items of the project with their IDs and content hashes	Projektin kirjaston kohteet tunnisteineen ja sisällön tiivisteineen
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
@@ -1463,6 +1467,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potentiaali jatkuu napojen läpi (1 ja 2, 3 ja 4, N ja N'): niiden jälkeiset johdot saavat sen värin ja poikkipinta-alan; ilman arvoa kuten toimintomallissa
 The program as Structured Text	Ohjelma rakenteisena tekstinä
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
+The project has no library item {} of the kind {}	Projektissa ei ole kirjastokohdetta {} lajia {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
 The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}

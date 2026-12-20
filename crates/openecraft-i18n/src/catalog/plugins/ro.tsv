@@ -1015,6 +1015,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Oamenii traversează încăperea fără o cale marcată: podeaua ei trebuie să păstreze 0.5 lx în funcționare de siguranță
 Pin designation	Denumirea pinului
 Pin designation to put it before; without it: at the end	Denumirea pinului înaintea căruia să fie plasat; fără: la sfârșit
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fixează un element de bibliotecă la revizia proiectului: o sincronizare a bibliotecii îl listează ca fixat și nici nu îl înlocuiește, nici nu îl elimină, chiar dacă sursa este mai nouă, până când fixarea este anulată
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fixează un element de bibliotecă la un standard din lista tipului său, astfel încât cheia sa să fie rezolvată de acolo, orice ar sta înaintea lui
 Placed by hand: X offset of its first contact from the insertion point in mm	Plasat manual: decalajul X al primului contact față de punctul de inserare în mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Plasat manual: decalajul Y al primului contact față de punctul de inserare în mm
@@ -1386,6 +1387,7 @@ Takes an observer out of its room	Scoate un observator din încăperea sa
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Preia o carcasă configurată în configuratorul producătorului de carcase (JSON): sistem, mărime, componente, accesorii și decupaje
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Preia confirmările producției (CSV sau JSON): comandă de lucru, program, operație, element, stare, abateri, timp, mesaj
 Takes pages or page items out of their project option (hidden content is shown again)	Scoate pagini sau elemente de pagină din opțiunea lor de proiect (conținutul ascuns este afișat din nou)
+Takes the pin back: a sync offers newer copies of the item again	Anulează fixarea: o sincronizare oferă din nou copiile mai noi ale elementului
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Preia dimensiunile textelor unui proiect creat înainte ca acestea să fie înălțimi ale majusculelor (ISO 3098): scale păstrează înălțimea tipărită, scale_round o rotunjește la 0,1 mm, keep lasă numerele (textele se tipăresc cu aproximativ 11 % mai mari)
 Target language code	Cod limbă țintă
 Target languages separated by commas or blanks, e.g. de, fr	Limbi țintă separate prin virgule sau spații, de ex. de, fr
@@ -1438,7 +1440,9 @@ The format xlsx needs a path	Formatul xlsx necesită o cale
 The group to show: its path from an earlier answer (default: the outermost groups)	Grupul de afișat: valoarea path dintr-un răspuns anterior (implicit: grupurile exterioare)
 The items of General are the project's own: edit them where they are	Elementele din General sunt ale proiectului: editați-le acolo unde sunt
 The items would leave the page	Elementele ar ieși din pagină
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Cheia elementului; la anularea fixării și ID-ul fixării, așa cum îl dă list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
+The kind of the item, e.g. part, symbol or title_block	Tipul elementului, de ex. part, symbol sau title_block
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
@@ -1463,6 +1467,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potențialul trece prin poli (1 la 2, 3 la 4, N la N'): conductoarele de după ei preiau culoarea și secțiunea lui; fără indicație, ca în șablonul de funcție
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
+The project has no library item {} of the kind {}	Proiectul nu are niciun element de bibliotecă {} de tipul {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
 The project of the other side, as the JSON of a project file	Proiectul celeilalte părți, ca JSON al unui fișier de proiect
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}

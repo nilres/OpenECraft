@@ -1006,6 +1006,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	人は目印のない経路で部屋を横切ります: 非常時にその床は 0.5 lx を保つ必要があります
 Pin designation	ピンの名称
 Pin designation to put it before; without it: at the end	その前に置くピンの名称。省略時: 末尾
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	ライブラリ項目をプロジェクトのリビジョンに固定します：ライブラリの同期はそれを固定済みとして表示し、ソースの方が新しくても、固定が解除されるまで置き換えも削除もしません
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	ライブラリ項目をその種類のリストの規格に固定し、前に何があってもキーがそこから解決されるようにします
 Placed by hand: X offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの X オフセット (mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの Y オフセット (mm)
@@ -1376,6 +1377,7 @@ Takes an observer out of its room	観測者を部屋から取り除きます
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	エンクロージャーメーカーのコンフィギュレーターで構成したエンクロージャー (JSON) を取り込みます: システム、サイズ、コンポーネント、付属品、切り欠き
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	製造からのフィードバック (CSV または JSON) を取り込みます: ジョブ、プログラム、工程、アイテム、ステータス、偏差、時間、メッセージ
 Takes pages or page items out of their project option (hidden content is shown again)	ページまたはページアイテムをプロジェクトオプションから外します (非表示の内容が再表示されます)
+Takes the pin back: a sync offers newer copies of the item again	固定を解除します：同期は再び項目の新しいコピーを提示します
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	テキストサイズが大文字の高さ (ISO 3098) になる前に作成されたプロジェクトのテキストサイズを引き継ぎます: scale は印刷される高さを保ち、scale_round はそれを 0.1 mm に丸め、keep は数値をそのままにします (テキストは約 11 % 大きく印刷されます)
 Target language code	ターゲット言語コード
 Target languages separated by commas or blanks, e.g. de, fr	ターゲット言語 (カンマまたはスペース区切り、例: de, fr)
@@ -1426,6 +1428,8 @@ The format xlsx needs a path	形式 xlsx にはパスが必要です
 The group to show: its path from an earlier answer (default: the outermost groups)	表示するグループ: 以前の結果の path (既定: 最上位のグループ)
 The items of General are the project's own: edit them where they are	General の項目はプロジェクト自身のものです。その場所で編集してください
 The items would leave the page	要素がページの外に出てしまいます
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	項目のキー。固定解除には list_library_items が示す固定の ID も指定できます
+The kind of the item, e.g. part, symbol or title_block	項目の種類（例: part、symbol、title_block）
 The length must not be negative	長さに負の値は指定できません
 The library items of the project with their IDs and content hashes	プロジェクトのライブラリ項目とその ID およびコンテンツハッシュ
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
@@ -1450,6 +1454,7 @@ The points of its centre line in the floor plan of the room (x, z in mm), from t
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	電位は極を通過します（1 から 2、3 から 4、N から N'）：その後の電線は色と断面積を引き継ぎます。指定しない場合は機能テンプレートに従います
 The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
+The project has no library item {} of the kind {}	プロジェクトにライブラリ項目 {}（種類 {}）はありません
 The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
 The reference point of the plot has no latitude and longitude: give both	敷地の基準点に緯度と経度がありません: 両方を指定してください
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	点またはシンボルを含む領域 (内側から順) と、そこで有効な構造

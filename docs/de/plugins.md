@@ -1235,7 +1235,8 @@ auf dem Stand des Projekts an: `sync_library` und der Dialog *Bibliothek abgleic
 mit dem Fall `pinned` auf und ersetzen oder entfernen es nicht, auch wenn die Quelle neuer ist,
 und ein `take` davon wird abgelehnt. Die Anheftungen stehen in `standards.revision_pins` (je Art
 die IDs der Elemente, sodass eine Anheftung einer Umbenennung folgt); `list_library_items` gibt
-sie als `revision_pins` aus.
+sie als `revision_pins` aus. `unpin` nimmt eine solche ID auch als `key`: die Anheftung eines
+Elements, das es nicht mehr gibt, findet kein Schlüssel.
 
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
 Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach

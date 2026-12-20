@@ -1241,7 +1241,8 @@ revisión del proyecto: `sync_library` y el diálogo *Sincronizar biblioteca* lo
 `pinned` y no lo sustituyen ni lo eliminan, aunque el origen sea más reciente, y un `take` de él
 se rechaza. Las fijaciones se guardan en `standards.revision_pins` (por tipo, los ID de los
 elementos, de modo que una fijación sigue a un cambio de nombre); `list_library_items` las da como
-`revision_pins`.
+`revision_pins`. `unpin` también acepta un ID así como `key`: la fijación de un elemento que ya no
+existe no la encuentra ninguna clave.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
 forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto

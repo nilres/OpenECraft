@@ -2641,6 +2641,7 @@ yellow	黄色
 {} is not on the same level as {}	{} 与 {} 不在同一层级
 {} is not placed in the plant layout	{} 未放置在工厂布局中
 {} is on page {}, which is released: renaming it would change the page	{} 位于已发布页 {} 上：重命名会更改该页
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} 已固定在项目的修订版本：请先取消固定（pin_library_revision 加 unpin）
 {} is placed at the missing node {}	{} 放置在不存在的节点 {} 上
 {} is planned twice ({} and {})	{} 被规划了两次（{} 和 {}）
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
