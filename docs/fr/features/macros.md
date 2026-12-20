@@ -28,7 +28,11 @@ retiennent leur macro, leur variante, les valeurs des espaces réservés et leur
 *Macros › Boîtes de macro › Mettre à jour les macros modifiées* remplace le contenu des
 boîtes dont la macro a changé dans la bibliothèque, une boîte modifiée sur la page est
 réenregistrée dans la bibliothèque (commande `list_macro_boxes`, outil
-`update_macro_boxes`).
+`update_macro_boxes`). Le bouton à côté d'une boîte modifiée met à jour chaque placement
+de cette seule macro ; la commande `update_macro` (JSON de macro ou de bibliothèque,
+`name`) et `update_macro_boxes` avec `name` font de même en une étape d'annulation et
+répondent avec les pages modifiées (`pages`). Chaque placement conserve ses repères et
+les valeurs de ses espaces réservés.
 
 **Ligne de commande et MCP** : `save_macro` enregistre des éléments d'une page (`ids`)
 ou la page entière comme macro ou autre variante (`variant`) d'une macro dans un

@@ -235,6 +235,7 @@ Files	파일
 Fill level	충전율
 Filter	필터
 Filter circuits…	회로 필터…
+Filter connections…	연결 필터…
 Filter devices…	장치 필터…
 First fault current Id (A)	1선 지락 전류 Id (A)
 Fit	맞춤
@@ -419,6 +420,7 @@ Never	안 함
 New group	새 그룹
 New installation	신규 설치
 New name	새 이름
+New part number	새 부품 번호
 Next	다음
 Next inspection	다음 점검
 Next page	다음 페이지

@@ -33,20 +33,85 @@ pub enum Severity {
     Warning,
 }
 
-/// One finding of [`check_parts`], in English.
+/// The checks of [`check_parts`]: [`problems`] of one part, a number given twice, a number
+/// differing only in case and the [`warnings`].
+pub const CHECKS: &[&str] = &["part", "duplicate", "number_case", "current_power"];
+
+/// The English texts of the findings of [`check_parts`], `{}` for their values: this crate
+/// has no translations, the callers translate them where they show them (catalog of the
+/// command line).
+pub const TEXTS: &[&str] = &[
+    MISSING_NUMBER,
+    MISSING_DESCRIPTION,
+    MISSING_MANUFACTURER,
+    MISSING_LICENCE,
+    SPELLING,
+    WIDTH,
+    HEIGHT,
+    DEPTH,
+    WEIGHT,
+    PRICE,
+    VOLTAGE_UNIT,
+    CURRENT_UNIT,
+    POWER_UNIT,
+    DATASHEET,
+    TWICE,
+    CASE,
+    CURRENT_POWER,
+];
+const MISSING_NUMBER: &str = "the part number is missing";
+const MISSING_DESCRIPTION: &str = "the description is missing";
+const MISSING_MANUFACTURER: &str = "the manufacturer is missing";
+const MISSING_LICENCE: &str = "the licence or source is missing";
+const SPELLING: &str = "the manufacturer '{}' is spelled '{}' in the other parts";
+const WIDTH: &str = "the width {} is not plausible";
+const HEIGHT: &str = "the height {} is not plausible";
+const DEPTH: &str = "the depth {} is not plausible";
+const WEIGHT: &str = "the weight {} is not plausible";
+const PRICE: &str = "the price {} is not plausible";
+const VOLTAGE_UNIT: &str = "the voltage '{}' needs its unit, e.g. {}";
+const CURRENT_UNIT: &str = "the current '{}' needs its unit, e.g. {}";
+const POWER_UNIT: &str = "the power '{}' needs its unit, e.g. {}";
+const DATASHEET: &str = "the datasheet '{}' is neither a web address nor a file of the part";
+const TWICE: &str = "the part number '{}' is given twice";
+const CASE: &str = "the part number '{}' differs from '{}' only in case";
+const CURRENT_POWER: &str = "the current '{}' is far above power over voltage (about {} A): an inrush current?";
+
+/// One finding of [`check_parts`]: its text in English and, to translate it where it is shown,
+/// the text without its values and the values.
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Finding {
     pub severity: Severity,
-    /// The check that found it: `part` ([`problems`]), `duplicate`, `number_case` or
-    /// `current_power` ([`warnings`]); a parts folder adds the checks of its files.
+    /// The check that found it: one of [`CHECKS`]; a parts folder adds the checks of its files.
     pub check: &'static str,
+    /// The text of [`TEXTS`] (or of the caller's) with `{}` for each of `args`.
+    #[serde(skip)]
+    pub template: &'static str,
+    #[serde(skip)]
+    pub args: Vec<String>,
+    /// The text in English, its values filled in.
     pub message: String,
 }
 
 impl Finding {
-    pub fn error(check: &'static str, message: String) -> Finding {
-        Finding { severity: Severity::Error, check, message }
+    pub fn new(severity: Severity, check: &'static str, template: &'static str, args: Vec<String>) -> Finding {
+        Finding { severity, check, message: fill(template, &args), template, args }
     }
+
+    pub fn error(check: &'static str, template: &'static str, args: Vec<String>) -> Finding {
+        Finding::new(Severity::Error, check, template, args)
+    }
+}
+
+/// `template` with its `{}` replaced by `args` in order.
+fn fill(template: &str, args: &[String]) -> String {
+    let mut pieces = template.split("{}");
+    let mut out = pieces.next().unwrap_or_default().to_string();
+    for (i, piece) in pieces.enumerate() {
+        out.push_str(args.get(i).map_or("", String::as_str));
+        out.push_str(piece);
+    }
+    out
 }
 
 /// The quality gate over a set of parts, with the index of the part each finding is about:
@@ -58,18 +123,18 @@ pub fn check_parts(parts: &[Part]) -> Vec<(usize, Finding)> {
     let mut seen: BTreeMap<String, (usize, &str)> = BTreeMap::new();
     let mut out = Vec::new();
     for (i, part) in parts.iter().enumerate() {
-        out.extend(problems(part, &known).into_iter().map(|m| (i, Finding::error("part", m))));
+        out.extend(texts(part, &known).into_iter().map(|(text, args)| (i, Finding::error("part", text, args))));
         let number = part.number.trim();
         if !number.is_empty() {
             match seen.get(&number.to_lowercase()) {
-                Some((_, first)) if *first == number => out.push((i, Finding::error("duplicate", format!("the part number '{number}' is given twice")))),
-                Some((_, first)) => out.push((i, Finding::error("number_case", format!("the part number '{number}' differs from '{first}' only in case")))),
+                Some((_, first)) if *first == number => out.push((i, Finding::error("duplicate", TWICE, vec![number.to_string()]))),
+                Some((_, first)) => out.push((i, Finding::error("number_case", CASE, vec![number.to_string(), first.to_string()]))),
                 None => {
                     seen.insert(number.to_lowercase(), (i, number));
                 }
             }
         }
-        out.extend(warnings(part).into_iter().map(|message| (i, Finding { severity: Severity::Warning, check: "current_power", message })));
+        out.extend(current_power(part).map(|args| (i, Finding::new(Severity::Warning, "current_power", CURRENT_POWER, args))));
     }
     out
 }
@@ -96,14 +161,15 @@ fn spellings(parts: &[Part]) -> Vec<String> {
 /// far above the highest power over the lowest voltage (the inrush current of a controller
 /// given as its current).
 pub fn warnings(part: &Part) -> Vec<String> {
-    let (Some(amperes), Some(volts), Some(watts)) = (current(&part.current), lowest_voltage(&part.voltage), highest_power(&part.power)) else {
-        return Vec::new();
-    };
+    current_power(part).map(|args| fill(CURRENT_POWER, &args)).into_iter().collect()
+}
+
+/// The values of [`CURRENT_POWER`] when the current of `part` is far above its power over its
+/// voltage.
+fn current_power(part: &Part) -> Option<Vec<String>> {
+    let (amperes, volts, watts) = (current(&part.current)?, lowest_voltage(&part.voltage)?, highest_power(&part.power)?);
     let draws = watts / volts;
-    if amperes > CURRENT_FACTOR * draws {
-        return vec![format!("the current '{}' is far above power over voltage (about {draws:.1} A): an inrush current?", part.current.trim())];
-    }
-    Vec::new()
+    (amperes > CURRENT_FACTOR * draws).then(|| vec![part.current.trim().to_string(), format!("{draws:.1}")])
 }
 
 /// The numbers of `text` with the word after each (`20,4…28,8 V` → `(20.4, "")`, `(28.8, "V")`);
@@ -171,35 +237,34 @@ fn highest_power(text: &str) -> Option<f64> {
 /// What keeps `part` from being accepted, in English; empty if nothing does.
 /// `manufacturers`: the names in use, for one spelling of each.
 pub fn problems(part: &Part, manufacturers: &[String]) -> Vec<String> {
+    texts(part, manufacturers).into_iter().map(|(text, args)| fill(text, &args)).collect()
+}
+
+/// [`problems`] as texts of [`TEXTS`] with their values.
+fn texts(part: &Part, manufacturers: &[String]) -> Vec<(&'static str, Vec<String>)> {
     let mut out = Vec::new();
-    for (name, value) in [("part number", &part.number), ("description", &part.description), ("manufacturer", &part.manufacturer), ("licence or source", &part.licence)] {
+    for (text, value) in [(MISSING_NUMBER, &part.number), (MISSING_DESCRIPTION, &part.description), (MISSING_MANUFACTURER, &part.manufacturer), (MISSING_LICENCE, &part.licence)] {
         if value.trim().is_empty() {
-            out.push(format!("the {name} is missing"));
+            out.push((text, Vec::new()));
         }
     }
     if let Some(known) = other_spelling(&part.manufacturer, manufacturers) {
-        out.push(format!("the manufacturer '{}' is spelled '{known}' in the other parts", part.manufacturer));
+        out.push((SPELLING, vec![part.manufacturer.clone(), known.to_string()]));
     }
-    let numbers = [
-        ("width", part.width, MAX_SIZE),
-        ("height", part.height, MAX_SIZE),
-        ("depth", part.depth, MAX_SIZE),
-        ("weight", part.weight, MAX_WEIGHT),
-        ("price", part.price, f32::MAX),
-    ];
-    for (name, value, max) in numbers {
+    let numbers = [(WIDTH, part.width, MAX_SIZE), (HEIGHT, part.height, MAX_SIZE), (DEPTH, part.depth, MAX_SIZE), (WEIGHT, part.weight, MAX_WEIGHT), (PRICE, part.price, f32::MAX)];
+    for (text, value, max) in numbers {
         if !(0.0..=max).contains(&value) {
-            out.push(format!("the {name} {value} is not plausible"));
+            out.push((text, vec![value.to_string()]));
         }
     }
-    for (name, value, units) in [("voltage", &part.voltage, VOLTAGE), ("current", &part.current, CURRENT), ("power", &part.power, POWER)] {
+    for (text, value, units) in [(VOLTAGE_UNIT, &part.voltage, VOLTAGE), (CURRENT_UNIT, &part.current, CURRENT), (POWER_UNIT, &part.power, POWER)] {
         if value.chars().any(|c| c.is_ascii_digit()) && !names_unit(value, units) {
-            out.push(format!("the {name} '{value}' needs its unit, e.g. {}", units[0]));
+            out.push((text, vec![value.clone(), units[0].to_string()]));
         }
     }
     let sheet = part.datasheet.trim();
     if !sheet.is_empty() && !is_web_address(sheet) && !part.attachments.iter().any(|a| a.name == sheet) {
-        out.push(format!("the datasheet '{sheet}' is neither a web address nor a file of the part"));
+        out.push((DATASHEET, vec![sheet.to_string()]));
     }
     out
 }

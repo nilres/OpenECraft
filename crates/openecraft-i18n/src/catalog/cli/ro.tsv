@@ -169,7 +169,6 @@ Name of the workspace	Numele spațiului de lucru
 Names of the workspaces, separated by commas (default: all)	Numele spațiilor de lucru, separate prin virgule (implicit: toate)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Conturile noi așteaptă aprobarea unui administrator (true) sau se conectează imediat (false)
 New file name (save as)	Nume de fișier nou (salvare ca)
-New part number	Număr de articol nou
 No grant of {} found	Nu s-a găsit nicio atribuire pentru {}
 No importer named {} (importers: {})	Niciun importator numit {} (importatoare: {})
 No importer reads {} (importers: {})	Niciun importator nu citește {} (importatoare: {})

@@ -879,4 +879,17 @@ fn check_parts_of_a_folder_and_a_catalog_file() {
     assert_eq!((last["errors"].clone(), last["findings"][0]["check"].clone()), (json!(1), json!("number_case")));
     // One check alone.
     assert_eq!(run(&mut s, "check_parts", json!({ "path": path, "check": "part" })).unwrap()["findings"], json!([]));
+    // A folder without parts/ (one level too deep) and a check that does not exist fail instead
+    // of passing with nothing checked.
+    let deep = dir.join("parts").to_string_lossy().to_string();
+    assert!(run(&mut s, "check_parts", json!({ "path": deep })).unwrap_err().contains("parts/"));
+    assert!(run(&mut s, "check_parts", json!({ "path": path, "check": "duplicates" })).unwrap_err().contains("number_case"));
+}
+
+/// The findings of the gate are English in `openecraft-parts` and translated where they are shown.
+#[test]
+fn the_texts_of_the_quality_gate_are_translated() {
+    for &text in openecraft_parts::quality::TEXTS {
+        assert_ne!(openecraft_i18n::translate(text, openecraft_i18n::Lang::De), text, "catalog/cli/required.tsv lacks {text:?}");
+    }
 }
