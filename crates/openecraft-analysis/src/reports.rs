@@ -69,7 +69,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::Bonding => bonding_list(prj),
         ReportKind::RackElevation => rack_elevation(prj),
         ReportKind::PvStrings => pv_strings(prj),
-        ReportKind::InstallationCircuits => installation_circuits(prj, an),
+        ReportKind::InstallationCircuits => installation_circuits(prj, netlist, conns, &an.routing),
         ReportKind::Lighting => openecraft_core::lighting::report::table(prj),
         ReportKind::StructureOverview => structure_overview::structure_overview(prj),
         ReportKind::CableTotals => totals::cable_totals(prj),
@@ -133,7 +133,7 @@ pub fn builtin() -> Vec<Report> {
 /// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, Forms, Index, Info, Layout, Netlist, Open, Pages, Parts, Rest, Wiring};
+    use Area::{Connections, Forms, Index, Info, Layout, Netlist, Open, OpenWires, Pages, Parts, Rest, Routing, Wiring};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -174,6 +174,23 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::Selectivity => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::selectivity(&rd.view(&project), rd.netlist(), rd.connections()))))),
         ReportKind::BoardOverview => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::board_overview(&rd.view(&project), rd.netlist(), rd.connections()))))),
         ReportKind::AssemblyRatings => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(openecraft_core::assembly::plate(&rd.view(&project), rd.netlist(), rd.connections()))))),
+        ReportKind::PanelWiring => Some((vec![Pages, Rest, Wiring, OpenWires], Arc::new(move |rd: &Reader| Ok(panel_wiring(&rd.view(&project), rd.wiring(), rd.open_wires()))))),
+        ReportKind::InstallationCircuits => Some((
+            vec![Pages, Rest, Netlist, Connections, Routing],
+            Arc::new(move |rd: &Reader| Ok(installation_circuits(&rd.view(&project), rd.netlist(), rd.connections(), rd.routing()))),
+        )),
+        ReportKind::Inspection => Some((
+            vec![Pages, Rest, Netlist, Connections],
+            Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::circuit_table(&openecraft_core::inspection::circuits(&rd.view(&project), rd.netlist(), rd.connections())))),
+        )),
+        ReportKind::InspectionSummary => Some((
+            vec![Pages, Rest, Netlist, Connections],
+            Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::summary_table(&openecraft_core::inspection::Report::of(&rd.view(&project), rd.netlist(), rd.connections())))),
+        )),
+        ReportKind::InspectionSources => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::inspection::source_table(&openecraft_core::inspection::sources(&rd.view(&project))))))),
+        ReportKind::LoadCalculation => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::load_calculation(&rd.view(&project), rd.netlist()))))),
+        ReportKind::PowerSupplyBudget => Some((vec![Pages, Rest, Netlist], Arc::new(move |rd: &Reader| Ok(electrical_reports::power_supply_budget(&rd.view(&project), rd.netlist()))))),
+        ReportKind::PlugDiagram => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(plug_diagram(&rd.view(&project), rd.netlist(), rd.open()))))),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
         ReportKind::Marking => Some((
             vec![Pages, Rest, Layout, Index, Connections],
@@ -390,7 +407,7 @@ fn rack_elevation(prj: &Project) -> Table {
 /// The final circuits of the installation (from the schematic): protective device, its
 /// cables, the rooms of their devices, length (routed in 3D, else estimated), current
 /// and voltage drop.
-fn installation_circuits(prj: &Project, an: &Analysis) -> Table {
+fn installation_circuits(prj: &Project, nl: &Netlist, conns: &[Connection], routing: &openecraft_core::routing3d::Routing) -> Table {
     let mut t = Table::with_widths(&[
         (tr_const!("Circuit"), 1.0),
         (tr_const!("Protective device"), 0.7),
@@ -404,8 +421,8 @@ fn installation_circuits(prj: &Project, an: &Analysis) -> Table {
         (tr_const!("From the supply (%)"), 0.6),
     ]);
     let mut total = 0.0;
-    let list = openecraft_core::installation::circuits(prj, &an.netlist, &an.connections, Some(&|k: &str| an.routing.routed_length(k)));
-    let supply = openecraft_core::installation::Supply::of(prj, &an.netlist, &an.connections);
+    let list = openecraft_core::installation::circuits(prj, nl, conns, Some(&|k: &str| routing.routed_length(k)));
+    let supply = openecraft_core::installation::Supply::of(prj, nl, conns);
     for c in &list {
         let r = openecraft_core::installation::run(prj, &supply, c);
         let mut rooms: Vec<&str> = c.devices.iter().filter_map(|d| d.placed).map(|(ri, _)| prj.layout.enclosures[ri].name.as_str()).collect();
