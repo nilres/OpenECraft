@@ -74,7 +74,7 @@ pub fn table(prj: &Project, an: &Analysis, kind: ReportKind) -> Table {
         ReportKind::StructureOverview => structure_overview::structure_overview(prj),
         ReportKind::CableTotals => totals::cable_totals(prj),
         ReportKind::DuctsRailsTotals => totals::ducts_rails_totals(prj),
-        ReportKind::BoardOverview => electrical_reports::board_overview(prj, an),
+        ReportKind::BoardOverview => electrical_reports::board_overview(prj, netlist, conns),
         ReportKind::CopperBars => copper_bars(prj),
         ReportKind::AssemblyRatings => openecraft_core::assembly::plate(prj, netlist, conns),
         k @ (ReportKind::PlcAssignment
@@ -167,6 +167,13 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
             vec![Pages, Rest, Layout, Parts, Forms, Index, Connections, Wiring],
             Arc::new(move |rd: &Reader| Ok(bom(&rd.view(&[Pages, Rest, Layout, Parts, Forms]), rd.index(), rd.wiring(), rd.connections()))),
         )),
+        ReportKind::CableOverview => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_overview(&rd.view(&project), rd.connections()))))),
+        ReportKind::CableDiagram => Some((vec![Pages, Rest, Connections], Arc::new(move |rd: &Reader| Ok(cable_diagram(&rd.view(&project), rd.connections()))))),
+        ReportKind::TemperatureRise => Some((vec![Pages, Rest], Arc::new(move |rd: &Reader| Ok(openecraft_core::climate::rise::table(&rd.view(&project)))))),
+        ReportKind::ShortCircuit => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::short_circuit(&rd.view(&project), rd.netlist(), rd.connections()))))),
+        ReportKind::Selectivity => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::selectivity(&rd.view(&project), rd.netlist(), rd.connections()))))),
+        ReportKind::BoardOverview => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(electrical_reports::board_overview(&rd.view(&project), rd.netlist(), rd.connections()))))),
+        ReportKind::AssemblyRatings => Some((vec![Pages, Rest, Netlist, Connections], Arc::new(move |rd: &Reader| Ok(openecraft_core::assembly::plate(&rd.view(&project), rd.netlist(), rd.connections()))))),
         // The enclosure of a marker is where its device is placed (`panel::locate`).
         ReportKind::Marking => Some((
             vec![Pages, Rest, Layout, Index, Connections],

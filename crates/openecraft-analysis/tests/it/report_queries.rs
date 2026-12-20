@@ -469,7 +469,19 @@ fn two_blocks_of_one_report_compute_its_table_once() {
 }
 
 /// The reports of the third batch of E3 that declare their reads (`reads_everything.txt`).
-const E3_REPORTS: [ReportKind; 4] = [ReportKind::ElectroFluid, ReportKind::PotentialList, ReportKind::Marking, ReportKind::BillOfMaterials];
+const E3_REPORTS: [ReportKind; 11] = [
+    ReportKind::ElectroFluid,
+    ReportKind::PotentialList,
+    ReportKind::Marking,
+    ReportKind::BillOfMaterials,
+    ReportKind::BoardOverview,
+    ReportKind::CableDiagram,
+    ReportKind::CableOverview,
+    ReportKind::Selectivity,
+    ReportKind::AssemblyRatings,
+    ReportKind::TemperatureRise,
+    ReportKind::ShortCircuit,
+];
 
 /// The first example in which the table of `k` has rows.
 fn example_with_rows(k: ReportKind) -> Project {
@@ -522,6 +534,14 @@ fn edit_own_area(k: ReportKind, prj: &mut Project, table: &openecraft_core::tabl
         }
         ReportKind::Marking => prj.marking.device_material = "X999".into(),
         ReportKind::BillOfMaterials => prj.parts.iter_mut().for_each(|p| p.description.push('x')),
+        ReportKind::CableDiagram | ReportKind::CableOverview => prj.cables.iter_mut().for_each(|c| c.tag.push('9')),
+        ReportKind::TemperatureRise => prj.layout.enclosures.iter_mut().for_each(|e| e.name.push('x')),
+        // The parts leave their devices out of the overview.
+        ReportKind::BoardOverview => prj.parts.iter_mut().for_each(|p| p.tech_data.push_str("\nDistribution board overview: Hide")),
+        ReportKind::ShortCircuit | ReportKind::Selectivity | ReportKind::AssemblyRatings => {
+            let s = &mut prj.electrical.supply;
+            (s.voltage, s.ik_max, s.ik_min) = (s.voltage + 10.0, s.ik_max * 0.5, s.ik_min * 0.5);
+        }
         _ => unreachable!(),
     }
 }

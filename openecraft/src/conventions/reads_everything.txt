@@ -7,18 +7,11 @@
 # (`cargo bench -p openecraft-analysis --bench reads`, on a loaded machine: rough, it orders the burn-down and
 # nothing asserts it). Declare the first entries next.
 report project_statistics 157.9
-report board_overview 56.5
 check harnesses 45.8
-report cable_diagram 40.7
-report cable_overview 39.8
 report installation_circuits 13.3
 report inspection_summary 11.9
 report inspection 10.8
-report selectivity 10.3
-report assembly_ratings 10.0
-report temperature_rise 10.0
 report panel_wiring 9.8
-report short_circuit 7.8
 report load_calculation 5.3
 report power_supply_budget 4.8
 report plug_diagram 2.7
