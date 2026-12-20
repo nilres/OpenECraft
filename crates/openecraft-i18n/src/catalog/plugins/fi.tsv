@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Kuparikisko tarvitsee vähintään yhden
 A mounting plane cannot be parallel to {}	Asennustaso ei voi olla yhdensuuntainen tämän kanssa: {}
 A new formula {} needs its formula	Uusi kaava {} tarvitsee kaavalausekkeen
 A new page type needs the built-in type it is based on: {}	Uusi sivutyyppi tarvitsee sisäänrakennetun tyypin, johon se perustuu: {}
-A page named {} already exists	Sivu nimeltä {} on jo olemassa
-A page needs a name	Sivulla on oltava nimi
 A page type key is lower case letters, digits and _: {}	Sivutyypin avaimessa on pieniä kirjaimia, numeroita ja _: {}
 A page type that connects automatically must be analysed	Automaattisesti yhdistävä sivutyyppi on analysoitava
 A report definition named {} exists already	Raporttimääritys nimeltä {} on jo olemassa

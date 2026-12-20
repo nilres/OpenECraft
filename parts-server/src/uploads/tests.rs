@@ -65,7 +65,7 @@ fn an_upload_whose_import_cannot_start_fails_and_its_file_is_removed() {
     uploads.queue(job.id, path.clone(), "secret".into());
     let started = std::time::Instant::now();
     while uploads.job(job.id).unwrap().state != JobState::Failed {
-        assert!(started.elapsed().as_secs() < 30, "the job ends");
+        assert!(started.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(30)), "the job ends");
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
     let job = uploads.job(job.id).unwrap();

@@ -268,6 +268,7 @@ fn a_dry_run_writes_no_project_folder_and_refuses_to_save() {
     let steps = r#"[{"command": "set_project_info", "args": {"company": "Dry"}}, {"command": "project_info"}]"#;
     let out: serde_json::Value = serde_json::from_str(&cli(&["run_script", "--files", &manifest.display().to_string(), "--steps", steps, "--dry_run"]).unwrap()).unwrap();
     assert_eq!(out["results"][0]["results"][1]["company"], "Dry", "{out}");
+    assert!(out["results"][0]["changes"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Settings" && c["name"] == "Project properties"), "the dry run lists its changes: {out}");
     assert!(files_of(&folder) == before, "a dry run changed the files of the project folder");
     let save = r#"[{"command": "save_project", "args": {"path": "x.oec"}}]"#;
     assert!(cli(&["run_script", "--files", &manifest.display().to_string(), "--steps", save, "--dry_run"]).is_err());

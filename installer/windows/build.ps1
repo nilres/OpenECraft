@@ -1,6 +1,7 @@
 # Builds the Windows setup: the release binaries with a static C runtime (no Visual C++
-# redistributable needed on the target machine) and the Inno Setup package
-# target\installer\OpenECraft-<version>-setup.exe.
+# redistributable needed on the target machine), the Inno Setup package
+# target\installer\OpenECraft-<version>-setup.exe and the same programs as
+# target\installer\OpenECraft-<version>-windows-x64-portable.zip.
 #
 #   powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
 #
@@ -101,4 +102,37 @@ if ($env:WINDOWS_SIGN_CERT) {
 
 & $iscc "/DAppVersion=$version" "/DBinDir=$bin" "/DOutputDir=$root\target\installer" `
     "/DNotices=$work\THIRD-PARTY-LICENSES.html" @sign "$PSScriptRoot\openecraft.iss"
-exit $LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# The same programs without a setup, named as launchers of other projects look for them
+# (<name>-<version>-windows-x64-portable.zip): one folder with the programs and the
+# licenses of the setup.
+$name = "OpenECraft-$version-windows-x64"
+$portable = "$work\portable"
+if (Test-Path $portable) { Remove-Item -Recurse -Force $portable }
+New-Item -ItemType Directory -Force "$portable\$name\licenses" | Out-Null
+foreach ($exe in 'openecraft', 'openecraft-parts-manager', 'openecraft-cli', 'openecraft-parts-server', 'openecraft-project-server') {
+    Copy-Item "$bin\$exe.exe" "$portable\$name\"
+}
+Copy-Item "$root\LICENSE-MIT", "$root\LICENSE-APACHE", "$work\THIRD-PARTY-LICENSES.html" "$portable\$name\licenses\"
+Copy-Item "$root\crates\openecraft-fonts\fonts\OFL.txt" "$portable\$name\licenses\OFL-NotoSans.txt"
+$zip = "$root\target\installer\$name-portable.zip"
+if (Test-Path $zip) { Remove-Item $zip }
+# The entries are named here with forward slashes, as the zip format and the unzip tools of
+# every platform expect them: in Windows PowerShell 5.1 both Compress-Archive and
+# ZipFile.CreateFromDirectory write backslashes, which ArtCraft Launcher refuses.
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$archive = [System.IO.Compression.ZipFile]::Open($zip, [System.IO.Compression.ZipArchiveMode]::Create)
+try {
+    Get-ChildItem -Recurse -File $portable | Sort-Object FullName | ForEach-Object {
+        $entry = $_.FullName.Substring($portable.Length + 1).Replace('\', '/')
+        [void][System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($archive, $_.FullName, $entry,
+            [System.IO.Compression.CompressionLevel]::Optimal)
+    }
+} finally { $archive.Dispose() }
+$archive = [System.IO.Compression.ZipFile]::OpenRead($zip)
+try {
+    $backslashes = @($archive.Entries | Where-Object { $_.FullName.Contains('\') })
+} finally { $archive.Dispose() }
+if ($backslashes.Count -gt 0) { throw "$zip names an entry with backslashes: $($backslashes[0].FullName)" }
+Get-Item $zip
