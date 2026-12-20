@@ -162,6 +162,7 @@ Add task area	Tilføj synsopgaveområde
 Add the facing cutout in {}	Tilføj den modstående udskæring i {}
 Add the missing ones	Tilføj de manglende
 Add to device	Føj til enhed
+Add to the device's parts	Føj til enhedens artikler
 Add to the pre-planning	Føj til forplanlægningen
 Add user	Tilføj bruger
 Add view	Tilføj visning
@@ -2373,8 +2374,10 @@ Reopen last project	Genåbn seneste projekt
 Repair {} findings	Reparér {} fund
 Replace	Erstat
 Replace all	Erstat alle
+Replace part…	Erstat artikel…
 Replace text	Erstat tekst
 Replace with	Erstat med
+Replace {}	Erstat {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Erstattet af versionen på projektserveren: {}. Din version gemmes i ruden Projektserver.
 Replaced when the configurator generates again; switch off to keep the page	Erstattes, når konfiguratoren genererer igen; slå fra for at beholde siden
 Replaced while you held no lock	Erstattet, mens du ikke havde nogen lås
@@ -2601,6 +2604,7 @@ Select a file to import it	Vælg en fil for at importere den
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vælg en funktionsdefinition. Projektdefinitioner (fed) kan ændres og gemmes i egenskabsbiblioteker.
 Select a macro.	Vælg en makro.
 Select a part. Double click adds it to the device.	Vælg en artikel. Dobbeltklik føjer den til enheden.
+Select a part. Double click puts it in place of {}.	Vælg en artikel. Dobbeltklik sætter den i stedet for {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vælg et placeringsskema. Et skema placerer egenskaber ved siden af symboler; symboler, der bruger det, opdateres, når det ændres.
 Select a project in the list	Vælg et projekt på listen
 Select a report block.	Vælg en rapportblok.

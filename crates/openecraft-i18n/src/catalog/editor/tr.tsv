@@ -162,6 +162,7 @@ Add task area	Görev alanı ekle
 Add the facing cutout in {}	{} içine karşılıklı kesimi ekle
 Add the missing ones	Eksikleri ekle
 Add to device	Cihaza ekle
+Add to the device's parts	Cihazın parçalarına ekle
 Add to the pre-planning	Ön planlamaya ekle
 Add user	Kullanıcı ekle
 Add view	Görünüş ekle
@@ -2374,8 +2375,10 @@ Reopen last project	Son projeyi yeniden aç
 Repair {} findings	{} bulguyu onar
 Replace	Değiştir
 Replace all	Tümünü değiştir
+Replace part…	Parçayı değiştir…
 Replace text	Metni değiştir
 Replace with	Şununla değiştir
+Replace {}	{} öğesini değiştir
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Proje sunucusundaki sürümle değiştirildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Replaced when the configurator generates again; switch off to keep the page	Yapılandırıcı yeniden oluşturduğunda değiştirilir; sayfayı korumak için kapatın
 Replaced while you held no lock	Kilidiniz yokken değiştirildi
@@ -2603,6 +2606,7 @@ Select a file to import it	İçe aktarmak için bir dosya seçin
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Bir fonksiyon tanımı seçin. Proje tanımları (kalın) değiştirilebilir ve özellik kütüphanelerinde saklanır.
 Select a macro.	Bir makro seçin.
 Select a part. Double click adds it to the device.	Bir parça seçin. Çift tıklama parçayı cihaza ekler.
+Select a part. Double click puts it in place of {}.	Bir parça seçin. Çift tıklama onu {} yerine koyar.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Bir yerleştirme şeması seçin. Şema, özellikleri sembollerin yanına yerleştirir; şema değiştiğinde onu kullanan semboller güncellenir.
 Select a project in the list	Listeden bir proje seçin
 Select a report block.	Bir rapor bloğu seçin.

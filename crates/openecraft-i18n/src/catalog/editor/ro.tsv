@@ -162,6 +162,7 @@ Add task area	Adăugare zonă de lucru
 Add the facing cutout in {}	Adăugare decupaj corespondent în {}
 Add the missing ones	Adaugă-le pe cele lipsă
 Add to device	Adăugare la dispozitiv
+Add to the device's parts	Adăugare la articolele dispozitivului
 Add to the pre-planning	Adăugare la preplanificare
 Add user	Adăugare utilizator
 Add view	Adaugă vedere
@@ -2373,8 +2374,10 @@ Reopen last project	Redeschide ultimul proiect
 Repair {} findings	Reparare {} constatări
 Replace	Înlocuire
 Replace all	Înlocuire totală
+Replace part…	Înlocuire articol…
 Replace text	Înlocuire text
 Replace with	Înlocuire cu
+Replace {}	Înlocuire {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Înlocuit cu versiunea de pe serverul de proiecte: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Replaced when the configurator generates again; switch off to keep the page	Se înlocuiește când configuratorul generează din nou; dezactivați pentru a păstra pagina
 Replaced while you held no lock	Înlocuit în timp ce nu dețineați nicio blocare
@@ -2601,6 +2604,7 @@ Select a file to import it	Selectați un fișier pentru a-l importa
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selectați o definiție de funcție. Definițiile proiectului (îngroșat) pot fi modificate și sunt păstrate în bibliotecile de proprietăți.
 Select a macro.	Selectați un macro.
 Select a part. Double click adds it to the device.	Selectați un articol. Dublu clic îl adaugă la dispozitiv.
+Select a part. Double click puts it in place of {}.	Selectați un articol. Dublu clic îl pune în locul lui {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selectați o schemă de plasare. O schemă plasează proprietăți lângă simboluri; simbolurile care o folosesc sunt actualizate când se modifică.
 Select a project in the list	Selectați un proiect din listă
 Select a report block.	Selectați un bloc de raport.
