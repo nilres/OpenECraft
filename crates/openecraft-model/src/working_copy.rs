@@ -667,8 +667,8 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 
 /// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
 /// baseline ([`BASELINE_PAGE_ID`]), the objects a check message accepted was about (the
-/// last part of `Issue::finding_key`, `code:hash:items`) and the symbols a pre-planned definition
-/// point connects ([`ConnDef::planned`]).
+/// last part of `Issue::finding_key`, `code:hash:items`), the symbols a pre-planned definition
+/// point connects ([`ConnDef::planned`]) and those of the connections cable cores carry.
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     // The protections are keyed by id (roadmap 2.36).
     for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
@@ -689,6 +689,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     let plans = |pages: &[Page]| pages.iter().any(|pg| pg.conn_defs.iter().any(|c| c.from.is_some()));
     let in_pages = |pages: &mut [Page]| pages.iter_mut().flat_map(|pg| &mut pg.conn_defs).for_each(plan);
     in_pages(&mut prj.pages);
+    let cores = |cables: &mut [crate::model::Cable]| cables.iter_mut().for_each(|c| c.remap_connections(|id| Some(map.get(&id).copied().unwrap_or(id))));
+    let carry = |p: &Project| p.cables.iter().any(|c| c.core_rows.iter().any(|r| r.connection.is_some()));
+    cores(&mut prj.cables);
     for parked in prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
         match &mut parked.item {
             Item::Page(pg) => pg.conn_defs.iter_mut().for_each(plan),
@@ -701,6 +704,9 @@ fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
     }
     for r in prj.revisions.iter_mut().filter(|r| plans(&r.project.0.pages)) {
         in_pages(&mut std::sync::Arc::make_mut(&mut r.project.0).pages);
+    }
+    for r in prj.revisions.iter_mut().filter(|r| carry(&r.project.0)) {
+        cores(&mut std::sync::Arc::make_mut(&mut r.project.0).cables);
     }
 }
 

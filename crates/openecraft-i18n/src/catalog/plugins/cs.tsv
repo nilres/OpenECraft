@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Přiřadí umístěnému symbolu definici funkce (převezmou se označení a schéma)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Přiřadí artikl k přístroji (z projektu, vestavěného katalogu nebo serveru artiklů)
 Asynchronous motors add to the short-circuit current	Asynchronní motory přispívají ke zkratovému proudu
+Author (default: the signer of the project)	Autor (výchozí: podepisující projektu)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatická konfigurace hardwaru: stanice pro CPU a sběrnicové moduly, sběrnicové systémy, karty ke stanicím, sloty, počáteční adresy, adresy bodů, adresy IP a liniová topologie
 AutomationML content	Obsah AutomationML
 Back to the default rules first	Nejprve obnovit výchozí pravidla
@@ -120,6 +121,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Vestavěný výkaz, např. device_list
 Bus system name	Název sběrnicového systému
 Bus system name, e.g. PN/IE_1	Název sběrnicového systému, např. PN/IE_1
+Bus system {} exists already	Sběrnicový systém {} již existuje
 Busbar machine program (CSV)	Program stroje na zpracování přípojnic (CSV)
 CNC operations	Operace CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC pro vrtací, frézovací a děrovací stroje, ohýbání měděných přípojnic, konfigurátor skříní, předání do výroby a zpětné hlášení z výroby
@@ -159,7 +161,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Změní vlastnosti vodiče
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Změní systém, velikost a komponenty skříně (sokl, strany spojené do řady, přírubová deska); ukotvené prvky se přizpůsobí
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Zkontrolovat jen hlášení přijatá jako zkontrolovaná: ta stále nalezená zůstanou, ostatní jsou uvedena jako vyřešená
-Check scheme for this run only: a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: soubor schématu kontroly nebo jeho JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: schéma projektu podle názvu nebo ID, soubor schématu kontroly nebo jeho JSON
 Check the entire project whatever the scope says	Zkontrolovat celý projekt bez ohledu na rozsah
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Zkontroluje rozvržení rozváděče: kolize, odstupy (montážní, větrací, EMC), servisní prostor, výšky nad podlahou, třídy kolizí, teploty a vyrobitelnost
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Zkontroluje projekt (chyby, upozornění, tipy) nebo jeho část: stránky, uzel struktury, zařízení nebo objekty
@@ -564,6 +566,7 @@ Its name	Její název
 Jumper number	Číslo propojky
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Uchová celý projekt jako kontrolní bod: uvedený a porovnávaný s revizemi, bez vydání některé z nich, zamčení stránek nebo obsazení indexu revize; s discard odstraní kontrolní bod tohoto názvu. Vypíše kontrolní body
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
 Key of a project symbol (list_symbols)	Klíč symbolu projektu (list_symbols)
@@ -785,6 +788,7 @@ Name of the assembly	Název sestavy
 Name of the bar, e.g. L1 -Q1	Název přípojnice, např. L1 -Q1
 Name of the block	Název bloku
 Name of the check	Název kontroly
+Name of the checkpoint	Název kontrolního bodu
 Name of the customer rule set to remove	Název zákaznické sady pravidel k odebrání
 Name of the file with its extension (.ldt or .ies)	Název souboru s příponou (.ldt nebo .ies)
 Name of the frame	Název rámečku
@@ -833,6 +837,7 @@ No air-termination rod {} on building {}	Žádná jímací tyč {} na budově {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Žádná vestavěná kontrola se nejmenuje {}: nastavení platí pro kontrolu pluginu s tímto názvem (list_checks)
 No built-in page type {}	Žádný vestavěný typ stránky {}
 No bus system {}	Žádný sběrnicový systém {}
+No checkpoint {}	Žádný kontrolní bod {}
 No connection class {}	Žádná třída spojení {}
 No connection point {} on this page	Na této stránce není přípojný bod {}
 No connection symbol with id {}	Žádný symbol spojení s id {}
@@ -1015,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Lidé procházejí místností bez vyznačené cesty: její podlaha musí v nouzovém provozu udržet 0.5 lx
 Pin designation	Označení pinu
 Pin designation to put it before; without it: at the end	Označení pinu, před který ho umístit; bez něj: na konec
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Připne položku knihovny k revizi projektu: synchronizace knihovny ji uvede jako připnutou a nenahradí ji ani neodstraní, ani když je zdroj novější, dokud nebude odepnuta
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Připne položku knihovny k normě ze seznamu jejího druhu, aby se její klíč řešil odtud bez ohledu na to, co stojí před ní
 Placed by hand: X offset of its first contact from the insertion point in mm	Umístěno ručně: posun X prvního kontaktu od vkládacího bodu v mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umístěno ručně: posun Y prvního kontaktu od vkládacího bodu v mm
@@ -1055,6 +1061,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je n
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
 Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
@@ -1127,6 +1134,7 @@ Release instead of freeze	Uvolnit místo zmrazení
 Released pages keep their names: {}	Uvolněné stránky si ponechají své názvy: {}
 Remote I/O: station of the controller	Decentrální periferie: stanice řídicího systému
 Remove the air-termination rod	Odstranit jímací tyč
+Remove the checkpoint instead of creating it	Odstranit kontrolní bod místo jeho vytvoření
 Remove the earth electrode	Odstranit zemnič
 Remove the entry of upstream and downstream	Odebrat položku upstream a downstream
 Remove the parts assigned so far	Odebrat dosud přiřazené artikly
@@ -1164,6 +1172,7 @@ Renames a device with all its functions	Přejmenuje přístroj se všemi jeho fu
 Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Přejmenuje rohové razítko projektu; stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, ho následují
+Renames the bus system	Přejmenuje sběrnicový systém
 Renames the station	Přejmenuje stanici
 Repair the repairable findings	Opravit opravitelné nálezy
 Replacement	Náhrada
@@ -1386,6 +1395,7 @@ Takes an observer out of its room	Odebere pozorovatele z jeho místnosti
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Převezme skříň nakonfigurovanou v konfigurátoru výrobce skříní (JSON): systém, velikost, komponenty, příslušenství a výřezy
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
 Takes pages or page items out of their project option (hidden content is shown again)	Vyjme stránky nebo prvky stránek z jejich projektové volby (skrytý obsah se opět zobrazí)
+Takes the pin back: a sync offers newer copies of the item again	Zruší připnutí: synchronizace opět nabídne novější kopie položky
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Převezme velikosti textů projektu vytvořeného dříve, než byly výškami velkých písmen (ISO 3098): scale zachová tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla (texty se tisknou asi o 11 % větší)
 Target language code	Kód cílového jazyka
 Target languages separated by commas or blanks, e.g. de, fr	Cílové jazyky oddělené čárkami nebo mezerami, např. de, fr
@@ -1425,7 +1435,7 @@ The counters this computer kept for the project, by client number	Čítače, kte
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1438,7 +1448,9 @@ The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
 The items would leave the page	Prvky by opustily stránku
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Klíč položky; při odepnutí také ID připnutí, jak je uvádí list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
+The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The length must not be negative	Délka nesmí být záporná
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
@@ -1462,7 +1474,9 @@ The plugin program failed: {}	Program pluginu selhal: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
+The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
+The project has no library item {} of the kind {}	Projekt nemá žádnou položku knihovny {} druhu {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}

@@ -37,8 +37,8 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   it. A `.json` data file selects JSON storage. New databases are filled with the
   example catalog and the bundled manufacturer catalogs; `--migrate-from` copies an
   existing database into a new one.
-- Bundled catalogs: `crates/openecraft-parts/catalogs/<id>.json` (a `catalog` and its
-  `parts`, listed in `openecraft_parts::bundled`, which the example projects use too)
+- Bundled catalogs: `crates/openecraft-parts/catalogs/<id>/` (a parts folder: `catalog.json`
+  and a file per part below `parts/`, listed in `openecraft_parts::bundled`, which the example projects use too)
   are curated starter sets of real
   manufacturer parts: `abb` (circuit breakers, RCCB, contactors, manual motor
   starters), `beckhoff` (EtherCAT coupler and terminals), `cosmo` (stainless steel

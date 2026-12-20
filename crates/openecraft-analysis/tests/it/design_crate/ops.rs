@@ -1164,6 +1164,32 @@ fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
     assert_eq!(prj.plc.stations.len(), 1);
 }
 
+/// The clip names the bus system of a station: pasted into another project, the station is on
+/// that project's bus system of the name, never on the one that has the source's ID there.
+#[test]
+fn a_pasted_station_is_on_the_bus_system_of_its_name_in_the_target() {
+    use openecraft_core::model::plc_hw::{BusSystem, Station};
+    let mut src = Project::default();
+    place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
+    src.plc_cards.insert("-A1".into(), PlcCard { station: "ST1".into(), ..Default::default() });
+    src.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
+    src.plc.stations.push(Station { name: "ST1".into(), bus: 7, ..Default::default() });
+    let clip = copy_all(&src);
+    assert_eq!((clip.plc_stations[0].bus, clip.plc_stations[0].network_name.as_str()), (0, "PN1"), "the clip names the bus system");
+
+    let mut prj = Project::default();
+    prj.plc.networks.push(BusSystem { id: 7, name: "OTHER".into(), ..Default::default() });
+    prj.plc.networks.push(BusSystem { id: 9, name: "PN1".into(), ..Default::default() });
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    let st = prj.plc.station("ST1").unwrap();
+    assert_eq!((st.bus, st.network_name.as_str()), (9, ""));
+    // Without a bus system of that name the name stays, and is reported.
+    let mut prj = Project::default();
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    let st = prj.plc.station("ST1").unwrap();
+    assert_eq!((st.bus, st.network_name.as_str()), (0, "PN1"));
+}
+
 #[test]
 fn a_pasted_plug_keeps_its_pin_order_and_gets_a_new_tag_where_the_plug_exists() {
     let mut src = Project::default();

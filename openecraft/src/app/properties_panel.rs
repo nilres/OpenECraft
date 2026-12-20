@@ -1029,6 +1029,7 @@ impl App {
             // Part assignment (several parts per device, e.g. contactor + auxiliary block)
             if tab == PropTab::Parts {
                 let mut remove = None;
+                let mut replace = None;
                 let mut show_part = None;
                 let mut add_accessory: Option<String> = None;
                 let mut select_part = false;
@@ -1058,6 +1059,9 @@ impl App {
                                 ui.add(egui::DragValue::new(&mut r.count).range(if r.total { 0..=999 } else { 1..=999 }).clamp_existing_to_range(false).prefix("× "));
                                 ui.checkbox(&mut r.total, tr("Total quantity")).on_hover_text(tr("Count once for the whole device or terminal strip"));
                                 if !r.total { r.count = r.count.max(1); }
+                                if icons::button(ui, Icon::ReplaceSymbol, tr("Replace part…")).clicked() {
+                                    replace = Some(r.number.clone());
+                                }
                                 if icons::button(ui, Icon::Delete, tr("Remove part")).clicked() {
                                     remove = Some(i);
                                 }
@@ -1116,6 +1120,9 @@ impl App {
                 }
                 if select_part {
                     self.parts_ui.select_for(&edited.tag);
+                }
+                if let Some(n) = replace {
+                    self.parts_ui.replace_for(&edited.tag, &n);
                 }
                 if let Some(n) = add_accessory {
                     out.steps.push(Step::AddAccessory { tag: edited.tag.clone(), number: n });

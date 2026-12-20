@@ -147,6 +147,12 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
 - Dialog **Artikelauswahl** mit *Gerätewahl* (nur Artikel, die die Hauptfunktion des
   Betriebsmittels bereitstellen); mehrere Artikel je Betriebsmittel mit Menge (Schütz +
   Hilfsschalterblock).
+- **Artikel ersetzen:** *Artikelauswahl…* im Kontextmenü eines Betriebsmittels ersetzt
+  seinen Hauptartikel, *Artikel ersetzen…* neben einem Artikel im Register Artikel der
+  Eigenschaften diesen Artikel; eine Liste im Dialog wechselt zwischen Ersetzen und
+  Hinzufügen. Der neue Artikel behält den Platz, die Menge und die an den alten
+  gebundenen Funktionen; die Anschlussbezeichnungen bleiben („Bezeichnungen übernehmen“
+  nimmt die des neuen Artikels). Auf der Kommandozeile / MCP: `replace_part`.
 - Funktionsvorlagen steuern **Reservekontakte** im Kontaktspiegel, „Bezeichnungen
   übernehmen“ (Anschlussnummern aus dem Artikel) und die Projektprüfung (mehr
   Funktionen platziert, als die Artikel bereitstellen, im Projekt fehlende Artikel).

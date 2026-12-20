@@ -11,7 +11,7 @@ const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_o
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
-    /// the devices and the levels of the structure identifiers.
+    /// the devices, the levels of the structure identifiers and the pre-planning.
     pub fn object_ids(&self) -> Vec<u64> {
         let mut ids = Vec::new();
         for pg in &self.pages {
@@ -39,6 +39,7 @@ impl Project {
         }
         ids.extend(self.layout.site_links.iter().map(|l| l.id));
         ids.extend(self.cables.iter().map(|c| c.id));
+        ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
         let f = &self.field;
         ids.extend(f.nodes.iter().map(|x| x.id).chain(f.segments.iter().map(|x| x.id)).chain(f.outlines.iter().map(|x| x.id)));
@@ -47,6 +48,7 @@ impl Project {
         ids.extend(self.names.values());
         ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
+        ids.extend(self.preplanning.ids());
         ids
     }
 

@@ -387,7 +387,7 @@ fn placement_schemes_are_one_step_each() {
     // A name no one gave: the command refuses an empty one.
     refused(&mut session, Step::SaveScheme(id, String::new()));
     one_step(&mut session, "save_property_scheme", |s| run(s, Step::SaveScheme(id, "Mine".into())));
-    assert_eq!(session.prj.pages[page].symbols[row].scheme, "Mine");
+    assert_eq!(session.prj.pages[page].symbols[row].scheme, session.prj.library_id(props::KIND, "Mine"));
     refused(&mut session, Step::ApplyScheme(id, "Not a scheme".into()));
     // Placed again at another symbol it gives that one the properties.
     let other = session.prj.pages[page].symbols.iter().find(|s| s.id != id && s.props.is_empty()).expect("a symbol without placed properties").id;

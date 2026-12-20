@@ -1,0 +1,60 @@
+{
+  "id": "17b5b74414b695afc4867ea260087263",
+  "name": "DEH.951310",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.951310",
+  "item": {
+    "number": "DEH.951310",
+    "type_number": "DV M TT 255",
+    "order_number": "951310",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Combined arrester DEHNventil M DV M TT 255, TT system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "255 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 1 + 2 (T1 + T2)\nLightning impulse current Iimp: 25 kA per pole\nVoltage protection level Up: 1.5 kV\nCircuit: 3+1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 144,
+    "height": 90,
+    "depth": 66,
+    "weight": 1,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}
