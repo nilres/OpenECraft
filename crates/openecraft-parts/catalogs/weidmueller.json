@@ -4,6 +4,7 @@
     "name": "Weidm\u00fcller",
     "manufacturer": "Weidm\u00fcller",
     "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Weidmüller",
     "description": "Terminal blocks W-Series (screw) and A-Series (push-in), end plate and bracket, relay module TERMSERIES, power supplies PRO ECO and slotted wiring ducts CD. Curated from public data sheets; check against the manufacturer data before ordering.",
     "links": [
       {

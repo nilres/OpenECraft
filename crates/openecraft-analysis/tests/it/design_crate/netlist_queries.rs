@@ -13,9 +13,12 @@ use std::collections::{HashMap, HashSet};
 use std::hash::Hash;
 use std::sync::Arc;
 // uses of the module
-use openecraft_core::netlist::*;
-use openecraft_core::changes::ChangeSet;
-use openecraft_query::{Db, Durability, Error, Query};
+use openecraft_core::netlist::*;
+
+use openecraft_core::changes::ChangeSet;
+
+use openecraft_query::{Db, Durability, Error, Query};
+
 use openecraft_core::geom::p;
 
 /// What the queries give for `prj`.
@@ -298,7 +301,8 @@ fn bench_evict_removed_pages() {
     println!("1500 pages: netlist {:?}, index {:?}", q.entries(), idx.entries());
     assert_eq!(q.entries(), fresh_entries(&prj));
 }
-
+
+
 fn keys(prj: &Project) -> Vec<ConnectionKey> {
     let mut keys: Vec<ConnectionKey> = legacy(prj).2.iter().map(|c| c.key).collect();
     keys.sort();
@@ -433,4 +437,56 @@ fn a_flag_of_a_page_type_reaches_the_incremental_netlist_without_a_page_edit() {
     let changes = ChangeSet::of_patch(&Patch::between(&off, &prj).unwrap());
     q.sync_changed(&prj, Some(&changes));
     assert_eq!(on_page(&q.netlists(&prj).0), on_page(&before));
+}
+
+/// A jumper on an upper level of a block: the queries scan a page alone, and keyed `1+` of the
+/// block `1` as `1+@2`, which no jumper names, so the jumper joined nothing there. Also when the
+/// bottom terminal of the block is on another page, moved there, renamed and deleted in one
+/// database, each scanning only the edited page and the page standing on the block.
+#[test]
+fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
+    use openecraft_core::strips::{set_level, terminals};
+    let mut prj = openecraft_core::sample::demo_project();
+    for (old, new) in [("2", "1+"), ("3", "1-")] {
+        let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == old).unwrap();
+        prj.pages[t.page].symbols[t.sym].label = new.into();
+    }
+    prj.parts.iter_mut().find(|p| p.number == "GEN.TB-2.5").unwrap().tech_data.push_str("\nLevels: 3");
+    for (label, level) in [("1+", 2), ("1-", 3)] {
+        let t = terminals(&prj, "-X1").into_iter().find(|t| t.label == label).unwrap();
+        set_level(&mut prj, "-X1", &t, level).unwrap();
+    }
+    let data = prj.strips.entry("-X1".into()).or_default();
+    data.jumpers.insert("1+".into(), 4);
+    data.jumpers.insert("PE".into(), 4);
+    // As a file holds them (a jumper by the keys of its terminals), read the way a file is.
+    prj.normalize();
+    fn node(prj: &Project, nl: &Netlist, label: &str) -> Option<usize> {
+        let t = terminals(prj, "-X1").into_iter().find(|t| t.label == label).unwrap();
+        nl.pin_net.get(&(prj.pages[t.page].symbols[t.sym].id, 0)).copied()
+    }
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "one page");
+    let (nl, _, _) = queried(&mut q, &prj);
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE");
+    // The bottom terminal on a page of its own.
+    let bottom = terminals(&prj, "-X1").into_iter().find(|t| t.label == "1").unwrap();
+    let sym = prj.pages[bottom.page].symbols.remove(bottom.sym);
+    let mut page = Page::default();
+    (page.id, page.name, page.kind) = (prj.new_id(), "9".into(), PageKind::Schematic);
+    page.symbols.push(sym);
+    prj.pages.push(page);
+    assert_eq!(terminals(&prj, "-X1").into_iter().find(|t| t.label == "1+").unwrap().key, "1+");
+    assert_same(&prj, &mut q, "the bottom terminal on another page");
+    assert_eq!(q.scanned(), 4, "the page it left and its new page");
+    let (nl, _, _) = queried(&mut q, &prj);
+    assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE across pages");
+    let last = prj.pages.len() - 1;
+    prj.pages[last].symbols[0].label = "B".into();
+    assert_same(&prj, &mut q, "the bottom terminal renamed");
+    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    prj.pages[last].symbols.clear();
+    assert_same(&prj, &mut q, "the bottom terminal deleted");
+    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    assert_eq!(q.entries(), fresh_entries(&prj));
 }

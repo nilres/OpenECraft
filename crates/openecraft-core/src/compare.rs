@@ -136,7 +136,8 @@ impl Section {
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
             Section::Wires => wires(a) == wires(b),
             Section::Layout => layout_settings(a) == layout_settings(b),
-            Section::PlcHardware => a.plc == b.plc,
+            // The IDs of the bus systems are each project's own: compared by name.
+            Section::PlcHardware => a.plc.by_name() == b.plc.by_name(),
             Section::Symbols => a.symbols == b.symbols,
             Section::Forms => a.forms == b.forms,
             Section::ReportBlocks => a.report_blocks == b.report_blocks,
@@ -180,7 +181,18 @@ impl Section {
                 to.layout = layout_settings(from);
                 to.layout.enclosures = enclosures;
             }
-            Section::PlcHardware => to.plc = from.plc.clone(),
+            Section::PlcHardware => {
+                // The IDs belong to `to`: a bus system it has keeps its ID, a new one gets its own (`from` may be another project).
+                let mut hw = from.plc.by_name();
+                for n in &mut hw.networks {
+                    n.id = match to.plc.bus_id(&n.name) {
+                        0 => to.new_id(),
+                        id => id,
+                    };
+                }
+                hw.resolve_own_names();
+                to.plc = hw;
+            }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
             Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),

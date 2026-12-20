@@ -209,6 +209,43 @@ fn a_value_at_a_level_the_definition_does_not_allow_is_refused() {
 }
 
 #[test]
+fn a_value_at_a_level_the_definition_no_longer_allows_stops_applying_until_it_is_allowed_again() {
+    use openecraft_core::model::{DeviceData, Project, SymbolInst};
+    let p = Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut Project, name: &str, v: Value| p.run(p.command(name).unwrap(), prj, &args(v));
+    let mut prj = Project::default();
+    for (id, tag) in [(1, "-M1"), (2, "-M2")] {
+        prj.devices.insert(tag.into(), DeviceData::default());
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "motor3".into(), tag: tag.into(), ..Default::default() });
+    }
+    let define = |prj: &mut Project, overrides: &str| run(prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "device", "default": "A", "overrides": overrides })).unwrap();
+    let row = |prj: &mut Project, tag: &str| {
+        let r = run(prj, "get_properties", json!({ "object": format!("device:{tag}") })).unwrap();
+        r["properties"].as_array().unwrap().iter().find(|r| r["key"] == "user.zone").unwrap().clone()
+    };
+    define(&mut prj, "");
+    run(&mut prj, "set_project_defaults", json!({ "values": { "user.zone": "B" } })).unwrap();
+    run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["inherited"]), (&json!("Z"), &json!("set"), &json!("B")));
+    assert_eq!((&m1["levels"], &m1["unapplied"]), (&json!(["project", "function", "object"]), &Value::Null));
+    // Narrowed to the object, the project value is kept in the file but no longer applies.
+    define(&mut prj, "object");
+    let (m1, m2) = (row(&mut prj, "-M1"), row(&mut prj, "-M2"));
+    assert_eq!((&m1["value"], &m1["inherited"], &m1["levels"]), (&json!("Z"), &json!("A"), &json!(["object"])));
+    assert_eq!((&m2["value"], &m2["origin"]), (&json!("A"), &json!("default")));
+    // Narrowed to the project, the object's own value stops applying; the project's comes back.
+    define(&mut prj, "project");
+    let m1 = row(&mut prj, "-M1");
+    assert_eq!((&m1["value"], &m1["origin"], &m1["overridden"]), (&json!("B"), &json!("project"), &json!(false)));
+    assert_eq!(m1["unapplied"], "Z", "the kept own value is reported");
+    // Every level allowed again: both values apply as before, nothing was lost.
+    define(&mut prj, "project,function,object");
+    assert_eq!(row(&mut prj, "-M1")["value"], "Z");
+    assert_eq!(row(&mut prj, "-M2")["value"], "B");
+}
+
+#[test]
 fn plugin_folders_without_manifest_are_skipped() {
     let dir = std::env::temp_dir().join(format!("openecraft-api-{}", std::process::id()));
     std::fs::create_dir_all(dir.join("empty")).unwrap();
@@ -1238,7 +1275,7 @@ impl Plugin for Subscriber {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         for (name, areas) in [("pages", &["pages"][..]), ("layout", &["layout"][..]), ("all", &[][..])] {
             let heard = self.0.clone();
-            reg.on_change_of(name, areas, move |_, e| {
+            reg.on_change_of(name, crate::Subscription::areas(areas), move |_, e| {
                 heard.lock().unwrap().push((name, e.clone()));
                 Ok(())
             });
@@ -1293,12 +1330,95 @@ fn a_handler_hears_only_the_areas_it_subscribed_to_with_the_steps() {
 #[test]
 fn an_event_is_cut_to_the_areas_asked_for() {
     let e = crate::ProjectEvent { revision: 4, pages: vec![1], enclosures: vec![2], areas: vec!["pages".into(), "parts".into()], ..Default::default() };
-    assert_eq!(e.only(&[]), Some(e.clone()));
-    assert_eq!(e.only(&["parts".into()]), Some(crate::ProjectEvent { revision: 4, areas: vec!["parts".into()], ..Default::default() }));
-    assert_eq!(e.only(&["layout".into()]).map(|e| e.enclosures), Some(vec![2]));
-    assert_eq!(e.only(&["devices".into()]), None);
+    let of = crate::Subscription::areas;
+    assert_eq!(e.only(&of(&[])), Some(e.clone()));
+    assert_eq!(e.only(&of(&["parts"])), Some(crate::ProjectEvent { revision: 4, areas: vec!["parts".into()], ..Default::default() }));
+    assert_eq!(e.only(&of(&["layout"])).map(|e| e.enclosures), Some(vec![2]));
+    assert_eq!(e.only(&of(&["devices"])), None);
     let all = crate::ProjectEvent { everything: true, ..Default::default() };
-    assert_eq!(all.only(&["devices".into()]), Some(all.clone()));
+    assert_eq!(all.only(&of(&["devices"])), Some(all.clone()));
+}
+
+#[test]
+fn an_event_is_cut_to_the_objects_asked_for() {
+    let ids = |l: &[(&'static str, &[u64])]| l.iter().map(|(k, ids)| (*k, ids.to_vec())).collect::<std::collections::BTreeMap<_, _>>();
+    let objects = [("moved", ids(&[("symbol", &[1, 2])])), ("changed", ids(&[("text", &[3]), ("device", &[4])]))].into_iter().collect();
+    let e = crate::ProjectEvent { revision: 4, pages: vec![9], objects, ..Default::default() };
+    let of = crate::Subscription::objects;
+    assert_eq!(e.only(&of(&["moved"], &[])).unwrap().objects, [("moved", ids(&[("symbol", &[1, 2])]))].into_iter().collect());
+    assert_eq!(e.only(&of(&[], &["device"])).unwrap().objects, [("changed", ids(&[("device", &[4])]))].into_iter().collect());
+    assert!(e.only(&of(&[], &["device"])).unwrap().pages.is_empty(), "no areas asked for");
+    assert_eq!(e.only(&of(&["deleted"], &[])), None);
+    assert_eq!(e.only(&of(&["moved"], &["text"])), None);
+    // Areas without kinds or objects keep the objects whole.
+    assert_eq!(e.only(&crate::Subscription::areas(&["pages"])).unwrap().objects, e.objects);
+}
+
+/// A handler of the moved symbols and one of the devices.
+struct Watcher(Heard);
+
+impl Plugin for Watcher {
+    fn info(&self) -> Info {
+        Info { id: "watcher".into(), name: Text::Borrowed("Watcher"), version: "1".into(), description: Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        for (name, kinds, objects) in [("moved", &["moved"][..], &["symbol"][..]), ("devices", &[][..], &["device"][..])] {
+            let heard = self.0.clone();
+            reg.on_change_of(name, crate::Subscription::objects(kinds, objects), move |_, e| {
+                heard.lock().unwrap().push((name, e.clone()));
+                Ok(())
+            });
+        }
+        Ok(())
+    }
+}
+
+#[test]
+fn a_batch_of_a_thousand_symbol_moves_is_one_event_with_their_ids_and_none_for_devices() {
+    let heard = Heard::default();
+    let mut p = Plugins::new(Vec::<String>::new());
+    p.add(&Watcher(heard.clone()), Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    let i = prj.pages.iter().position(|pg| pg.kind == openecraft_core::model::PageKind::Schematic).unwrap();
+    let template = prj.pages.iter().flat_map(|pg| &pg.symbols).next().unwrap().clone();
+    let first = prj.next_id.max(1_000_000);
+    let mut page = prj.pages[i].clone();
+    page.symbols.extend((0..1000).map(|n| openecraft_core::model::SymbolInst { id: first + n, tag: String::new(), ..template.clone() }));
+    // The page alone, so that the 1,000 steps stay quick.
+    prj.pages = vec![page];
+    prj.next_id = first + 1000;
+    let page = prj.pages[0].id;
+    let mut h = History::new(&prj);
+    let told = Told::at(&h);
+    // The steps of a batch, joined as `Plugins::run_batch` joins them.
+    for n in 0..1000 {
+        use openecraft_core::engine::{Op, PropRef, TypedOp, Value};
+        let s = prj.pages[0].symbols.iter_mut().find(|s| s.id == first + n).unwrap();
+        let before = s.pos;
+        s.pos.x += 5.0;
+        let op = TypedOp::SetProp { object: first + n, page, prop: PropRef::SymbolPos, before: Value::Pos(before), after: Value::Pos(s.pos) };
+        h.set_known(true);
+        assert!(h.track_ops(&prj, vec![Op::Typed(op)], "move_items"));
+        h.join_batch();
+    }
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    let events = std::mem::take(&mut *heard.lock().unwrap());
+    assert_eq!(events.iter().map(|(n, _)| *n).collect::<Vec<_>>(), ["moved"], "one event, none for the devices");
+    let moved = &events[0].1.objects["moved"]["symbol"];
+    assert_eq!(moved.len(), 1000);
+    assert!(moved.iter().all(|id| (first..first + 1000).contains(id)));
+    // A text edited: nothing for either.
+    let text = prj.pages.iter().flat_map(|pg| &pg.texts).next().map(|t| t.id).unwrap();
+    let told = Told::at(&h);
+    let before = prj.clone();
+    let t = prj.pages.iter_mut().flat_map(|pg| &mut pg.texts).find(|t| t.id == text).unwrap();
+    t.text.push_str(" (edited)");
+    let ops = openecraft_core::engine::diff(&before, &prj).into_iter().map(openecraft_core::engine::Op::Typed).collect();
+    assert!(h.track_ops(&prj, ops, "edit_text"));
+    assert_eq!(p.change_event(&h, told).unwrap().objects["changed"]["text"], vec![text]);
+    assert!(p.project_changed(&prj, &h, told).is_empty());
+    assert!(heard.lock().unwrap().is_empty(), "a text edit is no device and no move");
 }
 
 fn scoped() -> (Plugins, std::sync::Arc<std::sync::Mutex<Vec<usize>>>, std::sync::Arc<std::sync::atomic::AtomicUsize>) {

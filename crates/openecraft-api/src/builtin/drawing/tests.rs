@@ -167,7 +167,7 @@ fn cable_definition_preview_and_apply_report_shortage_without_partial_changes() 
 #[test]
 fn macro_accessory_intent_resolves_parameters_and_preserves_existing_material() {
     let mut s=new_session();
-    s.project_mut().unwrap().devices.insert("-X7".into(),openecraft_core::model::DeviceData {parts:vec![openecraft_core::model::PartRef {number:"LOCAL".into(),count:3,total:false}],..Default::default()});
+    s.project_mut().unwrap().devices.insert("-X7".into(),openecraft_core::model::DeviceData {parts:vec![openecraft_core::model::PartRef {number:"LOCAL".into(),count:3,total:false, ..Default::default()}],..Default::default()});
     let m=json!({"name":"Accessories","clip":{
         "symbols":[{"id":1,"sym":"term","tag":"-X{UNIT}","label":"1"}],
         "devices":{"-X{UNIT}":{"parts":[{"number":"INCOMING","count":1},{"number":"EXTRA-{SIZE}","count":2,"total":true}]}},
@@ -2801,7 +2801,7 @@ fn a_copied_auxiliary_function_is_the_main_one_of_its_copy() {
     use openecraft_core::ops;
     let (plugins, _) = setup();
     let mut prj = step(&plugins, &placements_project(), "set_main_function", json!({"id": 401}), true, &[1]);
-    prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "R1".into(), count: 1, total: false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "R1".into(), count: 1, total: false, ..Default::default() });
     let clip = ops::copy_with_data(&prj, 0, &[400].into());
     let pasted = ops::paste_mapped(&mut prj, 4, &clip, p(60.0, 60.0));
     let copy = sym(&prj, *pasted.items.first().unwrap()).1;

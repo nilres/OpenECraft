@@ -4,6 +4,7 @@
     "name": "Janitza",
     "manufacturer": "Janitza",
     "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Janitza",
     "description": "Power analyser UMG 604-PRO for energy monitoring and the zero export of battery storage systems. Curated from public data sheets; check against the manufacturer data before ordering.",
     "links": [
       {

@@ -1083,6 +1083,9 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
+    /// A wire by its id; a view of the root `wire_unit` keys a numbering unit by its first wire. It
+    /// has no properties.
+    Wire(u64),
     /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
@@ -1212,6 +1215,7 @@ impl Object {
             Object::Cable(tag) => tr_fmt!("Cable {}", tag),
             Object::Part(number) => tr_fmt!("Part {}", number),
             Object::Connection(key) => tr_fmt!("Connection {}", key),
+            Object::Wire(id) => tr_fmt!("Wire {}", id),
             Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
             Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
             Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
@@ -1244,6 +1248,7 @@ impl Object {
             // Both connection points are placed; whether they are connected is the analysis's
             // to say (`Analysis::connection`).
             Object::Connection(key) => key.ends().iter().all(|&(id, pin)| find_symbol(prj, id).is_some_and(|(_, s)| prj.symbol(&s.sym).is_some_and(|d| pin < d.pins.len()))),
+            Object::Wire(id) => prj.pages.iter().any(|p| p.wires.iter().any(|w| w.id == *id)),
             Object::Derived(..) => false,
         }
     }
@@ -1264,13 +1269,13 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
-            Object::Connection(_) => Vec::new(),
+            Object::Connection(_) | Object::Wire(_) => Vec::new(),
             Object::Derived(..) => vec![],
         }
     }
 
     /// Parses `project`, `page:<name>`, `device:<tag>`, `function:<symbol id>`,
-    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`
+    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`, `wire:<id>`
     /// (command line).
     pub fn parse(prj: &Project, text: &str) -> Result<Object, String> {
         let (kind, arg) = text.split_once(':').map(|(k, a)| (k.trim(), a.trim())).unwrap_or((text.trim(), ""));
@@ -1282,6 +1287,7 @@ impl Object {
             "cable" => Object::Cable(arg.into()),
             "part" => Object::Part(arg.into()),
             "connection" => Object::Connection(arg.parse().map_err(|()| tr_fmt!("No such object: {}", text))?),
+            "wire" => Object::Wire(arg.parse().map_err(|_| tr_fmt!("No such object: {}", text))?),
             _ => return Err(tr_fmt!("Unknown object: {}", text)),
         };
         if !obj.exists(prj) {
@@ -1440,7 +1446,7 @@ fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
         Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
         Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
         Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1451,7 +1457,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> 
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
         Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
         Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1468,7 +1474,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1535,15 +1541,20 @@ fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     prj.pages[pi].regions_at(s.pos).into_iter().find_map(|r| r.values.get(key).filter(|v| !v.is_empty()).cloned())
 }
 
+/// A value is read only at a level its definition allows (roadmap 2.14): one stored before the
+/// definition was narrowed stays in the file, but no longer applies, until the level is allowed again.
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
+        Level::Own if !d.allows(OverrideLevel::Object) => None,
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
+        Level::Symbol if !d.allows(OverrideLevel::Function) => None,
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         // A setting of this computer has no project value, also not one stored by hand.
         Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
+        Level::Project if !d.allows(OverrideLevel::Project) => None,
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
@@ -1555,17 +1566,7 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
 /// definition allows one at the object, the project's where it allows that (a value set at a
 /// level its definition allows is not lost). The levels between are not asked.
 fn block_override(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<(String, Level)> {
-    if d.allows(OverrideLevel::Object) {
-        if let Some(v) = provide(Level::Own, prj, obj, d, key) {
-            return Some((v, Level::Own));
-        }
-    }
-    if d.allows(OverrideLevel::Project) {
-        if let Some(v) = provide(Level::Project, prj, obj, d, key) {
-            return Some((v, Level::Project));
-        }
-    }
-    None
+    [Level::Own, Level::Project].into_iter().find_map(|l| Some((provide(l, prj, obj, d, key)?, l)))
 }
 
 /// The own value of a block property that wins over its format.
@@ -1836,10 +1837,19 @@ pub fn inherited(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         return None;
     }
     if !d.format.is_empty() {
-        let project = d.allows(OverrideLevel::Project).then(|| provide(Level::Project, prj, obj, d, key)).flatten();
-        return project.or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
+        return provide(Level::Project, prj, obj, d, key).or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
     }
     CHAIN[1..].iter().find_map(|l| provide(*l, prj, obj, d, key))
+}
+
+/// The object's own value kept at a level its definition no longer allows (roadmap 2.14): it
+/// stays in the file but does not apply. `None` where there is none or where it applies.
+pub fn unapplied(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let d = def(prj, key)?;
+    if d.setting || d.field || d.read_only || d.class == ObjectClass::Part || d.allows(OverrideLevel::Object) {
+        return None;
+    }
+    stored(prj, obj, key).map(|v| v.into_owned())
 }
 
 /// The id rows of an existing object are written under; a device without a place yet
@@ -2203,7 +2213,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2387,7 +2397,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => return Err(missing()),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }

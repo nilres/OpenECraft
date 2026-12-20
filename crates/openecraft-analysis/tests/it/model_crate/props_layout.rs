@@ -450,7 +450,7 @@ fn docked_texts_sit_against_the_text_they_are_docked_to() {
     let prj = docking_project(vec![placed(|_| {}), docked("device.type_numbers", DockSide::Below, "device.description")]);
     let mut prj = prj;
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     assert_eq!(l.len(), 2);
     assert!((l[1].bounds.min.y - l[0].bounds.max.y - DOCK_GAP).abs() < 1e-3, "{:?}", l.iter().map(|x| x.bounds).collect::<Vec<_>>());
@@ -471,7 +471,7 @@ fn docking_works_on_every_side() {
         docked("device.parts", DockSide::Right, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     assert_eq!(l.len(), 4);
     let root = l[0].bounds;
@@ -497,7 +497,7 @@ fn nested_docked_texts_never_overlap() {
         props.extend(order.iter().map(|&k| all[k].clone()));
         let mut prj = docking_project(props);
         prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-        prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+        prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
         prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
         let l = laid_out(&prj);
         assert_eq!(l.len(), 5);
@@ -520,7 +520,7 @@ fn texts_docked_to_the_same_text_never_overlap() {
         docked("device.technical", DockSide::Right, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.get_mut("-K1").unwrap().values.insert("device.technical".into(), "24 V".into());
     prj.pages[0].symbols[0].pins = vec!["A1".into(), "A2".into()];
     let l = laid_out(&prj);
@@ -542,7 +542,7 @@ fn the_first_docked_texts_can_be_centred_on_the_text() {
         docked("device.parts", DockSide::Below, "device.description"),
     ]);
     prj.parts.push(Part { number: "P1".into(), type_number: "T".into(), manufacturer: "Maker".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     let l = laid_out(&prj);
     let centre = l[0].bounds.center().x;
     assert!((l[1].bounds.center().x - centre).abs() < 1e-3);
@@ -554,7 +554,7 @@ fn the_first_docked_texts_can_be_centred_on_the_text() {
 fn the_gap_between_docked_texts_is_a_setting() {
     let mut prj = docking_project(vec![placed(|_| {}), docked("device.type_numbers", DockSide::Below, "device.description")]);
     prj.parts.push(Part { number: "P1".into(), type_number: "TYPE".into(), ..Default::default() });
-    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false }];
+    prj.devices.get_mut("-K1").unwrap().parts = vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }];
     prj.pages[0].symbols[0].props[1].format.dock_gap = 3.0;
     let l = laid_out(&prj);
     assert!((l[1].bounds.min.y - l[0].bounds.max.y - 3.0).abs() < 1e-3);

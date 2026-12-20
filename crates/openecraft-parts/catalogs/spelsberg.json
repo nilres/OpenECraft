@@ -4,6 +4,7 @@
     "name": "Spelsberg",
     "manufacturer": "Spelsberg",
     "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Spelsberg",
     "description": "Surface-mounted junction boxes Abox with self-sealing soft membranes, empty, for the wire connectors inside. Curated from public data sheets; check against the manufacturer data before ordering.",
     "links": [
       {
