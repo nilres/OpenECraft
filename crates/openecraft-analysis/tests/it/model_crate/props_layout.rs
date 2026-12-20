@@ -416,6 +416,20 @@ fn x_and_y_can_come_from_the_column_and_row_of_the_page_path() {
     assert_eq!(laid_out(&prj)[0].anchor.y, 40.0);
 }
 
+#[test]
+fn x_and_y_from_the_column_and_row_follow_the_path_areas_of_the_frame() {
+    let mut prj = project(vec![placed(|pp| {
+        pp.offset = p(0.0, 0.0);
+        pp.position.x_from_column = true;
+        pp.position.y_from_row = true;
+    })]);
+    let free = openecraft_core::frame::PlotFrame { name: "Free".into(), column_areas: vec![[0.0, 1000.0]], row_areas: vec![[0.0, 600.0]], ..Default::default() };
+    openecraft_core::frame::set(&mut prj, free).unwrap();
+    prj.forms.default_frame = "Free".into();
+    let at = laid_out(&prj)[0].anchor;
+    assert!((at.x - 500.0).abs() < 1e-3 && (at.y - 300.0).abs() < 1e-3, "{at:?}");
+}
+
 fn docked(key: &str, side: DockSide, to: &str) -> PlacedProp {
     PlacedProp {
         key: key.into(),

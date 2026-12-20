@@ -8,6 +8,8 @@ Seiten, Betriebsmittel und ihre Struktur, mitlaufende Querverweise, Bearbeitungs
 
 Allpolige Schaltplanseiten (A3, 10 Spalten / 6 Zeilen, Schriftfeld),
 Deckblatt und erzeugte Berichtsseiten. Seitennavigator mit Umsortieren.
+Ein frei gezeichneter Plotrahmen kann eigene Pfadbereiche festlegen (Spalten und Zeilen
+beliebiger Breite); seine Texte, die Querverweise und die Pfadnummern folgen ihnen.
 
 ## Betriebsmittelorientiertes Arbeiten
 

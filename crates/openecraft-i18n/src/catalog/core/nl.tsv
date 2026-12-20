@@ -521,6 +521,7 @@ Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
 Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , : bevatten
+Device tag {} must not contain the reserved character {}	Apparaataanduiding {} mag het gereserveerde teken {} niet bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
@@ -2076,6 +2077,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Structuuraanduiding {} bevat het teken {} van een pagina-aspect: pagina-aanduidingen ermee zijn dubbelzinnig
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
+Structure identifier {} must not contain the reserved character {}	Structuuraanduiding {} mag het gereserveerde teken {} niet bevatten
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
@@ -2706,6 +2708,7 @@ yellow	geel
 {} has no door or window {}	{} heeft geen deur of raam {}
 {} has no input or output {}	{} heeft geen ingang of uitgang {}
 {} has no input {}	{} heeft geen ingang {}
+{} has no part {}	{} heeft geen artikel {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's

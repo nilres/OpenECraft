@@ -29,7 +29,11 @@ marcadores de posición y sus elementos (marco discontinuo en pantalla, *Ver ›
 macro*); *Macros › Cajas de macro › Actualizar macros modificadas* sustituye el
 contenido de las cajas cuya macro cambió en la biblioteca, y una caja editada en la
 página se guarda de vuelta en la biblioteca (comando `list_macro_boxes`, herramienta
-`update_macro_boxes`).
+`update_macro_boxes`). El botón junto a una caja modificada actualiza cada colocación
+de esa macro sola; el comando `update_macro` (JSON de macro o de biblioteca, `name`) y
+`update_macro_boxes` con `name` hacen lo mismo en un paso de deshacer y responden con
+las páginas modificadas (`pages`). Cada colocación conserva sus identificadores y los
+valores de sus marcadores de posición.
 
 **Línea de comandos y MCP**: `save_macro` guarda elementos de una página (`ids`) o la
 página entera como macro u otra variante (`variant`) de una macro en un archivo de

@@ -2,7 +2,7 @@
 
 
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -13,4 +13,7 @@ pub struct Languages {
     pub targets: Vec<String>,
     /// Source line → language code → translation.
     pub dictionary: BTreeMap<String, BTreeMap<String, String>>,
+    /// Source line → languages whose translation a machine made and no person has set since (roadmap 4.13).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub machine: BTreeMap<String, BTreeSet<String>>,
 }
