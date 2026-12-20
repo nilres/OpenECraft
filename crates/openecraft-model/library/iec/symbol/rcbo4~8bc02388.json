@@ -1,5 +1,5 @@
 {
-  "id": "e563bec02c0db8eb56c065fd4bfadca6",
+  "id": "4e2e23c63afa4329fa5222d008e8ae19",
   "name": "Residual current circuit breaker 4-pole (RCBO)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rcbo4",
     "library": "",
     "letter": "F",
+    "class": "miniature_circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

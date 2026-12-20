@@ -1,5 +1,5 @@
 {
-  "id": "1988388f55e479fb8dc9fa944451a744",
+  "id": "a584cf39264d2ce13d7319c7b72e91d8",
   "name": "Two-way switch (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_switch2",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -71,6 +72,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

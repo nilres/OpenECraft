@@ -1,5 +1,5 @@
 {
-  "id": "f710f9bed72d6a7b9de2f1f62b5b2de3",
+  "id": "422ef488d2308c04f84211df84160943",
   "name": "Changeover switch, cam profile operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "co_camprof",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

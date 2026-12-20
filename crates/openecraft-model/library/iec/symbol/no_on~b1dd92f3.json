@@ -1,5 +1,5 @@
 {
-  "id": "418361e3cf7b2d0ce5ad8f0d288c462c",
+  "id": "eb00d7549481f02886bcf584cbfbe0db",
   "name": "NO contact, on-delay",
   "format": 1,
   "kind": "symbol",
@@ -87,6 +87,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "NoOnDelay"
   }
 }

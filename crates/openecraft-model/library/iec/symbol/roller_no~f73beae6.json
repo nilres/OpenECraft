@@ -1,5 +1,5 @@
 {
-  "id": "93fb17dbb2bb2e5757ccfa176d98adcc",
+  "id": "08d5e6b0f40fbd64e0119bed9b49e8aa",
   "name": "Roller switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "roller_no",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

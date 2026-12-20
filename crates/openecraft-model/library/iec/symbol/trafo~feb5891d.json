@@ -1,5 +1,5 @@
 {
-  "id": "65fba941b821b130d18e05b656f6c5a6",
+  "id": "ec8838e019a5bc73e5aba13207f64d5a",
   "name": "Control transformer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false
@@ -125,6 +126,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Transformer"
   }
 }

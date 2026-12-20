@@ -10,6 +10,7 @@
     "key": "nfpa_cb1",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

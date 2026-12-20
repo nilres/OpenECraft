@@ -1,5 +1,5 @@
 {
-  "id": "3125e875cf3470eaf68bf6a056cd6fb4",
+  "id": "75e8939144f311155b4cb8d3cf4b0bfa",
   "name": "Relay coil, AC resistant",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_ac_resistant",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

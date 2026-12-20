@@ -1,5 +1,5 @@
 {
-  "id": "2302414f626280bc28bace86cc339d5f",
+  "id": "bba0ff6be9f2dc8a04f8c9257330bbf7",
   "name": "Phase meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "phase_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

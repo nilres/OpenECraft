@@ -1,5 +1,5 @@
 {
-  "id": "d1f1576e6867b3bf332e39a9249dbd3b",
+  "id": "8ea7e78f040293c1ef94e5116519f030",
   "name": "Autotransformer 3-phase, star connection",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "autotrafo3_star",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

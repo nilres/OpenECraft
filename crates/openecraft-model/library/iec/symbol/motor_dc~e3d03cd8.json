@@ -1,5 +1,5 @@
 {
-  "id": "1ebf2b9feef9b543be4e937646e864b2",
+  "id": "96689189a02c8fbeaa6b50ae24a1ccb4",
   "name": "Motor DC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor_dc",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false
@@ -84,6 +85,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "MotorDc"
   }
 }

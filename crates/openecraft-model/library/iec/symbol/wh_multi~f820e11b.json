@@ -1,5 +1,5 @@
 {
-  "id": "de59712f1849219a3cec18de4c0fab86",
+  "id": "4515842dbb02a2f275311ba22cc9f7b4",
   "name": "Watt-hour meter, multi-rate",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_multi",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

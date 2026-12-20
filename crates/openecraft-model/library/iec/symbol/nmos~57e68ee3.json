@@ -1,5 +1,5 @@
 {
-  "id": "01adac1954d7e8ddb674afae57ebc12d",
+  "id": "701f48af92cf8bd735899aa38b943e3a",
   "name": "MOSFET N-channel",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "nmos",
     "library": "",
     "letter": "K",
+    "class": "semiconductor_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -132,6 +133,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "0726164337fcee6c885427007f7b98df",
+  "id": "9bd2669b07918c67611f68fa9a31e3c9",
   "name": "Selector switch 3 positions NC, spring return, middle latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel3_nc_sr_mid",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

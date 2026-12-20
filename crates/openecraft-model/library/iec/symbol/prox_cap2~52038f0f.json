@@ -1,5 +1,5 @@
 {
-  "id": "69b543d8fb8add6d2bac92093c1ad757",
+  "id": "616e30bda4d59e9f97434c3cc93075a0",
   "name": "Capacitive sensor, 2-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox_cap2",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

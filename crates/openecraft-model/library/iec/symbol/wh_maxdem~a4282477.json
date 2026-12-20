@@ -1,5 +1,5 @@
 {
-  "id": "27f0f7489fb46e4b2b625804f3e07c23",
+  "id": "1da90bba6c176bb9169d5254ee15ab14",
   "name": "Watt-hour meter with maximum demand indicator",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_maxdem",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

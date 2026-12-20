@@ -1,5 +1,5 @@
 {
-  "id": "5e1d6ecfd99ba1a0240e9e589db2ae7b",
+  "id": "a0f1e2e516756cefb0c4d15908845f6e",
   "name": "Solenoid valve coil",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "valve",
     "library": "",
     "letter": "QM",
+    "class": "valve",
     "func": {
       "Main": {
         "mirror": false
@@ -66,6 +67,7 @@
       }
     ],
     "bridges": [],
-    "category": "coils"
+    "category": "coils",
+    "function_kind": "Valve"
   }
 }

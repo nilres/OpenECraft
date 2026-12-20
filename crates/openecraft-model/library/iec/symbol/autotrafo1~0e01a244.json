@@ -1,5 +1,5 @@
 {
-  "id": "171733992ba3aa2df9ec956d3abb65eb",
+  "id": "32ce05633b3c4b20be8f416f6293a953",
   "name": "Autotransformer 1-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "autotrafo1",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

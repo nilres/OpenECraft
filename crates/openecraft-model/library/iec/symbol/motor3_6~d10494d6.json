@@ -1,5 +1,5 @@
 {
-  "id": "f47dcb706b2273f9773d7b95a350c7af",
+  "id": "f22a8e69f3b8d3dcd08040041007ca28",
   "name": "Motor 3-phase, 6 terminals",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor3_6",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "30556829a850f01f8deb49e7694359ee",
+  "id": "d99443e12e102569de56d94cc1e4f8e3",
   "name": "Key switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "key_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -82,6 +83,8 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "SwitchNo",
+    "latching": true
   }
 }

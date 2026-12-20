@@ -1,5 +1,5 @@
 {
-  "id": "d21f5adeecbb0a00fad9b20bf42dcd41",
+  "id": "c084dc9addc1667e809030e3c2486c8f",
   "name": "Frequency meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "freqmeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

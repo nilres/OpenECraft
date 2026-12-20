@@ -1,5 +1,5 @@
 {
-  "id": "26c6b8cf3debd784b1a88e498803be52",
+  "id": "ae9fcb4546683e72c044ab6bb74594e7",
   "name": "Autotransformer 1-phase, adjustable",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "autotrafo1_var",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

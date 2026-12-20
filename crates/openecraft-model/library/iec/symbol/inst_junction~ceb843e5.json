@@ -1,5 +1,5 @@
 {
-  "id": "ee2030743336da72b39e8f1b144d6e62",
+  "id": "3d1dc8f582228166cb64d0f92bdc1662",
   "name": "Junction box",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_junction",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": {
       "Main": {
         "mirror": false
@@ -43,6 +44,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

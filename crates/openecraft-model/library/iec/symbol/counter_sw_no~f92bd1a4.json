@@ -1,5 +1,5 @@
 {
-  "id": "e62cbb6bcfd79b74238ac04d573e2a48",
+  "id": "4735a54b7c5994a7c8c68e279c21a019",
   "name": "Counter switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "counter_sw_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

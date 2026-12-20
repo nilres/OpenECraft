@@ -1,5 +1,5 @@
 {
-  "id": "4c1217974393fea27b67842fcd7ca25c",
+  "id": "42aac7a09dc179623a40ab2eb42be350",
   "name": "NC contact, on-delay",
   "format": 1,
   "kind": "symbol",
@@ -94,6 +94,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "NcOnDelay"
   }
 }

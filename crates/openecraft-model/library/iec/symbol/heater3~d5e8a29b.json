@@ -1,5 +1,5 @@
 {
-  "id": "ca007c31285e4ef362eb734ec85de59c",
+  "id": "1319498e5af476473917cf3ed25f3ad9",
   "name": "Heating element three-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "heater3",
     "library": "",
     "letter": "E",
+    "class": "heater",
     "func": {
       "Main": {
         "mirror": false
@@ -113,6 +114,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Heater"
   }
 }

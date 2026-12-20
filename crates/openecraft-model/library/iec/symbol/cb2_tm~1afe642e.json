@@ -1,5 +1,5 @@
 {
-  "id": "f59a6c3efb9056709e8e62b42f3aeb5f",
+  "id": "590674afe12083375aab47c1324b929f",
   "name": "Circuit breaker 2-pole, thermal-magnetic",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb2_tm",
     "library": "",
     "letter": "F",
+    "class": "miniature_circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "db0e6d88b66759e1cc180cfb8ae5d427",
+  "id": "6b753e000728d231af108c230350ee65",
   "name": "Socket outlet, splash-proof",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket_ip44",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "44b368897ea9a7b96878dee2f2a0d952",
+  "id": "aa190ac8725150b696a1f138562dd782",
   "name": "Current transformer, 2 cores",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ct_2core",
     "library": "",
     "letter": "T",
+    "class": "current_transformer",
     "func": {
       "Main": {
         "mirror": false

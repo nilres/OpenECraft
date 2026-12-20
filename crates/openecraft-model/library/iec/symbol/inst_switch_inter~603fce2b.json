@@ -1,5 +1,5 @@
 {
-  "id": "ae0a1d771425aa577cfd48780f320a68",
+  "id": "aa371ed2c6bac59854f409e965a16ade",
   "name": "Intermediate switch (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_switch_inter",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

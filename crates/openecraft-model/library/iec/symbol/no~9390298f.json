@@ -1,5 +1,5 @@
 {
-  "id": "b02b0fc967359d570e02a78a02b4040e",
+  "id": "2d20bc5e6ad4032ba5f6eba6103f376a",
   "name": "NO contact",
   "format": 1,
   "kind": "symbol",
@@ -52,6 +52,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "No"
   }
 }

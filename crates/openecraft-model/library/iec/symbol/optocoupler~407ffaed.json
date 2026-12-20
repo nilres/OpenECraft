@@ -1,5 +1,5 @@
 {
-  "id": "38f47a64a2846104bc5fb8a57c7552b0",
+  "id": "b26be34d18f1796d5bff9bc7b864bb78",
   "name": "Optocoupler",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "optocoupler",
     "library": "",
     "letter": "K",
+    "class": "optocoupler",
     "func": {
       "Main": {
         "mirror": false
@@ -183,6 +184,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

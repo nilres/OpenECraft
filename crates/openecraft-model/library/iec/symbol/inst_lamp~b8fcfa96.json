@@ -1,5 +1,5 @@
 {
-  "id": "85702a33304911b5951b6c0081d535ea",
+  "id": "868fa51040e1236a9fd3618c1394cc64",
   "name": "Lighting outlet",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_lamp",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false
@@ -57,6 +58,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

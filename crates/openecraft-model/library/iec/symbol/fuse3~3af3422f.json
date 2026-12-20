@@ -1,5 +1,5 @@
 {
-  "id": "34da0e1dd177db4c332b7e67fd9e07f6",
+  "id": "4c8b1888cf5b3de6ec479d7357526340",
   "name": "Fuse 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse3",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false
@@ -106,6 +107,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Fuse3"
   }
 }

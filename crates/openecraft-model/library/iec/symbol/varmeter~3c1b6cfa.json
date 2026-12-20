@@ -1,5 +1,5 @@
 {
-  "id": "2b895e3f3d73f888c884e8463f850820",
+  "id": "2b643412eea47b8a39f50f1ad18ff6ee",
   "name": "Varmeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "varmeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "45d4a5bd5eade3ce0b61c151c24cf701",
+  "id": "35e97473294118e8b13036e3310039c3",
   "name": "Residual current device 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rcd2",
     "library": "",
     "letter": "F",
+    "class": "residual_current_device",
     "func": {
       "Main": {
         "mirror": false

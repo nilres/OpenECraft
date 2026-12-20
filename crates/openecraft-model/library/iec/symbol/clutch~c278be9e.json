@@ -1,5 +1,5 @@
 {
-  "id": "5422781a0aba20819290993683bf578b",
+  "id": "d0ab1bfd5626bd34c9c34985e3347ef9",
   "name": "Clutch (electromagnetic)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "clutch",
     "library": "",
     "letter": "Q",
+    "class": "clutch",
     "func": {
       "Main": {
         "mirror": false

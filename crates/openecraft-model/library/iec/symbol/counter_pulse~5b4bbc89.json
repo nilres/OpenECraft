@@ -1,5 +1,5 @@
 {
-  "id": "ace88ca582f0b31cd7dc1ecdf28c4724",
+  "id": "ce2d10506465de46e2afa02123032c82",
   "name": "Pulse counter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "counter_pulse",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

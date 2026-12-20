@@ -1,5 +1,5 @@
 {
-  "id": "7027304d09f91051950bfc1185b49d18",
+  "id": "46955f2d319dc9a069e44e67461fe153",
   "name": "Photodiode",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photodiode",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -101,6 +102,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

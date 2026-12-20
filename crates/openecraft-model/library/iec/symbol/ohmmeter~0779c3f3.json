@@ -1,5 +1,5 @@
 {
-  "id": "46257dc8ee0c6b4b45d23b2aa51706af",
+  "id": "33b7f52abb6598fb103b7a79a6adf3a1",
   "name": "Ohmmeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ohmmeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

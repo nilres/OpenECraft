@@ -1,5 +1,5 @@
 {
-  "id": "7ea9e65ec06165cb0f5716e67c2cb251",
+  "id": "0d930ab0c661046e7dde95fe485f75d2",
   "name": "Bimetal switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "thermo_no",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

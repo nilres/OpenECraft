@@ -1,5 +1,5 @@
 {
-  "id": "ee3e5a6458e12ac65ba533773d6c3c43",
+  "id": "1420379c0818de659244bc5c0e979b65",
   "name": "Power factor meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pf_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

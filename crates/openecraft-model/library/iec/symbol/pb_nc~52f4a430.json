@@ -1,5 +1,5 @@
 {
-  "id": "65321e3e13beb4178ae1ea507496529e",
+  "id": "3d5e1a4673bfc7c005ef807d0aff8916",
   "name": "Push button NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pb_nc",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -96,6 +97,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "PushbuttonNc"
   }
 }

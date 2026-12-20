@@ -17,7 +17,7 @@ mod shipped;
 #[cfg(any(test, feature = "tables"))]
 pub mod tables;
 pub use national::iec_equivalent;
-pub use shipped::{iec_kind, read_file};
+pub use shipped::{iec_kind, read_file, shipped_class};
 
 /// A hand-operated switch that stays in its position until it is operated again
 /// (detent, turning or a key to reset it); a push button returns when it is let go.

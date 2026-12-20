@@ -1,5 +1,5 @@
 {
-  "id": "81823cca9194940834b1d2ce8ba5af1d",
+  "id": "ff68fbb4768cd3044e03d7c75ee5468b",
   "name": "Photoelectric sensor, diffuse, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_diffuse3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

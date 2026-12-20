@@ -1,5 +1,5 @@
 {
-  "id": "9904248195e89995dcdc3e6c24125e66",
+  "id": "78f956c882ff62d401327d9fcf0f6821",
   "name": "Bridge rectifier, form B",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rect_b",
     "library": "",
     "letter": "T",
+    "class": "rectifier",
     "func": {
       "Main": {
         "mirror": false

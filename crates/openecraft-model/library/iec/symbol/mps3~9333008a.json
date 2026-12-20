@@ -1,5 +1,5 @@
 {
-  "id": "e6bc5b70da36e6cfb1819dbb3f323c52",
+  "id": "717f9b6dedf92af53fdade96b2d12f45",
   "name": "Motor protection switch",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "mps3",
     "library": "",
     "letter": "Q",
+    "class": "motor_protection",
     "func": {
       "Main": {
         "mirror": false
@@ -181,6 +182,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "MotorProtection"
   }
 }

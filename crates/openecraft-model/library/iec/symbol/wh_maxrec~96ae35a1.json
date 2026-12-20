@@ -1,5 +1,5 @@
 {
-  "id": "971f258799ab77fc4991ad32885f9972",
+  "id": "19409d6543137d4623a47058b50f1e86",
   "name": "Watt-hour meter with maximum demand recorder",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_maxrec",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

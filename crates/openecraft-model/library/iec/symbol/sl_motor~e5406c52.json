@@ -1,5 +1,5 @@
 {
-  "id": "15074e54b15bdf46dbe60b2ab0080f1e",
+  "id": "12d6dedbfa50dcd13e14ebf36e64f918",
   "name": "Motor (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_motor",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

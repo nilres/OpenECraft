@@ -1,5 +1,5 @@
 {
-  "id": "a7952d9679e8f763fb75f05900813eea",
+  "id": "b25185afc31ff6479e0cc6f93cd30b37",
   "name": "Relay coil, mechanically latched",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_latched",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

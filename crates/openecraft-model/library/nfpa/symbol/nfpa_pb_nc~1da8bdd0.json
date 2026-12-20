@@ -10,6 +10,7 @@
     "key": "nfpa_pb_nc",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -82,6 +83,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "PushbuttonNc"
   }
 }

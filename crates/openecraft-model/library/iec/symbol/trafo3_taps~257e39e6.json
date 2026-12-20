@@ -1,5 +1,5 @@
 {
-  "id": "93c65de5195e556a78f703e743918996",
+  "id": "6920a76858ff3b61c4979266bf240330",
   "name": "Transformer 3-phase, multiple taps",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo3_taps",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

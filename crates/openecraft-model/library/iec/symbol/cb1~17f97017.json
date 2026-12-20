@@ -1,5 +1,5 @@
 {
-  "id": "cfd963061967f35760b341bfb46348b0",
+  "id": "a71548ecd203e0503953f053e6c648ef",
   "name": "Circuit breaker 1-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb1",
     "library": "",
     "letter": "F",
+    "class": "miniature_circuit_breaker",
     "func": {
       "Main": {
         "mirror": false
@@ -95,6 +96,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Breaker1"
   }
 }

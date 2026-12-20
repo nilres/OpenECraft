@@ -10,6 +10,7 @@
     "key": "nfpa_fuse",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false
@@ -101,6 +102,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "Fuse"
   }
 }

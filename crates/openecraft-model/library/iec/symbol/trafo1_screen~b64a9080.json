@@ -1,5 +1,5 @@
 {
-  "id": "61a25b4eef5c5d840621faf9e1d33b17",
+  "id": "43fb93ca6d50d46b1ad58e3464e2c160",
   "name": "Transformer 1-phase with screen",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo1_screen",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

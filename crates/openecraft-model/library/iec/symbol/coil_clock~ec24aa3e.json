@@ -1,5 +1,5 @@
 {
-  "id": "e32d302bad5e1ed1ec03235dce094b2a",
+  "id": "1c5dab88c02d1ba30de4f42417e35e70",
   "name": "Time switch (electronic)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_clock",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

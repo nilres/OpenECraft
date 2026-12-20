@@ -1,5 +1,5 @@
 {
-  "id": "5da2b5638e5c7cbe47841a77b4353b7c",
+  "id": "64367f83c437189a67d01dc79dd2c4ca",
   "name": "Fan 1-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fan1",
     "library": "",
     "letter": "M",
+    "class": "fan",
     "func": {
       "Main": {
         "mirror": false

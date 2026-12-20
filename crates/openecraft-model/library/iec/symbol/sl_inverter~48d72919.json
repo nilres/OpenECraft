@@ -1,5 +1,5 @@
 {
-  "id": "82866a5a2802dcf172d6e61656fd3238",
+  "id": "cc953c820160798c0e7443d302a9663c",
   "name": "Inverter (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_inverter",
     "library": "",
     "letter": "T",
+    "class": "converter",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

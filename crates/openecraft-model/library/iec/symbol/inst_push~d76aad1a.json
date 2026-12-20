@@ -1,5 +1,5 @@
 {
-  "id": "83e43a3d4966953eb9f863b5de85f509",
+  "id": "6d63020570de7897b751922a46e58950",
   "name": "Push button (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_push",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -50,6 +51,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

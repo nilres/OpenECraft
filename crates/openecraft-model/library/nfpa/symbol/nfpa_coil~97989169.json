@@ -10,6 +10,7 @@
     "key": "nfpa_coil",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true
@@ -54,6 +55,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "Coil"
   }
 }

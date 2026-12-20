@@ -1,5 +1,5 @@
 {
-  "id": "a56cf0f91e857861f5cce45d82214d4e",
+  "id": "b9fc79477f12e1f4fd6b2f9cbf2eda22",
   "name": "Motor 1-phase, series-wound (universal)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor1_series",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

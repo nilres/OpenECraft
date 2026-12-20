@@ -1,5 +1,5 @@
 {
-  "id": "5c624037e59f5a02d5ba1fa5eb00ec2f",
+  "id": "1e83821f16efd6337e1cb4067baf3a91",
   "name": "Proximity sensor NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox",
     "library": "",
     "letter": "B",
+    "class": "position_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -73,6 +74,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "Sensor"
   }
 }

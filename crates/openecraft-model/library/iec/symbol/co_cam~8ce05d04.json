@@ -1,5 +1,5 @@
 {
-  "id": "6bb4987f179bf6dcea26dfccab037c20",
+  "id": "4abed33d3f10a849e1ef8e7850fc9d51",
   "name": "Changeover switch, cam operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "co_cam",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

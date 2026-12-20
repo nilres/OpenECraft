@@ -1,5 +1,5 @@
 {
-  "id": "9a96d29d761519a7c6e9139d00c8e53b",
+  "id": "99e4a166e3fd97ae21f85eb263e20e01",
   "name": "Photoelectric sensor, retro-reflective, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_retro3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "10a95028c9abfa8b89f5e7313259ef9a",
+  "id": "e2c7ed53b9462d42fea4c2cfa2aa1ee3",
   "name": "Motor, electronically commutated (brushless DC)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor_ec",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

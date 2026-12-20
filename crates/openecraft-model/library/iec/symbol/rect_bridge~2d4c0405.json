@@ -1,5 +1,5 @@
 {
-  "id": "30e0eeda54279a0d85a72136d383ff13",
+  "id": "3b6a65ccc5dfe1c9954ecd07f52ac826",
   "name": "Bridge rectifier",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rect_bridge",
     "library": "",
     "letter": "T",
+    "class": "rectifier",
     "func": {
       "Main": {
         "mirror": false

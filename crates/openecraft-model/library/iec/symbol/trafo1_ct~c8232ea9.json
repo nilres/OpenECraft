@@ -1,5 +1,5 @@
 {
-  "id": "68f92eb53b698e43f83e105e59e02fdb",
+  "id": "60759ede43cfdc2e87e0658b71073488",
   "name": "Transformer 1-phase, centre tap",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo1_ct",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

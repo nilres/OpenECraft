@@ -1,5 +1,5 @@
 {
-  "id": "a68714d80f2073245371d030f430e86b",
+  "id": "55d8fc227d0bcd80359cee6dec332c2e",
   "name": "Rectifier / inverter AC/DC, bidirectional",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "psu_bidir",
     "library": "",
     "letter": "T",
+    "class": "converter",
     "func": {
       "Main": {
         "mirror": false

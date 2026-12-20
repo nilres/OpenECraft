@@ -1,5 +1,5 @@
 {
-  "id": "7b022f41738a163a94c0346f68f16a1d",
+  "id": "c5d9a98973ff9ea5c6854a9930106547",
   "name": "Changeover contact",
   "format": 1,
   "kind": "symbol",
@@ -70,6 +70,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "Changeover"
   }
 }

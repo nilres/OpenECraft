@@ -1,5 +1,5 @@
 {
-  "id": "eb6e8307db9fdd82190c443c7af395e7",
+  "id": "01e64c879e52363b46f49e473a04725d",
   "name": "Watt-hour meter, energy from and to the busbar",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_from_to",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

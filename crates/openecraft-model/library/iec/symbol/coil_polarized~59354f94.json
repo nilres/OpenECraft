@@ -1,5 +1,5 @@
 {
-  "id": "ff7a9aac007512a9297d885e411440dd",
+  "id": "720b3cf865d865aa664e657499f1092f",
   "name": "Relay coil, polarized",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_polarized",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

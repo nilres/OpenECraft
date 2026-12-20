@@ -1,5 +1,5 @@
 {
-  "id": "21545d9b159a95b7b9a481e2a46f0b59",
+  "id": "30ed56f97a5ec50e6206428cb3c8978a",
   "name": "Pulse counter, manual reset",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "counter_preset",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

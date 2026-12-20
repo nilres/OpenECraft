@@ -1,5 +1,5 @@
 {
-  "id": "55508288f8bfca6980348bff77088774",
+  "id": "b725a59e49a40577f7de366ec33e1778",
   "name": "PLC analog output",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plc_ao",
     "library": "",
     "letter": "A",
+    "class": "plc",
     "func": "Plc",
     "domain": "Electrical",
     "plc_point": "analog_output",
@@ -74,6 +75,7 @@
       }
     ],
     "bridges": [],
-    "category": "plc"
+    "category": "plc",
+    "function_kind": "PlcAnalogOutput"
   }
 }

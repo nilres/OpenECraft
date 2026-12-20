@@ -1,5 +1,5 @@
 {
-  "id": "8514f710c44d419a6c31e473bcddf00b",
+  "id": "55a005b615e7ff0b8d12c9c4948d6700",
   "name": "Relay coil, remanent",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_remanence",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

@@ -1,5 +1,5 @@
 {
-  "id": "6ccc605ed09e5e49a82583cf51795dd7",
+  "id": "6937269d7e2dba43f93f69b0545a7faf",
   "name": "Socket outlet with PE",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false

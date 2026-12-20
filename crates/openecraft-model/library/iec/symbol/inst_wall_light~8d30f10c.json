@@ -1,5 +1,5 @@
 {
-  "id": "5cf5aa0bc1cae7f17001c5f04b999e8b",
+  "id": "bb6c8016a81877bdb7ab388b57cd5981",
   "name": "Wall light",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_wall_light",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false

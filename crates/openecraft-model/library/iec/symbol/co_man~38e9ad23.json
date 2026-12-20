@@ -1,5 +1,5 @@
 {
-  "id": "c4a2ed71accec8aeac9adf97c68ce476",
+  "id": "e7ca699035d5571b2adda24e4826da29",
   "name": "Changeover switch, manually operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "co_man",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -87,6 +88,7 @@
     ],
     "bridges": [],
     "category": "switches",
-    "function_kind": "Changeover"
+    "function_kind": "Changeover",
+    "latching": true
   }
 }

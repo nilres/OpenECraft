@@ -1,5 +1,5 @@
 {
-  "id": "ae2ebdbf9097202111290c5667235d26",
+  "id": "b6399ba694cc19a1995edc6407341dbc",
   "name": "Energy meter (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

@@ -1,5 +1,5 @@
 {
-  "id": "9ea2e3410ec2cc6eaede133e5f1551fb",
+  "id": "f11317f047d1907d84f134bb0fff27de",
   "name": "Touch sensor, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "touch3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

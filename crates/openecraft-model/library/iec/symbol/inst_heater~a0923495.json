@@ -1,5 +1,5 @@
 {
-  "id": "22af2e9a827b00c25395528d54e75826",
+  "id": "800ed35a6632b178c03916c6bc18a13a",
   "name": "Heating element (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_heater",
     "library": "",
     "letter": "E",
+    "class": "heater",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "f32420c90a1332f0990b7657a626ac51",
+  "id": "e5cf5d037f6e70a703831157196490f1",
   "name": "Overload relay 3-pole, thermal and magnetic",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "olm3",
     "library": "",
     "letter": "F",
+    "class": "overload_relay",
     "func": {
       "Main": {
         "mirror": true

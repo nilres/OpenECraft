@@ -1,5 +1,5 @@
 {
-  "id": "5cf4ac93aae9774cd6dde8d4ebe9d9a7",
+  "id": "b3be2ebc9c026e27e7ba52e4bd8ed30e",
   "name": "Flow switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "flow_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

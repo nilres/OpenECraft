@@ -1,5 +1,5 @@
 {
-  "id": "a40ff3a2ee05d360365bc1746e20fc31",
+  "id": "30905f85d99819ef4b670ff96b8c0874",
   "name": "Fuse switch 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse_sw3",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false

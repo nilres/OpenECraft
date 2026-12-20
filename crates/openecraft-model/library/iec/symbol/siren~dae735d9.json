@@ -1,5 +1,5 @@
 {
-  "id": "9b7628248691eac8b09864781e2c6fb3",
+  "id": "a5aea385af9376b61c6a00d83757940e",
   "name": "Siren",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "siren",
     "library": "",
     "letter": "P",
+    "class": "acoustic_signal",
     "func": {
       "Main": {
         "mirror": false

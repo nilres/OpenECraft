@@ -1,5 +1,5 @@
 {
-  "id": "5845a4a180efad9ed870855b2e40c944",
+  "id": "5218473aa793d3e7f82c158c3b99ecc1",
   "name": "Through-beam receiver, 4-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_rx4",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "8ec10ca4cd3b21947b27ce221545f920",
+  "id": "069f116c4ddaa9e1f6b47c4b64a3ec2c",
   "name": "Measuring transducer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "transmitter",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -82,6 +83,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "Transmitter"
   }
 }

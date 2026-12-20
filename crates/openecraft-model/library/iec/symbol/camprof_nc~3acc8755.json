@@ -1,5 +1,5 @@
 {
-  "id": "aac380465f6500aa6d26eebc2851a48f",
+  "id": "c0b8f9a336a52b069d1a91cd38e269f6",
   "name": "Cam profile switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "camprof_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "9d23542aec1e3a5c2f8e79c865cfa17c",
+  "id": "8daf9d83654883d6cbcdf3e23fddba52",
   "name": "Motor 1-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor1",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false
@@ -102,6 +103,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Motor1"
   }
 }

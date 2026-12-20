@@ -75,6 +75,7 @@
       }
     ],
     "bridges": [],
-    "category": "black_box"
+    "category": "black_box",
+    "function_kind": "Generic"
   }
 }

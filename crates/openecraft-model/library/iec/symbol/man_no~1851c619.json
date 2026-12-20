@@ -1,5 +1,5 @@
 {
-  "id": "2f21d79ac1f6751a0dac94c52b731aec",
+  "id": "5dd90dc15e56b8508fbd06951f63d2be",
   "name": "Manual switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "man_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

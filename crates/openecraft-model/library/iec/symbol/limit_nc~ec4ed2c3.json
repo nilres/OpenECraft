@@ -1,5 +1,5 @@
 {
-  "id": "b44d5c839f9bf77827ed95022edd7fe6",
+  "id": "4d11b28137d1fd935dd71a72025face7",
   "name": "Position switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "limit_nc",
     "library": "",
     "letter": "B",
+    "class": "position_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -79,6 +80,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "SensorNc"
   }
 }

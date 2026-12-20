@@ -1,5 +1,5 @@
 {
-  "id": "ee6e3bb9e0b420ebbc0fab1b05c6c4dc",
+  "id": "96483ba942b05b609eacc84b4659dc26",
   "name": "Timer coil, on- and off-delay",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_on_off",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

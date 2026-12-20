@@ -1,5 +1,5 @@
 {
-  "id": "9809f1db70b70f0a221c39915d09d8b1",
+  "id": "fb21e23843a12162d74854f1f6084229",
   "name": "Potentiometer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "potentiometer",
     "library": "",
     "letter": "R",
+    "class": "resistor",
     "func": {
       "Main": {
         "mirror": false
@@ -81,6 +82,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

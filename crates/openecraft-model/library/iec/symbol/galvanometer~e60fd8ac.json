@@ -1,5 +1,5 @@
 {
-  "id": "b157ab65fec6d184820aa7f83796b2d6",
+  "id": "d6fca8483bcf933ab4eafeb89129b89a",
   "name": "Galvanometer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "galvanometer",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

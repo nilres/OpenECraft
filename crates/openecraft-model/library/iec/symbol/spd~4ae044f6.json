@@ -1,5 +1,5 @@
 {
-  "id": "08cbefa0b243185da0106a5ab5517123",
+  "id": "e0fc10229604c3a330d9aa6faf9fb87e",
   "name": "Surge protective device",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "spd",
     "library": "",
     "letter": "F",
+    "class": "surge_protection",
     "func": {
       "Main": {
         "mirror": false
@@ -84,6 +85,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "SurgeProtection"
   }
 }

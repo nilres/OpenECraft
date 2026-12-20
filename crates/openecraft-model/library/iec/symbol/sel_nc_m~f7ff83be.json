@@ -1,5 +1,5 @@
 {
-  "id": "20f5c85106ea09abdaae934c25da0e02",
+  "id": "1c4c0a73043c0305f69a1e19e07fb03c",
   "name": "Selector switch NC, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel_nc_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

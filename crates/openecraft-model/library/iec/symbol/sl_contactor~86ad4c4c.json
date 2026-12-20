@@ -1,5 +1,5 @@
 {
-  "id": "c80b4a7e64930d65e40ddc638863c724",
+  "id": "36e400b99e3d8f49ac12d1e513776852",
   "name": "Contactor (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_contactor",
     "library": "",
     "letter": "K",
+    "class": "contactor",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

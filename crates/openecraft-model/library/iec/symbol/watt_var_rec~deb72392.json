@@ -1,5 +1,5 @@
 {
-  "id": "bdb803b858f5729be2de6aec713e06e7",
+  "id": "0d3a6aeb9a2fcdb15e6af2051b2151d7",
   "name": "Wattmeter and varmeter, recording",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "watt_var_rec",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

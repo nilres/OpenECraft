@@ -1,5 +1,5 @@
 {
-  "id": "27b05fcb28ceb2a04521d2b5cb8799f1",
+  "id": "8ddb7cf7d05861911c249ff8d76e9a9a",
   "name": "PLC analog input",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plc_ai",
     "library": "",
     "letter": "A",
+    "class": "plc",
     "func": "Plc",
     "domain": "Electrical",
     "plc_point": "analog_input",
@@ -74,6 +75,7 @@
       }
     ],
     "bridges": [],
-    "category": "plc"
+    "category": "plc",
+    "function_kind": "PlcAnalogInput"
   }
 }

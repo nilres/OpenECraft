@@ -13,6 +13,11 @@ pub fn reference() -> &'static [SymbolDef] {
     LIB.get_or_init(build_library)
 }
 
+/// The latching switches by key, which the shipped files were written from.
+pub fn latching_by_key(key: &str) -> bool {
+    matches!(key, "estop" | "sel" | "sel_nc" | "key_no" | "disc3" | "co_man" | "co_inter") || iec::latching(key)
+}
+
 /// The standard whose folder holds the file of a symbol of the tables.
 pub fn standard(def: &SymbolDef) -> &'static str {
     match def.category {
@@ -22,7 +27,9 @@ pub fn standard(def: &SymbolDef) -> &'static str {
     }
 }
 
-/// A symbol of the tables as the item of its library file.
+/// A symbol of the tables as the item of its library file; the generator in `openecraft-core`
+/// adds the function kind and the class of the key tables (`parts::kind_by_key`,
+/// `letter_codes::class_by_key`).
 pub fn item(def: &SymbolDef) -> UserSymbol {
     UserSymbol {
         key: def.key.into(),
@@ -52,7 +59,7 @@ pub fn item(def: &SymbolDef) -> UserSymbol {
         bridges: def.bridges.clone(),
         category: Some(def.category),
         function_kind: iec::kind(def.key),
-        latching: iec::latching(def.key),
+        latching: latching_by_key(def.key),
         ..Default::default()
     }
 }

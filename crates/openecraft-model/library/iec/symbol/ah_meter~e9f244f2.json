@@ -1,5 +1,5 @@
 {
-  "id": "afc31a1e875134ecf62863b69018f1c6",
+  "id": "799ac621ecc69a6ebe70b2a886205419",
   "name": "Ampere-hour meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ah_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

@@ -10,6 +10,7 @@
     "key": "nfpa_xfmr",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

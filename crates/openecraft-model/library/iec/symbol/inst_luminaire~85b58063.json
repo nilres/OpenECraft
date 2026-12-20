@@ -1,5 +1,5 @@
 {
-  "id": "decc8037b74db45e1a309641505a4dcc",
+  "id": "0ddac99f0c656b532eace461977733d8",
   "name": "Luminaire, fluorescent",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_luminaire",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false
@@ -62,6 +63,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

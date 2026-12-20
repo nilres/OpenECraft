@@ -1,5 +1,5 @@
 {
-  "id": "3ceb8fe8deb852abdb744a2f5ac740f3",
+  "id": "41a6296ae6a0dbbfd5d81e3542313a96",
   "name": "Foot switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "foot_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

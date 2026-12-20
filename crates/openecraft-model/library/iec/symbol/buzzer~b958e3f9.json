@@ -1,5 +1,5 @@
 {
-  "id": "878eddeb9338ea5cff1f8f9a36fd64c8",
+  "id": "35a785f7a93c56c259e0de37b2044ecb",
   "name": "Buzzer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "buzzer",
     "library": "",
     "letter": "P",
+    "class": "acoustic_signal",
     "func": {
       "Main": {
         "mirror": false

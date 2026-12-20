@@ -1,5 +1,5 @@
 {
-  "id": "4d390d16675e780bc6e5c21994a9cdea",
+  "id": "4bcfff1c531a43d5e516b41ca5f5a3ad",
   "name": "Float switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "level_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

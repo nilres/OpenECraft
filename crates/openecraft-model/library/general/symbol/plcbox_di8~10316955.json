@@ -10,6 +10,7 @@
     "key": "plcbox_di8",
     "library": "",
     "letter": "A",
+    "class": "plc",
     "func": {
       "Main": {
         "mirror": false

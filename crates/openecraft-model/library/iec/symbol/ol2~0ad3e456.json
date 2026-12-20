@@ -1,5 +1,5 @@
 {
-  "id": "80032015c207a0bc3c97499f72a7922e",
+  "id": "b45b52b4db036a826246e4ea4bc30678",
   "name": "Thermal overload relay 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ol2",
     "library": "",
     "letter": "F",
+    "class": "overload_relay",
     "func": {
       "Main": {
         "mirror": true

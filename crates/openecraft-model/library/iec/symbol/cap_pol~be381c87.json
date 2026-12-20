@@ -1,5 +1,5 @@
 {
-  "id": "1b4ff9dd01c80cf4de56043bc08b5cb0",
+  "id": "47421afaa1e0b0933250eddcd2dcf198",
   "name": "Capacitor, polarized",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cap_pol",
     "library": "",
     "letter": "C",
+    "class": "capacitor",
     "func": {
       "Main": {
         "mirror": false
@@ -74,6 +75,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

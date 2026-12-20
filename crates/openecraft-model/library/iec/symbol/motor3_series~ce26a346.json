@@ -1,5 +1,5 @@
 {
-  "id": "1fb0733555f271f98adae0c55b5b6d0e",
+  "id": "4f4bbd395aef4f9d7648753ef5545ae1",
   "name": "Motor 3-phase, series-wound",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor3_series",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

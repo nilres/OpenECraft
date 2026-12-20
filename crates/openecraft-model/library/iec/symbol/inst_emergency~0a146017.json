@@ -1,5 +1,5 @@
 {
-  "id": "e1c715bc0ef34c65d2eac9fd7fe3fb75",
+  "id": "f20e020f0c50f90543c36383b7de76a5",
   "name": "Emergency light",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_emergency",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false

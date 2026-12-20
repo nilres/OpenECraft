@@ -1,5 +1,5 @@
 {
-  "id": "7244705cdc530f1d7ae49f19fc887f85",
+  "id": "de79a66c3ec04adfe9ad74faf0c14a77",
   "name": "Power supply AC/DC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "psu",
     "library": "",
     "letter": "T",
+    "class": "power_supply",
     "func": {
       "Main": {
         "mirror": false
@@ -115,6 +116,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "PowerSupply"
   }
 }

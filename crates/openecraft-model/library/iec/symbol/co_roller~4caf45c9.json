@@ -1,5 +1,5 @@
 {
-  "id": "aa7b601f7275805f74c962ff82590d82",
+  "id": "f466636c1a11e53d89128a5f5df48948",
   "name": "Changeover switch, roller operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "co_roller",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

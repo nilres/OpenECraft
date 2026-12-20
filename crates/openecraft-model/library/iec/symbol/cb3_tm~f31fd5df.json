@@ -1,5 +1,5 @@
 {
-  "id": "3c65f60ed0b2cb4876b7230debd1be9e",
+  "id": "c1c36488411fffdc26a913bcc7c03fb5",
   "name": "Circuit breaker 3-pole, thermal-magnetic",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb3_tm",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

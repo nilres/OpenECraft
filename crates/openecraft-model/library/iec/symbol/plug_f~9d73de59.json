@@ -1,5 +1,5 @@
 {
-  "id": "68ea7010f42d3a3f1c7259ae5288be44",
+  "id": "584727499ec7d50286e51c1bf20c818b",
   "name": "Plug female socket",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plug_f",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Plug": "Female"
     },
@@ -71,6 +72,7 @@
       }
     ],
     "bridges": [],
-    "category": "plugs"
+    "category": "plugs",
+    "function_kind": "PlugPin"
   }
 }

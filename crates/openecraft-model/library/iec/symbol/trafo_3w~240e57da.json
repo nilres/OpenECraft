@@ -1,5 +1,5 @@
 {
-  "id": "3a398392eb12f126454253745aa5254f",
+  "id": "ae5e537b859d2c00488a99abc0e7f5b5",
   "name": "Transformer, 3 windings",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo_3w",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

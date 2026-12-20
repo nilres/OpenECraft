@@ -1,5 +1,5 @@
 {
-  "id": "9e9fe2d70b4bdcc2d85784c302afcac5",
+  "id": "989df46bb601e926ee816bbe5739e25e",
   "name": "Plug pin and socket",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plug_pair",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Plug": "Pair"
     },
@@ -96,6 +97,7 @@
     "bridges": [
       [0, 1]
     ],
-    "category": "plugs"
+    "category": "plugs",
+    "function_kind": "PlugPin"
   }
 }

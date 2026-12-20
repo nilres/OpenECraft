@@ -1,5 +1,5 @@
 {
-  "id": "44b241e7e84582d176cbc7ab11e40083",
+  "id": "c2045491c77544dcde035f0ff01867ef",
   "name": "Series switch (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_switch_series",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

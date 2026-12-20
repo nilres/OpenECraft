@@ -1,5 +1,5 @@
 {
-  "id": "cc0a799aa1289ffb6f543b11e7c86267",
+  "id": "9b8e3798a95d8ecf17aa88ed62b618df",
   "name": "Switch-disconnector 4-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "swdisc4",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

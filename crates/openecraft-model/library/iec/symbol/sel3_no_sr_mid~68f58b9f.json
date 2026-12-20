@@ -1,5 +1,5 @@
 {
-  "id": "6f4405cda0b8b8f4937ab2b2d3f29881",
+  "id": "92688a9c27a458eaefc01fa734bcf380",
   "name": "Selector switch 3 positions NO, spring return, middle latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel3_no_sr_mid",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

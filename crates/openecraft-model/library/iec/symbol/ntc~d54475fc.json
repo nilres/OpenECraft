@@ -1,5 +1,5 @@
 {
-  "id": "41fdd9dd98565078648551fb542bf5c5",
+  "id": "4176b2db9c5edb1ec5638b710127cbbc",
   "name": "Thermistor NTC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ntc",
     "library": "",
     "letter": "R",
+    "class": "resistor",
     "func": {
       "Main": {
         "mirror": false
@@ -81,6 +82,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

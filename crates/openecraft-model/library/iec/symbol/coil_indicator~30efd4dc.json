@@ -1,5 +1,5 @@
 {
-  "id": "382237f9f6fb5aee1580a2f6e0e31eeb",
+  "id": "5a282b6d86940c1b4ebf8c86fadecfb0",
   "name": "Relay coil with indicator",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_indicator",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

@@ -1,5 +1,5 @@
 {
-  "id": "2765612a143d7313d0f785f18c994ee5",
+  "id": "1a9858081ef7aa7a1bdf96b9adec5b6e",
   "name": "Switch-disconnector 3-pole, rotary operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "swdisc3_turn",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

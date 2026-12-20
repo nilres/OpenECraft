@@ -1,5 +1,5 @@
 {
-  "id": "6200db1510ff71bcd09d48cc11419657",
+  "id": "533ef363c7937f19483e8c2304c3ea43",
   "name": "Varistor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "varistor",
     "library": "",
     "letter": "R",
+    "class": "surge_protection",
     "func": {
       "Main": {
         "mirror": false
@@ -81,6 +82,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

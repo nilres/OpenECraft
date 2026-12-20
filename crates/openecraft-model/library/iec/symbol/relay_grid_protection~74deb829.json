@@ -1,5 +1,5 @@
 {
-  "id": "221820355739fb50749e89b2a6d9bfc5",
+  "id": "653369ccdc47c05d5eee1dc1bf1ec942",
   "name": "Grid and system protection relay (voltage and frequency)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "relay_grid_protection",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": false

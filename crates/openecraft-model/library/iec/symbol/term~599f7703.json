@@ -1,5 +1,5 @@
 {
-  "id": "ac6f4947ace81a9ce0058d96a37817a6",
+  "id": "9bc37a7cb5fac451a17a0db86142d7ac",
   "name": "Terminal",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "term",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": "Terminal",
     "domain": "Electrical",
     "default_label": "1",
@@ -68,6 +69,7 @@
     "bridges": [
       [0, 1]
     ],
-    "category": "terminals"
+    "category": "terminals",
+    "function_kind": "Terminal"
   }
 }

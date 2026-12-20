@@ -1,5 +1,5 @@
 {
-  "id": "01f53e29be778429230a9295e07df85e",
+  "id": "b5502225537a22b869fd454cb77e536d",
   "name": "Fuse, LV HBC, 1-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse_hbc1",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false

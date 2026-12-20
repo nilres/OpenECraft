@@ -1,5 +1,5 @@
 {
-  "id": "c9983f3ecfdbdcb29f22cf6446e2636b",
+  "id": "fc1b62a510b474ed3c2cb8008a6f4887",
   "name": "Voltmeter, differential",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "voltmeter_diff",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

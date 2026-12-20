@@ -1,5 +1,5 @@
 {
-  "id": "f47ff28296502062a18a0ed58b1cc1c6",
+  "id": "d74d6537b37ff4e4acd2cb4414e0a3cc",
   "name": "Selector switch 3 positions NC, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel3_nc_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

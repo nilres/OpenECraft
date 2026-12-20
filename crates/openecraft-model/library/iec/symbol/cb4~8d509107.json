@@ -1,5 +1,5 @@
 {
-  "id": "35efd51ddcb8855fdcd5de18e2a45fbb",
+  "id": "b522b30d4102adb46a14b12b15d2dd06",
   "name": "Circuit breaker 4-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb4",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": false
@@ -224,6 +225,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Breaker4"
   }
 }

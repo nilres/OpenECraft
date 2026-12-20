@@ -1,5 +1,5 @@
 {
-  "id": "33e84e2849a5ef899ef2b1d8182d8da4",
+  "id": "3f5392a2f59923a62241a13747ae6b5c",
   "name": "Watt-hour meter, excess energy",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_excess",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

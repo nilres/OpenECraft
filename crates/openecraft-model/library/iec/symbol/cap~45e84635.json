@@ -1,5 +1,5 @@
 {
-  "id": "73cc8c5f8f68727a9d3ba5a7649e77af",
+  "id": "d164734d4fca85b27c5f087a4eef308f",
   "name": "Capacitor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cap",
     "library": "",
     "letter": "C",
+    "class": "capacitor",
     "func": {
       "Main": {
         "mirror": false
@@ -61,6 +62,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

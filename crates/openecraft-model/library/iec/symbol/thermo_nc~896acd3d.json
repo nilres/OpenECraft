@@ -1,5 +1,5 @@
 {
-  "id": "5dbd614ea8d9a7f3eb7f072e9ce41af7",
+  "id": "34bb655803de0583cd13313f8a9ad420",
   "name": "Bimetal switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "thermo_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

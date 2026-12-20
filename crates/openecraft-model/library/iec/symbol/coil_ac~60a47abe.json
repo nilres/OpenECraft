@@ -1,5 +1,5 @@
 {
-  "id": "207f77323e3b1937e58c7328596ef0ff",
+  "id": "8fe29d8ef99db3adc9c9757b1f79c7cc",
   "name": "Relay coil, AC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_ac",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

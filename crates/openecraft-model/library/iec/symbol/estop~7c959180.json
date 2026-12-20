@@ -1,5 +1,5 @@
 {
-  "id": "8bf622835b09c986507f9326ed7b08a7",
+  "id": "406e7586e3b9a0f4be72942ff7d2c24b",
   "name": "Emergency stop NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "estop",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -96,6 +97,8 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "PushbuttonNc",
+    "latching": true
   }
 }

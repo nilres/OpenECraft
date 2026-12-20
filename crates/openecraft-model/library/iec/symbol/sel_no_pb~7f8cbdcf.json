@@ -1,5 +1,5 @@
 {
-  "id": "30ccf288352822eca91b123c3fc82a71",
+  "id": "aa001ff5d4a42d90c6f4b38038ed9f78",
   "name": "Selector switch NO, position diagram B",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel_no_pb",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "31a428dd67120ac2400b3f293a4e9c53",
+  "id": "eafbca0f29a7b39696378fd54673059c",
   "name": "Circuit breaker (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_cb",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

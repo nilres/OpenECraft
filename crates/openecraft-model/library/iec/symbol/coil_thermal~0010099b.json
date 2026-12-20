@@ -1,5 +1,5 @@
 {
-  "id": "51d66d8c0ce41d35d1a94216f208b88c",
+  "id": "f1985332eb4edd1c6bcea4c5e87830c8",
   "name": "Relay coil, thermal",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_thermal",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

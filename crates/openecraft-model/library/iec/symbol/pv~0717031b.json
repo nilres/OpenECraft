@@ -1,5 +1,5 @@
 {
-  "id": "a7ad7577447717592e894172d9c03b54",
+  "id": "636d54a75bf791cd2a3af157b4ca7514",
   "name": "PV generator",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pv",
     "library": "",
     "letter": "G",
+    "class": "pv_generator",
     "func": {
       "Main": {
         "mirror": false
@@ -110,6 +111,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "PvGenerator"
   }
 }

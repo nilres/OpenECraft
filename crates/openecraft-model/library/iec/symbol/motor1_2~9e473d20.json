@@ -1,5 +1,5 @@
 {
-  "id": "2a8bfd90dbd71ab14846bfadf366f162",
+  "id": "2ebf92831c9d19bfa1210fa16de10d07",
   "name": "Motor 1-phase, 2 terminals",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor1_2",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

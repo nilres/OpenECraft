@@ -1,5 +1,5 @@
 {
-  "id": "381db6519b88007152cd01b82b9f456a",
+  "id": "06eb790c7143929b6f6dd80e92144b43",
   "name": "Heating element",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "heater",
     "library": "",
     "letter": "E",
+    "class": "heater",
     "func": {
       "Main": {
         "mirror": false
@@ -80,6 +81,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Heater"
   }
 }

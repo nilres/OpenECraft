@@ -1,5 +1,5 @@
 {
-  "id": "6f980d7215e441906d3a173651397734",
+  "id": "8782022d0540d1cb516b6b888d462d03",
   "name": "Residual current device 4-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rcd4",
     "library": "",
     "letter": "F",
+    "class": "residual_current_device",
     "func": {
       "Main": {
         "mirror": false
@@ -180,6 +181,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "ResidualCurrent"
   }
 }

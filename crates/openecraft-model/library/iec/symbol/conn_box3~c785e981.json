@@ -1,5 +1,5 @@
 {
-  "id": "f900cdefbd719405fea2f0594675438e",
+  "id": "ce3e5b4305037ba539dd6251cb7e3882",
   "name": "Device connection box three-phase",
   "format": 1,
   "kind": "symbol",
@@ -145,6 +145,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

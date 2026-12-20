@@ -1,5 +1,5 @@
 {
-  "id": "b505c742fe1a7a8941e4ab11b997ece3",
+  "id": "9b110d565188a6484e4a5762a56cbc3e",
   "name": "Device connection box",
   "format": 1,
   "kind": "symbol",
@@ -109,6 +109,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

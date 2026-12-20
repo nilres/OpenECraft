@@ -1,5 +1,5 @@
 {
-  "id": "c4d69e982886e3a828f6cf1f818a1be6",
+  "id": "796dd496c23278920968d86009e56a76",
   "name": "Through-beam sensor, 4-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_thru4",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

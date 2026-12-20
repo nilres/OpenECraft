@@ -1,5 +1,5 @@
 {
-  "id": "698bc3a68b6f727d0a7beed23512b616",
+  "id": "110909af61172c17fc2acf6776a9c64d",
   "name": "Pressure switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pressure_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

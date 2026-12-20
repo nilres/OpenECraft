@@ -1,5 +1,5 @@
 {
-  "id": "e26a0f260ff094fe93160e5c805b953f",
+  "id": "b0a2c96cc43e6c0b30cfd2bc466bd4ba",
   "name": "Smoke alarm",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_smoke",
     "library": "",
     "letter": "B",
+    "class": "smoke_detector",
     "func": {
       "Main": {
         "mirror": false

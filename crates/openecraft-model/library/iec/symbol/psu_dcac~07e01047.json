@@ -1,5 +1,5 @@
 {
-  "id": "93ea5fa6d9518f45687cc783f4a85c00",
+  "id": "d18248fce4e45da7f0a2aff55c8287da",
   "name": "Inverter DC/AC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "psu_dcac",
     "library": "",
     "letter": "T",
+    "class": "converter",
     "func": {
       "Main": {
         "mirror": false

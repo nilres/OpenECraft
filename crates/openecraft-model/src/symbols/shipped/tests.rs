@@ -1,5 +1,5 @@
 use super::*;
-use crate::symbols::{iec, library, tables};
+use crate::symbols::{library, tables};
 
 /// The tables with the national sets, as `library()` built them before the files.
 fn tables_with_national_sets() -> Vec<SymbolDef> {
@@ -15,19 +15,18 @@ fn every_shipped_symbol_draws_as_the_tables_built_it() {
     let keys = |defs: &[SymbolDef]| defs.iter().map(|d| d.key).collect::<HashSet<_>>();
     let missing: Vec<_> = reference.iter().map(|d| d.key).filter(|k| !keys(shipped).contains(k)).collect();
     assert!(missing.is_empty(), "symbols of the tables without a file (UPDATE_GOLDEN=1 cargo test -p openecraft-core shipped_symbols writes them): {missing:?}");
-    assert_eq!(shipped.len(), reference.len(), "symbols without a symbol of the tables");
     for want in &reference {
         let got = shipped.iter().find(|d| d.key == want.key).unwrap();
         // Debug writes every f32 in its shortest form that reads back to its bits, and -0.0 apart from 0.0.
         assert_eq!(format!("{got:?}"), format!("{want:?}"), "{} draws otherwise than the tables built it", want.key);
-        assert_eq!(iec_kind(want.key), iec::kind(want.key), "function kind of {}", want.key);
-        assert_eq!(latching(want.key), iec::latching(want.key), "latching of {}", want.key);
+        assert_eq!(latching(want.key), tables::latching_by_key(want.key), "latching of {}", want.key);
     }
 }
 
 #[test]
 fn the_shipped_symbols_keep_the_order_of_the_tables_in_each_standard() {
-    let shipped = library();
+    // Symbols contributed as files, which the tables do not have, are left out.
+    let shipped: Vec<SymbolDef> = library().iter().filter(|d| tables::reference().iter().any(|r| r.key == d.key) || national::iec_equivalent(d.key).is_some()).cloned().collect();
     for standard in STANDARDS {
         let want: Vec<&str> = tables::reference().iter().filter(|d| tables::standard(d) == standard).map(|d| d.key).collect();
         let got: Vec<&str> = shipped.iter().filter(|d| want.contains(&d.key)).map(|d| d.key).collect();
@@ -46,4 +45,18 @@ fn a_library_file_of_another_kind_is_no_symbol() {
     let text = r#"{"format": 1, "id": "x", "kind": "symbol", "standard": "ch", "key": "user:t", "name": "T", "item": {"key": "user:t", "name": "T"}}"#;
     let (standard, item) = read_file(text).unwrap();
     assert_eq!((standard.as_str(), item.key.as_str(), item.category), ("ch", "user:t", None));
+}
+
+#[test]
+fn no_two_shipped_symbols_share_an_id() {
+    let mut ids = HashMap::new();
+    for &(standard, _, files) in FILES {
+        for &(stem, text) in files {
+            let id = serde_json::from_str::<serde_json::Value>(text).unwrap()["id"].as_str().unwrap_or_default().to_string();
+            assert!(!id.is_empty(), "{standard}/{stem} has no ID");
+            if let Some(other) = ids.insert(id, format!("{standard}/{stem}")) {
+                panic!("{standard}/{stem} has the ID of {other}");
+            }
+        }
+    }
 }

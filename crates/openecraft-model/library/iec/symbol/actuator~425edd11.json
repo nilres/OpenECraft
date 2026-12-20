@@ -1,5 +1,5 @@
 {
-  "id": "83f7562da4492040af90477dc4c9eb7c",
+  "id": "e6307a3be78cd57db4f0fa1529d11d2f",
   "name": "Valve actuator (open / close)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "actuator",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false
@@ -85,6 +86,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Actuator"
   }
 }

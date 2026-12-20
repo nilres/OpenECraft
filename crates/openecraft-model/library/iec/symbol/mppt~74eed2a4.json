@@ -1,5 +1,5 @@
 {
-  "id": "b1454b567bfbe8dafefc622345b84ca5",
+  "id": "437555f068f4084523442d8299ac103e",
   "name": "Solar charge controller (MPPT)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "mppt",
     "library": "",
     "letter": "T",
+    "class": "converter",
     "func": {
       "Main": {
         "mirror": false
@@ -104,6 +105,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "PowerSupply"
   }
 }

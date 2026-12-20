@@ -1,5 +1,5 @@
 {
-  "id": "2dce49a9bf66ca8efd9d6c88f4cb0189",
+  "id": "4a0df90c2daa5c38dbf00e5fcee85824",
   "name": "Transformer bank of three 1-phase transformers",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo3_bank",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "408a9b51c1ebf4c7d2ce38eda90d25a6",
+  "id": "45295682208ed343aab7c272f96b7606",
   "name": "Brake (electromagnetic)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "brake",
     "library": "",
     "letter": "Q",
+    "class": "brake",
     "func": {
       "Main": {
         "mirror": false
@@ -80,6 +81,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Brake"
   }
 }

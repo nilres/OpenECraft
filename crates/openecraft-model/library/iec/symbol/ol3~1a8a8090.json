@@ -1,5 +1,5 @@
 {
-  "id": "2d83f6efaaa883ca8cba1edff35d00b1",
+  "id": "5ea717a63491eef94dcf31df3a33fb1c",
   "name": "Thermal overload relay",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ol3",
     "library": "",
     "letter": "F",
+    "class": "overload_relay",
     "func": {
       "Main": {
         "mirror": true
@@ -145,6 +146,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Overload"
   }
 }

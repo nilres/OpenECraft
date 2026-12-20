@@ -1,5 +1,5 @@
 {
-  "id": "a466b300dd55a1631f47484a260ee2f3",
+  "id": "17e4fe0829374ba60ec87ec4b5dfba3c",
   "name": "Socket outlet with switch",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket_switched",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false

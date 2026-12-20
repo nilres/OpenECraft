@@ -1,5 +1,5 @@
 {
-  "id": "ec44f8a5649c3f849115166ba217ee22",
+  "id": "a4636ec2d302ae41d70f425ccc048f3d",
   "name": "Foot switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "foot_nc",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "6053d4e917a092122eece3fab9738b77",
+  "id": "7ec817647afb0d9cc13a30982d6e0789",
   "name": "Var-hour meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "varh_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

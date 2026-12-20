@@ -1,5 +1,5 @@
 {
-  "id": "7e96b663323e6eb42e55138b183fbbcd",
+  "id": "bb202eece75adfa2a309dac4a5636525",
   "name": "Push button NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pb_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -89,6 +90,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "PushbuttonNo"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "da0938e802f7a3f73fea5b55148ea02b",
+  "id": "99832fa3a81b943e153ad2e0366bac78",
   "name": "Residual current circuit breaker 2-pole (RCBO)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "rcbo2",
     "library": "",
     "letter": "F",
+    "class": "miniature_circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

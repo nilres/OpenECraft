@@ -1,5 +1,5 @@
 {
-  "id": "e582487d28a8fe76470388bd87f540ed",
+  "id": "fb27151c2e48db939ee0924056cc0682",
   "name": "Transistor NPN",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "npn",
     "library": "",
     "letter": "K",
+    "class": "semiconductor_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -97,6 +98,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

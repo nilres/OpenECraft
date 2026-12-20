@@ -1,5 +1,5 @@
 {
-  "id": "009502fce70b2f566dd16a5d70c80560",
+  "id": "446ff248bfcbd2d5c88108281f4937a2",
   "name": "Solenoid actuator",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "solenoid",
     "library": "",
     "letter": "M",
+    "class": "solenoid",
     "func": {
       "Main": {
         "mirror": false

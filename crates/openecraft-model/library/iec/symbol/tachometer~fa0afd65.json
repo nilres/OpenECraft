@@ -1,5 +1,5 @@
 {
-  "id": "f52e5eed4bfe0e52d2cfc6595f6ef5ea",
+  "id": "5b4f64dcf0ee753adc1496babc5ed06e",
   "name": "Tachometer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "tachometer",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

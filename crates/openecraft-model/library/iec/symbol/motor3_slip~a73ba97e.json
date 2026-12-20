@@ -1,5 +1,5 @@
 {
-  "id": "bbd80a468027b23ae65494b37bb8b72c",
+  "id": "be5847b3f551af4398c8bce054535f09",
   "name": "Motor 3-phase, slip-ring rotor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor3_slip",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

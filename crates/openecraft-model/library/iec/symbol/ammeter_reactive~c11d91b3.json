@@ -1,5 +1,5 @@
 {
-  "id": "cb787407d34ab25ecca7a3cb8a8c9781",
+  "id": "34a96fdaba7ffaf6975cfbc0ad5aabec",
   "name": "Ammeter, reactive current",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ammeter_reactive",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

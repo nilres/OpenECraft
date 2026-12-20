@@ -1,5 +1,5 @@
 {
-  "id": "dee00385d8f23e8882524106b8fcf812",
+  "id": "b34005c1e73d7b67d4fa83c121ff50fc",
   "name": "Diode",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "diode",
     "library": "",
     "letter": "R",
+    "class": "diode",
     "func": {
       "Main": {
         "mirror": false
@@ -65,6 +66,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

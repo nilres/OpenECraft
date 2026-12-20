@@ -10,6 +10,7 @@
     "key": "nfpa_horn",
     "library": "",
     "letter": "P",
+    "class": "acoustic_signal",
     "func": {
       "Main": {
         "mirror": false

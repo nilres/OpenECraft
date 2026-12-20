@@ -10,6 +10,7 @@
     "key": "nfpa_ol",
     "library": "",
     "letter": "F",
+    "class": "overload_relay",
     "func": {
       "Main": {
         "mirror": true
@@ -89,6 +90,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "Overload"
   }
 }

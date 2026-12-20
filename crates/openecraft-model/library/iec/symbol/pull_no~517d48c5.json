@@ -1,5 +1,5 @@
 {
-  "id": "cba15a37e188b305029f07577fe25a41",
+  "id": "01202b91c33cf964a05efc4bdf902e15",
   "name": "Pull button NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pull_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

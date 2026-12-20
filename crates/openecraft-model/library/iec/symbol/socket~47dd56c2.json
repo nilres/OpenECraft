@@ -1,5 +1,5 @@
 {
-  "id": "82d86509c7db35e4a3e42f350296ed41",
+  "id": "4b49b7198bbe993547f454c7bd8836c2",
   "name": "Socket outlet",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "socket",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false
@@ -79,6 +80,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "SocketOutlet"
   }
 }

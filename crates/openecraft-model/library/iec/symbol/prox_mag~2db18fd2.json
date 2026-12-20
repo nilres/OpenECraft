@@ -1,5 +1,5 @@
 {
-  "id": "9367440129ca6e8b4089edfbaedc326d",
+  "id": "5ca417c34ee46a14f47eb313de40228d",
   "name": "Magnetic sensor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox_mag",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

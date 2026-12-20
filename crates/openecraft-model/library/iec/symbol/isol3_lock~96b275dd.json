@@ -1,5 +1,5 @@
 {
-  "id": "038b4112e6cdb2a60cb9b96d1d30ce32",
+  "id": "b83cb3ffd898c40dd0f9f6b5e0b403ec",
   "name": "Disconnector 3-pole, lockable",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "isol3_lock",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

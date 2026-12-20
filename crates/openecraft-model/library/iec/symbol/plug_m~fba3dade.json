@@ -1,5 +1,5 @@
 {
-  "id": "ec60034e13992d593c8d33a119c301fe",
+  "id": "17aeef262a9d82d954966e16cb152f78",
   "name": "Plug male pin",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plug_m",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Plug": "Male"
     },
@@ -62,6 +63,7 @@
       }
     ],
     "bridges": [],
-    "category": "plugs"
+    "category": "plugs",
+    "function_kind": "PlugPin"
   }
 }

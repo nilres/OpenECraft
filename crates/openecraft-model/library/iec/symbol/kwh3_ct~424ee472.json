@@ -1,5 +1,5 @@
 {
-  "id": "81f1087d0a125676886142c55643c9b1",
+  "id": "0f695dcc136220082319baab0cf43899",
   "name": "Energy meter 3-phase, transformer-operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "kwh3_ct",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false
@@ -155,6 +156,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Meter"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "c5f0f38f091409bd8759053c0351beb0",
+  "id": "befb5cb5826c712026a398361d7c3538",
   "name": "Relay coil, resonant",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_resonance",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

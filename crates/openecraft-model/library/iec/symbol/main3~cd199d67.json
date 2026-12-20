@@ -1,5 +1,5 @@
 {
-  "id": "e297fecd8ba883ea7f9da7e408b6aa3d",
+  "id": "d5bbf8b5706be35498d68acc9a91af0c",
   "name": "Main contacts 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -180,6 +180,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "MainContacts3"
   }
 }

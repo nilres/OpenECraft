@@ -1,5 +1,5 @@
 {
-  "id": "c6c366c0a606d388a87f0f6237f4f404",
+  "id": "9369f506753962ac18e6f765fb67f2df",
   "name": "Transformer 1-phase, variable coupling",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo1_var",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

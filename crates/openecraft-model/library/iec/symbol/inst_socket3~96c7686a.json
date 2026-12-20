@@ -1,5 +1,5 @@
 {
-  "id": "ba4767eb3c3bf87ca988f3f79aafaa6d",
+  "id": "e5222af23d35b963aedc342605b909a7",
   "name": "Triple socket outlet with PE",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket3",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false

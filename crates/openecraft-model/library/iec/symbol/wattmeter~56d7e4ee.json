@@ -1,5 +1,5 @@
 {
-  "id": "1e2c0738bb0f9a0fa9c61e2e60096805",
+  "id": "cad373ba4fc0c2146bfbfc9b87b18eac",
   "name": "Wattmeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wattmeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

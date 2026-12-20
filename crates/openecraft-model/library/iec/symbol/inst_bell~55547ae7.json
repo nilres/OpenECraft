@@ -1,5 +1,5 @@
 {
-  "id": "4aecd0d06ff0c4f83aa0f12024385058",
+  "id": "4048ed7f07a2373ad34f55331e4a4dc0",
   "name": "Bell",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_bell",
     "library": "",
     "letter": "P",
+    "class": "acoustic_signal",
     "func": {
       "Main": {
         "mirror": false

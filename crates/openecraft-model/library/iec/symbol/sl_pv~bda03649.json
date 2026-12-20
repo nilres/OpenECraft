@@ -1,5 +1,5 @@
 {
-  "id": "24f101836d71589a8190aa6e2515bf5b",
+  "id": "252fabf05b56599e3b0d7fab1d1b9b1b",
   "name": "PV generator (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_pv",
     "library": "",
     "letter": "G",
+    "class": "pv_generator",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

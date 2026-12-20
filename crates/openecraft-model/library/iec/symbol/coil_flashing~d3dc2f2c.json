@@ -1,5 +1,5 @@
 {
-  "id": "c11ebcbc079ec270fa4c977c0611a6a7",
+  "id": "a93572a72c86cf268528bdf94e828aca",
   "name": "Relay coil, flashing",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_flashing",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

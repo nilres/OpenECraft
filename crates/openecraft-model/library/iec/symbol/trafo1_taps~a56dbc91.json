@@ -1,5 +1,5 @@
 {
-  "id": "6b7faf957b9355d074484c66ffe5f9e9",
+  "id": "b6e11f729a5cd6d65d7aca88d4a12b0a",
   "name": "Transformer 1-phase, multiple taps",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo1_taps",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

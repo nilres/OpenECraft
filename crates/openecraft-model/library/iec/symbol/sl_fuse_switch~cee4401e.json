@@ -1,5 +1,5 @@
 {
-  "id": "575ac88d77e91834f0873734c018eca2",
+  "id": "fad89aabd19bc0d0b58eb147ab626ec4",
   "name": "Fuse switch-disconnector (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_fuse_switch",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

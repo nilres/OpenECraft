@@ -1,5 +1,5 @@
 {
-  "id": "dbf89fe83b1048f6f163c0fcd5882192",
+  "id": "67befdcb599275f1294c08f77d4f04ee",
   "name": "Watt-hour meter with transmitter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_tx",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

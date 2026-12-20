@@ -10,6 +10,7 @@
     "key": "nfpa_motor",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false
@@ -105,6 +106,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "Motor3"
   }
 }

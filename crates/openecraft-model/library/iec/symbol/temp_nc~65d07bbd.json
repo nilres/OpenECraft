@@ -1,5 +1,5 @@
 {
-  "id": "d56ee3eab3af0f556940a24f6ed67072",
+  "id": "cd09ce51b73ad310017eebf72384871a",
   "name": "Temperature switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "temp_nc",
     "library": "",
     "letter": "B",
+    "class": "temperature_sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -88,6 +89,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "SensorNc"
   }
 }

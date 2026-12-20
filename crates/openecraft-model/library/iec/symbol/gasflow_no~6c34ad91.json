@@ -1,5 +1,5 @@
 {
-  "id": "19cb1ee884421780897cae533cddcaf3",
+  "id": "da2b724b43e6ef7a1c18d956a52c37f0",
   "name": "Gas flow switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "gasflow_no",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

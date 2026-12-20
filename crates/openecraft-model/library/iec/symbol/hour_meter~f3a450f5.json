@@ -1,5 +1,5 @@
 {
-  "id": "50b387d865742518bde4299425fd333f",
+  "id": "3bc6d6c0dfe71b0d4fa601e96e751243",
   "name": "Hour meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "hour_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "1f1dba9de1f6ac2010f8e3ec3073ad37",
+  "id": "1f8faba3d8d0020be3dc7ec39c7a82f9",
   "name": "Overload relay (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_ol",
     "library": "",
     "letter": "F",
+    "class": "overload_relay",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

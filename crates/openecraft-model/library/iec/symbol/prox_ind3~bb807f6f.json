@@ -1,5 +1,5 @@
 {
-  "id": "be994e3aaada1fa41feae19852f1cf51",
+  "id": "c7b5a837534820479261a721ca5a7a4e",
   "name": "Inductive sensor, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox_ind3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

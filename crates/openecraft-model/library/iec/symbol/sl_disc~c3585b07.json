@@ -1,5 +1,5 @@
 {
-  "id": "388915b404fb66cab82a2e318abd96c8",
+  "id": "283c24b9cd87be8a9f0dc6dcc5e67052",
   "name": "Switch-disconnector (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_disc",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

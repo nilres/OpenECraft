@@ -1,5 +1,5 @@
 {
-  "id": "612fc2909e2c26358c1b60e62730c8dd",
+  "id": "f651b93e6d89f0e9cc0579419ce7a818",
   "name": "Fuse disconnector with motor circuit breaker 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse_mcb2",
     "library": "",
     "letter": "Q",
+    "class": "motor_protection",
     "func": {
       "Main": {
         "mirror": false

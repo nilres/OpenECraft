@@ -1,5 +1,5 @@
 {
-  "id": "8785ed23a03be505bdf254e64d396c96",
+  "id": "ff02ec37ed612e46074895fcbc2a7791",
   "name": "Beacon, rotating",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "beacon",
     "library": "",
     "letter": "P",
+    "class": "signal_lamp",
     "func": {
       "Main": {
         "mirror": false

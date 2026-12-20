@@ -14,7 +14,7 @@ use std::sync::OnceLock;
 /// Every standard folder: its name, its order file and its symbol files (stem, text).
 type Folder = (&'static str, &'static str, &'static [(&'static str, &'static str)]);
 
-const FILES: &[Folder] = include!(concat!(env!("OUT_DIR"), "/symbols.rs"));
+pub(super) const FILES: &[Folder] = include!(concat!(env!("OUT_DIR"), "/symbols.rs"));
 
 /// The order of the shipped standards in [`super::library`]; a folder not named comes last.
 const STANDARDS: [&str; 3] = ["iec", "nfpa", "general"];
@@ -30,6 +30,7 @@ struct File {
 pub(super) struct Shipped {
     pub(super) defs: Vec<SymbolDef>,
     kinds: HashMap<&'static str, FnKind>,
+    classes: HashMap<&'static str, &'static str>,
     latching: HashSet<&'static str>,
 }
 
@@ -64,7 +65,7 @@ fn files() -> Vec<(&'static str, &'static str, &'static str)> {
 }
 
 fn load() -> Shipped {
-    let mut shipped = Shipped { defs: Vec::new(), kinds: HashMap::new(), latching: HashSet::new() };
+    let mut shipped = Shipped { defs: Vec::new(), kinds: HashMap::new(), classes: HashMap::new(), latching: HashSet::new() };
     for (folder, stem, text) in files() {
         let (standard, item) = read_file(text).unwrap_or_else(|e| panic!("library/{folder}/symbol/{stem}.json: {e}"));
         assert_eq!(standard, folder, "library/{folder}/symbol/{stem}.json names another standard");
@@ -72,6 +73,9 @@ fn load() -> Shipped {
         if let Some(kind) = item.function_kind {
             // A 4-pole main switch is written as a 3-pole one and told by its connection points.
             shipped.kinds.insert(def.key, kind.for_points(item.pins.iter().map(|pin| pin.label.as_str())));
+        }
+        if !item.class.is_empty() {
+            shipped.classes.insert(def.key, Box::leak(item.class.clone().into_boxed_str()));
         }
         if item.latching {
             shipped.latching.insert(def.key);
@@ -85,6 +89,11 @@ fn load() -> Shipped {
 /// Function kind of a shipped symbol (parts and function templates).
 pub fn iec_kind(key: &str) -> Option<FnKind> {
     get().kinds.get(key).copied()
+}
+
+/// The letter-code class a shipped symbol names (`letter_codes`).
+pub fn shipped_class(key: &str) -> Option<&'static str> {
+    get().classes.get(key).copied()
 }
 
 /// A shipped switch with a detent: it stays where it was put.

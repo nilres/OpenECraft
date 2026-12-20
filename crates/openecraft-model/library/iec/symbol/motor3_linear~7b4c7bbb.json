@@ -1,5 +1,5 @@
 {
-  "id": "fc7874d77481bb857ed7a631298586e2",
+  "id": "c6bcc43f6dc9d654548ac2a8fd0f5c31",
   "name": "Linear motor 3-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor3_linear",
     "library": "",
     "letter": "M",
+    "class": "linear_motor",
     "func": {
       "Main": {
         "mirror": false

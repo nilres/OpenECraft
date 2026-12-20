@@ -1,5 +1,5 @@
 {
-  "id": "a075289e4a1cfb5d7a4fa46db84402c5",
+  "id": "784c789b8d108c398f29bae84882d573",
   "name": "Photoelectric sensor, retro-reflective, 4-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_retro4",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "3da737c2843d56be81c8aabeb214cef1",
+  "id": "1408950a92c30c0d57338d94a9a1877f",
   "name": "Switch-disconnector 4-pole, rotary operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "swdisc4_turn",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

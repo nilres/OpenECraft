@@ -1,5 +1,5 @@
 {
-  "id": "25a0f66e72f49b2f5de8dcf8a20c8674",
+  "id": "cda077536f89c24faadb6afae8525c7a",
   "name": "Bridge rectifier block",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "bridge_rect",
     "library": "",
     "letter": "T",
+    "class": "rectifier",
     "func": {
       "Main": {
         "mirror": false
@@ -115,6 +116,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

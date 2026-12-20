@@ -1,5 +1,5 @@
 {
-  "id": "6a06e066a96bd7a1fcd170c46dca9b51",
+  "id": "33371de296714bd4a42eed55f3c73ed8",
   "name": "Push button with key NO, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pb_key_no_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

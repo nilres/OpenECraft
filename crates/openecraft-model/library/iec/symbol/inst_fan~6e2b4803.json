@@ -1,5 +1,5 @@
 {
-  "id": "92a295baae48fcf5c0067976010d983a",
+  "id": "5363c621a958baa204050f707152b92e",
   "name": "Fan",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_fan",
     "library": "",
     "letter": "M",
+    "class": "fan",
     "func": {
       "Main": {
         "mirror": false

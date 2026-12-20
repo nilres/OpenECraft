@@ -103,6 +103,7 @@
       }
     ],
     "bridges": [],
-    "category": "process"
+    "category": "process",
+    "function_kind": "FluidComponent"
   }
 }

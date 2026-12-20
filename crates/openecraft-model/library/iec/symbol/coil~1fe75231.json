@@ -1,5 +1,5 @@
 {
-  "id": "7429c2b98b8f1e379925c0e0423ed9de",
+  "id": "bab42e8c365a73e10d6f72bf2cb108a6",
   "name": "Relay / contactor coil",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true
@@ -59,6 +60,7 @@
       }
     ],
     "bridges": [],
-    "category": "coils"
+    "category": "coils",
+    "function_kind": "Coil"
   }
 }

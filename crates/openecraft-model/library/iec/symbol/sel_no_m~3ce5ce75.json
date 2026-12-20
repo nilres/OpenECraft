@@ -1,5 +1,5 @@
 {
-  "id": "4148dcd5b99873c98e7d7910489e4c8b",
+  "id": "2589a43de719e7d67e3e4158d2c2038e",
   "name": "Selector switch NO, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sel_no_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

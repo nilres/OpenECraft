@@ -1,5 +1,5 @@
 {
-  "id": "02f20bc4d97f04e6f7aaa9f32eed3f8e",
+  "id": "e901fa8f711d037561e3dbcc7110fca7",
   "name": "Inverter / charger",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inverter_charger",
     "library": "",
     "letter": "T",
+    "class": "converter",
     "func": {
       "Main": {
         "mirror": false
@@ -169,6 +170,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "PowerSupply"
   }
 }

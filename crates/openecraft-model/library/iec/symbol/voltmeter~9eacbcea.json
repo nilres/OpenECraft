@@ -1,5 +1,5 @@
 {
-  "id": "b5934170ecbd30d7079bf58c2a23395d",
+  "id": "59e45a30299eee2a90223251525fc1f5",
   "name": "Voltmeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "voltmeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false
@@ -62,6 +63,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Meter"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "880f03ee1215a31d1491e7cd7fa80afa",
+  "id": "0e2306ca9a410734d549109223e5c109",
   "name": "Battery (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_battery",
     "library": "",
     "letter": "G",
+    "class": "battery",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

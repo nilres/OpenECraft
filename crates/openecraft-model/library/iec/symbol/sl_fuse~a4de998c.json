@@ -1,5 +1,5 @@
 {
-  "id": "b9bd8171b6ec79ed5b05abc60364ff4e",
+  "id": "e326db2506cb2748bc7de740c2970e52",
   "name": "Fuse (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_fuse",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

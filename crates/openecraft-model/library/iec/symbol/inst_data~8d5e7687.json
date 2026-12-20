@@ -1,5 +1,5 @@
 {
-  "id": "a08b6d28d81651b2c807ac68129bc6e7",
+  "id": "e9a6f00d749d2a038265ac5acd4179c0",
   "name": "Data outlet",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_data",
     "library": "",
     "letter": "X",
+    "class": "signal_outlet",
     "func": {
       "Main": {
         "mirror": false

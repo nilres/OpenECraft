@@ -10,6 +10,7 @@
     "key": "nfpa_ps_no",
     "library": "",
     "letter": "B",
+    "class": "pressure_sensor",
     "func": {
       "Main": {
         "mirror": false

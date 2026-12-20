@@ -1,5 +1,5 @@
 {
-  "id": "992f2aaa361254422b53db4dbf6d255a",
+  "id": "b16009f901d10835a3294a2515c41ee2",
   "name": "Cam switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cam_nc",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

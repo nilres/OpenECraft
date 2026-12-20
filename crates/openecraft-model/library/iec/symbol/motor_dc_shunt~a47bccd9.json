@@ -1,5 +1,5 @@
 {
-  "id": "519e76cee17ac06c3772b3c70c526011",
+  "id": "f026ed31702a08672b391f5ff5aeda9b",
   "name": "Motor DC, shunt-wound",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "motor_dc_shunt",
     "library": "",
     "letter": "M",
+    "class": "motor",
     "func": {
       "Main": {
         "mirror": false

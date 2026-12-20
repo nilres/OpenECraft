@@ -1,5 +1,5 @@
 {
-  "id": "d71f7689f70397eca8079fc43e8fd138",
+  "id": "6ef26c9d23ea6ca7cd428c4e59d38ba3",
   "name": "Junction box with terminals three-phase",
   "format": 1,
   "kind": "symbol",
@@ -127,6 +127,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

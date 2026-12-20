@@ -1,5 +1,5 @@
 {
-  "id": "fbc95083e0cc40dd124b6964bd513a9c",
+  "id": "1488174dba7a55efa98161f645e5a610",
   "name": "Main contact 1-pole",
   "format": 1,
   "kind": "symbol",
@@ -73,6 +73,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "MainContact"
   }
 }

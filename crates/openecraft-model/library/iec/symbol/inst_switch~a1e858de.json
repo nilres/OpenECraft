@@ -1,5 +1,5 @@
 {
-  "id": "a4a3f36ae77db49625cb5d88f861b0a0",
+  "id": "576739530f18e4c39b277ca69a0065bd",
   "name": "Switch, 1-pole (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_switch",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -57,6 +58,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

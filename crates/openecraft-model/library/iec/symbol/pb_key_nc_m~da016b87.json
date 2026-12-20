@@ -1,5 +1,5 @@
 {
-  "id": "f23dcf2d76d9e2dd319020f0f00d7fd7",
+  "id": "f12680e5d31b28808eab858fbeda9cc1",
   "name": "Push button with key NC, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pb_key_nc_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

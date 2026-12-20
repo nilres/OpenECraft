@@ -1,5 +1,5 @@
 {
-  "id": "dd11b1e1fe145ff7d7af3067eac4ef36",
+  "id": "6673913430c92ecc9b037c5d1315672d",
   "name": "Switch-disconnector 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "swdisc3",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "388d13753895d95c25bffe5256360b81",
+  "id": "490b788039a0abfcfb2e9f33771805b9",
   "name": "Transformer (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_trafo",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

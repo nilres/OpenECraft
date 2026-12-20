@@ -1,5 +1,5 @@
 {
-  "id": "7c46eae16b01ba834c77697856637c82",
+  "id": "0b6d627c382ece96abc744331cb11149",
   "name": "Motor operator of a circuit breaker",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_motor_operator",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": true

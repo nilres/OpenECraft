@@ -1,5 +1,5 @@
 {
-  "id": "c29144d6f482ee7736e611a7520474e2",
+  "id": "7b54c198d617e0670fbd535bc7672a19",
   "name": "Blind switch (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_switch_blind",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

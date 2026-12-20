@@ -1,5 +1,5 @@
 {
-  "id": "a32ad164b04bae1966a502a3dea67f33",
+  "id": "62e3369eeba5e5a50b5aec299bdc6189",
   "name": "Triac",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "triac",
     "library": "",
     "letter": "Q",
+    "class": "semiconductor_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -94,6 +95,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

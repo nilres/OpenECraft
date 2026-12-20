@@ -1,5 +1,5 @@
 {
-  "id": "ce4dcbf060c7da65b28c204efa3b35d4",
+  "id": "2443b7e52a07396a9c3dc2e0d071c5fe",
   "name": "Distribution board",
   "format": 1,
   "kind": "symbol",
@@ -59,6 +59,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

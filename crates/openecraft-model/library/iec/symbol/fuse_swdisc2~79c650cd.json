@@ -1,5 +1,5 @@
 {
-  "id": "d9eff6643b5945cb5dff748afe9f2ca3",
+  "id": "cb8011c025524f86e5a92d23e4bf33bb",
   "name": "Fuse switch-disconnector 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse_swdisc2",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false

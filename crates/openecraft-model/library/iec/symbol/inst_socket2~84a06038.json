@@ -1,5 +1,5 @@
 {
-  "id": "3003e8b412b5128321bed1701dd94975",
+  "id": "fee03d46ccb3e2455e5a69b643f84fbe",
   "name": "Double socket outlet with PE",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket2",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false
@@ -106,6 +107,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

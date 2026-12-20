@@ -1,5 +1,5 @@
 {
-  "id": "e2702cec64f0679c51035ab33e96d232",
+  "id": "a2a9638659b4efdd6ac23fb930599efe",
   "name": "Watt-hour meter, slave with printer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_slave_print",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

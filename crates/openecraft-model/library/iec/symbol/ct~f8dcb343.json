@@ -1,5 +1,5 @@
 {
-  "id": "aa6e6428d3d1b82fef8f49603c3acbda",
+  "id": "33d0e32fb1e0a1e90b22820cd9958f9e",
   "name": "Current transformer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ct",
     "library": "",
     "letter": "T",
+    "class": "current_transformer",
     "func": {
       "Main": {
         "mirror": false
@@ -83,6 +84,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "CurrentTransformer"
   }
 }

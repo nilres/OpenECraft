@@ -1,5 +1,5 @@
 {
-  "id": "3ddf7b536d045d2c041c03968023a389",
+  "id": "83f8bf40bebd9b75bbcd680485bc3524",
   "name": "Motion detector",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_motion",
     "library": "",
     "letter": "B",
+    "class": "position_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -106,6 +107,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

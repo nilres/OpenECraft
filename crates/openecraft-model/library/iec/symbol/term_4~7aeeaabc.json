@@ -1,5 +1,5 @@
 {
-  "id": "fd31e7f3173d4511332ea3b664a5bf36",
+  "id": "e99ae2c31179fb625ea7e3c146716d0a",
   "name": "Terminal with four connection points",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "term_4",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": "Terminal",
     "domain": "Electrical",
     "default_label": "1",
@@ -120,6 +121,7 @@
       [2, 3],
       [0, 2]
     ],
-    "category": "terminals"
+    "category": "terminals",
+    "function_kind": "Terminal"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "b560878fa44d7194b036de6eb6c79868",
+  "id": "5d0ad6953596fc328335c7994f63d5ef",
   "name": "Earth electrode",
   "format": 1,
   "kind": "symbol",
@@ -57,6 +57,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Generic"
   }
 }

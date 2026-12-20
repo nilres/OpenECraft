@@ -10,6 +10,7 @@
     "key": "nfpa_fs_no",
     "library": "",
     "letter": "B",
+    "class": "level_sensor",
     "func": {
       "Main": {
         "mirror": false

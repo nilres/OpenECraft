@@ -1,5 +1,5 @@
 {
-  "id": "70ec03b30108356a446155f68be9edff",
+  "id": "bf042bea793da186b14af0d3b2aa1db9",
   "name": "Pull button NC, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pull_nc_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

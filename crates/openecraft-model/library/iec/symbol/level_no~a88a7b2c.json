@@ -1,5 +1,5 @@
 {
-  "id": "d15443d43871c9ab925a7b25b60b09ca",
+  "id": "c21b10236729129bfd115d20f8028a98",
   "name": "Float switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "level_no",
     "library": "",
     "letter": "B",
+    "class": "level_sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -75,6 +76,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "Sensor"
   }
 }

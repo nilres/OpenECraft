@@ -1,5 +1,5 @@
 {
-  "id": "78f81a85abd56ad127967e1dd719ec36",
+  "id": "65d8c05141931b1b23615c2e4be43eb6",
   "name": "Disconnector 4-pole, lockable",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "isol4_lock",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

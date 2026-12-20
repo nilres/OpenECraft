@@ -10,6 +10,7 @@
     "key": "nfpa_disc3",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false
@@ -161,6 +162,7 @@
       }
     ],
     "bridges": [],
-    "category": "nfpa"
+    "category": "nfpa",
+    "function_kind": "Disconnector3"
   }
 }

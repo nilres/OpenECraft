@@ -1,5 +1,5 @@
 {
-  "id": "a1391b91f101cbde2236ebbaccc4db47",
+  "id": "4cbb29d38f209b1c75bad17eb6ee14ab",
   "name": "Ammeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ammeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false
@@ -62,6 +63,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Meter"
   }
 }

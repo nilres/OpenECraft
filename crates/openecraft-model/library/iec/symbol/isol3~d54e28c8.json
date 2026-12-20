@@ -1,5 +1,5 @@
 {
-  "id": "583dd71712fd3d02016a280140fc7945",
+  "id": "8e9692f28a48c5c3f307e32f48f9e296",
   "name": "Disconnector 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "isol3",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

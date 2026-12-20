@@ -1,5 +1,5 @@
 {
-  "id": "9a71f5d808e41e5b8d13940c63ce47f1",
+  "id": "43afbd82677c813b814a879b61dc9a7c",
   "name": "Dimmer (installation)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_dimmer",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -75,6 +76,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

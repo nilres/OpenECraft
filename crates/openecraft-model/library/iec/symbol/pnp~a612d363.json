@@ -1,5 +1,5 @@
 {
-  "id": "152a60cef2f436245e8fd09cccbe605c",
+  "id": "77facd2d0c6f96414f0e07664e3c0d02",
   "name": "Transistor PNP",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "pnp",
     "library": "",
     "letter": "K",
+    "class": "semiconductor_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -97,6 +98,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

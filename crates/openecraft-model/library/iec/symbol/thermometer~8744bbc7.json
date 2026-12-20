@@ -1,5 +1,5 @@
 {
-  "id": "e20195c923e546f01f1b53b9b3613c6d",
+  "id": "79ab79a5c38cd1ff00ed7013a4bfbbc0",
   "name": "Thermometer / pyrometer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "thermometer",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

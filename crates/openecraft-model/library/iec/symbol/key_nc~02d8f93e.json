@@ -1,5 +1,5 @@
 {
-  "id": "b27e75991b025bf8ae4abb66a52a6f3c",
+  "id": "a015ebb9dfe342394bc20ac9933a3e21",
   "name": "Key switch NC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "key_nc",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

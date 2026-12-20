@@ -1,5 +1,5 @@
 {
-  "id": "f3358910e68ced1007c18b5b5976f2b2",
+  "id": "3b81df421245fe43e191c9bf569b1898",
   "name": "Intermediate switch, manually operated",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "co_inter",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -98,6 +99,7 @@
     ],
     "bridges": [],
     "category": "switches",
-    "function_kind": "Changeover"
+    "function_kind": "Changeover",
+    "latching": true
   }
 }

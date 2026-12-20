@@ -1,5 +1,5 @@
 {
-  "id": "5fa0a97c96f2354992772772bd8841db",
+  "id": "736d50c37bdad032db1639438b4838cd",
   "name": "Capacitive sensor, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox_cap3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "713e72974a4b47378d6eef8932323317",
+  "id": "c5ef3f933dcc7158a62928ecce97ea30",
   "name": "Key switch NO, latching",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "key_no_m",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

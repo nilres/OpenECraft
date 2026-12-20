@@ -1,5 +1,5 @@
 {
-  "id": "92c6fd460cc32997ce78746771863dc2",
+  "id": "dc0f42c2ac38bc569996978384bcda9a",
   "name": "Luminaire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "luminaire",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false
@@ -93,6 +94,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Signal"
   }
 }

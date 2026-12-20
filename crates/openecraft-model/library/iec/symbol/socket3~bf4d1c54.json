@@ -1,5 +1,5 @@
 {
-  "id": "b5f162e0a3265af1c04b93a1032d0f1b",
+  "id": "1f586b37830e3890ca5e28660fbffc11",
   "name": "Socket outlet three-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "socket3",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false
@@ -109,6 +110,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "SocketOutlet"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "2b91590c2b6909cf893ea7a40c3344bd",
+  "id": "2b9f04d4ebfbf9d347d5bab2198f85ca",
   "name": "Temperature controller",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "temp_controller",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": false

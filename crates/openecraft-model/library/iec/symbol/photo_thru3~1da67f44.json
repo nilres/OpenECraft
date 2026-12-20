@@ -1,5 +1,5 @@
 {
-  "id": "966e2078559468fdaef2844e2be166eb",
+  "id": "98e1f8bc9bb8eb30f163da291a0b3a89",
   "name": "Through-beam sensor, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_thru3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

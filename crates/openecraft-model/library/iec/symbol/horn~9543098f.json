@@ -1,5 +1,5 @@
 {
-  "id": "bdaa840e714a65ef98d8f1eb2836a13e",
+  "id": "e3696320a436473fde052f751e54c97a",
   "name": "Horn / buzzer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "horn",
     "library": "",
     "letter": "P",
+    "class": "acoustic_signal",
     "func": {
       "Main": {
         "mirror": false
@@ -80,6 +81,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Signal"
   }
 }

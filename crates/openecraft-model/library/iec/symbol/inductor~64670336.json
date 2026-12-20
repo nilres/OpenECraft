@@ -1,5 +1,5 @@
 {
-  "id": "8a985d04acbfaf74e989bd0b0c1192ee",
+  "id": "b09c21c10a9981794fe52b1fa8019b7f",
   "name": "Inductor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inductor",
     "library": "",
     "letter": "R",
+    "class": "inductor",
     "func": {
       "Main": {
         "mirror": false
@@ -131,6 +132,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

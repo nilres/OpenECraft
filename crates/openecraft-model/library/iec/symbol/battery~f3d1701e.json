@@ -1,5 +1,5 @@
 {
-  "id": "412ac3f85ba0fe001753211e3daed530",
+  "id": "6d412ddc9770c4f017eb182f49eba7dc",
   "name": "Battery",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "battery",
     "library": "",
     "letter": "G",
+    "class": "battery",
     "func": {
       "Main": {
         "mirror": false
@@ -69,6 +70,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Battery"
   }
 }

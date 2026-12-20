@@ -1,5 +1,5 @@
 {
-  "id": "4915866afb3e45b17e42e4c807940ab1",
+  "id": "12448e31ea9591ec0be4038c971e7a37",
   "name": "Window or door contact",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_contact",
     "library": "",
     "letter": "B",
+    "class": "position_switch",
     "func": {
       "Main": {
         "mirror": false

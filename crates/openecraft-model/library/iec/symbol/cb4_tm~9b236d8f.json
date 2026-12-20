@@ -1,5 +1,5 @@
 {
-  "id": "9f6a6f1807b1e7ab0ec484882a8bfe5c",
+  "id": "69830f33e125ca41998942c4eb31908d",
   "name": "Circuit breaker 4-pole, thermal-magnetic",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb4_tm",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": false

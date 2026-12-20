@@ -237,6 +237,7 @@
       }
     ],
     "bridges": [],
-    "category": "fluid"
+    "category": "fluid",
+    "function_kind": "DirectionalValve"
   }
 }

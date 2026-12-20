@@ -1,5 +1,5 @@
 {
-  "id": "f36e125fdeb8b205d053496fbf4edfa6",
+  "id": "b866848d3e84934cf955fe59cdbe4ea8",
   "name": "Recessed light",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_downlight",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false

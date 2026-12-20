@@ -1,5 +1,5 @@
 {
-  "id": "66906836e38511224430c3b85f4b81b3",
+  "id": "18cad28b070552839693d4f661d6cd15",
   "name": "N terminal",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "term_n",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": "Terminal",
     "domain": "Electrical",
     "default_label": "N",
@@ -75,6 +76,7 @@
     "bridges": [
       [0, 1]
     ],
-    "category": "terminals"
+    "category": "terminals",
+    "function_kind": "Terminal"
   }
 }

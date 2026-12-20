@@ -1,5 +1,5 @@
 {
-  "id": "6090a4f7db74e3e8a1ad9f2efd084df1",
+  "id": "dfdb012ec879ed38b7531ffa68532f03",
   "name": "Overload aux contact NC",
   "format": 1,
   "kind": "symbol",
@@ -92,6 +92,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "Nc"
   }
 }

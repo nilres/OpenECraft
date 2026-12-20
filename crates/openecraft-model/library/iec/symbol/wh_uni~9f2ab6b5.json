@@ -1,5 +1,5 @@
 {
-  "id": "900d02ee057274d467fb15a8c38ef8f7",
+  "id": "50b892a7546a165fb99e3113486a86ce",
   "name": "Watt-hour meter, one direction",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_uni",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

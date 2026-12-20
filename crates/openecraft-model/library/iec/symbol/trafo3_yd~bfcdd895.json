@@ -1,5 +1,5 @@
 {
-  "id": "04ef6b10af75d2cf5f8175c381a06924",
+  "id": "dc8729ad96b30154139fbc1f1c64a5dd",
   "name": "Transformer 3-phase, star / delta",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "trafo3_yd",
     "library": "",
     "letter": "T",
+    "class": "transformer",
     "func": {
       "Main": {
         "mirror": false

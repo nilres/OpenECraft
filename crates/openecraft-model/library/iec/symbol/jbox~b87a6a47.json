@@ -1,5 +1,5 @@
 {
-  "id": "8b418e54ce644c7d9dc295923c7df4c7",
+  "id": "e3ffba761a40d32f142eea93b6b122be",
   "name": "Junction box with terminals",
   "format": 1,
   "kind": "symbol",
@@ -91,6 +91,7 @@
       }
     ],
     "bridges": [],
-    "category": "installation"
+    "category": "installation",
+    "function_kind": "Generic"
   }
 }

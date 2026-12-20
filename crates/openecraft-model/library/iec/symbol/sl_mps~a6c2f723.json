@@ -1,5 +1,5 @@
 {
-  "id": "79f97bfcb45f94e5452e0b945d4217e9",
+  "id": "e4e15a219fd602694f54166eceee1758",
   "name": "Motor protection switch (single-line)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "sl_mps",
     "library": "",
     "letter": "Q",
+    "class": "motor_protection",
     "func": "Overview",
     "domain": "Electrical",
     "single_line": true,

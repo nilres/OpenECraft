@@ -1,5 +1,5 @@
 {
-  "id": "e9e035016ee3e3f2f3cceff3be2dddc5",
+  "id": "c80ddbb12a31bd5e24bd9c7103faac54",
   "name": "CEE socket outlet, three-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_socket_cee",
     "library": "",
     "letter": "X",
+    "class": "plug",
     "func": {
       "Main": {
         "mirror": false

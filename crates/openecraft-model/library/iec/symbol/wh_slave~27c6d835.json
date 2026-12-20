@@ -1,5 +1,5 @@
 {
-  "id": "790defbf9fc6abf314b6942ea0e50770",
+  "id": "6f383c9f880ffeb4c37d3823702d581b",
   "name": "Watt-hour meter, slave (repeater)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wh_slave",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

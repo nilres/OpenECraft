@@ -1,5 +1,5 @@
 {
-  "id": "3da46fa0f9e3b122a1b5eb690800a624",
+  "id": "9e8015e9d36fda7ae7c1024a279a44cc",
   "name": "Relay coil with suppressor diode",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "coil_suppressor",
     "library": "",
     "letter": "K",
+    "class": "relay",
     "func": {
       "Main": {
         "mirror": true

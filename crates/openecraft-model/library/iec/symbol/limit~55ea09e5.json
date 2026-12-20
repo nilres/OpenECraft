@@ -1,5 +1,5 @@
 {
-  "id": "082b2305b9516b5fa1c1e1f6a005ba87",
+  "id": "88d648013e9a47dba69217553f5f0f41",
   "name": "Position switch NO",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "limit",
     "library": "",
     "letter": "B",
+    "class": "position_switch",
     "func": {
       "Main": {
         "mirror": false
@@ -72,6 +73,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "Sensor"
   }
 }

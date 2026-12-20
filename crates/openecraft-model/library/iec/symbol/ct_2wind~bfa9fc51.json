@@ -1,5 +1,5 @@
 {
-  "id": "63ee654d638f2eddcf45a392c42b3a79",
+  "id": "e48c0a2210e80b9d40ef7cc2879cc318",
   "name": "Current transformer, 2 secondary windings",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ct_2wind",
     "library": "",
     "letter": "T",
+    "class": "current_transformer",
     "func": {
       "Main": {
         "mirror": false

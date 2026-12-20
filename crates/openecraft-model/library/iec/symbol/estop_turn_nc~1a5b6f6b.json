@@ -1,5 +1,5 @@
 {
-  "id": "c44c0ae25a5f5c0a104269a192f59596",
+  "id": "2d9a61fa8b129d0bebd4d99310d785be",
   "name": "Emergency stop NC, turn to reset",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "estop_turn_nc",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

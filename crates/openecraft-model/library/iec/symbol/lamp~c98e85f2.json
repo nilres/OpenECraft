@@ -1,5 +1,5 @@
 {
-  "id": "2c59bca2697cb5c0cdbc49ae76911d2f",
+  "id": "4db0cfb34f03051c85d34d1f212c392e",
   "name": "Indicator lamp",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "lamp",
     "library": "",
     "letter": "P",
+    "class": "signal_lamp",
     "func": {
       "Main": {
         "mirror": false
@@ -68,6 +69,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Signal"
   }
 }

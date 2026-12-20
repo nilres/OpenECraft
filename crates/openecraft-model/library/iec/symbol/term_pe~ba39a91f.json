@@ -1,5 +1,5 @@
 {
-  "id": "6f50e07109772690da433f922cbba063",
+  "id": "1c9bebd96d8f6343b68fe636920c86f1",
   "name": "PE terminal",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "term_pe",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": "Terminal",
     "domain": "Electrical",
     "default_label": "PE",
@@ -82,6 +83,7 @@
     "bridges": [
       [0, 1]
     ],
-    "category": "terminals"
+    "category": "terminals",
+    "function_kind": "Terminal"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "id": "975633c7ad9912a7d3c640561e4e3b84",
+  "id": "692b856f594c645541d3eac0ab37e133",
   "name": "Wavemeter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "wavemeter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

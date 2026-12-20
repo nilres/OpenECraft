@@ -1,5 +1,5 @@
 {
-  "id": "65e75e8b51c1d243f945f4abcae1775e",
+  "id": "b5ca1d6c9a63169baebffad238782b10",
   "name": "Motor protection switch 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "mcb2",
     "library": "",
     "letter": "Q",
+    "class": "motor_protection",
     "func": {
       "Main": {
         "mirror": false

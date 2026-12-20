@@ -1,5 +1,5 @@
 {
-  "id": "b5fc7b978e0492e6daf2e49b221ac287",
+  "id": "afae3555924bcfc8e5258a72e642284a",
   "name": "NC contact",
   "format": 1,
   "kind": "symbol",
@@ -59,6 +59,7 @@
       }
     ],
     "bridges": [],
-    "category": "contacts"
+    "category": "contacts",
+    "function_kind": "Nc"
   }
 }

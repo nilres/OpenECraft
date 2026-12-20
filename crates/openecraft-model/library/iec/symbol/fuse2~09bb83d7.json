@@ -1,5 +1,5 @@
 {
-  "id": "fc76b6874bf0e12cc578da2cd7ac825c",
+  "id": "5e3a41cb6904147980d25f893c1af3e9",
   "name": "Fuse 2-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse2",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false

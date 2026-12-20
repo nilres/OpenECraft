@@ -1,5 +1,5 @@
 {
-  "id": "9968b361231ef27003b9802a8815c73e",
+  "id": "0f7cd3b0a792f2b8843f89de898f89a5",
   "name": "Circuit breaker 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "cb3",
     "library": "",
     "letter": "Q",
+    "class": "circuit_breaker",
     "func": {
       "Main": {
         "mirror": false
@@ -181,6 +182,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Breaker3"
   }
 }

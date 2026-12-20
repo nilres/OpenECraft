@@ -1,5 +1,5 @@
 {
-  "id": "3252d82974b288bd9fb12013412b6ab0",
+  "id": "e99a8ffed6e33f95268e8e3a4be872b5",
   "name": "Inductive sensor, 2-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "prox_ind2",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false

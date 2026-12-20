@@ -1,5 +1,5 @@
 {
-  "id": "b251c440920bc2b3aff40e5f4c470624",
+  "id": "4cfeed12bdba3d6373809f7cdbc9b890",
   "name": "Fuse",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false
@@ -52,6 +53,7 @@
       }
     ],
     "bridges": [],
-    "category": "protection"
+    "category": "protection",
+    "function_kind": "Fuse"
   }
 }

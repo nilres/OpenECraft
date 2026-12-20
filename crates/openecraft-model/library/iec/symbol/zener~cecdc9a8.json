@@ -1,5 +1,5 @@
 {
-  "id": "03b6021cd9093515859130b0fd6ae5df",
+  "id": "c300912ad14999007531087dacff3a68",
   "name": "Zener diode",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "zener",
     "library": "",
     "letter": "R",
+    "class": "diode",
     "func": {
       "Main": {
         "mirror": false
@@ -79,6 +80,7 @@
       }
     ],
     "bridges": [],
-    "category": "semiconductors"
+    "category": "semiconductors",
+    "function_kind": "Generic"
   }
 }

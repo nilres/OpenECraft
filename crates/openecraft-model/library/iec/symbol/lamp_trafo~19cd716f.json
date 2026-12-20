@@ -1,5 +1,5 @@
 {
-  "id": "4de0ea8b20df1b778bcbb5e56a8dd668",
+  "id": "22291cc25e5fc89e10d4d1999c036c9b",
   "name": "Indicator lamp with transformer",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "lamp_trafo",
     "library": "",
     "letter": "P",
+    "class": "signal_lamp",
     "func": {
       "Main": {
         "mirror": false

@@ -73,6 +73,7 @@
       }
     ],
     "bridges": [],
-    "category": "fluid"
+    "category": "fluid",
+    "function_kind": "FluidComponent"
   }
 }

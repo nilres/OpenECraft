@@ -1,5 +1,5 @@
 {
-  "id": "cf8215c36eb0e49a87aec0d001f7e685",
+  "id": "217b6b0c17f7a0144d5093ac1d1efbf5",
   "name": "Device connection outlet",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_connection",
     "library": "",
     "letter": "X",
+    "class": "terminal",
     "func": {
       "Main": {
         "mirror": false

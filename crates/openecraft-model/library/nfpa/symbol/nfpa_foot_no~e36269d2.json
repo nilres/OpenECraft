@@ -10,6 +10,7 @@
     "key": "nfpa_foot_no",
     "library": "",
     "letter": "S",
+    "class": "manual_switch",
     "func": {
       "Main": {
         "mirror": false

@@ -10,6 +10,7 @@
     "key": "nfpa_flow_no",
     "library": "",
     "letter": "B",
+    "class": "flow_sensor",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "f32b2aee3419ac69215de3eee82257c7",
+  "id": "5fe31b9c869c5c06de77c9c9b022dc79",
   "name": "Spotlight",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_spot",
     "library": "",
     "letter": "E",
+    "class": "luminaire",
     "func": {
       "Main": {
         "mirror": false

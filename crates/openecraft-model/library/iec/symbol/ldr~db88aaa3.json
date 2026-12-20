@@ -1,5 +1,5 @@
 {
-  "id": "52fbe02d627036f6bcc5cabe00ac6872",
+  "id": "da15c4d026930420a4f971a9f1f2d278",
   "name": "Photoresistor (LDR)",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ldr",
     "library": "",
     "letter": "R",
+    "class": "resistor",
     "func": {
       "Main": {
         "mirror": false
@@ -95,6 +96,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

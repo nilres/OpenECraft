@@ -1,5 +1,5 @@
 {
-  "id": "5b8281e68e358cf8e89cf9df1a183e72",
+  "id": "20382383650a6c2a450bdb2decc7dd46",
   "name": "Indicator lamp, flashing",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "lamp_flash",
     "library": "",
     "letter": "P",
+    "class": "signal_lamp",
     "func": {
       "Main": {
         "mirror": false

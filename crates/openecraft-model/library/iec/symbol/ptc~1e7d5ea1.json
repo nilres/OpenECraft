@@ -1,5 +1,5 @@
 {
-  "id": "87478b66efef977bddde88262f180b55",
+  "id": "b9de7025d85022424d22359cb6e31d69",
   "name": "Thermistor PTC",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "ptc",
     "library": "",
     "letter": "B",
+    "class": "temperature_sensor",
     "func": {
       "Main": {
         "mirror": false
@@ -81,6 +82,7 @@
       }
     ],
     "bridges": [],
-    "category": "switches"
+    "category": "switches",
+    "function_kind": "Thermistor"
   }
 }

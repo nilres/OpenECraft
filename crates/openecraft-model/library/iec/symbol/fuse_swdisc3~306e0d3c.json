@@ -1,5 +1,5 @@
 {
-  "id": "3eda2b8743332406b2e5a04f66e3f5b4",
+  "id": "b93fc429909614b4518dcb00b8487dcd",
   "name": "Fuse switch-disconnector 3-pole",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "fuse_swdisc3",
     "library": "",
     "letter": "F",
+    "class": "fuse",
     "func": {
       "Main": {
         "mirror": false

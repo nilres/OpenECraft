@@ -1,5 +1,5 @@
 {
-  "id": "a704fc1b2004126886899e17d42df48d",
+  "id": "ce9dc5c25116437790ab20edf72a5536",
   "name": "Salinity meter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "salinity_meter",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false

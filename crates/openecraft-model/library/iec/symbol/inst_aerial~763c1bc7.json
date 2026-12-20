@@ -1,5 +1,5 @@
 {
-  "id": "f49f7e03f281ee53c1fde8dac9e7f17f",
+  "id": "c432f418ffb565955e1b5012b0484006",
   "name": "Antenna outlet",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "inst_aerial",
     "library": "",
     "letter": "X",
+    "class": "signal_outlet",
     "func": {
       "Main": {
         "mirror": false

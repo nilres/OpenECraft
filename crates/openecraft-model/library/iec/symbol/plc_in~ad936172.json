@@ -1,5 +1,5 @@
 {
-  "id": "dedabef5a3f970ffa0d8af6f75a12a52",
+  "id": "925e0d2a5fd835c3eb3a6d35081ade2f",
   "name": "PLC digital input",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plc_in",
     "library": "",
     "letter": "A",
+    "class": "plc",
     "func": "Plc",
     "domain": "Electrical",
     "plc_point": "digital_input",
@@ -72,6 +73,7 @@
       }
     ],
     "bridges": [],
-    "category": "plc"
+    "category": "plc",
+    "function_kind": "PlcInput"
   }
 }

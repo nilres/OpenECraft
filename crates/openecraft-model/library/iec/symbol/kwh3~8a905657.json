@@ -1,5 +1,5 @@
 {
-  "id": "05676cf90fb285940ebaeac3cfd145fe",
+  "id": "a50200920e4e43893062e5e4425dd076",
   "name": "Energy meter 3-phase",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "kwh3",
     "library": "",
     "letter": "P",
+    "class": "meter",
     "func": {
       "Main": {
         "mirror": false
@@ -133,6 +134,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "Meter"
   }
 }

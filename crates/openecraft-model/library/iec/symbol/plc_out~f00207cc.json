@@ -1,5 +1,5 @@
 {
-  "id": "85436fc89c1fb00be4e8e7970c5fb0a4",
+  "id": "662940dc1abfb0b589c01e272a067e5d",
   "name": "PLC digital output",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "plc_out",
     "library": "",
     "letter": "A",
+    "class": "plc",
     "func": "Plc",
     "domain": "Electrical",
     "plc_point": "digital_output",
@@ -72,6 +73,7 @@
       }
     ],
     "bridges": [],
-    "category": "plc"
+    "category": "plc",
+    "function_kind": "PlcOutput"
   }
 }

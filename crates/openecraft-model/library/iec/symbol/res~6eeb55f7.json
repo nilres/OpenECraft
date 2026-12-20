@@ -1,5 +1,5 @@
 {
-  "id": "31878d0374b60191c10523a04bf3ec17",
+  "id": "7b41fad208c6b0fc0124479452f11d0e",
   "name": "Resistor",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "res",
     "library": "",
     "letter": "R",
+    "class": "resistor",
     "func": {
       "Main": {
         "mirror": false
@@ -59,6 +60,7 @@
       }
     ],
     "bridges": [],
-    "category": "passive"
+    "category": "passive",
+    "function_kind": "Generic"
   }
 }

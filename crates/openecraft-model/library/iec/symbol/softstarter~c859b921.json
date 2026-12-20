@@ -1,5 +1,5 @@
 {
-  "id": "9d184b1b8bc9965c33ab2ecf2ca396e0",
+  "id": "cb845703506d101822300bffd3fef762",
   "name": "Soft starter",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "softstarter",
     "library": "",
     "letter": "Q",
+    "class": "soft_starter",
     "func": {
       "Main": {
         "mirror": false
@@ -115,6 +116,7 @@
       }
     ],
     "bridges": [],
-    "category": "loads"
+    "category": "loads",
+    "function_kind": "SoftStarter"
   }
 }

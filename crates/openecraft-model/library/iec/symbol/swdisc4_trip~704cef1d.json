@@ -1,5 +1,5 @@
 {
-  "id": "cf9a1488a8315acba73bd2cc4815cb4b",
+  "id": "c17080567369e875f2c2ec4e6c6021ab",
   "name": "Switch-disconnector 4-pole, automatic tripping",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "swdisc4_trip",
     "library": "",
     "letter": "Q",
+    "class": "disconnector",
     "func": {
       "Main": {
         "mirror": false

@@ -1,5 +1,5 @@
 {
-  "id": "e6da8844d1af342c0649a31556ba974e",
+  "id": "4375995411a0564eb4c9bd725a4aaa30",
   "name": "Through-beam receiver, 3-wire",
   "format": 1,
   "kind": "symbol",
@@ -10,6 +10,7 @@
     "key": "photo_rx3",
     "library": "",
     "letter": "B",
+    "class": "sensor",
     "func": {
       "Main": {
         "mirror": false
