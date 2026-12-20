@@ -25,8 +25,11 @@ between connection points (TAG:PIN, e.g. -K1:A1), check to find errors and repor
 tags follow IEC 81346 (-K1 contactor, -S1 switch, -X1 terminal strip). Cables: add_cable_definition draws a line \
 across wires, which become cores of the cable it names (created when new); apply_cable_part takes type and cores \
 from a cable part, set_cable sets length and description. Parts come from the project, the built-in catalog or the \
-parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). batch \
-runs many commands as one change: one undo step, checked once at the end."
+parts server (parts_search, parts_get; without a server they search the project and the built-in catalog). For any \
+multi-step edit, loop, bulk update (tens or hundreds of items), or read-then-branch workflow, prefer run_code: write \
+one short synchronous JavaScript program calling oec.<command>(args) (no await) so project data stays in the engine, \
+commits as one undo step, and can be previewed with dry_run: true; describe_tool shows each tool's tsSignature. Use \
+single tool calls for simple one-off actions or external connectors, and batch only for static step lists without logic."
     };
 }
 

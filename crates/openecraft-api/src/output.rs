@@ -272,9 +272,9 @@ pub const BATCH: Hosted = Hosted {
 
 pub const RUN_CODE: Hosted = Hosted {
     name: "run_code",
-    help: tr_const!("Runs a sandboxed JavaScript program against the typed command API (oec.<command>(args)) as one batch and one undo step; with dry_run true, previews the structured diff without applying changes. Every command called inside is checked against the caller's rights and tool allowlist"),
+    help: tr_const!("Preferred tool for AI agents running multi-step edits, loops, bulk updates or read-then-decide logic: executes one synchronous JavaScript program (no await) calling oec.<command>(args) on the command registry as a single batch and one undo step, keeping project data inside the engine. Use dry_run: true to preview the structured diff without applying. Every call is checked against the caller's rights and tool allowlist"),
     params: &[
-        param("code", Kind::Str, tr_const!("JavaScript program calling oec.<command>(args)")),
+        param("code", Kind::Str, tr_const!("Synchronous JavaScript program calling oec.<command>(args); the final expression is returned as JSON")),
         optional("dry_run", Kind::Bool, tr_const!("Preview changes as a structured diff without applying them (default: false)")),
     ],
     effect: Effect::Change,

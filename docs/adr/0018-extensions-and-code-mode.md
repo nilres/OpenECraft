@@ -45,9 +45,12 @@ per-command rights checks.
   `Mode::Ask`, plus anti-reentrancy (`run_code`, `batch`, `run_script`, `undo`, `redo` and meta-tools are forbidden
   inside code). Mutating calls run inside one `DynamicBatch` (1 undo step, 1 recompute, full rollback on error or
   refusal). `dry_run: true` computes a structured diff via `compare::changes::changes` and rolls back cleanly.
-- **Role of `batch` and `run_script`.** `run_script` stays as the headless multi-project runner on disk (orthogonal to
-  single-project `run_code`). `batch` stays for MCP clients without code generation and existing workflows; it is not
-  expanded further and may be deprecated once `run_code` adoption is proven.
+- **Role of `run_code`, single-tool MCP, `batch` and `run_script`.**
+  - `run_code` is the primary path for AI agents working side-by-side on a project (multi-step edits, loops, bulk
+    changes and read-then-branch workflows without passing project data through the model).
+  - Single-tool MCP (`tools/call`) stays for external connectors, integrations and simple one-off actions.
+  - `run_script` stays as the headless multi-project runner on disk (orthogonal to single-project `run_code`).
+  - `batch` stays for external connectors or non-code MCP clients sending static step lists; it is not expanded further.
 
 ## Consequences
 
