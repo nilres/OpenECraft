@@ -1836,6 +1836,16 @@ pub fn inherited(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     CHAIN[1..].iter().find_map(|l| provide(*l, prj, obj, d, key))
 }
 
+/// The object's own value kept at a level its definition no longer allows (roadmap 2.14): it
+/// stays in the file but does not apply. `None` where there is none or where it applies.
+pub fn unapplied(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let d = def(prj, key)?;
+    if d.setting || d.field || d.read_only || d.class == ObjectClass::Part || d.allows(OverrideLevel::Object) {
+        return None;
+    }
+    stored(prj, obj, key).map(|v| v.into_owned())
+}
+
 /// The id rows of an existing object are written under; a device without a place yet
 /// gets one (its entry in `devices` keeps it). `None`: the object does not exist.
 fn row_object(prj: &mut Project, obj: &Object) -> Option<rows::ObjectId> {

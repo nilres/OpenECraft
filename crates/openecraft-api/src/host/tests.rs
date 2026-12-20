@@ -228,7 +228,7 @@ fn a_value_at_a_level_the_definition_no_longer_allows_stops_applying_until_it_is
     run(&mut prj, "set_properties", json!({ "object": "device:-M1", "values": { "user.zone": "Z" } })).unwrap();
     let m1 = row(&mut prj, "-M1");
     assert_eq!((&m1["value"], &m1["origin"], &m1["inherited"]), (&json!("Z"), &json!("set"), &json!("B")));
-    assert_eq!(m1["levels"], json!(["project", "function", "object"]));
+    assert_eq!((&m1["levels"], &m1["unapplied"]), (&json!(["project", "function", "object"]), &Value::Null));
     // Narrowed to the object, the project value is kept in the file but no longer applies.
     define(&mut prj, "object");
     let (m1, m2) = (row(&mut prj, "-M1"), row(&mut prj, "-M2"));
@@ -238,6 +238,7 @@ fn a_value_at_a_level_the_definition_no_longer_allows_stops_applying_until_it_is
     define(&mut prj, "project");
     let m1 = row(&mut prj, "-M1");
     assert_eq!((&m1["value"], &m1["origin"], &m1["overridden"]), (&json!("B"), &json!("project"), &json!(false)));
+    assert_eq!(m1["unapplied"], "Z", "the kept own value is reported");
     // Every level allowed again: both values apply as before, nothing was lost.
     define(&mut prj, "project,function,object");
     assert_eq!(row(&mut prj, "-M1")["value"], "Z");
