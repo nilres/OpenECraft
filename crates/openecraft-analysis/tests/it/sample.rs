@@ -244,6 +244,17 @@ fn every_accepted_message_of_the_examples_is_still_reported() {
 /// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks, a plug-in and a wire jumper
 /// and a plug coupled to its counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
 #[test]
+fn the_free_clamps_of_a_terminal_on_a_jumper_are_listed_only_where_a_scheme_asks() {
+    let open = |an: &Analysis| -> Vec<String> { an.issues.iter().map(|i| i.message()).filter(|m| m.starts_with("Open connection point -X1:")).collect() };
+    let (mut prj, an) = checked("connector_handling");
+    assert!(open(&an).is_empty(), "{:?}", open(&an));
+    prj.check_settings.set_enabled("jumpered_open_points", true);
+    let an = openecraft_analysis::checked_analysis(&prj);
+    assert_eq!(open(&an), ["Open connection point -X1:2 (/5.4)", "Open connection point -X1:2- (/5.5)"]);
+    assert!(an.issues.iter().filter(|i| i.message().starts_with("Open connection point")).all(|i| i.code().starts_with("jumpered_open_points")));
+}
+
+#[test]
 fn a_strip_of_three_level_blocks_jumpers_and_a_coupled_plug_are_stored_and_reloaded() {
     use openecraft_core::strips::{chains, level_problems, link_problems, strip_layout, ElementKind};
     let (prj, an) = checked("connector_handling");
