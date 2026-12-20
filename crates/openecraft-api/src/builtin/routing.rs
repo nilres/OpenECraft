@@ -762,12 +762,11 @@ fn add_shield(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             Some(e) => ShieldExtent::from_key(e).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown shield extent: {}", e)))?,
         };
         let mut cores = Vec::new();
-        for name in a.str("cores").unwrap_or_default().split_whitespace() {
+        // Only a group shield names its cores.
+        let names = if extent == ShieldExtent::Group { a.str("cores").unwrap_or_default() } else { "" };
+        for name in names.split_whitespace() {
             let id = prj.new_id();
             cores.push(prj.cables[index].core_row_mut(name, || id).ok_or_else(|| no_core(name, tag))?.id);
-        }
-        if extent != ShieldExtent::Group {
-            cores.clear();
         }
         let id = prj.new_id();
         let name = a.str("name").map(str::trim).unwrap_or_default().to_string();

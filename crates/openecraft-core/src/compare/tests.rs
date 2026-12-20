@@ -339,3 +339,25 @@ fn the_baselines_of_an_older_file_become_revisions() {
     assert_eq!(crate::revision::next_name(&back), "B");
     assert!(!back.to_json().contains("\"baselines\""));
 }
+
+#[test]
+fn a_cable_taken_with_its_page_carries_the_connection_of_its_renumbered_symbols() {
+    use crate::model::connection::ConnectionKey;
+    use crate::model::{Cable, SymbolInst};
+    let mut cur = Project::default();
+    let used = cur.pages[0].id;
+    let mut other = Project::default();
+    // Symbols whose ids the current project uses or will give.
+    let mut page = Page::new(used + 500, "2", "", crate::model::PageKind::Schematic);
+    for id in [used, used + 501] {
+        page.symbols.push(SymbolInst { id, tag: "-K1".into(), ..Default::default() });
+    }
+    other.pages.push(page);
+    let mut cable = Cable { id: used + 502, tag: "-W1".into(), cores: "1 2".into(), ..Default::default() };
+    cable.core_row_mut("1", || used + 503).unwrap().connection = Some(ConnectionKey::new((used, 0), (used + 501, 1)));
+    other.cables.push(cable);
+    take_all(&mut cur, &other, &[Item::Cable(used + 502), Item::Page(used + 500)]);
+    let ids: Vec<u64> = cur.pages[1].symbols.iter().map(|s| s.id).collect();
+    assert_ne!(ids[0], used);
+    assert_eq!(cur.cable("-W1").and_then(|c| c.core_row("1")).and_then(|r| r.connection), Some(ConnectionKey::new((ids[0], 0), (ids[1], 1))));
+}

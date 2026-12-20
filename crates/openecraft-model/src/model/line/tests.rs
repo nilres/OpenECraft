@@ -49,3 +49,21 @@ fn rows_and_shields_survive_a_round_trip() {
     assert_eq!(serde_json::from_str::<Cable>(&text).unwrap(), c);
     assert!(!serde_json::to_string(&cable()).unwrap().contains("core_rows"));
 }
+
+#[test]
+fn renewed_ids_keep_group_shields_and_a_core_whose_end_has_no_new_id_is_freed() {
+    let mut c = cable();
+    c.core_row_mut("BN", || 9).unwrap().connection = "5:0-6:1".parse().ok();
+    c.core_row_mut("BK", || 10).unwrap().connection = "5:1-7:0".parse().ok();
+    c.shields.push(Shield { id: 11, extent: ShieldExtent::Group, cores: vec![9, 10], ..Default::default() });
+    let mut next = 100;
+    c.renew_ids(|id| id != 10, || {
+        next += 1;
+        next
+    });
+    assert_eq!((c.core_rows[0].id, c.core_rows[1].id, c.shields[0].id, c.shields[0].cores.clone()), (101, 10, 102, vec![101, 10]));
+    assert_eq!(c.row_ids().collect::<Vec<_>>(), [101, 10, 102]);
+    c.remap_connections(|id| [(5, 50), (6, 60)].into_iter().find(|(old, _)| *old == id).map(|(_, new)| new));
+    assert_eq!(c.core_rows[0].connection, "50:0-60:1".parse::<ConnectionKey>().ok());
+    assert_eq!(c.core_rows[1].connection, None, "symbol 7 has no new id");
+}

@@ -812,7 +812,6 @@ pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     v
 }
 
-/// Potential definitions and the colours / cross-sections of the connections.
 /// The core rows and shields of the cables: a row of a core the cable lacks, a core that carries a connection
 /// not drawn, a connection carried by two cores and a group shield over a core the cable lacks.
 fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Connection]) -> Vec<Issue> {
@@ -843,6 +842,7 @@ fn check_cable_cores(prj: &Project, connections: &[openecraft_core::netlist::Con
     v
 }
 
+/// Potential definitions and the colours / cross-sections of the connections.
 fn check_potentials(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     use openecraft_core::potentials::{is_protective, normalize_color, props_of, runs, sets_values, Source};
     let mut v = Vec::new();

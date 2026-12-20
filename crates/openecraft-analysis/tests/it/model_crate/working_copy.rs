@@ -816,3 +816,22 @@ fn a_planned_connection_follows_its_symbols_when_a_clash_is_resolved() {
     let pg = a.pages.iter().find(|p| p.id == done.ids[&page]).unwrap();
     assert_eq!(pg.conn_defs[0].planned(), Some((PinKey(done.ids[&ends[0]], 0), PinKey(done.ids[&ends[1]], 1))));
 }
+
+/// Regression: the connection a cable core carries is kept as text and follows its symbols too.
+#[test]
+fn a_cable_core_follows_its_symbols_when_a_clash_is_resolved() {
+    use openecraft_core::model::connection::ConnectionKey;
+    let (base, mut a, mut b) = same_number(100);
+    add(&mut b, "B", 4);
+    let page = add(&mut a, "A", 0)[0];
+    let ends = [a.new_id(), a.new_id()];
+    let (cable, row) = (a.new_id(), a.new_id());
+    let pg = a.pages.iter_mut().find(|p| p.id == page).unwrap();
+    pg.symbols.extend(ends.map(|id| SymbolInst { id, sym: "lamp".into(), ..Default::default() }));
+    a.cables.push(openecraft_core::model::Cable { id: cable, tag: "-W9".into(), cores: "1 2".into(), ..Default::default() });
+    a.cables.last_mut().unwrap().core_row_mut("1", || row).unwrap().connection = Some(ConnectionKey::new((ends[0], 0), (ends[1], 1)));
+    let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
+    let core = a.cable("-W9").unwrap().core_row("1").unwrap();
+    assert_eq!(core.connection, Some(ConnectionKey::new((done.ids[&ends[0]], 0), (done.ids[&ends[1]], 1))));
+    assert_eq!(core.id, done.ids[&row], "the row is renumbered with the other objects");
+}

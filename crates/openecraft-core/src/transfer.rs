@@ -422,7 +422,10 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
             parts.insert(c.part.clone());
         }
         let id = to.new_id();
-        to.cables.push(Cable { id, ..c.clone() });
+        let mut cable = Cable { id, ..c.clone() };
+        // Its cores keep their connections until the symbols they name have their new ids.
+        cable.renew_ids(|_| true, || to.new_id());
+        to.cables.push(cable);
     }
     parts
 }
@@ -518,6 +521,7 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     check_options(from, &ids, to)?;
     let mut copied = Copied::default();
     let stage = staged(from, chosen, to, &mut copied);
+    let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
     let values = stage.pages.iter().flat_map(|p| p.values.keys().chain(p.symbols.iter().flat_map(|s| s.values.keys())))
@@ -603,6 +607,10 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             let kept = crate::model::jumper_links::copied(&data.links, &old, &symbols, t);
             strip.links = crate::model::jumper_links::remapped(&kept, |id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
         }
+    }
+    // The cores of the copied cables carry the connections between the copies; one to a symbol not copied is freed.
+    for c in &mut to.cables[first_cable..] {
+        c.remap_connections(|id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
     }
     to.move_values_to_rows();
     to.sync_device_ids();

@@ -2375,7 +2375,11 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
             match key {
                 "cable.type" => c.cable_type = v.clone(),
                 "cable.description" => c.description = v.clone(),
-                "cable.cores" => c.cores = v.clone(),
+                "cable.cores" => {
+                    let old = c.core_list();
+                    c.cores = v.clone();
+                    c.rename_core_rows(&old);
+                }
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),

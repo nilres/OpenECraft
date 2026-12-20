@@ -113,18 +113,43 @@ impl Cable {
     pub fn copied(&self, mut id: impl FnMut() -> u64) -> Cable {
         let mut c = self.clone();
         c.id = id();
+        c.renew_ids(|_| true, id);
+        c.remap_connections(|_| None);
+        c
+    }
+
+    /// Gives the rows and shields whose id `renew` names the ids `id()` gives; a group shield
+    /// follows its cores.
+    pub fn renew_ids(&mut self, mut renew: impl FnMut(u64) -> bool, mut id: impl FnMut() -> u64) {
         let mut map = std::collections::HashMap::new();
-        for core in &mut c.core_rows {
+        for core in self.core_rows.iter_mut().filter(|c| renew(c.id)) {
             let new = id();
             map.insert(core.id, new);
             core.id = new;
-            core.connection = None;
         }
-        for shield in &mut c.shields {
-            shield.id = id();
-            shield.cores = shield.cores.iter().filter_map(|k| map.get(k).copied()).collect();
+        for shield in &mut self.shields {
+            if renew(shield.id) {
+                shield.id = id();
+            }
+            for k in &mut shield.cores {
+                *k = map.get(k).copied().unwrap_or(*k);
+            }
         }
-        c
+    }
+
+    /// After symbols got new ids: the connections of the cores name the symbols `new` gives
+    /// for the old ones; a core whose end it gives none for is freed.
+    pub fn remap_connections(&mut self, new: impl Fn(u64) -> Option<u64>) {
+        for core in &mut self.core_rows {
+            let Some(key) = core.connection else { continue };
+            let [a, b] = key.ends();
+            core.connection = new(a.0).zip(new(b.0)).map(|(x, y)| ConnectionKey::new((x, a.1), (y, b.1)));
+        }
+    }
+
+    /// The ids of the rows and shields.
+    pub fn row_ids(&self) -> impl Iterator<Item = u64> + '_ {
+        self.core_rows.iter().map(|c| c.id).chain(self.shields.iter().map(|s| s.id))
     }
 }
 
