@@ -85,7 +85,7 @@ pub fn is_interactive(kind: PageKind) -> bool {
 /// `prj`.
 pub fn copy(prj: &Project, scope: Scope) -> Project {
     let mut out = copied(prj, scope);
-    out.info.id = crate::uuid::v7();
+    out.renew_id();
     out
 }
 

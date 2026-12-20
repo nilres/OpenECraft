@@ -287,7 +287,7 @@ fn a_copy_keeps_no_link_of_the_original_to_pdm_or_erp() {
 #[test]
 fn a_copy_is_a_project_of_its_own_with_other_guids() {
     let mut prj = project();
-    prj.info.id = crate::uuid::v7();
+    prj.renew_id();
     for scope in [Scope::Full, Scope::WithoutReports, Scope::HeaderOnly, Scope::InteractivePages] {
         let copy = copy(&prj, scope);
         assert!(!copy.info.id.is_empty() && copy.info.id != prj.info.id, "{scope:?}");
