@@ -627,19 +627,13 @@ pub struct Cell {
 /// A part of the project or the built-in catalog, a variant with the fields of its base filled in
 /// (roadmap 2.22); a part that is no variant is borrowed as it is stored.
 pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number).map(|p| resolved(prj, p))
+    crate::parts::find_part(prj, None, number)
 }
 
 /// Part `number` of the project (not the catalog), resolved like [`part_by_number`].
 pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
-    prj.parts.iter().find(|p| p.number == number).map(|p| resolved(prj, p))
-}
-
-fn resolved<'a>(prj: &'a Project, part: &'a crate::parts::Part) -> std::borrow::Cow<'a, crate::parts::Part> {
-    if part.variant_of.is_empty() {
-        return std::borrow::Cow::Borrowed(part);
-    }
-    crate::parts::variant::resolve(part, &|n| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == n))
+    let part = prj.parts.iter().find(|p| p.number == number)?;
+    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
 }
 
 /// Terminal strips: one cell per element of the strip layout (terminals, end plates,

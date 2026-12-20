@@ -5,7 +5,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::model::*;
 use crate::netlist::{pin_designation, Netlist};
-use crate::panel::part_by_number;
 use crate::parts::FnKind;
 use crate::symbols::Func;
 
@@ -746,6 +745,10 @@ fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<&'a Part> {
 pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<&'a Part> {
     let parts = terminal_parts(prj, strip);
     parts.iter().find(|p| is_pe_part(p) == pe).or(parts.first()).copied()
+}
+
+fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 /// What sits on the rail at one place of a strip.
