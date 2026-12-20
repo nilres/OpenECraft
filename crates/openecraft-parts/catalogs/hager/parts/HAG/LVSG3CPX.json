@@ -1,0 +1,50 @@
+{
+  "id": "6af199252dc314c331a03e4e5b3f1f6a",
+  "name": "HAG.LVSG3CPX",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LVSG3CPX",
+  "item": {
+    "number": "HAG.LVSG3CPX",
+    "type_number": "LVSG3CPX",
+    "order_number": "LVSG3CPX",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "NH fuse switch disconnector strip size NH3, 3P, 630 A, for 185 mm busbar systems, M12 bolt",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse switch disconnector",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "630 A",
+    "power": "",
+    "tech_data": "Fuse size: NH3\nBusbar system: 185 mm\nMounting: vertical, on the busbars (hooks or perforated bars)\nOperation: handle with two release levers, lockable in OFF\nStandard: IEC 60947-3\nConnection: M12 bolt",
+    "certificates": "",
+    "datasheet": "",
+    "width": 100,
+    "height": 671,
+    "depth": 190,
+    "weight": 5.6,
+    "mounting": "Busbar 185 mm",
+    "mounting_data": {
+      "power_loss": 60
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "HAG.LVZVA-V"
+    ]
+  }
+}
