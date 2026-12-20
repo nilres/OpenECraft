@@ -1,6 +1,7 @@
 # Builds the Windows setup: the release binaries with a static C runtime (no Visual C++
-# redistributable needed on the target machine) and the Inno Setup package
-# target\installer\OpenECraft-<version>-setup.exe.
+# redistributable needed on the target machine), the Inno Setup package
+# target\installer\OpenECraft-<version>-setup.exe and the same programs as
+# target\installer\OpenECraft-<version>-windows-x64-portable.zip.
 #
 #   powershell -ExecutionPolicy Bypass -File installer\windows\build.ps1
 #
@@ -101,4 +102,24 @@ if ($env:WINDOWS_SIGN_CERT) {
 
 & $iscc "/DAppVersion=$version" "/DBinDir=$bin" "/DOutputDir=$root\target\installer" `
     "/DNotices=$work\THIRD-PARTY-LICENSES.html" @sign "$PSScriptRoot\openecraft.iss"
-exit $LASTEXITCODE
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+# The same programs without a setup, named as launchers of other projects look for them
+# (<name>-<version>-windows-x64-portable.zip): one folder with the programs and the
+# licenses of the setup.
+$name = "OpenECraft-$version-windows-x64"
+$portable = "$work\portable"
+if (Test-Path $portable) { Remove-Item -Recurse -Force $portable }
+New-Item -ItemType Directory -Force "$portable\$name\licenses" | Out-Null
+foreach ($exe in 'openecraft', 'openecraft-parts-manager', 'openecraft-cli', 'openecraft-parts-server', 'openecraft-project-server') {
+    Copy-Item "$bin\$exe.exe" "$portable\$name\"
+}
+Copy-Item "$root\LICENSE-MIT", "$root\LICENSE-APACHE", "$work\THIRD-PARTY-LICENSES.html" "$portable\$name\licenses\"
+Copy-Item "$root\crates\openecraft-fonts\fonts\OFL.txt" "$portable\$name\licenses\OFL-NotoSans.txt"
+$zip = "$root\target\installer\$name-portable.zip"
+if (Test-Path $zip) { Remove-Item $zip }
+# ZipFile of .NET Framework 4.6.1 and later writes the paths with forward slashes, as
+# unzip tools of every platform expect them (Compress-Archive of PowerShell 5.1 does not).
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory($portable, $zip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+Get-Item $zip
