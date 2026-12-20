@@ -1466,6 +1466,44 @@ fn a_line_between_jumpered_terminals_is_the_jumper() {
 }
 
 #[test]
+fn a_wire_between_two_terminals_of_a_strip_placed_whole_is_wired() {
+    // Two terminals of -X1 of the demo (the strip placed whole) joined by a line, nothing
+    // else on their page.
+    let mut prj = demo_project();
+    let list = terminals(&prj, "-X1");
+    let page = list[0].page;
+    prj.pages[page].symbols.retain(|s| s.tag == "-X1");
+    prj.pages[page].wires.clear();
+    let list = terminals(&prj, "-X1");
+    let (a, b) = (list[0].clone(), list[1].clone());
+    assert_eq!((a.page, b.page), (page, page));
+    let pin = |prj: &Project, t: &Terminal| {
+        let s = &prj.pages[t.page].symbols[t.sym];
+        prj.symbol(&s.sym).expect("symbol").pin_world(0, s.pos, s.rot, s.mirror)
+    };
+    let (pa, pb) = (pin(&prj, &a), pin(&prj, &b));
+    let id = prj.new_id();
+    prj.pages[a.page].wires.push(Wire { id, a: pa, b: pb, ..Default::default() });
+    let ends = (format!("-X1:{}", a.label), format!("-X1:{}", b.label));
+    let link = |prj: &Project| {
+        let an = openecraft_core::analysis::Analysis::build(prj);
+        an.wiring.iter().find(|w| (w.from.as_str(), w.to.as_str()) == (ends.0.as_str(), ends.1.as_str()) || (w.from.as_str(), w.to.as_str()) == (ends.1.as_str(), ends.0.as_str())).map(|w| (w.links_one_device(), w.length > 0.0))
+    };
+    // A wire jumper is a wire: in the wiring with its length, as a link of the strip (not laid
+    // through the ducts).
+    let free = jumper_numbers(&prj, "-X1").values().copied().max().unwrap_or(0) + 1;
+    set_jumper(&mut prj, "-X1", &a.key, free);
+    set_jumper(&mut prj, "-X1", &b.key, free);
+    let n = jumper_numbers(&prj, "-X1")[&a.key];
+    assert_eq!(jumper_numbers(&prj, "-X1")[&b.key], n);
+    set_jumper_kind(&mut prj, "-X1", n, JumperKind::Wire).unwrap();
+    assert_eq!(link(&prj), Some((true, true)));
+    // A plug-in jumper takes no wire.
+    set_jumper_kind(&mut prj, "-X1", n, JumperKind::PlugIn).unwrap();
+    assert_eq!(link(&prj), None);
+}
+
+#[test]
 fn saddle_jumpers_busbars_and_the_pe_rail_take_no_wire() {
     let terminals = || {
         let mut prj = on_one_line();

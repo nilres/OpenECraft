@@ -77,7 +77,7 @@ doivent rester sur un seul étage. **Pas de fil là où il y a un pont** : les b
 filaire), sur une barre ou sur le rail de montage sont déjà reliées ; une ligne entre deux
 d'entre elles figure donc dans la liste des connexions comme ce pont et n'est ni câblée,
 ni coupée, ni repérée, et une chaîne d'appareils ne reçoit pas de second fil vers elles ;
-un conducteur de câble reste un conducteur. Commandes :
+un conducteur de câble reste un conducteur. Un fil entre deux bornes d'un même bornier (un pont filaire, ou une ligne sans pont) est câblé : il figure avec sa longueur dans la liste de contrôle du câblage, comme liaison interne au bornier qui ne passe pas par les goulottes. Commandes :
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

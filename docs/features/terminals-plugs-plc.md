@@ -71,7 +71,7 @@ jumpers (tech data `Jumper`), saddle jumpers (`Saddle jumper`) and wire jumpers 
 level, no part); plug-in and saddle jumpers must stay on one level. **No wires where a jumper is**: terminals on a jumper (other than a wire jumper), on
 a busbar or on the mounting rail are connected already, so a line drawn between two of them is
 listed in the connection list as that jumper and not wired, cut or marked, and a chain of devices
-takes no second wire to them; a cable core stays a core. Commands:
+takes no second wire to them; a cable core stays a core. A wire between two terminals of one strip (a wire jumper, or a line without a jumper) is wired: it is in the wiring checklist with its length, as a link of the strip that is not laid through the ducts. Commands:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 

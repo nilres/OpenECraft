@@ -1965,7 +1965,6 @@ pub fn wire_connections(prj: &Project, conns: &[Connection]) -> Wired {
             open_at.push(n);
             continue;
         };
-        if terminals && sa.tag==sb.tag && ia.id==ib.id {continue;}
         if busbar_system(&prj.layout, &pos, ea, ia).is_some_and(|system| busbar_system(&prj.layout, &pos, eb, ib) == Some(system)) {
             continue; // connected by the bars of the busbar system both are mounted on
         }

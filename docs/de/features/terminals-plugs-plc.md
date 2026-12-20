@@ -78,7 +78,7 @@ Drähte, wo eine Brücke ist**: Klemmen an einer Brücke (außer einer Drahtbrü
 Sammelschiene oder auf der Tragschiene sind schon verbunden; eine Linie zwischen zweien
 von ihnen steht daher in der Verbindungsliste als diese Brücke und wird nicht verdrahtet,
 abgelängt oder beschriftet, und eine Kette von Betriebsmitteln bekommt keinen zweiten
-Draht zu ihnen; eine Kabelader bleibt eine Ader. Befehle:
+Draht zu ihnen; eine Kabelader bleibt eine Ader. Ein Draht zwischen zwei Klemmen einer Leiste (eine Drahtbrücke oder eine Linie ohne Brücke) wird verdrahtet: Er steht mit seiner Länge in der Verdrahtungs-Checkliste, als Verbindung innerhalb der Leiste, die nicht durch die Kanäle gelegt wird. Befehle:
 `list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
