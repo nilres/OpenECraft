@@ -502,5 +502,34 @@ pub fn sync_json(plan: &SyncPlan, source: &Path, dry_run: bool, chosen: &dyn Fn(
     })
 }
 
+/// The items of `kinds` of the company library, the master library of General
+/// (`Standards::master`, a project folder or library folder), read from its library files as an
+/// open reads them; none when the project has no master library. Only the folders of these kinds are
+/// read.
+pub fn company_items(fs: &dyn FileSystem, prj: &Project, kinds: &[&str]) -> Result<Option<Project>, String> {
+    let Some(master) = prj.standards.master(crate::model::standards::GENERAL) else { return Ok(None) };
+    let dir = folder_of(fs, Path::new(master))?;
+    let base = dir.join(library::DIR).join(library::STANDARD);
+    let mut files = Files::new();
+    for kind in kinds {
+        let at = format!("{}/{}", library::DIR, library::STANDARD);
+        for entry in fs.list(&base.join(kind)).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir) {
+            let rel = format!("{at}/{kind}/{}", entry.path.file_name().map(|n| n.to_string_lossy()).unwrap_or_default());
+            if library::is_file(&rel) {
+                files.insert(rel, fs.read(&entry.path).map_err(|e| tr_fmt!("Cannot read {}: {}", entry.path.display(), openecraft_i18n::io_error(&e)))?);
+            }
+        }
+        if let Ok(order) = fs.read(&base.join(format!("{kind}.order.json"))) {
+            files.insert(format!("{at}/{kind}.order.json"), order);
+        }
+    }
+    let kinds: BTreeSet<String> = kinds.iter().map(|k| k.to_string()).collect();
+    library::with_files(&Project::default(), &kinds, |library| {
+        library.extend(files);
+        Ok(())
+    })
+    .map(Some)
+}
+
 #[cfg(test)]
 mod tests;

@@ -505,6 +505,31 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
 }
 
 #[test]
+fn an_import_scheme_of_the_company_library_is_used_in_another_project() {
+    let dir = temp_dir("project-import-company-scheme");
+    let company = dir.join("company");
+    std::fs::create_dir_all(&company).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    run(&mut s, "save_project", json!({ "path": company.join("company.oecproj").to_str().unwrap() })).unwrap();
+    assert!(company.join("library/general/import_scheme/ERP.json").is_file());
+
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP" })).is_err(), "no master library: no scheme");
+    run(&mut s, "set_library_master", json!({ "folder": company.to_str().unwrap() })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(1), Some("erp")), "{done}");
+    assert!(s.project().unwrap().devices.get("-K91").is_some());
+    assert!(s.project().unwrap().integration.import_schemes.is_empty(), "the scheme stays in the company library");
+}
+
+#[test]
 fn a_batch_of_a_thousand_commands_analyses_once_and_undoes_as_one_step() {
     let mut s = session();
     run(&mut s, "new_project", json!({ "demo": true })).unwrap();

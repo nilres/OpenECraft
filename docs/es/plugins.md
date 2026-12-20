@@ -128,7 +128,13 @@ una exportación con sus ajustes para un destino: el exportador, el idioma, los 
 sus parámetros como texto y los caracteres que acepta el destino. `export` lo toma como
 `profile` (los demás parámetros indicados tienen prioridad); un exportador con `accepts`
 recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
-`interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos.
+`interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos. Los esquemas de
+importación y los perfiles de exportación son elementos de biblioteca (`import_scheme`,
+`export_profile`; `library/general/`): una sincronización de biblioteca los toma de la biblioteca
+maestra de la empresa (`set_library_master`, `sync_library`), e `import_into` y `export` también
+encuentran uno de la biblioteca maestra que le falta al proyecto (el propio del proyecto con el
+mismo nombre tiene prioridad). Una carpeta de un diseño anterior los guarda en su índice hasta el
+siguiente guardado.
 
 Las exportaciones de dibujos PDF, SVG, HTML, DXF y DWG admiten un marcado de revisión propio:
 `style` (un estilo de revisión del proyecto por su nombre; vacío: el integrado) y `since` (la

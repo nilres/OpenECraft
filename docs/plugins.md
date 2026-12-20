@@ -123,7 +123,12 @@ export with its settings for one target: the exporter, the language, the values 
 parameters as text and the characters the target accepts. `export` takes it as `profile`
 (the other parameters given win); an exporter with `accepts` then gets those characters
 as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) and writes
-its names in them instead of its own.
+its names in them instead of its own. Import schemes and export
+profiles are library items (`import_scheme`, `export_profile`; `library/general/`): a library
+sync takes them from the company's master library (`set_library_master`, `sync_library`), and
+`import_into` and `export` also find one of the master library that the project lacks (the
+project's own of the same name wins). A folder of an older layout keeps them in its index until
+the next save.
 
 The drawing exports PDF, SVG, HTML, DXF and DWG take a revision marking of their own:
 `style` (a revision style of the project by its name; empty: the built-in one) and `since`

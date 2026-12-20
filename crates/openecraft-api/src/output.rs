@@ -10,6 +10,7 @@ use crate::params::{self, optional, param, text, Args, Kind, Param};
 use crate::{CheckRun, Effect, Exported, Plugins, RunScope};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::forms::ViewDef;
+use openecraft_core::fsys::FileSystem;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
 use openecraft_core::netlist::Netlist;
@@ -142,7 +143,7 @@ pub static TOOLS: &[Tool] = &[
         help: tr_const!("Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file"),
         params: &[
             optional("format", Kind::Str, tr_const!("Export name as shown by list_exports (default: the export of the profile)")),
-            optional("profile", Kind::Str, tr_const!("Export profile of the project (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
+            optional("profile", Kind::Str, tr_const!("Export profile of the project, else of its master library (list_export_profiles): its export, language, parameters and the characters of the target; the other parameters given here win")),
             optional("language", Kind::Str, tr_const!("Language of the project texts and reports (a project language, default the source language)")),
             optional("path", Kind::Str, tr_const!("Output file; without it the content is returned")),
             optional("page", Kind::Str, tr_const!("Page (svg: required, dxf, dwg: default all pages)")),
@@ -807,7 +808,7 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let out = export_content(plugins, need(prj)?, a, a.str("path"))?;
+    let out = export_content(plugins, &openecraft_core::fsys::Native, need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
     match a.str("path") {
         Some(path) => {
@@ -824,13 +825,14 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 }
 
 /// Runs the exporter `format` with `language`, `page` and `options` of `a`, or those of
-/// the export profile `profile` (the others given win); `file` is the name of the file it
-/// goes to.
-pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+/// the export profile `profile` (the others given win): the project's, else that of its company
+/// library on `fs`; `file` is the name of the file it goes to.
+pub fn export_content(plugins: &Plugins, fs: &dyn FileSystem, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
     let profile = match a.str("profile") {
-        Some(p) => Some(interchange::profile(prj, p)?),
+        Some(p) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
         None => None,
     };
+    let profile = profile.as_ref();
     let name = a.str("format").or(profile.map(|p| p.exporter.as_str())).ok_or_else(|| tr_fmt!("Missing parameter: {}", "format"))?;
     let e = plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
     let language = a.str("language").or(profile.map(|p| p.language.as_str()).filter(|l| !l.is_empty()));

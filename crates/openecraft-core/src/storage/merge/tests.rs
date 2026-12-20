@@ -1281,6 +1281,37 @@ fn two_branches_that_change_different_view_definitions_merge_cleanly() {
     assert!(conflicts[0].starts_with("library/general/view_definition/"), "{conflicts:?}");
 }
 
+#[test]
+fn two_branches_that_change_different_import_schemes_merge_cleanly() {
+    use crate::model::integration::{ExportProfile, ImportScheme, Missing};
+    let scheme = |name: &str| ImportScheme { name: name.into(), ..ImportScheme::default() };
+    let mut base = demo_project();
+    base.integration.import_schemes = vec![scheme("a"), scheme("b")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.integration.import_schemes[0].missing = Missing::Mark;
+    theirs.integration.import_schemes[1].system = "erp".into();
+    // A scheme or a profile each side adds is a file of its own.
+    ours.integration.import_schemes.push(scheme("ours"));
+    ours.sync_library_ids(&base);
+    theirs.integration.export_profiles.push(ExportProfile { name: "theirs".into(), exporter: "device_list".into(), ..ExportProfile::default() });
+    theirs.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut names: Vec<&str> = merged.integration.import_schemes.iter().map(|s| s.name.as_str()).collect();
+    names.sort();
+    assert_eq!(names, ["a", "b", "ours"]);
+    let of = |name: &str| merged.integration.import_schemes.iter().find(|s| s.name == name).unwrap();
+    assert_eq!((of("a").missing, of("b").system.as_str()), (Missing::Mark, "erp"));
+    assert_eq!(merged.integration.export_profiles.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["theirs"]);
+    // The same scheme changed on both sides is a conflict of its file.
+    theirs.integration.import_schemes[0].missing = Missing::Delete;
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/import_scheme/"), "{conflicts:?}");
+}
+
 fn revision_style(name: &str) -> crate::model::revision_style::RevisionStyle {
     crate::model::revision_style::RevisionStyle { name: name.into(), ..crate::model::revision_style::RevisionStyle::builtin() }
 }

@@ -130,7 +130,12 @@ Export mit seinen Einstellungen für ein Ziel: der Exporter, die Sprache, die We
 Parameter als Text und die Zeichen, die das Ziel annimmt. `export` nimmt es als `profile`
 (die anderen angegebenen Parameter haben Vorrang); ein Exporter mit `accepts` bekommt diese
 Zeichen dann als Parameter `charset` (das JSON von `accepts`; `interchange::charset_of`) und
-schreibt seine Namen in ihnen statt in seinen eigenen.
+schreibt seine Namen in ihnen statt in seinen eigenen. Importschemata und
+Exportprofile sind Bibliothekselemente (`import_scheme`, `export_profile`; `library/general/`):
+ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_library_master`,
+`sync_library`), und `import_into` und `export` finden auch eines der Stammbibliothek, das dem
+Projekt fehlt (das eigene des Projekts mit demselben Namen hat Vorrang). Ein Ordner eines älteren
+Layouts hält sie bis zum nächsten Speichern in seinem Index.
 
 Die Zeichnungsexporte PDF, SVG, HTML, DXF und DWG nehmen eine eigene Revisionsmarkierung:
 `style` (ein Revisionsstil des Projekts über seinen Namen; leer: der eingebaute) und `since`

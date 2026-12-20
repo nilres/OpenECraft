@@ -131,7 +131,13 @@ est une exportation avec ses réglages pour une cible : l'exportateur, la langue
 valeurs de ses paramètres en texte et les caractères que la cible accepte. `export` le
 prend comme `profile` (les autres paramètres donnés l'emportent) ; un exportateur avec
 `accepts` reçoit alors ces caractères comme paramètre `charset` (le JSON de `accepts` ;
-`interchange::charset_of`) et écrit ses noms avec eux au lieu des siens.
+`interchange::charset_of`) et écrit ses noms avec eux au lieu des siens. Les schémas d'importation
+et les profils d'exportation sont des éléments de bibliothèque (`import_scheme`,
+`export_profile` ; `library/general/`) : une synchronisation de bibliothèque les reprend de la
+bibliothèque maître de l'entreprise (`set_library_master`, `sync_library`), et `import_into` et
+`export` trouvent aussi celui de la bibliothèque maître qui manque au projet (celui du projet du
+même nom l'emporte). Un dossier d'une disposition plus ancienne les garde dans son index jusqu'au
+prochain enregistrement.
 
 Les exports de dessins PDF, SVG, HTML, DXF et DWG prennent leur propre marquage de révision :
 `style` (un style de révision du projet par son nom ; vide : le style intégré) et `since` (la

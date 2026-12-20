@@ -22,7 +22,7 @@ impl openecraft_api::output::Files for Disk {
 /// Runs the exporter `format` of `a` on the open project; `file` is the name of the
 /// file it goes to.
 pub(super) fn export_content(s: &Session, a: &Args, file: Option<&str>) -> Result<openecraft_api::Exported, String> {
-    openecraft_api::output::export_content(&s.plugins, s.project()?, a, file)
+    openecraft_api::output::export_content(&s.plugins, &openecraft_core::fsys::Native, s.project()?, a, file)
 }
 
 #[cfg(test)]
