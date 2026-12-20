@@ -685,6 +685,14 @@ is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
 `conflicting_definition_points`. Automatic numbering does not give its number to
 another connection.
+The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
+`connection` as the `key` of `list_connections`; without it the core is freed) refuses a
+connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
+`all`, `group` with the `cores` it covers, or `external`) and `remove_shield` edit the shields,
+and `list_cable_cores` lists cores and shields with their IDs. A pasted cable carries no
+connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
+carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
+their `cable` and `core` until the cores are read instead.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
@@ -1162,6 +1170,13 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
 `kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; another name is an error that
 lists these.
+
+`pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
+project's revision: `sync_library` and the *Synchronize library* dialog list it with the case
+`pinned` and neither replace nor remove it, also when the source is newer, and a `take` of it is
+refused. The pins are kept in `standards.revision_pins` (by kind, the IDs of the items, so that a
+pin follows a rename); `list_library_items` gives them as `revision_pins`. `unpin` also takes such an ID as `key`: the
+pin of an item that is gone is found by no key.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
 `item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8

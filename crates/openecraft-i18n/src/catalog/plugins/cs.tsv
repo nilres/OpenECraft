@@ -1020,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Lidé procházejí místností bez vyznačené cesty: její podlaha musí v nouzovém provozu udržet 0.5 lx
 Pin designation	Označení pinu
 Pin designation to put it before; without it: at the end	Označení pinu, před který ho umístit; bez něj: na konec
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Připne položku knihovny k revizi projektu: synchronizace knihovny ji uvede jako připnutou a nenahradí ji ani neodstraní, ani když je zdroj novější, dokud nebude odepnuta
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Připne položku knihovny k normě ze seznamu jejího druhu, aby se její klíč řešil odtud bez ohledu na to, co stojí před ní
 Placed by hand: X offset of its first contact from the insertion point in mm	Umístěno ručně: posun X prvního kontaktu od vkládacího bodu v mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umístěno ručně: posun Y prvního kontaktu od vkládacího bodu v mm
@@ -1394,6 +1395,7 @@ Takes an observer out of its room	Odebere pozorovatele z jeho místnosti
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Převezme skříň nakonfigurovanou v konfigurátoru výrobce skříní (JSON): systém, velikost, komponenty, příslušenství a výřezy
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Převezme zpětné hlášení z výroby (CSV nebo JSON): zakázka, program, operace, prvek, stav, odchylky, čas, zpráva
 Takes pages or page items out of their project option (hidden content is shown again)	Vyjme stránky nebo prvky stránek z jejich projektové volby (skrytý obsah se opět zobrazí)
+Takes the pin back: a sync offers newer copies of the item again	Zruší připnutí: synchronizace opět nabídne novější kopie položky
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Převezme velikosti textů projektu vytvořeného dříve, než byly výškami velkých písmen (ISO 3098): scale zachová tištěnou výšku, scale_round ji zaokrouhlí na 0,1 mm, keep ponechá čísla (texty se tisknou asi o 11 % větší)
 Target language code	Kód cílového jazyka
 Target languages separated by commas or blanks, e.g. de, fr	Cílové jazyky oddělené čárkami nebo mezerami, např. de, fr
@@ -1446,7 +1448,9 @@ The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The group to show: its path from an earlier answer (default: the outermost groups)	Zobrazená skupina: její path z dřívější odpovědi (výchozí: nejvyšší skupiny)
 The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
 The items would leave the page	Prvky by opustily stránku
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Klíč položky; při odepnutí také ID připnutí, jak je uvádí list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
+The kind of the item, e.g. part, symbol or title_block	Druh položky, např. part, symbol nebo title_block
 The length must not be negative	Délka nesmí být záporná
 The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
@@ -1472,6 +1476,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Program jako strukturovaný text
 The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
+The project has no library item {} of the kind {}	Projekt nemá žádnou položku knihovny {} druhu {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}

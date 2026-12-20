@@ -589,7 +589,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
         });
         return;
     }
-    let schemes: Vec<(String, String)> = props::all_schemes(prj).map(|s| (s.name.clone(), s.title())).collect();
+    let schemes = props::choices(prj);
     let pdefs: Vec<(String, Option<PropDef>)> = d.defaults.keys().map(|k| (k.clone(), properties::valid_key(prj, k).cloned())).collect();
     let classes = [ObjectClass::Device, ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint];
     let symbol_name = prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or("");
@@ -653,7 +653,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.end_row();
             }
             ui.label(tr("Placement scheme"));
-            let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
+            let shown = props::id_of(prj, &def.scheme).and_then(|id| schemes.iter().find(|s| s.0 == id)).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
             egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {
                 ui.selectable_value(&mut def.scheme, String::new(), tr("(none)"));
                 for (name, title) in &schemes {
@@ -714,10 +714,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
 // ---------------------------------------------------------------------- schemes
 
 pub fn schemes_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
-    let mut users: std::collections::BTreeMap<String, usize> = Default::default();
-    for s in prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.scheme.is_empty()) {
-        *users.entry(s.scheme.clone()).or_default() += 1;
-    }
+    let users = prj.scheme_usage();
     egui::Panel::left("scheme_list_panel").resizable(true).default_size(240.0).size_range(160.0..=420.0).show(ui, |ui| {
         card(ui, |ui| {
             row_from_right(ui, |ui| {

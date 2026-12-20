@@ -431,6 +431,8 @@ No cable {}	ケーブル {} はありません
 No circuit {}	回路 {} がありません
 No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
+No connection {}	接続 {} はありません
+No core {} on cable {}	ケーブル {1} に心線 {0} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
 No escape route {}	避難経路 {} はありません

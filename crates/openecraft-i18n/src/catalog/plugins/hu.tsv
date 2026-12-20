@@ -1020,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Az emberek jelölt útvonal nélkül szelik át a helyiséget: a padlójának biztonsági üzemben meg kell tartania 0.5 lx-et
 Pin designation	Láb megnevezése
 Pin designation to put it before; without it: at the end	Annak a lábnak a megnevezése, amely elé kerül; nélküle: a végére
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Egy könyvtárelemet a projekt revíziójához rögzít: a könyvtár szinkronizálása rögzítettként listázza, és nem cseréli le és nem távolítja el, akkor sem, ha a forrás újabb, amíg fel nem oldják
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Egy könyvtárelemet a fajtája listájának egy szabványához rögzít, hogy a kulcsa onnan oldódjon fel, bármi álljon is előtte
 Placed by hand: X offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező X eltolása a beszúrási ponttól mm-ben
 Placed by hand: Y offset of its first contact from the insertion point in mm	Kézzel elhelyezve: az első érintkező Y eltolása a beszúrási ponttól mm-ben
@@ -1394,6 +1395,7 @@ Takes an observer out of its room	Kiveszi a megfigyelőt a helyiségéből
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Átvesz egy szekrénygyártó konfigurátorában konfigurált szekrényt (JSON): rendszer, méret, komponensek, tartozékok és kivágások
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Átveszi a gyártás visszajelzéseit (CSV vagy JSON): megbízás, program, művelet, elem, állapot, eltérések, idő, üzenet
 Takes pages or page items out of their project option (hidden content is shown again)	Oldalakat vagy oldalelemeket vesz ki a projektopciójukból (a rejtett tartalom újra megjelenik)
+Takes the pin back: a sync offers newer copies of the item again	Feloldja a rögzítést: a szinkronizálás ismét felajánlja az elem újabb másolatait
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Átveszi egy olyan projekt szövegméreteit, amely azelőtt készült, hogy ezek a nagybetűk magasságai lettek volna (ISO 3098): a scale megtartja a nyomtatott magasságot, a scale_round 0,1 mm-re kerekíti, a keep meghagyja a számokat (a szövegek kb. 11 %-kal nagyobban nyomtatódnak)
 Target language code	Célnyelv kódja
 Target languages separated by commas or blanks, e.g. de, fr	Célnyelvek vesszővel vagy szóközzel elválasztva, pl. de, fr
@@ -1446,7 +1448,9 @@ The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The group to show: its path from an earlier answer (default: the outermost groups)	A megjelenítendő csoport: a path értéke egy korábbi válaszból (alapértelmezés: a legkülső csoportok)
 The items of General are the project's own: edit them where they are	A General elemei a projekt sajátjai: ott szerkessze őket, ahol vannak
 The items would leave the page	Az elemek kikerülnének az oldalról
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Az elem kulcsa; feloldáshoz a rögzítés azonosítója is, ahogy a list_library_items megadja
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	A projekt kulcsa a számítógép nyilvántartásában, amely alatt a feladott számokat rögzítik (alapértelmezés: a projekt, amelyhez a számítógép azonosítója tartozik)
+The kind of the item, e.g. part, symbol or title_block	Az elem fajtája, pl. part, symbol vagy title_block
 The length must not be negative	A hossz nem lehet negatív
 The library items of the project with their IDs and content hashes	A projekt könyvtárelemei azonosítóikkal és tartalom-hash-eikkel
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
@@ -1472,6 +1476,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	A program strukturált szövegként
 The project has no check scheme {}, and it cannot be read as a file: {}	A projektnek nincs {} ellenőrzési sémája, és fájlként sem olvasható: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
+The project has no library item {} of the kind {}	A projektben nincs {} könyvtárelem a(z) {} fajtából
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként
 The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege

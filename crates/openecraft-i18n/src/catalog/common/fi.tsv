@@ -436,6 +436,8 @@ No cable {}	Ei kaapelia {}
 No circuit {}	Ei virtapiiriä {}
 No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
+No connection {}	Ei yhteyttä {}
+No core {} on cable {}	Kaapelissa {1} ei ole johdinta {0}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
 No escape route {}	Ei poistumisreittiä {}

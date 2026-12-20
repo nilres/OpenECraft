@@ -239,6 +239,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| save_scheme(prj, a)),
     },
     CtxSpec {
+        name: "rename_property_scheme",
+        help: tr_const!("Renames a placement scheme of the project; symbols, symbol variants and function definitions keep using it"),
+        params: &[param("name", Kind::Str, tr_const!("Name or ID of the scheme")), param("new_name", Kind::Str, tr_const!("New name"))],
+        run: |c, a| c.edit(|prj| rename_scheme(prj, a)),
+    },
+    CtxSpec {
         name: "apply_property_scheme",
         help: tr_const!("Places the properties of a scheme at symbols; without ids it is placed again at all symbols using it"),
         params: &[param("name", Kind::Str, tr_const!("Name of the scheme")), optional("ids", Kind::Ids, tr_const!("Symbol ids"))],
@@ -712,10 +718,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         d.pins = crate::builtin::common::words(v).join(" ");
     }
     if let Some(v) = a.str("scheme") {
-        if !v.is_empty() && props::scheme(prj, v).is_none() {
-            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", v)));
-        }
-        d.scheme = v.into();
+        d.scheme = match v.trim() {
+            "" => String::new(),
+            v => props::scheme(prj, v).map(|s| props::scheme_id(prj, s)).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", v)))?,
+        };
     }
     if let Some(v) = a.value("pass_potential") {
         d.pass_potential = v.as_bool();
@@ -781,16 +787,26 @@ fn assign_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     functions::assign(prj, id, a.req("function"))?;
     let (_, sym) = properties::find_symbol(prj, id).unwrap();
     let f = functions::of_symbol(prj, sym).map(|d| d.key.clone());
-    Ok(json!({ "id": id, "function": f, "pins": sym.pins, "scheme": sym.scheme }))
+    let scheme = props::scheme(prj, &sym.scheme).map(|s| s.name.clone());
+    Ok(json!({ "id": id, "function": f, "pins": sym.pins, "scheme": scheme, "scheme_id": sym.scheme }))
 }
 
-fn scheme_json(sc: &Scheme, used: usize) -> Value {
+fn scheme_json(prj: &Project, sc: &Scheme, used: usize) -> Value {
     let entries: Vec<Value> = sc.entries.iter().map(|e| json!({ "key": e.key, "dx": e.offset.x, "dy": e.offset.y, "size": e.size, "name": e.name, "settings": placement::settings_json(e) })).collect();
-    json!({ "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
+    json!({ "id": props::scheme_id(prj, sc), "name": sc.name, "title": sc.title(), "builtin": sc.builtin, "entries": entries, "used": used, "pin_labels": sc.pin_labels, "contact_image": sc.contact_image })
 }
 
 fn list_unused_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
-    Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(sc, 0)).collect()))
+    Ok(Value::Array(props::unused_schemes(prj).into_iter().map(|sc| scheme_json(prj, sc, 0)).collect()))
+}
+
+fn rename_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let name = props::scheme(prj, a.req("name").trim()).filter(|s| !s.builtin).map(|s| s.name.clone());
+    let name = name.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown scheme: {}", a.req("name"))))?;
+    props::rename_scheme(prj, &name, a.req("new_name"))?;
+    let used = prj.scheme_usage();
+    let sc = props::scheme(prj, a.req("new_name").trim()).unwrap();
+    Ok(scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0)))
 }
 
 fn names_of(text: &str) -> Vec<String> {
@@ -899,8 +915,8 @@ fn set_default_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn list_schemes(prj: &Project, _: &Args) -> Result<Value, String> {
-    let used = |name: &str| prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| s.scheme == name).count();
-    Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(sc, used(&sc.name))).collect()))
+    let used = prj.scheme_usage();
+    Ok(Value::Array(props::all_schemes(prj).map(|sc| scheme_json(prj, sc, used.get(&sc.name).copied().unwrap_or(0))).collect()))
 }
 
 fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -910,10 +926,11 @@ fn save_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let scheme = props::capture(&symbols, sym, a.req("name"));
     let name = scheme.name.clone();
     props::define_scheme(prj, scheme)?;
+    let sid = prj.library_id(props::KIND, &name);
     if let Some(sym) = prj.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|x| x.id == id) {
-        sym.scheme = name.clone();
+        sym.scheme = sid;
     }
-    Ok(scheme_json(props::scheme(prj, &name).unwrap(), 1))
+    Ok(scheme_json(prj, props::scheme(prj, &name).unwrap(), 1))
 }
 
 fn apply_scheme(prj: &mut Project, a: &Args) -> Result<Value, String> {

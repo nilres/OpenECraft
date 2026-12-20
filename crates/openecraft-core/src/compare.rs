@@ -434,6 +434,8 @@ struct Links {
     away: Vec<(u64, u64)>,
     /// The strips taken, whose jumpers name the symbols by their ids in the other project.
     strips: Vec<String>,
+    /// The cables taken (ids), whose cores name the symbols by their ids in the other project.
+    cables: Vec<u64>,
 }
 
 impl Links {
@@ -444,6 +446,9 @@ impl Links {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
                 data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
             }
+        }
+        for c in to.cables.iter_mut().filter(|c| self.cables.contains(&c.id)) {
+            c.remap_connections(|id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
         }
         for &(id, function) in &self.away {
             let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) else { continue };
@@ -588,6 +593,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             to.property_rows.remove_where(|o| o == *id);
             take_keyed(&mut to.cables, &crate::properties::cables_with_rows(from), |c| c.id == *id);
             to.move_values_to_rows();
+            links.cables.push(*id);
         }
         Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
         Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),

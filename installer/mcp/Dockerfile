@@ -2,7 +2,7 @@
 # the MCP registry and the Docker MCP catalog. Not wired into CI; the images of the
 # servers are built by installer/docker/Dockerfile.
 #
-#   docker build -f docs/launch/ai/registry/Dockerfile.mcp -t openecraft-mcp .
+#   docker build -f installer/mcp/Dockerfile -t openecraft-mcp .
 #   docker run -i --rm --mount type=bind,src="$PWD",dst=/projects openecraft-mcp
 #
 # The server talks JSON-RPC on stdin / stdout (`-i`, no port). It may only use files

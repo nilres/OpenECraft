@@ -1,0 +1,1 @@
+- **Library items pinned at the project's revision:** `pin_library_revision` keeps an item of the project as it is; a library sync (command line, MCP, *Synchronize library*) lists it as pinned and never replaces or removes it, also when the master library is newer, until it is unpinned.
