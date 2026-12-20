@@ -46,6 +46,17 @@ fn a_file_not_laid_out_as_a_project_writes_it_is_an_error() {
 }
 
 #[test]
+fn a_file_with_the_line_ends_of_windows_is_written_as_a_project_writes_it() {
+    // A checkout by git with `core.autocrlf` (Git for Windows) writes `\r\n`.
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    let path = dir.join("parts/ACME/K1.json");
+    let text = String::from_utf8(fs.read(&path).unwrap()).unwrap();
+    assert!(text.contains('\n') && !text.contains('\r'));
+    fs.write(&path, text.replace('\n', "\r\n").as_bytes()).unwrap();
+    assert_eq!(check(&fs, dir), Vec::new());
+}
+
+#[test]
 fn the_findings_of_the_parts_name_their_files() {
     let (fs, dir) = folder(&[part("ACME.K1"), Part { licence: String::new(), ..part("ACME.K2") }]);
     let found = check(&fs, dir);

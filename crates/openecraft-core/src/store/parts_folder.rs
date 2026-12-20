@@ -9,12 +9,16 @@ use crate::model::Project;
 use crate::storage::canonical::{written, Node};
 use crate::storage::{library, part_file, split};
 use openecraft_parts::quality::{check_parts, Finding};
+use openecraft_i18n::tr_const;
 use openecraft_parts::Part;
 use serde::Serialize;
 use std::path::Path;
 
 /// The folder of the part files in a parts folder.
 pub const PARTS: &str = "parts";
+
+/// The checks of the files of a parts folder, beside [`openecraft_parts::quality::CHECKS`].
+pub const CHECKS: &[&str] = &["read", "file_name", "canonical"];
 
 /// A finding of [`check`] with the file it is about, relative to the parts folder.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -35,29 +39,42 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     listed.sort();
     let (mut files, mut parts, mut out) = (Vec::new(), Vec::new(), Vec::new());
     for rel in listed {
-        let found = |check, number: &str, message: String| FileFinding { file: rel.clone(), number: number.into(), finding: Finding::error(check, message) };
+        let found = |check, number: &str, text, args| FileFinding { file: rel.clone(), number: number.into(), finding: Finding::error(check, text, args) };
         let bytes = match fs.read(&dir.join(&rel)) {
             Ok(bytes) => bytes,
             Err(e) => {
-                out.push(found("read", "", format!("the file cannot be read: {e}")));
+                out.push(found("read", "", tr_const!("the file cannot be read: {}"), vec![e.to_string()]));
                 continue;
             }
         };
         let Some(part) = library::read_part(&bytes) else {
-            out.push(found("read", "", "the file holds no part".into()));
+            out.push(found("read", "", tr_const!("the file holds no part"), Vec::new()));
             continue;
         };
         let expected = format!("{PARTS}/{}.json", part_file::stem(&part.number));
         if rel != expected {
-            out.push(found("file_name", &part.number, format!("the file of the part '{}' is {expected}", part.number)));
+            out.push(found("file_name", &part.number, tr_const!("the file of the part '{}' is {}"), vec![part.number.clone(), expected]));
         }
-        if serde_json::from_slice::<Node>(&bytes).is_ok_and(|node| written(&node) != bytes) {
-            out.push(found("canonical", &part.number, "the file is not written as a project writes it (one property per line)".into()));
+        // Line ends of Windows are those of a checkout by git with `core.autocrlf`, not of the writer.
+        let lf = unix_line_ends(&bytes);
+        if serde_json::from_slice::<Node>(&lf).is_ok_and(|node| written(&node) != lf) {
+            out.push(found("canonical", &part.number, tr_const!("the file is not written as a project writes it (one property per line)"), Vec::new()));
         }
         files.push(rel);
         parts.push(part);
     }
     out.extend(check_parts(&parts).into_iter().map(|(i, finding)| FileFinding { file: files[i].clone(), number: parts[i].number.clone(), finding }));
+    out
+}
+
+/// `bytes` with each `\r\n` as `\n`.
+fn unix_line_ends(bytes: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(bytes.len());
+    for (i, b) in bytes.iter().enumerate() {
+        if *b != b'\r' || bytes.get(i + 1) != Some(&b'\n') {
+            out.push(*b);
+        }
+    }
     out
 }
 
