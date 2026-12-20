@@ -28,6 +28,7 @@ use crate::model::{natural_cmp, Page, PageKind, Project};
 use crate::sort_key;
 use std::collections::{BTreeMap, BTreeSet};
 
+pub mod notation;
 pub mod segments;
 pub mod tag_fields;
 
@@ -978,8 +979,8 @@ impl Structures {
         serde_json::from_str(text).map_err(|e| tr_fmt!("Not a structure template: {}", e))
     }
 
-    /// Takes the aspects, the page tree and the page numbering of a template file
-    /// (those it sets), adds its identifiers and codes (descriptions of defined ones
+    /// Takes the aspects, the page tree, the page numbering and a notation that passes
+    /// [`notation::check`] of a template file (those it sets), adds its identifiers and codes (descriptions of defined ones
     /// stay) and work areas. Returns the number of identifiers and codes added.
     pub fn merge(&mut self, other: &Structures) -> usize {
         if !other.aspects.is_empty() {
@@ -990,6 +991,9 @@ impl Structures {
         }
         if !other.page_numbers.is_default() {
             self.page_numbers = other.page_numbers;
+        }
+        if !other.notation.is_empty() && notation::check(&other.notation).is_ok() {
+            self.notation = other.notation.clone();
         }
         let mut n = 0;
         for p in &other.page_aspects {
