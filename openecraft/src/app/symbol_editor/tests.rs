@@ -349,10 +349,12 @@ fn a_copy_and_a_symbol_of_another_library_have_no_place_in_the_manual_order() {
 #[test]
 fn editing_a_built_in_symbol_puts_its_copy_in_the_place_of_all_its_placements() {
     let (ctx, mut app) = app_with_symbols();
-    let page = app.session.prj.pages[0].id;
+    // The first page of the demo is its cover sheet, which holds no placements to change.
+    let at = app.session.prj.pages.iter().position(|p| p.is_editable()).expect("a schematic page");
+    let page = app.session.prj.pages[at].id;
     app.session.edit(openecraft_core::engine::Origin::Editor, "place", |prj| {
         for id in [901, 902] {
-            prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+            prj.pages[at].symbols.push(openecraft_core::model::SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
         }
     });
     one_step(&mut app, "edit_builtin_symbol", |app| app.symbol_step(&ctx, Step::EditBuiltin { key: "heater".into(), name: "Heater 1 kW".into(), held: Default::default() }));
