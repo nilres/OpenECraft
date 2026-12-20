@@ -94,7 +94,8 @@ fn a_project_with_model_keys_saves_the_same_bytes() {
     assert!(at.windows(2).all(|w| w[0] < w[1]), "{json}");
     let back = Project::from_json(&json).unwrap();
     assert_eq!(back.to_json(), json);
-    let (pg, s) = (&back.pages[0], &back.pages[0].symbols[0]);
+    let pg = back.pages.iter().find(|p| p.id == 5).expect("the page");
+    let s = &pg.symbols[0];
     assert!(pg.values.cable_per_connection() && !pg.values.explicit_wire_junctions());
     assert_eq!(s.values.cable(), "-W1");
     assert_eq!((s.values.unused_pins(), s.values.plc_value(PlcField::Address, 10).map(String::as_str)), ("13 14", Some("I1.2")));
