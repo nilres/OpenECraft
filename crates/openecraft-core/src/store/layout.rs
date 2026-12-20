@@ -202,6 +202,13 @@ pub(crate) fn keep_place_in(record: &mut working_copy::Installed, manifest: &Pat
     }
 }
 
+/// The project ID a project saved as `path` takes: that of the project folder there, a
+/// new one for every other place (Save as makes a project of its own).
+pub fn id_at(path: &Path) -> String {
+    let there = is_manifest(path).then(|| ProjectFolder::open(path).ok()).flatten().map(|f| f.manifest.id);
+    there.filter(|id| !id.is_empty()).unwrap_or_else(crate::uuid::v7)
+}
+
 /// Gives the project folder of `manifest` a new project ID ([`ProjectFolder::renew_id`]).
 pub fn renew_id(manifest: &Path) -> Result<String, String> {
     ProjectFolder::open(manifest)?.renew_id()
@@ -531,10 +538,16 @@ impl ProjectFolder {
             return Err(tr_fmt!("The folder {} is not empty: a project folder needs a folder of its own", dir.display()));
         }
         make_dir(&**fs, dir)?;
-        // A project of its own: a new ID, and nothing of the working copy it was.
-        let manifest = Manifest { id: new_id(&**fs, dir, &prj.info.name), standards: vec!["general".into()], ..Default::default() };
+        // The project's ID is the folder's (one for the folder and the GUIDs of its objects); a
+        // project without one gets a new ID. Nothing of the working copy it was.
+        let id = if prj.info.id.is_empty() { new_id(&**fs, dir, &prj.info.name) } else { prj.info.id.clone() };
+        let manifest = Manifest { id: id.clone(), standards: vec!["general".into()], ..Default::default() };
         let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, writer: None, graphics: None };
-        folder.save(&prj.as_new_project())?;
+        let mut new = prj.as_new_project();
+        if new.info.id != id {
+            new.to_mut().info.id = id;
+        }
+        folder.save(&new)?;
         ProjectFolder::open_in(fs, manifest_path)
     }
 
@@ -673,6 +686,11 @@ impl ProjectFolder {
     /// [`ProjectFolder::refresh_cache`]).
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
+        // One ID for the folder and the project: the manifest's, which the working copies
+        // of the folder are recorded under (a project file of an older version had its own).
+        if !self.manifest.id.is_empty() {
+            loaded.project.info.id.clone_from(&self.manifest.id);
+        }
         // The revisions whose records name their snapshots get their pages and projects.
         let (dir, fs) = (self.dir(), &*self.fs);
         snapshots::fill(&mut loaded.project, &|name| fs.read(&dir.join(name)).ok(), &|files| read_files(storage::INDEX, files));

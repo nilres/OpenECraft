@@ -80,8 +80,16 @@ pub fn is_interactive(kind: PageKind) -> bool {
 
 /// A copy of `prj` holding what `scope` takes. Every project has a page: a copy of the
 /// header data has one empty page. A copy that leaves pages out is no subproject any
-/// more: inserting it would remove the pages it left out from the main project.
+/// more: inserting it would remove the pages it left out from the main project. A copy is
+/// a project of its own: it gets a new project ID, so its exchange GUIDs are not those of
+/// `prj`.
 pub fn copy(prj: &Project, scope: Scope) -> Project {
+    let mut out = copied(prj, scope);
+    out.info.id = crate::uuid::v7();
+    out
+}
+
+fn copied(prj: &Project, scope: Scope) -> Project {
     if scope == Scope::HeaderOnly {
         return header(prj);
     }

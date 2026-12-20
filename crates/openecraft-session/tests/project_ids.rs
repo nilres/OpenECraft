@@ -65,8 +65,12 @@ fn save_as_goes_on_as_a_project_of_its_own() {
     let mut s = open(&manifest_in(&dir.join("plant")));
     let source = s.prj.client;
     add_page(&mut s);
-    // Save as: the folder is written, then the project becomes a working copy of it.
+    let (before, guid) = (s.prj.info.id.clone(), s.prj.guid(7));
+    // Save as: the project takes an ID of its own, the folder is written, then the
+    // project becomes a working copy of it (as the editor does).
     let path = dir.join("copy/Copy.oecproj");
+    assert_eq!(s.id_for_save(&path.display().to_string()), before);
+    assert!(!s.dirty(), "a new ID is no change");
     ProjectFolderStore::save_to(&path, &s.prj, None).unwrap();
     s.file_name = Some(path.display().to_string());
     s.work_on_copy();
@@ -74,6 +78,15 @@ fn save_as_goes_on_as_a_project_of_its_own() {
     assert_ne!(s.prj.client, source, "a number of its own under the new ID");
     assert_eq!(s.copy_of(), None, "a new ID is no copy");
     assert_eq!(client_of(add_page(&mut s)), s.prj.client);
+    // One ID for the folder and its exchange GUIDs, another than the original's.
+    assert_ne!(s.prj.info.id, before);
+    assert_ne!(s.prj.guid(7), guid);
+    assert_eq!(layout::project_key(&path).as_deref(), Some(s.prj.info.id.as_str()));
+    assert_eq!(open(&path).prj.guid(7), s.prj.guid(7));
+    // Saved again in place: the ID stays.
+    let id = s.prj.info.id.clone();
+    s.id_for_save(&path.display().to_string());
+    assert_eq!(s.prj.info.id, id);
     let _ = std::fs::remove_dir_all(&dir);
 }
 
@@ -91,8 +104,11 @@ fn a_copy_made_by_hand_is_told_and_gets_an_id_of_its_own() {
     assert_eq!(s.copy_of(), Some(openecraft_core::fsys::display_path(&std::fs::canonicalize(&original).unwrap())));
     assert_eq!(s.prj.client, first.prj.client, "the same project until it gets an ID of its own");
     let pages = s.prj.pages.len();
+    assert_eq!(s.prj.guid(7), first.prj.guid(7), "a copy kept as the project writes its GUIDs");
     let id = s.new_project_id().unwrap();
     assert_eq!(s.copy_of(), None);
+    assert_eq!(s.prj.info.id, id, "the GUIDs follow the new ID");
+    assert_ne!(s.prj.guid(7), first.prj.guid(7));
     assert_eq!(layout::project_key(&copy), Some(id));
     assert_ne!(s.prj.client, first.prj.client, "a number registered with the new ID");
     assert_eq!(s.prj.pages.len(), pages, "the project stays as it is");
@@ -149,5 +165,31 @@ fn a_closed_notice_stays_closed_for_the_folder_and_a_project_file_tells_none() {
     s.file_name = Some(dir.join("plant.oec").display().to_string());
     s.work_on_copy();
     assert_eq!(s.copy_of(), None);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_folder_and_its_project_have_one_id() {
+    install();
+    let dir = temp_dir("one-id");
+    let mut prj = demo_project();
+    prj.info.id = "project".into();
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = manifest_in(&dir.join("plant"));
+    assert_eq!(layout::project_key(&manifest).as_deref(), Some("project"), "the folder takes the project's ID");
+    // A folder of an older version had an ID of its own in its manifest: the project takes
+    // that one, which its working copies are recorded under.
+    let text = std::fs::read_to_string(&manifest).unwrap().replace("\"id\": \"project\"", "\"id\": \"folder\"");
+    std::fs::write(&manifest, text).unwrap();
+    assert_eq!(open(&manifest).prj.info.id, "folder");
+    // A project without an ID gets the folder's new one.
+    ProjectFolder::create(&dir.join("new"), &Project::default()).unwrap();
+    let new = manifest_in(&dir.join("new"));
+    let id = layout::project_key(&new).unwrap();
+    assert_eq!(open(&new).prj.info.id, id);
+    // Saved as a project file of its own, a project without an ID gets one.
+    let mut s = Session::new(Project::default(), None);
+    assert_eq!(s.id_for_save("plant.oec"), "");
+    assert!(!s.prj.info.id.is_empty());
     let _ = std::fs::remove_dir_all(&dir);
 }

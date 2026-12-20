@@ -310,7 +310,13 @@ impl App {
                 openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
             }
         }
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
+        // Saved as another file: a project of its own, with an ID of its own.
+        let before = self.session.id_for_save(&path);
+        let written = io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer));
+        if written.is_err() {
+            self.session.take_project_id(before);
+        }
+        written.map(|foreign| (path, foreign))
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a
