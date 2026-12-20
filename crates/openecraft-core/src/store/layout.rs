@@ -59,7 +59,7 @@ const LATER_ATTRIBUTES: [(u32, &str); 4] = [
     (16, "revisions/** -text"),
 ];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
-const NON_PROJECT_DIRS: [&str; 5] = ["journal", CACHE, ".session", ".save", "output"];
+const NON_PROJECT_DIRS: [&str; 6] = ["journal", "branches", CACHE, ".session", ".save", "output"];
 /// The folder of the caches (open cache, search indexes), which can always be deleted and rebuilt.
 pub const CACHE: &str = cache::DIR;
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
