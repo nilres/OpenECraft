@@ -3,9 +3,9 @@
 //! submissions (part proposals awaiting approval).
 //! [`Store`] holds the rules (revisions, history, attachments); a [`Backend`] only
 //! persists them: SQLite (default) or JSON files, the parts and catalogs in parts folders
-//! ([`folders`]) beside them.
+//! ([`catalog_folders`]) beside them.
 
-pub mod folders;
+pub mod catalog_folders;
 mod json;
 pub mod sqlite;
 
@@ -208,8 +208,8 @@ pub trait Backend: Send {
         Ok(())
     }
     /// Reads again what other programs changed of the stored parts (the part files of
-    /// [`folders`]); a database has nothing to read.
-    fn refresh(&mut self) -> io::Result<Vec<folders::Outside>> {
+    /// [`catalog_folders`]); a database has nothing to read.
+    fn refresh(&mut self) -> io::Result<Vec<catalog_folders::Outside>> {
         Ok(Vec::new())
     }
 }
@@ -445,17 +445,18 @@ fn slim(p: &Part) -> Part {
 
 impl Store {
     /// Opens the database; a new one is filled with the example catalog and the
-    /// bundled manufacturer catalogs.
+    /// bundled manufacturer catalogs (tests: the server keeps its parts in parts folders).
+    #[cfg(test)]
     pub fn open(kind: StorageKind, path: &Path) -> io::Result<Store> {
         Store::open_with_parts(kind, path, None)
     }
 
     /// [`Store::open`] with the parts and catalogs in the parts folders below `parts`
-    /// ([`folders::attach`]: the parts of an existing database are copied there first).
+    /// ([`catalog_folders::attach`]: the parts of an existing database are copied there first).
     pub fn open_with_parts(kind: StorageKind, path: &Path, parts: Option<&Path>) -> io::Result<Store> {
         let mut backend = open_backend(kind, path)?;
         if let Some(dir) = parts {
-            backend = folders::attach(backend, dir)?;
+            backend = catalog_folders::attach(backend, dir)?;
         }
         let new = backend.revision() == 0 && backend.count()? == 0;
         let mut store = Store::with_backend(backend, default_catalog())?;

@@ -49,8 +49,8 @@ fn migrate(from: &std::path::Path, kind: StorageKind, to: &std::path::Path) {
     let mut source = open_backend(StorageKind::resolve(None, from), from).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", from.display())));
     // A database whose parts are in parts folders gives them from there.
     let parts = from.with_extension("parts");
-    if parts.join(storage::folders::MARKER).is_file() {
-        source = Box::new(storage::folders::FolderBackend::open(source, &parts).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", parts.display()))));
+    if parts.join(storage::catalog_folders::MARKER).is_file() {
+        source = Box::new(storage::catalog_folders::FolderBackend::open(source, &parts).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", parts.display()))));
     }
     let mut target = open_backend(kind, to).unwrap_or_else(|e| fail(format!("cannot open {}: {e}", to.display())));
     if target.revision() != 0 {

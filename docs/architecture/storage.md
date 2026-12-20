@@ -598,7 +598,7 @@ over `parts/`, which also keeps a summary of each part: the fields of the tree, 
 check of the data portal, the choice of accessories and the insert center) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
 save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. The
 parts server keeps its parts and catalogs in parts folders too, one per catalog below `--parts`
-(`parts-server/src/storage/folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
+(`parts-server/src/storage/catalog_folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
 database the rest (users, history, files). Not built yet: the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
