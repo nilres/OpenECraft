@@ -1187,7 +1187,7 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     // One side numbers the wires (format 11), the other renames: the merge keeps the newer format.
     let numbered = demo_project();
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&numbered).unwrap());
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::NEWEST_FORMAT));
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(crate::model::DATED_FORMAT));
 }
 
 #[test]

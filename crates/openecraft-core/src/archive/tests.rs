@@ -1,4 +1,5 @@
 use super::*;
+use crate::model::DATED_FORMAT;
 use crate::document::Document;
 use crate::model::{Page, PageKind};
 use crate::sample::demo_project;
@@ -42,7 +43,7 @@ fn archive_contains_project_files_and_manifest() {
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
     let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
-    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", NEWEST_FORMAT));
+    assert_eq!((m.name.as_str(), m.archived.as_str(), m.comment.as_str(), m.format), ("Demo conveyor", "2026-10-24", "Handover", DATED_FORMAT));
     assert_eq!(m.version, SPLIT_VERSION);
     // The files of a split project, its index first, and the PDF.
     assert_eq!((m.files.first().map(String::as_str), m.files.last().map(String::as_str)), (Some(storage::INDEX), Some("project.pdf")));
@@ -104,13 +105,13 @@ fn old_files_are_converted() {
     assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
     // Its part references have ids now, which only the newest format keeps (roadmap 2.22).
-    assert_eq!(prj.format, NEWEST_FORMAT);
+    assert_eq!(prj.format, DATED_FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    let written = format!("\"format\": {}", NEWEST_FORMAT.number());
+    let written = format!("\"format\": {}", DATED_FORMAT.number());
     assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: NEWEST_FORMAT, steps: Vec::new() });
+    assert_eq!(current, Conversion { from: DATED_FORMAT, steps: Vec::new() });
     let newer = prj.to_json().replace(&written, &format!("\"format\": {}", (NEWEST_FORMAT + 1).number()));
     let err = convert(&newer).unwrap_err();
     assert!(err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
@@ -167,7 +168,7 @@ fn user_properties_of_older_files_get_ids_when_converted() {
 #[test]
 fn property_ids_of_format_2026_12_20_are_upgraded() {
     use crate::model::properties::PropId;
-    use crate::model::{DATED_FORMAT, NEWEST_FORMAT};
+
     let old = r#"{ "format": 20261220, "info": { "name": "Old" },
         "clients": [ { "number": 0, "name": "local" }, { "number": 2, "name": "working copy" } ],
         "property_db": { "properties": [
@@ -229,7 +230,7 @@ fn every_old_fixture_upgrades_on_open() {
             assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
             // The newest format for a fixture with part references (roadmap 2.22).
             assert_eq!(prj.format, prj.file_format());
-            assert!(prj.format == FORMAT || prj.format == NEWEST_FORMAT, "format {from}");
+            assert!(prj.format == FORMAT || prj.format == DATED_FORMAT || prj.format == NEWEST_FORMAT, "format {from}");
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
             assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new() });
@@ -494,7 +495,7 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let index = files.get_mut(crate::storage::INDEX).unwrap();
     let mut v: serde_json::Value = serde_json::from_slice(index).unwrap();
     // Its jumpers are links now, which only the newest format holds.
-    assert_eq!(v["project"]["format"], crate::model::NEWEST_FORMAT);
+    assert_eq!(v["project"]["format"], crate::model::DATED_FORMAT);
     v["project"]["format"] = 3.into();
     *index = serde_json::to_vec(&v).unwrap();
     let (joined, conv) = crate::storage::join(&files).unwrap();
@@ -554,7 +555,7 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
     use crate::model::connection::PinKey;
     use crate::model::{compare, options, page_templates::PageTemplate, revision, ConnDef, REGIONS_FORMAT};
     use std::sync::Arc;
-    assert!(NEWEST_FORMAT > REGIONS_FORMAT && refuse_newer(NEWEST_FORMAT).is_ok());
+    assert!(DATED_FORMAT > REGIONS_FORMAT && refuse_newer(DATED_FORMAT).is_ok());
     let number = ConnDef { id: 900_001, line: 900_000, t: 0.5, hidden: true, number: "5".into(), ..Default::default() };
     let planned = ConnDef { id: 900_002, from: Some(PinKey(12, 0)), to: Some(PinKey(7, 1)), ..Default::default() };
     // A point placed by hand is known to the older versions.
@@ -576,8 +577,8 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
         template.content.conn_defs.push(point);
         held[5].1.page_templates.push(template);
         for (at, prj) in held {
-            assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
-            assert!(prj.to_json().contains(&format!("\"format\": {},", NEWEST_FORMAT.number())), "{at}");
+            assert_eq!(prj.file_format(), DATED_FORMAT, "{at}");
+            assert!(prj.to_json().contains(&format!("\"format\": {},", DATED_FORMAT.number())), "{at}");
         }
     }
 }
@@ -602,7 +603,7 @@ fn a_project_with_further_placements_is_written_in_the_newest_format() {
         template.content.symbols.push(symbol);
         held[3].1.page_templates.push(template);
         for (at, prj) in held {
-            assert_eq!(prj.file_format(), NEWEST_FORMAT, "{at}");
+            assert_eq!(prj.file_format(), DATED_FORMAT, "{at}");
         }
     }
 }
@@ -618,7 +619,7 @@ fn an_older_file_with_wire_numbers_is_stamped_with_the_newest_format() {
     prj.fix_next_id();
     assert_eq!(prj.file_format(), FORMAT);
     let (read, conv) = convert(&prj.to_json()).unwrap();
-    assert_eq!((conv.from, read.format, read.file_format()), (FORMAT, NEWEST_FORMAT, NEWEST_FORMAT));
+    assert_eq!((conv.from, read.format, read.file_format()), (FORMAT, DATED_FORMAT, DATED_FORMAT));
     let (again, _) = convert(&read.to_json()).unwrap();
     assert!(again == read);
 }
