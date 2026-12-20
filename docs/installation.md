@@ -52,6 +52,11 @@ unsigned and SmartScreen asks for confirmation on first run (see [releasing](rel
 `installer/icon.py` draws the application icon (`assets/icon.png`, `assets/icon.ico`,
 `assets/icon.icns`, `assets/icon.svg`).
 
+The script also packs the same programs without a setup into
+`OpenECraft-<version>-windows-x64-portable.zip`: unpack it anywhere and start
+`openecraft.exe`. Nothing is registered with Windows and the editor does not update
+itself there; launchers such as ArtCraft Launcher install this file.
+
 ## Linux packages
 
 `installer/linux/build.sh` builds the packages for the architecture of the build machine

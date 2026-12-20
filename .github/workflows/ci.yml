@@ -185,6 +185,7 @@ jobs:
           name: openecraft-windows-installer
           path: |
             target/installer/*.exe
+            target/installer/*-portable.zip
             target/installer/*.mcpb
 
   # In Debian 12 as the programs: dpkg-shlibdeps and the AppImage take its libraries.
