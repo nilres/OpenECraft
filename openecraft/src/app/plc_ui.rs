@@ -440,7 +440,9 @@ impl App {
 
     /// The hardware `hw` instead of the project's, as an edit that stays open while the user types
     /// or drags: one undo step at the commit after the gesture.
-    fn plc_open_edit(&mut self, hw: Hardware) {
+    fn plc_open_edit(&mut self, mut hw: Hardware) {
+        // A bus system named as a station or connection of an older file names it takes them.
+        hw.resolve_own_names();
         if hw != self.session.prj.plc {
             // Made from the project's own hardware: the op fits.
             _ = self.session.apply_ops(vec![Op::Typed(plc_op(&self.session.prj.plc, hw))]);
@@ -517,6 +519,7 @@ impl App {
                     let (id, next) = prj.peek_id();
                     let mut hw = prj.plc.clone();
                     hw.networks.push(BusSystem { id, name, kind: BusKind::Profinet, subnet: "192.168.0.0".into() });
+                    hw.resolve_own_names();
                     Ok(vec![TypedOp::set_field(FieldValue::next_id(prj.next_id), FieldValue::next_id(next)), plc_op(&prj.plc, hw)])
                 });
             }

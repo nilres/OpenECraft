@@ -105,6 +105,20 @@ fn stations_and_bus_systems_named_with_spaces_are_changed_not_duplicated() {
     assert_eq!((hw["stations"][0]["name"].as_str(), hw["stations"][0]["scheme"].as_str()), (Some(""), Some("iec")));
 }
 
+/// A station of an older file on a bus system that did not exist is on it once one of that name is made.
+#[test]
+fn a_bus_system_made_with_the_name_an_older_file_gave_takes_its_stations() {
+    use openecraft_core::plc_hw::Station;
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station { name: "PLC_1".into(), network_name: "PN1".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    let missing = |hw: &Value| hw["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("bus system PN1 does not exist"));
+    assert!(missing(&run(&mut s, "get_plc_hardware", json!({})).unwrap()));
+    let hw = run(&mut s, "set_bus_system", json!({ "name": "PN1" })).unwrap();
+    assert!(!missing(&hw), "{}", hw["problems"]);
+    assert_eq!(hw["stations"][0]["network"], "PN1");
+}
+
 #[test]
 fn the_plc_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};

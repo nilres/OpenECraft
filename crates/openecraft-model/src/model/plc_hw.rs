@@ -259,6 +259,29 @@ impl Hardware {
         }
     }
 
+    /// Resolves the names of [`Station::network_name`] to the bus systems of this hardware that
+    /// have them now (one made or renamed after the name was read).
+    pub fn resolve_own_names(&mut self) {
+        let ids: std::collections::BTreeMap<String, u64> = self.networks.iter().filter(|n| n.id != 0).map(|n| (n.name.clone(), n.id)).collect();
+        self.resolve_bus_names(|name| ids.get(name).copied());
+    }
+
+    /// This hardware with its bus systems referred to by name and without IDs, as another project
+    /// takes it: what [`Hardware::resolve_own_names`] turns back into IDs.
+    pub fn by_name(&self) -> Hardware {
+        let mut hw = self.clone();
+        let names: std::collections::BTreeMap<u64, String> = hw.networks.iter().filter(|n| n.id != 0).map(|n| (n.id, n.name.clone())).collect();
+        let refs = hw.stations.iter_mut().map(|s| (&mut s.bus, &mut s.network_name));
+        for (bus, name) in refs.chain(hw.connections.iter_mut().map(|c| (&mut c.bus, &mut c.network_name))) {
+            if let Some(n) = names.get(bus) {
+                *name = n.clone();
+            }
+            *bus = 0;
+        }
+        hw.networks.iter_mut().for_each(|n| n.id = 0);
+        hw
+    }
+
     /// Adds or replaces descriptions by id. Returns the number of new ones.
     pub fn add_descriptions(&mut self, list: Vec<DeviceDescription>) -> usize {
         let mut n = 0;

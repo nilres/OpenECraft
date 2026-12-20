@@ -406,6 +406,8 @@ fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = a.str("subnet") {
             net.subnet = v.to_string();
         }
+        // Stations an older file put on a bus system of this name, which did not exist then, are on it now.
+        prj.plc.resolve_own_names();
         Ok(hardware_json(prj))
     })
 }
