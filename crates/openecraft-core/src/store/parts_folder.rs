@@ -156,13 +156,67 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
 /// finds them by their folder. Refuses parts that would take the same file, or a part whose file
 /// would have the name of a 3D model (`ACME.K1.MESH`), before it writes anything.
 pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
-    let put = |rel: &str, content: &[u8]| -> Result<(), String> {
-        let path = dir.join(rel);
-        if let Some(parent) = path.parent() {
-            fs.create_dir_all(parent).map_err(|e| e.to_string())?;
+    for (rel, content) in files(parts)? {
+        put(fs, dir, &rel, &content, false)?;
+    }
+    Ok(())
+}
+
+/// What [`sync`] changed in a parts folder: files written and files removed.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Synced {
+    pub written: usize,
+    pub removed: usize,
+}
+
+/// Makes the parts folder `dir` hold `parts` and no other part: as [`write`], but a file whose
+/// content is already there is not written again (line ends `\r\n` of a checkout count as
+/// `\n`), each file is written through a temporary file, and the part files, pictures and 3D
+/// models of parts not in `parts` (or no longer with a picture or model) are removed.
+/// `catalog.json`, `.cache/`, the folders of the other files below `files/` and other files
+/// below `parts/` stay.
+pub fn sync(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<Synced, String> {
+    let wanted = files(parts)?;
+    let mut synced = Synced::default();
+    for (rel, content) in &wanted {
+        let same = fs.read(&dir.join(rel)).is_ok_and(|old| old == *content || without_cr(&old) == *content);
+        if !same {
+            put(fs, dir, rel, content, true)?;
+            synced.written += 1;
         }
-        fs.write(&path, content).map_err(|e| e.to_string())
-    };
+    }
+    // A picture or model no part wants any more, and a file that holds a part not in `parts`.
+    let ours = |rel: &str, path: &Path| rel.ends_with(PICTURE) || rel.ends_with(MODEL) || (rel.ends_with(".json") && fs.read(path).is_ok_and(|bytes| library::read_part(&bytes).is_some()));
+    for (path, _) in walk_listed(fs, &dir.join(PARTS)) {
+        let rel = rel_path(dir, &path);
+        if !wanted.contains_key(&rel) && ours(&rel, &path) {
+            fs.remove_file(&path).map_err(|e| e.to_string())?;
+            synced.removed += 1;
+        }
+    }
+    Ok(synced)
+}
+
+fn without_cr(bytes: &[u8]) -> Vec<u8> {
+    let mut out = Vec::with_capacity(bytes.len());
+    for (i, b) in bytes.iter().enumerate() {
+        if !(*b == b'\r' && bytes.get(i + 1) == Some(&b'\n')) {
+            out.push(*b);
+        }
+    }
+    out
+}
+
+fn put(fs: &dyn FileSystem, dir: &Path, rel: &str, content: &[u8], atomic: bool) -> Result<(), String> {
+    let path = dir.join(rel);
+    if let Some(parent) = path.parent() {
+        fs.create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    if atomic { fs.write_atomic(&path, content) } else { fs.write(&path, content) }.map_err(|e| e.to_string())
+}
+
+/// The files of `parts` in a parts folder, by their path in it: part files, pictures and models.
+fn files(parts: &[Part]) -> Result<BTreeMap<String, Vec<u8>>, String> {
     // Every file the parts take, so that no part's file is written over another's, also where
     // case is ignored (a number with a lower-case letter gets a hash in its name: `ACME.K1.MESH`).
     let mut taken: BTreeMap<String, &str> = BTreeMap::new();
@@ -177,15 +231,16 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
             }
         }
     }
+    let mut out = BTreeMap::new();
     let mut stored = Vec::with_capacity(parts.len());
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
         if !part.picture.is_empty() {
             let bytes = base64::decode(&part.picture).ok_or_else(|| format!("the picture of the part '{}' is no base64", part.number))?;
-            put(&format!("{stem}{PICTURE}"), &bytes)?;
+            out.insert(format!("{stem}{PICTURE}"), bytes);
         }
         if let Some(mesh) = &part.model_3d {
-            put(&format!("{stem}{MODEL}"), &canonical(&**mesh)?)?;
+            out.insert(format!("{stem}{MODEL}"), canonical(&**mesh)?);
         }
         let mut part = part.clone();
         part.picture.clear();
@@ -194,15 +249,15 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
         stored.push(part);
     }
     let prj = Project { parts: stored, ..Default::default() };
-    let mut files = split(&prj)?;
-    library::extract(&mut files)?;
+    let mut split_files = split(&prj)?;
+    library::extract(&mut split_files)?;
     let from = library::part_dir();
-    for (rel, content) in files.iter().filter(|(rel, _)| rel.starts_with(from.as_str()) && rel.ends_with(".json")) {
-        if library::read_part(content).is_some() {
-            put(&format!("{PARTS}/{}", &rel[from.len()..]), content)?;
+    for (rel, content) in split_files {
+        if rel.starts_with(from.as_str()) && rel.ends_with(".json") && library::read_part(&content).is_some() {
+            out.insert(format!("{PARTS}/{}", &rel[from.len()..]), content);
         }
     }
-    Ok(())
+    Ok(out)
 }
 
 #[cfg(test)]

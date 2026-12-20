@@ -11,8 +11,14 @@ Una **base de datos de artículos** global compartida por todos los proyectos (�
 grupo principal de productos / grupo / subgrupo, filtro), con datos generales,
 comerciales (precio, unidad de precio, embalaje, unidad de cantidad), técnicos y de
 montaje (dimensiones, peso), accesorios y una **plantilla de función** por artículo
-(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en el
-almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador).
+(p. ej. bobina A1/A2, contactos principales, 13/14 NA). La base de datos se guarda en una
+**carpeta de artículos**: un archivo por artículo, con su imagen y su modelo 3D al lado
+(la carpeta `parts/default/` de los datos de la aplicación en el escritorio, una carpeta
+del sistema de archivos privado en el navegador). *Ajustes › Base de datos de artículos*
+lista las carpetas de artículos: una está activa, otra (un checkout de git, un recurso
+compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
+empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
+versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus

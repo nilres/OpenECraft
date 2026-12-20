@@ -13,7 +13,13 @@ groupe principal / groupe / sous-groupe de produits, filtre), avec des données 
 commerciales (prix, unité de prix, conditionnement, unité de quantité), techniques, de
 montage (dimensions, poids), des accessoires et un **modèle de fonction** par article
 (par exemple bobine A1/A2, contacts principaux, 13/14 NO). La base de données est
-enregistrée dans le stockage de l'application (bureau) / le stockage local (navigateur).
+conservée dans un **dossier d'articles** : un fichier par article, son image et son
+modèle 3D à côté (le dossier `parts/default/` des données de l'application sur le bureau,
+un dossier du système de fichiers privé dans le navigateur). *Paramètres › Base
+d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un
+partage) peut être ajouté et activé. *Réinitialiser la base d'articles…* commence un
+nouveau dossier vide et garde le précédent. Le premier démarrage d'une version avec
+dossiers d'articles y déplace la base qu'une version antérieure conservait.
 
 - **Accessoires** qui ne fonctionnent qu'avec d'autres articles (contacts auxiliaires et
   de signalisation, blocs de contacts, onglet *Accessoires*) : un article liste ses

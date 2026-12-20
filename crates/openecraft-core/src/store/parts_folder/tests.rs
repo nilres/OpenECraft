@@ -137,3 +137,37 @@ fn the_bundled_catalogs_are_parts_folders_that_pass() {
         assert_eq!(read, loaded, "{id}");
     }
 }
+
+#[test]
+fn sync_removes_the_files_of_parts_gone_and_writes_only_what_changed() {
+    let (fs, dir) = folder(&[with_files(), part("ACME.K2"), part("ACME.K3")]);
+    fs.write(&dir.join(CATALOG), b"{}").unwrap();
+    fs.create_dir_all(&dir.join("files/ACME/K2")).unwrap();
+    fs.write(&dir.join("files/ACME/K2/sheet.pdf"), b"%PDF-").unwrap();
+    fs.write(&dir.join("parts/ACME/notes.txt"), b"mine").unwrap();
+    // K1 loses its picture and model, K2 is deleted, K3 is renumbered to K4.
+    let k1 = Part { picture: String::new(), model_3d: None, ..with_files() };
+    let synced = sync(&fs, dir, &[k1.clone(), part("ACME.K4")]).unwrap();
+    // K1's part file holds no picture or model: only K4 is written.
+    assert_eq!(synced, Synced { written: 1, removed: 4 });
+    assert_eq!(read(&fs, dir).iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1", "ACME.K4"]);
+    for gone in ["parts/ACME/K1.jpg", "parts/ACME/K1.mesh.json", "parts/ACME/K2.json", "parts/ACME/K3.json"] {
+        assert!(!fs.exists(&dir.join(gone)), "{gone}");
+    }
+    // What is no part file stays: the catalog, the files of a part, other files.
+    for kept in [CATALOG, "files/ACME/K2/sheet.pdf", "parts/ACME/notes.txt"] {
+        assert!(fs.exists(&dir.join(kept)), "{kept}");
+    }
+    // Nothing changed: nothing written, also when a checkout made the line ends `\r\n`.
+    let k4 = dir.join("parts/ACME/K4.json");
+    let crlf = String::from_utf8(fs.read(&k4).unwrap()).unwrap().replace('\n', "\r\n");
+    fs.write(&k4, crlf.as_bytes()).unwrap();
+    assert_eq!(sync(&fs, dir, &[k1, part("ACME.K4")]).unwrap(), Synced::default());
+}
+
+#[test]
+fn sync_refuses_clashing_parts_before_it_changes_anything() {
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    assert!(sync(&fs, dir, &[part("ACME.K2"), part("ACME.K2")]).is_err());
+    assert_eq!(read(&fs, dir).iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1"]);
+}

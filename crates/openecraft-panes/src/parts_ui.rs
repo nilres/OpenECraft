@@ -38,6 +38,9 @@ pub enum PartsAction {
     /// A macro library (JSON) downloaded from the data portal.
     ImportMacros(String),
     Message(String),
+    /// Reset the parts database: a new empty parts folder, or the example catalog where no
+    /// parts folder keeps it.
+    ResetDatabase,
 }
 
 /// Where the part dropped onto a page comes from.
@@ -128,6 +131,8 @@ pub struct PartsUi {
     model_target: Option<(Source, String)>,
     /// No project is open (the welcome page): its parts and their actions are greyed out.
     pub no_project: bool,
+    /// The parts database is kept in a parts folder: a reset starts a new one and keeps it.
+    pub in_folder: bool,
 }
 
 impl Default for PartsUi {
@@ -152,6 +157,7 @@ impl Default for PartsUi {
             checked: false,
             model_target: None,
             no_project: false,
+            in_folder: false,
         }
     }
 }
@@ -507,12 +513,12 @@ impl PartsUi {
                 db.sort();
                 actions.push(PartsAction::Message(tr_fmt!("{} example catalog parts refreshed", n)));
             }
-            if self.source == Source::Database
-                && ui
-                    .button(tr("Reset parts database…"))
-                    .on_hover_text(tr("Drops every part of the database and restores the example catalog, e.g. after importing a huge database"))
-                    .clicked()
-            {
+            let tip = if self.in_folder {
+                tr("Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder")
+            } else {
+                tr("Drops every part of the database and restores the example catalog, e.g. after importing a huge database")
+            };
+            if self.source == Source::Database && ui.button(tr("Reset parts database…")).on_hover_text(tip).clicked() {
                 self.confirm = Some(Confirm::ResetDatabase);
             }
             if ui.button(tr("Add missing parts of the example catalog")).clicked() {
@@ -564,6 +570,10 @@ impl PartsUi {
         let mut answer = None;
         card(ui, |ui| {
             match confirm {
+                Confirm::ResetDatabase if self.in_folder => {
+                    ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", db.parts.len()));
+                    ui.weak(tr("Settings › Parts database switches back to it."));
+                }
                 Confirm::ResetDatabase => {
                     ui.label(tr_fmt!("Reset the parts database? Its {} parts are dropped and the example catalog is restored.", db.parts.len()));
                     ui.weak(tr("Parts already copied into projects stay there. This cannot be undone."));
@@ -597,10 +607,9 @@ impl PartsUi {
         }
         match confirm {
             Confirm::ResetDatabase => {
-                let before = db.reset();
                 self.selected = None;
                 self.checked_parts.clear();
-                actions.push(PartsAction::Message(tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, db.parts.len())));
+                actions.push(PartsAction::ResetDatabase);
             }
             Confirm::DeleteChecked => {
                 let n = self.delete_checked(db, prj);
