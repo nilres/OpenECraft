@@ -13,12 +13,13 @@ use super::DeviceData;
 use openecraft_parts::{Part, PartRef, PartRole};
 use std::collections::{BTreeMap, BTreeSet};
 
-/// Whether every row has an id of its own and every accessory a row it accompanies.
+/// Whether every row has an id of its own and every accessory a row it accompanies, at the end of
+/// its chain of accessories a row that is no accessory ([`held`]).
 pub fn settled<'a>(devices: impl Iterator<Item = &'a DeviceData>) -> bool {
     let mut seen = BTreeSet::new();
     devices.into_iter().all(|d| {
         d.parts.iter().all(|r| r.id != 0 && seen.insert(r.id))
-            && d.parts.iter().all(|r| r.role != PartRole::Accessory || d.parts.iter().any(|m| m.id == r.accessory_of && m.role != PartRole::Accessory))
+            && d.parts.iter().all(|r| r.role != PartRole::Accessory || held(&d.parts, r))
             && d.parts.iter().filter(|r| r.role == PartRole::Main).count() <= 1
     })
 }
@@ -72,11 +73,30 @@ fn role(part: Option<&Part>, total: bool) -> PartRole {
     }
 }
 
-/// Gives every accessory that accompanies no row of the device the first row whose part it fits,
-/// else the main row; an accessory of a device without other rows becomes a further part.
+/// Whether the accessory row `r` leads through the rows it accompanies, an accessory of an accessory
+/// too, to a row that is no accessory; not for a row that is gone or a cycle.
+fn held(rows: &[PartRef], r: &PartRef) -> bool {
+    let mut at = r;
+    for _ in 0..rows.len() {
+        if at.role != PartRole::Accessory {
+            return true;
+        }
+        match rows.iter().find(|m| m.id == at.accessory_of && m.id != at.id) {
+            Some(next) => at = next,
+            None => return false,
+        }
+    }
+    at.role != PartRole::Accessory
+}
+
+/// Gives every accessory that accompanies no row of the device ([`held`]) the first row whose part
+/// it fits, else the main row; an accessory of a device without other rows becomes a further part.
 fn attach<'a>(rows: &mut [PartRef], parts: &dyn Fn(&str) -> Option<&'a Part>) {
     let holders: Vec<(u64, String)> = rows.iter().filter(|r| r.role != PartRole::Accessory).map(|r| (r.id, r.number.clone())).collect();
-    for r in rows.iter_mut().filter(|r| r.role == PartRole::Accessory && !holders.iter().any(|(id, _)| *id == r.accessory_of)) {
+    let view: &[PartRef] = rows;
+    let loose: Vec<usize> = (0..view.len()).filter(|&i| view[i].role == PartRole::Accessory && !held(view, &view[i])).collect();
+    for i in loose {
+        let r = &mut rows[i];
         let fits = |number: &str| {
             parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(|p| p.accessories.contains(&r.number))
         };

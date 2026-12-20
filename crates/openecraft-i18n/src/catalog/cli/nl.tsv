@@ -169,7 +169,6 @@ Name of the workspace	Naam van de werkruimte
 Names of the workspaces, separated by commas (default: all)	Namen van de werkruimten, gescheiden door komma's (standaard: alle)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nieuwe accounts wachten op goedkeuring door een beheerder (true) of melden zich meteen aan (false)
 New file name (save as)	Nieuwe bestandsnaam (opslaan als)
-New part number	Nieuw artikelnummer
 No grant of {} found	Geen toekenning voor {} gevonden
 No importer named {} (importers: {})	Geen importeerder met de naam {} (importeerders: {})
 No importer reads {} (importers: {})	Geen importeerder leest {} (importeerders: {})

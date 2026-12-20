@@ -1,0 +1,55 @@
+{
+  "id": "c6e82a34c471c62bdab0206a57c22451",
+  "name": "HAG.ESC225",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.ESC225",
+  "item": {
+    "number": "HAG.ESC225",
+    "type_number": "ESC225",
+    "order_number": "ESC225",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Installation contactor 25 A, 2 NO, coil 230 V AC, 1 module",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Relays, contactors",
+    "subgroup": "Power contactor",
+    "identifier": "K",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230 V AC",
+    "current": "25 A (AC-1)",
+    "power": "",
+    "tech_data": "Modules: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 17.5,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.12,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "A1 A2",
+        "description": ""
+      },
+      {
+        "kind": "MainContact",
+        "pins": "1 2",
+        "description": ""
+      },
+      {
+        "kind": "MainContact",
+        "pins": "3 4",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

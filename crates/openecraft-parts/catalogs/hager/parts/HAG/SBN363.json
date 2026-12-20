@@ -1,0 +1,45 @@
+{
+  "id": "6329240f31680a488a679d8347831262",
+  "name": "HAG.SBN363",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.SBN363",
+  "item": {
+    "number": "HAG.SBN363",
+    "type_number": "SBN363",
+    "order_number": "SBN363",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Switch disconnector 3P 63 A, 400 V AC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Main switch",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "63 A",
+    "power": "",
+    "tech_data": "Poles: 3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 52.5,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.36,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Disconnector3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

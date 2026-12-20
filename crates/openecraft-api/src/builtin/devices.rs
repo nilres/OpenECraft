@@ -137,6 +137,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: add_accessories,
     },
     CtxSpec {
+        name: "replace_part",
+        help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("old", Kind::Str, tr_const!("Part number assigned now")),
+            param("part", Kind::Str, tr_const!("New part number")),
+        ],
+        run: replace_part,
+    },
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -300,16 +310,18 @@ fn replace_device_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let (tag, number) = (a.req("tag"), a.req("part").trim());
         let id = int_in(a, "id", 1, i64::MAX)?.unwrap_or_default() as u64;
         let at = part_row(prj, tag, id)?;
-        let part = prj.parts.iter().chain(parts::catalog()).find(|p| p.number == number).cloned().ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))?;
+        let db = accessory_db();
+        let accessory = parts::find_part(prj, Some(&db), number).map(|p| p.accessory).ok_or_else(|| unknown_part(Some(prj), number, None))?;
         let row = &prj.devices[tag].parts[at];
-        if part.accessory != (row.role == parts::PartRole::Accessory) {
+        if accessory != (row.role == parts::PartRole::Accessory) {
             return Err(tr_fmt!("{} cannot take the place of {}: one is an accessory, the other is not", number, row.number));
         }
-        if !prj.parts.iter().any(|p| p.number == number) {
-            prj.parts.push(part);
-        }
-        let row = &mut prj.devices.get_mut(tag).expect("checked").parts[at];
-        row.number = number.into();
+        let total = row.total;
+        // The same replacement as `replace_part`: bound functions follow, a row of the part there already takes the quantity.
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        parts::replace_row(prj, &db, tag, id, number, required)?;
+        let rows = &prj.devices[tag].parts;
+        let row = rows.iter().find(|r| r.id == id).or_else(|| rows.iter().find(|r| r.number == number && r.total == total));
         Ok(json!({ "tag": tag, "part": row }))
     })
 }
@@ -384,6 +396,21 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // Designations the function had of its own and the template replaced.
     let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
     Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced, "accessories": accessories }))
+    })
+}
+
+fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let (tag, old, number) = (a.req("tag").trim(), a.req("old").trim(), a.req("part").trim());
+    check_tag(prj, tag)?;
+    let db = accessory_db();
+    if parts::find_part(prj, Some(&db), number).is_none() {
+        return Err(unknown_part(Some(prj), number, None));
+    }
+    let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+    parts::replace_part(prj, &db, tag, old, number, required)?;
+    let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
+    Ok(json!({ "tag": tag, "old": old, "part": number, "parts": assigned }))
     })
 }
 
@@ -466,7 +493,7 @@ fn list_placements(prj: &Project, a: &Args) -> Result<Value, String> {
 fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
     let idx = Index::build(prj);
     let refs = |locs: &[openecraft_core::index::Loc]| locs.iter().map(|l| l.reference(prj)).collect::<Vec<_>>();
-    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(d)).map(|(tag,_)|tag));
+    let mut tags=idx.sorted_tags();tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag,_)|tag));
     tags.extend(openecraft_core::panel::material_tags(prj));tags.sort();tags.dedup();
     tags.sort_by(|a,b|openecraft_core::model::natural_cmp(a,b));
     let empty=openecraft_core::index::DeviceEntry::default();
@@ -490,7 +517,7 @@ fn list_devices(prj: &Project, _: &Args) -> Result<Value, String> {
         json!({
             "tag": tag,
             "description": data.map(|d| d.description.as_str()).unwrap_or_default(),
-            "owner_device":data.and_then(|d|d.values.get("device.material_owner")).map(String::as_str).unwrap_or(""),
+            "owner_device":prj.device_own(tag,"device.material_owner").map(|v|v.into_owned()).unwrap_or_default(),
             "bom_excluded":parts::excluded_from_bom(prj,tag),
             "parts": parts,
             "main": refs(&e.mains),

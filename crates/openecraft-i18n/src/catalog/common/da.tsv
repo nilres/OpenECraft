@@ -240,6 +240,7 @@ Files	Filer
 Fill level	Fyldningsgrad
 Filter	Filter
 Filter circuits…	Filtrer kredse…
+Filter connections…	Filtrer forbindelser…
 Filter devices…	Filtrer enheder…
 First fault current Id (A)	Fejlstrøm ved første fejl Id (A)
 Fit	Tilpas
@@ -425,6 +426,7 @@ Never	Aldrig
 New group	Ny gruppe
 New installation	Ny installation
 New name	Nyt navn
+New part number	Nyt artikelnummer
 Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side
@@ -434,6 +436,8 @@ No cable {}	Intet kabel {}
 No circuit {}	Ingen kreds {}
 No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
+No connection {}	Ingen forbindelse {}
+No core {} on cable {}	Ingen leder {} i kabel {}
 No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen flugtvej {}
@@ -688,6 +692,7 @@ Required	Påkrævet
 Required illuminance	Krævet belysningsstyrke
 Required uniformity	Krævet jævnhed
 Reserve	Reserve
+Reset filter	Nulstil filter
 Resistor	Modstand
 Resolution	Opløsning
 Responsible for the content	Ansvarlig for indholdet
@@ -792,6 +797,7 @@ Supply system	Forsyningsnet
 Swing frame	Svingramme
 Symbol	Symbol
 Symbol key	Symbolnøgle
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolsk adresse
 Symbols	Symboler
 System	System

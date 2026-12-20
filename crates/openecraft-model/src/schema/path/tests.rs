@@ -177,12 +177,13 @@ fn cable_page_prop() -> PropDef {
 fn built_in_numbers_with_a_unit_compare_with_a_quantity_operand() {
     let mut prj = project();
     let m1 = Object::Device("-M1".into());
-    set(&mut prj, &m1, "device.rated_power", "7.5").unwrap();
+    set(&mut prj, &m1, "device.rated_power", "7.5 kW").unwrap();
     let (value, unit) = resolve_with_unit(&prj, &m1, &path("device.rated_power")).unwrap();
     let c = |t: &str| Comparison::parse(t).unwrap();
     assert!(c("> 5 kW").matches(&value, unit).unwrap());
     assert!(c("> 5000 W").matches(&value, unit).unwrap());
     assert!(!c("> 8 kW").matches(&value, unit).unwrap());
-    assert!(c("= 7.5").matches(&value, unit).unwrap());
+    // A bare number is SI (#1211).
+    assert!(c("= 7500").matches(&value, unit).unwrap());
     assert!(c("> 5 V").matches(&value, unit).is_err());
 }

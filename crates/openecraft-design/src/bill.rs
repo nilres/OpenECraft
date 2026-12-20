@@ -63,7 +63,7 @@ pub fn bill_of_parts(prj: &Project, idx: &Index, scope: Scope) -> Vec<BillRow> {
         .filter(|(tag, part)| !tag.is_empty() && !part.is_empty())
         .collect();
     let mut tags = idx.sorted_tags();
-    tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && parts::is_material_device(d)).map(|(tag, _)| tag));
+    tags.extend(prj.devices.iter().filter(|(tag, d)| !idx.devices.contains_key(*tag) && parts::is_material_device(prj, tag, d)).map(|(tag, _)| tag));
     tags.extend(panel::material_tags(prj));
     tags.sort();
     tags.dedup();

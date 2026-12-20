@@ -136,7 +136,8 @@ impl Section {
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
             Section::Wires => wires(a) == wires(b),
             Section::Layout => layout_settings(a) == layout_settings(b),
-            Section::PlcHardware => a.plc == b.plc,
+            // The IDs of the bus systems are each project's own: compared by name.
+            Section::PlcHardware => a.plc.by_name() == b.plc.by_name(),
             Section::Symbols => a.symbols == b.symbols,
             Section::Forms => a.forms == b.forms,
             Section::ReportBlocks => a.report_blocks == b.report_blocks,
@@ -180,7 +181,18 @@ impl Section {
                 to.layout = layout_settings(from);
                 to.layout.enclosures = enclosures;
             }
-            Section::PlcHardware => to.plc = from.plc.clone(),
+            Section::PlcHardware => {
+                // The IDs belong to `to`: a bus system it has keeps its ID, a new one gets its own (`from` may be another project).
+                let mut hw = from.plc.by_name();
+                for n in &mut hw.networks {
+                    n.id = match to.plc.bus_id(&n.name) {
+                        0 => to.new_id(),
+                        id => id,
+                    };
+                }
+                hw.resolve_own_names();
+                to.plc = hw;
+            }
             Section::Symbols => to.symbols = from.symbols.clone(),
             Section::Forms => to.forms = from.forms.clone(),
             Section::ReportBlocks => to.report_blocks = from.report_blocks.clone(),
@@ -422,6 +434,8 @@ struct Links {
     away: Vec<(u64, u64)>,
     /// The strips taken, whose jumpers name the symbols by their ids in the other project.
     strips: Vec<String>,
+    /// The cables taken (ids), whose cores name the symbols by their ids in the other project.
+    cables: Vec<u64>,
 }
 
 impl Links {
@@ -432,6 +446,9 @@ impl Links {
             if let Some(data) = to.strips.get_mut(tag.as_str()) {
                 data.links = crate::model::jumper_links::remapped(&data.links, |id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
             }
+        }
+        for c in to.cables.iter_mut().filter(|c| self.cables.contains(&c.id)) {
+            c.remap_connections(|id| Some(self.symbols.get(&id).copied().unwrap_or(id)));
         }
         for &(id, function) in &self.away {
             let Some(s) = to.pages.iter_mut().flat_map(|p| &mut p.symbols).find(|s| s.id == id) else { continue };
@@ -576,6 +593,7 @@ fn take_item(to: &mut Project, from: &Project, item: &Item, links: &mut Links) {
             to.property_rows.remove_where(|o| o == *id);
             take_keyed(&mut to.cables, &crate::properties::cables_with_rows(from), |c| c.id == *id);
             to.move_values_to_rows();
+            links.cables.push(*id);
         }
         Item::Harness(id) => take_keyed(&mut to.harnesses, &from.harnesses, |h| h.id == *id),
         Item::Enclosure(id) => take_keyed(&mut to.layout.enclosures, &from.layout.enclosures, |e| e.id == *id),

@@ -521,7 +521,7 @@ fn toc(prj: &Project) -> Table {
 /// designations once a device has its own.
 fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::ViewUnits) -> Table {
     use openecraft_core::structure::{FURTHER_DESIGNATIONS, TYPE_DESIGNATION};
-    let has = |key: &str| prj.devices.values().any(|d| d.values.get(key).is_some_and(|v| !v.trim().is_empty()));
+    let has = |key: &str| prj.devices.keys().any(|tag| prj.device_own(tag, key).is_some_and(|v| !v.trim().is_empty()));
     let (typed, further) = (has(TYPE_DESIGNATION), has(FURTHER_DESIGNATIONS));
     let mut cols = vec![
         (tr_const!("Device tag"), 1.2),
@@ -1150,7 +1150,7 @@ fn cable_diagram(prj: &Project, conns: &[Connection]) -> Table {
             for link in links {
                 for core in &cores {
                     let ends = (openecraft_core::plc_hw::port_label(prj, &link.a), openecraft_core::plc_hw::port_label(prj, &link.b));
-                    t.push(vec![cable.tag.clone(), core.clone(), ends.0, ends.1, link.network.clone(), String::new(), cable.cross_section.clone()], None);
+                    t.push(vec![cable.tag.clone(), core.clone(), ends.0, ends.1, prj.plc.bus_name(link.bus).to_string(), String::new(), cable.cross_section.clone()], None);
                 }
             }
             continue;

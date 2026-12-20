@@ -78,3 +78,22 @@ fn the_system_dictionary_keeps_the_language_of_its_lines_and_serves_only_that_so
     assert_eq!(merge(&mut dict, dictionary_from_csv("en;de\nPump;\n").unwrap()), 0);
     assert!(!dict.contains_key("Pump"), "a line without a translation is left out");
 }
+
+#[test]
+fn a_fill_takes_only_missing_lines_marks_them_machine_made_and_a_person_clears_the_mark() {
+    let mut prj = project();
+    set(&mut prj, "Motor", "de", "Motor");
+    let made = BTreeMap::from([("Motor".to_string(), "Maschine".to_string()), ("Pump 1".to_string(), "Pumpe 1".to_string()), ("Keep dry".to_string(), " ".to_string())]);
+    assert_eq!(fill(&mut prj, "de", &made), (1, 2), "a translation of a person and an empty one are skipped");
+    assert_eq!(prj.languages.lookup("Motor", "de"), Some("Motor"));
+    assert!(prj.languages.is_machine("Pump 1", "de") && !prj.languages.is_machine("Motor", "de"));
+    let json = serde_json::to_value(&prj.languages).unwrap();
+    assert_eq!(json["machine"], serde_json::json!({ "Pump 1": ["de"] }));
+    assert_eq!(serde_json::from_value::<Languages>(json).unwrap(), prj.languages);
+    set(&mut prj, "Pump 1", "de", "Pumpe 1");
+    assert!(prj.languages.machine.is_empty(), "set again by a person");
+    assert!(serde_json::to_value(&prj.languages).unwrap().get("machine").is_none(), "left out of the file when empty");
+    fill(&mut prj, "fr", &BTreeMap::from([("Gone".to_string(), "Parti".to_string())]));
+    remove_unused(&mut prj);
+    assert!(prj.languages.machine.is_empty(), "the mark goes with its entry");
+}

@@ -2079,9 +2079,8 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
             d.line(p(b.min.x, a.max.y), p(b.max.x, a.max.y), 0.25, fi, false);
             d.line(p(b.min.x, y), p(b.max.x, y), 0.25, fi, false);
         }
-        let cw = f.column_width();
-        for c in 0..f.columns.max(1) {
-            let x = a.min.x + c as f32 * cw;
+        for c in 0..f.column_count() {
+            let (x, cw) = f.column_span(c);
             if c > 0 {
                 d.line(p(x, b.min.y), p(x, a.min.y), 0.25, fi, false);
                 d.line(p(x, a.max.y - if bottom.is_some() { 0.0 } else { 2.0 }), p(x, low), 0.25, fi, false);
@@ -2092,9 +2091,8 @@ pub fn draw_plot_frame(d: &mut dyn Draw, prj: &Project, page_i: usize, f: &crate
                 d.text(p(x + cw / 2.0, (a.max.y + y) / 2.0), &label, size, Anchor::Center, VAnchor::Middle, Ink::FrameText);
             }
         }
-        let rh = f.row_height();
-        for r in 0..f.rows.max(1) {
-            let y = a.min.y + r as f32 * rh;
+        for r in 0..f.row_count() {
+            let (y, rh) = f.row_span(r);
             if r > 0 {
                 d.line(p(b.min.x, y), p(a.min.x, y), 0.25, fi, false);
                 if let Some(x) = right {
@@ -3095,12 +3093,6 @@ fn draw_enclosure_tagged(
     // Rails, ducts and busbars: cross-section and cut length in the longest stretch no
     // device covers; on a full one beside its end, in line with it (not on the door
     // ducts seen through the door).
-    let bounds = if face == Face::Plate {
-        let (pw, ph) = e.plate_size();
-        R::from_points(p(0.0, 0.0), p(pw, ph))
-    } else {
-        R::from_points(p(-m.x, -m.y), p(vw - m.x, vh - m.y))
-    };
     let mut labels: Vec<R> = Vec::new();
     for it in e.items.iter().filter(|i| i.face == face && i.kind.is_profile() && !(i.kind == ItemKind::Duct && face == Face::Door && !inside)) {
         let ink = if selected.contains(&it.id) {
@@ -3111,18 +3103,8 @@ fn draw_enclosure_tagged(
             Ink::Text
         };
         let at = |t: f32| if it.horizontal() { tf(t, it.y + it.h / 2.0) } else { tf(it.x + it.w / 2.0, t) };
-        let (from, to) = panel::free_stretch(e, it);
-        if let Some((label, size)) = profile_label_fit(it, to - from, k) {
-            labels.push(draw_profile_label(d, it, at((from + to) / 2.0), &label, size, ink));
-            continue;
-        }
-        // Beside the end, a gap of about the label's height away, else before the start.
-        let across = it.w.min(it.h);
-        let [(end, after), (before, start)] = panel::end_room(e, it, bounds);
-        let beside = [(after - end, 1.0, end), (start - before, -1.0, start)];
-        if let Some((label, size, dir, edge)) = beside.into_iter().find_map(|(room, dir, edge)| profile_label_fit(it, room - across, k).map(|(l, s)| (l, s, dir, edge))) {
-            let half = (text_width(&label, size) / 2.0 + size * 0.9) / k;
-            labels.push(draw_profile_label(d, it, at(edge + dir * half), &label, size, ink));
+        if let Some((t, label, size)) = profile_label_place(e, it, k) {
+            labels.push(draw_profile_label(d, it, at(t), &label, size, ink));
         }
     }
     // Cutouts of door devices and accessories (dashed: under the item)
@@ -3151,6 +3133,32 @@ fn draw_enclosure_tagged(
         let stud = h.fastening == panel::Fastening::Stud;
         d.circle(c, (h.diameter / 2.0 * k).max(0.25), if stud { 0.0 } else { 0.1 }, Ink::Frame, stud);
     }
+}
+
+/// Label of a rail, duct or busbar: its middle along the item (mm of the enclosure), its
+/// text and text size at `k`. It takes the longest stretch no device covers; on a full
+/// item it stands beside its end, in line with it; none where neither has room.
+fn profile_label_place(e: &Enclosure, it: &PanelItem, k: f32) -> Option<(f32, String, f32)> {
+    let (from, to) = panel::free_stretch(e, it);
+    if let Some((label, size)) = profile_label_fit(it, to - from, k) {
+        return Some(((from + to) / 2.0, label, size));
+    }
+    let bounds = if it.face == Face::Plate {
+        let (pw, ph) = e.plate_size();
+        R::from_points(p(0.0, 0.0), p(pw, ph))
+    } else {
+        let ((vw, vh), m) = (e.view_size(it.face), e.face_offset(it.face));
+        R::from_points(p(-m.x, -m.y), p(vw - m.x, vh - m.y))
+    };
+    // Beside the end, a gap of about the label's height away, else before the start.
+    let across = it.w.min(it.h);
+    let [(end, after), (before, start)] = panel::end_room(e, it, bounds);
+    let beside = [(after - end, 1.0, end), (start - before, -1.0, start)];
+    beside.into_iter().find_map(|(room, dir, edge)| {
+        let (label, size) = profile_label_fit(it, room - across, k)?;
+        let half = (text_width(&label, size) / 2.0 + size * 0.9) / k;
+        Some((edge + dir * half, label, size))
+    })
 }
 
 /// Label of a rail, duct or busbar on a free stretch `free` mm long, and its text size:
@@ -3299,9 +3307,9 @@ fn draw_legend_plates(d: &mut dyn Draw, prj: &Project, e: &Enclosure, face: Face
 }
 
 /// The part of a face shown when a mounting page shows it alone, in the coordinates of
-/// its view: its devices with room for their legend plates and 40 mm around them, within
-/// the face (accessories such as a handle or a louvre may lie outside); the whole face
-/// when it carries no device.
+/// its view: its devices with room for their legend plates, its rails, ducts and busbars
+/// with their labels, and 40 mm around them, within the face (accessories such as a
+/// handle or a louvre may lie outside); the whole face when it carries no device.
 fn face_window(prj: &Project, e: &Enclosure, face: Face) -> R {
     let (vw, vh) = e.view_size(face);
     let m = e.face_offset(face);
@@ -3315,9 +3323,21 @@ fn face_window(prj: &Project, e: &Enclosure, face: Face) -> R {
             r
         }));
     }
-    let Some(r) = r else {
+    let Some(mut r) = r else {
         return R::from_points(p(0.0, 0.0), p(vw, vh));
     };
+    // The ducts behind a door are only drawn dashed in its front view, without a label.
+    for it in e.items.iter().filter(|i| i.face == face && i.kind.is_profile() && !(i.kind == ItemKind::Duct && face == Face::Door)) {
+        r.extend(p(it.x + m.x, it.y + m.y));
+        r.extend(p(it.x + m.x + it.w, it.y + m.y + it.h));
+        // The label of a full one stands beside its end.
+        if let Some((t, label, size)) = profile_label_place(e, it, 1.0) {
+            let half = text_width(&label, size) / 2.0;
+            for t in [t - half, t + half] {
+                r.extend(if it.horizontal() { p(t + m.x, it.y + m.y) } else { p(it.x + m.x, t + m.y) });
+            }
+        }
+    }
     R::from_points(p((r.min.x - 40.0).max(0.0), (r.min.y - 40.0).max(0.0)), p((r.max.x + 40.0).min(vw), (r.max.y + 40.0).min(vh)))
 }
 
@@ -3391,6 +3411,11 @@ impl Draw for Window<'_> {
             self.d.text(pos, text, size, h, v, ink);
         }
     }
+    fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
+        if self.holds(pos) {
+            self.d.styled_text(pos, text, style, ink);
+        }
+    }
     fn image(&mut self, img: &ImageItem) {
         if self.holds(img.a) && self.holds(img.b) {
             self.d.image(img);
@@ -3412,9 +3437,9 @@ impl Draw for Window<'_> {
 
 /// The lines of the legend plate text of the device of an item (`device.legend`, lines
 /// separated by `|` or a line break); none: no plate.
-fn legend_lines<'a>(prj: &'a Project, it: &PanelItem) -> Option<Vec<&'a str>> {
-    let text = prj.devices.get(&it.tag)?.values.get("device.legend").filter(|t| !t.trim().is_empty())?;
-    Some(text.split(['|', '\n']).map(str::trim).collect())
+fn legend_lines(prj: &Project, it: &PanelItem) -> Option<Vec<String>> {
+    let text = prj.device_own(&it.tag, "device.legend").filter(|t| !t.trim().is_empty())?;
+    Some(text.split(['|', '\n']).map(|l| l.trim().to_string()).collect())
 }
 
 fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, frame: &crate::frame::PlotFrame) {
