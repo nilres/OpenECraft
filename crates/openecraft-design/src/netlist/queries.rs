@@ -5,7 +5,8 @@
 //! terminal strips, the coupled plugs and the rest of the project (everything but the pages). On them:
 //!
 //! - `page_scan(page, bridge)`: what [`PageScan::new`] finds on one schematic page; reads the
-//!   page, the symbol library and the bottom terminals of the blocks ([`block_bases`]) only.
+//!   page, the symbol library and, for a page with terminals on the block of another, the
+//!   bottom terminals of those blocks (`block_bases` of the page, [`BlockBases`]) only.
 //! - `netlist(bridge)`: the scans joined ([`Netlist::assemble`]). A page edit that leaves its
 //!   scan equal (a symbol moved without touching anything) recomputes the scan and the
 //!   netlist, and stops there when the netlist is equal too.
@@ -56,7 +57,8 @@ fn page(db: &Db, key: u64) -> Result<Arc<Arc<Page>>, Error> {
 fn page_scan(db: &Db, (key, bridge): (u64, u64)) -> Result<PageScan, Error> {
     let page = page(db, key)?;
     let host = db.get(&HOST, ())?;
-    let bases = db.input::<(), BlockBases>("block_bases", &())?;
+    // Only a page with terminals on the block of another reads their bottom terminals.
+    let bases: Arc<BlockBases> = if page.symbols.iter().any(on_block) { db.input("block_bases", &key)? } else { Arc::default() };
     Ok(PageScan::new(&host.0, &page, bridge == 1, &bases))
 }
 
@@ -138,6 +140,31 @@ pub struct NetQueries {
     mark: usize,
     /// Pages the last sync compared with the ones held.
     compared: usize,
+    /// The keys of the pages holding a symbol, by its ID: where the bottom terminal of a block is looked up.
+    /// Kept while a page has terminals on the block of another (`blocks`), none otherwise.
+    holders: Option<HashMap<u64, Vec<u64>>>,
+    /// The pages with terminals on the block of another, by key: the IDs of those blocks.
+    blocks: HashMap<u64, std::collections::BTreeSet<u64>>,
+    /// The keys of the pages in project order at the last sync.
+    order: Vec<u64>,
+}
+
+/// Notes the symbols of `page` (key `key`) as held there (`add`) or no longer; their IDs go to `touched`.
+fn note_holders(holders: &mut HashMap<u64, Vec<u64>>, key: u64, page: &Page, add: bool, touched: &mut HashSet<u64>) {
+    for s in &page.symbols {
+        touched.insert(s.id);
+        let keys = holders.entry(s.id).or_default();
+        if add {
+            if !keys.contains(&key) {
+                keys.push(key);
+            }
+        } else {
+            keys.retain(|k| *k != key);
+            if keys.is_empty() {
+                holders.remove(&s.id);
+            }
+        }
+    }
 }
 
 impl NetQueries {
@@ -165,10 +192,11 @@ impl NetQueries {
         }
         // The terminals of a PE rail are on the pages: looked at after every change (equal: no new revision).
         self.db.set_input("rails", &(), crate::strips::rail_groups(prj), Durability::High);
-        // The keys of terminals on upper levels name the bottom terminal of their block, which may be on another page.
-        self.db.set_input("block_bases", &(), block_bases(prj), Durability::High);
         let mut list: Pages = Vec::with_capacity(prj.pages.len());
         let mut seen = HashSet::new();
+        // The pages that changed or came, and those that changed or left as they were before.
+        let mut fresh = HashSet::new();
+        let mut left = Vec::new();
         for p in &prj.pages {
             // Ids of old files may repeat or be 0: the next free key stands in.
             let mut key = p.id;
@@ -180,7 +208,10 @@ impl NetQueries {
                 self.compared += 1;
                 if self.pages.get(&key).is_none_or(|have| **have != *p) {
                     let new = Arc::new(p.clone());
-                    self.pages.insert(key, new.clone());
+                    if let Some(old) = self.pages.insert(key, new.clone()) {
+                        left.push((key, old));
+                    }
+                    fresh.insert(key);
                     self.db.set_input("page", &key, new, Durability::Low);
                 }
             }
@@ -189,8 +220,78 @@ impl NetQueries {
         // A removed page takes its input and the results read from it along.
         let gone: Vec<u64> = self.pages.keys().filter(|key| !seen.contains(*key)).copied().collect();
         self.db.remove_inputs("page", &gone);
-        self.pages.retain(|key, _| seen.contains(key));
+        self.db.remove_inputs("block_bases", &gone);
+        for key in &gone {
+            if let Some(old) = self.pages.remove(key) {
+                left.push((*key, old));
+            }
+            self.blocks.remove(key);
+        }
+        self.sync_blocks(&list, &left, &fresh);
         self.db.set_input("pages", &(), list, Durability::Low);
+    }
+
+    /// Gives every page with terminals on the block of another the bottom terminals of those blocks
+    /// ([`block_bases`] restricted to them): the pages that changed or came (`fresh`) and those whose
+    /// blocks name a symbol of a page that changed, came or left (`left`: as it was), all of them when
+    /// the order of the pages changed.
+    fn sync_blocks(&mut self, list: &Pages, left: &[(u64, Arc<Page>)], fresh: &HashSet<u64>) {
+        for key in fresh {
+            let refs: std::collections::BTreeSet<u64> = self.pages[key].symbols.iter().filter(|s| on_block(s)).map(|s| s.block).collect();
+            if refs.is_empty() {
+                if self.blocks.remove(key).is_some() {
+                    self.db.remove_input("block_bases", key);
+                }
+            } else {
+                self.blocks.insert(*key, refs);
+            }
+        }
+        let order: Vec<u64> = list.iter().map(|&(key, _)| key).collect();
+        let reordered = order != self.order;
+        self.order = order;
+        if self.blocks.is_empty() {
+            // No page stands on a block: nothing to look up.
+            self.holders = None;
+            return;
+        }
+        let mut touched = HashSet::new();
+        let all = if let Some(holders) = self.holders.as_mut() {
+            for (key, old) in left {
+                note_holders(holders, *key, old, false, &mut touched);
+            }
+            for key in fresh {
+                note_holders(holders, *key, &self.pages[key], true, &mut touched);
+            }
+            reordered
+        } else {
+            // The first block of the project (or of the database): every page noted once.
+            let mut holders = HashMap::new();
+            for (key, page) in &self.pages {
+                note_holders(&mut holders, *key, page, true, &mut touched);
+            }
+            self.holders = Some(holders);
+            true
+        };
+        if !all && touched.is_empty() {
+            return;
+        }
+        let Some(holders) = &self.holders else { return };
+        let at: HashMap<u64, usize> = self.order.iter().enumerate().map(|(i, &key)| (key, i)).collect();
+        for (key, refs) in &self.blocks {
+            if !all && !fresh.contains(key) && !refs.iter().any(|b| touched.contains(b)) {
+                continue;
+            }
+            // The first symbol with the ID of the block in project order, as `terminal_blocks::base` finds it.
+            let bases: BlockBases = refs
+                .iter()
+                .filter_map(|b| {
+                    let holder = holders.get(b)?.iter().min_by_key(|k| at.get(*k).copied().unwrap_or(usize::MAX))?;
+                    let s = self.pages.get(holder)?.symbols.iter().find(|s| s.id == *b)?;
+                    Some((*b, (s.tag.clone(), s.label.clone())))
+                })
+                .collect();
+            self.db.set_input("block_bases", key, bases, Durability::Low);
+        }
     }
 
     /// Pages scanned again since the last [`NetQueries::sync`] (both netlists).

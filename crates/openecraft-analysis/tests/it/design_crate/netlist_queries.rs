@@ -441,7 +441,8 @@ fn a_flag_of_a_page_type_reaches_the_incremental_netlist_without_a_page_edit() {
 
 /// A jumper on an upper level of a block: the queries scan a page alone, and keyed `1+` of the
 /// block `1` as `1+@2`, which no jumper names, so the jumper joined nothing there. Also when the
-/// bottom terminal of the block is on another page.
+/// bottom terminal of the block is on another page, moved there, renamed and deleted in one
+/// database, each scanning only the edited page and the page standing on the block.
 #[test]
 fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     use openecraft_core::strips::{set_level, terminals};
@@ -476,8 +477,16 @@ fn a_jumper_on_an_upper_level_of_a_block_joins_as_in_a_whole_build() {
     page.symbols.push(sym);
     prj.pages.push(page);
     assert_eq!(terminals(&prj, "-X1").into_iter().find(|t| t.label == "1+").unwrap().key, "1+");
-    let mut q = NetQueries::default();
     assert_same(&prj, &mut q, "the bottom terminal on another page");
+    assert_eq!(q.scanned(), 4, "the page it left and its new page");
     let (nl, _, _) = queried(&mut q, &prj);
     assert_eq!(node(&prj, &nl, "1+"), node(&prj, &nl, "PE"), "the jumper joins 1+ and PE across pages");
+    let last = prj.pages.len() - 1;
+    prj.pages[last].symbols[0].label = "B".into();
+    assert_same(&prj, &mut q, "the bottom terminal renamed");
+    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    prj.pages[last].symbols.clear();
+    assert_same(&prj, &mut q, "the bottom terminal deleted");
+    assert_eq!(q.scanned(), 4, "its page and the page standing on its block, not every page");
+    assert_eq!(q.entries(), fresh_entries(&prj));
 }

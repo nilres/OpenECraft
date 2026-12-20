@@ -168,10 +168,16 @@ fn shown_name(shown: &HashSet<(String, String)>, s: &SymbolInst, pin: usize) -> 
 /// names it, and a page is scanned alone, without the page the bottom terminal may be on.
 pub type BlockBases = std::collections::BTreeMap<u64, (String, String)>;
 
+/// Whether `s` stands on an upper level of the block of another symbol: its key
+/// ([`crate::model::terminal_blocks::key`]) reads the bottom terminal of the block.
+fn on_block(s: &SymbolInst) -> bool {
+    s.block != 0 && s.block != s.id && s.own_level().is_some()
+}
+
 /// The [`BlockBases`] of `prj`.
 pub fn block_bases(prj: &Project) -> BlockBases {
     let symbols = || prj.pages.iter().flat_map(|pg| pg.symbols.iter());
-    let blocks: std::collections::BTreeSet<u64> = symbols().filter(|s| s.block != 0 && s.block != s.id).map(|s| s.block).collect();
+    let blocks: std::collections::BTreeSet<u64> = symbols().filter(|s| on_block(s)).map(|s| s.block).collect();
     if blocks.is_empty() {
         return BlockBases::new();
     }
