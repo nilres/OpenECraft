@@ -608,7 +608,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
     ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "options", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "field", "index", "model", "netlist", "parts", "production", "routing3d", "table"]),
-    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "svg", "table", "translation", "xlsx"]),
+    ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "interchange", "lighting", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "render", "revision", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
     ("render", &["analysis", "cabledef", "conndef", "device_boxes", "document", "draw", "electrofluid", "export3d", "forms", "frame", "geom", "graphics", "index", "installation", "lighting", "macro_boxes", "manufacturing", "model", "modelview", "netlist", "panel", "parts", "potentials", "production", "props", "ref_drawing", "references", "report_blocks", "review", "revision", "settings", "structure", "structure_boxes", "symbols", "symlib", "text", "text_height", "wirenum"]),
     ("plotstyle", &["analysis", "frame", "geom", "graphics", "model", "render", "symbols", "text"]),
@@ -1814,13 +1814,20 @@ fn overviews_are_asked_of_the_placed_symbol() {
     assert!(problems.is_empty(), "use `s.func(&def)` instead of `def.func` to find overviews:\n{}", problems.join("\n"));
 }
 
-/// Roadmap 2.21 decision 5: the order of a strip or a plug is on its terminals and pins
-/// (`SymbolInst::sort_key`). `StripData::order` and `PlugData::order` of older files and clips are
-/// read where they are upgraded alone: a line that names a strip or plug and reads `.order` or
-/// builds the row with `order:`.
+/// Roadmap 2.21 decision 5: the order of a strip or a plug and the blocks of a strip are on its
+/// terminals and pins (`SymbolInst::sort_key`, `level`, `block`). `StripData::order`,
+/// `StripData::levels` and `PlugData::order` of older files and clips are read where they are
+/// upgraded alone: a line that names a strip or plug and reads `.order` or `.levels`, or builds
+/// the row with `order:` or `levels:`.
 #[test]
 fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
-    const UPGRADE: [&str; 4] = ["crates/openecraft-model/src/model.rs", "crates/openecraft-model/src/model/ops.rs", "crates/openecraft-model/src/model/terminal_order.rs", "crates/openecraft-design/src/macros.rs"];
+    const UPGRADE: [&str; 5] = [
+        "crates/openecraft-model/src/model.rs",
+        "crates/openecraft-model/src/model/ops.rs",
+        "crates/openecraft-model/src/model/terminal_order.rs",
+        "crates/openecraft-model/src/model/terminal_blocks.rs",
+        "crates/openecraft-design/src/macros.rs",
+    ];
     let problems: Vec<String> = all_rust_files()
         .into_iter()
         .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
@@ -1829,13 +1836,48 @@ fn the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone() {
             text.lines().enumerate().filter(|(_, l)| reads_strip_order(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
         })
         .collect();
-    assert!(problems.is_empty(), "the order of a strip or plug is on its symbols: use `strips::terminals`, `move_before`, `set_order` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
+    assert!(problems.is_empty(), "the order of a strip or plug and the blocks of a strip are on its symbols: use `strips::terminals`, `move_before`, `set_order`, `set_level` or `plugs::pins`, `move_pin`:\n{}", problems.join("\n"));
 }
 
-/// Whether a line of code reads the order of a strip or plug row ([`the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone`]).
+/// Whether a line of code reads the order of a strip or plug row or the levels of a strip row
+/// ([`the_order_of_strips_and_plugs_is_read_by_the_upgrade_alone`]).
 fn reads_strip_order(code: &str) -> bool {
-    let field = code.match_indices(".order").any(|(i, _)| !code[i + 6..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
-    (field && ["strips", "plugs", "StripData", "PlugData"].iter().any(|t| code.contains(t))) || (code.contains("order:") && ["StripData {", "PlugData {"].iter().any(|t| code.contains(t)))
+    let field = |name: &str| code.match_indices(name).any(|(i, _)| !code[i + name.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_'));
+    let names = |rows: &[&str]| rows.iter().any(|t| code.contains(t));
+    (field(".order") && names(&["strips", "plugs", "StripData", "PlugData"]))
+        || (field(".levels") && names(&["strips", "StripData"]))
+        || (code.contains("order:") && names(&["StripData {", "PlugData {"]))
+        || (field("levels") && names(&["StripData {"]))
+}
+
+/// Roadmap 2.21 decision 5, PR 4: the jumpers of a strip are links between its terminals
+/// (`StripData::links`). `StripData::jumpers` and `StripData::jumper_kinds` of older files and clips
+/// are read where they are upgraded alone.
+#[test]
+fn the_jumpers_by_number_are_read_by_the_upgrade_alone() {
+    const UPGRADE: [&str; 3] = ["crates/openecraft-model/src/model/jumper_links.rs", "crates/openecraft-model/src/model/terminal_blocks.rs", "crates/openecraft-design/src/macros.rs"];
+    let problems: Vec<String> = all_rust_files()
+        .into_iter()
+        .filter(|p| !is_test_file(p) && !UPGRADE.contains(&display(p).as_str()))
+        .flat_map(|p| {
+            let text = std::fs::read_to_string(&p).unwrap();
+            text.lines().enumerate().filter(|(_, l)| reads_jumper_numbers(&code_of(l))).map(|(i, _)| format!("{}:{}", display(&p), i + 1)).collect::<Vec<_>>()
+        })
+        .collect();
+    assert!(problems.is_empty(), "the jumpers of a strip are links: use `strips::chains`, `jumper_numbers`, `set_jumper` or `set_jumper_kind`:\n{}", problems.join("\n"));
+}
+
+/// Whether a line of code reads the jumpers by number of a strip row ([`the_jumpers_by_number_are_read_by_the_upgrade_alone`]).
+fn reads_jumper_numbers(code: &str) -> bool {
+    [".jumpers", ".jumper_kinds"].iter().any(|f| code.match_indices(f).any(|(i, _)| !code[i + f.len()..].starts_with(|c: char| c.is_alphanumeric() || c == '_')))
+}
+
+#[test]
+fn the_jumper_guard_finds_the_fields_alone() {
+    assert!(reads_jumper_numbers("for (k, n) in &data.jumpers {"));
+    assert!(reads_jumper_numbers("data.jumper_kinds.get(&n)"));
+    assert!(!reads_jumper_numbers("let jumpers = strips::strip_jumpers(prj, strip);"));
+    assert!(!reads_jumper_numbers("jumpers.iter().map(|j| j.number)"));
 }
 
 #[test]
@@ -1844,4 +1886,8 @@ fn the_strip_order_guard_finds_reads_and_rows_only() {
     assert!(reads_strip_order("plugs.insert(t, PlugData { order: v });"));
     assert!(!reads_strip_order("let order: Vec<String> = crate::plugs::designations(prj, plug);"));
     assert!(!reads_strip_order("prj.strips.get(t).map(|d| d.order_number)"));
+    assert!(reads_strip_order("prj.strips.entry(t).or_default().levels.insert(l, 2);"));
+    assert!(reads_strip_order("strips.insert(t, StripData { levels, ..d });"));
+    assert!(!reads_strip_order("let top = e.levels.iter().max();"));
+    assert!(!reads_strip_order("bld::level_index(b, key).map(|li| b.levels[li].id)"));
 }

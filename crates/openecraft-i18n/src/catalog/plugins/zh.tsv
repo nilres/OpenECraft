@@ -161,6 +161,7 @@ Check the entire project whatever the scope says	检查整个项目，不论范�
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	检查安装板布局：碰撞、间距（安装、通风、EMC）、维护空间、离地高度、碰撞类别、温度和可制造性
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	检查项目（错误、警告、提示）或其中一部分：页、结构节点、设备或对象
 Checks the project and explains its errors and warnings	检查项目并解释其错误和警告
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	选择如何在页面和导出中标记自某个修订以来的更改：按名称选择修订样式（空：内置样式），以及标记所依据的修订（空：最后发布的修订）。不带参数时仅报告设置
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	选择导线端头的端接方式：剥线、管型端子或压接端子；用于一个连接点、设备的所有连接点或仅一根导线
 Chosen value	所选值
 Class name	类别名称
@@ -547,6 +548,7 @@ Invalid view definition: {}	无效的视图定义：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
+Item id of the function it shows; 0: a function of its own	其显示的功能的项目 ID；0：独立功能
 Item id of the symbol (list_placements)	符号的元素 ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	功能的符号或其某个放置的符号的元素 ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	符号或安装板布局元素的元素 ID (list_placements)
@@ -556,7 +558,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	以选中状态绘制的对象，centre_view 显示它们（在编辑器中：默认为选择）
 Its name	其名称
 Jumper number	跳线编号
-Jumper number (terminals with the same number are bridged); 0 removes it	跳线编号（编号相同的端子相互桥接）；0 表示删除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
@@ -770,6 +771,7 @@ Name (default F1, F2, …)	名称（默认 F1、F2、…）
 Name at least one page	请至少提供一页
 Name both the building and the roof, or neither for a freestanding PV array	请同时指定建筑物和屋顶，或者对地面光伏阵列两者都不指定
 Name in the list of templates	模板列表中的名称
+Name of a revision or checkpoint of the project to compare with instead	改为与之比较的项目修订或检查点的名称
 Name of a scenario of the project to play	要运行的项目场景的名称
 Name of the assembly	组件名称
 Name of the bar, e.g. L1 -Q1	铜排名称，例如 L1 -Q1
@@ -788,6 +790,8 @@ Name of the prompt	提示词名称
 Name of the region	区域的名称
 Name of the report definition	报表定义的名称
 Name of the report scheme (empty: the standard form of the report)	报表方案名称（空：报表的标准表单）
+Name of the revision style; empty: the built-in style	修订样式的名称；空：内置样式
+Name of the revision the changes are marked since; empty: the last released one	标记更改所依据的修订的名称；空：最后发布的修订
 Name of the safety function to remove	要移除的安全功能的名称
 Name of the scenario	场景名称
 Name of the scheme	方案名称

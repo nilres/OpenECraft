@@ -2160,7 +2160,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
             // The data of the function; what is drawn here (symbol, place, pins, references) stays.
             let f = prj.function_of(s);
             Some(match key {
-                "terminal.number" => f.terminal_key(),
+                "terminal.number" => prj.terminal_key(f),
                 "function.label" | "plc.address" => f.label.clone(),
                 "function.function_text" => f.function_text.clone(),
                 "function.part_index" => match selected_part_number(prj, s) {
@@ -2341,16 +2341,20 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
         Object::Function(id) => {
             if key == "function.part_index" { return set_function_part_index(prj, *id, &v); }
             let terminal = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.id == *id).and_then(|s| prj.symbol(&s.sym)).is_some_and(|d| d.func == Func::Terminal);
+            // The key a terminal shows: its designation alone on the block of another designation.
+            let key_shown = find_symbol(prj, *id).map(|(_, s)| prj.terminal_key(s));
             let s = find_symbol_mut(prj, *id).ok_or_else(missing)?;
             match key {
                 // What touches the level of a terminal goes through the checked step of the
                 // front ends (`set_properties`, the editor); here only what it shows already
                 // and a designation that leaves the level alone.
                 "terminal.number" | "function.label" if terminal => {
-                    let shown = if key == "terminal.number" { s.terminal_key() } else { s.label.clone() };
+                    let key_shown = key_shown.unwrap_or_else(|| s.terminal_key());
+                    let level_shown = key_shown != s.label;
+                    let shown = if key == "terminal.number" { key_shown } else { s.label.clone() };
                     match crate::model::parse_terminal_key(&v) {
                         _ if v == shown => {}
-                        (label, None) if s.own_level().is_none() => s.label = label.to_string(),
+                        (label, None) if !level_shown => s.label = label.to_string(),
                         _ => return Err(tr_fmt!("{}: a terminal number with a level is set by set_terminal, the terminals table or the properties of the editor", v)),
                     }
                 }

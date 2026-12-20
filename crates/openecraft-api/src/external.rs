@@ -17,7 +17,7 @@ use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry,
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::Area;
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
 use openecraft_i18n::tr_fmt;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -648,6 +648,16 @@ struct IssueDesc {
     #[serde(default)]
     objects: Vec<u64>,
     discriminator: Option<String>,
+    /// A command of the plugins that removes the finding.
+    fix: Option<FixDesc>,
+}
+
+#[derive(Deserialize)]
+struct FixDesc {
+    title: String,
+    command: String,
+    #[serde(default)]
+    args: Value,
 }
 
 /// An issue of the plugin; `page` alone points at the page (item 0), a page the
@@ -655,7 +665,8 @@ struct IssueDesc {
 fn issue(d: IssueDesc, pages: usize) -> Issue {
     let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
-    let found = Issue::plain(severity, d.message, target).about(d.objects);
+    let mut found = Issue::plain(severity, d.message, target).about(d.objects);
+    found.fix = d.fix.map(|f| Box::new(Fix { text: IssueText::Plain(f.title), command: f.command, args: f.args }));
     match d.discriminator {
         Some(by) => found.discriminated(by),
         None => found,

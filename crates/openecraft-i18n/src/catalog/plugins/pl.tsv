@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Sprawdź cały projekt niezale�
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Sprawdza zabudowę szafy: kolizje, odstępy (montażowe, wentylacyjne, EMC), przestrzeń serwisową, wysokości nad podłogą, klasy kolizji, temperatury i wykonalność produkcyjną
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Sprawdza projekt (błędy, ostrzeżenia, wskazówki) lub jego część: strony, węzeł struktury, urządzenie lub obiekty
 Checks the project and explains its errors and warnings	Sprawdza projekt i wyjaśnia jego błędy i ostrzeżenia
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Wybiera, jak zmiany od rewizji są oznaczane na stronach i w eksportach: styl rewizji według nazwy (pusty: styl wbudowany) i rewizję, od której są oznaczane (pusta: ostatnia zwolniona). Bez parametrów tylko podaje ustawienie
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Wybiera sposób zakończenia końców przewodów: goły, z tulejką lub zaciskaną końcówką; w punkcie przyłączenia, we wszystkich punktach przyłączenia urządzenia lub tylko dla jednego przewodu
 Chosen value	Wybrana wartość
 Class name	Nazwa klasy
@@ -552,6 +553,7 @@ Invalid view definition: {}	Nieprawidłowa definicja widoku: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
 Item id	Identyfikator elementu
 Item id of the frame	Identyfikator elementu ramki
+Item id of the function it shows; 0: a function of its own	Id elementu funkcji, którą pokazuje; 0: własna funkcja
 Item id of the symbol (list_placements)	Identyfikator elementu symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	Identyfikator elementu symbolu funkcji lub jednego z jej umieszczeń (list_placements)
 Item id of the symbol or the panel item (list_placements)	Identyfikator elementu symbolu lub elementu zabudowy szafy (list_placements)
@@ -561,7 +563,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elementy rysowane jako zaznaczone, które pokazuje centre_view (w edytorze: domyślnie zaznaczenie)
 Its name	Jego nazwa
 Jumper number	Numer mostka
-Jumper number (terminals with the same number are bridged); 0 removes it	Numer mostka (zaciski o tym samym numerze są zmostkowane); 0 go usuwa
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachowaj połączenia (domyślnie): dołączone przewody rozciągają się, przesuwane przewody pozostają na punktach połączenia i przewodach, na których się kończą; false je odłącza
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachowaj stopień ochrony: wymiennik ciepła lub chłodziarka zamiast wentylatorów z filtrem
 Key figures of the project and a list of its device tags	Wskaźniki projektu i lista jego oznaczeń urządzeń
@@ -779,6 +780,7 @@ Name (default F1, F2, …)	Nazwa (domyślnie F1, F2, …)
 Name at least one page	Podaj co najmniej jedną stronę
 Name both the building and the roof, or neither for a freestanding PV array	Podaj zarówno budynek, jak i dach, albo żadne z nich dla naziemnego pola PV
 Name in the list of templates	Nazwa na liście szablonów
+Name of a revision or checkpoint of the project to compare with instead	Nazwa rewizji lub punktu kontrolnego projektu, z którym należy porównać zamiast tego
 Name of a scenario of the project to play	Nazwa scenariusza projektu do odtworzenia
 Name of the assembly	Nazwa zespołu
 Name of the bar, e.g. L1 -Q1	Nazwa szyny, np. L1 -Q1
@@ -797,6 +799,8 @@ Name of the prompt	Nazwa promptu
 Name of the region	Nazwa obszaru
 Name of the report definition	Nazwa definicji raportu
 Name of the report scheme (empty: the standard form of the report)	Nazwa wzorca raportu (puste: formularz standardowy raportu)
+Name of the revision style; empty: the built-in style	Nazwa stylu rewizji; pusta: styl wbudowany
+Name of the revision the changes are marked since; empty: the last released one	Nazwa rewizji, od której oznaczane są zmiany; pusta: ostatnia zwolniona
 Name of the safety function to remove	Nazwa funkcji bezpieczeństwa do usunięcia
 Name of the scenario	Nazwa scenariusza
 Name of the scheme	Nazwa wzorca

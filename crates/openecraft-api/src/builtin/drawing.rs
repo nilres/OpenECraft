@@ -226,6 +226,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_placement(p, a)),
     },
     CtxSpec {
+        name: "link_placement",
+        help: tr_const!("Makes a symbol a further placement of a function of its device drawn elsewhere: a single-line or overview symbol, or a drawing in multi-line without wires as its pair cross-reference. With function 0 it becomes a function of its own again"),
+        params: &[PLACEMENT_ID, param("function", Kind::Int, tr_const!("Item id of the function it shows; 0: a function of its own"))],
+        run: |c, a| c.edit(|p| link_placement(p, a)),
+    },
+    CtxSpec {
         name: "set_main_function",
         help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
         params: &[PLACEMENT_ID],
@@ -236,6 +242,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number"),
         params: &[PLACEMENT_ID, param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
         run: |c, a| c.edit(|p| replace_symbol(p, a)),
+    },
+    CtxSpec {
+        name: "list_symbol_replacements",
+        help: tr_const!("Lists the symbols every one of the given symbols of a page can be exchanged for with update_symbol, with their connection points"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| list_symbol_replacements(c.project(), a),
+    },
+    CtxSpec {
+        name: "copy_symbol_to_project",
+        help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -1072,7 +1090,7 @@ struct PinAt {
 
 /// Position of a connection point `TAG:PIN` / `#ID:PIN` / `POTENTIAL:PIN` on a page, of a
 /// terminal also `TAG:TERMINAL:PIN` as the reports name it.
-fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
+fn pin_position(prj: &Project, symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, String> {
     let (dev, pin) = spec.rsplit_once(':').ok_or_else(|| tr_fmt!("{} is not a connection point (TAG:PIN)", spec))?;
     let id = dev.strip_prefix('#').and_then(|n| n.parse::<u64>().ok());
     let mut found: Vec<PinAt> = Vec::new();
@@ -1081,7 +1099,7 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
         let hit = match id {
             Some(id) => s.id == id,
             None => {
-                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == s.terminal_key());
+                let terminal = |f: Func| f == Func::Terminal && dev.split_once(':').is_some_and(|(tag, key)| tag == s.tag && key == prj.terminal_key(s));
                 s.tag == dev || symbols.get(&s.sym).is_some_and(|d| named(s.func(&d)) || terminal(s.func(&d)))
             }
         };
@@ -1104,8 +1122,8 @@ fn pin_position(symbols: &Symbols, pg: &Page, spec: &str) -> Result<PinAt, Strin
 /// The two ends of a wire between connection points: not the same point and not both
 /// ends of a function with two connection points (a coil, contact or lamp would be
 /// short-circuited; bridges between poles of a multi-pole symbol stay possible).
-fn wire_ends(symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
-    let (a, b) = (pin_position(symbols, pg, from)?, pin_position(symbols, pg, to)?);
+fn wire_ends(prj: &Project, symbols: &Symbols, pg: &Page, from: &str, to: &str) -> Result<(P, P), String> {
+    let (a, b) = (pin_position(prj, symbols, pg, from)?, pin_position(prj, symbols, pg, to)?);
     if a.pos.same(b.pos) {
         return Err(tr("Start and end are the same connection point").to_string());
     }
@@ -1272,7 +1290,7 @@ fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
     let (page, s, _) = placement_ops::drawn(prj, id)?;
     let mut out = symbol_json(prj, &prj.symbol_table(), s);
     out["page"] = prj.pages[page].name.as_str().into();
-    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    out["type"] = representation::placed_type(prj, page, s).key.into();
     Ok(out)
 }
 
@@ -1346,6 +1364,14 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
 }
 
+fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let function = a.int("function").unwrap_or_default() as u64;
+    openecraft_core::placements::link(prj, id, function)?;
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    Ok(json!({ "id": id, "function": s.function, "type": representation::placed_type(prj, page, s).key }))
+}
+
 fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let (main, auxiliary) = placement_ops::set_main(prj, id)?;
@@ -1358,6 +1384,22 @@ fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let def = symbol_def(prj, a.req("symbol"))?;
     placement_ops::replace_symbol(prj, id, def.key)?;
     placement_json(prj, id)
+}
+
+fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
+    let i = page_index(prj, a.req("page"))?;
+    let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
+        .into_iter()
+        .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids = a.ids("ids");
+    let key = ops::copy_symbol_to_project(prj, i, &ids)?;
+    Ok(json!({ "symbol": key, "ids": ids }))
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
@@ -1775,7 +1817,7 @@ fn add_wire(prj: &mut Project, a: &Args) -> Result<Value, String> {
 fn connect(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let mut pts = vec![from];
     for [x, y] in raw_points(a, "via") {
         pts.push(on_page(prj, i, x, y)?);
@@ -2528,7 +2570,7 @@ fn restack(prj: &mut Project, a: &Args, front: bool) -> Result<Value, String> {
 fn route(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
-    let (from, to) = wire_ends(&symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
+    let (from, to) = wire_ends(prj, &symbols, &prj.pages[i], a.req("from"), a.req("to"))?;
     let area = openecraft_core::frame::of_page(prj, i).area();
     let path = routing::route(&prj.symbol_table(), &prj.pages[i], area, from, to);
     let ids = push_path(prj, i, &path,wire_policy(a.str("junction_policy").unwrap_or("inherit"))?);

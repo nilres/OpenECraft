@@ -59,13 +59,12 @@ fn a_revision_without_workflow_is_released_in_one_step() {
     for prj in projects() {
         let mut session = Session::new(prj, None);
         let mut st = RevisionsUi { name: "Z".into(), date: "2026-01-02".into(), author: "me".into(), description: "first".into(), lock: true, ..Default::default() };
-        let baselines = session.prj.baselines.len();
         let notice = one_step(&mut session, &mut st, "tester", Step::Create);
         assert_eq!(notice, Some(Ok(tr_fmt!("Revision {} created", "Z"))));
         let r = session.prj.revisions.last().unwrap();
         assert_eq!((r.name.as_str(), r.state), ("Z", revision::State::Released));
         assert_eq!(session.prj.info.revision, "Z");
-        assert_eq!(session.prj.baselines.len(), baselines + 1);
+        assert!(!r.project.is_default());
         assert!(session.prj.pages.iter().all(|p| p.locked));
         assert!(st.name.is_empty() && st.description.is_empty());
     }
@@ -174,4 +173,22 @@ fn a_decision_after_an_open_edit_is_recorded() {
     session.undo();
     assert!(revision::decisions(&session.prj, i).is_empty());
     assert!(session.prj.all_tags().iter().any(|t| t == "-QNEW99"));
+}
+
+#[test]
+fn the_style_and_the_revision_the_changes_are_marked_since_are_chosen_in_one_step_each() {
+    let mut prj = openecraft_core::sample::demo_project();
+    revision::create(&mut prj, "A", "2026-12-18", "ann", "first", false);
+    revision::create(&mut prj, "B", "2026-12-19", "ann", "second", false);
+    let was = prj.clone();
+    prj.revision_marking.styles.push(openecraft_core::model::revision_style::RevisionStyle { name: "Red".into(), ..Default::default() });
+    prj.sync_library_ids(&was);
+    let mut session = Session::new(prj, None);
+    let mut st = RevisionsUi::default();
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style("Red".into())), None);
+    assert_eq!(session.prj.revision_style().name, "Red");
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Since("A".into())), None);
+    assert_eq!(revision::marked_index(&session.prj), Some(0));
+    assert_eq!(one_step(&mut session, &mut st, "tester", Step::Style(String::new())), None);
+    assert_eq!(session.prj.revision_style().name, "");
 }

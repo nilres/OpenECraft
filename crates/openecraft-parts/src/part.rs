@@ -701,7 +701,9 @@ impl Part {
             return true;
         }
         let f = f.to_lowercase();
-        self.text_fields().iter().any(|s| s.to_lowercase().contains(&f))
+        // The name of the manufacturer is found too (`Siemens` for `SIE`).
+        let name = crate::tidy::manufacturer_name(&self.manufacturer);
+        self.text_fields().iter().copied().chain(name).any(|s| s.to_lowercase().contains(&f))
     }
 
     /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named

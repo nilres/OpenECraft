@@ -15,6 +15,8 @@ pub struct Folder {
     pub macros: Vec<PathBuf>,
     xml: Vec<PathBuf>,
     pictures: Vec<PathBuf>,
+    /// The other files (data sheets, manuals): attached to the parts that name them.
+    documents: Vec<PathBuf>,
 }
 
 pub fn index(root: &Path) -> Result<Folder, String> {
@@ -32,11 +34,12 @@ pub fn index(root: &Path) -> Result<Folder, String> {
                     e if MACRO_EXTENSIONS.contains(&e) => folder.macros.push(path),
                     "xml" => folder.xml.push(path),
                     "png" | "jpg" | "jpeg" => folder.pictures.push(path),
-                    _ => (),
+                    _ => folder.documents.push(path),
                 }
             }
         }
     }
+    folder.documents.sort();
     folder.macros.sort();
     folder.xml.sort();
     folder.pictures.sort();
@@ -54,6 +57,20 @@ fn attribute_values<'a>(text: &'a str, name: &str) -> Vec<&'a str> {
 /// the XML files next to it named after a reference or a part (as in EDZ files:
 /// `SIE.LOGO.connectionpoints.xml`, `SIE.LOGO_71.5x90.construction.xml`).
 fn companions(path: &Path, source: &str) -> Vec<String> {
+    companions_among(path, source, |prefixes| {
+        let Some(entries) = path.parent().and_then(|dir| std::fs::read_dir(dir).ok()) else { return Vec::new() };
+        entries.flatten().map(|e| e.path()).filter(|c| prefixes.iter().any(|p| lower_name(c).starts_with(p.as_str()))).collect()
+    })
+}
+
+/// The file name of a path in lower case.
+fn lower_name(path: &Path) -> String {
+    path.file_name().and_then(|n| n.to_str()).unwrap_or("").to_lowercase()
+}
+
+/// [`companions`] among the files `candidates` gives for the lower case prefixes of
+/// their names.
+fn companions_among(path: &Path, source: &str, candidates: impl FnOnce(&[String]) -> Vec<PathBuf>) -> Vec<String> {
     let mut refs: Vec<(&str, &str)> = Vec::new();
     for (reference, definition) in [("P_ARTICLE_REF_TERMINAL_NAME", "P_PART_TERMINAL_NAME"), ("P_ARTICLE_REF_CONSTRUCTION_NAME", "P_PART_CONSTRUCTION_NAME")] {
         refs.extend(attribute_values(source, reference).into_iter().map(|v| (v, definition)));
@@ -63,11 +80,9 @@ fn companions(path: &Path, source: &str) -> Vec<String> {
         return Vec::new();
     }
     let prefixes: Vec<String> = refs.iter().map(|(r, _)| r.to_lowercase()).chain(attribute_values(source, "P_ARTICLE_PARTNR").into_iter().map(str::to_lowercase)).collect();
-    let Some(entries) = path.parent().and_then(|dir| std::fs::read_dir(dir).ok()) else { return Vec::new() };
     let mut found = Vec::new();
-    for candidate in entries.flatten().map(|e| e.path()) {
-        let name = candidate.file_name().and_then(|n| n.to_str()).unwrap_or("").to_lowercase();
-        if candidate == path || !name.ends_with(".xml") || !prefixes.iter().any(|p| name.starts_with(p.as_str())) {
+    for candidate in candidates(&prefixes) {
+        if candidate == path || !lower_name(&candidate).ends_with(".xml") {
             continue;
         }
         let Ok(data) = bytes(&candidate) else { continue };
@@ -187,6 +202,26 @@ fn picture_refs(text: &str) -> Vec<(String, String)> {
     article_refs(text, "P_ARTICLE_PICTUREFILE")
 }
 
+/// The documents of the EDZ file the parts of an EPLAN parts XML text name
+/// (`P_ARTICLE_EXTERNAL_DOCUMENT_2="$(MD_DOCUMENTS)\\x.pdf"`): part number and reference;
+/// links to web pages are read with the part.
+fn document_refs(text: &str) -> Vec<(String, String)> {
+    let Ok(root) = openecraft_parts::xml::parse(text.trim_start_matches('\u{feff}')) else { return Vec::new() };
+    let mut parts = Vec::new();
+    root.descendants("part", &mut parts);
+    let mut refs = Vec::new();
+    for p in parts {
+        let Some(number) = p.attribute("P_ARTICLE_PARTNR").map(openecraft_parts::language_text) else { continue };
+        for (name, value) in p.attributes.iter().chain(p.all("variant").flat_map(|v| v.attributes.iter())) {
+            let reference = value.split('\n').next().unwrap_or_default().trim();
+            if name.starts_with("P_ARTICLE_EXTERNAL_DOCUMENT_") && reference.to_lowercase().starts_with("$(md_documents)") && !refs.iter().any(|(n, r)| *n == number && r == reference) {
+                refs.push((number.clone(), reference.to_string()));
+            }
+        }
+    }
+    refs
+}
+
 /// The files the parts of an EPLAN parts XML text name in `attribute` (on the part or
 /// a variant): part number and reference.
 fn article_refs(text: &str, attribute: &str) -> Vec<(String, String)> {
@@ -243,9 +278,10 @@ pub struct Article {
     path: PathBuf,
     /// The parts of the file without the data of their files.
     pub parts: Vec<Part>,
-    catalog: Folder,
+    catalog: std::sync::Arc<Folder>,
     pictures: Vec<(String, String)>,
     models: Vec<(String, String)>,
+    documents: Vec<(String, String)>,
     /// Macros read and decoded by [`Article::load`], the last used at the end: the parts
     /// of a family that share one macro, loaded one number at a time, decode it once.
     macros: std::cell::RefCell<Macros>,
@@ -287,6 +323,7 @@ impl Article {
         };
         let pictures = if local { picture_refs(&source) } else { Vec::new() };
         let models = if local { article_refs(&source, "P_ARTICLE_MACRO") } else { Vec::new() };
+        let documents = if local { document_refs(&source) } else { Vec::new() };
         let mut catalog = Folder::default();
         if local && (parts.iter().any(|p| !p.eplan_macro.is_empty()) || !pictures.is_empty() || !models.is_empty()) {
             let parent = path.parent().ok_or("Missing catalog directory")?;
@@ -321,7 +358,7 @@ impl Article {
                 }
             }
         }
-        let article = Article { path: path.to_path_buf(), parts, catalog, pictures, models, macros: Default::default() };
+        let article = Article { path: path.to_path_buf(), parts, catalog: catalog.into(), pictures, models, documents, macros: Default::default() };
         // The macros and models are read later: one too large to read fails now.
         let macros = article.parts.iter().map(|p| p.eplan_macro.as_str()).filter(|m| !m.is_empty());
         let models = article.models.iter().filter(|(n, _)| article.parts.iter().any(|p| &p.number == n)).map(|(_, r)| r.as_str());
@@ -353,14 +390,37 @@ impl Article {
             }
             files.push(EdzFile { part: number.clone(), name: file.file_name().unwrap_or_default().to_string_lossy().into_owned(), kind: AttachmentKind::Image, data });
         }
-        // The 3D macros of the parts give their models.
+        // The documents of the parts (data sheets, manuals), as an EDZ file attaches them.
+        for (number, reference) in &self.documents {
+            if !parts.iter().any(|p| &p.number == number) {
+                continue;
+            }
+            let Ok(file) = Folder::pick(&catalog.documents, reference, "$(md_documents)/", path) else { continue };
+            let Ok(data) = bytes(file) else { continue };
+            let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
+            if !files.iter().any(|f: &EdzFile| &f.part == number && f.name == name) {
+                files.push(EdzFile { part: number.clone(), kind: AttachmentKind::guess(&name), name, data });
+            }
+        }
+        // The 3D macros of the parts give their models and are attached.
         for (number, reference) in &self.models {
             let Some(part) = parts.iter_mut().find(|p| &p.number == number && p.model_3d.is_none()) else { continue };
             let Some(file) = catalog.model(reference, path, part) else { continue };
-            match crate::layout::model(&text(&bytes(file)?)) {
+            let data = match bytes(file) {
+                Ok(data) => data,
+                Err(error) => {
+                    part.eplan_variants.push(serde_json::json!({"source": reference, "error": error}).into());
+                    continue;
+                }
+            };
+            match crate::layout::model(&text(&data)) {
                 Ok(Some(mesh)) => part.model_3d = Some(mesh.into()),
                 Ok(None) => {}
                 Err(error) => part.eplan_variants.push(serde_json::json!({"source": reference, "error": error}).into()),
+            }
+            let name = file.file_name().unwrap_or_default().to_string_lossy().into_owned();
+            if !files.iter().any(|f| &f.part == number && f.name == name) {
+                files.push(EdzFile { part: number.clone(), name, kind: AttachmentKind::Other, data });
             }
         }
         let mut macros = self.macros.borrow_mut();
@@ -383,7 +443,15 @@ impl Article {
                     cache.push(used);
                 }
                 None => {
-                    let data = bytes(source)?;
+                    // A macro too large to read is noted on the part: the others of the
+                    // catalog are read.
+                    let data = match bytes(source) {
+                        Ok(data) => data,
+                        Err(error) => {
+                            part.eplan_variants.push(serde_json::json!({"source":part.eplan_macro,"error":error}).into());
+                            continue;
+                        }
+                    };
                     let converted = match ema::decode_source(&text(&data), Some(&part.eplan_macro), mappings) {
                         Ok(v) => v.iter().map(|v| openecraft_parts::Shared::new(serde_json::json!(v))).collect(),
                         Err(e) => vec![serde_json::json!({"source":source,"error":e}).into()],
@@ -406,6 +474,68 @@ impl Article {
             });
         }
         Ok(Edz { parts, files })
+    }
+}
+
+/// An EDZ archive unpacked to a folder ([`crate::unpack_to`]), read a few of its parts
+/// XML files at a time ([`Unpacked::article`]): the folder is listed once, however many
+/// parts it holds, and only the parts of one piece with their macros are in memory.
+pub struct Unpacked {
+    catalog: std::sync::Arc<Folder>,
+    /// The XML files with their lower case names, sorted by them.
+    names: Vec<(String, PathBuf)>,
+}
+
+impl Unpacked {
+    pub fn new(root: &Path) -> Result<Unpacked, String> {
+        let catalog = index(root)?;
+        let mut names: Vec<(String, PathBuf)> = catalog.xml.iter().map(|p| (lower_name(p), p.clone())).collect();
+        names.sort();
+        Ok(Unpacked { catalog: catalog.into(), names })
+    }
+
+    /// The XML files of the folder but the manifest, in the order of their names: the
+    /// parts files among them and the connection point and drilling pattern files that
+    /// [`Unpacked::article`] skips.
+    pub fn files(&self) -> Vec<&Path> {
+        self.names.iter().filter(|(n, _)| n != "manifest.xml").map(|(_, p)| p.as_path()).collect()
+    }
+
+    /// The parts of the parts XML files `paths` without the data of their files, which
+    /// [`Article::load`] adds. Files without parts (connection points, drilling patterns:
+    /// read as companions of their parts) and other XML files are skipped.
+    pub fn article(&self, paths: &[&Path]) -> Result<Article, String> {
+        let mut docs = Vec::new();
+        let mut pictures = Vec::new();
+        let mut models = Vec::new();
+        let mut documents = Vec::new();
+        for path in paths {
+            let source = text(&bytes(path)?);
+            if !source.contains("P_ARTICLE_PARTNR") || !openecraft_parts::is_eplan_xml(&source) {
+                continue;
+            }
+            let found = companions_among(path, &source, |prefixes| {
+                let mut found = Vec::new();
+                for p in prefixes {
+                    let start = self.names.partition_point(|(n, _)| n.as_str() < p.as_str());
+                    found.extend(self.names[start..].iter().take_while(|(n, _)| n.starts_with(p.as_str())).map(|(_, path)| path.clone()));
+                }
+                found.sort();
+                found.dedup();
+                found
+            });
+            pictures.extend(picture_refs(&source));
+            models.extend(article_refs(&source, "P_ARTICLE_MACRO"));
+            documents.extend(document_refs(&source));
+            docs.push(source);
+            docs.extend(found);
+        }
+        let mut parts = openecraft_parts::from_eplan_documents(&docs.iter().map(String::as_str).collect::<Vec<_>>())?;
+        for p in &mut parts {
+            p.migrate_tech_data();
+        }
+        let path = paths.first().map_or_else(PathBuf::new, |p| p.to_path_buf());
+        Ok(Article { path, parts, catalog: self.catalog.clone(), pictures, models, documents, macros: Default::default() })
     }
 }
 
