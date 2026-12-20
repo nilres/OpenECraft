@@ -512,6 +512,26 @@ fn the_check_scheme_file_is_confined() {
     let _ = std::fs::remove_dir_all(&root);
 }
 
+/// A check scheme of the open project is a name, not a file of the root folder (F15.2).
+#[test]
+fn a_check_scheme_of_the_project_is_no_file() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-named-scheme-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    assert_eq!(call_tool(&mut s, "new_project", json!({ "demo": true }))["isError"], false);
+    assert_eq!(call_tool(&mut s, "define_check_scheme", json!({ "name": "strict" }))["isError"], false);
+    let mut named = json!({ "scheme": "strict" }).as_object().unwrap().clone();
+    confine_call(&root, s.project().ok(), "check", &mut named).unwrap();
+    assert_eq!(named["scheme"], "strict", "not anchored in the root folder");
+    let r = call_tool(&mut s, "check", json!({ "scheme": "strict" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let r = call_tool(&mut s, "check", json!({ "scheme": "lax" }));
+    assert_eq!(r["isError"], true, "{r}");
+    assert!(r["content"][0]["text"].as_str().unwrap().contains("lax"), "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}
+
 #[test]
 fn bad_lines_do_not_kill_the_stdio_server() {
     let mut s = session();

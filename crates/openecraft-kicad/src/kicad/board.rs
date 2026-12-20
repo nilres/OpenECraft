@@ -255,7 +255,7 @@ pub fn import(prj: &mut Project, netlist: &Netlist, opts: &Options) -> Result<Im
     if device.description.is_empty() {
         device.description = description;
     }
-    device.parts.push(PartRef { number: number.clone(), count: 1, total: false });
+    device.parts.push(PartRef { number: number.clone(), count: 1, total: false, ..Default::default() });
     out.part = number;
     Ok(out)
 }

@@ -1,6 +1,6 @@
+# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Потенціал {}
   (built-in)	  (вбудований)
-# English<TAB>Українська – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(як приміщення)
 (choose a part)	(виберіть виріб)
 (choose)	(виберіть)
@@ -162,6 +162,7 @@ Add task area	Додати зону зорової задачі
 Add the facing cutout in {}	Додати протилежний виріз у {}
 Add the missing ones	Додати відсутні
 Add to device	Додати до пристрою
+Add to the device's parts	Додати до виробів пристрою
 Add to the pre-planning	Додати до попереднього планування
 Add user	Додати користувача
 Add view	Додати вигляд
@@ -1064,7 +1065,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Файли інших сис�
 Fill	Заповнити
 Filled	Заповнений
 Filled arrow	Залита стрілка
-Filter connections…	Фільтрувати з’єднання…
 Filter…	Фільтр…
 Find	Знайти
 Find a command	Знайти команду
@@ -2372,8 +2372,10 @@ Reopen last project	Знову відкрити останній проєкт
 Repair {} findings	Виправити результати ({})
 Replace	Замінити
 Replace all	Замінити все
+Replace part…	Замінити виріб…
 Replace text	Замінити текст
 Replace with	Замінити на
+Replace {}	Замінити {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Замінено версією із сервера проєктів: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Replaced when the configurator generates again; switch off to keep the page	Замінюється під час наступного генерування конфігуратором; вимкніть, щоб зберегти сторінку
 Replaced while you held no lock	Замінено, коли у вас не було блокування
@@ -2600,6 +2602,7 @@ Select a file to import it	Виберіть файл, щоб імпортува�
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Виберіть визначення функції. Визначення проєкту (жирним) можна змінювати; вони зберігаються в бібліотеках властивостей.
 Select a macro.	Виберіть макрос.
 Select a part. Double click adds it to the device.	Виберіть виріб. Подвійне клацання додає його до пристрою.
+Select a part. Double click puts it in place of {}.	Виберіть виріб. Подвійне клацання ставить його замість {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Виберіть схему розміщення. Схема розміщує властивості поруч із символами; символи, що її використовують, оновлюються при її зміні.
 Select a project in the list	Виберіть проєкт у списку
 Select a report block.	Виберіть блок звітів.

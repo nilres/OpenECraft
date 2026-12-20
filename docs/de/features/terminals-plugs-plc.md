@@ -53,9 +53,10 @@ abgelehnt, und nur Klemmen auf Schaltplanseiten haben Etagen. Die Prüfung melde
 Bezeichnung mit Etagen von beiden Stellen, einen Block mit zwei Klemmen auf einer Etage
 und eine Etage in der Projektdatei, die nicht 1 bis 9 ist (sie gilt wie 0 als keine
 Etage; eine, die keine ganze Zahl bis 255 ist, fällt beim Speichern weg).
-Eine Brücke gehört zum Schlüssel einer Klemme und überbrückt genau die Klemmen ihrer
-Schlüssel, auch auf einer Etage über mehrere Blöcke; sie folgt ihrer Klemme auf eine
-andere Etage, es sei denn, ein anderes Symbol behält den alten Schlüssel. Im Fenster Klemmenleisten und im Feld *Klemmenetage* bekommt eine Klemme, deren
+Eine Brücke ist eine Kette von Verbindungen zwischen Klemmen: sie überbrückt genau die
+Klemmen, die sie verbindet, auch auf einer Etage über mehrere Blöcke, und bleibt an ihnen,
+wenn sie eine andere Bezeichnung, Etage oder Stelle bekommen; das Löschen einer Klemme in
+der Mitte einer Brücke verbindet ihre Nachbarn. Im Fenster Klemmenleisten und im Feld *Klemmenetage* bekommt eine Klemme, deren
 Bezeichnung auch eine andere Klemme des Schaltplans hat, die neue Etage an ihrem eigenen
 Symbol, sodass als `3`, `3`, `3` platzierte Klemmen eine nach der anderen die Etagen
 eines Blocks werden (eine weitere Platzierung einer Klemme ist dieselbe Klemme); eine
@@ -98,8 +99,9 @@ unterbrochene N-Schiene ist eine Sammelschiene je Abschnitt. Eine Sammelschiene 
 jede Klemme, auf der sie liegt: eine, die über eine Klemme hinweggeht, die nicht zu ihr
 gehört, meldet die Prüfung der Leisten; die Stückliste zählt ihre Länge in Metern
 (technische Daten `Busbar` des Klemmenartikels: der Artikel der Schiene, die Breiten der
-Klemmen ihre Länge). *Brücken neu nummerieren 1 … n* im Leistenfenster nummeriert die
-Brücken in der Reihenfolge der Leiste ab 1. **PE über die Tragschiene**
+Klemmen ihre Länge). Brückennummern werden nicht
+gespeichert: die Ketten sind von selbst in der Reihenfolge der Leiste 1 … n nummeriert,
+daher ändert *Brücken neu nummerieren 1 … n* im Leistenfenster (`renumber_jumpers`) nichts. **PE über die Tragschiene**
 (Leistenfenster, `set_strip pe_rail=true`): die PE-Klemmen der Leiste kontaktieren die
 Tragschiene und sind untereinander und mit denen der anderen solchen Leisten desselben
 Verteilers verbunden (der Schrank, in dem sie platziert sind, sonst ihre Kennzeichen ohne

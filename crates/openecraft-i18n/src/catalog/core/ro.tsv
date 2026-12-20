@@ -521,6 +521,7 @@ Device list	Listă de dispozitive
 Device marker	Etichetă de dispozitiv
 Device model {}: the symbols or the paths are missing	Modelul de dispozitiv {}: lipsesc simbolurile sau căile
 Device tag {} must not contain blanks or the separators ; | , :	Marcajul {} nu poate conține spații sau separatorii ; | , :
+Device tag {} must not contain the reserved character {}	Marcajul echipamentului {} nu trebuie să conțină caracterul rezervat {}
 Device tag {} must start with -, =, + or #	Marcajul {} trebuie să înceapă cu -, =, + sau #
 Device {} already exists	Dispozitivul {} există deja
 Device {} does not exist	Dispozitivul {} nu există
@@ -1398,6 +1399,7 @@ Only {}	Doar {}
 Open	Deschis
 Open area	Zonă anti-panică
 Open connection point {} ({})	Punct de conexiune deschis {} ({})
+Open connection points of terminals on a jumper	Puncte de conexiune deschise ale clemelor pe o punte
 OpenDocument file	Fișier OpenDocument
 Operating hours	Ore de funcționare
 Operating range of the coil	Domeniul de funcționare al bobinei
@@ -2075,6 +2077,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Identificatorul de structură {} conține semnul {} al unui aspect de pagină: denumirile de pagină care îl conțin sunt ambigue
 Structure identifier {} is not defined in the structure management	Identificatorul de structură {} nu este definit în gestionarea structurii
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Identificatorul de structură {} nu trebuie să conțină spații sau semnele = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Identificatorul de structură {} nu trebuie să conțină caracterul rezervat {}
 Structure identifiers	Identificatori de structură
 Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
@@ -2705,6 +2708,7 @@ yellow	galben
 {} has no door or window {}	{} nu are ușa sau fereastra {}
 {} has no input or output {}	{} nu are nicio intrare sau ieșire {}
 {} has no input {}	{} nu are nicio intrare {}
+{} has no part {}	{} nu are articolul {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri, faceți commit și îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase); configurați driverul de îmbinare; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori

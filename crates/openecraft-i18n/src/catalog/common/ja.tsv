@@ -236,6 +236,7 @@ Files	ファイル
 Fill level	充填率
 Filter	フィルター
 Filter circuits…	回路を絞り込む…
+Filter connections…	接続をフィルター…
 Filter devices…	デバイスをフィルター…
 First fault current Id (A)	一線地絡電流 Id (A)
 Fit	全体表示
@@ -420,6 +421,7 @@ Never	表示しない
 New group	新しいグループ
 New installation	新設
 New name	新しい名前
+New part number	新しい部品番号
 Next	次へ
 Next inspection	次回の点検
 Next page	次のページ

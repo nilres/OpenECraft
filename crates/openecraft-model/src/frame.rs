@@ -126,6 +126,8 @@ impl Default for PlotFrame {
             strip: 5.0,
             columns: 10,
             rows: 6,
+            column_areas: Vec::new(),
+            row_areas: Vec::new(),
             column_labels: Labels::Numbers,
             row_labels: Labels::Letters,
             column_numbering: ColumnNumbering::Page,
@@ -146,8 +148,9 @@ impl PlotFrame {
     /// Whether `self` and `other` hold the same values, a measure that is not a number too (`==` never finds such a
     /// frame equal to itself).
     pub fn same(&self, other: &PlotFrame) -> bool {
-        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.title_height.to_bits());
-        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, title_height: 0.0, ..f.clone() };
+        let areas = |f: &PlotFrame| f.column_areas.iter().chain(&f.row_areas).flatten().map(|v| v.to_bits()).collect::<Vec<_>>();
+        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.title_height.to_bits(), areas(f));
+        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, title_height: 0.0, column_areas: Vec::new(), row_areas: Vec::new(), ..f.clone() };
         self == other || (bits(self) == bits(other) && bare(self) == bare(other))
     }
 
@@ -219,13 +222,60 @@ impl PlotFrame {
         self.area().height() / self.rows.max(1) as f32
     }
 
+    /// Number of columns: of the path areas, or the even ones.
+    pub fn column_count(&self) -> usize {
+        if self.column_areas.is_empty() { self.columns.max(1) } else { self.column_areas.len() }
+    }
+
+    pub fn row_count(&self) -> usize {
+        if self.row_areas.is_empty() { self.rows.max(1) } else { self.row_areas.len() }
+    }
+
+    /// Left edge and width of column `i`: its path area, or the even column.
+    pub fn column_span(&self, i: usize) -> (f32, f32) {
+        match self.column_areas.get(i) {
+            Some(&[x, w]) => (x, w),
+            None => (self.area().min.x + i as f32 * self.column_width(), self.column_width()),
+        }
+    }
+
+    /// Top edge and height of row `i`: its path area, or the even row.
+    pub fn row_span(&self, i: usize) -> (f32, f32) {
+        match self.row_areas.get(i) {
+            Some(&[y, h]) => (y, h),
+            None => (self.area().min.y + i as f32 * self.row_height(), self.row_height()),
+        }
+    }
+
+    /// Middle of column `i` across the page: of its path area, or of the even column.
+    pub fn column_centre(&self, i: usize) -> f32 {
+        match self.column_areas.get(i) {
+            Some(&[x, w]) => x + w / 2.0,
+            None => self.area().min.x + (i as f32 + 0.5) * self.column_width(),
+        }
+    }
+
+    /// Middle of row `i` down the page: of its path area, or of the even row.
+    pub fn row_centre(&self, i: usize) -> f32 {
+        match self.row_areas.get(i) {
+            Some(&[y, h]) => y + h / 2.0,
+            None => self.area().min.y + (i as f32 + 0.5) * self.row_height(),
+        }
+    }
+
     /// Column index (0-based) of a page position.
     pub fn column_index(&self, pos: P) -> usize {
+        if !self.column_areas.is_empty() {
+            return area_index(&self.column_areas, pos.x);
+        }
         let c = ((pos.x - self.area().min.x) / self.column_width()).floor() as i64;
         c.clamp(0, self.columns.max(1) as i64 - 1) as usize
     }
 
     pub fn row_index(&self, pos: P) -> usize {
+        if !self.row_areas.is_empty() {
+            return area_index(&self.row_areas, pos.y);
+        }
         let r = ((pos.y - self.area().min.y) / self.row_height()).floor() as i64;
         r.clamp(0, self.rows.max(1) as i64 - 1) as usize
     }
@@ -259,6 +309,12 @@ impl PlotFrame {
         let orientation = if w >= h { tr("landscape") } else { tr("portrait") };
         format!("{} {orientation}, {w:.0} x {h:.0} mm", self.paper.name())
     }
+}
+
+/// The path area holding `v`, or the nearest one (the first of equally near ones).
+fn area_index(areas: &[[f32; 2]], v: f32) -> usize {
+    let distance = |[at, size]: [f32; 2]| if v < at { at - v } else { (v - at - size).max(0.0) };
+    (0..areas.len()).min_by(|&i, &j| distance(areas[i]).total_cmp(&distance(areas[j]))).unwrap_or(0)
 }
 
 /// Page kinds with column / row strips.
@@ -353,8 +409,8 @@ impl<'a> FrameColumns<'a> {
             return (n, numbering);
         }
         let f = find(prj, name);
-        self.0.push((name, f.columns.max(1), f.column_numbering));
-        (f.columns.max(1), f.column_numbering)
+        self.0.push((name, f.column_count(), f.column_numbering));
+        (f.column_count(), f.column_numbering)
     }
 }
 
@@ -472,7 +528,7 @@ pub fn column_range(prj: &Project, page_i: usize) -> (String, String) {
     }
     let frame = of_page(prj, page_i);
     let offset = column_offset(prj, page_i, frame.column_numbering);
-    (frame.column_label(0, offset), frame.column_label(frame.columns.max(1) - 1, offset))
+    (frame.column_label(0, offset), frame.column_label(frame.column_count() - 1, offset))
 }
 
 /// Adds or replaces a frame of the project; refused for one a standard shadows

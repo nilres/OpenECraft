@@ -719,9 +719,13 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
+            // On a device with a main part the selection replaces it; the dialog can add the part instead.
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
-                    self.parts_ui.select_for(&tag);
+                    match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
+                        Some(main) => self.parts_ui.replace_for(&tag, main),
+                        None => self.parts_ui.select_for(&tag),
+                    }
                 }
             }
             Cmd::EditSymbol => {
