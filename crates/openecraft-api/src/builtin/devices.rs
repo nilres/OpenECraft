@@ -131,6 +131,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: select_part,
     },
     CtxSpec {
+        name: "add_accessories",
+        help: tr_const!("Adds the required accessories the parts of a device lack, each as an accessory of the part that requires it"),
+        params: &[param("tag", Kind::Str, tr_const!("Device tag"))],
+        run: add_accessories,
+    },
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -339,6 +345,15 @@ fn add_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn add_accessories(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let tag = a.req("tag").trim();
+    check_tag(prj, tag)?;
+    let added = parts::add_required_accessories(prj, &accessory_db(), tag, None);
+    Ok(json!({ "tag": tag, "added": added }))
+    })
+}
+
 fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
     let (tag, number) = (a.req("tag").trim(), a.req("part").trim());
@@ -347,7 +362,11 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     if parts::find_part(prj, Some(&db), number).is_none() {
         return Err(unknown_part(Some(prj), number, None));
     }
-    let parts::Selection { pairing, replaced } = parts::select_part(prj, &db, tag, number)?;
+    let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+    let had: Vec<u64> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.id).collect()).unwrap_or_default();
+    let parts::Selection { pairing, replaced } = parts::select_part(prj, &db, tag, number, required)?;
+    // The required accessories the selection added (roadmap 2.22).
+    let accessories: Vec<&str> = prj.devices[tag].parts.iter().filter(|r| r.role == parts::PartRole::Accessory && !had.contains(&r.id)).map(|r| r.number.as_str()).collect();
     // The channels of a PLC card share the card's id: they carry their channel index.
     let function = |f: &parts::PlacedFn| {
         let mut v = json!({ "id": f.id });
@@ -364,7 +383,7 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     let unpaired: Vec<Value> = pairing.unpaired.iter().map(function).collect();
     // Designations the function had of its own and the template replaced.
     let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
-    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced }))
+    Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced, "accessories": accessories }))
     })
 }
 

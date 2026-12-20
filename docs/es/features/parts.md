@@ -38,8 +38,12 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   artículo sobre el que se asienta cada uno; sus funciones se suman a los contactos del
   dispositivo; la comprobación `accessories` notifica un accesorio en un dispositivo sin
   un artículo al que se adapte; el diseño del armario y la vista 3D lo dibujan en su
-  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Línea
-  de comandos / MCP: `list_accessories`, `add_accessory`; servidor de artículos:
+  lugar con sus propios bornes, y el dispositivo se hace más ancho o más profundo. Un
+  accesorio sin el que el artículo no funciona se marca como *Requerido*: elegir el
+  artículo para un dispositivo lo añade, salvo que el ajuste
+  `project.skip_required_accessories` esté activado, y la comprobación
+  `required_accessories` informa de un dispositivo al que le falta. Línea
+  de comandos / MCP: `list_accessories`, `add_accessory`, `add_accessories`; servidor de artículos:
   `GET /parts/{number}/accessories`; columnas CSV `Accessory`, `Accessory mounting`,
   `Fits`; referencias BMEcat de los tipos `accessories` y `base_product`; XML de EPLAN
   `P_ARTICLE_ISACCESSORY`.

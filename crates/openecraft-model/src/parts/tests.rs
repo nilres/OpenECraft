@@ -102,7 +102,7 @@ fn selecting_a_part_skips_accessories_known_only_to_the_database() {
     let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
     refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false, ..Default::default() });
     refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false, ..Default::default() });
-    select_part(&mut prj, &db, "-K1", "T.NEW").unwrap();
+    select_part(&mut prj, &db, "-K1", "T.NEW", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
 }
@@ -115,7 +115,7 @@ fn selecting_a_part_the_device_has_already_does_not_assign_it_twice() {
     let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
     refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
     refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
-    select_part(&mut prj, &db, "-Q1", "T.B").unwrap();
+    select_part(&mut prj, &db, "-Q1", "T.B", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.B", 2)]);
 }
@@ -130,9 +130,33 @@ fn selecting_a_part_lists_the_designations_it_replaced() {
     // The first contact has designations the user typed, the second those of a template,
     // the third none.
     prj.pages[0].symbols.extend([no(7, 10.0, &["97", "98"]), no(8, 20.0, &["13", "14"]), no(9, 30.0, &[])]);
-    let selection = select_part(&mut prj, &db, "-K1", "T.K1").unwrap();
+    let selection = select_part(&mut prj, &db, "-K1", "T.K1", true).unwrap();
     assert_eq!(selection.replaced, vec![(7, vec!["97".to_string(), "98".to_string()])]);
     let pins = |id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.join(" ");
     assert_eq!((pins(7), pins(8), pins(9)), ("23 24".to_string(), "13 14".to_string(), String::new()));
     assert_eq!(selection.pairing.unpaired, vec![PlacedFn { id: 9, channel: None }]);
+}
+
+/// Roadmap 2.22, decision 9: a selected part brings its required accessories, as accessory rows of it.
+#[test]
+fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.K".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(prj.parts.iter().any(|p| p.number == "T.AUX"), "copied into the project");
+    assert!(missing_required_accessories(&prj, Some(&db), "-K1").is_empty());
+    // Selected again: nothing is added twice.
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    assert_eq!(prj.devices["-K1"].parts, rows);
+    // Without: the device lacks it, and adding the missing ones fills the gap.
+    select_part(&mut prj, &db, "-K2", "T.K", false).unwrap();
+    let main = prj.devices["-K2"].parts[0].id;
+    assert_eq!(missing_required_accessories(&prj, Some(&db), "-K2"), [(main, "T.AUX".to_string())]);
+    assert_eq!(add_required_accessories(&mut prj, &db, "-K2", None), ["T.AUX"]);
+    assert!(add_required_accessories(&mut prj, &db, "-K2", None).is_empty());
 }

@@ -496,6 +496,38 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     out
 }
 
+/// The required accessories the parts of a device lack (roadmap 2.22): the row id of the part
+/// and the accessory's number, in the order of the rows. One is present when an accessory row
+/// of it accompanies that part.
+pub fn missing_required_accessories(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(u64, String)> {
+    use openecraft_parts::PartRole;
+    let Some(device) = prj.devices.get(tag) else { return Vec::new() };
+    let mut out = Vec::new();
+    for r in device.parts.iter().filter(|r| r.role != PartRole::Accessory && !r.total) {
+        let Some(part) = find_part(prj, db, &r.number) else { continue };
+        for number in &part.required_accessories {
+            if !device.parts.iter().any(|a| a.role == PartRole::Accessory && a.number == *number && a.accessory_of == r.id) {
+                out.push((r.id, number.clone()));
+            }
+        }
+    }
+    out
+}
+
+/// Adds the required accessories the device lacks as accessory rows of their part, only those
+/// of the row `holder` when given; gives the numbers added.
+pub fn add_required_accessories(prj: &mut Project, db: &PartsDb, tag: &str, holder: Option<u64>) -> Vec<String> {
+    prj.settle_part_refs();
+    let missing: Vec<(u64, String)> = missing_required_accessories(prj, Some(db), tag).into_iter().filter(|(of, _)| holder.is_none_or(|h| h == *of)).collect();
+    for (of, number) in &missing {
+        ensure_in_project(prj, db, number);
+        let id = prj.new_id();
+        let row = PartRef { number: number.clone(), id, role: openecraft_parts::PartRole::Accessory, accessory_of: *of, ..Default::default() };
+        prj.devices.entry(tag.to_string()).or_default().parts.push(row);
+    }
+    missing.into_iter().map(|(_, number)| number).collect()
+}
+
 // ---------------------------------------------------------------------- devices
 
 /// Functions placed for a device: (kind, connection designations, symbol id).
@@ -708,8 +740,9 @@ pub struct Selection {
 
 /// Device selection: makes `number` the main part of device `tag` (in place of its first
 /// part that is not an accessory, else first) and fills its functions from the part's
-/// function templates ([`apply_designations`]). The part is copied into the project.
-pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> Result<Selection, String> {
+/// function templates ([`apply_designations`]). The part is copied into the project. With
+/// `required`, the part's required accessories it lacks are added to it.
+pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str, required: bool) -> Result<Selection, String> {
     let part = find_part(prj, Some(db), number).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", number))?;
     if part.accessory {
         return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", number));
@@ -735,6 +768,11 @@ pub fn select_part(prj: &mut Project, db: &PartsDb, tag: &str, number: &str) -> 
             }
         }
         None => dev.parts.insert(0, PartRef { number: number.into(), count: 1, total: false, ..Default::default() }),
+    }
+    if required {
+        prj.settle_part_refs();
+        let main = prj.devices[tag].parts.iter().find(|r| r.role == openecraft_parts::PartRole::Main).map(|r| r.id);
+        add_required_accessories(prj, db, tag, main);
     }
     let own = |prj: &Project| -> BTreeMap<u64, Vec<String>> {
         prj.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == tag && !s.is_placement() && s.pins.iter().any(|p| !p.is_empty())).map(|s| (s.id, s.pins.clone())).collect()

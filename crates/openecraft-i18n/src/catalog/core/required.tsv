@@ -683,6 +683,7 @@ Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger au
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
+Do not add the required accessories of a part selected for a device	Erforderliches Zubehör eines für ein Gerät ausgewählten Artikels nicht hinzufügen	Ne pas ajouter les accessoires obligatoires d'un article choisi pour un appareil	No añadir los accesorios obligatorios de un artículo elegido para un equipo
 Document (embedded file)	Dokument (eingebettete Datei)	Document (fichier intégré)	Documento (archivo incrustado)
 Document A4 portrait	Dokument A4 hoch	Document A4 portrait	Documento A4 vertical
 Document kind	Dokumentart	Type de document	Tipo de documento
@@ -2118,6 +2119,7 @@ Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
 Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
+Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Residual current circuit breaker 1-pole + N (RCBO)	FI/LS-Schalter 1-polig + N (RCBO)	Disjoncteur différentiel 1 pôle + N (RCBO)	Interruptor diferencial combinado 1 polo + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	FI/LS-Schalter 2-polig (RCBO)	Disjoncteur différentiel 2 pôles (RCBO)	Interruptor diferencial combinado 2 polos (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	FI/LS-Schalter 3-polig + N (RCBO)	Disjoncteur différentiel 3 pôles + N (RCBO)	Interruptor diferencial combinado 3 polos + N (RCBO)
@@ -3541,6 +3543,7 @@ yellow	gelb	jaune	amarillo
 {}: operations per year needed for the B10d of {}	{}: Schaltspiele pro Jahr für den B10d von {} nötig	{} : nombre de manœuvres par an nécessaire pour le B10d de {}	{}: se necesitan las maniobras por año para el B10d de {}
 {}: part {} is not in the project parts	{}: Artikel {} ist nicht in den Projektartikeln	{} : l'article {} n'est pas dans les articles du projet	{}: el artículo {} no está en los artículos del proyecto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artikel {} ist nicht in den Projektartikeln (Artikelverwaltung › synchronisieren)	{} : l'article {} n'est pas dans les articles du projet (Gestion des articles › synchroniser)	{}: el artículo {} no está en los artículos del proyecto (Gestión de artículos › sincronizar)
+{}: part {} lacks its required accessory {}	{}: Dem Artikel {} fehlt sein erforderliches Zubehör {}	{} : il manque à l'article {} son accessoire obligatoire {}	{}: al artículo {} le falta su accesorio obligatorio {}
 {}: peak short-circuit current {} kA above the rated peak withstand current of the assembly {} kA	{}: Stoßkurzschlussstrom {} kA über dem Bemessungsstoßstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit de crête {} kA au-dessus du courant de crête assigné admissible de l'ensemble {} kA	{}: corriente de cortocircuito de cresta {} kA por encima de la corriente de cresta asignada admisible del conjunto {} kA
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: Stoßkurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Stoßstrom {} kA	{} : courant de crête de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de crête admissible {} kA	{}: corriente de cresta de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de cresta admisible {} kA
 {}: pin {} is not a pin of the part {}	{}: Pin {} ist kein Pin des Artikels {}	{} : la broche {} n'est pas une broche de l'article {}	{}: el pin {} no es un pin del artículo {}

@@ -746,7 +746,11 @@ Every `PartRef` is a row of its device with an `id` of its own (roadmap 2.22), a
 when the project syncs its ids, with its role from the part data. `list_devices` gives
 `id` and `role` for every row. `replace_device_part` gives a row another part and keeps
 its id; `remove_device_part` removes a row with its accessories. A project with part
-references is written in the newest file format.
+references is written in the newest file format. A part's `required_accessories` (a
+subset of its `accessories`) come with it: `select_part` adds those its main row lacks as
+accessory rows of it, unless the setting `project.skip_required_accessories` is on, and
+lists them as `accessories`; `add_accessories` adds those a device still lacks; the check
+`required_accessories` reports a part without one.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by

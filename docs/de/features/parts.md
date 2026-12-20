@@ -37,8 +37,12 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   sitzt; seine Funktionen kommen zu den Kontakten des Betriebsmittels hinzu; die Prüfung
   `accessories` meldet ein Zubehör an einem Betriebsmittel ohne einen Artikel, zu dem es
   passt; der Schaltschrankaufbau und die 3D-Ansicht zeichnen es an seinem Platz mit
-  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Befehlszeile / MCP:
-  `list_accessories`, `add_accessory`; Artikelserver: `GET /parts/{number}/accessories`;
+  eigenen Klemmen, und das Betriebsmittel wird breiter oder tiefer. Zubehör, ohne das der
+  Artikel nicht arbeitet, ist als *Gefordert* markiert: Die Auswahl des Artikels für ein
+  Betriebsmittel fügt es hinzu, außer die Einstellung `project.skip_required_accessories`
+  ist an, und die Prüfung `required_accessories` meldet ein Betriebsmittel, dem es fehlt.
+  Befehlszeile / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; Artikelserver: `GET /parts/{number}/accessories`;
   CSV-Spalten `Accessory`, `Accessory mounting`, `Fits`; BMEcat-Referenzen der Arten
   `accessories` und `base_product`; EPLAN-XML `P_ARTICLE_ISACCESSORY`.
 - **Links** zu Seiten und Dateien des Herstellers (Reiter *Links*): das Datenblatt und

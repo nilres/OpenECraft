@@ -799,18 +799,29 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.weak(tr("Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough."));
             ui.add_space(4.0);
             ui.label(RichText::new(tr("Accessories of this part")).strong());
-            let mut remove = None;
+            let (mut remove, mut toggle) = (None, None);
             for (i, a) in part.accessories.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let known = all_numbers.contains(a);
                     ui.label(RichText::new(a).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
+                    let mut required = part.required_accessories.contains(a);
+                    if ui.checkbox(&mut required, tr("Required")).on_hover_text(tr("The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it")).changed() {
+                        toggle = Some(a.clone());
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
+            if let Some(a) = toggle {
+                match part.required_accessories.iter().position(|r| *r == a) {
+                    Some(i) => drop(part.required_accessories.remove(i)),
+                    None => part.required_accessories.push(a),
+                }
+            }
             if let Some(i) = remove {
-                part.accessories.remove(i);
+                let gone = part.accessories.remove(i);
+                part.required_accessories.retain(|r| *r != gone);
             }
             let mut add = None;
             egui::ComboBox::from_id_salt("acc").selected_text(tr("➕ Add accessory")).width(240.0).show_ui(ui, |ui| {

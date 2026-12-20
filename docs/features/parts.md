@@ -32,8 +32,11 @@ in the app storage (desktop) / local storage (browser).
   its parts (*Add accessory*) and shows the part each one sits on; its functions add to
   the device's contacts; the check `accessories` reports an accessory on a device
   without a part it fits; the panel layout and the 3D view draw it at its place with
-  its own terminals, and the device gets wider or deeper. Command line / MCP:
-  `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
+  its own terminals, and the device gets wider or deeper. An accessory the part does
+  not work without is marked *Required*: selecting the part for a device adds it, unless
+  the setting `project.skip_required_accessories` is on, and the check
+  `required_accessories` reports a device that lacks it. Command line / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
   CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
   `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a

@@ -40,8 +40,11 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   aux contacts de l'appareil ; la vérification `accessories` signale un accessoire sur un
   appareil sans article auquel il convient ; l'implantation d'armoire et la vue 3D le
   dessinent à sa place avec ses propres bornes, et l'appareil devient plus large ou plus
-  profond. Ligne de commande / MCP :
-  `list_accessories`, `add_accessory` ; serveur d'articles :
+  profond. Un accessoire sans lequel l'article ne fonctionne pas est marqué *Requis* :
+  choisir l'article pour un appareil l'ajoute, sauf si le réglage
+  `project.skip_required_accessories` est activé, et la vérification
+  `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
+  `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
   colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
   `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.

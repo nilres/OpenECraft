@@ -516,3 +516,31 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.AUX" })).is_err());
     assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "NO.SUCH" })).is_err());
 }
+
+/// Roadmap 2.22, decision 9: required accessories come with a selected part unless the project
+/// setting says not to; `add_accessories` adds those still missing.
+#[test]
+fn a_selected_part_brings_its_required_accessories_and_the_setting_turns_this_off() {
+    use parts::Part;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(Part { number: "T.K1".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into()], ..Default::default() });
+    for tag in ["-K1", "-K2"] {
+        let id = prj.new_id();
+        prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: tag.into(), ..Default::default() });
+    }
+    let r = run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap();
+    assert_eq!(r["accessories"], json!(["T.AUX"]));
+    let rows = &s.project().unwrap().devices["-K1"].parts;
+    assert_eq!((rows[1].role, rows[1].accessory_of), (parts::PartRole::Accessory, rows[0].id));
+
+    run(&mut s, "set_setting", json!({ "key": "skip_required_accessories", "value": "true" })).unwrap();
+    let r = run(&mut s, "select_part", json!({ "tag": "-K2", "part": "T.K1" })).unwrap();
+    assert_eq!(r["accessories"], json!([]));
+    assert_eq!(s.project().unwrap().devices["-K2"].parts.len(), 1);
+    let r = run(&mut s, "add_accessories", json!({ "tag": "-K2" })).unwrap();
+    assert_eq!(r["added"], json!(["T.AUX"]));
+    assert_eq!(run(&mut s, "add_accessories", json!({ "tag": "-K2" })).unwrap()["added"], json!([]));
+    assert!(run(&mut s, "add_accessories", json!({ "tag": "-K9" })).is_err());
+}
