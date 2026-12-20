@@ -107,6 +107,7 @@ A value expected at the end of the program	Am Ende des Programms wird ein Wert e
 A value expected instead of {}	Statt {} wird ein Wert erwartet	Une valeur est attendue à la place de {}	Se espera un valor en lugar de {}
 A variable needs a name	Eine Variable braucht einen Namen	Une variable a besoin d'un nom	Una variable necesita un nombre
 A view cannot list this kind of object yet	Eine Ansicht kann diese Art von Objekten noch nicht auflisten	Une vue ne peut pas encore lister ce type d'objet	Una vista todavía no puede listar este tipo de objeto
+A view of numbering units needs the analysis of the project	Eine Ansicht der Nummerierungseinheiten braucht die Analyse des Projekts	Une vue des unités de numérotation a besoin de l'analyse du projet	Una vista de las unidades de numeración necesita el análisis del proyecto
 A whole building in two rooms: the supply cable and the water main come in through building entries to the house connection box and the remote controlled valve; main distribution with busbars, Hager NH fuse switch disconnectors of three sizes and energy meters; cables and the water pipe pass a wall penetration into the technical room with PLC and pump cabinets, tanks and booster pumps, a compressor with air receiver and dryers and oilers at the outlets, a heat pump with buffer tank and hot water circulation, temperature, pressure and level sensors, a PV system with generator junction box, Victron MultiPlus-II and Inverter RS on the wall, Cerbo GX and Pylontech batteries in a 19-inch rack.	Ein ganzes Gebäude in zwei Räumen: Versorgungskabel und Wasserleitung kommen durch Hauseinführungen zum Hausanschlusskasten und zum fernbetätigten Ventil; Hauptverteilung mit Sammelschienen, Hager NH-Sicherungs-Lasttrennschaltern in drei Größen und Energiezählern; Kabel und Wasserleitung führen durch einen Wanddurchbruch in den Technikraum mit SPS- und Pumpenschrank, Tanks und Druckerhöhungspumpen, einem Kompressor mit Druckluftbehälter sowie Trocknern und Ölern an den Entnahmestellen, einer Wärmepumpe mit Pufferspeicher und Warmwasserzirkulation, Temperatur-, Druck- und Füllstandssensoren, einer PV-Anlage mit Generatoranschlusskasten, Victron MultiPlus-II und Inverter RS an der Wand, Cerbo GX und Pylontech-Batterien in einem 19-Zoll-Schrank.	Un bâtiment entier en deux salles : le câble d'alimentation et la conduite d'eau entrent par des entrées de bâtiment jusqu'au coffret de branchement et à la vanne télécommandée ; distribution principale avec jeux de barres, interrupteurs-sectionneurs à fusibles NH Hager de trois tailles et compteurs d'énergie ; câbles et conduite d'eau traversent un mur vers la salle technique avec armoires automate et pompes, réservoirs et surpresseurs, un compresseur avec réservoir d'air et sécheurs et lubrificateurs aux prises, une pompe à chaleur avec ballon tampon et bouclage d'eau chaude, des capteurs de température, de pression et de niveau, une installation PV avec boîte de jonction, Victron MultiPlus-II et Inverter RS au mur, Cerbo GX et batteries Pylontech dans une baie 19 pouces.	Un edificio entero en dos salas: el cable de acometida y la tubería de agua entran por entradas al edificio hasta la caja general de protección y la válvula telemandada; cuadro general con embarrados, interruptores-seccionadores con fusibles NH de Hager en tres tamaños y contadores de energía; cables y tubería pasan por un pasamuros a la sala técnica con armarios de PLC y bombas, depósitos y bombas de presión, un compresor con depósito de aire y secadores y lubricadores en las tomas, una bomba de calor con depósito de inercia y recirculación de agua caliente, sensores de temperatura, presión y nivel, una instalación FV con caja de conexión del generador, Victron MultiPlus-II e Inverter RS en la pared, Cerbo GX y baterías Pylontech en un rack de 19 pulgadas.
 A whole number expected instead of {}	Statt {} wird eine ganze Zahl erwartet	Un nombre entier est attendu à la place de {}	Se espera un número entero en lugar de {}
 A wire, cable symbol, connection definition or cable definition shows a tag other than the name of its cable	Ein Draht, ein Kabelsymbol, eine Verbindungsdefinition oder eine Kabeldefinition zeigt ein anderes Kennzeichen als den Namen seines Kabels	Un fil, un symbole de câble, une définition de connexion ou une définition de câble affiche un repère autre que le nom de son câble	Un hilo, un símbolo de cable, una definición de conexión o una definición de cable muestra una designación distinta del nombre de su cable
@@ -185,6 +186,7 @@ Approved by	Freigegeben von	Approuvé par	Aprobado por
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Flächen mit einer eigenen Füllfarbe werden in der Farbe ihrer Linie gefüllt.	Les surfaces remplies d'une couleur propre sont remplies de la couleur de leur ligne.	Las áreas rellenas con un color propio se rellenan con el color de su línea.
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
+Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
@@ -311,6 +313,7 @@ CH (Switzerland)	CH (Schweiz)	CH (Suisse)	CH (Suiza)
 CPU	CPU	CPU	CPU
 Cable bridge	Kabelbrücke	Passerelle de câbles	Puente de cables
 Cable connection diagram	Kabelanschlussplan	Plan de raccordement des câbles	Esquema de conexión de cables
+Cable cores and shields	Kabeladern und Schirme	Conducteurs et blindages des câbles	Conductores y pantallas de cables
 Cable definition on page {} has no cable. Select a cable before assigning crossed wires.	Kabeldefinitionslinie auf Seite {} hat kein Kabel. Vor der Aderzuordnung ein Kabel auswählen.	La définition de câble sur la page {} n'a pas de câble. Sélectionnez un câble avant d'affecter les fils traversés.	La definición de cable en la página {} no tiene cable. Seleccione un cable antes de asignar los hilos cruzados.
 Cable definition on page {} refers to the unknown cable {}	Kabeldefinition auf Seite {} verweist auf das unbekannte Kabel {}	La définition de câble en page {} renvoie au câble inconnu {}	La definición de manguera en la página {} remite a la manguera desconocida {}
 Cable definition {} on page {} crosses no wire	Kabeldefinition {} auf Seite {} kreuzt keine Verbindung	La définition de câble {} en page {} ne croise aucun fil	La definición de manguera {} en la página {} no cruza ningún cable
@@ -472,6 +475,7 @@ Connection symbols	Verbindungssymbole	Symboles de liaison	Símbolos de conexión
 Connection type	Anschlussart	Type de raccordement	Tipo de conexión
 Connection {}	Verbindung {}	Liaison {}	Conexión {}
 Connection {} has contradicting connection definition points	Verbindung {} hat widersprüchliche Verbindungsdefinitionspunkte	La liaison {} a des points de définition contradictoires	La conexión {} tiene puntos de definición contradictorios
+Connection {} is carried by {} cores	Verbindung {} wird von {} Adern geführt	La liaison {} est portée par {} conducteurs	La conexión {} la llevan {} conductores
 Connection {} is drawn: its planned definition point on page {} is not read	Verbindung {} ist gezeichnet: ihr geplanter Definitionspunkt auf Seite {} wird nicht gelesen	La liaison {} est dessinée : son point de définition planifié sur la page {} n'est pas lu	La conexión {} está dibujada: su punto de definición planificado en la página {} no se lee
 Connections of the conductors	Verbindungen der Leiter	Connexions des conducteurs	Conexiones de los conductores
 Connector pin-outs and flat cables	Steckerbelegungen und Flachbandkabel	Brochages des connecteurs et câbles plats	Asignación de pines de conectores y cables planos
@@ -641,6 +645,7 @@ Device marker	Betriebsmittelschild	Repère d'appareil	Marcador de equipo
 Device model {}: the symbols or the paths are missing	Gerätemodell {}: Die Symbole oder die Pfade fehlen	Modèle d'appareil {} : les symboles ou les chemins manquent	Modelo de dispositivo {}: faltan los símbolos o las rutas
 Device only	Nur Gerät	Appareil seul	Solo el equipo
 Device tag {} must not contain blanks or the separators ; | , :	Betriebsmittelkennzeichen {} darf keine Leerzeichen und keine Trennzeichen ; | , : enthalten	Le repère {} ne doit contenir ni espaces ni les séparateurs ; | , :	La designación {} no debe contener espacios ni los separadores ; | , :
+Device tag {} must not contain the reserved character {}	Betriebsmittelkennzeichen {} darf das reservierte Zeichen {} nicht enthalten	Le repère {} ne doit pas contenir le caractère réservé {}	La designación {} no debe contener el carácter reservado {}
 Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit -, =, + oder # beginnen	Le repère {} doit commencer par -, =, + ou #	La designación {} debe empezar por -, =, + o #
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
@@ -683,6 +688,7 @@ Distance at which the pointer snaps to a key point	Abstand, ab dem der Zeiger au
 Distribution board	Verteiler	Tableau de distribution	Cuadro de distribución
 Distribution board (IEC 61439)	Verteiler (IEC 61439)	Tableau de distribution (IEC 61439)	Cuadro de distribución (IEC 61439)
 Division by zero in the formula	Division durch null in der Formel	Division par zéro dans la formule	División por cero en la fórmula
+Do not add the required accessories of a part selected for a device	Erforderliches Zubehör eines für ein Gerät ausgewählten Artikels nicht hinzufügen	Ne pas ajouter les accessoires obligatoires d'un article choisi pour un appareil	No añadir los accesorios obligatorios de un artículo elegido para un equipo
 Document (embedded file)	Dokument (eingebettete Datei)	Document (fichier intégré)	Documento (archivo incrustado)
 Document A4 portrait	Dokument A4 hoch	Document A4 portrait	Documento A4 vertical
 Document kind	Dokumentart	Type de document	Tipo de documento
@@ -1521,8 +1527,6 @@ Nibbling	Nibbeln	Grignotage	Roedura
 No blind is \"{}\": {}	Kein Sonnenschutz ist \"{}\": {}	Aucun store n'est \"{}\" : {}	Ninguna persiana es \"{}\": {}
 No client number is left for this working copy	Für diese Arbeitskopie ist keine Clientnummer mehr frei	Aucun numéro de client ne reste libre pour cette copie de travail	No queda ningún número de cliente para esta copia de trabajo
 No connection between {} and {}	Keine Verbindung zwischen {} und {}	Aucune liaison entre {} et {}	Ninguna conexión entre {} y {}
-No connection {}	Keine Verbindung {}	Aucune liaison {}	No hay conexión {}
-No core {} on cable {}	Keine Ader {} am Kabel {}	Aucun conducteur {} sur le câble {}	No hay conductor {} en la manguera {}
 No device box with this id on the page	Keine Gerätebox mit dieser ID auf der Seite	Aucune boîte d'appareil avec cet ID sur la page	No hay ninguna caja de dispositivo con este ID en la página
 No device connection point with this id on the page	Kein Geräteanschlusspunkt mit dieser ID auf der Seite	Aucun point de connexion d'appareil avec cet ID sur la page	No hay ningún punto de conexión del dispositivo con este ID en la página
 No devices to add to the single-line diagram	Keine Geräte, die in den Übersichtsschaltplan aufzunehmen sind	Aucun appareil à ajouter au schéma unifilaire	No hay equipos que añadir al esquema unifilar
@@ -1644,6 +1648,7 @@ Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
 Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
+Numbering units	Nummerierungseinheiten	Unités de numérotation	Unidades de numeración
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
@@ -1671,6 +1676,7 @@ Only {}	Nur {}	Seulement {}	Solo {}
 Open	Offen	Ouvert	Pendiente
 Open area	Antipanikbereich	Zone antipanique	Zona antipánico
 Open connection point {} ({})	Offener Anschlusspunkt {} ({})	Point de connexion ouvert {} ({})	Punto de conexión abierto {} ({})
+Open connection points of terminals on a jumper	Offene Anschlusspunkte von Klemmen an einer Brücke	Points de connexion ouverts des bornes sur un pont	Puntos de conexión abiertos de bornes en un puente
 Open wire ends	Offene Verbindungsenden	Extrémités de connexion ouvertes	Extremos de conexión abiertos
 OpenDocument file	OpenDocument-Datei	Fichier OpenDocument	Archivo OpenDocument
 Operating hours	Betriebsstunden	Heures de fonctionnement	Horas de funcionamiento
@@ -1831,6 +1837,7 @@ Part differs	Artikel abweichend	Article différent	Artículo distinto
 Part note	Artikelbemerkung	Remarque sur l'article	Nota del artículo
 Part numbers	Artikelnummern	Références d'article	Números de artículo
 Part numbers that differ only in case	Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden	Numéros d'article qui ne diffèrent que par la casse	Números de artículo que solo difieren en mayúsculas y minúsculas
+Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se contient lui-même : {}	El artículo {} se contiene a sí mismo: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} ist im PLM-System {} (verwendet von {})	L'article {} est {} dans le système PLM (utilisé par {})	El artículo {} está {} en el sistema PLM (usado por {})
 Partial	Teilweise	Partielle	Parcial
 Partition {}	Trennwand {}	Séparation {}	Pared de separación {}
@@ -2118,6 +2125,7 @@ Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
 Representation types	Darstellungsarten	Types de représentation	Tipos de representación
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
+Required accessories	Erforderliches Zubehör	Accessoires obligatoires	Accesorios obligatorios
 Residual current circuit breaker 1-pole + N (RCBO)	FI/LS-Schalter 1-polig + N (RCBO)	Disjoncteur différentiel 1 pôle + N (RCBO)	Interruptor diferencial combinado 1 polo + N (RCBO)
 Residual current circuit breaker 2-pole (RCBO)	FI/LS-Schalter 2-polig (RCBO)	Disjoncteur différentiel 2 pôles (RCBO)	Interruptor diferencial combinado 2 polos (RCBO)
 Residual current circuit breaker 3-pole + N (RCBO)	FI/LS-Schalter 3-polig + N (RCBO)	Disjoncteur différentiel 3 pôles + N (RCBO)	Interruptor diferencial combinado 3 polos + N (RCBO)
@@ -2434,6 +2442,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturkennzeichen {} enthält das Zeichen {} eines Seitenaspekts: Seitenkennzeichnungen damit sind mehrdeutig	L'identificateur de structure {} contient le signe {} d'un aspect de page : les désignations de page qui l'utilisent sont ambiguës	El identificador de estructura {} contiene el signo {} de un aspecto de página: las designaciones de página con él son ambiguas
 Structure identifier {} is not defined in the structure management	Strukturkennzeichen {} ist in der Strukturkennzeichenverwaltung nicht definiert	L'identificateur de structure {} n'est pas défini dans la gestion de structure	El identificador de estructura {} no está definido en la gestión de estructura
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturkennzeichen {} darf keine Leerzeichen und keines der Zeichen = + - & # / : enthalten	L'identificateur de structure {} ne doit contenir ni espaces ni les signes = + - & # / :	El identificador de estructura {} no debe contener espacios ni los signos = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Strukturkennzeichen {} darf das reservierte Zeichen {} nicht enthalten	L'identifiant de structure {} ne doit pas contenir le caractère réservé {}	El identificador de estructura {} no debe contener el carácter reservado {}
 Structure identifiers	Strukturkennzeichen	Identifiants de structure	Identificadores de estructura
 Structure overview	Strukturkennzeichenübersicht	Vue d'ensemble des identifiants de structure	Resumen de identificadores de estructura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Unterklassen der Ausgabe von 2009: -KF1 Relais, -QA1 Schütz, -SF1 Taster	Sous-classes de l'édition de 2009 : -KF1 relais, -QA1 contacteur, -SF1 bouton-poussoir	Subclases de la edición de 2009: -KF1 relé, -QA1 contactor, -SF1 pulsador
@@ -3036,6 +3045,7 @@ Wire processing list for Rittal Wire Terminal (CSV)	Leitungsfertigungsliste für
 Wire processing list for Schleuniger machines (XML)	Leitungsfertigungsliste für Schleuniger-Maschinen (XML)	Liste de fabrication des fils pour machines Schleuniger (XML)	Lista de procesado de cables para máquinas Schleuniger (XML)
 Wire processing list for cutting and crimping machines (CSV)	Leitungsfertigungsliste für Schneide- und Crimpautomaten (CSV)	Liste de fabrication des fils pour machines de coupe et de sertissage (CSV)	Lista de procesado de cables para máquinas de corte y crimpado (CSV)
 Wire refers to unknown connection class {}	Verbindung verweist auf die unbekannte Verbindungsklasse {}	Le fil fait référence à la classe de liaison inconnue {}	El cable hace referencia a la clase de conexión desconocida {}
+Wire {}	Leitung {}	Fil {}	Hilo {}
 Wire {} – {} changed after it was wired	Draht {} – {} wurde nach dem Verdrahten geändert	Le fil {} – {} a été modifié après le câblage	El cable {} – {} se modificó después de cablearlo
 Wires at connection points	Leiter an Anschlüssen	Fils aux points de connexion	Cables en los puntos de conexión
 Wires at terminal clamps	Leiter an Klemmstellen	Conducteurs aux points de serrage des bornes	Conductores en los bornes
@@ -3177,6 +3187,20 @@ starts with	beginnt mit	commence par	empieza por
 suction	Saug	aspiration	aspiración
 supply	Versorgung	alimentation	alimentación
 terminals {} – {}	Klemmen {} – {}	bornes {} – {}	bornas {} – {}
+the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
+the file belongs to no part (a part file of the same name, or the folder of its files)	die Datei gehört zu keinem Artikel (einer Artikeldatei gleichen Namens oder dem Ordner ihrer Dateien)	le fichier n'appartient à aucun article (un fichier d'article du même nom ou le dossier de ses fichiers)	el archivo no pertenece a ningún artículo (un archivo de artículo del mismo nombre o la carpeta de sus archivos)
+the file cannot be read: {}	die Datei kann nicht gelesen werden: {}	le fichier ne peut pas être lu : {}	no se puede leer el archivo: {}
+the file holds a part but has the name of the 3D model of the part beside it	die Datei enthält einen Artikel, hat aber den Namen des 3D-Modells des Artikels daneben	le fichier contient un article mais porte le nom du modèle 3D de l'article à côté	el archivo contiene un artículo pero tiene el nombre del modelo 3D del artículo de al lado
+the file holds no part	die Datei enthält keinen Artikel	le fichier ne contient aucun article	el archivo no contiene ningún artículo
+the file is no 3D model: {}	die Datei ist kein 3D-Modell: {}	le fichier n'est pas un modèle 3D : {}	el archivo no es un modelo 3D: {}
+the file is not written as a project writes it (one property per line)	die Datei ist nicht so geschrieben, wie ein Projekt sie schreibt (eine Eigenschaft pro Zeile)	le fichier n'est pas écrit comme un projet l'écrit (une propriété par ligne)	el archivo no está escrito como lo escribe un proyecto (una propiedad por línea)
+the file of the part '{}' is {}	die Datei des Artikels '{}' ist {}	le fichier de l'article '{}' est {}	el archivo del artículo '{}' es {}
+the file of the part '{}' would have the name of a 3D model ({})	die Datei des Artikels '{}' hätte den Namen eines 3D-Modells ({})	le fichier de l'article '{}' aurait le nom d'un modèle 3D ({})	el archivo del artículo '{}' tendría el nombre de un modelo 3D ({})
+the file {} of the part '{}' is not in its folder {} of the parts folder	die Datei {} des Artikels '{}' liegt nicht in seinem Ordner {} des Artikelordners	le fichier {} de l'article '{}' n'est pas dans son dossier {} du dossier d'articles	el archivo {} del artículo '{}' no está en su carpeta {} de la carpeta de artículos
+the part file names a file of the folder: the files of a part are found by its folder	die Artikeldatei nennt eine Datei des Ordners: die Dateien eines Artikels werden über seinen Ordner gefunden	le fichier d'article nomme un fichier du dossier : les fichiers d'un article sont trouvés par son dossier	el archivo del artículo nombra un archivo de la carpeta: los archivos de un artículo se encuentran por su carpeta
+the parts '{}' and '{}' would have the same file {}	die Artikel '{}' und '{}' hätten dieselbe Datei {}	les articles '{}' et '{}' auraient le même fichier {}	los artículos '{}' y '{}' tendrían el mismo archivo {}
+the picture of the part '{}' is no base64	das Bild des Artikels '{}' ist kein Base64	l'image de l'article '{}' n'est pas en base64	la imagen del artículo '{}' no está en base64
+the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
 turquoise	türkis	turquoise	turquesa
 unlimited	unbegrenzt	illimité	ilimitado
@@ -3252,6 +3276,7 @@ yellow	gelb	jaune	amarillo
 {} has no input or output {}	{} hat keinen Ein- oder Ausgang {}	{} n'a pas d'entrée ou de sortie {}	{} no tiene ninguna entrada o salida {}
 {} has no input {}	{} hat keinen Eingang {}	{} n'a pas d'entrée {}	{} no tiene ninguna entrada {}
 {} has no meter cabinet with panels for this plan: the generic cabinet system is used	{} hat keinen Zählerschrank mit Feldern für diese Planung: das generische Schranksystem wird verwendet	{} n'a pas d'armoire de comptage avec panneaux pour ce projet : le système d'armoire générique est utilisé	{} no tiene armario de contadores con paneles para esta planificación: se usa el sistema de armario genérico
+{} has no part {}	{} hat keinen Artikel {}	{} n'a pas d'article {}	{} no tiene el artículo {}
 {} has no unit	{} hat keine Einheit	{} n'a pas d'unité	{} no tiene unidad
 {} has no value to freeze	{} hat keinen Wert zum Einfrieren	{} n'a pas de valeur à figer	{} no tiene valor que congelar
 {} has no {} free rack units	{} hat keine {} freien Höheneinheiten	{} n'a pas {} unités libres	{} no tiene {} unidades libres
@@ -3334,6 +3359,7 @@ yellow	gelb	jaune	amarillo
 {} is not part of a date pattern	{} gehört nicht zu einem Datumsmuster	{} ne fait pas partie d'un motif de date	{} no forma parte de un patrón de fecha
 {} is not placed in the plant layout	{} ist nicht im Anlagenlayout platziert	{} n'est pas placé dans le plan d'installation	{} no está colocado en el plano de la instalación
 {} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} ist auf dem Stand des Projekts angeheftet: zuerst lösen (pin_library_revision mit unpin)	{} est épinglé à la révision du projet : détachez-le d'abord (pin_library_revision avec unpin)	{} está fijado en la revisión del proyecto: suéltelo primero (pin_library_revision con unpin)
 {} is placed at the missing node {}	{} ist am fehlenden Knoten {} platziert	{} est placé au nœud manquant {}	{} está colocado en el nodo inexistente {}
 {} is planned twice ({} and {})	{} ist doppelt geplant ({} und {})	{} est planifié deux fois ({} et {})	{} está planificado dos veces ({} y {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} ist zu {} nur bis {} A selektiv (Kurzschlussstrom {} A)	{} n'est sélectif avec {} que jusqu'à {} A (courant de court-circuit {} A)	{} es selectivo con {} solo hasta {} A (corriente de cortocircuito {} A)
@@ -3479,6 +3505,8 @@ yellow	gelb	jaune	amarillo
 {}: copper bar {} reaches out of the enclosure or into the door clearance	{}: Kupferschiene {} ragt aus dem Gehäuse oder in den Türfreiraum	{} : la barre de cuivre {} dépasse de l'enveloppe ou empiète sur le dégagement de porte	{}: la pletina de cobre {} sobresale de la envolvente o entra en el espacio libre de la puerta
 {}: copper bar {} runs through mounting plane {}	{}: Kupferschiene {} verläuft durch die Montageebene {}	{} : la barre de cuivre {} traverse le plan de montage {}	{}: la pletina de cobre {} atraviesa el plano de montaje {}
 {}: copper bar {} runs through the mounting plate	{}: Kupferschiene {} verläuft durch die Montageplatte	{} : la barre de cuivre {} traverse la plaque de montage	{}: la pletina de cobre {} atraviesa la placa de montaje
+{}: core {} carries connection {}, which is not drawn	{}: Ader {} führt die Verbindung {}, die nicht gezeichnet ist	{} : le conducteur {} porte la liaison {}, qui n'est pas dessinée	{}: el conductor {} lleva la conexión {}, que no está dibujada
+{}: core {} has data but is not a core of the cable	{}: Ader {} hat Daten, ist aber keine Ader des Kabels	{} : le conducteur {} a des données mais n'est pas un conducteur du câble	{}: el conductor {} tiene datos pero no es un conductor del cable
 {}: core {} is not a core of the cable ({})	{}: Ader {} ist keine Ader des Kabels ({})	{} : l'âme {} n'est pas une âme du câble ({})	{}: el núcleo {} no es un núcleo del cable ({})
 {}: core {} of flat cable {} lands on pin {}	{}: Ader {} des Flachbandkabels {} liegt auf Pin {}	{} : le conducteur {} du câble plat {} arrive sur la broche {}	{}: el conductor {} del cable plano {} llega al pin {}
 {}: core {} used for {} connections	{}: Ader {} für {} Verbindungen verwendet	{} : âme {} utilisée pour {} liaisons	{}: núcleo {} usado para {} conexiones
@@ -3541,6 +3569,7 @@ yellow	gelb	jaune	amarillo
 {}: operations per year needed for the B10d of {}	{}: Schaltspiele pro Jahr für den B10d von {} nötig	{} : nombre de manœuvres par an nécessaire pour le B10d de {}	{}: se necesitan las maniobras por año para el B10d de {}
 {}: part {} is not in the project parts	{}: Artikel {} ist nicht in den Projektartikeln	{} : l'article {} n'est pas dans les articles du projet	{}: el artículo {} no está en los artículos del proyecto
 {}: part {} is not in the project parts (Parts management › synchronize)	{}: Artikel {} ist nicht in den Projektartikeln (Artikelverwaltung › synchronisieren)	{} : l'article {} n'est pas dans les articles du projet (Gestion des articles › synchroniser)	{}: el artículo {} no está en los artículos del proyecto (Gestión de artículos › sincronizar)
+{}: part {} lacks its required accessory {}	{}: Dem Artikel {} fehlt sein erforderliches Zubehör {}	{} : il manque à l'article {} son accessoire obligatoire {}	{}: al artículo {} le falta su accesorio obligatorio {}
 {}: peak short-circuit current {} kA above the rated peak withstand current of the assembly {} kA	{}: Stoßkurzschlussstrom {} kA über dem Bemessungsstoßstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit de crête {} kA au-dessus du courant de crête assigné admissible de l'ensemble {} kA	{}: corriente de cortocircuito de cresta {} kA por encima de la corriente de cresta asignada admisible del conjunto {} kA
 {}: peak short-circuit current {} kA at the busbar system {} above its rated peak withstand current {} kA	{}: Stoßkurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Stoßstrom {} kA	{} : courant de crête de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de crête admissible {} kA	{}: corriente de cresta de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de cresta admisible {} kA
 {}: pin {} is not a pin of the part {}	{}: Pin {} ist kein Pin des Artikels {}	{} : la broche {} n'est pas une broche de l'article {}	{}: el pin {} no es un pin del artículo {}
@@ -3563,6 +3592,7 @@ yellow	gelb	jaune	amarillo
 {}: selective main circuit breaker {} A above {} A ({})	{}: selektiver Hauptleitungsschutzschalter {} A über {} A ({})	{} : disjoncteur de branchement sélectif {} A au-delà de {} A ({})	{}: interruptor selectivo de acometida {} A por encima de {} A ({})
 {}: shaft {} has no valid levels or size	{}: Schacht {} hat keine gültigen Ebenen oder Maße	{} : la gaine {} n'a pas de niveaux ou de dimensions valides	{}: el patinillo {} no tiene niveles o medidas válidos
 {}: shaft {} joins no two rooms	{}: Schacht {} verbindet keine zwei Räume	{} : la gaine {} ne relie pas deux pièces	{}: el patinillo {} no une dos salas
+{}: shield {} covers a core the cable does not have	{}: Schirm {} umfasst eine Ader, die das Kabel nicht hat	{} : le blindage {} couvre un conducteur que le câble n'a pas	{}: la pantalla {} cubre un conductor que el cable no tiene
 {}: short-circuit current {} kA at the busbar system {} above its rated short-time withstand current {} kA	{}: Kurzschlussstrom {} kA am Sammelschienensystem {} über seinem Bemessungs-Kurzzeitstrom {} kA	{} : courant de court-circuit {} kA au jeu de barres {} au-dessus de son courant assigné de courte durée admissible {} kA	{}: corriente de cortocircuito {} kA en el sistema de embarrado {} por encima de su corriente asignada de corta duración admisible {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated conditional short-circuit current of the assembly {} kA	{}: Kurzschlussstrom {} kA an den Einspeiseklemmen über dem bedingten Bemessungskurzschlussstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit {} kA aux bornes d'arrivée au-dessus du courant de court-circuit conditionnel assigné de l'ensemble {} kA	{}: corriente de cortocircuito {} kA en los bornes de entrada por encima de la corriente de cortocircuito condicional asignada del conjunto {} kA
 {}: short-circuit current {} kA at the incoming terminals above the rated short-time withstand current of the assembly {} kA	{}: Kurzschlussstrom {} kA an den Einspeiseklemmen über dem Bemessungskurzzeitstrom der Schaltgerätekombination {} kA	{} : courant de court-circuit {} kA aux bornes d'arrivée au-dessus du courant assigné de courte durée admissible de l'ensemble {} kA	{}: corriente de cortocircuito {} kA en los bornes de entrada por encima de la corriente asignada de corta duración admisible del conjunto {} kA

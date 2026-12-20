@@ -1,0 +1,57 @@
+{
+  "id": "6d93fe0bd006133fa2caa06c17cb7d90",
+  "name": "DEH.952300",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.952300",
+  "item": {
+    "number": "DEH.952300",
+    "type_number": "DG M TNC 275",
+    "order_number": "952300",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNguard M DG M TNC 275, TN-C system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "275 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 2 (T2)\nNominal discharge current In: 20 kA\nMax. discharge current Imax: 40 kA\nVoltage protection level Up: 1.5 kV\nCircuit: 3+0",
+    "certificates": "",
+    "datasheet": "",
+    "width": 54,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.36,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PEN",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PEN",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PEN",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "DEH.952010"
+    ]
+  }
+}

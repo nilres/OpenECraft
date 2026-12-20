@@ -240,11 +240,33 @@ pub fn clean_aspect(s: &str) -> String {
 /// Signs that separate the aspects of a tag or a page designation.
 const SIGNS: [char; 6] = ['=', '+', '&', '#', '/', ':'];
 
+/// Characters reserved in structure identifiers and device tags (EPLAN E-03-010): the
+/// program writes `?` for what is unknown (`-X?`, [`crate::model::structure_refs::missing_row_text`]).
+pub const RESERVED: [char; 2] = ['\\', '?'];
+
+/// The first reserved character ([`RESERVED`]) in `s`.
+pub fn reserved_in(s: &str) -> Option<char> {
+    s.chars().find(|c| RESERVED.contains(c))
+}
+
 /// A structure identifier of `aspect` as entered (`CAB1`, `+CAB1`), without its
-/// prefix. Blanks and the signs that separate the aspects of a tag are refused
-/// instead of dropped; a product may have levels (`U1-A2`).
+/// prefix. Blanks, reserved characters and the signs that separate the aspects of a
+/// tag are refused instead of dropped; a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
+    identifier(aspect, s, true)
+}
+
+/// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
+/// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
+pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
+    identifier(aspect, s, false)
+}
+
+fn identifier(aspect: Aspect, s: &str, reserved: bool) -> Result<String, String> {
     let id = s.trim().trim_start_matches(['=', '+', '-', '#']);
+    if let Some(c) = reserved_in(id).filter(|_| reserved) {
+        return Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c));
+    }
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
     if id.chars().any(bad) {
         return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
@@ -267,7 +289,8 @@ pub const FURTHER_DESIGNATIONS: &str = "device.designations";
 /// The type aspect of a device (IEC 81346-1:2022, prefix `%`): the one set for the
 /// device, else the type of its part ([`part_type`]).
 pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
-    let own = prj.devices.get(tag).and_then(|d| d.values.get(TYPE_DESIGNATION)).map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
+    let own = prj.device_own(tag, TYPE_DESIGNATION);
+    let own = own.as_deref().map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
     own.map(|t| format!("%{t}")).or_else(|| part_type(prj, tag))
 }
 
@@ -284,7 +307,7 @@ pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
 /// several, one in each structure it belongs to): `=B2-K5`, or `=B2` when it keeps its
 /// name there; one per line of [`FURTHER_DESIGNATIONS`].
 pub fn further_designations(prj: &Project, tag: &str) -> Vec<String> {
-    prj.devices.get(tag).and_then(|d| d.values.get(FURTHER_DESIGNATIONS)).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
+    prj.device_own(tag, FURTHER_DESIGNATIONS).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
 }
 
 /// A further designation is a reference designation: it starts with the sign of an
@@ -414,7 +437,19 @@ pub fn page_aspect(s: &str) -> Option<&'static PageAspectKind> {
 /// A code of a page aspect as entered (`EFS`, `&EFS`), without its sign; blanks and
 /// the signs that separate the aspects are refused.
 pub fn check_code(kind: &PageAspectKind, s: &str) -> Result<String, String> {
+    code(kind, s, true)
+}
+
+/// A code of a page aspect that exists already: [`check_code`] without the reserved characters.
+pub fn existing_code(kind: &PageAspectKind, s: &str) -> Result<String, String> {
+    code(kind, s, false)
+}
+
+fn code(kind: &PageAspectKind, s: &str, reserved: bool) -> Result<String, String> {
     let id = s.trim().strip_prefix(kind.prefix).unwrap_or(s.trim());
+    if let Some(c) = reserved_in(id).filter(|_| reserved) {
+        return Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c));
+    }
     if id.chars().any(|c| c.is_whitespace() || c.is_control() || c == '-' || SIGNS.contains(&c)) {
         return Err(tr_fmt!("Structure identifier {} must not contain blanks or the signs = + - & # / :", s.trim()));
     }
@@ -1398,6 +1433,23 @@ pub fn problems(prj: &Project) -> Vec<String> {
             } else if d != *tag && tags.contains(&d) {
                 out.push(tr_fmt!("{}: the further designation {} is the tag of another device", tag, d));
             }
+        }
+    }
+    for u in usage.iter().filter(|u| !crate::model::structure_refs::is_missing_row(&u.id)) {
+        if let Some(c) = reserved_in(&u.id) {
+            out.push(tr_fmt!("Structure identifier {} must not contain the reserved character {}", u.aspect.format(&u.id), c));
+        }
+    }
+    for u in code_overview(prj) {
+        if let Some(c) = reserved_in(&u.id) {
+            out.push(tr_fmt!("Structure identifier {} must not contain the reserved character {}", u.kind.format(&u.id), c));
+        }
+    }
+    // The structure of a tag is listed above; the program's marks (`=?12`) are no names.
+    for tag in &tags {
+        let dt = Dt::parse(tag);
+        if let Some(c) = reserved_in(&dt.product).or_else(|| reserved_in(&dt.name)) {
+            out.push(tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c));
         }
     }
     if prj.uses_page_aspects() {

@@ -240,6 +240,7 @@ Files	Filer
 Fill level	Fyllnadsgrad
 Filter	Filter
 Filter circuits…	Filtrera kretsar…
+Filter connections…	Filtrera förbindelser…
 Filter devices…	Filtrera apparater…
 First fault current Id (A)	Felström vid första fel Id (A)
 Fit	Anpassa
@@ -425,6 +426,7 @@ Never	Aldrig
 New group	Ny grupp
 New installation	Ny installation
 New name	Nytt namn
+New part number	Nytt artikelnummer
 Next	Nästa
 Next inspection	Nästa besiktning
 Next page	Nästa sida
@@ -434,6 +436,8 @@ No cable {}	Ingen kabel {}
 No circuit {}	Ingen krets {}
 No circuits found	Inga kretsar hittades
 No connection point {}	Ingen anslutningspunkt {}
+No connection {}	Ingen förbindelse {}
+No core {} on cable {}	Ingen ledare {} i kabeln {}
 No device {}	Ingen apparat {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen utrymningsväg {}
@@ -688,6 +692,7 @@ Required	Krävs
 Required illuminance	Krävd belysningsstyrka
 Required uniformity	Krävd jämnhet
 Reserve	Reserv
+Reset filter	Återställ filter
 Resistor	Motstånd
 Resolution	Upplösning
 Responsible for the content	Ansvarig för innehållet
@@ -792,6 +797,7 @@ Supply system	Matningsnät
 Swing frame	Svängram
 Symbol	Symbol
 Symbol key	Symbolnyckel
+Symbol: {}	Symbol: {}
 Symbolic address	Symbolisk adress
 Symbols	Symboler
 System	System

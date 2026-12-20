@@ -485,10 +485,28 @@ fn a_part_chosen_in_the_part_selection_is_the_step_assign_part() {
 }
 
 #[test]
+fn a_part_chosen_to_replace_another_is_the_step_replace_part() {
+    let mut session = Session::new(openecraft_core::sample::demo_project(), None);
+    let db = openecraft_core::parts::PartsDb { parts: openecraft_core::parts::default_catalog() };
+    let (tag, old) = session.prj.devices.iter().find_map(|(t, d)| d.parts.first().map(|r| (t.clone(), r.clone()))).unwrap();
+    let number = db.parts.iter().find(|p| !p.accessory && !session.prj.devices[&tag].parts.iter().any(|r| r.number == p.number)).unwrap().number.clone();
+    let rows = session.prj.devices[&tag].parts.len();
+    one_step(&mut session, "replace_part", |s| replace_part(s, &db, &tag, &old.number, &number));
+    let first = &session.prj.devices[&tag].parts[0];
+    assert_eq!((first.number.as_str(), first.count, session.prj.devices[&tag].parts.len()), (number.as_str(), old.count, rows));
+    // The part was replaced meanwhile: nothing changes.
+    let e = refused(&mut session, |s| replace_part(s, &db, &tag, &old.number, &number));
+    assert!(e.contains(&old.number), "{e}");
+}
+
+#[test]
 fn drawing_the_part_selection_and_the_parts_pane_writes_nothing() {
     let (mut app, ctx) = app_with(openecraft_core::sample::demo_project());
     let tag = app.session.prj.all_tags().into_iter().next().unwrap();
-    app.parts_ui.select_for(&tag);
+    match openecraft_core::parts::main_part(&app.session.prj, None, &tag) {
+        Some(main) => app.parts_ui.replace_for(&tag, main),
+        None => app.parts_ui.select_for(&tag),
+    }
     let (before, rev, writes) = (project(&app.session), app.session.history.rev, app.session.prj.writes());
     for _ in 0..2 {
         ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() }, |ui| {

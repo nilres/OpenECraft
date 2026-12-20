@@ -16,8 +16,16 @@ impl App {
         let ctx = &ui.ctx().clone();
         let mut action = None;
         let (prj, se): (&openecraft_core::model::Project, _) = (&self.session.prj, &mut self.symed);
+        se.shown(ui.ctx(), ui.ctx().cumulative_frame_nr());
         let mut written = None;
-        if se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
+        let generation = self.session.prj.generation();
+        if se.usage.as_ref().is_none_or(|(at, _)| *at != generation) {
+            se.usage = Some((generation, std::sync::Arc::new(symlib::usage_counts(prj))));
+        }
+        let counts = se.usage.as_ref().map(|(_, c)| c.clone()).unwrap_or_default();
+        // A built-in symbol stays selected while the pages use it.
+        let builtin_sel = se.sel.as_deref().filter(|k| !prj.symbols.iter().any(|u| &u.key == k) && counts.get(*k).is_some_and(|n| *n > 0)).and_then(builtin_def);
+        if builtin_sel.is_none() && se.sel.as_ref().map(|k| !prj.symbols.iter().any(|u| &u.key == k)).unwrap_or(true) {
             se.sel = prj.symbols.first().map(|u| u.key.clone());
             se.hit = None;
         }
@@ -30,7 +38,7 @@ impl App {
                 let (min, default, _) = PROPS_WIDTH;
                 let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
-                    let usage = symlib::usage(prj, &prj.symbols[si].key);
+                    let usage = counts.get(&prj.symbols[si].key).copied().unwrap_or(0);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
                         ui.separator();
@@ -55,6 +63,15 @@ impl App {
                             }
                         });
                     });
+                });
+                se.props = panel.response.rect;
+            } else if let Some(def) = builtin_sel {
+                let (min, default, _) = PROPS_WIDTH;
+                let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
+                let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
+                    if let Some(a) = builtin_properties(ui, prj, def, counts.get(def.key).copied().unwrap_or(0)) {
+                        action = Some(a);
+                    }
                 });
                 se.props = panel.response.rect;
             }
@@ -112,18 +129,33 @@ impl App {
                         }
                     });
                     ui.separator();
+                    openecraft_ui::ui_kit::segmented_tabs(ui, "symlist_filter", &UsageFilter::ALL.map(|(f, t)| (f, tr(t))), &mut se.filter);
+                    // The search with its reset at the right.
+                    let row = egui::vec2(ui.available_width(), ui.spacing().interact_size.y);
+                    ui.allocate_ui_with_layout(row, egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                        if ui.add_enabled_ui(!se.list_query.is_empty(), |ui| icons::button(ui, Icon::Close, tr("Reset filter"))).inner.clicked() {
+                            se.list_query.clear();
+                        }
+                        ui.add(egui::TextEdit::singleline(&mut se.list_query).hint_text(tr("Filter")).desired_width(f32::INFINITY));
+                    });
                     egui::ScrollArea::vertical().id_salt("symlist").max_height(420.0).show(ui, |ui| {
-                        let mut libs: Vec<&str> = prj.symbols.iter().map(|u| u.library.as_str()).collect();
-                        libs.sort();
-                        libs.dedup();
+                        let groups = list_groups(prj, &counts, se.filter, &se.list_query);
                         let mut pick = None;
-                        for lib in libs {
-                            ui.label(RichText::new(if lib.is_empty() { "(no library)" } else { lib }).strong());
-                            for u in prj.symbols.iter().filter(|u| u.library == lib) {
-                                let n = symlib::usage(prj, &u.key);
-                                let text = if n > 0 { format!("{}  ({n}×)", u.name) } else { u.name.clone() };
-                                if ui.selectable_label(se.sel.as_ref() == Some(&u.key), text).clicked() {
-                                    pick = Some(u.key.clone());
+                        for (group, rows) in &groups {
+                            ui.label(RichText::new(group).strong());
+                            for r in rows {
+                                let text = if r.count > 0 { format!("{}  ({}×)", r.name, r.count) } else { r.name.clone() };
+                                let text = if r.builtin { RichText::new(text).italics() } else { RichText::new(text) };
+                                let row = ui.selectable_label(se.sel.as_ref() == Some(&r.key), text);
+                                let row = if r.builtin {
+                                    row.on_hover_text(tr("Built-in symbol: read only. Copy it into the project to change it."))
+                                } else if let Some(d) = builtin_def(&r.based_on) {
+                                    row.on_hover_text(tr_fmt!("Based on the built-in symbol {} ({})", tr(d.name), d.key))
+                                } else {
+                                    row
+                                };
+                                if row.clicked() {
+                                    pick = Some(r.key.clone());
                                 }
                             }
                         }
@@ -132,8 +164,12 @@ impl App {
                             se.hit = None;
                             se.start = None;
                         }
-                        if prj.symbols.is_empty() {
-                            ui.weak(tr("No user symbols yet. Create one or copy a built-in symbol."));
+                        if groups.is_empty() {
+                            ui.weak(match se.filter {
+                                UsageFilter::All => tr("No user symbols yet. Create one or copy a built-in symbol."),
+                                UsageFilter::Used => tr("No symbol is placed in the project"),
+                                UsageFilter::Unused => tr("Every symbol of the project is placed"),
+                            });
                         }
                     });
                 });
@@ -191,6 +227,10 @@ impl App {
             Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),
             Some(Action::Delete(index, key)) => self.symbol_step(ctx, Step::Remove { index, key }),
             Some(Action::Add(command, symbol)) => self.symbol_step(ctx, Step::Add { command, symbol }),
+            Some(Action::EditBuiltin(key, name)) => {
+                let held = self.pages_held_by_others();
+                self.symbol_step(ctx, Step::EditBuiltin { key, name, held });
+            }
             Some(Action::FallbackImage) => {
                 // The picture is chosen later (on the web while the page goes on): the target is the one of now.
                 self.symed.picture_target = self.session.prj.symbols.iter().find(|u| Some(&u.key) == self.symed.sel.as_ref()).and_then(|u| self.symed.selected(u).map(|i| (u.key.clone(), i)));
@@ -207,9 +247,16 @@ impl App {
     pub(super) fn symbol_step(&mut self, ctx: &egui::Context, step: Step) {
         let removing = matches!(step, Step::Remove { .. });
         match run_step(&mut self.session, step) {
-            Ok(Some(key)) => self.symed.sel = Some(key),
-            Ok(None) if removing => (self.symed.sel, self.symed.hit) = (None, None),
-            Ok(None) => {}
+            Ok((shown, told)) => {
+                match shown {
+                    Some(key) => self.symed.sel = Some(key),
+                    None if removing => (self.symed.sel, self.symed.hit) = (None, None),
+                    None => {}
+                }
+                if let Some(told) = told {
+                    self.notify(ctx, told);
+                }
+            }
             Err(e) => self.notify_error(ctx, e),
         }
     }

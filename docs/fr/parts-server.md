@@ -39,8 +39,8 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   JSON. Les nouvelles bases de données sont remplies avec le catalogue d'exemple et les
   catalogues de fabricants fournis ; `--migrate-from` copie une base de données existante
   dans une nouvelle.
-- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>.json` (un `catalog` et ses
-  `parts`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
+- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>/` (un dossier d'articles : `catalog.json`
+  et un fichier par article sous `parts/`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
   fabricants : `abb` (disjoncteurs, interrupteurs différentiels, contacteurs, disjoncteurs
   moteurs manuels), `beckhoff` (coupleur et bornes EtherCAT), `cosmo` (collecteurs de

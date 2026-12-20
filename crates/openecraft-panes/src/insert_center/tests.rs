@@ -504,10 +504,25 @@ fn builtin_tree_has_the_paths_of_the_insert_center() {
     let center = InsertCenter::default();
     let heater = Entry::Symbol("heater".into());
     let all = symbol_tree(&Project::default(), &no_parts(), &center);
-    let builtin = builtin_symbol_tree(&center);
+    let builtin = builtin_symbol_tree(&center, &[]);
     assert_eq!(path_of(&builtin, &heater), path_of(&all, &heater));
     assert!(path_of(&builtin, &heater).is_some_and(|p| p.iter().any(|s| s == "1.180.10")));
     let center = InsertCenter { query: "heating".into(), ..Default::default() };
-    let found: Vec<Entry> = builtin_symbol_tree(&center).iter().flat_map(entries).collect();
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &[]).iter().flat_map(entries).collect();
     assert!(found.contains(&heater) && found.iter().all(|e| matches!(e, Entry::Symbol(_))));
+}
+
+#[test]
+fn the_copy_of_a_built_in_symbol_is_listed_beside_it() {
+    let mut prj = Project::default();
+    let mut copy = openecraft_core::symlib::from_def(openecraft_core::symbols::builtin("heater").unwrap(), &prj.symbols);
+    copy.name = "Heater 1 kW".into();
+    let key = copy.key.clone();
+    prj.symbols.push(copy);
+    let tree = builtin_symbol_tree(&InsertCenter::default(), &prj.symbols);
+    let heater = Entry::Symbol("heater".into());
+    assert_eq!(path_of(&tree, &Entry::Symbol(key.clone())), path_of(&tree, &heater));
+    let center = InsertCenter { query: "1 kW".into(), ..Default::default() };
+    let found: Vec<Entry> = builtin_symbol_tree(&center, &prj.symbols).iter().flat_map(entries).collect();
+    assert!(found.contains(&Entry::Symbol(key)));
 }

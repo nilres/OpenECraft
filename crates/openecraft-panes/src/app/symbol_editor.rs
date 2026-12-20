@@ -83,11 +83,98 @@ pub struct SymbolEditor {
     pub copy_query: String,
     /// The tree [`Self::copy_tree`] built last, with the search and the language it was built for.
     copy_cache: Option<(String, openecraft_i18n::Lang, Arc<Vec<CatalogNode>>)>,
+    /// Which symbols the list shows.
+    pub filter: UsageFilter,
+    /// The quick filter of the list: the words its rows must match, as in the Insert center. It finds a symbol for the
+    /// moment: emptied when the pane was not shown ([`Self::shown`]).
+    pub list_query: String,
+    /// The frame the pane was drawn last.
+    shown_frame: Option<u64>,
+    /// The placements of every symbol ([`symlib::usage_counts`]) at a generation of the project
+    /// (`Prj::generation`, which changes with every change, also another project opened): counted again when it
+    /// changes, not in every frame.
+    pub usage: Option<(u64, std::sync::Arc<std::collections::HashMap<String, usize>>)>,
+}
+
+/// Which symbols the list of the symbol editor shows.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum UsageFilter {
+    #[default]
+    All,
+    /// Placed at least once.
+    Used,
+    /// In the project, placed nowhere.
+    Unused,
+}
+
+impl UsageFilter {
+    pub const ALL: [(UsageFilter, &'static str); 3] = [(UsageFilter::All, tr_const!("All")), (UsageFilter::Used, tr_const!("Used")), (UsageFilter::Unused, tr_const!("Unused"))];
+
+    pub fn shows(self, count: usize) -> bool {
+        match self {
+            UsageFilter::All => true,
+            UsageFilter::Used => count > 0,
+            UsageFilter::Unused => count == 0,
+        }
+    }
+}
+
+/// A symbol of the list of the symbol editor.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ListRow {
+    pub key: String,
+    pub name: String,
+    /// Placements on the pages.
+    pub count: usize,
+    /// A built-in symbol: read only, copied to be edited.
+    pub builtin: bool,
+    /// The built-in symbol this one is a copy of (empty: none).
+    pub based_on: String,
+}
+
+/// The groups of the list of the symbol editor with the symbols `filter` shows and the words of `query` match (name,
+/// key, library and the built-in symbol a copy is based on, as the Insert center matches): the project's symbols by
+/// library (sorted by library, in the order of the project), then the built-in symbols the pages use, by name. A
+/// built-in symbol is only listed while it is placed: the project does not hold it.
+pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usize>, filter: UsageFilter, query: &str) -> Vec<(String, Vec<ListRow>)> {
+    let count = |key: &str| counts.get(key).copied().unwrap_or(0);
+    let center = InsertCenter { query: query.to_string(), ..Default::default() };
+    let searching = !query.trim().is_empty();
+    let shows = |r: &ListRow, library: &str| {
+        let base = builtin_def(&r.based_on).map(|d| (d.name, tr(d.name))).unwrap_or_default();
+        !searching || center.matches(&[&r.name, &r.key, library, &r.based_on, base.0, base.1])
+    };
+    // One pass over the symbols of the project, whatever their number: grouped by library, in the order of the project.
+    let mut by_lib: std::collections::BTreeMap<&str, Vec<ListRow>> = std::collections::BTreeMap::new();
+    for u in prj.symbols.iter() {
+        let rows = by_lib.entry(u.library.as_str()).or_default();
+        if filter.shows(count(&u.key)) {
+            let r = ListRow { key: u.key.clone(), name: u.name.clone(), count: count(&u.key), builtin: false, based_on: u.based_on.clone() };
+            if shows(&r, &u.library) {
+                rows.push(r);
+            }
+        }
+    }
+    let mut groups: Vec<(String, Vec<ListRow>)> =
+        by_lib.into_iter().map(|(lib, rows)| (if lib.is_empty() { "(no library)".to_string() } else { lib.to_string() }, rows)).collect();
+    if filter != UsageFilter::Unused {
+        let own: std::collections::HashSet<&str> = prj.symbols.iter().map(|u| u.key.as_str()).collect();
+        let mut builtin: Vec<ListRow> = counts
+            .iter()
+            .filter(|(key, n)| **n > 0 && !own.contains(key.as_str()))
+            .filter_map(|(key, n)| builtin_def(key).map(|d| ListRow { key: key.clone(), name: tr(d.name).to_string(), count: *n, builtin: true, based_on: String::new() }))
+            .filter(|r| shows(r, builtin_def(&r.key).map_or("", |d| d.name)))
+            .collect();
+        builtin.sort_by(|a, b| a.name.cmp(&b.name).then_with(|| a.key.cmp(&b.key)));
+        groups.push((tr("Built-in symbols").to_string(), builtin));
+    }
+    groups.retain(|(_, rows)| !rows.is_empty());
+    groups
 }
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None }
     }
 }
 
@@ -152,6 +239,16 @@ pub fn props_max(available: f32, spacing: f32) -> f32 {
 }
 
 impl SymbolEditor {
+    /// The pane is drawn in `frame`: after a frame without it (closed, hidden behind another tab) the quick filter of
+    /// the list starts empty again and a name not taken over ([`NameDraft`]) is dropped, the name being what it was.
+    pub fn shown(&mut self, ctx: &egui::Context, frame: u64) {
+        if self.shown_frame.is_some_and(|last| frame > last + 1) {
+            self.list_query.clear();
+            ctx.data_mut(|d| d.remove_by_type::<NameDraft>());
+        }
+        self.shown_frame = Some(frame);
+    }
+
     /// The built-in symbols the search of *Copy built-in…* finds, in the tree of the Insert center
     /// ([`builtin_symbol_tree`]); built again only when the search or the language changes, not
     /// in every frame the menu is open.
@@ -163,7 +260,7 @@ impl SymbolEditor {
             }
         }
         let center = InsertCenter { query: self.copy_query.clone(), ..Default::default() };
-        let tree = Arc::new(builtin_symbol_tree(&center));
+        let tree = Arc::new(builtin_symbol_tree(&center, &[]));
         self.copy_cache = Some((self.copy_query.clone(), lang, tree.clone()));
         tree
     }
@@ -213,6 +310,11 @@ pub enum Step {
     PartPicture { key: String, prim: usize, file: openecraft_core::document::Document },
     /// Adds a new symbol, as the step `command` (`new_user_symbol`, `copy_builtin_symbol`, `create_symbol_from_image`).
     Add { command: &'static str, symbol: Box<UserSymbol> },
+    /// Copies the built-in symbol `key` into the project, named `name`, and draws every placement of it with the copy,
+    /// so that a change of the copy shows on all of them (`edit_builtin_symbol`, `ops::copy_symbol_for_all`).
+    /// Placements on the pages `held` (ids: locked by other users of a shared project) are left as they are, as those
+    /// on released pages.
+    EditBuiltin { key: String, name: String, held: std::collections::BTreeSet<u64> },
 }
 
 fn gone() -> String {
@@ -224,15 +326,16 @@ fn symbol_at<'a>(prj: &'a Project, index: usize, key: &str) -> Result<&'a UserSy
     prj.symbols.get(index).filter(|u| u.key == key).ok_or_else(gone)
 }
 
-/// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`, an `Add` as its
-/// `command`), an edit still open committed first; a refused step changes nothing and says why.
-/// Gives the key of the symbol the pane shows afterwards (none after a removal).
-pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Option<String>, String> {
+/// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`, `edit_builtin_symbol`,
+/// an `Add` as its `command`), an edit still open committed first; a refused step changes nothing and says why.
+/// Gives the key of the symbol the pane shows afterwards (none after a removal) and a message to show, if any.
+pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Option<String>, Option<String>), String> {
     let mut shown = None;
+    let mut told = None;
     match step {
         Step::Copy { index, key } => super::edit_copy(session, "copy_user_symbol", |prj| {
             let mut copy = symbol_at(prj, index, &key)?.clone();
-            copy.name = format!("{} (copy)", copy.name);
+            copy.name = symlib::unique_name(&prj.symbols, &copy.library, &format!("{} (copy)", copy.name));
             copy.key = symlib::new_key(&prj.symbols, &copy.name);
             copy.sort_key.clear();
             shown = Some(copy.key.clone());
@@ -262,8 +365,52 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Opt
             prj.symbols.push(*symbol);
             Ok(())
         })?,
+        Step::EditBuiltin { key, name, held } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
+            let done = openecraft_core::ops::copy_symbol_for_all(prj, &key, &name, &held)?;
+            told = left_message(&done);
+            shown = Some(done.key);
+            Ok(())
+        })?,
     }
-    Ok(shown)
+    Ok((shown, told))
+}
+
+/// What *Copy into project and edit all N placements* left drawn with the built-in symbol, if anything.
+pub fn left_message(done: &openecraft_core::ops::CopiedForAll) -> Option<String> {
+    let mut told = Vec::new();
+    if done.locked > 0 {
+        told.push(tr_fmt!("{} on released pages were left as they are", done.locked));
+    }
+    if done.held > 0 {
+        told.push(tr_fmt!("{} on pages locked by other users were left as they are", done.held));
+    }
+    (!told.is_empty()).then(|| told.join("\n"))
+}
+
+/// The properties of the built-in symbol `def`, placed `count` times: read only, the copies the project has of it,
+/// *Copy into project and edit all N placements* and *Place in schematic*.
+pub fn builtin_properties(ui: &mut egui::Ui, prj: &Project, def: &symbols::SymbolDef, count: usize) -> Option<Action> {
+    let mut action = None;
+    ui.label(RichText::new(tr(def.name)).strong());
+    ui.weak(def.key);
+    crate::editor::symbol_icon(ui, prj, def.key, vec2(160.0, 120.0));
+    ui.label(tr("Built-in symbol: read only. Copy it into the project to change it."));
+    ui.label(tr_fmt!("Placed {}× in the project", count));
+    let copies: Vec<&str> = prj.symbols.iter().filter(|u| u.based_on == def.key).map(|u| u.name.as_str()).collect();
+    if !copies.is_empty() {
+        ui.label(tr_fmt!("Project copies: {}", copies.join(", ")));
+    }
+    ui.separator();
+    ui.horizontal_wrapped(|ui| {
+        let copy = icons::text_button(ui, Icon::SymbolEditor, tr_fmt!("Copy into project and edit all {} placements", count).as_str());
+        if copy.on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
+            action = Some(Action::EditBuiltin(def.key.to_string(), String::new()));
+        }
+        if icons::text_button(ui, Icon::Markup, tr("Place in schematic")).clicked() {
+            action = Some(Action::Place(def.key.to_string()));
+        }
+    });
+    action
 }
 
 /// Whether `a` and `b` are the same symbol, a measure that is not a number too (`==` never finds such a
@@ -281,6 +428,9 @@ pub fn open_symbol(session: &mut crate::session::Session, index: usize, mut afte
     let now = symbol_at(prj, index, &after.key)?;
     if same_symbol(now, &after) {
         return Ok(());
+    }
+    if (now.name.trim(), now.library.trim()) != (after.name.trim(), after.library.trim()) && name_taken(prj, &after) {
+        return Err(tr_fmt!("Another symbol of the library {} is named {}", after.library.trim(), after.name.trim()));
     }
     if now.library != after.library {
         after.sort_key.clear();
@@ -302,17 +452,69 @@ pub enum Action {
     FallbackImage,
     /// Add the new symbol (a step: `new_user_symbol`, `copy_builtin_symbol`).
     Add(&'static str, Box<UserSymbol>),
+    /// Copy the built-in symbol (key) under the name (empty: as a copy) and draw its placements with the copy
+    /// (`edit_builtin_symbol`).
+    EditBuiltin(String, String),
     /// Choose a picture or SVG drawing to make a new symbol of.
     FromImage,
     /// Edit the format of a block property.
     EditFormat(String),
 }
 
+/// Whether another symbol of the library of `u` has the name `name` (its key tells them apart, the lists show the
+/// name by library).
+pub fn name_taken_as(prj: &Project, u: &UserSymbol, name: &str) -> bool {
+    prj.symbols.iter().any(|o| o.key != u.key && o.library.trim() == u.library.trim() && o.name.trim() == name.trim())
+}
+
+/// [`name_taken_as`] with the name of `u`.
+pub fn name_taken(prj: &Project, u: &UserSymbol) -> bool {
+    name_taken_as(prj, u, &u.name)
+}
+
+/// A name typed into the field of a symbol that another symbol of its library has: not taken over, shown until the time.
+#[derive(Clone, Debug, Default)]
+pub struct NameDraft {
+    pub name: String,
+    pub until: f64,
+}
+
+/// How long a name another symbol has stays in the field, to be changed, before it is dropped.
+pub const NAME_DRAFT_SECONDS: f64 = 3.0;
+
 pub fn symbol_properties(ui: &mut egui::Ui, prj: &Project, u: &mut UserSymbol) {
     ui.label(RichText::new(tr("Symbol")).strong());
+    // A name another symbol of the library has is typed into a draft and not taken over ([`open_symbol`] refuses it
+    // too); it stays [`NAME_DRAFT_SECONDS`] to be changed, then the name is what it was. A project read with such a
+    // name is told.
+    let draft_id = ui.scope_id().with(("symbol_name", &u.key));
+    let draft = ui.data_mut(|d| d.get_temp::<NameDraft>(draft_id));
+    let mut name = draft.as_ref().map_or_else(|| u.name.clone(), |d| d.name.clone());
+    let taken = name_taken_as(prj, u, &name);
+    if taken {
+        ui.add(egui::Label::new(RichText::new(tr("Another symbol of the library has this name")).color(openecraft_ui::style::warning())).wrap());
+    }
     egui::Grid::new("symprops_grid").num_columns(2).spacing([8.0, 4.0]).show(ui, |ui| {
         ui.label(tr("Name"));
-        ui.add(egui::TextEdit::singleline(&mut u.name).desired_width(180.0));
+        // Its own id: the warning above it must not take the focus away by moving it.
+        let field = ui.add(egui::TextEdit::singleline(&mut name).id(draft_id.with("field")).desired_width(180.0));
+        let taken = name_taken_as(prj, u, &name);
+        let now = ui.input(|i| i.time);
+        // The time runs from the moment the name is taken, also while the field is being typed in.
+        let until = draft.map_or(now + NAME_DRAFT_SECONDS, |d| d.until);
+        if taken && now < until {
+            ui.data_mut(|d| d.insert_temp(draft_id, NameDraft { name, until }));
+            ui.request_repaint_after(std::time::Duration::from_secs_f64(until - now));
+        } else {
+            ui.data_mut(|d| d.remove::<NameDraft>(draft_id));
+            if !taken {
+                u.name = name;
+            } else if field.has_focus() {
+                // The name is what it was again: the field shows it from the next frame.
+                field.surrender_focus();
+                ui.ctx().request_repaint();
+            }
+        }
         ui.end_row();
         ui.label(tr("Library"));
         ui.add(egui::TextEdit::singleline(&mut u.library).desired_width(180.0)).on_hover_text(tr("Group in the symbol list, e.g. your company"));

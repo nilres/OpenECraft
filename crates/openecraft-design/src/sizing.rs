@@ -388,7 +388,7 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
         // the schematic passes on none). The load and the cable it was found at.
         let mut load: Option<(String, f32, Option<f32>, &str)> = None;
         let mut tags: Vec<&str> = Vec::new();
-        let end = |tag: &str, key: &str| prj.cables.iter().find(|c| c.tag == tag).and_then(|c| c.values.get(key)).map(String::as_str);
+        let end = |tag: &str, key: &str| prj.cables.iter().find(|c| c.tag == tag).and_then(|c| c.own(prj, key)).map(|v| v.into_owned());
         let mut queue: Vec<(PinRef, &str)> = on.iter().flat_map(|c| [(c.a, cable.tag.as_str()), (c.b, cable.tag.as_str())]).collect();
         let mut cables: Vec<&str> = vec![cable.tag.as_str()];
         let mut boxes: Vec<&str> = Vec::new();
@@ -398,14 +398,14 @@ pub fn cable_drops(prj: &Project, conns: &[Connection]) -> Vec<CableDrop> {
             k += 1;
             let s = &prj.pages[p.page].symbols[p.sym];
             if matches!(s.sym.as_str(), "jbox" | "jbox3" | "inst_junction") {
-                if s.tag.is_empty() || end(by, "cable.target") != Some(s.tag.as_str()) || boxes.contains(&s.tag.as_str()) {
+                if s.tag.is_empty() || end(by, "cable.target").as_deref() != Some(s.tag.as_str()) || boxes.contains(&s.tag.as_str()) {
                     continue;
                 }
                 boxes.push(&s.tag);
                 let at_box = |c: &&Connection| [c.a, c.b].iter().any(|q| prj.pages[q.page].symbols[q.sym].tag == s.tag);
                 let leaving: Vec<&str> = conns.iter().filter(at_box).map(|c| c.cable.as_str()).filter(|t| !t.is_empty()).collect();
                 for t in leaving {
-                    if cables.contains(&t) || end(t, "cable.source") != Some(s.tag.as_str()) {
+                    if cables.contains(&t) || end(t, "cable.source").as_deref() != Some(s.tag.as_str()) {
                         continue;
                     }
                     cables.push(t);

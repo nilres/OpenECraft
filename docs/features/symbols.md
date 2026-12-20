@@ -58,7 +58,9 @@ the selected one, opens the symbol editor on its definition: a change there show
 A built-in symbol is changed on a copy: **Copy symbol into project and edit** in the right-click menu copies it into the
 symbols of the project, draws the selected symbols with the copy and opens it in the symbol editor
 (`copy_symbol_to_project`); they keep the function definition of the built-in symbol, so that checks, reports and
-the simulation treat them as before.
+the simulation treat them as before. For all placements at once, the symbol editor lists the built-in symbols the
+pages use: **Copy into project and edit all N placements** draws every one of them with one copy, one undo step
+(`copy_symbol_for_all`); placements on released pages and on pages another user holds stay as they are.
 **From image…** makes a symbol of a picture (PNG, JPEG) or an SVG drawing, named after
 the file: a picture becomes an image 40 mm wide at its aspect ratio, an SVG drawing its
 lines, shapes and texts; the top left corner is the insertion point, and the connection

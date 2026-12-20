@@ -1,0 +1,48 @@
+{
+  "id": "562ebce371183d67547feb7af213bcda",
+  "name": "HAG.LT056",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.LT056",
+  "item": {
+    "number": "HAG.LT056",
+    "type_number": "LT056",
+    "order_number": "LT056",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "NH fuse switch disconnector size NH00, 3P, 160 A, for 60 mm busbar systems",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Fuse switch disconnector",
+    "identifier": "Q",
+    "price": 152,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "160 A",
+    "power": "",
+    "tech_data": "Fuse size: NH00\nBusbar system: 60 mm\nConnection: box terminal 2.5 - 95 mm²\nPower loss: 12.0 W\nStandard: IEC 60947-3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 106,
+    "height": 206,
+    "depth": 104,
+    "weight": 1.6,
+    "mounting": "Busbar 60 mm",
+    "mounting_data": {
+      "power_loss": 12
+    },
+    "functions": [
+      {
+        "kind": "Fuse3",
+        "pins": "1 3 5 2 4 6",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

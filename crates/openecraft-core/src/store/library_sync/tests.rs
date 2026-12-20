@@ -485,3 +485,53 @@ fn a_newer_item_of_the_master_is_offered_with_its_diff_and_a_new_one_with_every_
     // The plan and its diff change nothing.
     assert_eq!(load(&p.fs, &p.original), prj);
 }
+
+#[test]
+fn a_pinned_item_is_never_taken_nor_removed() {
+    let a = || vec![rev("aaaa0000", 1, T1, Some("h1"), &["h0"])];
+    let pinned = |mut s: Side| {
+        s.pinned.insert(("symbol".into(), "i".into()));
+        s
+    };
+    // Newer in the source, removed in the source: pinned, not taken by default nor by a choice.
+    let ours = pinned(side(vec![item("symbol", "K", "i", "h0")], vec![]));
+    let theirs = side(vec![item("symbol", "K", "i", "h1")], vec![("i", a())]);
+    let p = plan(&ours, &theirs);
+    assert_eq!(p.rows[0].case, Case::Pinned);
+    assert!(!p.rows[0].by_default && !Case::Pinned.takeable());
+    assert!(apply(&with_symbol(), &ours, &theirs, &p, |_| true).unwrap().is_none(), "a choice does not take it");
+    let removed = vec![rev("bbbb0000", 1, T1, Some("h1"), &[]), rev("bbbb0000", 2, T2, None, &["h1"])];
+    assert_eq!(case(&pinned(side(vec![item("symbol", "K", "i", "h1")], vec![])), &side(vec![], vec![("i", removed)])), Case::Pinned);
+    // The same hash stays the same; another item is not pinned.
+    assert_eq!(case(&pinned(side(vec![item("symbol", "K", "i", "h1")], vec![])), &side(vec![item("symbol", "K", "i", "h1")], vec![])), Case::Same);
+    assert_eq!(case(&pinned(side(vec![item("symbol", "K", "j", "h0")], vec![])), &side(vec![item("symbol", "K", "j", "h1")], vec![("j", a())])), Case::SourceNewer);
+}
+
+#[test]
+fn a_master_update_reaches_the_project_unless_it_is_pinned_and_a_newer_project_copy_stays() {
+    let (p, prj) = pair("master");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    // The copy is the master library: its symbol changes.
+    let mut wc = writer(&p.rec, || 1_000);
+    let master = named(&prj, "Master");
+    commit(&p.fs, &p.copy, &prj, &master, &mut wc);
+    // Pinned at the project's revision: listed, kept, and a `take` of it refused.
+    let mut wo = writer(&p.rec, || 2_000);
+    let mut pinned = prj.clone();
+    pinned.standards.revision_pins.entry("symbol".into()).or_default().insert(hash(&prj, "user:x").id);
+    let (answer, kept) = sync_and_save(&p.fs, &p.original, &pinned, &c_dir, &[], &mut wo);
+    assert_eq!((row(&answer, "user:x").unwrap()["case"].as_str(), answer["taken"].as_u64()), (Some("pinned"), Some(0)), "{answer}");
+    assert_eq!(kept, pinned);
+    let refused = sync(&*p.fs, &pinned, p.original.parent(), &c_dir, false, &["symbol:user:x".into()]).unwrap_err();
+    assert!(refused.contains("pinned"), "{refused}");
+    // Not pinned: the master's change reaches the project on request.
+    let (_, taken) = sync_and_save(&p.fs, &p.original, &prj, &c_dir, &[], &mut wo);
+    assert_eq!(taken.symbols.iter().find(|s| s.key == "user:x").unwrap().name, "Master");
+    // The project changes it after: a sync from the master never overwrites the newer project copy.
+    let newer = named(&taken, "Project");
+    commit(&p.fs, &p.original, &taken, &newer, &mut wo);
+    let (answer, after) = sync_and_save(&p.fs, &p.original, &newer, &c_dir, &[], &mut wo);
+    assert_eq!(row(&answer, "user:x").unwrap()["case"], "older_in_source", "{answer}");
+    assert_eq!(after, newer);
+    assert_eq!(load(&p.fs, &p.original).symbols.iter().find(|s| s.key == "user:x").unwrap().name, "Project");
+}

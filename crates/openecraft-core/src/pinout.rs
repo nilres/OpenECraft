@@ -135,16 +135,14 @@ pub fn is_idc(prj: &Project, plug: &str) -> bool {
 fn end(prj: &Project, nl: &Netlist, open: &Netlist, pins: &[Pin], side: Side, targets: String) -> End {
     let mut e = End { targets, ..Default::default() };
     let Some(w) = side_points(pins, side).into_iter().find_map(|(p, conn)| wire_at(prj, p.page, p.sym, conn)) else { return e };
+    let auto = crate::potentials::props_of_wire(prj, nl, open, w.id);
+    e.color = auto.color;
     if let Some(c) = prj.cable(&w.cable).filter(|_| !w.core.is_empty()) {
         e.core = format!("{}:{}", crate::structure::relative(&prj.pages[pins[0].page], &c.tag), w.core);
-        if crate::potentials::Palette::of(prj).knows(&w.core) {
-            e.color = crate::potentials::normalize_color(&w.core);
-        } else if is_ribbon(prj, c) {
+        // shortcut: the marking of a ribbon cable shows only here, not on the page; move it into `potentials::net_values` when the page should show it.
+        if !matches!(auto.color_source, crate::potentials::Source::Manual | crate::potentials::Source::Cable(_)) && is_ribbon(prj, c) {
             e.color = if w.core == "1" { "RD".into() } else { "GY".into() };
         }
-    }
-    if e.color.is_empty() {
-        e.color = crate::potentials::props_of_wire(prj, nl, open, w.id).color;
     }
     e.rgb = crate::potentials::Palette::of(prj).parts(&e.color);
     e

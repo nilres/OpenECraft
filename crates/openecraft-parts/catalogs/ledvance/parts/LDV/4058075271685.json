@@ -1,0 +1,48 @@
+{
+  "id": "550405de4e393c174a576f94f6823556",
+  "name": "LDV.4058075271685",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075271685",
+  "item": {
+    "number": "LDV.4058075271685",
+    "type_number": "LED BULKHEAD 11 W 4000 K BK",
+    "order_number": "4058075271685",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED bulkhead light LED BULKHEAD, 11 W, 800 lm, 4000 K, IP54, 216 x 143 mm, black, surface-mounted on walls",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Wall light",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "11 W",
+    "tech_data": "Mounting height: 2000 mm\nLuminous flux: 800 lm\nColour temperature: 4000 K\nProtection: IP54\nImpact resistance: IK06\nProtection class: II\nDimmable: no\nEAN: 4058075271685",
+    "certificates": "",
+    "datasheet": "",
+    "width": 216,
+    "height": 143,
+    "depth": 79,
+    "weight": 0.245,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

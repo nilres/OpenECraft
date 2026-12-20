@@ -15,6 +15,9 @@
 //! front end leaves the notes on its session's writer ([`history::Writer::note_sync`]) before it
 //! makes the take one undo step. [`sync`] reads both folders and gives the answer of the tool
 //! `sync_library`, the same for the command line and the editor's host.
+//!
+//! An item the project pinned at its revision (`Standards::revision_pins`, roadmap 3.8) is
+//! never replaced or removed by a sync: its row is [`Case::Pinned`] whatever the source holds.
 
 use crate::fsys::FileSystem;
 use crate::model::Project;
@@ -37,6 +40,8 @@ pub struct Side {
     pub times: BTreeMap<(String, String), String>,
     /// The library files by their path in the folder: those of the source are what a take copies.
     pub files: Files,
+    /// The items kept at this side's revision ([`Case::Pinned`]), by kind and ID.
+    pub pinned: BTreeSet<(String, String)>,
 }
 
 impl Side {
@@ -79,6 +84,9 @@ pub enum Case {
     /// In the project, and the source's history ends the item with a tombstone whose previous
     /// hash is in the project item's chain: removed only when chosen.
     RemovedInSource,
+    /// Differs from the source, and the project pinned it at its revision (roadmap 3.8):
+    /// never taken or removed until it is unpinned.
+    Pinned,
 }
 
 impl Case {
@@ -90,6 +98,11 @@ impl Case {
     /// A case the user decides, with a side proposed by the newer date.
     pub fn decided(self) -> bool {
         matches!(self, Case::BothChanged | Case::NoHistory)
+    }
+
+    /// Can be taken (or removed) at all, by default or by a choice.
+    pub fn takeable(self) -> bool {
+        !matches!(self, Case::Same | Case::Pinned)
     }
 }
 
@@ -177,6 +190,9 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
                         _ => Case::BothChanged,
                     }
                 };
+                if row.case != Case::Same && ours.pinned.contains(&(o.kind.clone(), o.id.clone())) {
+                    row.case = Case::Pinned;
+                }
                 if row.case.decided() {
                     let newer = |a: &Option<String>, b: &Option<String>| a.as_deref().and_then(history::parse_time) > b.as_deref().and_then(history::parse_time);
                     row.proposed = Some(if newer(&row.source_changed, &row.project_changed) { "source" } else { "project" });
@@ -197,7 +213,8 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
         let chain = ours.chain(o);
         let tombstone = theirs.removed(&o.kind).find(|(id, last)| (*id == o.id || last.key == o.key) && last.prev.iter().any(|p| chain.contains(p)));
         if let Some((id, last)) = tombstone {
-            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case: Case::RemovedInSource, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None, held_by: None, by_default: false });
+            let case = if ours.pinned.contains(&(o.kind.clone(), o.id.clone())) { Case::Pinned } else { Case::RemovedInSource };
+            rows.push(Row { kind: o.kind.clone(), key: o.key.clone(), case, project_id: Some(o.id.clone()), source_id: Some(id.to_string()), project_key: None, project_hash: Some(o.hash.clone()), source_hash: None, project_changed: ours.changed(o), source_changed: Some(last.time.clone()), proposed: None, held_by: None, by_default: false });
         }
     }
     // A row whose key another item holds is taken by default only when that item's row is.
@@ -225,7 +242,7 @@ pub fn plan(ours: &Side, theirs: &Side) -> SyncPlan {
 /// or for [`Case::RemovedInSource`] removed), and the notes for the save that writes it; none
 /// when nothing is to be taken. An item matched by key keeps the project's ID.
 pub fn apply(prj: &Project, ours: &Side, theirs: &Side, plan: &SyncPlan, chosen: impl Fn(&Row) -> bool) -> Result<Option<(Project, Vec<Synced>)>, String> {
-    let rows: Vec<&Row> = plan.rows.iter().filter(|r| r.case != Case::Same && chosen(r)).collect();
+    let rows: Vec<&Row> = plan.rows.iter().filter(|r| r.case.takeable() && chosen(r)).collect();
     if rows.is_empty() {
         return Ok(None);
     }
@@ -393,7 +410,7 @@ pub fn side_of(fs: &dyn FileSystem, dir: &Path) -> Result<Side, String> {
         }
     }
     let items = library::items_of(&files)?.items;
-    Ok(Side { items, history: history::library(fs, dir), times, files })
+    Ok(Side { items, history: history::library(fs, dir), times, files, pinned: BTreeSet::new() })
 }
 
 /// The folder of a source given as a folder or as a file in it (a manifest).
@@ -423,6 +440,7 @@ pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: 
     let files = library::files(prj)?;
     ours.items = library::items_of(&files)?.items;
     ours.files = files.into_iter().filter(|(rel, _)| library::is_file(rel)).collect();
+    ours.pinned = prj.standards.revision_pins.iter().flat_map(|(kind, ids)| ids.iter().map(move |id| (kind.clone(), id.clone()))).collect();
     Ok((source_dir, ours, theirs))
 }
 
@@ -441,7 +459,10 @@ pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: &
     let (source_dir, ours, theirs) = sides(fs, prj, folder, source)?;
     let plan = plan(&ours, &theirs);
     let named: BTreeSet<&str> = take.iter().map(|t| t.trim()).filter(|t| !t.is_empty()).collect();
-    if let Some(unknown) = named.iter().find(|n| !plan.rows.iter().any(|r| r.name() == **n && r.case != Case::Same)) {
+    if let Some(pinned) = named.iter().find(|n| plan.rows.iter().any(|r| r.name() == **n && r.case == Case::Pinned)) {
+        return Err(tr_fmt!("{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)", pinned));
+    }
+    if let Some(unknown) = named.iter().find(|n| !plan.rows.iter().any(|r| r.name() == **n && r.case.takeable())) {
         return Err(tr_fmt!("{} is no library item of the sync that can be taken (names are <kind>:<key>, as the dry run lists them)", unknown));
     }
     let chosen = |r: &Row| r.by_default || named.contains(r.name().as_str());

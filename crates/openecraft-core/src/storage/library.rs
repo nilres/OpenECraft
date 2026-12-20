@@ -1087,7 +1087,15 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "report_form" => out.forms.reports = from.forms.reports.clone(),
         "rule_set" => out.electrical.rule_sets = from.electrical.rule_sets.clone(),
         "plot_style_table" => out.plot_table = from.plot_table.clone(),
-        "dictionary" => out.languages.dictionary = from.languages.dictionary.clone(),
+        "dictionary" => {
+            // A machine-made mark stays only with a translation the library left as it was.
+            let before = std::mem::replace(&mut out.languages.dictionary, from.languages.dictionary.clone());
+            let (dict, machine) = (&out.languages.dictionary, &mut out.languages.machine);
+            machine.retain(|line, langs| {
+                langs.retain(|l| before.get(line).and_then(|t| t.get(l)) == dict.get(line).and_then(|t| t.get(l)));
+                !langs.is_empty()
+            });
+        }
         "labeling_scheme" => out.marking.schemes = from.marking.schemes.clone(),
         "page_type" => out.page_types = from.page_types.clone(),
         "report_definition" => out.forms.report_defs = from.forms.report_defs.clone(),

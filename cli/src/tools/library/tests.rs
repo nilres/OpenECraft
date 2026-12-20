@@ -126,3 +126,38 @@ fn an_edit_the_folder_does_not_hold_yet_is_no_change_outside_the_history() {
     assert_eq!((one["revisions"].as_array().map(Vec::len), one["outside_history"].as_bool()), (Some(1), Some(false)), "{one}");
     assert!(s.history_check().is_empty());
 }
+
+#[test]
+fn a_pinned_item_stays_through_sync_library_until_the_pin_is_undone() {
+    let (mut s, dir) = folder_session("library-pin");
+    let master = dir.parent().unwrap().join("master");
+    for entry in walk(&dir) {
+        let target = master.join(entry.strip_prefix(&dir).unwrap());
+        std::fs::create_dir_all(target.parent().unwrap()).unwrap();
+        std::fs::copy(&entry, &target).unwrap();
+    }
+    let manifest = std::fs::read_dir(&master).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut m = session();
+    m.open(manifest.to_str().unwrap()).unwrap();
+    m.edit("rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = "Master".into()).unwrap();
+    m.commit();
+    let name = |s: &Session| s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().name.clone();
+    assert!(run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:nothing" })).is_err());
+    let pinned = run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x" })).unwrap();
+    assert_eq!(pinned["revision_pins"]["symbol"].as_array().map(Vec::len), Some(1), "{pinned}");
+    let kept = run(&mut s, "sync_library", json!({ "source": master.to_str().unwrap() })).unwrap();
+    let row = kept["items"].as_array().unwrap().iter().find(|r| r["key"] == "user:x").unwrap().clone();
+    assert_eq!((row["case"].as_str(), row["taken"].as_bool()), (Some("pinned"), Some(false)), "{kept}");
+    assert_eq!(name(&s), "X");
+    assert!(run(&mut s, "sync_library", json!({ "source": master.to_str().unwrap(), "take": "symbol:user:x" })).is_err());
+    // The pin is a step of its own: undone, the master's change reaches the project.
+    assert!(run(&mut s, "undo", json!({})).unwrap() != json!(null));
+    assert!(s.project().unwrap().standards.revision_pins.is_empty());
+    run(&mut s, "sync_library", json!({ "source": master.to_str().unwrap() })).unwrap();
+    assert_eq!(name(&s), "Master");
+    // Pinned again and unpinned by the command.
+    run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x" })).unwrap();
+    run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x", "unpin": true })).unwrap();
+    assert!(s.project().unwrap().standards.revision_pins.is_empty());
+    assert!(run(&mut s, "pin_library_revision", json!({ "kind": "symbol", "key": "user:x", "unpin": true })).is_err());
+}

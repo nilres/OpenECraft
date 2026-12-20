@@ -1,0 +1,48 @@
+{
+  "id": "2676eb7eae4d0aed073a25cd2e74d3cb",
+  "name": "MDT.BE-GT2TW.01",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MDT.BE-GT2TW.01",
+  "item": {
+    "number": "MDT.BE-GT2TW.01",
+    "type_number": "BE-GT2TW.01",
+    "order_number": "BE-GT2TW.01",
+    "manufacturer": "MDT",
+    "supplier": "",
+    "description": "KNX glass push button II Smart, 6 sensor areas, display, integrated temperature sensor, white, flush-mounted",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Sensors, switches, pushbuttons",
+    "subgroup": "Glass push button",
+    "identifier": "SF",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "30 V DC (KNX)",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nSensor areas: 6\nBus: KNX\nTemperature measuring range: 0 - 40 °C\nDimensions: approximate",
+    "certificates": "",
+    "datasheet": "",
+    "width": 89,
+    "height": 89,
+    "depth": 12,
+    "weight": 0.1,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "KNX+ KNX-",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

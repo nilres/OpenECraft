@@ -67,7 +67,10 @@ pub static TOOLS: &[Tool] = &[
     Tool {
         name: "update_macro_boxes",
         help: tr_const!("Replaces the content of the macro boxes whose macro changed in a macro library file"),
-        params: &[param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)"))],
+        params: &[
+            param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)")),
+            optional("name", Kind::Str, tr_const!("Only the boxes of this macro (default: of every macro)")),
+        ],
         needs_project: true,
         run: update_macro_boxes,
     },
@@ -196,8 +199,12 @@ fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let r = edit_copy(s, "update_macro_boxes", |prj| Ok(openecraft_core::macro_boxes::update(prj, &lib)))?;
-    Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing }))
+    let name = a.str("name").map(str::trim).filter(|n| !n.is_empty());
+    if let Some(name) = name.filter(|n| lib.get(n).is_none()) {
+        return Err(tr_fmt!("No macro named {}", name));
+    }
+    let r = edit_copy(s, "update_macro_boxes", |prj| Ok(openecraft_core::macro_boxes::update_macro(prj, &lib, name)))?;
+    Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing, "pages": r.pages }))
 }
 
 fn read_library(path: &str) -> Result<MacroLibrary, String> {

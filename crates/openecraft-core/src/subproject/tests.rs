@@ -268,3 +268,27 @@ fn a_jumper_follows_a_terminal_whose_id_collides() {
     assert_ne!(new, other);
     assert_eq!(prj.strips["-X99"].links, [JumperLink::new(mine, new, JumperKind::Wire)]);
 }
+
+#[test]
+fn a_cable_core_follows_a_symbol_whose_id_collides_and_a_taken_row_id_is_renewed() {
+    use crate::model::connection::ConnectionKey;
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["4".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "PLC", "", &ids, "").unwrap();
+    // A hand-edited file gives a symbol the id of a symbol of another page, and a core row the id of another page.
+    let other = prj.pages[1].symbols[0].id;
+    let mine = sub.new_id();
+    for (id, label) in [(mine, "1"), (other, "2")] {
+        sub.pages[0].symbols.push(SymbolInst { id, tag: "-X99".into(), label: label.into(), ..Default::default() });
+    }
+    let (taken, cable) = (prj.pages[1].id, sub.new_id());
+    sub.cables.push(Cable { id: cable, tag: "-W99".into(), cores: "1 2".into(), ..Default::default() });
+    sub.cables.last_mut().unwrap().core_row_mut("1", || taken).unwrap().connection = Some(ConnectionKey::new((mine, 0), (other, 0)));
+    insert(&mut prj, &sub, "").unwrap();
+    let new = prj.pages[3].symbols.iter().find(|s| s.tag == "-X99" && s.label == "2").unwrap().id;
+    assert_ne!(new, other);
+    let row = prj.cable("-W99").unwrap().core_row("1").unwrap();
+    assert_eq!(row.connection, Some(ConnectionKey::new((mine, 0), (new, 0))));
+    assert_ne!(row.id, taken);
+    assert_eq!(prj.object_ids().iter().filter(|id| **id == row.id).count(), 1);
+}
