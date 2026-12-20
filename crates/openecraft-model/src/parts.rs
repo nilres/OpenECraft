@@ -5,7 +5,7 @@
 use crate::model::Project;
 use crate::symbols::{self, Func};
 pub use openecraft_parts::*;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::sync::OnceLock;
 
 /// The built-in catalog, built once (reports look up wiring material in it).
@@ -336,7 +336,6 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
 
 /// The links [`link_unassigned_plc_parts`] would make: the tags and the part number each gets.
 pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>) -> Vec<(String, String)> {
-    use std::collections::BTreeSet;
     let mut channels: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
     for s in prj.pages.iter().flat_map(|p| &p.symbols) {
         if s.tag.is_empty()
@@ -912,10 +911,21 @@ pub fn main_kind(prj: &Project, tag: &str) -> Option<FnKind> {
 /// The components of an assembly for `qty` assemblies, nested assemblies resolved
 /// (quantities multiplied), in the order of first use.
 pub fn assembly_components(prj: &Project, number: &str, qty: f32) -> Vec<(String, f32)> {
-    fn walk(prj: &Project, number: &str, qty: f32, depth: usize, path: &mut Vec<String>, out: &mut Vec<(String, f32)>) {
-        if depth > 8 || path.iter().any(|p| p == number) {
-            return;
+    let mut out: Vec<(String, f32)> = Vec::new();
+    for (_, sub, n) in assembly_rows(prj, number, qty) {
+        match out.iter_mut().find(|x| x.0 == sub) {
+            Some(x) => x.1 += n,
+            None => out.push((sub, n)),
         }
+    }
+    out
+}
+
+/// The components of an assembly for `qty` assemblies at any depth, each with the assemblies it
+/// is in from `number` down and its quantity (multiplied down the way), in the order met. A
+/// component that names a part of its own way again ends there ([`assembly_cycle`]).
+pub fn assembly_rows(prj: &Project, number: &str, qty: f32) -> Vec<(Vec<String>, String, f32)> {
+    fn walk(prj: &Project, number: &str, qty: f32, path: &mut Vec<String>, out: &mut Vec<(Vec<String>, String, f32)>) {
         let Some(part) = prj.parts.iter().chain(catalog()).find(|p| p.number == number) else { return };
         path.push(number.to_string());
         for c in &part.components {
@@ -923,17 +933,32 @@ pub fn assembly_components(prj: &Project, number: &str, qty: f32) -> Vec<(String
                 continue;
             }
             let n = qty * c.quantity;
-            match out.iter_mut().find(|x| x.0 == c.number) {
-                Some(x) => x.1 += n,
-                None => out.push((c.number.clone(), n)),
-            }
-            walk(prj, &c.number, n, depth + 1, path, out);
+            out.push((path.clone(), c.number.clone(), n));
+            walk(prj, &c.number, n, path, out);
         }
         path.pop();
     }
     let mut out = Vec::new();
-    walk(prj, number, qty, 0, &mut Vec::new(), &mut out);
+    walk(prj, number, qty, &mut Vec::new(), &mut out);
     out
+}
+
+/// The way an assembly contains itself: the part numbers from `number` down to the one whose
+/// components name it again, none when it does not. `components` gives the component numbers of
+/// a part.
+pub fn assembly_cycle(number: &str, components: &dyn Fn(&str) -> Vec<String>) -> Option<Vec<String>> {
+    fn walk(number: &str, at: &str, components: &dyn Fn(&str) -> Vec<String>, path: &mut Vec<String>, seen: &mut BTreeSet<String>) -> bool {
+        path.push(at.to_string());
+        for c in components(at) {
+            if c == number || (seen.insert(c.clone()) && walk(number, &c, components, path, seen)) {
+                return true;
+            }
+        }
+        path.pop();
+        false
+    }
+    let mut path = Vec::new();
+    walk(number, number, components, &mut path, &mut BTreeSet::new()).then_some(path)
 }
 
 #[cfg(test)]

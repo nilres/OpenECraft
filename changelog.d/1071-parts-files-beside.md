@@ -1,0 +1,1 @@
+- **Files beside the part:** in a parts folder the picture of a part (`.jpg`), its 3D model (`.mesh.json`) and its other files (`files/<prefix>/<rest>/`) are kept beside its part file, so a part file stays short and readable; reading the folder puts them back into the part. `check_parts` names a file that belongs to no part and a picture or model kept inside a part file.

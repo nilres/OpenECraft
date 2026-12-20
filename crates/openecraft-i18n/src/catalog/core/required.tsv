@@ -186,6 +186,7 @@ Approved by	Freigegeben von	Approuvé par	Aprobado por
 Arc fault detection device	Brandschutzschalter (AFDD)	Détecteur d'arc électrique (DDA)	Detector de arco eléctrico (AFDD)
 Areas filled with a colour of their own are filled in the colour of their line.	Flächen mit einer eigenen Füllfarbe werden in der Farbe ihrer Linie gefüllt.	Les surfaces remplies d'une couleur propre sont remplies de la couleur de leur ligne.	Las áreas rellenas con un color propio se rellenan con el color de su línea.
 Arms {} and {}	Arme {} und {}	Bras {} et {}	Brazos {} y {}
+Assemblies that contain themselves	Baugruppen, die sich selbst enthalten	Ensembles qui se contiennent eux-mêmes	Conjuntos que se contienen a sí mismos
 Assembly	Schaltgerätekombination	Ensemble	Conjunto
 Asset number	Anlagennummer	Numéro d'inventaire	Número de activo
 Assigned part position	Position des zugeordneten Artikels	Position de la pièce affectée	Posición de la pieza asignada
@@ -1836,6 +1837,7 @@ Part differs	Artikel abweichend	Article différent	Artículo distinto
 Part note	Artikelbemerkung	Remarque sur l'article	Nota del artículo
 Part numbers	Artikelnummern	Références d'article	Números de artículo
 Part numbers that differ only in case	Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden	Numéros d'article qui ne diffèrent que par la casse	Números de artículo que solo difieren en mayúsculas y minúsculas
+Part {} contains itself: {}	Artikel {} enthält sich selbst: {}	L'article {} se contient lui-même : {}	El artículo {} se contiene a sí mismo: {}
 Part {} is {} in the PLM system (used by {})	Artikel {} ist im PLM-System {} (verwendet von {})	L'article {} est {} dans le système PLM (utilisé par {})	El artículo {} está {} en el sistema PLM (usado por {})
 Partial	Teilweise	Partielle	Parcial
 Partition {}	Trennwand {}	Séparation {}	Pared de separación {}
@@ -3186,10 +3188,19 @@ suction	Saug	aspiration	aspiración
 supply	Versorgung	alimentation	alimentación
 terminals {} – {}	Klemmen {} – {}	bornes {} – {}	bornas {} – {}
 the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
+the file belongs to no part (a part file of the same name, or the folder of its files)	die Datei gehört zu keinem Artikel (einer Artikeldatei gleichen Namens oder dem Ordner ihrer Dateien)	le fichier n'appartient à aucun article (un fichier d'article du même nom ou le dossier de ses fichiers)	el archivo no pertenece a ningún artículo (un archivo de artículo del mismo nombre o la carpeta de sus archivos)
 the file cannot be read: {}	die Datei kann nicht gelesen werden: {}	le fichier ne peut pas être lu : {}	no se puede leer el archivo: {}
+the file holds a part but has the name of the 3D model of the part beside it	die Datei enthält einen Artikel, hat aber den Namen des 3D-Modells des Artikels daneben	le fichier contient un article mais porte le nom du modèle 3D de l'article à côté	el archivo contiene un artículo pero tiene el nombre del modelo 3D del artículo de al lado
 the file holds no part	die Datei enthält keinen Artikel	le fichier ne contient aucun article	el archivo no contiene ningún artículo
+the file is no 3D model: {}	die Datei ist kein 3D-Modell: {}	le fichier n'est pas un modèle 3D : {}	el archivo no es un modelo 3D: {}
 the file is not written as a project writes it (one property per line)	die Datei ist nicht so geschrieben, wie ein Projekt sie schreibt (eine Eigenschaft pro Zeile)	le fichier n'est pas écrit comme un projet l'écrit (une propriété par ligne)	el archivo no está escrito como lo escribe un proyecto (una propiedad por línea)
 the file of the part '{}' is {}	die Datei des Artikels '{}' ist {}	le fichier de l'article '{}' est {}	el archivo del artículo '{}' es {}
+the file of the part '{}' would have the name of a 3D model ({})	die Datei des Artikels '{}' hätte den Namen eines 3D-Modells ({})	le fichier de l'article '{}' aurait le nom d'un modèle 3D ({})	el archivo del artículo '{}' tendría el nombre de un modelo 3D ({})
+the file {} of the part '{}' is not in its folder {} of the parts folder	die Datei {} des Artikels '{}' liegt nicht in seinem Ordner {} des Artikelordners	le fichier {} de l'article '{}' n'est pas dans son dossier {} du dossier d'articles	el archivo {} del artículo '{}' no está en su carpeta {} de la carpeta de artículos
+the part file names a file of the folder: the files of a part are found by its folder	die Artikeldatei nennt eine Datei des Ordners: die Dateien eines Artikels werden über seinen Ordner gefunden	le fichier d'article nomme un fichier du dossier : les fichiers d'un article sont trouvés par son dossier	el archivo del artículo nombra un archivo de la carpeta: los archivos de un artículo se encuentran por su carpeta
+the parts '{}' and '{}' would have the same file {}	die Artikel '{}' und '{}' hätten dieselbe Datei {}	les articles '{}' et '{}' auraient le même fichier {}	los artículos '{}' y '{}' tendrían el mismo archivo {}
+the picture of the part '{}' is no base64	das Bild des Artikels '{}' ist kein Base64	l'image de l'article '{}' n'est pas en base64	la imagen del artículo '{}' no está en base64
+the picture or the 3D model is in the part file: it belongs in a file beside it	das Bild oder das 3D-Modell steht in der Artikeldatei: es gehört in eine Datei daneben	l'image ou le modèle 3D est dans le fichier de l'article : il doit être dans un fichier à côté	la imagen o el modelo 3D está en el archivo del artículo: debe estar en un archivo al lado
 through cable passages into the neighbouring enclosure	durch Kabeldurchführungen in den Nachbarschrank	par des passages de câbles vers l'armoire voisine	a través de pasos de cables al armario vecino
 turquoise	türkis	turquoise	turquesa
 unlimited	unbegrenzt	illimité	ilimitado

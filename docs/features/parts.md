@@ -51,7 +51,10 @@ in the app storage (desktop) / local storage (browser).
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) are read and written as links.
 - **Assemblies**: a part can consist of component parts with quantities (tab
   *Accessories*, CSV column `Components`: `NUM:2|NUM2`); the bill of materials lists
-  them under the assembly (nested assemblies resolved, priced as included).
+  them under the assembly (nested assemblies resolved at any depth, priced as included).
+  It takes the parts of the devices from the bill of parts, one row per part reference
+  with its device by id and the components of an assembly below it; the check
+  `assembly_cycle` reports a part that contains itself through its assemblies.
 - **Typed mounting data** per part (tab *Mounting*): clearances (top, bottom, left,
   right, front, EMC, service space), mounting holes with thread, door, front and face cutouts
   (several per part, each round or rectangular with its centre from the middle of the

@@ -60,8 +60,11 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
   externos de EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) se leen y escriben como enlaces.
 - **Conjuntos**: un artículo puede constar de artículos componentes con cantidades
   (pestaña *Accesorios*, columna CSV `Components`: `NUM:2|NUM2`); la lista de materiales
-  los lista bajo el conjunto (los conjuntos anidados se resuelven, con el precio como
-  incluido).
+  los lista bajo el conjunto (los conjuntos anidados se resuelven a cualquier profundidad,
+  con el precio como incluido). Toma los artículos de los equipos de la relación de
+  artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
+  componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
+  contiene a sí mismo a través de sus conjuntos.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

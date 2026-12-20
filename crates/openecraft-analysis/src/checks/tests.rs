@@ -1155,3 +1155,17 @@ fn a_part_without_its_required_accessory_is_reported() {
     prj.devices.entry("-ZZ-K1".into()).or_default().parts.push(aux);
     assert!(report(&prj).is_empty());
 }
+
+/// Roadmap 2.22 PR 4: every part on the way of an assembly that contains itself is reported; a
+/// part that only leads into it is not.
+#[test]
+fn an_assembly_that_contains_itself_is_reported() {
+    use openecraft_core::parts::{Component, Part};
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "assembly_cycle").unwrap();
+    let report = |prj: &Project| (check.run)(prj, &Analysis::build(prj)).unwrap().iter().map(Issue::message).collect::<Vec<_>>();
+    assert!(report(&prj).is_empty(), "{:?}", report(&prj));
+    let part = |number: &str, of: &str| Part { number: number.into(), components: vec![Component { number: of.into(), quantity: 1.0 }], ..Default::default() };
+    prj.parts.extend([part("ZZ.A", "ZZ.B"), part("ZZ.B", "ZZ.A"), part("ZZ.LEAD", "ZZ.A")]);
+    assert_eq!(report(&prj), ["Part ZZ.A contains itself: ZZ.A > ZZ.B > ZZ.A", "Part ZZ.B contains itself: ZZ.B > ZZ.A > ZZ.B"]);
+}

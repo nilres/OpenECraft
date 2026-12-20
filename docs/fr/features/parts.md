@@ -61,7 +61,11 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) sont lus et écrits comme liens.
 - **Ensembles** : un article peut se composer d'articles composants avec des quantités
   (onglet *Accessoires*, colonne CSV `Components` : `NUM:2|NUM2`) ; la nomenclature les
-  liste sous l'ensemble (ensembles imbriqués résolus, prix considéré comme inclus).
+  liste sous l'ensemble (ensembles imbriqués résolus à toute profondeur, prix considéré
+  comme inclus). Elle prend les articles des appareils dans le relevé des articles, une
+  ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
+  d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
+  lui-même par ses ensembles.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire

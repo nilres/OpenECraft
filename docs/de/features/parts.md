@@ -57,7 +57,11 @@ im App-Speicher (Desktop) / lokalen Speicher (Browser) gespeichert.
   von EPLAN (`P_ARTICLE_EXTERNAL_DOCUMENT_1` …) werden als Links gelesen und geschrieben.
 - **Baugruppen**: Ein Artikel kann aus Komponentenartikeln mit Mengen bestehen
   (Registerkarte *Zubehör*, CSV-Spalte `Components`: `NUM:2|NUM2`); die Stückliste führt
-  sie unter der Baugruppe auf (verschachtelte Baugruppen aufgelöst, im Preis enthalten).
+  sie unter der Baugruppe auf (verschachtelte Baugruppen in jeder Tiefe aufgelöst, im Preis
+  enthalten). Sie nimmt die Artikel der Betriebsmittel aus der Artikelaufstellung, eine Zeile
+  je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
+  einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
+  Baugruppen selbst enthält.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab
