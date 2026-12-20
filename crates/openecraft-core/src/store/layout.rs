@@ -65,7 +65,7 @@ pub const CACHE: &str = cache::DIR;
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
-const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
+const IGNORE: &str = "# OpenECraft: what is not the project (history/ is committed)\n/journal/\n/branches/\n/.cache/\n/.session/\n/.save/\n.lock\n*.tmp\n/output/\n/backup.oecz\n";
 
 /// The files of a folder as they were when its project was read or last saved, by path in
 /// the folder: their stamps (`storage::stamps`; `documents/` files by their name: no hash)
@@ -135,7 +135,7 @@ static RECORDED: Mutex<BTreeMap<Key, String>> = Mutex::new(BTreeMap::new());
 /// project, added to a `.gitignore` an older version wrote (also found without the `/`):
 /// the record and the daily backup. Not the open cache: `.cache/` ignores itself, so a
 /// `.gitignore` git tracks is not changed for it.
-const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
+const OWN_FILES: [&str; 3] = ["/journal/", "/branches/", "/backup.oecz"];
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

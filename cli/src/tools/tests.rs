@@ -46,8 +46,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // reads the panes of the plugins, which are no commands; 132: `library_history` reads the history
     // segments of a project folder on disk; 133: `sync_library` reads another folder's library
     // files and history. 130: `set_report_block`, `generate_report_blocks` and `set_report_scheme`
-    // are commands of the plugin `report_blocks`.
-    assert!(all().count() <= 130, "the project commands are plugin commands: {}", all().count());
+    // are commands of the plugin `report_blocks`. 131 to 136: the branch tools read and write `branches/` of a project
+    // folder and switch the session's project (roadmap 3.12).
+    assert!(all().count() <= 136, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

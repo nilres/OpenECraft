@@ -118,6 +118,19 @@ pub struct Session {
     /// Writes a project folder only on [`Session::write_back`], not after every tool: a project of `run_script`, which
     /// a failing step leaves unwritten like a project file.
     pub hold_writes: bool,
+    /// The branch the tools work on (roadmap 3.12): the project of the folder waits beside it, unwritten.
+    pub branch: Option<OnBranch>,
+    /// The branch an MCP session is kept on (`OPENECRAFT_MCP_BRANCH`): made when missing, never left or merged.
+    pub mcp_branch: Option<String>,
+}
+
+/// A branch of the project folder the session works on, with the project and history it left.
+pub struct OnBranch {
+    pub branch: openecraft_core::branch::Branch,
+    pub main: Project,
+    main_history: Option<History>,
+    /// `branches/<name>/` of the project folder.
+    pub dir: PathBuf,
 }
 
 impl Session {
@@ -163,6 +176,8 @@ impl Session {
             author: None,
             dry_run: false,
             hold_writes: false,
+            branch: None,
+            mcp_branch: None,
         }
     }
 
@@ -296,6 +311,7 @@ impl Session {
         self.rows_checked = false;
         self.older = None;
         self.replayed = None;
+        self.branch = None;
         self.raise = Some(Upgrade::Ask);
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
             let registered = prj.work_here(&key);
@@ -454,10 +470,42 @@ impl Session {
         }
     }
 
+    /// Works on the branch stored in `dir` from now on: its project replaces the open one, which waits unwritten.
+    pub fn enter_branch(&mut self, branch: openecraft_core::branch::Branch, dir: PathBuf) -> Result<(), String> {
+        let head = branch.project()?;
+        let main = self.project.replace(head).ok_or_else(no_project)?;
+        let main_history = self.history.replace(History::new(self.project.as_ref().unwrap()));
+        self.branch = Some(OnBranch { branch, main, main_history, dir });
+        Ok(())
+    }
+
+    /// Back on the project the branch left: the branch is written once more. Returns the branch's name.
+    pub fn leave_branch(&mut self) -> Option<String> {
+        self.write_branch();
+        let on = self.branch.take()?;
+        self.project = Some(on.main);
+        self.history = on.main_history;
+        Some(on.branch.name)
+    }
+
+    /// Records the project as the head of the branch and writes its operations (the start was written when it was made).
+    fn write_branch(&mut self) {
+        let (Some(on), Some(prj)) = (&mut self.branch, &self.project) else { return };
+        on.branch.record(prj);
+        let files = on.branch.to_files();
+        let ops = &files[openecraft_core::branch::OPS_FILE];
+        if let Err(e) = std::fs::write(on.dir.join(openecraft_core::branch::OPS_FILE), ops) {
+            self.warnings.push(e.to_string());
+        }
+    }
+
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         if self.dry_run {
             return Err(tr("A dry run writes no project").into());
+        }
+        if let Some(on) = &self.branch {
+            return Err(tr_fmt!("The branch {} is saved by itself; switch back to the project to save it", on.branch.name));
         }
         self.forget_parts_index();
         // Devices placed in any way get their hidden id in the file: on a copy, which becomes the project once it is
@@ -574,6 +622,10 @@ impl Session {
     /// the last write go into the folder. A failed write leaves the project unsaved,
     /// so that `write_back` tries again with a full save and reports the error.
     fn write_folder(&mut self) {
+        if self.branch.is_some() {
+            self.write_branch();
+            return;
+        }
         if self.dry_run || self.hold_writes {
             return;
         }

@@ -637,7 +637,7 @@ fn a_new_project_writes_no_database() {
     assert!(all.contains(&"project.json".to_string()) && all.iter().any(|f| f.starts_with("pages/")) && all.iter().any(|f| f.starts_with("data/")));
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
     let ignored: Vec<&str> = ignore.lines().filter(|l| !l.starts_with('#')).collect();
-    for entry in ["/journal/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
+    for entry in ["/journal/", "/branches/", "/.cache/", "/.session/", "/.save/", ".lock", "/output/", "/backup.oecz", "*.tmp"] {
         assert!(ignored.contains(&entry), "{entry} is ignored");
     }
     assert!(ignored.iter().all(|l| !l.contains("history")), "history/ is committed");
