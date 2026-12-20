@@ -535,7 +535,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("text_sizes", &["forms", "model", "options", "settings", "symbols", "text_height"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "points", "properties", "units"]),
-    ("props", &["draw", "frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
+    ("props", &["draw", "frame", "geom", "model", "properties", "references", "symbols", "symlib", "text", "uuid"]),
     // 5 feature logic and page editing
     ("ops", &["device_boxes", "document", "electrofluid", "engine", "functions", "geom", "graphics", "harness", "letter_codes", "model", "placements", "plc_hw", "properties", "sections", "structure", "symbols", "symlib", "text"]),
     ("letter_codes", &["issue", "model", "ops", "parts", "structure", "symbols"]),
@@ -549,6 +549,8 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("field", &["geom", "issue", "model", "netlist", "panel", "parts", "production", "render", "routing3d", "structure", "svg", "symbols"]),
     // strips, plugs, tables: the potential shown, passed on through poles (`potentials::potential_at`)
     ("strips", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
+    // the bill of parts: the parts of the devices as the bill of materials counts them (roadmap 2.22)
+    ("bill", &["index", "model", "panel", "parts", "strips", "symbols"]),
     ("plugs", &["frame", "model", "netlist", "parts", "potentials", "symbols", "text"]),
     ("pinout", &["geom", "issue", "model", "netlist", "parts", "plugs", "potentials", "render", "structure", "svg", "symbols"]),
     ("harness", &["analysis", "geom", "model", "netlist", "panel", "plugs", "production", "routing3d", "symbols"]),

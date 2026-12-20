@@ -164,7 +164,7 @@ pub const HOLDER: [u8; 3] = [70, 72, 78];
 /// `Bar: Cu 30 x 10 mm`), on insulating holders behind them that reach just across the
 /// outer bars ([`holder_places`]).
 pub fn mesh(prj: &Project, it: &PanelItem) -> Vec<(Tri, Option<[u8; 3]>)> {
-    let section = super::part_by_number(prj, &it.part).and_then(|p| p.tech_value("Bar")).map(numbers).unwrap_or_default();
+    let section = super::part_by_number(prj, &it.part).and_then(|p| p.tech_value("Bar").map(numbers)).unwrap_or_default();
     let (big, small) = match section.as_slice() {
         [a, b, ..] => (a.max(*b), a.min(*b)),
         _ => (30.0, 10.0),
@@ -329,7 +329,7 @@ fn mounting_problems(prj: &Project) -> Vec<Issue> {
             let centres: Vec<f32> = crate::production::bar_centres(&prj.parts, &bar.part, across).into_iter().map(|c| b0 + c).collect();
             let pitch = (centres.len() > 1).then(|| centres.windows(2).map(|w| w[1] - w[0]).fold(f32::MAX, f32::min));
             for d in mounted_on(prj, &e.items, bar) {
-                let Some(size) = super::part_by_number(prj, &d.part).and_then(system_size) else { continue };
+                let Some(size) = super::part_by_number(prj, &d.part).and_then(|p| system_size(&p)) else { continue };
                 let target = prj.pages.iter().enumerate().find_map(|(pi, pg)| pg.symbols.iter().find(|s| s.tag == d.tag).map(|s| (pi, s.id)));
                 if let Some(pitch) = pitch.filter(|p| (p - size).abs() > 1.0) {
                     v.push(crate::issue!(

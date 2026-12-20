@@ -87,7 +87,7 @@ reconnected to another pin.
    nets is F06.5 (open question 1).
 7. **Value precedence**, strongest first: definition point, legacy wire field (until PR 4 removes the writers),
    cable definition line, connection class, potential, project setting. This prepends the point to
-   `potentials::props_at`. With several points on one connection the point nearer the source end `a` wins, the
+   `potentials::net_values`. With several points on one connection the point nearer the source end `a` wins, the
    lowest point ID on an untraced net, and `conflicting_definition_points` reports it.
 8. **One read funnel, proven equal before it flips.** All readers go through one function (`conndef::effective`,
    PR 3) that first still returns the wire value. An equality test over the demo and every `sample::EXAMPLES`
@@ -154,7 +154,7 @@ Total size L, as on the roadmap. PRs 1 to 3 meet the done-when; PRs 4 and 5 meet
 - `conndef::values_of(connection)` with the source of each value (decision 7) and `definition_points_of`, using an
   index of points by `(page, line)` built once per query run, not per wire.
 - `conndef::effective(...)` is the single read funnel (decision 8). `wirenum::number_of`, the value fill in
-  `connections()` (`netlist.rs:649-652` and `props_at`), the Connections table display, the properties panel display
+  `connections()` (`netlist.rs`, which reads `potentials::net_values`), the Connections table display, the properties panel display
   and the render label (`render.rs:1220-1240`) call it.
 - First commit: the funnel returns the wire value, and the equality test over every sample passes. Second commit:
   the funnel turns point-first. `insert_into_wires` stops clearing the kept piece's number when a point is bound.

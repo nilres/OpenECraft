@@ -1,6 +1,6 @@
+# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál {}
   (built-in)	  (vestavěné)
-# English<TAB>Čeština – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(jako místnost)
 (choose a part)	(vyberte artikl)
 (choose)	(vyberte)
@@ -162,6 +162,7 @@ Add task area	Přidat oblast zrakového úkolu
 Add the facing cutout in {}	Přidat protilehlý výřez v {}
 Add the missing ones	Přidat chybějící
 Add to device	Přidat k přístroji
+Add to the device's parts	Přidat k artiklům přístroje
 Add to the pre-planning	Převzít do předběžného návrhu
 Add user	Přidat uživatele
 Add view	Přidat pohled
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Soubory jiných systémů (CS
 Fill	Vyplnit
 Filled	Vyplněné
 Filled arrow	Vyplněná šipka
-Filter connections…	Filtrovat spojení…
 Filter…	Filtr…
 Find	Najít
 Find a command	Najít příkaz
@@ -2104,6 +2104,7 @@ Picture of	Obrázek z
 Pie of a circle: centre, start point and end point	Kruhová výseč: střed, počáteční bod a koncový bod
 Pin to the top of the list	Připnout na začátek seznamu
 Pin-out	Zapojení pinů
+Pinned at the project's revision	Připnuto k revizi projektu
 Pipe run	Potrubní trasa
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Potrubní trasa na stěně, stropu nebo podlaze místnosti, podél které se vedou hadice, trubky a potrubí: klikněte na rohy, poklikáním nebo Enter ukončíte
 Pipe run {} mm – double-click or Enter to finish	Potrubní trasa {} mm – poklikáním nebo Enter ukončíte
@@ -2373,8 +2374,10 @@ Reopen last project	Znovu otevřít poslední projekt
 Repair {} findings	Opravit nálezy ({})
 Replace	Nahradit
 Replace all	Nahradit vše
+Replace part…	Nahradit artikl…
 Replace text	Nahradit text
 Replace with	Nahradit čím
+Replace {}	Nahradit {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Nahrazeno verzí z projektového serveru: {}. Vaše verze zůstává v podokně Projektový server.
 Replaced when the configurator generates again; switch off to keep the page	Při dalším generování se nahradí; vypněte, chcete-li stránku zachovat
 Replaced while you held no lock	Nahrazeno, když jste nedrželi zámek
@@ -2601,6 +2604,7 @@ Select a file to import it	Vyberte soubor, který chcete importovat
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vyberte definici funkce. Projektové definice (tučně) lze měnit a ukládají se do knihoven vlastností.
 Select a macro.	Vyberte makro.
 Select a part. Double click adds it to the device.	Vyberte artikl. Poklikáním jej přidáte k přístroji.
+Select a part. Double click puts it in place of {}.	Vyberte artikl. Poklikáním jej dáte na místo {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vyberte schéma umístění. Schéma umísťuje vlastnosti vedle symbolů; symboly, které ho používají, se při jeho změně aktualizují.
 Select a project in the list	Vyberte projekt v seznamu
 Select a report block.	Vyberte blok výkazů.
@@ -3089,6 +3093,7 @@ The project has no reference drawings	Projekt nemá žádné referenční výkre
 The project has no rooms	Projekt nemá žádné místnosti
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení či vodičů jsou až do další kontroly projektu skryty zprávy, které ukazují na místo.
+The project keeps its revision of this item: unpin it to take the source's	Projekt si ponechává svou revizi této položky: odepněte ji, chcete-li převzít revizi zdroje
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projekt z poslední relace se nepodařilo načíst ze souborového systému prohlížeče. Zůstává tam a zobrazí se znovu při příštím spuštění, které jej dokáže načíst; co do té doby nakreslíte, si stáhněte.
 The project of the last session is now kept in the browser's file system.	Projekt z poslední relace je nyní uložen v souborovém systému prohlížeče.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví

@@ -32,7 +32,7 @@ fn individually_placed_terminals_use_their_own_parts_and_never_expand_the_strip(
     let whole=item(&prj,"-X1");
     let terminals=openecraft_core::strips::terminals(&prj,"-X1");
     let source=prj.pages[terminals[0].page].symbols[terminals[0].sym].clone();
-    let mut part=openecraft_core::panel::part_by_number(&prj,&whole.part).unwrap().clone();
+    let mut part=openecraft_core::panel::part_by_number(&prj,&whole.part).unwrap().into_owned();
     part.number="INDIVIDUAL".into();part.width=8.;part.height=50.;part.depth=30.;
     part.connection_points=vec![ConnectionPoint {pin:"1".into(),pos:[4.,7.,20.],exit:Exit::Up, ..Default::default()}];
     prj.parts.push(part);
@@ -57,7 +57,7 @@ fn individually_placed_terminals_use_their_own_parts_and_never_expand_the_strip(
 
 #[test]
 fn unnumbered_single_parts_generate_points_in_their_explicit_footprint() {
-    let mut prj=demo_project();let mut part=openecraft_core::panel::part_by_number(&prj,&item(&prj,"-X1").part).unwrap().clone();
+    let mut prj=demo_project();let mut part=openecraft_core::panel::part_by_number(&prj,&item(&prj,"-X1").part).unwrap().into_owned();
     part.number="UNSIZED".into();part.width=0.;part.height=0.;part.depth=0.;part.connection_points.clear();prj.parts.push(part);
     let it=PanelItem {id:10000,tag:"-X1".into(),part:"UNSIZED".into(),single_part:true,x:100.,y:200.,w:8.,h:50.,d:30.,..Default::default()};
     let points=device_points(&prj,&it);assert_eq!(points.len(),2);
@@ -75,8 +75,8 @@ fn single_part_device_views_resolve_by_selected_article_and_reject_ambiguity() {
     let mut second=first.clone();second.id=prj.new_id();second.x+=100.;
     prj.layout.enclosures[ei].items.extend([first,second.clone()]);
     assert!(openecraft_core::panel::locate_symbol(&prj,&symbol).is_none());
-    let mut part=openecraft_core::panel::part_by_number(&prj,&base.part).unwrap().clone();part.number="SECOND.PART".into();prj.parts.push(part);
-    prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"SECOND.PART".into(),count:1, total:false });
+    let mut part=openecraft_core::panel::part_by_number(&prj,&base.part).unwrap().into_owned();part.number="SECOND.PART".into();prj.parts.push(part);
+    prj.devices.get_mut("-K1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"SECOND.PART".into(),count:1, total:false, ..Default::default() });
     prj.layout.enclosures[ei].items.last_mut().unwrap().part="SECOND.PART".into();
     symbol.values.insert("function.part_number".into(),"SECOND.PART".into());
     assert_eq!(openecraft_core::panel::locate_symbol(&prj,&symbol).unwrap().1.id,second.id);

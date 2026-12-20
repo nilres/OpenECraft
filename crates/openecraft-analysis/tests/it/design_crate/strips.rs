@@ -11,9 +11,9 @@ use openecraft_core::symbols::Func;
 fn terminal_layout_uses_each_functions_explicitly_selected_part() {
     let mut prj=openecraft_core::sample::demo_project();
     let terms=terminals(&prj,"-X1");let term=&terms[0];
-    let mut part=terminal_part(&prj,"-X1",false).unwrap().clone();
+    let mut part=terminal_part(&prj,"-X1",false).unwrap().into_owned();
     part.number="CUSTOM.TERMINAL".into();part.width=12.;prj.parts.push(part);
-    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"CUSTOM.TERMINAL".into(),count:1, total:false });
+    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"CUSTOM.TERMINAL".into(),count:1, total:false, ..Default::default() });
     prj.pages[term.page].symbols[term.sym].values.insert("function.part_number".into(),"CUSTOM.TERMINAL".into());
     let layout=strip_layout(&prj,"-X1");
     let chosen=layout.iter().find(|e|e.kind==ElementKind::Terminal(term.label.clone())).unwrap();
@@ -65,6 +65,24 @@ fn jumpers_join_potentials() {
     let open = Netlist::build(&prj, false);
     let id = |l: &str| prj.pages.iter().flat_map(|p| &p.symbols).find(|s| s.tag == "-X1" && s.label == l).unwrap().id;
     assert_ne!(open.pin_net[&(id("1"), 0)], open.pin_net[&(id("2"), 0)]);
+}
+
+#[test]
+fn a_terminal_variant_takes_the_functions_and_width_of_its_base() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut base = terminal_part(&prj, "-X1", false).unwrap().into_owned();
+    base.number = "TB.BASE".into();
+    base.width = 7.5;
+    let variant = openecraft_core::parts::Part { number: "TB.VARIANT".into(), variant_of: "TB.BASE".into(), description: "Blue".into(), ..Default::default() };
+    prj.parts.extend([base, variant]);
+    for r in &mut prj.devices.get_mut("-X1").unwrap().parts {
+        if r.number == "GEN.TB-2.5" {
+            r.number = "TB.VARIANT".into();
+        }
+    }
+    assert_eq!(terminal_part(&prj, "-X1", false).unwrap().number, "TB.VARIANT");
+    let own: Vec<f32> = strip_layout(&prj, "-X1").iter().filter(|e| e.part == "TB.VARIANT").map(|e| e.width).collect();
+    assert!(!own.is_empty() && own.iter().all(|w| *w == 7.5), "{own:?}");
 }
 
 #[test]
@@ -1088,7 +1106,7 @@ fn a_terminal_strip_weighs_each_terminal_and_its_end_pieces() {
     // One kg more on a part of the strip: the strip weighs that much more as often as it uses the part.
     let heavier = |prj: &Project, number: &str| {
         let mut p = prj.clone();
-        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().clone();
+        let mut part = openecraft_core::panel::part_by_number(prj, number).unwrap().into_owned();
         part.weight += 1.0;
         p.parts.retain(|x| x.number != number);
         p.parts.push(part);

@@ -926,9 +926,15 @@ pub fn item_of_file(rel: &str, content: &[u8]) -> Option<Item> {
 /// would hold them. The entries whose key is empty, repeated or gives the file name of another
 /// entry are not listed but named in [`Items::skipped`].
 pub fn items(prj: &Project) -> Result<Items, String> {
+    items_of(&files(prj)?)
+}
+
+/// The files a project folder writes for the library kinds of the project: its library files
+/// ([`extract`]) and the records that keep entries in them.
+pub fn files(prj: &Project) -> Result<Files, String> {
     let mut files = crate::storage::split_only(prj, &record_fields())?;
     extract(&mut files)?;
-    items_of(&files)
+    Ok(files)
 }
 
 /// The names of the library kinds.
@@ -1081,7 +1087,15 @@ fn take_kind(out: &mut Project, from: &Project, kind: &str) {
         "report_form" => out.forms.reports = from.forms.reports.clone(),
         "rule_set" => out.electrical.rule_sets = from.electrical.rule_sets.clone(),
         "plot_style_table" => out.plot_table = from.plot_table.clone(),
-        "dictionary" => out.languages.dictionary = from.languages.dictionary.clone(),
+        "dictionary" => {
+            // A machine-made mark stays only with a translation the library left as it was.
+            let before = std::mem::replace(&mut out.languages.dictionary, from.languages.dictionary.clone());
+            let (dict, machine) = (&out.languages.dictionary, &mut out.languages.machine);
+            machine.retain(|line, langs| {
+                langs.retain(|l| before.get(line).and_then(|t| t.get(l)) == dict.get(line).and_then(|t| t.get(l)));
+                !langs.is_empty()
+            });
+        }
         "labeling_scheme" => out.marking.schemes = from.marking.schemes.clone(),
         "page_type" => out.page_types = from.page_types.clone(),
         "report_definition" => out.forms.report_defs = from.forms.report_defs.clone(),

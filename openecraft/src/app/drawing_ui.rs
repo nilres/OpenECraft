@@ -9,7 +9,7 @@ use openecraft_core::model::*;
 use openecraft_core::netlist::{junctions, pin_designation, PinRef};
 use openecraft_core::render;
 use openecraft_core::engine::Object;
-use openecraft_core::{cabledef, conndef, properties, props, references, structure, wirenum};
+use openecraft_core::{cabledef, conndef, properties, props, references, structure};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::drawing_ui::*;
 mod steps;
@@ -733,7 +733,7 @@ impl App {
         let mut reset = false;
         let mut turned = syms.iter().all(|&i| page.symbols[i].text_along);
         let mut turn = false;
-        let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(&page.symbols[i])).collect();
+        let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(&self.session.prj, &page.symbols[i])).collect();
         let one_direction = directions.iter().all(|d| *d == directions[0]);
         let mut direction = None;
         let can = self.plugins.command("place_interruption_texts").is_some();
@@ -809,7 +809,9 @@ impl App {
         let s = &self.session.prj.pages[pi].symbols[si];
         let values: Vec<String> = s.props.iter().map(|pp| props::text(&self.session.prj, pi, s, pp)).collect();
         let titles: Vec<String> = s.props.iter().map(|pp| properties::def(&self.session.prj, &pp.key).map(|d| d.title_of(&pp.key)).unwrap_or_else(|| pp.key.clone())).collect();
-        let schemes: Vec<(String, String)> = props::all_schemes(&self.session.prj).map(|x| (x.name.clone(), x.title())).collect();
+        let schemes = props::choices(&self.session.prj);
+        // A symbol of an older file names its scheme: the ID it resolves to picks the row.
+        let current = props::id_of(&self.session.prj, &s.scheme).unwrap_or_else(|| s.scheme.clone());
         let classes = properties::Object::Function(s.id).classes(&self.session.prj);
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
@@ -821,7 +823,7 @@ impl App {
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
-        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.values.contains_key(openecraft_core::references::DISPLAY_PROPERTY);
+        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
         let before = s.clone();
         let mut drawn = before.clone();
         let (mut steps, mut click) = (Vec::new(), None);
@@ -844,13 +846,9 @@ impl App {
             }
             if !s.tag.is_empty() {
                 use openecraft_core::references::DISPLAY_PROPERTY;
-                let own = s.values.get(DISPLAY_PROPERTY).cloned().unwrap_or_default();
+                let own = s.own(&self.session.prj, DISPLAY_PROPERTY).map(|v| v.into_owned()).unwrap_or_default();
                 if let Some(value) = super::xref_ui::display_row(ui, "symxref", &own, tr("As set for the device")) {
-                    if value.is_empty() {
-                        s.values.remove(DISPLAY_PROPERTY);
-                    } else {
-                        s.values.insert(DISPLAY_PROPERTY.into(), value);
-                    }
+                    steps.push(Step::SymbolValue(s.id, DISPLAY_PROPERTY.into(), value));
                 }
             }
             // A single connection point is placed freely (device connection points).
@@ -902,7 +900,7 @@ impl App {
                 props::add(&symbols, s, &k);
                 click = Some("add_placed_property");
             }
-            let (apply_scheme, save_scheme) = scheme_row(ui, &self.plugins, s, &schemes);
+            let (apply_scheme, save_scheme) = scheme_row(ui, &self.plugins, s, &current, &schemes);
             let make_default = default_button(ui, &self.plugins, s);
             let mut drop_scheme = None;
             if !unused.is_empty() {
@@ -1106,60 +1104,15 @@ impl App {
     }
 
     pub(super) fn connections_tab(&mut self, ui: &mut egui::Ui) {
-        openecraft_ui::ui_kit::toolbar(ui, |ui| {
-            let w = ui.available_width().max(80.0);
-            ui.add(egui::TextEdit::singleline(&mut self.connection_filter).hint_text(tr("Filter connections…")).desired_width(w));
-        });
-        let f = self.connection_filter.to_lowercase();
-        // Number, connected points, first wire and all wires (page, id).
-        type Row = (String, String, (usize, u64), Vec<(usize, u64)>);
-        let mut rows: Vec<Row> = Vec::new();
-        let points = openecraft_core::conndef::Index::all(&self.session.prj);
-        for net in wirenum::units(&self.session.prj, &self.session.analysis.open).iter().filter(|n| !n.wires.is_empty()) {
-            let number = wirenum::number_in(&self.session.prj, &points, net);
-            let mut pins: Vec<String> = net.pins.iter().map(|p| pin_designation(&self.session.prj, *p)).collect();
-            pins.sort_by(|a, b| natural_cmp(a, b));
-            pins.dedup();
-            let text = pins.join(" – ");
-            if !f.is_empty() && !number.to_lowercase().contains(&f) && !text.to_lowercase().contains(&f) && !net.name.to_lowercase().contains(&f) {
-                continue;
-            }
-            rows.push((number, text, net.wires[0], net.wires.clone()));
-        }
-        rows.sort_by(|a, b| natural_cmp(&a.0, &b.0).then_with(|| natural_cmp(&a.1, &b.1)));
-        ui.weak(tr_fmt!("{} connections", rows.len()));
-        let mut jump = None;
-        let mut select: Option<Vec<(usize, u64)>> = None;
-        let mut define: Option<(usize, u64)> = None;
-        let row_h = ui.spacing().interact_size.y.max(20.0);
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show_rows(ui, row_h, rows.len(), |ui, range| {
-            for (number, text, first, wires) in &rows[range] {
-                let title = if number.is_empty() { format!("–  {text}") } else { format!("{number}  {text}") };
-                let r = ui.add(egui::Button::selectable(false, RichText::new(title).monospace()).truncate());
-                if r.clicked() {
-                    jump = Some(*first);
-                }
-                r.context_menu(|ui| {
-                    if ui.button(tr("Show")).clicked() {
-                        jump = Some(*first);
-                    }
-                    if ui.button(tr("Select wires on this page")).clicked() {
-                        select = Some(wires.clone());
-                    }
-                    let can = self.plugins.command("add_connection_definition").is_some();
-                    if ui.add_enabled(can, egui::Button::new(tr("Place connection definition point"))).on_hover_text(tr("In the middle of the first wire")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
-                        define = Some(*first);
-                    }
-                });
-            }
-        });
-        if let Some((pg, id)) = jump {
+        let can = self.plugins.command("add_connection_definition").is_some();
+        let out = self.connections_pane.ui(ui, &self.session, can);
+        if let Some((pg, id)) = out.jump {
             self.goto(pg, id);
         }
-        if let Some(wires) = select {
+        if let Some(wires) = out.select {
             self.editor.selection = wires.iter().filter(|w| w.0 == self.session.page).map(|w| w.1).collect();
         }
-        if let Some((pg, wid)) = define {
+        if let Some((pg, wid)) = out.define {
             let ctx = ui.ctx().clone();
             if let Some(Done::Id(id)) = self.drawing_steps(&ctx, vec![Step::NewConnDef(pg, wid)]).pop() {
                 self.goto(pg, id);
@@ -1167,116 +1120,30 @@ impl App {
         }
     }
 
-    pub(super) fn cables_tab(&mut self, ui: &mut egui::Ui) {
+    pub(super) fn cables_tab(&mut self, ui: &mut egui::Ui, idx: &openecraft_core::index::Index) {
         let structure = structure::page_structure(&self.session.prj.pages[self.session.page]);
-        let mut new_cable = false;
-        let can_add = self.plugins.command("add_cable").is_some();
-        openecraft_ui::ui_kit::toolbar(ui, |ui| {
-            ui.horizontal_wrapped(|ui| {
-                if ui.add_enabled_ui(can_add, |ui| icons::text_button(ui, Icon::Plus, tr("New cable"))).inner.on_hover_text(tr("In the structure of the current page")).on_disabled_hover_text(tr("The plugin of this command is switched off")).clicked() {
-                    new_cable = true;
-                }
-                if ui.button(tr("Cables…")).clicked() {
-                    self.show_cables = true;
-                }
-            });
-        });
-        // Cores in use: cable -> (core, page, wire id)
-        let mut cores: std::collections::HashMap<&str, Vec<(String, usize, u64)>> = Default::default();
-        for (pi, pg) in self.session.prj.pages.iter().enumerate() {
-            for w in pg.wires.iter().filter(|w| !w.cable.is_empty()) {
-                cores.entry(w.cable.as_str()).or_default().push((w.core.clone(), pi, w.id));
-            }
+        let target = self.editor.cable_target.clone();
+        let can = openecraft_panes::app::cables_pane::CablesCan { add: self.plugins.command("add_cable").is_some(), rename: self.can_rename_cable(), target: &target };
+        let out = self.cables_pane.ui(ui, &self.session, idx, &can);
+        if out.show_cables {
+            self.show_cables = true;
         }
-        let defs: Vec<(String, usize, u64)> = self
-            .session.prj
-            .pages
-            .iter()
-            .enumerate()
-            .flat_map(|(pi, pg)| pg.cable_defs.iter().map(move |c| (c.cable.clone(), pi, c.id)))
-            .collect();
-        let mut jump = None;
-        let mut draw = None;
-        let mut rename = None;
-        let can_rename = self.can_rename_cable();
-        let mut moved: Option<(String, usize, bool)> = None;
-        egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            for c in &self.session.prj.cables {
-                let used = cores.get(c.tag.as_str()).cloned().unwrap_or_default();
-                let total = c.core_list().len();
-                let head = format!("{}   {}/{}  {}", c.tag, used.len(), total, c.cable_type);
-                let target = self.editor.cable_target == c.tag;
-                let header = openecraft_ui::tree::node(ui, egui::CollapsingHeader::new(RichText::new(head).monospace().strong()), ("cable", &c.tag), |ui| {
-                    if ui.selectable_label(target, tr("Draw cable definition")).on_hover_text(tr("Draw a line across the wires that are cores of this cable")).clicked() {
-                        draw = Some(c.tag.clone());
-                    }
-                    let pages = &self.session.prj.pages;
-                    let mut link = |ui: &mut egui::Ui, (core, pi, wid): &(String, usize, u64)| {
-                        if ui.link(tr_fmt!("{}  ›  page {}", core, structure::page_full_name(&pages[*pi]))).clicked() {
-                            jump = Some((*pi, *wid));
-                        }
-                    };
-                    // The cores in their order, which the next wires take; each with its wires.
-                    let list = c.core_list();
-                    let rows = core_wires(&list, &used);
-                    for (i, core) in list.iter().enumerate() {
-                        ui.horizontal_wrapped(|ui| {
-                            if ui.add_enabled_ui(ops::core_step(&list, i, true).is_some(), |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                                moved = Some((c.tag.clone(), i, true));
-                            }
-                            if ui.add_enabled_ui(ops::core_step(&list, i, false).is_some(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                                moved = Some((c.tag.clone(), i, false));
-                            }
-                            if !used.iter().any(|u| &u.0 == core) {
-                                ui.weak(tr_fmt!("{}  (free)", core));
-                            } else if rows[i].is_empty() {
-                                // A designation the cable has again: its wires are listed at the first one.
-                                ui.weak(core.as_str());
-                            }
-                            rows[i].iter().for_each(|w| link(ui, w));
-                        });
-                    }
-                    // Wires with a core the cable does not have come after them.
-                    let mut other: Vec<_> = used.iter().filter(|u| !list.contains(&u.0)).collect();
-                    other.sort_by(|a, b| natural_cmp(&a.0, &b.0));
-                    other.into_iter().for_each(|w| link(ui, w));
-                    for (_, pi, id) in defs.iter().filter(|d| d.0 == c.tag) {
-                        let page = structure::page_full_name(&self.session.prj.pages[*pi]);
-                        if ui.link(tr_fmt!("Cable definition on page {}", page)).clicked() {
-                            jump = Some((*pi, *id));
-                        }
-                    }
-                });
-                header.header_response.context_menu(|ui| {
-                    if ui.add_enabled(can_rename, egui::Button::new(tr("Rename cable…"))).clicked() {
-                        rename = Some(c.id);
-                        ui.close();
-                    }
-                    if ui.button(tr("Draw cable definition")).clicked() {
-                        draw = Some(c.tag.clone());
-                    }
-                });
-            }
-            if self.session.prj.cables.is_empty() {
-                ui.weak(tr("No cables yet. Draw a cable definition across wires or add a cable."));
-            }
-        });
-        if new_cable {
+        if out.new_cable {
             let ctx = ui.ctx().clone();
             if let Some(Done::Tag(tag)) = self.drawing_steps(&ctx, vec![Step::NewCable(structure)]).pop() {
                 self.editor.cable_target = tag;
             }
         }
-        if let Some(tag) = draw {
+        if let Some(tag) = out.draw {
             self.editor.cable_target = tag;
             self.editor.set_tool(Tool::CableDef);
         }
-        if let Some(id) = rename { self.open_cable_rename(id); }
-        let step = moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
+        if let Some(id) = out.rename { self.open_cable_rename(id); }
+        let step = out.moved.and_then(|(tag, i, up)| Some((ops::core_step(&self.session.prj.cable(&tag)?.core_list(), i, up)?, tag)));
         if let Some(((core, before), cable)) = step {
             self.named_step(&ui.ctx().clone(), "move_cable_core", super::plugins_ui::move_args(serde_json::json!({ "cable": cable, "core": core }), before));
         }
-        if let Some((pg, id)) = jump {
+        if let Some((pg, id)) = out.jump {
             self.goto(pg, id);
         }
     }
@@ -1356,19 +1223,19 @@ fn command_hint(r: egui::Response, available: bool) -> egui::Response {
     if available { r } else { r.on_disabled_hover_text(tr("The plugin of this command is switched off")) }
 }
 
-/// The row of the scheme of a symbol: the scheme picked to be placed again at it, and the name typed to save the
+/// The row of the scheme of a symbol (`current`: the ID of its scheme): the scheme picked (by ID) to be placed again at it, and the name typed to save the
 /// properties placed at it under.
-fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst, schemes: &[(String, String)]) -> (Option<String>, Option<String>) {
+fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst, current: &str, schemes: &[(String, String)]) -> (Option<String>, Option<String>) {
     let can = |name: &str| plugins.command(name).is_some();
     let (can_apply, can_save) = (can("apply_property_scheme"), can("save_property_scheme"));
     let (mut apply, mut save) = (None, None);
     ui.horizontal(|ui| {
         ui.label(tr("Scheme"));
-        let shown = schemes.iter().find(|x| x.0 == s.scheme).map(|x| x.1.clone()).unwrap_or_else(|| tr("(none)").into());
+        let shown = schemes.iter().find(|x| x.0 == current).map(|x| x.1.clone()).unwrap_or_else(|| tr("(none)").into());
         ui.add_enabled_ui(can_apply, |ui| {
             egui::ComboBox::from_id_salt("ppscheme").selected_text(shown).show_ui(ui, |ui| {
                 for (name, title) in schemes {
-                    if ui.selectable_label(*name == s.scheme, title).clicked() {
+                    if ui.selectable_label(*name == current, title).clicked() {
                         apply = Some(name.clone());
                     }
                 }
@@ -1432,15 +1299,6 @@ fn layer_commands(names: &[String], rename: Option<(String, String)>, remove: Op
         out.push(("remove_layer", serde_json::json!({ "layer": name })));
     }
     out
-}
-
-/// The wires (core, page, wire id) the cable navigator lists at each core of `list`: a
-/// designation the cable has more than once lists its wires at its first core only.
-fn core_wires<'a>(list: &[String], used: &'a [(String, usize, u64)]) -> Vec<Vec<&'a (String, usize, u64)>> {
-    list.iter()
-        .enumerate()
-        .map(|(i, core)| if list[..i].contains(core) { Vec::new() } else { used.iter().filter(|u| u.0 == *core).collect() })
-        .collect()
 }
 
 /// The row that closes a spline (a polygon) or opens it (a polyline); a closed curve

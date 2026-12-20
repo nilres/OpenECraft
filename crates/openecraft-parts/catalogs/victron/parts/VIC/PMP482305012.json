@@ -1,0 +1,113 @@
+{
+  "id": "c8e22d202c8feeee9e7995129d8cfe7e",
+  "name": "VIC.PMP482305012",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "VIC.PMP482305012",
+  "item": {
+    "number": "VIC.PMP482305012",
+    "type_number": "MultiPlus-II 48/3000/35-32",
+    "order_number": "PMP482305012",
+    "manufacturer": "Victron Energy",
+    "supplier": "",
+    "description": "Inverter / charger MultiPlus-II 48/3000/35-32, 230 V, with 32 A transfer switch",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Power supplies, transformers",
+    "subgroup": "Inverter / charger",
+    "identifier": "T",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "48 V DC / 230 V AC",
+    "current": "35 A charge, 32 A transfer",
+    "power": "3000 VA",
+    "tech_data": "Continuous output power at 25 °C: 2400 W\nPeak power: 5500 W\nBattery voltage range: 38 - 66 V DC\nEfficiency: 95 %\nProtection: IP21\nCommunication: VE.Bus",
+    "certificates": "",
+    "datasheet": "",
+    "width": 275,
+    "height": 506,
+    "depth": 147,
+    "weight": 19,
+    "mounting": "Wall mounting",
+    "mounting_data": {
+      "clearance_top": 100,
+      "clearance_bottom": 100,
+      "power_loss": 150,
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "PowerSupply",
+        "pins": "ACin-L ACin-N DC+ DC-",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "ACout1-L ACout1-N ACout2-L ACout2-N",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "VE.Bus1 VE.Bus2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "connection_points": [
+      {
+        "pin": "DC-",
+        "pos": [23.6, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "DC+",
+        "pos": [48.9, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "VE.Bus1",
+        "pos": [74.2, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "VE.Bus2",
+        "pos": [99.5, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACin-L",
+        "pos": [124.8, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACin-N",
+        "pos": [150.2, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACout1-L",
+        "pos": [175.5, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACout1-N",
+        "pos": [200.8, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACout2-L",
+        "pos": [226, 506, 73.5],
+        "exit": "Down"
+      },
+      {
+        "pin": "ACout2-N",
+        "pos": [251.3, 506, 73.5],
+        "exit": "Down"
+      }
+    ]
+  }
+}

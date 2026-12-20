@@ -169,7 +169,6 @@ Name of the workspace	Työtilan nimi
 Names of the workspaces, separated by commas (default: all)	Työtilojen nimet pilkuilla erotettuina (oletus: kaikki)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Uudet tilit odottavat järjestelmänvalvojan hyväksyntää (true) tai kirjautuvat heti (false)
 New file name (save as)	Uusi tiedostonimi (tallenna nimellä)
-New part number	Uusi osanumero
 No grant of {} found	Kohteelle {} ei löytynyt myöntöä
 No importer named {} (importers: {})	Ei tuojaa nimeltä {} (tuojat: {})
 No importer reads {} (importers: {})	Mikään tuoja ei lue kohdetta {} (tuojat: {})

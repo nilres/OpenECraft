@@ -285,10 +285,13 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
         let file = dir.join(format!("old{from}.oec"));
         std::fs::write(&file, old.to_string()).unwrap();
         let c = run(&mut s, "convert_project", json!({ "path": file.display().to_string() })).unwrap();
-        assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(from as u64), Some(u64::from(openecraft_core::model::FORMAT))));
+        // A fixture with part references goes to the newest format, which keeps their ids (roadmap 2.22).
+        let to = Project::from_json(text).unwrap().file_format();
+        assert_eq!((c["from"].as_u64(), &c["to"]), (Some(from as u64), &to.shown()));
         assert!(!c["steps"].as_array().unwrap().is_empty(), "format {from}");
         let written: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
-        assert_eq!(written["format"], openecraft_core::model::FORMAT);
+        // The file holds the number (`20261220`), the answer the shown form.
+        assert_eq!(written["format"], to.number());
         assert_eq!(written["x_future"], old["x_future"], "format {from}");
         assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
     }

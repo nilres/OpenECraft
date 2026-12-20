@@ -1,0 +1,52 @@
+{
+  "id": "7c70195a3b40825531a92ec03108f9ca",
+  "name": "HAG.HNW401DR",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HNW401DR",
+  "item": {
+    "number": "HAG.HNW401DR",
+    "type_number": "HNW401DR",
+    "order_number": "HNW401DR",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Circuit breaker h3+ P630, thermal-magnetic trip unit, 4P, 400 A, 40 kA",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "400 A",
+    "power": "",
+    "tech_data": "Frame: h3+ P630\nTrip unit: TM\nBreaking capacity: 40 kA\nPoles: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 185,
+    "height": 275,
+    "depth": 110,
+    "weight": 6.2,
+    "mounting": "Mounting plate",
+    "mounting_data": {
+      "power_loss": 60
+    },
+    "functions": [
+      {
+        "kind": "Breaker4",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "HAG.HXW042H",
+      "HAG.HXA014H",
+      "HAG.HXA021H"
+    ]
+  }
+}

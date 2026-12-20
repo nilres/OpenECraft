@@ -276,7 +276,13 @@ impl Clip {
         for (tag, card) in cards {
             if let Some(station) = project.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
                 if !self.plc_stations.iter().any(|s| s.name == station.name) {
-                    self.plc_stations.push(station.clone());
+                    // The clip names the bus system: its ID means nothing in the project it is pasted into.
+                    let mut station = station.clone();
+                    if station.bus != 0 {
+                        station.network_name = project.plc.bus_name(station.bus).to_string();
+                        station.bus = 0;
+                    }
+                    self.plc_stations.push(station);
                 }
             }
             self.plc_cards.entry(tag).or_insert(card);
