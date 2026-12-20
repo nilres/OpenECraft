@@ -226,7 +226,7 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} report references converted to report names", kinds));
         }
     }
-    let mut prj = Project::from_json(text)?;
+    let prj = Project::from_json(text)?;
     if from < 3 {
         // Format 3 gives every device a hidden id; the other
         // objects of older files have ids already.
