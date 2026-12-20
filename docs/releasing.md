@@ -64,6 +64,7 @@ them. The release is drafted only when every job has passed.
 | `build-macos` | | the programs for Apple silicon and Intel (`installer/macos/build.sh programs`), artifact `programs-macos` |
 | `web` | | clippy for WebAssembly, the web editor (also with relative addresses for the website's image, artifact `website-editor`), the parts manager and the website |
 | `windows-installer` | `build-windows` | signs the programs, the setup and the MCP bundle of Windows |
+| `skill` | `build-linux` | the agent skill set: the demo and every example project as a project folder pass `skill/scripts/validate-examples.sh` |
 | `linux-packages` | `build-linux` | tar.gz, deb, rpm, AppImage and the MCP bundle of Linux, in Debian 12 |
 | `flatpak`, `snap` | `build-linux` | the Flatpak and the snap |
 | `macos-dmg` | `build-macos` | the universal apps, signed and notarized, the disk image and the MCP bundle of macOS |

@@ -6,6 +6,7 @@ installer/docker/*.sh text eol=lf
 installer/stores/aur/** text eol=lf
 installer/stores/homebrew/** text eol=lf
 website/*.sh text eol=lf
+skill/scripts/*.sh text eol=lf
 
 # Files of the launch demo as written (docs/launch/ai/demo).
 *.pdf binary
