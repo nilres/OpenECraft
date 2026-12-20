@@ -248,6 +248,14 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   name ends its own) becomes the project of its revision, one saved by hand a checkpoint placed by its date, its
   name made unique. The first save writes no baseline. Older builds refuse a folder of layout 19 by its layout and
   an archive of it by the archive version 14.
+- Eighth slice (folder layout 20): the numbering schemes of the revision index (`revision_marking.index_schemes`,
+  roadmap F19.4: separators and one counter, numeric or through the characters given) are the kind
+  `revision_index_scheme`, keyed by their name, taken out of the revision marking of the index
+  (`revision_marking/index_schemes`), as the revision styles are. The index keeps the scheme the project uses by its
+  library ID (`revision_marking.index_scheme`); none, or an ID no scheme has, is the built-in counting. No earlier
+  version knew them: the first save or commit of a folder of layout 19 only raises its layout, and the mark of the
+  index stays `"library": 2`. Older builds refuse a folder of layout 20 by its layout and an archive of it by the
+  archive version 15.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own

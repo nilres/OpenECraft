@@ -252,3 +252,43 @@ fn checkpoint_keeps_the_project_and_discard_removes_it() {
     assert!(gone.revisions.iter().all(|r| r.state != State::Checkpoint));
     assert_eq!(gone.revisions.last().unwrap().state, State::Released);
 }
+
+#[test]
+fn a_numbering_scheme_of_the_revision_index_is_defined_chosen_and_checks_a_typed_index() {
+    use crate::builtin::step_testing::{setup, step};
+    use openecraft_core::revision;
+    let (p, prj) = setup();
+    let run = |prj: &openecraft_core::model::Project, name: &str, args: serde_json::Value| p.run(p.command(name).unwrap(), &mut prj.clone(), args.as_object().unwrap());
+    let aks = json!([{ "kind": "counter", "characters": "AKS" }]);
+    let defined = step(&p, &prj, "set_revision_index_scheme", json!({ "name": " AKS ", "elements": aks }), true, &[]);
+    assert_eq!(defined.revision_marking.index_schemes[0].name, "AKS");
+    assert_eq!(defined.library_keys().iter().find(|(kind, _)| *kind == "revision_index_scheme").unwrap().1, ["AKS"]);
+    let chosen = step(&p, &defined, "revision_index", json!({ "scheme": "AKS" }), true, &[]);
+    assert_eq!(chosen.revision_index_scheme().unwrap().name, "AKS");
+    let report = run(&chosen, "revision_index", json!({ "count": 5 })).unwrap();
+    assert_eq!(report, json!({ "scheme": "AKS", "schemes": ["AKS"], "next": "A", "preview": ["A", "K", "S", "AA", "AK"] }));
+    let mut released = chosen.clone();
+    revision::create(&mut released, "A", "2026-12-20", "ann", "", false);
+    let checked = run(&released, "revision_index", json!({ "index": "S" })).unwrap();
+    assert_eq!(checked["index"], json!({ "index": "S", "fits": false, "expected": "K" }));
+    assert_eq!(run(&released, "revision_index", json!({ "index": "K" })).unwrap()["index"]["fits"], true);
+    // A changed scheme replaces the one of its name; the choice stays.
+    let numbers = json!([{ "kind": "separator", "text": "R" }, { "kind": "counter", "width": 2 }]);
+    let changed = step(&p, &chosen, "set_revision_index_scheme", json!({ "name": "AKS", "elements": numbers }), true, &[]);
+    assert_eq!(run(&changed, "revision_index", json!({ "count": 2 })).unwrap()["preview"], json!(["R01", "R02"]));
+    // Refused: a scheme without exactly one counter, elements of another shape, an unknown name.
+    for (args, why) in [
+        (json!({ "name": "None", "elements": [{ "kind": "separator", "text": "R" }] }), "no counter"),
+        (json!({ "name": "Odd", "elements": [{ "kind": "roman" }] }), "an unknown element"),
+        (json!({ "name": " " , "elements": aks }), "no name"),
+        (json!({ "name": "Q", "remove": true }), "removing a scheme the project does not have"),
+    ] {
+        assert!(run(&defined, "set_revision_index_scheme", args).is_err(), "{why}");
+    }
+    assert!(run(&defined, "revision_index", json!({ "scheme": "Q" })).is_err());
+    // Removed: the project counts as before.
+    let removed = step(&p, &chosen, "set_revision_index_scheme", json!({ "name": "AKS", "remove": true }), true, &[]);
+    assert!(removed.revision_marking.index_schemes.is_empty() && removed.revision_marking.index_scheme.is_empty());
+    assert_eq!(run(&removed, "revision_index", json!({})).unwrap()["scheme"], "");
+    assert_eq!(step(&p, &chosen, "revision_index", json!({ "scheme": "" }), true, &[]).revision_marking.index_scheme, "");
+}
