@@ -155,11 +155,49 @@ fn user_properties_of_older_files_get_ids_when_converted() {
     let (prj, conv) = convert(old).unwrap();
     assert_eq!(prj.property_db.properties[1].name, "user.b", "an empty name is filled from the key");
     assert!(conv.steps.iter().any(|s| s.contains("2 user properties")), "{:?}", conv.steps);
-    let ids: Vec<u32> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
+    let ids: Vec<u64> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
     assert_eq!(ids, vec![1 << 16, (1 << 16) + 1]);
     let (again, conv) = convert(&prj.to_json()).unwrap();
     assert!(conv.steps.is_empty());
     assert_eq!(again.property_db, prj.property_db);
+}
+
+/// Format 2026.12.20 wrote property ids as numbers, a custom one of client `c` as `(c + 1) << 16`
+/// plus its place; they are read as the same properties and written `"client.counter"` in 2026.12.21.
+#[test]
+fn property_ids_of_format_2026_12_20_are_upgraded() {
+    use crate::model::properties::PropId;
+    use crate::model::{DATED_FORMAT, NEWEST_FORMAT};
+    let old = r#"{ "format": 20261220, "info": { "name": "Old" },
+        "clients": [ { "number": 0, "name": "local" }, { "number": 2, "name": "working copy" } ],
+        "property_db": { "properties": [
+            { "id": 65536, "key": "user.a", "name": "A" },
+            { "id": 196609, "key": "user.b", "name": "B", "format": { "text": "{user.a}", "bindings": [ { "start": 1, "end": 7, "id": 65536 } ] } } ] },
+        "property_rows": [
+            { "object": 0, "prop": 196609, "value": { "text": "b" } },
+            { "object": 0, "prop": 65536, "value": { "text": "a" } },
+            { "object": 0, "prop": 196610, "value": { "text": "kept" } } ] }"#;
+    let (prj, _) = convert(old).unwrap();
+    let (a, b) = (PropId(65536), PropId::make(2, PropId::FIRST_CUSTOM + 1));
+    let ids: Vec<PropId> = prj.property_db.properties.iter().map(|d| d.id).collect();
+    assert_eq!(ids, [a, b]);
+    assert_eq!(prj.property_db.properties[1].format.bindings[0].id, a);
+    assert_eq!(prj.property_rows.get(0, a, 0).map(|v| v.to_text()).as_deref(), Some("a"));
+    assert_eq!(prj.property_rows.get(0, b, 0).map(|v| v.to_text()).as_deref(), Some("b"));
+    assert_eq!(prj.property_rows.len(), 3, "the row of a removed property is kept");
+    // A new property of client 2 comes after the ids of its rows.
+    let mut grown = prj.clone();
+    grown.client = 2;
+    crate::properties::define(&mut grown, crate::properties::PropDef { key: "user.c".into(), name: "C".into(), ..Default::default() }).unwrap();
+    assert_eq!(grown.property_db.properties[2].id.to_string(), "2.65539");
+    assert_eq!(prj.file_format(), NEWEST_FORMAT);
+    let text = prj.to_json();
+    assert!(text.contains(r#""id": "2.65537""#) && text.contains(r#""prop": "0.65536""#) && text.contains(r#""prop": "2.65538""#), "{text}");
+    let (again, conv) = convert(&text).unwrap();
+    assert!(conv.steps.is_empty());
+    assert_eq!((again.property_db, again.property_rows), (prj.property_db, prj.property_rows));
+    // Without property ids a project stays in the format 0.1.7 reads.
+    assert!(crate::sample::demo_project().file_format() <= DATED_FORMAT);
 }
 
 /// One fixture per format version `convert` still reads (see `fixtures/`).

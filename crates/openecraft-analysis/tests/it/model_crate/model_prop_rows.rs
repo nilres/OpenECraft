@@ -60,7 +60,7 @@ fn rows_are_written_as_the_records_of_encode() {
     let mut expected = Vec::new();
     for (i, v) in values.iter().enumerate() {
         let index = (i % 3) as u16;
-        rows.set(7 + i as u64, PropId(65536 + i as u32), index, Some(v.clone()));
+        rows.set(7 + i as u64, PropId(65536 + i as u64), index, Some(v.clone()));
         let mut record = json!({ "object": 7 + i as u64, "prop": 65536 + i as u32, "value": encode(v) });
         if index > 0 {
             record["index"] = json!(index);

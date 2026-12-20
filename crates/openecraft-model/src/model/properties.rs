@@ -199,15 +199,34 @@ pub struct Binding {
     pub id: PropId,
 }
 
-/// Permanent identity of a property definition. 0 = none; 1..[`PropId::FIRST_CUSTOM`]
-/// are the built-in properties (fixed, in the order of `properties::builtin`); a
-/// custom one has the number of the client that defined it in the upper half.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
-#[serde(transparent)]
-pub struct PropId(pub u32);
+/// Permanent identity of a property definition: an object id ([`crate::objectid`]),
+/// written `"client.counter"`. 0 = none; the built-in properties are counters 1 to
+/// [`PropId::FIRST_CUSTOM`] of client 0 (fixed, in the order of `properties::builtin`); a
+/// custom one has the number of the client that defined it and a counter from
+/// [`PropId::FIRST_CUSTOM`] on, the next after the highest of that client.
+///
+/// Files before format 2026.12.21 wrote it as a number (`u32`): the built-in ones as they
+/// are, a custom one as `(client + 1) << 16` plus its place; a number is read that way
+/// ([`PropId::from_legacy`]), so the same old file always gives the same ids.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub struct PropId(pub u64);
 
 impl PropId {
-    pub const FIRST_CUSTOM: u32 = 1 << 16;
+    /// The first counter of a custom property; those below are kept for the built-in ones.
+    pub const FIRST_CUSTOM: u64 = 1 << 16;
+
+    /// The id of the `counter`-th property of `client`.
+    pub fn make(client: u16, counter: u64) -> PropId {
+        PropId(crate::objectid::make(client, counter))
+    }
+
+    /// The id a file before format 2026.12.21 wrote as the number `n`.
+    pub fn from_legacy(n: u32) -> PropId {
+        match n >> 16 {
+            0 => PropId(u64::from(n)),
+            c => PropId::make((c - 1) as u16, Self::FIRST_CUSTOM + u64::from(n & 0xffff)),
+        }
+    }
 
     pub fn is_none(&self) -> bool {
         self.0 == 0
@@ -215,6 +234,68 @@ impl PropId {
 
     pub fn is_builtin(&self) -> bool {
         self.0 != 0 && self.0 < Self::FIRST_CUSTOM
+    }
+
+    /// The client that defined a custom property.
+    pub fn client(&self) -> u16 {
+        crate::objectid::client_of(self.0)
+    }
+
+    pub fn counter(&self) -> u64 {
+        crate::objectid::counter_of(self.0)
+    }
+
+    /// Reads `"client.counter"`, also an id given as its whole number ([`PropId::from_number`]).
+    pub fn parse(text: &str) -> Option<PropId> {
+        let text = text.trim();
+        match text.split_once('.') {
+            Some((client, counter)) => {
+                let counter: u64 = counter.parse().ok()?;
+                (counter <= crate::objectid::COUNTER_MAX).then_some(PropId::make(client.parse().ok()?, counter))
+            }
+            None => text.parse().ok().map(PropId::from_number),
+        }
+    }
+
+    /// An id given as a whole number (the plugin API): one that fits in 32 bits as the
+    /// builds of 0.1.7 numbered it ([`PropId::from_legacy`]; a built-in one and one of
+    /// client 0 keep their number), a larger one as it is.
+    pub fn from_number(n: u64) -> PropId {
+        u32::try_from(n).map_or(PropId(n), PropId::from_legacy)
+    }
+}
+
+impl std::fmt::Display for PropId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}.{}", self.client(), self.counter())
+    }
+}
+
+impl Serialize for PropId {
+    fn serialize<S: serde::Serializer>(&self, s: S) -> Result<S::Ok, S::Error> {
+        s.collect_str(self)
+    }
+}
+
+impl<'de> Deserialize<'de> for PropId {
+    fn deserialize<D: serde::Deserializer<'de>>(d: D) -> Result<PropId, D::Error> {
+        struct Visitor;
+        impl serde::de::Visitor<'_> for Visitor {
+            type Value = PropId;
+            fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                f.write_str("a property id")
+            }
+            fn visit_u64<E: serde::de::Error>(self, n: u64) -> Result<PropId, E> {
+                u32::try_from(n).map(PropId::from_legacy).map_err(|_| E::custom("property id out of range"))
+            }
+            fn visit_i64<E: serde::de::Error>(self, n: i64) -> Result<PropId, E> {
+                u64::try_from(n).map_err(|_| E::custom("negative property id")).and_then(|n| self.visit_u64(n))
+            }
+            fn visit_str<E: serde::de::Error>(self, text: &str) -> Result<PropId, E> {
+                text.contains('.').then(|| PropId::parse(text)).flatten().ok_or_else(|| E::custom("not a property id"))
+            }
+        }
+        d.deserialize_any(Visitor)
     }
 }
 
