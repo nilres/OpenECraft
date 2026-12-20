@@ -64,6 +64,15 @@ fn the_findings_of_the_parts_name_their_files() {
     assert_eq!((found[0].file.as_str(), found[0].number.as_str(), found[0].finding.check, found[0].finding.severity), ("parts/ACME/K2.json", "ACME.K2", "part", Severity::Error));
 }
 
+#[test]
+fn the_parts_take_the_licence_of_the_catalog_and_a_catalog_that_does_not_read_is_named() {
+    let (fs, dir) = folder(&[Part { licence: String::new(), ..part("ACME.K1") }]);
+    fs.write(&dir.join(CATALOG), br#"{ "catalog": { "id": "acme", "licence": "Datasheets of ACME" } }"#).unwrap();
+    assert_eq!(check(&fs, dir), Vec::new());
+    fs.write(&dir.join(CATALOG), b"{ \"catalog\": ").unwrap();
+    assert_eq!(checks(&fs, dir), vec![(CATALOG.to_string(), "read"), ("parts/ACME/K1.json".into(), "part")]);
+}
+
 /// #1071: the bundled catalogs are parts folders that pass the gate, and their parts are the
 /// ones the project's reader of part files reads from them.
 #[test]

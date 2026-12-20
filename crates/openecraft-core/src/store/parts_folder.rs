@@ -73,7 +73,15 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
         parts.push(part);
     }
     // The licence of the catalog is the one of its parts that name none (plan 3.10, decision 7).
-    let licence = fs.read(&dir.join(CATALOG)).ok().and_then(|bytes| serde_json::from_slice::<Head>(&bytes).ok()).map(|head| head.catalog.licence).unwrap_or_default();
+    // A catalog.json that does not read is named, not taken as one without a licence.
+    let licence = match fs.read(&dir.join(CATALOG)).map(|bytes| serde_json::from_slice::<Head>(&bytes)) {
+        Ok(Ok(head)) => head.catalog.licence,
+        Ok(Err(e)) => {
+            out.push(FileFinding { file: CATALOG.into(), number: String::new(), finding: Finding::error("read", tr_const!("the catalog cannot be read: {}"), vec![e.to_string()]) });
+            String::new()
+        }
+        Err(_) => String::new(),
+    };
     for part in parts.iter_mut().filter(|part| part.licence.trim().is_empty()) {
         part.licence = licence.clone();
     }
