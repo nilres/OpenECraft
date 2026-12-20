@@ -16,7 +16,7 @@ use openecraft_core::store::history::Synced;
 use openecraft_core::store::layout;
 use openecraft_core::store::library_sync::{self, Case, Field, Row, Side, SyncPlan};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 
 /// The plan of a sync and what the user chose.
@@ -195,6 +195,47 @@ pub struct LibrarySyncUi {
     pub dialog: Option<SyncDialog>,
     /// Why the last take or reading failed.
     pub error: Option<String>,
+}
+
+/// The key of the app settings with the master libraries this user trusts ([`MasterTrust::trusted`]).
+pub const TRUSTED_KEY: &str = "trusted_library_masters";
+
+/// Which master libraries the editor reads on its own when a project opens. A project from
+/// someone else can name any folder, a UNC path to a foreign host too, where Windows would
+/// sign in; so only a folder this user trusted on this computer is read without asking. The
+/// trust is in the app settings, never in the project.
+#[derive(Default)]
+pub struct MasterTrust {
+    /// The master folders trusted, exactly as the projects name them.
+    pub trusted: BTreeSet<String>,
+    /// The master folder not trusted yet that waits for the user's Check.
+    pub asking: Option<String>,
+}
+
+impl MasterTrust {
+    /// The master folder `master` of a project to read now: a trusted one; an untrusted one is
+    /// not read but asked for ([`MasterTrust::asking`]).
+    pub fn may_read(&mut self, master: Option<&str>) -> Option<String> {
+        let master = master?;
+        if self.trusted.contains(master) {
+            return Some(master.to_string());
+        }
+        self.asking = Some(master.to_string());
+        None
+    }
+
+    /// The user chose the master folder `folder` (Check, or `set_library_master` in this editor):
+    /// it is read from now on.
+    pub fn trust(&mut self, folder: &str) {
+        let folder = folder.trim();
+        if folder.is_empty() {
+            return;
+        }
+        if self.asking.as_deref() == Some(folder) {
+            self.asking = None;
+        }
+        self.trusted.insert(folder.to_string());
+    }
 }
 
 /// What a click in the dialog asks for.

@@ -361,6 +361,8 @@ pub struct App {
     library_polled: f64,
     /// The master library of the project just opened is to be looked at (roadmap 3.5 PR 2).
     library_master_due: bool,
+    /// The master libraries read without asking (app settings, not the project).
+    library_masters: library_sync_ui::MasterTrust,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -506,6 +508,7 @@ impl App {
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
         let mut disabled_plugins: Vec<String> = Vec::new();
+        let mut trusted_masters = std::collections::BTreeSet::new();
         let mut plugin_folders: Vec<String> = Vec::new();
         let mut language: Option<String> = None;
         let mut shortcuts = crate::shortcuts::Shortcuts::default();
@@ -550,6 +553,7 @@ impl App {
                 projects_ui.db = db;
             }
             disabled_plugins = stored::get(storage, plugins_ui::STORAGE_KEY).unwrap_or_default();
+            trusted_masters = stored::get(storage, library_sync_ui::TRUSTED_KEY).unwrap_or_default();
             plugin_folders = stored::get(storage, plugins_ui::FOLDERS_KEY).unwrap_or_default();
             if let Some(stored) = stored::get(storage, crate::shortcuts::STORAGE_KEY) {
                 shortcuts = crate::shortcuts::Shortcuts::from_storage(&stored);
@@ -780,6 +784,7 @@ impl App {
             library_sync: Default::default(),
             library_polled: 0.0,
             library_master_due: false,
+            library_masters: library_sync_ui::MasterTrust { trusted: trusted_masters, asking: None },
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -2266,6 +2271,7 @@ impl eframe::App for App {
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
         stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());
+        stored::set(storage, library_sync_ui::TRUSTED_KEY, &self.library_masters.trusted);
         stored::set(storage, plugins_ui::FOLDERS_KEY, &self.plugins_ui.folders());
         stored::set(storage, crate::shortcuts::STORAGE_KEY, &self.editor.shortcuts.to_storage());
         stored::set(storage, crate::gestures::STORAGE_KEY, &self.editor.gestures.to_storage());

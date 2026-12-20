@@ -199,3 +199,20 @@ fn a_newer_item_is_offered_with_its_diff_and_nothing_is_taken_without_apply() {
     drop(o);
     let _ = std::fs::remove_dir_all(dir);
 }
+
+#[test]
+fn only_a_master_this_user_trusted_is_read_when_a_project_opens() {
+    let mut trust = MasterTrust::default();
+    assert_eq!(trust.may_read(None), None);
+    assert_eq!(trust.asking, None, "a project without a master asks for nothing");
+    let foreign = r"\\foreign-host\share\library";
+    assert_eq!(trust.may_read(Some(foreign)), None, "a master named only by the project is not read");
+    assert_eq!(trust.asking.as_deref(), Some(foreign), "it is asked for, by its folder");
+    trust.trust("  ");
+    assert!(trust.trusted.is_empty(), "an empty folder is not trusted");
+    trust.trust(foreign);
+    assert_eq!(trust.asking, None);
+    assert_eq!(trust.may_read(Some(foreign)).as_deref(), Some(foreign), "a checked master is read");
+    assert_eq!(trust.may_read(Some(r"\\foreign-host\share")), None, "only the exact folder trusted");
+    assert_eq!(trust.asking.as_deref(), Some(r"\\foreign-host\share"));
+}
