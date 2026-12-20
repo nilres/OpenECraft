@@ -521,6 +521,7 @@ Device list	Список устройств
 Device marker	Табличка устройства
 Device model {}: the symbols or the paths are missing	Модель устройства {}: отсутствуют символы или пути
 Device tag {} must not contain blanks or the separators ; | , :	Обозначение {} не должно содержать пробелы и разделители ; | , :
+Device tag {} must not contain the reserved character {}	Обозначение устройства {} не должно содержать зарезервированный знак {}
 Device tag {} must start with -, =, + or #	Обозначение {} должно начинаться с -, =, + или #
 Device {} already exists	Устройство {} уже существует
 Device {} does not exist	Устройство {} не существует
@@ -2075,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Идентификатор структуры {} содержит знак {} аспекта листа: обозначения листов с ним неоднозначны
 Structure identifier {} is not defined in the structure management	Идентификатор структуры {} не определён в управлении структурой
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Идентификатор структуры {} не должен содержать пробелов и знаков = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Идентификатор структуры {} не должен содержать зарезервированный знак {}
 Structure identifiers	Идентификаторы структуры
 Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка

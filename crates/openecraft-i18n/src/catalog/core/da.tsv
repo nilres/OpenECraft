@@ -521,6 +521,7 @@ Device list	Enhedsliste
 Device marker	Enhedsskilt
 Device model {}: the symbols or the paths are missing	Enhedsmodel {}: symbolerne eller stierne mangler
 Device tag {} must not contain blanks or the separators ; | , :	Betegnelsen {} må ikke indeholde mellemrum eller skilletegnene ; | , :
+Device tag {} must not contain the reserved character {}	Udstyrsbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Device tag {} must start with -, =, + or #	Betegnelsen {} skal begynde med -, =, + eller #
 Device {} already exists	Enheden {} findes allerede
 Device {} does not exist	Enheden {} findes ikke
@@ -2075,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbetegnelsen {} indeholder tegnet {} for et sideaspekt: sidebetegnelser med den er tvetydige
 Structure identifier {} is not defined in the structure management	Strukturbetegnelsen {} er ikke defineret i strukturstyringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbetegnelsen {} må ikke indeholde mellemrum eller tegnene = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Strukturbetegnelsen {} må ikke indeholde det reserverede tegn {}
 Structure identifiers	Strukturbetegnelser
 Structure overview	Strukturoversigt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i udgaven fra 2009: -KF1 relæ, -QA1 kontaktor, -SF1 trykknap
