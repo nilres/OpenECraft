@@ -1,0 +1,85 @@
+//! A parts folder (plan 3.10, #1071): one file per part below `parts/`, the library file of the
+//! part as a project folder writes it (`library/general/part/SIE/3RT2015-1BB41.json` there,
+//! `parts/SIE/3RT2015-1BB41.json` here, [`part_file::stem`]). [`check`] is the quality gate over
+//! one: the checks of its files and those of the parts in them ([`check_parts`]).
+
+use super::layout::{rel_path, walk_listed};
+use crate::fsys::FileSystem;
+use crate::model::Project;
+use crate::storage::canonical::{written, Node};
+use crate::storage::{library, part_file, split};
+use openecraft_parts::quality::{check_parts, Finding};
+use openecraft_parts::Part;
+use serde::Serialize;
+use std::path::Path;
+
+/// The folder of the part files in a parts folder.
+pub const PARTS: &str = "parts";
+
+/// A finding of [`check`] with the file it is about, relative to the parts folder.
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct FileFinding {
+    pub file: String,
+    /// The number of the part, empty when the file holds none.
+    pub number: String,
+    #[serde(flatten)]
+    pub finding: Finding,
+}
+
+/// The findings of the parts folder `dir`, file by file: a file that is no part (`read`), a
+/// file whose name is not the one of its number (`file_name`), a file not laid out as
+/// [`crate::storage::canonical`] writes it (`canonical`), and the findings of [`check_parts`]
+/// over all parts. The 3D models beside the parts (`.mesh.json`) are not read.
+pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
+    let mut listed: Vec<String> = walk_listed(fs, &dir.join(PARTS)).into_iter().map(|(path, _)| rel_path(dir, &path)).filter(|rel| rel.ends_with(".json") && !rel.ends_with(".mesh.json")).collect();
+    listed.sort();
+    let (mut files, mut parts, mut out) = (Vec::new(), Vec::new(), Vec::new());
+    for rel in listed {
+        let found = |check, number: &str, message: String| FileFinding { file: rel.clone(), number: number.into(), finding: Finding::error(check, message) };
+        let bytes = match fs.read(&dir.join(&rel)) {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                out.push(found("read", "", format!("the file cannot be read: {e}")));
+                continue;
+            }
+        };
+        let Some(part) = library::read_part(&bytes) else {
+            out.push(found("read", "", "the file holds no part".into()));
+            continue;
+        };
+        let expected = format!("{PARTS}/{}.json", part_file::stem(&part.number));
+        if rel != expected {
+            out.push(found("file_name", &part.number, format!("the file of the part '{}' is {expected}", part.number)));
+        }
+        if serde_json::from_slice::<Node>(&bytes).is_ok_and(|node| written(&node) != bytes) {
+            out.push(found("canonical", &part.number, "the file is not written as a project writes it (one property per line)".into()));
+        }
+        files.push(rel);
+        parts.push(part);
+    }
+    out.extend(check_parts(&parts).into_iter().map(|(i, finding)| FileFinding { file: files[i].clone(), number: parts[i].number.clone(), finding }));
+    out
+}
+
+/// Writes `parts` as a parts folder below `dir`: the library files of the parts as a project
+/// folder writes them.
+pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
+    let prj = Project { parts: parts.to_vec(), ..Default::default() };
+    let mut files = split(&prj)?;
+    library::extract(&mut files)?;
+    let from = library::part_dir();
+    for (rel, content) in files.iter().filter(|(rel, _)| rel.starts_with(from.as_str()) && rel.ends_with(".json")) {
+        let path = dir.join(PARTS).join(&rel[from.len()..]);
+        if library::read_part(content).is_none() {
+            continue;
+        }
+        if let Some(parent) = path.parent() {
+            fs.create_dir_all(parent).map_err(|e| e.to_string())?;
+        }
+        fs.write(&path, content).map_err(|e| e.to_string())?;
+    }
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests;

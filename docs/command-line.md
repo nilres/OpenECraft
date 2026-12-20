@@ -489,6 +489,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   through the search cache `.cache/parts-index.json`, which it makes or brings up to date
   (with a `.cache/.gitignore`): the only files it writes, no part of the project and
   rebuilt from the part files when missing.
+- `check_parts --path` checks parts with the quality gate of the parts server: a parts
+  folder (one file per part below `parts/`, as a project folder writes its parts) or a
+  catalog file in the form of the bundled catalogs. Errors are files that are no part
+  (`read`), named or written otherwise than a project writes them (`file_name`,
+  `canonical`), parts the parts server would refuse (`part`) and part numbers given twice
+  or in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  findings as JSON on the last line. Warnings are values that do not fit together, a
+  current far above power over voltage (`current_power`). `--check` shows the findings of
+  one check alone.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
 - **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)

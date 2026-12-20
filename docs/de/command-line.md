@@ -543,6 +543,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Projektordner geht über den Suchcache `.cache/parts-index.json`, den sie anlegt oder
   aktualisiert (mit einer `.cache/.gitignore`): die einzigen Dateien, die sie schreibt,
   kein Teil des Projekts und aus den Artikeldateien neu aufgebaut, wenn sie fehlen.
+- `check_parts --path` prüft Artikel mit der Qualitätsprüfung des Artikelservers: einen
+  Artikelordner (eine Datei je Artikel unter `parts/`, wie ein Projektordner seine Artikel
+  schreibt) oder eine Katalogdatei in der Form der mitgelieferten Kataloge. Fehler sind
+  Dateien, die keinen Artikel enthalten (`read`), anders benannt oder geschrieben sind,
+  als ein Projekt sie schreibt (`file_name`, `canonical`), Artikel, die der Artikelserver
+  ablehnen würde (`part`), und Artikelnummern, die doppelt oder in anderer Schreibweise
+  vorkommen (`duplicate`, `number_case`); dann schlägt es fehl, mit den Befunden als JSON
+  in der letzten Zeile. Warnungen sind Werte, die nicht zusammenpassen, ein Strom weit
+  über Leistung durch Spannung (`current_power`). `--check` zeigt die Befunde einer
+  Prüfung allein.
 - `new_project --path` ersetzt keine vorhandene Datei, sofern nicht `overwrite`
   angegeben ist. `search_projects` durchsucht den aktuellen Ordner, sofern keine
   Datenbank und kein Ordner angegeben ist.
