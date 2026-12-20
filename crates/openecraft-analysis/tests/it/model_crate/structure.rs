@@ -219,6 +219,24 @@ fn reserved_characters_occur_only_in_the_marks_of_the_program() {
     );
 }
 
+/// Stored identifiers with a reserved character can still be named to rename, move or remove them;
+/// a rename in the Structure pane refuses them as a new identifier.
+#[test]
+fn stored_reserved_characters_can_be_renamed_away_but_not_typed() {
+    assert_eq!(existing_identifier(Aspect::Location, "+CAB?"), Ok("CAB?".to_string()));
+    assert!(existing_identifier(Aspect::Location, "CAB 1").is_err());
+    assert_eq!(existing_code(document(), "&E\\S"), Ok("E\\S".to_string()));
+    assert!(existing_code(document(), "E/S").is_err());
+    let mut prj = project();
+    for bad in ["A?", "A\\1", "A/1"] {
+        assert!(openecraft_core::ops::rename_level(&mut prj, Aspect::Function, "A1", bad).is_err(), "{bad}");
+    }
+    assert_eq!(prj.pages[0].function, "A1");
+    prj.pages[0].function = "A?".into();
+    assert!(openecraft_core::ops::rename_level(&mut prj, Aspect::Function, "A?", "A3").is_ok());
+    assert_eq!(prj.pages[0].function, "A3");
+}
+
 fn document() -> &'static PageAspectKind {
     page_aspect("document").unwrap()
 }

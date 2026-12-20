@@ -253,8 +253,18 @@ pub fn reserved_in(s: &str) -> Option<char> {
 /// prefix. Blanks, reserved characters and the signs that separate the aspects of a
 /// tag are refused instead of dropped; a product may have levels (`U1-A2`).
 pub fn check_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
+    identifier(aspect, s, true)
+}
+
+/// An identifier of `aspect` that exists already (to rename, move or remove it): the rules of
+/// [`check_identifier`] without the reserved characters, which stored ones may hold (an import).
+pub fn existing_identifier(aspect: Aspect, s: &str) -> Result<String, String> {
+    identifier(aspect, s, false)
+}
+
+fn identifier(aspect: Aspect, s: &str, reserved: bool) -> Result<String, String> {
     let id = s.trim().trim_start_matches(['=', '+', '-', '#']);
-    if let Some(c) = reserved_in(id) {
+    if let Some(c) = reserved_in(id).filter(|_| reserved) {
         return Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c));
     }
     let bad = |c: char| c.is_whitespace() || c.is_control() || SIGNS.contains(&c) || (c == '-' && aspect != Aspect::Product);
@@ -426,8 +436,17 @@ pub fn page_aspect(s: &str) -> Option<&'static PageAspectKind> {
 /// A code of a page aspect as entered (`EFS`, `&EFS`), without its sign; blanks and
 /// the signs that separate the aspects are refused.
 pub fn check_code(kind: &PageAspectKind, s: &str) -> Result<String, String> {
+    code(kind, s, true)
+}
+
+/// A code of a page aspect that exists already: [`check_code`] without the reserved characters.
+pub fn existing_code(kind: &PageAspectKind, s: &str) -> Result<String, String> {
+    code(kind, s, false)
+}
+
+fn code(kind: &PageAspectKind, s: &str, reserved: bool) -> Result<String, String> {
     let id = s.trim().strip_prefix(kind.prefix).unwrap_or(s.trim());
-    if let Some(c) = reserved_in(id) {
+    if let Some(c) = reserved_in(id).filter(|_| reserved) {
         return Err(tr_fmt!("Structure identifier {} must not contain the reserved character {}", s.trim(), c));
     }
     if id.chars().any(|c| c.is_whitespace() || c.is_control() || c == '-' || SIGNS.contains(&c)) {

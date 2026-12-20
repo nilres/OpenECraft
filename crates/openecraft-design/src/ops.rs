@@ -2147,6 +2147,8 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     if old.is_empty() || new.is_empty() {
         return Err(tr("The identifier must not be empty").into());
     }
+    // The new identifier is typed: the rules of a new one ([`crate::structure::check_identifier`]).
+    let new = crate::structure::check_identifier(aspect, &new)?;
     if old == new {
         return Ok(0);
     }
