@@ -783,6 +783,11 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
     set_project_default(&mut prj, "custom.zone", "C").unwrap();
     assert_eq!((get(&prj, &m1, "custom.zone"), origin(&prj, &m1, "custom.zone")), ("Z".to_string(), Origin::Stored));
     assert_eq!((get(&prj, &m2, "custom.zone"), origin(&prj, &m2, "custom.zone")), ("C".to_string(), Origin::Project));
+    // The own value names the level it overrides; without the project value, the definition's default.
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("C".to_string(), Origin::Project)));
+    set_project_default(&mut prj, "custom.zone", "").unwrap();
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("A".to_string(), Origin::Default)));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
     // Renaming and removing the property take the project default with them.
     let id = def(&prj, "custom.zone").unwrap().id;
     openecraft_core::schema::rename(&mut prj, id, "custom.area").unwrap();

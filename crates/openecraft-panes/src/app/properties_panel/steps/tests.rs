@@ -369,6 +369,9 @@ fn every_kind_of_open_edit_is_one_step_with_exact_undo_and_redo() {
     let (tpage, term) = session.prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-X1" && s.label == "1").map(|s| (PageRef { index: i, id: pg.id }, s.id))).unwrap();
     one_open(&mut session, Open::TerminalKey { page: tpage, symbol: term, tag: "-X1".into(), key: "7".into() });
     one_open(&mut session, Open::Property { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into(), value: "Show".into() });
+    // The menu of a row sets the value for the whole project: a device without its own shows it.
+    one_open(&mut session, Open::ProjectValue { key: "device.board_overview".into(), value: "Show".into() });
+    assert_eq!(properties::get_origin(&session.prj, &properties::Object::Device("-X1".into()), "device.board_overview"), ("Show".to_string(), properties::Origin::Project));
     let data = session.prj.devices.get("-K1").cloned().unwrap_or_default();
     one_open(&mut session, Open::DeviceData { tag: "-K1".into(), before: Box::new(data.clone()), after: Box::new(DeviceData { description: "Main".into(), ..data }) });
     refused(&mut session, |s| open_edit(s, Open::Freeze { object: properties::Object::Device("-K1".into()), key: "device.board_overview".into() }));

@@ -1801,7 +1801,12 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
     if value.is_empty() {
         return (value, Origin::None);
     }
-    let origin = match level {
+    let origin = origin_of(key, level);
+    (value, origin)
+}
+
+fn origin_of(key: &str, level: Level) -> Origin {
+    match level {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
@@ -1816,8 +1821,7 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
             _ => Origin::User,
         },
         Level::Default => Origin::Default,
-    };
-    (value, origin)
+    }
 }
 
 /// Sets a property ("" removes the value).
@@ -1960,14 +1964,24 @@ pub fn overridden(prj: &Project, obj: &Object, key: &str) -> bool {
 
 /// The value the object would show without a value of its own.
 pub fn inherited(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    inherited_origin(prj, obj, key).map(|(v, _)| v)
+}
+
+/// [`inherited`] with the level it comes from: the level an own value overrides.
+pub fn inherited_origin(prj: &Project, obj: &Object, key: &str) -> Option<(String, Origin)> {
     let d = def(prj, key)?;
     if d.read_only || d.field || d.class == ObjectClass::Part {
         return None;
     }
-    if !d.format.is_empty() {
-        return provide(Level::Project, prj, obj, d, key).or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
-    }
-    CHAIN[1..].iter().find_map(|l| provide(*l, prj, obj, d, key))
+    let (value, level) = if !d.format.is_empty() {
+        match provide(Level::Project, prj, obj, d, key) {
+            Some(v) => (v, Level::Project),
+            None => (crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value), Level::Model),
+        }
+    } else {
+        CHAIN[1..].iter().find_map(|l| Some((provide(*l, prj, obj, d, key)?, *l)))?
+    };
+    Some((value, origin_of(key, level)))
 }
 
 /// The object's own value kept at a level its definition no longer allows (roadmap 2.14): it
