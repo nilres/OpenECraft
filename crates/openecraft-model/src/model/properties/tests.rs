@@ -85,7 +85,7 @@ fn a_project_with_model_keys_saves_the_same_bytes() {
     let mut pg = Page::new(5, "1", "", PageKind::Schematic);
     pg.values = map(&[("page.cable_per_connection", "true"), ("page.explicit_wire_junctions", "false"), ("page.zz", "kept")]).into();
     let values = map(&[("function.cable", "-W1"), ("function.plc_address[10]", "I1.2"), ("function.plc_address[2]", "I0.1"), ("function.plc_b", "kept"), ("function.unused_pins", "13 14")]);
-    pg.symbols.push(SymbolInst { id: 6, tag: "-W1".into(), values: values.clone().into(), ..Default::default() });
+    pg.symbols.push(SymbolInst { id: 6, values: values.clone().into(), ..Default::default() });
     prj.pages.push(pg);
     // Opened once, so the counter of the ids is the one a file holds.
     let json = Project::from_json(&prj.to_json()).unwrap().to_json();
@@ -96,6 +96,6 @@ fn a_project_with_model_keys_saves_the_same_bytes() {
     assert_eq!(back.to_json(), json);
     let (pg, s) = (&back.pages[0], &back.pages[0].symbols[0]);
     assert!(pg.values.cable_per_connection() && !pg.values.explicit_wire_junctions());
-    assert!(s.is_cable_symbol());
+    assert_eq!(s.values.cable(), "-W1");
     assert_eq!((s.values.unused_pins(), s.values.plc_value(PlcField::Address, 10).map(String::as_str)), ("13 14", Some("I1.2")));
 }
