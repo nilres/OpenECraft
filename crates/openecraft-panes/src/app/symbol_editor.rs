@@ -99,7 +99,7 @@ pub struct SymbolEditor {
 }
 
 /// How *Export as shipped symbol…* saves a symbol of the project as a shipped symbol file (roadmap 3.32):
-/// `openecraft_core::storage::library::shipped_symbol_file`.
+/// `symlib::shipped_symbol` and `openecraft_core::storage::library::shipped_symbol_file`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ShipForm {
     /// The standard whose folder the file goes to.
@@ -135,7 +135,7 @@ pub fn ship_menu(ui: &mut egui::Ui, form: &mut ShipForm, key: &str) -> bool {
             });
             ui.end_row();
             ui.label(tr("Key"));
-            ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(openecraft_core::storage::library::shipped_key_of(key)));
+            ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(symlib::shipped_key_of(key)));
             ui.end_row();
             ui.label(tr("Category"));
             let shown = form.category.map_or_else(|| tr("That of the symbol"), symbols::Category::title);

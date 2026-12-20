@@ -1480,10 +1480,15 @@ fn project_with_a_lamp() -> Project {
     prj
 }
 
+/// The shipped symbol file of the symbol `key` of `prj`, as the editor and the command line save it.
+fn ship(prj: &Project, key: &str, standard: &str, shipped_key: Option<&str>, category: Option<crate::symbols::Category>) -> Result<(String, Vec<u8>), String> {
+    shipped_symbol_file(&crate::symlib::shipped_symbol(prj, key, shipped_key, category)?, standard)
+}
+
 #[test]
 fn a_symbol_saved_as_a_shipped_file_is_the_project_file_of_its_shipped_key() {
     let prj = project_with_a_lamp();
-    let (path, bytes) = shipped_symbol_file(&prj, "user:acme_lamp", "general", None, None).unwrap();
+    let (path, bytes) = ship(&prj, "user:acme_lamp", "general", None, None).unwrap();
     // The file a project folder writes for the symbol under its shipped key, outside a library.
     let mut symbol = prj.symbols[0].clone();
     symbol.key = "acme_lamp".into();
@@ -1504,14 +1509,14 @@ fn a_symbol_saved_as_a_shipped_file_is_the_project_file_of_its_shipped_key() {
 #[test]
 fn a_shipped_symbol_file_of_another_standard_has_its_id_and_category() {
     let prj = project_with_a_lamp();
-    let (path, bytes) = shipped_symbol_file(&prj, "user:acme_lamp", "nfpa", Some("nfpa_acme_lamp"), Some(crate::symbols::Category::Nfpa)).unwrap();
+    let (path, bytes) = ship(&prj, "user:acme_lamp", "nfpa", Some("nfpa_acme_lamp"), Some(crate::symbols::Category::Nfpa)).unwrap();
     assert!(path.starts_with("nfpa/symbol/nfpa_acme_lamp~"), "{path}");
     let envelope: Envelope<Value> = serde_json::from_slice(&bytes).unwrap();
     assert_eq!((envelope.standard.as_str(), envelope.key.as_str()), ("nfpa", "nfpa_acme_lamp"));
     assert_eq!(envelope.id, Project::derived_standard_library_id("nfpa", "symbol", "nfpa_acme_lamp"));
     let (_, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
     assert_eq!(item.category, Some(crate::symbols::Category::Nfpa));
-    let (_, iec) = shipped_symbol_file(&prj, "user:acme_lamp", "iec", None, None).unwrap();
+    let (_, iec) = ship(&prj, "user:acme_lamp", "iec", None, None).unwrap();
     let envelope: Envelope<Value> = serde_json::from_slice(&iec).unwrap();
     assert_eq!(envelope.id, Project::derived_library_id("symbol", "acme_lamp"), "iec has the ID a project file of the key gets");
 }
@@ -1519,13 +1524,13 @@ fn a_shipped_symbol_file_of_another_standard_has_its_id_and_category() {
 #[test]
 fn a_symbol_is_not_saved_as_a_shipped_file_under_a_taken_or_bad_key() {
     let mut prj = project_with_a_lamp();
-    assert!(shipped_symbol_file(&prj, "user:other", "general", None, None).is_err(), "not in the project");
-    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", Some("lamp"), None).is_err(), "a shipped key");
-    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", Some("user:lamp"), None).is_err(), "a key of a user symbol");
-    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "IEC", None, None).is_err(), "no standard");
+    assert!(ship(&prj, "user:other", "general", None, None).is_err(), "not in the project");
+    assert!(ship(&prj, "user:acme_lamp", "general", Some("lamp"), None).is_err(), "a shipped key");
+    assert!(ship(&prj, "user:acme_lamp", "general", Some("user:lamp"), None).is_err(), "a key of a user symbol");
+    assert!(ship(&prj, "user:acme_lamp", "IEC", None, None).is_err(), "no standard");
     prj.symbols[0].pins.clear();
-    assert!(shipped_symbol_file(&prj, "user:acme_lamp", "general", None, None).is_err(), "a symbol with problems");
-    assert_eq!(shipped_key_of("user:ACME Lamp-2"), "acme_lamp_2");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, None).is_err(), "a symbol with problems");
+    assert_eq!(crate::symlib::shipped_key_of("user:ACME Lamp-2"), "acme_lamp_2");
 }
 
 /// Every file of the shipped symbols, those contributed as files included: canonical, of the kind

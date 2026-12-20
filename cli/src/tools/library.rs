@@ -40,7 +40,8 @@ fn export_symbol_file(s: &mut Session, a: &Args) -> Result<Value, String> {
         None => None,
     };
     let standard = a.str("standard").map(str::trim).filter(|s| !s.is_empty()).unwrap_or("general");
-    let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(s.project()?, a.req("key"), standard, a.str("shipped_key"), category)?;
+    let symbol = openecraft_core::symlib::shipped_symbol(s.project()?, a.req("key"), a.str("shipped_key"), category)?;
+    let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&symbol, standard)?;
     let path = std::path::Path::new(a.req("folder")).join(&rel);
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;

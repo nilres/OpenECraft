@@ -229,7 +229,8 @@ impl App {
             }
             Some(Action::SaveShipped(key)) => {
                 let form = &self.symed.ship;
-                match openecraft_core::storage::library::shipped_symbol_file(&self.session.prj, &key, form.standard, Some(&form.key), form.category) {
+                let file = symlib::shipped_symbol(&self.session.prj, &key, Some(&form.key), form.category).and_then(|symbol| openecraft_core::storage::library::shipped_symbol_file(&symbol, form.standard));
+                match file {
                     Ok((path, bytes)) => {
                         let name = path.rsplit('/').next().unwrap_or_default().to_string();
                         self.export_bytes(ctx, name, (tr("OpenECraft symbol file"), "json"), &bytes);
