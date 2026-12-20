@@ -915,8 +915,15 @@ fn add_cable_passage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 /// An accessory part of the project, the example catalog or a shipped catalog.
 fn accessory_part(prj: &Project, number: &str) -> Result<openecraft_core::parts::Part, String> {
     // A variant resolved along its bases (roadmap 2.22).
-    let part = openecraft_core::installation::find_part(prj, number).map(std::borrow::Cow::into_owned);
+    let find = |n: &str| prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == n).or_else(|| shipped_part(n));
+    let part = find(number).map(|p| openecraft_core::parts::variant::resolve(p, &find).into_owned());
     part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))
+}
+
+/// Part `number` of a catalog shipped with OpenECraft.
+fn shipped_part(number: &str) -> Option<&'static openecraft_core::parts::Part> {
+    static PARTS: std::sync::OnceLock<Vec<openecraft_core::parts::Part>> = std::sync::OnceLock::new();
+    PARTS.get_or_init(|| openecraft_core::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect()).iter().find(|p| p.number == number)
 }
 
 fn fitting_places(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -944,7 +951,9 @@ fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let part = a.req("part").to_string();
         let pd = accessory_part(prj, &part)?;
         // One of a shipped catalog comes into the project, a variant as it is stored with its bases.
-        openecraft_core::installation::take_part(prj, &part);
+        if !openecraft_core::parts::catalog().iter().any(|p| p.number == part) {
+            openecraft_core::parts::copy_with_bases(prj, &part, &|n| shipped_part(n).cloned());
+        }
         if !panel::allowed_faces(&pd).contains(&face) {
             return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
         }

@@ -218,7 +218,7 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
     }
     // A variant comes with the bases `to` lacks, also one `to` has already (roadmap 2.22).
     for number in parts {
-        let added = crate::parts::push_with_bases(&mut to.parts, number, &|n| from.parts.iter().find(|p| p.number == n).cloned());
+        let added = openecraft_parts::variant::push_with_bases(&mut to.parts, number, &|n| from.parts.iter().find(|p| p.number == n).cloned());
         copied.parts.extend(added);
     }
 }

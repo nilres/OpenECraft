@@ -36,7 +36,7 @@ impl PanelUi {
             Some(d) if self.dragged.as_ref().is_some_and(|x| x.0 == d.number) => {}
             Some(d) => {
                 let mut stored = Vec::new();
-                openecraft_core::parts::push_with_bases(&mut stored, &d.number, &|n| find_part(prj, db, n).cloned());
+                openecraft_core::parts::variant::push_with_bases(&mut stored, &d.number, &|n| find_part(prj, db, n).cloned());
                 let part = stored.first().map(|p| openecraft_core::parts::variant::resolve(p, &|n| stored.iter().find(|x| x.number == n)).into_owned());
                 self.dragged = Some((d.number.clone(), part, stored));
             }
@@ -75,7 +75,7 @@ impl PanelUi {
     fn drop_accessory(&mut self, prj: &mut Project, ei: usize, part: &Part, place: &Place, at: P) {
         // As it is stored, a variant with its bases.
         let stored = self.dragged.as_ref().map(|d| d.2.clone()).unwrap_or_default();
-        openecraft_core::parts::push_with_bases(&mut prj.parts, &part.number, &|n| stored.iter().find(|x| x.number == n).cloned());
+        openecraft_core::parts::variant::push_with_bases(&mut prj.parts, &part.number, &|n| stored.iter().find(|x| x.number == n).cloned());
         let number = part.number.as_str();
         self.status = match fit::put(prj, &PartsDb::default(), ei, number, place, at) {
             Ok(_) if matches!(place, Place::Device(..)) => {

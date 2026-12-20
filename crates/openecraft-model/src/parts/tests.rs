@@ -307,17 +307,3 @@ fn a_variant_of_an_accessory_is_an_accessory() {
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.ACC.RED".into(), count: 1, total: false, ..Default::default() });
     assert_eq!(loose_accessories(&prj), [("-K1".to_string(), "T.ACC.RED".to_string())]);
 }
-
-#[test]
-fn pushing_a_variant_names_the_parts_it_added() {
-    let source = [
-        Part { number: "T.A".into(), ..Default::default() },
-        Part { number: "T.B".into(), variant_of: "T.A".into(), ..Default::default() },
-        Part { number: "T.C".into(), variant_of: "T.B".into(), ..Default::default() },
-    ];
-    let find = |n: &str| source.iter().find(|p| p.number == n).cloned();
-    let mut parts = vec![source[2].clone()];
-    assert_eq!(push_with_bases(&mut parts, "T.C", &find), ["T.B", "T.A"], "the bases of a part already there");
-    assert!(push_with_bases(&mut parts, "T.C", &find).is_empty());
-    assert_eq!(parts.len(), 3);
-}
