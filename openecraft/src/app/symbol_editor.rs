@@ -80,7 +80,7 @@ impl App {
                     }
                     ui.separator();
                     ui.horizontal_wrapped(|ui| {
-                        if icons::text_button(ui, Icon::SymbolEditor, tr("Copy symbol into project and edit")).on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
+                        if icons::text_button(ui, Icon::SymbolEditor, tr_fmt!("Copy into project and edit all {} placements", counts.get(def.key).copied().unwrap_or(0)).as_str()).on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
                             action = Some(Action::EditBuiltin(def.key.to_string(), String::new()));
                         }
                         if icons::text_button(ui, Icon::Markup, tr("Place in schematic")).clicked() {
