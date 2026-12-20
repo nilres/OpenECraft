@@ -88,7 +88,7 @@ impl Project {
         let d = self.devices.get(tag);
         match self.device_id(tag) {
             Some(id) => crate::properties::own(self, id, d.map_or(crate::properties::no_values(), |d| &d.values), key),
-            None => d?.values.get(key).filter(|v| !v.is_empty()).map(|v| v.as_str().into()),
+            None => crate::properties::map_text(self, &d?.values, key),
         }
     }
 

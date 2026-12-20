@@ -1584,7 +1584,14 @@ pub fn own<'a>(prj: &'a Project, object: rows::ObjectId, values: &'a Values, key
             return Some(rows::text_of(value).into()).filter(|t: &std::borrow::Cow<str>| !t.is_empty());
         }
     }
-    values.get(key).filter(|t| !t.is_empty()).map(|t| t.as_str().into())
+    map_text(prj, values, key)
+}
+
+/// The text of a property in a `values` map as its stored text, the way [`stored`] reads it: a
+/// built-in quantity, which a map holds in the unit of the property, in SI ([`from_map`]).
+pub fn map_text<'a>(prj: &Project, values: &'a Values, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    let text = values.get(key).filter(|t| !t.is_empty())?;
+    Some(def(prj, key).map_or(text.as_str().into(), |d| from_map(d, text)))
 }
 
 /// An empty map, for an object that has none.

@@ -412,7 +412,12 @@ impl Batch {
             if FIELDS.contains(&from.as_str()) || FIELDS.contains(&to.as_str()) {
                 return Err(tr_fmt!("{} cannot be renamed", if FIELDS.contains(&from.as_str()) { from } else { to }));
             }
-            if let Some(v) = Some(get(prj, from)).filter(|v| !v.is_empty()) {
+            // Only a value of its own moves, not one it inherits (a value for the whole project, a setting).
+            let own = match properties::valid_key(prj, from) {
+                Some(_) => properties::stored(prj, &Object::Project, from).map(|v| v.into_owned()),
+                None => prj.info.properties.get(from).cloned(),
+            };
+            if let Some(v) = own.filter(|v| !v.is_empty()) {
                 set(prj, from, "", &mut changes)?;
                 set(prj, to, &v, &mut changes)?;
             }

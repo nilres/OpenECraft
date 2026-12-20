@@ -323,7 +323,8 @@ fn portable_material_counts_and_properties_survive_insertion_and_fresh_device_re
     clip.devices.insert("-K1".into(),data.clone());
     paste(&mut prj,0,&clip,p(80.,40.));
     assert_eq!(PartRef::materials(&prj.devices["-K2"].parts),PartRef::materials(&data.parts));
-    assert_eq!(prj.device_own("-K2", "device.rated_power").unwrap_or_default(),"7.5");
+    // A quantity is read in SI, also from the map the paste fills in the unit of the property (#1211).
+    assert_eq!(prj.device_own("-K2", "device.rated_power").unwrap_or_default(),"7500");
     assert_eq!(prj.device_own("-K2", "device.exclude_from_bom").unwrap_or_default(),"true");
     assert!(prj.device_own("-K2", "device.material_owner").unwrap_or_default().is_empty());
     assert_eq!(prj.devices["-K1"].description,"Existing unplaced");

@@ -649,3 +649,20 @@ fn built_in_text_moves_into_rows_unchanged() {
     assert_eq!(up.pages[0].symbols[0].values.get("function.cable").map(String::as_str), Some("-W1"));
     assert_eq!(up.device_own("-M1", "device.material_owner").as_deref(), Some("-M2"));
 }
+
+/// `own` reads a built-in quantity in SI from a row and from a map (a value a paste or an importer
+/// left there, in the unit of the property) alike, as `stored` does (#1211, a2).
+#[test]
+fn own_reads_a_quantity_in_si_from_a_row_and_from_a_map() {
+    let mut prj = project();
+    properties::set(&mut prj, &Object::Device("-M1".into()), "device.rated_power", "5.5 kW").unwrap();
+    prj.devices.entry("-M1".into()).or_default().values.insert("device.temp_max".into(), "40".into());
+    prj.devices.entry("-M2".into()).or_default().values.insert("device.rated_power".into(), "5,5".into());
+    assert_eq!(prj.device_own("-M1", "device.rated_power").as_deref(), Some("5500"));
+    assert_eq!(prj.device_own("-M1", "device.temp_max").as_deref(), Some("313.15"));
+    assert_eq!(prj.device_own("-M2", "device.rated_power").as_deref(), Some("5500"));
+    assert_eq!(properties::get(&prj, &Object::Device("-M2".into()), "device.rated_power"), "5500");
+    // Text is read as it is.
+    prj.devices.entry("-M2".into()).or_default().values.insert("device.material_owner".into(), "-M1".into());
+    assert_eq!(prj.device_own("-M2", "device.material_owner").as_deref(), Some("-M1"));
+}
