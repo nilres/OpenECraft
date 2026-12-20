@@ -1168,7 +1168,7 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
             let side = terminal_side(&def, end.pin).to_string();
             let part = openecraft_core::strips::terminal_part(prj, &s.tag, openecraft_core::strips::is_pe_symbol(&s.sym))?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
-            (vec![std::borrow::Cow::Borrowed(part)], side, at)
+            (vec![part], side, at)
         }
         _ => {
             let pin = s.pins.get(end.pin).filter(|p| !p.is_empty())?.clone();

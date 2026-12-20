@@ -274,7 +274,7 @@ fn the_levels_of_one_block_are_no_designation_used_twice() {
 #[test]
 fn the_clamps_of_two_levels_are_apart() {
     let mut prj = stacked_terminals();
-    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().clone();
+    let mut part = openecraft_core::strips::terminal_part(&prj, "-X1", false).unwrap().into_owned();
     part.connection_points = vec![openecraft_parts::ConnectionPoint { pin: "1".into(), min_cross_section: 0.5, max_cross_section: 2.5, max_wires: 1, ..Default::default() }];
     prj.parts.retain(|p| p.number != part.number);
     prj.parts.push(part);
