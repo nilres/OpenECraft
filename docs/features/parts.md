@@ -10,8 +10,13 @@ manufacturer data. Parts are shared between installations through the
 A global **parts database** shared by all projects (product top group / group /
 subgroup tree, filter), with general, commercial (price, price unit, packaging, quantity
 unit), technical, mounting (dimensions, weight) data, accessories and a **function
-template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is stored
-in the app storage (desktop) / local storage (browser).
+template** per part (e.g. coil A1/A2, main contacts, 13/14 NO). The database is kept
+in a **parts folder**: a file for each part, its picture and 3D model beside it (the
+folder `parts/default/` of the app's data on the desktop, a folder of the private file
+system in the browser). *Settings › Parts database* lists the parts folders: one is
+active, another (a git checkout, a share) can be added and switched to. *Reset parts
+database…* starts a new empty folder and keeps the one before. The first start of a
+version with parts folders moves the database an earlier version kept there.
 
 - **Accessories** that only work with other parts (auxiliary and signal contacts,
   contact blocks, tab *Accessories*): a part lists its accessories, an accessory can

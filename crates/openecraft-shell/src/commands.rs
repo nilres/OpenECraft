@@ -277,6 +277,7 @@ pub enum Cmd {
     ReportBlocks,
     ReportDesigner,
     PartsManagement,
+    PartsFolders,
     DataPortal,
     ProjectServer,
     Vault,
@@ -438,6 +439,7 @@ const WITHOUT_PROJECT: &[Cmd] = &[
     Cmd::ExportWorkspaces,
     Cmd::ProjectManagement,
     Cmd::PartsManagement,
+    Cmd::PartsFolders,
     Cmd::DataPortal,
     Cmd::ProjectServer,
     Cmd::Vault,
@@ -1002,6 +1004,8 @@ pub static ALL: &[Def] = &[
     d(C::ReportBlocks, "report_blocks", tr_const!("Report blocks"), I::Report).tool(ToolPane::ReportBlocks).tip(tr_const!("Generate report pages per strip, plug, cable or device")),
     d(C::ReportDesigner, "report_designer", tr_const!("Report designer"), I::Table).tool(ToolPane::ReportDesigner).tip(tr_const!("Make reports of your own from formats: the objects, filter, groups, sorts and columns, with a preview")),
     d(C::PartsManagement, "parts_management", tr_const!("Parts management"), I::Parts).tool(ToolPane::Parts),
+    d(C::PartsFolders, "parts_folders", tr_const!("Parts folders…"), I::Database)
+        .tip(tr_const!("The parts folders the parts database is kept in: switch, add a folder, start a new database")),
     d(C::DataPortal, "data_portal", tr_const!("Data portal"), I::Database)
         .tool(ToolPane::DataPortal)
         .tip(tr_const!("Search the parts server by catalog, product group and technical data, add parts and check the database for updates")),

@@ -472,6 +472,7 @@ impl App {
             Cmd::ProjectProperties => self.show_project = true,
             Cmd::ProjectMaintenance => self.open_maintenance(),
             Cmd::Settings => self.settings.open(),
+            Cmd::PartsFolders => self.settings.open_at(settings_ui::Node::PartsFolders),
             Cmd::SyncLibrary => self.start_library_sync(ctx, false),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
