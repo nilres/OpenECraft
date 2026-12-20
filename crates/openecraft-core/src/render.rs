@@ -3326,7 +3326,7 @@ fn face_window(prj: &Project, e: &Enclosure, face: Face) -> R {
     let Some(mut r) = r else {
         return R::from_points(p(0.0, 0.0), p(vw, vh));
     };
-    // The front view of a door does not show the ducts behind it.
+    // The ducts behind a door are only drawn dashed in its front view, without a label.
     for it in e.items.iter().filter(|i| i.face == face && i.kind.is_profile() && !(i.kind == ItemKind::Duct && face == Face::Door)) {
         r.extend(p(it.x + m.x, it.y + m.y));
         r.extend(p(it.x + m.x + it.w, it.y + m.y + it.h));

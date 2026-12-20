@@ -798,7 +798,7 @@ fn the_window_of_a_face_holds_its_rails_and_ducts() {
     let r = face_window(&prj, &e, Face::Plate);
     assert!(r.max.x >= 1050.0 + m.x && r.max.y >= 860.0 + m.y, "{r:?}");
     assert!(r.max.x > devices.max.x && r.max.y > devices.max.y, "{devices:?} {r:?}");
-    // A door alone shows its devices: the ducts behind it are not drawn.
+    // A door alone shows its devices: the ducts behind it, drawn dashed without a label, do not widen it.
     for i in &mut e.items {
         i.face = Face::Door;
     }
