@@ -624,6 +624,8 @@ pub struct Cell {
     pub part: String,
 }
 
+/// A part of the project or the built-in catalog as it is stored: a variant holds only what
+/// differs from its base (roadmap 2.22; [`crate::parts::find_part`] resolves it).
 pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a crate::parts::Part> {
     prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
 }

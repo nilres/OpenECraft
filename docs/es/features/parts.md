@@ -71,6 +71,12 @@ versión con carpetas de artículos traslada allí la base que guardaba una vers
   artículos, una fila por referencia de artículo con su equipo por su ID y, debajo, los
   componentes de un conjunto; la comprobación `assembly_cycle` informa de un artículo que se
   contiene a sí mismo a través de sus conjuntos.
+- **Variantes**: un artículo puede ser una variante de otro (*Variante de* en la pestaña
+  *Portal de datos*, `variant_of` en los datos del artículo). Solo guarda lo que difiere:
+  cada campo que deja vacío, a cero o sin entradas toma al leerse el valor de su artículo
+  base, a lo largo de una cadena de variantes. Una variante no puede volver a vaciar un
+  campo. Elegir una variante trae su artículo base al proyecto; la comprobación
+  `variant_cycle` informa de un artículo que es una variante de sí mismo.
 - **Datos de montaje tipificados** por artículo (pestaña *Montaje*): distancias (arriba,
   abajo, izquierda, derecha, frente, CEM, espacio de servicio), taladros de montaje con
   rosca, recortes de puerta, frontales y de cara (varios por artículo, cada uno redondo o

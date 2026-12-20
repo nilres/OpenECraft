@@ -68,6 +68,12 @@ die eine frühere Version hielt, dorthin.
   je Artikelreferenz mit ihrem Betriebsmittel über dessen ID und darunter die Komponenten
   einer Baugruppe; die Prüfung `assembly_cycle` meldet einen Artikel, der sich über seine
   Baugruppen selbst enthält.
+- **Varianten**: Ein Artikel kann eine Variante eines anderen sein (*Variante von* auf der
+  Registerkarte *Data Portal*, `variant_of` in den Artikeldaten). Er speichert nur, was
+  abweicht: Jedes Feld, das er leer, auf null oder ohne Einträge lässt, übernimmt beim Lesen
+  den Wert seines Basisartikels, entlang einer Kette von Varianten. Eine Variante kann ein
+  Feld nicht wieder leeren. Die Auswahl einer Variante bringt ihren Basisartikel ins
+  Projekt; die Prüfung `variant_cycle` meldet einen Artikel, der eine Variante seiner selbst ist.
 - **Typisierte Montagedaten** je Artikel (Registerkarte *Montage*): Abstände (oben, unten,
   links, rechts, vorne, EMV, Serviceraum), Befestigungsbohrungen mit Gewinde, Tür-, Front- und
   Flächenausschnitte (mehrere je Artikel, jeder rund oder rechteckig mit seiner Mitte ab

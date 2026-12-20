@@ -540,7 +540,7 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     // The accessory brings the template of the third contact.
     run(&mut s, "add_accessory", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap();
     let prj = s.project().unwrap();
-    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.as_str()), Some("T.K1"));
+    assert_eq!(parts::attached_to(prj, None, "-K1", "T.AUX").map(|p| p.number.clone()).as_deref(), Some("T.K1"));
     let pairing = parts::pair_templates(prj, None, "-K1");
     assert!(pairing.unpaired.is_empty());
     assert_eq!(pairing.pairs.iter().find(|(f, _)| f.id == id[3]).map(|(_, t)| t.pins.as_str()), Some("53 54"));

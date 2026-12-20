@@ -4091,9 +4091,11 @@ impl Project {
         let refined = self.preplanning.newest_format();
         // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
         // The builds before read no rows of built-in properties and would show their values empty (#1211).
         let builtin_rows = self.property_rows.any_prop(|p| p.0 < 1 << 16);
-        if tags || linked || buses || refined || part_refs || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if tags || linked || buses || refined || part_refs || variants || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
