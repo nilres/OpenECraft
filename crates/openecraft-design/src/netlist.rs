@@ -857,24 +857,22 @@ fn sourced_pairs<'a>(prj: &'a Project, net: &Net) -> Option<Sourced<'a>> {
     if tags.is_empty() {
         return None;
     }
-    fn value<'c>(c: &'c crate::model::Cable, k: &str) -> Option<&'c str> {
-        c.values.get(k).map(String::as_str).filter(|v| !v.is_empty())
-    }
+    let value = |c: &crate::model::Cable, k: &str| c.own(prj, k).map(|v| v.into_owned());
     let pins = chained_pins(prj, net);
     let pin_of = |tag: &str| pins.iter().copied().find(|p| prj.pages[p.page].symbols[p.sym].tag == tag);
     let (mut pairs, mut own) = (Vec::new(), Vec::new());
     for c in tags {
         let cable = prj.cables.iter().find(|x| x.tag == c)?;
         let (mut from, to) = (value(cable, "cable.source")?, value(cable, "cable.target")?);
-        let Some(b) = pin_of(to) else { continue };
-        let mut a = pin_of(from);
+        let Some(b) = pin_of(&to) else { continue };
+        let mut a = pin_of(&from);
         for _ in 0..prj.cables.len() {
             if a.is_some() {
                 break;
             }
-            let Some(up) = prj.cables.iter().find(|x| value(x, "cable.target") == Some(from)).and_then(|x| value(x, "cable.source")) else { break };
+            let Some(up) = prj.cables.iter().find(|x| value(x, "cable.target").as_ref() == Some(&from)).and_then(|x| value(x, "cable.source")) else { break };
             from = up;
-            a = pin_of(from);
+            a = pin_of(&from);
         }
         let Some(a) = a.filter(|a| *a != b) else { continue };
         pairs.push([a, b]);

@@ -163,7 +163,7 @@ fn values_are_stored_per_object() {
     set(&mut prj, &dev, "device.supplementary[7]", "spare").unwrap();
     assert_eq!(get(&prj, &dev, "device.speed"), "1450");
     assert_eq!(display(&prj, &dev, "device.speed"), "1450 rpm");
-    assert_eq!(prj.devices["-M1"].values["device.supplementary[7]"], "spare");
+    assert_eq!(prj.device_own("-M1", "device.supplementary[7]").unwrap_or_default(), "spare");
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::Stored);
     set(&mut prj, &dev, "device.speed", "").unwrap();
     assert_eq!(origin(&prj, &dev, "device.speed"), Origin::None);
@@ -182,13 +182,13 @@ fn values_are_stored_per_object() {
 
     let page = Object::Page(prj.pages[0].id);
     set(&mut prj, &page, "page.drawing_number", "D-100").unwrap();
-    assert_eq!(prj.pages[0].values["page.drawing_number"], "D-100");
+    assert_eq!(get(&prj, &page, "page.drawing_number"), "D-100");
     let cable = Object::Cable("-W1".into());
     set(&mut prj, &cable, "cable.drag_chain", "1").unwrap();
     assert_eq!(display(&prj, &cable, "cable.drag_chain"), "Yes");
     assert_eq!(get(&prj, &cable, "cable.core_count"), "4");
     set(&mut prj, &Object::Project, "project.customer", "ACME").unwrap();
-    assert_eq!(prj.info.properties["project.customer"], "ACME");
+    assert_eq!(get(&prj, &Object::Project, "project.customer"), "ACME");
 }
 
 #[test]

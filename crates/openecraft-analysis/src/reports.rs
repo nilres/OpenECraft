@@ -521,7 +521,7 @@ fn toc(prj: &Project) -> Table {
 /// designations once a device has its own.
 fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::ViewUnits) -> Table {
     use openecraft_core::structure::{FURTHER_DESIGNATIONS, TYPE_DESIGNATION};
-    let has = |key: &str| prj.devices.values().any(|d| d.values.get(key).is_some_and(|v| !v.trim().is_empty()));
+    let has = |key: &str| prj.devices.keys().any(|tag| prj.device_own(tag, key).is_some_and(|v| !v.trim().is_empty()));
     let (typed, further) = (has(TYPE_DESIGNATION), has(FURTHER_DESIGNATIONS));
     let mut cols = vec![
         (tr_const!("Device tag"), 1.2),

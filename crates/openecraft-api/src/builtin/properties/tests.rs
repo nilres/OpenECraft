@@ -205,7 +205,7 @@ fn values_are_set_and_read() {
     run(&mut s, "set_properties", json!({ "object": format!("function:{id}"), "values": { "function.note": "check" } })).unwrap();
     run(&mut s, "set_properties", json!({ "object": "page:1", "values": { "page.drawing_number": "D-1" } })).unwrap();
     run(&mut s, "set_properties", json!({ "object": "project", "values": { "project.customer": "ACME" } })).unwrap();
-    assert_eq!(s.project().unwrap().info.properties["project.customer"], "ACME");
+    assert_eq!(properties::get(s.project().unwrap(), &Object::Project, "project.customer"), "ACME");
 }
 
 #[test]

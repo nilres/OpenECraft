@@ -2831,12 +2831,14 @@ fn one_function_on_a_schematic_page_in_single_line_and_in_the_panel_is_edited_on
     let row = panel_row(&p, &prj, "-Q1");
     assert_eq!((row["function"].as_u64(), row["main"].as_bool(), row["enclosure"].as_str()), (Some(100), Some(true), Some("CAB")));
     let prj = step(&p, &prj, "update_symbol", json!({"page": "2", "id": 200, "function_text": "Booster pump"}), true, &[1]);
-    let prj = step(&p, &prj, "set_properties", json!({"object": "function:200", "values": {"function.supplementary[2]": "Hall 3"}}), true, &[1]);
+    // A value is a property row, which names no page (#1211).
+    let prj = step(&p, &prj, "set_properties", json!({"object": "function:200", "values": {"function.supplementary[2]": "Hall 3"}}), true, &[]);
     let prj = step(&p, &prj, "rename_device", json!({"tag": "-Q1", "new_tag": "-Q7"}), true, &[1, 2]);
     let row = panel_row(&p, &prj, "-Q7");
     let shown = sym(&prj, row["function"].as_u64().unwrap()).1;
     assert_eq!((shown.id, shown.tag.as_str(), shown.function_text.as_str()), (100, "-Q7", "Booster pump"));
-    assert!(serde_json::to_string(&shown).unwrap().contains("Hall 3"));
+    // The value is a row of the function the panel shows.
+    assert_eq!(openecraft_core::properties::stored(&prj, &openecraft_core::properties::Object::Function(shown.id), "function.supplementary[2]").as_deref(), Some("Hall 3"));
     assert!(!serde_json::to_string(&sym(&prj, 200).1).unwrap().contains("Hall 3"));
     let single = sym(&prj, 200).1;
     assert_eq!((single.tag.as_str(), prj.function_of(&single).id), ("-Q7", 100));

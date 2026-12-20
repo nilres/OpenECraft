@@ -231,7 +231,7 @@ pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
 /// strip or tag it adopts (F08.10, F04.4): the page's, else the project's setting, as a step
 /// on the page (y down). `None` while neither names one: it joins the one placed last.
 pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
-    let own = prj.pages.get(page).and_then(|p| p.values.get(PAGE_SEARCH_DIRECTION)).filter(|v| !v.is_empty()).cloned();
+    let own = prj.pages.get(page).and_then(|p| p.own(prj, PAGE_SEARCH_DIRECTION)).map(|v| v.into_owned());
     // The setting resolved through its levels (`settings::SEARCH_DIRECTION`).
     let value = own.unwrap_or_else(|| crate::properties::get(prj, &crate::properties::Object::Project, "project.search_direction"));
     match value.to_ascii_lowercase().as_str() {
@@ -1917,8 +1917,9 @@ fn sole_cable_id(prj:&Project,tag:&str)->Option<u64> {
 }
 
 fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
-    for device in prj.devices.values_mut() {
-        if device.values.get("device.material_owner").is_some_and(|value|value==old) {device.values.insert("device.material_owner".into(),new.into());}
+    let owned: Vec<String> = prj.devices.keys().filter(|tag| prj.device_own(tag, "device.material_owner").is_some_and(|value| value == old)).cloned().collect();
+    for tag in owned {
+        crate::properties::put(prj, &crate::properties::Object::Device(tag), "device.material_owner", new);
     }
     for enclosure in &mut prj.layout.enclosures {
         if enclosure.owner_device==old {enclosure.set_owner_device(new);}
@@ -2237,8 +2238,9 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
             h.tag = to.clone();
         }
     }
-    for d in prj.devices.values_mut() {
-        let Some(v) = d.values.get_mut(crate::structure::FURTHER_DESIGNATIONS) else { continue };
+    let tags: Vec<String> = prj.devices.keys().cloned().collect();
+    for tag in tags {
+        let Some(v) = prj.device_own(&tag, crate::structure::FURTHER_DESIGNATIONS).map(|v| v.into_owned()) else { continue };
         let lines: Vec<String> = v
             .lines()
             .map(|l| {
@@ -2252,7 +2254,10 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
                 }
             })
             .collect();
-        *v = lines.join("\n");
+        let renamed = lines.join("\n");
+        if renamed != v {
+            crate::properties::put(prj, &crate::properties::Object::Device(tag), crate::structure::FURTHER_DESIGNATIONS, &renamed);
+        }
     }
 }
 

@@ -1,0 +1,1 @@
+- **Built-in values as property rows:** every value of a built-in property of a page, function, device, cable or the project is now kept the way custom values are. Opening a project moves the values; text that does not read as its type stays unchanged. Such a project is saved in the file format of the next release, which older releases refuse to open.

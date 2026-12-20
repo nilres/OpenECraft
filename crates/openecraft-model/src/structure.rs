@@ -289,7 +289,8 @@ pub const FURTHER_DESIGNATIONS: &str = "device.designations";
 /// The type aspect of a device (IEC 81346-1:2022, prefix `%`): the one set for the
 /// device, else the type of its part ([`part_type`]).
 pub fn type_designation(prj: &Project, tag: &str) -> Option<String> {
-    let own = prj.devices.get(tag).and_then(|d| d.values.get(TYPE_DESIGNATION)).map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
+    let own = prj.device_own(tag, TYPE_DESIGNATION);
+    let own = own.as_deref().map(|t| t.trim().trim_start_matches('%').trim()).filter(|t| !t.is_empty());
     own.map(|t| format!("%{t}")).or_else(|| part_type(prj, tag))
 }
 
@@ -306,7 +307,7 @@ pub fn part_type(prj: &Project, tag: &str) -> Option<String> {
 /// several, one in each structure it belongs to): `=B2-K5`, or `=B2` when it keeps its
 /// name there; one per line of [`FURTHER_DESIGNATIONS`].
 pub fn further_designations(prj: &Project, tag: &str) -> Vec<String> {
-    prj.devices.get(tag).and_then(|d| d.values.get(FURTHER_DESIGNATIONS)).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
+    prj.device_own(tag, FURTHER_DESIGNATIONS).map(|v| v.lines().map(str::trim).filter(|l| !l.is_empty()).map(str::to_string).collect()).unwrap_or_default()
 }
 
 /// A further designation is a reference designation: it starts with the sign of an

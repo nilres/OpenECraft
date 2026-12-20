@@ -40,7 +40,7 @@ fn controlled_temporary_renames_keep_cables_consistent_during_batch_operations()
     assert_eq!(prj.pages[0].wires[0].cable,temporary);
     rename_device(&mut prj,temporary,"-W2");
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W2");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W2");
 }
 
 /// A `:` separates the pin of a connection point (`-A1:3`), so a tag must not hold one: a
@@ -88,10 +88,10 @@ fn generic_rename_uses_the_cable_identity_when_no_ordinary_device_shares_it() {
     assert!(rename_problem(&prj,"-W1","-W2").is_none());rename_device(&mut prj,"-W1","-W2");
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
     assert_eq!(prj.pages[0].wires[0].cable,"-W2");assert_eq!(prj.pages[0].wires[0].core,"BN");
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W2");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W2");
     assert_eq!(prj.layout.enclosures[0].owner_device,"-W2");assert_eq!(prj.layout.enclosures[0].items[0].owner_device,"-W2");
     remove_cable(&mut prj,0);
-    assert!(prj.devices["-Child"].values["device.material_owner"].is_empty());
+    assert!(prj.device_own("-Child", "device.material_owner").unwrap_or_default().is_empty());
     assert!(prj.layout.enclosures[0].owner_device.is_empty());
 }
 
@@ -101,11 +101,11 @@ fn selected_cable_rename_preserves_the_shared_ordinary_device_and_its_ownership(
     assert!(rename_symbol_device(&mut prj,11,"-W2").unwrap());
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
     assert_eq!(prj.pages[0].symbols[1].tag,"-W1");assert!(prj.devices.contains_key("-W1"));
-    assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-W1");
+    assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-W1");
     assert_eq!(prj.layout.enclosures[0].owner_device,"-W1");
     assert!(rename_symbol_device(&mut prj,13,"-K1").unwrap());
     assert_eq!(prj.cables[0].tag,"-W2");assert_eq!(prj.pages[0].symbols[0].tag,"-W2");
-    assert_eq!(prj.pages[0].symbols[1].tag,"-K1");assert_eq!(prj.devices["-Child"].values["device.material_owner"],"-K1");
+    assert_eq!(prj.pages[0].symbols[1].tag,"-K1");assert_eq!(prj.device_own("-Child", "device.material_owner").unwrap_or_default(),"-K1");
 }
 
 #[test]
@@ -323,9 +323,10 @@ fn portable_material_counts_and_properties_survive_insertion_and_fresh_device_re
     clip.devices.insert("-K1".into(),data.clone());
     paste(&mut prj,0,&clip,p(80.,40.));
     assert_eq!(PartRef::materials(&prj.devices["-K2"].parts),PartRef::materials(&data.parts));
-    assert_eq!(prj.devices["-K2"].values["device.rated_power"],"7.5");
-    assert_eq!(prj.devices["-K2"].values["device.exclude_from_bom"],"true");
-    assert!(prj.devices["-K2"].values["device.material_owner"].is_empty());
+    // A quantity is read in SI, also from the map the paste fills in the unit of the property (#1211).
+    assert_eq!(prj.device_own("-K2", "device.rated_power").unwrap_or_default(),"7500");
+    assert_eq!(prj.device_own("-K2", "device.exclude_from_bom").unwrap_or_default(),"true");
+    assert!(prj.device_own("-K2", "device.material_owner").unwrap_or_default().is_empty());
     assert_eq!(prj.devices["-K1"].description,"Existing unplaced");
 }
 
@@ -345,7 +346,7 @@ fn portable_owner_links_follow_structure_and_renaming_without_consuming_another_
     let symbols:Vec<_>=prj.pages[0].symbols.iter().filter(|s|inserted.contains(&s.id)).collect();
     let owner=symbols.iter().find(|s|s.label=="Owner").unwrap();let child=symbols.iter().find(|s|s.label=="Child").unwrap();
     assert_eq!(owner.tag,"=DST+NEW-K3");assert_eq!(child.tag,"=DST+NEW-K2");
-    assert_eq!(prj.devices[&child.tag].values["device.material_owner"],owner.tag);
+    assert_eq!(prj.device_own(&child.tag, "device.material_owner").unwrap_or_default(),owner.tag);
     assert_eq!(symbols.iter().find(|s|s.label=="Secondary").unwrap().tag,owner.tag);
 }
 
@@ -380,7 +381,7 @@ fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_a
     prj.devices.get_mut("-X1").unwrap().parts[1].count=5;
     paste(&mut prj,0,&clip,p(120.,40.));
     assert_eq!(prj.devices["-X1"].parts.len(),2);assert_eq!(prj.devices["-X1"].parts[1].count,5);
-    assert_eq!(prj.devices["-X1"].values["device.note"],"Local");
+    assert_eq!(prj.device_own("-X1", "device.note").unwrap_or_default(),"Local");
 }
 
 #[test]

@@ -182,9 +182,18 @@ functions. No step changes a stored value's meaning without an upgrade step in `
   "5500" for 5.5 kW and name the unit where the answer has room for it; setting a value takes an SI number, and a
   number with a unit ("5.5 kW") too. `API_VERSION` 2 is unreleased, so it stays 2; `docs/plugins.md` lists the
   change among those from 1 to 2.
+- Built-in properties the model reads where it has no project stay model data in a2 and become typed fields of
+  `Page` and `SymbolInst` in a3, written under `values` as before
+  ([#1235](https://github.com/nilres/OpenECraft/pull/1235)): the wiring flags of a page
+  (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`), `function.cable`,
+  `function.connection_scope`, `function.unused_pins` and the values the views of a PLC channel share
+  (`function.plc_address`, `_symbol`, `_comment`, `_data_type`). The netlist, routing and identity code reads
+  them in inner loops without the `Project` (about 40 call sites). Fields of the model, computed values,
+  settings, part data and block formats are no values of an object and stay where they are.
 
 Steps, one pull request each: (a1) built-in values move from the `values` maps into rows, converted to SI;
-(a2) every reader of the maps moves to the property functions; (a3) `Values` and the text shim go; (b) `PropId` becomes an ObjectId; (c) the split files write the properties of an
+(a2) every reader of the maps moves to the property functions and the other stored built-in values move into rows;
+(a3) `Values` and the text shim go; (b) `PropId` becomes an ObjectId; (c) the split files write the properties of an
 object as one JSON object keyed by property ID. The text below is the plan as it stood before.
 
 Properties written as a JSON object per object, keyed by property ID, one object per line of the split files (item
