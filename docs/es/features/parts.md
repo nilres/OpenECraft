@@ -19,6 +19,10 @@ lista las carpetas de artículos: una está activa, otra (un checkout de git, un
 compartido) se puede añadir y activar. *Restablecer la base de datos de artículos…*
 empieza una carpeta nueva y vacía y conserva la anterior. El primer arranque de una
 versión con carpetas de artículos traslada allí la base que guardaba una versión anterior.
+Una carpeta de artículos se abre desde su índice de búsqueda (`.cache/parts-index.json`,
+reconstruido a partir de los archivos de artículos si falta): un archivo de artículo se
+lee cuando el artículo se muestra, se edita o se usa, así que una base grande se abre
+rápido.
 
 - **Accesorios** que solo funcionan con otros artículos (contactos auxiliares y de
   señalización, bloques de contactos, pestaña *Accesorios*): un artículo lista sus

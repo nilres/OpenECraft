@@ -36,7 +36,7 @@ fn closing_waits_off_thread_and_restores_the_final_snapshot() {
     }));
     session.prj.test_edit().info.name = "final edits".into();
     let mut parts = PartsDb::default();
-    parts.parts.push(openecraft_parts::Part { number: "final part".into(), ..Default::default() });
+    parts.push(openecraft_parts::Part { number: "final part".into(), ..Default::default() });
     let mut macros = MacroLibrary::default();
     macros.macros.push(openecraft_core::macros::Macro { name: "final macro".into(), ..Default::default() });
     let mut closing = Shutdown::start(&mut autosave, &session, &[], &parts, &macros, &ctx);

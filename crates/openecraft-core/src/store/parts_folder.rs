@@ -158,6 +158,42 @@ pub fn read(fs: &dyn FileSystem, dir: &Path) -> Vec<Part> {
     scan(fs, dir).parts
 }
 
+/// The licence of the catalog of the parts folder `dir` (`catalog.json`), the one of its parts
+/// that name none; empty without one.
+pub fn licence(fs: &dyn FileSystem, dir: &Path) -> String {
+    fs.read(&dir.join(CATALOG)).ok().and_then(|bytes| serde_json::from_slice::<Head>(&bytes).ok()).map(|head| head.catalog.licence).unwrap_or_default()
+}
+
+/// The part of the part file `rel` (`parts/<prefix>/<rest>.json`) of the parts folder `dir`, the
+/// files beside it put in as [`read`] puts them, and `licence` when it names none: one part read
+/// without the others (plan 3.10, decision 11). None when the file holds no part.
+pub fn read_part(fs: &dyn FileSystem, dir: &Path, rel: &str, licence: &str) -> Option<Part> {
+    let stem = rel.strip_suffix(".json").filter(|_| !rel.ends_with(MODEL))?;
+    let folder = format!("{FILES}/{}/", stem.strip_prefix(&format!("{PARTS}/"))?);
+    let mut part = library::read_part(&fs.read(&dir.join(rel)).ok()?)?;
+    part.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/")));
+    if let Ok(bytes) = fs.read(&dir.join(format!("{stem}{PICTURE}"))) {
+        part.picture = base64::encode(&bytes);
+    }
+    if let Ok(bytes) = fs.read(&dir.join(format!("{stem}{MODEL}"))) {
+        if library::read_part(&bytes).is_none() {
+            part.model_3d = serde_json::from_slice::<Mesh3d>(&bytes).ok().map(Shared::new);
+        }
+    }
+    let mut files: Vec<(String, u64)> = walk_listed(fs, &dir.join(&folder)).into_iter().map(|(path, stat)| (rel_path(dir, &path), stat.len)).collect();
+    files.sort();
+    for (rel, size) in files {
+        let name = rel[folder.len()..].to_string();
+        if !part.attachments.iter().any(|a| a.name == name) {
+            part.attachments.push(Attachment { kind: AttachmentKind::guess(&name), id: rel, name, size });
+        }
+    }
+    if part.licence.trim().is_empty() {
+        part.licence = licence.to_string();
+    }
+    Some(part)
+}
+
 /// The findings of the parts folder `dir`, file by file: a file that is no part, picture or 3D
 /// model (`read`), a part file whose name is not the one of its number (`file_name`) or that is
 /// not laid out as [`canonical`] writes it (`canonical`), a picture or 3D model in the part

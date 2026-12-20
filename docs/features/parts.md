@@ -16,7 +16,10 @@ folder `parts/default/` of the app's data on the desktop, a folder of the privat
 system in the browser). *Settings › Parts database* lists the parts folders: one is
 active, another (a git checkout, a share) can be added and switched to. *Reset parts
 database…* starts a new empty folder and keeps the one before. The first start of a
-version with parts folders moves the database an earlier version kept there.
+version with parts folders moves the database an earlier version kept there. A parts
+folder opens from its search index (`.cache/parts-index.json`, rebuilt from the part
+files when it is missing): a part file is read when the part is shown, edited or
+used, so a large database opens quickly.
 
 - **Accessories** that only work with other parts (auxiliary and signal contacts,
   contact blocks, tab *Accessories*): a part lists its accessories, an accessory can

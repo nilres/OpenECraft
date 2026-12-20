@@ -119,7 +119,7 @@ fn rail_datum_controls_preview_snap_and_old_project_recovery() {
         ],
         ..Default::default()
     };
-    let db = openecraft_core::parts::PartsDb { parts: vec![card] };
+    let db = openecraft_core::parts::PartsDb::new(vec![card]);
     for tag in ["-A1", "-A2"] {
         openecraft_core::parts::add_to_device(&mut prj, &db, tag, "BEC.EL3174", 1);
     }

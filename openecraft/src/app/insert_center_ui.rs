@@ -94,7 +94,7 @@ impl App {
             // Devices: parts with function templates (the first function is placed).
             let mut devices: Vec<Entry> = Vec::new();
             let mut found = 0;
-            for p in self.session.prj.parts.iter().chain(self.parts_db.parts.iter()) {
+            for p in self.session.prj.parts.iter().chain(self.parts_db.iter()) {
                 if p.functions.is_empty() && !p.has_eplan_representations() {
                     continue;
                 }

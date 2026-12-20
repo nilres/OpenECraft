@@ -18,7 +18,10 @@ Dateisystems im Browser). *Einstellungen › Artikeldatenbank* listet die Artike
 einer ist aktiv, ein weiterer (ein Git-Checkout, eine Freigabe) lässt sich hinzufügen und
 aktivieren. *Artikeldatenbank zurücksetzen…* beginnt einen neuen leeren Ordner und behält
 den bisherigen. Der erste Start einer Version mit Artikelordnern verschiebt die Datenbank,
-die eine frühere Version hielt, dorthin.
+die eine frühere Version hielt, dorthin. Ein Artikelordner öffnet sich aus seinem
+Suchindex (`.cache/parts-index.json`, aus den Artikeldateien neu gebaut, wenn er fehlt):
+eine Artikeldatei wird gelesen, wenn der Artikel gezeigt, bearbeitet oder verwendet
+wird, so öffnet sich auch eine große Datenbank schnell.
 
 - **Zubehör**, das nur mit anderen Artikeln funktioniert (Hilfs- und Meldekontakte,
   Kontaktblöcke, Registerkarte *Zubehör*): Ein Artikel listet sein Zubehör, ein Zubehör
