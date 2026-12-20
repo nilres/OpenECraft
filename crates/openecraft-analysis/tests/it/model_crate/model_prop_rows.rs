@@ -45,6 +45,35 @@ fn values_encode_and_decode_every_type() {
 }
 
 #[test]
+fn rows_are_written_as_the_records_of_encode() {
+    let values = [
+        PropValue::Text("a \"b\"".into()),
+        PropValue::Int(-4),
+        PropValue::Real(2.5),
+        PropValue::Real(f64::NAN),
+        PropValue::Bool(true),
+        PropValue::Date("2026-12-01".into()),
+        PropValue::DateTime("2026-12-01T10:30".into()),
+        PropValue::Quantity { si: 5500.0, group: UnitGroup::Power },
+    ];
+    let mut rows = PropRows::default();
+    let mut expected = Vec::new();
+    for (i, v) in values.iter().enumerate() {
+        let index = (i % 3) as u16;
+        rows.set(7 + i as u64, PropId(65536 + i as u32), index, Some(v.clone()));
+        let mut record = json!({ "object": 7 + i as u64, "prop": 65536 + i as u32, "value": encode(v) });
+        if index > 0 {
+            record["index"] = json!(index);
+        }
+        expected.push(record);
+    }
+    // Written straight to the file, as the JSON objects of the records were before (keys sorted).
+    assert_eq!(serde_json::to_string(&rows).unwrap(), serde_json::to_string(&expected).unwrap());
+    let back: PropRows = serde_json::from_str(&serde_json::to_string(&rows).unwrap()).unwrap();
+    assert_eq!(back.len(), values.len());
+}
+
+#[test]
 fn a_row_is_text_for_the_text_api() {
     assert_eq!(text_of(&PropValue::Quantity { si: 5500.0, group: UnitGroup::Power }), "5500");
     assert_eq!(text_of(&PropValue::Bool(false)), "false");
