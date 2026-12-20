@@ -221,16 +221,17 @@ Definition – die Betriebsmittel (weitere Arten von Objekten folgen), die ein F
 gruppiert: nach der Struktur (`structure`), ein Betriebsmittel auch unter seinen weiteren Kennzeichen, nach dem Typ
 (`type`) oder nach dem Wert eines Formats wie `{"format": "device.location"}`. Ohne Ebenen ist die Ansicht eine
 Liste. `leaf` gibt den Titel eines Objekts an, `sorts` die Reihenfolge und `columns` weitere Texte, alle als
-Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Zwei Ansichten sind
-eingebaut, `devices_by_structure` und `devices_by_type`, und Plugins können weitere mitbringen. `define_view`
+Formate; jede der `inputs` ist ein Text, der die Objekte behält, die ihn enthalten. Vier Ansichten sind
+eingebaut, `devices_by_structure`, `devices_by_type`, `connections` (die Nummerierungseinheiten der Verbindungen,
+Wurzel `wire_unit`, aus der Analyse) und `cables`, und Plugins können weitere mitbringen. `define_view`
 speichert eine Ansicht im Projekt (eine gleichen Namens wird ersetzt, der Name einer eingebauten Ansicht wird
 abgelehnt), und `delete_view` löscht eine; der Projektordner hält jede in einer eigenen Datei. `list_views` listet
 alle Ansichten auf, und `run_view` zeigt eine Gruppe einer Ansicht, auch einer als JSON angegebenen, ohne sie zu
 speichern: die Gruppen darunter mit der Anzahl ihrer Objekte und die Objekte direkt darin. Der `path` einer Gruppe,
 als `group` angegeben, zeigt diese Gruppe; `inputs` und `work_area` schränken die Ansicht ein. Der Reiter *Seiten*
 zeichnet die eingebauten Ansichten `pages` und `pages_by_structure`, die die Seiten nach `section`,
-`page_tree` und `panel_layout` gruppieren; die anderen Navigatoren des Editors verwenden diese Definitionen noch
-nicht.
+`page_tree` und `panel_layout` gruppieren; die Bereiche Verbindungen und Kabel zeichnen die Ansichten
+`connections` und `cables`.
 **Grafische Formulare**: Ein Berichtsformular des Klemmen-, Kabel- oder Steckerplans oder
 der SPS-Zuordnung
 kann auf seine grafische Form umschalten – die Leiste, gezeichnet mit einem Kasten je Klemme (Etagen markiert), Endhaltern
@@ -314,7 +315,8 @@ Umfang: `pages`, `structure` (die Seiten eines Strukturknotens wie `=A1+L1` oder
 `device` (die Symbole eines Geräts oder die Kabeldefinitionen eines Kabels) oder `ids`
 (Objekte), `entire_project` (das ganze Projekt unabhängig vom Umfang), `completed_only` (nur die
 akzeptierten Meldungen: die noch gefundenen bleiben, die nicht mehr gefundenen des Umfangs
-stehen unter `resolved`) und `scheme` (eine Prüfschemadatei oder ihr JSON nur für diesen Lauf).
+stehen unter `resolved`) und `scheme` (ein Prüfschema des Projekts nach Name oder ID, eine Prüfschemadatei oder ihr JSON,
+nur für diesen Lauf: zwei Prüfschemas eines Projekts geben für dasselbe Projekt ihre eigenen Meldungen).
 Eine lokale Prüfung mit einem Einstieg für einige Seiten (`readability`) wird nur für die Seiten
 des Umfangs berechnet; jede andere Prüfung läuft ganz und behält ihre Meldungen auf den Seiten
 oder Objekten des Umfangs, eine Meldung ohne Seite gehört also nur zu einem Lauf über das ganze

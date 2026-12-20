@@ -240,6 +240,7 @@ Files	File
 Fill level	Livello di riempimento
 Filter	Filtro
 Filter circuits…	Filtra circuiti…
+Filter connections…	Filtra collegamenti…
 Filter devices…	Filtra dispositivi…
 First fault current Id (A)	Corrente di primo guasto Id (A)
 Fit	Adatta
@@ -425,6 +426,7 @@ Never	Mai
 New group	Nuovo gruppo
 New installation	Nuovo impianto
 New name	Nuovo nome
+New part number	Nuovo codice articolo
 Next	Avanti
 Next inspection	Prossima ispezione
 Next page	Pagina successiva

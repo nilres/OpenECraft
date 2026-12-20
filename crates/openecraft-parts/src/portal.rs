@@ -166,6 +166,10 @@ pub struct Catalog {
     /// EPLAN data of the product families.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub links: Vec<crate::PartLink>,
+    /// The licence or source of the catalog's data, given to every part of a bundled catalog
+    /// that states none of its own ([`crate::Part::licence`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub licence: String,
 }
 
 /// Prefix of the scopes of single catalogs ([`catalog_scope`]).

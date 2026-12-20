@@ -134,7 +134,7 @@ pub(super) fn build(prj: &mut Project, supply: usize, outgoing: usize) {
         for (part, _) in &list {
             crate::parts::ensure_in_project(prj, &db, part);
         }
-        let parts = list.into_iter().map(|(number, count)| PartRef { number: number.into(), count, total: false }).collect();
+        let parts = list.into_iter().map(|(number, count)| PartRef { number: number.into(), count, total: false, ..Default::default() }).collect();
         prj.devices.insert(format!("{ENCLOSURE}{tag}"), DeviceData { parts, ..Default::default() });
     }
     number_wires(prj);

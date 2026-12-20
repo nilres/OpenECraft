@@ -55,7 +55,7 @@ fn translations_skips_the_source_language_and_follows_the_dictionary() {
 #[test]
 fn integration_reports_a_blocked_part_until_it_is_released() {
     let (check, mut q, mut prj) = (declared("integration"), CheckQueries::default(), Project::default());
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "P1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
     let first = q.recomputed();
     prj.integration.items.entry("P1".into()).or_default().lifecycle = "obsolete".into();
