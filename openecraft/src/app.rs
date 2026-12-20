@@ -103,6 +103,7 @@ mod simulation_ui;
 mod lighting_ui;
 mod singleline_ui;
 mod remote_ui;
+mod branches_ui;
 mod requests_ui;
 mod review_ui;
 mod revisions_ui;
@@ -360,6 +361,7 @@ pub struct App {
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
     requests_ui: requests_ui::RequestsUi,
+    branches_ui: branches_ui::BranchesUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
     assistant: crate::assistant::Assistant,
@@ -778,6 +780,7 @@ impl App {
             library_sync: Default::default(),
             library_polled: 0.0,
             requests_ui: Default::default(),
+            branches_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
             plugins_ui: plugins_ui::PluginsUi::with_folders(plugin_folders),
@@ -1424,6 +1427,26 @@ impl App {
         !self.raised.is_empty() || self.remote.busy() || self.vault.busy() || self.session_of(crate::projects::MAIN).is_some_and(crate::session::Session::awaiting_disk)
     }
 
+    /// Shows the branch `name` of the project folder, or the project again (roadmap 3.12): the views of the project
+    /// shown before are dropped as on opening.
+    pub(super) fn switch_branch(&mut self, name: Option<&str>) -> Result<(), String> {
+        self.rename_cable = None;
+        self.replace_symbol = None;
+        self.forms_ui.forget_typed(self.current);
+        self.report_designer_ui.forget_project(self.current);
+        self.review_ui.forget_project();
+        self.close_format(self.current);
+        self.views_reset();
+        self.find_ui.clear_results();
+        match name {
+            Some(name) => self.session.enter_branch(name),
+            None => {
+                self.session.leave_branch();
+                Ok(())
+            }
+        }
+    }
+
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.replace_project_in(None, false, prj, file_name);
     }
@@ -1990,6 +2013,7 @@ impl App {
             (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
             (&mut self.library_items.open, Pane::Tool(T::LibraryItems)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
+            (&mut self.branches_ui.open, Pane::Tool(T::Branches)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
             (&mut self.projects_ui.open, Pane::Tool(T::Projects)),

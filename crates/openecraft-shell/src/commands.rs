@@ -254,6 +254,7 @@ pub enum Cmd {
     Revisions,
     Compare,
     ChangeRequests,
+    Branches,
     Preplanning,
     SingleLine,
     Process,
@@ -956,6 +957,9 @@ pub static ALL: &[Def] = &[
         .tool(ToolPane::Compare)
         .tip(tr_const!("Compare with a revision, a checkpoint or another project file and take differences over")),
     d(C::ChangeRequests, "change_requests", tr_const!("Change requests"), I::ChangeRequest).tool(ToolPane::ChangeRequests),
+    d(C::Branches, "branches", tr_const!("Project branches"), I::Compare)
+        .tool(ToolPane::Branches)
+        .tip(tr_const!("Branches of the project folder: changes kept apart, reviewed and merged")),
     d(C::Preplanning, "preplanning", tr_const!("Pre-planning"), I::Preplanning)
         .tool(ToolPane::Preplanning)
         .tip(tr_const!("Plant segments with planned devices before the schematic")),

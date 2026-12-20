@@ -441,6 +441,8 @@ pub struct Session {
     /// Edits taken back, with their reason, to be shown once: they changed a protected object or device (roadmap 2.36),
     /// or their ops did not fit the committed project.
     pub refused: Vec<String>,
+    /// The branch shown (roadmap 3.12), with the project that waits beside it.
+    pub on_branch: Option<branches::OnBranch>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
     /// What the last look at the library folder saw ([`Session::poll_library`]).
@@ -697,6 +699,7 @@ impl Session {
             parts_narrowing: None,
             structure_kept: Vec::new(),
             refused: Vec::new(),
+            on_branch: None,
             probe: Default::default(),
             library_watch: Default::default(),
         }
@@ -1747,7 +1750,12 @@ impl Session {
     /// Returns whether a change was committed (the shell shows it at once). Devices
     /// moved into or out of structure boxes take their structure in the same undo step.
     pub fn commit(&mut self, can_commit: bool) -> bool {
-        self.commit_as(can_commit, "")
+        let changed = self.commit_as(can_commit, "");
+        // A branch shown writes its operations after every step.
+        if self.on_branch.is_some() {
+            self.write_branch();
+        }
+        changed
     }
 
     /// [`Session::commit_checked`] where a refusal is kept to be shown ([`Session::take_notes`]).
@@ -3110,6 +3118,7 @@ fn moves_symbols(op: &Op) -> bool {
     matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
 
+pub mod branches;
 mod library_files;
 pub use library_files::{LibraryFiles, LIBRARY_FILES};
 

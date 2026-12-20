@@ -378,6 +378,33 @@ impl App {
                     self.notify_error(&ctx, e);
                 }
             }
+            T::Branches => {
+                let out = super::branches_ui::branches_pane(&mut self.session, &mut self.branches_ui, ui);
+                let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
+                for n in out.notes {
+                    self.notify_ok(&ctx, n);
+                }
+                if let Some(target) = out.switch {
+                    if let Err(e) = self.switch_branch(target.as_deref()) {
+                        self.notify_error(&ctx, e);
+                    }
+                }
+                // The review compares the branch shown with its start.
+                if let Some(name) = out.review {
+                    let shown = self.session.branch_name() == Some(name.as_str()) || self.switch_branch(Some(&name)).is_ok();
+                    match self.session.read_branch(&name) {
+                        Ok(b) if shown => {
+                            self.compare_ui.set_kept(openecraft_i18n::tr_fmt!("Start of the branch {}", name), b.base);
+                            self.show_pane(Pane::Tool(T::Compare));
+                        }
+                        Ok(_) => {}
+                        Err(e) => self.notify_error(&ctx, e),
+                    }
+                }
+            }
             T::ChangeRequests => {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);

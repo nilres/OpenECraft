@@ -94,6 +94,8 @@ pub enum ToolPane {
     /// What importing a file of another system into the open project would change.
     ImportPreview,
     ChangeRequests,
+    /// The branches of the project folder (roadmap 3.12).
+    Branches,
     Preplanning,
     SingleLine,
     Process,
@@ -139,7 +141,7 @@ pub enum ToolPane {
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 52] = [
+    pub const ALL: [ToolPane; 53] = [
         ToolPane::Start,
         ToolPane::Help,
         ToolPane::Reports,
@@ -160,6 +162,7 @@ impl ToolPane {
         ToolPane::Compare,
         ToolPane::ImportPreview,
         ToolPane::ChangeRequests,
+        ToolPane::Branches,
         ToolPane::Preplanning,
         ToolPane::SingleLine,
         ToolPane::Process,
@@ -623,7 +626,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::ConnectionClasses, T::Harnesses, T::FieldWiring])),
         (
             tr_const!("Project data"),
-            tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
+            tools(&[T::Reports, T::ReportBlocks, T::ReportDesigner, T::Tables, T::Revisions, T::Compare, T::ImportPreview, T::ChangeRequests, T::Branches, T::Languages, T::Configurator, T::ProjectTemplate, T::Projects]),
         ),
         (tr_const!("Tools"), tools(&[T::Assistant, T::Electrical, T::Simulation, T::Timing, T::PlcProgram, T::Inspection, T::Process, T::Integration, T::ProjectServer, T::Vault])),
         (tr_const!("Master data"), tools(&[T::SymbolEditor, T::Forms, T::LibraryItems, T::Macros, T::Parts, T::DataPortal, T::PropertyDatabase])),
