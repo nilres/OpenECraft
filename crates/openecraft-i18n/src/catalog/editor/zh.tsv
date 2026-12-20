@@ -1040,7 +1040,6 @@ File {}	文件 {}
 Files of other systems (CSV, JSON, KiCad, FreeCAD)	其他系统的文件 (CSV, JSON, KiCad, FreeCAD)
 Fill	填充
 Filled	已填充
-Filter connections…	筛选连接…
 Filter…	筛选…
 Find	查找
 Find a command	查找命令
@@ -2052,6 +2051,7 @@ Picture of	图片来源
 Pie of a circle: centre, start point and end point	扇形：圆心、起点和终点
 Pin to the top of the list	固定到列表顶部
 Pin-out	引脚分配
+Pinned at the project's revision	已固定在项目的修订版本
 Pipe run	管道走线
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	房间墙面、顶部或地面上的管道走线，软管、管子和管道沿其布线：单击各个角点，双击或按 Enter 完成
 Pipe run {} mm – double-click or Enter to finish	管道走线 {} mm – 双击或按 Enter 完成
@@ -2308,8 +2308,10 @@ Reopen last project	重新打开上一个项目
 Repair {} findings	修复 {} 个问题
 Replace	替换
 Replace all	全部替换
+Replace part…	替换部件…
 Replace text	替换文本
 Replace with	替换为
+Replace {}	替换 {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	已被项目服务器上的版本替换：{}。你的版本保留在项目服务器窗格中。
 Replaced when the configurator generates again; switch off to keep the page	配置器再次生成时将被替换；关闭此选项可保留该页
 Replaced while you held no lock	在你没有锁定时被替换
@@ -3003,6 +3005,7 @@ The project has no reference drawings	项目没有参考图纸
 The project has no rooms	项目没有房间
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	项目在页面旁的 worker 中检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，指向某个位置的消息在项目再次检查之前会被隐藏。
+The project keeps its revision of this item: unpin it to take the source's	项目保留此项的修订版本：取消固定后才能采用来源的版本
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。

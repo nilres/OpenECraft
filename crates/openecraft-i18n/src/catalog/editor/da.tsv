@@ -162,6 +162,7 @@ Add task area	Tilføj synsopgaveområde
 Add the facing cutout in {}	Tilføj den modstående udskæring i {}
 Add the missing ones	Tilføj de manglende
 Add to device	Føj til enhed
+Add to the device's parts	Føj til enhedens artikler
 Add to the pre-planning	Føj til forplanlægningen
 Add user	Tilføj bruger
 Add view	Tilføj visning
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Filer fra andre systemer (CSV
 Fill	Udfyld
 Filled	Udfyldt
 Filled arrow	Udfyldt pil
-Filter connections…	Filtrer forbindelser…
 Filter…	Filtrer…
 Find	Søg
 Find a command	Find en kommando
@@ -2104,6 +2104,7 @@ Picture of	Billede af
 Pie of a circle: centre, start point and end point	Cirkeludsnit: centrum, startpunkt og slutpunkt
 Pin to the top of the list	Fastgør øverst på listen
 Pin-out	Benforbindelse
+Pinned at the project's revision	Fastgjort til projektets revision
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
 Pipe run {} mm – double-click or Enter to finish	Rørtracé {} mm – dobbeltklik eller tryk på Enter for at afslutte
@@ -2373,8 +2374,10 @@ Reopen last project	Genåbn seneste projekt
 Repair {} findings	Reparér {} fund
 Replace	Erstat
 Replace all	Erstat alle
+Replace part…	Erstat artikel…
 Replace text	Erstat tekst
 Replace with	Erstat med
+Replace {}	Erstat {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Erstattet af versionen på projektserveren: {}. Din version gemmes i ruden Projektserver.
 Replaced when the configurator generates again; switch off to keep the page	Erstattes, når konfiguratoren genererer igen; slå fra for at beholde siden
 Replaced while you held no lock	Erstattet, mens du ikke havde nogen lås
@@ -2601,6 +2604,7 @@ Select a file to import it	Vælg en fil for at importere den
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Vælg en funktionsdefinition. Projektdefinitioner (fed) kan ændres og gemmes i egenskabsbiblioteker.
 Select a macro.	Vælg en makro.
 Select a part. Double click adds it to the device.	Vælg en artikel. Dobbeltklik føjer den til enheden.
+Select a part. Double click puts it in place of {}.	Vælg en artikel. Dobbeltklik sætter den i stedet for {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Vælg et placeringsskema. Et skema placerer egenskaber ved siden af symboler; symboler, der bruger det, opdateres, når det ændres.
 Select a project in the list	Vælg et projekt på listen
 Select a report block.	Vælg en rapportblok.
@@ -3089,6 +3093,7 @@ The project has no reference drawings	Projektet har ingen referencetegninger
 The project has no rooms	Projektet har ingen rum
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseres og kontrolleres i baggrunden; de viste resultater er fra en tidligere tilstand, indtil det er færdigt. Efter at sider, enheder eller ledninger er tilføjet eller slettet, forbliver de visninger, der har brug for analysen, tomme, indtil den er færdig.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektet kontrolleres i en worker ved siden af siden; de viste resultater er fra en tidligere tilstand, indtil den er færdig. Efter at sider, enheder eller ledninger er tilføjet eller slettet, er meddelelser, der peger på et sted, skjult, indtil projektet kontrolleres igen.
+The project keeps its revision of this item: unpin it to take the source's	Projektet beholder sin revision af dette element: frigør det for at tage kildens
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Projektet fra den sidste session kunne ikke læses fra browserens filsystem. Det bliver der og vises igen ved næste start, der kan læse det; download det, du tegner indtil da.
 The project of the last session is now kept in the browser's file system.	Projektet fra den seneste session gemmes nu i browserens filsystem.
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage

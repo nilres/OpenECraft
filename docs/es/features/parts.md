@@ -150,6 +150,13 @@ una sala.
 - Diálogo de **Selección de artículo** con *selección de dispositivo* (solo artículos
   que proporcionan la función principal del dispositivo); varios artículos por
   dispositivo con cantidad (contactor + bloque auxiliar).
+- **Reemplazar un artículo:** *Selección de artículo…* en el menú contextual de un
+  dispositivo reemplaza su artículo principal, *Reemplazar artículo…* junto a un artículo
+  en la pestaña Artículos de las propiedades ese artículo; una lista en el diálogo cambia
+  entre reemplazar y añadir. El nuevo artículo conserva el lugar, la cantidad y las
+  funciones vinculadas al anterior; las designaciones de los puntos de conexión se
+  mantienen («Aplicar designaciones» toma las del nuevo artículo). En la línea de
+  comandos / MCP: `replace_part`.
 - Las plantillas de función gobiernan los **contactos de reserva** en la imagen de
   contactos, «Aplicar designaciones» (números de los puntos de conexión tomados del
   artículo) y la comprobación del proyecto (más funciones colocadas de las que

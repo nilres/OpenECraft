@@ -290,7 +290,8 @@ impl App {
         let mut b = Batch::default();
         match st.op {
             BatchOp::Set => {
-                b.set.insert(key, st.value.clone());
+                let value = batch_value(&self.session.prj, &key, &st.value);
+                b.set.insert(key, value);
             }
             BatchOp::Remove => b.remove.push(key),
             BatchOp::Replace => b.replace.push((key, st.value.clone(), st.with.clone())),

@@ -730,21 +730,22 @@ pub fn is_terminal_part(part: &Part) -> bool {
 }
 
 /// Terminal parts of a strip in the order of its parts list (project parts first,
-/// then the built-in catalog).
-fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<&'a Part> {
+/// then the built-in catalog), variants resolved.
+fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<std::borrow::Cow<'a, Part>> {
     let Some(data) = prj.devices.get(strip) else { return Vec::new() };
     data.parts
         .iter()
-        .filter_map(|r| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == r.number))
+        .filter_map(|r| part_by_number(prj, &r.number))
         .filter(|p| is_terminal_part(p))
         .collect()
 }
 
 /// The part of a terminal: PE terminals take the strip's PE terminal part, all others
 /// its first other terminal part; either falls back to the first terminal part.
-pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<&'a Part> {
-    let parts = terminal_parts(prj, strip);
-    parts.iter().find(|p| is_pe_part(p) == pe).or(parts.first()).copied()
+pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<std::borrow::Cow<'a, Part>> {
+    let mut parts = terminal_parts(prj, strip);
+    let k = parts.iter().position(|p| is_pe_part(p) == pe).unwrap_or(0);
+    (k < parts.len()).then(|| parts.swap_remove(k))
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
@@ -860,7 +861,7 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
 /// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let element = |kind, pe, number:Option<&str>| {
-        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe).map(std::borrow::Cow::Borrowed));
+        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
         let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
     };
@@ -1190,6 +1191,23 @@ pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
         v.extend(chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).map(|c| (strip.clone(), c.keys)));
     }
     v
+}
+
+/// The terminals a jumper joins to others, by page and symbol index: those with the keys of
+/// [`jumper_groups`], found in the same one walk of the pages, so that no key is looked up per terminal.
+pub fn jumpered_terminals(prj: &Project) -> std::collections::HashSet<(usize, usize)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    let mut out = std::collections::HashSet::new();
+    if linked.is_empty() {
+        return out;
+    }
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        let keys: std::collections::HashSet<String> = chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).flat_map(|c| c.keys).collect();
+        out.extend(list.iter().filter(|t| keys.contains(&t.key)).map(|t| (t.page, t.sym)));
+    }
+    out
 }
 
 /// What is wrong with a link of a jumper (plan 2.21, decision 8).

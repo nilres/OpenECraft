@@ -1157,8 +1157,8 @@ pub fn tech_number(part: &crate::parts::Part, name: &str) -> Option<f32> {
 /// Clamping range of a cable gland part in mm (technical data "Clamping range min" /
 /// "max"), from the project's parts or the catalog.
 pub fn clamping_range(prj: &Project, part: &str) -> Option<(f32, f32)> {
-    let p = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == part)?;
-    Some((tech_number(p, "Clamping range min")?, tech_number(p, "Clamping range max")?))
+    let p = part_by_number(prj, part)?;
+    Some((tech_number(&p, "Clamping range min")?, tech_number(&p, "Clamping range max")?))
 }
 
 /// Faces an accessory can be mounted on (part data `Faces: Left, Right`); all faces

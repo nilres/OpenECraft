@@ -239,3 +239,17 @@ fn allowing_a_batch_allows_its_commands_not_the_next_batch() {
     // A batch of commands that only read reads.
     assert_eq!(project_effect(&plugins, "batch", &json!({ "steps": [{ "command": "list_pages" }] }).as_object().unwrap().clone()), Some(Effect::Read));
 }
+
+#[test]
+fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    let page = prj.pages.iter().find(|p| p.kind == openecraft_core::model::PageKind::Schematic).unwrap().name.clone();
+    let before = prj.clone();
+    let dry = json!({ "steps": [{ "command": "set_page", "args": { "page": page, "description": "Power" } }], "dry_run": true }).as_object().unwrap().clone();
+    assert_eq!(project_effect(&plugins, "batch", &dry), Some(Effect::Read));
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    let out = Host::call(&mut host, "batch", &dry).unwrap();
+    assert!(out["changes"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["new"] == "Power"), "{out}");
+    assert!(prj == before, "a dry run changes nothing");
+}

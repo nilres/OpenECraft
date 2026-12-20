@@ -1,0 +1,60 @@
+{
+  "id": "3122716c747b164718c6fce05009c75b",
+  "name": "HAG.SPA811Z",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.SPA811Z",
+  "item": {
+    "number": "HAG.SPA811Z",
+    "type_number": "SPA811Z",
+    "order_number": "SPA811Z",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Combined surge arrester type 1 + 2 + 3, 4P, 12.5 kA, TT / TN-S, backup fuse up to 315 A (tapped straight from the busbars)",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 1 + 2 + 3 (T1 + T2 + T3)\nLightning impulse current Iimp: 12.5 kA per pole\nMax. backup fuse: 315 A gG\nSystem: TT, TN-S\nModules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 68,
+    "weight": 0.6,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

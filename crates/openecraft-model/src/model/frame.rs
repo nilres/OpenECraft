@@ -26,6 +26,13 @@ pub struct PlotFrame {
     pub strip: f32,
     pub columns: usize,
     pub rows: usize,
+    /// Path areas of the columns, `[left edge, width]` in paper mm, for a frame whose
+    /// columns are not even (a freely drawn one); empty: `columns` even columns.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub column_areas: Vec<[f32; 2]>,
+    /// Path areas of the rows, `[top edge, height]` in paper mm; empty: `rows` even rows.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub row_areas: Vec<[f32; 2]>,
     pub column_labels: Labels,
     pub row_labels: Labels,
     /// Over which pages the column designations count on.

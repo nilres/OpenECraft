@@ -1,0 +1,48 @@
+{
+  "id": "1ef63760908eda70d89243d9755a1a93",
+  "name": "SPE.80240001",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SPE.80240001",
+  "item": {
+    "number": "SPE.80240001",
+    "type_number": "Abox 025-L",
+    "order_number": "80240001",
+    "manufacturer": "Spelsberg",
+    "supplier": "",
+    "description": "Junction box Abox 025-L, surface-mounted, IP66, 80 x 80 x 52 mm, with self-sealing soft membranes, empty, grey",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Junction box",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "690 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Mounting height: 2300 mm\nProtection: IP66\nNominal cross-section: 2.5 mm²\nInside: 68 x 68 x 40 mm\nCable entries: soft membranes\nMaterial: Polystyrene, grey\nJunction box enclosure: yes",
+    "certificates": "",
+    "datasheet": "",
+    "width": 80,
+    "height": 80,
+    "depth": 52,
+    "weight": 0.06,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Generic",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

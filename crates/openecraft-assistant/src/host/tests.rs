@@ -301,16 +301,24 @@ fn the_editor_preview_draws_the_open_page_even_when_others_share_its_name() {
     }
 }
 
-/// The editor reads no check scheme file: it offers the scheme as JSON and refuses a file name.
+/// The editor reads no check scheme file: it takes a scheme of the project by its name or ID, or the JSON of one.
 #[test]
-fn the_check_scheme_is_json_in_the_editor() {
+fn the_check_scheme_is_one_of_the_project_or_json_in_the_editor() {
     let args = |v: Value| v.as_object().unwrap().clone();
-    assert!(names_file("check", &args(serde_json::json!({ "scheme": "strict.json" }))));
+    assert!(!names_file("check", &args(serde_json::json!({ "scheme": "strict" }))), "a scheme of the project by its name");
     assert!(!names_file("check", &args(serde_json::json!({ "scheme": "{\"disabled\": []}" }))));
     assert!(!names_file("check", &args(serde_json::json!({ "pages": "1" }))));
     let check = output::find("check").unwrap();
     let scheme = host_params("check", check.params).into_iter().find(|p| p.name == "scheme").unwrap();
-    assert!(scheme.help.contains("headless server"));
+    assert!(scheme.help.contains("headless server") && scheme.help.contains("name or ID"));
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.check_settings.add(openecraft_core::model::checks::CheckScheme { name: "strict".into(), ..Default::default() });
+    let mut host = ProjectHost::new(&plugins, &mut prj);
+    assert!(host.call("check", &args(json!({ "scheme": "strict" }))).unwrap()["issues"].is_array());
+    assert_eq!(host.effect("check", &args(json!({ "scheme": "strict.json" }))), Some(Effect::Read));
+    let unknown = host.call("check", &args(json!({ "scheme": "strict.json" }))).unwrap_err();
+    assert!(unknown.contains("strict.json"), "{unknown}");
 }
 
 #[test]

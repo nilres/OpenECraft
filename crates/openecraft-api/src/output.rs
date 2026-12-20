@@ -61,7 +61,7 @@ pub static TOOLS: &[Tool] = &[
             optional("ids", Kind::Ids, tr_const!("Only these objects (ids of page items)")),
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
-            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: a check scheme file, or its JSON")),
+            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -266,7 +266,10 @@ pub const ADD_TITLE_BLOCK_IMAGE: Hosted = Hosted {
 pub const BATCH: Hosted = Hosted {
     name: "batch",
     help: tr_const!("Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page"),
-    params: &[param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]"))],
+    params: &[
+        param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]")),
+        optional("dry_run", Kind::Bool, tr_const!("Change nothing: run the commands on a copy and answer with the changes they would make to each object")),
+    ],
     effect: Effect::Change,
 };
 
@@ -278,6 +281,23 @@ pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate
 /// The answer of [`BATCH`]: the answers of its commands.
 pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
+}
+
+/// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
+    let mut copy = prj.clone();
+    let mut history = openecraft_core::history::History::new(&copy);
+    let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
+    let mut out = batch_json(results);
+    out["dry_run"] = json!(true);
+    out["changes"] = changes_json(prj, &copy);
+    Ok(out)
+}
+
+/// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
+pub fn changes_json(before: &Project, after: &Project) -> Value {
+    crate::builtin::management::changes_json(after, before, &openecraft_core::compare::changes::changes(before, after))
 }
 
 /// The item of the `steps` of [`BATCH`] as JSON schema.
@@ -355,6 +375,12 @@ pub fn set_project_info(prj: &mut Project, a: &Args, logo: Option<Option<openecr
         for (k, v) in values {
             if openecraft_core::settings::defs().any(|d| d.key == k) {
                 openecraft_core::settings::set(prj, &k, &v)?;
+                continue;
+            }
+            // A property of the project is checked and kept as a row like every value of the API (a quantity in SI, #1211).
+            if let Some(d) = openecraft_core::properties::valid_key(prj, &k) {
+                let checked = if v.trim().is_empty() { String::new() } else { d.check(&v)? };
+                openecraft_core::properties::put(prj, &openecraft_core::properties::Object::Project, &k, &checked);
                 continue;
             }
             let info = &mut prj.info;
@@ -514,13 +540,22 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));
     };
+    // The scheme applies to this run only: the project keeps its own.
+    let mut with_scheme = prj.clone();
+    let named = (!scheme.starts_with('{')).then(|| prj.check_settings.find(scheme)).flatten();
+    if let Some(named) = named {
+        // Checks switched off by a file of an earlier version stay with the scheme the project uses.
+        with_scheme.check_settings.upgrade();
+        with_scheme.check_settings.scheme_id = named.id.clone();
+        return Ok(check_run_json(plugins, &with_scheme, &run));
+    }
     let text = if scheme.starts_with('{') {
         scheme.to_string()
     } else {
-        String::from_utf8(files.read(scheme)?).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
+        // A name no scheme of the project has is a file.
+        let bytes = files.read(scheme).map_err(|e| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no check scheme {}, and it cannot be read as a file: {}", scheme, e)))?;
+        String::from_utf8(bytes).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
     };
-    // The scheme applies to this run only: the project keeps its own.
-    let mut with_scheme = prj.clone();
     openecraft_core::checks::apply_scheme(&mut with_scheme, &text)?;
     Ok(check_run_json(plugins, &with_scheme, &run))
 }
@@ -596,7 +631,8 @@ fn run_view(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
         params.inputs.insert(name.clone(), typed.to_string());
     }
     let idx = openecraft_core::index::Index::build(prj);
-    let found = openecraft_view::rows(prj, &idx, &def)?;
+    let an = openecraft_view::needs_analysis(&def).then(|| Analysis::build(prj));
+    let found = openecraft_view::rows_in(prj, &idx, an.as_ref(), &def)?;
     let root = openecraft_view::tree(prj, &def, &found, &params)?;
     let path: Vec<String> = a.value("group").and_then(Value::as_array).into_iter().flatten().map(|k| k.as_str().map_or_else(|| k.to_string(), str::to_string)).collect();
     let group = root.at(&path).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The view {} has no group {}", def.name, path.join(" / "))))?;
@@ -869,16 +905,14 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             codes.push((kind, structure::check_code(kind, v)?));
         }
     }
-    if let Some(name) = a.str("name").map(str::trim) {
-        if name.is_empty() {
-            return Err(tr("A page needs a name").into());
+    let name = match a.str("name") {
+        Some(name) => {
+            let mut like = Page::default();
+            like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
+            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
         }
-        let mut like = Page::default();
-        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
-            return Err(tr_fmt!("A page named {} already exists", name));
-        }
-    }
+        None => None,
+    };
     let mut i = match template {
         Some(mut t) => {
             t.kind = kind;
@@ -899,8 +933,8 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(f) = a.str("frame") {
         pg.frame = f.into();
     }
-    if let Some(name) = a.str("name") {
-        pg.name = name.into();
+    if let Some(name) = name {
+        pg.name = name;
     }
     if let Some(d) = a.str("description") {
         pg.description = d.into();
