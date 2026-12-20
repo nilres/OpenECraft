@@ -159,7 +159,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Изменяет свойства провода
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Изменяет систему, размер и компоненты корпуса (цоколь, пристыкованные стороны, фланцевая панель); привязанные элементы следуют за ним
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Проверить только сообщения, принятые как проверенные: найденные снова остаются, остальные перечисляются как устранённые
-Check scheme for this run only: a check scheme file, or its JSON	Схема проверки только для этого запуска: файл схемы проверки или его JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема проверки только для этого запуска: схема проекта по имени или ID, файл схемы проверки или его JSON
 Check the entire project whatever the scope says	Проверить весь проект независимо от области
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Проверяет компоновку шкафа: коллизии, зазоры (монтажные, вентиляционные, ЭМС), зону обслуживания, высоты над полом, классы коллизий, температуры и технологичность
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Проверяет проект (ошибки, предупреждения, подсказки) или его часть: листы, узел структуры, устройство или объекты

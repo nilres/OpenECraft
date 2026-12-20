@@ -61,7 +61,7 @@ pub static TOOLS: &[Tool] = &[
             optional("ids", Kind::Ids, tr_const!("Only these objects (ids of page items)")),
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
-            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: a check scheme file, or its JSON")),
+            optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -514,13 +514,20 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));
     };
+    // The scheme applies to this run only: the project keeps its own.
+    let mut with_scheme = prj.clone();
+    let named = (!scheme.starts_with('{')).then(|| prj.check_settings.find(scheme)).flatten();
+    if let Some(named) = named {
+        // Checks switched off by a file of an earlier version stay with the scheme the project uses.
+        with_scheme.check_settings.upgrade();
+        with_scheme.check_settings.scheme_id = named.id.clone();
+        return Ok(check_run_json(plugins, &with_scheme, &run));
+    }
     let text = if scheme.starts_with('{') {
         scheme.to_string()
     } else {
         String::from_utf8(files.read(scheme)?).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
     };
-    // The scheme applies to this run only: the project keeps its own.
-    let mut with_scheme = prj.clone();
     openecraft_core::checks::apply_scheme(&mut with_scheme, &text)?;
     Ok(check_run_json(plugins, &with_scheme, &run))
 }

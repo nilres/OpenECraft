@@ -159,7 +159,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Ändrar egenskaperna för en ledning
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Ändrar system, storlek och komponenter för en kapsling (sockel, sammanbyggda sidor, genomföringsplåt); förankrade objekt följer med
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Kontrollera endast meddelanden som godkänts som kontrollerade: de som fortfarande hittas finns kvar, de andra listas som lösta
-Check scheme for this run only: a check scheme file, or its JSON	Kontrollschema endast för denna körning: en kontrollschemafil eller dess JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Kontrollschema endast för denna körning: ett av projektets efter namn eller ID, en kontrollschemafil eller dess JSON
 Check the entire project whatever the scope says	Kontrollera hela projektet oavsett omfång
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Kontrollerar skåplayouten: kollisioner, avstånd (montering, ventilation, EMC), serviceutrymme, höjder över golvet, kollisionsklasser, temperaturer och tillverkningsbarhet
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Kontrollerar projektet (fel, varningar, tips) eller en del av det: sidor, en strukturnod, en enhet eller objekt

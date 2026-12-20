@@ -156,7 +156,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	仅检查已接受为已检查的消息：仍找到的保留，其余列为已解决
-Check scheme for this run only: a check scheme file, or its JSON	仅用于此次运行的检查方案：检查方案文件或其 JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	仅用于此次运行的检查方案：项目的方案（名称或 ID）、检查方案文件或其 JSON
 Check the entire project whatever the scope says	检查整个项目，不论范围
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	检查安装板布局：碰撞、间距（安装、通风、EMC）、维护空间、离地高度、碰撞类别、温度和可制造性
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	检查项目（错误、警告、提示）或其中一部分：页、结构节点、设备或对象

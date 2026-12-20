@@ -159,7 +159,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Csak az ellenőrzöttként elfogadott üzenetek ellenőrzése: a még megtaláltak maradnak, a többi megoldottként szerepel
-Check scheme for this run only: a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: egy ellenőrzésiséma-fájl vagy annak JSON-ja
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: a projekt egy sémája neve vagy ID-ja szerint, egy ellenőrzésiséma-fájl vagy annak JSON-ja
 Check the entire project whatever the scope says	A teljes projekt ellenőrzése a hatókörtől függetlenül
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások) vagy egy részét: oldalakat, egy struktúracsomópontot, egy eszközt vagy objektumokat

@@ -297,3 +297,27 @@ fn a_finding_of_several_objects_is_resolved_only_by_a_scope_of_all_of_them() {
     assert_eq!(resolved(vec![(0, 3)]), 0, "one of its objects is out of the scope");
     assert_eq!(resolved(vec![(0, 3), (0, 7)]), 1);
 }
+
+#[test]
+fn a_run_takes_a_check_scheme_of_the_project_by_its_name_or_id() {
+    use openecraft_core::model::checks::CheckScheme;
+    let mut prj = demo_project();
+    let all = run("check", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let checks = |v: &Value| v["issues"].as_array().unwrap().iter().map(|i| i["check"].as_str().unwrap().to_string()).collect::<std::collections::BTreeSet<_>>();
+    let found = checks(&all).into_iter().next().expect("the demo project has a finding");
+    let s = &mut prj.check_settings;
+    let mut loose = CheckScheme { name: "loose".into(), ..CheckScheme::default() };
+    loose.change(&found, |e| e.enabled = false);
+    let loose = s.add(loose);
+    s.add(CheckScheme { name: "strict".into(), ..CheckScheme::default() });
+    let used = s.add(CheckScheme { name: "used".into(), ..CheckScheme::default() });
+    s.scheme_id = used.clone();
+    let strict = run("check", Some(&mut prj), json!({ "scheme": "strict" }), &mut NoFiles).unwrap();
+    let by_id = run("check", Some(&mut prj), json!({ "scheme": loose }), &mut NoFiles).unwrap();
+    assert!(checks(&strict).contains(&found));
+    assert!(!checks(&by_id).contains(&found), "{found} is switched off in the scheme loose");
+    // The project keeps the scheme it uses.
+    assert_eq!(prj.check_settings.scheme_id, used);
+    // A name no scheme has is a file.
+    assert!(run("check", Some(&mut prj), json!({ "scheme": "lax" }), &mut NoFiles).is_err());
+}

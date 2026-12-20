@@ -156,7 +156,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	電線のプロパティを変更します
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	エンクロージャーのシステム、サイズ、構成部品 (台座、連結側、グランドプレート) を変更します。アンカー付きのアイテムは追従します
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	確認済みとして承認したメッセージのみをチェック: まだ見つかるものは残り、その他は解決済みとして一覧表示
-Check scheme for this run only: a check scheme file, or its JSON	この実行のみのチェックスキーム: チェックスキームファイルまたはその JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	この実行のみのチェックスキーム: プロジェクトのスキーム (名前または ID)、チェックスキームファイルまたはその JSON
 Check the entire project whatever the scope says	範囲に関係なくプロジェクト全体をチェック
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	盤レイアウトをチェックします: 干渉、クリアランス (取付、換気、EMC)、サービススペース、床面からの高さ、干渉クラス、温度、製造性
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	プロジェクト (エラー、警告、ヒント) またはその一部をチェックします: ページ、構造ノード、デバイスまたはオブジェクト

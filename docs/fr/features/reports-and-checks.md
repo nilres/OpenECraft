@@ -295,8 +295,9 @@ les autres restent tels quels jusqu'à la prochaine vérification de tout le pro
 `=A1+L1` ou `==PRD`), `device` (les symboles d'un appareil ou les définitions de câble d'un
 câble) ou `ids` (des objets), `entire_project` (tout le projet quelle que soit la portée),
 `completed_only` (seulement les messages acceptés : ceux encore trouvés restent, ceux de la
-portée qui ne sont plus trouvés sont listés sous `resolved`) et `scheme` (un fichier de schéma
-de vérification ou son JSON pour cette exécution seulement). Un contrôle local doté d'une entrée
+portée qui ne sont plus trouvés sont listés sous `resolved`) et `scheme` (un schéma de vérification
+du projet par son nom ou son ID, un fichier de schéma de vérification ou son JSON, pour cette
+exécution seulement : deux schémas d'un projet donnent leurs propres messages pour le même projet). Un contrôle local doté d'une entrée
 pour certaines pages (`readability`) n'est calculé que pour les pages de la portée ; tout autre
 contrôle s'exécute en entier et garde ses messages sur les pages ou objets de la portée, un
 message sans page ne fait donc partie que d'une vérification de tout le projet.

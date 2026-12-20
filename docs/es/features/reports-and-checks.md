@@ -296,8 +296,9 @@ alcance: `pages`, `structure` (las páginas de un nodo de estructura como `=A1+L
 `device` (los símbolos de un dispositivo o las definiciones de cable de un cable) o `ids`
 (objetos), `entire_project` (todo el proyecto sea cual sea el alcance), `completed_only` (solo
 los mensajes aceptados: los que se siguen encontrando quedan, los del alcance que ya no se
-encuentran se listan en `resolved`) y `scheme` (un archivo de esquema de comprobación o su JSON
-solo para esta ejecución). Una comprobación local con una entrada para algunas páginas
+encuentran se listan en `resolved`) y `scheme` (un esquema de comprobación del proyecto por su nombre o ID, un archivo de esquema de
+comprobación o su JSON, solo para esta ejecución: dos esquemas de un proyecto dan sus propios
+mensajes para el mismo proyecto). Una comprobación local con una entrada para algunas páginas
 (`readability`) solo se calcula para las páginas del alcance; cualquier otra comprobación se
 ejecuta entera y guarda sus mensajes en las páginas u objetos del alcance, así que un mensaje
 sin página solo forma parte de una comprobación de todo el proyecto.

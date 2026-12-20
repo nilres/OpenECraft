@@ -1,0 +1,1 @@
+- **A check run with another check scheme of the project:** the tool `check` (command line and MCP) takes the name or ID of a check scheme of the project as `scheme`, so two schemes of one project give their own messages for the same project; the project keeps the scheme it uses.

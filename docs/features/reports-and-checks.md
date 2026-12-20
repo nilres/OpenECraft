@@ -265,7 +265,8 @@ pages of a structure node such as `=A1+L1` or `==PRD`), `device` (the symbols of
 the cable definitions of a cable) or `ids` (objects), `entire_project` (the whole project
 whatever the scope), `completed_only` (only the accepted messages: those still found stay,
 those of the scope no longer found are listed as `resolved`) and `scheme` (a check scheme
-file or its JSON for this run only). A local check that has an entry for some pages
+of the project by its name or ID, a check scheme file or its JSON, for this run only: two
+schemes of one project give their own messages for the same project). A local check that has an entry for some pages
 (`readability`) is computed only for the pages of the scope;
 every other check runs whole and
 keeps its messages on the pages or objects of the scope,
