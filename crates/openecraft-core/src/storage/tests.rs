@@ -372,6 +372,13 @@ fn the_rules_belong_to_the_layout() {
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The property values of an object in a record of its own.
+        (
+            7,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole forms:Whole harnesses:Group import_sources:Map \
+             languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
+             property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -1144,16 +1151,16 @@ fn property_values_are_written_per_object_in_group_files() {
     use crate::model::prop_value::PropValue;
     use crate::model::properties::PropId;
     let mut prj = demo_project();
-    let (a, b) = (prj.pages[0].symbols[0].id, prj.pages[1].id);
+    let (a, b) = (prj.pages.iter().flat_map(|p| &p.symbols).next().unwrap().id, prj.pages[1].id);
     let custom = PropId::make(3, PropId::FIRST_CUSTOM);
     prj.property_rows.set(a, PropId(12), 0, Some(PropValue::Text("x".into())));
     prj.property_rows.set(a, custom, 2, Some(PropValue::Int(7)));
     prj.property_rows.set(b, PropId(5), 0, Some(PropValue::Bool(true)));
     let mut with_rest: serde_json::Value = serde_json::from_str(&prj.to_json()).unwrap();
-    with_rest["property_rows"].as_array_mut().unwrap().push(serde_json::json!({ "object": a, "prop": "0.12", "value": { "tensor": [1] }, "unit_display": "mm" }));
+    with_rest["property_rows"].as_array_mut().unwrap().push(serde_json::json!({ "object": a, "prop": "0.13", "value": { "tensor": [1] }, "unit_display": "mm" }));
     let prj = Project::from_json(&with_rest.to_string()).unwrap();
     let files = split(&prj).unwrap();
-    assert!(!text(&files, INDEX).contains("\"object\""), "the index keeps only the row it cannot place");
+    assert_eq!(text(&files, INDEX).matches("\"object\"").count(), 1, "the index keeps only the row it cannot place");
     assert!(text(&files, INDEX).contains("property_rows_rest") && text(&files, INDEX).contains("unit_display"));
     let group = text(&files, &group_path("data/property_rows", a));
     let key = format!("\"{}\": {{\n    \"id\": {a},\n    \"values\": {{\n      \"0.12\": {{\n        \"text\": \"x\"\n      }},\n      \"3.65536[2]\": {{\n        \"int\": 7\n      }}\n    }}", id_key(a));
@@ -1171,4 +1178,11 @@ fn property_values_are_written_per_object_in_group_files() {
     old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
     assert_eq!(join(&old).unwrap().0.property_rows, prj.property_rows);
     assert!(!only_reformed(Some(&old[INDEX]), &group_path("data/property_rows", a)) && !only_reformed(Some(&old[INDEX]), INDEX));
+    // A merge with a side of layout 6: the rows of its index and the group files both count.
+    let mut both = files.clone();
+    index["project"]["property_rows"] = serde_json::json!([{ "object": b, "prop": "0.7", "value": { "text": "theirs" } }]);
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.property_rows;
+    assert_eq!(joined.get(b, PropId(7), 0), Some(&PropValue::Text("theirs".into())));
+    assert_eq!(joined.get(a, custom, 2), Some(&PropValue::Int(7)));
 }

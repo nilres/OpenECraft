@@ -941,6 +941,8 @@ fn join_text(files: &Files) -> Result<(String, Embedded), String> {
 
 /// The fields of the project stored apart in `data/` put into `project`, the fields of the index.
 fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
+    // The rows in the index of a layout before 7 (a merge with a side of such a layout keeps both).
+    let indexed = project.remove(ROWS);
     for (field, rule) in RULES {
         let folder = format!("data/{field}");
         let whole = format!("{folder}.json");
@@ -973,9 +975,10 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
     // The values of the objects are rows again; the rest is added as it is.
     let objects = project.remove(ROWS).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
     let rest = project.remove(ROWS_REST).map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
-    if objects.is_some() || rest.is_some() {
+    let indexed = indexed.map(|raw| serde_json::from_str::<Vec<Value>>(raw.get())).transpose().map_err(unwritable)?;
+    if objects.is_some() || rest.is_some() || indexed.is_some() {
         let mut rows = objects.map(rows_of_objects).unwrap_or_default();
-        rows.extend(rest.into_iter().flatten());
+        rows.extend(indexed.into_iter().flatten().chain(rest.into_iter().flatten()));
         project.insert(ROWS.into(), raw(&rows));
     }
     Ok(())
