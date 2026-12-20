@@ -814,7 +814,8 @@ Artikels (eine Teilmenge seiner `accessories`) kommen mit ihm: `select_part` fü
 seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
 `project.skip_required_accessories` ist an, und gibt sie als `accessories` aus;
 `add_accessories` fügt die hinzu, die einem Gerät noch fehlen; die Prüfung
-`required_accessories` meldet einen Artikel ohne eines davon.
+`required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
+`replace_device_part` fügen die des neuen Artikels ebenso hinzu.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des

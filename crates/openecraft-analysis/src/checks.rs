@@ -579,6 +579,10 @@ fn check_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
 
 /// A part of a device without an accessory it does not work without (roadmap 2.22, decision 9).
 fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
+    // Most projects have no part that requires an accessory: their devices are not walked.
+    if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| !p.required_accessories.is_empty()) {
+        return Vec::new();
+    }
     let mut issues = Vec::new();
     for (tag, data) in &prj.devices {
         for (of, number) in openecraft_core::parts::missing_required_accessories(prj, None, tag) {

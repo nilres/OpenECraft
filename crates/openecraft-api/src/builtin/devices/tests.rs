@@ -170,7 +170,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part", "remove_device_part", "replace_device_part"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part", "remove_device_part", "replace_device_part", "add_accessories"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {

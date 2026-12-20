@@ -813,6 +813,7 @@ vienen con él: `select_part` añade los que le faltan a su fila principal como 
 accesorio de ella, salvo que el ajuste `project.skip_required_accessories` esté activado, y
 los lista en `accessories`; `add_accessories` añade los que aún le faltan a un dispositivo;
 la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
+`replace_part` y `replace_device_part` añaden del mismo modo los del nuevo artículo.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta

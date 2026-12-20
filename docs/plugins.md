@@ -773,7 +773,8 @@ references is written in the newest file format. A part's `required_accessories`
 subset of its `accessories`) come with it: `select_part` adds those its main row lacks as
 accessory rows of it, unless the setting `project.skip_required_accessories` is on, and
 lists them as `accessories`; `add_accessories` adds those a device still lacks; the check
-`required_accessories` reports a part without one.
+`required_accessories` reports a part without one. `replace_part` and `replace_device_part`
+add those of the new part in the same way.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by

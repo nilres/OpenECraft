@@ -815,6 +815,7 @@ viennent avec lui : `select_part` ajoute ceux qui manquent à sa ligne principal
 lignes d'accessoire, sauf si le réglage `project.skip_required_accessories` est activé, et
 les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore à un
 appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
+`replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté
