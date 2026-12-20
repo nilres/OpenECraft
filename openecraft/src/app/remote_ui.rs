@@ -407,6 +407,12 @@ impl App {
         self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
+    /// Ids of the pages another user of the shared project has locked.
+    pub(super) fn pages_held_by_others(&self) -> std::collections::BTreeSet<u64> {
+        let Some(sh) = self.front_shared() else { return Default::default() };
+        self.session.prj.pages.iter().map(|p| p.id).filter(|&id| sh.holder(Target::Page(id)).is_some()).collect()
+    }
+
     /// The user holding the lock of the current page (another session).
     pub(super) fn page_locked_by(&self) -> Option<String> {
         self.page_holder(self.session.page)

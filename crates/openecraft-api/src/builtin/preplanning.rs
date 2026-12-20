@@ -91,6 +91,16 @@ impl Plugin for Preplanning {
                 },
             )
             .command_ctx(
+                "refine_planned_device",
+                tr_const!("Refines a planned device into a device of the schematic: the planned device keeps its id and is linked to the device by id, the device takes the planned description and part where it has none"),
+                vec![
+                    param("segment", Kind::Str, SEGMENT),
+                    param("tag", Kind::Str, tr_const!("Device tag within the segment, e.g. -M1")),
+                    optional("device", Kind::Str, tr_const!("Complete tag of the device (default: the planned tag)")),
+                ],
+                refine_planned_device,
+            )
+            .command_ctx(
                 "save_segment_template",
                 tr_const!("Saves the planned devices of a segment as a template"),
                 vec![param("segment", Kind::Str, SEGMENT), param("name", Kind::Str, tr_const!("Name of the template"))],
@@ -148,7 +158,7 @@ fn tree_json(prj: &Project) -> Value {
                         pp::State::Engineered => "engineered",
                         pp::State::PartDiffers => "part_differs",
                     };
-                    json!({ "tag": tag, "kind": d.kind, "description": d.description, "power": d.power, "voltage": d.voltage, "part": d.part, "macro": d.macro_name, "state": state })
+                    json!({ "id": d.id, "refined": pp::refined_tag(prj, d), "tag": tag, "kind": d.kind, "description": d.description, "power": d.power, "voltage": d.voltage, "part": d.part, "macro": d.macro_name, "state": state })
                 })
                 .collect();
             json!({ "path": pp::path(prj, s.id), "depth": depth, "description": s.description, "function": function, "location": location, "power": pp::power(prj, s.id), "devices": devices })
@@ -224,6 +234,23 @@ fn plan_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let d = d.clone();
         Ok(json!({ "tag": pp::full_tag(prj, id, &d), "segment_power": pp::power(prj, id) }))
+    })
+}
+
+fn refine_planned_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = find(prj, a.req("segment"))?;
+        let s = pp::segment(prj, id).ok_or_else(|| tr("Unknown segment").to_string())?;
+        let i = s.devices.iter().position(|d| d.tag == a.req("tag").trim()).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No planned device {}", a.req("tag"))))?;
+        let device = match a.str("device").map(str::trim).filter(|t| !t.is_empty()) {
+            Some(t) => t.to_string(),
+            None => pp::full_tag(prj, id, &s.devices[i]),
+        };
+        if !pp::refine(prj, id, i, &device) {
+            return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device {}", device)));
+        }
+        let d = &pp::segment(prj, id).ok_or_else(|| tr("Unknown segment").to_string())?.devices[i];
+        Ok(json!({ "id": d.id, "refined": pp::refined_tag(prj, d) }))
     })
 }
 

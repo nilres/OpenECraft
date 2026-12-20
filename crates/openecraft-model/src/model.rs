@@ -127,10 +127,12 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// device ([`SymbolInst::function`], [`SymbolInst::auxiliary`]), messages accepted by a key
 /// that names the objects of the finding ([`checks::Accepted::keyed`]), the counterparts of
 /// plugs ([`plugs::PlugData::mate`]) and the order of terminals and plug pins as keys on their
-/// symbols ([`SymbolInst::sort_key`]). The builds of format 10 (0.1.6)
+/// symbols ([`SymbolInst::sort_key`]), and planned devices refined into a device
+/// ([`preplanning::PlannedDevice::refined`]). The builds of format 10 (0.1.6)
 /// know none of them: they would draw every such point, find no number on the wires, drop the ends
 /// of the planned connections, take a further placement for a function of its own, show the
-/// accepted messages as open again, drop the couplings of plugs and sort strips by designation, so
+/// accepted messages as open again, drop the couplings of plugs, sort strips by designation and
+/// drop the IDs of planned devices and their links to the devices they were refined into, so
 /// they refuse the file. Settings of device tags of their own
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
@@ -4032,7 +4034,8 @@ impl Project {
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
     /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
     /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
-    /// jumpers as links ([`StripData::links`]) or settings of device tags of its own (formats of the format language),
+    /// jumpers as links ([`StripData::links`]), refined planned devices ([`preplanning::Preplanning::newest_format`])
+    /// or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
@@ -4053,9 +4056,11 @@ impl Project {
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         let linked = self.strips.values().any(|d| !d.links.is_empty());
+        // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
+        let refined = self.preplanning.newest_format();
         // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
-        if tags || linked || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        if tags || linked || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
