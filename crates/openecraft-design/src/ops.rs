@@ -1086,6 +1086,8 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     for (tag,device) in &clip.devices {
         let mut device=device.clone();
+        // A copy of a part reference is a row of its own (roadmap 2.22).
+        crate::model::part_refs::renew(&mut device.parts,&mut ||prj.new_id());
         // A device that gets a new tag is a device of its own only with its main
         // function: a lone contact of it brings no parts.
         let full=target.complete(&source.relative(tag));

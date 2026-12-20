@@ -73,6 +73,15 @@ impl Accepted {
 /// earlier version become, and of the one a change of a project without a scheme makes.
 pub const OWN: &str = "project";
 
+/// Built-in checks that run only where the scheme the project uses switches them on.
+// shortcut: a list of built-in names, plugins cannot declare such a check; give `Check` a flag when one needs it.
+pub const OFF_BY_DEFAULT: &[&str] = &["jumpered_open_points"];
+
+/// The check runs where no scheme says anything about it.
+pub fn on_by_default(check: &str) -> bool {
+    !OFF_BY_DEFAULT.contains(&check)
+}
+
 /// What a check scheme says about one check.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -124,7 +133,7 @@ pub struct CheckScheme {
 impl CheckScheme {
     /// The check runs under this scheme.
     pub fn enabled(&self, check: &str) -> bool {
-        self.checks.get(check).is_none_or(|e| e.enabled)
+        self.checks.get(check).map_or(on_by_default(check), |e| e.enabled)
     }
 
     /// The level of the messages of code `code` (`check.hash`): that of the kind of message,
@@ -135,9 +144,10 @@ impl CheckScheme {
 
     /// Changes the entry of `check`; an entry that says nothing goes.
     pub fn change(&mut self, check: &str, f: impl FnOnce(&mut CheckEntry)) {
-        let entry = self.checks.entry(check.to_string()).or_default();
+        let default = CheckEntry { enabled: on_by_default(check), ..CheckEntry::default() };
+        let entry = self.checks.entry(check.to_string()).or_insert_with(|| default.clone());
         f(entry);
-        if *entry == CheckEntry::default() {
+        if *entry == default {
             self.checks.remove(check);
         }
     }
@@ -280,7 +290,7 @@ impl CheckSettings {
 
     /// The check runs.
     pub fn is_enabled(&self, check: &str) -> bool {
-        !self.disabled.iter().any(|d| d == check) && self.active().is_none_or(|s| s.enabled(check))
+        !self.disabled.iter().any(|d| d == check) && self.active().map_or(on_by_default(check), |s| s.enabled(check))
     }
 
     /// The level messages of code `code` are shown with, none: their own.

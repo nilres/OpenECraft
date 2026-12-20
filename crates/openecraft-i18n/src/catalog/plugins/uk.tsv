@@ -1056,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Плагін {}: назва
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Плагін {}: кнопка стрічки {} запускає команду {}, якої в плагіна немає
 Plugin {}: the symbol key '{}' must start with user: and be its own	Плагін {}: ключ символу '{}' має починатися з user: і бути власним
 Plugin {}: unknown event {}	Плагін {}: невідома подія {}
+Plugin {}: unknown kind of change or object {}	Плагін {}: невідомий вид зміни або об’єкта {}
 Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти
 Points in between: [[x, y], …]	Проміжні точки: [[x, y], …]

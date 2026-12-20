@@ -1056,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je n
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
 Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]

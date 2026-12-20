@@ -22,7 +22,7 @@ fn renaming_a_selected_cable_marker_does_not_rename_a_device_sharing_its_tag() {
 #[test]
 fn physical_devices_without_a_schematic_or_extras_remain_listed() {
     let mut s=demo_session();let prj=s.project_mut().unwrap();
-    prj.devices.entry("-PhysicalOnly".into()).or_default().parts.push(parts::PartRef {number:"PRIMARY".into(),count:1,total:false});
+    prj.devices.entry("-PhysicalOnly".into()).or_default().parts.push(parts::PartRef {number:"PRIMARY".into(),count:1,total:false, ..Default::default()});
     prj.layout.enclosures[0].items.push(openecraft_core::panel::PanelItem {id:999,tag:"-PhysicalOnly".into(),..Default::default()});
     let devices=run(&mut s,"list_devices",json!({})).unwrap();
     assert_eq!(devices.as_array().unwrap().iter().filter(|d|d["tag"]=="-PhysicalOnly").count(),1);
@@ -77,6 +77,38 @@ fn literal_part_assignments_are_editable_and_keep_distinct_primary_and_extra_cou
     assert_eq!(added["index"],1);
     let devices=run(&mut s,"list_devices",json!({})).unwrap();
     assert!(devices.as_array().unwrap().iter().any(|d|d["tag"]=="-PhysicalOnly" && d["parts"][0]["count"]==3));
+}
+
+#[test]
+fn part_references_have_ids_and_roles_and_are_replaced_and_removed_by_id() {
+    // Roadmap 2.22 PR 2: a part reference is a row of its device with an id of its own.
+    let mut prj = Project::default();
+    prj.parts.push(parts::Part { number: "T.K1".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(parts::Part { number: "T.K2".into(), accessories: vec!["T.AUX".into()], ..Default::default() });
+    prj.parts.push(parts::Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K1".into(), "T.K2".into()], ..Default::default() });
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(SymbolInst { id, sym: "no".into(), tag: "-K1".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    let main = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.K1" })).unwrap()["part"].clone();
+    let aux = run(&mut s, "add_device_part", json!({ "tag": "-K1", "part": "T.AUX" })).unwrap()["part"].clone();
+    assert!(main["id"].as_u64().unwrap() != 0 && aux["id"].as_u64().unwrap() != main["id"].as_u64().unwrap());
+    assert_eq!((aux["role"].as_str(), &aux["accessory_of"]), (Some("accessory"), &main["id"]));
+    let listed = run(&mut s, "list_devices", json!({})).unwrap();
+    let rows = &listed.as_array().unwrap().iter().find(|d| d["tag"] == "-K1").unwrap()["parts"];
+    assert_eq!((rows[0]["role"].as_str(), rows[1]["accessory_of"].as_str()), (Some("main"), Some("T.K1")));
+    // Replacing keeps the id and the accessory; an accessory cannot take the place of the main part.
+    let id = main["id"].as_u64().unwrap();
+    assert!(run(&mut s, "replace_device_part", json!({ "tag": "-K1", "id": id, "part": "T.AUX" })).is_err());
+    run(&mut s, "replace_device_part", json!({ "tag": "-K1", "id": id, "part": "T.K2" })).unwrap();
+    let rows = &s.project().unwrap().devices["-K1"].parts;
+    assert_eq!((rows[0].id, rows[0].number.as_str(), rows[1].accessory_of), (id, "T.K2", id));
+    // Reopened, the rows keep their ids; removing the main part takes its accessory.
+    let reopened = Project::from_json(&s.project().unwrap().to_json()).unwrap();
+    assert_eq!(&reopened.devices["-K1"].parts, rows);
+    let removed = run(&mut s, "remove_device_part", json!({ "tag": "-K1", "id": id })).unwrap();
+    assert_eq!(removed["removed"], json!(["T.K2", "T.AUX"]));
+    assert!(s.project().unwrap().devices.get("-K1").is_none_or(|d| d.parts.is_empty()));
+    assert!(run(&mut s, "remove_device_part", json!({ "tag": "-K1", "id": id })).is_err());
 }
 
 #[test]
@@ -138,7 +170,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part", "remove_device_part", "replace_device_part"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -159,7 +191,7 @@ mod typed {
     #[test]
     fn changing_a_quantity_is_one_device_row_op() {
         let mut prj = demo_project();
-        prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "GEN.CT-9A-24DC".into(), count: 1, total: false });
+        prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "GEN.CT-9A-24DC".into(), count: 1, total: false, ..Default::default() });
         let after = step(&prj, "set_device_part_quantity", json!({ "tag": "-K1", "index": prj.devices["-K1"].parts.len(), "count": 5 }), "devices");
         assert_eq!(after.devices["-K1"].parts.last().unwrap().count, 5);
     }
@@ -343,7 +375,7 @@ fn mcb() -> (Project, u64, u64) {
     let (main, aux) = (prj.new_id(), prj.new_id());
     prj.pages[4].symbols.push(SymbolInst { id: main, sym: "cb3".into(), tag: "-Q1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[7].symbols.push(SymbolInst { id: aux, sym: "no".into(), tag: "-Q1".into(), pins: vec!["13".into(), "14".into()], pos: p(100.0, 100.0), ..Default::default() });
-    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false, ..Default::default() });
     panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), Face::Plate).unwrap();
     prj.normalize();
     (prj, main, aux)
@@ -373,6 +405,16 @@ fn tag_of(prj: &Project, id: u64) -> &str {
 
 fn part_numbers(prj: &Project, tag: &str) -> Vec<String> {
     prj.devices.get(tag).map(|d| d.parts.iter().map(|p| p.number.clone()).collect()).unwrap_or_default()
+}
+
+/// The devices of the bill of materials line of `part`.
+fn bom_devices(prj: &Project, part: &str) -> String {
+    let tool = crate::output::find("report").unwrap();
+    let a = json!({ "kind": "bill_of_materials" });
+    let bom = (tool.run)(&crate::Plugins::new(Vec::<String>::new()), Some(&mut prj.clone()), &Args(a.as_object().unwrap()), &mut crate::output::NoFiles).unwrap();
+    let rows = bom["rows"].as_array().unwrap();
+    let row = rows.iter().find(|r| r.as_array().unwrap().iter().any(|c| c == part)).unwrap_or_else(|| panic!("no line of {part}: {rows:?}"));
+    row[7].as_str().unwrap().to_string()
 }
 
 fn panel_tags(prj: &Project) -> Vec<String> {
@@ -411,6 +453,7 @@ fn retagging_the_main_function_takes_its_part_and_panel_item_along() {
     assert_eq!((c.device_id("-Q1"), tag_of(&c, main), tag_of(&c, aux)), (Some(q1), "-Q3", "-Q1"));
     assert_eq!((part_numbers(&c, "-Q3"), part_numbers(&c, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
     assert_eq!(panel_tags(&c), ["-Q3"]);
+    assert_eq!(bom_devices(&c, "5SY6316"), "-Q3", "the bill of materials counts the part under the new tag (#1077)");
     assert_eq!(c.layout.enclosures[0].items[0].device.id(), Some(q3), "the panel item is bound to the new device");
     assert!(openecraft_core::panel::locate(&c, "-Q1").is_none());
     let idx = Index::build(&c);
@@ -440,6 +483,23 @@ fn the_only_function_of_a_device_moved_to_a_free_tag_renames_the_device() {
     let q2 = a.device_id("-Q2").unwrap();
     let moved = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, aux), "id": aux, "tag": "-Q5" }));
     assert_eq!((moved.device_id("-Q5"), moved.device_id("-Q2"), tag_of(&moved, main)), (Some(q2), None, "-Q1"));
+    // The main function, now the only function of -Q1, moves to a free tag: the device is renamed and keeps its id,
+    // part, panel item and bill of materials line (#1077).
+    let q1 = prj.device_id("-Q1").unwrap();
+    let renamed = retag_step(&p, &a, "update_symbol", json!({ "page": page_of(&a, main), "id": main, "tag": "-Q6" }));
+    assert_eq!((renamed.device_id("-Q6"), renamed.device_id("-Q1"), tag_of(&renamed, main)), (Some(q1), None, "-Q6"));
+    assert_eq!(part_numbers(&renamed, "-Q6"), ["5SY6316"]);
+    assert_eq!(panel_tags(&renamed), ["-Q6"]);
+    assert_eq!(bom_devices(&renamed, "5SY6316"), "-Q6");
+    assert!(!renamed.devices.contains_key("-Q1"));
+    // Both functions move to -Q7 one after the other: the main function takes the part and panel item to a new device,
+    // the contact joins it and -Q1, left without a function, is deleted.
+    let whole = retag_step(&p, &prj, "update_symbol", json!({ "page": page_of(&prj, main), "id": main, "tag": "-Q7" }));
+    let whole = retag_step(&p, &whole, "update_symbol", json!({ "page": page_of(&whole, aux), "id": aux, "tag": "-Q7" }));
+    assert_eq!((part_numbers(&whole, "-Q7"), part_numbers(&whole, "-Q1")), (vec!["5SY6316".to_string()], vec![]));
+    assert_eq!(panel_tags(&whole), ["-Q7"]);
+    assert_eq!(bom_devices(&whole, "5SY6316"), "-Q7");
+    assert!(!whole.devices.contains_key("-Q1"));
 }
 
 #[test]

@@ -628,7 +628,7 @@ fn a_retagged_function_takes_its_data_along_and_the_checks_report_misfits() {
     let mut aux = symbol(PLACEMENT, "no", "-Q1");
     aux.pins = vec!["13".into(), "14".into()];
     prj.pages[7].symbols.push(aux);
-    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(parts::PartRef { number: "5SY6316".into(), count: 1, total: false, ..Default::default() });
     panel::place_device_on(&mut prj, 0, "-Q1", p(50.0, 50.0), panel::Face::Plate).unwrap();
     prj.normalize();
     let without_main = |prj: &Project, tag: &str| checked_analysis(prj).issues.iter().any(|i| i.message() == format!("{tag}: auxiliary function(s) without main function"));

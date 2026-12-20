@@ -155,7 +155,7 @@ fn arrays_across_the_ridge_or_over_windows_are_reported() {
 fn a_device_counts_the_modules_of_its_array() {
     let (mut prj, bi) = building(RoofShape::Gable);
     let mut dev = crate::model::DeviceData::default();
-    dev.parts.push(openecraft_parts::PartRef { number: "GEN.PV-430W".into(), count: 6, total: false });
+    dev.parts.push(openecraft_parts::PartRef { number: "GEN.PV-430W".into(), count: 6, total: false, ..Default::default() });
     prj.devices.insert("=PV-G1".into(), dev);
     prj.layout.buildings[bi].roofs[0].solar.push(PvArray { device: "=PV-G1".into(), ..array(5000.0, 6000.0) });
     let texts: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
@@ -194,7 +194,7 @@ fn modules_and_mounting_are_drawn_on_the_roof() {
 fn a_literal_zero_quantity_counts_no_modules() {
     let (mut prj, bi) = building(RoofShape::Gable);
     let mut dev = crate::model::DeviceData::default();
-    dev.parts.push(openecraft_parts::PartRef { number: "GEN.PV-430W".into(), count: 0, total: true });
+    dev.parts.push(openecraft_parts::PartRef { number: "GEN.PV-430W".into(), count: 0, total: true, ..Default::default() });
     prj.devices.insert("=PV-G1".into(), dev);
     prj.layout.buildings[bi].roofs[0].solar.push(PvArray { device: "=PV-G1".into(), ..array(5000.0, 6000.0) });
     let texts: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();

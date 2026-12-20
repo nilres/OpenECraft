@@ -65,6 +65,24 @@ macro_rules! page_objects {
             None
         }
 
+        /// The kind of the object `id` on the page `pg`, which does not load a drawing that does not hold it.
+        pub fn kind_on(pg: &Page, id: u64) -> Option<ObjectKind> {
+            $(if (!drawn(ObjectKind::$V) || pg.may_hold_drawn(id)) && pg.$($get)+.iter().any(|x| x.id == id) {
+                return Some(ObjectKind::$V);
+            })*
+            None
+        }
+
+        /// Calls `f` with the kind and id of every object on the page `pg`; false, the drawn ones left out, when its
+        /// drawing is on disk and not loaded (it is not loaded for this).
+        pub fn objects_on(pg: &Page, mut f: impl FnMut(ObjectKind, u64)) -> bool {
+            let loaded = pg.unloaded().is_none();
+            $(if loaded || !drawn(ObjectKind::$V) {
+                pg.$($get)+.iter().for_each(|x| f(ObjectKind::$V, x.id));
+            })*
+            loaded
+        }
+
         /// How many objects (pages included) hold the id.
         pub fn id_count(p: &Project, id: u64) -> usize {
             p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ if drawn(ObjectKind::$V) && !pg.may_hold_drawn(id) { 0 } else { pg.$($get)+.iter().filter(|x| x.id == id).count() })*).sum()
@@ -328,7 +346,7 @@ impl PropRef {
         PropRef::PageMountingFace,
     ];
 
-    fn kind(self) -> ObjectKind {
+    pub(crate) fn kind(self) -> ObjectKind {
         if Self::PAGE.contains(&self) { ObjectKind::Page } else { ObjectKind::Symbol }
     }
 

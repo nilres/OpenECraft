@@ -1541,15 +1541,20 @@ fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
     prj.pages[pi].regions_at(s.pos).into_iter().find_map(|r| r.values.get(key).filter(|v| !v.is_empty()).cloned())
 }
 
+/// A value is read only at a level its definition allows (roadmap 2.14): one stored before the
+/// definition was narrowed stays in the file, but no longer applies, until the level is allowed again.
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
+        Level::Own if !d.allows(OverrideLevel::Object) => None,
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
+        Level::Symbol if !d.allows(OverrideLevel::Function) => None,
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         // A setting of this computer has no project value, also not one stored by hand.
         Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
+        Level::Project if !d.allows(OverrideLevel::Project) => None,
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
@@ -1561,17 +1566,7 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
 /// definition allows one at the object, the project's where it allows that (a value set at a
 /// level its definition allows is not lost). The levels between are not asked.
 fn block_override(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<(String, Level)> {
-    if d.allows(OverrideLevel::Object) {
-        if let Some(v) = provide(Level::Own, prj, obj, d, key) {
-            return Some((v, Level::Own));
-        }
-    }
-    if d.allows(OverrideLevel::Project) {
-        if let Some(v) = provide(Level::Project, prj, obj, d, key) {
-            return Some((v, Level::Project));
-        }
-    }
-    None
+    [Level::Own, Level::Project].into_iter().find_map(|l| Some((provide(l, prj, obj, d, key)?, l)))
 }
 
 /// The own value of a block property that wins over its format.
@@ -1842,10 +1837,19 @@ pub fn inherited(prj: &Project, obj: &Object, key: &str) -> Option<String> {
         return None;
     }
     if !d.format.is_empty() {
-        let project = d.allows(OverrideLevel::Project).then(|| provide(Level::Project, prj, obj, d, key)).flatten();
-        return project.or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
+        return provide(Level::Project, prj, obj, d, key).or_else(|| Some(crate::block_format::stored_text(d, &crate::block_format::compute(prj, obj, d, key).value)));
     }
     CHAIN[1..].iter().find_map(|l| provide(*l, prj, obj, d, key))
+}
+
+/// The object's own value kept at a level its definition no longer allows (roadmap 2.14): it
+/// stays in the file but does not apply. `None` where there is none or where it applies.
+pub fn unapplied(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let d = def(prj, key)?;
+    if d.setting || d.field || d.read_only || d.class == ObjectClass::Part || d.allows(OverrideLevel::Object) {
+        return None;
+    }
+    stored(prj, obj, key).map(|v| v.into_owned())
 }
 
 /// The id rows of an existing object are written under; a device without a place yet

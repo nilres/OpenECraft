@@ -128,7 +128,7 @@ fn board(enclosure_data: &str) -> Project {
     prj.parts.push(Part { number: "PS".into(), tech_data: "Power loss: 8 W".into(), ..Default::default() });
     let mut items = Vec::new();
     for (i, (tag, part, y)) in [("-Q1", "Q63", 100.0), ("-F1", "F16", 300.0), ("-F2", "F16", 300.0), ("-F3", "F16", 300.0), ("-T1", "PS", 500.0)].into_iter().enumerate() {
-        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: part.into(), count: 1, total: false }], ..Default::default() });
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: part.into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
         items.push(device(i as u64 + 1, tag, part, y));
     }
     prj.layout.enclosures.push(Enclosure { name: "+B1".into(), part: "ENC".into(), width: 600.0, height: 800.0, depth: 250.0, items, ..Default::default() });

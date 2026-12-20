@@ -1980,7 +1980,7 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     // One string of the eight modules on an inverter on the attic's gable wall.
     for (tag, part) in [("=PV-T1", "GEN.INV-PV-10KW"), ("=PV-PE1", "GEN.MET-BAR-10")] {
         let mut d = openecraft_core::model::DeviceData::default();
-        d.parts.push(openecraft_core::parts::PartRef { number: part.into(), count: 1, total: false });
+        d.parts.push(openecraft_core::parts::PartRef { number: part.into(), count: 1, total: false, ..Default::default() });
         prj.devices.insert(tag.into(), d);
         prj.parts.push(openecraft_core::parts::catalog().iter().find(|p| p.number == part).unwrap().clone());
     }

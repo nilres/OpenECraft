@@ -11,7 +11,7 @@ fn a_removed_function_part_is_reported_at_its_symbol() {
     assert_eq!(issues.len(), 1);
     assert_eq!(issues[0].severity, Severity::Error);
     assert!(issues[0].message().contains("OLD.PART"));
-    prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "OLD.PART".into(), count: 1, total:false });
+    prj.devices.entry("-K1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "OLD.PART".into(), count: 1, total:false, ..Default::default() });
     assert!(check_function_parts(&prj).is_empty());
 }
 use openecraft_core::sample::demo_project;
@@ -305,7 +305,7 @@ fn terminal_clamps_go_by_the_place_of_their_pins() {
 fn with_a_loose_accessory(prj: &mut Project) {
     let number = "ZZ.ACC-{size}";
     prj.parts.push(openecraft_core::parts::Part { number: number.into(), accessory: true, ..Default::default() });
-    prj.devices.entry("-ZZ-F1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: number.into(), count: 1, total: false });
+    prj.devices.entry("-ZZ-F1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: number.into(), count: 1, total: false, ..Default::default() });
 }
 
 /// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
@@ -410,6 +410,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
 fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> {
     match name {
         "devices" => check(prj, &an.index, &an.netlist),
+        "jumpered_open_points" => open_points(prj, &an.netlist, true),
         "accessories" => check_accessories(prj, &an.index),
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
         "potentials" => check_potentials(prj, &an.netlist, &an.open),
