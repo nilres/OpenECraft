@@ -70,7 +70,6 @@ fn save_as_goes_on_as_a_project_of_its_own() {
     // project becomes a working copy of it (as the editor does).
     let path = dir.join("copy/Copy.oecproj");
     assert_eq!(s.id_for_save(&path.display().to_string()), before);
-    assert!(!s.dirty(), "a new ID is no change");
     ProjectFolderStore::save_to(&path, &s.prj, None).unwrap();
     s.file_name = Some(path.display().to_string());
     s.work_on_copy();
@@ -182,14 +181,19 @@ fn a_folder_and_its_project_have_one_id() {
     let text = std::fs::read_to_string(&manifest).unwrap().replace("\"id\": \"project\"", "\"id\": \"folder\"");
     std::fs::write(&manifest, text).unwrap();
     assert_eq!(open(&manifest).prj.info.id, "folder");
-    // A project without an ID gets the folder's new one.
+    // A project without an ID gets the folder's when it is saved there.
     ProjectFolder::create(&dir.join("new"), &Project::default()).unwrap();
     let new = manifest_in(&dir.join("new"));
     let id = layout::project_key(&new).unwrap();
-    assert_eq!(open(&new).prj.info.id, id);
+    let mut s = open(&new);
+    assert_eq!(s.prj.info.id, "");
+    s.id_for_save(&new.display().to_string());
+    assert_eq!(s.prj.info.id, id);
     // Saved as a project file of its own, a project without an ID gets one.
-    let mut s = Session::new(Project::default(), None);
+    s = Session::new(Project::default(), None);
+    assert!(!s.dirty());
     assert_eq!(s.id_for_save("plant.oec"), "");
     assert!(!s.prj.info.id.is_empty());
+    assert!(!s.dirty(), "a new ID is no change to save");
     let _ = std::fs::remove_dir_all(&dir);
 }

@@ -31,7 +31,9 @@ fn temp_dir(name: &str) -> PathBuf {
 #[test]
 fn the_four_scopes_hold_only_what_they_take() {
     let prj = project();
-    assert_eq!(copy(&prj, Scope::Full), prj);
+    let mut full = copy(&prj, Scope::Full);
+    full.info.id.clone_from(&prj.info.id);
+    assert_eq!(full, prj, "all but the ID");
 
     let without = copy(&prj, Scope::WithoutReports);
     assert!(!kinds(&without).iter().any(|k| matches!(k, PageKind::Report(_))));
@@ -49,7 +51,7 @@ fn the_four_scopes_hold_only_what_they_take() {
     assert_eq!(header.pages.len(), 1, "every project has a page");
     assert!(header.pages[0].symbols.is_empty() && header.pages[0].wires.is_empty());
     assert!(header.devices.is_empty() && header.cables.is_empty() && header.sections.is_empty() && header.layout == Default::default());
-    assert_eq!(header.info, prj.info);
+    assert_eq!(crate::model::ProjectInfo { id: prj.info.id.clone(), ..header.info.clone() }, prj.info, "all but the ID");
     assert_eq!((&header.forms, &header.potentials, &header.structures, &header.parts), (&prj.forms, &prj.potentials, &prj.structures, &prj.parts));
     assert!(!prj.devices.is_empty() && !prj.cables.is_empty());
 }

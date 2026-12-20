@@ -539,15 +539,12 @@ impl ProjectFolder {
         }
         make_dir(&**fs, dir)?;
         // The project's ID is the folder's (one for the folder and the GUIDs of its objects); a
-        // project without one gets a new ID. Nothing of the working copy it was.
+        // project without one gets a new folder ID, and its own when it is saved by a session
+        // ([`id_at`]). Nothing of the working copy it was.
         let id = if prj.info.id.is_empty() { new_id(&**fs, dir, &prj.info.name) } else { prj.info.id.clone() };
-        let manifest = Manifest { id: id.clone(), standards: vec!["general".into()], ..Default::default() };
+        let manifest = Manifest { id, standards: vec!["general".into()], ..Default::default() };
         let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, writer: None, graphics: None };
-        let mut new = prj.as_new_project();
-        if new.info.id != id {
-            new.to_mut().info.id = id;
-        }
-        folder.save(&new)?;
+        folder.save(&prj.as_new_project())?;
         ProjectFolder::open_in(fs, manifest_path)
     }
 
@@ -687,8 +684,9 @@ impl ProjectFolder {
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
         // One ID for the folder and the project: the manifest's, which the working copies
-        // of the folder are recorded under (a project file of an older version had its own).
-        if !self.manifest.id.is_empty() {
+        // of the folder are recorded under (a project of an older version had its own). A
+        // project without one gets it when it is saved.
+        if !self.manifest.id.is_empty() && !loaded.project.info.id.is_empty() {
             loaded.project.info.id.clone_from(&self.manifest.id);
         }
         // The revisions whose records name their snapshots get their pages and projects.
