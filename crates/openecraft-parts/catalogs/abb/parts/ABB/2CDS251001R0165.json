@@ -1,0 +1,45 @@
+{
+  "id": "63d32b5ae3822dfd08b7f236eaa0b643",
+  "name": "ABB.2CDS251001R0165",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "ABB.2CDS251001R0165",
+  "item": {
+    "number": "ABB.2CDS251001R0165",
+    "type_number": "S201-B16",
+    "order_number": "2CDS251001R0165",
+    "manufacturer": "ABB",
+    "supplier": "",
+    "description": "Miniature circuit breaker S201-B16, 1P B16, 6 kA, 230/400 V AC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Circuit breaker",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Characteristic: B\nBreaking capacity: 6 kA\nPoles: 1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 17.5,
+    "height": 88,
+    "depth": 69,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Breaker1",
+        "pins": "1 2",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

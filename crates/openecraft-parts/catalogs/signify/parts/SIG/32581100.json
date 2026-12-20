@@ -1,0 +1,48 @@
+{
+  "id": "3bf47a1ba411637449bf33e6ecadf3e7",
+  "name": "SIG.32581100",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIG.32581100",
+  "item": {
+    "number": "SIG.32581100",
+    "type_number": "DN140B LED10S/840 PSU WR PI6",
+    "order_number": "32581100",
+    "manufacturer": "Signify",
+    "supplier": "",
+    "description": "Philips CoreLine Downlight DN140B LED10S/840, 9.5 W, 1100 lm, 4000 K, IP20, round 162 mm, white, for recessed mounting in ceilings",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Downlight",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "9.5 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 1100 lm\nColour temperature: 4000 K\nProtection: IP20\nImpact resistance: IK02\nProtection class: I\nDimmable: no\nCut-out: 150 - 155 mm\n12NC: 911401631105\nEAN: 8710163325811",
+    "certificates": "",
+    "datasheet": "",
+    "width": 162,
+    "height": 162,
+    "depth": 100,
+    "weight": 0.32,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

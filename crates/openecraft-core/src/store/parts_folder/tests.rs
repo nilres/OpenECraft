@@ -63,3 +63,30 @@ fn the_findings_of_the_parts_name_their_files() {
     assert_eq!(found.len(), 1, "{found:?}");
     assert_eq!((found[0].file.as_str(), found[0].number.as_str(), found[0].finding.check, found[0].finding.severity), ("parts/ACME/K2.json", "ACME.K2", "part", Severity::Error));
 }
+
+#[test]
+fn the_parts_take_the_licence_of_the_catalog_and_a_catalog_that_does_not_read_is_named() {
+    let (fs, dir) = folder(&[Part { licence: String::new(), ..part("ACME.K1") }]);
+    fs.write(&dir.join(CATALOG), br#"{ "catalog": { "id": "acme", "licence": "Datasheets of ACME" } }"#).unwrap();
+    assert_eq!(check(&fs, dir), Vec::new());
+    fs.write(&dir.join(CATALOG), b"{ \"catalog\": ").unwrap();
+    assert_eq!(checks(&fs, dir), vec![(CATALOG.to_string(), "read"), ("parts/ACME/K1.json".into(), "part")]);
+}
+
+/// #1071: the bundled catalogs are parts folders that pass the gate, and their parts are the
+/// ones the project's reader of part files reads from them.
+#[test]
+fn the_bundled_catalogs_are_parts_folders_that_pass() {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../openecraft-parts/catalogs");
+    for id in openecraft_parts::bundled::ids() {
+        let dir = root.join(id);
+        let found = check(&crate::fsys::Native, &dir);
+        assert!(found.is_empty(), "{id}: {found:?}");
+        let mut read: Vec<String> = walk_listed(&crate::fsys::Native, &dir.join(PARTS)).into_iter().filter_map(|(path, _)| library::read_part(&std::fs::read(path).unwrap())).map(|p| p.number).collect();
+        let mut loaded: Vec<String> = openecraft_parts::bundled::load(id).unwrap().parts.into_iter().map(|p| p.number).collect();
+        read.sort();
+        loaded.sort();
+        assert!(!read.is_empty());
+        assert_eq!(read, loaded, "{id}");
+    }
+}
