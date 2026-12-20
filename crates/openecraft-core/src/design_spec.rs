@@ -150,7 +150,7 @@ fn supply(prj: &mut Project) {
     let db = crate::parts::PartsDb::default();
     for (tag, part) in [("=SUP-F1", "GEN.MCB-1P-C6"), ("=SUP-T1", "GEN.PS-24DC-5A")] {
         crate::parts::ensure_in_project(prj, &db, part);
-        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: part.into(), count: 1, total: false }], ..Default::default() });
+        prj.devices.insert(tag.into(), DeviceData { parts: vec![PartRef { number: part.into(), ..Default::default() }], ..Default::default() });
     }
 }
 
