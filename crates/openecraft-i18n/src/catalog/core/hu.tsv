@@ -521,6 +521,7 @@ Device list	Készüléklista
 Device marker	Készülékjelölő
 Device model {}: the symbols or the paths are missing	{} készülékmodell: hiányoznak a szimbólumok vagy az utak
 Device tag {} must not contain blanks or the separators ; | , :	A(z) {} azonosító nem tartalmazhat szóközt és ; | , : elválasztót
+Device tag {} must not contain the reserved character {}	A(z) {} eszközjelölés nem tartalmazhatja a(z) {} foglalt karaktert
 Device tag {} must start with -, =, + or #	A(z) {} azonosítónak -, =, + vagy # jellel kell kezdődnie
 Device {} already exists	A(z) {} készülék már létezik
 Device {} does not exist	A(z) {} készülék nem létezik
@@ -2075,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	A(z) {} struktúraazonosító egy oldalaspektus {} jelét tartalmazza: az ezt tartalmazó oldaljelölések nem egyértelműek
 Structure identifier {} is not defined in the structure management	A(z) {} struktúraazonosító nincs definiálva a struktúrakezelésben
 Structure identifier {} must not contain blanks or the signs = + - & # / :	A(z) {} struktúraazonosító nem tartalmazhat szóközt és = + - & # / : jeleket
+Structure identifier {} must not contain the reserved character {}	A(z) {} struktúraazonosító nem tartalmazhatja a(z) {} foglalt karaktert
 Structure identifiers	Struktúraazonosítók
 Structure overview	Struktúraáttekintés
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	A 2009-es kiadás alosztályai: -KF1 relé, -QA1 mágneskapcsoló, -SF1 nyomógomb

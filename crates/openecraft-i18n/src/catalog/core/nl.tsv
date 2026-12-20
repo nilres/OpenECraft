@@ -521,6 +521,7 @@ Device list	Apparatenlijst
 Device marker	Apparaatmarkering
 Device model {}: the symbols or the paths are missing	Apparaatmodel {}: de symbolen of de paden ontbreken
 Device tag {} must not contain blanks or the separators ; | , :	Apparaatcode {} mag geen spaties of de scheidingstekens ; | , : bevatten
+Device tag {} must not contain the reserved character {}	Apparaataanduiding {} mag het gereserveerde teken {} niet bevatten
 Device tag {} must start with -, =, + or #	Apparaatcode {} moet beginnen met -, =, + of #
 Device {} already exists	Apparaat {} bestaat al
 Device {} does not exist	Apparaat {} bestaat niet
@@ -2076,6 +2077,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Structuuraanduiding {} bevat het teken {} van een pagina-aspect: pagina-aanduidingen ermee zijn dubbelzinnig
 Structure identifier {} is not defined in the structure management	Structuuraanduiding {} is niet gedefinieerd in het structuurbeheer
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Structuuraanduiding {} mag geen spaties en geen van de tekens = + - & # / : bevatten
+Structure identifier {} must not contain the reserved character {}	Structuuraanduiding {} mag het gereserveerde teken {} niet bevatten
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop

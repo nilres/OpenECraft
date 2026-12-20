@@ -163,6 +163,31 @@ fn shown_name(shown: &HashSet<(String, String)>, s: &SymbolInst, pin: usize) -> 
     s.pins.get(pin).filter(|d| shown.contains(&(s.tag.clone(), (*d).clone()))).map(|d| format!("pin:{}\0{}", s.tag, d))
 }
 
+/// The tag and designation of the bottom terminal of every block of the project, by its symbol ID
+/// ([`SymbolInst::block`]): the key of a terminal on an upper level ([`Project::terminal_key`])
+/// names it, and a page is scanned alone, without the page the bottom terminal may be on.
+pub type BlockBases = std::collections::BTreeMap<u64, (String, String)>;
+
+/// Whether `s` stands on an upper level of the block of another symbol: its key
+/// ([`crate::model::terminal_blocks::key`]) reads the bottom terminal of the block.
+fn on_block(s: &SymbolInst) -> bool {
+    s.block != 0 && s.block != s.id && s.own_level().is_some()
+}
+
+/// The [`BlockBases`] of `prj`.
+pub fn block_bases(prj: &Project) -> BlockBases {
+    let symbols = || prj.pages.iter().flat_map(|pg| pg.symbols.iter());
+    let blocks: std::collections::BTreeSet<u64> = symbols().filter(|s| on_block(s)).map(|s| s.block).collect();
+    if blocks.is_empty() {
+        return BlockBases::new();
+    }
+    let mut out = BlockBases::new();
+    for b in symbols().filter(|b| blocks.contains(&b.id)) {
+        out.entry(b.id).or_insert_with(|| (b.tag.clone(), b.label.clone()));
+    }
+    out
+}
+
 #[derive(Clone, Default, PartialEq)]
 struct PageScan {
     /// Groups of connected points on the page (local nodes `0..nodes`).
@@ -185,9 +210,9 @@ struct PageScan {
 }
 
 impl PageScan {
-    fn new(prj: &Project, page: &Page, bridge_terminals: bool) -> PageScan {
+    fn new(prj: &Project, page: &Page, bridge_terminals: bool, bases: &BlockBases) -> PageScan {
         if contacts::enabled(prj,page) {
-            return contacts::scan(prj,page,bridge_terminals);
+            return contacts::scan(prj,page,bridge_terminals,bases);
         }
         let mut uf = Uf { parent: Vec::new() };
         let mut points: HashMap<(i64, i64), usize> = HashMap::new();
@@ -259,7 +284,8 @@ impl PageScan {
                 }
             }
             if def.func == Func::Terminal && !nodes.is_empty() {
-                scan.terminals.push(((s.tag.clone(), prj.terminal_key(s)), nodes[0]));
+                let base = bases.get(&s.block).filter(|(tag, _)| s.block != s.id && *tag == s.tag).map(|(_, label)| label.as_str());
+                scan.terminals.push(((s.tag.clone(), crate::model::terminal_blocks::key(s, base)), nodes[0]));
             }
             if matches!(def.func, Func::Plug(_)) && !nodes.is_empty() && !s.tag.is_empty() {
                 scan.plug_pins.push(((s.tag.clone(), s.label.clone()), nodes[0]));
@@ -408,8 +434,9 @@ impl Netlist {
     /// are kept as separate nets (used for terminal diagrams and wire numbers); with
     /// `true` the jumpers of terminal strips connect their terminals as well.
     pub fn build(prj: &Project, bridge_terminals: bool) -> Netlist {
+        let bases = block_bases(prj);
         let pages: Vec<(usize, Arc<PageScan>)> =
-            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals)))).collect();
+            prj.pages.iter().enumerate().filter(|(_, p)| prj.analysed(p)).map(|(pi, p)| (pi, Arc::new(PageScan::new(prj, p, bridge_terminals, &bases)))).collect();
         let jumpers = if bridge_terminals { crate::strips::jumper_groups(prj) } else { Vec::new() };
         let rails = if bridge_terminals { crate::strips::rail_groups(prj) } else { Vec::new() };
         let mates = if bridge_terminals { crate::model::plugs::coupled(prj) } else { Vec::new() };
@@ -626,6 +653,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
     let paths = paths::Paths::new(prj, open);
     let pos = crate::panel::positions(&prj.layout);
     let points = crate::model::connection::Index::all(prj);
+    let mut passed = HashMap::new();
     for net in open.nets.iter().filter(|n| !n.fluid) {
         let on = tees.on_net(prj, net);
         let traced = paths.trace(prj, open, net, &on);
@@ -642,6 +670,7 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
         if pairs.is_empty() {
             continue;
         }
+        let values: HashMap<u64, crate::potentials::WireProps> = crate::potentials::net_values(prj, nl, net, &mut passed).into_iter().collect();
         // Traced routes, directed T-junctions and the cables of a page with a cable per
         // connection state the source of their pairs.
         let stated = traced.is_some() || sourced.is_some() || !on.is_empty();
@@ -667,9 +696,6 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             let scoped = route.filter(|r| !r.is_empty()).map(|wires| Net {wires:wires.clone(),..Default::default()});
             let physical = scoped.as_ref().unwrap_or(net);
             let wires = crate::wirenum::wires_of(prj, physical);
-            let props = crate::potentials::props_at(prj, nl, physical, pair);
-            let shown = if props.passed { props.potential } else { potential.clone() };
-            let (color,cross_section) = (props.color,props.cross_section);
             let at_pin = |p: PinRef| -> Option<String> {
                 let s = &prj.pages[p.page].symbols[p.sym];
                 let q = prj.symbol(&s.sym)?.pin_world(p.pin, s.pos, s.rot, s.mirror);
@@ -677,7 +703,11 @@ pub fn connections(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connectio
             };
             let core_wire=own.as_ref().map_or_else(||wires.iter().copied().find(|w|!w.cable.is_empty()),|v|v[i]).filter(|_|route.is_none_or(|r|!r.is_empty()));
             let (cable,core) = core_wire.map(|w| (w.cable.clone(),w.core.clone())).unwrap_or_default();
-            let color=core_wire.filter(|w|!w.color.is_empty()).map(|w|w.color.clone()).unwrap_or(color);
+            // The values of the wire the pair runs on (#1059): its own core or that of its traced route, else the wire at an end, else the core of the connection.
+            let at_end = |p: &PinRef| p.world(prj).and_then(|q| wires.iter().copied().find(|w| (w.a.same(q) || w.b.same(q) || w.contact_inside(q)) && physical.wires.contains(&(p.page, w.id))));
+            let props = own.as_ref().and_then(|v| v[i]).or(route.and(core_wire)).or_else(|| pair.iter().find_map(at_end)).or(core_wire).and_then(|w| values.get(&w.id).cloned()).unwrap_or_else(|| crate::potentials::props_of(prj, nl, physical));
+            let shown = if props.passed { props.potential } else { potential.clone() };
+            let (color,cross_section) = (props.color,props.cross_section);
             let part = parts.as_ref().and_then(|v| v.iter().find(|u| u.pins.contains(&pair[0]) && u.pins.contains(&pair[1])));
             let unit = part.unwrap_or(physical);
             let number = crate::wirenum::wire_number(prj, unit);
