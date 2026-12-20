@@ -9,8 +9,6 @@ A copper bar needs at least one segment	A rézsínhez legalább egy szakasz szü
 A mounting plane cannot be parallel to {}	Szerelősík nem lehet párhuzamos ezzel: {}
 A new formula {} needs its formula	Az új {} képlethez meg kell adni a képletet
 A new page type needs the built-in type it is based on: {}	Egy új oldaltípushoz kell a beépített típus, amelyre épül: {}
-A page named {} already exists	Már létezik {} nevű oldal
-A page needs a name	Az oldalnak nevet kell adni
 A page type key is lower case letters, digits and _: {}	Az oldaltípus kulcsa kisbetűkből, számjegyekből és _ jelből áll: {}
 A page type that connects automatically must be analysed	Az automatikusan kapcsoló oldaltípust ki kell értékelni
 A report definition named {} exists already	Már létezik {} nevű kimutatásdefiníció

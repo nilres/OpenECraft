@@ -9,8 +9,6 @@ A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
-A page named {} already exists	名为 {} 的页已存在
-A page needs a name	页面需要名称
 A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
 A report definition named {} exists already	已存在名为 {} 的报表定义

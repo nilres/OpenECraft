@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Een koperrail heeft minimaal één segme
 A mounting plane cannot be parallel to {}	Een montagevlak kan niet evenwijdig zijn aan {}
 A new formula {} needs its formula	Een nieuwe formule {} heeft een formule nodig
 A new page type needs the built-in type it is based on: {}	Een nieuw paginatype heeft het ingebouwde type nodig waarop het gebaseerd is: {}
-A page named {} already exists	Er bestaat al een pagina met de naam {}
-A page needs a name	Een pagina heeft een naam nodig
 A page type key is lower case letters, digits and _: {}	Een sleutel van een paginatype bestaat uit kleine letters, cijfers en _: {}
 A page type that connects automatically must be analysed	Een paginatype dat automatisch verbindt, moet geanalyseerd worden
 A report definition named {} exists already	Er bestaat al een rapportdefinitie met de naam {}

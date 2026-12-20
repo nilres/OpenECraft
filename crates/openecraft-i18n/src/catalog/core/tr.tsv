@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Kama
 A luminaire turns in steps of 90°	Bir armatür 90° adımlarla döner
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A page named {} already exists	{} adlı bir sayfa zaten var
+A page needs a name	Bir sayfanın adı olmalı
 A pair the current passes through joins connection point {} to itself	Akımın geçtiği bir çift, {} bağlantı noktasını kendisine bağlıyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Bir planlama yardımcısıdır, bir standarda göre doğrulama değildir: odanın bakım değeri aydınlık şiddeti, armatürlerinin ışık dağılımlarından ve yüzeylerinin ile mobilyalarının yansıttığı ışıktan hesaplanır, gün ışığı olmadan

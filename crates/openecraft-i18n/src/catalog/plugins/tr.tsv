@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Bir bakır bara için en az bir segment 
 A mounting plane cannot be parallel to {}	Bir montaj düzlemi şuna paralel olamaz: {}
 A new formula {} needs its formula	Yeni {} formülünün bir ifadesi olmalıdır
 A new page type needs the built-in type it is based on: {}	Yeni bir sayfa tipi, dayandığı yerleşik tipe ihtiyaç duyar: {}
-A page named {} already exists	{} adlı bir sayfa zaten var
-A page needs a name	Bir sayfanın adı olmalı
 A page type key is lower case letters, digits and _: {}	Bir sayfa tipi anahtarı küçük harf, rakam ve _ içerir: {}
 A page type that connects automatically must be analysed	Otomatik bağlayan bir sayfa tipi analiz edilmelidir
 A report definition named {} exists already	{} adlı bir rapor tanımı zaten var

@@ -869,16 +869,14 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
             codes.push((kind, structure::check_code(kind, v)?));
         }
     }
-    if let Some(name) = a.str("name").map(str::trim) {
-        if name.is_empty() {
-            return Err(tr("A page needs a name").into());
+    let name = match a.str("name") {
+        Some(name) => {
+            let mut like = Page::default();
+            like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
+            Some(structure::page_name::check(prj, None, name, &structure::page_designation(&like))?)
         }
-        let mut like = Page::default();
-        like.designation.extend(codes.iter().filter(|(_, c)| !c.is_empty()).map(|(k, c)| (k.key.to_string(), c.clone())));
-        if structure::name_taken(prj, None, name, &structure::page_designation(&like)) {
-            return Err(tr_fmt!("A page named {} already exists", name));
-        }
-    }
+        None => None,
+    };
     let mut i = match template {
         Some(mut t) => {
             t.kind = kind;
@@ -899,8 +897,8 @@ fn add_page(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, _: &mut dyn 
     if let Some(f) = a.str("frame") {
         pg.frame = f.into();
     }
-    if let Some(name) = a.str("name") {
-        pg.name = name.into();
+    if let Some(name) = name {
+        pg.name = name;
     }
     if let Some(d) = a.str("description") {
         pg.description = d.into();

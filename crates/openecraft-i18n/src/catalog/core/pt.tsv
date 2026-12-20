@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Um l
 A luminaire turns in steps of 90°	Uma luminária gira em passos de 90°
 A name expected at the end of the program	Um nome é esperado no fim do programa
 A name expected instead of {}	Um nome é esperado em vez de {}
+A page named {} already exists	Já existe uma página chamada {}
+A page needs a name	Uma página precisa de um nome
 A pair the current passes through joins connection point {} to itself	Um par pelo qual a corrente passa liga o ponto de conexão {} a ele mesmo
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Um auxílio de planejamento, não uma verificação conforme uma norma: a iluminância mantida da sala a partir das distribuições luminosas de suas luminárias e da luz que suas superfícies e sua mobília refletem, sem luz do dia

@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Мідній шині потрібна �
 A mounting plane cannot be parallel to {}	Монтажна площина не може бути паралельна до {}
 A new formula {} needs its formula	Новій формулі {} потрібен вираз
 A new page type needs the built-in type it is based on: {}	Новому типу сторінки потрібен вбудований тип, на якому він ґрунтується: {}
-A page named {} already exists	Сторінка з назвою {} вже існує
-A page needs a name	Сторінці потрібна назва
 A page type key is lower case letters, digits and _: {}	Ключ типу сторінки складається з малих літер, цифр і _: {}
 A page type that connects automatically must be analysed	Тип сторінки з автоматичним з'єднанням має аналізуватися
 A report definition named {} exists already	Визначення звіту з назвою {} уже існує

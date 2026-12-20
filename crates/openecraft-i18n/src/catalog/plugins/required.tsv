@@ -23,8 +23,6 @@ A new formula {} needs its formula	Eine neue Formel {} braucht ihre Formel	Une n
 A new page type needs the built-in type it is based on: {}	Ein neuer Seitentyp braucht den eingebauten Typ, auf dem er basiert: {}	Un nouveau type de page a besoin du type intégré sur lequel il est basé : {}	Un tipo de página nuevo necesita el tipo integrado en el que se basa: {}
 A new segment needs its start and end node	Ein neues Segment braucht Start- und Endknoten	Un nouveau segment a besoin de ses nœuds de début et de fin	Un segmento nuevo necesita su nodo inicial y final
 A new view needs its direction (dir)	Eine neue Ansicht braucht ihre Richtung (dir)	Une nouvelle vue a besoin de sa direction (dir)	Una vista nueva necesita su dirección (dir)
-A page named {} already exists	Eine Seite mit dem Namen {} existiert bereits	Une page nommée {} existe déjà	Ya existe una página llamada {}
-A page needs a name	Eine Seite braucht einen Namen	Une page doit avoir un nom	Una página necesita un nombre
 A page type key is lower case letters, digits and _: {}	Ein Seitentyp-Schlüssel besteht aus Kleinbuchstaben, Ziffern und _: {}	Une clé de type de page se compose de minuscules, de chiffres et de _ : {}	Una clave de tipo de página se compone de minúsculas, dígitos y _: {}
 A page type that connects automatically must be analysed	Ein Seitentyp, der automatisch verbindet, muss ausgewertet werden	Un type de page qui connecte automatiquement doit être analysé	Un tipo de página que conecta automáticamente debe analizarse
 A polygon needs at least three points	Ein Polygon braucht mindestens drei Punkte	Un polygone a besoin d'au moins trois points	Un polígono necesita al menos tres puntos

@@ -9,8 +9,6 @@ A copper bar needs at least one segment	En kopparskena behöver minst ett avsnit
 A mounting plane cannot be parallel to {}	Ett monteringsplan kan inte vara parallellt med {}
 A new formula {} needs its formula	En ny formel {} behöver sin formel
 A new page type needs the built-in type it is based on: {}	En ny sidtyp behöver den inbyggda typ den bygger på: {}
-A page named {} already exists	Det finns redan en sida med namnet {}
-A page needs a name	En sida behöver ett namn
 A page type key is lower case letters, digits and _: {}	En sidtypsnyckel består av gemener, siffror och _: {}
 A page type that connects automatically must be analysed	En sidtyp som ansluter automatiskt måste analyseras
 A report definition named {} exists already	Det finns redan en rapportdefinition med namnet {}

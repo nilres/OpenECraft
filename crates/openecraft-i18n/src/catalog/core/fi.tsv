@@ -41,6 +41,8 @@ A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häi
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
+A page named {} already exists	Sivu nimeltä {} on jo olemassa
+A page needs a name	Sivulla on oltava nimi
 A pair the current passes through joins connection point {} to itself	Pari, jonka läpi virta kulkee, yhdistää liitäntäpisteen {} itseensä
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A planning aid, not a verification according to a standard: the maintained illuminance of the room from the light distributions of its luminaires and the light its surfaces and its furniture reflect, without daylight	Suunnittelun apuväline, ei standardin mukainen todentaminen: tilan ylläpidetty valaistusvoimakkuus valaisimien valonjaoista sekä pintojen ja kalusteiden heijastamasta valosta, ilman päivänvaloa
