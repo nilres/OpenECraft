@@ -135,9 +135,9 @@ updates A's records. The fix keeps one ID in the project data, so that it travel
 - `ProjectInfo::id` is the project's ID; the manifest of a folder writes the same value (`ProjectFolder::save_to`)
   instead of its own.
 - A folder opened with both IDs, or a manifest ID and none in the project, takes the manifest's ID into the project
-  (the key of its working-copy records stays as it is); a single project file without an ID gets a new one the first
-  time it is opened; an empty project file keeps none until it is saved.
-- Save as (editor, `save` with a `path` on the command line), *Give new ID* (`new_project_id`, `copies::renew`)
+  (the key of its working-copy records stays as it is); a project without an ID gets one when it is saved (not when
+  it is opened, which would give other GUIDs on every open until the first save).
+- Save as (editor, `save_project --path` on the command line), *Give new ID* (`new_project_id`, `copies::renew`)
   and *Copy project* (`copy_project`) renew it, so the exchange GUIDs change with it; a copy kept as the same project
   (a clone, a backup, a working copy, *keep ID*) keeps it.
 - Tests: Save as and *Give new ID* give new GUIDs (`Project::guid`) and a manifest equal to the project's ID; a kept
