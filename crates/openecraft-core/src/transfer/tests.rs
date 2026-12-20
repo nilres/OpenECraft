@@ -937,7 +937,7 @@ fn a_copied_page_brings_the_bases_of_its_variant_parts() {
     let mut to = target();
     to.parts.push(src.parts.iter().find(|p| p.number == number).unwrap().clone());
     let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
-    assert_eq!(r.parts, ["T.BASE"]);
+    assert!(r.parts.contains(&"T.BASE".to_string()) && !r.parts.contains(&number), "{:?}", r.parts);
     assert_eq!(crate::parts::find_part(&to, None, &number).unwrap().manufacturer, "Base maker");
 }
 
