@@ -247,6 +247,22 @@ impl PlotFrame {
         }
     }
 
+    /// Middle of column `i` across the page: of its path area, or of the even column.
+    pub fn column_centre(&self, i: usize) -> f32 {
+        match self.column_areas.get(i) {
+            Some(&[x, w]) => x + w / 2.0,
+            None => self.area().min.x + (i as f32 + 0.5) * self.column_width(),
+        }
+    }
+
+    /// Middle of row `i` down the page: of its path area, or of the even row.
+    pub fn row_centre(&self, i: usize) -> f32 {
+        match self.row_areas.get(i) {
+            Some(&[y, h]) => y + h / 2.0,
+            None => self.area().min.y + (i as f32 + 0.5) * self.row_height(),
+        }
+    }
+
     /// Column index (0-based) of a page position.
     pub fn column_index(&self, pos: P) -> usize {
         if !self.column_areas.is_empty() {
