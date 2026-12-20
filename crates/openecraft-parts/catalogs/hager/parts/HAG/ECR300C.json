@@ -1,0 +1,53 @@
+{
+  "id": "bba1ff3cc336c620f0d96a1d6b6a972e",
+  "name": "HAG.ECR300C",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.ECR300C",
+  "item": {
+    "number": "HAG.ECR300C",
+    "type_number": "ECR300C",
+    "order_number": "ECR300C",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Energy meter 3-phase, transformer-operated x/1 A or x/5 A, Modbus, MID, 4 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Measuring instruments",
+    "subgroup": "Energy meter",
+    "identifier": "P",
+    "price": 214,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "3 x 230/400 V AC",
+    "current": "1 A / 5 A (transformer)",
+    "power": "",
+    "tech_data": "Accuracy class: B (MID)\nTransformer ratio: up to 6000/5\nInterface: Modbus RTU\nModules: 4\nPower loss: 2 W",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 65,
+    "weight": 0.35,
+    "mounting": "Mounting rail 35 mm",
+    "mounting_data": {
+      "power_loss": 2
+    },
+    "functions": [
+      {
+        "kind": "Meter",
+        "pins": "V1 V2 V3 N 1S1 1S2 2S1 2S2 3S1 3S2",
+        "description": ""
+      },
+      {
+        "kind": "Generic",
+        "pins": "A B GND",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

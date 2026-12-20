@@ -1,0 +1,45 @@
+{
+  "id": "d8b3719bdb6645924f0dbcb01fb9572b",
+  "name": "PXC.3044103",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "PXC.3044103",
+  "item": {
+    "number": "PXC.3044103",
+    "type_number": "UT 4",
+    "order_number": "3044103",
+    "manufacturer": "Phoenix Contact",
+    "supplier": "",
+    "description": "Feed-through terminal block UT 4, screw, 4 mm², grey",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Feed-through terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: Feed-through\nCross-section: 4 mm²\nEnd bracket: PXC.3022218",
+    "certificates": "",
+    "datasheet": "",
+    "width": 6.2,
+    "height": 47.7,
+    "depth": 40,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

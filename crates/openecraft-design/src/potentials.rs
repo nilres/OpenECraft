@@ -8,7 +8,7 @@
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-use crate::netlist::{Net, Netlist, PinRef};
+use crate::netlist::{Net, Netlist};
 use std::collections::{HashMap, HashSet};
 pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
 
@@ -130,25 +130,28 @@ pub fn color_code_uses(prj: &Project, code: &str) -> usize {
     wires.chain(defs).filter(|c| !c.is_empty() && palette.knows(c) && !without.knows(c)).count()
 }
 
-/// Wire colour code per wire id, for drawing wires in their colour.
+/// Wire colour code per wire id, for drawing wires in their colour ([`net_values`]).
 pub fn wire_colors(prj: &Project, nl: &Netlist, open: &Netlist) -> HashMap<u64, String> {
-    let mut v = HashMap::new();
     let mut passed = HashMap::new();
-    for net in open.nets.iter().filter(|n| !n.wires.is_empty()) {
-        let all = crate::wirenum::wires_of(prj, net);
-        let runs = if all.iter().any(|w| !w.color.is_empty() || !w.class.is_empty()) { runs(prj, net) } else { vec![net.clone()] };
-        for run in &runs {
-            let wires = crate::wirenum::wires_of(prj, run);
-            let base = connection_props(prj, nl, run, &wires, &mut passed);
-            for w in wires {
-                let color = own_props(prj, w, base.clone()).color;
-                if !color.is_empty() {
-                    v.insert(w.id, color);
-                }
-            }
-        }
+    open.nets.iter().filter(|n| !n.wires.is_empty()).flat_map(|net| net_values(prj, nl, net, &mut passed)).filter(|(_, p)| !p.color.is_empty()).map(|(id, p)| (id, p.color)).collect()
+}
+
+/// The colour and cross-section of every wire of the connection `net` (an `open` net), the one
+/// answer the page, the properties, the connection and wire lists, the reports and MCP give
+/// (#1059). Strongest first: what is set on the wire; for a cable core the colour its core
+/// designation names and the cross-section of its cable; the connection class of the wire;
+/// what is set on another wire of its run ([`runs`]), else the class of one; the potential;
+/// the project default. `passed` keeps the passed potentials looked up.
+pub fn net_values(prj: &Project, nl: &Netlist, net: &Net, passed: &mut HashMap<usize, Option<String>>) -> Vec<(u64, WireProps)> {
+    let all = crate::wirenum::wires_of(prj, net);
+    let runs = if all.iter().any(|w| sets_values(w)) { runs(prj, net) } else { vec![net.clone()] };
+    let mut out = Vec::new();
+    for run in &runs {
+        let wires = crate::wirenum::wires_of(prj, run);
+        let base = connection_props(prj, nl, run, &wires, passed);
+        out.extend(wires.into_iter().map(|w| (w.id, own_props(prj, w, base.clone()))));
     }
-    v
+    out
 }
 
 /// Where a wire property comes from.
@@ -282,11 +285,11 @@ pub fn potential_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<us
     pole
 }
 
-/// Colour and cross-section of a connection: set on one of its wires, else from the
-/// connection class of one of its wires, else from the definition of its potential, else
-/// the project default. A connection with cable
-/// cores takes only what is set on its wires (the cables define the rest; a single
-/// wire of it: [`props_of_wire`]); short circuits (`A / B`) take no potential.
+/// Colour and cross-section of a whole connection (or run), for the checks and the sizing
+/// that ask about the net: set on one of its wires, else from the connection class of one of
+/// its wires, else from the definition of its potential, else the project default. A
+/// connection with cable cores takes only what is set on its wires (the cables define the
+/// rest); short circuits (`A / B`) take no potential. What a wire shows: [`net_values`].
 pub fn props_of(prj: &Project, nl: &Netlist, net: &Net) -> WireProps {
     let wires = crate::wirenum::wires_of(prj, net);
     if wires.iter().any(|w| !w.cable.is_empty()) {
@@ -362,48 +365,31 @@ fn connection_props(prj: &Project, nl: &Netlist, net: &Net, wires: &[&Wire], pas
     props
 }
 
-/// The values of wire `w` of a connection with the values `props`: a cable core takes
-/// what is set on it, else the colour its core designation names (`BN`, `GNYE`) and
-/// the cross-section of its cable, else those of the connection. Other wires take
-/// those of the connection.
-fn core_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
-    if w.cable.is_empty() {
-        return props;
-    }
-    let cable = prj.cable(&w.cable);
-    if !w.color.is_empty() {
-        props.color = w.color.clone();
-        props.color_source = Source::Manual;
-    } else if let Some(c) = cable.filter(|_| !color_parts(&w.core).is_empty()) {
-        props.color = normalize_color(&w.core);
-        props.color_source = Source::Cable(c.tag.clone());
-    }
-    if !w.cross_section.is_empty() {
-        props.cross_section = w.cross_section.clone();
-        props.cross_section_source = Source::Manual;
-    } else if let Some(c) = cable.filter(|c| !c.cross_section.is_empty()) {
-        props.cross_section = c.cross_section.clone();
-        props.cross_section_source = Source::Cable(c.tag.clone());
-    }
-    props
-}
-
-/// The values of wire `w` of a connection (run) with the values `props`: a cable core
-/// as [`core_props`], another wire what is set on it, else what is set on a wire of the
-/// run, else those of its own connection class, else those of the connection. A value
-/// set on the run comes before any class, as in [`connection_props`], so that the wire
-/// and its connection show the same.
+/// The values of wire `w` of a connection (run) with the values `props`. A cable core takes
+/// what is set on it, else the colour its core designation names (`BN`, `GNYE`, a colour
+/// code of the project) and the cross-section of its cable, else those of the connection.
+/// Another wire takes what is set on it, else what is set on a wire of the run, else those
+/// of its own connection class, else those of the connection. A value set on the run comes
+/// before any class, as in [`connection_props`], so that the wire and its connection show
+/// the same.
 fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     if !w.cable.is_empty() {
-        return core_props(prj, w, props);
-    }
-    let mut class = WireProps::default();
-    class_props(prj, w, &mut class);
-    if !class.color.is_empty() && props.color_source != Source::Manual {
-        (props.color, props.color_source) = (class.color, class.color_source);
-    }
-    if !class.cross_section.is_empty() && props.cross_section_source != Source::Manual {
-        (props.cross_section, props.cross_section_source) = (class.cross_section, class.cross_section_source);
+        let cable = prj.cable(&w.cable);
+        if let Some(c) = cable.filter(|_| w.color.is_empty() && Palette::of(prj).knows(&w.core)) {
+            (props.color, props.color_source) = (normalize_color(&w.core), Source::Cable(c.tag.clone()));
+        }
+        if let Some(c) = cable.filter(|c| w.cross_section.is_empty() && !c.cross_section.is_empty()) {
+            (props.cross_section, props.cross_section_source) = (c.cross_section.clone(), Source::Cable(c.tag.clone()));
+        }
+    } else {
+        let mut class = WireProps::default();
+        class_props(prj, w, &mut class);
+        if !class.color.is_empty() && props.color_source != Source::Manual {
+            (props.color, props.color_source) = (class.color, class.color_source);
+        }
+        if !class.cross_section.is_empty() && props.cross_section_source != Source::Manual {
+            (props.cross_section, props.cross_section_source) = (class.cross_section, class.cross_section_source);
+        }
     }
     if !w.color.is_empty() {
         (props.color, props.color_source) = (w.color.clone(), Source::Manual);
@@ -414,42 +400,10 @@ fn own_props(prj: &Project, w: &Wire, mut props: WireProps) -> WireProps {
     props
 }
 
-/// Wire properties of a single wire (by id): what is set on the wire itself, else what
-/// is set on a wire of its run ([`runs`]), else its connection class, else the class of
-/// a wire of its run, else from the potential or the project default; cable cores see
-/// [`core_props`].
+/// Wire properties of a single wire (by id), as [`net_values`] gives them.
 pub fn props_of_wire(prj: &Project, nl: &Netlist, open: &Netlist, wire: u64) -> WireProps {
     let Some(net) = open.net_of_wire(wire) else { return WireProps::default() };
-    let all = crate::wirenum::wires_of(prj, net);
-    let set = all.iter().any(|w| w.id != wire && sets_values(w));
-    let run = set.then(|| runs(prj, net).into_iter().find(|r| r.wires.iter().any(|(_, id)| *id == wire))).flatten();
-    let run = run.as_ref().unwrap_or(net);
-    let wires = crate::wirenum::wires_of(prj, run);
-    let props = connection_props(prj, nl, run, &wires, &mut HashMap::new());
-    match wires.iter().find(|w| w.id == wire) {
-        Some(w) => own_props(prj, w, props),
-        None => props,
-    }
-}
-
-/// Colour and cross-section of the connection between the connection points `ends` of
-/// `net`: from the run ([`runs`]) at the first end that has one, so that a value set
-/// on a wire elsewhere in the net (another branch of a potential, another page) is
-/// not taken; else the net's ([`props_of`]). Nets with cable cores keep the net's.
-pub fn props_at(prj: &Project, nl: &Netlist, net: &Net, ends: &[PinRef]) -> WireProps {
-    let wires = crate::wirenum::wires_of(prj, net);
-    if !wires.iter().any(|w| sets_values(w)) || wires.iter().any(|w| !w.cable.is_empty()) {
-        return props_of(prj, nl, net);
-    }
-    let runs = runs(prj, net);
-    let at = |p: &PinRef| {
-        let q = p.world(prj)?;
-        runs.iter().find(|r| r.wires.iter().any(|&(pi, id)| pi == p.page && wires.iter().any(|w| w.id == id && (w.a.same(q) || w.b.same(q) || w.contact_inside(q)))))
-    };
-    match ends.iter().find_map(at) {
-        Some(run) => props_of(prj, nl, run),
-        None => props_of(prj, nl, net),
-    }
+    net_values(prj, nl, net, &mut HashMap::new()).into_iter().find(|(id, _)| *id == wire).map(|(_, p)| p).unwrap_or_default()
 }
 
 /// The wire gives its run values: a colour, a cross-section or a connection class. A

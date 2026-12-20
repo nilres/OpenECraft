@@ -1,0 +1,50 @@
+{
+  "id": "087a26534db2ec3aaf1391a4eeda20a2",
+  "name": "SIE.3RV2901-1E",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIE.3RV2901-1E",
+  "item": {
+    "number": "SIE.3RV2901-1E",
+    "type_number": "3RV2901-1E",
+    "order_number": "3RV2901-1E",
+    "manufacturer": "Siemens",
+    "supplier": "",
+    "description": "Auxiliary switch 1 NO + 1 NC, transverse, for motor starter protectors 3RV2",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Auxiliary switch",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "No",
+        "pins": "13 14",
+        "description": ""
+      },
+      {
+        "kind": "Nc",
+        "pins": "21 22",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

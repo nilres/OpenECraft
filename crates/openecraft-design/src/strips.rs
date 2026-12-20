@@ -1193,6 +1193,23 @@ pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
     v
 }
 
+/// The terminals a jumper joins to others, by page and symbol index: those with the keys of
+/// [`jumper_groups`], found in the same one walk of the pages, so that no key is looked up per terminal.
+pub fn jumpered_terminals(prj: &Project) -> std::collections::HashSet<(usize, usize)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    let mut out = std::collections::HashSet::new();
+    if linked.is_empty() {
+        return out;
+    }
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        let keys: std::collections::HashSet<String> = chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).flat_map(|c| c.keys).collect();
+        out.extend(list.iter().filter(|t| keys.contains(&t.key)).map(|t| (t.page, t.sym)));
+    }
+    out
+}
+
 /// What is wrong with a link of a jumper (plan 2.21, decision 8).
 #[derive(Clone, Debug, PartialEq)]
 pub enum LinkProblem {
@@ -1280,16 +1297,22 @@ fn undrawn_panel_terminals(prj: &Project, tag: &str, number: &str, layout: &[Ele
 /// devices each part once, times its count. `physical` names the parts an item or an
 /// enclosure stands for already (left out unless the count is for the whole device).
 pub fn device_parts(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&str) -> bool) -> Vec<(String, f32)> {
+    device_part_rows(prj, tag, strip, physical).into_iter().map(|(_, part, qty)| (part, qty)).collect()
+}
+
+/// [`device_parts`] with the id of the part reference each comes from, 0 for the end brackets,
+/// end plates and jumpers of a terminal strip.
+pub fn device_part_rows(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&str) -> bool) -> Vec<(u64, String, f32)> {
     let Some(data) = prj.devices.get(tag) else { return Vec::new() };
-    let mut out: Vec<(String, f32)> = Vec::new();
+    let mut out: Vec<(u64, String, f32)> = Vec::new();
     let layout = if strip { strip_layout(prj, tag) } else { Vec::new() };
     let jumpers = if strip { strip_jumpers(prj, tag) } else { Vec::new() };
     let mut accessories: Vec<&str> = layout.iter().filter(|e| matches!(e.kind, ElementKind::EndBracket | ElementKind::EndPlate)).map(|e| e.part.as_str()).collect();
     accessories.extend(jumpers.iter().filter(|j| !j.part.is_empty() && j.kind != JumperKind::Busbar).map(|j| j.part.as_str()));
     for j in jumpers.iter().filter(|j| !j.part.is_empty() && j.kind == JumperKind::Busbar) {
-        out.push((j.part.clone(), j.length / 1000.0));
+        out.push((0, j.part.clone(), j.length / 1000.0));
     }
-    out.extend(accessories.iter().map(|p| (p.to_string(), 1.0)));
+    out.extend(accessories.iter().map(|p| (0, p.to_string(), 1.0)));
     for r in data.parts.iter().filter(|r| r.quantity() > 0 && (r.total || !accessories.contains(&r.number.as_str()))) {
         if !r.total && physical(&r.number) {
             continue;
@@ -1299,7 +1322,7 @@ pub fn device_parts(prj: &Project, tag: &str, strip: bool, physical: &dyn Fn(&st
         let terminal_part = !layout.is_empty() && part_by_number(prj, &r.number).is_some_and(is_terminal_part);
         let per_device = if r.total { 1 } else if used > 0 || terminal_part { used } else { 1 };
         if per_device > 0 {
-            out.push((r.number.clone(), (per_device * r.quantity() as usize) as f32));
+            out.push((r.id, r.number.clone(), (per_device * r.quantity() as usize) as f32));
         }
     }
     out

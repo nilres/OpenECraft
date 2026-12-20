@@ -49,10 +49,10 @@ would mix them, or a change of level that would give two symbols one key, is ref
 with the reason, and only terminals on schematic pages have levels. The check reports a
 designation with levels from both places, a block with two terminals on one level and a
 level in the project file that is not 1 to 9 (it counts as no level, as 0 does; one that is
-no whole number up to 255 is left out when the project is saved). A jumper belongs to
-the key of a terminal and bridges exactly the terminals of its keys, also on one level
-across blocks; it follows its terminal to another level unless another symbol keeps the
-old key. In the terminal strip window and the field *Terminal level* a terminal whose
+no whole number up to 255 is left out when the project is saved). A jumper is a
+chain of links between terminals: it bridges exactly the terminals it links, also on one
+level across blocks, and stays on them when they get another designation, level or place;
+deleting a terminal in the middle of a jumper joins its neighbours. In the terminal strip window and the field *Terminal level* a terminal whose
 designation another terminal of the schematic has too gets the new level on its own
 symbol, so that terminals placed as `3`, `3`, `3` become the levels of one block one
 by one (a further placement of a terminal is the same terminal); a designation with
@@ -91,8 +91,9 @@ N or PE terminals of a distribution board sit on – one level, PE terminals all
 jumper part; an interrupted N busbar is one busbar per section. A busbar touches every
 terminal it lies on: one passing a terminal that is not on it is reported by the check of
 the strips; the bill of materials counts its length in metres (tech data `Busbar` of the
-terminal part: the busbar part, the widths of the terminals its length). *Renumber
-jumpers 1 … n* in the strip window numbers the jumpers in strip order from 1. **PE over the mounting
+terminal part: the busbar part, the widths of the terminals its length). Jumper
+numbers are not stored: the chains are numbered 1 … n in strip order by themselves, so
+*Renumber jumpers 1 … n* in the strip window (`renumber_jumpers`) changes nothing. **PE over the mounting
 rail** (strip window, `set_strip pe_rail=true`): the PE terminals of the strip contact
 the mounting rail and are connected with each other and with those of the other such
 strips of the same board (the cabinet they are placed in, else their tags without the

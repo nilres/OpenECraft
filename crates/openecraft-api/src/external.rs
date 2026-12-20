@@ -91,7 +91,7 @@ struct Description {
     report_steps: Vec<StepDesc>,
 }
 
-/// An event by its name, or with the areas it is told of ([`crate::ProjectEvent::only`]).
+/// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum EventDesc {
@@ -100,6 +100,10 @@ enum EventDesc {
         event: String,
         #[serde(default)]
         areas: Vec<String>,
+        #[serde(default)]
+        kinds: Vec<String>,
+        #[serde(default)]
+        objects: Vec<String>,
     },
 }
 
@@ -805,19 +809,23 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, areas) = match e {
-                EventDesc::Name(e) => (e, Vec::new()),
-                EventDesc::Of { event, areas } => (event, areas),
+            let (e, of) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default()),
+                EventDesc::Of { event, areas, kinds, objects } => (event, crate::Subscription { areas, kinds, objects }),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
             }
+            let changes = openecraft_core::changes::ObjectChange::ALL.map(|c| c.name());
+            let unknown = of.kinds.iter().find(|k| !changes.contains(&k.as_str())).or_else(|| of.objects.iter().find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())));
+            if let Some(name) = unknown {
+                return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
+            }
             let t = self.transport.clone();
-            let areas: Vec<&str> = areas.iter().map(String::as_str).collect();
             // The ids of what changed, not the project: an event comes with every change.
-            reg.on_change_of(e, &areas, move |_, ev| {
+            reg.on_change_of(e, of, move |_, ev| {
                 let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
-                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps })).map(|_| ())
+                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })).map(|_| ())
             });
         }
         for s in desc.symbols {

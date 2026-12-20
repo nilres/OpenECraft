@@ -66,6 +66,8 @@ fn a_project_round_trips_through_a_folder() {
     // (Without the points placed for wire numbers, which need a newer format.)
     let mut standards = edited.clone();
     standards.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    standards.devices.values_mut().for_each(|d| d.parts.clear());
     standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
     standards.format = standards.file_format();
@@ -907,6 +909,8 @@ fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too
     // Without the points placed for wire numbers, which need the newest format.
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     prj.format = prj.file_format();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
     let format = || ProjectFolder::open(&folder.manifest_path).unwrap().manifest.format;

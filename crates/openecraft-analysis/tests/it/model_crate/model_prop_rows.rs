@@ -504,3 +504,117 @@ fn revisions_and_comparisons_see_custom_values_and_old_files_do_not_look_changed
     assert_eq!(properties::get(&prj, &dev, "user.level"), "1");
     assert!(prj.property_rows.has_object(sid));
 }
+
+/// #1211: the built-in numbers with a unit are quantities. Values of a file before, in the unit
+/// of the property in the maps, become rows in SI when it is read; shown as before, and a
+/// project with such rows is written in the newest format, which older builds refuse.
+#[test]
+fn built_in_quantities_move_into_rows_in_si() {
+    let mut prj = project();
+    assert!(prj.file_format() < openecraft_core::model::NEWEST_FORMAT);
+    let values = &mut prj.devices.entry("-M1".into()).or_default().values;
+    values.insert("device.rated_power".into(), "5,5".into());
+    values.insert("device.temp_max".into(), "40".into());
+    values.insert("device.width".into(), "45".into());
+    values.insert("device.technical".into(), "kept".into());
+    prj.pages[0].symbols[1].values.insert("terminal.cross_section".into(), "2.5".into());
+    prj.property_db.project_defaults.insert("device.leakage_current".into(), "30".into());
+    let mut file: Value = serde_json::from_str(&prj.to_json()).unwrap();
+    file["format"] = json!(8);
+    let (up, _) = openecraft_core::archive::convert(&file.to_string()).unwrap();
+    let (m1, x1) = (Object::Device("-M1".into()), Object::Function(11));
+    let get = |obj: &Object, key: &str| properties::get(&up, obj, key);
+    assert_eq!(get(&m1, "device.rated_power"), "5500");
+    assert_eq!(get(&m1, "device.temp_max"), "313.15");
+    assert_eq!(get(&m1, "device.width"), "0.045");
+    assert_eq!(get(&x1, "terminal.cross_section"), "0.0000025");
+    assert_eq!(properties::display(&up, &m1, "device.rated_power"), "5.5 kW");
+    assert_eq!(properties::display(&up, &m1, "device.temp_max"), "40 °C");
+    assert_eq!(properties::display(&up, &x1, "terminal.cross_section"), "2.5 mm²");
+    assert_eq!(properties::number_in_unit(&up, &m1, "device.width"), Some(45.0));
+    // Rows hold them now; the text that is no quantity stays in the map.
+    let id = up.device_id("-M1").unwrap();
+    let power = properties::def(&up, "device.rated_power").unwrap().id;
+    assert_eq!(up.property_rows.get(id, power, 0), Some(&PropValue::Quantity { si: 5500.0, group: UnitGroup::Power }));
+    let kept = &up.devices["-M1"].values;
+    assert_eq!(kept.keys().collect::<Vec<_>>(), ["device.technical"]);
+    // A value for the whole project stays in its map in the unit of the property, read in SI.
+    assert_eq!(get(&m1, "device.leakage_current"), "0.03");
+    assert_eq!(up.file_format(), openecraft_core::model::NEWEST_FORMAT);
+    // Written and read again, nothing changes.
+    let again = Project::from_json(&up.to_json()).unwrap();
+    assert_eq!(properties::get(&again, &m1, "device.rated_power"), "5500");
+    assert_eq!(properties::get(&again, &m1, "device.leakage_current"), "0.03");
+}
+
+/// Every built-in number with a unit is a quantity of a unit group, but those whose unit no
+/// group has and those whose values are not stored in the project.
+#[test]
+fn built_in_numbers_with_a_unit_are_quantities() {
+    const NO_GROUP: &[&str] = &["%", "px", "dB", "Nm", "N", "1/h", "rpm", "kgm²", "kg/km", "ml", "Ah", "a", "Ohm"];
+    let number = |d: &&PropDef| matches!(d.ty, DataType::Real | DataType::Integer | DataType::Quantity);
+    for d in properties::builtin().iter().filter(|d| !d.unit.is_empty()).filter(number) {
+        let stored = !d.read_only && !d.field && !d.setting && d.class != ObjectClass::Part;
+        let quantity = d.ty == DataType::Quantity && d.unit_group().is_some_and(|g| g.unit(&d.unit).is_some());
+        assert_eq!(quantity, stored && !NO_GROUP.contains(&d.unit.as_str()), "{} ({})", d.key, d.unit);
+    }
+}
+
+/// The reports, check messages and drawings of a project.
+fn outputs(prj: &Project) -> Vec<String> {
+    let an = openecraft_core::analysis::Analysis::build(prj);
+    let mut out: Vec<String> = openecraft_core::model::ReportKind::ALL.iter().map(|k| format!("{:?}", openecraft_analysis::reports::table(prj, &an, *k))).collect();
+    out.extend(an.issues.iter().map(|i| i.message()));
+    out.extend((0..prj.pages.len()).map(|i| openecraft_core::svg::page_svg_with(prj, &an, i)));
+    out
+}
+
+/// The project as a file of format 10 holds it: built-in values as text in the maps of their objects.
+fn rows_back_to_maps(prj: &Project) -> Project {
+    let mut old = prj.clone();
+    let schema = openecraft_core::schema::Schema::of(prj);
+    let tags: BTreeMap<u64, String> = prj.names.iter().map(|(t, id)| (*id, t.clone())).collect();
+    for prop in prj.property_rows.props().into_iter().filter(|p| p.0 < 1 << 16) {
+        let d = schema.by_id(prop).expect("a built-in definition");
+        for (object, index, value) in prj.property_rows.of_prop(prop) {
+            let key = if index > 0 { format!("{}[{index}]", d.key) } else { d.key.clone() };
+            let text = properties::to_map(d, &text_of(value));
+            let map = if object == 0 {
+                &mut old.info.properties
+            } else if let Some(tag) = tags.get(&object) {
+                &mut old.devices.get_mut(tag).expect("a device").values
+            } else if let Some(c) = old.cables.iter_mut().find(|c| c.id == object) {
+                &mut c.values
+            } else if let Some(i) = old.pages.iter().position(|p| p.id == object) {
+                &mut old.pages[i].values
+            } else {
+                &mut old.pages.iter_mut().flat_map(|p| p.symbols.iter_mut()).find(|s| s.id == object).expect("a symbol").values
+            };
+            map.insert(key, text);
+            old.property_rows.set(object, prop, index, None);
+        }
+    }
+    old
+}
+
+#[test]
+fn built_in_quantities_in_rows_give_the_outputs_of_the_maps() {
+    let projects = std::iter::once(openecraft_core::sample::demo_project()).chain(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for mut prj in projects {
+        let quantities: Vec<PropDef> = openecraft_core::schema::Schema::of(&prj).iter().filter(|d| d.builtin && d.unit_group().is_some()).cloned().collect();
+        let mut objects = vec![Object::Project];
+        objects.extend(prj.devices.keys().take(3).map(|t| Object::Device(t.clone())));
+        objects.extend(prj.cables.iter().take(2).map(|c| Object::Cable(c.tag.clone())));
+        objects.extend(prj.pages.iter().flat_map(|p| &p.symbols).take(5).map(|s| Object::Function(s.id)));
+        let mut set = 0;
+        for obj in &objects {
+            for d in &quantities {
+                set += usize::from(properties::set(&mut prj, obj, &d.key, &format!("3 {}", d.unit)).is_ok());
+            }
+        }
+        assert!(set > 0, "{}: no quantity set", prj.info.name);
+        let old = rows_back_to_maps(&prj);
+        assert!(!old.property_rows.props().iter().any(|p| p.0 < 1 << 16));
+        assert_eq!(outputs(&prj), outputs(&old), "{}", prj.info.name);
+    }
+}

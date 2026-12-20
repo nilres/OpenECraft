@@ -240,6 +240,7 @@ Files	Файли
 Fill level	Ступінь заповнення
 Filter	Фільтр
 Filter circuits…	Фільтр кіл…
+Filter connections…	Фільтрувати з’єднання…
 Filter devices…	Фільтрувати пристрої…
 First fault current Id (A)	Струм першого замикання Id (А)
 Fit	Умістити
@@ -425,6 +426,7 @@ Never	Ніколи
 New group	Нова група
 New installation	Нова установка
 New name	Нова назва
+New part number	Новий номер виробу
 Next	Далі
 Next inspection	Наступна перевірка
 Next page	Наступна сторінка
@@ -434,6 +436,8 @@ No cable {}	Немає кабелю {}
 No circuit {}	Немає кола {}
 No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
+No connection {}	Немає з’єднання {}
+No core {} on cable {}	Немає жили {} у кабелі {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
 No escape route {}	Немає евакуаційного шляху {}

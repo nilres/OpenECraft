@@ -114,6 +114,31 @@ fn frame_texts_escape_and_trim_like_title_blocks_and_stay_empty_on_pages_without
     assert_eq!(crate::frame::column_range(&prj, at), (String::new(), String::new()));
 }
 
+/// A freely drawn frame names its columns and rows by its path areas, in its texts and
+/// its references; a generated frame draws its strips over them.
+#[test]
+fn path_areas_fill_the_texts_of_a_free_frame_and_the_strips() {
+    use crate::frame::PlotFrame;
+    let mut prj = Project::default();
+    let text = |pos: P, text: &str| Prim::Text { pos, text: text.into(), size: 2.5, anchor: Anchor::Left, angle: None, color: None };
+    let (column_areas, row_areas) = (vec![[20.0, 200.0], [220.0, 40.0], [260.0, 140.0]], vec![[20.0, 30.0], [50.0, 200.0]]);
+    let artwork = vec![text(p(100., 15.), "{frame.column}"), text(p(230., 15.), "{frame.column}"), text(p(15., 100.), "{frame.row}")];
+    crate::frame::set(&mut prj, PlotFrame { name: "Free".into(), column_areas: column_areas.clone(), row_areas: row_areas.clone(), artwork, ..Default::default() }).unwrap();
+    prj.forms.default_frame = "Free".into();
+    let mut d = Rec::default();
+    draw_frame(&mut d, &prj, 0);
+    assert_eq!(d.texts.iter().map(|t| t.1.as_str()).collect::<Vec<_>>(), ["1", "2", "B"]);
+    assert_eq!(crate::frame::column_of(&prj, 0, p(240.0, 100.0)), "2");
+    assert_eq!(crate::frame::column_range(&prj, 0), ("1".into(), "3".into()));
+    let generated = PlotFrame { column_areas, row_areas, ..Default::default() };
+    let mut d = Rec::default();
+    draw_plot_frame(&mut d, &prj, 0, &generated);
+    let strip = |top: bool| d.texts.iter().filter(|t| if top { t.0.y < 14.0 } else { t.0.x < 14.0 && t.0.y < 250.0 }).map(|t| (t.0, t.1.as_str())).collect::<Vec<_>>();
+    assert_eq!(strip(true).iter().map(|t| t.1).collect::<Vec<_>>(), ["1", "2", "3"]);
+    assert!((strip(true)[1].0.x - 240.0).abs() < 1e-3);
+    assert_eq!(strip(false).iter().map(|t| (t.1, t.0.y)).collect::<Vec<_>>(), [("A", 35.0), ("B", 150.0)]);
+}
+
 /// The frame editor's preview draws the title block in the edited frame, also when the
 /// page uses another one.
 #[test]
@@ -293,7 +318,7 @@ fn attribute_block_part_values_use_full_identity_on_structured_pages() {
     });
     prj.parts.push(crate::model::Part { number: "SECOND".into(), manufacturer: "Maker".into(), ..Default::default() });
     prj.devices.insert("=F1+L1-K1".into(), crate::model::DeviceData {
-        parts: vec![crate::model::PartRef { number: "FIRST".into(), count: 1, total:false }, crate::model::PartRef { number: "SECOND".into(), count: 1, total:false }], ..Default::default()
+        parts: vec![crate::model::PartRef { number: "FIRST".into(), count: 1, total:false, ..Default::default() }, crate::model::PartRef { number: "SECOND".into(), count: 1, total:false, ..Default::default() }], ..Default::default()
     });
     prj.pages[0].symbols.push(SymbolInst {
         id: 10, sym: "user:block".into(), tag: "=F1+L1-K1".into(), function_text: "Live".into(), pos: p(40., 40.),
@@ -427,7 +452,7 @@ fn part_pictures_show_the_picture_of_the_chosen_part_fitted_into_their_area() {
     prj.parts.push(crate::model::Part { number: "WIDE".into(), picture: png(400, 100), ..Default::default() });
     prj.parts.push(crate::model::Part { number: "TALL".into(), picture: png(100, 200), ..Default::default() });
     prj.parts.push(crate::model::Part { number: "BARE".into(), ..Default::default() });
-    let part = |number: &str| crate::model::PartRef { number: number.into(), count: 1, total: false };
+    let part = |number: &str| crate::model::PartRef { number: number.into(), count: 1, total: false, ..Default::default() };
     prj.devices.insert("-K1".into(), crate::model::DeviceData { parts: vec![part("WIDE"), part("TALL")], ..Default::default() });
     prj.devices.insert("-K2".into(), crate::model::DeviceData { parts: vec![part("BARE")], ..Default::default() });
     let place = |id, sym: &str, tag: &str, pos, rot| SymbolInst { id, sym: sym.into(), tag: tag.into(), pos, rot, ..Default::default() };

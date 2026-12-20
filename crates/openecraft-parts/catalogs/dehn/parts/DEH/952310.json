@@ -1,0 +1,63 @@
+{
+  "id": "8d48fc40bf4c8cc8f18f0bd7f1554e03",
+  "name": "DEH.952310",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.952310",
+  "item": {
+    "number": "DEH.952310",
+    "type_number": "DG M TT 275",
+    "order_number": "952310",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNguard M DG M TT 275, TT system",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "275 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Type: 2 (T2)\nNominal discharge current In: 20 kA\nMax. discharge current Imax: 40 kA\nVoltage protection level Up: 1.5 kV\nCircuit: 3+1",
+    "certificates": "",
+    "datasheet": "",
+    "width": 72,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.48,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L1 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L2 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L3 N",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "N PE",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "DEH.952010",
+      "DEH.952050"
+    ]
+  }
+}

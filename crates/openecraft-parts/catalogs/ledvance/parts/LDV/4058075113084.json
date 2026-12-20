@@ -1,0 +1,48 @@
+{
+  "id": "5a3d41d7fa207c88c6933b20eb512574",
+  "name": "LDV.4058075113084",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075113084",
+  "item": {
+    "number": "LDV.4058075113084",
+    "type_number": "PANEL 600 36 W 4000 K OP WT",
+    "order_number": "4058075113084",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED panel PANEL PFM HO 600, 36 W, 4320 lm, 4000 K, IP20, 595 x 595 mm, opal, white, for recessed mounting in grid ceilings, external driver",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Panel light",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "36 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 4320 lm\nColour temperature: 4000 K\nProtection: IP20\nImpact resistance: IK03\nProtection class: II\nDimmable: no\nMounting length and width: 575 mm\nMounting: recessed, suspended or surface-mounted\nEAN: 4058075113084",
+    "certificates": "",
+    "datasheet": "",
+    "width": 595,
+    "height": 595,
+    "depth": 12.2,
+    "weight": 3.25,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -612,7 +612,7 @@ pub fn apply(prj: &mut Project, proposal: &Proposal) {
                 "description" => d.description = c.new.clone(),
                 "part" => match d.parts.first_mut() {
                     Some(p) => p.number = c.new.clone(),
-                    None => d.parts.push(PartRef { number: c.new.clone(), count: 1, total: false }),
+                    None => d.parts.push(PartRef { number: c.new.clone(), count: 1, total: false, ..Default::default() }),
                 },
                 _ => {}
             }
