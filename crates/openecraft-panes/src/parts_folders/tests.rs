@@ -141,3 +141,47 @@ fn the_list_takes_a_folder_once_and_never_drops_the_active_one() {
     assert_eq!(Folders::name("C:\\data\\parts\\default"), "default");
     assert_eq!(Folders::name("/share/parts/"), "parts");
 }
+
+#[test]
+fn a_save_leaves_the_parts_another_program_added_or_changed_in_the_folder() {
+    let fs = MemoryFs::shared();
+    let mut parts = folders(&fs, None);
+    parts.arrived(PartsDb { parts: vec![part("ACME.K1")] });
+    let mut db = parts.poll().unwrap();
+    // A `git pull` or a colleague on a share adds a part and changes one.
+    let dir = Path::new("/data/parts").join(DEFAULT);
+    parts_folder::write(&*fs, &dir, &[part("ACME.PULLED"), Part { description: "Changed elsewhere".into(), ..part("ACME.K1") }]).unwrap();
+    db.upsert(part("ACME.K2"));
+    parts.writer(&db).unwrap().run(&db).unwrap();
+    let read = open(&*fs, &dir);
+    assert_eq!(numbers(&read), ["ACME.K1", "ACME.K2", "ACME.PULLED"]);
+    assert_eq!(read.parts[0].description, "Changed elsewhere");
+}
+
+#[test]
+fn a_failed_write_is_taken_again_by_the_next_with_its_deletions() {
+    let fs = MemoryFs::shared();
+    let mut parts = folders(&fs, None);
+    parts.arrived(PartsDb { parts: vec![part("ACME.K1"), part("ACME.K2")] });
+    let mut db = parts.poll().unwrap();
+    db.parts.retain(|p| p.number != "ACME.K1");
+    db.upsert(part("ACME.K3"));
+    // The temporary file of K3 cannot be written: a folder is in its place.
+    let blocked = Path::new("/data/parts").join(DEFAULT).join("parts/ACME/K3.json.tmp");
+    fs.create_dir_all(&blocked).unwrap();
+    assert!(parts.writer(&db).unwrap().run(&db).is_err());
+    assert!(parts.take_trouble().is_some());
+    fs.remove_dir(&blocked).unwrap();
+    parts.writer(&db).expect("the edits are written again").run(&db).unwrap();
+    assert_eq!(numbers(&open(&*fs, &Path::new("/data/parts").join(DEFAULT))), ["ACME.K2", "ACME.K3"]);
+}
+
+#[test]
+fn the_example_catalog_and_the_bundled_catalogs_move_without_a_change() {
+    let fs = MemoryFs::shared();
+    migrate(&*fs, Path::new("/example"), &PartsDb::default()).unwrap();
+    let bundled: Vec<Part> = openecraft_parts::bundled::all().unwrap().into_iter().flat_map(|b| b.parts).collect();
+    let mut seen = std::collections::BTreeSet::new();
+    let bundled = PartsDb { parts: bundled.into_iter().filter(|p| seen.insert(p.number.to_lowercase())).collect() };
+    migrate(&*fs, Path::new("/bundled"), &bundled).unwrap();
+}

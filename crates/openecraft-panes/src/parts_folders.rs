@@ -91,7 +91,7 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> PartsDb {
 /// where it was kept.
 pub fn migrate(fs: &dyn FileSystem, dir: &Path, db: &PartsDb) -> Result<PartsDb, String> {
     fs.create_dir_all(&dir.join(parts_folder::PARTS)).map_err(|e| e.to_string())?;
-    parts_folder::sync(fs, dir, &db.parts)?;
+    parts_folder::update(fs, dir, &db.parts, &db.parts, &[])?;
     let back = open(fs, dir);
     let mut wanted = db.clone();
     wanted.sort();
@@ -210,23 +210,45 @@ enum State {
     Off,
 }
 
+/// What a write on another thread has to tell: why, and the parts the folder held before it when
+/// it failed (the next write starts from them again).
+type Told = Arc<Mutex<Option<(String, Option<PartsDb>)>>>;
+
 /// A write of the parts database into its folder, on any thread ([`PartsFolders::writer`]).
 pub struct Write {
     fs: Fs,
     dir: PathBuf,
-    failed: Arc<Mutex<Option<String>>>,
+    /// The parts the folder holds as this editor wrote or read them last: only what differs
+    /// from them is written, so parts another program added or changed meanwhile stay.
+    base: PartsDb,
+    told: Told,
 }
 
 impl Write {
-    /// Makes the folder hold `db`; a failure is also told by [`PartsFolders::take_trouble`].
+    /// Writes the edits of `db` since the base into the folder; a failure is also told by
+    /// [`PartsFolders::take_trouble`].
     pub fn run(&self, db: &PartsDb) -> Result<(), String> {
-        let written = parts_folder::sync(&*self.fs, &self.dir, &db.parts).map(|_| ());
-        if let Err(e) = &written {
-            if let Ok(mut failed) = self.failed.lock() {
-                *failed = Some(e.clone());
+        let base: std::collections::HashMap<&str, &openecraft_parts::Part> = self.base.parts.iter().map(|p| (p.number.as_str(), p)).collect();
+        let now: std::collections::HashSet<&str> = db.parts.iter().map(|p| p.number.as_str()).collect();
+        let changed: Vec<openecraft_parts::Part> = db.parts.iter().filter(|p| base.get(p.number.as_str()) != Some(p)).cloned().collect();
+        let removed: Vec<String> = self.base.parts.iter().filter(|p| !now.contains(p.number.as_str())).map(|p| p.number.clone()).collect();
+        let tell = |why: String, base: Option<PartsDb>| {
+            if let Ok(mut told) = self.told.lock() {
+                *told = Some((why, base));
+            }
+        };
+        match parts_folder::update(&*self.fs, &self.dir, &db.parts, &changed, &removed) {
+            Ok(synced) => {
+                if !synced.skipped.is_empty() {
+                    tell(format!("the pictures of these parts are no pictures and were not written: {}", synced.skipped.join(", ")), None);
+                }
+                Ok(())
+            }
+            Err(e) => {
+                tell(e.clone(), Some(self.base.clone()));
+                Err(e)
             }
         }
-        written
     }
 }
 
@@ -239,8 +261,8 @@ pub struct PartsFolders {
     state: State,
     /// The parts as the active folder holds them: read, or handed to the last write.
     saved: Option<PartsDb>,
-    /// A write on another thread failed: told, and the next save writes every part again.
-    failed: Arc<Mutex<Option<String>>>,
+    /// What a write on another thread has to tell; a failed one gives back the parts before it.
+    told: Told,
     trouble: Option<String>,
 }
 
@@ -256,7 +278,7 @@ impl PartsFolders {
             }
             None => State::Waiting,
         };
-        PartsFolders { folders: folders.unwrap_or_default(), root, disk, state, saved: None, failed: Arc::default(), trouble: None }
+        PartsFolders { folders: folders.unwrap_or_default(), root, disk, state, saved: None, told: Arc::default(), trouble: None }
     }
 
     /// The folders of the app: on the desktop below `parts/` of its data folder, in the browser
@@ -314,11 +336,19 @@ impl PartsFolders {
 
     /// What went wrong, once.
     pub fn take_trouble(&mut self) -> Option<String> {
-        if let Some(failed) = self.failed.lock().ok().and_then(|mut f| f.take()) {
-            self.saved = None;
-            self.trouble.get_or_insert(failed);
-        }
+        self.take_told();
         self.trouble.take()
+    }
+
+    /// Takes what the last write told: a failed one leaves the parts before it as those the folder
+    /// holds, so that the next write takes its edits again.
+    fn take_told(&mut self) {
+        if let Some((why, base)) = self.told.lock().ok().and_then(|mut t| t.take()) {
+            if let Some(base) = base {
+                self.saved = Some(base);
+            }
+            self.trouble.get_or_insert(why);
+        }
     }
 
     fn active_dir(&self) -> Option<PathBuf> {
@@ -374,8 +404,8 @@ impl PartsFolders {
         if self.state != State::Open || !self.disk.writable() || self.saved.as_ref() == Some(db) {
             return None;
         }
-        self.saved = Some(db.clone());
-        Some(Write { fs: self.disk.fs()?, dir: self.active_dir()?, failed: self.failed.clone() })
+        let base = self.saved.replace(db.clone()).unwrap_or(PartsDb { parts: Vec::new() });
+        Some(Write { fs: self.disk.fs()?, dir: self.active_dir()?, base, told: self.told.clone() })
     }
 
     /// The write handed out last ran: what it wrote goes to the disk.
@@ -397,7 +427,8 @@ impl PartsFolders {
             let written = write.run(db);
             self.written();
             if let Err(e) = written {
-                self.saved = None;
+                self.take_told();
+                self.trouble = None;
                 return Err(e);
             }
         }
@@ -423,7 +454,7 @@ impl PartsFolders {
         let fs = self.disk.fs().ok_or("the parts folder is not open")?;
         let dir = fresh(&*fs, &self.root, today, &self.folders.list);
         self.folders.active = self.folders.add(&dir.display().to_string());
-        self.open_active(Some(PartsDb { parts: Vec::new() }));
+        self.open_active(None);
         Ok(dir)
     }
 

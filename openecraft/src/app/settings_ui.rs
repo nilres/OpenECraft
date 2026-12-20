@@ -1068,6 +1068,9 @@ impl App {
             folders.folders.remove(at);
         }
         if let Some(at) = switch {
+            // A write of the autosave still under way goes into the folder before it is left.
+            self.autosave.finish();
+            let Some(folders) = self.autosave.parts_folders() else { return };
             if let Err(why) = folders.switch(at, &self.parts_db) {
                 self.notify_failure(&ctx, tr("The parts folder could not be switched."), why);
             }

@@ -162,11 +162,13 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
     Ok(())
 }
 
-/// What [`sync`] changed in a parts folder: files written and files removed.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+/// What [`sync`] or [`update`] changed in a parts folder: files written and files removed, and
+/// the numbers of the parts whose picture was left out ([`update`]: it is no base64).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct Synced {
     pub written: usize,
     pub removed: usize,
+    pub skipped: Vec<String>,
 }
 
 /// Makes the parts folder `dir` hold `parts` and no other part: as [`write`], but a file whose
@@ -197,6 +199,49 @@ pub fn sync(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<Synced, S
     Ok(synced)
 }
 
+/// Makes the parts folder `dir` take the edits of a list of parts: writes the files of the parts
+/// `changed` that differ (as [`sync`]), removes a picture or model a changed part no longer has,
+/// and removes the files of the part numbers `removed`. Other parts' files stay as they are, also
+/// those another program (a `git pull`, a colleague on a share) added or changed since. `all`, the
+/// parts the folder is to hold, is checked for clashes before anything is written. A picture that
+/// is no base64 is left out and named in [`Synced::skipped`].
+pub fn update(fs: &dyn FileSystem, dir: &Path, all: &[Part], changed: &[Part], removed: &[String]) -> Result<Synced, String> {
+    taken(all)?;
+    let (wanted, skipped) = files_of(changed, false)?;
+    let mut removed_files = 0;
+    let mut remove = |rel: String| -> Result<(), String> {
+        let path = dir.join(&rel);
+        if fs.is_file(&path) {
+            fs.remove_file(&path).map_err(|e| e.to_string())?;
+            removed_files += 1;
+        }
+        Ok(())
+    };
+    for number in removed {
+        let stem = format!("{PARTS}/{}", part_file::stem(number));
+        for rel in [format!("{stem}.json"), format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
+            remove(rel)?;
+        }
+    }
+    for part in changed {
+        let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
+        for rel in [format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
+            if !wanted.contains_key(&rel) && !skipped.contains(&part.number) {
+                remove(rel)?;
+            }
+        }
+    }
+    let mut synced = Synced { removed: removed_files, skipped, ..Synced::default() };
+    for (rel, content) in &wanted {
+        let same = fs.read(&dir.join(rel)).is_ok_and(|old| old == *content || without_cr(&old) == *content);
+        if !same {
+            put(fs, dir, rel, content, true)?;
+            synced.written += 1;
+        }
+    }
+    Ok(synced)
+}
+
 fn without_cr(bytes: &[u8]) -> Vec<u8> {
     let mut out = Vec::with_capacity(bytes.len());
     for (i, b) in bytes.iter().enumerate() {
@@ -217,8 +262,13 @@ fn put(fs: &dyn FileSystem, dir: &Path, rel: &str, content: &[u8], atomic: bool)
 
 /// The files of `parts` in a parts folder, by their path in it: part files, pictures and models.
 fn files(parts: &[Part]) -> Result<BTreeMap<String, Vec<u8>>, String> {
-    // Every file the parts take, so that no part's file is written over another's, also where
-    // case is ignored (a number with a lower-case letter gets a hash in its name: `ACME.K1.MESH`).
+    files_of(parts, true).map(|(files, _)| files)
+}
+
+/// Refuses parts that would take the same file, or a part whose file would have the name of a 3D
+/// model, so that no part's file is written over another's, also where case is ignored (a number
+/// with a lower-case letter gets a hash in its name: `ACME.K1.MESH`).
+fn taken(parts: &[Part]) -> Result<(), String> {
     let mut taken: BTreeMap<String, &str> = BTreeMap::new();
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
@@ -231,13 +281,26 @@ fn files(parts: &[Part]) -> Result<BTreeMap<String, Vec<u8>>, String> {
             }
         }
     }
+    Ok(())
+}
+
+/// [`files`]; a picture that is no base64 is an error when `strict`, else left out and the number
+/// of its part given back.
+fn files_of(parts: &[Part], strict: bool) -> Result<(BTreeMap<String, Vec<u8>>, Vec<String>), String> {
+    taken(parts)?;
+    let mut skipped = Vec::new();
     let mut out = BTreeMap::new();
     let mut stored = Vec::with_capacity(parts.len());
     for part in parts {
         let stem = format!("{PARTS}/{}", part_file::stem(&part.number));
         if !part.picture.is_empty() {
-            let bytes = base64::decode(&part.picture).ok_or_else(|| format!("the picture of the part '{}' is no base64", part.number))?;
-            out.insert(format!("{stem}{PICTURE}"), bytes);
+            match base64::decode(&part.picture) {
+                Some(bytes) => {
+                    out.insert(format!("{stem}{PICTURE}"), bytes);
+                }
+                None if strict => return Err(format!("the picture of the part '{}' is no base64", part.number)),
+                None => skipped.push(part.number.clone()),
+            }
         }
         if let Some(mesh) = &part.model_3d {
             out.insert(format!("{stem}{MODEL}"), canonical(&**mesh)?);
@@ -257,7 +320,7 @@ fn files(parts: &[Part]) -> Result<BTreeMap<String, Vec<u8>>, String> {
             out.insert(format!("{PARTS}/{}", &rel[from.len()..]), content);
         }
     }
-    Ok(out)
+    Ok((out, skipped))
 }
 
 #[cfg(test)]

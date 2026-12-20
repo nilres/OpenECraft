@@ -548,6 +548,8 @@ impl App {
     /// decision 10); where no parts folder keeps it, the example catalog as before.
     pub(super) fn reset_parts_database(&mut self, ctx: &egui::Context) {
         let today = openecraft_ui::io::today();
+        // A write of the autosave still under way goes into the folder before it is left.
+        self.autosave.finish();
         match self.autosave.parts_folders().filter(|f| f.in_folder()) {
             Some(folders) => match folders.reset(&self.parts_db, &today) {
                 Ok(dir) => self.notify(ctx, tr_fmt!("New empty parts database in {}; the one before stays in its parts folder", dir.display())),
