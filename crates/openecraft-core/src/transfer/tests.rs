@@ -912,3 +912,29 @@ fn a_planned_connection_is_copied_with_both_its_symbols() {
     assert!(alone.conn_defs.is_empty());
     assert!(crate::conndef::orphans(&to).is_empty());
 }
+
+/// Regression: a duplicated cable gets new ids for its core rows and shields, and its cores carry the
+/// connections between the copies, not those of the originals.
+#[test]
+fn copied_cables_get_new_row_ids_and_carry_the_connections_of_the_copies() {
+    use crate::model::connection::ConnectionKey;
+    use crate::model::line::{Shield, ShieldExtent};
+    let (mut prj, _) = across_pages();
+    let [a, b] = [0, 1].map(|i| prj.pages[i].symbols[0].id);
+    let key = ConnectionKey::new((a, 0), (b, 1));
+    let (row, spare, shield) = (prj.new_id(), prj.new_id(), prj.new_id());
+    let w1 = prj.cables.iter_mut().find(|c| c.tag == "-W1").unwrap();
+    w1.core_row_mut("BN", || row).unwrap().connection = Some(key);
+    w1.core_row_mut("BK", || spare).unwrap().connection = Some(ConnectionKey::new((a, 1), (999_999, 0)));
+    w1.shields.push(Shield { id: shield, extent: ShieldExtent::Group, cores: vec![row], ..Default::default() });
+    let r = duplicate_pages(&mut prj, &[0, 1], None).unwrap();
+    let ids = prj.object_ids();
+    assert_eq!(ids.len(), ids.iter().collect::<BTreeSet<_>>().len(), "no id twice");
+    let [one, two] = [0, 1].map(|i| prj.pages.iter().find(|p| p.id == r.pages[i]).unwrap());
+    let copy = prj.cables.iter().find(|c| c.tag == one.wires[0].cable).unwrap();
+    assert_ne!(copy.tag, "-W1");
+    assert_eq!(copy.core_row("BN").and_then(|c| c.connection), Some(ConnectionKey::new((one.symbols[0].id, 0), (two.symbols[0].id, 1))));
+    assert_eq!(copy.core_row("BK").and_then(|c| c.connection), None, "an end not copied frees the core");
+    assert_eq!(copy.shields[0].cores, vec![copy.core_row("BN").unwrap().id]);
+    assert!(prj.cable("-W1").unwrap().core_of(key).is_some(), "the original keeps its connection");
+}

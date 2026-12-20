@@ -1,0 +1,47 @@
+{
+  "id": "86924178a157ccbd5c18d555518d0a21",
+  "name": "HAG.CDA440D",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.CDA440D",
+  "item": {
+    "number": "HAG.CDA440D",
+    "type_number": "CDA440D",
+    "order_number": "CDA440D",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Residual current circuit breaker 4P 40 A, 30 mA, type A, 4 modules",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Residual current device",
+    "identifier": "F",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "230/400 V AC",
+    "current": "40 A",
+    "power": "",
+    "tech_data": "Rated residual current: 30 mA\nType: A\nPoles: 4\nModules: 4",
+    "certificates": "",
+    "datasheet": "",
+    "width": 70,
+    "height": 83,
+    "depth": 69,
+    "weight": 0.48,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "ResidualCurrent",
+        "pins": "1 3 5 N 2 4 6 N'",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "HAG.CZ001"
+    ]
+  }
+}

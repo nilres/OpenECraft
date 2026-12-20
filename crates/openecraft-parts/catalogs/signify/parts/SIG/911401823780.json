@@ -1,0 +1,48 @@
+{
+  "id": "876c436a1e19eb22851e81f9bf70590c",
+  "name": "SIG.911401823780",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "SIG.911401823780",
+  "item": {
+    "number": "SIG.911401823780",
+    "type_number": "WT120C G2 LED40S/840 PSU L1200",
+    "order_number": "911401823780",
+    "manufacturer": "Signify",
+    "supplier": "",
+    "description": "Philips CoreLine Waterproof WT120C G2 LED40S/840, 28.6 W, 4000 lm, 4000 K, IP65, 1215 x 80 mm, batten for surface mounting on ceilings",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Batten luminaire",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "28.6 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 4000 lm\nColour temperature: 4000 K\nProtection: IP65\nImpact resistance: IK08\nProtection class: I\nDimmable: no\n12NC: 911401823780\nEAN: 8718291840480",
+    "certificates": "",
+    "datasheet": "https://www.signify.com/api/assets/v1/file/Signify/content/911401823780_EU.en_IE.PROF.FP/Localized_commercial_leaflet_911401823780_en_IE.pdf",
+    "width": 1215,
+    "height": 80,
+    "depth": 76,
+    "weight": 1.26,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

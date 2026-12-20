@@ -102,7 +102,7 @@ fn selecting_a_part_skips_accessories_known_only_to_the_database() {
     let refs = &mut prj.devices.entry("-K1".into()).or_default().parts;
     refs.push(PartRef { number: "T.AUX".into(), count: 1, total: false, ..Default::default() });
     refs.push(PartRef { number: "T.OLD".into(), count: 2, total: false, ..Default::default() });
-    select_part(&mut prj, &db, "-K1", "T.NEW").unwrap();
+    select_part(&mut prj, &db, "-K1", "T.NEW", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.AUX", 1), ("T.NEW", 2)]);
 }
@@ -115,7 +115,7 @@ fn selecting_a_part_the_device_has_already_does_not_assign_it_twice() {
     let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
     refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
     refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
-    select_part(&mut prj, &db, "-Q1", "T.B").unwrap();
+    select_part(&mut prj, &db, "-Q1", "T.B", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.B", 2)]);
 }
@@ -132,7 +132,7 @@ fn a_replaced_part_keeps_its_place_quantity_and_functions() {
     let mut no = SymbolInst { id: 7, sym: "no".into(), tag: "-K1".into(), pins: vec!["13".into(), "14".into()], ..Default::default() };
     no.values.insert("function.part_number".into(), "T.OLD".into());
     prj.pages[0].symbols.push(no);
-    replace_part(&mut prj, &db, "-K1", "T.OLD", "T.NEW").unwrap();
+    replace_part(&mut prj, &db, "-K1", "T.OLD", "T.NEW", true).unwrap();
     let refs: Vec<(&str, u32, bool)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count, r.total)).collect();
     assert_eq!(refs, vec![("T.AUX", 1, false), ("T.NEW", 3, true)]);
     assert!(prj.parts.iter().any(|p| p.number == "T.NEW"));
@@ -148,7 +148,7 @@ fn replacing_a_part_by_one_the_device_has_adds_up_the_quantities() {
     let refs = &mut prj.devices.entry("-Q1".into()).or_default().parts;
     refs.push(PartRef { number: "T.A".into(), count: 2, total: false, ..Default::default() });
     refs.push(PartRef { number: "T.B".into(), count: 1, total: false, ..Default::default() });
-    replace_part(&mut prj, &db, "-Q1", "T.B", "T.A").unwrap();
+    replace_part(&mut prj, &db, "-Q1", "T.B", "T.A", true).unwrap();
     let refs: Vec<(&str, u32)> = prj.devices["-Q1"].parts.iter().map(|r| (r.number.as_str(), r.count)).collect();
     assert_eq!(refs, vec![("T.A", 3)]);
 }
@@ -162,7 +162,7 @@ fn a_row_that_joins_another_hands_it_its_accessories_and_main_role() {
     prj.parts.push(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.A".into(), "T.B".into()], ..Default::default() });
     let row = |number: &str, id: u64, role: PartRole, accessory_of: u64| PartRef { number: number.into(), id, role, accessory_of, ..Default::default() };
     prj.devices.entry("-K1".into()).or_default().parts = vec![row("T.A", 1, PartRole::Further, 0), row("T.B", 2, PartRole::Main, 0), row("T.AUX", 3, PartRole::Accessory, 2)];
-    replace_part(&mut prj, &db, "-K1", "T.B", "T.A").unwrap();
+    replace_part(&mut prj, &db, "-K1", "T.B", "T.A", true).unwrap();
     let rows: Vec<(&str, u32, u64, PartRole, u64)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.count, r.id, r.role, r.accessory_of)).collect();
     assert_eq!(rows, vec![("T.A", 2, 1, PartRole::Main, 0), ("T.AUX", 1, 3, PartRole::Accessory, 1)]);
 }
@@ -178,14 +178,14 @@ fn a_row_replaced_by_its_id_keeps_its_id_and_moves_the_functions_bound_to_its_pa
     let mut no = SymbolInst { id: 7, sym: "no".into(), tag: "-K1".into(), ..Default::default() };
     no.values.insert("function.part_number".into(), "T.OLD".into());
     prj.pages[0].symbols.push(no);
-    assert!(replace_row(&mut prj, &db, "-K1", 99, "T.NEW").is_err(), "no row 99");
-    replace_row(&mut prj, &db, "-K1", 5, "T.NEW").unwrap();
+    assert!(replace_row(&mut prj, &db, "-K1", 99, "T.NEW", true).is_err(), "no row 99");
+    replace_row(&mut prj, &db, "-K1", 5, "T.NEW", true).unwrap();
     let rows = &prj.devices["-K1"].parts;
     assert_eq!((rows[0].id, rows[0].number.as_str(), rows[0].count, rows[1].accessory_of), (5, "T.NEW", 2, 5));
     assert!(prj.parts.iter().any(|p| p.number == "T.NEW"));
     assert_eq!(prj.pages[0].symbols[0].values["function.part_number"], "T.NEW");
     // An accessory row that gets a part that is no accessory accompanies no row any more.
-    replace_row(&mut prj, &db, "-K1", 6, "T.OLD").unwrap();
+    replace_row(&mut prj, &db, "-K1", 6, "T.OLD", true).unwrap();
     let rows = &prj.devices["-K1"].parts;
     assert_eq!((rows[1].number.as_str(), rows[1].role, rows[1].accessory_of), ("T.OLD", PartRole::Further, 0));
 }
@@ -198,9 +198,9 @@ fn a_part_the_device_lacks_or_an_accessory_for_a_part_is_not_replaced() {
     prj.parts.push(Part { number: "T.A".into(), ..Default::default() });
     prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.A".into(), count: 1, total: false, ..Default::default() });
     let before = prj.devices.clone();
-    assert!(replace_part(&mut prj, &db, "-K1", "T.GONE", "T.A").is_err());
-    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.NONE").is_err());
-    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.AUX").is_err());
+    assert!(replace_part(&mut prj, &db, "-K1", "T.GONE", "T.A", true).is_err());
+    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.NONE", true).is_err());
+    assert!(replace_part(&mut prj, &db, "-K1", "T.A", "T.AUX", true).is_err());
     assert_eq!(prj.devices, before);
 }
 
@@ -214,9 +214,49 @@ fn selecting_a_part_lists_the_designations_it_replaced() {
     // The first contact has designations the user typed, the second those of a template,
     // the third none.
     prj.pages[0].symbols.extend([no(7, 10.0, &["97", "98"]), no(8, 20.0, &["13", "14"]), no(9, 30.0, &[])]);
-    let selection = select_part(&mut prj, &db, "-K1", "T.K1").unwrap();
+    let selection = select_part(&mut prj, &db, "-K1", "T.K1", true).unwrap();
     assert_eq!(selection.replaced, vec![(7, vec!["97".to_string(), "98".to_string()])]);
     let pins = |id: u64| prj.pages[0].symbols.iter().find(|s| s.id == id).unwrap().pins.join(" ");
     assert_eq!((pins(7), pins(8), pins(9)), ("23 24".to_string(), "13 14".to_string(), String::new()));
     assert_eq!(selection.pairing.unpaired, vec![PlacedFn { id: 9, channel: None }]);
+}
+
+/// Roadmap 2.22, decision 9: a part put in place of another brings its required accessories too.
+#[test]
+fn a_replaced_part_brings_its_required_accessories() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.NEW".into()], ..Default::default() });
+    db.upsert(Part { number: "T.NEW".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "T.OLD".into(), ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: "T.OLD".into(), id: 900, ..Default::default() }];
+    replace_part(&mut prj, &db, "-K1", "T.OLD", "T.NEW", true).unwrap();
+    let rows: Vec<(&str, PartRole, u64)> = prj.devices["-K1"].parts.iter().map(|r| (r.number.as_str(), r.role, r.accessory_of)).collect();
+    assert_eq!(rows, vec![("T.NEW", PartRole::Main, 0), ("T.AUX", PartRole::Accessory, 900)]);
+    assert!(prj.parts.iter().any(|p| p.number == "T.AUX"), "copied into the project");
+    assert!(missing_required_accessories(&prj, Some(&db), "-K1").is_empty());
+}
+
+/// Roadmap 2.22, decision 9: a selected part brings its required accessories, as accessory rows of it.
+#[test]
+fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.K".into(), accessories: vec!["T.AUX".into()], required_accessories: vec!["T.AUX".into()], ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(prj.parts.iter().any(|p| p.number == "T.AUX"), "copied into the project");
+    assert!(missing_required_accessories(&prj, Some(&db), "-K1").is_empty());
+    // Selected again: nothing is added twice.
+    select_part(&mut prj, &db, "-K1", "T.K", true).unwrap();
+    assert_eq!(prj.devices["-K1"].parts, rows);
+    // Without: the device lacks it, and adding the missing ones fills the gap.
+    select_part(&mut prj, &db, "-K2", "T.K", false).unwrap();
+    let main = prj.devices["-K2"].parts[0].id;
+    assert_eq!(missing_required_accessories(&prj, Some(&db), "-K2"), [(main, "T.AUX".to_string())]);
+    assert_eq!(add_required_accessories(&mut prj, &db, "-K2", None), ["T.AUX"]);
+    assert!(add_required_accessories(&mut prj, &db, "-K2", None).is_empty());
 }

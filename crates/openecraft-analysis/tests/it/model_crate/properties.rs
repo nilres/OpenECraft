@@ -1061,3 +1061,15 @@ fn the_properties_of_devices_are_the_same_while_their_symbols_are_kept() {
     drop(kept);
     assert_eq!(values(), plain);
 }
+
+/// Regression: core designations renamed through the property keep their rows at their places.
+#[test]
+fn renamed_cable_cores_keep_their_rows() {
+    let mut prj = Project::default();
+    let (id, row) = (prj.new_id(), prj.new_id());
+    prj.cables.push(Cable { id, tag: "-W1".into(), cores: "1 2 3".into(), ..Default::default() });
+    prj.cables[0].core_row_mut("2", || row).unwrap().spare = true;
+    set(&mut prj, &Object::Cable("-W1".into()), "cable.cores", "BN BK GY").unwrap();
+    assert_eq!(prj.cables[0].cores, "BN BK GY");
+    assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
+}

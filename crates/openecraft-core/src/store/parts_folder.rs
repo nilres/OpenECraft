@@ -11,11 +11,19 @@ use crate::storage::{library, part_file, split};
 use openecraft_parts::quality::{check_parts, Finding};
 use openecraft_i18n::tr_const;
 use openecraft_parts::Part;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use std::path::Path;
 
 /// The folder of the part files in a parts folder.
 pub const PARTS: &str = "parts";
+/// The file of the catalog of a parts folder: `{ catalog, part_links }` as in a bundled catalog.
+pub const CATALOG: &str = "catalog.json";
+
+#[derive(Deserialize)]
+struct Head {
+    #[serde(default)]
+    catalog: openecraft_parts::portal::Catalog,
+}
 
 /// The checks of the files of a parts folder, beside [`openecraft_parts::quality::CHECKS`].
 pub const CHECKS: &[&str] = &["read", "file_name", "canonical"];
@@ -33,7 +41,8 @@ pub struct FileFinding {
 /// The findings of the parts folder `dir`, file by file: a file that is no part (`read`), a
 /// file whose name is not the one of its number (`file_name`), a file not laid out as
 /// [`crate::storage::canonical`] writes it (`canonical`), and the findings of [`check_parts`]
-/// over all parts. The 3D models beside the parts (`.mesh.json`) are not read.
+/// over all parts, which take the licence of the folder's `catalog.json` when they name none.
+/// The 3D models beside the parts (`.mesh.json`) are not read.
 pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
     let mut listed: Vec<String> = walk_listed(fs, &dir.join(PARTS)).into_iter().map(|(path, _)| rel_path(dir, &path)).filter(|rel| rel.ends_with(".json") && !rel.ends_with(".mesh.json")).collect();
     listed.sort();
@@ -62,6 +71,19 @@ pub fn check(fs: &dyn FileSystem, dir: &Path) -> Vec<FileFinding> {
         }
         files.push(rel);
         parts.push(part);
+    }
+    // The licence of the catalog is the one of its parts that name none (plan 3.10, decision 7).
+    // A catalog.json that does not read is named, not taken as one without a licence.
+    let licence = match fs.read(&dir.join(CATALOG)).map(|bytes| serde_json::from_slice::<Head>(&bytes)) {
+        Ok(Ok(head)) => head.catalog.licence,
+        Ok(Err(e)) => {
+            out.push(FileFinding { file: CATALOG.into(), number: String::new(), finding: Finding::error("read", tr_const!("the catalog cannot be read: {}"), vec![e.to_string()]) });
+            String::new()
+        }
+        Err(_) => String::new(),
+    };
+    for part in parts.iter_mut().filter(|part| part.licence.trim().is_empty()) {
+        part.licence = licence.clone();
     }
     out.extend(check_parts(&parts).into_iter().map(|(i, finding)| FileFinding { file: files[i].clone(), number: parts[i].number.clone(), finding }));
     out

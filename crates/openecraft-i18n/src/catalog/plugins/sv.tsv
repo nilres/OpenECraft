@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Tilldelar en placerad symbol en funktionsdefinition (beteckningar och schema överförs)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tilldelar en apparat en artikel (från projektet, den inbyggda katalogen eller artikelservern)
 Asynchronous motors add to the short-circuit current	Asynkronmotorer bidrar till kortslutningsströmmen
+Author (default: the signer of the project)	Författare (standard: projektets undertecknare)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Automatisk hårdvarukonfiguration: stationer för CPU:er och busskopplare, bussystem, kort till stationer, kortplatser, startadresser, punktadresser, IP-adresser och en linjetopologi
 AutomationML content	AutomationML-innehåll
 Back to the default rules first	Återställ först till standardreglerna
@@ -565,6 +566,7 @@ Its name	Dess namn
 Jumper number	Bygelnummer
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Behåll anslutningarna (standard): anslutna ledningar sträcks, flyttade ledningar stannar kvar på anslutningspunkterna och ledningarna där de slutar; false kopplar loss dem
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Behåll kapslingsklassen: värmeväxlare eller kylaggregat i stället för filterfläktar
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Sparar hela projektet som en kontrollpunkt: listad och jämförd med revisionerna, utan att släppa någon, låsa sidor eller ta ett revisionsindex; med discard tas kontrollpunkten med det namnet bort. Listar kontrollpunkterna
 Key figures of the project and a list of its device tags	Projektets nyckeltal och en lista över dess apparatbeteckningar
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nyckeltal: sidor, symboler, ledningar, apparater, artiklar, kablar och kontrollresultat
 Key of a project symbol (list_symbols)	Nyckel för en projektsymbol (list_symbols)
@@ -786,6 +788,7 @@ Name of the assembly	Byggruppens namn
 Name of the bar, e.g. L1 -Q1	Skenans namn, t.ex. L1 -Q1
 Name of the block	Blockets namn
 Name of the check	Kontrollens namn
+Name of the checkpoint	Kontrollpunktens namn
 Name of the customer rule set to remove	Namn på kundregelverket som ska tas bort
 Name of the file with its extension (.ldt or .ies)	Filens namn med filändelse (.ldt eller .ies)
 Name of the frame	Ramens namn
@@ -834,6 +837,7 @@ No air-termination rod {} on building {}	Ingen spetsledare {} på byggnad {}
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Ingen inbyggd kontroll heter {}: inställningen gäller en kontroll i ett plugin med det namnet (list_checks)
 No built-in page type {}	Ingen inbyggd sidtyp {}
 No bus system {}	Inget bussystem {}
+No checkpoint {}	Ingen kontrollpunkt {}
 No connection class {}	Ingen förbindelseklass {}
 No connection point {} on this page	Ingen anslutningspunkt {} på den här sidan
 No connection symbol with id {}	Ingen förbindelsesymbol med id {}
@@ -1016,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Människor går över rummet utan markerad väg: dess golv måste behålla 0.5 lx vid nöddrift
 Pin designation	Stiftets beteckning
 Pin designation to put it before; without it: at the end	Beteckning på stiftet det ska placeras före; utan: sist
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fäster ett biblioteksobjekt vid projektets revision: en bibliotekssynkronisering listar det som fäst och varken ersätter eller tar bort det, även när källan är nyare, tills det lossas
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fäster ett biblioteksobjekt vid en standard i dess typs lista, så att dess nyckel löses därifrån vad som än står före
 Placed by hand: X offset of its first contact from the insertion point in mm	Placerad manuellt: X-förskjutning för den första kontakten från insättningspunkten i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placerad manuellt: Y-förskjutning för den första kontakten från insättningspunkten i mm
@@ -1129,6 +1134,7 @@ Release instead of freeze	Frigör i stället för att frysa
 Released pages keep their names: {}	Frisläppta sidor behåller sina namn: {}
 Remote I/O: station of the controller	Distribuerad I/O: styrenhetens station
 Remove the air-termination rod	Ta bort spetsledaren
+Remove the checkpoint instead of creating it	Ta bort kontrollpunkten i stället för att skapa den
 Remove the earth electrode	Ta bort jordtaget
 Remove the entry of upstream and downstream	Ta bort posten för upstream och downstream
 Remove the parts assigned so far	Ta bort de artiklar som tilldelats hittills
@@ -1389,6 +1395,7 @@ Takes an observer out of its room	Tar bort en observatör från dess rum
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Överför en kapsling som konfigurerats i kapslingstillverkarens konfigurator (JSON): system, storlek, komponenter, tillbehör och urtag
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Överför återkoppling från produktionen (CSV eller JSON): order, program, operation, objekt, status, avvikelser, tid, meddelande
 Takes pages or page items out of their project option (hidden content is shown again)	Tar ut sidor eller sidobjekt ur deras projektalternativ (dolt innehåll visas igen)
+Takes the pin back: a sync offers newer copies of the item again	Tar bort fästningen: en synkronisering erbjuder nyare kopior av objektet igen
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Tar över textstorlekarna i ett projekt som gjordes innan de var versalhöjder (ISO 3098): scale behåller den utskrivna höjden, scale_round avrundar den till 0,1 mm, keep lämnar talen (texterna skrivs ut cirka 11 % större)
 Target language code	Målspråkskod
 Target languages separated by commas or blanks, e.g. de, fr	Målspråk åtskilda med kommatecken eller blanksteg, t.ex. de, fr
@@ -1441,7 +1448,9 @@ The format xlsx needs a path	Formatet xlsx kräver en sökväg
 The group to show: its path from an earlier answer (default: the outermost groups)	Gruppen som visas: dess path från ett tidigare svar (standard: de yttersta grupperna)
 The items of General are the project's own: edit them where they are	Objekten i General är projektets egna: redigera dem där de finns
 The items would leave the page	Objekten skulle hamna utanför sidan
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Objektets nyckel; för att lossa även fästningens ID, som list_library_items anger det
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
+The kind of the item, e.g. part, symbol or title_block	Objektets typ, t.ex. part, symbol eller title_block
 The length must not be negative	Längden får inte vara negativ
 The library items of the project with their IDs and content hashes	Projektets biblioteksobjekt med deras ID:n och innehållshashar
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
@@ -1467,6 +1476,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Programmet som strukturerad text
 The project has no check scheme {}, and it cannot be read as a file: {}	Projektet har inget kontrollschema {}, och det kan inte läsas som en fil: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
+The project has no library item {} of the kind {}	Projektet har inget biblioteksobjekt {} av typen {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Sammanslagningsbasens projekt, som JSON för en projektfil (inget: inget delades)
 The project of the other side, as the JSON of a project file	Den andra sidans projekt, som JSON för en projektfil
 The reference drawing {} has no layer {}	Referensritningen {} har inget lager {}

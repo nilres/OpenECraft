@@ -481,7 +481,10 @@ pub fn assign_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, 
 /// Puts the part `number` chosen in the part selection in place of the part `old` of the device `tag`, as the step
 /// `replace_part` of the command line.
 pub fn replace_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, tag: &str, old: &str, number: &str) -> Result<(), String> {
-    edit_copy(session, "replace_part", |prj| parts::replace_part(prj, db, tag, old, number))
+    edit_copy(session, "replace_part", |prj| {
+        let required = !openecraft_core::settings::get_bool(prj, openecraft_core::settings::SKIP_REQUIRED_ACCESSORIES);
+        parts::replace_part(prj, db, tag, old, number, required)
+    })
 }
 
 /// The project info (name to revision, the cover logo's place, the values of the free properties) as the controls

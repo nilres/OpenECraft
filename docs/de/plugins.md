@@ -720,6 +720,15 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
+(`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
+freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
+eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst, oder
+`external`) und `remove_shield` bearbeiten die Schirme, und `list_cable_cores` listet Adern und
+Schirme mit ihren IDs. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
+meldet eine Ader, deren Verbindung nicht gezeichnet ist, eine Verbindung, die zwei Adern führen,
+und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leiter behalten
+`cable` und `core`, bis stattdessen die Adern gelesen werden.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,
@@ -802,7 +811,13 @@ Jeder `PartRef` ist eine Zeile seines Geräts mit einer eigenen `id` (Roadmap 2.
 Projekt seine IDs abgleicht, mit ihrer Rolle aus den Artikeldaten. `list_devices` gibt `id`
 und `role` jeder Zeile aus. `replace_device_part` gibt einer Zeile einen anderen Artikel und
 behält ihre ID; `remove_device_part` entfernt eine Zeile mit ihrem Zubehör. Ein Projekt mit
-Artikelreferenzen wird im neuesten Dateiformat geschrieben.
+Artikelreferenzen wird im neuesten Dateiformat geschrieben. Die `required_accessories` eines
+Artikels (eine Teilmenge seiner `accessories`) kommen mit ihm: `select_part` fügt die, die
+seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
+`project.skip_required_accessories` ist an, und gibt sie als `accessories` aus;
+`add_accessories` fügt die hinzu, die einem Gerät noch fehlen; die Prüfung
+`required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
+`replace_device_part` fügen die des neuen Artikels ebenso hinzu.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des
@@ -1253,6 +1268,14 @@ Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschema
 übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
 `key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; ein
 anderer Name ist ein Fehler, der diese aufzählt.
+
+`pin_library_revision` (`kind`, `key`; `unpin` nimmt es zurück) heftet ein Bibliothekselement
+auf dem Stand des Projekts an: `sync_library` und der Dialog *Bibliothek abgleichen* führen es
+mit dem Fall `pinned` auf und ersetzen oder entfernen es nicht, auch wenn die Quelle neuer ist,
+und ein `take` davon wird abgelehnt. Die Anheftungen stehen in `standards.revision_pins` (je Art
+die IDs der Elemente, sodass eine Anheftung einer Umbenennung folgt); `list_library_items` gibt
+sie als `revision_pins` aus. `unpin` nimmt eine solche ID auch als `key`: die Anheftung eines
+Elements, das es nicht mehr gibt, findet kein Schlüssel.
 
 Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
 Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach

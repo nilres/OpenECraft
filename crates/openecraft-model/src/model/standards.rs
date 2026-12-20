@@ -71,6 +71,10 @@ pub struct Standards {
     /// Items pinned to a standard of their kind's list, by kind and key.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub pins: BTreeMap<String, BTreeMap<String, String>>,
+    /// Library items a library sync keeps at the project's revision (roadmap 3.8), by kind:
+    /// their library IDs. Any library kind, not only [`HELD`].
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub revision_pins: BTreeMap<String, BTreeSet<String>>,
     /// The items of the standards other than General, by standard.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub libraries: BTreeMap<String, Library>,

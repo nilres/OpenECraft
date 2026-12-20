@@ -37,8 +37,8 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   `<name>.files/` daneben. Eine `.json`-Datendatei wählt den JSON-Speicher. Neue
   Datenbanken werden mit dem Beispielkatalog und den mitgelieferten Herstellerkatalogen
   gefüllt; `--migrate-from` kopiert eine vorhandene Datenbank in eine neue.
-- Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>.json` (ein `catalog`
-  und seine `parts`, aufgelistet in `openecraft_parts::bundled`, die auch die
+- Mitgelieferte Kataloge: `crates/openecraft-parts/catalogs/<id>/` (ein Artikelordner:
+  `catalog.json` und eine Datei je Artikel unter `parts/`, aufgelistet in `openecraft_parts::bundled`, die auch die
   Beispielprojekte verwenden) sind kuratierte Startsätze echter
   Herstellerartikel: `abb` (Leitungsschutzschalter, FI-Schutzschalter, Schütze,
   Motorschutzschalter), `beckhoff` (EtherCAT-Koppler und -Klemmen), `cosmo`

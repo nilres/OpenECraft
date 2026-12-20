@@ -610,4 +610,5 @@ pub(super) const ROWS: &[Row] = &[
     // Where a new terminal or a function without a tag of its own looks for the strip or tag it adopts (F08.10, F04.4).
     r("project.search_direction", tr_const!("Search direction of strip and tag adoption"), Project, General, Choice, "").of(SEARCH_DIRECTIONS).setting(),
     r("page.search_direction", tr_const!("Search direction of strip and tag adoption"), Page, General, Choice, "").of(SEARCH_DIRECTIONS),
+    r("project.skip_required_accessories", tr_const!("Do not add the required accessories of a part selected for a device"), Project, General, Bool, "").setting(),
 ];

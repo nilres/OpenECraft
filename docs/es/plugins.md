@@ -718,6 +718,15 @@ ya no existe lo informa `orphan_definition_point`. Planificar de nuevo la misma 
 su punto; un punto planificado cuya conexión está dibujada lo informa
 `conflicting_definition_points`. La numeración automática no da su número a
 otra conexión.
+Los conductores de un cable llevan conexiones por su clave (hoja de ruta 2.29): `assign_core`
+(`cable`, `core`, `connection` como la `key` de `list_connections`; sin ella, el conductor
+queda libre) rechaza una conexión que lleva otro conductor, `set_core_spare` marca un
+conductor de reserva, `add_shield` (`extent` `all`, `group` con los `cores` que cubre, o
+`external`) y `remove_shield` editan las pantallas, y `list_cable_cores` lista conductores y
+pantallas con sus ID. Un cable pegado no lleva ninguna conexión. La comprobación `cable_cores`
+informa de un conductor cuya conexión no está dibujada, una conexión que llevan dos
+conductores, y datos o una pantalla de grupo en un conductor que el cable no tiene. Los hilos
+conservan `cable` y `core` hasta que se lean los conductores en su lugar.
 El número de una conexión está en sus puntos de definición (los puntos colocados primero:
 en una conexión entre dos puntos de conexión el más cercano a su origen a lo largo de los
 hilos, si no el ID más bajo); la comprobación `conflicting_definition_points` informa de
@@ -801,7 +810,12 @@ recibe uno cuando el proyecto sincroniza sus ID, con su rol tomado de los datos 
 artículo. `list_devices` da `id` y `role` de cada fila. `replace_device_part` da otro
 artículo a una fila y conserva su ID; `remove_device_part` elimina una fila con sus
 accesorios. Un proyecto con referencias de artículo se escribe en el formato de archivo más
-reciente.
+reciente. Los `required_accessories` de un artículo (un subconjunto de sus `accessories`)
+vienen con él: `select_part` añade los que le faltan a su fila principal como filas de
+accesorio de ella, salvo que el ajuste `project.skip_required_accessories` esté activado, y
+los lista en `accessories`; `add_accessories` añade los que aún le faltan a un dispositivo;
+la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
+`replace_part` y `replace_device_part` añaden del mismo modo los del nuevo artículo.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta
@@ -1260,6 +1274,14 @@ proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes
 tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
 `key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; otro
 nombre es un error que los enumera.
+
+`pin_library_revision` (`kind`, `key`; `unpin` lo quita) fija un elemento de biblioteca en la
+revisión del proyecto: `sync_library` y el diálogo *Sincronizar biblioteca* lo listan con el caso
+`pinned` y no lo sustituyen ni lo eliminan, aunque el origen sea más reciente, y un `take` de él
+se rechaza. Las fijaciones se guardan en `standards.revision_pins` (por tipo, los ID de los
+elementos, de modo que una fijación sigue a un cambio de nombre); `list_library_items` las da como
+`revision_pins`. `unpin` también acepta un ID así como `key`: la fijación de un elemento que ya no
+existe no la encuentra ninguna clave.
 
 El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
 forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
