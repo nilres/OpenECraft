@@ -2946,8 +2946,11 @@ fn a_folder_of_layout_19_with_schemes_in_its_index_opens_and_its_next_save_moves
     let index_path = dir.join(INDEX_FILE);
     let mut index: serde_json::Value = serde_json::from_slice(&std::fs::read(&index_path).unwrap()).unwrap();
     index["project"]["integration"] = serde_json::to_value(&prj.integration).unwrap();
-    for kind in ["import_scheme", "export_profile"] {
-        index["project"]["library_ids"].as_object_mut().unwrap().remove(kind);
+    for at in ["/project/library_ids", "/library_ids"] {
+        if let Some(ids) = index.pointer_mut(at).and_then(serde_json::Value::as_object_mut) {
+            ids.remove("import_scheme");
+            ids.remove("export_profile");
+        }
     }
     std::fs::write(&index_path, serde_json::to_vec_pretty(&index).unwrap()).unwrap();
     std::fs::write(&manifest, r#"{"layout": 19}"#).unwrap();

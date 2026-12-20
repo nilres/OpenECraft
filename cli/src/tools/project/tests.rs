@@ -514,7 +514,7 @@ fn an_import_scheme_of_the_company_library_is_used_in_another_project() {
     let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } });
     run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
     run(&mut s, "save_project", json!({ "path": company.join("company.oecproj").to_str().unwrap() })).unwrap();
-    assert!(company.join("library/general/import_scheme/ERP.json").is_file());
+    assert_eq!(std::fs::read_dir(company.join("library/general/import_scheme")).unwrap().count(), 1, "the scheme is a library file");
 
     let file = dir.join("erp.csv");
     std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
