@@ -8,7 +8,7 @@
 
 use openecraft_i18n::{tr_const, tr_fmt};
 use crate::model::*;
-use crate::netlist::{Net, Netlist, PinRef};
+use crate::netlist::{Net, Netlist};
 use std::collections::{HashMap, HashSet};
 pub use crate::model::potentials::{ColorCode, ConnectionClass, PotentialDef, PotentialKind, Preset, WireDefaults};
 
