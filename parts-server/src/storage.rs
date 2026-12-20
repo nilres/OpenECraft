@@ -457,7 +457,7 @@ impl Store {
         if let Some(dir) = parts {
             backend = folders::attach(backend, dir)?;
         }
-        let new = backend.revision() == 0;
+        let new = backend.revision() == 0 && backend.count()? == 0;
         let mut store = Store::with_backend(backend, default_catalog())?;
         if new {
             for bundle in bundled::all().map_err(io::Error::other)? {
@@ -470,7 +470,8 @@ impl Store {
     /// Opens a backend; seeds it with `seed` if it is new.
     pub fn with_backend(backend: Box<dyn Backend>, seed: Vec<Part>) -> io::Result<Store> {
         let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default(), keep_index: true };
-        if store.revision == 0 {
+        // A new database beside parts folders that hold parts (a checkout) takes them as they are.
+        if store.revision == 0 && store.backend.count()? == 0 {
             let time = now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
             store.backend.commit(Change { revision: 1, parts, ..Default::default() })?;
@@ -636,8 +637,9 @@ impl Store {
     }
 
     /// Reads again the part files other programs changed (an edit, a `git pull`), as one
-    /// revision: each changed, added or removed part gets a history entry that names no user.
-    /// Returns their number.
+    /// revision: each changed, added or removed part gets a history entry that names no user,
+    /// and a changed or added part the revision and time of it (written to its file), so that
+    /// the update checks of the clients find it. Returns their number.
     pub fn reindex(&mut self) -> io::Result<usize> {
         let outside = self.backend.refresh();
         *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
@@ -647,18 +649,17 @@ impl Store {
         }
         let revision = self.revision + 1;
         let time = now();
-        let history = outside
-            .iter()
-            .map(|o| {
-                let change = match (&o.part, o.known) {
-                    (None, _) => ChangeKind::Deleted,
-                    (Some(_), true) => ChangeKind::Changed,
-                    (Some(_), false) => ChangeKind::Created,
-                };
-                Snapshot { number: o.number.clone(), entry: HistoryEntry { revision, time, change, ..Default::default() }, part: o.part.clone() }
-            })
-            .collect();
-        self.commit(Change { history, ..Default::default() }, true)?;
+        let mut change = Change::default();
+        for o in &outside {
+            let (kind, part) = match &o.part {
+                Some(p) => (if o.known { ChangeKind::Changed } else { ChangeKind::Created }, Some(Part { revision, modified: time, ..p.clone() })),
+                // As a deletion through the server: the part as it was.
+                None => (ChangeKind::Deleted, self.backend.history(&o.number)?.into_iter().next().and_then(|s| s.part)),
+            };
+            change.parts.extend(part.clone().filter(|_| o.part.is_some()));
+            change.history.push(Snapshot { number: o.number.clone(), entry: HistoryEntry { revision, time, change: kind, ..Default::default() }, part });
+        }
+        self.commit(change, true)?;
         *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
         Ok(outside.len())
     }

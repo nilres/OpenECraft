@@ -118,7 +118,8 @@ fn the_index_is_rebuilt_from_the_part_files_when_deleted() {
         assert!(cache.join("parts-server-index.json").is_file(), "{}", folder.display());
         std::fs::remove_dir_all(cache).unwrap();
     }
-    let store = on_folders(&path, &dir);
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 0, "a rebuilt index is no change, also of parts without history");
     assert_eq!(hits(&store), searched);
     let again = store.dashboard(0).unwrap();
     assert_eq!((again.coverage.model_3d, again.files, again.file_size), (dashboard.coverage.model_3d, dashboard.files, dashboard.file_size), "models and files counted as before");
@@ -163,6 +164,17 @@ fn a_part_file_edited_on_disk_is_served_after_reindex() {
     assert_eq!(store.reindex().unwrap(), 1);
     assert_eq!(store.history("ACME.K1").unwrap()[0].user, "");
     assert_eq!(store.history("NEW.1").unwrap()[0].user, "ann");
+    // Added while the server was stopped.
+    drop(store);
+    let added = dir.join("acme/parts/ADDED/1.json");
+    std::fs::create_dir_all(added.parent().unwrap()).unwrap();
+    std::fs::copy(dir.join("acme/parts/NEW/1.json"), &added).unwrap();
+    edit(&added, "NEW.1", "ADDED.1");
+    let mut store = on_folders(&path, &dir);
+    assert_eq!(store.reindex().unwrap(), 1);
+    assert_eq!(store.history("ADDED.1").unwrap()[0].change, ChangeKind::Created);
+    let p = store.get("ADDED.1").unwrap().unwrap();
+    assert_eq!(p.revision, store.revision, "the revision of the change, for the update checks");
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
@@ -212,6 +224,20 @@ fn a_new_server_installs_the_bundled_catalogs_as_parts_folders() {
     drop(store);
     let store = Store::open_with_parts(crate::storage::StorageKind::Sqlite, &path, Some(&dir)).unwrap();
     assert_eq!(store.count().unwrap(), count);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
+fn a_new_database_beside_parts_folders_with_parts_takes_them_as_they_are() {
+    let path = temp_file("new.sqlite");
+    let dir = path.with_extension("parts");
+    let abb = crate::bundled::load("abb").unwrap();
+    let edited = Part { description: "Edited in the checkout".into(), ..abb.parts[0].clone() };
+    parts_folder::write(FS, &dir.join("abb"), std::slice::from_ref(&edited)).unwrap();
+    let mut store = Store::open_with_parts(crate::storage::StorageKind::Sqlite, &path, Some(&dir)).unwrap();
+    assert_eq!(store.reindex().unwrap(), 0);
+    assert_eq!(store.count().unwrap(), 1, "neither the example nor the bundled catalogs");
+    assert_eq!(store.get(&edited.number).unwrap(), Some(edited));
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
@@ -266,7 +292,8 @@ fn folders_benchmark() {
     let query = PartQuery { q: Some("relay k0123".into()), attributes: vec![("Poles".into(), "2".into())], limit: Some(50), ..Default::default() };
     let time = |label: &str, open: &dyn Fn() -> Store| {
         let started = std::time::Instant::now();
-        let store = open();
+        let mut store = open();
+        assert_eq!(store.reindex().unwrap(), 0);
         assert_eq!(store.warm_up().unwrap(), n);
         let start = started.elapsed();
         let started = std::time::Instant::now();

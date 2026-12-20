@@ -224,7 +224,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   potencia y las líneas `Name: value` de los datos técnicos), ordenada y paginada, con
   facetas que cuentan los artículos coincidentes por valor (como máximo 150 valores por
   faceta, los más frecuentes). Los datos técnicos ofrecen además *Series* (la serie del producto según el
-  número de tipo, `3RT2015-1BB41` → `3RT20`, si el artículo no tiene una línea *Series* propia) y *3D model*, *2D view*, *Datasheet* y
+  número de tipo, `CL09D400MWJ` → `CL09`, si el artículo no tiene una línea *Series* propia) y *3D model*, *2D view*, *Datasheet* y
   *EPLAN macro* (`yes` para los artículos que lo tienen); los valores sin contenido
   (`-`, `?`, rutas de archivo) se omiten.
 - Página web: `http://<server>:8090/`: panel, búsqueda con facetas, detalles de los

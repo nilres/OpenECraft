@@ -19,7 +19,7 @@ use openecraft_core::storage::part_file;
 use openecraft_core::storage::stamps::{self, Stamp};
 use openecraft_core::store::parts_folder::{self, CATALOG, PARTS};
 use openecraft_core::store::parts_index::{self, open_index, Beside};
-use openecraft_parts::portal::{brief, content, Catalog, Submission};
+use openecraft_parts::portal::{brief, content, Catalog, ChangeKind, Submission};
 use openecraft_parts::Part;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -143,8 +143,9 @@ pub struct FolderBackend {
     /// The numbers by their lower case.
     lower: HashMap<String, Vec<String>>,
     /// The parts whose files changed while the server was stopped, which the next
-    /// [`FolderBackend::refresh`] compares with their history.
-    pending: HashSet<String>,
+    /// [`FolderBackend::refresh`] compares with their history; true where the index of their
+    /// folder was built anew (every file of it read anew).
+    pending: HashMap<String, bool>,
     /// The catalogs by their folder.
     catalogs: BTreeMap<String, Catalog>,
 }
@@ -186,17 +187,29 @@ impl FolderBackend {
         let (parts, catalogs, _) = scan(&self.dir)?;
         let pending = std::mem::take(&mut self.pending);
         let mut out = Vec::new();
+        let mut unknown = 0;
         for (number, loc) in &parts {
             let old = self.parts.get(number);
-            if old.is_some_and(|old| old.hash == loc.hash && old.folder == loc.folder) && !pending.contains(number) {
+            if old.is_some_and(|old| old.hash == loc.hash && old.folder == loc.folder) && !pending.contains_key(number) {
                 continue;
             }
             let part = parts_folder::read_part(FS, &self.dir.join(&loc.folder), &loc.rel, "");
-            let last = self.inner.history(number)?.into_iter().next().and_then(|s| s.part);
+            // The part as the server last stored it, none when it was deleted or never stored.
+            let last = self.inner.history(number)?.into_iter().next().filter(|s| !matches!(s.entry.change, ChangeKind::Deleted | ChangeKind::Removed)).and_then(|s| s.part);
             if part.as_ref().zip(last.as_ref()).is_some_and(|(p, l)| content(p) == content(l)) {
                 continue;
             }
-            out.push(Outside { number: number.clone(), known: old.is_some() || last.is_some(), part });
+            // A part without history in a folder whose index was built anew (deleted, or of
+            // another version) may be one the server stored without history (the example
+            // catalog of a new server): no change can be told there.
+            if last.is_none() && pending.get(number) == Some(&true) {
+                unknown += 1;
+                continue;
+            }
+            out.push(Outside { number: number.clone(), known: last.is_some() || old.is_some_and(|_| !pending.contains_key(number)), part });
+        }
+        if unknown > 0 {
+            log::info!("{unknown} parts without history in parts folders whose index was built anew: taken as they are");
         }
         for number in self.parts.keys().filter(|n| !parts.contains_key(*n)) {
             out.push(Outside { number: number.clone(), known: true, part: None });
@@ -278,8 +291,9 @@ impl FolderBackend {
 
 /// The parts and catalogs of the folders below `dir`, their indexes brought up to date. A number
 /// in two files is taken from the first folder (by name) and logged.
-/// Also gives the numbers of the files read anew: their content is not the one indexed before.
-type Scanned = (HashMap<String, Loc>, BTreeMap<String, Catalog>, Vec<String>);
+/// Also gives the numbers of the files read anew (their content is not the one indexed before),
+/// with whether the index of their folder was built anew.
+type Scanned = (HashMap<String, Loc>, BTreeMap<String, Catalog>, Vec<(String, bool)>);
 
 fn scan(dir: &Path) -> io::Result<Scanned> {
     let mut parts: HashMap<String, Loc> = HashMap::new();
@@ -296,7 +310,7 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
             Ok(Err(e)) => log::warn!("{}: {e}", path.join(CATALOG).display()),
             Err(_) => {}
         }
-        let (index, _) = open_index::<Indexed>(FS, path, &format!("{PARTS}/")).ok_or_else(|| other(format!("the index of {} cannot be written", path.display())))?;
+        let (index, refresh) = open_index::<Indexed>(FS, path, &format!("{PARTS}/")).ok_or_else(|| other(format!("the index of {} cannot be written", path.display())))?;
         for (rel, entry) in index {
             let number = entry.part.number.clone();
             if let Some(first) = parts.get(&number) {
@@ -304,7 +318,7 @@ fn scan(dir: &Path) -> io::Result<Scanned> {
                 continue;
             }
             if entry.fresh {
-                fresh.push(number.clone());
+                fresh.push((number.clone(), refresh.rebuilt));
             }
             parts.insert(number, Loc { folder: folder.name.clone(), rel, hash: entry.stamp.hash, part: entry.part, models: entry.models });
         }
