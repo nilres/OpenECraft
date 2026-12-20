@@ -632,8 +632,7 @@ pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow:
 
 /// Part `number` of the project (not the catalog), resolved like [`part_by_number`].
 pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
-    let part = prj.parts.iter().find(|p| p.number == number)?;
-    Some(crate::parts::variant::resolve(part, &|n| crate::parts::stored_part(prj, None, n)))
+    crate::parts::project_part(prj, number)
 }
 
 /// Terminal strips: one cell per element of the strip layout (terminals, end plates,
@@ -1157,7 +1156,7 @@ pub fn tech_number(part: &crate::parts::Part, name: &str) -> Option<f32> {
 /// Clamping range of a cable gland part in mm (technical data "Clamping range min" /
 /// "max"), from the project's parts or the catalog.
 pub fn clamping_range(prj: &Project, part: &str) -> Option<(f32, f32)> {
-    let p = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == part)?;
+    let p = &*crate::parts::find_part(prj, None, part)?;
     Some((tech_number(p, "Clamping range min")?, tech_number(p, "Clamping range max")?))
 }
 

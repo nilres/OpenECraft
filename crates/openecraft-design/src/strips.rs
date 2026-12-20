@@ -731,20 +731,21 @@ pub fn is_terminal_part(part: &Part) -> bool {
 
 /// Terminal parts of a strip in the order of its parts list (project parts first,
 /// then the built-in catalog).
-fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<&'a Part> {
+fn terminal_parts<'a>(prj: &'a Project, strip: &str) -> Vec<std::borrow::Cow<'a, Part>> {
     let Some(data) = prj.devices.get(strip) else { return Vec::new() };
     data.parts
         .iter()
-        .filter_map(|r| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == r.number))
+        .filter_map(|r| crate::parts::find_part(prj, None, &r.number))
         .filter(|p| is_terminal_part(p))
         .collect()
 }
 
 /// The part of a terminal: PE terminals take the strip's PE terminal part, all others
 /// its first other terminal part; either falls back to the first terminal part.
-pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<&'a Part> {
-    let parts = terminal_parts(prj, strip);
-    parts.iter().find(|p| is_pe_part(p) == pe).or(parts.first()).copied()
+pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<std::borrow::Cow<'a, Part>> {
+    let mut parts = terminal_parts(prj, strip);
+    let i = parts.iter().position(|p| is_pe_part(p) == pe).unwrap_or(0);
+    (i < parts.len()).then(|| parts.swap_remove(i))
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
@@ -860,7 +861,7 @@ pub fn strip_length(prj: &Project, strip: &str) -> f32 {
 /// ([`Element::bottom_free`]).
 fn terminal_elements(prj: &Project, strip: &str) -> Vec<Element> {
     let element = |kind, pe, number:Option<&str>| {
-        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe).map(std::borrow::Cow::Borrowed));
+        let part = number.and_then(|n|part_by_number(prj,n)).or_else(||terminal_part(prj, strip, pe));
         let width = part.as_ref().and_then(|p| p.size()).map(|s| s[0]).unwrap_or(TERMINAL_WIDTH);
         Element { kind, part: part.map(|p| p.number.clone()).unwrap_or_default(), width, levels: Vec::new(), bottom_free: false }
     };

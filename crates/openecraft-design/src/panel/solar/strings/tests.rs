@@ -107,3 +107,11 @@ fn freestanding_arrays_have_strings_too() {
     let texts: Vec<String> = problems(&prj).iter().map(|i| i.message()).collect();
     assert!(texts.iter().any(|t| t.starts_with("Plot: string S1 of PV array PV1 reaches")), "{texts:?}");
 }
+
+#[test]
+fn a_module_variant_has_the_electrical_data_of_its_base() {
+    let mut prj = plant(4, 2);
+    prj.parts.push(Part { number: "PV-430W.BLACK".into(), variant_of: "GEN.PV-430W".into(), description: "Black frame".into(), ..Default::default() });
+    assert_eq!(module_data(&prj, "PV-430W.BLACK"), module_data(&prj, "GEN.PV-430W"));
+    assert!(module_data(&prj, "PV-430W.BLACK").is_some());
+}

@@ -440,6 +440,32 @@ pub fn stored_part<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) 
     lookup(prj, db, number).or_else(|| catalog().iter().find(|p| p.number == number))
 }
 
+/// Part `number` of the project (not the database or the catalog), resolved like [`find_part`].
+pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>> {
+    let part = prj.parts.iter().find(|p| p.number == number)?;
+    Some(variant::resolve(part, &|n| stored_part(prj, None, n)))
+}
+
+/// Copies part `number` into the project as it is stored, a variant with its bases along the chain
+/// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
+/// met before ends there.
+pub fn copy_with_bases(prj: &mut Project, number: &str, find: &dyn Fn(&str) -> Option<Part>) {
+    let mut seen: Vec<String> = Vec::new();
+    let mut next = number.to_string();
+    while !next.is_empty() && !seen.contains(&next) {
+        let base = match prj.parts.iter().find(|p| p.number == next) {
+            Some(p) => p.variant_of.clone(),
+            None => {
+                let Some(p) = find(&next) else { return };
+                let base = p.variant_of.clone();
+                prj.parts.push(p);
+                base
+            }
+        };
+        seen.push(std::mem::replace(&mut next, base));
+    }
+}
+
 /// The parts a device uses, resolved (unknown numbers are left out).
 pub fn device_parts<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str) -> Vec<Cow<'a, Part>> {
     prj.devices.get(tag).map(|d| d.parts.iter().filter_map(|r| find_part(prj, db, &r.number)).collect()).unwrap_or_default()
@@ -498,7 +524,7 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (tag, data) in &prj.devices {
         for r in &data.parts {
-            let Some(acc) = prj.parts.iter().find(|p| p.number == r.number && p.accessory) else { continue };
+            let Some(acc) = project_part(prj, &r.number).filter(|p| p.accessory) else { continue };
             if attached_to(prj, None, tag, &acc.number).is_none() {
                 out.push((tag.clone(), acc.number.clone()));
             }
@@ -578,7 +604,9 @@ pub fn available_functions(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Ve
     let Some(dev) = prj.devices.get(tag) else { return Vec::new() };
     let mut v = Vec::new();
     for r in &dev.parts {
-        if let Some(p) = lookup(prj, db, &r.number) {
+        // A variant fills the functions of its base (roadmap 2.22); the parts read stay those of
+        // the project and the database, so the numbers of kept templates do not shift.
+        if let Some(p) = lookup(prj, db, &r.number).map(|p| variant::resolve(p, &|n| stored_part(prj, db, n))) {
             for _ in 0..r.quantity() {
                 v.extend(p.functions.iter().cloned());
             }
@@ -904,7 +932,7 @@ pub fn assembly_components(prj: &Project, number: &str, qty: f32) -> Vec<(String
 /// component that names a part of its own way again ends there ([`assembly_cycle`]).
 pub fn assembly_rows(prj: &Project, number: &str, qty: f32) -> Vec<(Vec<String>, String, f32)> {
     fn walk(prj: &Project, number: &str, qty: f32, path: &mut Vec<String>, out: &mut Vec<(Vec<String>, String, f32)>) {
-        let Some(part) = prj.parts.iter().chain(catalog()).find(|p| p.number == number) else { return };
+        let Some(part) = find_part(prj, None, number) else { return };
         path.push(number.to_string());
         for c in &part.components {
             if path.contains(&c.number) {

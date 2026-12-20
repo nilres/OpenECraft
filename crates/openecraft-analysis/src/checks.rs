@@ -778,14 +778,13 @@ pub fn check_moved_lines(prj: &Project) -> Vec<Issue> {
 pub fn check_wires(prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut tags: HashMap<&str, usize> = HashMap::new();
-    let catalog = openecraft_core::parts::catalog();
     for c in &prj.cables {
         *tags.entry(c.tag.as_str()).or_default() += 1;
         if c.tag.trim().is_empty() {
             v.push(openecraft_core::issue!(Severity::Error, None, "Cable without tag").about([c.id]));
         }
         if (!c.length.is_finite() || c.length <= 0.0)
-            && prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m")
+            && openecraft_core::parts::find_part(prj, None, &c.part).is_some_and(|p| p.quantity_unit == "m")
         {
             v.push(openecraft_core::issue!(Severity::Warning, None, "{}: cable length is missing; material quantity is unknown", c.tag).about([c.id]).discriminated(""));
         }
@@ -1168,7 +1167,7 @@ fn clamp_at(prj: &Project, end: PinRef) -> Option<(String, openecraft_parts::Con
             let side = terminal_side(&def, end.pin).to_string();
             let part = openecraft_core::strips::terminal_part(prj, &s.tag, openecraft_core::strips::is_pe_symbol(&s.sym))?;
             let at = format!("{}:{} ({})", s.tag, prj.terminal_key(s), clamp_name(&def, end.pin));
-            (vec![std::borrow::Cow::Borrowed(part)], side, at)
+            (vec![part], side, at)
         }
         _ => {
             let pin = s.pins.get(end.pin).filter(|p| !p.is_empty())?.clone();

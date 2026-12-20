@@ -11,7 +11,7 @@ use openecraft_core::symbols::Func;
 fn terminal_layout_uses_each_functions_explicitly_selected_part() {
     let mut prj=openecraft_core::sample::demo_project();
     let terms=terminals(&prj,"-X1");let term=&terms[0];
-    let mut part=terminal_part(&prj,"-X1",false).unwrap().clone();
+    let mut part=terminal_part(&prj,"-X1",false).unwrap().into_owned();
     part.number="CUSTOM.TERMINAL".into();part.width=12.;prj.parts.push(part);
     prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef {number:"CUSTOM.TERMINAL".into(),count:1, total:false, ..Default::default() });
     prj.pages[term.page].symbols[term.sym].values.insert("function.part_number".into(),"CUSTOM.TERMINAL".into());

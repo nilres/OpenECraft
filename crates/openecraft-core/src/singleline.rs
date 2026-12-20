@@ -39,8 +39,7 @@ const ALSO: [(&str, &str); 4] = [("cb1", "sl_cb"), ("cb2", "sl_cb"), ("cb4", "sl
 fn breaker_symbol(prj: &Project, tag: &str) -> Option<&'static str> {
     use openecraft_parts::FnKind;
     let numbers: Vec<&str> = prj.devices.get(tag).map(|d| d.parts.iter().map(|r| r.number.as_str()).collect()).unwrap_or_default();
-    let generic = openecraft_parts::default_catalog();
-    let parts: Vec<&openecraft_parts::Part> = numbers.into_iter().filter_map(|n| prj.parts.iter().chain(generic.iter()).find(|p| p.number == n)).collect();
+    let parts: Vec<_> = numbers.into_iter().filter_map(|n| crate::parts::find_part(prj, None, n)).collect();
     parts.iter().flat_map(|p| p.functions.iter()).find_map(|f| match f.kind {
         FnKind::Breaker1 => Some("cb1"),
         FnKind::Breaker2 => Some("cb2"),

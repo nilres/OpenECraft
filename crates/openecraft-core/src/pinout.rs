@@ -84,8 +84,8 @@ pub struct Pinout {
     pub pins: Vec<FacePin>,
 }
 
-fn part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+fn part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::find_part(prj, None, number)
 }
 
 fn plug_pins(part: &Part) -> Vec<String> {
@@ -93,8 +93,8 @@ fn plug_pins(part: &Part) -> Vec<String> {
 }
 
 /// Connector parts of a plug, the part with a pin layout and the most pins first.
-fn connector_parts<'a>(prj: &'a Project, plug: &str) -> Vec<&'a Part> {
-    let mut v: Vec<&Part> = prj.devices.get(plug).map(|d| d.parts.iter().filter_map(|r| part(prj, &r.number)).filter(|p| !plug_pins(p).is_empty()).collect()).unwrap_or_default();
+fn connector_parts<'a>(prj: &'a Project, plug: &str) -> Vec<std::borrow::Cow<'a, Part>> {
+    let mut v: Vec<std::borrow::Cow<Part>> = prj.devices.get(plug).map(|d| d.parts.iter().filter_map(|r| part(prj, &r.number)).filter(|p| !plug_pins(p).is_empty()).collect()).unwrap_or_default();
     v.sort_by_key(|p| (PinLayout::of_part(p).is_none(), std::cmp::Reverse(plug_pins(p).len())));
     v
 }
@@ -119,12 +119,12 @@ fn side_points(pins: &[Pin], side: Side) -> Vec<(&Pin, usize)> {
 
 /// Ribbon cable: a flat cable with a `Pitch` (grey, core 1 marked red).
 pub fn is_ribbon(prj: &Project, cable: &Cable) -> bool {
-    is_flat(prj, cable) && part(prj, &cable.part).and_then(|p| p.tech_value("Pitch")).is_some()
+    is_flat(prj, cable) && part(prj, &cable.part).is_some_and(|p| p.tech_value("Pitch").is_some())
 }
 
 /// Flat cable: `Cable form: Flat` in the technical data of the cable's part.
 pub fn is_flat(prj: &Project, cable: &Cable) -> bool {
-    part(prj, &cable.part).and_then(|p| p.tech_value("Cable form")).is_some_and(|f| f.eq_ignore_ascii_case("flat"))
+    part(prj, &cable.part).is_some_and(|p| p.tech_value("Cable form").is_some_and(|f| f.eq_ignore_ascii_case("flat")))
 }
 
 /// IDC connector: a part of the plug has `Termination: IDC`.

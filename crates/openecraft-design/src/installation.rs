@@ -292,26 +292,36 @@ pub fn items(prj: &Project, poses: &[SitePose]) -> Vec<Placed> {
 }
 
 /// The parts of the bundled manufacturer catalogs that are parts of the installation
-/// (read once).
+/// (read once), as they are stored: a variant is one when it is one with the fields of its base.
 pub fn bundled_parts() -> &'static [Part] {
     static PARTS: std::sync::OnceLock<Vec<Part>> = std::sync::OnceLock::new();
-    PARTS.get_or_init(|| crate::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).filter(|p| kind_of(p).is_some()).collect())
+    PARTS.get_or_init(|| {
+        let all: Vec<Part> = crate::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
+        let find = |n: &str| all.iter().find(|p| p.number == n);
+        all.iter().filter(|p| kind_of(&crate::parts::variant::resolve(p, &find)).is_some()).cloned().collect()
+    })
 }
 
-/// Part `number` of the project, the generic catalog or a bundled manufacturer catalog.
+fn bundled_part(number: &str) -> Option<&'static Part> {
+    bundled_parts().iter().find(|p| p.number == number)
+}
+
+/// Part `number` of the project, the generic catalog or a bundled manufacturer catalog, a
+/// variant resolved along its bases in all three (roadmap 2.22).
 pub fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
-    panel::part_by_number(prj, number).or_else(|| bundled_parts().iter().find(|p| p.number == number).map(std::borrow::Cow::Borrowed))
+    let find = |n: &str| crate::parts::stored_part(prj, None, n).or_else(|| bundled_part(n));
+    find(number).map(|p| crate::parts::variant::resolve(p, &find))
 }
 
 /// Part `number` of the project or the generic catalog, or of a bundled manufacturer
-/// catalog, which then goes into the project.
+/// catalog, which then goes into the project: a variant as it is stored, with the bases
+/// it takes from a bundled catalog.
 pub fn take_part(prj: &mut Project, number: &str) -> Option<Part> {
-    if let Some(p) = panel::part_by_number(prj, number) {
-        return Some(p.into_owned());
+    let generic = !prj.parts.iter().any(|p| p.number == number) && crate::parts::catalog().iter().any(|p| p.number == number);
+    if !generic {
+        crate::parts::copy_with_bases(prj, number, &|n| bundled_part(n).cloned());
     }
-    let p = bundled_parts().iter().find(|p| p.number == number)?.clone();
-    prj.parts.push(p.clone());
-    Some(p)
+    find_part(prj, number).map(std::borrow::Cow::into_owned)
 }
 
 /// Puts a socket outlet, switch or light (part `part`) into room `ri` at point `at` of

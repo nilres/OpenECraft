@@ -553,7 +553,8 @@ fn bool_arg(a: &Args, name: &str) -> Option<bool> {
 }
 
 pub(super) fn item_json(prj: &Project, it: &PanelItem) -> Value {
-    let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
+    let part = openecraft_core::parts::find_part(prj, None, &it.part);
+    let part = part.as_deref();
     json!({
         "id": it.id,
         "kind": if it.kind==panel::ItemKind::MountingPlate {"mounting_plate".into()} else {format!("{:?}", it.kind).to_lowercase()},

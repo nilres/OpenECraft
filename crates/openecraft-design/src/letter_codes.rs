@@ -594,7 +594,7 @@ fn classify(prj: &Project, only: Option<&str>) -> BTreeMap<String, Classified> {
         if let Some(class) = device_class(prj, tag) {
             out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Device });
         } else if !out.contains_key(tag) {
-            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::lookup(prj, None, &r.number).and_then(class_of_part)) {
+            if let Some(class) = d.parts.iter().find_map(|r| crate::parts::project_part(prj, &r.number).and_then(|p| class_of_part(&p))) {
                 out.insert(tag.clone(), Classified { class: class.to_string(), target, source: Source::Part });
             }
         }
