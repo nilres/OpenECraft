@@ -200,7 +200,7 @@ fn plugin_programs_that_hang_are_stopped() {
     let start = Instant::now();
     let err = transport(&json!({ "method": "describe" })).unwrap_err();
     assert!(err.contains("did not answer"), "{err}");
-    assert!(start.elapsed() < Duration::from_secs(20));
+    assert!(start.elapsed() < openecraft_base::timing::limit(Duration::from_secs(20)));
 }
 
 #[test]
