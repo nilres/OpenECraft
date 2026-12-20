@@ -40,8 +40,11 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   aux contacts de l'appareil ; la vérification `accessories` signale un accessoire sur un
   appareil sans article auquel il convient ; l'implantation d'armoire et la vue 3D le
   dessinent à sa place avec ses propres bornes, et l'appareil devient plus large ou plus
-  profond. Ligne de commande / MCP :
-  `list_accessories`, `add_accessory` ; serveur d'articles :
+  profond. Un accessoire sans lequel l'article ne fonctionne pas est marqué *Requis* :
+  choisir l'article pour un appareil l'ajoute, sauf si le réglage
+  `project.skip_required_accessories` est activé, et la vérification
+  `required_accessories` signale un appareil qui en manque. Ligne de commande / MCP :
+  `list_accessories`, `add_accessory`, `add_accessories` ; serveur d'articles :
   `GET /parts/{number}/accessories` ;
   colonnes CSV `Accessory`, `Accessory mounting`, `Fits` ; références BMEcat des types
   `accessories` et `base_product` ; XML EPLAN `P_ARTICLE_ISACCESSORY`.
@@ -138,6 +141,13 @@ pièce.
 - Boîte de dialogue **Sélection d'article** avec *sélection d'appareil* (seulement les
   articles qui fournissent la fonction principale de l'appareil) ; plusieurs articles par
   appareil avec quantité (contacteur + bloc auxiliaire).
+- **Remplacer un article :** *Sélection d'article…* dans le menu contextuel d'un appareil
+  remplace son article principal, *Remplacer l'article…* à côté d'un article dans
+  l'onglet Articles des propriétés cet article ; une liste dans la boîte de dialogue
+  passe du remplacement à l'ajout. Le nouvel article garde la place, la quantité et les
+  fonctions liées à l'ancien ; les désignations des points de connexion restent
+  (« Appliquer les désignations » prend celles du nouvel article). En ligne de commande /
+  MCP : `replace_part`.
 - Les modèles de fonction pilotent les **contacts de réserve** dans l'image de contacts,
   « Appliquer les désignations » (numéros des points de connexion issus de l'article) et
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,

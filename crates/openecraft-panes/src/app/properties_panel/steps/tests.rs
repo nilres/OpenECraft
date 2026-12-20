@@ -168,13 +168,19 @@ fn contacts_are_renumbered_in_one_step() {
 fn parts_and_designations_are_steps_of_their_device() {
     let mut prj = openecraft_core::sample::demo_project();
     let part = prj.parts.first().map(|p| p.number.clone()).unwrap_or_else(|| "P1".into());
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: part.clone(), count: 1, total: false }, PartRef { number: "X2".into(), count: 2, total: false }];
+    prj.parts.push(openecraft_core::parts::Part { number: "X2".into(), accessories: vec!["X2.AUX".into()], ..Default::default() });
+    prj.parts.push(openecraft_core::parts::Part { number: "X2.AUX".into(), accessory: true, fits: vec!["X2".into()], ..Default::default() });
+    let row = |number: &str, id: u64| PartRef { number: number.into(), id, ..Default::default() };
+    let mut aux = row("X2.AUX", 9_000_092);
+    (aux.role, aux.accessory_of) = (openecraft_core::parts::PartRole::Accessory, 9_000_091);
+    prj.devices.entry("-K1".into()).or_default().parts = vec![row(&part, 9_000_090), row("X2", 9_000_091), aux];
     let mut session = Session::new(prj, None);
-    // A row that is not the one drawn is refused.
-    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K1".into(), index: 1, number: part.clone() }));
-    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K9".into(), index: 0, number: part.clone() }));
-    one_step(&mut session, "remove_device_part", |s| step(s, Step::RemovePart { tag: "-K1".into(), index: 1, number: "X2".into() })).unwrap();
-    assert_eq!(session.prj.devices["-K1"].parts.len(), 1);
+    // A row that is not there any more is refused.
+    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K1".into(), id: 999 }));
+    refused(&mut session, |s| step(s, Step::RemovePart { tag: "-K9".into(), id: 9_000_091 }));
+    // A row goes with its accessory, in one step: the accessory is not put under another part (roadmap 2.22).
+    one_step(&mut session, "remove_device_part", |s| step(s, Step::RemovePart { tag: "-K1".into(), id: 9_000_091 })).unwrap();
+    assert_eq!(session.prj.devices["-K1"].parts.iter().map(|r| r.id).collect::<Vec<_>>(), [9_000_090]);
     // An accessory that fits no part of the device says why and changes nothing.
     refused(&mut session, |s| step(s, Step::AddAccessory { tag: "-K1".into(), number: "NO-SUCH-PART".into() }));
 }
@@ -439,14 +445,14 @@ fn project_with_a_main_part(db: &PartsDb) -> Project {
         .filter(|p| !p.accessory && !p.functions.is_empty())
         .find(|p| {
             let mut trial = prj.clone();
-            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
+            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false, ..Default::default() }];
             parts::apply_designations(&mut trial, Some(db), "-K1") > 0
         })
         .expect("a part that renames the pins of -K1")
         .number
         .clone();
     let mut prj = prj;
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false, ..Default::default() }];
     prj
 }
 
@@ -468,12 +474,12 @@ fn an_accessory_that_fits_the_part_is_added_in_one_step() {
         .filter(|p| !p.accessory)
         .find_map(|p| {
             let mut trial = prj.clone();
-            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false }];
+            trial.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: p.number.clone(), count: 1, total: false, ..Default::default() }];
             parts::accessory_choices(&trial, Some(&db), "-K1").into_iter().next().map(|(a, _)| (p.number.clone(), a.number.clone()))
         })
         .expect("a part of the bundled database with an accessory");
     let mut prj = prj;
-    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false }];
+    prj.devices.entry("-K1".into()).or_default().parts = vec![PartRef { number: main, count: 1, total: false, ..Default::default() }];
     let mut session = Session::new(prj, None);
     one_step(&mut session, "add_device_accessory", |s| properties_step(s, &plugins(), &db, Step::AddAccessory { tag: "-K1".into(), number: number.clone() })).unwrap();
     assert!(session.prj.devices["-K1"].parts.iter().any(|p| p.number == number));

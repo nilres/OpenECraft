@@ -1,0 +1,63 @@
+{
+  "id": "9140fc7c7186b37832fbb429dddd6aca",
+  "name": "COSMO.CVB3N",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "COSMO.CVB3N",
+  "item": {
+    "number": "COSMO.CVB3N",
+    "type_number": "CVB3N",
+    "order_number": "CVB3N",
+    "manufacturer": "COSMO",
+    "supplier": "",
+    "description": "Stainless steel heating circuit manifold Balance for 3 circuits, with flow indicators, without ball valves",
+    "note": "",
+    "top_group": "Fluid",
+    "group": "Fluid power components",
+    "subgroup": "Heating circuit manifold",
+    "identifier": "WP",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Circuits: 3\nMaterial: stainless steel\nMax. operating pressure: 6 bar\nMax. operating temperature: 60 °C\nDimensions: approximate (50 mm outlet spacing), see the manufacturer data",
+    "certificates": "",
+    "datasheet": "",
+    "width": 300,
+    "height": 420,
+    "depth": 90,
+    "weight": 2.2,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "FluidComponent",
+        "pins": "F R",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F1 R1",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F2 R2",
+        "description": ""
+      },
+      {
+        "kind": "FluidComponent",
+        "pins": "F3 R3",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

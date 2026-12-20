@@ -18,7 +18,7 @@ use openecraft_core::geom::R;
 #[test]
 fn explicitly_bound_markers_follow_current_cable_material_without_cached_part_selection() {
     let mut prj=Project::default();
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     prj.cables.push(Cable {tag:"-Shared".into(),part:"CABLE".into(),..Default::default()});
     let mut marker=SymbolInst {tag:"Custom caption".into(),values:BTreeMap::from([
         ("function.cable".into(),"-Shared".into()),("function.part_number".into(),"OLD CACHE".into())]),..Default::default()};
@@ -35,7 +35,7 @@ fn explicitly_bound_markers_follow_current_cable_material_without_cached_part_se
 #[test]
 fn explicit_function_articles_resolve_shared_device_and_cable_tags_without_bom_duplicates() {
     let mut prj=Project::default();
-    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false}],..Default::default()});
+    prj.devices.insert("-Shared".into(),DeviceData {parts:vec![PartRef {number:"MOTOR".into(),count:1,total:false, ..Default::default()}],..Default::default()});
     prj.cables.push(Cable {tag:"-Shared".into(),part:"CABLE".into(),..Default::default()});
     let mut symbol=SymbolInst {tag:"-Shared".into(),..Default::default()};
     assert_eq!(symbol.selected_part_number(&prj),Some("MOTOR"));

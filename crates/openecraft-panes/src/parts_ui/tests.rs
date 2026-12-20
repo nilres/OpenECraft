@@ -66,6 +66,23 @@ fn part_selection_keeps_its_size() {
 }
 
 #[test]
+fn the_part_selection_keeps_the_part_it_replaces_until_it_closes() {
+    let (prj, db) = (demo_project(), PartsDb { parts: parts::default_catalog() });
+    let old = prj.devices["-K1"].parts[0].number.clone();
+    let mut parts_ui = PartsUi::default();
+    parts_ui.replace_for("-K1", &old);
+    let ctx = egui::Context::default();
+    for _ in 0..3 {
+        let chosen = ctx.run_ui(egui::RawInput::default(), |ui| assert!(parts_ui.selector(&ui.ctx().clone(), &db, &prj).is_none()));
+        chosen.drop_without_applying_deltas();
+    }
+    assert_eq!(parts_ui.replacing(), Some(old.as_str()));
+    // Opened to add a part, it replaces none.
+    parts_ui.select_for("-K1");
+    assert!(parts_ui.selector_open() && parts_ui.replacing().is_none());
+}
+
+#[test]
 fn project_parts_wait_for_a_project() {
     let ctx = egui::Context::default();
     let mut prj = demo_project();

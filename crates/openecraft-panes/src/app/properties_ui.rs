@@ -298,6 +298,10 @@ pub fn draft_definition(draft: Draft) -> Result<PropDef, String> {
     let Draft { mut def, choices, bounds } = draft;
     def.choices = choices.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect();
     def.bounds = properties::parse_bounds(&bounds)?;
+    // A default typed as a bare number is in the unit of the definition, as in the value fields (#1211).
+    if def.ty == DataType::Quantity {
+        def.default = def.entry_text(&def.default, &def.unit);
+    }
     if def.kinds == [def.class] {
         def.kinds.clear();
     }
@@ -589,7 +593,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
         });
         return;
     }
-    let schemes: Vec<(String, String)> = props::all_schemes(prj).map(|s| (s.name.clone(), s.title())).collect();
+    let schemes = props::choices(prj);
     let pdefs: Vec<(String, Option<PropDef>)> = d.defaults.keys().map(|k| (k.clone(), properties::valid_key(prj, k).cloned())).collect();
     let classes = [ObjectClass::Device, ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint];
     let symbol_name = prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or("");
@@ -653,7 +657,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                 ui.end_row();
             }
             ui.label(tr("Placement scheme"));
-            let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
+            let shown = props::id_of(prj, &def.scheme).and_then(|id| schemes.iter().find(|s| s.0 == id)).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
             egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {
                 ui.selectable_value(&mut def.scheme, String::new(), tr("(none)"));
                 for (name, title) in &schemes {
@@ -716,10 +720,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
 // ---------------------------------------------------------------------- schemes
 
 pub fn schemes_tab(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi, out: &mut Out, commands: bool) {
-    let mut users: std::collections::BTreeMap<String, usize> = Default::default();
-    for s in prj.pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.scheme.is_empty()) {
-        *users.entry(s.scheme.clone()).or_default() += 1;
-    }
+    let users = prj.scheme_usage();
     egui::Panel::left("scheme_list_panel").resizable(true).default_size(240.0).size_range(160.0..=420.0).show(ui, |ui| {
         card(ui, |ui| {
             row_from_right(ui, |ui| {
@@ -970,10 +971,13 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
     ui.label(&name).on_hover_text(&hover);
     let origin = properties::origin(prj, obj, k);
-    // A block property whose format gives the value: shown, with why it failed if it did.
-    if d.read_only || d.class == ObjectClass::Part || !d.editable() {
+    // A block property whose format gives the value: shown, with why it failed if it did. So is
+    // a property its definition allows no value of its own for; one kept from before is marked.
+    let no_own = !d.field && !d.setting && !d.allows(OverrideLevel::Object);
+    if d.read_only || d.class == ObjectClass::Part || !d.editable() || no_own {
         let v = properties::display(prj, obj, k);
         let failure = if d.format.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
+        let kept = properties::unapplied(prj, obj, k);
         ui.horizontal(|ui| {
             ui.set_min_width(VALUE_WIDTH);
             if v.is_empty() {
@@ -982,6 +986,12 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
                 let shown = ui.add(egui::Label::new(v).truncate());
                 if let Some(message) = failure {
                     shown.on_hover_text(message);
+                }
+            }
+            if let Some(kept) = &kept {
+                ui.label(RichText::new("!").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("A value of its own ({}) is kept but does not apply: the definition allows no value per object", d.format(kept)));
+                if !d.read_only && d.protection.is_none() && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
+                    edits.push(GridEdit::Set(k.to_string(), String::new()));
                 }
             }
         });
@@ -1408,3 +1418,6 @@ fn through_label(ui: &mut egui::Ui, d: &FunctionDef) {
         }
     });
 }
+
+#[cfg(test)]
+mod tests;

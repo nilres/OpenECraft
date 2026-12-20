@@ -30,6 +30,11 @@ deren
 Makro sich in der Bibliothek geändert hat, ein auf der Seite bearbeiteter Kasten wird in
 die
 Bibliothek zurückgespeichert (Befehl `list_macro_boxes`, Werkzeug `update_macro_boxes`).
+Die Schaltfläche neben einem geänderten Kasten aktualisiert jede Platzierung nur dieses
+Makros; der Befehl `update_macro` (Makro- oder Bibliotheks-JSON, `name`) und
+`update_macro_boxes` mit `name` tun dasselbe als ein Rückgängig-Schritt und antworten mit
+den geänderten Seiten (`pages`). Jede Platzierung behält ihre Betriebsmittelkennzeichen und
+Platzhalterwerte.
 
 **Kommandozeile und MCP**: `save_macro` speichert Elemente einer Seite (`ids`) oder die
 ganze Seite als Makro oder weitere Variante (`variant`) eines Makros in einer

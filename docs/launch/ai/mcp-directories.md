@@ -1,6 +1,7 @@
 # Listing the MCP server in directories
 
-DRAFT – nothing has been submitted. Formats and rules were checked on 2026-11-18
+The official MCP Registry is entered by the release; the other directories below are
+not submitted yet. Formats and rules were checked on 2026-11-18
 against the repositories and pages linked below; check them again before you submit.
 
 The MCP server is a native program, `openecraft-cli mcp`. Directories built for npm and
@@ -13,7 +14,7 @@ one of three ways:
 
 | Where | What it needs from us | Status today | Effort |
 | --- | --- | --- | --- |
-| [Official MCP Registry](https://registry.modelcontextprotocol.io) | `server.json`, published with `mcp-publisher` | In "preview"; feeds VS Code, GitHub, PulseMCP and others | Metadata only: 15 min. With packages: a release step |
+| [Official MCP Registry](https://registry.modelcontextprotocol.io) | `server.json`, published by `mcp-registry.yml` | In "preview"; feeds VS Code, GitHub, PulseMCP and others | None: every release |
 | [Glama](https://glama.ai/mcp/servers) | The repo is added there; a Dockerfile in its build settings; `glama.json` to claim it | Open | 30 min plus a build that must pass |
 | [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers) | One README line in a PR; in practice a Glama score badge | Open, very active | 15 min after Glama |
 | [mcp.so](https://mcp.so/submit) | Web form: repository URL, name | Open (free review slow; $39 fast track) | 5 min |
@@ -24,16 +25,15 @@ one of three ways:
 | Claude Desktop directory | Only as part of a Claude plugin; the directory no longer takes MCPB submissions | – | Skip for now; MCPB still installs by double-click |
 | [cursor.directory](https://cursor.directory) | Not verified: the site refused automated requests | – | Check by hand |
 
-Drafts in this folder:
+The files are in [`installer/mcp/`](../../../installer/mcp/):
 
-- [`registry/server.json`](registry/server.json): the official registry entry for now,
-  metadata only
-- [`registry/server.packages.json`](registry/server.packages.json): the entry once there
-  are MCPB bundles and an image
-- [`mcpb/manifest.json`](mcpb/manifest.json): the manifest of the MCPB bundles
-- [`registry/Dockerfile.mcp`](registry/Dockerfile.mcp): the image, for Glama, the
-  registry and Docker
-- [`registry/glama.json`](registry/glama.json): goes into the repository root
+- [`server.json`](../../../installer/mcp/server.json): the official registry entry; the
+  release fills in the version and the bundles ([releasing.md](../../releasing.md#mcp-registry))
+- [`manifest.json`](../../../installer/mcp/manifest.json): the manifest of the MCPB bundles
+  that `build.py` packs
+- [`Dockerfile`](../../../installer/mcp/Dockerfile): the image, for Glama, the
+  registry and Docker (draft, not built by CI)
+- [`glama.json`](../../../installer/mcp/glama.json): goes into the repository root
 
 ## Official MCP Registry
 
@@ -53,30 +53,19 @@ The GitHub name is enough. A name cannot be changed later, so choose once.
 - Each package needs `registryType`, `identifier` and `transport`.
 - `version` must be new on every publish: use the release version.
 
-### Now: metadata only
+### Publishing
 
-[`registry/server.json`](registry/server.json) has no `packages`. Its `websiteUrl`
-points to the setup instructions. The registry documentation shows this form for
-"MCP server embedded in a Desktop app", which is our case: the server ships inside the
-OpenECraft packages. Clients cannot install from such an entry; it makes the server
-findable. If `publish` refuses the entry, go straight to the packages below.
+Done by the release: `installer/mcp/build.py server-json` writes `mcp-server.json` (the
+entry of [`server.json`](../../../installer/mcp/server.json) with the version and, per
+MCPB bundle, its address and SHA-256), and publishing the release starts
+`.github/workflows/mcp-registry.yml`, which enters it with `mcp-publisher` and the
+workflow's GitHub token ([releasing.md](../../releasing.md#mcp-registry)). Nothing to
+publish by hand.
 
-```bash
-# mcp-publisher: brew install mcp-publisher, or the archive of your system from
-# https://github.com/modelcontextprotocol/registry/releases/latest (mcp-publisher_<os>_<arch>.tar.gz)
-mcp-publisher login github                     # device flow, sign in as nilres
-mcp-publisher validate docs/launch/ai/registry/server.json
-mcp-publisher publish docs/launch/ai/registry/server.json
-curl "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.nilres/openecraft"
-```
+### Packages
 
-Before you publish, check that the `websiteUrl` resolves on `master`, which is the case
-once this folder is merged.
-
-### Later: MCPB bundles and an image
-
-[`registry/server.packages.json`](registry/server.packages.json) adds three `mcpb`
-packages (Windows x64, macOS universal, Linux x64) and one `oci` package.
+The release enters three `mcpb` packages (Windows x64, macOS universal, Linux x64). An
+`oci` package needs the image below first.
 
 - **MCPB**
   - The `identifier` must be a GitHub release download URL that contains "mcp".
@@ -84,36 +73,52 @@ packages (Windows x64, macOS universal, Linux x64) and one `oci` package.
   - The schema has no field for the operating system of a package. How a client picks
     among three bundles is not documented; that is the open question of this format.
     The file names say the system.
-- **OCI**
+- **OCI** (not live: no image is built or pushed yet, so `server.json` has no `oci` package)
   - The image must carry the label `io.modelcontextprotocol.server.name=io.github.nilres/openecraft`
-    (in `Dockerfile.mcp`).
-  - It runs the server in a container. The `--mount` runtime argument binds the
-    projects folder to `/projects`, the only folder the server may use there.
+    (in [`Dockerfile`](../../../installer/mcp/Dockerfile)).
+  - It runs the server in a container. Its package needs a `--mount` runtime argument
+    that binds the projects folder to `/projects`, the only folder the server may use
+    there. The entry to add to `packages` of `server.json` once the image exists:
+
+    ```json
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/nilres/openecraft-mcp:<version>",
+      "transport": { "type": "stdio" },
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--mount",
+          "description": "The folder of your projects, mounted at /projects in the container",
+          "value": "type=bind,src={projects},dst=/projects",
+          "isRequired": true,
+          "variables": {
+            "projects": {
+              "description": "Folder of the OpenECraft projects on this computer",
+              "format": "filepath",
+              "isRequired": true
+            }
+          }
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "OPENECRAFT_MCP_TOOLS",
+          "description": "The tools the server offers: empty (core listed, the others through find_tools), core, * (all) or names separated by commas such as panel*,parts_*",
+          "isRequired": false
+        }
+      ]
+    }
+    ```
 - **cargo** (crates.io, also supported by the registry) would need every crate of the
   workspace published to crates.io, plus `mcp-name: io.github.nilres/openecraft` as
   visible text in the crate README. That is not worth it for this.
 
-#### Building the MCPB bundles (a step for `release.yml`)
+#### The MCPB bundles
 
-One bundle per system keeps them small. A bundle with all three programs would be over
-150 MB.
-
-1. For each of `windows-x64` (`openecraft-cli.exe`), `macos` (universal binary from
-   `installer/macos/build.sh`, signed) and `linux-x64`, build a folder `stage/`:
-
-   ```text
-   stage/manifest.json      ← mcpb/manifest.json: "version" set, "compatibility.platforms" only this system
-   stage/icon.png           ← assets/icon.png
-   stage/server/openecraft-cli[.exe]
-   stage/LICENSE-MIT, stage/LICENSE-APACHE, stage/THIRD-PARTY-LICENSES.html
-   ```
-
-2. `npx -y @anthropic-ai/mcpb validate stage/manifest.json`
-3. `npx -y @anthropic-ai/mcpb pack stage openecraft-mcp-<version>-<system>.mcpb`
-4. Attach it to the release, and add its `sha256sum` to `SHA256SUMS` and to
-   `server.packages.json`.
-5. `mcp-publisher publish docs/launch/ai/registry/server.packages.json`. In CI, use
-   `mcp-publisher login github-oidc` with `permissions: id-token: write`.
+`installer/mcp/build.py bundle` packs one bundle per system (one with all three programs
+would be over 150 MB); CI builds them and the release attaches them
+([releasing.md](../../releasing.md#mcp-registry)).
 
 The manifest asks the user for a **projects folder**. It becomes `OPENECRAFT_MCP_ROOT`,
 because Claude Desktop starts the server in a folder of its own; relative paths are
@@ -130,8 +135,8 @@ users keep the JSON configuration.
 #### The image
 
 ```bash
-docker build -f docs/launch/ai/registry/Dockerfile.mcp -t ghcr.io/nilres/openecraft-mcp:0.1.3 .
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker run -i --rm ghcr.io/nilres/openecraft-mcp:0.1.3 | head -c 300
+docker build -f installer/mcp/Dockerfile -t ghcr.io/nilres/openecraft-mcp:<version> .
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' | docker run -i --rm ghcr.io/nilres/openecraft-mcp:<version> | head -c 300
 ```
 
 For CI, add a target `mcp-server` to `installer/docker/Dockerfile` and a workflow like
@@ -146,12 +151,12 @@ practically requires its badge.
    `https://github.com/nilres/OpenECraft`. The fields of the form were not visible
    without an account.
 2. In the server's build settings on Glama, give it the Dockerfile:
-   `docs/launch/ai/registry/Dockerfile.mcp`, or the `mcp-server` target once it exists.
+   `installer/mcp/Dockerfile`, or the `mcp-server` target once it exists.
    The check builds the image, starts the server and lists its tools. The build compiles
    the workspace, which takes several minutes.
-3. Commit [`registry/glama.json`](registry/glama.json) as `glama.json` in the
-   repository root, then run *Claim* on the Glama page. This is the only file outside
-   `docs/` in these steps; it lists `nilres` as maintainer.
+3. Copy [`installer/mcp/glama.json`](../../../installer/mcp/glama.json) to the
+   repository root, then run *Claim* on the Glama page. It lists `nilres` as
+   maintainer.
 4. When the checks pass, the badge is
    `https://glama.ai/mcp/servers/nilres/OpenECraft/badges/score.svg`.
 
@@ -246,26 +251,20 @@ otherwise the user edits the command afterwards.
 
 In this order:
 
-1. **Merge this folder** (`docs/launch/ai/`) to `master`, so that the links in
-   `server.json` and the posts resolve.
-2. **Official registry, metadata only:** install `mcp-publisher`, `mcp-publisher login
-   github` as `nilres`, then `validate` and `publish` with `registry/server.json`. This
-   needs the GitHub account.
-3. **Glama:**
+1. **Official registry:** nothing by hand; publishing a release enters it
+   ([releasing.md](../../releasing.md#mcp-registry)).
+2. **Glama:**
    - *Add Server* with the repository and give it the Dockerfile.
    - Commit `glama.json` to the repository root and claim the listing.
    - Wait for the checks to pass.
    - This needs a Glama account (GitHub login).
-4. **awesome-mcp-servers:** fork, add the line above under Industrial & IoT, open the PR
+3. **awesome-mcp-servers:** fork, add the line above under Industrial & IoT, open the PR
    from your account.
-5. **mcp.so and mcpservers.org:** fill in the forms. They need your email; the paid
+4. **mcp.so and mcpservers.org:** fill in the forms. They need your email; the paid
    fast track is optional.
-6. **Next release:**
-   - Build the MCPB bundles and the image; push the image to ghcr.io (CI already has the
-     rights for the other images).
-   - Fill in the hashes and publish `registry/server.packages.json` with the new
-     version.
-   - Make sure the Windows and macOS binaries in the bundles are signed, or Gatekeeper
-     and SmartScreen will get in the way.
-7. **Later, optional:** the Docker MCP catalog PR, and a Claude plugin that wraps the
+5. **The image:** build it from `installer/mcp/Dockerfile` (or the `mcp-server` target
+   once it exists), push it to ghcr.io and add an `oci` package to `server.json`. Make
+   sure the Windows and macOS binaries in the bundles are signed, or Gatekeeper and
+   SmartScreen will get in the way.
+6. **Later, optional:** the Docker MCP catalog PR, and a Claude plugin that wraps the
    MCPB, if the Claude directory is wanted.

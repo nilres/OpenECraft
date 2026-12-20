@@ -53,7 +53,7 @@ impl App {
             Some(Action::Import) => self.io.open(ctx, Purpose::PropertyLibrary),
             Some(Action::Export) => {
                 // The values set for this project stay with it, out of the shared file.
-                let json = self.session.prj.property_db.for_export().to_json();
+                let json = openecraft_core::props::library_for_export(&self.session.prj).to_json();
                 self.export(ctx, "properties.json".into(), (tr("OpenECraft property library"), "json"), json);
             }
             Some(Action::EditFormat(key)) => self.open_format(&key),

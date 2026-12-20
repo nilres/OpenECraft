@@ -146,7 +146,7 @@ fn accessories_are_in_the_bill_of_materials() {
     // Switched off: none, and nothing counted twice when listed by hand.
     let mut manual = prj.clone();
     manual.strips.entry("-X1".into()).or_default().manual_accessories = true;
-    manual.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "GEN.TB-END".into(), count: 1, total:false });
+    manual.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "GEN.TB-END".into(), count: 1, total:false, ..Default::default() });
     let an = openecraft_analysis::checked_analysis(&manual);
     let qty = |part: &str| an.report(&manual, ReportKind::BillOfMaterials).unwrap().rows.iter().find(|r| r[3] == part).map(|r| r[1].clone()).unwrap_or_default();
     assert_eq!((qty("GEN.EB-35").as_str(), qty("GEN.TB-END").as_str()), ("", "1"));
@@ -159,7 +159,7 @@ fn an_end_bracket_in_the_strips_parts_list_replaces_the_one_of_the_tech_data() {
     own.number = "OWN.EB".into();
     own.width = 8.0;
     prj.parts.push(own);
-    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "OWN.EB".into(), count: 1, total: false });
+    prj.devices.get_mut("-X1").unwrap().parts.push(openecraft_core::parts::PartRef { number: "OWN.EB".into(), count: 1, total: false, ..Default::default() });
     let layout = strip_layout(&prj, "-X1");
     let brackets: Vec<_> = layout.iter().filter(|e| e.kind == ElementKind::EndBracket).map(|e| (e.part.as_str(), e.width)).collect();
     assert_eq!(brackets, [("OWN.EB", 8.0), ("OWN.EB", 8.0)]);

@@ -11,7 +11,7 @@ const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_o
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
-    /// the devices and the levels of the structure identifiers.
+    /// the devices, the levels of the structure identifiers and the pre-planning.
     pub fn object_ids(&self) -> Vec<u64> {
         let mut ids = Vec::new();
         for pg in &self.pages {
@@ -39,13 +39,16 @@ impl Project {
         }
         ids.extend(self.layout.site_links.iter().map(|l| l.id));
         ids.extend(self.cables.iter().map(|c| c.id));
+        ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
         let f = &self.field;
         ids.extend(f.nodes.iter().map(|x| x.id).chain(f.segments.iter().map(|x| x.id)).chain(f.outlines.iter().map(|x| x.id)));
         ids.extend(f.bonds.iter().map(|x| x.id).chain(f.accessories.iter().map(|x| x.id)));
         ids.extend(self.model_options.ids());
         ids.extend(self.names.values());
+        ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
+        ids.extend(self.preplanning.ids());
         ids
     }
 
@@ -103,6 +106,7 @@ impl Project {
             && tags.iter().all(|t| self.names.contains_key(*t))
             && !self.has_dead_rows()
             && self.structure_ids_current()
+            && crate::model::part_refs::settled(self.devices.values())
     }
 
     /// Whether property rows of objects that are gone are left (see [`Project::sync_device_ids`]).
@@ -136,6 +140,7 @@ impl Project {
         }
         self.adopt_device_ids();
         self.bind_devices();
+        self.settle_part_refs();
         // The values of an object that is gone go with it; those of a removed definition
         // or of a property this version does not know stay, hidden.
         if self.has_dead_rows() {
@@ -143,6 +148,21 @@ impl Project {
             let known: BTreeSet<_> = self.property_rows.props().into_iter().filter(|p| crate::schema::Schema::of(self).by_id(*p).is_some()).collect();
             self.property_rows.retain_objects(|id| live.contains(&id), |p| known.contains(&p));
         }
+    }
+
+    /// Gives the part references without an id, or with one another row has, an id and a role
+    /// ([`crate::model::part_refs::settle`], roadmap 2.22).
+    pub fn settle_part_refs(&mut self) {
+        if crate::model::part_refs::settled(self.devices.values()) {
+            return;
+        }
+        let mut devices = std::mem::take(&mut self.devices);
+        let parts = std::mem::take(&mut self.parts);
+        // The parts of the project: an assigned part is copied into it (`parts::ensure_in_project`).
+        let find = |n: &str| parts.iter().find(|p| p.number == n);
+        crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
+        self.parts = parts;
+        self.devices = devices;
     }
 
     /// The kinds of [`Project::library_keys`] that are one item, keyed `project`: their ID is

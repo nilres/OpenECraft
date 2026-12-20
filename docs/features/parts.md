@@ -32,8 +32,11 @@ in the app storage (desktop) / local storage (browser).
   its parts (*Add accessory*) and shows the part each one sits on; its functions add to
   the device's contacts; the check `accessories` reports an accessory on a device
   without a part it fits; the panel layout and the 3D view draw it at its place with
-  its own terminals, and the device gets wider or deeper. Command line / MCP:
-  `list_accessories`, `add_accessory`; parts server: `GET /parts/{number}/accessories`;
+  its own terminals, and the device gets wider or deeper. An accessory the part does
+  not work without is marked *Required*: selecting the part for a device adds it, unless
+  the setting `project.skip_required_accessories` is on, and the check
+  `required_accessories` reports a device that lacks it. Command line / MCP:
+  `list_accessories`, `add_accessory`, `add_accessories`; parts server: `GET /parts/{number}/accessories`;
   CSV columns `Accessory`, `Accessory mounting`, `Fits`; BMEcat references of the kinds
   `accessories` and `base_product`; EPLAN XML `P_ARTICLE_ISACCESSORY`.
 - **Links** to the manufacturer's pages and files (tab *Links*): the datasheet and a
@@ -118,6 +121,12 @@ other imported ones take the colour the 3D view gives the device. Floor-standing
   project ← database, transfer project → database, remove unused project parts.
 - **Part selection** dialog with *device selection* (only parts providing the device's
   main function); several parts per device with quantity (contactor + aux block).
+- **Replacing a part:** *Part selection…* in the context menu of a device replaces its
+  main part, *Replace part…* beside a part in the Parts tab of the properties that part;
+  a list in the dialog switches between replacing a part and adding one. The new part
+  keeps the place, the quantity and the functions bound to the old one; the connection
+  point designations stay (*Apply designations* takes those of the new part). On the
+  command line / MCP: `replace_part`.
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).

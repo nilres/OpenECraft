@@ -106,6 +106,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("name", Kind::Str, tr_const!("Bus system name, e.g. PN/IE_1")),
             optional("kind", Kind::Str, tr_const!("profinet, ethercat, ethernet_ip, profibus_dp, modbus_tcp or canopen")),
             optional("subnet", Kind::Str, tr_const!("First address of the subnet, e.g. 192.168.0.0")),
+            optional("new_name", Kind::Str, tr_const!("Renames the bus system")),
             optional("remove", Kind::Bool, tr_const!("Removes the bus system with its connections")),
         ],
         run: set_bus_system,
@@ -187,7 +188,7 @@ pub fn hardware_json(prj: &Project) -> Value {
                 "tag": st.tag,
                 "device": plc_hw::station_description(prj, st).map(|d| d.id),
                 "scheme": st.scheme.key(),
-                "network": st.network,
+                "network": if st.network_name.is_empty() { prj.plc.bus_name(st.bus) } else { &st.network_name },
                 "address": st.address,
                 "device_number": st.device_number,
                 "controller": st.controller,
@@ -202,7 +203,7 @@ pub fn hardware_json(prj: &Project) -> Value {
         "stations": stations,
         "unassigned_cards": unassigned,
         "bus_systems": hw.networks.iter().map(|n| json!({ "name": n.name, "kind": n.kind.key(), "subnet": n.subnet })).collect::<Vec<_>>(),
-        "connections": hw.connections.iter().map(|c| json!({ "network": c.network, "a": c.a.to_string(), "b": c.b.to_string(), "cable": c.cable })).collect::<Vec<_>>(),
+        "connections": hw.connections.iter().map(|c| json!({ "network": if c.network_name.is_empty() { hw.bus_name(c.bus) } else { &c.network_name }, "a": c.a.to_string(), "b": c.b.to_string(), "cable": c.cable })).collect::<Vec<_>>(),
         "bus_cables": prj.cables.iter().filter(|c| c.bus.is_some() || !plc_hw::cable_links(prj, &c.tag).is_empty()).map(|c| json!({
             "cable": c.tag,
             "type": c.cable_type,
@@ -270,6 +271,11 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No device description {}", d)));
             }
         }
+        let bus = match a.str("network") {
+            Some(n) if n.trim().is_empty() => Some(0),
+            Some(n) => Some(prj.plc.network(n).or_else(|| prj.plc.network(n.trim())).map(|n| n.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No bus system {}", n)))?),
+            None => None,
+        };
         let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
         if let Some(new) = new_name.filter(|n| prj.plc.station(n).is_some()) {
             return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Station {} exists already", new)));
@@ -283,10 +289,13 @@ fn set_station(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             let st = &mut prj.plc.stations[i];
             st.kind = kind.unwrap_or(st.kind);
             st.scheme = scheme.unwrap_or(st.scheme);
+            if let Some(bus) = bus {
+                st.bus = bus;
+                st.network_name.clear();
+            }
             for (key, field) in [
                 ("tag", &mut st.tag),
                 ("device", &mut st.device),
-                ("network", &mut st.network),
                 ("address", &mut st.address),
                 ("controller", &mut st.controller),
                 ("comment", &mut st.comment),
@@ -376,18 +385,29 @@ fn set_bus_system(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Ok(hardware_json(prj));
         }
         let kind = a.str("kind").map(|k| BusKind::parse(k).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown bus system: {}", k)))).transpose()?;
+        let new_name = a.str("new_name").map(str::trim).filter(|n| !n.is_empty() && *n != name);
+        if let Some(new) = new_name.filter(|n| prj.plc.network(n).is_some()) {
+            return Err(crate::coded(crate::ErrorKind::NameConflict, tr_fmt!("Bus system {} exists already", new)));
+        }
         if prj.plc.network(&name).is_none() {
             let kind = kind.unwrap_or_default();
             let subnet = if kind.ethernet() { "192.168.0.0".to_string() } else { String::new() };
-            prj.plc.networks.push(BusSystem { name: name.clone(), kind, subnet });
+            let id = prj.new_id();
+            prj.plc.networks.push(BusSystem { id, name: name.clone(), kind, subnet });
         }
         let net = prj.plc.networks.iter_mut().find(|n| n.name == name).unwrap();
+        // Stations and connections refer to the ID: a rename changes only the name.
+        if let Some(new) = new_name {
+            net.name = new.to_string();
+        }
         if let Some(k) = kind {
             net.kind = k;
         }
         if let Some(v) = a.str("subnet") {
             net.subnet = v.to_string();
         }
+        // Stations an older file put on a bus system of this name, which did not exist then, are on it now.
+        prj.plc.resolve_own_names();
         Ok(hardware_json(prj))
     })
 }

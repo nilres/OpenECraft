@@ -74,7 +74,7 @@ fn an_electrode_is_led_up_to_its_busbar() {
         e.site = Some(crate::panel::SitePlace { x: 1000.0, z: 1000.0, angle: 0.0 });
     }
     let mut d = crate::model::DeviceData::default();
-    d.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false });
+    d.parts.push(crate::parts::PartRef { number: "GEN.MET-BAR-10".into(), count: 1, total: false, ..Default::default() });
     prj.devices.insert("=X1".into(), d);
     prj.parts.push(crate::parts::catalog().iter().find(|p| p.number == "GEN.MET-BAR-10").unwrap().clone());
     let h = prj.layout.enclosures[ri].height;
