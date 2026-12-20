@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Villamos helyiség
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Az árnyékoló az ablakának 0–1 részéig van leengedve
+A checkpoint needs a name	Az ellenőrzőpontnak nevet kell adni
 A column of a view has only a header, a format and a width	Egy nézet oszlopának csak fejléce, formátuma és szélessége van
 A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A corner of the region lies more than {} mm from the origin	A tartomány egyik sarka több mint {} mm-re van az origótól
@@ -1126,6 +1127,8 @@ Mains frequency	Hálózati frekvencia
 Mains voltage	Hálózati feszültség
 Maintenance	Karbantartás
 Maintenance interval	Karbantartási időköz
+Make the drawing on page {} a further placement of the function on page {}	A(z) {}. lapon lévő rajz legyen a(z) {}. lapon lévő funkció további elhelyezése
+Make the drawing on page {} a pair cross-reference of the function on page {}	A(z) {}. lapon lévő rajz legyen a(z) {}. lapon lévő funkció páros kereszthivatkozása
 Maker's enclosure models	A gyártó szekrénymodelljei
 Manage project access	Projekthozzáférés kezelése
 Manifold	Elosztóblokk
@@ -1308,6 +1311,7 @@ No plugs	Nincsenek csatlakozók
 No reference drawing {} on the page	Nincs {} referenciarajz az oldalon
 No report block at or below {}	Nincs kimutatásblokk a(z) {} szinten vagy alatta
 No revision style with the ID {}	Nincs {} azonosítójú revíziós stílus
+No revision style {}	Nincs {} revízióstílus
 No room has luminaires or asks for light	Egyetlen helyiségnek sincs lámpatestje, és egyik sem kér fényt
 No routed wire, cable or tube {}	Nincs fektetett vezeték, kábel vagy cső: {}
 No segment template named {}	Nincs ilyen nevű szegmenssablon: {}
@@ -1805,10 +1809,12 @@ Response time	Reakcióidő
 Results	Eredmények
 Return / exhaust line	Visszafolyó / kipufogó vezeték
 Revision overview (changes)	Revízió-áttekintés (változások)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revízióstílus, amellyel a változásokat ebben az exportban jelöli, név szerint; üres: a beépített stílus (alapértelmezés: a projekt választása)
 Revision table: author of the last revision (2: the one before …)	Revíziós táblázat: az utolsó revízió szerzője (2: az azt megelőzőé …)
 Revision table: date of the last revision (2: the one before …)	Revíziós táblázat: az utolsó revízió dátuma (2: az azt megelőzőé …)
 Revision table: description of the last revision (2: the one before …)	Revíziós táblázat: az utolsó revízió leírása (2: az azt megelőzőé …)
 Revision table: index of the last revision (2: the one before …)	Revíziós táblázat: az utolsó revízió indexe (2: az azt megelőzőé …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revízió, amely óta a változásokat ebben az exportban jelöli, név szerint; üres: az utolsó kiadott (alapértelmezés: a projekt választása)
 Right door leaf	Jobb ajtószárny
 Right door leaf (front view)	Jobb ajtószárny (elölnézet)
 Right side panel	Jobb oldalfal
@@ -2230,6 +2236,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Az utolsó oldal nem törölhető
 The letter code scheme needs a name	A betűkódsémához név szükséges
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Az emeletes sorkapcsok szintjei: az azonos számú sorkapcsok a sorrendjük szerint kerültek szintekre
+The library files could not be applied: {}	A könyvtárfájlokat nem sikerült alkalmazni: {}
 The library holds {} macros; name one	A könyvtárban {} makró van; nevezzen meg egyet
 The light transmittance of a glass is above 0 and at most 1	Az üveg fényáteresztési tényezője 0 fölött van és legfeljebb 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Egy irodaszint világítása: egy nyitott tér irodája, egy folyosó és egy tárgyaló a használatukkal, saját fényeloszlású LED-panelek és mélysugárzók mint a mezők, amelyeket a Világítás terület rendez el a megvilágításhoz, amelyet mindegyik használat kér; a szint lux-térképe, a helyiségek jelentése azzal, amit kérnek és elérnek, a lámpatestek az installációs tervben.
@@ -2698,6 +2705,7 @@ yellow	sárga
 {} has no door or window {}	{0} nem tartalmaz {1} ajtót vagy ablakot
 {} has no input or output {}	{}: nincs {} bemenet vagy kimenet
 {} has no input {}	{}: nincs {} bemenet
+{} has no part {}	{} nem tartalmazza a(z) {} alkatrészt
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
@@ -2726,6 +2734,7 @@ yellow	sárga
 {} is no ID: an ID is a whole number of a client and a counter	{} nem azonosító: az azonosító egy kliensből és egy számlálóból álló egész szám
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no luminaire for the ceiling	A(z) {} nem mennyezeti lámpatest
+{} is no valid library item of the kind {}: it was not applied	{} nem érvényes {} típusú könyvtárelem: nem lett alkalmazva
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel
 {} is not a busbar machine	{} nem sínmegmunkáló gép
 {} is not a column of the report	{} nem oszlopa a jelentésnek
@@ -2785,6 +2794,7 @@ yellow	sárga
 {} takes {} values	A(z) {} {} értéket vár
 {} texts are not translated into {}	{0} szöveg nincs lefordítva erre: {1}
 {} unused device data records removed	{} nem használt készülékadatrekord eltávolítva
+{} was not applied: {}	{} nem lett alkalmazva: {}
 {} wiring marks belong to wires that no longer exist	{} huzalozási jelölés már nem létező vezetékekhez tartozik
 {} without device tag on page {}	{0} készülékazonosító nélkül a(z) {1}. oldalon
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} nem fektethető át a(z) {}. támpontján: nincs út, amely fél vastagságnyira marad mindentől és {} mm sugárral hajlik. A támpontjai nélkül lesz fektetve; helyezze át a támpontot.
@@ -2830,6 +2840,8 @@ yellow	sárga
 {}: category {} needs a DCavg of at least 60 %	{}: a(z) {} kategóriához legalább 60 %-os DCavg szükséges
 {}: category {} needs measures against common cause failure	{}: a(z) {} kategóriához közös okú meghibásodás elleni intézkedések szükségesek
 {}: compression method not supported	{}: a tömörítési módszer nem támogatott
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: a szimbólum {} csatlakozási pontjai be vannak kötve; csak vezetékek nélküli rajz lehet páros kereszthivatkozás
+{}: connection points {} used by {} functions (pages {})	{}: a(z) {} csatlakozási pontokat {} funkció használja (lapok {})
 {}: core {} is not a core of the cable ({})	{}: a(z) {} ér nem a kábel ere ({})
 {}: core {} of flat cable {} lands on pin {}	{}: a(z) {} ér a(z) {} szalagkábelből a(z) {} lábra kerül
 {}: core {} used for {} connections	{}: a(z) {} ér {} összeköttetéshez van használva
@@ -2858,7 +2870,6 @@ yellow	sárga
 {}: jumper {} crosses an end plate or end bracket	{}: a(z) {} áthidalás zárófedélen vagy végbakon halad át
 {}: jumper {} includes a PE terminal	{}: a(z) {} áthidalás PE-sorkapcsot is tartalmaz
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: a(z) {} áthidaláshoz {} pólus szükséges, a leghosszabb áthidaló-alkatrész {} pólusú
-{}: jumper {} on terminal {}, which is not placed	{}: {} áthidalás a(z) {} sorkapcson, amely nincs elhelyezve
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s-ot enged át, a(z) {} kábel {} A²s-ot bír ki
 {}: linked electrical device {} is not in the schematic	{}: a kapcsolt {} villamos készülék nincs a kapcsolási rajzon
 {}: linked fluid device is not in the schematic	{}: a kapcsolt fluidkészülék nincs a kapcsolási rajzon

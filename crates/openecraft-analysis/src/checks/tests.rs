@@ -479,7 +479,7 @@ fn odd_demo() -> Project {
     let twice = odd.cables[0].clone();
     odd.cables.push(twice);
     let strip = openecraft_core::strips::strip_tags(&odd).into_iter().next().expect("a terminal strip");
-    odd.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
+    odd.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
     odd.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), network_name: "NO-SUCH-BUS".into(), ..Default::default() });
     let last = odd.pages.len() - 1;
     odd.pages[last].name = odd.pages[0].name.clone();
@@ -554,7 +554,7 @@ fn the_wiring_checks_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_o
         }),
         ("terminal_strips_and_plc", |prj| {
             let strip = openecraft_core::strips::strip_tags(prj).into_iter().next().expect("a terminal strip");
-            prj.strips.entry(strip).or_default().jumpers.insert("999".into(), 1);
+            prj.strips.entry(strip).or_default().links.push(openecraft_core::model::JumperLink::new(999_999, 999_998, Default::default()));
         }),
         ("letter_codes", |prj| {
             let tag = prj.pages.iter().flat_map(|p| &p.symbols).find(|s| !s.tag.is_empty()).expect("a device").tag.clone();
@@ -1029,4 +1029,74 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
         assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");
     }
     assert!(changed > 10, "the projects have findings whose key changed: {changed}");
+}
+
+#[test]
+fn connection_points_used_by_two_functions_of_a_device_are_reported() {
+    let mut prj = demo_project();
+    let shared = |prj: &Project| {
+        let idx = openecraft_core::index::Index::build(prj);
+        let nl = openecraft_core::netlist::Netlist::build(prj, true);
+        check(prj, &idx, &nl).into_iter().filter(|i| i.message().contains("connection points") || i.message().contains("main function placed")).collect::<Vec<_>>()
+    };
+    assert!(shared(&prj).is_empty(), "{:?}", shared(&prj).iter().map(Issue::message).collect::<Vec<_>>());
+    // A contact of a device, and a schematic page it is not on.
+    let idx = openecraft_core::index::Index::build(&prj);
+    let (tag, at) = idx.sorted_tags().into_iter().find_map(|t| idx.devices[t].auxs.iter().find(|l| prj.pages[l.page].symbols.iter().any(|s| s.id == l.sym_id && s.pins.iter().all(|p| !p.is_empty()))).map(|l| (t.clone(), *l))).unwrap();
+    let contact = prj.pages[at.page].symbols.iter().find(|s| s.id == at.sym_id).unwrap().clone();
+    let other = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && prj.analysed(p) && !p.symbols.iter().any(|s| s.tag == tag)).unwrap();
+    let mut second = SymbolInst { id: prj.new_id(), pos: openecraft_core::geom::p(380.0, 60.0), ..contact.clone() };
+    // A further placement of the contact: no message.
+    second.function = contact.id;
+    second.label.clear();
+    prj.pages[other].symbols.push(second.clone());
+    assert!(shared(&prj).is_empty(), "{:?}", shared(&prj).iter().map(Issue::message).collect::<Vec<_>>());
+    // A second function with the same connection points: one error at the later page.
+    prj.pages[other].symbols.pop();
+    second.function = 0;
+    second.label = contact.label.clone();
+    prj.pages[other].symbols.push(second.clone());
+    let found = shared(&prj);
+    let (first, last) = if other < at.page { (other, at.page) } else { (at.page, other) };
+    let text = format!("{tag}: connection points {} used by 2 functions (pages {}, {})", contact.pins.join("/"), prj.pages[first].name, prj.pages[last].name);
+    assert_eq!(found.iter().map(Issue::message).collect::<Vec<_>>(), [text]);
+    assert_eq!(found[0].severity, Severity::Error);
+    assert_eq!(found[0].target.map(|t| t.0), Some(last));
+    // The quick fix makes the new drawing, the one without wires, the pair cross-reference of the contact.
+    let fix = found[0].fix.clone().expect("a quick fix");
+    assert_eq!((fix.command.as_str(), &fix.args), ("link_placement", &serde_json::json!({ "id": second.id, "function": contact.id })));
+    assert_eq!(fix.title(), format!("Make the drawing on page {} a pair cross-reference of the function on page {}", prj.pages[other].name, prj.pages[at.page].name));
+    let mut fixed = prj.clone();
+    openecraft_core::placements::link(&mut fixed, second.id, contact.id).unwrap();
+    assert!(shared(&fixed).is_empty(), "{:?}", shared(&fixed).iter().map(Issue::message).collect::<Vec<_>>());
+    // Drawn single-line beside the multi-line contact: another representation, no message.
+    let single = openecraft_core::symbols::library().iter().find(|d| d.category == openecraft_core::symbols::Category::SingleLine && d.func.has_tag()).unwrap().key.to_string();
+    prj.pages[other].symbols.last_mut().unwrap().sym = single;
+    assert!(shared(&prj).is_empty(), "{:?}", shared(&prj).iter().map(Issue::message).collect::<Vec<_>>());
+    // A main function drawn twice keeps its own message only.
+    prj.pages[other].symbols.pop();
+    let pi = prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.tag == "-F1")).unwrap();
+    let mut main = prj.pages[pi].symbols.iter().find(|s| s.tag == "-F1").unwrap().clone();
+    main.id = prj.new_id();
+    main.pos = openecraft_core::geom::p(360.0, 200.0);
+    prj.pages[pi].symbols.push(main);
+    let found = shared(&prj);
+    assert_eq!(found.iter().map(Issue::message).collect::<Vec<_>>(), ["-F1: main function placed 2 times"]);
+    assert_eq!(found[0].fix.as_ref().map(|f| f.command.as_str()), Some("link_placement"), "the same quick fix");
+}
+
+#[test]
+fn two_kinds_of_contact_with_the_same_connection_points_get_no_quick_fix() {
+    let mut prj = demo_project();
+    let contact = prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.sym == "no" && s.pins == ["13", "14"]).unwrap().clone();
+    let other = prj.pages.iter().position(|p| p.kind == PageKind::Schematic && prj.analysed(p) && !p.symbols.iter().any(|s| s.tag == contact.tag)).unwrap();
+    // A normally closed contact with the designations of the normally open one: no pair cross-reference, no further placement.
+    let nc = SymbolInst { id: prj.new_id(), sym: "nc".into(), pos: openecraft_core::geom::p(380.0, 60.0), ..contact.clone() };
+    prj.pages[other].symbols.push(nc.clone());
+    let idx = openecraft_core::index::Index::build(&prj);
+    let nl = openecraft_core::netlist::Netlist::build(&prj, true);
+    let found: Vec<Issue> = check(&prj, &idx, &nl).into_iter().filter(|i| i.message().contains("connection points 13/14")).collect();
+    assert_eq!(found.len(), 1, "{:?}", found.iter().map(Issue::message).collect::<Vec<_>>());
+    assert!(found[0].fix.is_none(), "link_placement refuses it: {:?}", found[0].fix);
+    assert!(!openecraft_core::placements::can_link(&prj, nc.id, contact.id) && !openecraft_core::placements::can_link(&prj, contact.id, nc.id));
 }

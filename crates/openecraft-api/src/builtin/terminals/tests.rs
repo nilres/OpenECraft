@@ -52,10 +52,13 @@ fn strips_levels_jumpers_and_order() {
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "jumper": 5 })).unwrap();
     let strip = run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "jumper": 5 })).unwrap();
     assert!(strip["jumpers"][0]["problem"].as_str().unwrap().contains("different levels"));
-    let strip = run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "wire" })).unwrap();
+    // The jumper is shown as 1, the first in strip order.
+    assert_eq!(strip["jumpers"][0]["number"], 1);
+    let strip = run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 1, "kind": "wire" })).unwrap();
     assert_eq!(strip["jumpers"][0]["kind"], "wire");
     assert!(strip["jumpers"][0]["problem"].is_null());
-    assert!(run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "glue" })).is_err());
+    assert!(run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 1, "kind": "glue" })).is_err());
+    assert!(run(&mut s, "set_jumper_kind", json!({ "strip": "-X1", "jumper": 5, "kind": "wire" })).is_err(), "no jumper 5");
 
     let strip = run(&mut s, "set_strip", json!({ "strip": "-X1", "spares": 2, "order": "3,1,2,PE" })).unwrap();
     let order: Vec<&str> = strip["terminals"].as_array().unwrap().iter().map(|t| t["terminal"].as_str().unwrap()).collect();
@@ -93,7 +96,7 @@ fn terminals_with_one_designation_get_their_level_by_symbol() {
     // The jumper belongs to the symbol, not to the designation.
     let strip = run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": second, "jumper": 4 })).unwrap();
     let jumpers: Vec<u64> = strip["terminals"].as_array().unwrap().iter().filter(|t| t["terminal"] == "1").map(|t| t["jumper"].as_u64().unwrap()).collect();
-    assert_eq!(jumpers, [0, 4, 0]);
+    assert_eq!(jumpers, [0, 1, 0]);
 
     // The symbol must carry the designation given; back to level 1 drops the level.
     assert!(run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "2", "id": second, "level": 2 })).is_err());
@@ -155,25 +158,24 @@ fn a_jumper_follows_its_terminal_to_another_level() {
     let (mut s, ones) = three_ones(|_| {});
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": ones[1], "level": 2, "jumper": 4 })).unwrap();
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": ones[1], "level": 3 })).unwrap();
-    let jumpers = s.project().unwrap().strips["-X1"].jumpers.clone();
-    assert_eq!(jumpers.into_iter().collect::<Vec<_>>(), [("1@3".to_string(), 4)]);
+    let numbers = |p: &Project| strips::jumper_numbers(p, "-X1").into_iter().collect::<Vec<_>>();
+    assert_eq!(numbers(s.project().unwrap()), [("1@3".to_string(), 1)]);
     let an = openecraft_analysis::checked_analysis(s.project().unwrap());
-    assert!(!an.issues.iter().any(|i| i.message().contains("which is not placed")));
+    assert!(!an.issues.iter().any(|i| i.message().contains("not on the strip")));
 
     // A level another symbol has already is refused.
     assert!(run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": ones[2], "level": 3 })).is_err());
 
-    // Terminal 1@2 drawn twice: the jumper belongs to the key and stays with the symbol
-    // that keeps it; the one moved to level 3 gets none, so no jumper bridges two levels.
+    // Terminal 1@2 drawn twice: the jumper is on the first symbol and stays with it; the one
+    // moved to level 3 gets none, so no jumper bridges two levels.
     let (mut s, ones) = three_ones(|prj| {
         for t in strips::terminals(prj, "-X1").into_iter().filter(|t| t.label == "1").skip(1) {
             prj.pages[t.page].symbols[t.sym].level = Some(2);
         }
-        prj.strips.entry("-X1".into()).or_default().jumpers.insert("1@2".into(), 4);
+        strips::set_jumper(prj, "-X1", "1@2", 4);
     });
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "id": ones[2], "level": 3 })).unwrap();
-    let jumpers = s.project().unwrap().strips["-X1"].jumpers.clone();
-    assert_eq!(jumpers.into_iter().collect::<Vec<_>>(), [("1@2".to_string(), 4)]);
+    assert_eq!(numbers(s.project().unwrap()), [("1@2".to_string(), 1)]);
 }
 
 #[test]
@@ -234,7 +236,7 @@ fn a_level_given_by_key_goes_to_its_symbols() {
     assert_eq!(keys, ["1", "1", "1@3"]);
     let data = &s.project().unwrap().strips["-X1"];
     assert!(data.levels.is_empty(), "no level stored under a key: {:?}", data.levels);
-    assert_eq!(data.jumpers.get("1@3"), Some(&6));
+    assert_eq!(strips::jumper_numbers(s.project().unwrap(), "-X1").get("1@3"), Some(&1));
 }
 
 #[test]
@@ -309,16 +311,18 @@ fn level_one_for_a_mixed_designation_is_set_as_the_window_sets_it() {
 
 #[test]
 fn a_terminal_placed_with_a_key_takes_no_jumper_left_behind() {
-    // p3: a deleted terminal 4 left jumper 9; a new terminal placed as 7@2 (first numbered
-    // 4) does not take it.
+    // p3: a jumper left at a deleted terminal; a new terminal placed as 7@2 (first numbered
+    // 4) does not take it: a link names its terminals by ID.
     let mut prj = openecraft_core::sample::demo_project();
-    prj.strips.entry("-X1".into()).or_default().jumpers.insert("4".into(), 9);
+    let one = strips::terminals(&prj, "-X1")[0].id;
+    let loose = openecraft_core::model::JumperLink::new(one, 999_999, Default::default());
+    prj.strips.entry("-X1".into()).or_default().links.push(loose.clone());
     let page = prj.pages[strips::terminals(&prj, "-X1")[0].page].name.clone();
     let mut s = with_project(prj);
     let out = run(&mut s, "place_symbol", json!({ "page": page, "symbol": "term", "tag": "-X1", "label": "7@2", "x": 300.0, "y": 100.0 })).unwrap();
     assert_eq!((out["label"].clone(), out["level"].clone()), (json!("7"), json!(2)));
-    let jumpers = s.project().unwrap().strips["-X1"].jumpers.clone();
-    assert_eq!(jumpers.into_iter().collect::<Vec<_>>(), [("4".to_string(), 9)]);
+    assert_eq!(s.project().unwrap().strips["-X1"].links, [loose]);
+    assert!(strips::jumper_numbers(s.project().unwrap(), "-X1").is_empty());
 }
 
 #[test]
@@ -333,9 +337,9 @@ fn a_jumper_given_with_a_level_goes_to_the_new_key() {
     });
     run(&mut s, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "level": 2, "jumper": 5 })).unwrap();
     let p = s.project().unwrap();
-    assert_eq!(p.strips["-X1"].jumpers.iter().map(|(k, j)| (k.as_str(), *j)).collect::<Vec<_>>(), [("1@2", 5)]);
+    assert_eq!(strips::jumper_numbers(p, "-X1").into_iter().collect::<Vec<_>>(), [("1@2".to_string(), 1)]);
     let an = openecraft_analysis::checked_analysis(p);
-    assert!(!an.issues.iter().any(|i| i.message().contains("which is not placed")));
+    assert!(!an.issues.iter().any(|i| i.message().contains("not on the strip")));
 }
 
 #[test]

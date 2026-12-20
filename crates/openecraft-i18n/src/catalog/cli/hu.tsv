@@ -99,6 +99,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Megkeresi a projektalkatrészek Vault-elemeit (elemszám vagy Part Number tulajdonság alapján), és felsorolja a tételazonosító, a revízió és az életciklus-állapot változásait; apply esetén átveszi őket
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Megkeresi egy készülék fájljait és sorait: teljes azonosító, például =PLANT+CAB1-K1, vagy struktúra nélküli azonosító, például -K1, minden ilyen nevű készülékhez
 Folder id (default root)	Mappaazonosító (alapértelmezés: root)
+Folder of EPLAN symbol library exports (.esl): the definitions of the symbols the macros only name are taken from it	EPLAN szimbólumkönyvtár-exportok (.esl) mappája: innen kerülnek be azoknak a szimbólumoknak a definíciói, amelyeket a makrók csak megneveznek
 Folder the copies go into	A mappa, amelybe a másolatok kerülnek
 Folder with project files	Projektfájlokat tartalmazó mappa
 Folder with project files (instead of a database; default: the current folder)	Projektfájlokat tartalmazó mappa (adatbázis helyett; alapértelmezés: az aktuális mappa)
@@ -169,7 +170,6 @@ Name of the workspace	Munkaterület neve
 Names of the workspaces, separated by commas (default: all)	A munkaterületek nevei vesszővel elválasztva (alapértelmezés: mind)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Az új fiókok rendszergazdai jóváhagyásra várnak (true), vagy azonnal bejelentkeznek (false)
 New file name (save as)	Új fájlnév (mentés másként)
-New part number	Új cikkszám
 No grant of {} found	Nem található hozzárendelés ehhez: {}
 No importer named {} (importers: {})	Nincs {} nevű importáló (importálók: {})
 No importer reads {} (importers: {})	Egyik importáló sem olvassa: {} (importálók: {})

@@ -41,6 +41,7 @@ pub mod macro_box;
 pub mod plugs;
 pub mod terminal_blocks;
 pub mod terminal_order;
+pub mod jumper_links;
 pub mod harness;
 pub mod config;
 pub mod project_template;
@@ -98,6 +99,7 @@ pub mod extra;
 pub mod page_graphics;
 pub mod file_format;
 pub use file_format::FileFormat;
+pub use jumper_links::{JumperEnd, JumperLink};
 pub use page_graphics::{PageGraphics, PageGraphicsMut, RecentPages};
 /// The file format this version writes and the newest it reads: 3 has the hidden
 /// object ids with the client table ([`crate::objectid`]), 4 the property rows
@@ -277,8 +279,9 @@ pub struct Project {
     /// Approvers of revisions (release workflow).
     #[serde(skip_serializing_if = "revision::Workflow::is_default")]
     pub workflow: revision::Workflow,
-    /// Stored states of the whole project (compare, take over).
-    #[serde(skip_serializing_if = "Vec::is_empty")]
+    /// Stored states of the whole project of older files: read, never written. Reading turns them
+    /// into revisions ([`Project::take_baselines`], #1178), so it is empty after it.
+    #[serde(skip_serializing)]
     pub baselines: Vec<compare::Baseline>,
     /// Comments, redline / greenline markup, approvals and change requests.
     #[serde(skip_serializing_if = "review::Review::is_empty")]
@@ -2497,10 +2500,14 @@ pub struct StripData {
     /// the terminals on load ([`terminal_order::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub order: Vec<String>,
-    /// Terminal designation -> jumper (bridge) number; terminals with the same
-    /// number are connected.
+    /// Terminal key -> jumper (bridge) number of an older file or clip: turned into
+    /// [`StripData::links`] on load ([`jumper_links::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumpers: BTreeMap<String, u32>,
+    /// The jumpers: links between connection points of terminals of the strip; a jumper over n
+    /// terminals is a chain of n-1 links (roadmap 2.21 PR 4).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub links: Vec<JumperLink>,
     /// Spare terminals (not in the schematic) at the end of the strip.
     #[serde(skip_serializing_if = "stored_default")]
     pub spares: u32,
@@ -2513,7 +2520,8 @@ pub struct StripData {
     /// ([`terminal_blocks::upgrade`]), so empty in a project read.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub levels: BTreeMap<String, u8>,
-    /// Jumper number -> kind of jumper (missing = plug-in jumper).
+    /// Jumper number -> kind of jumper (missing = plug-in jumper) of an older file or clip,
+    /// which the upgrade puts on the links.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub jumper_kinds: BTreeMap<u32, JumperKind>,
     /// The PE terminals of the strip contact the mounting rail: they are connected with
@@ -4027,9 +4035,9 @@ impl Project {
 
     /// File format the project is written in: [`NEWEST_FORMAT`] while it holds a definition
     /// point or a symbol the builds before do not know ([`ConnDef::newest_format`],
-    /// [`SymbolInst::newest_format`]; those of parked options, revisions, baselines and page
-    /// templates too), a message accepted by a key of its objects ([`checks::Accepted::keyed`])
-    /// or settings of device tags of its own (formats of the format language),
+    /// [`SymbolInst::newest_format`]; those of parked options, revisions and page
+    /// templates too), a checkpoint or the project of a release (#1178), a message accepted by a key of its objects ([`checks::Accepted::keyed`]),
+    /// jumpers as links ([`StripData::links`]) or settings of device tags of its own (formats of the format language),
     /// else [`REGIONS_FORMAT`] while a page (parked
     /// pages of model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard
     /// other than General holds items, else [`FORMAT`].
@@ -4043,14 +4051,16 @@ impl Project {
             options::Item::Symbol(s) => s.newest_format(),
             _ => false,
         });
-        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(newest)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(newest));
+        // The builds before keep neither checkpoints nor the project of a release (#1178).
+        let kept = || self.revisions.iter().any(|r| r.state == revision::State::Checkpoint || !r.project.is_default() || !r.project_snapshot.is_empty() || r.pages.0.iter().any(newest));
         let keyed = self.check_settings.accepted.iter().any(|a| a.keyed);
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
         let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
-        if tags || buses || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        let linked = self.strips.values().any(|d| !d.links.is_empty());
+        if tags || linked || buses || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4067,8 +4077,8 @@ impl Project {
         self.pages.iter().any(|p| !p.designation.is_empty()) || !self.structures.page_aspects.is_empty()
     }
 
-    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, parked
-    /// options and baselines too, so that a revision still equals the pages it was made of.
+    /// [`Page::outdated_numbers`] corrected on every page: those of the revisions, their projects
+    /// and parked options too, so that a revision still equals the pages it was made of.
     fn take_wire_numbers(&mut self) {
         self.pages.iter_mut().for_each(Page::take_wire_numbers);
         for p in self.model_options.options.iter_mut().flat_map(|o| &mut o.parked) {
@@ -4080,8 +4090,8 @@ impl Project {
         for r in self.revisions.iter_mut().filter(|r| outdated(&r.pages.0)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(Page::take_wire_numbers);
         }
-        for b in self.baselines.iter_mut().filter(|b| outdated(&b.project.0.pages)) {
-            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
+        for r in self.revisions.iter_mut().filter(|r| outdated(&r.project.0.pages)) {
+            std::sync::Arc::make_mut(&mut r.project.0).pages.iter_mut().for_each(Page::take_wire_numbers);
         }
     }
 
@@ -4091,6 +4101,7 @@ impl Project {
     /// build. Its phases are measured ([`crate::phases`]).
     pub fn normalize(&mut self) {
         crate::phases::time("normalise", || {
+            self.take_baselines();
             self.standards.normalize_names();
             crate::phases::time("ids", || {
                 self.fix_next_id();
@@ -4125,6 +4136,7 @@ impl Project {
             crate::phases::time("pins", || self.normalize_pins(&symbols));
             self.upgrade_terminal_order(&symbols);
             self.upgrade_terminal_blocks(&symbols);
+            self.upgrade_jumpers(&symbols);
             self.property_db.functions.iter_mut().for_each(|d| d.settle_kind(&symbols));
             crate::phases::time("parts", || {
                 self.migrate_part_assignments();
@@ -4175,12 +4187,12 @@ impl Project {
     /// Turns the orders by designation of strips and plugs in older files into keys on their
     /// terminals and pins ([`terminal_order::upgrade`], roadmap 2.21 PR 1); the keys go to the same
     /// symbols in the pages of revisions and parked options, so that a revision still equals the
-    /// pages it was made of, and a baseline keys its own.
+    /// pages it was made of, and the project of a revision keys its own.
     fn upgrade_terminal_order(&mut self, symbols: &crate::symlib::Symbols) {
-        for b in self.baselines.iter_mut() {
-            let p = &b.project.0;
+        for r in self.revisions.iter_mut() {
+            let p = &r.project.0;
             if p.strips.values().any(|d| !d.order.is_empty()) || p.plugs.values().any(|d| !d.order.is_empty()) {
-                std::sync::Arc::make_mut(&mut b.project.0).upgrade_terminal_order(symbols);
+                std::sync::Arc::make_mut(&mut r.project.0).upgrade_terminal_order(symbols);
             }
         }
         if !self.strips.values().any(|d| !d.order.is_empty()) && !self.plugs.values().any(|d| !d.order.is_empty()) {
@@ -4206,14 +4218,32 @@ impl Project {
         }
     }
 
+    /// Turns the jumpers by number of older files into links between their terminals
+    /// ([`jumper_links::upgrade`], roadmap 2.21 PR 4), after the order is on the keys; the project
+    /// of a revision turns its own.
+    fn upgrade_jumpers(&mut self, symbols: &crate::symlib::Symbols) {
+        for r in self.revisions.iter_mut().filter(|r| r.project.0.strips.values().any(jumper_links::is_legacy)) {
+            std::sync::Arc::make_mut(&mut r.project.0).upgrade_jumpers(symbols);
+        }
+        if !self.strips.values().any(jumper_links::is_legacy) {
+            return;
+        }
+        // The terminals parked in options keep their jumpers too, after those of the pages (a key
+        // on a page wins).
+        let all: Vec<&SymbolInst> = self.pages.iter().flat_map(|p| &p.symbols).chain(jumper_links::parked_symbols(&self.model_options)).collect();
+        // After the blocks are on the terminals: a terminal on the block of another designation is
+        // named by its designation alone, as before.
+        let keys: std::collections::HashMap<u64, String> = all.iter().filter(|s| terminal_order::member(symbols, s) == Some(true)).map(|s| (s.id, self.terminal_key(s))).collect();
+        jumper_links::upgrade(&all, self.strips.iter_mut(), |s| terminal_order::member(symbols, s) == Some(true), |s| keys.get(&s.id).cloned().unwrap_or_default());
+    }
+
     /// Turns the levels by designation of the strips of older files into levels and blocks on
     /// their terminals ([`terminal_blocks::upgrade`], roadmap 2.21 PR 2), after their order
-    /// became keys; revisions, parked options and baselines as [`Project::upgrade_terminal_order`].
+    /// became keys; revisions and parked options as [`Project::upgrade_terminal_order`]: the project
+    /// of a revision turns its own (since #1178 it holds the baselines of older files).
     fn upgrade_terminal_blocks(&mut self, symbols: &crate::symlib::Symbols) {
-        for b in self.baselines.iter_mut() {
-            if terminal_blocks::pending(&b.project.0) {
-                std::sync::Arc::make_mut(&mut b.project.0).upgrade_terminal_blocks(symbols);
-            }
+        for r in self.revisions.iter_mut().filter(|r| terminal_blocks::pending(&r.project.0)) {
+            std::sync::Arc::make_mut(&mut r.project.0).upgrade_terminal_blocks(symbols);
         }
         if !terminal_blocks::pending(self) {
             return;
@@ -4283,13 +4313,13 @@ impl Project {
     /// Moves the numbers older files keep on their wires onto points placed for them
     /// ([`ConnDef::hidden`]), one in the middle of each numbered wire; the next
     /// renumbering leaves one per connection (plan 2.20, PR 4). The pages of revisions,
-    /// parked options and baselines too: the point of a wire has the same ID in all of
+    /// their projects and parked options too: the point of a wire has the same ID in all of
     /// them, so that a revision still equals the pages it was made of, and on every computer
     /// and in every branch that opens the file ([`crate::objectid::derived`]).
     fn migrate_wire_numbers(&mut self) {
         let legacy = |pg: &Page| pg.wires.iter().any(Wire::has_legacy_number);
         let parked = || self.model_options.options.iter().flat_map(|o| &o.parked).any(|p| matches!(&p.item, options::Item::Page(pg) if legacy(pg)));
-        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy)) || self.baselines.iter().any(|b| b.project.0.pages.iter().any(legacy));
+        let kept = || self.revisions.iter().any(|r| r.pages.0.iter().any(legacy) || r.project.0.pages.iter().any(legacy));
         if !self.pages.iter().any(legacy) && !parked() && !kept() {
             return;
         }
@@ -4297,7 +4327,6 @@ impl Project {
         let mut pages = std::mem::take(&mut self.pages);
         let mut options = std::mem::take(&mut self.model_options);
         let mut revisions = std::mem::take(&mut self.revisions);
-        let mut baselines = std::mem::take(&mut self.baselines);
         for pg in &mut pages {
             self.migrate_page_numbers(pg, &mut ids);
         }
@@ -4311,10 +4340,10 @@ impl Project {
         for r in revisions.iter_mut().filter(|r| r.pages.0.iter().any(legacy)) {
             std::sync::Arc::make_mut(&mut r.pages.0).iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
         }
-        for b in baselines.iter_mut().filter(|b| b.project.0.pages.iter().any(legacy)) {
-            std::sync::Arc::make_mut(&mut b.project.0).pages.iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
+        for r in revisions.iter_mut().filter(|r| r.project.0.pages.iter().any(legacy)) {
+            std::sync::Arc::make_mut(&mut r.project.0).pages.iter_mut().for_each(|pg| self.migrate_page_numbers(pg, &mut ids));
         }
-        (self.pages, self.model_options, self.revisions, self.baselines) = (pages, options, revisions, baselines);
+        (self.pages, self.model_options, self.revisions) = (pages, options, revisions);
     }
 
     /// [`Project::migrate_wire_numbers`] of one page. A wire whose line holds a point placed

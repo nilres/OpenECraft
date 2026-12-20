@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 電気室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	ブラインドは窓の0～1だけ下ろされます
+A checkpoint needs a name	チェックポイントには名前が必要です
 A column of a view has only a header, a format and a width	ビューの列には見出し、書式、幅だけを設定できます
 A corner of the region is no finite number	領域の角が有限の数ではありません
 A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
@@ -1090,6 +1091,8 @@ Mains frequency	電源周波数
 Mains voltage	電源電圧
 Maintenance	保守
 Maintenance interval	保守間隔
+Make the drawing on page {} a further placement of the function on page {}	ページ {} の図をページ {} の機能の追加配置にする
+Make the drawing on page {} a pair cross-reference of the function on page {}	ページ {} の図をページ {} の機能のペア相互参照にする
 Manage project access	プロジェクトへのアクセスの管理
 Manifold	マニホールド
 Manual	マニュアル
@@ -1267,6 +1270,7 @@ No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
 No report block at or below {}	{} 以下にレポートブロックがありません
 No revision style with the ID {}	ID が {} のリビジョンスタイルはありません
+No revision style {}	リビジョンスタイル {} はありません
 No room has luminaires or asks for light	照明器具または求められる光のある部屋がありません
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
@@ -1754,10 +1758,12 @@ Response time	応答時間
 Results	結果
 Return / exhaust line	戻り / 排気ライン
 Revision overview (changes)	リビジョン概要 (変更)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	このエクスポートで変更をマークするリビジョンスタイル（名前）。空：組み込みスタイル（既定：プロジェクトの選択）
 Revision table: author of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの作成者（2: その前 …）
 Revision table: date of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの日付（2: その前 …）
 Revision table: description of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの説明（2: その前 …）
 Revision table: index of the last revision (2: the one before …)	リビジョン表: 最終リビジョンの記号（2: その前 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	このエクスポートで変更をマークする基準のリビジョン（名前）。空：最後にリリースされたもの（既定：プロジェクトの選択）
 Right door leaf	右扉
 Right door leaf (front view)	右扉 (正面図)
 Right side panel	右側板
@@ -2749,6 +2755,8 @@ yellow	黄
 {}: category {} needs a DCavg of at least 60 %	{}: カテゴリ {} には 60 % 以上の DCavg が必要です
 {}: category {} needs measures against common cause failure	{}: カテゴリ {} には共通原因故障に対する対策が必要です
 {}: compression method not supported	{}: 圧縮方式はサポートされていません
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: シンボルの接続ポイント {} は配線されています。配線のない図だけがペア相互参照になれます
+{}: connection points {} used by {} functions (pages {})	{}: 接続ポイント {} が {} 個の機能で使用されています (ページ {})
 {}: core {} is not a core of the cable ({})	{}: 心線 {} はケーブル ({}) の心線ではありません
 {}: core {} of flat cable {} lands on pin {}	{}: 心線 {} (フラットケーブル {}) がピン {} に接続されています
 {}: core {} used for {} connections	{}: 心線 {} が {} 件の接続に使用されています
@@ -2777,7 +2785,6 @@ yellow	黄
 {}: jumper {} crosses an end plate or end bracket	{}: ジャンパー {} がエンドカバーまたはエンドクランプをまたいでいます
 {}: jumper {} includes a PE terminal	{}: ジャンパー {} に PE 端子が含まれています
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: ジャンパー {} には {} 極が必要ですが、最長のジャンパー部品は {} 極です
-{}: jumper {} on terminal {}, which is not placed	{}: ジャンパー {} が配置されていない端子 {} にあります
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: 通過エネルギー {} A²s、ケーブル {} の耐量は {} A²s です
 {}: linked electrical device {} is not in the schematic	{}: リンクされた電気デバイス {} が回路図にありません
 {}: linked fluid device is not in the schematic	{}: リンクされた流体デバイスが回路図にありません

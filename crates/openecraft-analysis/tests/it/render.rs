@@ -53,9 +53,9 @@ fn graphical_terminal_and_cable_diagrams() {
     use openecraft_core::forms::ReportForm;
     use openecraft_core::model::ReportKind;
     let mut prj = openecraft_core::sample::demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("2".into(), 1);
+    for t in ["1", "2"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, 1);
+    }
     for kind in [ReportKind::TerminalDiagram, ReportKind::CableDiagram] {
         prj.forms.reports.insert(kind.into(), ReportForm { graphic: true, ..Default::default() });
     }
@@ -127,12 +127,11 @@ impl Draw for Rec {
 fn terminal_diagram_drawing(colors: bool, jumpers: &[(&str, u32)], kinds: &[(u32, openecraft_core::model::JumperKind)]) -> Rec {
     use openecraft_core::model::ReportKind;
     let mut prj = openecraft_core::sample::demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
     for (t, j) in jumpers {
-        data.jumpers.insert((*t).into(), *j);
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, *j);
     }
     for (j, k) in kinds {
-        data.jumper_kinds.insert(*j, *k);
+        openecraft_core::strips::set_jumper_kind(&mut prj, "-X1", *j, *k).unwrap();
     }
     let at = prj.pages.len();
     openecraft_core::ops::add_page(&mut prj, PageKind::Report(ReportKind::TerminalDiagram.into()), at);
