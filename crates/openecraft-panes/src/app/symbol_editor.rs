@@ -15,6 +15,9 @@ use openecraft_core::symbols::{self, Anchor, BlockAlign, BlockRow, FieldKind, Fu
 use openecraft_core::symlib::{self, Hit, UserPin, UserSymbol, DRAW_SNAP};
 use crate::handles::{Handle, Handles, Turn};
 use egui::{pos2, vec2, Key, PointerButton, Pos2, RichText, Sense, Stroke};
+use crate::insert_center::{builtin_symbol_tree, CatalogNode, Entry, InsertCenter};
+use std::collections::HashMap;
+use std::sync::{Arc, OnceLock};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum SymTool {
@@ -76,12 +79,52 @@ pub struct SymbolEditor {
     pub props: egui::Rect,
     /// The selected symbol is fitted to the canvas when it is drawn next (its size is known then).
     pub fit_pending: bool,
+    /// The search of the built-in symbols to copy (*Copy built-in…*).
+    pub copy_query: String,
+    /// The tree [`Self::copy_tree`] built last, with the search and the language it was built for.
+    copy_cache: Option<(String, openecraft_i18n::Lang, Arc<Vec<CatalogNode>>)>,
 }
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None }
     }
+}
+
+/// A node of the built-in symbols in *Copy built-in…*, as the Insert center shows it: the nodes
+/// below it, then its symbols, each with the path of nodes and its number as its tooltip. Returns
+/// the symbol clicked.
+pub fn copy_node(ui: &mut egui::Ui, node: &CatalogNode, path: &[&str], searching: bool) -> Option<&'static symbols::SymbolDef> {
+    let mut path = path.to_vec();
+    path.push(&node.title);
+    let mut picked = None;
+    egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count))
+        .id_salt(("symed_copy", &node.prefix))
+        .default_open(false)
+        .open(searching.then_some(true))
+        .show(ui, |ui| {
+            for child in &node.children {
+                picked = picked.or(copy_node(ui, child, &path, searching));
+            }
+            for (number, entry) in &node.items {
+                let Entry::Symbol(key) = entry else { continue };
+                let Some(def) = builtin_def(key) else { continue };
+                let number = number.as_ref().map(ToString::to_string).unwrap_or_default();
+                let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
+                if ui.button(tr(def.name)).on_hover_text(tip).clicked() {
+                    picked = Some(def);
+                }
+            }
+        });
+    picked
+}
+
+/// The built-in symbol `key`, found through an index built once (`symbols::builtin` searches the
+/// whole library, too slow for every row of an open tree in every frame).
+pub fn builtin_def(key: &str) -> Option<&'static symbols::SymbolDef> {
+    static INDEX: OnceLock<HashMap<&'static str, &'static symbols::SymbolDef>> = OnceLock::new();
+    // Reversed: the first symbol of a key wins, as in `symbols::builtin`.
+    INDEX.get_or_init(|| symbols::library().iter().rev().map(|d| (d.key, d)).collect()).get(key).copied()
 }
 
 /// Size of the drawing canvas in pixels before it has been drawn.
@@ -109,6 +152,22 @@ pub fn props_max(available: f32, spacing: f32) -> f32 {
 }
 
 impl SymbolEditor {
+    /// The built-in symbols the search of *Copy built-in…* finds, in the tree of the Insert center
+    /// ([`builtin_symbol_tree`]); built again only when the search or the language changes, not
+    /// in every frame the menu is open.
+    pub fn copy_tree(&mut self) -> Arc<Vec<CatalogNode>> {
+        let lang = openecraft_i18n::lang();
+        if let Some((query, built, tree)) = &self.copy_cache {
+            if *query == self.copy_query && *built == lang {
+                return tree.clone();
+            }
+        }
+        let center = InsertCenter { query: self.copy_query.clone(), ..Default::default() };
+        let tree = Arc::new(builtin_symbol_tree(&center));
+        self.copy_cache = Some((self.copy_query.clone(), lang, tree.clone()));
+        tree
+    }
+
     /// Zooms and pans the canvas so that the symbol `u` fills most of it.
     pub fn fit(&mut self, u: &UserSymbol) {
         let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));

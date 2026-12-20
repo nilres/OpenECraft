@@ -409,6 +409,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "args": i.args(),
                 "page": i.target.map(|(pg, _)| prj.pages[pg].name.clone()),
                 "id": i.target.map(|(_, id)| id).filter(|id| *id != 0),
+                "fix": i.fix.as_ref().map(|f| json!({ "title": f.title(), "command": f.command, "args": f.args })),
             })
         })
         .collect();

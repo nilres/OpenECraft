@@ -95,6 +95,17 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   editor (*Formularios › Cajetines › Biblioteca de la empresa*) y la línea de comandos
   publican y cargan. Todo el que puede leer artículos las lee; modificarlas necesita el
   derecho a editar catálogos en todo el servidor (editores, administradores).
+- Subidas de EDZ: quien puede editar artículos sube archivos del EPLAN Data Portal de
+  hasta 10 GB cada uno en *Administración › Importar artículos › Subir archivos EDZ*
+  (`POST /api/v1/uploads?name=`, `GET` lista las subidas con su estado). El servidor
+  escribe cada archivo en la carpeta `<data>.uploads` mientras llega y los importa uno
+  tras otro en segundo plano con el programa de línea de comandos (`--importer`, por
+  defecto `openecraft-cli` junto al servidor; sin él no se puede subir nada) y los
+  derechos del usuario que lo subió. `--master-data <carpeta>` da a la importación una
+  carpeta de exportaciones de bibliotecas de símbolos de EPLAN (.esl) para los símbolos
+  que las macros solo nombran; el servidor no incluye esos datos. `--max-upload-gb`
+  cambia el límite; un proxy inverso delante del servidor debe dejar pasar peticiones de
+  este tamaño.
 - Usuarios: los lectores guardan favoritos, los fabricantes modifican los artículos y
   catálogos de su propio fabricante, los editores todos los artículos, los administradores
   además gestionan los usuarios. El `--token` (u `OPENECRAFT_TOKEN`) es el token de

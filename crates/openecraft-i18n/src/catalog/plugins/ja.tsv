@@ -548,6 +548,7 @@ Invalid view definition: {}	無効なビュー定義: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
+Item id of the function it shows; 0: a function of its own	表示する機能のアイテム ID。0: 独自の機能
 Item id of the symbol (list_placements)	シンボルのアイテム ID (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	機能のシンボル、またはその配置のいずれかのシンボルのアイテム ID (list_placements)
 Item id of the symbol or the panel item (list_placements)	シンボルまたは盤レイアウトのアイテム ID (list_placements)
@@ -557,7 +558,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	選択状態で描画される要素。centre_view はこれを表示します（エディターでは既定で選択範囲）
 Its name	その名前
 Jumper number	ジャンパー番号
-Jumper number (terminals with the same number are bridged); 0 removes it	ジャンパー番号 (同じ番号の端子が橋絡されます)。0 で削除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
 Key figures of the project and a list of its device tags	プロジェクトの主要指標とデバイスタグの一覧
@@ -771,6 +771,7 @@ Name (default F1, F2, …)	名前 (既定 F1、F2、…)
 Name at least one page	少なくとも 1 ページを指定してください
 Name both the building and the roof, or neither for a freestanding PV array	建物と屋根の両方を指定するか、野立てPVアレイではどちらも指定しないでください
 Name in the list of templates	テンプレートの一覧での名前
+Name of a revision or checkpoint of the project to compare with instead	代わりに比較するプロジェクトのリビジョンまたはチェックポイントの名前
 Name of a scenario of the project to play	実行するプロジェクトのシナリオの名前
 Name of the assembly	アセンブリの名前
 Name of the bar, e.g. L1 -Q1	バーの名前 (例: L1 -Q1)
@@ -851,7 +852,6 @@ No project function definition {}	プロジェクト機能定義 {} がありま
 No reference drawing {}	参照図面 {} はありません
 No region with id {}	id {} の領域はありません
 No report definition named {}	{} という名前のレポート定義はありません
-No revision style {}	リビジョンスタイル {} はありません
 No routed item {}	配線済みのアイテム {} はありません
 No routing path or reservation {}	配線経路または予約領域 {} はありません
 No rule for {} and {}	{} と {} のルールがありません

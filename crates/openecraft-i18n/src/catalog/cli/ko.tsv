@@ -158,7 +158,6 @@ Name of the workspace	작업 공간 이름
 Names of the workspaces, separated by commas (default: all)	작업 공간 이름, 쉼표로 구분 (기본값: 모두)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	새 계정은 관리자의 승인을 기다리거나(true) 바로 로그인합니다(false)
 New file name (save as)	새 파일 이름(다른 이름으로 저장)
-New part number	새 부품 번호
 No grant of {} found	{}에 대한 권한 부여를 찾을 수 없습니다
 No importer named {} (importers: {})	이름이 {}인 가져오기 도구가 없습니다 (가져오기 도구: {})
 No importer reads {} (importers: {})	{}을(를) 읽는 가져오기 도구가 없습니다 (가져오기 도구: {})

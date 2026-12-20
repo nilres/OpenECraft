@@ -189,3 +189,20 @@ fn the_main_function_of_a_device_is_on_a_page_of_an_analysed_type() {
     prj.pages[1].type_key.clear();
     assert!(!may_be_main(&prj, 1, &prj.pages[1].symbols[0]) && can_be_placement(&prj, 1, "coil"));
 }
+
+#[test]
+fn the_jumpers_of_renumbered_terminals_follow_them() {
+    use crate::model::{JumperKind, JumperLink, StripData};
+    let mut prj = project();
+    for id in [300, 301] {
+        prj.pages[0].symbols.push(symbol(id, "-X1", 0, ""));
+    }
+    let link = |a, b| JumperLink::new(a, b, JumperKind::Saddle);
+    prj.strips.insert("-X1".into(), StripData { links: vec![link(300, 301)], ..Default::default() });
+    // A macro update pasted 301 again as 400 with the link of its clip: the link from outside the
+    // box follows it and is there once.
+    prj.pages[0].symbols[2].id = 400;
+    prj.strips.get_mut("-X1").unwrap().links.push(link(400, 300));
+    renumbered(&mut prj, &BTreeMap::from([(301, 400)]));
+    assert_eq!(prj.strips["-X1"].links, [link(300, 400)]);
+}
