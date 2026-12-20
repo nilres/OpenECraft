@@ -468,6 +468,7 @@ Choose file…	Bestand kiezen…
 Choose image…	Afbeelding kiezen…
 Choose pages	Pagina's kiezen
 Choose the building.	Kies het gebouw.
+Choose the symbol to draw instead	Kies het symbool dat in plaats daarvan wordt getekend
 Chooses the pages whose structure starts with this	Kiest de pagina's waarvan de structuur hiermee begint
 Circle	Cirkel
 Circuits of a generic manifold	Groepen van een generieke verdeler
@@ -3743,6 +3744,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} van {} draden
 {} of {} wires assigned to cores of {}	{} van {} draden toegewezen aan aders van {}
 {} of {} wires numbered	{} van {} draden genummerd
+{} on generated pages were left as they are	{} op gegenereerde pagina's zijn ongewijzigd gelaten
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld

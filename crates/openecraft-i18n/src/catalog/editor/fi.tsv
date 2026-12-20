@@ -472,6 +472,7 @@ Choose folder…	Valitse kansio…
 Choose image…	Valitse kuva…
 Choose pages	Valitse sivut
 Choose the building.	Valitse rakennus.
+Choose the symbol to draw instead	Valitse symboli, joka piirretään tilalle
 Chooses the pages whose structure starts with this	Valitsee sivut, joiden rakenne alkaa tällä
 Circle	Ympyrä
 Circuits of a generic manifold	Yleisen jakotukin piirit
@@ -3787,6 +3788,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{}/{} johtoa
 {} of {} wires assigned to cores of {}	{}/{} johtoa määritetty kaapelin {} johtimille
 {} of {} wires numbered	{}/{} johtoa numeroitu
+{} on generated pages were left as they are	{} luoduilla sivuilla jätettiin ennalleen
 {} on released pages were left as they are	{} vapautetuilla sivuilla jätettiin ennalleen
 {} on {}	{} palvelimella {}
 {} options switched	{} vaihtoehtoa kytketty
