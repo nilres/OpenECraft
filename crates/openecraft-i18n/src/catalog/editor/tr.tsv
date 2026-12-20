@@ -2105,6 +2105,7 @@ Picture of	Resmin kaynağı
 Pie of a circle: centre, start point and end point	Daire dilimi: merkez, başlangıç noktası ve bitiş noktası
 Pin to the top of the list	Listenin en üstüne sabitle
 Pin-out	Pin dizilimi
+Pinned at the project's revision	Projenin revizyonuna sabitlendi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
 Pipe run {} mm – double-click or Enter to finish	Boru güzergâhı {} mm – bitirmek için çift tıklayın veya Enter'a basın
@@ -3094,6 +3095,7 @@ The project has no reference drawings	Projede referans çizimi yok
 The project has no rooms	Projede oda yok
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Proje sayfanın yanındaki bir worker içinde kontrol ediliyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra bir yeri gösteren iletiler proje yeniden kontrol edilene kadar gizlenir.
+The project keeps its revision of this item: unpin it to take the source's	Proje bu öğenin kendi revizyonunu korur: kaynağınkini almak için sabitlemeyi kaldırın
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Son oturumun projesi tarayıcının dosya sisteminden okunamadı. Orada kalır ve onu okuyabilen bir sonraki başlatmada yeniden görünür; o zamana kadar çizdiklerinizi indirin.
 The project of the last session is now kept in the browser's file system.	Son oturumun projesi artık tarayıcının dosya sisteminde tutuluyor.
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez

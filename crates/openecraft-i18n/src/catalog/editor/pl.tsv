@@ -2105,6 +2105,7 @@ Picture of	Obraz z
 Pie of a circle: centre, start point and end point	Wycinek koła: środek, punkt początkowy i punkt końcowy
 Pin to the top of the list	Przypnij na górze listy
 Pin-out	Rozkład pinów
+Pinned at the project's revision	Przypięty do rewizji projektu
 Pipe run	Trasa rurociągu
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Trasa rurociągu na ścianie, suficie lub podłodze pomieszczenia, wzdłuż której prowadzi się węże, rurki i rury: kliknij narożniki, dwukrotne kliknięcie lub Enter kończy
 Pipe run {} mm – double-click or Enter to finish	Trasa rurociągu {} mm – dwukrotne kliknięcie lub Enter kończy
@@ -3093,6 +3094,7 @@ The project has no reference drawings	Projekt nie ma rysunków referencyjnych
 The project has no rooms	Projekt nie ma pomieszczeń
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt jest analizowany i sprawdzany w tle; do tego czasu pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów widoki, które potrzebują analizy, pozostają puste do jej zakończenia.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projekt jest sprawdzany w workerze obok strony; do zakończenia pokazane wyniki dotyczą wcześniejszego stanu. Po dodaniu lub usunięciu stron, urządzeń lub przewodów komunikaty wskazujące miejsce są ukryte do ponownego sprawdzenia projektu.
+The project keeps its revision of this item: unpin it to take the source's	Projekt zachowuje swoją rewizję tego elementu: odepnij go, aby przejąć rewizję źródła
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Nie udało się odczytać projektu ostatniej sesji z systemu plików przeglądarki. Pozostaje tam i pojawi się ponownie przy następnym uruchomieniu, które zdoła go odczytać; pobierz to, co do tego czasu narysujesz.
 The project of the last session is now kept in the browser's file system.	Projekt z ostatniej sesji jest teraz przechowywany w systemie plików przeglądarki.
 The project server does not answer: changes are not saved on it until the connection is back	Serwer projektów nie odpowiada: zmiany nie są na nim zapisywane, dopóki połączenie nie wróci

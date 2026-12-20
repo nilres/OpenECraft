@@ -1016,6 +1016,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Люди перетинають приміщення без позначеного шляху: його підлога має зберігати 0.5 lx в аварійному режимі
 Pin designation	Позначення контакту
 Pin designation to put it before; without it: at the end	Позначення контакту, перед яким його поставити; без нього: в кінець
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Закріплює елемент бібліотеки на ревізії проєкту: синхронізація бібліотеки показує його як закріплений і не замінює та не видаляє його, навіть якщо джерело новіше, доки його не відкріплять
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Закріплює елемент бібліотеки за стандартом зі списку його виду, щоб його ключ знаходився там незалежно від того, що стоїть перед ним
 Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
@@ -1389,6 +1390,7 @@ Takes an observer out of its room	Вилучає спостерігача з й�
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Переносить корпус, налаштований у конфігураторі виробника корпусів (JSON): система, розмір, компоненти, аксесуари й вирізи
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Переносить зворотний зв’язок виробництва (CSV або JSON): завдання, програма, операція, елемент, стан, відхилення, час, повідомлення
 Takes pages or page items out of their project option (hidden content is shown again)	Вилучає сторінки або елементи сторінок з їхньої опції проєкту (прихований вміст знову показується)
+Takes the pin back: a sync offers newer copies of the item again	Знімає закріплення: синхронізація знову пропонує новіші копії елемента
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Переводить розміри текстів проєкту, створеного до того, як вони стали висотами великих літер (ISO 3098): scale зберігає висоту під час друку, scale_round округлює її до 0,1 мм, keep залишає числа (тексти друкуються приблизно на 11 % більшими)
 Target language code	Код цільової мови
 Target languages separated by commas or blanks, e.g. de, fr	Цільові мови, розділені комами або пробілами, напр. de, fr
@@ -1441,7 +1443,9 @@ The format xlsx needs a path	Для формату xlsx потрібен шля�
 The group to show: its path from an earlier answer (default: the outermost groups)	Група для показу: її path з попередньої відповіді (типово: найбільш зовнішні групи)
 The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є
 The items would leave the page	Елементи вийшли б за межі сторінки
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	Ключ елемента; для відкріплення також ID закріплення, як його видає list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
+The kind of the item, e.g. part, symbol or title_block	Вид елемента, наприклад part, symbol або title_block
 The length must not be negative	Довжина не може бути від'ємною
 The library items of the project with their IDs and content hashes	Елементи бібліотеки проєкту з їхніми ID та хешами вмісту
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
@@ -1467,6 +1471,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Програма у вигляді структурованого тексту
 The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
+The project has no library item {} of the kind {}	У проєкті немає елемента бібліотеки {} виду {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}

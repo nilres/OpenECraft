@@ -430,6 +430,8 @@ No cable {}	케이블 {} 없음
 No circuit {}	회로 {} 없음
 No circuits found	회로를 찾을 수 없음
 No connection point {}	연결 지점 {} 없음
+No connection {}	연결 {} 없음
+No core {} on cable {}	케이블 {1}에 심선 {0}이(가) 없습니다
 No device {}	장치 {} 없음
 No enclosure {}	외함 {} 없음
 No escape route {}	피난 경로 {} 없음

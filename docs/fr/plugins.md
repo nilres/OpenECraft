@@ -717,6 +717,15 @@ de raccordement a disparu est signalé par `orphan_definition_point`. Planifier 
 modifie son point ; un point planifié dont la liaison est dessinée est signalé par
 `conflicting_definition_points`. La numérotation automatique ne donne pas son numéro à
 une autre liaison.
+Les conducteurs d'un câble portent des liaisons par leur clé (feuille de route 2.29) :
+`assign_core` (`cable`, `core`, `connection` comme la `key` de `list_connections` ; sans elle,
+le conducteur est libéré) refuse une liaison qu'un autre conducteur porte, `set_core_spare`
+marque un conducteur de réserve, `add_shield` (`extent` `all`, `group` avec les `cores` qu'il
+couvre, ou `external`) et `remove_shield` modifient les blindages, et `list_cable_cores` liste
+conducteurs et blindages avec leurs ID. Un câble collé ne porte aucune liaison. La vérification
+`cable_cores` signale un conducteur dont la liaison n'est pas dessinée, une liaison portée par
+deux conducteurs, et des données ou un blindage de groupe sur un conducteur que le câble n'a
+pas. Les fils gardent `cable` et `core` jusqu'à ce que les conducteurs soient lus à leur place.
 Le numéro d'une liaison est sur ses points de définition (les points placés d'abord : sur
 une liaison entre deux points de raccordement celui qui est le plus près de sa source le
 long des fils, sinon le plus petit ID) ; la vérification `conflicting_definition_points`
@@ -1252,6 +1261,14 @@ du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports 
 types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
 `id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style` ; un autre
 nom est une erreur qui les énumère.
+
+`pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
+la révision du projet : `sync_library` et la boîte de dialogue *Synchroniser la bibliothèque* le
+listent avec le cas `pinned` et ne le remplacent ni ne le suppriment, même si la source est plus
+récente, et un `take` de cet élément est refusé. Les épinglages sont gardés dans
+`standards.revision_pins` (par type, les ID des éléments, de sorte qu'un épinglage suit un
+renommage) ; `list_library_items` les donne comme `revision_pins`. `unpin` accepte aussi un tel ID
+comme `key` : l'épinglage d'un élément qui n'existe plus n'est trouvé par aucune clé.
 
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet

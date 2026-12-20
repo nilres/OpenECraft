@@ -809,7 +809,9 @@ impl App {
         let s = &self.session.prj.pages[pi].symbols[si];
         let values: Vec<String> = s.props.iter().map(|pp| props::text(&self.session.prj, pi, s, pp)).collect();
         let titles: Vec<String> = s.props.iter().map(|pp| properties::def(&self.session.prj, &pp.key).map(|d| d.title_of(&pp.key)).unwrap_or_else(|| pp.key.clone())).collect();
-        let schemes: Vec<(String, String)> = props::all_schemes(&self.session.prj).map(|x| (x.name.clone(), x.title())).collect();
+        let schemes = props::choices(&self.session.prj);
+        // A symbol of an older file names its scheme: the ID it resolves to picks the row.
+        let current = props::id_of(&self.session.prj, &s.scheme).unwrap_or_else(|| s.scheme.clone());
         let classes = properties::Object::Function(s.id).classes(&self.session.prj);
         let classes: Vec<properties::ObjectClass> =
             [properties::ObjectClass::Device, properties::ObjectClass::Part].into_iter().filter(|_| !s.tag.is_empty()).chain(classes).chain([properties::ObjectClass::Page, properties::ObjectClass::Project]).collect();
@@ -902,7 +904,7 @@ impl App {
                 props::add(&symbols, s, &k);
                 click = Some("add_placed_property");
             }
-            let (apply_scheme, save_scheme) = scheme_row(ui, &self.plugins, s, &schemes);
+            let (apply_scheme, save_scheme) = scheme_row(ui, &self.plugins, s, &current, &schemes);
             let make_default = default_button(ui, &self.plugins, s);
             let mut drop_scheme = None;
             if !unused.is_empty() {
@@ -1225,19 +1227,19 @@ fn command_hint(r: egui::Response, available: bool) -> egui::Response {
     if available { r } else { r.on_disabled_hover_text(tr("The plugin of this command is switched off")) }
 }
 
-/// The row of the scheme of a symbol: the scheme picked to be placed again at it, and the name typed to save the
+/// The row of the scheme of a symbol (`current`: the ID of its scheme): the scheme picked (by ID) to be placed again at it, and the name typed to save the
 /// properties placed at it under.
-fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst, schemes: &[(String, String)]) -> (Option<String>, Option<String>) {
+fn scheme_row(ui: &mut egui::Ui, plugins: &openecraft_api::Plugins, s: &SymbolInst, current: &str, schemes: &[(String, String)]) -> (Option<String>, Option<String>) {
     let can = |name: &str| plugins.command(name).is_some();
     let (can_apply, can_save) = (can("apply_property_scheme"), can("save_property_scheme"));
     let (mut apply, mut save) = (None, None);
     ui.horizontal(|ui| {
         ui.label(tr("Scheme"));
-        let shown = schemes.iter().find(|x| x.0 == s.scheme).map(|x| x.1.clone()).unwrap_or_else(|| tr("(none)").into());
+        let shown = schemes.iter().find(|x| x.0 == current).map(|x| x.1.clone()).unwrap_or_else(|| tr("(none)").into());
         ui.add_enabled_ui(can_apply, |ui| {
             egui::ComboBox::from_id_salt("ppscheme").selected_text(shown).show_ui(ui, |ui| {
                 for (name, title) in schemes {
-                    if ui.selectable_label(*name == s.scheme, title).clicked() {
+                    if ui.selectable_label(*name == current, title).clicked() {
                         apply = Some(name.clone());
                     }
                 }

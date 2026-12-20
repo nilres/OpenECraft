@@ -436,6 +436,8 @@ No cable {}	Ingen kabel {}
 No circuit {}	Ingen krets {}
 No circuits found	Inga kretsar hittades
 No connection point {}	Ingen anslutningspunkt {}
+No connection {}	Ingen förbindelse {}
+No core {} on cable {}	Ingen ledare {} i kabeln {}
 No device {}	Ingen apparat {}
 No enclosure {}	Ingen kapsling {}
 No escape route {}	Ingen utrymningsväg {}
