@@ -160,3 +160,33 @@ fn selecting_a_part_adds_its_required_accessories_unless_told_not_to() {
     assert_eq!(add_required_accessories(&mut prj, &db, "-K2", None), ["T.AUX"]);
     assert!(add_required_accessories(&mut prj, &db, "-K2", None).is_empty());
 }
+
+/// Roadmap 2.22 PR 4: the components of an assembly at any depth, each with its way down.
+#[test]
+fn assembly_rows_name_the_assemblies_a_component_is_in() {
+    let part = |number: &str, of: &[(&str, f32)]| Part { number: number.into(), components: of.iter().map(|(n, q)| Component { number: n.to_string(), quantity: *q }).collect(), ..Default::default() };
+    let mut prj = Project::default();
+    // Deeper than the eight levels the expansion used to stop at.
+    for i in 0..12 {
+        prj.parts.push(part(&format!("T.L{i}"), &[(&format!("T.L{}", i + 1), 1.0)]));
+    }
+    prj.parts.push(part("T.A", &[("T.B", 2.0), ("T.C", 1.0)]));
+    prj.parts.push(part("T.B", &[("T.C", 3.0)]));
+    let rows = assembly_rows(&prj, "T.A", 2.0);
+    let path = |p: &[&str]| p.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+    assert_eq!(rows, vec![(path(&["T.A"]), "T.B".to_string(), 4.0), (path(&["T.A", "T.B"]), "T.C".to_string(), 12.0), (path(&["T.A"]), "T.C".to_string(), 2.0)]);
+    assert_eq!(assembly_components(&prj, "T.A", 2.0), vec![("T.B".to_string(), 4.0), ("T.C".to_string(), 14.0)]);
+    let deep = assembly_rows(&prj, "T.L0", 1.0);
+    assert_eq!(deep.last().map(|r| (r.0.len(), r.1.as_str())), Some((12, "T.L12")));
+}
+
+#[test]
+fn an_assembly_that_contains_itself_names_its_way_back() {
+    let table: BTreeMap<&str, Vec<&str>> = BTreeMap::from([("T.A", vec!["T.X", "T.B"]), ("T.B", vec!["T.C"]), ("T.C", vec!["T.A"]), ("T.X", vec![]), ("T.D", vec!["T.B"])]);
+    let components = |n: &str| table.get(n).map(|c| c.iter().map(|s| s.to_string()).collect()).unwrap_or_default();
+    assert_eq!(assembly_cycle("T.A", &components), Some(vec!["T.A".to_string(), "T.B".into(), "T.C".into()]));
+    // T.D leads into the cycle but is not part of it.
+    assert_eq!(assembly_cycle("T.D", &components), None);
+    assert_eq!(assembly_cycle("T.X", &components), None);
+    assert_eq!(assembly_cycle("T.SELF", &|_: &str| vec!["T.SELF".to_string()]), Some(vec!["T.SELF".to_string()]));
+}

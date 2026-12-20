@@ -135,6 +135,7 @@ Approvals	Dopuszczenia
 Approved by	Zatwierdził
 Areas filled with a colour of their own are filled in the colour of their line.	Obszary wypełnione własnym kolorem są wypełniane kolorem swojej linii.
 Arms {} and {}	Ramiona {} i {}
+Assemblies that contain themselves	Zespoły zawierające same siebie
 Asset number	Numer inwentarzowy
 Assumed	Przyjęte
 Author of the last revision	Autor ostatniej rewizji
@@ -1547,6 +1548,7 @@ Part differs	Inny artykuł
 Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
 Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
+Part {} contains itself: {}	Artykuł {} zawiera sam siebie: {}
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa
 Partition {}	Przegroda {}

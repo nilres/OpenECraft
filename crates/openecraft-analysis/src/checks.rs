@@ -33,6 +33,7 @@ pub fn builtin() -> Vec<Check> {
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
+        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.components.iter().map(|c| c.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
@@ -572,6 +573,24 @@ fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         }
     }
     issues
+}
+
+/// A part of the project that contains itself through its assemblies (roadmap 2.22 PR 4): each
+/// part on the way round is reported. `parts` holds the number and component numbers of each
+/// part of the project; the built-in catalog gives the others.
+fn check_assembly_cycles(parts: &[(String, Vec<String>)]) -> Vec<Issue> {
+    let components = |number: &str| match parts.iter().find(|(n, _)| n == number) {
+        Some((_, c)) => c.clone(),
+        None => openecraft_core::parts::catalog().iter().find(|p| p.number == number).map(|p| p.components.iter().map(|c| c.number.clone()).collect()).unwrap_or_default(),
+    };
+    parts
+        .iter()
+        .filter_map(|(number, _)| {
+            let mut way = openecraft_core::parts::assembly_cycle(number, &components)?;
+            way.push(number.clone());
+            Some(openecraft_core::issue!(Severity::Warning, None, "Part {} contains itself: {}", number, way.join(" > ")).discriminated(number.clone()))
+        })
+        .collect()
 }
 
 /// A function of a device: page, symbol id and whether it is a main function.

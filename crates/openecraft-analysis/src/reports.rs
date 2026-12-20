@@ -600,45 +600,80 @@ pub(crate) const PART_COLUMNS: [PartColumn; 3] = [
     (tr_const!("Order number"), 1.4, |p| &p.order_number),
 ];
 
-fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> {
-    let mut groups: BTreeMap<String, (f32, Vec<String>)> = BTreeMap::new();
-    let physical_parts:std::collections::BTreeSet<_>=prj.layout.enclosures.iter().flat_map(|e| {
-        std::iter::once((e.device_tag.as_str(),e.part.as_str())).filter(|_|!e.is_assembly() && !e.is_room() && !e.bom_excluded && !openecraft_core::parts::excluded_from_bom(prj,&e.device_tag))
-            .chain(e.items.iter().filter(|i|i.kind!=panel::ItemKind::Device && !i.bom_excluded && !openecraft_core::parts::excluded_from_bom(prj,&i.tag)).map(|i|(i.tag.as_str(),i.part.as_str())))
-    }).filter(|(tag,part)|!tag.is_empty() && !part.is_empty()).collect();
-    let mut tags=idx.sorted_tags();
-    tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && openecraft_core::parts::is_material_device(d)).map(|(tag,_)|tag));
-    tags.extend(panel::material_tags(prj));tags.sort();tags.dedup();
-    tags.sort_by(|a,b|openecraft_core::model::natural_cmp(a,b));
-    let empty=openecraft_core::index::DeviceEntry::default();
-    for tag in tags {
-        let Some(data) = prj.devices.get(tag) else { continue };
-        if openecraft_core::parts::excluded_from_bom(prj,tag) {continue;}
-        if data.parts.is_empty() {
-            continue;
+/// A line of the bill of materials: its quantity, where it is used and the components of an
+/// assembly below it.
+#[derive(Debug, Default, PartialEq)]
+pub(crate) struct BomGroup {
+    pub qty: f32,
+    pub used: Vec<String>,
+    pub components: Vec<(String, f32)>,
+}
+
+/// Adds components to those of a line, summed per part in the order of first use.
+fn add_components(to: &mut Vec<(String, f32)>, components: impl IntoIterator<Item = (String, f32)>) {
+    for (part, n) in components {
+        match to.iter_mut().find(|c| c.0 == part) {
+            Some(c) => c.1 += n,
+            None => to.push((part, n)),
         }
-        let dev = idx.devices.get(tag).unwrap_or(&empty);
-        // Terminal strips are ordered per terminal, everything else per device.
-        let terminals = dev
-            .others
-            .iter()
-            .filter(|l| {
-                prj.pages[l.page]
-                    .symbols
-                    .iter()
-                    .find(|s| s.id == l.sym_id)
-                    .and_then(|s| prj.symbol(&s.sym))
-                    .map(|d| d.func == Func::Terminal)
-                    .unwrap_or(false)
-            })
-            .count();
-        let strip = dev.mains.is_empty() && terminals > 0;
-        for (part, qty) in openecraft_core::strips::device_parts(prj, tag, strip, &|n| physical_parts.contains(&(tag.as_str(), n))) {
-            let g = groups.entry(part).or_default();
-            g.0 += qty;
-            if !g.1.contains(tag) {
-                g.1.push(tag.clone());
+    }
+}
+
+/// The lines of the bill of materials by part number: the devices' parts and the components of
+/// their assemblies from the bill of parts (roadmap 2.22), then harnesses, cables, field, layout,
+/// wiring and marking material, whose assemblies are expanded the same way.
+pub(crate) fn bom_groups(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) -> BTreeMap<String, BomGroup> {
+    let mut groups: BTreeMap<String, BomGroup> = BTreeMap::new();
+    for r in openecraft_core::bill::bill_of_parts(prj, idx, openecraft_core::bill::Scope::Project) {
+        match r.within.first() {
+            Some(top) => add_components(&mut groups.entry(top.clone()).or_default().components, [(r.part, r.quantity)]),
+            None => {
+                let g = groups.entry(r.part).or_default();
+                g.qty += r.quantity;
+                if !g.used.contains(&r.tag) {
+                    g.used.push(r.tag);
+                }
             }
+        }
+    }
+    // The quantity of each line beyond the devices': its assembly is expanded below.
+    let mut loose: BTreeMap<String, f32> = BTreeMap::new();
+    let mut add = |part: &str, qty: f32, used: &mut dyn Iterator<Item = String>| {
+        let g = groups.entry(part.to_string()).or_default();
+        g.qty += qty;
+        g.used.extend(used);
+        *loose.entry(part.to_string()).or_default() += qty;
+    };
+    // Finished harnesses per piece.
+    for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
+        add(&h.part, 1.0, &mut std::iter::once(h.tag.clone()));
+    }
+    let catalog = openecraft_core::parts::catalog();
+    // Metered cable without a length must not become one metre of material.
+    for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
+        let metered = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m");
+        let qty = if c.length.is_finite() && c.length > 0.0 { c.length } else if metered { 0.0 } else { 1.0 };
+        add(&c.part, qty, &mut std::iter::once(c.tag.clone()));
+    }
+    // Cable carriers, bonding conductors and cable accessories in the field.
+    for (part, qty, used) in openecraft_core::field::material(prj) {
+        add(&part, qty, &mut used.into_iter());
+    }
+    // Enclosures, rails, ducts and busbars of the panel layout.
+    for (part, qty, used) in panel::layout_material(prj) {
+        add(&part, qty, &mut used.into_iter());
+    }
+    // Ferrules and terminals of the routed panel wiring.
+    for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), wiring) {
+        add(&part, n as f32, &mut std::iter::once("wiring".to_string()));
+    }
+    // Marker material.
+    for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
+        add(&part, n as f32, &mut std::iter::once("marking".to_string()));
+    }
+    for (part, qty) in loose {
+        if let Some(g) = groups.get_mut(&part) {
+            add_components(&mut g.components, openecraft_core::parts::assembly_components(prj, &part, qty));
         }
     }
     groups
@@ -682,57 +717,21 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
         t.widths.push(1.2);
     }
     let part_cells = |p: &Part| extra.iter().map(|d| openecraft_core::properties::part_field(p, &d.key)).collect::<Vec<_>>();
-    let mut groups=device_material(prj,idx);
-    // Finished harnesses per piece.
-    for h in prj.harnesses.iter().filter(|h| !h.part.is_empty()) {
-        let g = groups.entry(h.part.clone()).or_default();
-        g.0 += 1.0;
-        g.1.push(h.tag.clone());
-    }
+    let groups = bom_groups(prj, idx, wiring, conns);
     let catalog = openecraft_core::parts::catalog();
-    let mut unknown_lengths = BTreeSet::new();
-    // Metered cable without a length must not become one metre of material.
-    for c in prj.cables.iter().filter(|c| !c.part.is_empty()) {
-        let g = groups.entry(c.part.clone()).or_default();
-        let metered = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m");
-        if c.length.is_finite() && c.length > 0.0 {
-            g.0 += c.length;
-        } else if metered {
-            unknown_lengths.insert(c.part.clone());
-        } else {
-            g.0 += 1.0;
-        }
-        g.1.push(c.tag.clone());
-    }
-    // Cable carriers, bonding conductors and cable accessories in the field.
-    for (part, qty, used) in openecraft_core::field::material(prj) {
-        let g = groups.entry(part).or_default();
-        g.0 += qty;
-        g.1.extend(used);
-    }
-    // Enclosures, rails, ducts and busbars of the panel layout.
-    for (part, qty, used) in panel::layout_material(prj) {
-        let g = groups.entry(part).or_default();
-        g.0 += qty;
-        g.1.extend(used);
-    }
-    // Ferrules and terminals of the routed panel wiring.
-    for (part, n) in openecraft_core::production::terminal_material(prj, &openecraft_core::production::Ends::new(prj, conns), wiring) {
-        let g = groups.entry(part).or_default();
-        g.0 += n as f32;
-        g.1.push("wiring".into());
-    }
-    // Marker material.
-    for (part, n) in openecraft_core::marking::material(&openecraft_core::marking::markers(prj, idx, conns)) {
-        let g = groups.entry(part).or_default();
-        g.0 += n as f32;
-        g.1.push("marking".into());
-    }
+    // Metered cable without a length: its quantity is not known.
+    let unknown_lengths: BTreeSet<&String> = prj
+        .cables
+        .iter()
+        .filter(|c| !c.part.is_empty() && !(c.length.is_finite() && c.length > 0.0))
+        .filter(|c| prj.parts.iter().chain(catalog.iter()).find(|p| p.number == c.part).is_some_and(|p| p.quantity_unit == "m"))
+        .map(|c| &c.part)
+        .collect();
     // Wiring and mounting material may come straight from the built-in catalog.
     let cuts = panel::cut_pieces(prj);
     // Totals per currency: prices in different currencies are never added up.
     let mut sums: BTreeMap<String, (f32, bool)> = BTreeMap::new();
-    for (i, (part, (qty, tags))) in groups.iter().enumerate() {
+    for (i, (part, BomGroup { qty, used: tags, components })) in groups.iter().enumerate() {
         let pd = prj.parts.iter().chain(catalog.iter()).find(|p| &p.number == part).cloned().unwrap_or_else(|| Part {
             description: "(part not in project – synchronize parts)".into(),
             ..Default::default()
@@ -764,17 +763,16 @@ fn bom(prj: &Project, idx: &Index, wiring: &[RoutedWire], conns: &[Connection]) 
             None,
         );
         // Components of an assembly below it, included in its price.
-        let components = openecraft_core::parts::assembly_components(prj, part, *qty);
         let first_cut = components.len() + 1;
-        for (k, (sub, n)) in components.into_iter().enumerate() {
-            let sd = prj.parts.iter().chain(catalog.iter()).find(|p| p.number == sub).cloned().unwrap_or_default();
+        for (k, (sub, n)) in components.iter().enumerate() {
+            let sd = prj.parts.iter().chain(catalog.iter()).find(|p| &p.number == sub).cloned().unwrap_or_default();
             let cells = part_cells(&sd);
             t.push(
                 [vec![
                     format!("{}.{}", i + 1, k + 1),
                     uncertain(if n.fract() == 0.0 { format!("{n:.0}") } else { format!("{n:.2}") }, *qty == 0.0),
                     sd.quantity_unit.clone(),
-                    sub,
+                    sub.clone(),
                     sd.type_number,
                     sd.manufacturer,
                     sd.description,

@@ -135,6 +135,7 @@ Approvals	Homologações
 Approved by	Liberado por
 Areas filled with a colour of their own are filled in the colour of their line.	Áreas preenchidas com uma cor própria são preenchidas com a cor da sua linha.
 Arms {} and {}	Braços {} e {}
+Assemblies that contain themselves	Conjuntos que contêm a si mesmos
 Asset number	Número do ativo
 Assumed	Presumido
 Author of the last revision	Autor da última revisão
@@ -1535,6 +1536,7 @@ Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
 Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
+Part {} contains itself: {}	A peça {} contém a si mesma: {}
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}

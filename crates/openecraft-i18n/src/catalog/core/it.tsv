@@ -135,6 +135,7 @@ Approvals	Omologazioni
 Approved by	Approvato da
 Areas filled with a colour of their own are filled in the colour of their line.	Le aree riempite con un colore proprio vengono riempite con il colore della loro linea.
 Arms {} and {}	Bracci {} e {}
+Assemblies that contain themselves	Assiemi che contengono se stessi
 Asset number	Numero cespite
 Assumed	Ipotizzato
 Author of the last revision	Autore dell'ultima revisione
@@ -1535,6 +1536,7 @@ Part differs	Articolo diverso
 Part note	Nota articolo
 Part numbers	Codici articolo
 Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
+Part {} contains itself: {}	L'articolo {} contiene se stesso: {}
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
 Partition {}	Divisorio {}
