@@ -75,6 +75,32 @@ fn an_accepted_message_goes_with_its_object_in_one_undo_step() {
     assert!(s.prj.check_settings.accepted.is_empty());
 }
 
+/// Roadmap 2.21 PR 4 (decision B): deleting the middle terminal of a jumper a – b – c leaves a – c
+/// in the same undo step, and the undo brings back both links.
+#[test]
+fn a_deleted_middle_terminal_leaves_its_neighbours_jumpered_in_one_undo_step() {
+    use openecraft_core::model::JumperLink;
+    use openecraft_core::strips;
+    let mut prj = demo_project();
+    let list = strips::terminals(&prj, "-X1");
+    for t in &list[..3] {
+        strips::set_jumper(&mut prj, "-X1", &t.key, 1);
+    }
+    let (a, b, c) = (list[0].id, list[1].id, list[2].id);
+    let links = prj.strips["-X1"].links.clone();
+    assert_eq!(links.len(), 2);
+    let mut s = Session::new(prj, None);
+    s.prj.test_edit().pages[list[1].page].symbols.retain(|x| x.id != b);
+    s.commit(true);
+    assert_eq!(s.prj.strips["-X1"].links, [JumperLink::new(a, c, Default::default())]);
+    assert_eq!(strips::jumper_numbers(&s.prj, "-X1").len(), 2);
+    s.undo();
+    assert_eq!(s.prj.strips["-X1"].links, links);
+    assert!(s.prj.pages[list[1].page].symbols.iter().any(|x| x.id == b));
+    s.redo();
+    assert_eq!(s.prj.strips["-X1"].links, [JumperLink::new(a, c, Default::default())]);
+}
+
 /// Roadmap 2.34 PR 2: a message accepted by the key its finding had before the check named its object gets the key it
 /// has now once the checks ran, in the undo step before rather than in a step of its own.
 #[test]

@@ -377,3 +377,54 @@ fn eplan_numbers_that_are_not_finite_are_read_as_zero() {
     assert_eq!(num(Some("45,5")), 45.5);
     assert_eq!([num(Some("NaN")), num(Some("inf")), num(Some("-infinity")), num(None)], [0.0; 4]);
 }
+
+#[test]
+fn a_part_is_read_tidied_with_its_series_ean_and_ul_certificate() {
+    let xml = r#"<partsmanagement>
+  <part P_ARTICLE_PARTNR="PILZ.300 150" P_ARTICLE_MANUFACTURER="PILZ" P_ARTICLE_SUPPLIER="Pilz" P_ARTICLE_VOLTAGE="24"
+        P_ARTICLE_QUANTITYUNIT="??_??@Stück;" P_ARTICLE_GROUPNUMBER="PSS" P_ARTICLE_IDENTTYPE="EAN" P_ARTICLE_IDENTCODE="4046548012345"
+        P_ARTICLE_CERTIFICATE="IEC/EN 62061" P_ARTICLE_CERTIFICATE_UL="E107778" />
+  <part P_ARTICLE_PARTNR="SIE.1" P_ARTICLE_MANUFACTURER="Siemens" P_ARTICLE_IDENTTYPE="EAN" P_ARTICLE_IDENTCODE="A5E46471770" />
+</partsmanagement>"#;
+    let parts = from_eplan_xml(xml).unwrap();
+    let p = &parts[0];
+    assert_eq!((p.supplier.as_str(), p.voltage.as_str(), p.quantity_unit.as_str()), ("PILZ", "24 V", "Piece"));
+    assert_eq!(p.tech_value("GTIN"), Some("4046548012345"));
+    assert_eq!(p.tech_value(crate::portal::SERIES), Some("PSS"));
+    assert_eq!(p.certificates, "IEC/EN 62061\nUL: E107778");
+    // A code of the manufacturer's own is no EAN.
+    assert_eq!((parts[1].manufacturer.as_str(), parts[1].tech_value("GTIN")), ("SIE", None));
+}
+
+#[test]
+fn a_circuit_breaker_of_contacts_without_a_function_is_a_breaker_of_its_poles() {
+    let part = |pins: &str| {
+        let xml = format!(
+            r#"<partsmanagement><part P_ARTICLE_PARTNR="SE.Q" P_ARTICLE_PRODUCTTOPGROUP="1" P_ARTICLE_PRODUCTGROUP="6" P_ARTICLE_PRODUCTSUBGROUP="194"><variant P_ARTICLE_VARIANT="1">
+               <functiontemplate connectionDesignation="{pins}" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/></variant></part></partsmanagement>"#
+        );
+        let f = &from_eplan_xml(&xml).unwrap()[0].functions[0];
+        (f.kind, f.pins.clone())
+    };
+    // As the data of a 3P+N breaker writes them: the 3 of the second pole as 2.
+    assert_eq!(part("N1&#10;N2&#10;1&#10;2&#10;2&#10;4&#10;5&#10;6"), (FnKind::Breaker4, "N1 1 3 5 N2 2 4 6".to_string()));
+    assert_eq!(part("1&#10;2"), (FnKind::Breaker1, "1 2".to_string()));
+    // A function for each pole.
+    let poles = r#"<partsmanagement><part P_ARTICLE_PARTNR="SE.Q3" P_ARTICLE_PRODUCTSUBGROUP="194"><variant P_ARTICLE_VARIANT="1">
+        <functiontemplate connectionDesignation="1&#10;2" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/>
+        <functiontemplate connectionDesignation="3&#10;4" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/>
+        <functiontemplate connectionDesignation="5&#10;6" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/></variant></part>
+      <part P_ARTICLE_PARTNR="SE.MX" P_ARTICLE_PRODUCTSUBGROUP="194"><variant P_ARTICLE_VARIANT="1">
+        <functiontemplate connectionDesignation="C2" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/>
+        <functiontemplate connectionDesignation="C1" functiondefcategory="501" functiondefgroup="4" functiondefid="1"/></variant></part></partsmanagement>"#;
+    let parts = from_eplan_xml(poles).unwrap();
+    assert_eq!(parts[0].functions, [FunctionTemplate::new(FnKind::Breaker3, "1 3 5 2 4 6")]);
+    // A release of a breaker (a coil, one contact a function) stays as it is.
+    assert_eq!(parts[1].functions.iter().map(|f| f.kind).collect::<Vec<_>>(), [FnKind::Generic, FnKind::Generic]);
+    // Not pairs of contacts: left as they are.
+    assert_eq!(part("1&#10;2&#10;3").0, FnKind::Generic);
+    assert_eq!(part("1&#10;1&#10;1&#10;1").0, FnKind::Generic);
+    // A pin 0 written twice has no odd number before it.
+    assert_eq!(part("0&#10;0").0, FnKind::Generic);
+    assert_eq!(part("1&#10;0&#10;1&#10;2").0, FnKind::Generic);
+}

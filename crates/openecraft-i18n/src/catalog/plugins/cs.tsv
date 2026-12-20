@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Vestavěný výkaz, např. device_list
 Bus system name	Název sběrnicového systému
 Bus system name, e.g. PN/IE_1	Název sběrnicového systému, např. PN/IE_1
+Bus system {} exists already	Sběrnicový systém {} již existuje
 Busbar machine program (CSV)	Program stroje na zpracování přípojnic (CSV)
 CNC operations	Operace CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programy CNC pro vrtací, frézovací a děrovací stroje, ohýbání měděných přípojnic, konfigurátor skříní, předání do výroby a zpětné hlášení z výroby
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Změní vlastnosti vodiče
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Změní systém, velikost a komponenty skříně (sokl, strany spojené do řady, přírubová deska); ukotvené prvky se přizpůsobí
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Zkontrolovat jen hlášení přijatá jako zkontrolovaná: ta stále nalezená zůstanou, ostatní jsou uvedena jako vyřešená
-Check scheme for this run only: a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: soubor schématu kontroly nebo jeho JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schéma kontroly jen pro tento běh: schéma projektu podle názvu nebo ID, soubor schématu kontroly nebo jeho JSON
 Check the entire project whatever the scope says	Zkontrolovat celý projekt bez ohledu na rozsah
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Zkontroluje rozvržení rozváděče: kolize, odstupy (montážní, větrací, EMC), servisní prostor, výšky nad podlahou, třídy kolizí, teploty a vyrobitelnost
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Zkontroluje projekt (chyby, upozornění, tipy) nebo jeho část: stránky, uzel struktury, zařízení nebo objekty
@@ -552,6 +553,7 @@ Invalid view definition: {}	Neplatná definice pohledu: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
+Item id of the function it shows; 0: a function of its own	Id položky funkce, kterou zobrazuje; 0: vlastní funkce
 Item id of the symbol (list_placements)	ID prvku symbolu (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID prvku symbolu funkce nebo jednoho z jejích umístění (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID prvku symbolu nebo prvku rozvržení rozváděče (list_placements)
@@ -561,7 +563,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Prvky kreslené jako vybrané, které ukazuje centre_view (v editoru: výchozí výběr)
 Its name	Její název
 Jumper number	Číslo propojky
-Jumper number (terminals with the same number are bridged); 0 removes it	Číslo propojky (svorky se stejným číslem jsou propojeny); 0 jej odebere
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Zachovat propojení (výchozí): připojené vodiče se natáhnou, přesouvané vodiče zůstanou na přípojných bodech a vodičích, kde končí; false je odpojí
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
@@ -779,6 +780,7 @@ Name (default F1, F2, …)	Název (výchozí F1, F2, …)
 Name at least one page	Zadejte alespoň jednu stránku
 Name both the building and the roof, or neither for a freestanding PV array	Zadejte budovu i střechu, nebo ani jedno pro pozemní FV pole
 Name in the list of templates	Název v seznamu šablon
+Name of a revision or checkpoint of the project to compare with instead	Název revize nebo kontrolního bodu projektu, se kterým se má místo toho porovnat
 Name of a scenario of the project to play	Název scénáře projektu, který se má přehrát
 Name of the assembly	Název sestavy
 Name of the bar, e.g. L1 -Q1	Název přípojnice, např. L1 -Q1
@@ -859,7 +861,6 @@ No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
 No region with id {}	Žádná oblast s id {}
 No report definition named {}	Žádná definice výkazu s názvem {}
-No revision style {}	Žádný styl revize {}
 No routed item {}	Žádný vedený prvek {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
@@ -1055,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je n
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: tlačítko pásu karet {} spouští příkaz {}, který plugin nemá
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: klíč symbolu '{}' musí začínat user: a být vlastní
 Plugin {}: unknown event {}	Plugin {}: neznámá událost {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: neznámý druh změny nebo objektu {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky
 Points in between: [[x, y], …]	Mezilehlé body: [[x, y], …]
@@ -1164,6 +1166,7 @@ Renames a device with all its functions	Přejmenuje přístroj se všemi jeho fu
 Renames a layer together with the layer of its items	Přejmenuje vrstvu i vrstvu jejích objektů
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Přejmenuje identifikátor struktury v celém projektu: stránky, přístroje, kabely, definici a pracovní oblasti
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Přejmenuje rohové razítko projektu; stránky, šablony stránek, rámečky výkresů a typy stránek, které ho zvolily, ho následují
+Renames the bus system	Přejmenuje sběrnicový systém
 Renames the station	Přejmenuje stanici
 Repair the repairable findings	Opravit opravitelné nálezy
 Replacement	Náhrada
@@ -1425,7 +1428,7 @@ The counters this computer kept for the project, by client number	Čítače, kte
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cross references (default: shown)	Křížové odkazy (výchozí: zobrazeny)
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Definice jako JSON s názvem (snake_case) a titulkem: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout nebo {\"format\": \"…\"}), leaf (titulek objektu jako formát), sorts (format, descending), columns (header, format, width) a inputs (name, label, of: prohledávané formáty)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Definice jako JSON s názvem (snake_case) a titulkem: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (krok z list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Definice jako JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip nebo strip_element), filter, each, sorts (format, descending) a columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1462,6 +1465,7 @@ The plugin program failed: {}	Program pluginu selhal: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Body její osy v půdorysu místnosti (x, z v mm), od začátku k východu; bez zadání: od středu místnosti k jejím dveřím
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Potenciál prochází póly (1 do 2, 3 do 4, N do N'): vodiče za nimi přebírají jeho barvu a průřez; bez zadání podle šablony funkce
 The program as Structured Text	Program jako strukturovaný text
+The project has no check scheme {}, and it cannot be read as a file: {}	Projekt nemá schéma kontroly {} a nelze ho přečíst jako soubor: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
 The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu

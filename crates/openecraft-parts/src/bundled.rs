@@ -89,13 +89,24 @@ pub fn ids() -> Vec<&'static str> {
     FILES.iter().map(|(id, _)| *id).collect()
 }
 
-/// A bundled catalog; its parts refer to it, get the links of the catalog's
+/// A bundled catalog; its parts refer to it, get the licence of the catalog, the links of its
 /// templates and generated models where they have none.
 pub fn load(id: &str) -> Result<Bundle, String> {
     let (_, text) = FILES.iter().find(|(i, _)| i.eq_ignore_ascii_case(id)).ok_or_else(|| format!("unknown catalog {id} (bundled: {})", ids().join(", ")))?;
-    let mut bundle: Bundle = serde_json::from_str(text).map_err(|e| format!("catalog {id}: {e}"))?;
+    let mut bundle = parse(text).map_err(|e| format!("catalog {id}: {e}"))?;
+    bundle.logo = logo(id);
+    Ok(bundle)
+}
+
+/// A catalog in the form of the bundled ones (`{ catalog, part_links, parts }`), its parts
+/// filled in as [`load`] fills them; without its logo.
+pub fn parse(text: &str) -> Result<Bundle, String> {
+    let mut bundle: Bundle = serde_json::from_str(text).map_err(|e| e.to_string())?;
     for p in &mut bundle.parts {
         p.catalog = bundle.catalog.id.clone();
+        if p.licence.trim().is_empty() {
+            p.licence = bundle.catalog.licence.clone();
+        }
         p.revision = 0;
         p.modified = 0;
         for t in &bundle.part_links {
@@ -107,7 +118,6 @@ pub fn load(id: &str) -> Result<Bundle, String> {
         add_generated_models(p);
     }
     bundle.catalog.logo = None;
-    bundle.logo = logo(id);
     Ok(bundle)
 }
 

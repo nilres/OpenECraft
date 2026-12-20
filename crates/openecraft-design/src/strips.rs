@@ -67,28 +67,35 @@ pub fn terminal_at(prj: &Project, page: usize, sym: usize) -> Option<Terminal> {
 /// ([`SymbolInst::sort_key`]), a terminal without one placed by designation among the keyed
 /// ones ([`terminal_order::sort`]), then schematic order.
 pub fn terminals(prj: &Project, strip: &str) -> Vec<Terminal> {
-    // The symbols of the strip by ID on any page, for the bases of the blocks: the key of a
+    terminals_where(prj, |tag| tag == strip).remove(strip).unwrap_or_default()
+}
+
+/// The terminals of the strips `want` takes, by strip, each as [`terminals`] gives them: one walk
+/// of the pages for all of them.
+fn terminals_where(prj: &Project, want: impl Fn(&str) -> bool) -> std::collections::HashMap<String, Vec<Terminal>> {
+    // The symbols of the strips by ID on any page, for the bases of the blocks: the key of a
     // terminal ([`Project::terminal_key`]) without a search of every page for each.
-    let mut ids: std::collections::HashMap<u64, &SymbolInst> = std::collections::HashMap::new();
+    let mut ids: std::collections::HashMap<(u64, &str), &SymbolInst> = std::collections::HashMap::new();
     let mut found: Vec<(usize, usize, &SymbolInst)> = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
         let analysed = prj.analysed(pg);
-        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| s.tag == strip) {
-            ids.entry(s.id).or_insert(s);
+        for (si, s) in pg.symbols.iter().enumerate().filter(|(_, s)| want(s.tag.as_str())) {
+            ids.entry((s.id, s.tag.as_str())).or_insert(s);
             if analysed && is_terminal(prj, s) {
                 found.push((pi, si, s));
             }
         }
     }
-    let mut v: Vec<Terminal> = found
-        .into_iter()
-        .map(|(page, sym, s)| {
-            let base = ids.get(&s.block).filter(|_| s.block != s.id).map(|b| b.label.as_str());
-            Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) }
-        })
-        .collect();
-    sort_terminals(prj, &mut v);
-    v
+    let mut out: std::collections::HashMap<String, Vec<Terminal>> = std::collections::HashMap::new();
+    for (page, sym, s) in found {
+        let base = ids.get(&(s.block, s.tag.as_str())).filter(|_| s.block != s.id).map(|b| b.label.as_str());
+        let t = Terminal { page, sym, id: s.id, label: s.label.clone(), level: s.own_level().unwrap_or(1), key: crate::model::terminal_blocks::key(s, base) };
+        out.entry(s.tag.clone()).or_default().push(t);
+    }
+    for v in out.values_mut() {
+        sort_terminals(prj, v);
+    }
+    out
 }
 
 /// Sorts terminals in strip order ([`terminals`]).
@@ -194,43 +201,14 @@ pub fn key_of(label: &str, level: Option<u8>) -> String {
     SymbolInst { label: label.to_string(), level, ..Default::default() }.terminal_key()
 }
 
-/// Designation and level of key `key` of a terminal on a level set on its symbol
-/// (`3@2`); any other key, also a designation with `@` in it, is a designation alone.
-/// A key no terminal has any more is split as a typed key is ([`parse_key`]).
-fn split_key<'a>(list: &[Terminal], key: &'a str) -> (&'a str, Option<u8>) {
-    if let Some(t) = list.iter().find(|t| t.key == key) {
-        return if t.key == t.label { (key, None) } else { (&key[..t.label.len()], Some(t.level)) };
-    }
-    parse_key(key)
-}
-
-/// Numbers the jumpers of a strip 1 … n in strip order (of their first terminal), so that
-/// a strip with one jumper has jumper 1; their kinds go with them. Returns the number of
-/// jumpers whose number changed.
-pub fn renumber_jumpers(prj: &mut Project, strip: &str) -> usize {
-    let order: Vec<String> = strip_layout(prj, strip).iter().flat_map(|e| e.designations().into_iter().map(String::from).collect::<Vec<_>>()).collect();
-    let Some(data) = prj.strips.get_mut(strip) else { return 0 };
-    let pos = |l: &str| order.iter().position(|o| o == l).unwrap_or(usize::MAX);
-    let mut firsts: Vec<(usize, u32)> = Vec::new();
-    for (label, &j) in data.jumpers.iter().filter(|(_, j)| **j > 0) {
-        match firsts.iter_mut().find(|f| f.1 == j) {
-            Some(f) => f.0 = f.0.min(pos(label)),
-            None => firsts.push((pos(label), j)),
-        }
-    }
-    firsts.sort();
-    let map: std::collections::BTreeMap<u32, u32> = firsts.iter().enumerate().map(|(i, f)| (f.1, i as u32 + 1)).collect();
-    for j in data.jumpers.values_mut() {
-        if let Some(n) = map.get(j) {
-            *j = *n;
-        }
-    }
-    data.jumper_kinds = std::mem::take(&mut data.jumper_kinds).into_iter().filter_map(|(j, k)| map.get(&j).map(|n| (*n, k))).collect();
-    map.iter().filter(|(a, b)| a != b).count()
+/// The jumper numbers follow the strip order by themselves ([`chains`]): nothing to renumber, so
+/// it changes nothing and returns 0. Kept for scripts written before (roadmap 2.21 PR 4).
+pub fn renumber_jumpers(_prj: &mut Project, _strip: &str) -> usize {
+    0
 }
 
 /// Numbers the terminals 1, 2, 3 … in strip order; terminals with a non-numeric
-/// designation (e.g. PE) keep it. Jumpers follow; the order is on the keys of the symbols,
+/// designation (e.g. PE) keep it. Jumpers stay on their terminals; the order is on the keys of the symbols,
 /// which stay (a terminal without a key in a strip with keys gets one, so that its new
 /// designation does not move it). Returns the number of changed designations.
 pub fn renumber(prj: &mut Project, strip: &str) -> usize {
@@ -241,7 +219,6 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
     }
     let mut n = 0;
     let mut changed = 0;
-    let mut renamed = Vec::new();
     // Designation before and after of the terminal before.
     let mut last: Option<(&str, String)> = None;
     for t in &list {
@@ -260,21 +237,9 @@ pub fn renumber(prj: &mut Project, strip: &str) -> usize {
         };
         last = Some((t.label.as_str(), new.clone()));
         if t.label != new {
-            renamed.push((t.label.clone(), new.clone()));
             prj.pages[t.page].symbols[t.sym].label = new;
             changed += 1;
         }
-    }
-    if let Some(data) = prj.strips.get_mut(strip) {
-        let map = |l: &String| {
-            let (base, level) = split_key(&list, l);
-            let new = renamed.iter().find(|(o, _)| o == base).map(|(_, n)| n.clone()).unwrap_or_else(|| base.to_string());
-            match level {
-                Some(level) => format!("{new}@{level}"),
-                None => new,
-            }
-        };
-        data.jumpers = data.jumpers.iter().map(|(l, j)| (map(l), *j)).collect();
     }
     changed
 }
@@ -346,21 +311,6 @@ fn key_on(list: &[Terminal], label: &str, level: Option<u8>, block: u64) -> Stri
     }
 }
 
-/// Moves the jumper of key `old` to key `new` when no terminal of `strip` keeps the old key
-/// and the new one has none (so that no jumper comes to bridge two levels unasked).
-fn move_jumper(prj: &mut Project, strip: &str, old: &str, new: &str) {
-    if old == new || terminals(prj, strip).iter().any(|t| t.key == old) {
-        return;
-    }
-    if let Some(data) = prj.strips.get_mut(strip) {
-        if !data.jumpers.contains_key(new) {
-            if let Some(j) = data.jumpers.remove(old) {
-                data.jumpers.insert(new.to_string(), j);
-            }
-        }
-    }
-}
-
 /// Whether the symbols `symbols` (all of one key) of `strip` may become designation
 /// `label` with level `level` of their own (`None`: none) on the block [`block_for`] gives.
 /// Nothing changes.
@@ -383,12 +333,10 @@ fn check_change(prj: &Project, strip: &str, symbols: &[(usize, usize)], label: &
 }
 
 /// Makes the symbols `symbols` (all of one key) designation `label` with level `level`
-/// of their own after [`check_change`], on the block [`block_for`] gives (none for level 1):
-/// the jumper goes to the new key unless another symbol keeps the old one. The symbol keeps
-/// its key, so its place.
+/// of their own after [`check_change`], on the block [`block_for`] gives (none for level 1).
+/// The symbol keeps its key, so its place, and its jumpers.
 fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], label: &str, level: Option<u8>, before: bool) {
     let (page, sym) = symbols[0];
-    let old_key = prj.terminal_key(&prj.pages[page].symbols[sym]);
     let list = terminals(prj, strip);
     let block = if level.is_some() { block_for(prj, &list, page, sym, symbols, label, before) } else { 0 };
     for &(page, sym) in symbols {
@@ -397,8 +345,6 @@ fn apply_change(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], labe
         s.level = level;
         s.block = block;
     }
-    let new_key = prj.terminal_key(&prj.pages[page].symbols[sym]);
-    move_jumper(prj, strip, &old_key, &new_key);
 }
 
 /// A terminal symbol (page, index), the designation and the own level a key asks for.
@@ -475,9 +421,9 @@ pub fn set_key_of_new(prj: &mut Project, strip: &str, id: u64, key: &str) -> Res
 }
 
 /// Gives terminal symbol `(page, sym)` of `strip` the designation `new`, as the terminal
-/// strip window does. One whose key shows its level keeps it, checked as [`set_key`] checks
-/// (its jumper goes along as far as no other symbol keeps it); any other is renamed exactly
-/// as the window always did, with its jumper; both keep their places and blocks.
+/// strip window does. One whose key shows its level keeps it, checked as [`set_key`] checks;
+/// any other is renamed exactly as the window always did; both keep their places, blocks and
+/// jumpers.
 pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &str) -> Result<(), String> {
     let s = &prj.pages[page].symbols[sym];
     let old_key = prj.terminal_key(s);
@@ -487,12 +433,6 @@ pub fn relabel(prj: &mut Project, strip: &str, page: usize, sym: usize, new: &st
         return Ok(());
     }
     prj.pages[page].symbols[sym].label = new.to_string();
-    let new_key = prj.terminal_key(&prj.pages[page].symbols[sym]);
-    if let Some(data) = prj.strips.get_mut(strip) {
-        if let Some(j) = data.jumpers.remove(&old_key) {
-            data.jumpers.insert(new_key, j);
-        }
-    }
     Ok(())
 }
 
@@ -536,15 +476,144 @@ fn set_levels(prj: &mut Project, strip: &str, symbols: &[(usize, usize)], level:
     Ok(())
 }
 
-/// Puts terminal `key` (its designation, or `designation@level`) on jumper `jumper`;
-/// 0 removes it.
-pub fn set_jumper(prj: &mut Project, strip: &str, key: &str, jumper: u32) {
-    let data = prj.strips.entry(strip.to_string()).or_default();
-    if jumper == 0 {
-        data.jumpers.remove(key);
-    } else {
-        data.jumpers.insert(key.to_string(), jumper);
+/// A jumper of a strip as its links make it ([`StripData::links`]): the terminals one chain of
+/// links joins, numbered 1 … n in strip order of their first terminal.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Chain {
+    pub number: u32,
+    /// The kind of its first link.
+    pub kind: JumperKind,
+    /// Its terminals (symbol IDs) in strip order.
+    pub ids: Vec<u64>,
+    /// Their keys in strip order, each once.
+    pub keys: Vec<String>,
+    /// Its links, as indexes into [`StripData::links`].
+    pub links: Vec<usize>,
+}
+
+/// The jumpers of `strip` as chains of their links, in strip order; a link with an end that is no
+/// terminal of the strip on the analysed pages joins nothing ([`link_problems`]).
+pub fn chains(prj: &Project, strip: &str) -> Vec<Chain> {
+    match prj.strips.get(strip).filter(|d| !d.links.is_empty()) {
+        Some(data) => chains_of(&terminals(prj, strip), &data.links),
+        None => Vec::new(),
     }
+}
+
+/// The chains of `links` among the terminals `list` (in strip order).
+fn chains_of(list: &[Terminal], links: &[JumperLink]) -> Vec<Chain> {
+    let at: std::collections::HashMap<u64, usize> = list.iter().enumerate().rev().map(|(i, t)| (t.id, i)).collect();
+    let mut parent: Vec<usize> = (0..list.len()).collect();
+    fn root(parent: &mut [usize], mut i: usize) -> usize {
+        while parent[i] != i {
+            parent[i] = parent[parent[i]];
+            i = parent[i];
+        }
+        i
+    }
+    let ends = |l: &JumperLink| Some((*at.get(&l.a.symbol)?, *at.get(&l.b.symbol)?));
+    for (a, b) in links.iter().filter_map(ends) {
+        let (ra, rb) = (root(&mut parent, a), root(&mut parent, b));
+        parent[ra.max(rb)] = ra.min(rb);
+    }
+    let mut by_root: std::collections::BTreeMap<usize, Chain> = std::collections::BTreeMap::new();
+    for (li, (a, b)) in links.iter().enumerate().filter_map(|(li, l)| Some((li, ends(l)?))) {
+        let r = root(&mut parent, a);
+        let c = by_root.entry(r).or_insert_with(|| Chain { number: 0, kind: links[li].kind, ids: Vec::new(), keys: Vec::new(), links: Vec::new() });
+        c.links.push(li);
+        for i in [a, b] {
+            if !c.ids.contains(&list[i].id) {
+                c.ids.push(list[i].id);
+            }
+        }
+    }
+    let mut out: Vec<Chain> = by_root.into_values().collect();
+    for c in &mut out {
+        c.ids.sort_by_key(|id| at[id]);
+        c.kind = c.links.iter().map(|&li| (ends(&links[li]).map_or(usize::MAX, |(a, b)| a.min(b)), links[li].kind)).min_by_key(|x| x.0).map_or(c.kind, |x| x.1);
+        for id in &c.ids {
+            let key = &list[at[id]].key;
+            if !c.keys.contains(key) {
+                c.keys.push(key.clone());
+            }
+        }
+    }
+    out.sort_by_key(|c| c.ids.first().map(|id| at[id]));
+    for (i, c) in out.iter_mut().enumerate() {
+        c.number = i as u32 + 1;
+    }
+    out
+}
+
+/// The jumper number of each terminal key of `strip` that is on a jumper ([`chains`]).
+pub fn jumper_numbers(prj: &Project, strip: &str) -> std::collections::BTreeMap<String, u32> {
+    chains(prj, strip).into_iter().flat_map(|c| c.keys.into_iter().map(move |k| (k, c.number))).collect()
+}
+
+/// Puts terminal `key` (its designation, or `designation@level`; the first symbol in strip order
+/// with it) on the jumper shown as `jumper` ([`chains`]), next to its neighbour in strip order on
+/// it; 0 takes it off its jumper, whose terminals on either side are linked. A number no jumper
+/// shows begins one on this terminal alone, which the next terminal set to that number joins.
+pub fn set_jumper(prj: &mut Project, strip: &str, key: &str, jumper: u32) {
+    let list = terminals(prj, strip);
+    let Some(id) = list.iter().find(|t| t.key == key).map(|t| t.id) else { return };
+    let before = chains(prj, strip);
+    if jumper > 0 && before.iter().any(|c| c.number == jumper && c.ids.contains(&id)) {
+        return;
+    }
+    // The jumper asked for, by its terminals, before this one leaves its own.
+    let shown = before.iter().find(|c| c.number == jumper);
+    let target: Vec<u64> = shown.map(|c| c.ids.iter().copied().filter(|t| *t != id).collect()).unwrap_or_default();
+    let rank = |t: u64| list.iter().position(|x| x.id == t).unwrap_or(usize::MAX);
+    let data = prj.strips.entry(strip.to_string()).or_default();
+    crate::model::jumper_links::bridge(&mut data.links, &std::collections::BTreeSet::from([id]), rank);
+    if jumper == 0 {
+        return;
+    }
+    let kind = shown.map(|c| c.kind).unwrap_or_default();
+    // A jumper begun on one terminal: shown as that number, else given it.
+    let lone = match target.as_slice() {
+        [one] => data.links.iter().position(|l| l.is_lone() && l.a.symbol == *one),
+        [] if shown.is_none() => data.links.iter().position(|l| l.is_lone() && l.number == jumper),
+        _ => None,
+    };
+    if let Some(i) = lone {
+        let l = data.links.remove(i);
+        data.links.push(JumperLink::new(l.a.symbol, id, l.kind));
+        return;
+    }
+    // Between its neighbours on the jumper where they are linked with each other, else next to one.
+    let at = rank(id);
+    let prev = target.iter().copied().filter(|t| rank(*t) < at).max_by_key(|t| rank(*t));
+    let next = target.iter().copied().filter(|t| rank(*t) > at).min_by_key(|t| rank(*t));
+    match (prev, next) {
+        (Some(p), Some(n)) if data.links.iter().any(|l| l.joins(p, n)) => {
+            let i = data.links.iter().position(|l| l.joins(p, n)).unwrap_or_default();
+            let kind = data.links.remove(i).kind;
+            data.links.push(JumperLink::new(p, id, kind));
+            data.links.push(JumperLink::new(id, n, kind));
+        }
+        (Some(t), _) | (None, Some(t)) => data.links.push(JumperLink::new(t, id, kind)),
+        (None, None) => data.links.push(JumperLink::lone(id, kind, jumper)),
+    }
+}
+
+/// Gives the jumper shown as `jumper` ([`chains`]), or begun on one terminal with that number, the
+/// kind `kind` on all its links. Refused for a number no jumper has.
+pub fn set_jumper_kind(prj: &mut Project, strip: &str, jumper: u32, kind: JumperKind) -> Result<(), String> {
+    let links: Vec<usize> = match chains(prj, strip).into_iter().find(|c| c.number == jumper) {
+        Some(c) => c.links,
+        None => prj.strips.get(strip).map(|d| d.links.iter().enumerate().filter(|(_, l)| l.is_lone() && l.number == jumper).map(|(i, _)| i).collect()).unwrap_or_default(),
+    };
+    if links.is_empty() {
+        return Err(tr_fmt!("No jumper {} on strip {}", jumper, strip));
+    }
+    if let Some(data) = prj.strips.get_mut(strip) {
+        for i in links {
+            data.links[i].kind = kind;
+        }
+    }
+    Ok(())
 }
 
 /// Sets the level of terminal `t` as the terminal strip window, the properties and
@@ -592,6 +661,7 @@ fn targets(prj: &Project, nl: &Netlist, net: Option<usize>, exclude: (usize, usi
 /// `open`: terminal sides apart.
 pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row> {
     let data = prj.strips.get(strip).cloned().unwrap_or_default();
+    let numbers = jumper_numbers(prj, strip);
     let mut out = Vec::new();
     let mut max = 0u32;
     for t in terminals(prj, strip) {
@@ -609,7 +679,7 @@ pub fn rows(prj: &Project, strip: &str, nl: &Netlist, open: &Netlist) -> Vec<Row
         out.push(Row {
             level: t.level,
             label: t.label.clone(),
-            jumper: data.jumpers.get(&t.key).copied().unwrap_or(0),
+            jumper: numbers.get(&t.key).copied().unwrap_or(0),
             external: side(false),
             internal: side(true),
             potential: nl.pin_net.get(&(s.id, 0)).map(|&n| crate::potentials::name_at(prj, nl, n)).unwrap_or_default(),
@@ -947,16 +1017,13 @@ fn poles(prj: &Project, number: &str) -> u32 {
 /// shortest jumper part of the terminal part (tech data `Jumper: …` / `Saddle jumper:
 /// …`) that spans the group; wire jumpers need no part.
 pub fn strip_jumpers(prj: &Project, strip: &str) -> Vec<Jumper> {
-    let Some(data) = prj.strips.get(strip) else { return Vec::new() };
+    let Some(data) = prj.strips.get(strip).filter(|d| !d.links.is_empty()) else { return Vec::new() };
     let layout = strip_layout(prj, strip);
     let list = terminals(prj, strip);
-    let mut numbers: Vec<u32> = data.jumpers.values().copied().filter(|j| *j > 0).collect();
-    numbers.sort_unstable();
-    numbers.dedup();
     let mut out = Vec::new();
-    for number in numbers {
-        let kind = data.jumper_kinds.get(&number).copied().unwrap_or_default();
-        let group: Vec<&String> = data.jumpers.iter().filter(|(_, j)| **j == number).map(|(l, _)| l).collect();
+    for chain in chains_of(&list, &data.links) {
+        let (number, kind) = (chain.number, chain.kind);
+        let group: Vec<&String> = chain.keys.iter().collect();
         let lv = |l: &str| list.iter().find(|t| t.key == l).map_or(1, |t| t.level);
         let level = group.first().map_or(1, |l| lv(l));
         let mixed_levels = group.iter().any(|l| lv(l) != level);
@@ -1109,21 +1176,98 @@ pub fn on_rail(prj: &Project, strip: &str, key: &str) -> bool {
     prj.strips.get(strip).is_some_and(|d| d.pe_rail) && terminals(prj, strip).iter().any(|t| t.key == key && is_pe_symbol(&prj.pages[t.page].symbols[t.sym].sym))
 }
 
-/// Jumper groups of all strips: (strip, jumper number) -> terminal designations.
+/// The terminals each jumper of all strips joins ([`chains`]): (strip, terminal keys), the keys
+/// on the pages, so that the netlist joins them as before.
 pub fn jumper_groups(prj: &Project) -> Vec<(String, Vec<String>)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    if linked.is_empty() {
+        return Vec::new();
+    }
+    // Run on every change of the project: the terminals of all these strips in one walk of the pages.
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
     let mut v = Vec::new();
-    for (strip, data) in &prj.strips {
-        let mut numbers: Vec<u32> = data.jumpers.values().copied().filter(|j| *j > 0).collect();
-        numbers.sort();
-        numbers.dedup();
-        for j in numbers {
-            let labels: Vec<String> = data.jumpers.iter().filter(|(_, x)| **x == j).map(|(l, _)| l.clone()).collect();
-            if labels.len() > 1 {
-                v.push((strip.clone(), labels));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        v.extend(chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).map(|c| (strip.clone(), c.keys)));
+    }
+    v
+}
+
+/// The terminals a jumper joins to others, by page and symbol index: those with the keys of
+/// [`jumper_groups`], found in the same one walk of the pages, so that no key is looked up per terminal.
+pub fn jumpered_terminals(prj: &Project) -> std::collections::HashSet<(usize, usize)> {
+    let linked: std::collections::HashSet<&str> = prj.strips.iter().filter(|(_, d)| !d.links.is_empty()).map(|(s, _)| s.as_str()).collect();
+    let mut out = std::collections::HashSet::new();
+    if linked.is_empty() {
+        return out;
+    }
+    let lists = terminals_where(prj, |tag| linked.contains(tag));
+    for (strip, data) in prj.strips.iter().filter(|(_, d)| !d.links.is_empty()) {
+        let list = lists.get(strip.as_str()).map_or(&[][..], Vec::as_slice);
+        let keys: std::collections::HashSet<String> = chains_of(list, &data.links).into_iter().filter(|c| c.keys.len() > 1).flat_map(|c| c.keys).collect();
+        out.extend(list.iter().filter(|t| keys.contains(&t.key)).map(|t| (t.page, t.sym)));
+    }
+    out
+}
+
+/// What is wrong with a link of a jumper (plan 2.21, decision 8).
+#[derive(Clone, Debug, PartialEq)]
+pub enum LinkProblem {
+    /// An end is no terminal of the strip (deleted, on another strip, or not analysed): the key of
+    /// the end that is one, if one is.
+    Loose { key: Option<String>, ids: Vec<u64> },
+    /// The links of a jumper run in a circle.
+    Cycle { number: u32, ids: Vec<u64> },
+    /// A terminal does not take the kind of its jumper (the attribute `jumper_kinds` of its point).
+    Refused { key: String, kind: JumperKind, id: u64 },
+}
+
+/// The kinds of jumper connection point `point` of `s` takes (attribute `jumper_kinds`): those set
+/// on it, for point 0 (the terminal as a whole) those of all its points; empty: any.
+fn accepted_kinds(prj: &Project, s: &SymbolInst, point: u32) -> Vec<String> {
+    let Some(def) = prj.symbol(&s.sym) else { return Vec::new() };
+    let pins: Vec<usize> = match point {
+        0 => (0..def.pins.len()).collect(),
+        p => s.pin_of_point(p).into_iter().collect(),
+    };
+    pins.iter().filter_map(|&pin| s.point_value(&def, pin, "jumper_kinds")).flat_map(|v| v.split(',').map(|w| w.trim().to_ascii_lowercase()).filter(|w| !w.is_empty()).collect::<Vec<_>>()).collect()
+}
+
+/// The links of `strip` with an end that is no terminal of it, the jumpers whose links run in a
+/// circle and the terminals that do not take the kind of their jumper.
+pub fn link_problems(prj: &Project, strip: &str) -> Vec<LinkProblem> {
+    let Some(data) = prj.strips.get(strip).filter(|d| !d.links.is_empty()) else { return Vec::new() };
+    let list = terminals(prj, strip);
+    let find = |id: u64| list.iter().find(|t| t.id == id);
+    // An end parked in a model option is away for now, not loose.
+    let parked = crate::model::jumper_links::parked_ids(prj);
+    let loose = |id: u64| find(id).is_none() && !parked.contains(&id);
+    let mut out = Vec::new();
+    for l in &data.links {
+        let (a, b) = (find(l.a.symbol), find(l.b.symbol));
+        if loose(l.a.symbol) || loose(l.b.symbol) {
+            out.push(LinkProblem::Loose { key: a.or(b).map(|t| t.key.clone()), ids: [l.a.symbol, l.b.symbol].into_iter().filter(|id| find(*id).is_some()).collect() });
+        }
+    }
+    for c in chains_of(&list, &data.links) {
+        // A tree of n terminals has n-1 links: one more closes a circle.
+        let links = c.links.iter().filter(|&&i| !data.links[i].is_lone()).count();
+        if links >= c.ids.len() && c.ids.len() > 1 {
+            out.push(LinkProblem::Cycle { number: c.number, ids: c.ids.clone() });
+        }
+        for &i in &c.links {
+            let l = &data.links[i];
+            for end in [l.a, l.b] {
+                let Some(t) = find(end.symbol) else { continue };
+                let kinds = accepted_kinds(prj, &prj.pages[t.page].symbols[t.sym], end.point);
+                let refused = LinkProblem::Refused { key: t.key.clone(), kind: l.kind, id: t.id };
+                if !kinds.is_empty() && !kinds.iter().any(|k| k == l.kind.code()) && !out.contains(&refused) {
+                    out.push(refused);
+                }
             }
         }
     }
-    v
+    out
 }
 
 /// A device is a terminal strip: it has terminals and no main function.

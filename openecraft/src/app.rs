@@ -32,6 +32,7 @@ mod assistant_ui;
 mod backstage;
 mod cables_ui;
 mod cable_rename;
+mod replace_symbol;
 mod format_ui;
 mod released_ui;
 mod bug_report_ui;
@@ -172,11 +173,16 @@ pub struct App {
     lib_filter: String,
     /// The Devices pane (roadmap 2.41 PR 3).
     devices_pane: openecraft_panes::app::devices_pane::DevicesPane,
-    connection_filter: String,
+    /// The Connections pane (roadmap 2.41 PR 5).
+    connections_pane: openecraft_panes::app::connections_pane::ConnectionsPane,
+    /// The Cables pane (roadmap 2.41 PR 5).
+    cables_pane: openecraft_panes::app::cables_pane::CablesPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
     rename_cable: Option<cable_rename::Draft>,
+    /// The picker of Replace symbol, while it is open.
+    replace_symbol: Option<replace_symbol::Picker>,
     /// The format dialog of a block property.
     format: Option<format_ui::Draft>,
     /// An edit of released pages waits for the answer whether to start the next revision.
@@ -189,6 +195,9 @@ pub struct App {
     bug_report_about: Option<openecraft_edz::report::Issue>,
     /// The dialog of the last import of parts.
     parts_import: Option<parts_import_ui::PartsImport>,
+    /// The folder of the EPLAN symbol library exports imports take missing definitions from (desktop), and its
+    /// index, locked by an import for as long as it reads.
+    master_data: Option<(std::path::PathBuf, std::sync::Arc<std::sync::Mutex<openecraft_edz::master_data::MasterData>>)>,
     /// Active work area (name); empty = the whole project.
     work_area: String,
     structure_ui: structure_ui::StructureUi,
@@ -351,6 +360,8 @@ pub struct App {
     import_preview: import_preview_ui::ImportPreviewUi,
     library_items: library_items_ui::LibraryItemsUi,
     library_sync: library_sync_ui::LibrarySyncUi,
+    /// The time of the input at the last look at the library files of the project folder.
+    library_polled: f64,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -492,6 +503,7 @@ impl App {
             remote.url = url;
         }
         let mut vault = crate::vault::Vault::default();
+        let mut master_data: Option<String> = None;
         let mut macro_lib = None;
         let mut stored_templates: Vec<Project> = Vec::new();
         let mut disabled_plugins: Vec<String> = Vec::new();
@@ -566,6 +578,7 @@ impl App {
             }
             // The restored project is only a copy of the server project of the last session.
             recovery = stored::get::<Option<crate::startup::ServerProject>>(storage, SERVER_PROJECT_KEY).flatten().filter(|_| file_name.is_none());
+            master_data = stored::get::<String>(storage, parts_import_ui::MASTER_DATA_KEY).filter(|d| !d.is_empty());
             if let Some(url) = stored::get(storage, "vault_url") {
                 vault.url = url;
             }
@@ -650,16 +663,19 @@ impl App {
             views: Default::default(),
             lib_filter: String::new(),
             devices_pane: Default::default(),
-            connection_filter: String::new(),
+            connections_pane: Default::default(),
+            cables_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
+            replace_symbol: None,
             format: None,
             released: None,
             bug_report: Default::default(),
             bug_report_wanted: false,
             bug_report_about: None,
             parts_import: None,
+            master_data: master_data.filter(|_| openecraft_ui::io::has_file_system()).map(|d| (std::path::PathBuf::from(&d), std::sync::Arc::new(std::sync::Mutex::new(openecraft_edz::master_data::MasterData::new(d))))),
             work_area: String::new(),
             structure_ui: Default::default(),
             properties_ui: Default::default(),
@@ -764,6 +780,7 @@ impl App {
             import_preview: Default::default(),
             library_items: Default::default(),
             library_sync: Default::default(),
+            library_polled: 0.0,
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1421,6 +1438,7 @@ impl App {
     /// takes no edit on opening.
     fn replace_project_in(&mut self, fs: Option<openecraft_core::fsys::Fs>, read_only: bool, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
+        self.replace_symbol = None;
         self.forms_ui.forget_typed(self.current);
         self.report_designer_ui.forget_project(self.current);
         self.review_ui.forget_project();
@@ -1525,6 +1543,9 @@ impl App {
         if self.session.commit(can_commit) {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
+        }
+        if can_commit {
+            self.watch_library(ctx);
         }
         // The journal's transactions are folded into the project folders when it is time, also
         // those of projects in other windows and while a text field has the focus.
@@ -2138,8 +2159,10 @@ impl eframe::App for App {
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
-        // While the index is in the session: the Devices pane drawn last frame asks for its view.
+        // While the index is in the session: the panes drawn last frame ask for their views.
         self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
+        self.connections_pane.update(&mut self.session, &self.plugins);
+        self.cables_pane.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);
@@ -2241,6 +2264,7 @@ impl eframe::App for App {
         stored::set(storage, "project_server_user", &self.remote.user);
         stored::set(storage, SERVER_PROJECT_KEY, &self.remote.project().or_else(|| self.recovery.clone()));
         stored::set(storage, "vault_url", &self.vault.url);
+        stored::set(storage, parts_import_ui::MASTER_DATA_KEY, &self.master_data_dir().map(|d| d.display().to_string()).unwrap_or_default());
         stored::set(storage, "vault_name", &self.vault.vault_name);
         stored::set(storage, "vault_user", &self.vault.user);
         stored::set(storage, plugins_ui::STORAGE_KEY, &self.plugins.disabled());

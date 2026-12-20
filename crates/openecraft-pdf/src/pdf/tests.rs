@@ -344,7 +344,7 @@ fn with_document(pdfa: bool) -> String {
     let mut doc = openecraft_core::model::Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(openecraft_core::document::Document::new("S\u{e4}ule \u{20ac}.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    openecraft_core::revision::add_checkpoint(&mut prj, "B", "", "", "").unwrap();
     export(&prj, Options { pdfa, layers: false, ..Default::default() })
 }
 
@@ -576,9 +576,9 @@ fn linked_reports() -> Project {
     let mut prj = openecraft_core::sample::example("lamp_circuit").unwrap();
     let id = prj.new_id();
     prj.pages[1].symbols.push(SymbolInst { id, sym: "term".into(), pos: p(300.0, 200.0), tag: "-X1".into(), label: "1".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
-    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false }], ..Default::default() };
+    let part = |n: &str| DeviceData { parts: vec![PartRef { number: n.into(), count: 1, total: false, ..Default::default() }], ..Default::default() };
     prj.devices.insert("-X1".into(), part("GEN.LMP-RD-24"));
-    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true }], ..Default::default() });
+    prj.devices.insert("-X9".into(), DeviceData { parts: vec![PartRef { number: "GEN.LMP-GN-24".into(), count: 1, total: true, ..Default::default() }], ..Default::default() });
     let mut list = prj.pages[2].clone();
     list.id = prj.new_id();
     list.kind = PageKind::Report(ReportKind::DeviceList.into());
@@ -639,7 +639,7 @@ fn a_later_tag_of_a_cell_links_where_the_pdf_draws_it() {
     use openecraft_core::model::PartRef;
     let mut prj = linked_reports();
     // -P2, -S1 and -X1 share a part: one cell lists the three.
-    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false });
+    prj.devices.get_mut("-S1").unwrap().parts.push(PartRef { number: "GEN.LMP-RD-24".into(), count: 1, total: false, ..Default::default() });
     let an = openecraft_analysis::checked_analysis(&prj);
     let pdf = plain(&document_pages(&prj, &an, &[1, 2]));
     let shown = pdf.split(" Tj").filter_map(|s| s.rsplit_once(" Td (")).find(|(_, t)| t.contains("-S1") && t.starts_with('-') && !t.starts_with("-S1")).expect("a cell with -S1 after another tag");

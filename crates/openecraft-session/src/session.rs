@@ -443,6 +443,8 @@ pub struct Session {
     pub refused: Vec<String>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
+    /// What the last look at the library folder saw ([`Session::poll_library`]).
+    library_watch: openecraft_core::store::library_watch::Watch,
 }
 
 /// When the transactions of the journal are folded into the files of the project folder
@@ -696,6 +698,7 @@ impl Session {
             structure_kept: Vec::new(),
             refused: Vec::new(),
             probe: Default::default(),
+            library_watch: Default::default(),
         }
     }
 
@@ -1831,6 +1834,8 @@ impl Session {
             openecraft_core::conndef::follow(prj, committed, pages);
             // The accepted messages of what the step deleted go with it.
             openecraft_core::checks::follow(prj, committed, pages);
+            // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
+            openecraft_core::model::jumper_links::follow(prj, committed, pages);
             // New cables leaving an enclosure get their cable glands.
             let glands = openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
@@ -1916,13 +1921,14 @@ impl Session {
     /// The view `name` of the plugins or the project ([`Plugins::view_of`]) with what the user
     /// chose: the groups it shows and the rows they index. Its rows are kept and brought up to date
     /// here, not when the project changes: a view no pane shows costs nothing. The index is built
-    /// first if a committed change has not reached it ([`Session::refresh`]).
+    /// first if a committed change has not reached it ([`Session::refresh`]); a view of the analysis
+    /// (the numbering units) reads the analysis of the moment and is built again once per analysis.
     pub fn view(&mut self, plugins: &Plugins, name: &str, params: &openecraft_view::ViewParams) -> Result<(openecraft_view::TreeNode, &openecraft_view::ViewRows), String> {
         self.refresh_index(false);
         let def = plugins.view_of(&self.prj, name).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown view: {}", name).to_string())?;
         let open = openecraft_core::changes::ChangeSet::of_ops(&self.prj.open);
         let history = &self.history;
-        let rows = self.views.rows(&self.prj, &self.index, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
+        let rows = self.views.rows(&self.prj, &self.index, &self.analysis, def.clone(), history.rev, |rev| history.changes_since(rev), open)?;
         let tree = openecraft_view::tree(&self.prj, &def, rows, params)?;
         Ok((tree, rows))
     }
@@ -3104,6 +3110,9 @@ fn moves_symbols(op: &Op) -> bool {
     use openecraft_core::engine::PropRef;
     matches!(op, Op::Typed(TypedOp::SetProp { prop: PropRef::SymbolPos | PropRef::SymbolRot | PropRef::SymbolMirror, .. }))
 }
+
+mod library_files;
+pub use library_files::{LibraryFiles, LIBRARY_FILES};
 
 #[cfg(any(test, feature = "test-support"))]
 mod test_support;

@@ -677,8 +677,16 @@ impl App {
             }
         };
         let pos_text = tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos));
+        // The item id names the symbol in the commands of the plugins and on the command line.
+        let pos_text = format!("{pos_text}\n{}", tr_fmt!("Id {}", s.id));
         let tag_chip = (!s.tag.is_empty()).then(|| here.relative(&s.tag));
-        ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |_| {});
+        let can_replace = !self.view_only() && self.page_editable() && self.plugins.command("update_symbol").is_some() && !super::replace_symbol::targets(&self.session.prj, pi, &[s.id].into()).is_empty();
+        let replace = ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |ui| {
+            can_replace && icons::button(ui, Icon::ReplaceSymbol, tr("Replace symbol…")).clicked()
+        });
+        if replace {
+            self.open_replace_symbol_of(&ui.ctx().clone(), pi, &[s.id].into());
+        }
         ui.add_space(6.0);
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
@@ -1021,6 +1029,7 @@ impl App {
             // Part assignment (several parts per device, e.g. contactor + auxiliary block)
             if tab == PropTab::Parts {
                 let mut remove = None;
+                let mut replace = None;
                 let mut show_part = None;
                 let mut add_accessory: Option<String> = None;
                 let mut select_part = false;
@@ -1050,6 +1059,9 @@ impl App {
                                 ui.add(egui::DragValue::new(&mut r.count).range(if r.total { 0..=999 } else { 1..=999 }).clamp_existing_to_range(false).prefix("× "));
                                 ui.checkbox(&mut r.total, tr("Total quantity")).on_hover_text(tr("Count once for the whole device or terminal strip"));
                                 if !r.total { r.count = r.count.max(1); }
+                                if icons::button(ui, Icon::ReplaceSymbol, tr("Replace part…")).clicked() {
+                                    replace = Some(r.number.clone());
+                                }
                                 if icons::button(ui, Icon::Delete, tr("Remove part")).clicked() {
                                     remove = Some(i);
                                 }
@@ -1101,13 +1113,16 @@ impl App {
                     }
                 });
                 if let Some(i) = remove {
-                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), index: i, number: data.parts[i].number.clone() });
+                    out.steps.push(Step::RemovePart { tag: edited.tag.clone(), id: data.parts[i].id });
                 }
                 if let Some(n) = show_part {
                     self.parts_ui.show_part(&n, true);
                 }
                 if select_part {
                     self.parts_ui.select_for(&edited.tag);
+                }
+                if let Some(n) = replace {
+                    self.parts_ui.replace_for(&edited.tag, &n);
                 }
                 if let Some(n) = add_accessory {
                     out.steps.push(Step::AddAccessory { tag: edited.tag.clone(), number: n });

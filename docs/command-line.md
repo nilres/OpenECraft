@@ -20,6 +20,7 @@ openecraft-cli -p pump.oec place_part --page 1 --part GEN.LMP-GN-24 --x 240 --y 
 openecraft-cli -p pump.oec connect --page 1 --from -S1:14 --to -K1:A1
 openecraft-cli -p pump.oec check
 openecraft-cli -p pump.oec check --pages 1 --scheme strict.json   # one page, another check scheme
+openecraft-cli -p pump.oec check --scheme Commissioning   # a check scheme of the project by its name or ID
 openecraft-cli -p pump.oec export --format pdf --path pump.pdf
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path parts.csv
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
@@ -489,6 +490,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   through the search cache `.cache/parts-index.json`, which it makes or brings up to date
   (with a `.cache/.gitignore`): the only files it writes, no part of the project and
   rebuilt from the part files when missing.
+- `check_parts --path` checks parts with the quality gate of the parts server: a parts
+  folder (one file per part below `parts/`, as a project folder writes its parts) or a
+  catalog file in the form of the bundled catalogs. Errors are files that are no part
+  (`read`), named or written otherwise than a project writes them (`file_name`,
+  `canonical`), parts the parts server would refuse (`part`) and part numbers given twice
+  or in another case (`duplicate`, `number_case`); it fails if there are any, with the
+  findings as JSON on the last line. Warnings are values that do not fit together, a
+  current far above power over voltage (`current_power`). `--check` shows the findings of
+  one check alone.
 - `new_project --path` does not replace an existing file unless `overwrite` is given.
   `search_projects` searches the current folder unless a database or folder is given.
 - **Simulation**: `simulate` plays steps (`--steps "press -S3; wait 0.5; expect -M1 forward"`)
@@ -519,6 +529,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_reference_drawing` moves, scales and turns one and switches its layers. `export
   --format dxf --options "reference=ground"` writes the page in the coordinates of that
   drawing ([reference drawings](features/data-exchange.md#output--data-exchange)).
+- **Revision marks per export**: `export --format pdf --options "since=A"` marks the
+  changes since revision A in this file only, `style=Red` draws them in that revision
+  style of the project; an empty value (`since=`, `style=`) takes the last released
+  revision or the built-in style. The PDF, SVG, HTML, DXF and DWG exports take both;
+  without them an export follows the choice of the project (`set_revision_marking`),
+  which stays as it is ([revisions](features/revisions-and-review.md)).
 - **Report blocks by structure level**: `list_report_tree` shows the report blocks as a
   tree by function and location with their pages, fixed pages output from another
   project marked `frozen`; `update_report_level --function A1` generates the pages of

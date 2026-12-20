@@ -20,6 +20,7 @@ openecraft-cli -p pump.oec place_part --page 1 --part GEN.LMP-GN-24 --x 240 --y 
 openecraft-cli -p pump.oec connect --page 1 --from -S1:14 --to -K1:A1
 openecraft-cli -p pump.oec check
 openecraft-cli -p pump.oec check --pages 1 --scheme strict.json   # one page, another check scheme
+openecraft-cli -p pump.oec check --scheme Commissioning   # a check scheme of the project by its name or ID
 openecraft-cli -p pump.oec export --format pdf --path pump.pdf
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path parts.csv
 openecraft-cli --server http://127.0.0.1:8090 --token <secret> parts_import --path 6ED1052-1CC08-0BA3.edz
@@ -533,6 +534,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   proyecto pasa por la caché de búsqueda `.cache/parts-index.json`, que crea o actualiza
   (con un `.cache/.gitignore`): los únicos archivos que escribe, que no forman parte del
   proyecto y se reconstruyen a partir de los archivos de artículos cuando faltan.
+- `check_parts --path` comprueba artículos con el control de calidad del servidor de
+  artículos: una carpeta de artículos (un archivo por artículo bajo `parts/`, como una
+  carpeta de proyecto escribe sus artículos) o un archivo de catálogo con la forma de los
+  catálogos incluidos. Son errores los archivos que no contienen ningún artículo (`read`),
+  nombrados o escritos de otra forma que como los escribe un proyecto (`file_name`,
+  `canonical`), los artículos que el servidor de artículos rechazaría (`part`) y los
+  números de artículo dados dos veces o con otras mayúsculas (`duplicate`, `number_case`);
+  falla si hay alguno, con los hallazgos en JSON en la última línea. Son avisos los valores
+  que no encajan entre sí, una corriente muy superior a la potencia dividida por la tensión
+  (`current_power`). `--check` muestra solo los hallazgos de una comprobación.
 - `new_project --path` no sustituye un archivo existente salvo que se indique `overwrite`.
   `search_projects` busca en la carpeta actual salvo que se indique una base de datos o una
   carpeta.
@@ -566,6 +577,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   sus capas. `export --format dxf --options "reference=ground"` escribe la página en las
   coordenadas de ese dibujo
   ([dibujos de referencia](features/data-exchange.md#salida--intercambio-de-datos)).
+- **Marcas de revisión por exportación**: `export --format pdf --options "since=A"`
+  marca los cambios desde la revisión A solo en este archivo, `style=Red` los dibuja con
+  ese estilo de revisión del proyecto; un valor vacío (`since=`, `style=`) toma la última
+  revisión liberada o el estilo integrado. Las exportaciones PDF, SVG, HTML, DXF y DWG
+  admiten ambos; sin ellos, una exportación sigue la elección del proyecto
+  (`set_revision_marking`), que queda como está
+  ([revisiones](features/revisions-and-review.md)).
 - **Bloques de informes por nivel de estructura**: `list_report_tree` muestra los
   bloques de informes como árbol por función y ubicación con sus páginas, las páginas
   fijas de otro proyecto marcadas `frozen`; `update_report_level --function A1` genera

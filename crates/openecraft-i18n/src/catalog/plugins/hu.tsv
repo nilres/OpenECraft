@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Beépített kimutatás, pl. device_list
 Bus system name	Buszrendszer neve
 Bus system name, e.g. PN/IE_1	Buszrendszer neve, pl. PN/IE_1
+Bus system {} exists already	A(z) {} buszrendszer már létezik
 Busbar machine program (CSV)	Sínmegmunkáló gép programja (CSV)
 CNC operations	CNC-műveletek
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programok fúró-, maró- és lyukasztógépekhez, rézsínhajlítás, szekrénykonfigurátor, átadás a gyártásnak és gyártási visszajelzés
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Módosítja egy vezeték tulajdonságait
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Módosítja egy szekrény rendszerét, méretét és alkotóelemeit (lábazat, sorolt oldalak, kábelbevezető lemez); a horgonyzott elemek követik
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Csak az ellenőrzöttként elfogadott üzenetek ellenőrzése: a még megtaláltak maradnak, a többi megoldottként szerepel
-Check scheme for this run only: a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: egy ellenőrzésiséma-fájl vagy annak JSON-ja
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Ellenőrzési séma csak erre a futtatásra: a projekt egy sémája neve vagy ID-ja szerint, egy ellenőrzésiséma-fájl vagy annak JSON-ja
 Check the entire project whatever the scope says	A teljes projekt ellenőrzése a hatókörtől függetlenül
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások) vagy egy részét: oldalakat, egy struktúracsomópontot, egy eszközt vagy objektumokat
@@ -552,6 +553,7 @@ Invalid view definition: {}	Érvénytelen nézetdefiníció: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
+Item id of the function it shows; 0: a function of its own	A megjelenített funkció elemazonosítója; 0: saját funkció
 Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
 Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
@@ -561,7 +563,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Kijelöltként rajzolt elemek, amelyeket a centre_view mutat (a szerkesztőben: alapértelmezés szerint a kijelölés)
 Its name	Neve
 Jumper number	Áthidalásszám
-Jumper number (terminals with the same number are bridged); 0 removes it	Áthidalásszám (az azonos számú sorkapcsok át vannak hidalva); 0 eltávolítja
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
@@ -779,6 +780,7 @@ Name (default F1, F2, …)	Név (alapértelmezés F1, F2, …)
 Name at least one page	Adjon meg legalább egy oldalt
 Name both the building and the roof, or neither for a freestanding PV array	Adja meg az épületet és a tetőt is, vagy egyiket sem egy szabadföldi PV-mezőhöz
 Name in the list of templates	Név a sablonok listájában
+Name of a revision or checkpoint of the project to compare with instead	A projekt egy revíziójának vagy ellenőrzőpontjának neve, amellyel helyette össze kell hasonlítani
 Name of a scenario of the project to play	A projekt lejátszandó forgatókönyvének neve
 Name of the assembly	A szerelvény neve
 Name of the bar, e.g. L1 -Q1	A sín neve, pl. L1 -Q1
@@ -859,7 +861,6 @@ No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No reference drawing {}	Nincs {} referenciarajz
 No region with id {}	Nincs tartomány ezzel az azonosítóval: {}
 No report definition named {}	Nincs {} nevű kimutatásdefiníció
-No revision style {}	Nincs {} revízióstílus
 No routed item {}	Nincs {} fektetett elem
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
 No rule for {} and {}	Nincs szabály ehhez: {} és {}
@@ -1055,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	{} bővítmény: a(z) '{}' 
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	{0} bővítmény: a(z) {1} menüszalag-gomb a(z) {2} parancsot indítja, amely a bővítményben nincs
 Plugin {}: the symbol key '{}' must start with user: and be its own	{0} bővítmény: a(z) '{1}' szimbólumkulcsnak user: előtaggal kell kezdődnie és sajátnak kell lennie
 Plugin {}: unknown event {}	{} bővítmény: ismeretlen esemény: {}
+Plugin {}: unknown kind of change or object {}	{} bővítmény: ismeretlen változás- vagy objektumfajta: {}
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
 Points in between: [[x, y], …]	Közbenső pontok: [[x, y], …]
@@ -1164,6 +1166,7 @@ Renames a device with all its functions	Átnevez egy készüléket az összes fu
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
+Renames the bus system	Átnevezi a buszrendszert
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték
@@ -1425,7 +1428,7 @@ The counters this computer kept for the project, by client number	A számítóg�
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
 The cross references (default: shown)	A kereszthivatkozások (alapértelmezés: megjelenítve)
 The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms között legyen
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definíció JSON-ként a nevével (snake_case) és címével: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout vagy {\"format\": \"…\"}), leaf (egy objektum címe formátumként), sorts (format, descending), columns (header, format, width) és inputs (name, label, of: a keresett formátumok)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	A definíció JSON-ként a nevével (snake_case) és címével: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout vagy {\"format\": \"…\"}), leaf (egy objektum címe formátumként), sorts (format, descending), columns (header, format, width) és inputs (name, label, of: a keresett formátumok)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	A definíció JSON-ként a nevével (snake_case) és címével: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip vagy strip_element), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a list_report_steps egyik lépése)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	A definíció JSON-ként: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip vagy strip_element), filter, each, sorts (format, descending) és columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
@@ -1462,6 +1465,7 @@ The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Középvonalának pontjai a helyiség alaprajzán (x, z mm-ben), a kezdettől a kijáratig; megadás nélkül: a helyiség közepétől az ajtajáig
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	A potenciál átmegy a pólusokon (1-ből 2, 3-ból 4, N-ből N'): az utánuk lévő vezetékek megkapják a színét és keresztmetszetét; megadás nélkül a funkciósablon szerint
 The program as Structured Text	A program strukturált szövegként
+The project has no check scheme {}, and it cannot be read as a file: {}	A projektnek nincs {} ellenőrzési sémája, és fájlként sem olvasható: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
 The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként

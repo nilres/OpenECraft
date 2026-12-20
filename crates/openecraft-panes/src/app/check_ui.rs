@@ -73,6 +73,8 @@ pub enum Step {
     UseScheme(String),
     /// Accepted messages come back when their text changes (`true`) or stay accepted.
     ReopenChanged(bool),
+    /// Runs the quick fix of a message: the command of the plugins with its arguments.
+    Fix(String, serde_json::Value),
 }
 
 /// The messages `rows` grouped by the category the check scheme in use gives their check (`check` of a row):
@@ -165,6 +167,7 @@ pub fn check_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         Step::Check(name, enabled) => plugins_ui::run_named(session, plugins, "set_check", json!({ "name": name, "enabled": enabled })).map(|_| ()),
         Step::UseScheme(name) => plugins_ui::run_named(session, plugins, "use_check_scheme", json!({ "name": name })).map(|_| ()),
         Step::ReopenChanged(on) => plugins_ui::run_named(session, plugins, "reopen_changed_messages", json!({ "enabled": on })).map(|_| ()),
+        Step::Fix(command, args) => plugins_ui::run_named(session, plugins, &command, args).map(|_| ()),
         Step::ApplyScheme(json) => edit_copy(session, "import_check_scheme", |prj| openecraft_core::checks::apply_scheme(prj, &json)),
         Step::RemoveStale(ids) => edit_copy(session, "remove_stale_accepted", |prj| {
             prj.check_settings.accepted.retain(|a| !ids.contains(&a.id));

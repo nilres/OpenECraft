@@ -180,6 +180,8 @@ pub const EXAMPLES: [Example; 19] = [
 /// The project with the hidden ids of its devices.
 fn synced(mut prj: Project) -> Project {
     prj.sync_device_ids();
+    // In the format it is written in: part references need the newest (roadmap 2.22).
+    prj.format = prj.format.max(prj.file_format());
     prj
 }
 
@@ -191,7 +193,7 @@ pub fn example(key: &str) -> Option<Project> {
 /// Device data with the parts of each tag; the parts are copied into the project.
 fn assign_parts(prj: &mut Project, db: &PartsDb, devices: &[(&str, &[&str])]) {
     for (tag, parts) in devices {
-        let refs = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total:false }).collect();
+        let refs = parts.iter().map(|n| PartRef { number: n.to_string(), count: 1, total:false, ..Default::default() }).collect();
         prj.devices.insert(tag.to_string(), DeviceData { parts: refs, ..Default::default() });
         for n in *parts {
             crate::parts::ensure_in_project(prj, db, n);

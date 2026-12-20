@@ -173,6 +173,8 @@ fn with_document() -> Project {
 fn with_standards() -> Project {
     let mut prj = demo_project();
     prj.pages.iter_mut().for_each(|pg| pg.conn_defs.clear());
+    // And without part references, which need the newest format too (roadmap 2.22).
+    prj.devices.values_mut().for_each(|d| d.parts.clear());
     let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
     prj.standards.order = vec!["iec".into()];
@@ -313,6 +315,7 @@ fn a_cache_of_another_version_build_layout_or_folder_is_written_anew() {
 }
 
 #[test]
+#[cfg(feature = "msgpack")]
 fn the_codec_is_read_from_the_header() {
     let fs: Fs = MemoryFs::shared();
     let folder = folder_at(&fs, MANIFEST, &with_document());

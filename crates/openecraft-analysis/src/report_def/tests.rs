@@ -689,7 +689,7 @@ fn lineup_table(prj: &Project) -> Table {
         ("Position (mm)", 1.0),
     ]);
     for strip in openecraft_core::strips::strip_tags(prj) {
-        let data = prj.strips.get(&strip).cloned().unwrap_or_default();
+        let numbers = openecraft_core::strips::jumper_numbers(prj, &strip);
         let terms = openecraft_core::strips::terminals(prj, &strip);
         let mut x = 0.0;
         for (i, e) in openecraft_core::strips::strip_layout(prj, &strip).into_iter().enumerate() {
@@ -702,7 +702,7 @@ fn lineup_table(prj: &Project) -> Table {
                 openecraft_core::strips::ElementKind::EndBracket => (tr("End bracket"), String::new(), None),
                 openecraft_core::strips::ElementKind::EndPlate => (tr("End plate"), String::new(), None),
             };
-            let jumper = e.at_level(1).and_then(|l| data.jumpers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
+            let jumper = e.at_level(1).and_then(|l| numbers.get(l)).filter(|j| **j > 0).map(|j| j.to_string()).unwrap_or_default();
             let row = vec![
                 strip.clone(),
                 (i + 1).to_string(),
@@ -1136,7 +1136,9 @@ fn connection_values() -> Project {
         let id = prj.new_id();
         prj.cables.push(Cable { id, tag: tag.into(), cores: cores.into(), length, cable_type: cable_type.into(), cross_section: "1.5".into(), ..Default::default() });
     }
-    prj.strips.entry("-X1".into()).or_default().jumpers = [("1".to_string(), 1), ("3".to_string(), 1)].into();
+    for t in ["1", "3"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, 1);
+    }
     prj
 }
 
@@ -1246,9 +1248,9 @@ fn typed_values() -> Project {
 fn strip_values() -> Project {
     let mut prj = demo_project();
     prj.info.name = "strips".into();
-    let strip = prj.strips.entry("-X1".into()).or_default();
-    strip.spares = 2;
-    strip.jumpers = [("1".to_string(), 1), ("3".to_string(), 2)].into();
+    prj.strips.entry("-X1".into()).or_default().spares = 2;
+    openecraft_core::strips::set_jumper(&mut prj, "-X1", "1", 1);
+    openecraft_core::strips::set_jumper(&mut prj, "-X1", "3", 2);
     prj
 }
 

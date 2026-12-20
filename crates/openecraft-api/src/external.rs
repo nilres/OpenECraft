@@ -17,7 +17,7 @@ use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry,
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::{graphics_apart, Project};
 use openecraft_core::report_queries::Area;
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_core::issue::{Fix, Issue, IssueText, Severity};
 use openecraft_i18n::tr_fmt;
 use serde::Deserialize;
 use serde_json::{json, Value};
@@ -91,7 +91,7 @@ struct Description {
     report_steps: Vec<StepDesc>,
 }
 
-/// An event by its name, or with the areas it is told of ([`crate::ProjectEvent::only`]).
+/// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
 #[derive(Deserialize)]
 #[serde(untagged)]
 enum EventDesc {
@@ -100,6 +100,10 @@ enum EventDesc {
         event: String,
         #[serde(default)]
         areas: Vec<String>,
+        #[serde(default)]
+        kinds: Vec<String>,
+        #[serde(default)]
+        objects: Vec<String>,
     },
 }
 
@@ -648,6 +652,16 @@ struct IssueDesc {
     #[serde(default)]
     objects: Vec<u64>,
     discriminator: Option<String>,
+    /// A command of the plugins that removes the finding.
+    fix: Option<FixDesc>,
+}
+
+#[derive(Deserialize)]
+struct FixDesc {
+    title: String,
+    command: String,
+    #[serde(default)]
+    args: Value,
 }
 
 /// An issue of the plugin; `page` alone points at the page (item 0), a page the
@@ -655,7 +669,8 @@ struct IssueDesc {
 fn issue(d: IssueDesc, pages: usize) -> Issue {
     let severity = Severity::from_key(&d.severity).unwrap_or(Severity::Warning);
     let target = d.page.filter(|p| *p < pages).map(|p| (p, d.item.unwrap_or(0)));
-    let found = Issue::plain(severity, d.message, target).about(d.objects);
+    let mut found = Issue::plain(severity, d.message, target).about(d.objects);
+    found.fix = d.fix.map(|f| Box::new(Fix { text: IssueText::Plain(f.title), command: f.command, args: f.args }));
     match d.discriminator {
         Some(by) => found.discriminated(by),
         None => found,
@@ -794,19 +809,23 @@ impl Plugin for External {
             reg.device_model(m.model()?);
         }
         for e in desc.events {
-            let (e, areas) = match e {
-                EventDesc::Name(e) => (e, Vec::new()),
-                EventDesc::Of { event, areas } => (event, areas),
+            let (e, of) = match e {
+                EventDesc::Name(e) => (e, crate::Subscription::default()),
+                EventDesc::Of { event, areas, kinds, objects } => (event, crate::Subscription { areas, kinds, objects }),
             };
             if e != "changed" {
                 return Err(tr_fmt!("Plugin {}: unknown event {}", self.info.id, e));
             }
+            let changes = openecraft_core::changes::ObjectChange::ALL.map(|c| c.name());
+            let unknown = of.kinds.iter().find(|k| !changes.contains(&k.as_str())).or_else(|| of.objects.iter().find(|k| !openecraft_core::changes::OBJECT_KINDS.contains(&k.as_str())));
+            if let Some(name) = unknown {
+                return Err(tr_fmt!("Plugin {}: unknown kind of change or object {}", self.info.id, name));
+            }
             let t = self.transport.clone();
-            let areas: Vec<&str> = areas.iter().map(String::as_str).collect();
             // The ids of what changed, not the project: an event comes with every change.
-            reg.on_change_of(e, &areas, move |_, ev| {
+            reg.on_change_of(e, of, move |_, ev| {
                 let steps: Vec<Value> = ev.steps.iter().map(|s| json!({ "kind": s.kind, "origin": s.origin, "command": s.command })).collect();
-                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps })).map(|_| ())
+                ask(&t, json!({ "method": "event", "event": "changed", "revision": ev.revision, "pages": ev.pages, "enclosures": ev.enclosures, "areas": ev.areas, "everything": ev.everything, "steps": steps, "objects": ev.objects })).map(|_| ())
             });
         }
         for s in desc.symbols {

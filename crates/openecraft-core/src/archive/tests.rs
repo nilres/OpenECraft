@@ -37,7 +37,8 @@ fn archive_contains_project_files_and_manifest() {
     let mut doc = Page::new(id, "8", "Data sheet", PageKind::Document);
     *doc.graphics_mut().document_mut() = Some(Document::new("sheet.pdf", b"%PDF-1.4 test"));
     prj.pages.push(doc);
-    prj.baselines.push(Default::default());
+    crate::revision::create(&mut prj, "A", "2026-10-23", "anna", "", false);
+    crate::revision::add_checkpoint(&mut prj, "Before handover", "2026-10-24", "anna", "").unwrap();
     let opts = ArchiveOptions { comment: "Handover".into(), date: "2026-10-24".into(), pdf: Some(|_, _| "%PDF-1.4 test".into()), compact: true };
     let bytes = archive_with(&prj, &opts, Vec::new()).unwrap();
     let m = manifest(&bytes).unwrap();
@@ -57,7 +58,9 @@ fn archive_contains_project_files_and_manifest() {
     let (back, m2, conv) = restore(&bytes).unwrap();
     assert_eq!(m2, m);
     assert!(conv.message().is_none());
-    assert!(back.baselines.is_empty());
+    // Compact: the revisions stay, without the checkpoints and the projects of the releases.
+    assert_eq!(back.revisions.len(), 1);
+    assert!(back.revisions[0].project.is_default() && back.revisions[0].pages == prj.revisions[0].pages);
     assert_eq!(back.pages, prj.pages);
     let (again, _) = read_project(&bytes).unwrap();
     assert_eq!(again.pages.len(), prj.pages.len());
@@ -100,13 +103,15 @@ fn old_files_are_converted() {
     assert!(conv.converted());
     assert_eq!(conv.steps.len(), 5);
     assert!(conv.message().unwrap().contains("1"));
-    assert_eq!(prj.format, FORMAT);
+    // Its part references have ids now, which only the newest format keeps (roadmap 2.22).
+    assert_eq!(prj.format, NEWEST_FORMAT);
     assert_eq!(prj.devices["-K1"].parts.len(), 1);
-    assert!(prj.to_json().contains(&format!("\"format\": {FORMAT}")));
+    let written = format!("\"format\": {}", NEWEST_FORMAT.shown());
+    assert!(prj.to_json().contains(&written));
 
     let (_, current) = read_project(prj.to_json().as_bytes()).unwrap();
-    assert_eq!(current, Conversion { from: FORMAT, steps: Vec::new() });
-    let newer = prj.to_json().replace(&format!("\"format\": {FORMAT}"), "\"format\": 99");
+    assert_eq!(current, Conversion { from: NEWEST_FORMAT, steps: Vec::new() });
+    let newer = prj.to_json().replace(&written, "\"format\": 99");
     let err = convert(&newer).unwrap_err();
     assert!(err.contains("format 99"), "{err}");
     assert!(convert("{ nope").is_err());
@@ -184,10 +189,12 @@ fn every_old_fixture_upgrades_on_open() {
             let (prj, conv) = read_project(&bytes).unwrap_or_else(|e| panic!("format {from}: {e}"));
             assert_eq!(conv.from, from);
             assert!(conv.converted() && !conv.steps.is_empty(), "format {from}: {:?}", conv.steps);
-            assert_eq!(prj.format, FORMAT);
+            // The newest format for a fixture with part references (roadmap 2.22).
+            assert_eq!(prj.format, prj.file_format());
+            assert!(prj.format == FORMAT || prj.format == NEWEST_FORMAT, "format {from}");
             // Only the current format is written, and it is read without a step.
             let (again, conv) = read_project(prj.to_json().as_bytes()).unwrap();
-            assert_eq!(conv, Conversion { from: FORMAT, steps: Vec::new() });
+            assert_eq!(conv, Conversion { from: prj.format, steps: Vec::new() });
             assert!(again == prj, "format {from}");
         }
     }
@@ -412,7 +419,9 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let upstream = r#"{ "format": 3, "info": { "name": "Upstream" },
         "pages": [ { "id": 1, "name": "1", "symbols": [
             { "id": 10, "sym": "coil", "tag": "-K1", "pos": { "x": 200.0, "y": 100.0 }, "pins": ["A1", "A2"],
-              "contact_image_place": "symbol", "contact_image_offset": { "x": 20.0, "y": 30.0 } } ] } ],
+              "contact_image_place": "symbol", "contact_image_offset": { "x": 20.0, "y": 30.0 } },
+            { "id": 11, "sym": "term", "tag": "-X1", "label": "1", "pos": { "x": 100.0, "y": 200.0 } },
+            { "id": 12, "sym": "term", "tag": "-X1", "label": "2", "pos": { "x": 120.0, "y": 200.0 } } ] } ],
         "xref": { "contact_image_place": "page_bottom" },
         "strips": { "-X1": { "jumpers": { "1": 1, "2": 1 }, "jumper_kinds": { "1": "Busbar" }, "pe_rail": true } },
         "layout": { "enclosures": [ { "id": 5, "name": "+A1", "width": 600.0, "height": 800.0, "depth": 250.0,
@@ -420,7 +429,7 @@ fn an_upstream_format_file_with_its_new_data_loads() {
                         { "id": 7, "name": "Frame", "kind": "swing_frame", "w": 200.0, "h": 300.0 } ] } ] },
         "simulation": { "program": "Valve := Part_present;", "cycle_ms": 20,
             "scenarios": [ { "name": "Start", "steps": [ { "Set": { "device": "-S1", "on": true } } ] } ] },
-        "next_id": 11 }"#;
+        "next_id": 13 }"#;
     let check = |prj: &Project| {
         let planes = &prj.layout.enclosures[0].planes;
         assert_eq!(planes.iter().map(|p| p.name.as_str()).collect::<Vec<_>>(), ["Plate 2", "Frame"]);
@@ -430,7 +439,8 @@ fn an_upstream_format_file_with_its_new_data_loads() {
         let coil = &prj.pages[0].symbols[0];
         assert_eq!((coil.contact_image_place, coil.contact_image_offset), (Some(ContactImagePlace::Symbol), Some(crate::geom::p(20.0, 30.0))));
         let strip = &prj.strips["-X1"];
-        assert!(strip.pe_rail && strip.jumper_kinds[&1] == JumperKind::Busbar && strip.jumpers.len() == 2);
+        // The jumper by number is a link between the two terminals now (roadmap 2.21 PR 4).
+        assert!(strip.pe_rail && strip.jumpers.is_empty() && strip.links == [crate::model::JumperLink::new(11, 12, JumperKind::Busbar)]);
     };
     let (prj, conv) = convert(upstream).unwrap();
     assert_eq!(conv.from, 3);
@@ -443,7 +453,8 @@ fn an_upstream_format_file_with_its_new_data_loads() {
     let mut files = crate::storage::split(&prj).unwrap();
     let index = files.get_mut(crate::storage::INDEX).unwrap();
     let mut v: serde_json::Value = serde_json::from_slice(index).unwrap();
-    assert_eq!(v["project"]["format"], crate::model::FORMAT);
+    // Its jumpers are links now, which only the newest format holds.
+    assert_eq!(v["project"]["format"], crate::model::NEWEST_FORMAT);
     v["project"]["format"] = 3.into();
     *index = serde_json::to_vec(&v).unwrap();
     let (joined, conv) = crate::storage::join(&files).unwrap();
@@ -514,13 +525,13 @@ fn a_project_with_number_points_or_planned_connections_is_written_in_the_newest_
         let mut page = plain.pages[0].clone();
         page.conn_defs.push(point.clone());
         let parked = |item: options::Item| options::ModelOption { name: "Off".into(), parked: vec![options::Parked { page: page.id, index: 0, item, order: Vec::new() }], ..Default::default() };
-        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "baseline", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
+        let mut held: Vec<(&str, Project)> = ["page", "parked page", "parked point", "revision", "checkpoint", "page template"].into_iter().map(|at| (at, plain.clone())).collect();
         held[0].1.pages = vec![page.clone()];
         held[1].1.model_options.options.push(parked(options::Item::Page(Box::new(page.clone()))));
         held[2].1.model_options.options.push(parked(options::Item::ConnDef(point.clone())));
         held[3].1.revisions.push(revision::Revision { name: "A".into(), pages: revision::Snapshot(Arc::new(vec![page.clone()])), ..Default::default() });
         let whole = Arc::new(held[0].1.clone());
-        held[4].1.baselines.push(compare::Baseline { name: "B1".into(), project: compare::Stored(whole), ..Default::default() });
+        held[4].1.revisions.push(revision::Revision { name: "B1".into(), state: revision::State::Checkpoint, project: compare::Stored(whole), ..Default::default() });
         let mut template = PageTemplate { name: "T".into(), ..Default::default() };
         template.content.conn_defs.push(point);
         held[5].1.page_templates.push(template);

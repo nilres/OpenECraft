@@ -75,7 +75,7 @@ fn function_part_references_resolve_and_survive_merging_terminal_parts() {
     assert_eq!(m.placeholders(), ["ARTICLE", "MAKER"]);
     let clip = m.resolve(&BTreeMap::from([("ARTICLE".into(), "A123".into()), ("MAKER".into(), "Vendor".into())]));
     let mut prj = Project::default();
-    prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "EXISTING".into(), count: 1, total:false });
+    prj.devices.entry("-X1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "EXISTING".into(), count: 1, total:false, ..Default::default() });
     let ids = ops::paste(&mut prj, 0, &clip, p(40., 40.));
     let id = *ids.iter().find(|id| prj.pages[0].symbols.iter().any(|s| s.id == **id)).unwrap();
     let function = openecraft_core::properties::Object::Function(id);

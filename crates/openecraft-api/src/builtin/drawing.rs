@@ -135,6 +135,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| insert_macro(p, a)),
     },
     CtxSpec {
+        name: "update_macro",
+        help: tr_const!("Gives every placement (macro box) of a macro in the project the macro's new content, keeping device tags and placeholder values, and lists the pages touched"),
+        params: &[
+            param("macro", Kind::Str, tr_const!("Native macro JSON, or a macro library (JSON) with the macro given by name")),
+            optional("name", Kind::Str, tr_const!("Macro of the library (default: its only macro)")),
+        ],
+        run: |c, a| c.edit(|p| update_macro(p, a)),
+    },
+    CtxSpec {
         name: "make_macro",
         help: tr_const!("Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses"),
         params: &[
@@ -226,6 +235,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove_placement(p, a)),
     },
     CtxSpec {
+        name: "link_placement",
+        help: tr_const!("Makes a symbol a further placement of a function of its device drawn elsewhere: a single-line or overview symbol, or a drawing in multi-line without wires as its pair cross-reference. With function 0 it becomes a function of its own again"),
+        params: &[PLACEMENT_ID, param("function", Kind::Int, tr_const!("Item id of the function it shows; 0: a function of its own"))],
+        run: |c, a| c.edit(|p| link_placement(p, a)),
+    },
+    CtxSpec {
         name: "set_main_function",
         help: tr_const!("Makes a function the main function of its device: its other symbols of a main function become auxiliary"),
         params: &[PLACEMENT_ID],
@@ -236,6 +251,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Exchanges the symbol of a placement for one with the same number of connection points; the data and the wires stay. update_symbol also takes one with another number"),
         params: &[PLACEMENT_ID, param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols"))],
         run: |c, a| c.edit(|p| replace_symbol(p, a)),
+    },
+    CtxSpec {
+        name: "list_symbol_replacements",
+        help: tr_const!("Lists the symbols every one of the given symbols of a page can be exchanged for with update_symbol, with their connection points"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| list_symbol_replacements(c.project(), a),
+    },
+    CtxSpec {
+        name: "copy_symbol_to_project",
+        help: tr_const!("Copies the symbol the given symbols of a page are drawn with into the symbols of the project, to be changed in the symbol editor, and draws them with the copy; they must share one symbol"),
+        params: &[PAGE, param("ids", Kind::Ids, tr_const!("Item ids"))],
+        run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
     },
     CtxSpec {
         name: "place_part",
@@ -1272,7 +1299,7 @@ fn placement_json(prj: &Project, id: u64) -> Result<Value, String> {
     let (page, s, _) = placement_ops::drawn(prj, id)?;
     let mut out = symbol_json(prj, &prj.symbol_table(), s);
     out["page"] = prj.pages[page].name.as_str().into();
-    out["type"] = representation::symbol_type(prj, page, &s.sym).key.into();
+    out["type"] = representation::placed_type(prj, page, s).key.into();
     Ok(out)
 }
 
@@ -1346,6 +1373,14 @@ fn remove_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": id, "tag": tag, "function": function }))
 }
 
+fn link_placement(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let id = placed_id(prj, a)?;
+    let function = a.int("function").unwrap_or_default() as u64;
+    openecraft_core::placements::link(prj, id, function)?;
+    let (page, s, _) = placement_ops::drawn(prj, id)?;
+    Ok(json!({ "id": id, "function": s.function, "type": representation::placed_type(prj, page, s).key }))
+}
+
 fn set_main_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let id = placed_id(prj, a)?;
     let (main, auxiliary) = placement_ops::set_main(prj, id)?;
@@ -1358,6 +1393,22 @@ fn replace_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let def = symbol_def(prj, a.req("symbol"))?;
     placement_ops::replace_symbol(prj, id, def.key)?;
     placement_json(prj, id)
+}
+
+fn list_symbol_replacements(prj: &Project, a: &Args) -> Result<Value, String> {
+    let i = page_index(prj, a.req("page"))?;
+    let list: Vec<Value> = ops::replacements(prj, i, &a.ids("ids"))
+        .into_iter()
+        .filter_map(|r| prj.symbol(&r.key).map(|d| json!({ "key": r.key, "name": d.name, "category": snake(d.category), "pins": r.pins })))
+        .collect();
+    Ok(Value::Array(list))
+}
+
+fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let i = editable(prj, a.req("page"))?;
+    let ids = a.ids("ids");
+    let key = ops::copy_symbol_to_project(prj, i, &ids)?;
+    Ok(json!({ "symbol": key, "ids": ids }))
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
@@ -1430,6 +1481,13 @@ pub fn insert_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let macro_box = macro_boxes::record(prj, page, &m, &values, &ids);
     let wires = macro_boxes::connect(prj, page, macro_box, &m, &ids, false);
     Ok(json!({ "ids": ids, "macro_box": macro_box, "variant": m.main_variant(), "symbol_definitions": definitions, "wires": wires }))
+}
+
+fn update_macro(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let lib = MacroLibrary::from_json(a.req("macro"))?;
+    let name = lib.pick(a.str("name"), "")?.name;
+    let done = macro_boxes::update_macro(prj, &lib, Some(&name));
+    Ok(json!({ "macro": name, "updated": done.updated, "locked": done.locked, "pages": done.pages }))
 }
 
 fn make_macro(prj: &Project, a: &Args) -> Result<Value, String> {

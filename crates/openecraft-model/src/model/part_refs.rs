@@ -1,0 +1,122 @@
+//! The part references of a device as rows with ids of their own (roadmap 2.22 PR 2, plan
+//! `docs/roadmap/plans/2-22-part-references.md`): `DeviceData::parts`, each [`PartRef`] with an
+//! `id`, a `role` and, for an accessory, the row it accompanies (`accessory_of`).
+//!
+//! The rows stay in the row of their device, which is kept under the device's hidden id
+//! (`ByDevice`), so a rename moves nothing here. A row written without an id (by a writer, an
+//! older file or a clip) gets one when the project syncs its ids ([`settle`]), with its role from
+//! the part data: an accessory part accompanies the row whose part it fits, the first other row
+//! is the main part, the rest are further parts. A row whose id another row has already (a pasted
+//! clip) gets a new one, its accessories follow it.
+
+use super::DeviceData;
+use openecraft_parts::{Part, PartRef, PartRole};
+use std::collections::{BTreeMap, BTreeSet};
+
+/// Whether every row has an id of its own and every accessory a row it accompanies.
+pub fn settled<'a>(devices: impl Iterator<Item = &'a DeviceData>) -> bool {
+    let mut seen = BTreeSet::new();
+    devices.into_iter().all(|d| {
+        d.parts.iter().all(|r| r.id != 0 && seen.insert(r.id))
+            && d.parts.iter().all(|r| r.role != PartRole::Accessory || d.parts.iter().any(|m| m.id == r.accessory_of && m.role != PartRole::Accessory))
+            && d.parts.iter().filter(|r| r.role == PartRole::Main).count() <= 1
+    })
+}
+
+/// Gives the rows without an id, or with one taken already, a new id from `new_id`, and the rows
+/// it numbers their role; an accessory without the row it accompanies is attached again. `parts`
+/// finds the part data of a number.
+pub fn settle<'a>(devices: impl Iterator<Item = &'a mut DeviceData>, parts: &dyn Fn(&str) -> Option<&'a Part>, new_id: &mut dyn FnMut() -> u64) {
+    let mut seen = BTreeSet::new();
+    for d in devices {
+        let mut renamed = BTreeMap::new();
+        for r in d.parts.iter_mut() {
+            if r.id == 0 || !seen.insert(r.id) {
+                let id = new_id();
+                if r.id == 0 {
+                    r.role = role(parts(&r.number), r.total);
+                } else {
+                    renamed.insert(r.id, id);
+                }
+                r.id = id;
+                seen.insert(id);
+            }
+        }
+        for r in d.parts.iter_mut() {
+            if let Some(id) = renamed.get(&r.accessory_of) {
+                r.accessory_of = *id;
+            }
+        }
+        // At most one main part: the first one stays.
+        let mut main = false;
+        for r in d.parts.iter_mut().filter(|r| r.role == PartRole::Main) {
+            if std::mem::replace(&mut main, true) {
+                r.role = PartRole::Further;
+            }
+        }
+        if !main {
+            if let Some(r) = d.parts.iter_mut().find(|r| r.role == PartRole::Further && !r.total) {
+                r.role = PartRole::Main;
+            }
+        }
+        attach(&mut d.parts, parts);
+    }
+}
+
+/// The role of a new row from its part data.
+fn role(part: Option<&Part>, total: bool) -> PartRole {
+    match part {
+        Some(p) if p.accessory => PartRole::Accessory,
+        _ if total => PartRole::Further,
+        _ => PartRole::Main,
+    }
+}
+
+/// Gives every accessory that accompanies no row of the device the first row whose part it fits,
+/// else the main row; an accessory of a device without other rows becomes a further part.
+fn attach<'a>(rows: &mut [PartRef], parts: &dyn Fn(&str) -> Option<&'a Part>) {
+    let holders: Vec<(u64, String)> = rows.iter().filter(|r| r.role != PartRole::Accessory).map(|r| (r.id, r.number.clone())).collect();
+    for r in rows.iter_mut().filter(|r| r.role == PartRole::Accessory && !holders.iter().any(|(id, _)| *id == r.accessory_of)) {
+        let fits = |number: &str| {
+            parts(&r.number).is_some_and(|a| a.fits.iter().any(|f| f == number)) || parts(number).is_some_and(|p| p.accessories.contains(&r.number))
+        };
+        match holders.iter().find(|(_, n)| fits(n)).or(holders.first()) {
+            Some((id, _)) => r.accessory_of = *id,
+            None => {
+                r.role = PartRole::Further;
+                r.accessory_of = 0;
+            }
+        }
+    }
+}
+
+/// Gives the rows of a device copied into a project new ids, their accessories following them; the
+/// rows of the original keep theirs. Rows without an id stay so ([`settle`] gives them one).
+pub fn renew(rows: &mut [PartRef], new_id: &mut dyn FnMut() -> u64) {
+    let ids: BTreeMap<u64, u64> = rows.iter().filter(|r| r.id != 0).map(|r| (r.id, new_id())).collect();
+    for r in rows.iter_mut() {
+        r.id = ids.get(&r.id).copied().unwrap_or(r.id);
+        r.accessory_of = ids.get(&r.accessory_of).copied().unwrap_or(r.accessory_of);
+    }
+}
+
+/// Removes the row `id` with its accessories ([`with_accessories`]); gives the part numbers removed,
+/// none for an id the rows do not have. The one way the command line and the editor remove a row.
+pub fn remove(rows: &mut Vec<PartRef>, id: u64) -> Vec<String> {
+    let gone = with_accessories(rows, id);
+    let removed = rows.iter().filter(|r| r.id != 0 && gone.contains(&r.id)).map(|r| r.number.clone()).collect();
+    rows.retain(|r| r.id == 0 || !gone.contains(&r.id));
+    removed
+}
+
+/// The accessories of the row `id`, at any depth, and the row itself: what removing it removes.
+pub fn with_accessories(rows: &[PartRef], id: u64) -> BTreeSet<u64> {
+    let mut out = BTreeSet::from([id]);
+    while let Some(next) = rows.iter().find(|r| r.role == PartRole::Accessory && out.contains(&r.accessory_of) && !out.contains(&r.id)) {
+        out.insert(next.id);
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests;

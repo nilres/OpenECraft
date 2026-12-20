@@ -17,6 +17,17 @@ impl Preplanning {
     pub fn is_empty(&self) -> bool {
         self.segments.is_empty() && self.templates.is_empty()
     }
+
+    /// The hidden ids of the segments and planned devices.
+    pub fn ids(&self) -> impl Iterator<Item = u64> + '_ {
+        self.segments.iter().flat_map(|s| std::iter::once(s.id).chain(s.devices.iter().map(|d| d.id))).filter(|id| *id != 0)
+    }
+
+    /// Whether a planned device has an ID or was refined into a device: the builds of the file
+    /// formats before [`crate::model::NEWEST_FORMAT`] would drop both.
+    pub fn newest_format(&self) -> bool {
+        self.segments.iter().flat_map(|s| &s.devices).any(|d| d.id != 0 || d.refined != 0)
+    }
 }
 
 /// A planning segment: its place in the tree, its structure and planned devices.
@@ -43,6 +54,12 @@ pub struct Segment {
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct PlannedDevice {
+    /// Hidden id of the planned device (0: none given yet); kept when it is refined to detail.
+    #[serde(skip_serializing_if = "is_none")]
+    pub id: u64,
+    /// Hidden id of the device it was refined into (roadmap 2.28, the `refines` link; 0: not refined).
+    #[serde(skip_serializing_if = "is_none")]
+    pub refined: u64,
     /// Device tag within the segment's structure (`-M1`).
     pub tag: String,
     /// What it is: motor, valve, sensor, …
@@ -61,6 +78,10 @@ pub struct PlannedDevice {
     /// Page macro that generates its schematic.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub macro_name: String,
+}
+
+fn is_none(v: &u64) -> bool {
+    *v == 0
 }
 
 fn is_zero(v: &f32) -> bool {

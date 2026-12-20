@@ -407,6 +407,12 @@ impl App {
         self.front_shared().is_some_and(|sh| sh.holder(Target::Page(id)).is_some())
     }
 
+    /// Ids of the pages another user of the shared project has locked.
+    pub(super) fn pages_held_by_others(&self) -> std::collections::BTreeSet<u64> {
+        let Some(sh) = self.front_shared() else { return Default::default() };
+        self.session.prj.pages.iter().map(|p| p.id).filter(|&id| sh.holder(Target::Page(id)).is_some()).collect()
+    }
+
     /// The user holding the lock of the current page (another session).
     pub(super) fn page_locked_by(&self) -> Option<String> {
         self.page_holder(self.session.page)
@@ -945,8 +951,8 @@ impl App {
                     }
                     None => {}
                 }
-                ui.checkbox(&mut d.records, tr("Also copy revisions, baselines and review records"))
-                    .on_hover_text(tr("Released revisions, baselines, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project."));
+                ui.checkbox(&mut d.records, tr("Also copy revisions, checkpoints and review records"))
+                    .on_hover_text(tr("Released revisions, checkpoints, comments, markup, approvals and change requests of the source. Without them the copy starts as a new project."));
                 ui.weak(tr("The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is."));
                 if unsaved {
                     ui.colored_label(c.warning, tr("The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy."));
