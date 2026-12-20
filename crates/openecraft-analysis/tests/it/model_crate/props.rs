@@ -439,3 +439,28 @@ fn a_project_saved_with_ids_reads_them_back() {
     let back = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(scheme(&back, &back.pages[0].symbols[0].scheme).map(|s| s.name.as_str()), Some("Relay"));
 }
+
+#[test]
+fn an_exported_library_names_its_arrangements_so_that_another_project_keeps_a_renamed_one() {
+    let mut prj = project();
+    define_scheme(&mut prj, arrangement("Contactor")).unwrap();
+    rename_scheme(&mut prj, "Contactor", "Relay").unwrap();
+    let relay = id(&prj, "Relay");
+    assert_ne!(relay, Project::derived_library_id(KIND, "Relay"), "the ID of its old name");
+    set_default(&mut prj, "coil", "Relay").unwrap();
+    prj.property_db.functions.push(openecraft_core::functions::FunctionDef { key: "mine".into(), symbol: "coil".into(), scheme: relay.clone(), ..Default::default() });
+    let lib = library_for_export(&prj);
+    assert_eq!(lib.symbol_schemes["coil"], "Relay");
+    assert_eq!(lib.functions.last().unwrap().scheme, "Relay");
+    let mut other = project();
+    properties::merge_library(&mut other, properties::Library::from_json(&lib.to_json()).unwrap());
+    assert_eq!(properties::default_scheme(&other, "coil").map(|s| s.name.as_str()), Some("Relay"));
+    let mine = other.property_db.functions.iter().find(|d| d.key == "mine").unwrap();
+    assert_eq!(scheme(&other, &mine.scheme).map(|s| s.name.as_str()), Some("Relay"));
+
+    // The rows to pick from are keyed by the ID references hold; a name of an older file resolves to it.
+    assert!(choices(&prj).iter().any(|(r, _)| *r == relay));
+    assert_eq!(id_of(&prj, "Relay").as_deref(), Some(relay.as_str()));
+    assert_eq!(id_of(&prj, &relay).as_deref(), Some(relay.as_str()));
+    assert_eq!(id_of(&prj, "Missing"), None);
+}

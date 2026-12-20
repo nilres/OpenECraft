@@ -256,6 +256,28 @@ pub fn set_default(prj: &mut Project, symbol: &str, scheme_name: &str) -> Result
     Ok(())
 }
 
+/// The ID of the scheme the reference `r` (ID or name) names.
+pub fn id_of(prj: &Project, r: &str) -> Option<String> {
+    scheme(prj, r).map(|s| scheme_id(prj, s))
+}
+
+/// Every scheme by its ID, which references hold, with its title: the rows to pick one from.
+pub fn choices(prj: &Project) -> Vec<(String, String)> {
+    all_schemes(prj).map(|s| (scheme_id(prj, s), s.title())).collect()
+}
+
+/// The library of the project as its file holds it ([`crate::properties::Library::for_export`]): the
+/// references to schemes by name, as the IDs of one project mean nothing in another.
+pub fn library_for_export(prj: &Project) -> crate::properties::Library {
+    let mut lib = prj.property_db.for_export();
+    for r in lib.symbol_schemes.values_mut().chain(lib.functions.iter_mut().map(|d| &mut d.scheme)) {
+        if let Some(s) = scheme(prj, r) {
+            *r = s.name.clone();
+        }
+    }
+    lib
+}
+
 /// The project's schemes that nothing uses: no symbol was taken from them and they
 /// are no default of a symbol variant or function definition.
 pub fn unused_schemes(prj: &Project) -> Vec<&Scheme> {
