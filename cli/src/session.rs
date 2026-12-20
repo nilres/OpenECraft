@@ -475,9 +475,10 @@ impl Session {
         // Another file than the one it was read from: the project is this session's there.
         let new = !self.path.as_deref().is_some_and(|p| same_file(p, &path));
         // Saved as another file: a project of its own, with an ID of its own (that of a
-        // project folder saved over); a project without an ID gets one.
+        // project folder saved over); a project without an ID gets one with its first file.
         let before = self.project()?.info.id.clone();
-        if (new && self.path.is_some()) || before.is_empty() {
+        let renew = if self.path.is_some() { new } else { before.is_empty() };
+        if renew {
             self.take_project_id(layout::id_at(&path));
         }
         let id = self.project()?.info.id.clone();

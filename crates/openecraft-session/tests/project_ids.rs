@@ -181,15 +181,15 @@ fn a_folder_and_its_project_have_one_id() {
     let text = std::fs::read_to_string(&manifest).unwrap().replace("\"id\": \"project\"", "\"id\": \"folder\"");
     std::fs::write(&manifest, text).unwrap();
     assert_eq!(open(&manifest).prj.info.id, "folder");
-    // A project without an ID gets the folder's when it is saved there.
+    // A project without an ID stays without one in its folder (as a project file of an
+    // older version does) until it is saved as another file.
     ProjectFolder::create(&dir.join("new"), &Project::default()).unwrap();
     let new = manifest_in(&dir.join("new"));
-    let id = layout::project_key(&new).unwrap();
     let mut s = open(&new);
     assert_eq!(s.prj.info.id, "");
     s.id_for_save(&new.display().to_string());
-    assert_eq!(s.prj.info.id, id);
-    // Saved as a project file of its own, a project without an ID gets one.
+    assert_eq!(s.prj.info.id, "", "saved in place");
+    // Saved for the first time, a project without an ID gets one.
     s = Session::new(Project::default(), None);
     assert!(!s.dirty());
     assert_eq!(s.id_for_save("plant.oec"), "");

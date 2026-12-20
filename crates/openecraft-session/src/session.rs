@@ -1587,11 +1587,15 @@ impl Session {
 
     /// The project is to be saved as `path`: saved as another file than its own, it becomes
     /// a project of its own with a new project ID (that of a project folder saved over); a
-    /// project without an ID gets one. Returns the ID before, to take back when the write fails.
+    /// project without an ID gets one with its first file. Returns the ID before, to take back
+    /// when the write fails.
     pub fn id_for_save(&mut self, path: &str) -> String {
         let before = self.prj.info.id.clone();
-        let elsewhere = self.file_name.as_deref().is_some_and(|f| f != path);
-        if elsewhere || before.is_empty() {
+        let renew = match self.file_name.as_deref() {
+            Some(file) => file != path,
+            None => before.is_empty(),
+        };
+        if renew {
             self.take_project_id(layout::id_at(std::path::Path::new(path)));
         }
         before

@@ -318,7 +318,7 @@ impl App {
 
     /// Writes the project to `path` ([`io::write_project`]) with the project ID it has there:
     /// saved as another file, a project of its own with a new ID; a project without one gets
-    /// one. A failed write keeps the ID of before.
+    /// one with its first file. A failed write keeps the ID of before.
     fn write_with_id(&mut self, path: &str) -> Result<usize, String> {
         let before = self.session.id_for_save(path);
         let written = io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer));
