@@ -211,7 +211,7 @@ pub fn replace_device_part(prj:&mut Project,tag:&str,old:&str,new:&str) {
 /// designations stay. A row of `new` already there gets the quantity of the replaced one added.
 /// The part is copied into the project; with `required`, its required accessories come with it (roadmap 2.22).
 pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     if !prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| r.number == old)) {
         return Err(openecraft_i18n::tr_fmt!("{} has no part {}", tag, old));
     }
@@ -228,7 +228,7 @@ pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: 
 /// Replaces the part of the row `id` of device `tag` by `new`, as [`replace_part`] does for the
 /// rows of a part number: the row keeps its id, place, quantity and accessories (roadmap 2.22).
 pub fn replace_row(prj: &mut Project, db: &PartsDb, tag: &str, id: u64, new: &str, required: bool) -> Result<(), String> {
-    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let part = find_part(prj, Some(db), new).map(Cow::into_owned).ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
     let old = prj.devices.get(tag).and_then(|d| d.parts.iter().find(|r| r.id == id && id != 0)).map(|r| r.number.clone());
     let old = old.ok_or_else(|| openecraft_i18n::tr_fmt!("{} has no part {}", tag, id))?;
     if old == new {
@@ -594,7 +594,9 @@ pub fn loose_accessories(prj: &Project) -> Vec<(String, String)> {
     let mut out = Vec::new();
     for (tag, data) in &prj.devices {
         for r in &data.parts {
-            let Some(acc) = prj.parts.iter().find(|p| p.number == r.number && p.accessory) else { continue };
+            // A variant of an accessory is an accessory (roadmap 2.22).
+            let stored = |n: &str| prj.parts.iter().find(|p| p.number == n);
+            let Some(acc) = stored(&r.number).map(|p| variant::resolve(p, &stored)).filter(|p| p.accessory) else { continue };
             if attached_to(prj, None, tag, &acc.number).is_none() {
                 out.push((tag.clone(), acc.number.clone()));
             }

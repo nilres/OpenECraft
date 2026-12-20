@@ -310,3 +310,24 @@ fn a_variant_brings_its_base_and_is_resolved_on_read() {
     assert_ne!(before, crate::model::NEWEST_FORMAT);
     assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
 }
+
+/// Roadmap 2.22 PR 5: a variant of an accessory that stores only what differs is an accessory: its
+/// row accompanies the part it fits, and it is reported where it fits none.
+#[test]
+fn a_variant_of_an_accessory_is_an_accessory() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.K".into(), ..Default::default() });
+    db.upsert(Part { number: "T.AUX".into(), accessory: true, fits: vec!["T.K".into()], ..Default::default() });
+    db.upsert(Part { number: "T.AUX.24V".into(), variant_of: "T.AUX".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    select_part(&mut prj, &db, "-K1", "T.K", false).unwrap();
+    assert_eq!(add_accessory(&mut prj, &db, "-K1", "T.AUX.24V", 1).unwrap(), "T.K");
+    let rows = prj.devices["-K1"].parts.clone();
+    assert_eq!(rows.iter().map(|r| (r.number.as_str(), r.role)).collect::<Vec<_>>(), [("T.K", PartRole::Main), ("T.AUX.24V", PartRole::Accessory)]);
+    assert_eq!(rows[1].accessory_of, rows[0].id);
+    assert!(loose_accessories(&prj).is_empty());
+    prj.parts.push(Part { number: "T.X".into(), ..Default::default() });
+    let row = |number: &str, id: u64, role: PartRole| PartRef { number: number.into(), count: 1, id, role, ..Default::default() };
+    prj.devices.entry("-K2".into()).or_default().parts = vec![row("T.X", 900, PartRole::Main), row("T.AUX.24V", 901, PartRole::Accessory)];
+    assert_eq!(loose_accessories(&prj), [("-K2".to_string(), "T.AUX.24V".to_string())]);
+}
