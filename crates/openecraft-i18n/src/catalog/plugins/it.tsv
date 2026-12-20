@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Report predefinito, ad es. device_list
 Bus system name	Nome del sistema bus
 Bus system name, e.g. PN/IE_1	Nome del sistema bus, ad es. PN/IE_1
+Bus system {} exists already	Il sistema bus {} esiste già
 Busbar machine program (CSV)	Programma della macchina per la lavorazione delle barre (CSV)
 CNC operations	Operazioni CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programmi CNC per macchine di foratura, fresatura e punzonatura, piegatura di barre di rame, configuratore di armadi, consegna alla produzione e riscontro della produzione
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Modifica le proprietà di un conduttore
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Modifica sistema, dimensioni e componenti di un armadio (zoccolo, lati affiancati, piastra passacavi); gli elementi ancorati lo seguono
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Verificare solo i messaggi accettati come verificati: quelli ancora trovati restano, gli altri sono elencati come risolti
-Check scheme for this run only: a check scheme file, or its JSON	Schema di verifica solo per questa esecuzione: un file di schema di verifica o il suo JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Schema di verifica solo per questa esecuzione: uno del progetto per nome o ID, un file di schema di verifica o il suo JSON
 Check the entire project whatever the scope says	Verificare l'intero progetto qualunque sia l'ambito
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifica il layout del quadro: collisioni, distanze (montaggio, ventilazione, EMC), spazio di servizio, altezze dal pavimento, classi di collisione, temperature e producibilità
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Verifica il progetto (errori, avvisi, suggerimenti) o una sua parte: pagine, un nodo di struttura, un dispositivo o oggetti
@@ -1055,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: il nome '{}' non
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plugin {}: il pulsante della barra multifunzione {} avvia il comando {}, che il plugin non ha
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plugin {}: la chiave del simbolo '{}' deve iniziare con user: ed essere propria
 Plugin {}: unknown event {}	Plugin {}: evento sconosciuto {}
+Plugin {}: unknown kind of change or object {}	Plugin {}: tipo di modifica o di oggetto sconosciuto {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Connettori e relativi pin
 Points in between: [[x, y], …]	Punti intermedi: [[x, y], …]
@@ -1164,6 +1166,7 @@ Renames a device with all its functions	Rinomina un dispositivo con tutte le sue
 Renames a layer together with the layer of its items	Rinomina un livello insieme al livello dei suoi elementi
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Rinomina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto lo seguono
+Renames the bus system	Rinomina il sistema bus
 Renames the station	Rinomina la stazione
 Repair the repairable findings	Ripara i risultati riparabili
 Replacement	Testo sostitutivo
@@ -1462,6 +1465,7 @@ The plugin program failed: {}	Il programma del plugin non è riuscito: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	I punti del suo asse nella pianta del locale (x, z in mm), dalla partenza all'uscita; senza: dal centro del locale alla sua porta
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Il potenziale prosegue attraverso i poli (da 1 a 2, da 3 a 4, da N a N'): i conduttori successivi ne prendono colore e sezione; senza indicazione, come prevede il modello di funzione
 The program as Structured Text	Il programma come testo strutturato
+The project has no check scheme {}, and it cannot be read as a file: {}	Il progetto non ha lo schema di verifica {}, e non può essere letto come file: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Il progetto della base di merge, come JSON di un file di progetto (nessuno: nulla era condiviso)
 The project of the other side, as the JSON of a project file	Il progetto dell'altro lato, come JSON di un file di progetto

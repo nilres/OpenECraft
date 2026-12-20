@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Вбудований звіт, наприклад device_list
 Bus system name	Назва шинної системи
 Bus system name, e.g. PN/IE_1	Назва шинної системи, напр. PN/IE_1
+Bus system {} exists already	Шинна система {} вже існує
 Busbar machine program (CSV)	Програма верстата для обробки шин (CSV)
 CNC operations	Операції ЧПК
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Програми ЧПК для свердлильних, фрезерних і пробивних верстатів, згинання мідних шин, конфігуратор корпусів, передача у виробництво та зворотний зв’язок виробництва
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Змінює властивості проводу
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Змінює систему, розмір і компоненти корпусу (цоколь, приєднані сторони, фланцева панель); прив’язані елементи слідують за ними
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Перевірити лише повідомлення, прийняті як перевірені: знайдені знову залишаються, решта наводиться як усунені
-Check scheme for this run only: a check scheme file, or its JSON	Схема перевірки лише для цього запуску: файл схеми перевірки або його JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема перевірки лише для цього запуску: схема проєкту за назвою або ID, файл схеми перевірки або його JSON
 Check the entire project whatever the scope says	Перевірити весь проєкт незалежно від області
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Перевіряє компонування шафи: колізії, відстані (монтажні, для вентиляції, ЕМС), простір для обслуговування, висоти над підлогою, класи колізій, температури та технологічність
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Перевіряє проєкт (помилки, попередження, підказки) або його частину: сторінки, вузол структури, пристрій чи об'єкти
@@ -1055,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Плагін {}: назва
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Плагін {}: кнопка стрічки {} запускає команду {}, якої в плагіна немає
 Plugin {}: the symbol key '{}' must start with user: and be its own	Плагін {}: ключ символу '{}' має починатися з user: і бути власним
 Plugin {}: unknown event {}	Плагін {}: невідома подія {}
+Plugin {}: unknown kind of change or object {}	Плагін {}: невідомий вид зміни або об’єкта {}
 Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти
 Points in between: [[x, y], …]	Проміжні точки: [[x, y], …]
@@ -1164,6 +1166,7 @@ Renames a device with all its functions	Перейменовує пристрі�
 Renames a layer together with the layer of its items	Перейменовує шар разом із шаром його об’єктів
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Перейменовує структурне позначення в усьому проєкті: сторінки, пристрої, кабелі, визначення та робочі області
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Перейменовує основний напис проєкту; сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, слідують за ним
+Renames the bus system	Перейменовує шинну систему
 Renames the station	Перейменовує станцію
 Repair the repairable findings	Виправити виправні результати
 Replacement	Заміна
@@ -1462,6 +1465,7 @@ The plugin program failed: {}	Помилка програми плагіна: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки його осьової лінії на плані приміщення (x, z у mm), від початку до виходу; без: від середини приміщення до його дверей
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенціал проходить через полюси (1 до 2, 3 до 4, N до N'): проводи після них отримують його колір і переріз; якщо не вказано, як у шаблоні функцій
 The program as Structured Text	Програма у вигляді структурованого тексту
+The project has no check scheme {}, and it cannot be read as a file: {}	У проєкті немає схеми перевірки {}, і її не можна прочитати як файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту

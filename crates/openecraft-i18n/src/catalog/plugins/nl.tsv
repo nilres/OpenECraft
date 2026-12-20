@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Ingebouwd rapport, bijv. device_list
 Bus system name	Naam van het bussysteem
 Bus system name, e.g. PN/IE_1	Naam van het bussysteem, bijv. PN/IE_1
+Bus system {} exists already	Bussysteem {} bestaat al
 Busbar machine program (CSV)	Programma van de railbewerkingsmachine (CSV)
 CNC operations	CNC-bewerkingen
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programma's voor boor-, frees- en ponsmachines, koperrail buigen, behuizingsconfigurator, overdracht aan de productie en productieterugmelding
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Wijzigt de eigenschappen van een draad
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Wijzigt het systeem, het formaat en de componenten van een behuizing (sokkel, gekoppelde zijden, wartelplaat); verankerde elementen volgen
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Alleen de als gecontroleerd geaccepteerde meldingen controleren: die nog gevonden worden blijven, de andere worden als opgelost vermeld
-Check scheme for this run only: a check scheme file, or its JSON	Controleschema alleen voor deze controle: een controleschemabestand of de JSON ervan
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Controleschema alleen voor deze controle: een van het project op naam of ID, een controleschemabestand of de JSON ervan
 Check the entire project whatever the scope says	Het hele project controleren, ongeacht het bereik
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Controleert de kastlay-out: botsingen, afstanden (montage, ventilatie, EMC), serviceruimte, hoogten boven de vloer, botsingsklassen, temperaturen en maakbaarheid
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Controleert het project (fouten, waarschuwingen, tips) of een deel ervan: pagina's, een structuurknooppunt, een apparaat of objecten
@@ -1055,6 +1056,7 @@ Plugin {}: the name '{}' is invalid or already taken	Plugin {}: de naam '{}' is 
 Plugin {}: the ribbon button {} starts the command {}, which the plugin does not have	Plug-in {}: de lintknop {} start de opdracht {}, die de plug-in niet heeft
 Plugin {}: the symbol key '{}' must start with user: and be its own	Plug-in {}: de symboolsleutel '{}' moet met user: beginnen en eigen zijn
 Plugin {}: unknown event {}	Plug-in {}: onbekende gebeurtenis {}
+Plugin {}: unknown kind of change or object {}	Plug-in {}: onbekend soort wijziging of object {}
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
 Points in between: [[x, y], …]	Tussenliggende punten: [[x, y], …]
@@ -1164,6 +1166,7 @@ Renames a device with all its functions	Hernoemt een apparaat met al zijn functi
 Renames a layer together with the layer of its items	Hernoemt een laag samen met de laag van de elementen ervan
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Hernoemt een structuuraanduiding in het hele project: pagina's, apparaten, kabels, definitie en werkgebieden
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Hernoemt een titelblok van het project; pagina's, paginasjablonen, plotkaders en paginatypen die het kozen volgen
+Renames the bus system	Hernoemt het bussysteem
 Renames the station	Hernoemt het station
 Repair the repairable findings	Herstelbare bevindingen herstellen
 Replacement	Vervanging
@@ -1462,6 +1465,7 @@ The plugin program failed: {}	Het pluginprogramma is mislukt: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	De punten van zijn hartlijn in de plattegrond van de ruimte (x, z in mm), van het begin tot de uitgang; zonder: van het midden van de ruimte tot zijn deur
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Het potentiaal loopt door de polen (1 naar 2, 3 naar 4, N naar N'): de draden erna krijgen zijn kleur en doorsnede; zonder opgave zoals het functiesjabloon het heeft
 The program as Structured Text	Het programma als gestructureerde tekst
+The project has no check scheme {}, and it cannot be read as a file: {}	Het project heeft geen controleschema {}, en het kan niet als bestand worden gelezen: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Het project van de mergebasis, als de JSON van een projectbestand (geen: er werd niets gedeeld)
 The project of the other side, as the JSON of a project file	Het project van de andere kant, als de JSON van een projectbestand

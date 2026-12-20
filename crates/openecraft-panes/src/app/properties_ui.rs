@@ -965,10 +965,13 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
     ui.label(&name).on_hover_text(&hover);
     let origin = properties::origin(prj, obj, k);
-    // A block property whose format gives the value: shown, with why it failed if it did.
-    if d.read_only || d.class == ObjectClass::Part || !d.editable() {
+    // A block property whose format gives the value: shown, with why it failed if it did. So is
+    // a property its definition allows no value of its own for; one kept from before is marked.
+    let no_own = !d.field && !d.setting && !d.allows(OverrideLevel::Object);
+    if d.read_only || d.class == ObjectClass::Part || !d.editable() || no_own {
         let v = properties::display(prj, obj, k);
         let failure = if d.format.is_empty() { None } else { openecraft_core::block_format::error(prj, obj, k) };
+        let kept = properties::unapplied(prj, obj, k);
         ui.horizontal(|ui| {
             ui.set_min_width(VALUE_WIDTH);
             if v.is_empty() {
@@ -977,6 +980,12 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
                 let shown = ui.add(egui::Label::new(v).truncate());
                 if let Some(message) = failure {
                     shown.on_hover_text(message);
+                }
+            }
+            if let Some(kept) = &kept {
+                ui.label(RichText::new("!").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("A value of its own ({}) is kept but does not apply: the definition allows no value per object", d.format(kept)));
+                if !d.read_only && d.protection.is_none() && icons::button(ui, Icon::Delete, tr("Remove the value")).clicked() {
+                    edits.push(GridEdit::Set(k.to_string(), String::new()));
                 }
             }
         });

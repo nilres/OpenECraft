@@ -567,6 +567,9 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
                 "display": properties::display(prj, &obj, &k),
                 "origin": origin_key(properties::origin(prj, &obj, &k)),
                 "overridden": properties::overridden(prj, &obj, &k),
+                "inherited": properties::inherited(prj, &obj, &k),
+                "unapplied": properties::unapplied(prj, &obj, &k),
+                "levels": OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).map(OverrideLevel::key).collect::<Vec<_>>(),
                 "editable": d.settable() && d.class != ObjectClass::Part,
                 "error": block_format::error(prj, &obj, &k),
             })

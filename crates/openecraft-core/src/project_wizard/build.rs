@@ -109,7 +109,7 @@ fn device(prj: &mut Project, db: &PartsDb, tag: String, numbers: &[&str]) {
     for n in &numbers {
         crate::parts::ensure_in_project(prj, db, n);
     }
-    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false }).collect();
+    let parts = numbers.iter().map(|n| PartRef { number: n.to_string(), count: 1, total: false, ..Default::default() }).collect();
     prj.devices.insert(tag, DeviceData { parts, ..Default::default() });
 }
 

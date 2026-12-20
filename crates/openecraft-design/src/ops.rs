@@ -1086,6 +1086,8 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     for (tag,device) in &clip.devices {
         let mut device=device.clone();
+        // A copy of a part reference is a row of its own (roadmap 2.22).
+        crate::model::part_refs::renew(&mut device.parts,&mut ||prj.new_id());
         // A device that gets a new tag is a device of its own only with its main
         // function: a lone contact of it brings no parts.
         let full=target.complete(&source.relative(tag));
@@ -1276,7 +1278,14 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         }
         if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station && !s.name.is_empty()) {
             if !prj.plc.stations.iter().any(|s| s.name == station.name) {
-                prj.plc.stations.push(station.clone());
+                // The clip names the bus system: the target's of that name, otherwise the name stays and is reported.
+                let mut station = station.clone();
+                let bus = prj.plc.bus_id(&station.network_name);
+                if !station.network_name.is_empty() && bus != 0 {
+                    station.bus = bus;
+                    station.network_name.clear();
+                }
+                prj.plc.stations.push(station);
             }
         }
         prj.plc_cards.insert(to, card.clone());
