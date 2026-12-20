@@ -363,8 +363,8 @@ estructura renombrado), el evento indica `everything`. `kinds` y `objects` de un
 recibe sus identificadores, y las `areas` que nombra al lado; un nombre mal escrito hace que se
 rechace el plugin. Sin `kinds` ni `objects`, el evento conserva todos sus `objects`. Un plugin
 integrado se suscribe con
-`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Un host
-de la API 2 ignora `kinds` y `objects`: informa al plugin de todo cambio y no envía `objects`.
+`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Los objetos
+de una página creada o eliminada se listan con ella.
 
 Clases de parámetros: `str`, `int`, `num`, `bool`, `ids` (lista de identificadores de
 elemento), `points` (lista de `[x, y]` en mm), `object` (objeto JSON), `list` (arreglo JSON;

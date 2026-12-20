@@ -367,8 +367,8 @@ merge of a shared project, a level of the structure renamed), the event says `ev
 (each empty for all of them): the plugin is told only of their ids, and of the `areas` it names
 beside them; a misspelled name refuses the plugin. Without `kinds` and `objects` the event keeps
 all of its `objects`. A built-in plugin subscribes with
-`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. A host
-of API 2 ignores `kinds` and `objects`: it tells the plugin of every change and sends no `objects`.
+`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. The objects
+on a page created or deleted are listed with it.
 
 Parameter kinds: `str`, `int`, `num`, `bool`, `ids` (list of item ids), `points`
 (list of `[x, y]` in mm), `object` (JSON object), `list` (JSON array; a host before it

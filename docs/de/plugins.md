@@ -365,8 +365,8 @@ gemeinsamen Projekts, eine umbenannte Ebene der Struktur), sagt das Ereignis `ev
 Objekts (jeweils leer für alle): Das Plugin erfährt nur von ihren IDs und von den `areas`, die
 es daneben nennt; ein falsch geschriebener Name weist das Plugin ab. Ohne `kinds` und `objects`
 behält das Ereignis alle seine `objects`. Ein eingebautes Plugin abonniert mit
-`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Ein
-Host mit API 2 ignoriert `kinds` und `objects`: Er meldet dem Plugin jede Änderung und sendet keine `objects`.
+`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Die
+Objekte einer erstellten oder gelöschten Seite stehen mit ihr in der Liste.
 
 Parameterarten: `str`, `int`, `num`, `bool`, `ids` (Liste von Element-IDs), `points`
 (Liste von `[x, y]` in mm), `object` (JSON-Objekt), `list` (JSON-Array; ein Host davor kennt es

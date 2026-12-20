@@ -365,8 +365,8 @@ entrée de `events` abonnent à ces types de modification et d'objet (chacun vid
 le plugin n'est informé que de leurs identifiants, et des `areas` qu'il nomme à côté ; un nom
 mal écrit fait refuser le plugin. Sans `kinds` ni `objects`, l'événement garde tous ses
 `objects`. Un plugin intégré s'abonne avec
-`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Un hôte
-de l'API 2 ignore `kinds` et `objects` : il informe le plugin de toute modification et n'envoie pas d'`objects`.
+`reg.on_change_of(name, Subscription::objects(&["moved"], &["symbol"]), |prj, event| …)`. Les objets
+d'une page créée ou supprimée sont listés avec elle.
 
 Types de paramètres : `str`, `int`, `num`, `bool`, `ids` (liste d'identifiants d'éléments),
 `points` (liste de `[x, y]` en mm), `object` (objet JSON), `list` (tableau JSON ; un hôte

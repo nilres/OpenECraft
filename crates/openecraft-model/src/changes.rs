@@ -354,11 +354,16 @@ impl Objects {
     /// kind of an object an op names by its id only.
     pub fn of_ops_in(ops: &[Op], prj: &Project) -> Objects {
         let mut o = Objects::default();
+        // The devices created or deleted with their id: their row is part of that.
+        let with_id: BTreeSet<&str> = ops.iter().filter_map(|op| match op {
+            Op::Typed(TypedOp::DeviceId { tag, .. }) => Some(tag.as_str()),
+            _ => None,
+        }).collect();
         for op in ops {
             match op {
                 Op::Rebase(p) => o.partial |= p.changes.iter().any(|c| holds_objects(c.field())),
                 Op::ReplaceProject => o.partial = true,
-                Op::Typed(t) => o.of_typed(t, prj),
+                Op::Typed(t) => o.of_typed(t, prj, &with_id),
             }
         }
         o
@@ -368,27 +373,38 @@ impl Objects {
         self.ids.entry((change, kind)).or_default().insert(id);
     }
 
-    fn of_typed(&mut self, op: &TypedOp, prj: &Project) {
-        let kind_of = |id: u64| crate::engine::find(prj, id).map(|(_, o)| kind_name(o.kind()));
+    /// The objects `object` brings or takes away: a page with what is on it.
+    fn add_object(&mut self, change: ObjectChange, object: &Object) {
+        self.add(change, kind_name(object.kind()), object.id());
+        if let Object::Page(pg) = object {
+            let all = crate::engine::objects_on(pg, |kind, id| self.add(change, kind_name(kind), id));
+            self.partial |= !all;
+        }
+    }
+
+    fn of_typed(&mut self, op: &TypedOp, prj: &Project, with_id: &BTreeSet<&str>) {
+        // Looked up on the page the op names, not in the whole project: a batch has many of them.
+        let kind_of = |page: u64, id: u64| prj.pages.iter().find(|pg| pg.id == page).and_then(|pg| crate::engine::kind_on(pg, id)).map(kind_name);
         match op {
-            TypedOp::Create { object, .. } => self.add(ObjectChange::Created, kind_name(object.kind()), object.id()),
-            TypedOp::Delete { object, .. } => self.add(ObjectChange::Deleted, kind_name(object.kind()), object.id()),
+            TypedOp::Create { object, .. } => self.add_object(ObjectChange::Created, object),
+            TypedOp::Delete { object, .. } => self.add_object(ObjectChange::Deleted, object),
             TypedOp::SetProp { object, prop, .. } => {
                 let change = if *prop == PropRef::SymbolPos { ObjectChange::Moved } else { ObjectChange::Changed };
                 self.add(change, kind_name(prop.kind()), *object);
             }
             TypedOp::Update { object, before, .. } => self.add(ObjectChange::Changed, kind_name(before.kind()), *object),
-            TypedOp::Move { object, .. } => match kind_of(*object) {
+            TypedOp::Move { object, to, .. } => match kind_of(to.parent, *object) {
                 Some(kind) => self.add(ObjectChange::Moved, kind, *object),
                 None => self.partial = true,
             },
-            TypedOp::Reorder { object, parent, .. } => match if *parent == PROJECT { Some("page") } else { kind_of(*object) } {
+            TypedOp::Reorder { object, parent, .. } => match if *parent == PROJECT { Some("page") } else { kind_of(*parent, *object) } {
                 Some(kind) => self.add(ObjectChange::Changed, kind, *object),
                 None => self.partial = true,
             },
-            TypedOp::Device { tag, before, after } => {
-                // A device created or deleted has its id from a `DeviceId` op beside this one.
-                if let (Some(_), Some(_), Some(id)) = (before, after, prj.names.get(tag.as_str())) {
+            // The row of a device that stays (a first part assigned, the last value cleared) changes the device; one
+            // created or deleted has its id from a `DeviceId` op beside this one.
+            TypedOp::Device { tag, .. } => {
+                if let Some(id) = prj.names.get(tag.as_str()).filter(|_| !with_id.contains(tag.as_str())) {
                     self.add(ObjectChange::Changed, "device", *id);
                 }
             }
