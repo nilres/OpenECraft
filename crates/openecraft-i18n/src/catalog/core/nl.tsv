@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Elektrische ruimte
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Een zonwering wordt 0 tot 1 van zijn raam neergelaten
+A checkpoint needs a name	Een controlepunt heeft een naam nodig
 A column of a view has only a header, a format and a width	Een kolom van een weergave heeft alleen een kop, een formaat en een breedte
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
@@ -1126,6 +1127,8 @@ Mains frequency	Netfrequentie
 Mains voltage	Netspanning
 Maintenance	Onderhoud
 Maintenance interval	Onderhoudsinterval
+Make the drawing on page {} a further placement of the function on page {}	Maak de tekening op pagina {} een verdere plaatsing van de functie op pagina {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Maak de tekening op pagina {} een paarkruisverwijzing van de functie op pagina {}
 Maker's enclosure models	Behuizingsmodellen van de fabrikant
 Manage project access	Projecttoegang beheren
 Manifold	Verdeelblok
@@ -1307,6 +1310,7 @@ No plugs	Geen connectoren
 No reference drawing {} on the page	Geen referentietekening {} op de pagina
 No report block at or below {}	Geen rapportblok op of onder {}
 No revision style with the ID {}	Geen revisiestijl met ID {}
+No revision style {}	Geen revisiestijl {}
 No room has luminaires or asks for light	Geen enkele ruimte heeft armaturen of vraagt licht
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
@@ -1806,10 +1810,12 @@ Response time	Reactietijd
 Results	Resultaten
 Return / exhaust line	Retour- / ontluchtingsleiding
 Revision overview (changes)	Revisieoverzicht (wijzigingen)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisiestijl waarmee de wijzigingen in deze export worden gemarkeerd, op naam; leeg: de ingebouwde stijl (standaard: de keuze van het project)
 Revision table: author of the last revision (2: the one before …)	Revisietabel: auteur van de laatste revisie (2: die daarvoor …)
 Revision table: date of the last revision (2: the one before …)	Revisietabel: datum van de laatste revisie (2: die daarvoor …)
 Revision table: description of the last revision (2: the one before …)	Revisietabel: beschrijving van de laatste revisie (2: die daarvoor …)
 Revision table: index of the last revision (2: the one before …)	Revisietabel: index van de laatste revisie (2: die daarvoor …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revisie waarsinds de wijzigingen in deze export worden gemarkeerd, op naam; leeg: de laatst vrijgegeven (standaard: de keuze van het project)
 Right door leaf	Rechterdeurvleugel
 Right door leaf (front view)	Rechterdeurvleugel (vooraanzicht)
 Right side panel	Rechterzijwand
@@ -2231,6 +2237,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
+The library files could not be applied: {}	De bibliotheekbestanden konden niet worden toegepast: {}
 The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
 The light transmittance of a glass is above 0 and at most 1	De lichttransmissie van een glas is boven 0 en hoogstens 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	De verlichting van een kantoorverdieping: een kantoortuin, een gang en een vergaderruimte met hun gebruik, ledpanelen met een eigen lichtverdeling en downlights als de velden die het gebied Verlichting rangschikt voor de verlichtingssterkte die elk gebruik vraagt; de luxkaart van het niveau, het rapport van de ruimtes met wat ze vragen en halen, de armaturen op het installatieplan
@@ -2727,6 +2734,7 @@ yellow	geel
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no luminaire for the ceiling	{} is geen armatuur voor het plafond
+{} is no valid library item of the kind {}: it was not applied	{} is geen geldig bibliotheekitem van de soort {}: het is niet toegepast
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine
 {} is not a column of the report	{} is geen kolom van het rapport
@@ -2786,6 +2794,7 @@ yellow	geel
 {} takes {} values	{} heeft {} waarden nodig
 {} texts are not translated into {}	{} teksten zijn niet vertaald in {}
 {} unused device data records removed	{} ongebruikte apparaatgegevensrecords verwijderd
+{} was not applied: {}	{} is niet toegepast: {}
 {} wiring marks belong to wires that no longer exist	{} bedradingsmarkeringen horen bij draden die niet meer bestaan
 {} without device tag on page {}	{} zonder apparaataanduiding op pagina {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan niet via zijn steunpunt {} worden gerouteerd: geen weg die de halve dikte vrij houdt van alles en buigt met zijn radius van {} mm. Het wordt gelegd zonder zijn steunpunten; verplaats het steunpunt.
@@ -2821,6 +2830,7 @@ yellow	geel
 {}: actuator {} is {} mm above the floor, recommended {} … {} mm	{}: bedieningselement {} ligt {} mm boven de vloer, aanbevolen {} … {} mm
 {}: air-termination rod {} stands off the roofs	{}: opvangstaaf {} staat naast de daken
 {}: auxiliary function(s) without main function	{}: hulpfunctie(s) zonder hoofdfunctie
+{}: block {} has no terminal on level {}	{}: blok {} heeft geen klem op etage {}
 {}: block {} has two terminals on level {}	{}: blok {} heeft twee klemmen op etage {}
 {}: breaking capacity {} kA below the short-circuit current {} kA	{}: uitschakelvermogen {} kA lager dan de kortsluitstroom {} kA
 {}: cable duct at {} mm filled {} % (limit {} %)	{}: kabelgoot bij {} mm voor {} % gevuld (grenswaarde {} %)
@@ -2830,6 +2840,8 @@ yellow	geel
 {}: category {} needs a DCavg of at least 60 %	{}: categorie {} vereist een DCavg van minstens 60 %
 {}: category {} needs measures against common cause failure	{}: categorie {} vereist maatregelen tegen uitval door een gemeenschappelijke oorzaak
 {}: compression method not supported	{}: compressiemethode wordt niet ondersteund
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: aansluitpunten {} van het symbool zijn bedraad; alleen een tekening zonder draden kan een paarkruisverwijzing zijn
+{}: connection points {} used by {} functions (pages {})	{}: aansluitpunten {} gebruikt door {} functies (pagina's {})
 {}: core {} is not a core of the cable ({})	{}: ader {} is geen ader van de kabel ({})
 {}: core {} of flat cable {} lands on pin {}	{}: ader {} van platte kabel {} komt op pin {}
 {}: core {} used for {} connections	{}: ader {} gebruikt voor {} verbindingen
@@ -2858,7 +2870,6 @@ yellow	geel
 {}: jumper {} crosses an end plate or end bracket	{}: brug {} gaat over een afdekplaat of eindsteun
 {}: jumper {} includes a PE terminal	{}: brug {} omvat een PE-klem
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: brug {} heeft {} polen nodig, het langste brugartikel heeft er {}
-{}: jumper {} on terminal {}, which is not placed	{}: brug {} op klem {}, die niet is geplaatst
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: laat {} A²s door, kabel {} verdraagt {} A²s
 {}: linked electrical device {} is not in the schematic	{}: gekoppeld elektrisch apparaat {} staat niet in het schema
 {}: linked fluid device is not in the schematic	{}: gekoppeld vloeistoftechnisch apparaat staat niet in het schema
@@ -2915,12 +2926,14 @@ yellow	geel
 {}: symbol {} draws no main function; exchange the symbol first	{}: symbool {} tekent geen hoofdfunctie; vervang eerst het symbool
 {}: symbol {} has {} connection points, the symbol drawn has {}	{}: symbool {} heeft {} aansluitpunten, het getekende symbool heeft er {}
 {}: symbol {} is no function of this device	{}: symbool {} is geen functie van dit apparaat
+{}: terminal {} does not stand next to its block {}	{}: klem {} staat niet naast zijn blok {}
 {}: terminal {} exists already; a second symbol on that level would be the same terminal	{}: klem {} bestaat al; een tweede symbool op die etage zou dezelfde klem zijn
 {}: terminal {} has a level in the project file that is not 1 to 9; it counts as no level	{}: klem {} heeft in het projectbestand een etage die niet 1 tot 9 is; die telt als geen etage
 {}: terminal {} has its level from the strip; change it there (set_terminal without id), or set it to 1 first	{}: klem {} heeft zijn etage van de strook; wijzig die daar (set_terminal zonder id) of zet hem eerst op 1
 {}: terminal {} has its levels on its symbols; change them there	{}: klem {} heeft zijn etages op zijn symbolen; wijzig ze daar
 {}: terminal {} has levels both from the strip and on its symbols	{}: klem {} heeft etages zowel van de strook als op zijn symbolen
 {}: terminal {} is on level {}, but no terminal block is before it	{}: klem {} ligt op etage {}, maar er staat geen klemblok voor
+{}: terminal {} stands on the block of a terminal that is not in the strip	{}: klem {} staat op het blok van een klem die niet op de strook zit
 {}: terminal {} uses {} levels, its part {} has {}	{}: klem {} gebruikt {} etages, het artikel {} ervan heeft er {}
 {}: terminals {} are {} mm above the floor, at least {} mm required	{}: klemmen {} liggen {} mm boven de vloer, minimaal {} mm vereist
 {}: the 3D model of {} is {} mm, the enclosure {} mm: it is not used, the 3D view shows plain walls	{}: het 3D-model van {} is {} mm, de behuizing {} mm: het wordt niet gebruikt, de 3D-weergave toont eenvoudige wanden

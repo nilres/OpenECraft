@@ -1,0 +1,1 @@
+- **Choose how changes are marked:** the Revisions pane picks the revision style the changes are marked by and the revision they are marked since (the last released one by default). The pages on screen, the revision overview and every export follow the choice; the command `set_revision_marking` sets both on the command line and in MCP.

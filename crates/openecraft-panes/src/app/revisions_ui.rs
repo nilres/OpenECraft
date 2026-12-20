@@ -31,6 +31,7 @@ pub fn status_color(s: Status) -> Color32 {
         Status::Approved => crate::style::ok(),
         Status::Rejected => crate::style::error(),
         Status::Released => crate::style::lock(),
+        Status::Checkpoint => crate::style::neutral(),
     }
 }
 
@@ -55,6 +56,10 @@ pub enum Step {
     Create,
     /// A button of the open revision (index).
     Revision(usize, Action),
+    /// Marks the changes by the revision style of this name; empty: the built-in style.
+    Style(String),
+    /// Marks the changes since the revision of this name; empty: the last released one.
+    Since(String),
 }
 
 /// What the pane asks of the app after drawing.
@@ -89,6 +94,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         let mut page_locked = session.prj.pages[session.page].locked;
         let locked = session.prj.pages.iter().filter(|p| p.locked).count();
         let open_rev = revision::open_revision(&session.prj);
+        let mut marking = None;
         ui.scope(|ui| {
             egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
                 openecraft_ui::ui_kit::card(ui, |ui| {
@@ -256,11 +262,12 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                 ui.add_space(6.0);
                 openecraft_ui::ui_kit::card(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
-                        let since = revision::last_released(&session.prj).map(|r| r.name.clone()).unwrap_or_default();
+                        let since = revision::marked_index(&session.prj).map(|i| session.prj.revisions[i].name.clone()).unwrap_or_default();
                         openecraft_ui::ui_kit::card_header(ui, &if since.is_empty() { tr("Changes").to_string() } else { tr_fmt!("Changes since revision {}", since) });
                         ui.checkbox(&mut *marks, tr("Revision marks"));
                         out.overview = icons::text_button(ui, Icon::Report, tr("Revision overview")).clicked();
                     });
+                    marking = marking_choice(&session.prj, ui);
                     for pc in &session.analysis.changes {
                         let title = match pc.page {
                             Some(_) => tr_fmt!("Page {} ({})", pc.name, pc.changes.len()),
@@ -282,8 +289,8 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                             }
                         });
                     }
-                    if session.analysis.changes.is_empty() && revision::last_released(&session.prj).is_some() {
-                        ui.weak(tr("No changes since the last revision."));
+                    if let Some(i) = revision::marked_index(&session.prj).filter(|_| session.analysis.changes.is_empty()) {
+                        ui.weak(tr_fmt!("No changes since revision {}.", session.prj.revisions[i].name));
                     }
                 });
             });
@@ -302,6 +309,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         if let Some(l) = lock {
             steps.push(Step::LockAll(l));
         }
+        steps.extend(marking);
         for s in steps {
             if let Some(notice) = revisions_step(session, st, user, s) {
                 out.notice = Some(notice);
@@ -342,6 +350,18 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
                 if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) }
             }))
         }
+        Step::Style(name) => super::edit_copy(session, "set_revision_marking", |prj| {
+            let id = if name.is_empty() { String::new() } else { prj.library_id(openecraft_core::model::revision_style::KIND, &name) };
+            prj.choose_revision_style(&id)
+        })
+        .err()
+        .map(Err),
+        Step::Since(name) => super::edit_copy(session, "set_revision_marking", |prj| {
+            prj.revision_marking.since = name;
+            Ok(())
+        })
+        .err()
+        .map(Err),
         Step::Revision(i, action) => {
             let name = session.prj.revisions.get(i)?.name.clone();
             Some(match action {
@@ -372,6 +392,49 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
             })
         }
     }
+}
+
+/// The revision style the changes are marked by and the revision they are marked since, as the
+/// project has them; the step of a new choice.
+fn marking_choice(prj: &openecraft_core::model::Project, ui: &mut egui::Ui) -> Option<Step> {
+    let mut step = None;
+    ui.horizontal_wrapped(|ui| {
+        let style = prj.revision_style().name.clone();
+        ui.label(tr("Revision style"));
+        let shown = if style.is_empty() { tr("Built-in style").to_string() } else { style.clone() };
+        egui::ComboBox::from_id_salt("revision_style").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(style.is_empty(), tr("Built-in style")).clicked() && !style.is_empty() {
+                step = Some(Step::Style(String::new()));
+            }
+            for s in prj.revision_marking.styles.iter().filter(|s| !s.name.is_empty()) {
+                if ui.selectable_label(s.name == style, &s.name).clicked() && s.name != style {
+                    step = Some(Step::Style(s.name.clone()));
+                }
+            }
+        });
+        // Picked from the list of revisions, so that one that is no longer there shows as the default.
+        let since = prj.revision_marking.since.trim();
+        let since = if revision::by_name(prj, since).is_some() { since } else { "" };
+        ui.label(tr("Marks since"));
+        let shown = if since.is_empty() { tr("Last released revision").to_string() } else { since.to_string() };
+        egui::ComboBox::from_id_salt("revision_since").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(since.is_empty(), tr("Last released revision")).clicked() && !prj.revision_marking.since.is_empty() {
+                step = Some(Step::Since(String::new()));
+            }
+            let mut names: Vec<&str> = Vec::new();
+            for r in prj.revisions.iter().filter(|r| !r.name.is_empty()) {
+                if !names.contains(&r.name.as_str()) {
+                    names.push(&r.name);
+                }
+            }
+            for name in names {
+                if ui.selectable_label(name == since, name).clicked() && name != since {
+                    step = Some(Step::Since(name.to_string()));
+                }
+            }
+        });
+    });
+    step
 }
 
 /// The approval workflow `after` instead of the project's, as an edit that stays open while the user types or

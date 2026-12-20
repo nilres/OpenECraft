@@ -587,7 +587,21 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
             let lone: BTreeSet<u64> = page.conn_defs.iter().filter(|c| c.planned().is_some_and(|(a, b)| new(a.0).is_none() || new(b.0).is_none())).map(|c| c.id).collect();
             page.conn_defs.retain(|c| !lone.contains(&c.id));
             copied.objects.retain(|id| !lone.contains(id));
+            // A terminal on the block of one that was not copied stands on none: its old ID names
+            // the original (or, in another project, any symbol).
+            for s in page.symbols.iter_mut().filter(|s| s.block != 0 && new(s.block).is_none()) {
+                s.block = 0;
+            }
             crate::placements::remap(page, new);
+        }
+    }
+    // The jumpers of the copied strips join the copies of their terminals; a terminal not copied is left out of its chain.
+    let old: BTreeSet<u64> = pages_new.iter().flat_map(|(_, m)| m.keys().copied()).collect();
+    for t in &tags {
+        if let (Some(data), Some(strip)) = (stage.strips.get(t).filter(|d| !d.links.is_empty()), to.strips.get_mut(t)) {
+            let symbols: Vec<&crate::model::SymbolInst> = stage.pages.iter().flat_map(|p| &p.symbols).filter(|s| &s.tag == t).collect();
+            let kept = crate::model::jumper_links::copied(&data.links, &old, &symbols, t);
+            strip.links = crate::model::jumper_links::remapped(&kept, |id| pages_new.iter().find_map(|(_, m)| m.get(&id)).copied());
         }
     }
     to.move_values_to_rows();

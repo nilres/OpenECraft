@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	A teljes projekt ellenőrzése 
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Ellenőrzi a szekrényelrendezést: ütközések, szabad terek (szerelési, szellőzési, EMC), szervizterület, padló feletti magasságok, ütközési osztályok, hőmérsékletek és gyárthatóság
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Ellenőrzi a projektet (hibák, figyelmeztetések, tájékoztatások) vagy egy részét: oldalakat, egy struktúracsomópontot, egy eszközt vagy objektumokat
 Checks the project and explains its errors and warnings	Ellenőrzi a projektet, és elmagyarázza a hibáit és figyelmeztetéseit
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Kiválasztja, hogyan jelölje a revízió óta történt változásokat a lapokon és az exportokban: a revízióstílust név szerint (üres: a beépített stílus) és a revíziót, amely óta jelöli őket (üres: az utolsó kiadott). Paraméterek nélkül csak a beállítást jelenti
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Kiválasztja a vezetékvégek lezárását: csupaszon, érvéghüvellyel vagy krimpelt sarúval; egy csatlakozási ponton, egy eszköz összes csatlakozási pontján vagy csak egy vezetékhez
 Chosen value	Választott érték
 Class name	Osztálynév
@@ -551,6 +552,7 @@ Invalid view definition: {}	Érvénytelen nézetdefiníció: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
+Item id of the function it shows; 0: a function of its own	A megjelenített funkció elemazonosítója; 0: saját funkció
 Item id of the symbol (list_placements)	A szimbólum elemazonosítója (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	A funkció szimbólumának vagy egyik elhelyezésének elemazonosítója (list_placements)
 Item id of the symbol or the panel item (list_placements)	A szimbólum vagy a szekrényelrendezés elemének azonosítója (list_placements)
@@ -560,7 +562,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Kijelöltként rajzolt elemek, amelyeket a centre_view mutat (a szerkesztőben: alapértelmezés szerint a kijelölés)
 Its name	Neve
 Jumper number	Áthidalásszám
-Jumper number (terminals with the same number are bridged); 0 removes it	Áthidalásszám (az azonos számú sorkapcsok át vannak hidalva); 0 eltávolítja
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	A védettségi fokozat megtartása: hőcserélő vagy hűtőkészülék szűrős ventilátorok helyett
 Key figures of the project and a list of its device tags	A projekt mutatói és készülékazonosítóinak listája
@@ -778,6 +779,7 @@ Name (default F1, F2, …)	Név (alapértelmezés F1, F2, …)
 Name at least one page	Adjon meg legalább egy oldalt
 Name both the building and the roof, or neither for a freestanding PV array	Adja meg az épületet és a tetőt is, vagy egyiket sem egy szabadföldi PV-mezőhöz
 Name in the list of templates	Név a sablonok listájában
+Name of a revision or checkpoint of the project to compare with instead	A projekt egy revíziójának vagy ellenőrzőpontjának neve, amellyel helyette össze kell hasonlítani
 Name of a scenario of the project to play	A projekt lejátszandó forgatókönyvének neve
 Name of the assembly	A szerelvény neve
 Name of the bar, e.g. L1 -Q1	A sín neve, pl. L1 -Q1
@@ -796,6 +798,8 @@ Name of the prompt	A prompt neve
 Name of the region	A tartomány neve
 Name of the report definition	A kimutatásdefiníció neve
 Name of the report scheme (empty: the standard form of the report)	A kimutatásséma neve (üres: a kimutatás szabványos űrlapja)
+Name of the revision style; empty: the built-in style	A revízióstílus neve; üres: a beépített stílus
+Name of the revision the changes are marked since; empty: the last released one	A revízió neve, amely óta a változásokat jelöli; üres: az utolsó kiadott
 Name of the safety function to remove	Az eltávolítandó biztonsági funkció neve
 Name of the scenario	A forgatókönyv neve
 Name of the scheme	A séma neve

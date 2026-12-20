@@ -62,7 +62,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             param("terminal", Kind::Str, tr_const!("Terminal designation, or the key of a terminal on a level set on its symbol (3@2)")),
             optional("id", Kind::Int, tr_const!("Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)")),
             optional("level", Kind::Int, tr_const!("Level of a multi-level terminal (1 = bottom); upper levels sit on the block of the terminal before; with id, or for a designation with levels on its symbols, it is the level of the symbol, on the block of its own designation")),
-            optional("jumper", Kind::Int, tr_const!("Jumper number (terminals with the same number are bridged); 0 removes it")),
+            optional("jumper", Kind::Int, tr_const!("Jumper number as get_strip shows it: the terminal joins that jumper, another number begins one; 0 takes it off its jumper")),
         ],
         run: set_terminal,
     },
@@ -103,7 +103,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "renumber_jumpers",
-        help: tr_const!("Numbers the jumpers of a strip 1 … n in strip order; their kinds go with them"),
+        help: tr_const!("Changes nothing: jumper numbers follow the strip order by themselves (kept for older scripts)"),
         params: &[STRIP],
         run: |c, a| c.edit(|p| renumber_jumpers(p, a)),
     },
@@ -207,25 +207,19 @@ fn set_terminal(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No terminal {} on strip {}", terminal, strip)));
         };
         let (level, jumper) = (int_in(a, "level", 1, 9)?, int_in(a, "jumper", 0, u32::MAX.into())?);
-        // The level of the symbol given by its id, or of all symbols of a key
-        // `designation@level`, is their own; otherwise that of the designation. Jumpers
-        // belong to the key of the terminal.
-        let by_key = id.is_none() && found.key == terminal && found.key != found.label;
-        // As the terminal strip window does: a designation with levels on its symbols gets
-        // them on the symbols of the key.
-        let by_symbols = by_key || (id.is_none() && !strips::has_strip_level(prj, &strip, &found.label) && strips::has_symbol_levels(prj, &strip, &found.label));
+        // The level of the symbol given by its id, else of all symbols of the key; an upper
+        // level puts them on a block (`strips::set_symbol_level`). Jumpers belong to the key of
+        // the terminal.
         panel::refitting(prj, &strip, |prj| {
             if let Some(l) = level {
                 if id.is_some() {
                     strips::set_symbol_level(prj, &strip, found.page, found.sym, l as u8)?;
-                } else if by_symbols {
-                    strips::set_key_level(prj, &strip, &terminal, l as u8)?;
                 } else {
-                    strips::set_designation_level(prj, &strip, &terminal, l as u8)?;
+                    strips::set_key_level(prj, &strip, &found.key, l as u8)?;
                 }
             }
             // The jumper goes to the key after the change of level.
-            let key = if id.is_some() || by_symbols { prj.pages[found.page].symbols[found.sym].terminal_key() } else { terminal.clone() };
+            let key = prj.terminal_key(&prj.pages[found.page].symbols[found.sym]);
             if let Some(j) = jumper {
                 strips::set_jumper(prj, &strip, &key, j as u32);
             }
@@ -247,12 +241,7 @@ fn set_jumper_kind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             "busbar" => JumperKind::Busbar,
             other => return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown jumper kind: {}", other))),
         };
-        let data = prj.strips.entry(strip).or_default();
-        if kind == JumperKind::PlugIn {
-            data.jumper_kinds.remove(&number);
-        } else {
-            data.jumper_kinds.insert(number, kind);
-        }
+        strips::set_jumper_kind(prj, &strip, number, kind).map_err(|e| crate::coded(crate::ErrorKind::NotFound, e))?;
         get_strip(prj, a)
     })
 }

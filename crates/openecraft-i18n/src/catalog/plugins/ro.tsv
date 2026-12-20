@@ -164,6 +164,7 @@ Check the entire project whatever the scope says	Verificare a întregului proiec
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Verifică amplasarea în tablou: coliziuni, distanțe (montaj, ventilație, CEM), spațiu de service, înălțimi deasupra podelei, clase de coliziune, temperaturi și fabricabilitate
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Verifică proiectul (erori, avertismente, indicații) sau o parte a lui: pagini, un nod de structură, un dispozitiv sau obiecte
 Checks the project and explains its errors and warnings	Verifică proiectul și explică erorile și avertismentele sale
+Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	Alege cum sunt marcate modificările de la o revizie pe pagini și în exporturi: stilul de revizie după nume (gol: stilul integrat) și revizia de la care sunt marcate (gol: ultima eliberată). Fără parametri doar raportează setarea
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	Alege cum se termină capetele conductoarelor: dezizolate, cu manșon sau papuc sertizat; la un punct de conectare, la toate punctele de conectare ale unui echipament sau doar pentru un conductor
 Chosen value	Valoare aleasă
 Class name	Numele clasei
@@ -551,6 +552,7 @@ Invalid view definition: {}	Definiție de vizualizare nevalidă: {}
 It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
 Item id	ID element
 Item id of the frame	Id-ul elementului cadrului
+Item id of the function it shows; 0: a function of its own	Id-ul elementului funcției pe care o arată; 0: o funcție proprie
 Item id of the symbol (list_placements)	ID-ul de element al simbolului (list_placements)
 Item id of the symbol of the function or of one of its placements (list_placements)	ID-ul de element al simbolului funcției sau al uneia dintre plasările ei (list_placements)
 Item id of the symbol or the panel item (list_placements)	ID-ul de element al simbolului sau al elementului din amplasarea în tablou (list_placements)
@@ -560,7 +562,6 @@ Item {} is in the panel layout: change it with set_panel_item or place_panel_dev
 Items drawn selected, which centre_view shows (in the editor: default the selection)	Elemente desenate selectate, pe care le arată centre_view (în editor: implicit selecția)
 Its name	Numele său
 Jumper number	Număr de punte
-Jumper number (terminals with the same number are bridged); 0 removes it	Numărul de punte (bornele cu același număr sunt puntate); 0 îl elimină
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Păstrează conexiunile (implicit): conductoarele conectate se întind, conductoarele mutate rămân pe punctele de conexiune și conductoarele unde se termină; false le deconectează
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Menținerea gradului de protecție: schimbător de căldură sau agregat de răcire în locul ventilatoarelor cu filtru
 Key figures of the project and a list of its device tags	Indicatorii proiectului și o listă a identificatorilor săi de dispozitiv
@@ -778,6 +779,7 @@ Name (default F1, F2, …)	Nume (implicit F1, F2, …)
 Name at least one page	Indicați cel puțin o pagină
 Name both the building and the roof, or neither for a freestanding PV array	Indicați atât clădirea, cât și acoperișul, sau niciuna dintre ele pentru un câmp PV la sol
 Name in the list of templates	Numele din lista de șabloane
+Name of a revision or checkpoint of the project to compare with instead	Numele unei revizii sau al unui punct de control al proiectului cu care să se compare în schimb
 Name of a scenario of the project to play	Numele unui scenariu al proiectului de redat
 Name of the assembly	Numele ansamblului
 Name of the bar, e.g. L1 -Q1	Numele barei, de ex. L1 -Q1
@@ -796,6 +798,8 @@ Name of the prompt	Numele promptului
 Name of the region	Numele regiunii
 Name of the report definition	Numele definiției de raport
 Name of the report scheme (empty: the standard form of the report)	Numele schemei de raport (gol: formularul standard al raportului)
+Name of the revision style; empty: the built-in style	Numele stilului de revizie; gol: stilul integrat
+Name of the revision the changes are marked since; empty: the last released one	Numele reviziei de la care sunt marcate modificările; gol: ultima eliberată
 Name of the safety function to remove	Numele funcției de securitate de eliminat
 Name of the scenario	Numele scenariului
 Name of the scheme	Numele schemei
