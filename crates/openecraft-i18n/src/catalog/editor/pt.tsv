@@ -1,6 +1,6 @@
+# English<TAB>Português – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potencial {}
   (built-in)	  (integrado)
-# English<TAB>Português – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(como a sala)
 (choose a part)	(escolha uma peça)
 (choose)	(escolher)
@@ -162,6 +162,7 @@ Add task area	Adicionar área de tarefa
 Add the facing cutout in {}	Adicionar o recorte oposto em {}
 Add the missing ones	Adicionar os que faltam
 Add to device	Adicionar ao dispositivo
+Add to the device's parts	Adicionar às peças do dispositivo
 Add to the pre-planning	Adicionar ao pré-planejamento
 Add user	Adicionar usuário
 Add view	Adicionar vista
@@ -1065,7 +1066,6 @@ Files of other systems (CSV, JSON, KiCad, FreeCAD)	Arquivos de outros sistemas (
 Fill	Preencher
 Filled	Preenchido
 Filled arrow	Seta preenchida
-Filter connections…	Filtrar conexões…
 Filter…	Filtrar…
 Find	Localizar
 Find a command	Localizar um comando
@@ -2373,8 +2373,10 @@ Reopen last project	Reabrir o último projeto
 Repair {} findings	Reparar {} constatações
 Replace	Substituir
 Replace all	Substituir tudo
+Replace part…	Substituir peça…
 Replace text	Substituir texto
 Replace with	Substituir por
+Replace {}	Substituir {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Substituído pela versão do servidor de projetos: {}. Sua versão fica guardada no painel Servidor de projetos.
 Replaced when the configurator generates again; switch off to keep the page	Substituída quando o configurador gerar novamente; desative para manter a página
 Replaced while you held no lock	Substituído enquanto você não tinha bloqueio
@@ -2601,6 +2603,7 @@ Select a file to import it	Selecione um arquivo para importá-lo
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Selecione uma definição de função. As definições de projeto (em negrito) podem ser alteradas e são mantidas em bibliotecas de propriedades.
 Select a macro.	Selecione uma macro.
 Select a part. Double click adds it to the device.	Selecione uma peça. Um clique duplo a adiciona ao dispositivo.
+Select a part. Double click puts it in place of {}.	Selecione uma peça. Um clique duplo a coloca no lugar de {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Selecione um esquema de posicionamento. Um esquema posiciona propriedades ao lado dos símbolos; os símbolos que o utilizam são atualizados quando ele é alterado.
 Select a project in the list	Selecione um projeto na lista
 Select a report block.	Selecione um bloco de relatório.

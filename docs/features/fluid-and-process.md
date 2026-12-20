@@ -53,7 +53,10 @@ against the schematic (planned, engineered, part differs; also a check and the
 report *Pre-planning*), schematic pages generated from the page macros of the
 devices not engineered yet, and the exchange as CSV / Excel (commands
 `preplanning`, `add_segment`, `plan_device`, …; tools `import_preplanning`,
-`generate_preplanning_pages`).
+`generate_preplanning_pages`). A generated device, or one named with the command
+`refine_planned_device`, is the refinement of its planned device: the planned device
+keeps its ID, is linked to the device by ID (also after a rename of the device) and
+gives it its description and part where the device has none.
 
 ## Single-line / multi-line engineering
 

@@ -160,10 +160,18 @@ impl State {
     }
 }
 
+/// The tag of the device a planned device was refined into, while that device exists: it
+/// follows a rename of the device.
+pub fn refined_tag<'a>(prj: &'a Project, d: &PlannedDevice) -> Option<&'a str> {
+    (d.refined != 0).then(|| prj.names.tag_of(d.refined)).flatten()
+}
+
 pub fn state(prj: &Project, idx: &Index, tag: &str, d: &PlannedDevice) -> State {
-    if !idx.devices.contains_key(tag) {
-        return State::Planned;
-    }
+    let tag = match refined_tag(prj, d) {
+        Some(t) => t,
+        None if idx.devices.contains_key(tag) => tag,
+        None => return State::Planned,
+    };
     let parts: Vec<&str> = prj.devices.get(tag).map(|dev| dev.parts.iter().map(|r| r.number.as_str()).collect()).unwrap_or_default();
     if !d.part.is_empty() && !parts.is_empty() && !parts.contains(&d.part.as_str()) {
         State::PartDiffers
@@ -202,7 +210,7 @@ pub fn apply_template(prj: &mut Project, seg: u64, template: &str) -> Result<usi
     let mut n = 0;
     for d in t.devices {
         if !s.devices.iter().any(|x| x.tag == d.tag) {
-            s.devices.push(d);
+            s.devices.push(PlannedDevice { id: 0, refined: 0, ..d });
             n += 1;
         }
     }
@@ -212,7 +220,8 @@ pub fn apply_template(prj: &mut Project, seg: u64, template: &str) -> Result<usi
 /// Saves the devices of a segment as a template (replacing one of the same name).
 pub fn save_template(prj: &mut Project, seg: u64, name: &str) -> Result<(), String> {
     let s = segment(prj, seg).ok_or_else(|| tr("Unknown segment").to_string())?;
-    let t = SegmentTemplate { name: name.trim().to_string(), description: s.description.clone(), devices: s.devices.clone() };
+    let devices = s.devices.iter().map(|d| PlannedDevice { id: 0, refined: 0, ..d.clone() }).collect();
+    let t = SegmentTemplate { name: name.trim().to_string(), description: s.description.clone(), devices };
     prj.preplanning.templates.retain(|x| x.name != t.name);
     prj.preplanning.templates.push(t);
     Ok(())
@@ -221,22 +230,24 @@ pub fn save_template(prj: &mut Project, seg: u64, name: &str) -> Result<(), Stri
 /// Generates a schematic page per planned device of the segment (and below) that has a
 /// page macro and is not in the schematic yet. The macro's placeholders get `TAG`,
 /// `DESCRIPTION`, `POWER`, `VOLTAGE`, `PART` and `SEGMENT`; the pages get the
-/// segment's function and location. Returns the names of the new pages and the macros
-/// not found.
+/// segment's function and location. A planned device whose tag the macro makes is refined
+/// into that device ([`refine`]). Returns the names of the new pages and the macros not
+/// found.
 pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>, Vec<String>) {
     let idx = Index::build(prj);
     let mut todo = Vec::new();
     for s in subtree(prj, seg) {
         let Some(segm) = segment(prj, s) else { continue };
-        for d in segm.devices.iter().filter(|d| !d.macro_name.is_empty()) {
+        for (i, d) in segm.devices.iter().enumerate().filter(|(_, d)| !d.macro_name.is_empty()) {
             let tag = full_tag(prj, s, d);
-            if !idx.devices.contains_key(&tag) {
-                todo.push((s, d.clone(), tag));
+            if !idx.devices.contains_key(&tag) && refined_tag(prj, d).is_none() {
+                todo.push((s, i, d.clone(), tag));
             }
         }
     }
+    let mut made = Vec::new();
     let (mut pages, mut missing) = (Vec::new(), Vec::new());
-    for (s, d, tag) in todo {
+    for (s, i, d, tag) in todo {
         let Some(m) = lib.get(&d.macro_name).cloned() else {
             if !missing.contains(&d.macro_name) {
                 missing.push(d.macro_name.clone());
@@ -244,7 +255,8 @@ pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>
             continue;
         };
         let values: BTreeMap<String, String> = [
-            ("TAG", Dt::parse(&tag).name.clone()),
+            // The complete tag: the page gets its structure only after the macro is pasted.
+            ("TAG", tag.clone()),
             ("DESCRIPTION", d.description.clone()),
             ("POWER", if d.power > 0.0 { format!("{} kW", d.power) } else { String::new() }),
             ("VOLTAGE", d.voltage.clone()),
@@ -268,8 +280,47 @@ pub fn generate(prj: &mut Project, seg: u64, lib: &MacroLibrary) -> (Vec<String>
             pg.description = if d.description.is_empty() { tag.clone() } else { d.description.clone() };
         }
         pages.push(pg.name.clone());
+        made.push((s, i, tag));
+    }
+    if !made.is_empty() {
+        prj.sync_device_ids();
+        for (s, i, tag) in made {
+            refine(prj, s, i, &tag);
+        }
     }
     (pages, missing)
+}
+
+/// Refines the planned device `i` of segment `seg` into the device `tag` (roadmap 2.28): the
+/// planned device keeps its id and records the device's id (`refined`); the device takes the
+/// planned description and part where it has none. Returns false when there is no such
+/// device.
+pub fn refine(prj: &mut Project, seg: u64, i: usize, tag: &str) -> bool {
+    let Some(device) = prj.device_id(tag) else { return false };
+    let has_id = segment(prj, seg).and_then(|s| s.devices.get(i)).map(|d| d.id != 0);
+    let id = match has_id {
+        None => return false,
+        Some(true) => 0,
+        Some(false) => prj.new_id(),
+    };
+    let Some(d) = segment_mut(prj, seg).and_then(|s| s.devices.get_mut(i)) else { return false };
+    if id != 0 {
+        d.id = id;
+    }
+    d.refined = device;
+    let (description, part) = (d.description.clone(), d.part.clone());
+    let new_row = prj.devices.get(tag).is_none();
+    let data = prj.devices.entry(tag.to_string()).or_default();
+    if data.description.is_empty() {
+        data.description = description;
+    }
+    if data.parts.is_empty() && data.part.is_empty() && !part.is_empty() {
+        data.parts.push(crate::model::PartRef { number: part, ..Default::default() });
+    }
+    if new_row {
+        prj.adopt_device_ids();
+    }
+    true
 }
 
 const HEADER: [&str; 8] = ["Segment", "Tag", "Kind", "Description", "Power (kW)", "Voltage", "Part", "Macro"];
@@ -342,9 +393,10 @@ pub fn import_rows(prj: &mut Project, rows: &[Vec<String>]) -> Result<(usize, us
             }
             continue;
         }
-        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse::<f32>().ok().filter(|p| p.is_finite() && *p >= 0.0).unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7) };
+        let d = PlannedDevice { tag: tag.clone(), kind: get(2), description: get(3), power: get(4).replace(',', ".").parse::<f32>().ok().filter(|p| p.is_finite() && *p >= 0.0).unwrap_or(0.0), voltage: get(5), part: get(6), macro_name: get(7), ..Default::default() };
         match s.devices.iter_mut().find(|x| x.tag == tag) {
             Some(x) => {
+                let d = PlannedDevice { id: x.id, refined: x.refined, ..d };
                 if *x != d {
                     *x = d;
                     updated += 1;

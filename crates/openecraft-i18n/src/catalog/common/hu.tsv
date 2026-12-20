@@ -242,6 +242,7 @@ Files	Fájlok
 Fill level	Töltöttség
 Filter	Szűrő
 Filter circuits…	Áramkörök szűrése…
+Filter connections…	Összeköttetések szűrése…
 Filter devices…	Készülékek szűrése…
 First fault current Id (A)	Első hiba árama Id (A)
 Fit	Illesztés
@@ -427,6 +428,7 @@ Never	Soha
 New group	Új csoport
 New installation	Új létesítés
 New name	Új név
+New part number	Új cikkszám
 Next	Következő
 Next inspection	Következő felülvizsgálat
 Next page	Következő oldal
