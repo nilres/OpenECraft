@@ -158,7 +158,6 @@ Name of the workspace	ワークスペースの名前
 Names of the workspaces, separated by commas (default: all)	ワークスペースの名前、カンマ区切り (既定: すべて)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新しいアカウントは管理者の承認を待つ (true) か、そのままサインインする (false)
 New file name (save as)	新しいファイル名 (名前を付けて保存)
-New part number	新しい部品番号
 No grant of {} found	{} の付与が見つかりません
 No importer named {} (importers: {})	{} という名前のインポーターはありません (インポーター: {})
 No importer reads {} (importers: {})	{} を読み取れるインポーターがありません (インポーター: {})
