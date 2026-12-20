@@ -8,6 +8,8 @@ Páginas, dispositivos y su estructura, referencias cruzadas en vivo, herramient
 
 Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
+Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
+cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
 
 ## Ingeniería orientada a dispositivos
 

@@ -230,6 +230,7 @@ Add task area	Bereich der Sehaufgabe hinzufügen	Ajouter une zone de travail	Añ
 Add the facing cutout in {}	Gegenüberliegenden Ausschnitt in {} hinzufügen	Ajouter la découpe en face dans {}	Añadir el recorte enfrentado en {}
 Add the missing ones	Fehlende hinzufügen	Ajouter ceux qui manquent	Añadir los que faltan
 Add to device	Zum Betriebsmittel hinzufügen	Ajouter à l'appareil	Añadir al dispositivo
+Add to the device's parts	Zu den Artikeln des Betriebsmittels hinzufügen	Ajouter aux articles de l'appareil	Añadir a los artículos del dispositivo
 Add to the pre-planning	In die Vorplanung übernehmen	Ajouter à la pré-étude	Añadir a la preplanificación
 Add user	Benutzer hinzufügen	Ajouter un utilisateur	Añadir usuario
 Add view	Ansicht hinzufügen	Ajouter une vue	Añadir vista
@@ -1379,7 +1380,6 @@ Fill the gaps of deleted devices	Lücken gelöschter Betriebsmittel füllen	Comb
 Filled	Gefüllt	Rempli	Relleno
 Filled arrow	Gefüllter Pfeil	Flèche pleine	Flecha rellena
 Filter by kind, key or hash	Nach Art, Schlüssel oder Hash filtern	Filtrer par type, clé ou hash	Filtrar por tipo, clave o hash
-Filter connections…	Verbindungen filtern…	Filtrer les liaisons…	Filtrar conexiones…
 Filter…	Filter …	Filtre…	Filtro…
 Find	Suchen	Rechercher	Buscar
 Find a command	Befehl suchen	Rechercher une commande	Buscar un comando
@@ -1978,6 +1978,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Leuch
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Leuchten: {} ({} × {}), {} lx im Mittel, Gleichmäßigkeit {}	Luminaires : {} ({} × {}), {} lx en moyenne, uniformité {}	Luminarias: {} ({} × {}), {} lx de media, uniformidad {}
 Luminance of the background	Leuchtdichte des Hintergrunds	Luminance du fond	Luminancia del fondo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstrom, den diese Leuchte im Notbetrieb mit einem eigenen Notlichtbaustein gibt, unabhängig davon, was ihr Artikel sagt; 0: wie ihr Artikel sagt	Flux lumineux que ce luminaire donne en fonctionnement de secours avec son propre module de secours, quoi que dise son article ; 0 : comme le dit son article	Flujo luminoso que esta luminaria da en funcionamiento de emergencia con un kit de emergencia propio, diga lo que diga su artículo; 0: como dice su artículo
+Machine translation: editing it marks it reviewed	Maschinelle Übersetzung: Bearbeiten markiert sie als geprüft	Traduction automatique : la modifier la marque comme vérifiée	Traducción automática: editarla la marca como revisada
 Macro box	Makrokasten	Boîte de macro	Caja de macro
 Macro boxes	Makrokästen	Boîtes de macro	Cajas de macro
 Macro boxes ({})	Makrokästen ({})	Boîtes de macro ({})	Cajas de macro ({})
@@ -2596,6 +2597,7 @@ Pages of the panel layout and of buildings stay in their project	Seiten des Aufb
 Pages of the selected block	Seiten des gewählten Blocks	Pages du bloc sélectionné	Páginas del bloque seleccionado
 Pages sorted by designation	Seiten nach Kennzeichnung sortiert	Pages triées par désignation	Páginas ordenadas por designación
 Pages, panel layout and plans	Seiten, Schaltschrankaufbau und Pläne	Pages, implantation d'armoire et plans	Páginas, diseño del armario y planos
+Pages: {}	Seiten: {}	Pages : {}	Páginas: {}
 Pairs in schematic order (1-2, 3-4 …)	Paare in Schaltplanreihenfolge (1-2, 3-4 …)	Paires dans l'ordre du schéma (1-2, 3-4 …)	Pares en el orden del esquema (1-2, 3-4 …)
 Pan the 3D view	3D-Ansicht verschieben	Déplacer la vue 3D	Desplazar la vista 3D
 Pan the page, the panel layout and the plans	Seite, Schaltschrankaufbau und Pläne verschieben	Déplacer la vue de la page, de l'implantation d'armoire et des plans	Desplazar la página, el diseño del armario y los planos
@@ -3005,6 +3007,7 @@ Reopen last project	Letztes Projekt wieder öffnen	Rouvrir le dernier projet	Vol
 Repair {} findings	{} Befunde reparieren	Réparer {} constats	Reparar {} hallazgos
 Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
+Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo…
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
 Replace text	Text ersetzen	Remplacer du texte	Reemplazar texto
@@ -3012,6 +3015,7 @@ Replace the symbol of {}	Symbol von {} ersetzen	Remplacer le symbole de {}	Reemp
 Replace the symbol of {} symbols	Symbol von {} Symbolen ersetzen	Remplacer le symbole de {} symboles	Reemplazar el símbolo de {} símbolos
 Replace the symbol of {} symbols of {}	Symbol von {} Symbolen von {} ersetzen	Remplacer le symbole de {} symboles de {}	Reemplazar el símbolo de {} símbolos de {}
 Replace with	Ersetzen durch	Remplacer par	Reemplazar por
+Replace {}	{} ersetzen	Remplacer {}	Reemplazar {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Durch die Fassung auf dem Projektserver ersetzt: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Remplacé par la version du serveur de projets : {}. Votre version est conservée dans le volet Serveur de projets.	Reemplazado por la versión del servidor de proyectos: {}. Su versión se conserva en el panel Servidor de proyectos.
 Replaced when the configurator generates again; switch off to keep the page	Wird beim nächsten Erzeugen ersetzt; ausschalten, um die Seite zu behalten	Remplacée lors de la prochaine génération ; désactiver pour garder la page	Se reemplaza al volver a generar; desactivar para conservar la página
 Replaced while you held no lock	Ersetzt, während Sie keine Sperre hielten	Remplacé alors que vous ne déteniez aucun verrou	Reemplazado mientras no tenía ningún bloqueo
@@ -3272,6 +3276,7 @@ Select a file to import it	Datei auswählen, um sie zu importieren	Sélectionnez
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Funktionsdefinition auswählen. Projektdefinitionen (fett) können geändert werden und werden in Eigenschaftsbibliotheken gespeichert.	Sélectionnez une définition de fonction. Les définitions de projet (en gras) sont modifiables et enregistrées dans les bibliothèques de propriétés.	Seleccione una definición de función. Las definiciones de proyecto (en negrita) se pueden modificar y se guardan en las bibliotecas de propiedades.
 Select a macro.	Wählen Sie ein Makro.	Sélectionnez une macro.	Selecciona una macro.
 Select a part. Double click adds it to the device.	Wählen Sie einen Artikel. Doppelklick fügt ihn dem Betriebsmittel hinzu.	Sélectionnez un article. Un double-clic l'ajoute à l'appareil.	Selecciona un artículo. Doble clic lo añade al dispositivo.
+Select a part. Double click puts it in place of {}.	Wählen Sie einen Artikel. Doppelklick setzt ihn an die Stelle von {}.	Sélectionnez un article. Un double-clic le met à la place de {}.	Selecciona un artículo. Doble clic lo pone en lugar de {}.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Platzierungsschema auswählen. Ein Schema platziert Eigenschaften neben Symbolen; Symbole, die es verwenden, werden bei Änderungen aktualisiert.	Sélectionnez un schéma de placement. Un schéma place des propriétés à côté des symboles ; les symboles qui l'utilisent sont mis à jour lorsqu'il change.	Seleccione un esquema de colocación. Un esquema coloca propiedades junto a los símbolos; los símbolos que lo usan se actualizan cuando cambia.
 Select a project in the list	Wählen Sie ein Projekt in der Liste	Sélectionnez un projet dans la liste	Seleccione un proyecto de la lista
 Select a report block.	Einen Auswertungsblock wählen.	Sélectionnez un bloc de rapports.	Seleccione un bloque de informes.
@@ -4104,6 +4109,7 @@ Unresolved placements ({})	Nicht aufgelöste Platzierungen ({})	Placements non r
 Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquemas sin usar: {}
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
+Update every placement of this macro	Jede Platzierung dieses Makros aktualisieren	Mettre à jour chaque placement de cette macro	Actualizar cada colocación de esta macro
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
@@ -4224,6 +4230,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Wo in der 3D-Ansicht auf das Dach geklickt wurde	Là où le toit a été cliqué dans la vue 3D	Donde se hizo clic en la cubierta en la vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Woher die Struktur des Betriebsmittels kommt: Aspekte, die der Struktur um das Symbol herum entsprechen, sind geerbt und folgen, wenn es in einen Strukturkasten hinein- oder aus ihm herausbewegt wird; andere Aspekte gehören dem Betriebsmittel selbst und bleiben.	Origine de la structure de l'appareil : les aspects égaux à la structure autour du symbole sont hérités et suivent lorsqu'il entre dans un cadre de structure ou en sort ; les autres aspects sont propres à l'appareil et restent.	De dónde viene la estructura del dispositivo: los aspectos iguales a la estructura alrededor del símbolo se heredan y cambian cuando entra en un recuadro de estructura o sale de él; los demás aspectos son propios del dispositivo y se mantienen.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Wo die Verbindung beginnt und endet: ein Anschluss aus den Artikeldaten, ein aus der Funktionsschablone erzeugter oder die Gerätemitte, wenn kein Anschluss passt	Où le fil commence et se termine : un point de connexion des données de l'article, un point généré à partir du modèle de fonctions ou le centre de l'appareil si aucun point ne correspond	Dónde empieza y termina el cable: un punto de conexión de los datos del artículo, uno generado a partir de la plantilla de funciones o el centro del equipo si no coincide ningún punto
+Whether the chosen part is added to the device or replaces one of its parts	Ob der gewählte Artikel dem Betriebsmittel hinzugefügt wird oder einen seiner Artikel ersetzt	Si l'article choisi est ajouté à l'appareil ou remplace l'un de ses articles	Si el artículo elegido se añade al dispositivo o reemplaza uno de sus artículos
 Whether the columns start again on every page or continue over the pages of the project or of the same structure	Ob die Spalten auf jeder Seite neu beginnen oder über die Seiten des Projekts oder derselben Struktur weiterzählen	Si les colonnes recommencent à chaque page ou se poursuivent sur les pages du projet ou de la même structure	Si las columnas empiezan de nuevo en cada página o continúan por las páginas del proyecto o de la misma estructura
 Which columns of the file hold the device tag, the ID and the fields, and what happens to devices the file no longer names	Welche Spalten der Datei Betriebsmittelkennzeichen, ID und Felder enthalten und was mit Betriebsmitteln geschieht, die die Datei nicht mehr nennt	Quelles colonnes du fichier contiennent le repère d'appareil, l'ID et les champs, et ce qu'il advient des appareils que le fichier ne nomme plus	Qué columnas del archivo contienen la designación de dispositivo, el ID y los campos, y qué ocurre con los dispositivos que el archivo ya no nombra
 While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Während ein Werkzeug auf einen Punkt wartet: in mm als x y vom Basispunkt, @dx dy oder @Länge<Winkel vom letzten Punkt oder !x y auf der Seite eingeben; wirkt wie ein Klick	Pendant qu'un outil attend un point : saisissez-le en mm, x y depuis le point de base, @dx dy ou @longueur<angle depuis le dernier point, ou !x y sur la page ; agit comme un clic	Mientras una herramienta espera un punto: escríbalo en mm como x y desde el punto base, @dx dy o @longitud<ángulo desde el último punto, o !x y en la página; actúa como un clic
@@ -4685,6 +4692,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} wires	{} von {} Drähten	{} fils sur {}	{} de {} cables
 {} of {} wires assigned to cores of {}	{} von {} Leitungen den Adern von {} zugewiesen	{} fils sur {} affectés aux âmes de {}	{} de {} hilos asignados a los núcleos de {}
 {} of {} wires numbered	{} von {} Leitungen nummeriert	{} fils sur {} numérotés	{} de {} hilos numerados
+{} on pages locked by other users were left as they are	{} auf von anderen Benutzern gesperrten Seiten blieben unverändert	{} sur des pages verrouillées par d'autres utilisateurs sont restées inchangées	{} en páginas bloqueadas por otros usuarios se dejaron como estaban
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas

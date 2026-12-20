@@ -169,7 +169,6 @@ Name of the workspace	Nome do espaço de trabalho
 Names of the workspaces, separated by commas (default: all)	Nomes dos espaços de trabalho, separados por vírgulas (padrão: todos)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Novas contas aguardam a aprovação de um administrador (true) ou entram na hora (false)
 New file name (save as)	Novo nome de arquivo (salvar como)
-New part number	Novo número de peça
 No grant of {} found	Nenhuma concessão de {} encontrada
 No importer named {} (importers: {})	Nenhum importador chamado {} (importadores: {})
 No importer reads {} (importers: {})	Nenhum importador lê {} (importadores: {})
