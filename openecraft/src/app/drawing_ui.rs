@@ -733,7 +733,7 @@ impl App {
         let mut reset = false;
         let mut turned = syms.iter().all(|&i| page.symbols[i].text_along);
         let mut turn = false;
-        let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(&page.symbols[i])).collect();
+        let directions: Vec<Option<bool>> = syms.iter().map(|&i| references::chain_direction(&self.session.prj, &page.symbols[i])).collect();
         let one_direction = directions.iter().all(|d| *d == directions[0]);
         let mut direction = None;
         let can = self.plugins.command("place_interruption_texts").is_some();
@@ -821,7 +821,7 @@ impl App {
         let stacks = symbols.get(&s.sym).filter(|_| pins > 1).map_or_else(Vec::new, |d| render::pin_label_stacks(&d, s));
         let contact_image = symbols.get(&s.sym).is_some_and(|d| render::shows_contact_image(&self.session.prj, &d, s));
         let unused: Vec<String> = props::unused_schemes(&self.session.prj).into_iter().map(|x| x.name.clone()).collect();
-        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.values.contains_key(openecraft_core::references::DISPLAY_PROPERTY);
+        let open = !s.props.is_empty() || s.tag_offset.is_some() || !s.pin_placements.is_empty() || s.contact_image_offset.is_some() || s.contact_image_place.is_some() || s.own(&self.session.prj, openecraft_core::references::DISPLAY_PROPERTY).is_some();
         let before = s.clone();
         let mut drawn = before.clone();
         let (mut steps, mut click) = (Vec::new(), None);
@@ -844,13 +844,9 @@ impl App {
             }
             if !s.tag.is_empty() {
                 use openecraft_core::references::DISPLAY_PROPERTY;
-                let own = s.values.get(DISPLAY_PROPERTY).cloned().unwrap_or_default();
+                let own = s.own(&self.session.prj, DISPLAY_PROPERTY).map(|v| v.into_owned()).unwrap_or_default();
                 if let Some(value) = super::xref_ui::display_row(ui, "symxref", &own, tr("As set for the device")) {
-                    if value.is_empty() {
-                        s.values.remove(DISPLAY_PROPERTY);
-                    } else {
-                        s.values.insert(DISPLAY_PROPERTY.into(), value);
-                    }
+                    steps.push(Step::SymbolValue(s.id, DISPLAY_PROPERTY.into(), value));
                 }
             }
             // A single connection point is placed freely (device connection points).

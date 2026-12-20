@@ -84,6 +84,14 @@ impl PropRows {
         })
     }
 
+    /// The text values of a property, to change in place.
+    pub fn texts_mut(&mut self, prop: PropId) -> impl Iterator<Item = &mut String> {
+        self.rows.iter_mut().filter(move |(k, _)| k.1 == prop).filter_map(|(_, c)| match c {
+            Cell::Value(PropValue::Text(t)) => Some(t),
+            _ => None,
+        })
+    }
+
     pub fn has_object(&self, object: ObjectId) -> bool {
         self.rows.range(object_range(object)).next().is_some()
     }
@@ -101,6 +109,11 @@ impl PropRows {
     /// The properties that have rows.
     pub fn props(&self) -> std::collections::BTreeSet<PropId> {
         self.rows.keys().map(|k| k.1).collect()
+    }
+
+    /// The rows of the properties `pick` takes.
+    pub fn count(&self, pick: impl Fn(PropId) -> bool) -> usize {
+        self.rows.keys().filter(|k| pick(k.1)).count()
     }
 
     /// Whether a row has a property `pick` takes.

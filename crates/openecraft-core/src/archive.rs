@@ -237,8 +237,9 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
         }
     }
     if from < 4 {
-        // Format 4 keeps the values of custom and unit properties as property rows (moved by `normalize`).
-        let moved = prj.property_rows.len().saturating_sub(v["property_rows"].as_array().map_or(0, Vec::len));
+        // Format 4 keeps the values of custom properties as property rows (moved by `normalize`, with
+        // the built-in ones of format 11); a file before it has none.
+        let moved = prj.property_rows.count(|p| !p.is_builtin());
         if moved > 0 {
             steps.push(tr_fmt!("{} custom property values moved to property rows", moved));
         }

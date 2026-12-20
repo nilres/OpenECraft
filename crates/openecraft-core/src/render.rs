@@ -3412,9 +3412,9 @@ impl Draw for Window<'_> {
 
 /// The lines of the legend plate text of the device of an item (`device.legend`, lines
 /// separated by `|` or a line break); none: no plate.
-fn legend_lines<'a>(prj: &'a Project, it: &PanelItem) -> Option<Vec<&'a str>> {
-    let text = prj.devices.get(&it.tag)?.values.get("device.legend").filter(|t| !t.trim().is_empty())?;
-    Some(text.split(['|', '\n']).map(str::trim).collect())
+fn legend_lines(prj: &Project, it: &PanelItem) -> Option<Vec<String>> {
+    let text = prj.device_own(&it.tag, "device.legend").filter(|t| !t.trim().is_empty())?;
+    Some(text.split(['|', '\n']).map(|l| l.trim().to_string()).collect())
 }
 
 fn draw_mounting_page(d: &mut dyn Draw, prj: &Project, id: u64, only: Option<Face>, frame: &crate::frame::PlotFrame) {

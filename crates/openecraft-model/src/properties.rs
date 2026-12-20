@@ -921,7 +921,10 @@ impl Project {
             for (key, text) in values {
                 let (name, index) = split_key(key);
                 if let Some(d) = backed.get(name).filter(|_| !text.is_empty()) {
-                    found.push((object, d.id, index.unwrap_or(0), d.parse_value(&from_map(d, text))));
+                    let text = from_map(d, text);
+                    // Text that would not come back the same (an unknown word, "007") stays text.
+                    let value = Some(d.parse_value(&text)).filter(|v| d.ty == DataType::Quantity || rows::text_of(v) == *text).unwrap_or_else(|| PropValue::Text(text.to_string()));
+                    found.push((object, d.id, index.unwrap_or(0), value));
                 }
             }
         };
@@ -1466,10 +1469,29 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> 
     }
 }
 
-/// Whether the values of a definition are rows ([`rows`]): custom properties and
-/// quantities. The built-in text values stay in the `values` maps.
+/// Built-in properties the model reads where it has no project (the wiring of a page, the
+/// cable of a symbol, the scope of an interruption point, the pins left free on purpose)
+/// and the values the views of a PLC channel share (`plc_hw::bindings`): they stay in the
+/// maps until they become fields of their objects (#1211, step a3).
+pub const MODEL_KEYS: [&str; 10] = [
+    "page.explicit_wire_junctions",
+    "page.use_drawn_wire_targets",
+    "page.cable_per_connection",
+    "function.cable",
+    "function.connection_scope",
+    "function.unused_pins",
+    "function.plc_address",
+    "function.plc_symbol",
+    "function.plc_comment",
+    "function.plc_data_type",
+];
+
+/// Whether the values of a definition are rows ([`rows`]): every stored property. Fields of
+/// the model, computed and read-only values, block formats, settings, part data and
+/// [`MODEL_KEYS`] stay where they are.
 fn rows_backed(d: &PropDef) -> bool {
-    (!d.builtin || d.unit_group().is_some()) && !d.id.is_none()
+    let kept = d.builtin && (d.field || d.read_only || d.setting || d.class == ObjectClass::Part || !d.format.is_empty() || MODEL_KEYS.contains(&d.key.as_str()));
+    !kept && !d.id.is_none()
 }
 
 /// The unit the `values` maps hold a built-in quantity in: its display unit. Older files
@@ -1541,6 +1563,49 @@ pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borr
     }
     let text = values(prj, obj)?.get(key).map(String::as_str).filter(|v| !v.is_empty())?;
     Some(d.map_or(text.into(), |d| from_map(d, text)))
+}
+
+/// The own text of a property of an object of the project, without the chain and without a
+/// check: its row, else the text of its map (`values`, which an importer or a builder may still
+/// fill). `object` is the hidden id of the object whose map `values` is. Content outside the
+/// project (clipboard, macros, templates) has no rows: read its map.
+pub fn own<'a>(prj: &'a Project, object: rows::ObjectId, values: &'a Values, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+    if let Some(d) = def(prj, key).filter(|d| rows_backed(d)) {
+        if let Some(value) = prj.property_rows.get(object, d.id, split_key(key).1.unwrap_or(0)) {
+            return Some(rows::text_of(value).into()).filter(|t: &std::borrow::Cow<str>| !t.is_empty());
+        }
+    }
+    values.get(key).filter(|t| !t.is_empty()).map(|t| t.as_str().into())
+}
+
+/// An empty map, for an object that has none.
+pub fn no_values() -> &'static Values {
+    static NONE: OnceLock<Values> = OnceLock::new();
+    NONE.get_or_init(Values::new)
+}
+
+/// Whether the own value of a yes / no property ([`own`]) is yes.
+pub fn own_flag(prj: &Project, object: rows::ObjectId, values: &Values, key: &str) -> bool {
+    own(prj, object, values, key).is_some_and(|v| v == "true")
+}
+
+/// Writes the own value of a property without the checks of [`set`], for the bookkeeping of
+/// renames and links; "" removes it. A property kept in the maps is written there.
+pub fn put(prj: &mut Project, obj: &Object, key: &str, value: &str) {
+    match def(prj, key).filter(|d| rows_backed(d)).cloned() {
+        Some(d) => {
+            set_row(prj, obj, &d, key, value);
+        }
+        None => {
+            if let Some(values) = values_mut(prj, obj) {
+                if value.is_empty() {
+                    values.remove(key);
+                } else {
+                    values.insert(key.to_string(), value.to_string());
+                }
+            }
+        }
+    }
 }
 
 /// The level of the resolution chain a value comes from.

@@ -1507,6 +1507,11 @@ impl Default for Page {
 }
 
 impl Page {
+    /// The own text of a property of the page ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     /// Its content can be changed: a schematic, overview or graphics page that is
     /// not released. Report, cover and mounting pages are generated.
     pub fn is_editable(&self) -> bool {
@@ -1813,6 +1818,11 @@ impl SymbolInst {
         self.values.get("function.cable").is_some_and(|v| *v == self.tag)
     }
 
+    /// The own text of a property of the symbol ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     /// The key of the symbol this one places, without its scale factor
     /// ([`crate::symlib::scaled_key`]).
     pub fn library_key(&self) -> &str {
@@ -1841,8 +1851,8 @@ impl SymbolInst {
 
     /// A cable marker follows its inventory; other explicit part references never fall back.
     pub fn selected_part_number<'a>(&self, prj: &'a Project) -> Option<&'a str> {
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|!cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(number) = prj.function_of(self).values.get("function.part_number") {
             if let Some(device) = prj.devices.get(&self.tag) {
@@ -1855,8 +1865,8 @@ impl SymbolInst {
 
     pub fn assigned_part_number<'a>(&self, prj: &'a Project, index: usize) -> Option<&'a str> {
         let index = index.checked_sub(1)?;
-        if let Some(tag)=prj.function_of(self).values.get("function.cable").filter(|tag|!tag.is_empty()) {
-            return prj.cable(tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
+        if let Some(tag)=prj.function_of(self).own(prj, "function.cable") {
+            return prj.cable(&tag).filter(|cable|index==0 && !cable.part.is_empty()).map(|cable|cable.part.as_str())
         }
         if let Some(device) = prj.devices.get(&self.tag) {
             return device.parts.get(index).map(|part| part.number.as_str());
@@ -2424,6 +2434,11 @@ pub struct Cable {
 }
 
 impl Cable {
+    /// The own text of a property of the cable ([`crate::properties::own`]).
+    pub fn own<'a>(&'a self, prj: &'a Project, key: &str) -> Option<std::borrow::Cow<'a, str>> {
+        crate::properties::own(prj, self.id, &self.values, key)
+    }
+
     pub fn core_list(&self) -> Vec<String> {
         self.cores.split_whitespace().map(String::from).collect()
     }

@@ -285,10 +285,12 @@ fn convert_project_upgrades_every_old_fixture_and_keeps_unknown_fields() {
         let file = dir.join(format!("old{from}.oec"));
         std::fs::write(&file, old.to_string()).unwrap();
         let c = run(&mut s, "convert_project", json!({ "path": file.display().to_string() })).unwrap();
-        assert_eq!((c["from"].as_u64(), c["to"].as_u64()), (Some(from as u64), Some(u64::from(openecraft_core::model::FORMAT))));
+        // A file with built-in values is written in the newest format, which keeps them as rows (#1211).
+        assert_eq!(c["from"].as_u64(), Some(from as u64));
+        assert!(c["to"].as_u64().is_some_and(|to| to >= u64::from(openecraft_core::model::FORMAT)), "format {from}");
         assert!(!c["steps"].as_array().unwrap().is_empty(), "format {from}");
         let written: Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
-        assert_eq!(written["format"], openecraft_core::model::FORMAT);
+        assert_eq!(written["format"], c["to"]);
         assert_eq!(written["x_future"], old["x_future"], "format {from}");
         assert!(dir.join(format!("old{from}.oec.format{from}.bak")).is_file(), "format {from}");
     }

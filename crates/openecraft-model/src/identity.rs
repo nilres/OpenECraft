@@ -54,6 +54,41 @@ impl Project {
         self.names.get(tag).copied()
     }
 
+    /// Writes the own value of a property of the function (symbol) `id` ([`crate::properties::put`]).
+    pub fn put_function_value(&mut self, id: u64, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Function(id), key, value);
+    }
+
+    /// Writes the own value of a property of the device `tag` ([`crate::properties::put`]).
+    pub fn put_device_value(&mut self, tag: &str, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Device(tag.into()), key, value);
+    }
+
+    /// Writes the own value of a property of the cable `tag` ([`crate::properties::put`]).
+    pub fn put_cable_value(&mut self, tag: &str, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Cable(tag.into()), key, value);
+    }
+
+    /// The rows of an object as key and text ([`crate::properties::row_texts`]).
+    pub fn row_values(&self, object: u64) -> Vec<(String, String)> {
+        crate::properties::row_texts(self, object)
+    }
+
+    /// The text rows of the built-in property `key`, to change in place.
+    pub fn row_texts_mut(&mut self, key: &str) -> impl Iterator<Item = &mut String> {
+        let prop = crate::schema::builtin_by_name(key).map(|d| d.id);
+        self.property_rows.texts_mut(prop.unwrap_or_default()).filter(move |_| prop.is_some())
+    }
+
+    /// The own text of a property of the device `tag` ([`crate::properties::own`]).
+    pub fn device_own(&self, tag: &str, key: &str) -> Option<std::borrow::Cow<'_, str>> {
+        let d = self.devices.get(tag);
+        match self.device_id(tag) {
+            Some(id) => crate::properties::own(self, id, d.map_or(crate::properties::no_values(), |d| &d.values), key),
+            None => d?.values.get(key).filter(|v| !v.is_empty()).map(|v| v.as_str().into()),
+        }
+    }
+
     /// Tags that name a device: placed, unplaced and of the cabinet layouts.
     pub fn device_tags(&self) -> BTreeSet<&str> {
         let placed = self.pages.iter().flat_map(|pg| pg.symbols.iter()).map(|s| s.tag.as_str());

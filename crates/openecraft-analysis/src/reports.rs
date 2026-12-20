@@ -521,7 +521,7 @@ fn toc(prj: &Project) -> Table {
 /// designations once a device has its own.
 fn device_list(prj: &Project, idx: &Index, units: &openecraft_core::tables::ViewUnits) -> Table {
     use openecraft_core::structure::{FURTHER_DESIGNATIONS, TYPE_DESIGNATION};
-    let has = |key: &str| prj.devices.values().any(|d| d.values.get(key).is_some_and(|v| !v.trim().is_empty()));
+    let has = |key: &str| prj.devices.keys().any(|tag| prj.device_own(tag, key).is_some_and(|v| !v.trim().is_empty()));
     let (typed, further) = (has(TYPE_DESIGNATION), has(FURTHER_DESIGNATIONS));
     let mut cols = vec![
         (tr_const!("Device tag"), 1.2),
@@ -607,7 +607,7 @@ fn device_material(prj:&Project,idx:&Index)->BTreeMap<String,(f32,Vec<String>)> 
             .chain(e.items.iter().filter(|i|i.kind!=panel::ItemKind::Device && !i.bom_excluded && !openecraft_core::parts::excluded_from_bom(prj,&i.tag)).map(|i|(i.tag.as_str(),i.part.as_str())))
     }).filter(|(tag,part)|!tag.is_empty() && !part.is_empty()).collect();
     let mut tags=idx.sorted_tags();
-    tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && openecraft_core::parts::is_material_device(d)).map(|(tag,_)|tag));
+    tags.extend(prj.devices.iter().filter(|(tag,d)|!idx.devices.contains_key(*tag) && openecraft_core::parts::is_material_device(prj, tag, d)).map(|(tag,_)|tag));
     tags.extend(panel::material_tags(prj));tags.sort();tags.dedup();
     tags.sort_by(|a,b|openecraft_core::model::natural_cmp(a,b));
     let empty=openecraft_core::index::DeviceEntry::default();

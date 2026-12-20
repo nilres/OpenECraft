@@ -51,7 +51,7 @@ fn a_row_is_text_for_the_text_api() {
 }
 
 #[test]
-fn custom_and_unit_values_are_rows_and_built_in_text_stays_in_the_maps() {
+fn custom_unit_and_built_in_values_are_rows() {
     let mut prj = project();
     let power = define(&mut prj, "user.power", DataType::Quantity, "power", ObjectClass::Device);
     let note = define(&mut prj, "user.note", DataType::Text, "", ObjectClass::Device);
@@ -62,9 +62,9 @@ fn custom_and_unit_values_are_rows_and_built_in_text_stays_in_the_maps() {
     let id = prj.device_id("-M1").unwrap();
     assert_eq!(prj.property_rows.get(id, power, 0), Some(&PropValue::Quantity { si: 5500.0, group: UnitGroup::Power }));
     assert_eq!(prj.property_rows.get(id, note, 0), Some(&PropValue::Text("hello".into())));
-    let values = &prj.devices["-M1"].values;
-    assert_eq!(values.get("device.technical").map(String::as_str), Some("built in"));
-    assert!(!values.contains_key("user.power") && !values.contains_key("user.note"));
+    let technical = properties::def(&prj, "device.technical").unwrap().id;
+    assert_eq!(prj.property_rows.get(id, technical, 0), Some(&PropValue::Text("built in".into())));
+    assert!(prj.devices.get("-M1").is_none_or(|d| d.values.is_empty()));
     assert_eq!(properties::get(&prj, &device, "user.power"), "5500");
     assert_eq!(properties::display(&prj, &device, "user.power"), "5.5 kW");
     assert_eq!(properties::origin(&prj, &device, "user.note"), properties::Origin::Stored);
@@ -532,12 +532,12 @@ fn built_in_quantities_move_into_rows_in_si() {
     assert_eq!(properties::display(&up, &m1, "device.temp_max"), "40 °C");
     assert_eq!(properties::display(&up, &x1, "terminal.cross_section"), "2.5 mm²");
     assert_eq!(properties::number_in_unit(&up, &m1, "device.width"), Some(45.0));
-    // Rows hold them now; the text that is no quantity stays in the map.
+    // Rows hold them now, and the built-in text too (#1211, a2).
     let id = up.device_id("-M1").unwrap();
     let power = properties::def(&up, "device.rated_power").unwrap().id;
     assert_eq!(up.property_rows.get(id, power, 0), Some(&PropValue::Quantity { si: 5500.0, group: UnitGroup::Power }));
-    let kept = &up.devices["-M1"].values;
-    assert_eq!(kept.keys().collect::<Vec<_>>(), ["device.technical"]);
+    assert!(up.devices.get("-M1").is_none_or(|d| d.values.is_empty()));
+    assert_eq!(get(&m1, "device.technical"), "kept");
     // A value for the whole project stays in its map in the unit of the property, read in SI.
     assert_eq!(get(&m1, "device.leakage_current"), "0.03");
     assert_eq!(up.file_format(), openecraft_core::model::NEWEST_FORMAT);
@@ -617,4 +617,35 @@ fn built_in_quantities_in_rows_give_the_outputs_of_the_maps() {
         assert!(!old.property_rows.props().iter().any(|p| p.0 < 1 << 16));
         assert_eq!(outputs(&prj), outputs(&old), "{}", prj.info.name);
     }
+}
+
+/// The upgrade moves every stored built-in value into rows and never changes or drops one: text
+/// that does not read as its type stays text; the values the model reads without the project
+/// stay in the maps (`properties::MODEL_KEYS`).
+#[test]
+fn built_in_text_moves_into_rows_unchanged() {
+    let mut prj = project();
+    let values = &mut prj.devices.entry("-M1".into()).or_default().values;
+    values.insert("device.exclude_from_bom".into(), "True".into());
+    values.insert("device.poles".into(), "007".into());
+    values.insert("device.material_owner".into(), "-M2".into());
+    prj.info.properties.insert("project.year".into(), "2026".into());
+    prj.pages[0].values.insert("page.explicit_wire_junctions".into(), "true".into());
+    prj.pages[0].symbols[0].values.insert("function.cable".into(), "-W1".into());
+    let mut file: Value = serde_json::from_str(&prj.to_json()).unwrap();
+    file["format"] = json!(8);
+    let (up, _) = openecraft_core::archive::convert(&file.to_string()).unwrap();
+    let m1 = Object::Device("-M1".into());
+    assert_eq!(properties::get(&up, &m1, "device.exclude_from_bom"), "True");
+    assert_eq!(properties::get(&up, &m1, "device.poles"), "007");
+    assert_eq!(properties::get(&up, &m1, "device.material_owner"), "-M2");
+    assert_eq!(properties::get(&up, &Object::Project, "project.year"), "2026");
+    let row = |obj: u64, key: &str| up.property_rows.get(obj, properties::def(&up, key).unwrap().id, 0).cloned();
+    let id = up.device_id("-M1").unwrap();
+    assert_eq!(row(id, "device.poles"), Some(PropValue::Text("007".into())));
+    assert_eq!(row(0, "project.year"), Some(PropValue::Int(2026)));
+    assert!(up.devices.get("-M1").is_none_or(|d| d.values.is_empty()));
+    assert_eq!(up.pages[0].values.get("page.explicit_wire_junctions").map(String::as_str), Some("true"));
+    assert_eq!(up.pages[0].symbols[0].values.get("function.cable").map(String::as_str), Some("-W1"));
+    assert_eq!(up.device_own("-M1", "device.material_owner").as_deref(), Some("-M2"));
 }

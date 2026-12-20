@@ -175,7 +175,7 @@ fn check_interruption_directions(prj: &Project, idx: &Index) -> Vec<Issue> {
         for (at, l) in all.iter().enumerate() {
             let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { continue };
             let target = Some((l.page, l.sym_id));
-            let set = openecraft_core::references::chain_direction(s);
+            let set = openecraft_core::references::chain_direction(prj, s);
             if l.page == first && set == Some(false) {
                 v.push(openecraft_core::issue!(Severity::Warning, target, "Interruption point '{}' is set to incoming, but no earlier page has a point of its name", s.label).discriminated(""));
                 continue;

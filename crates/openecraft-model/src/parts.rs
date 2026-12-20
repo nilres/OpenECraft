@@ -200,13 +200,13 @@ pub fn replace_device_part(prj:&mut Project,tag:&str,old:&str,new:&str) {
 }
 
 pub fn excluded_from_bom(prj:&Project,tag:&str)->bool {
-    prj.devices.get(tag).and_then(|d|d.values.get("device.exclude_from_bom")).is_some_and(|v|v.eq_ignore_ascii_case("true"))
+    prj.device_own(tag,"device.exclude_from_bom").is_some_and(|v|v.eq_ignore_ascii_case("true"))
 }
 
-pub fn is_material_device(data:&crate::model::DeviceData)->bool {
+pub fn is_material_device(prj:&Project,tag:&str,data:&crate::model::DeviceData)->bool {
     data.parts.iter().any(|p|p.total)
-        || data.values.get("device.material_owner").is_some_and(|v|!v.is_empty())
-        || data.values.get("device.exclude_from_bom").is_some_and(|v|v.eq_ignore_ascii_case("true"))
+        || prj.device_own(tag,"device.material_owner").is_some()
+        || excluded_from_bom(prj,tag)
 }
 
 /// Every channel of a physical card shares its one BOM entry.
