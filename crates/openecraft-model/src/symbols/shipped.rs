@@ -70,7 +70,8 @@ fn load() -> Shipped {
         assert_eq!(standard, folder, "library/{folder}/symbol/{stem}.json names another standard");
         let def = to_def(&item);
         if let Some(kind) = item.function_kind {
-            shipped.kinds.insert(def.key, kind);
+            // A 4-pole main switch is written as a 3-pole one and told by its connection points.
+            shipped.kinds.insert(def.key, kind.for_points(item.pins.iter().map(|pin| pin.label.as_str())));
         }
         if item.latching {
             shipped.latching.insert(def.key);

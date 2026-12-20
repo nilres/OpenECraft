@@ -1430,7 +1430,8 @@ fn a_symbol_file_of_a_project_reads_as_a_shipped_symbol() {
     let mut prj = Project::default();
     let symbol = crate::symlib::UserSymbol { key: "user:lamp".into(), name: "Lamp".into(), library: "ACME".into(), letter: "P".into(), ..crate::symlib::from_def(crate::symbols::builtin("lamp").unwrap(), &[]) };
     prj.symbols.push(symbol.clone());
-    let files = storage::split(&prj).unwrap();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
     let (path, text) = files.iter().find(|(path, _)| path.starts_with("library/general/symbol/") && !path.ends_with(".order.json")).expect("the symbol's library file");
     let (standard, item) = crate::symbols::read_file(std::str::from_utf8(text).unwrap()).unwrap_or_else(|e| panic!("{path}: {e}"));
     assert_eq!(standard, "general");
