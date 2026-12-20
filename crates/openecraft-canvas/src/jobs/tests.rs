@@ -7,7 +7,7 @@ fn finished<T: Send + 'static, P>(job: &Job<T, P>) -> Outcome<T> {
         if let Some(r) = job.take_outcome() {
             return r;
         }
-        assert!(start.elapsed().as_secs() < 30, "the job does not finish");
+        assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(30)), "the job does not finish");
         std::thread::yield_now();
     }
 }
@@ -66,7 +66,7 @@ fn a_cancelled_job_gives_an_empty_error_to_take() {
             assert_eq!(r, Err(String::new()));
             break;
         }
-        assert!(start.elapsed().as_secs() < 30);
+        assert!(start.elapsed() < openecraft_base::timing::limit(std::time::Duration::from_secs(30)));
         std::thread::yield_now();
     }
 }

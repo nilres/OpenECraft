@@ -325,6 +325,68 @@ fn synced(ours: &Side, theirs: &Side, row: &Row) -> Synced {
     Synced { kind: row.kind.clone(), id, hash, prev, copied }
 }
 
+impl Side {
+    /// The envelope of the item `id` of `kind` in its library file, without what a take does
+    /// not change (`format`, `id`, `kind`, `standard`); none for an item kept in a record.
+    pub fn envelope(&self, kind: &str, id: &str) -> Option<Value> {
+        let (_, content) = self.files.iter().find(|(rel, content)| library::item_of_file(rel, content).is_some_and(|i| i.kind == kind && i.id == id))?;
+        let mut envelope: Value = serde_json::from_slice(content).ok()?;
+        let map = envelope.as_object_mut()?;
+        for field in ["format", "id", "kind", "standard"] {
+            map.remove(field);
+        }
+        Some(envelope)
+    }
+}
+
+/// A field that differs between two items: its path (`item.lines[2].to`), and its value on
+/// each side (none: the side lacks it).
+#[derive(Clone, Debug, PartialEq, Serialize)]
+pub struct Field {
+    pub path: String,
+    pub before: Option<Value>,
+    pub after: Option<Value>,
+}
+
+/// The fields of `before` that `after` changes, adds or removes, in the order of their paths:
+/// objects and lists are compared field by field and entry by entry, anything else whole.
+pub fn diff(before: &Value, after: &Value) -> Vec<Field> {
+    fn walk(path: String, a: Option<&Value>, b: Option<&Value>, out: &mut Vec<Field>) {
+        let field = |key: &str| if path.is_empty() { key.to_string() } else { format!("{path}.{key}") };
+        match (a, b) {
+            (Some(Value::Object(a)), Some(Value::Object(b))) => {
+                let keys: BTreeSet<&String> = a.keys().chain(b.keys()).collect();
+                for key in keys {
+                    walk(field(key), a.get(key), b.get(key), out);
+                }
+            }
+            (Some(Value::Array(a)), Some(Value::Array(b))) => {
+                for i in 0..a.len().max(b.len()) {
+                    walk(format!("{path}[{i}]"), a.get(i), b.get(i), out);
+                }
+            }
+            (a, b) if a != b => out.push(Field { path, before: a.cloned(), after: b.cloned() }),
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    walk(String::new(), Some(before), Some(after), &mut out);
+    out
+}
+
+/// The fields a take of `row` changes in the project's item ([`diff`]): every field added for a new
+/// item, every field removed for one removed in the source. None when an item's content is not at hand (an
+/// entry its kind keeps in a record).
+pub fn item_diff(ours: &Side, theirs: &Side, row: &Row) -> Option<Vec<Field>> {
+    let side = |side: &Side, id: &Option<String>| match id {
+        Some(id) => side.envelope(&row.kind, id),
+        None => Some(json!({})),
+    };
+    let before = side(ours, &row.project_id)?;
+    let after = if row.case == Case::RemovedInSource { json!({}) } else { side(theirs, &row.source_id)? };
+    Some(diff(&before, &after))
+}
+
 /// The side of the library files below the folder `dir`, with its history.
 pub fn side_of(fs: &dyn FileSystem, dir: &Path) -> Result<Side, String> {
     let mut files = Files::new();
@@ -375,8 +437,9 @@ pub fn sides(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, source: 
         None => Side::default(),
     };
     // The items as the project holds them now, not as its folder was last written.
-    ours.items = library::items(prj)?.items;
-    ours.files.clear();
+    let files = library::files(prj)?;
+    ours.items = library::items_of(&files)?.items;
+    ours.files = files.into_iter().filter(|(rel, _)| library::is_file(rel)).collect();
     ours.pinned = prj.standards.revision_pins.iter().flat_map(|(kind, ids)| ids.iter().map(move |id| (kind.clone(), id.clone()))).collect();
     Ok((source_dir, ours, theirs))
 }

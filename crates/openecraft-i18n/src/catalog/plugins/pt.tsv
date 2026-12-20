@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Uma barra de cobre precisa de pelo menos
 A mounting plane cannot be parallel to {}	Um plano de montagem não pode ser paralelo a {}
 A new formula {} needs its formula	Uma nova fórmula {} precisa de sua fórmula
 A new page type needs the built-in type it is based on: {}	Um novo tipo de página precisa do tipo integrado em que se baseia: {}
-A page named {} already exists	Já existe uma página chamada {}
-A page needs a name	Uma página precisa de um nome
 A page type key is lower case letters, digits and _: {}	A chave de um tipo de página tem letras minúsculas, dígitos e _: {}
 A page type that connects automatically must be analysed	Um tipo de página que liga automaticamente tem de ser analisado
 A report definition named {} exists already	Já existe uma definição de relatório chamada {}

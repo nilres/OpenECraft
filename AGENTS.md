@@ -143,6 +143,9 @@ to make a change pass.
   problem). `openecraft/src/glyphs/tests.rs` checks this for every workspace member; if it fails,
   pick a character the fonts contain instead of disabling the check. Keep the egui feature
   `monochrome_emoji_fonts` enabled.
+- **Time limits in tests:** a test that limits how long something takes checks it with
+  `elapsed < openecraft_base::timing::limit(…)` (or `timing::skipped() || …` for a comparison of
+  times), so that the tests of a release build skip it.
 - **Rendering:** draw through the `render::Draw` trait so the canvas and SVG / print
   export stay identical.
 - **Project folder:** a project opened from or saved to a `.oecproj` folder is saved on every change

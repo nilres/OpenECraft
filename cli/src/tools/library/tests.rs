@@ -82,6 +82,12 @@ fn sync_library_keeps_the_newer_item_and_takes_it_the_other_way() {
     // The original from the copy: a dry run changes nothing, the sync takes it as one step.
     let dry = run(&mut s, "sync_library", json!({ "source": copy.to_str().unwrap(), "dry_run": true })).unwrap();
     assert_eq!(dry["taken"], 1, "{dry}");
+    // Without a source: the master library of the project, refused while it has none.
+    assert!(run(&mut s, "sync_library", json!({ "dry_run": true })).unwrap_err().contains("set_library_master"));
+    run(&mut s, "set_library_master", json!({ "folder": copy.to_str().unwrap() })).unwrap();
+    let from_master = run(&mut s, "sync_library", json!({ "dry_run": true })).unwrap();
+    assert_eq!((from_master["taken"].clone(), from_master["source"].clone()), (dry["taken"].clone(), dry["source"].clone()), "{from_master}");
+    run(&mut s, "undo", json!({})).unwrap();
     assert_eq!(s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().name, "X");
     run(&mut s, "sync_library", json!({ "source": copy.to_str().unwrap() })).unwrap();
     assert_eq!(s.project().unwrap().symbols.iter().find(|u| u.key == "user:x").unwrap().name, "X 2");

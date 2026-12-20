@@ -35,6 +35,7 @@ pub fn builtin() -> Vec<Check> {
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
         Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.components.iter().map(|c| c.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
+        Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
@@ -609,6 +610,23 @@ fn check_assembly_cycles(parts: &[(String, Vec<String>)]) -> Vec<Issue> {
             let mut way = openecraft_core::parts::assembly_cycle(number, &components)?;
             way.push(number.clone());
             Some(openecraft_core::issue!(Severity::Warning, None, "Part {} contains itself: {}", number, way.join(" > ")).discriminated(number.clone()))
+        })
+        .collect()
+}
+
+/// A part variant whose chain of bases comes back to it (roadmap 2.22 PR 5): each part on the
+/// way round is reported. `parts` holds the number and base of each part of the project; the
+/// built-in catalog gives the others.
+fn check_variant_cycles(parts: &[(String, String)]) -> Vec<Issue> {
+    use openecraft_core::parts::{catalog, variant, Part};
+    let own: Vec<Part> = parts.iter().map(|(number, variant_of)| Part { number: number.clone(), variant_of: variant_of.clone(), ..Default::default() }).collect();
+    let find = |n: &str| own.iter().find(|p| p.number == n).or_else(|| catalog().iter().find(|p| p.number == n));
+    own.iter()
+        .filter(|p| !p.variant_of.is_empty())
+        .filter_map(|p| {
+            let mut way = variant::cycle(&p.number, &find)?;
+            way.push(p.number.clone());
+            Some(openecraft_core::issue!(Severity::Warning, None, "Part {} is a variant of itself: {}", p.number, way.join(" > ")).discriminated(p.number.clone()))
         })
         .collect()
 }

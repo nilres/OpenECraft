@@ -4061,7 +4061,7 @@ impl PanelUi {
     fn put_into_schematic(&mut self, prj: &mut Project, part: &str, id: u64) {
         use openecraft_core::installation as inst;
         // Data and antenna outlets and smoke alarms have no circuit.
-        if !inst::find_part(prj, part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             self.status = tr("Placed: not connected to the mains, so not into the schematic").to_string();
             return;
         }
@@ -4086,7 +4086,7 @@ impl PanelUi {
         let e = &prj.layout.enclosures[ei];
         let Some(it) = e.item(id).filter(|it| e.is_room() && it.tag.is_empty() && it.kind == ItemKind::Accessory) else { return };
         let part = it.part.clone();
-        if !inst::find_part(prj, &part).and_then(inst::kind_of).is_some_and(inst::Kind::mains) {
+        if !inst::find_part(prj, &part).and_then(|p| inst::kind_of(&p)).is_some_and(inst::Kind::mains) {
             return;
         }
         ui.separator();

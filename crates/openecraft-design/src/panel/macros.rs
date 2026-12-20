@@ -28,6 +28,7 @@ fn anchored(kind: ItemKind, part: &str, face: Face, (w, h, d): (f32, f32, f32), 
 
 fn part_size(prj: &Project, part: &str) -> (f32, f32, f32, f32) {
     let pd = part_by_number(prj, part);
+    let pd = pd.as_deref();
     let [w, h, d] = pd.and_then(|p| p.size()).unwrap_or([40.0, 40.0, 40.0]);
     let outside = pd.and_then(|p| super::tech_number(p, "Outside")).unwrap_or(0.0);
     (w, h, d, -outside)

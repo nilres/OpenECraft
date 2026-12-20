@@ -17,6 +17,7 @@
 pub mod agent;
 pub mod anthropic;
 pub mod chat;
+pub mod codemode;
 pub mod context;
 pub mod endpoint;
 pub mod host;
