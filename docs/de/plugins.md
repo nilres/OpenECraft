@@ -718,6 +718,15 @@ meldet `orphan_definition_point`. Dieselbe Verbindung erneut zu planen ändert i
 Punkt; einen geplanten Punkt, dessen Verbindung gezeichnet ist, meldet
 `conflicting_definition_points`. Die automatische Nummerierung vergibt seine Nummer an
 keine andere Verbindung.
+Die Adern eines Kabels führen Verbindungen über deren Schlüssel (Roadmap 2.29): `assign_core`
+(`cable`, `core`, `connection` als `key` aus `list_connections`; ohne ihn wird die Ader
+freigegeben) lehnt eine Verbindung ab, die eine andere Ader führt, `set_core_spare` markiert
+eine Reserveader, `add_shield` (`extent` `all`, `group` mit den `cores`, die er umfasst, oder
+`external`) und `remove_shield` bearbeiten die Schirme, und `list_cable_cores` listet Adern und
+Schirme mit ihren IDs. Ein eingefügtes Kabel führt keine Verbindung. Die Prüfung `cable_cores`
+meldet eine Ader, deren Verbindung nicht gezeichnet ist, eine Verbindung, die zwei Adern führen,
+und Daten oder einen Gruppenschirm an einer Ader, die das Kabel nicht hat. Leiter behalten
+`cable` und `core`, bis stattdessen die Adern gelesen werden.
 Die Nummer einer Verbindung steht auf ihren Definitionspunkten (gesetzte Punkte zuerst: auf
 einer Verbindung zwischen zwei Anschlüssen der entlang der Leiter näher an ihrer Quelle,
 sonst die kleinste ID); die Prüfung `conflicting_definition_points` meldet eine Verbindung,

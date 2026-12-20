@@ -436,6 +436,8 @@ No cable {}	{} kablosu yok
 No circuit {}	{} devresi yok
 No circuits found	Devre bulunamadı
 No connection point {}	{} bağlantı noktası yok
+No connection {}	{} bağlantısı yok
+No core {} on cable {}	{1} kablosunda {0} damarı yok
 No device {}	{} cihazı yok
 No enclosure {}	{} panosu yok
 No escape route {}	Kaçış yolu {} yok

@@ -602,7 +602,9 @@ impl Library {
         // default: a library only fills the variants without one, and only with a scheme
         // that exists.
         for (symbol, scheme) in other.symbol_schemes {
-            let known = crate::props::builtin_scheme(&scheme).is_some() || self.schemes.iter().any(|x| x.name == scheme);
+            // By name, or by the ID derived from it (`props::claim_ids`): the library holds no other IDs.
+            let derived = |name: &str| Project::derived_library_id(crate::props::KIND, name) == scheme;
+            let known = crate::props::builtin_schemes().iter().chain(&self.schemes).any(|x| x.name == scheme || derived(&x.name));
             if known && !self.symbol_schemes.contains_key(&symbol) {
                 self.symbol_schemes.insert(symbol, scheme);
                 n += 1;
@@ -626,7 +628,7 @@ pub fn builtin_def(key: &str) -> Option<&'static PropDef> {
     crate::schema::builtin_by_name(key)
 }
 
-/// The scheme a new symbol of the variant `symbol` (library key) gets: the default
+/// The scheme a new symbol of the variant `symbol` (library key) gets, by ID or name: the default
 /// of the variant, else the one of the first project function definition of that
 /// symbol that names a scheme (built-in definitions have none).
 pub fn default_scheme<'a>(prj: &'a Project, symbol: &str) -> Option<&'a crate::props::Scheme> {
@@ -642,7 +644,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
         return false;
     }
     let Some(scheme) = default_scheme(prj, s.library_key()) else { return false };
-    crate::props::apply_scheme(&prj.symbol_table(), s, scheme);
+    crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     true
 }
 
@@ -650,7 +652,7 @@ pub fn apply_default_scheme(prj: &Project, s: &mut SymbolInst) -> bool {
 /// are relative to the lower right corner.
 pub fn place_scheme_again(prj: &Project, s: &mut SymbolInst) {
     if let Some(scheme) = crate::props::scheme(prj, &s.scheme) {
-        crate::props::apply_scheme(&prj.symbol_table(), s, scheme);
+        crate::props::apply_scheme(&prj.symbol_table(), s, scheme, &crate::props::scheme_id(prj, scheme));
     }
 }
 
@@ -850,6 +852,7 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     let floor = prj.property_rows.next_prop_above((prj.client as u32 + 1) << 16);
     let client = prj.client;
     let n = prj.property_db.merge_above(lib, client, floor);
+    crate::props::claim_ids(prj);
     prj.property_db.rebind_formats(bound, false);
     for (i, f) in crate::block_format::refreshed(prj) {
         prj.property_db.properties[i].format = f;
@@ -2385,7 +2388,11 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
             match key {
                 "cable.type" => c.cable_type = v.clone(),
                 "cable.description" => c.description = v.clone(),
-                "cable.cores" => c.cores = v.clone(),
+                "cable.cores" => {
+                    let old = c.core_list();
+                    c.cores = v.clone();
+                    c.rename_core_rows(&old);
+                }
                 "cable.cross_section" => c.cross_section = v.clone(),
                 "cable.length" => c.length = f(),
                 "cable.part" => c.part = v.clone(),
