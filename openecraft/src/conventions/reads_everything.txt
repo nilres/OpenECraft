@@ -13,9 +13,6 @@ report board_overview 56.5
 check harnesses 45.8
 report cable_diagram 40.7
 report cable_overview 39.8
-check clamp_wires 35.4
-check busbar_ratings 30.0
-check assembly_ratings 30.0
 report installation_circuits 13.3
 report inspection_summary 11.9
 report inspection 10.8
@@ -27,14 +24,12 @@ report short_circuit 7.8
 report load_calculation 5.3
 report power_supply_budget 4.8
 report plug_diagram 2.7
-check emc 2.4
 report inspection_sources 1.4
 check title_blocks 0.4
 check grid_operator 0.1
 report hose_list 0.0
 report fluid_netlist 0.0
 check connection_symbols 0.0
-check rule_sets 0.0
 report verification 0.0
 check cable_definitions 0.0
 check buildings 0.0

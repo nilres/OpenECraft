@@ -60,14 +60,15 @@ pub fn builtin() -> Vec<Check> {
         reading("cable_sizing", tr_const!("Cable sizing"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open, Area::Connections], |prj, rd| openecraft_core::sizing::problems(prj, rd.netlist(), rd.open(), rd.connections())),
         reading("short_circuit", tr_const!("Short circuit and disconnection"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::shortcircuit::problems(prj, rd.netlist(), rd.connections())),
         reading("separation", tr_const!("Internal separation"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::separation::problems(prj, rd.netlist())),
-        entry("assembly_ratings", tr_const!("Assembly ratings (IEC 61439)"), |prj, an| openecraft_core::assembly::problems(prj, &an.netlist, &an.connections)),
-        entry("busbar_ratings", tr_const!("Busbar ratings"), |prj, an| {
-            openecraft_core::shortcircuit::busbar_problems(prj, &an.netlist, &an.connections, &openecraft_core::shortcircuit::busbar_systems(prj, &an.netlist))
+        reading("assembly_ratings", tr_const!("Assembly ratings (IEC 61439)"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::assembly::problems(prj, rd.netlist(), rd.connections())),
+        reading("busbar_ratings", tr_const!("Busbar ratings"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| {
+            openecraft_core::shortcircuit::busbar_problems(prj, rd.netlist(), rd.connections(), &openecraft_core::shortcircuit::busbar_systems(prj, rd.netlist()))
         }),
         reading("loads", tr_const!("Loads and power supplies"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::loads::problems(prj, rd.netlist())),
-        entry("emc", tr_const!("EMC"), |prj, an| openecraft_core::emc::problems(prj, &an.netlist, &an.connections)),
+        reading("emc", tr_const!("EMC"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::emc::problems(prj, rd.netlist(), rd.connections())),
         entry("safety", tr_const!("Safety functions"), |prj, _| openecraft_core::safety::problems(prj)),
-        entry("rule_sets", tr_const!("Rule set verification"), |prj, an| openecraft_core::rules::problems(prj, &an.netlist, &an.connections)),
+        // The project information: rules of the scope Project check it.
+        reading("rule_sets", tr_const!("Rule set verification"), &[Area::Pages, Area::Rest, Area::Info, Area::Netlist, Area::Connections], |prj, rd| openecraft_core::rules::problems(prj, rd.netlist(), rd.connections())),
         reading("fluid_and_process", tr_const!("Fluid power and process"), &[Area::Pages, Area::Rest, Area::Index, Area::Open], |prj, rd| check_fluid_and_process(prj, rd.index(), rd.open())),
         reading("single_line", tr_const!("Single-line / multi-line"), &[Area::Pages, Area::Rest, Area::Index, Area::Netlist], |prj, rd| {
             openecraft_core::singleline::problems(prj, rd.index(), rd.netlist()).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect()
@@ -75,7 +76,7 @@ pub fn builtin() -> Vec<Check> {
         entry("wiring_marks", tr_const!("Wiring marks"), |prj, an| check_wiring_marks(prj, &an.wiring)),
         reading("twin_ferrules", tr_const!("Twin ferrules"), &[Area::Layout, Area::Ends], |prj, rd| check_twin_ferrules(prj, rd.ends())),
         entry("ferrule_sizes", tr_const!("Ferrule sizes"), |prj, an| check_ferrule_sizes(prj, &an.ends, &an.wiring)),
-        entry("clamp_wires", tr_const!("Wires at connection points"), |prj, an| check_clamp_wires(prj, &an.connections)),
+        reading("clamp_wires", tr_const!("Wires at connection points"), &[Area::Pages, Area::Rest, Area::Connections], |prj, rd| check_clamp_wires(prj, rd.connections())),
         reading("terminal_clamps", tr_const!("Wires at terminal clamps"), &[Area::Pages, Area::Rest, Area::Connections, Area::Ends], |prj, rd| check_terminal_clamps(prj, rd.connections(), rd.ends())),
         Check::declared("mounting_marks", tr_const!("Mounting marks"), |prj| (prj.layout.enclosures.clone(), prj.mounting_marks.clone()), |(enclosures, marks)| check_mounting_marks(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, mounting_marks: marks.clone(), ..Project::default() })),
         entry("preplanning", tr_const!("Pre-planning"), |prj, an| openecraft_core::preplanning::issues(prj, &an.index)),
