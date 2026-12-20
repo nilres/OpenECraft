@@ -15,4 +15,4 @@ website/*.sh text eol=lf
 crates/openecraft-i18n/src/catalog/**/*.tsv merge=union
 
 # The bundled catalogs: part files as a project folder writes them (canonical form, \n line ends).
-crates/openecraft-parts/catalogs/*/** text eol=lf
+crates/openecraft-parts/catalogs/*/**/*.json text eol=lf

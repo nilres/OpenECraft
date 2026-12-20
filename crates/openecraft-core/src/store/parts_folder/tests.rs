@@ -53,6 +53,59 @@ fn the_findings_of_the_parts_name_their_files() {
     assert_eq!((found[0].file.as_str(), found[0].number.as_str(), found[0].finding.check, found[0].finding.severity), ("parts/ACME/K2.json", "ACME.K2", "part", Severity::Error));
 }
 
+fn with_files() -> Part {
+    let mesh = Mesh3d { vertices: vec![[0.0, 0.0, 0.0], [45.0, 0.0, 0.0], [0.0, 90.5, 0.0]], triangles: vec![[0, 1, 2]], colors: Vec::new() };
+    let server = Attachment { id: "f-17".into(), name: "manual.pdf".into(), kind: AttachmentKind::Manual, size: 3 };
+    Part { picture: base64::encode(b"\xff\xd8 picture"), model_3d: Some(Shared::new(mesh)), attachments: vec![server], ..part("ACME.K1") }
+}
+
+#[test]
+fn the_picture_and_the_model_go_beside_the_part_file_and_come_back_on_read() {
+    let (fs, dir) = folder(&[with_files(), part("ACME.K2")]);
+    assert_eq!(fs.read(&dir.join("parts/ACME/K1.jpg")).unwrap(), b"\xff\xd8 picture");
+    assert!(fs.exists(&dir.join("parts/ACME/K1.mesh.json")));
+    let stored = library::read_part(&fs.read(&dir.join("parts/ACME/K1.json")).unwrap()).unwrap();
+    assert!(stored.picture.is_empty() && stored.model_3d.is_none());
+    assert_eq!(stored.attachments, with_files().attachments, "attachments on a server stay in the part file");
+    let read = read(&fs, dir);
+    assert_eq!(read.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.K1", "ACME.K2"]);
+    assert_eq!(read[0], with_files());
+    assert_eq!(check(&fs, dir), Vec::new());
+}
+
+#[test]
+fn other_files_of_a_part_are_attachments_by_their_folder() {
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    fs.create_dir_all(&dir.join("files/ACME/K1")).unwrap();
+    fs.write(&dir.join("files/ACME/K1/sheet.pdf"), b"%PDF-").unwrap();
+    let k1 = read(&fs, dir).remove(0);
+    assert_eq!(k1.attachments, vec![Attachment { id: "files/ACME/K1/sheet.pdf".into(), name: "sheet.pdf".into(), kind: AttachmentKind::Datasheet, size: 5 }]);
+    assert_eq!(check(&fs, dir), Vec::new());
+    // Written again, the part file does not name the file of the folder.
+    write(&fs, dir, &[k1]).unwrap();
+    assert!(library::read_part(&fs.read(&dir.join("parts/ACME/K1.json")).unwrap()).unwrap().attachments.is_empty());
+}
+
+#[test]
+fn a_file_of_no_part_and_a_picture_in_the_part_file_are_errors() {
+    let (fs, dir) = folder(&[part("ACME.K1")]);
+    fs.write(&dir.join("parts/ACME/K9.jpg"), b"jpg").unwrap();
+    fs.write(&dir.join("parts/ACME/notes.txt"), b"text").unwrap();
+    fs.create_dir_all(&dir.join("files/ACME/K9")).unwrap();
+    fs.write(&dir.join("files/ACME/K9/sheet.pdf"), b"pdf").unwrap();
+    fs.write(&dir.join("parts/ACME/K1.mesh.json"), b"[1, 2]").unwrap();
+    assert_eq!(
+        checks(&fs, dir),
+        vec![("parts/ACME/K1.mesh.json".into(), "read"), ("parts/ACME/K9.jpg".into(), "stray"), ("parts/ACME/notes.txt".into(), "stray"), ("files/ACME/K9/sheet.pdf".into(), "stray")]
+    );
+    // A project's part file keeps its picture inside; in a parts folder it is beside it.
+    let inline = Project { parts: vec![Part { picture: base64::encode(b"jpg"), ..part("ACME.K2") }], ..Default::default() };
+    let mut files = split(&inline).unwrap();
+    library::extract(&mut files).unwrap();
+    fs.write(&dir.join("parts/ACME/K2.json"), &files[&format!("{}ACME/K2.json", library::part_dir())]).unwrap();
+    assert!(checks(&fs, dir).contains(&("parts/ACME/K2.json".into(), "beside")));
+}
+
 /// #1071: the bundled catalogs are parts folders that pass the gate, and their parts are the
 /// ones the project's reader of part files reads from them.
 #[test]
