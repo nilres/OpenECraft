@@ -24,7 +24,10 @@ pub struct ConnectionsPane {
     pub filter: String,
     /// Drawn since the last [`ConnectionsPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    kept: Option<(Stamp, Vec<WireUnit>)>,
+    /// What the view was last asked for, also when it could not be had: the error holds until
+    /// something changes.
+    asked: Option<Stamp>,
+    kept: Option<Vec<WireUnit>>,
     error: Option<String>,
 }
 
@@ -52,12 +55,12 @@ impl ConnectionsPane {
 
     /// Whether the units are those of the analysis and the filter of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.kept.as_ref().is_some_and(|k| k.0 == self.stamp(session))
+        self.asked.as_ref().is_some_and(|s| *s == self.stamp(session))
     }
 
     /// The units shown, in their order.
     pub fn units(&self) -> &[WireUnit] {
-        self.kept.as_ref().map_or(&[], |k| &k.1)
+        self.kept.as_deref().unwrap_or(&[])
     }
 
     /// Brings the units up to date, if the pane was drawn since the last call; before the panes
@@ -66,14 +69,14 @@ impl ConnectionsPane {
         if !std::mem::take(&mut self.shown) || self.is_current(session) {
             return;
         }
-        let stamp = self.stamp(session);
+        self.asked = Some(self.stamp(session));
         let params = ViewParams { inputs: [("text".to_string(), self.filter.clone())].into(), ..Default::default() };
         match session.view(plugins, VIEW, &params) {
             Ok((tree, rows)) => {
                 let mut shown = Vec::new();
                 rows_of(&tree, &mut shown);
                 let units = shown.into_iter().filter_map(|i| rows.rows[i].unit.as_deref().cloned()).collect();
-                self.kept = Some((stamp, units));
+                self.kept = Some(units);
                 self.error = None;
             }
             Err(e) => {

@@ -17,8 +17,11 @@ pub const VIEW: &str = "cables";
 pub struct CablesPane {
     /// Drawn since the last [`CablesPane::update`]: a hidden pane asks for nothing.
     shown: bool,
-    /// The generation of the project and the tags of the cables shown.
-    kept: Option<(u64, Vec<String>)>,
+    /// The generation of the project the view was last asked for, also when it could not be had:
+    /// the error holds until the project changes.
+    asked: Option<u64>,
+    /// The tags of the cables shown.
+    kept: Option<Vec<String>>,
     error: Option<String>,
 }
 
@@ -50,12 +53,12 @@ pub struct CablesCan<'a> {
 impl CablesPane {
     /// Whether the cables are those of the project of the moment.
     pub fn is_current(&self, session: &Session) -> bool {
-        self.kept.as_ref().is_some_and(|k| k.0 == session.prj.generation())
+        self.asked == Some(session.prj.generation())
     }
 
     /// The tags of the cables shown, in their order.
     pub fn tags(&self) -> &[String] {
-        self.kept.as_ref().map_or(&[], |k| &k.1)
+        self.kept.as_deref().unwrap_or(&[])
     }
 
     /// Brings the cables up to date, if the pane was drawn since the last call.
@@ -63,11 +66,11 @@ impl CablesPane {
         if !std::mem::take(&mut self.shown) || self.is_current(session) {
             return;
         }
-        let generation = session.prj.generation();
+        self.asked = Some(session.prj.generation());
         match session.view(plugins, VIEW, &ViewParams::default()) {
             Ok((tree, rows)) => {
                 let tags = tree.rows.iter().filter_map(|&i| if let Object::Cable(t) = &rows.rows[i].object { Some(t.clone()) } else { None }).collect();
-                self.kept = Some((generation, tags));
+                self.kept = Some(tags);
                 self.error = None;
             }
             Err(e) => {
@@ -101,8 +104,10 @@ impl CablesPane {
         let prj = &session.prj;
         // The cable definition lines (cable, page, id), gathered once a cable is open.
         let defs: std::cell::OnceCell<Vec<(&str, usize, u64)>> = std::cell::OnceCell::new();
+        // The cables by tag, the first of a tag as `Project::cable` finds it.
+        let by_tag: std::collections::HashMap<&str, _> = prj.cables.iter().rev().map(|c| (c.tag.as_str(), c)).collect();
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            for c in self.tags().iter().filter_map(|t| prj.cable(t)) {
+            for c in self.tags().iter().filter_map(|t| by_tag.get(t.as_str()).copied()) {
                 let used: Vec<(String, usize, u64)> = idx.cable_cores.get(&c.tag).into_iter().flatten().map(|(pi, id, core)| (core.clone(), *pi, *id)).collect();
                 let total = c.core_list().len();
                 let head = format!("{}   {}/{}  {}", c.tag, used.len(), total, c.cable_type);
