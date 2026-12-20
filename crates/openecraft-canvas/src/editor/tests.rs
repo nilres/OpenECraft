@@ -3085,18 +3085,18 @@ fn delete_key_takes_everything_on_a_page_and_the_frame_after_draws_it() {
     }
 }
 
-/// Place in another representation (2.19 PR 5b): a click draws the armed function once more, on an overview page with its
-/// own symbol; a refusal is shown and adds nothing.
+/// Place in another representation (2.19 PR 5b): a click asks for the armed function once more, on an overview page with
+/// its own symbol, and changes nothing itself; a drop places what is dropped and keeps the arm.
 #[test]
-fn a_click_places_the_armed_function_in_another_representation() {
+fn a_click_asks_for_the_armed_function_in_another_representation() {
     use openecraft_core::geom::p;
     let page = |id: u64, kind: PageKind| Page::new(id, &id.to_string(), "", kind);
     let mut prj = Project { pages: vec![page(1, PageKind::Schematic), page(2, PageKind::Schematic), page(3, PageKind::Overview)], next_id: 1000, ..Default::default() };
-    let def = openecraft_core::symbols::builtin("cb3").unwrap();
-    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: p(100.0, 100.0), pins: def.pins.iter().map(|x| x.label.to_string()).collect(), ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: p(100.0, 100.0), ..Default::default() };
     q1.set_tag("-Q1");
     prj.pages[0].symbols.push(q1);
     prj.normalize();
+    let before = prj.clone();
     let mut ed = Editor::default();
     let arm = |ed: &mut Editor| {
         ed.set_tool(Tool::Place("sl_cb"));
@@ -3105,20 +3105,20 @@ fn a_click_places_the_armed_function_in_another_representation() {
     arm(&mut ed);
     let mut out = CanvasOutput::default();
     ed.place_at(&mut prj, 1, "sl_cb", p(60.0, 60.0), &mut out);
-    let single = &prj.pages[1].symbols[0];
-    assert_eq!((single.sym.as_str(), single.function, out.placed), ("sl_cb", 100, Some(single.id)));
+    let asked = out.place_function.expect("a placement is asked for");
+    assert_eq!((asked.function, asked.page, asked.symbol.as_str(), asked.at), (100, 1, "sl_cb", p(60.0, 60.0)));
     assert_eq!((ed.tool.clone(), ed.place_function), (Tool::Select, None), "one placement, then Select");
-    assert!(ed.selection.contains(&single.id));
-    arm(&mut ed);
-    ed.place_at(&mut prj, 2, "sl_cb", p(60.0, 60.0), &mut CanvasOutput::default());
-    let overview = &prj.pages[2].symbols[0];
-    assert_eq!((overview.sym.as_str(), overview.function), ("cb3", 100), "an overview page draws the function's own symbol");
+    assert_eq!(prj, before, "the command makes the change");
     arm(&mut ed);
     let mut out = CanvasOutput::default();
-    ed.place_at(&mut prj, 1, "sl_cb", p(120.0, 60.0), &mut out);
-    assert!(out.message.as_deref().is_some_and(|m| m.contains("already placed as single_line")), "{:?}", out.message);
-    assert_eq!(prj.pages[1].symbols.len(), 1, "nothing added");
-    assert_eq!(ed.place_function, Some(100), "the tool stays armed after a refusal");
-    ed.set_tool(Tool::Select);
+    ed.place_at(&mut prj, 2, "sl_cb", p(60.0, 60.0), &mut out);
+    assert_eq!(out.place_function.map(|a| a.symbol).as_deref(), Some("cb3"), "an overview page draws the function's own symbol");
+    arm(&mut ed);
+    let payload = PlacePayload { symbol: "coil", tag: String::new(), label: String::new(), pins: Vec::new() };
+    let mut out = CanvasOutput::default();
+    ed.drop_at(&mut prj, 1, &payload, None, p(120.0, 60.0), &mut out);
+    assert!(out.place_function.is_none() && prj.pages[1].symbols.iter().any(|s| s.sym == "coil"), "a drop places what is dropped");
+    assert_eq!(ed.place_function, Some(100), "and keeps the arm");
+    ed.cancel();
     assert_eq!(ed.place_function, None, "Esc cancels it");
 }

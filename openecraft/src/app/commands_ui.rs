@@ -26,7 +26,7 @@ fn step<R>(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) ->
 
 /// Runs the command `name` of a plugin with `args` as one undo step; refused, saying why, when its plugin is switched
 /// off. When it fails nothing changes.
-fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+pub(super) fn command_step(session: &mut Session, plugins: &openecraft_api::Plugins, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
     if plugins.command(name).is_none() {
         return Err(tr("The plugin of this command is switched off").to_string());
     }
@@ -322,17 +322,34 @@ impl App {
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
     }
 
+    /// Draws a function once more as the canvas asks (Place in another representation), through the command
+    /// `place_function`, so that its refusals and its plugin apply as on the command line.
+    pub(super) fn place_function(&mut self, ctx: &egui::Context, req: crate::editor::PlaceFunction) {
+        let Some(page) = self.session.prj.pages.get(req.page).map(|p| p.name.clone()) else { return };
+        let args = json!({ "id": req.function, "page": page, "symbol": req.symbol, "x": req.at.x, "y": req.at.y, "rotation": u32::from(req.rot) * 90, "mirror": req.mirror });
+        match command_step(&mut self.session, &self.plugins, "place_function", args) {
+            Ok(v) => {
+                if let Some(id) = v["id"].as_u64() {
+                    self.editor.selection = [id].into();
+                }
+                if let Some(n) = v["wires_cut"].as_u64().filter(|n| *n > 0) {
+                    self.notify(ctx, tr_fmt!("The new symbol cuts {} wires", n));
+                }
+            }
+            Err(e) => self.notify(ctx, e),
+        }
+    }
+
     /// The one selected symbol of a function and the symbol that draws it once more:
     /// its single-line or multi-line counterpart, otherwise its own (overview pages).
     pub(super) fn another_representation(&self) -> Option<(u64, &'static str)> {
         let page = self.session.prj.pages.get(self.session.page)?;
         let mut selected = page.symbols.iter().filter(|s| self.editor.selection.contains(&s.id));
-        let s = selected.next().filter(|s| !s.tag.is_empty() && self.editor.selection.len() == 1)?;
+        let s = selected.next().filter(|_| self.editor.selection.len() == 1)?;
         let prj = &self.session.prj;
+        // The same rule as the operation: a symbol of a device, not of a cable.
+        openecraft_core::placement_ops::drawn(prj, s.id).ok()?;
         let own = prj.symbol(&s.sym)?;
-        if !own.func.has_tag() {
-            return None;
-        }
         let other = openecraft_core::singleline::single_of(&s.sym).or_else(|| openecraft_core::singleline::multi_of(&s.sym));
         Some((s.id, other.and_then(|k| prj.symbol(k)).map_or(own.key, |d| d.key)))
     }

@@ -617,6 +617,9 @@ impl App {
             let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);
             self.follow_up_of_placing(&ctx, linked);
         }
+        if let Some(req) = out.place_function {
+            self.place_function(&ctx, req);
+        }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
         }

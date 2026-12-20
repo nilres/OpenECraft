@@ -949,6 +949,17 @@ impl Default for Editor {
     }
 }
 
+/// A further placement of a function the canvas asks for, rotation in quarter turns.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PlaceFunction {
+    pub function: u64,
+    pub page: usize,
+    pub symbol: String,
+    pub at: P,
+    pub rot: u8,
+    pub mirror: bool,
+}
+
 /// What the canvas wants the application to do.
 #[derive(Default)]
 pub struct CanvasOutput {
@@ -974,6 +985,9 @@ pub struct CanvasOutput {
     pub placed_part: Option<String>,
     /// A part dropped onto the page (parts management, data portal) and where.
     pub dropped_part: Option<(String, P)>,
+    /// A function to draw once more (Place in another representation): the application runs
+    /// the command `place_function`.
+    pub place_function: Option<PlaceFunction>,
     /// The canvas with the select tool, for the context menu.
     pub response: Option<egui::Response>,
 }
@@ -1218,6 +1232,7 @@ impl Editor {
     }
 
     pub fn cancel(&mut self) {
+        self.place_function = None;
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
@@ -2708,6 +2723,8 @@ impl Editor {
     fn drop_at(&mut self, prj: &mut Project, page_i: usize, pl: &PlacePayload, number: Option<&str>, at: P, out: &mut CanvasOutput) {
         let tool = self.tool.clone();
         let kept = (self.place_tag.take(), self.place_once.take(), self.place_part.take(), self.place_rot, self.place_mirror);
+        // A drop places what is dropped, never the function armed by Place in another representation.
+        let armed = self.place_function.take();
         // A symbol without a device (Insert center) gets its tag as when placed by click.
         self.place_tag = (!pl.tag.is_empty()).then(|| pl.tag.clone());
         self.place_once = Some((pl.label.clone(), pl.pins.clone()));
@@ -2716,6 +2733,7 @@ impl Editor {
         self.place_mirror = false;
         self.place_at(prj, page_i, pl.symbol, at, out);
         (self.place_tag, self.place_once, self.place_part, self.place_rot, self.place_mirror) = kept;
+        self.place_function = armed;
         self.tool = tool;
         self.selection.clear();
         if self.tool == Tool::Select {
@@ -2775,24 +2793,19 @@ impl Editor {
         }
     }
 
-    /// Draws `function` once more at `sn` (Place in another representation): on an overview
-    /// page with its own symbol, elsewhere with `def`. A refusal is shown and the tool stays.
-    fn place_placement(&mut self, prj: &mut Project, page_i: usize, function: u64, def: &SymbolDef, sn: P, out: &mut CanvasOutput) {
+    /// Asks to draw `function` once more at `sn` (Place in another representation): on an
+    /// overview page with its own symbol, elsewhere with `def`. The application runs the
+    /// command `place_function`, which says why when it refuses; the tool returns to Select.
+    fn place_placement(&mut self, prj: &Project, page_i: usize, function: u64, def: &SymbolDef, sn: P, out: &mut CanvasOutput) {
         let overview = prj.pages[page_i].kind == PageKind::Overview;
         let own = prj.function_id(function).ok().and_then(|id| openecraft_core::properties::find_symbol(prj, id)).map(|(_, s)| s.sym.clone());
         let key = match own {
             Some(own) if overview => own,
             _ => def.key.to_string(),
         };
-        let rot = self.place_rotation(prj, &prj.pages[page_i], def, sn);
-        match openecraft_core::placement_ops::place(prj, function, page_i, &key, sn, rot, self.place_mirror) {
-            Ok(placed) => {
-                out.placed = Some(placed.id);
-                self.set_tool(Tool::Select);
-                self.selection.insert(placed.id);
-            }
-            Err(e) => out.message = Some(e),
-        }
+        let rot = prj.symbol(&key).map_or(0, |d| self.place_rotation(prj, &prj.pages[page_i], &d, sn));
+        out.place_function = Some(PlaceFunction { function, page: page_i, symbol: key, at: sn, rot, mirror: self.place_mirror });
+        self.set_tool(Tool::Select);
     }
 
     /// Rotation of a symbol placed at `sn`: a device connection point on the outline of a

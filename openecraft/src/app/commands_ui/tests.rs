@@ -845,6 +845,27 @@ fn place_in_another_representation_arms_the_place_tool_with_the_counterpart() {
 }
 
 #[test]
+fn place_in_another_representation_runs_place_function_as_one_step() {
+    use openecraft_core::model::{Page, PageKind, SymbolInst};
+    let mut prj = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], next_id: 1000, ..Default::default() };
+    let mut q1 = SymbolInst { id: 100, sym: "cb3".into(), pos: openecraft_core::geom::p(100.0, 100.0), ..Default::default() };
+    q1.set_tag("-Q1");
+    prj.pages[0].symbols.push(q1);
+    prj.normalize();
+    let (mut app, ctx) = app_with(prj);
+    let req = |at: f32| crate::editor::PlaceFunction { function: 100, page: 1, symbol: "sl_cb".into(), at: openecraft_core::geom::p(at, 60.0), rot: 0, mirror: false };
+    let steps = app.session.history.undo_steps();
+    app.place_function(&ctx, req(60.0));
+    let placed = app.session.prj.pages[1].symbols.first().expect("placed").clone();
+    assert_eq!((placed.sym.as_str(), placed.function), ("sl_cb", 100));
+    assert_eq!(app.editor.selection, [placed.id].into());
+    assert_eq!(app.session.history.undo_steps(), steps + 1, "one undo step");
+    let before = snapshot(&app);
+    app.place_function(&ctx, req(120.0));
+    assert_eq!(snapshot(&app), before, "a second single-line symbol is refused and changes nothing");
+}
+
+#[test]
 fn copy_symbol_to_project_copies_a_built_in_symbol_and_opens_the_copy() {
     use openecraft_core::model::SymbolInst;
     let mut prj = Project::default();
