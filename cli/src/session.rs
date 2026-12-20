@@ -925,9 +925,9 @@ impl Session {
         let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
         let before = h.state();
         let mut batch = openecraft_api::DynamicBatch::begin(h, prj, self.origin, sync_ids, false);
-        let mut confine = |name: &str, args: &mut serde_json::Map<String, serde_json::Value>| -> Result<(), String> {
+        let mut confine = |prj: &openecraft_core::model::Project, name: &str, args: &mut serde_json::Map<String, serde_json::Value>| -> Result<(), String> {
             if let Some(r) = &root {
-                crate::mcp::confine_call(r, None, name, args)?;
+                crate::mcp::confine_call(r, Some(prj), name, args)?;
             }
             Ok(())
         };

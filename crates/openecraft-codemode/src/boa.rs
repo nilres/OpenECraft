@@ -111,6 +111,13 @@ fn harden_globals(ctx: &mut Context) -> Result<(), ExecError> {
                     configurable: false,
                 });
             }
+            for (const f of [function* () {}, async function () {}, async function* () {}]) {
+                Object.defineProperty(Object.getPrototypeOf(f), "constructor", {
+                    value: deny("Function"),
+                    writable: false,
+                    configurable: false,
+                });
+            }
             Object.defineProperty(globalThis, "Function", {
                 value: deny("Function"),
                 writable: false,
@@ -315,3 +322,6 @@ fn classify_js_error(err: JsError, last_cmd_err: Option<ExecError>) -> ExecError
     }
     ExecError::Runtime(text)
 }
+
+#[cfg(test)]
+mod tests;

@@ -607,3 +607,17 @@ fn mcp_run_code_applies_dry_runs_and_enforces_allowlist() {
     assert_eq!(refused["isError"], true, "{refused}");
     assert_eq!(refused["structuredContent"]["code"], "refused", "{refused}");
 }
+
+/// Inside `run_code` a check scheme of the open project is a name as well, not a file of the root folder.
+#[test]
+fn run_code_takes_a_check_scheme_of_the_project_as_a_name() {
+    let root = std::env::temp_dir().join(format!("oec-mcp-code-scheme-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let mut s = session();
+    s.mcp_root = Some(root.clone());
+    assert_eq!(call_tool(&mut s, "new_project", json!({ "demo": true }))["isError"], false);
+    assert_eq!(call_tool(&mut s, "define_check_scheme", json!({ "name": "strict" }))["isError"], false);
+    let r = call_tool(&mut s, "run_code", json!({ "code": "oec.check({ scheme: 'strict' }); 1" }));
+    assert_eq!(r["isError"], false, "{r}");
+    let _ = std::fs::remove_dir_all(&root);
+}

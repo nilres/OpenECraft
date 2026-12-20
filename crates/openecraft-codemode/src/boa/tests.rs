@@ -144,6 +144,10 @@ fn sandbox_is_zero_capability_and_frozen() {
         try { eval("1+1"); } catch (e) { evalBlocked = true; }
         let fnBlocked = false;
         try { new Function("return 1")(); } catch (e) { fnBlocked = true; }
+        let constructorsBlocked = 0;
+        for (const f of [function* () {}, async function () {}, async function* () {}, function () {}]) {
+            try { f.constructor("return 1"); } catch (e) { constructorsBlocked += 1; }
+        }
         ({
             noFetch: typeof fetch === "undefined",
             noProcess: typeof process === "undefined",
@@ -151,6 +155,7 @@ fn sandbox_is_zero_capability_and_frozen() {
             noDate: typeof Date === "undefined",
             evalBlocked,
             fnBlocked,
+            constructorsBlocked,
             oecFrozen: Object.isFrozen(oec),
             consoleFrozen: Object.isFrozen(console),
         })
@@ -165,6 +170,7 @@ fn sandbox_is_zero_capability_and_frozen() {
             "noDate": true,
             "evalBlocked": true,
             "fnBlocked": true,
+            "constructorsBlocked": 4,
             "oecFrozen": true,
             "consoleFrozen": true,
         })

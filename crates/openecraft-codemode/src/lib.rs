@@ -195,6 +195,3 @@ pub trait JsEngine: Send + Sync {
         cancelled: &(dyn Fn() -> bool + Sync),
     ) -> Result<ProgramOutput, ExecError>;
 }
-
-#[cfg(test)]
-mod tests;

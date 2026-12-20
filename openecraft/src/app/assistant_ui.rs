@@ -40,7 +40,7 @@ impl Workspace for Tools<'_> {
 
     fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &openecraft_assistant::host::Offer, read_only: bool) -> Result<Value, String> {
         let tools = openecraft_assistant::host::project_tools(plugins);
-        let mut no_files = |name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
             if openecraft_assistant::host::names_file(name, args) {
                 return Err(openecraft_api::coded(
                     openecraft_api::ErrorKind::Refused,

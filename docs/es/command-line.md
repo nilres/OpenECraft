@@ -45,6 +45,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--dry_run` no cambia nada: los comandos se ejecutan en una copia, y la respuesta añade
   `changes`, los cambios de cada objeto tal como los lista `compare_projects` (añadido, eliminado,
   cambiado con la propiedad y sus valores antiguo y nuevo).
+- **Programas:** `run_code` ejecuta un programa JavaScript corto, dado con `--code`, que llama a
+  los comandos como `oec.<command>(args)` y lee sus respuestas, para bucles y decisiones sobre
+  muchos objetos: todos sus cambios son un solo paso de deshacer, y si un comando falla o se
+  rechaza, se revierte todo el programa. El programa no tiene acceso a archivos, a la red ni al
+  reloj; cada llamada se comprueba como una llamada propia (`OPENECRAFT_MCP_TOOLS`,
+  `OPENECRAFT_MCP_ROOT`). El valor de su última expresión es la respuesta, con lo que escribió con
+  `console.log`. `--dry_run` revierte los cambios y responde con ellos, como en `batch`.
+  `describe_tool` muestra la firma TypeScript de cada comando (`tsSignature`).
 - **Ejecuciones sin supervisión:** `run_script` ejecuta los mismos pasos en varios proyectos
   uno tras otro: `--files "a.oec;b.oecproj"` o `--folder <carpeta>` (con sus subcarpetas) los
   elige, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -645,7 +653,7 @@ herramientas del proyecto, aquí y a su *Asistente de IA* integrado, también `u
 propios pasos del agente en el historial del editor (nunca por encima de un paso del usuario o de una
 edición aún abierta), `assign_part` (artículos
 del proyecto y del catálogo integrado), `table_get`, `project_info`, `set_project_info` y
-`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos); no lee ni escribe archivos para el agente. También dirige el editor:
+`add_title_block_image` y `batch`, un paso de deshacer del agente que espera hasta que se permitan los comandos que contiene (con `dry_run` no cambia nada, no necesita aprobación y responde con los cambios que harían los comandos), y `run_code`, un programa del agente como un solo paso de deshacer, que espera al usuario cada vez, también con `dry_run`; no lee ni escribe archivos para el agente. También dirige el editor:
 `open_page` abre una página por nombre, por equipo (la página de su función principal) o por
 posición, `close_page` cierra la pestaña de una página (por defecto la página mostrada; `others` cierra
 en su lugar todas las demás pestañas, la última pestaña queda abierta), `save_project` guarda el

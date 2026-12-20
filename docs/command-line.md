@@ -45,6 +45,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `--dry_run` changes nothing: the commands run on a copy, and the answer adds `changes`, the
   changes of every object as `compare_projects` lists them (added, removed, changed with the
   property and its old and new value).
+- **Programs:** `run_code` runs a short JavaScript program, given as `--code`, that calls the
+  commands as `oec.<command>(args)` and reads their answers, for loops and decisions over many
+  objects: all its changes are one undo step, and when a command fails or is refused the whole
+  program is taken back. The program has no access to files, the network or the clock; every call
+  is checked like a call of its own (`OPENECRAFT_MCP_TOOLS`, `OPENECRAFT_MCP_ROOT`). The value of
+  its last expression is the answer, with what it wrote with `console.log`. `--dry_run` takes the
+  changes back and answers with them, as for `batch`. `describe_tool` shows the TypeScript
+  signature of each command (`tsSignature`).
 - **Unattended runs:** `run_script` runs the same steps on several projects one after
   another: `--files "a.oec;b.oecproj"` or `--folder <folder>` (with its subfolders) chooses
   them, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -592,7 +600,7 @@ run without asking* is on; each is one undo step. The editor offers the tools
 of the project, here and to its built-in *AI assistant*, also `undo` and `redo` of the agent's
 own steps in the editor's history (never over a step of the user or an edit still open), `assign_part` (parts of the project
 and the built-in catalog), `table_get`, `project_info`, `set_project_info` and
-`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make); it reads and writes no files for the agent. It also steers the editor:
+`add_title_block_image`, and `batch`, one undo step of the agent that waits until the commands in it are allowed (with `dry_run` it changes nothing, needs no approval and answers with the changes the commands would make), and `run_code`, a program of the agent as one undo step, which waits for the user each time, with `dry_run` too; it reads and writes no files for the agent. It also steers the editor:
 `open_page` opens a page by name, by device (the page of its main function) or by position,
 `close_page` closes the tab of a page (by default the page shown; `others` closes every other tab
 instead, the last tab stays open), `save_project` saves the project to its own file as *File › Save*

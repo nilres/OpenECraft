@@ -476,7 +476,7 @@ impl Workspace for Project {
 
     fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &Offer, read_only: bool) -> Result<Value, String> {
         let tools = project_tools(plugins);
-        let mut no_files = |name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
             if names_file(name, args) {
                 return Err(coded(ErrorKind::Refused, format!("{name} reads and writes no files here")));
             }
@@ -643,9 +643,9 @@ pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) 
         let changes = !approval_names(name, args, |n, a| project_effect(plugins, n, a)).is_empty();
         return Some(if changes { Effect::Change } else { Effect::Read });
     }
+    // A program waits for the user even as a dry run: it runs on the open project, without a limit of time or memory.
     if name == output::RUN_CODE.name {
-        let dry = args.get("dry_run").is_some_and(|v| v.as_bool() == Some(true) || v.as_str() == Some("true"));
-        return Some(if dry { Effect::Read } else { Effect::Change });
+        return Some(Effect::Change);
     }
     match output::find(name) {
         Some(t) => Some(output::effect_of(t, args)),

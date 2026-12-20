@@ -17,8 +17,9 @@ use serde_json::{Map, Value};
 /// Maximum number of individual object changes serialized in a `dry_run` response.
 pub const MAX_DIFF_ROWS: usize = 500;
 
-/// Host-specific pre-call check (e.g. `OPENECRAFT_MCP_ROOT` path confinement or editor `names_file`).
-pub type ExtraCheck<'a> = dyn FnMut(&str, &mut Map<String, Value>) -> Result<(), String> + 'a;
+/// Host-specific pre-call check (e.g. `OPENECRAFT_MCP_ROOT` path confinement or editor `names_file`) on the
+/// in-flight project.
+pub type ExtraCheck<'a> = dyn FnMut(&Project, &str, &mut Map<String, Value>) -> Result<(), String> + 'a;
 
 /// Projects the host's tools into the visible `CommandSpec` list for JS and TypeScript generation,
 /// excluding forbidden reentrant/session tools and anything outside `offer`.
@@ -71,7 +72,7 @@ impl CommandBridge for CheckedBatchBridge<'_, '_> {
                 format!("{name} is not among the tools this server offers (OPENECRAFT_MCP_TOOLS)"),
             ));
         }
-        (self.extra_check)(name, &mut args)?;
+        (self.extra_check)(self.batch.project(), name, &mut args)?;
 
         if let Some(t) = output::find(name) {
             params::check(t.params, &args)?;
@@ -230,7 +231,7 @@ fn run_worker_job(input: &str) -> Result<String, String> {
     }
     let tools = crate::host::project_tools(&plugins);
     let offer = if req.restricted { Offer::new(req.allowed_tools) } else { Offer::listing(req.allowed_tools) };
-    let mut no_files = |name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+    let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
         if crate::host::names_file(name, args) {
             return Err(coded(ErrorKind::Refused, format!("{name} cannot access files in the browser")));
         }
@@ -242,100 +243,4 @@ fn run_worker_job(input: &str) -> Result<String, String> {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use openecraft_core::history::History;
-    use serde_json::json;
-
-    fn test_plugins() -> Plugins {
-        let mut plugins = Plugins::default();
-        plugins.add(&openecraft_api::builtin::terminals::Terminals, openecraft_api::Origin::BuiltIn).unwrap();
-        plugins
-    }
-
-    #[test]
-    fn run_code_updates_1000_terminals_as_one_undo_step_and_dry_run_reverts() {
-        let plugins = test_plugins();
-        let tools = crate::host::project_tools(&plugins);
-        let offer = Offer::core();
-        let mut prj = Project::default();
-        let mut history = History::new(&prj);
-        let state_before = history.state();
-
-        let code = r#"
-            oec.add_strip({ strip: "-X1" });
-            for (let i = 0; i < 1000; i++) {
-                oec.add_spare_terminal({ strip: "-X1" });
-            }
-            const strip = oec.get_strip({ strip: "-X1" });
-            ({ strip: strip.strip, count: strip.terminals.length })
-        "#;
-
-        let mut allow_all = |_name: &str, _args: &mut Map<String, Value>| Ok(());
-        let mut dry_batch = DynamicBatch::begin(&mut history, &mut prj, openecraft_core::engine::Origin::Mcp, true, false);
-        let (dry_val, should_apply) = run_in_batch(code, true, &plugins, &tools, &offer, &mut dry_batch, false, &mut allow_all, &|| false).unwrap();
-        assert!(!should_apply);
-        dry_batch.rollback();
-
-        assert_eq!(dry_val["dry_run"], true);
-        assert_eq!(dry_val["applied"], false);
-        assert!(dry_val["changes_count"].as_u64().unwrap() > 0);
-        assert_eq!(history.state(), state_before, "dry_run must leave history untouched");
-        assert!(!prj.strips.contains_key("-X1"), "dry_run must leave project untouched");
-
-        let mut batch = DynamicBatch::begin(&mut history, &mut prj, openecraft_core::engine::Origin::Mcp, true, false);
-        let (val, should_apply) = run_in_batch(code, false, &plugins, &tools, &offer, &mut batch, false, &mut allow_all, &|| false).unwrap();
-        assert!(should_apply);
-        batch.commit(output::RUN_CODE.name);
-
-        assert_eq!(val["applied"], true);
-        assert_eq!(val["calls"], 1002);
-        assert_eq!(val["result"]["count"], 1000);
-        assert_eq!(prj.strips["-X1"].spares, 1000);
-        assert_eq!(history.undo_steps(), 1, "1000 terminal updates collapse into one undo step");
-        assert_eq!(history.undo(&mut prj), None);
-        assert!(!prj.strips.contains_key("-X1"));
-    }
-
-    #[test]
-    fn run_code_enforces_allowlist_read_only_and_rolls_back_on_refusal() {
-        let plugins = test_plugins();
-        let tools = crate::host::project_tools(&plugins);
-        let mut prj = Project::default();
-        let mut history = History::new(&prj);
-        let state_before = history.state();
-
-        let restricted = Offer::new(vec!["run_code".into(), "add_strip".into()]);
-        let code = r#"
-            oec.add_strip({ strip: "-X1" });
-            oec.add_spare_terminal({ strip: "-X1" });
-        "#;
-        let mut allow_all = |_name: &str, _args: &mut Map<String, Value>| Ok(());
-        let mut batch = DynamicBatch::begin(&mut history, &mut prj, openecraft_core::engine::Origin::Mcp, true, false);
-        let err = run_in_batch(code, false, &plugins, &tools, &restricted, &mut batch, false, &mut allow_all, &|| false).unwrap_err();
-        batch.rollback();
-        assert!(err.contains("add_spare_terminal"), "unexpected error: {err}");
-        assert_eq!(history.state(), state_before);
-        assert!(!prj.strips.contains_key("-X1"), "prior command in same program must be rolled back");
-
-        let mut ro_batch = DynamicBatch::begin(&mut history, &mut prj, openecraft_core::engine::Origin::Mcp, true, false);
-        let err = run_in_batch(r#"oec.add_strip({ strip: "-X2" })"#, false, &plugins, &tools, &Offer::core(), &mut ro_batch, true, &mut allow_all, &|| false).unwrap_err();
-        ro_batch.rollback();
-        assert_eq!(openecraft_api::kind_of(&err), ErrorKind::Refused);
-        assert!(!prj.strips.contains_key("-X2"));
-    }
-
-    #[test]
-    fn worker_job_runs_code_mode_for_browser_remote_jobs() {
-        let input = serde_json::to_string(&json!({
-            "project": Project::default(),
-            "code": "oec.add_strip({ strip: '-X9' }); oec.list_strips({})",
-            "dry_run": false
-        }))
-        .unwrap();
-        let out = openecraft_jobs::remote::run(&[worker_job_kind()], "run_code", &input).unwrap();
-        let parsed: Value = serde_json::from_str(&out).unwrap();
-        assert_eq!(parsed["result"]["applied"], true);
-        assert!(parsed["project"].is_object());
-    }
-}
+mod tests;

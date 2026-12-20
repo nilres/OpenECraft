@@ -56,8 +56,11 @@ per-command rights checks.
 
 - Positive: one command registry and one security boundary across editor, CLI, MCP and browser; zero C toolchain
   burden in CI; 1,000-command loops run in memory as one undo step without flooding LLM context.
-- Negative: `boa_engine` adds ~3.5 MB to the browser `.wasm` bundle and lacks a hard heap-byte allocator cap (mitigated
-  by loop iteration, recursion, stack, host-call, log and output byte budgets plus cooperative job cancellation).
+- Negative: `boa_engine` adds ~3.5 MB to the browser `.wasm` bundle, lacks a hard heap-byte allocator cap and counts
+  loop iterations per call frame, with no limit inside native callbacks (`Array.prototype.forEach`, `sort`, regular
+  expressions). The loop iteration, recursion, stack, host-call, log and output byte budgets bound ordinary programs,
+  but a hostile one can still run for hours or exhaust memory, and no caller cancels a run yet (the editor runs it on
+  its window thread). Every `run_code` call therefore waits for the user's approval in the editor, `dry_run` too.
 - Rules out: generic REST/OpenAPI wrappers inside JS, `async` event loops in the sandbox, and separate desktop vs
   browser JS engines.
 
