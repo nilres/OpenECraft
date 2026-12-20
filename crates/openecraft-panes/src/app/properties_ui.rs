@@ -298,6 +298,10 @@ pub fn draft_definition(draft: Draft) -> Result<PropDef, String> {
     let Draft { mut def, choices, bounds } = draft;
     def.choices = choices.split(',').map(|c| c.trim().to_string()).filter(|c| !c.is_empty()).collect();
     def.bounds = properties::parse_bounds(&bounds)?;
+    // A default typed as a bare number is in the unit of the definition, as in the value fields (#1211).
+    if def.ty == DataType::Quantity {
+        def.default = def.entry_text(&def.default, &def.unit);
+    }
     if def.kinds == [def.class] {
         def.kinds.clear();
     }
@@ -1414,3 +1418,6 @@ fn through_label(ui: &mut egui::Ui, d: &FunctionDef) {
         }
     });
 }
+
+#[cfg(test)]
+mod tests;
