@@ -508,6 +508,9 @@ impl<'a> ProjectHost<'a> {
             }
             "batch" => {
                 let batch = output::batch_steps(self.plugins, args)?;
+                if a.flag("dry_run") {
+                    return output::preview_batch(self.plugins, self.work.project(), &batch, openecraft_core::engine::Origin::Mcp, true);
+                }
                 self.work.run_batch(self.plugins, &batch).map(output::batch_json)
             }
             other => Err(openecraft_api::coded(openecraft_api::ErrorKind::NotFound, format!("unknown tool: {other}"))),
@@ -577,6 +580,10 @@ pub fn names_file(name: &str, args: &Map<String, Value>) -> bool {
 pub fn approval_names(tool: &str, args: &Map<String, Value>, effect: impl Fn(&str, &Map<String, Value>) -> Option<Effect>) -> Vec<String> {
     if tool != output::BATCH.name {
         return vec![tool.to_string()];
+    }
+    // A dry run changes nothing.
+    if args.get("dry_run").and_then(Value::as_bool) == Some(true) {
+        return Vec::new();
     }
     let mut names: Vec<String> = Vec::new();
     for step in args.get("steps").and_then(Value::as_array).into_iter().flatten() {

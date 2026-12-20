@@ -266,7 +266,10 @@ pub const ADD_TITLE_BLOCK_IMAGE: Hosted = Hosted {
 pub const BATCH: Hosted = Hosted {
     name: "batch",
     help: tr_const!("Runs commands one after another as one change: one undo step, with the checks, reports and drawing brought up to date once at the end. When a command fails, the whole batch is taken back and the error names the step (counted from 0). Only commands of the plugins can be steps, not tools of the session such as undo, save_project or add_page"),
-    params: &[param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]"))],
+    params: &[
+        param("steps", Kind::List, tr_const!("The commands in their order: [{\"command\": \"set_page\", \"args\": {\"page\": \"1\", \"description\": \"Power\"}}, …]")),
+        optional("dry_run", Kind::Bool, tr_const!("Change nothing: run the commands on a copy and answer with the changes they would make to each object")),
+    ],
     effect: Effect::Change,
 };
 
@@ -278,6 +281,23 @@ pub fn batch_steps(plugins: &Plugins, args: &Map<String, Value>) -> Result<crate
 /// The answer of [`BATCH`]: the answers of its commands.
 pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
+}
+
+/// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
+    let mut copy = prj.clone();
+    let mut history = openecraft_core::history::History::new(&copy);
+    let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
+    let mut out = batch_json(results);
+    out["dry_run"] = json!(true);
+    out["changes"] = changes_json(prj, &copy);
+    Ok(out)
+}
+
+/// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
+pub fn changes_json(before: &Project, after: &Project) -> Value {
+    crate::builtin::management::changes_json(after, before, &openecraft_core::compare::changes::changes(before, after))
 }
 
 /// The item of the `steps` of [`BATCH`] as JSON schema.

@@ -43,6 +43,9 @@ reçu. Une modification qui ne peut pas devenir une étape d'annulation (elle ne
 Les commandes de tout plugin peuvent s'exécuter en lot (l'outil `batch`, `Plugins::run_batch`) : une
 seule étape pour toutes, l'analyse, les pages de rapport qui suivent et l'écriture d'un dossier de
 projet une fois à la fin ; si l'une échoue, tout le lot est annulé et l'erreur indique son étape, comptée à partir de 0.
+Avec `dry_run` (`output::preview_batch`), les commandes s'exécutent sur une copie avec son propre
+historique : le projet et son historique restent tels qu'ils étaient, et la réponse liste les modifications
+de chaque objet (`changes`).
 
 Un plugin Rust peut enregistrer une commande avec `reg.command_ctx(name, help, params, body)`
 au lieu de `reg.command(…)` : le corps reçoit un `Ctx` (`project`, `set`, `create`,

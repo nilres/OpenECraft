@@ -41,7 +41,9 @@ the project it was given. A change that cannot be made one undo step (it does no
 project as last committed) is refused: the command fails and the project stays as it was. Commands of any plugin can
 run as a batch (the tool `batch`, `Plugins::run_batch`): one step for all of them, with the analysis,
 the report pages that follow and the writing of a project folder once at the end; when one fails
-the whole batch is taken back and the error names its step, counted from 0.
+the whole batch is taken back and the error names its step, counted from 0. With `dry_run`
+(`output::preview_batch`) the commands run on a copy with a history of its own: the project and
+its history stay as they were, and the answer lists the changes of every object (`changes`).
 
 A Rust plugin can register a command with `reg.command_ctx(name, help, params, body)`
 instead of `reg.command(…)`: the body gets a `Ctx` (`project`, `set`, `create`,

@@ -42,7 +42,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   und was einer Änderung folgt (Auswertungsseiten, die dem Projekt folgen, die Dateien eines
   Projektordners, im Editor die Auswertung und die Zeichnung), folgt einmal, nach dem letzten
   Befehl. Schlägt ein Befehl fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt den
-  Schritt, ab 0 gezählt.
+  Schritt, ab 0 gezählt. `--dry_run` ändert nichts: Die Befehle laufen auf einer Kopie, und die
+  Antwort enthält zusätzlich `changes`, die Änderungen jedes Objekts, wie `compare_projects` sie
+  aufführt (hinzugefügt, entfernt, geändert mit der Eigenschaft und ihrem alten und neuen Wert).
 - **Unbeaufsichtigte Läufe:** `run_script` führt dieselben Schritte nacheinander auf mehreren
   Projekten aus: `--files "a.oec;b.oecproj"` oder `--folder <Ordner>` (mit seinen Unterordnern)
   wählt sie, `--steps '[{"command": "set_project_info", "args": {"company": "ACME"}}, {"command": "check"}]'`
@@ -51,7 +53,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `save_project` und `export`; `{project}` in einem Wert ist der Dateiname des Projekts ohne
   Endung (`"path": "out/{project}.pdf"`). Jedes Projekt wird in einer eigenen Sitzung geöffnet,
   die Schritte laufen darauf und es wird zurückgeschrieben; `--dry_run` schreibt kein Projekt
-  (auch keinen Projektordner) und lehnt `save_project` ab. Die Antwort hat ein Ergebnis je
+  (auch keinen Projektordner), lehnt `save_project` ab und führt im Ergebnis jedes Projekts auf,
+  was die Schritte ändern würden (`changes`, wie bei `batch`). Die Antwort hat ein Ergebnis je
   Projekt (`ok`, die Antworten der Schritte und bei einem Fehler den Fehler, seinen `code` und
   den `step`, ab 0 gezählt, `write` für das Zurückschreiben, oder keinen, wenn sich das Projekt
   nicht öffnete) und sein Protokoll, das `--output <Ordner>` auch als `<Projektdatei>.log`
@@ -639,7 +642,7 @@ Projekts, hier und seinem eingebauten *KI-Assistenten*, auch `undo` und `redo` d
 des Agenten in der Historie des Editors (nie über einen Schritt des Benutzers oder eine noch offene
 Bearbeitung hinweg), `assign_part` (Artikel des Projekts
 und des eingebauten Katalogs), `table_get`, `project_info`, `set_project_info` und
-`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind; er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
+`add_title_block_image` und `batch`, ein Rückgängig-Schritt des Agenten, der wartet, bis die Befehle darin erlaubt sind (mit `dry_run` ändert er nichts, braucht keine Freigabe und antwortet mit den Änderungen, die die Befehle machen würden); er liest und schreibt für den Agenten keine Dateien. Er steuert auch den
 Editor: `open_page` öffnet eine Seite nach Name, nach Gerät (die Seite seiner Hauptfunktion) oder
 nach Position, `close_page` schließt den Reiter einer Seite (ohne Angabe der angezeigten; `others`
 schließt stattdessen alle anderen Reiter, der letzte Reiter bleibt offen), `save_project` speichert das

@@ -229,7 +229,7 @@ fn other_state(prj: &Project, a: &Args, param: &str) -> Result<(String, Arc<Proj
     }
 }
 
-fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
+pub(crate) fn changes_json(prj: &Project, other: &Project, changes: &[ObjectChange]) -> Value {
     let page = |id: Option<u64>| id.and_then(|id| prj.pages.iter().chain(&other.pages).find(|p| p.id == id)).map(|p| p.name.clone());
     let list: Vec<Value> = changes
         .iter()
