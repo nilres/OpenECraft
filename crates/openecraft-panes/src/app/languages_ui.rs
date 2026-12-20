@@ -5,7 +5,10 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
+use crate::jobs::Job;
 use crate::session::Session;
+use openecraft_api::Translator;
+use std::collections::BTreeMap;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::translation::{self, language_name, normalize_code};
 use egui::RichText;
@@ -17,7 +20,12 @@ pub struct LanguagesUi {
     pub filter: String,
     /// Show only lines without a translation into this language.
     pub untranslated: Option<String>,
+    /// The machine translation being worked out beside the window: the target language and the translations by line.
+    pub machine: Option<(String, MachineJob)>,
 }
+
+/// A translator working beside the window: the translations by line.
+pub type MachineJob = Job<Result<BTreeMap<String, String>, String>>;
 
 /// What the pane asks of the app after drawing.
 #[derive(Default, Debug, PartialEq)]
@@ -47,11 +55,13 @@ pub enum Step {
     RemoveUnused,
 }
 
-/// Draws the pane. The fields edit a copy of the languages that becomes an edit of the session that stays open while
+/// Draws the pane; `translators` are those of the plugins (the first one translates). The fields edit a copy of the languages that becomes an edit of the session that stays open while
 /// the user types (shortcut: clones the dictionary every frame, upgrade when one is large); the clicks are steps run
 /// after drawing.
-pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui::Ui) -> LanguagesOut {
-    let (mut export_csv, mut import_csv, mut pdf) = (false, false, None);
+pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: &[Translator], ui: &mut egui::Ui) -> LanguagesOut {
+    let (mut export_csv, mut import_csv, mut pdf, mut machine) = (false, false, None, None);
+    // shortcut: the first translator only, offer a choice when plugins bring several.
+    let translator = translators.first();
     let mut steps = Vec::new();
     let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
     let mut langs = session.prj.languages.clone();
@@ -79,6 +89,16 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
                 for (l, n) in &missing {
                     let text = if *n > 0 { tr_fmt!("{} ({} open)", language_name(l), n) } else { language_name(l) };
                     ui.label(RichText::new(text).strong());
+                    if let Some(t) = translator {
+                        if st.machine.as_ref().is_some_and(|(m, _)| m == l) {
+                            ui.spinner();
+                        } else {
+                            let hint = tr_fmt!("Sends the {} lines without a translation to {}; what it answers is marked as machine-made", n, openecraft_api::params::text(&t.title));
+                            if ui.add_enabled(*n > 0 && st.machine.is_none(), egui::Button::new(tr("Machine translation"))).on_hover_text(hint).clicked() {
+                                machine = Some(l.clone());
+                            }
+                        }
+                    }
                     if icons::button(ui, Icon::Close, tr("Remove the language (its translations stay in the dictionary)")).clicked() {
                         steps.push(Step::RemoveTarget(l.clone()));
                     }
@@ -171,6 +191,16 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
     if let Err(error) = open_languages(session, langs) {
         out.errors.push(error);
     }
+    if let (Some(lang), Some(t)) = (machine, translator) {
+        st.machine = Some(start_machine(session, t, lang, ui.ctx()));
+    }
+    if let Some(done) = st.machine.as_ref().and_then(|(_, job)| job.take()) {
+        let (lang, _) = st.machine.take().expect("a job was running");
+        match done.and_then(|made| made).and_then(|made| machine_fill(session, &lang, &made)) {
+            Ok(notice) => out.notice = Some(notice),
+            Err(error) => out.errors.push(error),
+        }
+    }
     for step in steps {
         match languages_step(session, st, step) {
             Ok(notice) => out.notice = notice.or(out.notice),
@@ -192,6 +222,27 @@ pub fn open_languages(session: &mut Session, after: openecraft_core::translation
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::languages(session.prj.languages.clone()), FieldValue::languages(after));
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Starts `t` on the lines without a translation into `lang`. Only the lines leave the computer, beside the window:
+/// a service may take its time.
+fn start_machine(session: &Session, t: &Translator, lang: String, ctx: &egui::Context) -> (String, MachineJob) {
+    let (lines, source, t, target) = (translation::missing(&session.prj, &lang), session.prj.languages.source.clone(), t.clone(), lang.clone());
+    (lang, Job::start(tr("Machine translation").to_string(), ctx, move || t.translate(&lines, &source, &target)))
+}
+
+/// Fills the translations a machine `made` into `lang` as one undo step (`fill_translations`), marked as machine-made;
+/// gives the message. A language that is no longer a target is refused with the reason and changes nothing.
+pub fn machine_fill(session: &mut Session, lang: &str, made: &BTreeMap<String, String>) -> Result<String, String> {
+    let mut n = 0;
+    edit_copy(session, "fill_translations", |prj| {
+        if !prj.languages.targets.iter().any(|t| t == lang) {
+            return Err(tr("The target languages changed meanwhile").to_string());
+        }
+        n = translation::fill(prj, lang, made).0;
+        Ok(())
+    })?;
+    Ok(tr_fmt!("{} machine translations into {} to review", n, language_name(lang)))
 }
 
 /// Runs the click `step` as one undo step named like the click did before (`edit_languages`, `collect_translations`,

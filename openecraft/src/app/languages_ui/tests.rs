@@ -9,7 +9,7 @@ fn frame(session: &mut Session, st: &mut LanguagesUi) -> LanguagesOut {
     let ctx = egui::Context::default();
     let mut out = LanguagesOut::default();
     ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), ..Default::default() }, |ui| {
-        out = languages_pane(session, st, ui);
+        out = languages_pane(session, st, &[], ui);
     })
     .drop_without_applying_deltas();
     out
@@ -134,7 +134,7 @@ fn the_source_language_is_typed_letter_by_letter() {
     let mut frame = |events: Vec<egui::Event>| {
         let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(900., 700.))), events, ..Default::default() };
         ctx.run_ui(input, |ui| {
-            languages_pane(&mut session, &mut st, ui);
+            languages_pane(&mut session, &mut st, &[], ui);
         })
         .drop_without_applying_deltas();
         session.prj.languages.source.clone()
@@ -148,4 +148,39 @@ fn the_source_language_is_typed_letter_by_letter() {
     }
     assert_eq!(frame(vec![egui::Event::Text("f".into())]), source);
     assert_eq!(frame(vec![egui::Event::Text("r".into())]), "fr");
+}
+
+#[test]
+fn a_machine_translation_is_filled_as_one_step_marked_for_review() {
+    let mut session = session_with_dictionary();
+    let before = project(&session);
+    let (rev, line) = (session.history.rev, translation::missing(&session.prj, "de")[0].clone());
+    let made: std::collections::BTreeMap<String, String> = [(line.clone(), "[de] Zeile".to_string()), ("Unused line".into(), "Maschine".into())].into();
+    let notice = machine_fill(&mut session, "de", &made).unwrap();
+    assert!(notice.starts_with("1 "), "{notice}");
+    session.commit(true);
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert!(session.prj.languages.is_machine(&line, "de"));
+    assert_eq!(session.prj.languages.dictionary["Unused line"]["de"], "Unbenutzt", "a translation of a person stays");
+    assert!(machine_fill(&mut session, "fr", &made).is_err(), "not a target language");
+    session.undo();
+    assert_eq!(project(&session), before);
+}
+
+#[test]
+fn the_pane_with_a_translator_draws_without_asking_it() {
+    let translator = openecraft_api::Translator {
+        name: "never".into(),
+        title: "Never".into(),
+        help: "".into(),
+        run: std::sync::Arc::new(|_, _, _| panic!("asked without a click")),
+    };
+    let mut session = session_with_dictionary();
+    let mut st = LanguagesUi::default();
+    let ctx = egui::Context::default();
+    ctx.run_ui(egui::RawInput::default(), |ui| {
+        assert_eq!(languages_pane(&mut session, &mut st, std::slice::from_ref(&translator), ui), LanguagesOut::default());
+    })
+    .drop_without_applying_deltas();
+    assert!(st.machine.is_none());
 }

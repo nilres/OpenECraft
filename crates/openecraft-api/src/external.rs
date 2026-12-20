@@ -89,6 +89,8 @@ struct Description {
     events: Vec<EventDesc>,
     /// Code steps of report definitions: answered by `report_step` with the table.
     report_steps: Vec<StepDesc>,
+    /// Machine translations of the project texts: answered by `translate` with one translation per line.
+    translators: Vec<PaneDesc>,
 }
 
 /// An event by its name, or with what it is told of ([`crate::ProjectEvent::only`]).
@@ -846,6 +848,17 @@ impl Plugin for External {
             reg.prompt(p.name.clone(), text(p.title, &p.name), text(p.help, &p.name), p.params, move |prj, args| {
                 let answer = ask(&t, json!({ "method": "prompt", "name": name, "params": args.0, "project": project_value(prj, g)? }))?;
                 answer.get("text").and_then(Value::as_str).map(str::to_string).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "text"))
+            });
+        }
+        for d in desc.translators {
+            let (t, name) = (self.transport.clone(), d.name.clone());
+            reg.translator(d.name.clone(), text(d.title, &d.name), Text::Owned(d.help), move |lines, source, target| {
+                #[derive(Deserialize)]
+                struct Answer {
+                    translations: Vec<Option<String>>,
+                }
+                let a: Answer = decode(ask(&t, json!({ "method": "translate", "name": name, "lines": lines, "source": source, "target": target }))?)?;
+                Ok(a.translations)
             });
         }
         Ok(())

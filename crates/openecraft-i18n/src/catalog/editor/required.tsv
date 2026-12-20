@@ -1987,6 +1987,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Leuch
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Leuchten: {} ({} × {}), {} lx im Mittel, Gleichmäßigkeit {}	Luminaires : {} ({} × {}), {} lx en moyenne, uniformité {}	Luminarias: {} ({} × {}), {} lx de media, uniformidad {}
 Luminance of the background	Leuchtdichte des Hintergrunds	Luminance du fond	Luminancia del fondo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstrom, den diese Leuchte im Notbetrieb mit einem eigenen Notlichtbaustein gibt, unabhängig davon, was ihr Artikel sagt; 0: wie ihr Artikel sagt	Flux lumineux que ce luminaire donne en fonctionnement de secours avec son propre module de secours, quoi que dise son article ; 0 : comme le dit son article	Flujo luminoso que esta luminaria da en funcionamiento de emergencia con un kit de emergencia propio, diga lo que diga su artículo; 0: como dice su artículo
+Machine translation	Maschinelle Übersetzung	Traduction automatique	Traducción automática
 Machine translation: editing it marks it reviewed	Maschinelle Übersetzung: Bearbeiten markiert sie als geprüft	Traduction automatique : la modifier la marque comme vérifiée	Traducción automática: editarla la marca como revisada
 Macro box	Makrokasten	Boîte de macro	Caja de macro
 Macro boxes	Makrokästen	Boîtes de macro	Cajas de macro
@@ -3314,6 +3315,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Semikolon	Point-virgule	Punto y coma
 Send	Senden	Envoyer	Enviar
 Send to back	In den Hintergrund	Mettre à l'arrière-plan	Enviar al fondo
+Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Sendet die {} Zeilen ohne Übersetzung an {}; was er antwortet, wird als maschinell markiert	Envoie les {} lignes sans traduction à {} ; ce qu'il répond est marqué comme automatique	Envía las {} líneas sin traducción a {}; lo que responde se marca como automático
 Separator	Abscheider	Collecteur	Colector
 Separator text	Trenntext	Texte de séparation	Texto separador
 Server URL	Server-URL	URL du serveur	URL del servidor
@@ -4662,6 +4664,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} m of the route lie outside the rooms of its level or in furniture and are not calculated	{} m des Wegs liegen außerhalb der Räume seiner Etage oder in Möbeln und werden nicht berechnet	{} m du chemin se trouvent hors des salles de son niveau ou dans des meubles et ne sont pas calculés	{} m de la ruta quedan fuera de las salas de su nivel o dentro de muebles y no se calculan
 {} m of {} m wired	{} m von {} m verdrahtet	{} m sur {} m câblés	{} m de {} m cableados
 {} m: {} m east, {} m north, {}° from north	{} m: {} m nach Osten, {} m nach Norden, {}° von Norden	{} m : {} m vers l'est, {} m vers le nord, {}° depuis le nord	{} m: {} m al este, {} m al norte, {}° desde el norte
+{} machine translations into {} to review	{} maschinelle Übersetzungen ins {} zu prüfen	{} traductions automatiques en {} à vérifier	{} traducciones automáticas al {} por revisar
 {} macro boxes updated	{} Makrokästen aktualisiert	{} boîtes de macro mises à jour	{} cajas de macro actualizadas
 {} markers	{} Markierer	{} repères	{} marcadores
 {} meter places	{} Zählerplätze	{} emplacements de compteur	{} puestos de contador
