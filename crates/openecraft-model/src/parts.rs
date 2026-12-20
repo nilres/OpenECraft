@@ -216,26 +216,70 @@ pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: 
     if part.accessory && !find_part(prj, Some(db), old).is_some_and(|p| p.accessory) {
         return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", new));
     }
+    replace_rows(prj, db, tag, old, &part, |r| r.number == old);
+    Ok(())
+}
+
+/// Replaces the part of the row `id` of device `tag` by `new`, as [`replace_part`] does for the
+/// rows of a part number: the row keeps its id, place, quantity and accessories (roadmap 2.22).
+pub fn replace_row(prj: &mut Project, db: &PartsDb, tag: &str, id: u64, new: &str) -> Result<(), String> {
+    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    let old = prj.devices.get(tag).and_then(|d| d.parts.iter().find(|r| r.id == id && id != 0)).map(|r| r.number.clone());
+    let old = old.ok_or_else(|| openecraft_i18n::tr_fmt!("{} has no part {}", tag, id))?;
+    if old == new {
+        return Ok(());
+    }
+    if part.accessory && !find_part(prj, Some(db), &old).is_some_and(|p| p.accessory) {
+        return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", new));
+    }
+    replace_rows(prj, db, tag, &old, &part, |r| r.id == id);
+    Ok(())
+}
+
+/// Gives the rows `hit` of device `tag` the part `part` in place of `old`; a row of the part there
+/// already takes the quantity of a replaced one, with its accessories and its main role.
+fn replace_rows(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, part: &Part, hit: impl Fn(&PartRef) -> bool) {
+    let new = part.number.as_str();
     ensure_in_project(prj, db, new);
     let dev = prj.devices.get_mut(tag).expect("checked above");
     let mut rows: Vec<PartRef> = Vec::with_capacity(dev.parts.len());
+    let mut joined = BTreeMap::new();
     for mut r in std::mem::take(&mut dev.parts) {
-        if r.number == old {
+        if hit(&r) {
             r.number = new.into();
+            // A part that is no accessory accompanies no other row.
+            if !part.accessory && r.role == PartRole::Accessory {
+                (r.role, r.accessory_of) = (PartRole::Further, 0);
+            }
         }
         match rows.iter_mut().find(|x| x.number == r.number && x.total == r.total) {
-            Some(x) => x.count += r.count,
+            Some(x) => {
+                x.count += r.count;
+                if r.id != 0 {
+                    joined.insert(r.id, x.id);
+                }
+                if r.role == PartRole::Main {
+                    x.role = PartRole::Main;
+                }
+            }
             None => rows.push(r),
         }
     }
+    for r in rows.iter_mut() {
+        if let Some(id) = joined.get(&r.accessory_of) {
+            r.accessory_of = *id;
+        }
+    }
     dev.parts = rows;
+    if dev.parts.iter().any(|r| r.number == old) {
+        return;
+    }
     // The binding is function data: a further placement holds none.
     for f in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|f| f.tag == tag && !f.is_placement()) {
         if f.values.get("function.part_number").is_some_and(|n| n == old) {
             f.values.insert("function.part_number".into(), new.into());
         }
     }
-    Ok(())
 }
 
 pub fn excluded_from_bom(prj:&Project,tag:&str)->bool {
