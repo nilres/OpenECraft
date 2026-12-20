@@ -90,9 +90,9 @@ pub fn open(fs: &Fs, dir: &Path) -> PartsDb {
             let mut files: HashMap<String, String> = HashMap::with_capacity(index.files.len());
             let mut summaries = Vec::with_capacity(index.files.len());
             for (rel, entry) in index.files {
-                if !files.contains_key(&entry.number) {
-                    summaries.push(entry.summary.part(&entry.number));
-                    files.insert(entry.number, rel);
+                if let std::collections::hash_map::Entry::Vacant(slot) = files.entry(entry.number) {
+                    summaries.push(entry.summary.part(slot.key()));
+                    slot.insert(rel);
                 }
             }
             let (fs, dir, licence) = (fs.clone(), dir.to_path_buf(), parts_folder::licence(&**fs, dir));

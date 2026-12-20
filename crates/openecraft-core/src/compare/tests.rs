@@ -368,8 +368,7 @@ fn the_plc_hardware_of_another_project_is_compared_and_taken_by_the_names_of_its
     let mut from = Project::default();
     from.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
     from.plc.stations.push(Station { name: "CPU".into(), bus: 7, ..Default::default() });
-    let mut to = Project::default();
-    to.next_id = 20;
+    let mut to = Project { next_id: 20, ..Default::default() };
     to.plc.networks.push(BusSystem { id: 30, name: "PN1".into(), ..Default::default() });
     to.plc.stations.push(Station { name: "CPU".into(), bus: 30, ..Default::default() });
     assert!(Section::PlcHardware.same(&from, &to), "only the IDs differ");

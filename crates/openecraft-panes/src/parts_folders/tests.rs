@@ -234,8 +234,8 @@ fn opening_a_folder_reads_no_part_file_until_a_part_is_used() {
 fn a_part_changed_on_disk_before_it_is_used_is_read_as_it_is_now() {
     let (_, fs, dir) = indexed();
     let db = open(&fs, &dir);
-    let changed = Part { description: "Changed elsewhere".into(), ..part("ACME.K03") };
-    parts_folder::update(&*fs, &dir, &[changed.clone()], &[changed], &[]).unwrap();
+    let changed = [Part { description: "Changed elsewhere".into(), ..part("ACME.K03") }];
+    parts_folder::update(&*fs, &dir, &changed, &changed, &[]).unwrap();
     assert_eq!(db.summaries()[3].description, "Contactor", "the summary of the opening");
     assert_eq!(db.get("ACME.K03").unwrap().description, "Changed elsewhere");
     assert_eq!(open(&fs, &dir).summaries()[3].description, "Changed elsewhere", "opened again, the index has it too");
