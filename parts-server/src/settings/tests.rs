@@ -15,6 +15,7 @@ fn without_options_the_defaults_apply() {
     assert_eq!(s.data, PathBuf::from("parts-db.sqlite"));
     assert_eq!(s.storage, StorageKind::Sqlite);
     assert_eq!(s.access, PathBuf::from("parts-db.access.json"));
+    assert_eq!(s.parts, PathBuf::from("parts-db.parts"));
     assert_eq!(s.token, None, "an empty token is no token");
     assert!(s.install_catalogs.is_empty());
     assert_eq!(s.registration, None, "administrators decide");
@@ -58,10 +59,11 @@ fn paths_in_the_file_are_relative_to_it() {
     let dir = std::env::temp_dir().join(format!("openecraft-parts-settings-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let config = dir.join("parts-server.toml");
-    std::fs::write(&config, "data = \"db/parts.sqlite\"\naccess = \"access.json\"\n").unwrap();
+    std::fs::write(&config, "data = \"db/parts.sqlite\"\naccess = \"access.json\"\nparts = \"catalogs\"\n").unwrap();
     let s = Settings::new(args(&["--config", config.to_str().unwrap()])).unwrap();
     assert_eq!(s.data, dir.join("db/parts.sqlite"));
     assert_eq!(s.access, dir.join("access.json"));
+    assert_eq!(s.parts, dir.join("catalogs"));
     // Paths on the command line stay relative to the working directory.
     let s = Settings::new(args(&["--config", config.to_str().unwrap(), "--data", "here.sqlite"])).unwrap();
     assert_eq!(s.data, PathBuf::from("here.sqlite"));

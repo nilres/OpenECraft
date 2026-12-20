@@ -25,7 +25,7 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 
 - Configuration file (`--config <file>` or `OPENECRAFT_PARTS_SERVER_CONFIG`): a TOML
   file with the settings of the command line options under their names (`bind`,
-  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; see
   [`parts-server/parts-server.example.toml`](../parts-server/parts-server.example.toml)).
   Options on the command line or in the environment win; relative paths are relative to
@@ -37,6 +37,18 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   it. A `.json` data file selects JSON storage. New databases are filled with the
   example catalog and the bundled manufacturer catalogs; `--migrate-from` copies an
   existing database into a new one.
+- Parts folders (`--parts <folder>`, default `<data>.parts` next to the database): the
+  parts and catalogs are kept as everywhere else, one parts folder per catalog
+  (`<folder>/abb/`, `<folder>/_/` for parts of no catalog) with its `catalog.json` and one
+  JSON file per part below `parts/`, its picture and 3D model beside it. The server only
+  indexes them: the search, the lists and the dashboard answer from an index in
+  `.cache/parts-server-index.json` of each folder, rebuilt from the part files when it is
+  deleted. The database keeps the users, the history, the attached files, favorites,
+  libraries and submissions. A part file changed outside the server (an edit, a
+  `git pull`) is read again at the next start and gets a history entry that names no
+  user. At the first start of this version the parts of an existing database are copied
+  into the folders, every part read back and compared; the database keeps its parts, and
+  a copy that fails leaves the server on the database (the log says why).
 - Bundled catalogs: `crates/openecraft-parts/catalogs/<id>/` (a parts folder: `catalog.json`
   and a file per part below `parts/`, listed in `openecraft_parts::bundled`, which the example projects use too)
   are curated starter sets of real

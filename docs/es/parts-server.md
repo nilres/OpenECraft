@@ -26,7 +26,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
 
 - Archivo de configuración (`--config <file>` u `OPENECRAFT_PARTS_SERVER_CONFIG`): un
   archivo TOML con los ajustes de las opciones de la línea de comandos bajo sus nombres
-  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; véase
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Las opciones de la línea de comandos o del entorno tienen prioridad; las rutas relativas
@@ -38,6 +38,20 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   junto a él. Un archivo de datos `.json` selecciona el almacenamiento JSON. Las bases de
   datos nuevas se llenan con el catálogo de ejemplo y los catálogos de fabricantes
   incluidos; `--migrate-from` copia una base de datos existente en una nueva.
+- Carpetas de artículos (`--parts <carpeta>`, por defecto `<data>.parts` junto a la base
+  de datos): los artículos y los catálogos se guardan como en todas partes, una carpeta
+  de artículos por catálogo (`<carpeta>/abb/`, `<carpeta>/_/` para los artículos sin
+  catálogo) con su `catalog.json` y un archivo JSON por artículo bajo `parts/`, su imagen
+  y su modelo 3D al lado. El servidor solo los indexa: la búsqueda, las listas y el panel
+  responden desde un índice en `.cache/parts-server-index.json` de cada carpeta, que se
+  reconstruye a partir de los archivos de artículos si se borra. La base de datos guarda
+  los usuarios, el historial, los archivos adjuntos, los favoritos, las bibliotecas y las
+  propuestas. Un archivo de artículo cambiado fuera del servidor (una edición, un
+  `git pull`) se vuelve a leer en el siguiente arranque y recibe una entrada de historial
+  sin usuario. En el primer arranque de esta versión, los artículos de una base de datos
+  existente se copian en las carpetas, cada artículo se relee y se compara; la base de
+  datos conserva sus artículos, y una copia que falla deja el servidor en la base de
+  datos (el registro dice por qué).
 - Catálogos incluidos: `crates/openecraft-parts/catalogs/<id>/` (una carpeta de artículos: `catalog.json`
   y un archivo por artículo bajo `parts/`, listados en `openecraft_parts::bundled`, que también usan los proyectos de
   ejemplo) son conjuntos iniciales seleccionados de artículos reales de
