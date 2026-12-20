@@ -373,18 +373,24 @@ fn yes() -> &'static String {
 
 /// Writes the values of a typed map as one map sorted by key: its `rest`, with the keys of its
 /// fields merged in at their place, as the map they were before.
-fn write_merged<'a, S: serde::Serializer>(serializer: S, rest: &'a Values, mut fields: Vec<(std::borrow::Cow<'a, str>, &'a str)>) -> Result<S::Ok, S::Error> {
+fn write_merged<'a, S: serde::Serializer>(serializer: S, rest: &'a Values, fields: Vec<(std::borrow::Cow<'a, str>, &'a str)>) -> Result<S::Ok, S::Error> {
     if fields.is_empty() {
         return rest.serialize(serializer);
     }
+    serializer.collect_map(merged(rest, fields))
+}
+
+/// The values of a typed map sorted by key: its `rest` with the keys of its fields merged in.
+/// Without fields nothing is collected.
+fn merged<'a>(rest: &'a Values, mut fields: Vec<(std::borrow::Cow<'a, str>, &'a str)>) -> impl Iterator<Item = (std::borrow::Cow<'a, str>, &'a str)> + 'a {
     fields.sort_unstable_by(|a, b| a.0.cmp(&b.0));
     let mut fields = fields.into_iter().peekable();
     let mut rest = rest.iter().peekable();
-    serializer.collect_map(std::iter::from_fn(move || match (fields.peek(), rest.peek()) {
+    std::iter::from_fn(move || match (fields.peek(), rest.peek()) {
         (Some((f, _)), Some((r, _))) if r.as_str() < f.as_ref() => rest.next().map(|(k, v)| (std::borrow::Cow::Borrowed(k.as_str()), v.as_str())),
         (Some(_), _) => fields.next(),
         (None, _) => rest.next().map(|(k, v)| (std::borrow::Cow::Borrowed(k.as_str()), v.as_str())),
-    }))
+    })
 }
 
 /// The property values of a page. The wiring flags the netlist reads without the project are
@@ -529,11 +535,8 @@ impl PageValues {
     }
 
     /// All values, sorted by key.
-    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> + '_ {
-        let mut all: Vec<(&str, &str)> = self.rest.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
-        all.extend(Self::FLAGS.iter().zip(self.flags()).filter(|(_, f)| *f).map(|(k, _)| (*k, "true")));
-        all.sort_unstable_by(|a, b| a.0.cmp(b.0));
-        all.into_iter()
+    pub fn iter(&self) -> impl Iterator<Item = (std::borrow::Cow<'_, str>, &str)> + '_ {
+        merged(&self.rest, self.fields())
     }
 
     /// All values as one map.
@@ -823,10 +826,7 @@ impl SymbolValues {
 
     /// All values, sorted by key.
     pub fn iter(&self) -> impl Iterator<Item = (std::borrow::Cow<'_, str>, &str)> + '_ {
-        let mut all = self.fields();
-        all.extend(self.rest.iter().map(|(k, v)| (std::borrow::Cow::Borrowed(k.as_str()), v.as_str())));
-        all.sort_unstable_by(|a, b| a.0.cmp(&b.0));
-        all.into_iter()
+        merged(&self.rest, self.fields())
     }
 
     /// All values as one map.
