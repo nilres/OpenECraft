@@ -415,7 +415,10 @@ impl App {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;
             }
-            Some(MacroAction::UpdateBoxes(name)) => self.engineering_step(ctx, Step::UpdateBoxes(name)),
+            Some(MacroAction::UpdateBoxes(name)) => {
+                let held = self.pages_held_by_others();
+                self.engineering_step(ctx, Step::UpdateBoxes { name, held });
+            }
             Some(MacroAction::GotoBox(pi, id)) => {
                 if pi != self.session.page {
                     self.goto_page(pi, 0);

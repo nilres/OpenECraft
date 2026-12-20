@@ -52,8 +52,9 @@ impl Material {
 #[derive(Clone, Debug, PartialEq)]
 pub enum Step {
     /// The macro boxes whose macro changed in the library take its new content: those of
-    /// the macro given, of every macro without one.
-    UpdateBoxes(Option<String>),
+    /// the macro `name`, of every macro without one; boxes on the pages `held` (ids: locked
+    /// by another user of a shared project) stay as they are.
+    UpdateBoxes { name: Option<String>, held: std::collections::BTreeSet<u64> },
     /// The content of the box is saved as its macro in the library.
     SaveBox(BoxAt),
     /// The box is removed (its items stay).
@@ -209,10 +210,10 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
     let terminals = |plugins: &Plugins| if terminals_on(plugins) { Ok(()) } else { Err(terminals_off()) };
     let wiring = |plugins: &Plugins| if wiring_on(plugins) { Ok(()) } else { Err(wiring_off().to_string()) };
     match step {
-        Step::UpdateBoxes(name) => {
+        Step::UpdateBoxes { name, held } => {
             let mut done = macro_boxes::Updated::default();
             edit_copy(session, "update_macro_boxes", |prj| {
-                done = macro_boxes::update_macro(prj, lib, name.as_deref());
+                done = macro_boxes::update_except(prj, lib, name.as_deref(), &held);
                 Ok(())
             })?;
             let mut msg = tr_fmt!("{} macro boxes updated", done.updated);
@@ -221,6 +222,9 @@ pub fn engineering_step(session: &mut Session, plugins: &Plugins, parts_db: &Par
             }
             if done.locked > 0 {
                 msg = format!("{msg}\n{}", tr_fmt!("{} on released pages were left as they are", done.locked));
+            }
+            if done.held > 0 {
+                msg = format!("{msg}\n{}", tr_fmt!("{} on pages locked by other users were left as they are", done.held));
             }
             Ok(Some(msg))
         }

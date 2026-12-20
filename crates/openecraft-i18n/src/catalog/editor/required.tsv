@@ -4685,6 +4685,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} wires	{} von {} Drähten	{} fils sur {}	{} de {} cables
 {} of {} wires assigned to cores of {}	{} von {} Leitungen den Adern von {} zugewiesen	{} fils sur {} affectés aux âmes de {}	{} de {} hilos asignados a los núcleos de {}
 {} of {} wires numbered	{} von {} Leitungen nummeriert	{} fils sur {} numérotés	{} de {} hilos numerados
+{} on pages locked by other users were left as they are	{} auf von anderen Benutzern gesperrten Seiten blieben unverändert	{} sur des pages verrouillées par d'autres utilisateurs sont restées inchangées	{} en páginas bloqueadas por otros usuarios se dejaron como estaban
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
