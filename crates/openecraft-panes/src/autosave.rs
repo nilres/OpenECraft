@@ -4,6 +4,7 @@
 //! private file system instead ([`folder`]), and a project an earlier version autosaved in
 //! IndexedDB moves there. No UI code; `App` calls it.
 
+use crate::parts_folders::PartsFolders;
 use crate::session::Session;
 use openecraft_parts::PartsDb;
 use openecraft_ui::io::Store;
@@ -131,6 +132,21 @@ pub struct Autosave {
     moved: bool,
     /// What went wrong with the folder, until the app tells it.
     trouble: Option<Trouble>,
+    /// The parts folders that keep the parts database instead of the store (none: the store
+    /// keeps it, as in the tests of the project).
+    parts_folders: Option<PartsFolders>,
+    /// What went wrong with the parts folder, until the app tells it.
+    parts_trouble: Option<String>,
+}
+
+/// Where the close writes the parts database ([`Autosave::parts_closing`]).
+pub enum PartsClose {
+    /// Into the store, as before the parts folders.
+    Store,
+    /// Into the active parts folder; none: it holds them already.
+    Folder(Option<crate::parts_folders::Write>),
+    /// Nowhere: the parts folder is still being read.
+    Pending,
 }
 
 impl Autosave {
@@ -184,6 +200,39 @@ impl Autosave {
             kept: None,
             to_folder: None,
             mark_folder: false,
+            parts_folders: None,
+            parts_trouble: None,
+        }
+    }
+
+    /// Keeps the parts database in the parts folders `parts` instead of the store.
+    pub fn with_parts_folders(mut self, parts: PartsFolders) -> Autosave {
+        self.parts_folders = Some(parts);
+        self
+    }
+
+    /// The parts folders, for the settings; none in the tests of the project.
+    pub fn parts_folders(&mut self) -> Option<&mut PartsFolders> {
+        self.parts_folders.as_mut()
+    }
+
+    /// The store keeps the parts database, as before the parts folders: the app keeps it in its
+    /// storage too while the store does not work.
+    pub fn parts_in_store(&self) -> bool {
+        self.parts_folders.as_ref().is_none_or(PartsFolders::off)
+    }
+
+    /// What went wrong with the parts folder: once.
+    pub fn take_parts_trouble(&mut self) -> Option<String> {
+        self.parts_trouble.take()
+    }
+
+    /// Where the close writes `parts`.
+    pub fn parts_closing(&mut self, parts: &PartsDb) -> PartsClose {
+        match &mut self.parts_folders {
+            Some(folders) if folders.in_folder() => PartsClose::Folder(folders.writer(parts)),
+            Some(folders) if folders.pending() => PartsClose::Pending,
+            _ => PartsClose::Store,
         }
     }
 
@@ -217,7 +266,7 @@ impl Autosave {
     /// Takes values that finished loading. Returns true if the project was replaced.
     pub fn poll(&mut self, session: &mut Session, parts: &mut PartsDb) -> bool {
         let mut replaced = false;
-        let waiting = self.awaiting_project || self.awaiting_parts.is_some();
+        let waiting = self.awaiting_project || self.awaiting_parts.is_some() || self.parts_folders.as_ref().is_some_and(PartsFolders::pending);
         let open = self.in_folder();
         if let Some(folder) = &mut self.folder {
             folder.pump();
@@ -236,11 +285,26 @@ impl Autosave {
                 PARTS => {
                     let start = self.awaiting_parts.take();
                     let db = value.and_then(|v| PartsDb::from_json(std::str::from_utf8(&v).ok()?));
-                    if let Some(db) = db.filter(|_| start.as_ref() == Some(parts)) {
+                    // The folder, once read, holds the newer database.
+                    let read = self.parts_folders.as_ref().is_some_and(PartsFolders::in_folder);
+                    if let Some(db) = db.filter(|_| start.as_ref() == Some(parts) && !read) {
                         *parts = db;
+                    }
+                    // The database of an earlier version moves into the parts folder once.
+                    if let Some(folders) = self.parts_folders.as_mut().filter(|f| f.waiting()) {
+                        folders.arrived(parts.clone());
                     }
                 }
                 _ => {}
+            }
+        }
+        if let Some(folders) = &mut self.parts_folders {
+            if let Some(db) = folders.poll() {
+                *parts = db;
+            }
+            if let Some(why) = folders.take_trouble() {
+                log::warn!("The parts folder: {why}");
+                self.parts_trouble = Some(why);
             }
         }
         // The project once the folder told whether it holds one and the store which copy is newer.
@@ -267,7 +331,7 @@ impl Autosave {
         if self.to_folder.is_some() && !self.in_folder() {
             (self.to_folder, self.mark_folder, self.handed) = (None, false, None);
         }
-        if waiting && !self.awaiting_project && self.awaiting_parts.is_none() {
+        if waiting && !self.awaiting_project && self.awaiting_parts.is_none() && !self.parts_folders.as_ref().is_some_and(PartsFolders::pending) {
             // An undo step only when a part gets linked, as before; nothing to link: nothing is written (an edit still
             // open stays open).
             let before: &openecraft_core::model::Project = &session.prj;
@@ -372,7 +436,13 @@ impl Autosave {
             (self.kept, self.to_folder, self.mark_folder) = (Some(generation), None, false);
         }
         let mark = mark.unwrap_or(Mark::Alone);
-        let parts = self.awaiting_parts.is_none().then(|| parts.clone());
+        // The parts folder takes the parts database once it is read; the store before it.
+        let (parts, to_folder) = match &mut self.parts_folders {
+            Some(folders) if folders.in_folder() => (None, folders.writer(parts).map(|write| (write, parts.clone()))),
+            Some(folders) if folders.pending() => (None, None),
+            _ => (self.awaiting_parts.is_none().then(|| parts.clone()), None),
+        };
+        let at_once = to_folder.is_some() && !self.parts_folders.as_ref().is_some_and(PartsFolders::background);
         let store = self.store.clone();
         let (folder, without) = (in_folder(session), self.without.clone());
         let write = move || {
@@ -384,10 +454,17 @@ impl Autosave {
             if let Some(parts) = parts {
                 store.store(PARTS, parts.to_json().into_bytes());
             }
+            if let Some((write, parts)) = to_folder {
+                // A failure is told by the parts folders, and the next save writes every part again.
+                let _ = write.run(&parts);
+            }
         };
         self.finish();
-        if openecraft_core::analysis::threads() < 2 || !self.store.works() {
+        if openecraft_core::analysis::threads() < 2 || !self.store.works() || at_once {
             write();
+            if let Some(folders) = &mut self.parts_folders {
+                folders.written();
+            }
         } else {
             self.writing = Some(std::thread::spawn(write));
         }

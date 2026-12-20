@@ -275,14 +275,14 @@ pub fn placed(prj: &Project, poses: &[SitePose], ri: usize, it: &PanelItem) -> O
     if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) {
         return None;
     }
-    let kind = panel::part_by_number(prj, &it.part).and_then(kind_of)?;
+    let kind = panel::part_by_number(prj, &it.part).and_then(|p| kind_of(&p))?;
     let e = &prj.layout.enclosures[ri];
     let (at, height) = spot(prj, poses, ri, it)?;
     let facing = panel::side(e, it.face).and_then(|w| {
         let v = poses.get(ri)?.turn([w.normal[0], 0.0, w.normal[1]]);
         Some([v[0], v[2]])
     });
-    let symbol = panel::part_by_number(prj, &it.part).map_or_else(|| default_plan_symbol(kind, None).to_string(), |p| plan_symbol(prj, p, kind));
+    let symbol = panel::part_by_number(prj, &it.part).map_or_else(|| default_plan_symbol(kind, None).to_string(), |p| plan_symbol(prj, &p, kind));
     Some(Placed { room: ri, item: it.id, part: it.part.clone(), tag: it.tag.clone(), kind, at, height, floor: floor_of(prj, ri), ceiling: e.height, level: e.level, facing, symbol })
 }
 
@@ -299,15 +299,15 @@ pub fn bundled_parts() -> &'static [Part] {
 }
 
 /// Part `number` of the project, the generic catalog or a bundled manufacturer catalog.
-pub fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    panel::part_by_number(prj, number).or_else(|| bundled_parts().iter().find(|p| p.number == number))
+pub fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    panel::part_by_number(prj, number).or_else(|| bundled_parts().iter().find(|p| p.number == number).map(std::borrow::Cow::Borrowed))
 }
 
 /// Part `number` of the project or the generic catalog, or of a bundled manufacturer
 /// catalog, which then goes into the project.
 pub fn take_part(prj: &mut Project, number: &str) -> Option<Part> {
     if let Some(p) = panel::part_by_number(prj, number) {
-        return Some(p.clone());
+        return Some(p.into_owned());
     }
     let p = bundled_parts().iter().find(|p| p.number == number)?.clone();
     prj.parts.push(p.clone());
@@ -329,7 +329,7 @@ pub fn place(prj: &mut Project, ri: usize, part: &str, at: [f32; 2]) -> Result<u
 /// given then.
 pub fn place_at(prj: &mut Project, ri: usize, part: &str, at: [f32; 2], height: Option<f32>) -> Result<u64, String> {
     let id = mount(prj, ri, part, at, height)?;
-    if find_part(prj, part).is_some_and(is_box_enclosure) {
+    if find_part(prj, part).is_some_and(|p| is_box_enclosure(&p)) {
         return into_box(prj, ri, id);
     }
     Ok(id)
@@ -475,7 +475,7 @@ pub const SNAP_HEIGHT: f32 = 200.0;
 /// room: its mounting height near it ([`SNAP_HEIGHT`]), otherwise the point's (`None`:
 /// its mounting height).
 pub fn height_for(prj: &Project, part: &str, clicked: f32) -> Option<f32> {
-    let pd = find_part(prj, part)?;
+    let pd = &*find_part(prj, part)?;
     if on_ceiling(pd) {
         return None;
     }
@@ -839,7 +839,7 @@ fn device_kind(prj: &Project, tag: &str) -> Option<(Kind, Option<String>)> {
     use crate::parts::FnKind as F;
     let refs = prj.devices.get(tag).map(|d| d.parts.clone()).unwrap_or_default();
     if !refs.is_empty() {
-        return refs.iter().find_map(|r| find_part(prj, &r.number).and_then(kind_of).map(|k| (k, Some(r.number.clone()))));
+        return refs.iter().find_map(|r| find_part(prj, &r.number).and_then(|p| kind_of(&p)).map(|k| (k, Some(r.number.clone()))));
     }
     let letters = tag.rsplit('-').next().unwrap_or("");
     let kinds: Vec<Kind> = prj
@@ -1123,7 +1123,7 @@ fn adopt(prj: &mut Project, tag: &str, id: u64, old: Option<(usize, u64)>) -> Re
         it.set_tag(tag);
     }
     if !prj.parts.iter().any(|x| x.number == part) {
-        if let Some(x) = find_part(prj, &part).cloned() {
+        if let Some(x) = find_part(prj, &part).map(std::borrow::Cow::into_owned) {
             prj.parts.push(x);
         }
     }
@@ -1150,7 +1150,7 @@ pub fn place_device(prj: &mut Project, sc: &Circuit, tag: &str, ri: usize, part:
         Some(p) => p.clone(),
         None if !part.trim().is_empty() => {
             let pd = find_part(prj, part.trim()).ok_or_else(|| tr_fmt!("Unknown device or part: {}", part))?;
-            if kind_of(pd) != Some(d.kind) {
+            if kind_of(&pd) != Some(d.kind) {
                 return Err(tr_fmt!("{} does not fit {}: choose a part of its kind", part, tag));
             }
             part.trim().to_string()
@@ -1369,7 +1369,7 @@ fn travel_of(sym: &str, part: Option<&Part>) -> bool {
 }
 
 /// The part of device `tag`.
-fn part_of_device<'a>(prj: &'a Project, tag: &str) -> Option<&'a Part> {
+fn part_of_device<'a>(prj: &'a Project, tag: &str) -> Option<std::borrow::Cow<'a, Part>> {
     prj.devices.get(tag).and_then(|d| d.parts.first()).and_then(|r| find_part(prj, &r.number))
 }
 
@@ -1415,7 +1415,7 @@ fn drawn_kind(sym: &str) -> Kind {
 /// schematic ([`into_schematic`]). Gives the device tag; nothing is placed when it
 /// cannot go into the schematic.
 pub fn add_device(prj: &mut Project, breaker: &str, part: &str, ri: usize, at: [f32; 2], opts: &Options) -> Result<String, String> {
-    match find_part(prj, part).and_then(kind_of) {
+    match find_part(prj, part).and_then(|p| kind_of(&p)) {
         None => return Err(tr_fmt!("{} is no socket outlet, switch, light or heating element", part)),
         Some(k) if !k.mains() => return Err(tr_fmt!("{} is not connected to the mains: place it without a protective device", part)),
         Some(_) => {}
@@ -1471,13 +1471,13 @@ pub fn into_schematic(prj: &mut Project, breaker: &str, item: u64, opts: &Option
     if !it.tag.is_empty() {
         return Err(tr_fmt!("{} is device {} already", item, it.tag));
     }
-    let kind = find_part(prj, &part).and_then(kind_of).ok_or_else(|| tr_fmt!("{} is no socket outlet, switch, light or heating element", part))?;
+    let kind = find_part(prj, &part).and_then(|p| kind_of(&p)).ok_or_else(|| tr_fmt!("{} is no socket outlet, switch, light or heating element", part))?;
     if !kind.mains() {
         return Err(tr_fmt!("{} is not connected to the mains: place it without a protective device", part));
     }
     let room = prj.layout.enclosures[ri].name.clone();
     let finals = finals(prj, &nl);
-    let (def, pins) = symbol_for(prj, kind, find_part(prj, &part)).ok_or_else(|| tr("Unknown symbol").to_string())?;
+    let (def, pins) = symbol_for(prj, kind, find_part(prj, &part).as_deref()).ok_or_else(|| tr("Unknown symbol").to_string())?;
     let pages = pages_of(prj, &finals, breaker);
     let first = match pages.first() {
         Some(&k) => k,
@@ -1499,7 +1499,7 @@ pub fn into_schematic(prj: &mut Project, breaker: &str, item: u64, opts: &Option
         None => default_source(prj, &everyone, &from_all, breaker, kind, ri),
     };
     // A switch joined by travellers to the one it comes from goes onto that one's page.
-    let travel = travel_of(def.key, find_part(prj, &part));
+    let travel = travel_of(def.key, find_part(prj, &part).as_deref());
     let joins = travel && travellers_free(&everyone, &from_all, &from);
     let last = *pages.last().unwrap_or(&first);
     let page = match pages.iter().copied().find(|&k| joins && drawn_on(prj, k).iter().any(|d| d.tag == from)) {
@@ -1680,7 +1680,7 @@ pub fn drawn_on(prj: &Project, page: usize) -> Vec<Drawn> {
         let own = prj.cables.iter().find(|c| c.own(prj, "cable.target").is_some_and(|t| t == s.tag)).map(|c| c.tag.clone());
         let cable = own.or_else(|| at.iter().find_map(|q| pg.wires.iter().find(|w| !w.cable.is_empty() && (w.a.same(*q) || w.b.same(*q)))).map(|w| w.cable.clone())).unwrap_or_default();
         let from = prj.cables.iter().find(|c| !cable.is_empty() && c.tag == cable).and_then(|c| c.own(prj, "cable.source")).map(|v| v.into_owned()).unwrap_or_default();
-        let travel = travel_of(&s.sym, part_of_device(prj, &s.tag));
+        let travel = travel_of(&s.sym, part_of_device(prj, &s.tag).as_deref());
         out.push((s.pos.x, Drawn { id: s.id, function: s.function, tag: s.tag.clone(), sym: s.sym.clone(), pins: s.pins.clone(), text: s.function_text.clone(), kind: drawn_kind(&s.sym), cable, from, travel }));
     }
     out.sort_by(|a, b| a.0.total_cmp(&b.0));

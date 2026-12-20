@@ -43,6 +43,8 @@ zuletzt übernommenen Projekt), wird abgelehnt: Der Befehl schlägt fehl und das
 Befehle aller Plugins können als Stapel laufen (das Werkzeug `batch`, `Plugins::run_batch`): ein Schritt
 für alle, die Auswertung, die folgenden Auswertungsseiten und das Schreiben eines Projektordners einmal
 am Ende; schlägt einer fehl, wird der ganze Stapel zurückgenommen und der Fehler nennt seinen Schritt, ab 0 gezählt.
+Mit `dry_run` (`output::preview_batch`) laufen die Befehle auf einer Kopie mit eigenem Verlauf: Das
+Projekt und sein Verlauf bleiben, wie sie waren, und die Antwort führt die Änderungen jedes Objekts auf (`changes`).
 
 Ein Rust-Plugin kann einen Befehl mit `reg.command_ctx(name, help, params, body)`
 statt `reg.command(…)` registrieren: Der Rumpf bekommt einen `Ctx` (`project`, `set`,
@@ -81,7 +83,7 @@ Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
 neben den Sitzungswerkzeugen von `cli/` an. Die Werkzeuge, die eine Oberfläche mit
 offenem Projekt selbst ausführt, weil sie ihre Rückgängig-Historie, ihre Datei oder den Computer
 brauchen (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
-`add_title_block_image`, `batch`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
+`add_title_block_image`, `batch`, `run_code`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
 Projekt ändern, ist gemeinsam; der MCP-Server und der KI-Assistent des Editors führen sie am geöffneten Projekt aus,
 jede Änderung dort ein Rückgängig-Schritt, und seine `find_tools` und `describe_tool` nennen die
 Werkzeuge des Servers ohne Oberfläche, die er auslässt, mit dem Grund. Die Projektprüfungen selbst sind
@@ -820,6 +822,16 @@ seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
 `required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
 `replace_device_part` fügen die des neuen Artikels ebenso hinzu.
 
+Eine Funktion behält die Funktionsschablone, mit der sie gepaart wurde: `template` ihres
+Symbols, die Nummer der Schablone unter den Schablonen der Artikel des Geräts (ab 1; 0 oder
+fehlend heißt keine). Die Paarung nimmt sie vor den Anschlussbezeichnungen, und `select_part`
+setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablonen, die keine
+Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
+Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
+einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
+Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+wird im neuesten Dateiformat geschrieben.
+
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des
 Schaltschrankaufbaus. Ihr primärer automatischer Artikel wird vom physischen Layout
@@ -1262,7 +1274,7 @@ Gegenstecker (Roadmap 2.21): eine Zeile von `project.plugs` kann `mate` haben, d
 
 Hosts, die `library_standards` bekannt geben, halten `standards` im Projekt: `order` (die Normen vor General, die erste mit einem Schlüssel gewinnt), `kinds` (Listen einzelner Arten), `pins` (nach Art und Schlüssel die Norm, bei der ein Element bleibt) und `libraries` (nach Norm ihre `plot_frame`, `macro`, `page_template` und `plot_style_table`). Ein Plotrahmen, ein 3D-Makro, eine Seitenvorlage oder die Plotstiltabelle wird über seinen Schlüssel in den Normen der Liste bis hinunter zu General, den eigenen Elementen des Projekts, gesucht. Ein Projekt, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, eines ohne im Format 8. Ein Plugin, das mit einem Projekt antwortet, behält `standards`, wie es sie bekommen hat; Felder und Arten, die der Host nicht kennt, bleiben ebenfalls erhalten.
 
-Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
+Das eingebaute Plugin `standards` hat die Befehle `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (ein leeres `standard` nimmt das Anheften zurück; abgelehnt, wenn es keines gibt) und `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; leer nimmt sie zurück) legt die Stammbibliothek von General fest, einen Ordner des Unternehmens, den `sync_library` als `source` nimmt, wenn keine genannt ist, und mit dem der Editor beim Öffnen des Projekts vergleicht (`masters` von `list_standards`). `set_standards` und `remove_library_item` werden unter Nennung der Seiten abgelehnt, wenn ein Plotrahmen, den die Seiten verwenden, nicht mehr gefunden würde. Das Bearbeiten oder Löschen eines Elements, das eine Norm verdeckt, lehnen `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` und `import_plot_styles` ab; `list_page_templates` gibt `standard` an (die Norm, aus der eine Vorlage kommt) und zählt eine Vorlage nur als `builtin`, solange keine Norm sie hat; `parts_company_forms` lässt die Plotrahmen aus, die eine Norm verdeckt, und nennt sie in `shadowed`. Die Prüfung `standards` listet die Plotrahmen der Seiten, die aus einer Norm weiter unten in der Liste kommen als die erste, die ihre Art hat. Namen von Normen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, `_`, `-` und `.`; Namen in einer Projektdatei werden beim Lesen ebenso vereinheitlicht (`general` ist General: seine Elemente in `libraries` entfallen). `copy_library_item` kopiert nur in eine Norm der Liste der Art. Ein geteiltes Projekt geht auf dem Projektserver nur in das Format 9 über, solange keine andere Sitzung es geöffnet hat (das Speichern wird abgelehnt, bis sie schließen), da Sitzungen älterer Versionen die Änderung nicht bemerken würden. Die Ergänzungen sind abwärtskompatibel; `API_VERSION` bleibt unverändert.
 
 ### Hashes der Bibliothekselemente
 

@@ -463,7 +463,7 @@ fn item_checks(prj: &Project, e: &Enclosure, c: &Checked, it: &PanelItem, class:
     if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) || c.joined(it.tag.trim()) {
         return;
     }
-    let clear: Clearances = part_by_number(prj, &it.part).map(clearances).unwrap_or_default();
+    let clear: Clearances = part_by_number(prj, &it.part).map(|p| clearances(&p)).unwrap_or_default();
     if ventilation_zones(e, it, &clear).iter().any(|z| seen.iter().any(|x| overlap(x, z))) {
         push(CheckKind::Ventilation, Severity::Warning, vec![it.id, c.bar.id], tr_fmt!("{}: {} is inside the ventilation clearance of {}", e.name, c.bar.name, name));
     }

@@ -452,7 +452,7 @@ impl Glands {
     /// cable heads (`near`), the middle where none is free.
     pub fn slot(&mut self, prj: &Project, g: &PanelItem, diameter: f32, at: impl Fn([f32; 2]) -> V3, near: V3) -> V3 {
         let middle = at([0.0; 2]);
-        let cutout = (part_subgroup(prj, &g.part) == Some("Cable entry")).then(|| panel::part_by_number(prj, &g.part).and_then(|p| p.tech_value("Cutout")).map(panel::busbars::numbers)).flatten().filter(|c| c.len() >= 2);
+        let cutout = (part_subgroup(prj, &g.part) == Some("Cable entry")).then(|| panel::part_by_number(prj, &g.part).and_then(|p| p.tech_value("Cutout").map(panel::busbars::numbers))).flatten().filter(|c| c.len() >= 2);
         let through = self.through.entry(g.id).or_default();
         let q = match cutout {
             Some(c) => {

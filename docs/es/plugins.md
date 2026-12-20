@@ -43,6 +43,8 @@ confirmó por última vez) se rechaza: el comando falla y el proyecto queda como
 Los comandos de cualquier plugin pueden ejecutarse en lote (la herramienta `batch`, `Plugins::run_batch`):
 un solo paso para todos, con el análisis, las páginas de informe que siguen y la escritura de una
 carpeta de proyecto una vez al final; si uno falla, se revierte todo el lote y el error indica su paso, contado desde 0.
+Con `dry_run` (`output::preview_batch`) los comandos se ejecutan en una copia con un historial propio: el
+proyecto y su historial quedan como estaban, y la respuesta lista los cambios de cada objeto (`changes`).
 
 Un plugin de Rust puede registrar un comando con `reg.command_ctx(name, help, params, body)`
 en lugar de `reg.command(…)`: el cuerpo recibe un `Ctx` (`project`, `set`, `create`,
@@ -78,7 +80,7 @@ bloques de informes, gestión del proyecto). Un área lista sus comandos en una 
 ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las herramientas que una interfaz con
 un proyecto abierto ejecuta ella misma, porque necesitan su historial de deshacer, su archivo o el
 equipo (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
-`add_title_block_image`, `batch`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
+`add_title_block_image`, `batch`, `run_code`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
 cambian en el proyecto es compartido; el servidor MCP y el asistente de IA del editor las ejecutan en el proyecto
 abierto, cada cambio un paso de deshacer allí, y sus `find_tools` y `describe_tool` nombran las
 herramientas del servidor sin interfaz que deja fuera, con el motivo. Las propias
@@ -818,6 +820,16 @@ los lista en `accessories`; `add_accessories` añade los que aún le faltan a un
 la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
 `replace_part` y `replace_device_part` añaden del mismo modo los del nuevo artículo.
 
+Una función conserva la plantilla de funciones con la que se emparejó: `template` de su
+símbolo, el número de la plantilla entre las plantillas de los artículos del dispositivo (desde
+1; 0 o ausente es ninguna). El emparejamiento la toma antes que las designaciones de puntos de
+conexión, y `select_part` la fija en las funciones que empareja. `open_templates` lista las
+plantillas que ninguna función completa, cada una con su número `template`;
+`unpaired_functions` lista las funciones que ninguna plantilla proporciona;
+`place_open_template` coloca una función a partir de una plantilla libre (sin `template`, la
+primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`. Un
+proyecto con una función así se escribe en el formato de archivo más reciente.
+
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta
 el diseño físico, y los artículos literales adicionales se cuentan por separado. Cambiar el
@@ -1268,7 +1280,7 @@ Conectores complementarios (hoja de ruta 2.21): una fila de `project.plugs` pued
 
 Los anfitriones que anuncian `library_standards` guardan `standards` en el proyecto: `order` (las normas delante de General, gana la primera que tiene una clave), `kinds` (listas de tipos sueltos), `pins` (por tipo y clave, la norma con la que se queda un elemento) y `libraries` (por norma, sus `plot_frame`, `macro`, `page_template` y `plot_style_table`). Un marco, una macro 3D, una plantilla de página o la tabla de estilos de trazado se busca por su clave en las normas de la lista hasta General, los elementos propios del proyecto. Un proyecto cuyas normas contienen elementos se escribe en el formato de archivo 9, uno sin ellos en el formato 8. Un plugin que responde con un proyecto conserva `standards` tal como lo recibió; los campos y tipos que el anfitrión no conoce también se conservan.
 
-El plugin integrado `standards` tiene los comandos `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vacío retira la fijación; se rechaza si no hay ninguna) y `resolve_library_item` (`kind`, `key`). `set_standards` y `remove_library_item` se rechazan, nombrando las páginas, cuando un marco que usan las páginas dejaría de encontrarse. Editar o borrar un elemento que oculta una norma lo rechazan `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` e `import_plot_styles`; `list_page_templates` da `standard` (la norma de la que viene una plantilla) y cuenta una plantilla como `builtin` solo mientras ninguna norma la tiene; `parts_company_forms` deja fuera los marcos que oculta una norma y los nombra en `shadowed`. La comprobación `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que la primera que tiene su tipo. Los nombres de normas se escriben en minúsculas y solo contienen letras, dígitos, `_`, `-` y `.`; los nombres de un archivo de proyecto se normalizan igual al leerlo (`general` es General: sus elementos en `libraries` se descartan). `copy_library_item` solo copia en una norma de la lista del tipo. Un proyecto compartido solo pasa al formato 9 en el servidor de proyectos mientras ninguna otra sesión lo tiene abierto (el guardado se rechaza hasta que cierren), porque las sesiones de versiones anteriores no notarían el cambio. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
+El plugin integrado `standards` tiene los comandos `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vacío retira la fijación; se rechaza si no hay ninguna) y `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; vacío la quita) establece la biblioteca maestra de General, una carpeta de la empresa que `sync_library` toma como `source` cuando no se nombra ninguna y con la que el editor compara al abrir el proyecto (`masters` de `list_standards`). `set_standards` y `remove_library_item` se rechazan, nombrando las páginas, cuando un marco que usan las páginas dejaría de encontrarse. Editar o borrar un elemento que oculta una norma lo rechazan `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` e `import_plot_styles`; `list_page_templates` da `standard` (la norma de la que viene una plantilla) y cuenta una plantilla como `builtin` solo mientras ninguna norma la tiene; `parts_company_forms` deja fuera los marcos que oculta una norma y los nombra en `shadowed`. La comprobación `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que la primera que tiene su tipo. Los nombres de normas se escriben en minúsculas y solo contienen letras, dígitos, `_`, `-` y `.`; los nombres de un archivo de proyecto se normalizan igual al leerlo (`general` es General: sus elementos en `libraries` se descartan). `copy_library_item` solo copia en una norma de la lista del tipo. Un proyecto compartido solo pasa al formato 9 en el servidor de proyectos mientras ninguna otra sesión lo tiene abierto (el guardado se rechaza hasta que cierren), porque las sesiones de versiones anteriores no notarían el cambio. Las adiciones son compatibles con versiones anteriores; `API_VERSION` no cambia.
 
 ### Hashes de los elementos de biblioteca
 
