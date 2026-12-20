@@ -1,7 +1,7 @@
 //! Library items: the items of the project's library (parts, symbols, forms, macros and the
 //! other kinds of `openecraft_core::storage::library`) with their IDs and content hashes.
 
-use crate::params::{optional, Args, Kind, Param};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
