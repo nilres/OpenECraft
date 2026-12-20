@@ -134,6 +134,16 @@ pub static TOOLS: &[Tool] = &[
         run: merge_project_file,
     },
     Tool {
+        name: "setup_git",
+        help: tr_const!("Sets up the git repository of a project folder for OpenECraft: registers the merge driver (merge_project_file), so that changes to different records of one file merge without a conflict, and long paths on Windows"),
+        params: &[
+            optional("path", Kind::Str, tr_const!("Folder in the git work tree (default: the folder of the open project)")),
+            optional("program", Kind::Str, tr_const!("The command line program git runs as the merge driver (default: this program)")),
+        ],
+        needs_project: false,
+        run: setup_git,
+    },
+    Tool {
         name: "resolve_client_clash",
         help: tr_const!("Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)"),
         params: &[optional("theirs", Kind::Str, tr_const!("Git revision of the other side (default: the upstream branch of the current one)"))],
@@ -647,6 +657,36 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         Err(tr_fmt!("{}: {} conflicts, the values of this side were kept: {}", name, merged.conflicts.len(), merged.conflicts.join(", ")))
     }
+}
+
+/// The settings `setup_git` gives the repository: the merge driver run as `program`, and long paths.
+pub(crate) fn git_settings(program: &str) -> [(&'static str, String); 3] {
+    let program = program.replace('\\', "/");
+    [
+        ("merge.openecraft.name", "OpenECraft split project".to_string()),
+        ("merge.openecraft.driver", format!("\"{program}\" merge_project_file --base %O --ours %A --theirs %B --name %P")),
+        ("core.longpaths", "true".to_string()),
+    ]
+}
+
+fn setup_git(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let dir = match a.str("path") {
+        Some(p) => PathBuf::from(p),
+        None => s.folder().ok_or_else(|| tr("Name the folder: no project folder is open"))?,
+    };
+    if git(&dir, &["rev-parse", "--is-inside-work-tree"], None).is_err() {
+        return Err(tr_fmt!("{} is not in a git work tree: run git init first", dir.display()));
+    }
+    let program = match a.str("program") {
+        Some(p) => p.to_string(),
+        None => std::env::current_exe().map_err(|e| e.to_string())?.display().to_string(),
+    };
+    let mut set = Map::new();
+    for (key, value) in git_settings(&program) {
+        git(&dir, &["config", "--local", key, &value], None)?;
+        set.insert(key.to_string(), value.into());
+    }
+    Ok(json!({ "folder": dir.display().to_string(), "set": set }))
 }
 
 fn resolve_client_clash(s: &mut Session, a: &Args) -> Result<Value, String> {

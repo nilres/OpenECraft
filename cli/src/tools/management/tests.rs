@@ -781,3 +781,26 @@ fn a_subproject_that_cannot_be_written_takes_its_step_back() {
     assert!(run(&mut s, "extract_subproject", json!({ "name": "Power", "path": path.display().to_string(), "pages": "2" })).is_err());
     assert!(*s.project().unwrap() == before && !s.can_undo(), "the step is taken back");
 }
+
+/// Roadmap 3.12: `setup_git` registers the merge driver and long paths in the repository of a project folder, and
+/// refuses a folder outside a git work tree.
+#[test]
+fn setup_git_registers_the_merge_driver() {
+    let dir = temp_dir("setup-git");
+    let mut s = session();
+    let e = run(&mut s, "setup_git", json!({ "path": dir.to_str().unwrap() })).unwrap_err();
+    assert!(e.contains("git"), "{e}");
+    if let Err(e) = git(&dir, &["init", "-q"], None) {
+        assert!(std::env::var_os("CI").is_none(), "git is needed: {e}");
+        eprintln!("skipped: no git on this computer ({e})");
+        return;
+    }
+    let out = run(&mut s, "setup_git", json!({ "path": dir.to_str().unwrap(), "program": "C:\\Tools\\openecraft-cli.exe" })).unwrap();
+    let get = |key: &str| String::from_utf8_lossy(&git(&dir, &["config", "--local", "--get", key], None).unwrap()).trim().to_string();
+    assert_eq!(get("merge.openecraft.driver"), "\"C:/Tools/openecraft-cli.exe\" merge_project_file --base %O --ours %A --theirs %B --name %P", "{out}");
+    assert_eq!(get("merge.openecraft.name"), "OpenECraft split project");
+    assert_eq!(get("core.longpaths"), "true");
+    // Running it again changes nothing.
+    run(&mut s, "setup_git", json!({ "path": dir.to_str().unwrap(), "program": "C:\\Tools\\openecraft-cli.exe" })).unwrap();
+    assert_eq!(get("core.longpaths"), "true");
+}
