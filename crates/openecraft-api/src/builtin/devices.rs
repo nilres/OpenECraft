@@ -446,6 +446,10 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => open.first().ok_or_else(|| tr_fmt!("{} has no open function template", tag))?,
     };
     let (n, pins) = (*n, t.pin_list());
+    // Terminals, plug pins and PLC points have their own numbering (strips, plugs, PLC cards).
+    if matches!(t.kind, parts::FnKind::Terminal | parts::FnKind::PlugPin | parts::FnKind::PlcInput | parts::FnKind::PlcOutput | parts::FnKind::PlcAnalogInput | parts::FnKind::PlcAnalogOutput) {
+        return Err(tr_fmt!("{} functions are placed with their strip, plug or card", tr(t.kind.title())));
+    }
     let symbol = openecraft_core::unplaced::symbol_with_pins(t.kind, pins.len()).ok_or_else(|| tr_fmt!("No symbol draws a {} function with {} connection points", tr(t.kind.title()), pins.len()))?;
     let mut args = serde_json::Map::new();
     for (k, v) in [("page", json!(a.req("page"))), ("symbol", json!(symbol)), ("x", json!(a.num("x").unwrap_or_default())), ("y", json!(a.num("y").unwrap_or_default())), ("tag", json!(tag)), ("pins", json!(pins.join(",")))] {

@@ -677,7 +677,15 @@ pub fn pair_templates(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Pairing
 /// index of the template each one is paired with.
 fn pair_indexed(prj: &Project, db: Option<&PartsDb>, tag: &str) -> (Vec<FunctionTemplate>, Vec<Placed>, Vec<Option<usize>>) {
     let templates = available_functions(prj, db, tag);
-    let placed = placed_in_order(prj, tag);
+    let mut placed = placed_in_order(prj, tag);
+    // Designations that name another template of its kind go before the template a function
+    // keeps: its number shifts when the parts of the device change.
+    for f in placed.iter_mut().filter(|f| f.template != 0 && !f.pins.is_empty()) {
+        let kept = templates.get(f.template as usize - 1).is_some_and(|t| t.pin_list() == f.pins);
+        if !kept && templates.iter().any(|t| t.kind == f.kind && t.pin_list() == f.pins) {
+            f.template = 0;
+        }
+    }
     let mut taken = vec![false; templates.len()];
     let mut paired: Vec<Option<usize>> = vec![None; placed.len()];
     type Fits = fn(&Placed, usize, &FunctionTemplate) -> bool;

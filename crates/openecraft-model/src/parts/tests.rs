@@ -47,15 +47,20 @@ fn a_function_keeps_its_template_before_its_designations() {
     assert_eq!(alone.file_format(), crate::model::NEWEST_FORMAT, "the builds before would lose the template");
     alone.pages[0].symbols[0].template = 0;
     assert_ne!(alone.file_format(), crate::model::NEWEST_FORMAT);
-    // The second contact keeps the third template, though the first contact's designations are those of another.
+    // The second contact, without designations, keeps the third template: the order of the places does not decide.
     prj.pages[0].symbols[1].template = 3;
-    prj.pages[0].symbols[0].pins = vec!["33".into(), "34".into()];
     let pairing = pair_templates(&prj, None, "-K1");
     let pins: Vec<(u64, &str)> = pairing.pairs.iter().map(|(f, t)| (f.id, t.pins.as_str())).collect();
     assert_eq!(pins, vec![(7, "13 14"), (8, "33 34")]);
     assert_eq!(open_templates(&prj, None, "-K1"), vec![(2, FunctionTemplate::new(FnKind::No, "23 24"))]);
     assert!(unpaired_functions(&prj, None, "-K1").is_empty());
+    // Designations that name another template of its kind go before a kept template (its number
+    // shifts when the parts change): applying the designations leaves them.
+    prj.pages[0].symbols[1].pins = vec!["23".into(), "24".into()];
+    assert_eq!(apply_designations(&mut prj, None, "-K1"), 0);
+    assert_eq!(pair_templates(&prj, None, "-K1").pairs[1].1.pins, "23 24");
     // A template that is no longer there, or of another kind, is passed over.
+    prj.pages[0].symbols[1].pins.clear();
     prj.pages[0].symbols[1].template = 9;
     assert_eq!(pair_templates(&prj, None, "-K1").pairs[1].1.pins, "23 24");
     let text = serde_json::to_string(&prj.pages[0].symbols[1]).unwrap();
