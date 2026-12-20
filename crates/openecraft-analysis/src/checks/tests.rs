@@ -420,6 +420,7 @@ fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edi
 fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> {
     match name {
         "devices" => check(prj, &an.index, &an.netlist),
+        "jumpered_open_points" => open_points(prj, &an.netlist, true),
         "accessories" => check_accessories(prj, &an.index),
         "required_accessories" => check_required_accessories(prj, &an.index),
         "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
