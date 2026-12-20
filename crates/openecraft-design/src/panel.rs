@@ -209,7 +209,8 @@ pub fn plate_box(min: V3, max: V3) -> Vec<Tri> {
 
 /// Surface of an item in enclosure coordinates: the part's 3D model, or its box.
 pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part]) -> Vec<Tri> {
-    let mesh = parts.iter().find(|p| it.kind == ItemKind::Device && p.number == it.part).and_then(|p| p.model_3d.as_ref());
+    let part = device_part(it, parts);
+    let mesh = part.as_ref().and_then(|p| p.model_3d.as_ref());
     match mesh.map(|m| place_mesh(m, it)).filter(|t| !t.is_empty()) {
         Some(tris) => place_triangles(e, it, tris),
         None => {
@@ -217,6 +218,13 @@ pub fn item_surface(e: &Enclosure, it: &PanelItem, parts: &[crate::parts::Part])
             plate_box(min, max)
         }
     }
+}
+
+/// The part of device `it` among `parts`, a variant with what it takes from its bases there
+/// (roadmap 2.22).
+fn device_part<'a>(it: &PanelItem, parts: &'a [crate::parts::Part]) -> Option<std::borrow::Cow<'a, crate::parts::Part>> {
+    let find = |n: &str| parts.iter().find(|p| p.number == n);
+    find(&it.part).filter(|_| it.kind == ItemKind::Device).map(|p| crate::parts::variant::resolve(p, &find))
 }
 
 /// Snaps a value to the plate grid.
@@ -1371,7 +1379,7 @@ pub fn collisions(e: &Enclosure, parts: &[crate::parts::Part]) -> Vec<(u64, u64)
             if joint {
                 continue;
             }
-            let modelled = |it: &PanelItem| it.kind == ItemKind::Device && parts.iter().any(|p| p.number == it.part && p.model_3d.is_some());
+            let modelled = |it: &PanelItem| device_part(it, parts).is_some_and(|p| p.model_3d.is_some());
             if (modelled(a) || modelled(b)) && !surfaces_intersect(&item_surface(e, a, parts), &item_surface(e, b, parts)) {
                 continue;
             }

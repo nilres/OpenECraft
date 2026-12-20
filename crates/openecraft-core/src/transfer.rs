@@ -216,14 +216,10 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
             copied.symbols.push(key.to_string());
         }
     }
+    // A variant comes with the bases `to` lacks, also one `to` has already (roadmap 2.22).
     for number in parts {
-        if to.parts.iter().any(|p| &p.number == number) {
-            continue;
-        }
-        if let Some(part) = from.parts.iter().find(|p| &p.number == number) {
-            to.parts.push(part.clone());
-            copied.parts.push(number.clone());
-        }
+        let added = crate::parts::push_with_bases(&mut to.parts, number, &|n| from.parts.iter().find(|p| p.number == n).cloned());
+        copied.parts.extend(added);
     }
 }
 

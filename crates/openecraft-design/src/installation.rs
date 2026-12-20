@@ -309,8 +309,14 @@ fn bundled_part(number: &str) -> Option<&'static Part> {
 /// Part `number` of the project, the generic catalog or a bundled manufacturer catalog, a
 /// variant resolved along its bases in all three (roadmap 2.22).
 pub fn find_part<'a>(prj: &'a Project, number: &str) -> Option<std::borrow::Cow<'a, Part>> {
+    crate::parts::stored_part(prj, None, number).or_else(|| bundled_part(number)).map(|p| resolved(prj, p))
+}
+
+/// `part` with the fields of its bases filled in, from the project, the generic catalog or a
+/// bundled manufacturer catalog (roadmap 2.22); a part that is no variant stays borrowed.
+pub fn resolved<'a>(prj: &'a Project, part: &'a Part) -> std::borrow::Cow<'a, Part> {
     let find = |n: &str| crate::parts::stored_part(prj, None, n).or_else(|| bundled_part(n));
-    find(number).map(|p| crate::parts::variant::resolve(p, &find))
+    crate::parts::variant::resolve(part, &find)
 }
 
 /// Part `number` of the project or the generic catalog, or of a bundled manufacturer
@@ -1130,11 +1136,9 @@ fn adopt(prj: &mut Project, tag: &str, id: u64, old: Option<(usize, u64)>) -> Re
         it.kind = ItemKind::Device;
         it.set_tag(tag);
     }
-    if !prj.parts.iter().any(|x| x.number == part) {
-        if let Some(x) = find_part(prj, &part).map(std::borrow::Cow::into_owned) {
-            prj.parts.push(x);
-        }
-    }
+    // A variant as it is stored, with its bases (roadmap 2.22).
+    let catalogs = |n: &str| crate::parts::catalog().iter().find(|p| p.number == n).or_else(|| bundled_part(n)).cloned();
+    crate::parts::copy_with_bases(prj, &part, &catalogs);
     if prj.devices.get(tag).is_none_or(|d| d.parts.is_empty()) {
         let description = find_part(prj, &part).map(|x| x.description.clone()).unwrap_or_default();
         let data = prj.devices.entry(tag.to_string()).or_default();

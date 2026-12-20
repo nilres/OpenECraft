@@ -450,20 +450,27 @@ pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>>
 /// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
 /// met before ends there.
 pub fn copy_with_bases(prj: &mut Project, number: &str, find: &dyn Fn(&str) -> Option<Part>) {
-    let mut seen: Vec<String> = Vec::new();
+    push_with_bases(&mut prj.parts, number, find);
+}
+
+/// [`copy_with_bases`] into a list of parts (a project's, a clipboard's); gives the numbers added.
+pub fn push_with_bases(parts: &mut Vec<Part>, number: &str, find: &dyn Fn(&str) -> Option<Part>) -> Vec<String> {
+    let (mut seen, mut added): (Vec<String>, Vec<String>) = (Vec::new(), Vec::new());
     let mut next = number.to_string();
     while !next.is_empty() && !seen.contains(&next) {
-        let base = match prj.parts.iter().find(|p| p.number == next) {
+        let base = match parts.iter().find(|p| p.number == next) {
             Some(p) => p.variant_of.clone(),
             None => {
-                let Some(p) = find(&next) else { return };
+                let Some(p) = find(&next) else { break };
                 let base = p.variant_of.clone();
-                prj.parts.push(p);
+                added.push(p.number.clone());
+                parts.push(p);
                 base
             }
         };
         seen.push(std::mem::replace(&mut next, base));
     }
+    added
 }
 
 /// The parts a device uses, resolved (unknown numbers are left out).

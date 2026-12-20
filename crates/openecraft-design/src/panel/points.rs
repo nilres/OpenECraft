@@ -176,14 +176,16 @@ pub fn device_points(prj: &Project, it: &PanelItem) -> Vec<PlacedPoint> {
     let mut cells: Vec<(f32, f32, String, Vec<Layer>)> = Vec::new();
     let layout = if strip { crate::strips::strip_layout(prj, &it.tag) } else { Vec::new() };
     let total: f32 = layout.iter().map(|e| e.width).sum();
+    // A terminal variant resolved along its bases (roadmap 2.22).
+    let terminals: Vec<Option<std::borrow::Cow<Part>>> = layout.iter().map(|e| crate::parts::find_part(prj, None, &e.part)).collect();
     if layout.is_empty() || total <= 0.0 {
         cells.push((0.0, along, String::new(), layers));
     } else {
         let mut at = 0.0;
-        for e in &layout {
+        for (e, found) in layout.iter().zip(&terminals) {
             let width = e.width * along / total;
             if let crate::strips::ElementKind::Terminal(label) = &e.kind {
-                let part = prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == e.part).unwrap_or(main);
+                let part = found.as_deref().unwrap_or(main);
                 let size = part.size().unwrap_or([mw, mh, md]);
                 cells.push((at, width, label.clone(), vec![Layer { part, size, z: 0.0 }]));
             }

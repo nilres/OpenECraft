@@ -226,6 +226,11 @@ fn a_device_is_fitted_with_a_drilling_pattern_of_its_part() {
     run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.CB", "pattern": "REAR" })).unwrap();
     let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "" })).unwrap();
     assert_eq!(it["pattern"], "");
+    // A variant has the patterns of its base.
+    s.project_mut().unwrap().parts.push(Part { number: "X.VAR".into(), variant_of: "X.CB".into(), ..Default::default() });
+    run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "part": "X.VAR" })).unwrap();
+    let it = run(&mut s, "set_panel_item", json!({ "enclosure": name, "id": id, "pattern": "REAR" })).unwrap();
+    assert_eq!((it["pattern"].as_str(), &it["patterns"]), (Some("REAR"), &json!(["REAR"])));
 }
 
 #[test]
@@ -489,4 +494,13 @@ fn enclosure_weight_gives_the_figure_of_the_analysis_and_changes_nothing() {
     assert_eq!(s.project().unwrap().to_json(), before, "reading changes nothing");
     let unknown = run(&mut s, "enclosure_weight", json!({ "enclosure": "+NONE" })).unwrap_err();
     assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
+}
+
+#[test]
+fn an_accessory_variant_takes_the_faces_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut s = demo();
+    s.project_mut().unwrap().parts.push(Part { number: "X.HANDLE".into(), variant_of: "GEN.HANDLE-SWING".into(), ..Default::default() });
+    let err = run(&mut s, "place_accessory", json!({ "enclosure": "+CAB1", "part": "X.HANDLE", "face": "roof" })).unwrap_err();
+    assert!(err.contains("cannot be mounted"), "{err}");
 }

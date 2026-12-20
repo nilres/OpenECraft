@@ -668,7 +668,7 @@ fn out_of_terminal(along: &mut Vec<V3>, terminal: V3, axis: Option<V3>, lead: f3
 /// 3D model of its own): a dark square on the face each opens in, around the point.
 #[allow(clippy::too_many_arguments)]
 fn openings(s: &mut Scene3d, prj: &Project, e: &panel::Enclosure, it: &panel::PanelItem, pose: &SitePose, obj: Option<usize>, k: usize, lit: &dyn Fn(Color32, V3) -> Color32) {
-    let modelled = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part).is_some_and(|p| p.model_3d.is_some());
+    let modelled = openecraft_core::parts::find_part(prj, None, &it.part).is_some_and(|p| p.model_3d.is_some());
     if it.kind != ItemKind::Device || it.face == Face::Door || modelled {
         return;
     }

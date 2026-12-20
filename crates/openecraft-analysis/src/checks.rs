@@ -33,7 +33,7 @@ pub fn builtin() -> Vec<Check> {
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
         reading("required_accessories", tr_const!("Required accessories"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_required_accessories(prj, rd.index())),
-        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.components.iter().map(|c| c.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
+        Check::declared("assembly_cycle", tr_const!("Assemblies that contain themselves"), |prj| prj.parts.iter().map(|p| (p.number.clone(), assembly_components(prj, p))).collect::<Vec<_>>(), |parts| check_assembly_cycles(parts)),
         Check::declared("variant_cycle", tr_const!("Part variants that are their own base"), |prj| prj.parts.iter().map(|p| (p.number.clone(), p.variant_of.clone())).collect::<Vec<_>>(), |parts| check_variant_cycles(parts)),
         Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
@@ -574,6 +574,13 @@ fn check_required_accessories(prj: &Project, idx: &Index) -> Vec<Issue> {
         }
     }
     issues
+}
+
+/// The component numbers of part `p` of the project, a variant's taken from its bases when it
+/// has none of its own (roadmap 2.22).
+fn assembly_components(prj: &Project, p: &openecraft_core::parts::Part) -> Vec<String> {
+    let part = openecraft_core::parts::variant::resolve(p, &|n| openecraft_core::parts::stored_part(prj, None, n));
+    part.components.iter().map(|c| c.number.clone()).collect()
 }
 
 /// A part of the project that contains itself through its assemblies (roadmap 2.22 PR 4): each

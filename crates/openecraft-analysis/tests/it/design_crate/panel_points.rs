@@ -1,10 +1,14 @@
 #![allow(unused_imports)]
 use openecraft_core::panel::points::*;
 // uses of the module
-use openecraft_core::panel::{Face, ItemKind, PanelItem};
-use openecraft_core::model::{Project, SymbolInst};
-use openecraft_core::parts::vec3::{add, norm, sub, V3};
-use openecraft_core::parts::{Exit, Part};
+use openecraft_core::panel::{Face, ItemKind, PanelItem};
+
+use openecraft_core::model::{Project, SymbolInst};
+
+use openecraft_core::parts::vec3::{add, norm, sub, V3};
+
+use openecraft_core::parts::{Exit, Part};
+
 use openecraft_core::symbols::Func;
 use openecraft_core::parts::ConnectionPoint;
 use openecraft_core::sample::demo_project;
@@ -226,6 +230,23 @@ fn terminals_use_the_points_of_their_own_part() {
     assert!((top.pos[0] - centre).abs() < 0.01, "{} vs {centre}", top.pos[0]);
 }
 
+
+#[test]
+fn a_terminal_variant_uses_the_points_of_its_base() {
+    let mut prj = demo_project();
+    let points = vec![
+        ConnectionPoint { pin: "1".into(), pos: [2.6, 4.0, 30.0], exit: Exit::Up, ..Default::default() },
+        ConnectionPoint { pin: "2".into(), pos: [2.6, 44.0, 30.0], exit: Exit::Down, ..Default::default() },
+    ];
+    prj.parts.push(Part { number: "T.PE-BASE".into(), connection_points: points, ..Default::default() });
+    let pe = prj.parts.iter_mut().find(|p| p.number == "GEN.TB-PE-2.5").unwrap();
+    pe.variant_of = "T.PE-BASE".into();
+    pe.connection_points.clear();
+    let it = item(&prj, "-X1");
+    let points = device_points(&prj, &it);
+    assert!(points.iter().filter(|p| p.terminal == "PE").all(|p| p.exact), "PE terminal: points of the base of its part");
+    assert!(points.iter().any(|p| p.terminal == "PE"));
+}
 
 #[test]
 fn the_points_of_repeated_parts_are_told_apart_by_their_number() {

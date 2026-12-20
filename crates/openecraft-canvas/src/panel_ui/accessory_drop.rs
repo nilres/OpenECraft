@@ -18,9 +18,10 @@ use openecraft_core::parts::{Part, PartsDb};
 use openecraft_i18n::tr_fmt;
 use openecraft_ui::part_editor::PartDrag;
 
-/// The part being dragged: its number and the part when a parts list of the editor has
-/// it (looked up once per drag).
-pub(super) type Dragged = Option<(String, Option<Part>)>;
+/// The part being dragged: its number, the part when a parts list of the editor has it (looked
+/// up once per drag, a variant with the fields of its bases) and the part as it is stored with
+/// its bases, to copy into the project (roadmap 2.22).
+pub(super) type Dragged = Option<(String, Option<Part>, Vec<Part>)>;
 
 /// Colour of the places an accessory fits.
 fn fit_color() -> Color32 {
@@ -33,14 +34,19 @@ impl PanelUi {
         match egui::DragAndDrop::payload::<PartDrag>(ctx) {
             None => self.dragged = None,
             Some(d) if self.dragged.as_ref().is_some_and(|x| x.0 == d.number) => {}
-            Some(d) => self.dragged = Some((d.number.clone(), find_part(prj, db, &d.number).cloned())),
+            Some(d) => {
+                let mut stored = Vec::new();
+                openecraft_core::parts::push_with_bases(&mut stored, &d.number, &|n| find_part(prj, db, n).cloned());
+                let part = stored.first().map(|p| openecraft_core::parts::variant::resolve(p, &|n| stored.iter().find(|x| x.number == n)).into_owned());
+                self.dragged = Some((d.number.clone(), part, stored));
+            }
         }
     }
 
     /// The part dragged over a view, while a part is being dragged.
     fn dragged_now(&self, ctx: &egui::Context) -> Option<(String, Option<Part>)> {
         let d = egui::DragAndDrop::payload::<PartDrag>(ctx)?;
-        self.dragged.clone().filter(|x| x.0 == d.number)
+        self.dragged.clone().filter(|x| x.0 == d.number).map(|(number, part, _)| (number, part))
     }
 
     /// What the status says while a part is dragged over enclosure `ei`; `full`: it is an
@@ -67,9 +73,9 @@ impl PanelUi {
 
     /// Puts the dropped accessory at a place of enclosure `ei` and says so.
     fn drop_accessory(&mut self, prj: &mut Project, ei: usize, part: &Part, place: &Place, at: P) {
-        if !prj.parts.iter().any(|p| p.number == part.number) {
-            prj.parts.push(part.clone());
-        }
+        // As it is stored, a variant with its bases.
+        let stored = self.dragged.as_ref().map(|d| d.2.clone()).unwrap_or_default();
+        openecraft_core::parts::push_with_bases(&mut prj.parts, &part.number, &|n| stored.iter().find(|x| x.number == n).cloned());
         let number = part.number.as_str();
         self.status = match fit::put(prj, &PartsDb::default(), ei, number, place, at) {
             Ok(_) if matches!(place, Place::Device(..)) => {

@@ -25,15 +25,30 @@ const FV17: &str = "SJ.2CPX054002R9999";
 
 #[test]
 fn a_distribution_panel_dragged_over_the_cabinet_drops_into_a_free_field() {
+    let (prj, _) = drag_into_cabinet(&PartsDb::default(), FV17);
+    assert!(prj.parts.iter().any(|p| p.number == FV17), "into the project's parts");
+}
+
+#[test]
+fn a_variant_dragged_over_the_cabinet_fits_like_its_base_and_brings_it() {
+    let db = PartsDb { parts: vec![Part { number: "X.FV17".into(), variant_of: FV17.into(), ..Default::default() }] };
+    let (prj, _) = drag_into_cabinet(&db, "X.FV17");
+    let var = prj.parts.iter().find(|p| p.number == "X.FV17").expect("into the project's parts");
+    assert!(var.description.is_empty(), "as it is stored");
+    assert!(prj.parts.iter().any(|p| p.number == FV17), "with its base");
+}
+
+/// Drags part `number` of `db` over the middle field of the cabinet and drops it there.
+fn drag_into_cabinet(db: &PartsDb, number: &str) -> (Project, PanelUi) {
     let mut prj = Project::default();
     let mut ui = PanelUi::default();
-    let db = PartsDb::default();
+    let db = db.clone();
     ui.drop_part(&mut prj, &db, CABINET, None).unwrap();
     let ctx = egui::Context::default();
     // Face coordinates at half scale on the screen.
     let to_screen = |q: P| pos2(q.x * 0.5, q.y * 0.5);
     let frame = |ui: &mut PanelUi, prj: &mut Project, t: f64, events: Vec<egui::Event>, at: Option<P>| {
-        egui::DragAndDrop::set_payload(&ctx, PartDrag { number: FV17.into() });
+        egui::DragAndDrop::set_payload(&ctx, PartDrag { number: number.into() });
         let input = egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(800.0, 600.0))), time: Some(t), events, ..Default::default() };
         ctx.run_ui(input, |ui_| {
             ui.track_dragged_part(ui_.ctx(), prj, &db);
@@ -48,14 +63,14 @@ fn a_distribution_panel_dragged_over_the_cabinet_drops_into_a_free_field() {
     let screen = to_screen(at);
     frame(&mut ui, &mut prj, 0.0, vec![egui::Event::PointerMoved(screen)], Some(at));
     frame(&mut ui, &mut prj, 0.1, vec![egui::Event::PointerMoved(screen)], Some(at));
-    assert!(ui.status.contains(FV17), "{}", ui.status);
+    assert!(ui.status.contains(number), "{}", ui.status);
     let release = egui::Event::PointerButton { pos: screen, button: egui::PointerButton::Primary, pressed: false, modifiers: Default::default() };
     frame(&mut ui, &mut prj, 0.2, vec![release], Some(at));
     let e = &prj.layout.enclosures[0];
-    let panel = e.items.iter().find(|i| i.part == FV17).expect("dropped into the cabinet");
+    let panel = e.items.iter().find(|i| i.part == number).expect("dropped into the cabinet");
     assert_eq!((panel.kind, panel.face, panel.x, panel.y, panel.w, panel.h), (ItemKind::MountingPlate, Face::Plate, 250.0, 0.0, 250.0, 1050.0));
-    assert!(prj.parts.iter().any(|p| p.number == FV17), "into the project's parts");
     assert_eq!(ui.selection.iter().copied().collect::<Vec<_>>(), [panel.id]);
+    (prj, ui)
 }
 
 #[test]

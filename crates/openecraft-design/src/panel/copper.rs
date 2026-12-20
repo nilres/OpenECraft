@@ -450,7 +450,7 @@ fn item_checks(prj: &Project, e: &Enclosure, c: &Checked, it: &PanelItem, class:
     let b = item_box(e, it);
     let seen = c.boxes(it.tag.trim());
     let hit = seen.iter().any(|x| overlap(x, &b));
-    let modelled = it.kind == ItemKind::Device && prj.parts.iter().any(|p| p.number == it.part && p.model_3d.is_some());
+    let modelled = super::device_part(it, &prj.parts).is_some_and(|p| p.model_3d.is_some());
     if hit && !rule.is_some_and(|r| r.ignore) && (!modelled || surfaces_intersect(&c.surface(it.tag.trim()), &item_surface(e, it, &prj.parts))) {
         push(CheckKind::Collision, Severity::Warning, vec![c.bar.id, it.id], tr_fmt!("{}: copper bar {} collides with {}", e.name, c.bar.name, name));
         return;

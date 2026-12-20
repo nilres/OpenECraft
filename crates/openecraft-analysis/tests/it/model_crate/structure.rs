@@ -413,6 +413,16 @@ fn a_device_can_have_a_type_of_its_own() {
 }
 
 #[test]
+fn a_device_with_a_part_variant_takes_the_type_of_its_base() {
+    use openecraft_core::parts::Part;
+    let mut prj = Project::default();
+    prj.parts.push(Part { number: "SIE.3RT2015".into(), type_number: "3RT2015".into(), ..Default::default() });
+    prj.parts.push(Part { number: "SIE.3RT2015-V".into(), variant_of: "SIE.3RT2015".into(), ..Default::default() });
+    prj.devices.entry("-Q1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: "SIE.3RT2015-V".into(), ..Default::default() });
+    assert_eq!(type_designation(&prj, "-Q1").as_deref(), Some("%3RT2015"));
+}
+
+#[test]
 fn a_device_can_have_further_designations() {
     use openecraft_core::properties::{set, Object};
     assert!(is_designation("=B2-K5") && is_designation("=B2") && is_designation("+CAB2"));

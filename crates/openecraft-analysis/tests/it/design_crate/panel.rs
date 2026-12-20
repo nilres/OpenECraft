@@ -1,34 +1,58 @@
 #![allow(unused_imports)]
 use openecraft_core::panel::*;
 // uses of the module
-use openecraft_core::panel::fastening::FasteningExt;
-use openecraft_i18n::{tr, tr_fmt};
-use openecraft_core::geom::{p, P, R};
-use openecraft_core::model::Project;
-use openecraft_core::netlist::Connection;
-use openecraft_core::parts::vec3::{box_triangles, surfaces_intersect, Tri, V3};
-use openecraft_core::parts::{Exit, FnKind};
-use std::collections::{BTreeSet, HashMap, HashSet};
-use openecraft_core::panel::assembly::{assembly, mounted, Assembly, Piece};
-use openecraft_core::panel::clipboard::{copy_items, paste_items, PanelClip};
-use openecraft_core::panel::mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
-use openecraft_core::panel::checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
-use openecraft_core::panel::drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
-use openecraft_core::panel::fastening::{fastening_material, Fastening};
-use openecraft_core::panel::fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
-use openecraft_core::panel::lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
-use openecraft_core::panel::macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
-use openecraft_core::panel::placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
-use openecraft_core::panel::planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
-use openecraft_core::panel::points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
-use openecraft_core::panel::rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
+use openecraft_core::panel::fastening::FasteningExt;
+
+use openecraft_i18n::{tr, tr_fmt};
+
+use openecraft_core::geom::{p, P, R};
+
+use openecraft_core::model::Project;
+
+use openecraft_core::netlist::Connection;
+
+use openecraft_core::parts::vec3::{box_triangles, surfaces_intersect, Tri, V3};
+
+use openecraft_core::parts::{Exit, FnKind};
+
+use std::collections::{BTreeSet, HashMap, HashSet};
+
+use openecraft_core::panel::assembly::{assembly, mounted, Assembly, Piece};
+
+use openecraft_core::panel::clipboard::{copy_items, paste_items, PanelClip};
+
+use openecraft_core::panel::mounting::{can_mount, carry_mounts, mounted_items, mounting_height, remove_items};
+
+use openecraft_core::panel::checks::{box_gap, class_collisions, class_title, clearances, data_number, device_class, device_kinds, floor_height, heights, item_class, item_name, validate, CheckKind, ClassRule, Clearances, Finding, PanelRules, CLASSES};
+
+use openecraft_core::panel::drives::{drives, Drive, DriveKind, DRIVE, DRIVEN_BY};
+
+use openecraft_core::panel::fastening::{fastening_material, Fastening};
+
+use openecraft_core::panel::fill::{duct_capacity, duct_fill, duct_fill_of, duct_runs, DuctRuns, duct_inside, duct_lanes, duct_lanes_in_order, wire_area, DuctContent, DuctFill, DuctLoads, LANE_GAP, OVERFILL_COST};
+
+use openecraft_core::panel::lineup::{add_facing_cutout, add_passage, bay_left_of, bay_right_of, lineup_of, lineups, neighbours, next_passage_place, passages, positions, route_across, set_site, site_poses, unbay, Leg, Passage, SitePlace, SitePose, LINEUP_GAP, PASSAGE_DIAMETER};
+
+use openecraft_core::panel::macros::{all_macros, builtin_macros, group_members, insert_macro, macro_from_items, ItemGroup, PanelMacro};
+
+use openecraft_core::panel::placement::{align, apply_anchors, apply_one_anchor, arrange_on_rail, capture_anchors, distribute, pattern_copy, Align, AlignTo, Anchor};
+
+use openecraft_core::panel::planes::{base_at, drag_plane, plane_over, plane_at, plane_grips, PlaneGrip, swing_blockers, add_plane, default_plane, find_plane, normalize_plane, plane, plane_face_from_key, plane_face_key, plane_face_title, plane_faces, plane_normal, plane_of, remove_plane, sheet_box, standoff_boxes, standoff_part, standoff_points, MountingPlane, PlaneKind, PLANE_BASES};
+
+use openecraft_core::panel::points::{device_points, exit_vector, nozzles, point_of, PlacedPoint};
+
+use openecraft_core::panel::rack::{is_rack, mount_in_rack, mount_in_rack_on, rack_units, RACK_FACES, RACK_SYSTEM, RACK_UNIT, RACK_WIDTH};
+
 use openecraft_core::panel::rooms::{
     add_inner_wall, add_opening, add_pipe_run, add_wall_profile, pipe_run_offset, pipe_run_on_face, PIPE_RUN_WIDTH, inner_sides, moved_corner, moved_inner_end, moved_inner_wall, remove_inner_wall, side, INNER_WALL, door_zone, opening_sill, set_opening, SLIDE_DEPTH, entries, entry_direction, entry_point, ENTRY_SILL, ENTRY_SIZE, DOOR_SIZE, WINDOW_SILL, WINDOW_SIZE, bounds, cabinet_problems, cabinets_in, check_outline, floor_cells, floor_footprint, floor_problems, footprint, inside_outline, mount_ok, mount_on_wall, moved_wall, new_room, normalize_outline, outline, room_face_from_key, room_face_key, room_face_title, room_faces,
     room_of, room_place, rooms, set_outline, turned_place, set_room, stand_on_floor, at_mounting_height, stands_inside, wall_length_set, walls, Wall, MIN_WALL, ROOM_WALL,
     penetration_link, wall_links, WallLink, Via, MAX_WALL_THICKNESS, PENETRATION_SIZE, PENETRATION_TOP, is_outside, outside_building, through_wall,
-};
-use openecraft_core::panel::rooms::inner_footprint;
-use openecraft_core::panel::system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
+};
+
+use openecraft_core::panel::rooms::inner_footprint;
+
+use openecraft_core::panel::system::{apply_system, components, maker_model, outward, sync_part, system_of_part, unused_model_size, wall_box, Build, Component, Role, System, SYSTEMS};
+
 use openecraft_core::model::panel::{AirRod, Building, DoorHinge, DoorLeaf, Sheet, Electrode, ElectrodeKind, FloorPlan, Lightning, Material, RodBase, Enclosure, EnclosureKind, Face, GeoReference, InnerWall, ItemKind, Layout, Level, LinkKind, Opening, PanelItem, PanelRotation, Plot, PvArray, PvDesign, PvMounting, PvString, Roof, RoofShape, RoofWindow, Shaft, SiteLink, Stair, StairKind, Swing, Turn};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::sample::demo_project;
@@ -511,6 +535,17 @@ fn collisions_use_the_3d_models() {
     let b = dev(2, 100.0, 100.0 + h * 0.4, d * 0.6 + 2.0);
     let e = Enclosure { items: vec![a, b], ..Default::default() };
     assert_eq!(collisions(&e, &parts), vec![(1, 2)]);
+}
+
+#[test]
+fn collisions_use_the_3d_model_of_the_base_of_a_variant() {
+    let ct = openecraft_core::parts::catalog().iter().find(|p| p.number == "GEN.MPS-4-6.3A").unwrap().clone();
+    let var = openecraft_core::parts::Part { number: "X.VAR".into(), variant_of: ct.number.clone(), ..Default::default() };
+    let parts = vec![ct.clone(), var];
+    let (w, h, d) = (ct.width, ct.height, ct.depth);
+    let dev = |id, x: f32, y: f32, z: f32| PanelItem { id, kind: ItemKind::Device, part: "X.VAR".into(), x, y, w, h, d, z, ..Default::default() };
+    let e = Enclosure { items: vec![dev(1, 100.0, 100.0, 0.0), dev(2, 100.0, 100.0 + h * 0.75, d * 0.6 + 2.0)], ..Default::default() };
+    assert!(collisions(&e, &parts).is_empty());
 }
 
 #[test]

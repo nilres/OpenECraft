@@ -914,11 +914,9 @@ fn add_cable_passage(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 
 /// An accessory part of the project, the example catalog or a shipped catalog.
 fn accessory_part(prj: &Project, number: &str) -> Result<openecraft_core::parts::Part, String> {
-    if let Some(p) = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == number) {
-        return Ok(p.clone());
-    }
-    let shipped = openecraft_core::parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).find(|p| p.number == number);
-    shipped.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))
+    // A variant resolved along its bases (roadmap 2.22).
+    let part = openecraft_core::installation::find_part(prj, number).map(std::borrow::Cow::into_owned);
+    part.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown part: {}", number)))
 }
 
 fn fitting_places(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -945,10 +943,8 @@ fn place_accessory(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let face = face_arg(&prj.layout.enclosures[ei], a, "face")?.unwrap_or_default();
         let part = a.req("part").to_string();
         let pd = accessory_part(prj, &part)?;
-        // One of a shipped catalog comes into the project.
-        if !prj.parts.iter().chain(openecraft_core::parts::catalog()).any(|p| p.number == part) {
-            prj.parts.push(pd.clone());
-        }
+        // One of a shipped catalog comes into the project, a variant as it is stored with its bases.
+        openecraft_core::installation::take_part(prj, &part);
         if !panel::allowed_faces(&pd).contains(&face) {
             return Err(tr_fmt!("{} cannot be mounted on the {}", part, face.title()));
         }
@@ -1126,7 +1122,10 @@ fn set_panel_item(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             it.fastening = f;
         }
         // The drilling pattern: one of the item's part; a new part without it drops it.
-        let part = prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == it.part);
+        // A variant has the patterns of its base too (roadmap 2.22).
+        let find = |n: &str| prj.parts.iter().chain(openecraft_core::parts::catalog()).find(|p| p.number == n);
+        let part = find(&it.part).map(|p| openecraft_core::parts::variant::resolve(p, &find));
+        let part = part.as_deref();
         if let Some(name) = a.str("pattern").map(str::trim) {
             if !name.is_empty() && part.and_then(|p| p.drilling_pattern(name)).is_none() {
                 return Err(tr_fmt!("Part {} has no drilling pattern {}", it.part, name));

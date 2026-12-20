@@ -1688,7 +1688,7 @@ impl PanelUi {
         let mut tree = NavTree::default();
         self.track_dragged_part(ui.ctx(), prj, db);
         // An enclosure dragged (or a part only the parts server has) can be dropped here.
-        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part)| part.as_ref().is_none_or(parts::is_enclosure));
+        let enclosure_dragged = self.dragged.as_ref().is_some_and(|(_, part, _)| part.as_ref().is_none_or(parts::is_enclosure));
         let tree_max_h = (ui.available_height() * 0.5).max(140.0);
         // Right-clicked or dropped onto outside the rows: the background of the tree.
         let r = ui_kit::card(ui, |ui| {
@@ -2030,7 +2030,9 @@ impl PanelUi {
             };
             let mut it = e.items[idx].clone();
             let before_item = it.clone();
-            let part = prj.parts.iter().chain(parts::catalog()).find(|p| p.number == it.part).cloned();
+            // A variant resolved along its bases (roadmap 2.22).
+            let find = |n: &str| prj.parts.iter().chain(parts::catalog()).find(|p| p.number == n);
+            let part = find(&it.part).map(|p| parts::variant::resolve(p, &find).into_owned());
             let (face_w, face_h) = e.face_size(it.face);
             let room_wall = e.is_room() && matches!(it.face, Face::Wall(_) | Face::Inner(..));
             let room_height = e.height;
