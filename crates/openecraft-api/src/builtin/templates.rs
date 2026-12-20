@@ -7,7 +7,7 @@ use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates, TemplateFormula, TemplateParameter};
-use openecraft_core::design_spec::{self, Spec};
+use openecraft_core::design_spec::{self, DesignSpec};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -105,7 +105,7 @@ fn get_template(prj: &Project, _: &Args) -> Result<Value, String> {
 
 fn generate_from_specification(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let v = a.value("specification").cloned().unwrap_or(Value::Null);
-    let spec: Spec = serde_json::from_value(v).map_err(|e| tr_fmt!("Not a valid design specification: {}", e))?;
+    let spec: DesignSpec = serde_json::from_value(v).map_err(|e| tr_fmt!("Not a valid design specification: {}", e))?;
     // The step that replaces the project cannot name objects whose ids repeat: they are repaired first.
     let mut seen = std::collections::HashSet::new();
     if !prj.object_ids().into_iter().all(|id| seen.insert(id)) {

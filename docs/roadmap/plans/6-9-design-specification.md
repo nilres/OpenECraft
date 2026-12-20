@@ -32,8 +32,8 @@ Pre-planning (segments with planned devices, page macros) and the configurator a
 
 ## Pull requests
 
-1. **Specification to pages** (this PR). `openecraft_core::design_spec`: `Spec` (name, description, company, date,
-   loads `{tag, description, starter, power_kw}`), `Spec::problems`, `build`. The starter templates draw a feeder
+1. **Specification to pages** (this PR). `openecraft_core::design_spec`: `DesignSpec` (name, description, company, date,
+   loads `{tag, description, starter, power_kw}`), `DesignSpec::problems`, `build`. The starter templates draw a feeder
    without their own supply (`project_templates::starter_feeder`): its rails come from interruption points `L1` to
    `PE`, `+24V`, `0V` of one supply page (`=SUP`, circuit breaker and 24 V power supply). Each load's pages move to
    its function (`=M1`) and are copied in. Command `generate_from_specification` of the plugin `project_templates`

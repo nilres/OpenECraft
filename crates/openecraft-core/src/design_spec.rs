@@ -1,5 +1,5 @@
 //! Pages generated from a design specification (roadmap 6.9): the project data and a
-//! list of motor loads, each with its tag, starter and rated power ([`Spec`]), become
+//! list of motor loads, each with its tag, starter and rated power ([`DesignSpec`]), become
 //! a whole project: cover sheet, a supply page with the mains and the 24 V DC of the
 //! control circuits, the power and control pages of each load under its own function
 //! (`=M1`), drawn by the motor starter templates and sized from the power, and the
@@ -50,7 +50,7 @@ pub struct Load {
 /// A design specification.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]
-pub struct Spec {
+pub struct DesignSpec {
     pub name: String,
     pub description: String,
     pub company: String,
@@ -68,8 +68,8 @@ const SUPPLY: &str = "SUP";
 /// The sample specification of the tests and the documentation.
 pub const SAMPLE: &str = include_str!("design_spec/sample.json");
 
-impl Spec {
-    pub fn from_json(text: &str) -> Result<Spec, String> {
+impl DesignSpec {
+    pub fn from_json(text: &str) -> Result<DesignSpec, String> {
         serde_json::from_str(text).map_err(|e| tr_fmt!("Not a valid design specification: {}", e))
     }
 
@@ -95,7 +95,7 @@ impl Spec {
 }
 
 /// The project the specification yields; fails with its mistakes.
-pub fn build(spec: &Spec) -> Result<Project, String> {
+pub fn build(spec: &DesignSpec) -> Result<Project, String> {
     let problems = spec.problems();
     if !problems.is_empty() {
         return Err(problems.join("\n"));

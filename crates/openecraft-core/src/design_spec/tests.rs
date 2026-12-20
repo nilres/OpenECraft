@@ -1,7 +1,7 @@
 use super::*;
 
-fn sample() -> Spec {
-    Spec::from_json(SAMPLE).unwrap()
+fn sample() -> DesignSpec {
+    DesignSpec::from_json(SAMPLE).unwrap()
 }
 
 #[test]
@@ -46,6 +46,6 @@ fn mistakes_are_named_and_nothing_is_built() {
     s.loads.push(Load { tag: "SUP".into(), power_kw: 1.0, ..Default::default() });
     let e = build(&s).unwrap_err();
     assert!(e.contains("m1") && e.contains("90") && e.contains("SUP"), "{e}");
-    assert!(build(&Spec::default()).is_err());
-    assert!(Spec::from_json(r#"{ "loads": [{ "tag": "M1", "kw": 3 }] }"#).unwrap_err().contains("kw"));
+    assert!(build(&DesignSpec::default()).is_err());
+    assert!(DesignSpec::from_json(r#"{ "loads": [{ "tag": "M1", "kw": 3 }] }"#).unwrap_err().contains("kw"));
 }
