@@ -116,21 +116,29 @@ step.
 
 The shipped symbols are library files in the source code, one JSON file per symbol in the folder of its standard:
 `crates/openecraft-model/library/<standard>/symbol/` (`iec`, `nfpa` or `general`). At run time they are read only; a
-project changes a copy of them. A new shipped symbol is one such file and needs no Rust change:
+project changes a copy of them. A new shipped symbol is one such file, its item number and the translations of its
+name; it needs no Rust change:
 
 1. Draw the symbol in the symbol editor of a project and check it there (connection points on the grid, function,
    identifying letter).
 2. **Export as shipped symbol…** under its properties: choose the standard, the key (default: the key without
-   `user:`) and the category of the Insert center, then **Export…**. The file is the one a project folder writes for
-   the symbol under that key, without its library and sort key.
-3. Put the file into the folder of its standard and open a pull request with that one file. The order file
-   `symbol.order.json` beside it may stay as it is: a symbol it does not list comes after the listed ones.
+   `user:`), the category of the Insert center and, for a device, the function template (default: that of the
+   built-in symbol it copies), then **Export…**. The file is the one a project folder writes for the symbol under that
+   key, without its library and sort key.
+3. Put the file into the folder of its standard. The order file `symbol.order.json` beside it may stay as it is: a
+   symbol it does not list comes after the listed ones.
+4. `cargo run -p openecraft-model --example number_items` gives the symbol its frozen item number, a line appended to
+   `crates/openecraft-model/src/item_schemes/symbols.tsv`.
+5. Add the name of the symbol with its German, French and Spanish translation to a catalog file
+   (`crates/openecraft-i18n/src/catalog/common/required.tsv`) and run `cargo run -p openecraft-i18n --example tidy`.
+6. Open a pull request with these changes; `cargo test` checks the file (canonical, named by its key, in the folder
+   of its standard), its number and its name.
 
 The command line does the same:
 
 ```
-openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads
+openecraft-cli -p plant export_symbol_file --key user:acme_lamp --folder crates/openecraft-model/library --standard iec --category loads --function_kind Signal
 ```
 
-A key a shipped symbol has already is refused, and so is a symbol with problems the editor shows. The name of a
-contributed symbol is shown as it is written until the names of the shipped symbols get catalog lines from the files.
+A key a shipped symbol has already is refused, and so are a symbol with problems the editor shows, the category
+*User symbols* and a device symbol without a function template.

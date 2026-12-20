@@ -106,13 +106,17 @@ pub struct ShipForm {
     pub standard: &'static str,
     /// The key of the shipped symbol (empty: the default of the key in the project).
     pub key: String,
-    /// The category of the Insert center (none: that of the symbol).
+    /// The category of the Insert center (none: not chosen yet).
     pub category: Option<symbols::Category>,
+    /// The function kind (none: its own, else that of the built-in symbol it copies).
+    pub function_kind: Option<openecraft_core::parts::FnKind>,
+    /// The symbol the key was typed for.
+    pub symbol: String,
 }
 
 impl Default for ShipForm {
     fn default() -> Self {
-        ShipForm { standard: "general", key: String::new(), category: None }
+        ShipForm { standard: "general", key: String::new(), category: None, function_kind: None, symbol: String::new() }
     }
 }
 
@@ -121,34 +125,39 @@ impl ShipForm {
     pub const STANDARDS: [&'static str; 3] = ["iec", "nfpa", "general"];
 }
 
-/// *Export as shipped symbol…* of the symbol `key`: the standard, the key and the category of the file; whether *Export…*
-/// was clicked.
+/// *Export as shipped symbol…* of the symbol `key`: the standard, the key, the category and the function kind of the file; whether *Export…*
+/// was clicked. It stays open while its choices are made; the key typed is forgotten when another symbol is selected.
 pub fn ship_menu(ui: &mut egui::Ui, form: &mut ShipForm, key: &str) -> bool {
+    if form.symbol != key {
+        form.symbol = key.to_string();
+        form.key.clear();
+    }
     let mut save = false;
-    egui::containers::menu::MenuButton::new(tr("Export as shipped symbol…")).ui(ui, |ui| {
-        egui::Grid::new("symed_ship").num_columns(2).show(ui, |ui| {
-            ui.label(tr("Standard"));
-            egui::ComboBox::from_id_salt("symed_ship_standard").selected_text(form.standard).show_ui(ui, |ui| {
-                for standard in ShipForm::STANDARDS {
-                    ui.selectable_value(&mut form.standard, standard, standard);
-                }
-            });
-            ui.end_row();
-            ui.label(tr("Key"));
-            ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(symlib::shipped_key_of(key)));
-            ui.end_row();
-            ui.label(tr("Category"));
-            let shown = form.category.map_or_else(|| tr("That of the symbol"), symbols::Category::title);
-            egui::ComboBox::from_id_salt("symed_ship_category").selected_text(shown).show_ui(ui, |ui| {
-                ui.selectable_value(&mut form.category, None, tr("That of the symbol"));
-                for category in symbols::Category::ALL {
-                    ui.selectable_value(&mut form.category, Some(category), category.title());
-                }
-            });
-            ui.end_row();
+    let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+    egui::containers::menu::MenuButton::new(tr("Export as shipped symbol…")).config(config).ui(ui, |ui| {
+        ui.label(tr("Standard"));
+        ui.horizontal(|ui| {
+            for standard in ShipForm::STANDARDS {
+                ui.selectable_value(&mut form.standard, standard, standard);
+            }
         });
-        ui.weak(tr_fmt!("One file for crates/openecraft-model/library/{}/symbol/ of the source code: a complete contribution of the symbol", form.standard));
-        if ui.button(tr("Export…")).clicked() {
+        ui.label(tr("Key"));
+        ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(symlib::shipped_key_of(key)));
+        ui.label(tr("Category"));
+        egui::ScrollArea::vertical().id_salt("symed_ship_category").max_height(160.0).show(ui, |ui| {
+            for category in symbols::Category::ALL {
+                ui.selectable_value(&mut form.category, Some(category), category.title());
+            }
+        });
+        ui.label(tr("Function template"));
+        egui::ScrollArea::vertical().id_salt("symed_ship_kind").max_height(160.0).show(ui, |ui| {
+            ui.selectable_value(&mut form.function_kind, None, tr("That of the symbol"));
+            for kind in openecraft_core::parts::FnKind::ALL {
+                ui.selectable_value(&mut form.function_kind, Some(kind), tr(kind.title()));
+            }
+        });
+        ui.weak(tr_fmt!("The file for crates/openecraft-model/library/{}/symbol/ of the source code", form.standard));
+        if ui.add_enabled(form.category.is_some(), egui::Button::new(tr("Export…"))).clicked() {
             save = true;
             ui.close();
         }

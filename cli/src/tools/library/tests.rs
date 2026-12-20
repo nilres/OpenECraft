@@ -168,11 +168,13 @@ fn export_symbol_file_writes_the_shipped_file_into_the_folder_of_its_standard() 
     let mut s = new_session();
     let lamp = openecraft_core::symlib::from_def(openecraft_core::symbols::builtin("lamp").unwrap(), &[]);
     s.edit("", |p| p.symbols.push(openecraft_core::symlib::UserSymbol { key: "user:acme_lamp".into(), name: "ACME lamp".into(), ..lamp })).unwrap();
-    let out = run(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "standard": "iec", "category": "loads" })).unwrap();
-    let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&openecraft_core::symlib::shipped_symbol(s.project().unwrap(), "user:acme_lamp", None, Some(Category::Loads)).unwrap(), "iec").unwrap();
+    let out = run(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "standard": "iec", "category": "loads", "function_kind": "Signal" })).unwrap();
+    let (rel, bytes) = openecraft_core::storage::library::shipped_symbol_file(&openecraft_core::symlib::shipped_symbol(s.project().unwrap(), "user:acme_lamp", None, Some(Category::Loads), Some(FnKind::Signal)).unwrap(), "iec").unwrap();
     assert_eq!(out["file"], rel.as_str());
     assert!(rel.starts_with("iec/symbol/acme_lamp~"), "{rel}");
     assert_eq!(std::fs::read(dir.join(&rel)).unwrap(), bytes);
     assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "lamps" })).contains("coils"));
     assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "shipped_key": "lamp" })).contains("lamp"));
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "loads", "function_kind": "lamp" })).contains("Signal"));
+    assert!(refused(&mut s, "export_symbol_file", json!({ "key": "user:acme_lamp", "folder": dir.to_str().unwrap(), "category": "loads" })).contains("function"), "a device symbol without a function kind");
 }

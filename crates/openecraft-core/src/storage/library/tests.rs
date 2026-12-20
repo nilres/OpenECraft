@@ -1482,20 +1482,23 @@ fn project_with_a_lamp() -> Project {
 
 /// The shipped symbol file of the symbol `key` of `prj`, as the editor and the command line save it.
 fn ship(prj: &Project, key: &str, standard: &str, shipped_key: Option<&str>, category: Option<crate::symbols::Category>) -> Result<(String, Vec<u8>), String> {
-    shipped_symbol_file(&crate::symlib::shipped_symbol(prj, key, shipped_key, category)?, standard)
+    shipped_symbol_file(&crate::symlib::shipped_symbol(prj, key, shipped_key, category, None)?, standard)
 }
 
 #[test]
 fn a_symbol_saved_as_a_shipped_file_is_the_project_file_of_its_shipped_key() {
     let prj = project_with_a_lamp();
-    let (path, bytes) = ship(&prj, "user:acme_lamp", "general", None, None).unwrap();
+    let (path, bytes) = ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).unwrap();
     // The file a project folder writes for the symbol under its shipped key, outside a library.
     let mut symbol = prj.symbols[0].clone();
     symbol.key = "acme_lamp".into();
     symbol.library.clear();
     symbol.sort_key.clear();
     symbol.based_on.clear();
-    symbol.category = Some(crate::symbols::Category::User);
+    symbol.category = Some(crate::symbols::Category::Loads);
+    // The function kind and class of the built-in symbol it copies.
+    symbol.function_kind = Some(crate::parts::FnKind::Signal);
+    symbol.class = crate::symbols::shipped_class("lamp").unwrap_or_default().to_string();
     let mut alone = Project::default();
     alone.symbols.push(symbol.clone());
     let project_files = files(&alone).unwrap();
@@ -1516,7 +1519,7 @@ fn a_shipped_symbol_file_of_another_standard_has_its_id_and_category() {
     assert_eq!(envelope.id, Project::derived_standard_library_id("nfpa", "symbol", "nfpa_acme_lamp"));
     let (_, item) = crate::symbols::read_file(std::str::from_utf8(&bytes).unwrap()).unwrap();
     assert_eq!(item.category, Some(crate::symbols::Category::Nfpa));
-    let (_, iec) = ship(&prj, "user:acme_lamp", "iec", None, None).unwrap();
+    let (_, iec) = ship(&prj, "user:acme_lamp", "iec", None, Some(crate::symbols::Category::Loads)).unwrap();
     let envelope: Envelope<Value> = serde_json::from_slice(&iec).unwrap();
     assert_eq!(envelope.id, Project::derived_library_id("symbol", "acme_lamp"), "iec has the ID a project file of the key gets");
 }
@@ -1527,9 +1530,14 @@ fn a_symbol_is_not_saved_as_a_shipped_file_under_a_taken_or_bad_key() {
     assert!(ship(&prj, "user:other", "general", None, None).is_err(), "not in the project");
     assert!(ship(&prj, "user:acme_lamp", "general", Some("lamp"), None).is_err(), "a shipped key");
     assert!(ship(&prj, "user:acme_lamp", "general", Some("user:lamp"), None).is_err(), "a key of a user symbol");
-    assert!(ship(&prj, "user:acme_lamp", "IEC", None, None).is_err(), "no standard");
+    assert!(ship(&prj, "user:acme_lamp", "IEC", None, Some(crate::symbols::Category::Loads)).is_err(), "no standard");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, None).is_err(), "the category of the symbols of a project");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::User)).is_err(), "the category of the symbols of a project");
+    prj.symbols[0].based_on.clear();
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).is_err(), "a device symbol without a function kind");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Passive)).is_ok(), "no device");
     prj.symbols[0].pins.clear();
-    assert!(ship(&prj, "user:acme_lamp", "general", None, None).is_err(), "a symbol with problems");
+    assert!(ship(&prj, "user:acme_lamp", "general", None, Some(crate::symbols::Category::Loads)).is_err(), "a symbol with problems");
     assert_eq!(crate::symlib::shipped_key_of("user:ACME Lamp-2"), "acme_lamp_2");
 }
 
