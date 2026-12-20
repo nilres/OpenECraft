@@ -157,7 +157,7 @@ fn current(text: &str) -> Option<f64> {
 
 /// The lowest voltage, in V; a number without a unit counts as volts (`20,4…28,8 V`).
 fn lowest_voltage(text: &str) -> Option<f64> {
-    values(text).into_iter().filter(|(_, u)| u != "Hz").filter_map(|(v, u)| Some(v * if u.is_empty() { 1.0 } else { scale(u.trim_end_matches("AC").trim_end_matches("DC"), "V").unwrap_or(1.0) })).filter(|v| *v > 0.0).reduce(f64::min)
+    values(text).into_iter().filter(|(_, u)| u != "Hz").map(|(v, u)| v * scale(u.trim_end_matches("AC").trim_end_matches("DC"), "V").unwrap_or(1.0)).filter(|v| *v > 0.0).reduce(f64::min)
 }
 
 /// The highest power, in W or VA; none for an energy (`kWh`).
