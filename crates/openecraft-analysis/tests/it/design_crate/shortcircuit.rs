@@ -1,13 +1,13 @@
 #![allow(unused_imports)]
 use openecraft_core::shortcircuit::*;
 // uses of the module
-use openecraft_i18n::tr;
-use openecraft_core::electrical::{circuits, Circuit, Coordination, Earthing, Supply};
-use openecraft_core::model::*;
-use openecraft_core::netlist::{Connection, Netlist};
-use openecraft_core::parts::FnKind;
-use openecraft_core::protection::{Protection, NO_TRIP};
-use openecraft_core::issue::{Issue, Severity};
+use openecraft_i18n::tr;
+use openecraft_core::electrical::{circuits, Circuit, Coordination, Earthing, Supply};
+use openecraft_core::model::*;
+use openecraft_core::netlist::{Connection, Netlist};
+use openecraft_core::parts::FnKind;
+use openecraft_core::protection::{Protection, NO_TRIP};
+use openecraft_core::issue::{Issue, Severity};
 use std::collections::{BTreeMap, BTreeSet};
 use openecraft_core::parts::Part;
 use openecraft_core::analysis::Analysis;
