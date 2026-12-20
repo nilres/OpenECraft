@@ -33,7 +33,7 @@ pub struct Placement {
 
 fn of_symbol(prj: &Project, page: usize, s: &SymbolInst) -> Placement {
     let analysed = prj.analysed(&prj.pages[page]) && prj.symbol(&s.sym).is_some_and(|d| !matches!(s.func(&d), Func::Overview | Func::Graphic));
-    Placement { ty: symbol_type(prj, page, &s.sym), container: Container::Page(page), id: s.id, x: s.pos.x, y: s.pos.y, analysed }
+    Placement { ty: crate::representation::placed_type(prj, page, s), container: Container::Page(page), id: s.id, x: s.pos.x, y: s.pos.y, analysed }
 }
 
 /// The placements of the device `tag`: its symbols in page order, then its panel items. None

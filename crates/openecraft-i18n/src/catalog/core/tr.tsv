@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Elektrik odası
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Bir güneşlik penceresinin 0 ila 1'i kadar indirilir
+A checkpoint needs a name	Kontrol noktasının adı olmalı
 A column of a view has only a header, a format and a width	Bir görünüm sütununun yalnızca başlığı, biçimi ve genişliği vardır
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
@@ -520,6 +521,7 @@ Device list	Cihaz listesi
 Device marker	Cihaz işareti
 Device model {}: the symbols or the paths are missing	Cihaz modeli {}: semboller veya yollar eksik
 Device tag {} must not contain blanks or the separators ; | , :	{} etiketi boşluk veya ; | , : ayırıcılarını içeremez
+Device tag {} must not contain the reserved character {}	Cihaz etiketi {} ayrılmış {} karakterini içeremez
 Device tag {} must start with -, =, + or #	{} etiketi -, =, + veya # ile başlamalıdır
 Device {} already exists	{} cihazı zaten var
 Device {} does not exist	Cihaz {} mevcut değil
@@ -1126,6 +1128,8 @@ Mains frequency	Şebeke frekansı
 Mains voltage	Şebeke gerilimi
 Maintenance	Bakım
 Maintenance interval	Bakım aralığı
+Make the drawing on page {} a further placement of the function on page {}	{} sayfasındaki çizimi {} sayfasındaki fonksiyonun ek yerleşimi yap
+Make the drawing on page {} a pair cross-reference of the function on page {}	{} sayfasındaki çizimi {} sayfasındaki fonksiyonun çift çapraz referansı yap
 Maker's enclosure models	Üreticinin pano modelleri
 Manage project access	Proje erişimini yönet
 Manifold	Manifold
@@ -1306,6 +1310,7 @@ No plugs	Konnektör yok
 No reference drawing {} on the page	Sayfada {} referans çizimi yok
 No report block at or below {}	{} seviyesinde veya altında rapor bloğu yok
 No revision style with the ID {}	{} kimlikli revizyon stili yok
+No revision style {}	Revizyon stili yok: {}
 No room has luminaires or asks for light	Hiçbir odada armatür yok veya ışık istenmiyor
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
@@ -1803,10 +1808,12 @@ Response time	Tepki süresi
 Results	Sonuçlar
 Return / exhaust line	Dönüş / egzoz hattı
 Revision overview (changes)	Revizyon genel bakışı (değişiklikler)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Bu dışa aktarımda değişikliklerin işaretlendiği revizyon stili, adıyla; boş: yerleşik stil (varsayılan: projenin seçimi)
 Revision table: author of the last revision (2: the one before …)	Revizyon tablosu: son revizyonun yazarı (2: bir öncekinin …)
 Revision table: date of the last revision (2: the one before …)	Revizyon tablosu: son revizyonun tarihi (2: bir öncekinin …)
 Revision table: description of the last revision (2: the one before …)	Revizyon tablosu: son revizyonun açıklaması (2: bir öncekinin …)
 Revision table: index of the last revision (2: the one before …)	Revizyon tablosu: son revizyonun indeksi (2: bir öncekinin …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Bu dışa aktarımda değişikliklerin işaretlendiği başlangıç revizyonu, adıyla; boş: son yayımlanan (varsayılan: projenin seçimi)
 Right door leaf	Sağ kapı kanadı
 Right door leaf (front view)	Sağ kapı kanadı (ön görünüm)
 Right side panel	Sağ yan panel
@@ -2066,6 +2073,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Yapı tanımlayıcısı {} bir sayfa yönünün {} işaretini içeriyor: bunu içeren sayfa tanımları belirsizdir
 Structure identifier {} is not defined in the structure management	Yapı tanımlayıcısı {} yapı yönetiminde tanımlı değil
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Yapı tanımlayıcısı {} boşluk veya = + - & # / : işaretlerini içeremez
+Structure identifier {} must not contain the reserved character {}	Yapı tanımlayıcısı {} ayrılmış {} karakterini içeremez
 Structure identifiers	Yapı tanımlayıcıları
 Structure overview	Yapı genel bakışı
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 baskısının alt sınıfları: -KF1 röle, -QA1 kontaktör, -SF1 buton
@@ -2227,6 +2235,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
+The library files could not be applied: {}	Kütüphane dosyaları uygulanamadı: {}
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
 The light transmittance of a glass is above 0 and at most 1	Bir camın ışık geçirgenliği 0'ın üzerinde ve en çok 1'dir
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Bir ofis katının aydınlatması: kullanımlarıyla bir açık plan ofis, bir koridor ve bir toplantı odası, kendi ışık dağılımlı LED paneller ve her kullanımın istediği aydınlık şiddeti için Aydınlatma alanının düzenlediği alanlar olarak spot armatürler; seviyenin lüks haritası, odaların istediği ve ulaştığı değerlerle raporu, kurulum planındaki armatürler.
@@ -2695,6 +2704,7 @@ yellow	sarı
 {} has no door or window {}	{0} içinde {1} kapısı veya penceresi yok
 {} has no input or output {}	{}: {} girişi veya çıkışı yok
 {} has no input {}	{}: {} girişi yok
+{} has no part {}	{} cihazında {} parçası yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
@@ -2723,6 +2733,7 @@ yellow	sarı
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no luminaire for the ceiling	{} bir tavan armatürü değil
+{} is no valid library item of the kind {}: it was not applied	{} geçerli bir {} türü kütüphane öğesi değil: uygulanmadı
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
 {} is not a column of the report	{} raporun bir sütunu değil
@@ -2782,6 +2793,7 @@ yellow	sarı
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı
+{} was not applied: {}	{} uygulanmadı: {}
 {} wiring marks belong to wires that no longer exist	{} kablolama işareti artık var olmayan tellere ait
 {} without device tag on page {}	{} sayfasında cihaz etiketi olmayan {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {}, {} numaralı ara noktasından geçirilemiyor: her şeyden yarı kalınlığı kadar uzak kalan ve {} mm yarıçapla bükülen yol yok. Ara noktaları olmadan döşenir; ara noktayı taşıyın.
@@ -2827,6 +2839,8 @@ yellow	sarı
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} en az %60 DCavg gerektirir
 {}: category {} needs measures against common cause failure	{}: kategori {} ortak nedenli arızalara karşı önlemler gerektirir
 {}: compression method not supported	{}: sıkıştırma yöntemi desteklenmiyor
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: sembolün {} bağlantı noktaları kablolu; yalnızca kablosuz bir çizim çift çapraz referans olabilir
+{}: connection points {} used by {} functions (pages {})	{}: {} bağlantı noktaları {} fonksiyon tarafından kullanılıyor (sayfalar {})
 {}: core {} is not a core of the cable ({})	{}: {} damarı kablonun bir damarı değil ({})
 {}: core {} of flat cable {} lands on pin {}	{}: {} damarı, {} yassı kablosunun, {} pinine geliyor
 {}: core {} used for {} connections	{}: {} damarı {} bağlantı için kullanılıyor
@@ -2855,7 +2869,6 @@ yellow	sarı
 {}: jumper {} crosses an end plate or end bracket	{}: {} köprüsü bir uç kapağını veya klemens stoperini geçiyor
 {}: jumper {} includes a PE terminal	{}: {} köprüsü bir PE klemensi içeriyor
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: {} köprüsü {} kutup gerektiriyor, en uzun köprü parçası {} kutuplu
-{}: jumper {} on terminal {}, which is not placed	{}: {} köprüsü, yerleştirilmemiş {} klemensinde
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: {} A²s geçiriyor, {} kablosu {} A²s dayanıyor
 {}: linked electrical device {} is not in the schematic	{}: ilişkilendirilmiş elektrik cihazı {} şemada değil
 {}: linked fluid device is not in the schematic	{}: ilişkilendirilmiş akışkan cihazı şemada değil

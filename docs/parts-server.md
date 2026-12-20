@@ -91,6 +91,16 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   editor (*Forms › Title blocks › Company library*) and the command line publish and
   load. Everybody who may read parts reads them; changing them needs the right to edit
   catalogs for the whole server (editors, administrators).
+- EDZ uploads: who may edit parts uploads EPLAN Data Portal archives of up to 10 GB each
+  in *Administration › Import parts › Upload EDZ files* (`POST /api/v1/uploads?name=`,
+  `GET` lists the uploads with their state). The server writes each file to the folder
+  `<data>.uploads` while it arrives and imports them one after the other in the
+  background with the command line program (`--importer`, default `openecraft-cli`
+  beside the server; without it nothing can be uploaded) and the rights of the user who
+  uploaded it. `--master-data <folder>` gives the import a folder of EPLAN symbol
+  library exports (.esl) for the symbols the macros only name; the server ships no
+  such data. `--max-upload-gb` changes the limit; a reverse proxy in front of the
+  server must let requests of this size through.
 - Users: readers keep favorites, manufacturers change the parts and catalogs of their
   own manufacturer, editors all parts, administrators also manage the users. The
   `--token` (or `OPENECRAFT_TOKEN`) is the administrator token; `--admin-user <name>`

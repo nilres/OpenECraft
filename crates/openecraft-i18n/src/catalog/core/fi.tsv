@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Sähkötila
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Kaihdin lasketaan 0–1 ikkunansa korkeudesta
+A checkpoint needs a name	Tarkistuspisteellä on oltava nimi
 A column of a view has only a header, a format and a width	Näkymän sarakkeella on vain otsikko, muotoilu ja leveys
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
 A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
@@ -520,6 +521,7 @@ Device list	Laiteluettelo
 Device marker	Laitekilpi
 Device model {}: the symbols or the paths are missing	Laitemalli {}: symbolit tai polut puuttuvat
 Device tag {} must not contain blanks or the separators ; | , :	Tunnus {} ei saa sisältää välilyöntejä tai erottimia ; | , :
+Device tag {} must not contain the reserved character {}	Laitetunnus {} ei saa sisältää varattua merkkiä {}
 Device tag {} must start with -, =, + or #	Tunnuksen {} on alettava merkillä -, =, + tai #
 Device {} already exists	Laite {} on jo olemassa
 Device {} does not exist	Laitetta {} ei ole olemassa
@@ -1126,6 +1128,8 @@ Mains frequency	Verkkotaajuus
 Mains voltage	Verkkojännite
 Maintenance	Huolto
 Maintenance interval	Huoltoväli
+Make the drawing on page {} a further placement of the function on page {}	Tee sivun {} piirroksesta sivun {} toiminnon lisäsijoitus
+Make the drawing on page {} a pair cross-reference of the function on page {}	Tee sivun {} piirroksesta sivun {} toiminnon pariristiviittaus
 Maker's enclosure models	Valmistajan kotelomallit
 Manage project access	Hallitse projektin käyttöoikeuksia
 Manifold	Jakotukki
@@ -1306,6 +1310,7 @@ No plugs	Ei liittimiä
 No reference drawing {} on the page	Sivulla ei ole viitepiirustusta {}
 No report block at or below {}	Ei raporttilohkoa tasolla {} tai sen alapuolella
 No revision style with the ID {}	Ei revisiotyyliä tunnuksella {}
+No revision style {}	Ei revisiotyyliä {}
 No room has luminaires or asks for light	Yhdelläkään tilalla ei ole valaisimia eikä se vaadi valoa
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
@@ -1803,10 +1808,12 @@ Response time	Vasteaika
 Results	Tulokset
 Return / exhaust line	Paluu- / poistolinja
 Revision overview (changes)	Revisioiden yleiskatsaus (muutokset)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisiotyyli, jolla muutokset merkitään tässä viennissä, nimen mukaan; tyhjä: sisäänrakennettu tyyli (oletus: projektin valinta)
 Revision table: author of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision tekijä (2: sitä edellisen …)
 Revision table: date of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision päivämäärä (2: sitä edellisen …)
 Revision table: description of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision kuvaus (2: sitä edellisen …)
 Revision table: index of the last revision (2: the one before …)	Revisiotaulukko: viimeisimmän revision tunnus (2: sitä edellisen …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revisio, josta lähtien muutokset merkitään tässä viennissä, nimen mukaan; tyhjä: viimeisin julkaistu (oletus: projektin valinta)
 Right door leaf	Oikea ovilehti
 Right door leaf (front view)	Oikea ovilehti (etunäkymä)
 Right side panel	Oikea sivuseinä
@@ -2067,6 +2074,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Rakennetunnus {} sisältää sivuaspektin merkin {}: sitä käyttävät sivujen tunnukset ovat moniselitteisiä
 Structure identifier {} is not defined in the structure management	Rakennetunnusta {} ei ole määritetty rakennetunnusten hallinnassa
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Rakennetunnus {} ei saa sisältää välilyöntejä eikä merkkejä = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Rakennetunnus {} ei saa sisältää varattua merkkiä {}
 Structure identifiers	Rakennetunnukset
 Structure overview	Rakennetunnusten yleiskatsaus
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
@@ -2230,6 +2238,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Viimeistä sivua ei voi poistaa
 The letter code scheme needs a name	Kirjaintunnusskeema tarvitsee nimen
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Kerrosliittimien kerrokset: samannumeroiset liittimet sijoitettiin kerroksiin järjestyksessään
+The library files could not be applied: {}	Kirjastotiedostoja ei voitu ottaa käyttöön: {}
 The library holds {} macros; name one	Kirjastossa on {} makroa; nimeä yksi
 The light transmittance of a glass is above 0 and at most 1	Lasin valonläpäisykerroin on yli 0 ja enintään 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Toimistokerroksen valaistus: avokonttori, käytävä ja kokoushuone käyttötarkoituksineen, LED-paneelit omalla valonjaollaan ja alasvalot kenttinä, jotka Valaistus-alue järjestää kunkin käyttötarkoituksen vaatimalle valaistusvoimakkuudelle; kerroksen luksikartta, tilojen raportti vaatimuksineen ja saavutettuine arvoineen, valaisimet asennuskaaviossa.
@@ -2698,6 +2707,7 @@ yellow	keltainen
 {} has no door or window {}	Kohteessa {} ei ole ovea tai ikkunaa {}
 {} has no input or output {}	Kohteessa {} ei ole tuloa eikä lähtöä {}
 {} has no input {}	Kohteessa {} ei ole tuloa {}
+{} has no part {}	Kohteella {} ei ole osaa {}
 {} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} sisältää gitin yhdistämisristiriidan: kaksi työkopiota otti saman asiakasnumeron. Keskeytä yhdistäminen (git merge --abort), suorita resolve_client_clash toisen haaran kopiossa, tee commit ja yhdistä uudelleen (yhdistäminen, ei rebase: git pull --no-rebase); ota yhdistämisajuri käyttöön; yhden version valinta jättäisi kahdesti käytettyjä tunnuksia
@@ -2726,6 +2736,7 @@ yellow	keltainen
 {} is no ID: an ID is a whole number of a client and a counter	{} ei ole tunnus: tunnus on asiakkaasta ja laskurista muodostuva kokonaisluku
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no luminaire for the ceiling	{} ei ole katon valaisin
+{} is no valid library item of the kind {}: it was not applied	{} ei ole kelvollinen tyypin {} kirjastokohde: sitä ei otettu käyttöön
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla
 {} is not a busbar machine	{} ei ole kiskontyöstökone
 {} is not a column of the report	{} ei ole raportin sarake
@@ -2785,6 +2796,7 @@ yellow	keltainen
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin
+{} was not applied: {}	Kohdetta {} ei otettu käyttöön: {}
 {} wiring marks belong to wires that no longer exist	{} johdotusmerkintää kuuluu johtoihin, joita ei enää ole
 {} without device tag on page {}	{} ilman laitetunnusta sivulla {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} ei voi reitittää ohjauspisteensä {} kautta: ei reittiä, joka pitää puolet paksuudesta vapaana kaikesta ja taipuu säteellä {} mm. Se reititetään ilman ohjauspisteitään; siirrä ohjauspistettä.
@@ -2830,6 +2842,8 @@ yellow	keltainen
 {}: category {} needs a DCavg of at least 60 %	{}: luokka {} vaatii vähintään 60 %:n DCavg-arvon
 {}: category {} needs measures against common cause failure	{}: luokka {} vaatii toimenpiteitä yhteisvikoja vastaan
 {}: compression method not supported	{}: pakkausmenetelmää ei tueta
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolin liitäntäpisteet {} on johdotettu; vain piirros ilman johtimia voi olla pariristiviittaus
+{}: connection points {} used by {} functions (pages {})	{}: liitäntäpisteitä {} käyttää {} toimintoa (sivut {})
 {}: core {} is not a core of the cable ({})	{}: johdin {} ei ole kaapelin johdin ({})
 {}: core {} of flat cable {} lands on pin {}	{}: johdin {} (lattakaapeli {}) osuu nastaan {}
 {}: core {} used for {} connections	{}: johdinta {} käytetään {} yhteydelle
@@ -2858,7 +2872,6 @@ yellow	keltainen
 {}: jumper {} crosses an end plate or end bracket	{}: silta {} ylittää päätylevyn tai päätypidikkeen
 {}: jumper {} includes a PE terminal	{}: silta {} sisältää PE-riviliittimen
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: silta {} tarvitsee {} napaa, pisimmässä siltaosassa on {}
-{}: jumper {} on terminal {}, which is not placed	{}: silta {} riviliittimessä {}, jota ei ole sijoitettu
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: päästää läpi {} A²s, kaapeli {} kestää {} A²s
 {}: linked electrical device {} is not in the schematic	{}: linkitetty sähkölaite {} ei ole piirikaaviossa
 {}: linked fluid device is not in the schematic	{}: linkitetty fluidilaite ei ole piirikaaviossa

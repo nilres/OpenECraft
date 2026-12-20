@@ -1135,7 +1135,8 @@ pub(crate) fn join_models(mut part: Part, models: Option<&str>) -> Part {
 
 /// Lower case text the search words are looked up in.
 pub(crate) fn search_text(p: &Part) -> String {
-    [&p.number, &p.type_number, &p.order_number, &p.manufacturer, &p.description, &p.group, &p.subgroup, &p.catalog]
+    let name = openecraft_parts::tidy::manufacturer_name(&p.manufacturer).unwrap_or("");
+    [p.number.as_str(), &p.type_number, &p.order_number, &p.manufacturer, &p.description, &p.group, &p.subgroup, &p.catalog, name]
         .iter()
         .map(|s| s.to_lowercase())
         .collect::<Vec<_>>()

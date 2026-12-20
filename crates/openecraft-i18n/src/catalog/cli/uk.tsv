@@ -169,7 +169,6 @@ Name of the workspace	Назва робочого простору
 Names of the workspaces, separated by commas (default: all)	Назви робочих просторів через кому (типово: усі)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Нові облікові записи чекають схвалення адміністратора (true) або входять одразу (false)
 New file name (save as)	Нове ім’я файлу (зберегти як)
-New part number	Новий номер виробу
 No grant of {} found	Не знайдено призначень для {}
 No importer named {} (importers: {})	Немає імпортера з назвою {} (імпортери: {})
 No importer reads {} (importers: {})	Жоден імпортер не читає {} (імпортери: {})

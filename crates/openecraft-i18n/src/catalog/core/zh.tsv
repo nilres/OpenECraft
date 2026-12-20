@@ -23,6 +23,7 @@
 9 · Electrical room	9 · 电气室
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	遮阳帘降下其窗户的 0 到 1
+A checkpoint needs a name	检查点需要名称
 A column of a view has only a header, a format and a width	视图的列只有标题、格式和宽度
 A corner of the region is no finite number	区域的一个角点不是有限数
 A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
@@ -493,6 +494,7 @@ Device list	设备列表
 Device marker	设备标牌
 Device model {}: the symbols or the paths are missing	设备模型 {}：缺少符号或路径
 Device tag {} must not contain blanks or the separators ; | , :	设备标识 {} 不能包含空格或分隔符 ; | , :
+Device tag {} must not contain the reserved character {}	设备标识 {} 不得包含保留字符 {}
 Device tag {} must start with -, =, + or #	设备标识 {} 必须以 -、=、+ 或 # 开头
 Device {} already exists	设备 {} 已存在
 Device {} does not exist	设备 {} 不存在
@@ -1073,6 +1075,8 @@ Mains frequency	电网频率
 Mains voltage	电网电压
 Maintenance	维护
 Maintenance interval	维护间隔
+Make the drawing on page {} a further placement of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的另一放置
+Make the drawing on page {} a pair cross-reference of the function on page {}	将页面 {} 上的图形设为页面 {} 上功能的成对交叉引用
 Manage project access	管理项目访问权限
 Manifold	汇流板
 Manual	手册
@@ -1243,6 +1247,7 @@ No plugs	没有插头
 No reference drawing {} on the page	页上没有参考图纸 {}
 No report block at or below {}	{} 及其下层没有报表块
 No revision style with the ID {}	没有 ID 为 {} 的修订样式
+No revision style {}	没有修订样式 {}
 No room has luminaires or asks for light	没有房间含有灯具或要求光线
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
@@ -1727,10 +1732,12 @@ Response time	响应时间
 Results	结果
 Return / exhaust line	回流 / 排气管路
 Revision overview (changes)	修订概览（更改）
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	此导出中标记更改所用的修订样式，按名称；空：内置样式（默认：项目的选择）
 Revision table: author of the last revision (2: the one before …)	修订表：最近一次修订的作者（2：再前一次 …）
 Revision table: date of the last revision (2: the one before …)	修订表：最近一次修订的日期（2：再前一次 …）
 Revision table: description of the last revision (2: the one before …)	修订表：最近一次修订的说明（2：再前一次 …）
 Revision table: index of the last revision (2: the one before …)	修订表：最近一次修订的索引（2：再前一次 …）
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	此导出中标记更改所依据的修订，按名称；空：最后发布的修订（默认：项目的选择）
 Right door leaf	右门扇
 Right door leaf (front view)	右门扇（正视图）
 Right side panel	右侧板
@@ -1989,6 +1996,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	结构标识符 {} 包含页方面的符号 {}：使用它的页标识不明确
 Structure identifier {} is not defined in the structure management	结构标识符 {} 未在结构标识符管理中定义
 Structure identifier {} must not contain blanks or the signs = + - & # / :	结构标识符 {} 不得包含空格或符号 = + - & # / :
+Structure identifier {} must not contain the reserved character {}	结构标识符 {} 不得包含保留字符 {}
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
@@ -2718,6 +2726,8 @@ yellow	黄色
 {}: category {} needs a DCavg of at least 60 %	{}：类别 {} 需要至少 60 % 的 DCavg
 {}: category {} needs measures against common cause failure	{}：类别 {} 需要防止共因失效的措施
 {}: compression method not supported	{}：不支持该压缩方法
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}：符号的连接点 {} 已接线；只有无导线的图形才能作为成对交叉引用
+{}: connection points {} used by {} functions (pages {})	{}：连接点 {} 被 {} 个功能使用（页面 {}）
 {}: core {} is not a core of the cable ({})	{}：芯线 {} 不是电缆的芯线（{}）
 {}: core {} of flat cable {} lands on pin {}	{}：扁平电缆芯线 {}（{}）接在引脚 {} 上
 {}: core {} used for {} connections	{}：芯线 {} 用于 {} 个连接
@@ -2746,7 +2756,6 @@ yellow	黄色
 {}: jumper {} crosses an end plate or end bracket	{}：跳线 {} 跨越终端盖板或终端固定件
 {}: jumper {} includes a PE terminal	{}：跳线 {} 包含 PE 端子
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}：跳线 {} 需要 {} 极，最长的跳线部件只有 {} 极
-{}: jumper {} on terminal {}, which is not placed	{}：跳线 {} 位于未放置的端子 {} 上
 {}: lets through {} A²s, cable {} withstands {} A²s	{}：允通 {} A²s，电缆 {} 可承受 {} A²s
 {}: linked electrical device {} is not in the schematic	{}：关联的电气设备 {} 不在原理图中
 {}: linked fluid device is not in the schematic	{}：关联的流体设备不在原理图中

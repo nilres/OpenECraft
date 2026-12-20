@@ -130,9 +130,9 @@ fn panel_legend_lists_profiles_with_section_and_cut_length() {
 #[test]
 fn terminal_diagram_names_wired_ends_conductor_and_jumper_kind() {
     let mut prj = demo_project();
-    let data = prj.strips.entry("-X1".into()).or_default();
-    data.jumpers.insert("1".into(), 1);
-    data.jumpers.insert("3".into(), 1);
+    for t in ["1", "3"] {
+        openecraft_core::strips::set_jumper(&mut prj, "-X1", t, 1);
+    }
     let an = crate::checked_analysis(&prj);
     let t = &an.report(&prj, ReportKind::TerminalDiagram).unwrap();
     assert_eq!(t.headers.len(), 13);
@@ -187,10 +187,10 @@ fn terminal_diagram_names_busbars_and_the_mounting_rail() {
         k.sym("term_pe", 100.0 + 10.0 * i as f32, 150.0, "=B+L-XPE", n);
     }
     k.sym("term_pe", 200.0, 150.0, "=B+L-X1", "PE");
-    let data = k.prj.strips.entry("=B+L-XN".into()).or_default();
-    data.jumpers.insert("N1".into(), 1);
-    data.jumpers.insert("N2".into(), 1);
-    data.jumper_kinds.insert(1, JumperKind::Busbar);
+    for t in ["N1", "N2"] {
+        openecraft_core::strips::set_jumper(&mut k.prj, "=B+L-XN", t, 1);
+    }
+    openecraft_core::strips::set_jumper_kind(&mut k.prj, "=B+L-XN", 1, JumperKind::Busbar).unwrap();
     for strip in ["=B+L-XPE", "=B+L-X1"] {
         k.prj.strips.entry(strip.into()).or_default().pe_rail = true;
     }

@@ -86,6 +86,8 @@ impl App {
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
             Cmd::EditSymbol => self.selected_symbol().is_some(),
+            Cmd::ReplaceSymbol => !self.view_only() && self.plugins.command("update_symbol").is_some() && !self.replace_targets().is_empty(),
+            Cmd::CopySymbolToProject => !self.view_only() && self.plugins.command("copy_symbol_to_project").is_some() && self.selected_builtin_symbol().is_some(),
             Cmd::ExchangeConnectionEnds => !self.view_only() && self.plugins.command("exchange_connection_ends").is_some() && self.selected_connection().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.view_only() && self.can_rename_cable(),
             Cmd::NewTerminalStrip => !self.view_only(),
@@ -717,21 +719,22 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
+            // On a device with a main part the selection replaces it; the dialog can add the part instead.
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
-                    self.parts_ui.select_for(&tag);
+                    match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
+                        Some(main) => self.parts_ui.replace_for(&tag, main),
+                        None => self.parts_ui.select_for(&tag),
+                    }
                 }
             }
             Cmd::EditSymbol => {
                 if let Some(key) = self.selected_symbol() {
-                    self.symed.stop_drag();
-                    self.symed.sel = Some(key);
-                    self.symed.hit = None;
-                    self.symed.start = None;
-                    self.symed.fit_pending = true;
-                    self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
+                    self.edit_symbol(key);
                 }
             }
+            Cmd::ReplaceSymbol => self.open_replace_symbol(ctx),
+            Cmd::CopySymbolToProject => self.copy_symbol_to_project(ctx),
             Cmd::ShowInLayout | Cmd::ShowIn3d => {
                 if self.page_pick().is_empty() {
                     if let Some(tag) = self.selected_tag() {

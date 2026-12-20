@@ -63,6 +63,9 @@ pub struct AppState {
     pub trusted_proxies: TrustedProxies,
     /// Set while a compaction runs (`POST /compact`): only one at a time.
     pub compacting: Arc<std::sync::atomic::AtomicBool>,
+    /// EDZ archives uploaded through the web page and their imports; `None` without an
+    /// importer.
+    pub uploads: Option<Arc<crate::uploads::Uploads>>,
 }
 
 impl AppState {
@@ -84,7 +87,12 @@ impl AppState {
             legal: Arc::default(),
             cloudflare,
             trusted_proxies: TrustedProxies::default(),
+            uploads: None,
         }
+    }
+
+    pub fn with_uploads(self, uploads: Arc<crate::uploads::Uploads>) -> AppState {
+        AppState { uploads: Some(uploads), ..self }
     }
 
     /// Checks the tokens of Cloudflare Access with this verifier (keys without network).
@@ -196,6 +204,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/parts/{number}/attachments/{id}"), delete(detach))
         .route(&api("/files/{id}"), get(file))
         .route(&api("/import"), post(import_parts))
+        .route(&api("/uploads"), get(uploads).post(upload).layer(DefaultBodyLimit::disable()))
         .route(&api("/export.csv"), get(export_csv))
         .route(&api("/export.json"), get(export_json))
         .route(&api("/backup"), get(backup))
@@ -228,7 +237,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/bundled/{id}"), post(install_bundled))
         .route(&api("/access"), get(access).put(save_access))
         .layer(DefaultBodyLimit::max(openecraft_parts::api::MAX_BODY))
-        .layer(axum::middleware::from_fn_with_state(openecraft_parts::api::MAX_BODY, openecraft_auth::announced_size))
+        .layer(axum::middleware::from_fn_with_state(openecraft_parts::api::MAX_BODY, announced_size))
         .layer(axum::middleware::from_fn_with_state(state.clone(), signed_in_changes))
         .layer(axum::middleware::from_fn_with_state(state.cloudflare.clone(), openecraft_auth::cloudflare::check_token))
         .layer(axum::Extension(state.trusted_proxies.clone()))
@@ -690,6 +699,102 @@ async fn import_parts(State(state): State<AppState>, headers: HeaderMap, body: S
     let imported = store.put_parts(&user.name, parts)?.len();
     log::info!("imported {imported} parts ({})", user.name);
     Ok(Json(ImportResult { imported, revision: store.revision }))
+}
+
+/// [`openecraft_auth::announced_size`] for every request but uploads, which have their
+/// own limit ([`crate::uploads::Config::max_bytes`]).
+async fn announced_size(max: State<usize>, req: Request, next: Next) -> Response {
+    if req.uri().path().ends_with(&format!("{API_PREFIX}/uploads")) {
+        next.run(req).await
+    } else {
+        openecraft_auth::announced_size(max, req, next).await
+    }
+}
+
+#[derive(Deserialize)]
+struct UploadQuery {
+    name: String,
+}
+
+/// The uploads, for those who may import parts.
+fn uploads_of(state: &AppState, headers: &HeaderMap) -> Result<(User, Arc<crate::uploads::Uploads>)> {
+    let (user, access) = user(state, headers)?;
+    if !access.anywhere(PartsRight::EditParts) {
+        return Err(forbidden(format!("user '{}' is not allowed to do this", user.name)));
+    }
+    let uploads = state.uploads.clone().ok_or_else(|| AppError::new(StatusCode::SERVICE_UNAVAILABLE, "this server imports no uploaded files (no importer)".into()))?;
+    Ok((user, uploads))
+}
+
+/// The uploads and what the server takes.
+#[derive(serde::Serialize)]
+struct UploadList {
+    /// Largest upload in bytes.
+    max_bytes: u64,
+    /// Whether the imports take symbols from EPLAN master data.
+    master_data: bool,
+    jobs: Vec<crate::uploads::Job>,
+}
+
+async fn uploads(State(state): State<AppState>, headers: HeaderMap) -> Result<Json<UploadList>> {
+    let (_, uploads) = uploads_of(&state, &headers)?;
+    let c = uploads.config();
+    Ok(Json(UploadList { max_bytes: c.max_bytes, master_data: c.master_data.is_some(), jobs: uploads.list() }))
+}
+
+/// Takes an EDZ archive (`?name=<file>`) of at most the configured size, written to disk
+/// as it arrives, and queues its import with the token of the request.
+async fn upload(State(state): State<AppState>, headers: HeaderMap, Query(q): Query<UploadQuery>, body: axum::body::Body) -> Result<Json<crate::uploads::Job>> {
+    use http_body_util::BodyExt;
+    use tokio::io::AsyncWriteExt;
+    let (user, uploads) = uploads_of(&state, &headers)?;
+    let token = presented(&headers).ok_or_else(|| bad("uploading needs a sign-in with a user name and password or the access token"))?.to_string();
+    let name = crate::uploads::file_name(&q.name).map_err(bad)?;
+    let max = uploads.config().max_bytes;
+    let too_large = || AppError::new(StatusCode::PAYLOAD_TOO_LARGE, format!("a file has at most {} MB", max >> 20));
+    let announced = headers.get(header::CONTENT_LENGTH).and_then(|v| v.to_str().ok()).and_then(|v| v.parse::<u64>().ok());
+    if announced.is_some_and(|n| n > max) {
+        return Err(too_large());
+    }
+    let (job, path) = uploads.begin(&name, &user.name);
+    // Removes the file and fails the job unless it is queued, also when the request is dropped.
+    let arriving = crate::uploads::Arriving::new(uploads.clone(), job.id, path.clone());
+    let result: Result<u64> = async {
+        let mut file = tokio::io::BufWriter::new(tokio::fs::File::create(&path).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?);
+        let mut body = body;
+        let mut written = 0u64;
+        let mut noted = 0u64;
+        while let Some(frame) = body.frame().await {
+            let frame = frame.map_err(|e| bad(format!("upload broken off: {e}")))?;
+            let Ok(data) = frame.into_data() else { continue };
+            written += data.len() as u64;
+            if written > max {
+                return Err(too_large());
+            }
+            file.write_all(&data).await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+            if written - noted >= 16 << 20 {
+                uploads.received(job.id, written);
+                noted = written;
+            }
+        }
+        file.flush().await.map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e.to_string()))?;
+        Ok(written)
+    }
+    .await;
+    match result {
+        Ok(written) => {
+            uploads.received(job.id, written);
+            log::info!("upload {} ({name}, {written} bytes) by {} queued for import", job.id, user.name);
+            arriving.keep();
+            uploads.queue(job.id, path, token);
+            Ok(Json(uploads.job(job.id).unwrap_or(job)))
+        }
+        Err(e) => {
+            uploads.failed(job.id, &e.message);
+            drop(arriving);
+            Err(e)
+        }
+    }
 }
 
 /// Who writes an export: this server, its version and the revision of the database.
