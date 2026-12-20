@@ -18,9 +18,9 @@ impl App {
         let (prj, se): (&openecraft_core::model::Project, _) = (&self.session.prj, &mut self.symed);
         se.shown(ui.ctx(), ui.ctx().cumulative_frame_nr());
         let mut written = None;
-        let state = self.session.history.state();
-        if se.usage.as_ref().is_none_or(|(at, _)| *at != state) {
-            se.usage = Some((state, std::sync::Arc::new(symlib::usage_counts(prj))));
+        let generation = self.session.prj.generation();
+        if se.usage.as_ref().is_none_or(|(at, _)| *at != generation) {
+            se.usage = Some((generation, std::sync::Arc::new(symlib::usage_counts(prj))));
         }
         let counts = se.usage.as_ref().map(|(_, c)| c.clone()).unwrap_or_default();
         // A built-in symbol stays selected while the pages use it.
@@ -38,7 +38,7 @@ impl App {
                 let (min, default, _) = PROPS_WIDTH;
                 let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
-                    let usage = symlib::usage(prj, &prj.symbols[si].key);
+                    let usage = counts.get(&prj.symbols[si].key).copied().unwrap_or(0);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
                         ui.separator();
@@ -69,24 +69,9 @@ impl App {
                 let (min, default, _) = PROPS_WIDTH;
                 let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
                 let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
-                    ui.label(RichText::new(tr(def.name)).strong());
-                    ui.weak(def.key);
-                    openecraft_canvas::editor::symbol_icon(ui, prj, def.key, egui::vec2(160.0, 120.0));
-                    ui.label(tr("Built-in symbol: read only. Copy it into the project to change it."));
-                    ui.label(tr_fmt!("Placed {}× in the project", counts.get(def.key).copied().unwrap_or(0)));
-                    let copies: Vec<&str> = prj.symbols.iter().filter(|u| u.based_on == def.key).map(|u| u.name.as_str()).collect();
-                    if !copies.is_empty() {
-                        ui.label(tr_fmt!("Project copies: {}", copies.join(", ")));
+                    if let Some(a) = builtin_properties(ui, prj, def, counts.get(def.key).copied().unwrap_or(0)) {
+                        action = Some(a);
                     }
-                    ui.separator();
-                    ui.horizontal_wrapped(|ui| {
-                        if icons::text_button(ui, Icon::SymbolEditor, tr_fmt!("Copy into project and edit all {} placements", counts.get(def.key).copied().unwrap_or(0)).as_str()).on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
-                            action = Some(Action::EditBuiltin(def.key.to_string(), String::new()));
-                        }
-                        if icons::text_button(ui, Icon::Markup, tr("Place in schematic")).clicked() {
-                            action = Some(Action::Place(def.key.to_string()));
-                        }
-                    });
                 });
                 se.props = panel.response.rect;
             }
@@ -242,7 +227,10 @@ impl App {
             Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),
             Some(Action::Delete(index, key)) => self.symbol_step(ctx, Step::Remove { index, key }),
             Some(Action::Add(command, symbol)) => self.symbol_step(ctx, Step::Add { command, symbol }),
-            Some(Action::EditBuiltin(key, name)) => self.symbol_step(ctx, Step::EditBuiltin { key, name }),
+            Some(Action::EditBuiltin(key, name)) => {
+                let held = self.pages_held_by_others();
+                self.symbol_step(ctx, Step::EditBuiltin { key, name, held });
+            }
             Some(Action::FallbackImage) => {
                 // The picture is chosen later (on the web while the page goes on): the target is the one of now.
                 self.symed.picture_target = self.session.prj.symbols.iter().find(|u| Some(&u.key) == self.symed.sel.as_ref()).and_then(|u| self.symed.selected(u).map(|i| (u.key.clone(), i)));
@@ -259,9 +247,16 @@ impl App {
     pub(super) fn symbol_step(&mut self, ctx: &egui::Context, step: Step) {
         let removing = matches!(step, Step::Remove { .. });
         match run_step(&mut self.session, step) {
-            Ok(Some(key)) => self.symed.sel = Some(key),
-            Ok(None) if removing => (self.symed.sel, self.symed.hit) = (None, None),
-            Ok(None) => {}
+            Ok((shown, told)) => {
+                match shown {
+                    Some(key) => self.symed.sel = Some(key),
+                    None if removing => (self.symed.sel, self.symed.hit) = (None, None),
+                    None => {}
+                }
+                if let Some(told) = told {
+                    self.notify(ctx, told);
+                }
+            }
             Err(e) => self.notify_error(ctx, e),
         }
     }

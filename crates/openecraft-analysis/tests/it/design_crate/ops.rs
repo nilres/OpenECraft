@@ -1703,13 +1703,35 @@ fn copy_symbol_for_all_draws_every_placement_with_the_copy() {
         prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
     }
     prj.pages[1].symbols.push(SymbolInst { id: 4, sym: "lamp".into(), ..Default::default() });
-    let key = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "Heater 1 kW").unwrap();
+    let done = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "Heater 1 kW", &BTreeSet::new()).unwrap();
+    assert_eq!((done.drawn, done.locked, done.held), (3, 0, 0));
+    let key = done.key;
     let copy = prj.symbols.iter().find(|u| u.key == key).unwrap();
     assert_eq!((copy.name.as_str(), copy.based_on.as_str()), ("Heater 1 kW", "heater"));
     let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
     assert_eq!(drawn, [key.as_str(), key.as_str(), key.as_str(), "lamp"]);
     // The functions keep what the built-in symbol stood for.
     assert!(prj.pages.iter().flat_map(|p| &p.symbols).filter(|s| s.sym == key).all(|s| !prj.function_of(s).function_def.is_empty()));
+}
+
+#[test]
+fn copy_symbol_for_all_leaves_released_pages_and_pages_held_by_others() {
+    use openecraft_core::model::SymbolInst;
+    let mut prj = Project::default();
+    prj.pages.push(Default::default());
+    prj.pages.push(Default::default());
+    for (page, id) in [(0, 1), (1, 2), (1, 3), (2, 4)] {
+        prj.pages[page].symbols.push(SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
+    }
+    for (i, pg) in prj.pages.iter_mut().enumerate() {
+        pg.id = 100 + i as u64;
+    }
+    prj.pages[1].locked = true;
+    let held: BTreeSet<u64> = [102].into();
+    let done = openecraft_core::ops::copy_symbol_for_all(&mut prj, "heater", "", &held).unwrap();
+    assert_eq!((done.drawn, done.locked, done.held), (1, 2, 1));
+    let drawn: Vec<&str> = prj.pages.iter().flat_map(|p| p.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, [done.key.as_str(), "heater", "heater", "heater"]);
 }
 
 #[test]

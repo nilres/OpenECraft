@@ -156,3 +156,14 @@ fn a_name_is_unique_in_its_library_only() {
     u.library = "Other".into();
     assert!(!name_taken(&prj, &u), "another library may have the name");
 }
+
+#[test]
+fn what_stays_drawn_with_the_built_in_symbol_is_told() {
+    let mut done = openecraft_core::ops::CopiedForAll { key: "user:heater".into(), drawn: 2, ..Default::default() };
+    assert_eq!(left_message(&done), None);
+    done.locked = 1;
+    done.held = 3;
+    let told = left_message(&done).unwrap();
+    assert!(told.contains(&tr_fmt!("{} on released pages were left as they are", 1)), "{told}");
+    assert!(told.contains(&tr_fmt!("{} on pages locked by other users were left as they are", 3)), "{told}");
+}

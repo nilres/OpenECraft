@@ -661,12 +661,43 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
     copy_and_draw(prj, &key, &placed, None)
 }
 
-/// [`copy_symbol_to_project`] for every placement of the symbol `key` in the project, the copy named `name` (empty:
-/// as [`crate::symlib::from_def`] names it): so that a change of the copy shows wherever the symbol is drawn.
-pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str) -> Result<String, String> {
-    let placed: Vec<(usize, u64)> =
-        prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(move |s| (i, s.id))).collect();
-    copy_and_draw(prj, key, &placed, Some(name).filter(|n| !n.trim().is_empty()))
+/// What [`copy_symbol_for_all`] did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CopiedForAll {
+    /// The key of the copy.
+    pub key: String,
+    /// The placements drawn with the copy now.
+    pub drawn: usize,
+    /// Placements on pages that may not change (released, generated), left drawn with the symbol.
+    pub locked: usize,
+    /// Placements on the pages another user of a shared project holds, left as well.
+    pub held: usize,
+}
+
+/// [`copy_symbol_to_project`] for every placement of the symbol `key` (a scale factor of it is passed over) in the
+/// project, the copy named `name` (empty: as [`crate::symlib::from_def`] names it): so that a change of the copy shows
+/// wherever the symbol is drawn. Placements on pages that may not change and on the pages `held` (ids: locked by
+/// other users) stay drawn with the symbol and are counted.
+pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str, held: &BTreeSet<u64>) -> Result<CopiedForAll, String> {
+    let key = crate::symlib::scale_of(key).0;
+    let mut done = CopiedForAll::default();
+    let mut placed: Vec<(usize, u64)> = Vec::new();
+    for (i, pg) in prj.pages.iter().enumerate() {
+        let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(|s| s.id).collect();
+        if ids.is_empty() {
+            continue;
+        }
+        if !pg.is_editable() {
+            done.locked += ids.len();
+        } else if held.contains(&pg.id) {
+            done.held += ids.len();
+        } else {
+            placed.extend(ids.into_iter().map(|id| (i, id)));
+        }
+    }
+    done.drawn = placed.len();
+    done.key = copy_and_draw(prj, key, &placed, Some(name).filter(|n| !n.trim().is_empty()))?;
+    Ok(done)
 }
 
 /// Copies the symbol `key` into the user symbols of the project (named `name`, else as a copy) and draws the placed

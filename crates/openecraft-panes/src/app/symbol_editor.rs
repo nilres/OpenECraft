@@ -90,7 +90,8 @@ pub struct SymbolEditor {
     pub list_query: String,
     /// The frame the pane was drawn last.
     shown_frame: Option<u64>,
-    /// The placements of every symbol ([`symlib::usage_counts`]) at a state of the history: counted again when it
+    /// The placements of every symbol ([`symlib::usage_counts`]) at a generation of the project
+    /// (`Prj::generation`, which changes with every change, also another project opened): counted again when it
     /// changes, not in every frame.
     pub usage: Option<(u64, std::sync::Arc<std::collections::HashMap<String, usize>>)>,
 }
@@ -143,25 +144,24 @@ pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usi
         let base = builtin_def(&r.based_on).map(|d| (d.name, tr(d.name))).unwrap_or_default();
         !searching || center.matches(&[&r.name, &r.key, library, &r.based_on, base.0, base.1])
     };
-    let mut libs: Vec<&str> = prj.symbols.iter().map(|u| u.library.as_str()).collect();
-    libs.sort_unstable();
-    libs.dedup();
-    let mut groups: Vec<(String, Vec<ListRow>)> = libs
-        .into_iter()
-        .map(|lib| {
-            let rows = prj
-                .symbols
-                .iter()
-                .filter(|u| u.library == lib && filter.shows(count(&u.key)))
-                .map(|u| ListRow { key: u.key.clone(), name: u.name.clone(), count: count(&u.key), builtin: false, based_on: u.based_on.clone() })
-                .filter(|r| shows(r, lib));
-            (if lib.is_empty() { "(no library)".to_string() } else { lib.to_string() }, rows.collect())
-        })
-        .collect();
+    // One pass over the symbols of the project, whatever their number: grouped by library, in the order of the project.
+    let mut by_lib: std::collections::BTreeMap<&str, Vec<ListRow>> = std::collections::BTreeMap::new();
+    for u in prj.symbols.iter() {
+        let rows = by_lib.entry(u.library.as_str()).or_default();
+        if filter.shows(count(&u.key)) {
+            let r = ListRow { key: u.key.clone(), name: u.name.clone(), count: count(&u.key), builtin: false, based_on: u.based_on.clone() };
+            if shows(&r, &u.library) {
+                rows.push(r);
+            }
+        }
+    }
+    let mut groups: Vec<(String, Vec<ListRow>)> =
+        by_lib.into_iter().map(|(lib, rows)| (if lib.is_empty() { "(no library)".to_string() } else { lib.to_string() }, rows)).collect();
     if filter != UsageFilter::Unused {
+        let own: std::collections::HashSet<&str> = prj.symbols.iter().map(|u| u.key.as_str()).collect();
         let mut builtin: Vec<ListRow> = counts
             .iter()
-            .filter(|(key, n)| **n > 0 && !prj.symbols.iter().any(|u| &u.key == *key))
+            .filter(|(key, n)| **n > 0 && !own.contains(key.as_str()))
             .filter_map(|(key, n)| builtin_def(key).map(|d| ListRow { key: key.clone(), name: tr(d.name).to_string(), count: *n, builtin: true, based_on: String::new() }))
             .filter(|r| shows(r, builtin_def(&r.key).map_or("", |d| d.name)))
             .collect();
@@ -312,7 +312,9 @@ pub enum Step {
     Add { command: &'static str, symbol: Box<UserSymbol> },
     /// Copies the built-in symbol `key` into the project, named `name`, and draws every placement of it with the copy,
     /// so that a change of the copy shows on all of them (`edit_builtin_symbol`, `ops::copy_symbol_for_all`).
-    EditBuiltin { key: String, name: String },
+    /// Placements on the pages `held` (ids: locked by other users of a shared project) are left as they are, as those
+    /// on released pages.
+    EditBuiltin { key: String, name: String, held: std::collections::BTreeSet<u64> },
 }
 
 fn gone() -> String {
@@ -326,9 +328,10 @@ fn symbol_at<'a>(prj: &'a Project, index: usize, key: &str) -> Result<&'a UserSy
 
 /// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`, `edit_builtin_symbol`,
 /// an `Add` as its `command`), an edit still open committed first; a refused step changes nothing and says why.
-/// Gives the key of the symbol the pane shows afterwards (none after a removal).
-pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Option<String>, String> {
+/// Gives the key of the symbol the pane shows afterwards (none after a removal) and a message to show, if any.
+pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<(Option<String>, Option<String>), String> {
     let mut shown = None;
+    let mut told = None;
     match step {
         Step::Copy { index, key } => super::edit_copy(session, "copy_user_symbol", |prj| {
             let mut copy = symbol_at(prj, index, &key)?.clone();
@@ -362,12 +365,52 @@ pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Opt
             prj.symbols.push(*symbol);
             Ok(())
         })?,
-        Step::EditBuiltin { key, name } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
-            shown = Some(openecraft_core::ops::copy_symbol_for_all(prj, &key, &name)?);
+        Step::EditBuiltin { key, name, held } => super::edit_copy(session, "edit_builtin_symbol", |prj| {
+            let done = openecraft_core::ops::copy_symbol_for_all(prj, &key, &name, &held)?;
+            told = left_message(&done);
+            shown = Some(done.key);
             Ok(())
         })?,
     }
-    Ok(shown)
+    Ok((shown, told))
+}
+
+/// What *Copy into project and edit all N placements* left drawn with the built-in symbol, if anything.
+pub fn left_message(done: &openecraft_core::ops::CopiedForAll) -> Option<String> {
+    let mut told = Vec::new();
+    if done.locked > 0 {
+        told.push(tr_fmt!("{} on released pages were left as they are", done.locked));
+    }
+    if done.held > 0 {
+        told.push(tr_fmt!("{} on pages locked by other users were left as they are", done.held));
+    }
+    (!told.is_empty()).then(|| told.join("\n"))
+}
+
+/// The properties of the built-in symbol `def`, placed `count` times: read only, the copies the project has of it,
+/// *Copy into project and edit all N placements* and *Place in schematic*.
+pub fn builtin_properties(ui: &mut egui::Ui, prj: &Project, def: &symbols::SymbolDef, count: usize) -> Option<Action> {
+    let mut action = None;
+    ui.label(RichText::new(tr(def.name)).strong());
+    ui.weak(def.key);
+    crate::editor::symbol_icon(ui, prj, def.key, vec2(160.0, 120.0));
+    ui.label(tr("Built-in symbol: read only. Copy it into the project to change it."));
+    ui.label(tr_fmt!("Placed {}× in the project", count));
+    let copies: Vec<&str> = prj.symbols.iter().filter(|u| u.based_on == def.key).map(|u| u.name.as_str()).collect();
+    if !copies.is_empty() {
+        ui.label(tr_fmt!("Project copies: {}", copies.join(", ")));
+    }
+    ui.separator();
+    ui.horizontal_wrapped(|ui| {
+        let copy = icons::text_button(ui, Icon::SymbolEditor, tr_fmt!("Copy into project and edit all {} placements", count).as_str());
+        if copy.on_hover_text(tr("Copies the built-in symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them")).clicked() {
+            action = Some(Action::EditBuiltin(def.key.to_string(), String::new()));
+        }
+        if icons::text_button(ui, Icon::Markup, tr("Place in schematic")).clicked() {
+            action = Some(Action::Place(def.key.to_string()));
+        }
+    });
+    action
 }
 
 /// Whether `a` and `b` are the same symbol, a measure that is not a number too (`==` never finds such a

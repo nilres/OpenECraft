@@ -355,7 +355,7 @@ fn editing_a_built_in_symbol_puts_its_copy_in_the_place_of_all_its_placements() 
             prj.pages[0].symbols.push(openecraft_core::model::SymbolInst { id, sym: "heater".into(), pins: vec!["1".into(), "2".into()], ..Default::default() });
         }
     });
-    one_step(&mut app, "edit_builtin_symbol", |app| app.symbol_step(&ctx, Step::EditBuiltin { key: "heater".into(), name: "Heater 1 kW".into() }));
+    one_step(&mut app, "edit_builtin_symbol", |app| app.symbol_step(&ctx, Step::EditBuiltin { key: "heater".into(), name: "Heater 1 kW".into(), held: Default::default() }));
     let key = app.symed.sel.clone().unwrap();
     assert_eq!(app.session.prj.symbols.iter().find(|u| u.key == key).map(|u| (u.name.as_str(), u.based_on.as_str())), Some(("Heater 1 kW", "heater")));
     let pg = app.session.prj.pages.iter().find(|p| p.id == page).unwrap();
