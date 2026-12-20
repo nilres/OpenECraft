@@ -241,8 +241,8 @@ fn every_accepted_message_of_the_examples_is_still_reported() {
     }
 }
 
-/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks, a plug-in and a wire jumper
-/// and a plug coupled to its counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
+/// Roadmap 2.21: the free clamps of a terminal a jumper feeds are no open ends, but the check
+/// `jumpered_open_points` lists them where the check scheme switches it on.
 #[test]
 fn the_free_clamps_of_a_terminal_on_a_jumper_are_listed_only_where_a_scheme_asks() {
     let open = |an: &Analysis| -> Vec<String> { an.issues.iter().map(|i| i.message()).filter(|m| m.starts_with("Open connection point -X1:")).collect() };
@@ -254,6 +254,21 @@ fn the_free_clamps_of_a_terminal_on_a_jumper_are_listed_only_where_a_scheme_asks
     assert!(an.issues.iter().filter(|i| i.message().starts_with("Open connection point")).all(|i| i.code().starts_with("jumpered_open_points")));
 }
 
+/// The terminals on a jumper are found by place in one walk of the pages: exactly those whose
+/// keys the jumpers of the example join, the upper levels `1-` and `2-` among them.
+#[test]
+fn the_terminals_on_a_jumper_are_those_of_its_keys() {
+    let prj = openecraft_core::sample::example("connector_handling").unwrap();
+    let mut keys: Vec<(String, String)> = openecraft_core::strips::jumpered_terminals(&prj).into_iter().map(|(pi, si)| &prj.pages[pi].symbols[si]).map(|s| (s.tag.clone(), prj.terminal_key(s))).collect();
+    keys.sort();
+    let mut want: Vec<(String, String)> = openecraft_core::strips::jumper_groups(&prj).into_iter().flat_map(|(strip, keys)| keys.into_iter().map(move |k| (strip.clone(), k))).collect();
+    want.sort();
+    assert_eq!(keys, want);
+    assert_eq!(want.iter().map(|(_, k)| k.as_str()).collect::<Vec<_>>(), ["1", "1-", "2", "2-"]);
+}
+
+/// Roadmap 2.21 (done-when): a terminal strip with two three-level blocks, a plug-in and a wire jumper
+/// and a plug coupled to its counterpart are stored and reloaded, as a file and as a project folder, and their checks pass.
 #[test]
 fn a_strip_of_three_level_blocks_jumpers_and_a_coupled_plug_are_stored_and_reloaded() {
     use openecraft_core::strips::{chains, level_problems, link_problems, strip_layout, ElementKind};

@@ -409,14 +409,14 @@ fn open_points(prj: &Project, nl: &Netlist, on_jumpers: bool) -> Vec<Issue> {
     let mut v = Vec::new();
     let mut unconnected: Vec<_> = nl.unconnected.clone();
     unconnected.sort();
-    let jumpered: std::collections::HashSet<(String, String)> = openecraft_core::strips::jumper_groups(prj).into_iter().flat_map(|(strip, keys)| keys.into_iter().map(move |k| (strip.clone(), k))).collect();
+    let jumpered = openecraft_core::strips::jumpered_terminals(prj);
     for &(pi, sid, pin) in &unconnected {
         if let Some((si, s)) = prj.pages[pi].symbols.iter().enumerate().find(|(_, s)| s.id == sid) {
             if openecraft_core::fluid::vents(prj, PinRef { page: pi, sym: si, pin }) {
                 continue; // reported by the fluid check
             }
             let terminal = prj.symbol(&s.sym).filter(|d| s.func(d) == Func::Terminal && pin < d.pins.len());
-            if (terminal.is_some() && jumpered.contains(&(s.tag.clone(), prj.terminal_key(s)))) != on_jumpers {
+            if (terminal.is_some() && jumpered.contains(&(pi, si))) != on_jumpers {
                 continue;
             }
             // A free clamp beside a wired one on the same side of a terminal is no open end.
