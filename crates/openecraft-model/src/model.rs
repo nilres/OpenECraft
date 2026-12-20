@@ -4052,7 +4052,9 @@ impl Project {
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
         let linked = self.strips.values().any(|d| !d.links.is_empty());
-        if tags || linked || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read no rows of built-in properties and would show their values empty (#1211).
+        let builtin_rows = self.property_rows.props().iter().any(|p| p.0 < 1 << 16);
+        if tags || linked || builtin_rows || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));
@@ -4122,6 +4124,8 @@ impl Project {
                 self.sync_device_ids();
                 let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
                 self.property_db.assign_ids_above(self.client, floor);
+                // Values of files before format 4, and of built-in quantities before #1211, become rows.
+                self.move_values_to_rows();
             });
             let symbols = crate::phases::time("symbol table", || self.symbol_table());
             crate::phases::time("pins", || self.normalize_pins(&symbols));

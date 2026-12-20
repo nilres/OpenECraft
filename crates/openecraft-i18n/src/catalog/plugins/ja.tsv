@@ -1084,7 +1084,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	プロンプト
 Property and function definitions, property values and placement schemes	プロパティ定義と機能定義、プロパティ値、配置スキーム
 Property key	プロパティキー
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5\"})
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	プロパティのキーと値 (例: {\"device.rated_power\": \"5.5 kW\"})
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	中のオブジェクトが自身の値を持たない間に受け取るプロパティ値 (inherit_from_region で定義したプロパティ)。例: {\"user.zone\": \"Z1\"}。空の値は削除します
 Property {} is not inherited from regions	プロパティ {} は領域から継承されません
 Property {} needs a text or a number	プロパティ {} にはテキストまたは数値が必要です

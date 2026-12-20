@@ -106,9 +106,8 @@ pub struct Feed {
 /// the property, `Rated residual current` of the tech data or a value in mA in the
 /// description of its parts.
 pub fn stated_residual_current(prj: &Project, tag: &str) -> Option<f32> {
-    let stored = crate::properties::stored(prj, &crate::properties::Object::Device(tag.into()), "device.residual_current");
-    if let Some(v) = stored.and_then(|v| v.replace(',', ".").trim().trim_end_matches("mA").trim().parse::<f32>().ok()) {
-        return Some(v);
+    if let Some(v) = crate::properties::number_in_unit(prj, &crate::properties::Object::Device(tag.into()), "device.residual_current") {
+        return Some(v as f32);
     }
     crate::sizing::device_parts(prj, tag).iter().find_map(|p| {
         let text = p.tech_value("Rated residual current").map(String::from).unwrap_or_else(|| p.description.clone());

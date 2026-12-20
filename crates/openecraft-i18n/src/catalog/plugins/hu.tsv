@@ -1093,7 +1093,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Promptok
 Property and function definitions, property values and placement schemes	Tulajdonság- és funkciódefiníciók, tulajdonságértékek és elhelyezési sémák
 Property key	Tulajdonságkulcs
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Tulajdonságkulcsok és értékek, pl. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Tulajdonságkulcsok és értékek, pl. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Tulajdonságértékek, amelyeket a benne lévő objektumok kapnak, amíg nincs sajátjuk (inherit_from_region beállítással definiált tulajdonságok), pl. {\"user.zone\": \"Z1\"}; az üres érték töröl egyet
 Property {} is not inherited from regions	A(z) {} tulajdonság nem öröklődik tartományokból
 Property {} needs a text or a number	A(z) {} tulajdonsághoz szöveg vagy szám kell

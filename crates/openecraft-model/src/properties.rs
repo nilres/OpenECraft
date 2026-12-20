@@ -353,7 +353,7 @@ impl PropDef {
         let bad = || tr_fmt!("{}: invalid value \"{}\" ({})", self.title(), v, self.ty.title());
         match self.ty {
             DataType::Quantity => match self.unit_group() {
-                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
+                Some(g) => crate::units::parse_in(v, g, g.base()).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
                 None => Ok(v.to_string()),
             },
             DataType::DateTime => value::date_time(v).ok_or_else(bad),
@@ -393,7 +393,7 @@ impl PropDef {
             DataType::Quantity if self.unit_group().is_some() => match self.parse_value(value) {
                 PropValue::Quantity { si, group } => {
                     let unit = group.unit(&self.unit).unwrap_or(group.base());
-                    format!("{} {}", value::shown(unit.from_si(si)), unit.symbol)
+                    format!("{} {}", value::shown(unit.from_si(si)), unit.display)
                 }
                 _ => value.into(),
             },
@@ -409,6 +409,15 @@ fn builtin_name(key: &str) -> Option<&'static str> {
 }
 
 /// The built-in property definitions.
+/// The unit group of a built-in number with a unit that is stored in the project: such a
+/// property is a quantity, stored in SI and shown in its unit (#1211). Computed values,
+/// fields of the model, settings and part data keep their text.
+fn stored_group(r: &builtin::Row) -> Option<crate::units::UnitGroup> {
+    let stored = !r.read_only && !r.field && !r.setting && r.class != ObjectClass::Part;
+    let number = matches!(r.ty, DataType::Real | DataType::Integer);
+    (stored && number && !r.unit.is_empty()).then(|| crate::units::UnitGroup::ALL.iter().copied().find(|g| g.unit(r.unit).is_some())).flatten()
+}
+
 pub fn builtin() -> &'static [PropDef] {
     static DEFS: OnceLock<Vec<PropDef>> = OnceLock::new();
     DEFS.get_or_init(|| {
@@ -421,7 +430,8 @@ pub fn builtin() -> &'static [PropDef] {
                 name: r.name.into(),
                 class: r.class,
                 group: r.group,
-                ty: r.ty,
+                ty: if stored_group(r).is_some() { DataType::Quantity } else { r.ty },
+                unit_group: stored_group(r).map_or_else(String::new, |g| g.key().into()),
                 unit: r.unit.into(),
                 choices: r.choices.iter().map(|c| c.to_string()).collect(),
                 indices: r.indices,
@@ -898,7 +908,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
 impl Project {
     /// Moves the text values of custom and unit properties from the `values` maps of the
     /// project, pages, symbols, devices and cables into property rows (the upgrade to
-    /// file format 4). A value of an object that has a row already stays in its map, where
+    /// file format 4; built-in quantities since #1211, converted to SI by [`from_map`]). A value of an object that has a row already stays in its map, where
     /// the row hides it. Returns the number moved.
     pub fn move_values_to_rows(&mut self) -> usize {
         self.sync_device_ids();
@@ -911,7 +921,7 @@ impl Project {
             for (key, text) in values {
                 let (name, index) = split_key(key);
                 if let Some(d) = backed.get(name).filter(|_| !text.is_empty()) {
-                    found.push((object, d.id, index.unwrap_or(0), d.parse_value(text)));
+                    found.push((object, d.id, index.unwrap_or(0), d.parse_value(&from_map(d, text))));
                 }
             }
         };
@@ -952,7 +962,8 @@ pub fn row_texts(prj: &Project, object: rows::ObjectId) -> Vec<(String, String)>
         .of_object(object)
         .filter_map(|(prop, index, value)| {
             let key = &schema.by_id(prop)?.key;
-            Some((if index > 0 { format!("{key}[{index}]") } else { key.clone() }, rows::text_of(value)))
+            let d = schema.by_id(prop)?;
+            Some((if index > 0 { format!("{key}[{index}]") } else { key.clone() }, to_map(d, &rows::text_of(value))))
         })
         .collect()
 }
@@ -1461,6 +1472,45 @@ fn rows_backed(d: &PropDef) -> bool {
     (!d.builtin || d.unit_group().is_some()) && !d.id.is_none()
 }
 
+/// The unit the `values` maps hold a built-in quantity in: its display unit. Older files
+/// wrote these values as numbers in that unit, and the maps that are no rows (regions,
+/// project defaults, function definitions, macros, page templates) keep them so; the rows
+/// hold SI (#1211). `None` for every other property: its text is the same in both.
+fn map_unit(d: &PropDef) -> Option<&'static crate::units::Unit> {
+    let group = d.unit_group().filter(|_| d.builtin && d.ty == DataType::Quantity)?;
+    group.unit(&d.unit)
+}
+
+/// The text of a `values` map as the stored text of the property (a built-in quantity
+/// in SI, [`map_unit`]); text that is no number stays.
+pub fn from_map<'a>(d: &PropDef, text: &'a str) -> std::borrow::Cow<'a, str> {
+    let Some(unit) = map_unit(d) else { return text.into() };
+    let plain = text.trim().replace(',', ".").parse::<f64>().ok();
+    match plain.or_else(|| crate::units::parse_in(text, unit.group, unit).ok().map(|si| unit.from_si(si))) {
+        Some(x) if x.is_finite() => value::number_text(unit.to_si(x)).into(),
+        _ => text.into(),
+    }
+}
+
+/// The stored text of a property as a `values` map holds it ([`from_map`] reversed).
+pub fn to_map(d: &PropDef, text: &str) -> String {
+    match (map_unit(d), text.trim().parse::<f64>()) {
+        (Some(unit), Ok(si)) => value::number_text(unit.from_si(si)),
+        _ => text.to_string(),
+    }
+}
+
+/// The number of a property of an object in its display unit (a built-in quantity is
+/// stored in SI): for code that computes with the unit the property was always given in.
+pub fn number_in_unit(prj: &Project, obj: &Object, key: &str) -> Option<f64> {
+    let text = stored(prj, obj, key)?;
+    let x = text.trim().replace(',', ".").parse::<f64>().ok()?;
+    Some(match def(prj, key).and_then(map_unit) {
+        Some(unit) => unit.from_si(x),
+        None => x,
+    })
+}
+
 /// The hidden id the rows of an object are keyed by; the project is 0, a part has none.
 pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
     match obj {
@@ -1485,10 +1535,12 @@ fn row_text(prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<Strin
 /// else the text in the object's `values`.
 pub fn stored<'a>(prj: &'a Project, obj: &Object, key: &str) -> Option<std::borrow::Cow<'a, str>> {
     let obj = &*data_object(prj, obj, key);
-    if let Some(text) = def(prj, key).and_then(|d| row_text(prj, obj, d, key)) {
+    let d = def(prj, key);
+    if let Some(text) = d.and_then(|d| row_text(prj, obj, d, key)) {
         return Some(text.into());
     }
-    values(prj, obj)?.get(key).map(String::as_str).filter(|v| !v.is_empty()).map(Into::into)
+    let text = values(prj, obj)?.get(key).map(String::as_str).filter(|v| !v.is_empty())?;
+    Some(d.map_or(text.into(), |d| from_map(d, text)))
 }
 
 /// The level of the resolution chain a value comes from.
@@ -1539,12 +1591,13 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
-        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
-        Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
-        Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
+        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key).map(|v| from_map(d, &v).into_owned()),
+        Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
+        // Part data is text in the unit of the property (`part.power` "5.5" for kW).
+        Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()).map(|v| from_map(d, &v).into_owned()),
         // A setting of this computer has no project value, also not one stored by hand.
         Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
-        Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
+        Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).map(|v| from_map(d, v).into_owned()),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
         Level::Model | Level::Device | Level::Region | Level::Page | Level::Part | Level::Outer => None,
@@ -1813,7 +1866,7 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
     if v.is_empty() {
         prj.property_db.project_defaults.remove(key);
     } else {
-        prj.property_db.project_defaults.insert(key.to_string(), v);
+        prj.property_db.project_defaults.insert(key.to_string(), to_map(&d, &v));
     }
     Ok(())
 }

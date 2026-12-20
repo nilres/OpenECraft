@@ -397,6 +397,8 @@ Los puentes de una regleta son enlaces entre sus bornes, `strips[].links` (hoja 
 
 Una revisión guarda el proyecto completo de su liberación en `revisions[].project` (sin revisiones ni comentarios), y un estado del proyecto guardado a mano es una revisión con el `state` `checkpoint`, que no bloquea páginas ni toma un índice de revisión (#1178). `baselines` ya no existe: un proyecto con el que un plugin responde con `baselines` los ve convertidos en revisiones. `API_VERSION` sigue siendo 2.
 
+Los valores de las propiedades están en SI (#1211): los números integrados con unidad (`device.rated_power` en kW, longitudes en mm, tiempos en ms, temperaturas en °C …) son magnitudes, guardadas en `property_rows` en la unidad SI de su grupo y ya no en los `values` de su objeto. `get_properties` da `value` en SI (`"5500"` para 5,5 kW) y `unit`, esa unidad SI (`"W"`; `null` para una propiedad que no es una magnitud); `display` queda en la unidad de la propiedad (`"5.5 kW"`). `set_properties`, `set_project_defaults` y los `values` de una región toman un número en SI o un número con unidad (`"5.5 kW"`). `API_VERSION` sigue siendo 2.
+
 Cada página de `project` tiene un tipo `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` o `"Document"`, y para una página que muestra algo del proyecto, lo que
 muestra: `{"Report": "terminal_diagram"}` (un informe por su nombre en `list_reports`,

@@ -1093,7 +1093,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Kehotteet
 Property and function definitions, property values and placement schemes	Ominaisuus- ja toimintomäärittelyt, ominaisuusarvot ja sijoitteluskeemat
 Property key	Ominaisuusavain
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Ominaisuusavaimet ja arvot, esim. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Ominaisuusavaimet ja arvot, esim. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Ominaisuusarvot, jotka sisällä olevat objektit saavat niin kauan kuin niillä ei ole omia (inherit_from_region-asetuksella määritetyt ominaisuudet), esim. {\"user.zone\": \"Z1\"}; tyhjä arvo poistaa arvon
 Property {} is not inherited from regions	Ominaisuutta {} ei peritä alueilta
 Property {} needs a text or a number	Ominaisuus {} vaatii tekstin tai luvun

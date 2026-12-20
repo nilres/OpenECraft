@@ -1093,7 +1093,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Valorile proprietăților pe care le preiau obiectele din interior cât timp nu au valori proprii (proprietăți definite cu inherit_from_region), de ex. {\"user.zone\": \"Z1\"}; o valoare goală elimină una
 Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Property {} needs a text or a number	Proprietatea {} necesită un text sau un număr

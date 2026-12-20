@@ -1093,7 +1093,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	Prompts
 Property and function definitions, property values and placement schemes	Definições de propriedade e de função, valores de propriedade e esquemas de posicionamento
 Property key	Chave da propriedade
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chaves e valores de propriedades, por exemplo, {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	Chaves e valores de propriedades, por exemplo, {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Valores de propriedades que os objetos dentro recebem enquanto não têm valores próprios (propriedades definidas com inherit_from_region), p. ex. {\"user.zone\": \"Z1\"}; um valor vazio remove um
 Property {} is not inherited from regions	A propriedade {} não é herdada de regiões
 Property {} needs a text or a number	A propriedade {} precisa de um texto ou um número

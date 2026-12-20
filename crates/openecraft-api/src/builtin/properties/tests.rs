@@ -185,8 +185,9 @@ fn definitions_are_listed_and_defined() {
 #[test]
 fn values_are_set_and_read() {
     let (mut s, id) = motor_session();
-    let out = run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": 5.5, "device.description": "Pump", "device.sto": true } })).unwrap();
-    assert_eq!(out["values"]["device.rated_power"], "5.5");
+    // A built-in quantity is given and read in SI (#1211).
+    let out = run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": 5500, "device.description": "Pump", "device.sto": true } })).unwrap();
+    assert_eq!(out["values"]["device.rated_power"], "5500");
     assert_eq!(out["values"]["device.sto"], "true");
     assert!(run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.poles": "many" } })).is_err());
     assert!(run(&mut s, "set_properties", json!({ "object": "device:-M9", "values": {} })).is_err());
@@ -195,7 +196,7 @@ fn values_are_set_and_read() {
     assert_eq!(v["function_definition"], "fn.motor3");
     let props = v["properties"].as_array().unwrap();
     let power = props.iter().find(|p| p["key"] == "device.rated_power").unwrap();
-    assert_eq!((power["display"].as_str(), power["origin"].as_str()), (Some("5.5 kW"), Some("set")));
+    assert_eq!((power["display"].as_str(), power["origin"].as_str(), power["unit"].as_str()), (Some("5.5 kW"), Some("set"), Some("W")));
     assert!(props.iter().any(|p| p["key"] == "device.description" && p["origin"] == "model"));
     assert!(!props.iter().any(|p| p["key"] == "device.speed"));
     let all = run(&mut s, "get_properties", json!({ "object": "device:-M1", "all": true, "filter": "rated speed" })).unwrap();
@@ -216,10 +217,10 @@ fn function_definitions_are_defined_and_assigned() {
     let d = run(
         &mut s,
         "define_function",
-        json!({ "key": "user.pump_motor", "from": "fn.motor3", "name": "Pump motor", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5", "device.efficiency_class": "IE3" } }),
+        json!({ "key": "user.pump_motor", "from": "fn.motor3", "name": "Pump motor", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5 kW", "device.efficiency_class": "IE3" } }),
     )
     .unwrap();
-    assert_eq!(d["defaults"]["device.rated_power"], "7.5");
+    assert_eq!(d["defaults"]["device.rated_power"], "7500");
     assert_eq!(d["letter"], "M");
     let e = run(&mut s, "define_function", json!({ "key": "user.pump_motor", "through": "1:2" })).unwrap_err();
     assert!(e.contains("Only meters"), "{e}");
@@ -277,7 +278,7 @@ fn function_definitions_are_defined_and_assigned() {
 #[test]
 fn properties_are_placed_and_schemes_reused() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     let p = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "name": true })).unwrap();
     assert_eq!(p["text"], "Rated power: 4 kW");
     run(&mut s, "place_property", json!({ "id": id, "key": "device.supplementary[3]" })).unwrap();
@@ -299,14 +300,15 @@ fn properties_are_placed_and_schemes_reused() {
 #[test]
 fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     let r = run(&mut s, "place_property", json!({
         "id": id, "key": "device.rated_power", "font": "mono", "width_factor": 0.8, "bold": true, "color": "#ff0000", "valign": "top",
         "angle": 90, "languages": "stacked", "frame": true, "box_width": 20, "unit": "W", "decimals": 1, "centring": 2, "base": "centre",
     })).unwrap();
-    assert_eq!(r["text"], "4.0 kW");
+    // A built-in quantity is shown in the unit of the placement.
+    assert_eq!(r["text"], "4000.0 W");
     assert_eq!(r["settings"]["text"]["font"], "Mono");
     assert_eq!(r["settings"]["position"]["base"], "Centre");
     let r = run(&mut s, "place_property", json!({ "id": id, "key": "device.speed", "dock_to": "device.rated_power", "dock_side": "above" })).unwrap();
@@ -334,7 +336,7 @@ fn the_settings_of_a_placed_property_are_set_and_kept_by_schemes() {
 #[test]
 fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     // The texts a symbol draws itself get entries of their own, which a scheme keeps.
@@ -395,7 +397,7 @@ fn arrangements_are_edited_together_defaulted_and_checked_for_use() {
 #[test]
 fn editing_many_schemes_changes_only_what_differs_and_checks_what_place_property_checks() {
     let (mut s, id) = motor_session();
-    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4", "device.speed": "1450" } })).unwrap();
+    run(&mut s, "set_properties", json!({ "object": "device:-M1", "values": { "device.rated_power": "4 kW", "device.speed": "1450" } })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power" })).unwrap();
     run(&mut s, "place_property", json!({ "id": id, "key": "device.speed" })).unwrap();
     run(&mut s, "save_property_scheme", json!({ "name": "Plate", "id": id })).unwrap();
@@ -603,7 +605,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.prj.cables.push(openecraft_core::model::Cable { id: 900_000, tag: "-W1".into(), ..Default::default() });
     c.step("rename_cable", json!({ "cable": "-W1", "tag": "-W2" }));
     c.step("define_property", json!({ "key": "user.code", "name": "Code", "class": "device" }));
-    c.step("set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4", "device.speed": "1450" } }));
+    c.step("set_properties", json!({ "object": "device:-M1", "values": { "user.code": "A7", "device.rated_power": "4 kW", "device.speed": "1450" } }));
     c.step("rename_property", json!({ "property": "user.code", "key": "user.customer_code" }));
     c.step("set_project_defaults", json!({ "values": { "user.customer_code": "Z1" } }));
     c.step("reset_property", json!({ "object": "device:-M1", "keys": "user.customer_code" }));
@@ -613,7 +615,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("remove_property_definition", json!({ "key": "user.customer_code" }));
     c.step("define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
     c.step("remove_replacement_table", json!({ "name": "colours" }));
-    c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5" } }));
+    c.step("define_function", json!({ "key": "user.pump_motor", "from": "fn.motor3", "scheme": "Motor data", "defaults": { "device.rated_power": "7,5 kW" } }));
     c.step("define_function", json!({ "key": "user.rcbo", "from": "fn.cb2", "residual_release": true }));
     c.step("assign_function_definition", json!({ "id": id, "function": "user.pump_motor" }));
     c.step("remove_function_definition", json!({ "key": "user.pump_motor" }));
@@ -712,10 +714,10 @@ fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
 #[test]
 fn project_defaults_refuse_a_setting_of_this_computer_and_name_it_with_the_reason() {
     let mut s = demo_session();
-    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "device.rated_power": "5.5" } })).unwrap();
+    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "device.rated_power": "5.5 kW" } })).unwrap();
     assert_eq!(r["skipped"][0]["key"], "project.identity");
     assert!(r["skipped"][0]["reason"].as_str().unwrap().contains("set_setting_level"), "{r}");
-    assert_eq!(r["defaults"]["device.rated_power"], "5.5");
+    assert_eq!(r["defaults"]["device.rated_power"], "5500");
     assert!(r["defaults"].get("project.identity").is_none());
 }
 
@@ -767,8 +769,8 @@ fn values_out_of_bounds_or_not_matching_the_pattern_and_locked_properties_are_re
     assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": "11" } })).is_err());
     // A quantity is compared in SI: 2 kW is 2000 W.
     run(&mut s, "define_property", json!({ "key": "user.load", "name": "Load", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW", "bounds": "..1500" })).unwrap();
-    set(&mut s, "user.load", "1.5").unwrap();
-    assert!(set(&mut s, "user.load", "2").is_err());
+    set(&mut s, "user.load", "1.5 kW").unwrap();
+    assert!(set(&mut s, "user.load", "2 kW").is_err());
     // The pattern matches the whole value.
     run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "pattern": "[A-Z]{2}[0-9]+" })).unwrap();
     set(&mut s, "user.code", "AB12").unwrap();

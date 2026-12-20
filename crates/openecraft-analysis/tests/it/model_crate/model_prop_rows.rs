@@ -504,3 +504,58 @@ fn revisions_and_comparisons_see_custom_values_and_old_files_do_not_look_changed
     assert_eq!(properties::get(&prj, &dev, "user.level"), "1");
     assert!(prj.property_rows.has_object(sid));
 }
+
+/// #1211: the built-in numbers with a unit are quantities. Values of a file before, in the unit
+/// of the property in the maps, become rows in SI when it is read; shown as before, and a
+/// project with such rows is written in the newest format, which older builds refuse.
+#[test]
+fn built_in_quantities_move_into_rows_in_si() {
+    let mut prj = project();
+    assert!(prj.file_format() < openecraft_core::model::NEWEST_FORMAT);
+    let values = &mut prj.devices.entry("-M1".into()).or_default().values;
+    values.insert("device.rated_power".into(), "5,5".into());
+    values.insert("device.temp_max".into(), "40".into());
+    values.insert("device.width".into(), "45".into());
+    values.insert("device.technical".into(), "kept".into());
+    prj.pages[0].symbols[1].values.insert("terminal.cross_section".into(), "2.5".into());
+    prj.property_db.project_defaults.insert("device.leakage_current".into(), "30".into());
+    let mut file: Value = serde_json::from_str(&prj.to_json()).unwrap();
+    file["format"] = json!(8);
+    let (up, _) = openecraft_core::archive::convert(&file.to_string()).unwrap();
+    let (m1, x1) = (Object::Device("-M1".into()), Object::Function(11));
+    let get = |obj: &Object, key: &str| properties::get(&up, obj, key);
+    assert_eq!(get(&m1, "device.rated_power"), "5500");
+    assert_eq!(get(&m1, "device.temp_max"), "313.15");
+    assert_eq!(get(&m1, "device.width"), "0.045");
+    assert_eq!(get(&x1, "terminal.cross_section"), "0.0000025");
+    assert_eq!(properties::display(&up, &m1, "device.rated_power"), "5.5 kW");
+    assert_eq!(properties::display(&up, &m1, "device.temp_max"), "40 °C");
+    assert_eq!(properties::display(&up, &x1, "terminal.cross_section"), "2.5 mm²");
+    assert_eq!(properties::number_in_unit(&up, &m1, "device.width"), Some(45.0));
+    // Rows hold them now; the text that is no quantity stays in the map.
+    let id = up.device_id("-M1").unwrap();
+    let power = properties::def(&up, "device.rated_power").unwrap().id;
+    assert_eq!(up.property_rows.get(id, power, 0), Some(&PropValue::Quantity { si: 5500.0, group: UnitGroup::Power }));
+    let kept = &up.devices["-M1"].values;
+    assert_eq!(kept.keys().collect::<Vec<_>>(), ["device.technical"]);
+    // A value for the whole project stays in its map in the unit of the property, read in SI.
+    assert_eq!(get(&m1, "device.leakage_current"), "0.03");
+    assert_eq!(up.file_format(), openecraft_core::model::NEWEST_FORMAT);
+    // Written and read again, nothing changes.
+    let again = Project::from_json(&up.to_json()).unwrap();
+    assert_eq!(properties::get(&again, &m1, "device.rated_power"), "5500");
+    assert_eq!(properties::get(&again, &m1, "device.leakage_current"), "0.03");
+}
+
+/// Every built-in number with a unit is a quantity of a unit group, but those whose unit no
+/// group has and those whose values are not stored in the project.
+#[test]
+fn built_in_numbers_with_a_unit_are_quantities() {
+    const NO_GROUP: &[&str] = &["%", "px", "dB", "Nm", "N", "1/h", "rpm", "kgm²", "kg/km", "ml", "Ah", "a", "Ohm"];
+    let number = |d: &&PropDef| matches!(d.ty, DataType::Real | DataType::Integer | DataType::Quantity);
+    for d in properties::builtin().iter().filter(|d| !d.unit.is_empty()).filter(number) {
+        let stored = !d.read_only && !d.field && !d.setting && d.class != ObjectClass::Part;
+        let quantity = d.ty == DataType::Quantity && d.unit_group().is_some_and(|g| g.unit(&d.unit).is_some());
+        assert_eq!(quantity, stored && !NO_GROUP.contains(&d.unit.as_str()), "{} ({})", d.key, d.unit);
+    }
+}
