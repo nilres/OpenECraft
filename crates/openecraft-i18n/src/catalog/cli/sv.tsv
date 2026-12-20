@@ -169,7 +169,6 @@ Name of the workspace	Arbetsytans namn
 Names of the workspaces, separated by commas (default: all)	Arbetsytornas namn, åtskilda med kommatecken (standard: alla)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nya konton väntar på godkännande av en administratör (true) eller loggar in direkt (false)
 New file name (save as)	Nytt filnamn (spara som)
-New part number	Nytt artikelnummer
 No grant of {} found	Ingen tilldelning för {} hittades
 No importer named {} (importers: {})	Ingen importör med namnet {} (importörer: {})
 No importer reads {} (importers: {})	Ingen importör läser {} (importörer: {})

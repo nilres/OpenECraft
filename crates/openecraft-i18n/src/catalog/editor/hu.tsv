@@ -1,6 +1,6 @@
+# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
    |  Potential {}	   |  Potenciál: {}
   (built-in)	  (beépített)
-# English<TAB>Magyar – the editor (openecraft/) and its shell, session and views (openecraft-shell, -session, -canvas) (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (as the room)	(mint a helyiség)
 (choose a part)	(válasszon alkatrészt)
 (choose)	(válasszon)
@@ -163,6 +163,7 @@ Add task area	Látási feladat területének hozzáadása
 Add the facing cutout in {}	A szemközti kivágás hozzáadása ehhez: {}
 Add the missing ones	A hiányzók hozzáadása
 Add to device	Hozzáadás a készülékhez
+Add to the device's parts	Hozzáadás a készülék alkatrészeihez
 Add to the pre-planning	Hozzáadás az előtervezéshez
 Add user	Felhasználó hozzáadása
 Add view	Nézet hozzáadása
@@ -2378,8 +2379,10 @@ Reopen last project	Utolsó projekt újbóli megnyitása
 Repair {} findings	{} eltérés javítása
 Replace	Csere
 Replace all	Az összes cseréje
+Replace part…	Alkatrész cseréje…
 Replace text	Szöveg cseréje
 Replace with	Csere erre
+Replace {}	{} cseréje
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Lecserélve a projektszerveren lévő változatra: {}. Az Ön változata megmarad a Projektszerver panelen.
 Replaced when the configurator generates again; switch off to keep the page	A konfigurátor következő generálásakor lecserélődik; kapcsolja ki az oldal megtartásához
 Replaced while you held no lock	Lecserélve, amikor nem volt zárolása
@@ -2606,6 +2609,7 @@ Select a file to import it	Válasszon ki egy fájlt az importáláshoz
 Select a function definition. Project definitions (bold) can be changed and are kept in property libraries.	Válasszon ki egy funkciódefiníciót. A projektdefiníciók (félkövér) módosíthatók, és a tulajdonságkönyvtárakban tárolódnak.
 Select a macro.	Válasszon egy makrót.
 Select a part. Double click adds it to the device.	Válasszon egy alkatrészt. Dupla kattintással hozzáadja a készülékhez.
+Select a part. Double click puts it in place of {}.	Válasszon egy alkatrészt. Dupla kattintással a(z) {} helyére kerül.
 Select a placement scheme. A scheme places properties beside symbols; symbols using it are updated when it changes.	Válasszon ki egy elhelyezési sémát. A séma tulajdonságokat helyez el a szimbólumok mellett; az azt használó szimbólumok frissülnek, ha a séma megváltozik.
 Select a project in the list	Válasszon egy projektet a listából
 Select a report block.	Válasszon egy kimutatásblokkot.
