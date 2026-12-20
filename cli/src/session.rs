@@ -392,7 +392,7 @@ impl Session {
         match self.raise {
             None => Ok(()),
             Some(Upgrade::Agreed) => openecraft_core::store::keep_original(target, from).map(|_| ()),
-            Some(_) => Err(not_raised(target, from)),
+            Some(_) => Err(not_raised(target, from, self.raised_to())),
         }
     }
 
@@ -400,6 +400,11 @@ impl Session {
     fn raised_from(&self, target: &Path) -> Option<openecraft_core::model::FileFormat> {
         self.path.as_deref().filter(|p| same_file(p, target))?;
         openecraft_core::store::raised_from(&openecraft_core::fsys::Native, target, self.project.as_ref()?)
+    }
+
+    /// The format a save raises the file of the project to.
+    fn raised_to(&self) -> openecraft_core::model::FileFormat {
+        self.project.as_ref().map_or(openecraft_core::model::NEWEST_FORMAT, |p| p.file_format())
     }
 
     /// [`Session::keep_original`] for a file opening converted from an older format.
@@ -418,7 +423,7 @@ impl Session {
     pub fn not_written(&self) -> Option<String> {
         let Some(o) = self.older.as_ref() else {
             let path = self.path.as_deref().filter(|_| !matches!(self.raise, None | Some(Upgrade::Agreed)))?;
-            return self.raised_from(path).map(|from| not_raised(path, from));
+            return self.raised_from(path).map(|from| not_raised(path, from, self.raised_to()));
         };
         let name = o.path.display();
         match o.upgrade {
@@ -1035,9 +1040,9 @@ fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut H
     r
 }
 
-/// Why the project at `path`, of the format `from`, is not written in the newest one.
-fn not_raised(path: &Path, from: openecraft_core::model::FileFormat) -> String {
-    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, openecraft_core::model::NEWEST_FORMAT)
+/// Why the project at `path`, of the format `from`, is not written in the format `to`.
+fn not_raised(path: &Path, from: openecraft_core::model::FileFormat, to: openecraft_core::model::FileFormat) -> String {
+    tr_fmt!("{} is in file format {} and is not written: the project now needs file format {}, which earlier versions of OpenECraft cannot open; pass upgrade to write it (the original is kept beside it)", path.display(), from, to)
 }
 
 fn no_project() -> String {

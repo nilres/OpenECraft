@@ -37,7 +37,7 @@ pub struct PropRows {
 }
 
 fn object_range(object: ObjectId) -> std::ops::RangeInclusive<RowKey> {
-    (object, PropId(0), 0)..=(object, PropId(u32::MAX), u16::MAX)
+    (object, PropId(0), 0)..=(object, PropId(u64::MAX), u16::MAX)
 }
 
 impl PropRows {
@@ -122,9 +122,9 @@ impl PropRows {
         self.rows.keys().any(|k| pick(k.1))
     }
 
-    /// The first property id after those of rows within the id range that starts at `base`.
-    pub fn next_prop_above(&self, base: u32) -> u32 {
-        self.rows.keys().map(|k| k.1 .0).filter(|id| id >> 16 == base >> 16).max().map_or(0, |m| m + 1)
+    /// The first counter of a custom property of `client` after those of rows.
+    pub fn next_prop_of(&self, client: u16) -> u64 {
+        self.rows.keys().map(|k| k.1).filter(|p| !p.is_builtin() && !p.is_none() && p.client() == client).map(|p| p.counter() + 1).max().unwrap_or(0)
     }
 
     /// Rows that no definition explains (`known` says whether the registry has the
@@ -200,12 +200,15 @@ impl PropRows {
 /// Object, property and index of a record.
 pub fn key_of(record: &Value) -> Option<RowKey> {
     let object = record.get("object")?.as_u64()?;
-    let prop = u32::try_from(record.get("prop")?.as_u64()?).ok()?;
+    let prop = match record.get("prop")? {
+        Value::String(text) => PropId::parse(text).filter(|_| text.contains('.'))?,
+        n => PropId::from_legacy(u32::try_from(n.as_u64()?).ok()?),
+    };
     let index = match record.get("index") {
         None => 0,
         Some(i) => u16::try_from(i.as_u64()?).ok()?,
     };
-    Some((object, PropId(prop), index))
+    Some((object, prop, index))
 }
 
 /// The value of a record with exactly the fields this version writes; anything else
@@ -269,7 +272,7 @@ impl Serialize for Record<'_> {
             m.serialize_entry("index", &index)?;
         }
         m.serialize_entry("object", &object)?;
-        m.serialize_entry("prop", &prop.0)?;
+        m.serialize_entry("prop", &prop)?;
         m.serialize_entry("value", &Encoded(self.value))?;
         m.end()
     }

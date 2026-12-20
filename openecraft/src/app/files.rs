@@ -137,7 +137,7 @@ impl App {
             // Read for the name of the copy only; a folder has no bytes.
             Keep::Backup(name.clone(), std::fs::read(&name).unwrap_or_default())
         };
-        match keep.question_to(&name, from, openecraft_core::model::NEWEST_FORMAT) {
+        match keep.question_to(&name, from, self.session.prj.file_format()) {
             Ok(question) => self.raised.push(Raised { project, from, keep, question }),
             Err(e) => self.notify_error(ctx, tr_fmt!("Saving failed: {}", e)),
         }

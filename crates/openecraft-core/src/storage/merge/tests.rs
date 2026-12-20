@@ -1333,3 +1333,24 @@ fn a_branch_of_layout_12_that_added_a_report_definition_merges_with_a_branch_of_
         assert_eq!(names, ["ours", "theirs"]);
     }
 }
+
+/// A branch from before format 2026.12.21 writes the ids of properties as numbers; merged with
+/// one that writes them `"client.counter"`, a definition and its rows are the same record on both.
+#[test]
+fn property_ids_merge_across_the_formats_that_write_them() {
+    let old = |name: &str, extra: &str| format!(r#"{{ "properties": [ {{ "id": 196608, "key": "user.a", "name": "{name}" }}{extra} ] }}"#);
+    let base = old("A", "");
+    let ours = r#"{ "properties": [ { "id": "2.65536", "key": "user.a", "name": "A new" } ] }"#;
+    let theirs = old("A", r#", { "id": 196609, "key": "user.b", "name": "B", "format": { "text": "{user.a}", "bindings": [ { "start": 1, "end": 7, "id": 196608 } ] } }"#);
+    let (text, conflicts) = merged("data/property_db.json", &base, ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let lib: crate::properties::Library = serde_json::from_str(&text).unwrap();
+    let ids: Vec<String> = lib.properties.iter().map(|d| format!("{} {} {}", d.id, d.key, d.name)).collect();
+    assert_eq!(ids, ["2.65536 user.a A new", "2.65537 user.b B"]);
+    assert_eq!(lib.properties[1].format.bindings[0].id.to_string(), "2.65536");
+    assert!(!text.contains("196608"), "{text}");
+    // Rows by object, property and index, whichever form a side wrote.
+    let rows = |prop: &str, value: &str| format!(r#"{{ "format": 20261221, "property_rows": [ {{ "object": 5, "prop": {prop}, "value": {{ "text": "{value}" }} }} ] }}"#);
+    let (_, conflicts) = merged("data/rows.json", &rows("196608", "x"), &rows(r#""2.65536""#, "x"), &rows("196608", "y"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+}

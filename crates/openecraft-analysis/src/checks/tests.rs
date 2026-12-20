@@ -1041,7 +1041,7 @@ fn findings_accepted_by_their_former_keys_stay_accepted_and_get_their_new_keys()
         let keys: BTreeSet<String> = issues.iter().filter(|i| i.former_key().is_some()).map(Issue::finding_key).collect();
         let stored: BTreeSet<String> = prj.check_settings.accepted.iter().map(|a| a.id.clone()).collect();
         assert_eq!(stored, keys, "{name}");
-        assert!(former.is_empty() || prj.file_format() == openecraft_core::model::NEWEST_FORMAT, "{name}");
+        assert!(former.is_empty() || prj.file_format() >= openecraft_core::model::DATED_FORMAT, "{name}");
         let again = run_builtin(&prj, &an);
         assert!(again.iter().filter(|i| i.former_key().is_some()).all(|i| i.accepted), "{name}");
         assert_eq!(follow_former_keys(&mut prj, &again), 0, "{name}: once");

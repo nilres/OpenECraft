@@ -368,20 +368,32 @@ fn builtin_property_ids_never_change() {
 }
 
 #[test]
+fn property_ids_are_written_client_dot_counter_and_old_numbers_keep_their_meaning() {
+    let (builtin, own, other) = (PropId(12), PropId::make(0, PropId::FIRST_CUSTOM + 3), PropId::make(5, PropId::FIRST_CUSTOM));
+    assert_eq!(serde_json::to_value([builtin, own, other]).unwrap(), serde_json::json!(["0.12", "0.65539", "5.65536"]));
+    assert_eq!(serde_json::from_value::<Vec<PropId>>(serde_json::json!(["0.12", "0.65539", "5.65536"])).unwrap(), vec![builtin, own, other]);
+    // Files before 2026.12.21: a built-in keeps its number, a custom one of client c was (c + 1) << 16 plus its place.
+    assert_eq!(serde_json::from_value::<Vec<PropId>>(serde_json::json!([12, 65539, 6 << 16])).unwrap(), vec![builtin, own, other]);
+    assert_eq!(own.0, 65539, "client 0 keeps its numbers");
+    assert!(serde_json::from_value::<PropId>(serde_json::json!("12")).is_err() && serde_json::from_value::<PropId>(serde_json::json!(1u64 << 40)).is_err());
+    assert_eq!((PropId::parse("5.65536"), PropId::parse(&other.0.to_string()), PropId::parse("user.x")), (Some(other), Some(other), None));
+}
+
+#[test]
 fn custom_properties_get_ids_of_the_client_range() {
     let mut prj = project();
     prj.client = 2;
     for key in ["user.a", "user.b"] {
         define(&mut prj, PropDef { key: key.into(), name: key.into(), ..Default::default() }).unwrap();
     }
-    let ids: Vec<u32> = prj.property_db.properties.iter().map(|d| d.id.0).collect();
-    assert_eq!(ids, vec![3 << 16, (3 << 16) + 1]);
+    let ids: Vec<String> = prj.property_db.properties.iter().map(|d| d.id.to_string()).collect();
+    assert_eq!(ids, ["2.65536", "2.65537"]);
     define(&mut prj, PropDef { key: "user.a".into(), name: "A2".into(), ..Default::default() }).unwrap();
-    assert_eq!(prj.property_db.properties[0].id.0, 3 << 16, "a redefinition keeps the id");
+    assert_eq!(prj.property_db.properties[0].id.to_string(), "2.65536", "a redefinition keeps the id");
     undefine(&mut prj, "user.b").unwrap();
     define(&mut prj, PropDef { key: "user.c".into(), name: "C".into(), ..Default::default() }).unwrap();
     // shortcut: the highest id in use plus one, so the id of the last one removed is reused.
-    assert_eq!(prj.property_db.properties[1].id.0, (3 << 16) + 1);
+    assert_eq!(prj.property_db.properties[1].id.to_string(), "2.65537");
 }
 
 #[test]
@@ -413,7 +425,7 @@ fn old_library_json_loads_and_new_fields_are_kept() {
 
 #[test]
 fn merging_libraries_matches_by_id_first_then_key() {
-    let def = |id: u32, key: &str, name: &str| PropDef { id: PropId(id), key: key.into(), name: name.into(), ..Default::default() };
+    let def = |id: u64, key: &str, name: &str| PropDef { id: PropId(id), key: key.into(), name: name.into(), ..Default::default() };
     let mut mine = Library { properties: vec![def(70000, "user.a", "A"), def(70001, "user.b", "B")], ..Default::default() };
     // Same id, renamed key: replaces the entry of that id.
     assert_eq!(mine.merge(Library { properties: vec![def(70000, "user.a2", "A renamed")], ..Default::default() }, 0), 1);
