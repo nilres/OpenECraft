@@ -1449,6 +1449,7 @@ The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
+The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者

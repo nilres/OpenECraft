@@ -526,7 +526,9 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
     let text = if scheme.starts_with('{') {
         scheme.to_string()
     } else {
-        String::from_utf8(files.read(scheme)?).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
+        // A name no scheme of the project has is a file.
+        let bytes = files.read(scheme).map_err(|e| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("The project has no check scheme {}, and it cannot be read as a file: {}", scheme, e)))?;
+        String::from_utf8(bytes).map_err(|e| tr_fmt!("Not a check scheme: {}", e))?
     };
     openecraft_core::checks::apply_scheme(&mut with_scheme, &text)?;
     Ok(check_run_json(plugins, &with_scheme, &run))

@@ -1462,6 +1462,7 @@ The plugin program failed: {}	O programa do plug-in falhou: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Os pontos de sua linha central na planta baixa da sala (x, z em mm), do início até a saída; sem: do meio da sala até sua porta
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	O potencial continua através dos polos (1 a 2, 3 a 4, N a N'): os fios seguintes recebem a sua cor e seção transversal; sem indicação, conforme o modelo de função
 The program as Structured Text	O programa como texto estruturado
+The project has no check scheme {}, and it cannot be read as a file: {}	O projeto não tem o esquema de verificação {}, e ele não pode ser lido como arquivo: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	O projeto não tem códigos de letras: escolha um esquema ou defina os códigos das classes
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	O projeto da base de mesclagem, como o JSON de um arquivo de projeto (nenhum: nada foi compartilhado)
 The project of the other side, as the JSON of a project file	O projeto do outro lado, como o JSON de um arquivo de projeto

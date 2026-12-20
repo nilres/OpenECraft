@@ -318,6 +318,8 @@ fn a_run_takes_a_check_scheme_of_the_project_by_its_name_or_id() {
     assert!(!checks(&by_id).contains(&found), "{found} is switched off in the scheme loose");
     // The project keeps the scheme it uses.
     assert_eq!(prj.check_settings.scheme_id, used);
-    // A name no scheme has is a file.
-    assert!(run("check", Some(&mut prj), json!({ "scheme": "lax" }), &mut NoFiles).is_err());
+    // A name no scheme has is a file; without one it is refused, naming the scheme.
+    let unknown = run("check", Some(&mut prj), json!({ "scheme": "lax" }), &mut NoFiles).unwrap_err();
+    assert!(unknown.contains("lax"), "{unknown}");
+    assert_eq!(crate::kind_of(&unknown), crate::ErrorKind::NotFound);
 }
