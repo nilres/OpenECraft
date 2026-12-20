@@ -588,6 +588,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "potentials", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
     ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols", "text"]),
+    ("branch", &["archive", "compare", "engine", "model", "storage"]),
     ("compare", &["model", "objectid", "options", "panel", "placements", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),

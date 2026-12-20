@@ -18,6 +18,7 @@ pub use openecraft_model::{allocation, block_format, changes, checks, devdesc, d
 
 pub mod archive;
 pub mod assembly;
+pub mod branch;
 pub mod arrange;
 pub mod collab;
 pub mod compare;
