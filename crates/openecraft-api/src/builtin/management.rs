@@ -297,9 +297,10 @@ fn checkpoint(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     use openecraft_core::model::revision::State;
     use openecraft_core::revision;
     let name = a.req("name").trim();
-    ctx.edit(|prj| {
+    ctx.beside_pages().edit(|prj| {
         if a.flag("discard") {
-            let i = revision::by_name(prj, name).filter(|i| prj.revisions[*i].state == State::Checkpoint);
+            // Among the checkpoints only: a revision may have the name too.
+            let i = prj.revisions.iter().rposition(|r| r.state == State::Checkpoint && r.name.trim() == name);
             let i = i.ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No checkpoint {}", name)))?;
             revision::discard(prj, i);
         } else {
