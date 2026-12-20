@@ -862,7 +862,7 @@ fn check_parts_of_a_folder_and_a_catalog_file() {
     let mut s = new_session();
     let dir = temp_dir("check-parts");
     let good = Part { description: "Contactor".into(), manufacturer: "ACME".into(), licence: "Datasheet of ACME".into(), ..part("ACME.K1", "Contactors") };
-    parts_folder::write(&openecraft_core::fsys::Native, &dir, &[good.clone()]).unwrap();
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, std::slice::from_ref(&good)).unwrap();
     let path = dir.to_string_lossy().to_string();
     assert_eq!(run(&mut s, "check_parts", json!({ "path": path })).unwrap(), json!({ "errors": 0, "warnings": 0, "findings": [] }));
     // A warning alone passes; an error fails with the findings as JSON on the last line.

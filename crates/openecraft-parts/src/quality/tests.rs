@@ -96,7 +96,7 @@ fn a_manufacturer_is_spelled_as_its_code_or_as_most_parts_of_the_set() {
 fn a_current_far_above_power_over_voltage_is_a_warning() {
     // #1071: the Modicon M251 with its inrush current as its current.
     let plc = Part { voltage: "20,4…28,8 V".into(), current: "50 A".into(), power: "32,6…40,4 W".into(), ..good() };
-    let found = check_parts(&[plc.clone()]);
+    let found = check_parts(std::slice::from_ref(&plc));
     assert_eq!(found.len(), 1);
     assert_eq!((found[0].1.check, found[0].1.severity), ("current_power", Severity::Warning));
     assert!(found[0].1.message.contains("about 2.0 A"), "{}", found[0].1.message);
