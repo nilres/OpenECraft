@@ -1030,7 +1030,7 @@ fn event_of(changes: &openecraft_core::changes::ChangeSet, objects: &openecraft_
             Input::Layout => e.areas.push("layout".into()),
             Input::Area(name) => e.areas.push((*name).into()),
             // Beside `Area("devices")`, which the event names.
-            Input::Device(_) => {}
+            Input::Device(_) | Input::Record(..) => {}
             Input::All => e.everything = true,
         }
     }
