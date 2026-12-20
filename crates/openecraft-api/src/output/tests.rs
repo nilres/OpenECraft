@@ -336,3 +336,28 @@ fn run_view_lists_the_numbering_units_and_the_cables() {
     let cables = run("run_view", Some(&mut prj), json!({ "view": "cables" }), &mut NoFiles).unwrap();
     assert_eq!(cables["rows"].as_array().unwrap().iter().map(|r| r["object"].as_str().unwrap().to_string()).collect::<Vec<_>>(), prj.cables.iter().map(|c| format!("cable:{}", c.tag)).collect::<Vec<_>>());
 }
+
+/// Each message of a check gives its explanation (roadmap 6.10), and the list of checks gives it too.
+#[test]
+fn check_messages_give_the_explanation_of_their_check() {
+    struct Explained;
+    impl crate::Plugin for Explained {
+        fn info(&self) -> crate::Info {
+            crate::Info { id: "explained".into(), name: crate::Text::Borrowed("Explained"), version: "1".into(), description: crate::Text::Borrowed("") }
+        }
+        fn register(&self, reg: &mut crate::Registry) -> Result<(), String> {
+            reg.check("always", "Always", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "x", None)])).explain("Why and how to fix it.");
+            reg.check("unexplained", "Unexplained", |_, _| Ok(vec![openecraft_core::issue::Issue::plain(Severity::Warning, "y", None)]));
+            Ok(())
+        }
+    }
+    let mut p = Plugins::default();
+    p.add(&Explained, crate::Origin::BuiltIn).unwrap();
+    let found = check_run_json(&p, &demo_project(), &CheckRun::default());
+    let explanation = |check: &str| found["issues"].as_array().unwrap().iter().find(|i| i["check"] == check).unwrap()["explanation"].clone();
+    assert_eq!((explanation("always"), explanation("unexplained")), (json!("Why and how to fix it."), Value::Null));
+    let mut prj = demo_project();
+    let list = run("list_checks", Some(&mut prj), json!({}), &mut NoFiles).unwrap();
+    let pages = list.as_array().unwrap().iter().find(|c| c["name"] == "page_numbers").unwrap().clone();
+    assert!(pages["explanation"].as_str().is_some_and(|t| t.contains("same name")), "{pages}");
+}

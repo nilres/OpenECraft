@@ -18,7 +18,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use std::sync::Arc;
 
 fn entry(name: &'static str, title: &'static str, run: impl Fn(&Project, &Analysis) -> Vec<Issue> + Send + Sync + 'static) -> Check {
-    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None }
+    Check { name: name.into(), title: title.into(), run: Arc::new(move |prj, an| Ok(run(prj, an))), scope: Default::default(), reads: Default::default(), pages: None, explanation: None }
 }
 
 /// A check that reads the `areas` of its reader and nothing else: `run` gets the project with only the project
@@ -33,7 +33,7 @@ pub fn builtin() -> Vec<Check> {
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         reading("jumpered_open_points", tr_const!("Open connection points of terminals on a jumper"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| open_points(prj, rd.netlist(), true)),
         reading("accessories", tr_const!("Part accessories"), &[Area::Pages, Area::Rest, Area::Template, Area::Index], |prj, rd| check_accessories(prj, rd.index())),
-        Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
+        Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)).explained(tr_const!("Two part numbers differ only in upper and lower case. Most parts databases and ERP systems take them for one part, the project for two. Fix: write the part number the same way everywhere.")),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         reading("busbars", tr_const!("Busbar systems"), &[Area::Pages, Area::Rest, Area::Netlist], |prj, rd| openecraft_core::panel::busbars::problems(prj, rd.netlist())),
         reading("wires", tr_const!("Cables and wire numbers"), &[Area::Pages, Area::Rest, Area::Netlist, Area::Open], |prj, rd| check_wires(prj, rd.netlist(), rd.open())),
@@ -51,7 +51,7 @@ pub fn builtin() -> Vec<Check> {
             v.extend(openecraft_core::conndef::drawn_plans(prj, rd.connections()));
             v
         }),
-        reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)),
+        reading("orphan_definition_point", tr_const!("Definition points on no line"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::conndef::orphans(prj)).explained(tr_const!("A connection definition point gives a wire its data (cross-section, colour, number) only where it sits on the wire. This one sits on no wire, so its data is not used. Fix: move it onto its wire, or delete it.")),
         entry("connection_symbols", tr_const!("Connection symbols"), |prj, an| openecraft_core::netlist::junctions::problems(prj, &an.open)),
         entry("cable_definitions", tr_const!("Cable definitions"), |prj, _| openecraft_core::cabledef::problems(prj)),
         entry("cable_sizing", tr_const!("Cable sizing"), |prj, an| openecraft_core::sizing::problems(prj, &an.netlist, &an.open, &an.connections)),
@@ -98,13 +98,13 @@ pub fn builtin() -> Vec<Check> {
                 openecraft_core::names::problems(&Project { names: ids.clone(), cables, harnesses, structures: openecraft_core::model::structure::Structures { segments: segments.clone(), ..Default::default() }, ..Project::default() })
             },
         ),
-        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)),
-        reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)),
-        reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())),
+        Check::declared("representation_types", tr_const!("Representation types"), of_inactive_types, |found| check_representation_types(found)).explained(tr_const!("A device is drawn with a symbol of a representation type that is not active in this project. Fix: activate the representation type in the project settings, or replace the symbol by one of an active type.")),
+        reading("page_numbers", tr_const!("Page numbers used more than once"), &[Area::Pages, Area::Rest], |prj, _| check_page_numbers(prj)).explained(tr_const!("Two pages have the same name, so a cross reference or an interruption point that names a page cannot tell them apart. Fix: rename or renumber one of the pages.")),
+        reading("interruption_directions", tr_const!("Directions of interruption points"), &[Area::Pages, Area::Rest, Area::Index], |prj, rd| check_interruption_directions(prj, rd.index())).explained(tr_const!("An interruption point continues a connection on another page by its name. A point set to outgoing needs a point of the same name set to incoming on a later page, and the other way round. Fix: correct the name or the direction of the point, or add the missing point on the other page.")),
         reading("letter_codes", tr_const!("Letter codes of the device tags"), &[Area::Pages, Area::Rest], |prj, _| openecraft_core::letter_codes::problems(prj)),
         Check::declared("translations", tr_const!("Project languages"), untranslated, |counts| check_translations(counts)),
         entry("harnesses", tr_const!("Harnesses"), check_harnesses),
-        reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)),
+        reading("open_wire_ends", tr_const!("Open wire ends"), &[Area::Pages, Area::Rest], |prj, _| check_open_wire_ends(prj)).explained(tr_const!("A wire ends inside the drawing area without reaching a connection point, another wire or an interruption point, so that end connects nothing. Ends near the left and right border are not reported. Fix: extend the wire to the connection point it is meant for, or delete the loose end.")),
         reading("readability", tr_const!("Readability of the pages"), &[Area::Pages, Area::Parts, Area::Rest, Area::Forms, Area::Template, Area::Info, Area::Printing, Area::Index, Area::Netlist, Area::Open], |prj, rd| {
             check_readability(prj, rd.index(), rd.netlist(), rd.open())
         })
@@ -116,7 +116,7 @@ pub fn builtin() -> Vec<Check> {
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
         Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
-        Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage(), prj.library_ids.get(openecraft_core::props::KIND).cloned().unwrap_or_default()), |(db, used, ids)| db.unused_schemes(used, &|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id(openecraft_core::props::KIND, name))).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
+        Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage(), prj.library_ids.get(openecraft_core::props::KIND).cloned().unwrap_or_default()), |(db, used, ids)| db.unused_schemes(used, &|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id(openecraft_core::props::KIND, name))).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()).explained(tr_const!("No object of the project uses this property arrangement. Fix: assign it where it is needed, or delete it from the project.")),
     ]
 }
 

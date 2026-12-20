@@ -15,7 +15,7 @@ Back to the [roadmap](README.md). Item numbers are stable: rows of the reference
 | <a id="6-7"></a>6.7 | Query language over the project graph | 2.6 | M | A query by property path returns the expected objects on a sample project, in the editor, CLI and MCP. |
 | <a id="6-8"></a>6.8 | MCP dry run that previews operations as a diff | 2.3 | S | A dry run returns the diff of a batch and changes nothing in the project, shown by a test. |
 | <a id="6-9"></a>6.9 | Pages generated from a design specification; part drafts from public datasheets | 2.3 | L | A sample specification yields pages that pass the checks, and a datasheet yields a part draft for review. |
-| <a id="6-10"></a>6.10 | Explanations and proposed fixes for check messages | 2.4 | M | Each check message links an explanation and a proposed fix that applies as one undoable operation. |
+| <a id="6-10"></a>6.10 | Explanations and proposed fixes for check messages (#1259) ([plan](plans/6-10-check-fixes.md)) | 2.4 | M | Each check message links an explanation and a proposed fix that applies as one undoable operation. |
 | <a id="6-11"></a>6.11 | AI assistant inside the editor, on the MCP tools | 6.8 | M | The assistant answers a request by previewing a diff through the dry run and applies it only after approval. |
 | <a id="6-12"></a>6.12 | Layout and routing optimisation | 2.5 | L | An optimisation job shortens the routes of a sample enclosure against its baseline and can be cancelled. |
 | <a id="6-13"></a>6.13 | Cross-project analytics over a rebuildable index of several project folders (no shared database, [ADR 0015](../adr/0015-json-project-store.md)) | 3.10, 3.14 | M | A query over several projects returns the expected counts on sample projects, and deleting the index rebuilds it. |
