@@ -22,7 +22,11 @@ variant when inserting. **Macro boxes**: placed window macros remember their mac
 variant, placeholder values and items (dashed frame on screen, *View › Macro boxes*);
 *Macros › Macro boxes › Update changed macros* replaces the content of boxes whose
 macro changed in the library, a box edited on the page is saved back into the
-library (command `list_macro_boxes`, tool `update_macro_boxes`).
+library (command `list_macro_boxes`, tool `update_macro_boxes`). The button beside a
+changed box updates every placement of that macro alone; the command `update_macro`
+(macro or library JSON, `name`) and `update_macro_boxes` with `name` do the same as one
+undo step and answer with the pages touched (`pages`). Each placement keeps its device
+tags and placeholder values.
 
 **Command line and MCP**: `save_macro` saves items of a page (`ids`) or the whole page
 as a macro or a further `variant` of one in a macro library file, with the project data

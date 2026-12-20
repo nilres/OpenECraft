@@ -339,3 +339,25 @@ fn the_baselines_of_an_older_file_become_revisions() {
     assert_eq!(crate::revision::next_name(&back), "B");
     assert!(!back.to_json().contains("\"baselines\""));
 }
+
+#[test]
+fn the_plc_hardware_of_another_project_is_compared_and_taken_by_the_names_of_its_bus_systems() {
+    use crate::model::plc_hw::{BusSystem, Station};
+    let mut from = Project::default();
+    from.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
+    from.plc.stations.push(Station { name: "CPU".into(), bus: 7, ..Default::default() });
+    let mut to = Project::default();
+    to.next_id = 20;
+    to.plc.networks.push(BusSystem { id: 30, name: "PN1".into(), ..Default::default() });
+    to.plc.stations.push(Station { name: "CPU".into(), bus: 30, ..Default::default() });
+    assert!(Section::PlcHardware.same(&from, &to), "only the IDs differ");
+    from.plc.networks.push(BusSystem { id: 8, name: "PN2".into(), ..Default::default() });
+    from.plc.stations.push(Station { name: "ET".into(), bus: 8, ..Default::default() });
+    assert!(!Section::PlcHardware.same(&from, &to));
+    Section::PlcHardware.take(&mut to, &from);
+    assert!(Section::PlcHardware.same(&from, &to));
+    assert_eq!(to.plc.bus_id("PN1"), 30, "a bus system of `to` keeps its ID");
+    let pn2 = to.plc.bus_id("PN2");
+    assert!(![0, 7, 8, 30].contains(&pn2), "a new one gets an ID of `to`: {pn2}");
+    assert_eq!((to.plc.station("CPU").unwrap().bus, to.plc.station("ET").unwrap().bus), (30, pn2));
+}

@@ -173,7 +173,10 @@ pub struct App {
     lib_filter: String,
     /// The Devices pane (roadmap 2.41 PR 3).
     devices_pane: openecraft_panes::app::devices_pane::DevicesPane,
-    connection_filter: String,
+    /// The Connections pane (roadmap 2.41 PR 5).
+    connections_pane: openecraft_panes::app::connections_pane::ConnectionsPane,
+    /// The Cables pane (roadmap 2.41 PR 5).
+    cables_pane: openecraft_panes::app::cables_pane::CablesPane,
     report_filter: String,
     /// Rename device dialog: old tag and the tag entered.
     rename_device: Option<(String, String)>,
@@ -660,7 +663,8 @@ impl App {
             views: Default::default(),
             lib_filter: String::new(),
             devices_pane: Default::default(),
-            connection_filter: String::new(),
+            connections_pane: Default::default(),
+            cables_pane: Default::default(),
             report_filter: String::new(),
             rename_device: None,
             rename_cable: None,
@@ -2155,8 +2159,10 @@ impl eframe::App for App {
         let now = (self.session.page, self.editor.selection.iter().copied().collect::<Vec<u64>>());
         self.scroll_nav = now != self.last_selection;
         self.last_selection = now;
-        // While the index is in the session: the Devices pane drawn last frame asks for its view.
+        // While the index is in the session: the panes drawn last frame ask for their views.
         self.devices_pane.update(&ctx, &mut self.session, &self.plugins, &self.work_area);
+        self.connections_pane.update(&mut self.session, &self.plugins);
+        self.cables_pane.update(&mut self.session, &self.plugins);
         let idx = std::mem::take(&mut self.session.index);
 
         self.load_languages(&ctx);

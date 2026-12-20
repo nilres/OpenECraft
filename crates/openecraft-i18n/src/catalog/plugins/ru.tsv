@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Встроенный отчёт, например device_list
 Bus system name	Имя шинной системы
 Bus system name, e.g. PN/IE_1	Имя шинной системы, например PN/IE_1
+Bus system {} exists already	Шинная система {} уже существует
 Busbar machine program (CSV)	Программа станка для обработки шин (CSV)
 CNC operations	Операции ЧПУ
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Программы ЧПУ для сверлильных, фрезерных и пробивных станков, гибка медных шин, конфигуратор корпусов, передача в производство и обратная связь от производства
@@ -159,7 +160,7 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	Изменяет свойства провода
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	Изменяет систему, размер и компоненты корпуса (цоколь, пристыкованные стороны, фланцевая панель); привязанные элементы следуют за ним
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	Проверить только сообщения, принятые как проверенные: найденные снова остаются, остальные перечисляются как устранённые
-Check scheme for this run only: a check scheme file, or its JSON	Схема проверки только для этого запуска: файл схемы проверки или его JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	Схема проверки только для этого запуска: схема проекта по имени или ID, файл схемы проверки или его JSON
 Check the entire project whatever the scope says	Проверить весь проект независимо от области
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	Проверяет компоновку шкафа: коллизии, зазоры (монтажные, вентиляционные, ЭМС), зону обслуживания, высоты над полом, классы коллизий, температуры и технологичность
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	Проверяет проект (ошибки, предупреждения, подсказки) или его часть: листы, узел структуры, устройство или объекты
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Переименовывает устр�
 Renames a layer together with the layer of its items	Переименовывает слой вместе со слоем его объектов
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Переименовывает идентификатор структуры во всём проекте: листы, устройства, кабели, определение и рабочие области
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Переименовывает основную надпись проекта; листы, шаблоны листов, рамки листов и типы листов, выбравшие её, следуют за ней
+Renames the bus system	Переименовывает шинную систему
 Renames the station	Переименовывает станцию
 Repair the repairable findings	Исправить исправимые замечания
 Replacement	Замена
@@ -1425,7 +1427,7 @@ The counters this computer kept for the project, by client number	Счётчик
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cross references (default: shown)	Перекрёстные ссылки (по умолчанию: показаны)
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	Определение в формате JSON с именем (snake_case) и заголовком: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout или {\"format\": \"…\"}), leaf (заголовок объекта как формат), sorts (format, descending), columns (header, format, width) и inputs (name, label, of: форматы, в которых ведётся поиск)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	Определение в формате JSON с именем (snake_case) и заголовком: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip или strip_element), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (шаг из list_report_steps)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	Определение в формате JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip или strip_element), filter, each, sorts (format, descending) и columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
@@ -1462,6 +1464,7 @@ The plugin program failed: {}	Сбой программы плагина: {}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	Точки его осевой линии в плане помещения (x, z в mm), от начала до выхода; без указания: от середины помещения до его двери
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	Потенциал проходит через полюсы (1 к 2, 3 к 4, N к N'): провода после них получают его цвет и сечение; если не указано, как в шаблоне функции
 The program as Structured Text	Программа в виде структурированного текста
+The project has no check scheme {}, and it cannot be read as a file: {}	В проекте нет схемы проверки {}, и её нельзя прочитать как файл: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)
 The project of the other side, as the JSON of a project file	Проект другой стороны в виде JSON файла проекта

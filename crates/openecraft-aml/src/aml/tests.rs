@@ -99,7 +99,7 @@ fn foreign_files_with_unknown_hardware() {
     let res = import(&mut prj, text).unwrap();
     assert_eq!((res.stations, res.modules, res.networks), (1, 1, 1));
     let st = &prj.plc.stations[0];
-    assert_eq!((st.name.as_str(), st.kind, st.network.as_str(), st.address.as_str()), ("PLC_1", StationKind::Controller, "PN/IE_1", "192.168.0.10"));
+    assert_eq!((st.name.as_str(), st.kind, prj.plc.bus_name(st.bus), st.address.as_str()), ("PLC_1", StationKind::Controller, "PN/IE_1", "192.168.0.10"));
     assert_eq!(st.device, "6ES7 515-2AM02-0AB0");
     let card = &prj.plc_cards["DI 32x24VDC HF_1"];
     assert_eq!((card.slot.as_str(), card.start_byte, card.device.as_str()), ("2", 10, "6ES7 521-1BL00-0AB0"));

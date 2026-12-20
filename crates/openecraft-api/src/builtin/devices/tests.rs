@@ -138,7 +138,7 @@ mod typed {
     #[test]
     fn the_converted_commands_are_listed_and_have_a_context_body() {
         let p = Plugins::new(Vec::<String>::new());
-        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part"] {
+        for n in ["add_device_part", "set_device_part_quantity", "add_accessory", "select_part", "replace_part"] {
             assert!(TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
         }
         for n in ["rename_device", "delete_device", "rename_symbol_device", "renumber_devices"] {
@@ -184,6 +184,17 @@ mod typed {
         let after = step(&prj, "select_part", json!({ "tag": "-K1", "part": number }), "devices");
         assert_eq!(after.devices["-K1"].parts[0].number, number);
         assert!(after.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == "-K1" && s.sym == "no" && s.pins != ["x", "y"]));
+    }
+
+    #[test]
+    fn replacing_a_part_is_typed_and_keeps_the_designations() {
+        let prj = demo_project();
+        let row = prj.devices["-K1"].parts[0].clone();
+        let pins = |p: &openecraft_core::model::Project| p.pages.iter().flat_map(|pg| &pg.symbols).filter(|s| s.tag == "-K1").map(|s| s.pins.clone()).collect::<Vec<_>>();
+        let number = parts::catalog().iter().find(|p| !p.accessory && p.number != row.number).unwrap().number.clone();
+        let after = step(&prj, "replace_part", json!({ "tag": "-K1", "old": row.number, "part": number }), "devices");
+        assert_eq!((after.devices["-K1"].parts[0].number.as_str(), after.devices["-K1"].parts[0].count), (number.as_str(), row.count));
+        assert_eq!(pins(&after), pins(&prj));
     }
 }
 
@@ -511,4 +522,11 @@ fn a_selected_part_fills_the_functions_and_brings_its_accessory_and_assembly() {
     assert_eq!(numbers, vec!["T.K2", "T.AUX"]);
     assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "T.AUX" })).is_err());
     assert!(run(&mut s, "select_part", json!({ "tag": "-K1", "part": "NO.SUCH" })).is_err());
+
+    // Replacing a part swaps that one only; a part the device does not have is refused.
+    run(&mut s, "replace_part", json!({ "tag": "-K1", "old": "T.K2", "part": "T.K1" })).unwrap();
+    let numbers: Vec<&str> = s.project().unwrap().devices["-K1"].parts.iter().map(|r| r.number.as_str()).collect();
+    assert_eq!(numbers, vec!["T.K1", "T.AUX"]);
+    assert!(run(&mut s, "replace_part", json!({ "tag": "-K1", "old": "T.K2", "part": "T.K1" })).is_err());
+    assert!(run(&mut s, "replace_part", json!({ "tag": "-K9", "old": "T.K1", "part": "T.K2" })).is_err());
 }

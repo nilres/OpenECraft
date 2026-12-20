@@ -169,7 +169,6 @@ Name of the workspace	Název pracovního prostoru
 Names of the workspaces, separated by commas (default: all)	Názvy pracovních prostorů oddělené čárkami (výchozí: všechny)
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	Nové účty čekají na schválení správcem (true), nebo se přihlásí hned (false)
 New file name (save as)	Nový název souboru (uložit jako)
-New part number	Nové číslo artiklu
 No grant of {} found	Nenalezeno žádné přidělení pro {}
 No importer named {} (importers: {})	Žádný importér s názvem {} (importéry: {})
 No importer reads {} (importers: {})	Žádný importér nečte {} (importéry: {})

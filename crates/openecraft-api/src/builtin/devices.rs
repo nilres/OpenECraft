@@ -115,6 +115,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: select_part,
     },
     CtxSpec {
+        name: "replace_part",
+        help: tr_const!("Replaces a part assigned to a device by another part: it keeps the place, the quantity and the functions bound to the part it replaces; the connection point designations stay"),
+        params: &[
+            param("tag", Kind::Str, tr_const!("Device tag")),
+            param("old", Kind::Str, tr_const!("Part number assigned now")),
+            param("part", Kind::Str, tr_const!("New part number")),
+        ],
+        run: replace_part,
+    },
+    CtxSpec {
         name: "renumber_devices",
         help: tr_const!("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"),
         params: &[
@@ -312,6 +322,20 @@ fn select_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     // Designations the function had of its own and the template replaced.
     let replaced: Vec<Value> = replaced.iter().map(|(id, was)| json!({ "id": id, "was": was })).collect();
     Ok(json!({ "tag": tag, "part": number, "paired": pairs, "open": pairing.open, "unpaired": unpaired, "replaced": replaced }))
+    })
+}
+
+fn replace_part(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+    let (tag, old, number) = (a.req("tag").trim(), a.req("old").trim(), a.req("part").trim());
+    check_tag(prj, tag)?;
+    let db = accessory_db();
+    if parts::find_part(prj, Some(&db), number).is_none() {
+        return Err(unknown_part(Some(prj), number, None));
+    }
+    parts::replace_part(prj, &db, tag, old, number)?;
+    let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
+    Ok(json!({ "tag": tag, "old": old, "part": number, "parts": assigned }))
     })
 }
 

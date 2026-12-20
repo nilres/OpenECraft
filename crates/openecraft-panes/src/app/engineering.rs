@@ -49,7 +49,8 @@ pub enum MacroAction {
     DeleteVariant(usize, String),
     Export,
     Import,
-    UpdateBoxes,
+    /// The outdated boxes of the macro given, of every macro without one.
+    UpdateBoxes(Option<String>),
     GotoBox(usize, u64),
     SaveBox(steps::BoxAt),
     RemoveBox(steps::BoxAt),
