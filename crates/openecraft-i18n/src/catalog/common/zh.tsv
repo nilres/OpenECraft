@@ -235,6 +235,7 @@ Files	文件
 Fill level	填充率
 Filter	筛选
 Filter circuits…	筛选回路…
+Filter connections…	筛选连接…
 Filter devices…	筛选设备…
 First fault current Id (A)	第一次故障电流 Id (A)
 Fit	适合窗口
@@ -419,6 +420,7 @@ Never	从不
 New group	新建组
 New installation	新安装
 New name	新名称
+New part number	新部件编号
 Next	下一页
 Next inspection	下次检验
 Next page	下一页

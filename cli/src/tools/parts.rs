@@ -5,6 +5,8 @@
 use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_client::{Endpoint, PortalKind};
+use openecraft_core::fsys;
+use openecraft_core::store::parts_folder;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use openecraft_parts::access::{Grant, Policy, Right, Role as DefinedRole, Subject, SERVER};
 use openecraft_parts::api::{Compact, PartQuery, UserUpdate};
@@ -294,7 +296,61 @@ pub static TOOLS: &[Tool] = &[
         needs_project: false,
         run: export,
     },
+    Tool {
+        name: "check_parts",
+        help: tr_const!("Checks parts with the quality gate of the parts server: a parts folder (part files below parts/) or a catalog file in the form of the bundled catalogs. Errors are files that are no part or are named or written otherwise than a project writes them, parts the parts server would refuse and part numbers given twice or in another case; warnings are values that do not fit together (a current far above power over voltage). Fails if there are errors, with the findings as JSON on the last line"),
+        params: &[
+            param("path", Kind::Str, tr_const!("Parts folder or catalog file (JSON)")),
+            optional("check", Kind::Str, tr_const!("Only the findings of this check: part, duplicate, number_case, current_power, read, file_name or canonical")),
+        ],
+        needs_project: false,
+        run: check_parts,
+    },
 ];
+
+/// The findings of the quality gate (#1071) over a parts folder or a catalog file.
+fn check_parts(_: &mut Session, a: &Args) -> Result<Value, String> {
+    use openecraft_parts::quality::{self, Severity};
+    let checks = [quality::CHECKS, parts_folder::CHECKS].concat();
+    if let Some(check) = a.str("check").filter(|c| !checks.contains(c)) {
+        return Err(tr_fmt!("{} is no check of the parts; the checks are: {}", check, checks.join(", ")));
+    }
+    let path = std::path::Path::new(a.str("path").unwrap_or_default());
+    let found: Vec<parts_folder::FileFinding> = if path.is_dir() {
+        // A folder one level too deep or mistyped would pass with no parts.
+        if !path.join(parts_folder::PARTS).is_dir() {
+            return Err(tr_fmt!("{} is no parts folder: it has no folder parts/", fsys::display_path(path)));
+        }
+        parts_folder::check(&fsys::Native, path)
+    } else {
+        let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", fsys::display_path(path), openecraft_i18n::io_error(&e)))?;
+        let parts = openecraft_parts::bundled::parse(&text).map_err(|e| tr_fmt!("{} is no catalog: {}", fsys::display_path(path), e))?.parts;
+        openecraft_parts::quality::check_parts(&parts).into_iter().map(|(i, finding)| parts_folder::FileFinding { file: String::new(), number: parts[i].number.clone(), finding }).collect()
+    };
+    let found: Vec<_> = found.into_iter().filter(|f| a.str("check").is_none_or(|c| f.finding.check == c)).collect();
+    let errors = found.iter().filter(|f| f.finding.severity == Severity::Error).count();
+    // The texts of the gate are English; they are translated here, where they are shown.
+    let message = |f: &parts_folder::FileFinding| {
+        let args: Vec<&dyn std::fmt::Display> = f.finding.args.iter().map(|a| a as &dyn std::fmt::Display).collect();
+        openecraft_i18n::tr_args(f.finding.template, &args)
+    };
+    let records: Vec<Value> = found.iter().map(|f| json!({ "file": f.file, "number": f.number, "severity": f.finding.severity, "check": f.finding.check, "message": message(f) })).collect();
+    let result = json!({ "errors": errors, "warnings": found.len() - errors, "findings": records });
+    if errors == 0 {
+        return Ok(result);
+    }
+    let lines: Vec<String> = found
+        .iter()
+        .map(|f| {
+            let name = if f.file.is_empty() { &f.number } else { &f.file };
+            match f.finding.severity {
+                Severity::Error => tr_fmt!("{} error: {} ({})", name, message(f), f.finding.check),
+                Severity::Warning => tr_fmt!("{} warning: {} ({})", name, message(f), f.finding.check),
+            }
+        })
+        .collect();
+    Err(format!("{}\n{}\n{result}", tr_fmt!("The parts have {} errors:", errors), lines.join("\n")))
+}
 
 fn connect(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(kind) = optional_choice(a, "kind", &PortalKind::ALL)?.filter(|k| *k != s.server.kind) {

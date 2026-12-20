@@ -14,7 +14,7 @@
 use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::P;
 use crate::model::*;
-use crate::model::plc_hw::Station;
+use crate::model::plc_hw::{BusSystem, Station};
 use crate::ops::{self, Clip};
 use crate::subproject::tags_of;
 use std::collections::{BTreeMap, BTreeSet};
@@ -357,15 +357,20 @@ impl Stations {
         let source = from.plc.stations.iter().find(|s| s.name == name)?;
         // A controller of its own controller keeps its name.
         self.0.insert(name.to_string(), name.to_string());
-        if !source.network.is_empty() && to.plc.network(&source.network).is_none() {
-            if let Some(net) = from.plc.network(&source.network) {
-                to.plc.networks.push(net.clone());
+        // The bus system of that name in `to`, or the source's under a new ID.
+        let bus = match from.plc.bus(source.bus) {
+            Some(net) if to.plc.network(&net.name).is_none() => {
+                let id = to.new_id();
+                to.plc.networks.push(BusSystem { id, ..net.clone() });
                 copied.networks.push(net.name.clone());
+                id
             }
-        }
+            Some(net) => to.plc.bus_id(&net.name),
+            None => 0,
+        };
         let controller = self.take(from, to, &source.controller, heads, copied).unwrap_or_else(|| source.controller.clone());
         let tag = heads.renamed.get(&source.tag).cloned().unwrap_or_else(|| source.tag.clone());
-        let station = Station { controller, tag, ..source.clone() };
+        let station = Station { controller, tag, bus, ..source.clone() };
         let alike = |x: &&Station| Station { name: x.name.clone(), tag: x.tag.clone(), ..station.clone() } == **x;
         let same = to.plc.stations.iter().find(|x| x.name == name);
         let taken = match same {
@@ -400,7 +405,9 @@ fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> B
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
             parts.extend(d.parts.iter().map(|p| p.number.clone()));
-            to.devices.insert(t.clone(), d.clone());
+            let mut d = d.clone();
+            crate::model::part_refs::renew(&mut d.parts, &mut || to.new_id());
+            to.devices.insert(t.clone(), d);
         }
         if let Some(s) = stage.strips.get(t) {
             to.strips.insert(t.clone(), s.clone());

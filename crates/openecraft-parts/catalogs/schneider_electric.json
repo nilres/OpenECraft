@@ -1,9 +1,10 @@
 {
   "catalog": {
     "id": "schneider_electric",
-    "name": "Schneider electric",
-    "manufacturer": "Schneider electric",
+    "name": "Schneider Electric",
+    "manufacturer": "Schneider Electric",
     "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Schneider Electric",
     "description": "Electric and automation",
     "links": [
       {
@@ -24,7 +25,7 @@
       "number": "SCH.TM251MESE",
       "type_number": "TM251MESE",
       "order_number": "TM251MESE",
-      "manufacturer": "Schneider electric",
+      "manufacturer": "Schneider Electric",
       "description": "Modicon M251, controller, ports Ethernet+serial, 24VCC",
       "group": "PLC",
       "subgroup": "CPU",
@@ -44,14 +45,13 @@
         }
       ],
       "voltage": "20,4…28,8 V",
-      "current": "50 A",
       "power": "32,6…40,4 W"
     },
     {
       "number": "SCH.TM251MESC",
       "type_number": "TM251MESC",
       "order_number": "TM251MESC",
-      "manufacturer": "Schneider electric",
+      "manufacturer": "Schneider Electric",
       "description": "Modicon M251, controller, ports Ethernet+CANopen master+serial, 24VCC",
       "group": "PLC",
       "subgroup": "CPU",
@@ -71,14 +71,13 @@
         }
       ],
       "voltage": "20,4…28,8 V",
-      "current": "50 A",
       "power": "32,6…40,4 W"
     },
     {
       "number": "SCH.TM251MDESE",
       "type_number": "TM251MDESE",
       "order_number": "TM251MDESE",
-      "manufacturer": "Schneider electric",
+      "manufacturer": "Schneider Electric",
       "description": "EAE - dPAC - Modicon M251 - Processor - 2+1 Ethernet ports - 1 Serial port",
       "group": "PLC",
       "subgroup": "CPU",
@@ -98,7 +97,6 @@
         }
       ],
       "voltage": "20,4…28,8 V",
-      "current": "50 A",
       "power": "32,6…40,4 W"
     }
   ]

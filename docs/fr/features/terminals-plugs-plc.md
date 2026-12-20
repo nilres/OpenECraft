@@ -53,9 +53,10 @@ les mélangerait, ou un changement d'étage qui donnerait une même clé à deux
 refusé avec la raison, et seules les bornes des pages de schéma ont des étages. La
 vérification signale une désignation avec des étages des deux endroits, un bloc avec deux
 bornes au même étage et un étage du fichier de projet qui n'est pas de 1 à 9 (il compte comme aucun étage, comme
-0 ; un étage qui n'est pas un nombre entier jusqu'à 255 disparaît à l'enregistrement). Un pont appartient à la clé d'une borne et relie exactement les
-bornes de ses clés, aussi sur un même étage d'un bloc à l'autre ; il suit sa borne vers
-un autre étage, sauf si un autre symbole garde l'ancienne clé. Dans la fenêtre des borniers et le champ *Étage de borne*, une borne dont une autre
+0 ; un étage qui n'est pas un nombre entier jusqu'à 255 disparaît à l'enregistrement). Un pont est une chaîne de liaisons entre
+bornes : il relie exactement les bornes qu'il lie, aussi sur un même étage d'un bloc à
+l'autre, et reste sur elles quand elles changent de désignation, d'étage ou de place ;
+supprimer une borne au milieu d'un pont relie ses voisines. Dans la fenêtre des borniers et le champ *Étage de borne*, une borne dont une autre
 borne du schéma a aussi la désignation reçoit le nouvel étage sur son propre symbole, de
 sorte que des bornes placées comme `3`, `3`, `3` deviennent une à une les étages d'un
 bloc (un placement supplémentaire d'une borne est la même borne) ; une désignation avec
@@ -97,8 +98,10 @@ d'article de pont ; une barre N interrompue est une barre par section. Une barre
 chaque borne sur laquelle elle repose : une barre qui passe une borne qui n'en fait pas
 partie est signalée par la vérification des borniers ; la nomenclature compte sa longueur
 en mètres (donnée technique `Busbar` de l'article de borne : l'article de la barre, les
-largeurs des bornes sa longueur). *Renuméroter les ponts 1 … n* dans la fenêtre du
-bornier numérote les ponts dans l'ordre du bornier à partir de 1. **PE par le rail
+largeurs des bornes sa longueur). Les numéros de
+pont ne sont pas enregistrés : les chaînes sont numérotées 1 … n d'elles-mêmes dans l'ordre
+du bornier, donc *Renuméroter les ponts 1 … n* dans la fenêtre du bornier
+(`renumber_jumpers`) ne change rien. **PE par le rail
 de montage** (fenêtre du bornier, `set_strip pe_rail=true`) : les bornes PE du bornier
 touchent le rail de montage et sont reliées entre elles et à celles des autres borniers
 de ce type du même tableau (l'armoire où ils sont placés, sinon leurs repères sans le

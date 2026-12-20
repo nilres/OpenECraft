@@ -265,8 +265,8 @@ pub fn layout(prj: &Project, page_i: usize, s: &SymbolInst, def: Option<&SymbolD
     let locals: Vec<Option<Local>> =
         s.props.iter().map(|pp| (pp.key != crate::properties::CROSS_REFERENCES).then(|| local(pp, &text(prj, page_i, s, pp)))).collect();
     let frame = s.props.iter().any(|pp| pp.position.x_from_column || pp.position.y_from_row).then(|| frame::of_page(prj, page_i));
-    let column = frame.as_ref().map(|f| f.area().min.x + (f.column_index(s.pos) as f32 + 0.5) * f.column_width());
-    let row = frame.as_ref().map(|f| f.area().min.y + (f.row_index(s.pos) as f32 + 0.5) * f.row_height());
+    let column = frame.as_ref().map(|f| f.column_centre(f.column_index(s.pos)));
+    let row = frame.as_ref().map(|f| f.row_centre(f.row_index(s.pos)));
     let base = s
         .props
         .iter()

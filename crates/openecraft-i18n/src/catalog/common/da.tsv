@@ -240,6 +240,7 @@ Files	Filer
 Fill level	Fyldningsgrad
 Filter	Filter
 Filter circuits…	Filtrer kredse…
+Filter connections…	Filtrer forbindelser…
 Filter devices…	Filtrer enheder…
 First fault current Id (A)	Fejlstrøm ved første fejl Id (A)
 Fit	Tilpas
@@ -425,6 +426,7 @@ Never	Aldrig
 New group	Ny gruppe
 New installation	Ny installation
 New name	Nyt navn
+New part number	Nyt artikelnummer
 Next	Næste
 Next inspection	Næste inspektion
 Next page	Næste side

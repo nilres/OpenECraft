@@ -232,7 +232,8 @@ pub enum Step {
     MoveToDevice { page: PageRef, symbol: u64, tag: String },
     RenumberContact { page: PageRef, symbol: u64 },
     /// Removes the part of the row `index` of the device, which must be `number`.
-    RemovePart { tag: String, index: usize, number: String },
+    /// Removes the part reference `id` with its accessories (roadmap 2.22).
+    RemovePart { tag: String, id: u64 },
     AddAccessory { tag: String, number: String },
     ApplyDesignations { tag: String },
     /// Runs the command `rename_symbol_device` of the devices plugin.
@@ -483,10 +484,12 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, parts_db: &Part
             Ok(())
         })
         .map(|()| None),
-        Step::RemovePart { tag, index, number } => edit_copy(session, "remove_device_part", |prj| {
-            let data = prj.devices.get_mut(&tag).filter(|d| d.parts.get(index).is_some_and(|p| p.number == number)).ok_or_else(|| changed().to_string())?;
-            data.parts.remove(index);
-            Ok(())
+        Step::RemovePart { tag, id } => edit_copy(session, "remove_device_part", |prj| {
+            let data = prj.devices.get_mut(&tag).ok_or_else(|| changed().to_string())?;
+            match openecraft_core::model::part_refs::remove(&mut data.parts, id).is_empty() {
+                true => Err(changed().to_string()),
+                false => Ok(()),
+            }
         })
         .map(|()| None),
         Step::AddAccessory { tag, number } => edit_copy(session, "add_device_accessory", |prj| parts::add_accessory(prj, parts_db, &tag, &number, 1).map(|_| ())).map(|()| None),

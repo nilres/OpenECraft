@@ -95,7 +95,7 @@ fn bench(pages: usize, seed: u64, structured: bool) -> Project {
         }
     }
     for (tag, part) in &parts {
-        prj.devices.insert(tag.clone(), DeviceData { parts: vec![PartRef { number: part.to_string(), count: 1, total: false }], ..Default::default() });
+        prj.devices.insert(tag.clone(), DeviceData { parts: vec![PartRef { number: part.to_string(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     }
     for (tag, designation) in further {
         prj.devices.entry(tag).or_default().values.insert(crate::structure::FURTHER_DESIGNATIONS.into(), designation);
