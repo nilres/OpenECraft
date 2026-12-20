@@ -60,23 +60,25 @@ the files beside the part (5), the licence (7), the two severities (8), imports 
 2. A part variant is stored as `variant_of` plus the fields that differ, in its own part file, and resolved on read
    (2.22 PR 5 adds the field). A part file therefore holds the part as stored, never resolved.
 
-3. **One part file shape everywhere.** A part file is an `openecraft_parts::Part` written by `storage::canonical` and
-   named by `part_file::stem`, as in a project's `data/parts/`. Bundled catalogs, parts folders and server exports
-   use exactly this shape, so a file moves between them unchanged. Fields 2.22 adds (`variant_of`,
+3. **One part file shape everywhere.** A part file is the library file of a part as a project folder writes it
+   (`library/general/part/<prefix>/<rest>.json`: the envelope of `kind` `part` with the `Part` as its `item`, written
+   by `storage::canonical`, named by `part_file::stem`; `data/parts/` is the older form). Bundled catalogs, parts
+   folders and server exports use exactly this shape, so a file moves between them unchanged. Fields 2.22 adds (`variant_of`,
    `required_accessories`) are left out when empty, so the files of parts without them do not change.
 4. **A parts folder** is the unit for catalogs, the editor's database and exports:
 
    ```
    <folder>/
      catalog.json              catalog data: id, name, manufacturer, version, links, part_links, licence
-     parts/<prefix>/<rest>.json one file per part, named as in a project's data/parts/
+     parts/<prefix>/<rest>.json one file per part, as in a project's library/general/part/
      parts/<prefix>/<rest>.jpg  its picture, when it has one
      parts/<prefix>/<rest>.mesh.json  its 3D model, when it has one
      files/<prefix>/<rest>/<name>     its other files (datasheets, manuals)
      .cache/parts-index.json   the search index (3.10), never in git
    ```
 
-   `parts/` has the relative paths of a project's `data/parts/`, so it can be copied in either direction as it is.
+   `parts/` has the relative paths of a project's `library/general/part/`, so it can be copied in either direction
+   as it is.
    A database without one catalog has no `catalog.json`.
 5. **Files beside the part, one part in memory.** The reader fills `picture`, `model_3d` and attachments from the
    files beside the part; the writer splits them out. `Part` in memory does not change, so none of its readers
@@ -134,7 +136,7 @@ the files beside the part (5), the licence (7), the two severities (8), imports 
 | PR | Content | Tests |
 | --- | --- | --- |
 | 1 | **The gate.** `parts_folder::check` (decision 8) with the warning of decision 8, `check_parts` tool (command line, MCP), CI test over the bundled catalogs in today's single files (part-level checks only until PR 2). #414 data: `Schneider Electric`, the three currents, the logo credits, a licence per catalog. | Each finding on a small folder in `MemoryFs`; the tool's exit code and MCP answer; every bundled catalog passes |
-| 2 | **Bundled catalogs as part files.** Decision 4, 6, 7: `catalogs/<id>/catalog.json` and `parts/…`, `build.rs`, converter (an example of `openecraft-core`, run once, kept to rewrite the files canonically). The CI test checks names and canonical form. storage.md documents the parts folder for manufacturers (C.4). | `bundled::all()` equals its result before the move; gate passes on every folder |
+| 2 | **Bundled catalogs as part files.** Decision 4, 6, 7: `catalogs/<id>/catalog.json` and `parts/…`, `build.rs`, converter (run once through `store::parts_folder::write`, not kept: the CI test names any file to rewrite). The CI test checks names and canonical form. storage.md documents the parts folder for manufacturers (C.4). | `bundled::all()` equals its result before the move; gate passes on every folder |
 | 3 | **Files beside the part.** Decision 5 for parts folders: picture, 3D model and attachments as files, read and written by the folder reader. | A part with picture and model round-trips through a folder; a stray file is a finding |
 | 4 | **The editor's parts database as a parts folder.** Decision 10: settings, switching, reset to a new folder, migration of `parts_db`, imports report the gate's findings. The parts manager's local imports alike. | Migration keeps every part; reset leaves the old folder; switching back finds its parts; an import with a bad part lists it |
 | 5 | **Parts on demand (3.10 done-when).** Decision 11: the index of a parts folder, `PartsDb` reading parts as used, readers moved off `.parts`. | Deleting the index rebuilds it and a search returns the same hits; opening a folder of 50,000 parts reads no part file until one is used (benchmark) |
