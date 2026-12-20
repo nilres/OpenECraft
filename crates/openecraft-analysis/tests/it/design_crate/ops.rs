@@ -373,9 +373,9 @@ fn merging_a_terminal_macro_fills_missing_modes_and_preserves_local_quantities_a
     let mut prj=Project::default();let mut clip=Clip::new();
     clip.symbols.push(SymbolInst {id:1,sym:"term".into(),tag:"-X1".into(),label:"1".into(),..Default::default()});
     clip.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()},
-        PartRef {number:"TB".into(),count:2,total:true, ..Default::default()}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]).into(),..Default::default()});
+        PartRef {number:"TB".into(),count:2,total:true, ..Default::default()}],values:BTreeMap::from([("device.note".into(),"Incoming".into())]),..Default::default()});
     prj.devices.insert("-X1".into(),DeviceData {parts:vec![PartRef {number:"TB".into(),count:1,total:false, ..Default::default()}],
-        values:BTreeMap::from([("device.note".into(),"Local".into())]).into(),..Default::default()});
+        values:BTreeMap::from([("device.note".into(),"Local".into())]),..Default::default()});
     paste(&mut prj,0,&clip,p(80.,40.));
     assert_eq!(prj.devices["-X1"].parts.len(),2);assert_eq!(prj.devices["-X1"].parts[1].count,2);
     prj.devices.get_mut("-X1").unwrap().parts[1].count=5;
