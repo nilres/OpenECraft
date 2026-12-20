@@ -456,6 +456,10 @@ fn place_open_template(prj: &mut Project, a: &Args) -> Result<Value, String> {
         args.insert(k.into(), v);
     }
     let mut out = super::drawing::place_symbol(prj, &Args(&args))?;
+    // A short tag takes the structure of the page: there it may name another device.
+    if let Some(placed) = out["tag"].as_str().filter(|t| *t != tag) {
+        return Err(tr_fmt!("{} would be {} on page {}: place the function on a page of its structure", tag, placed, a.req("page")));
+    }
     let id = out["id"].as_u64().ok_or("placed symbol without id")?;
     if let Some(s) = prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| s.id == id) {
         s.template = n;

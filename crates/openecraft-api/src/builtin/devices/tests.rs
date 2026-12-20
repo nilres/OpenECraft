@@ -576,6 +576,36 @@ fn a_main_part_with_its_required_accessory_and_assembly_fills_the_functions_by_t
     assert!(run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 90.0, "y": 50.0 })).is_err(), "no template is open any more");
 }
 
+/// Roadmap 2.22: the queries of the open templates only read (no step, no start of a revision,
+/// offered in the assistant's ask mode); the three commands are typed.
+#[test]
+fn the_template_queries_only_read_and_the_template_commands_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for n in ["open_templates", "unpaired_functions", "place_open_template"] {
+        assert!(crate::builtin::TYPED.contains(&n) && p.command(n).unwrap().ctx.is_some(), "{n}");
+    }
+    for n in ["open_templates", "unpaired_functions"] {
+        assert_eq!(crate::builtin::effect(n), crate::Effect::Read, "{n}");
+    }
+    assert_eq!(crate::builtin::effect("place_open_template"), crate::Effect::Change);
+}
+
+/// Roadmap 2.22: on a page with a location a short tag names another device (`+MP-K1`), which
+/// would keep a template of the parts of `-K1`; the open template is not placed there.
+#[test]
+fn an_open_template_is_not_placed_as_a_function_of_another_device() {
+    use parts::{FnKind, FunctionTemplate, Part, PartRef};
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.parts.push(Part { number: "T.K1".into(), functions: vec![FunctionTemplate::new(FnKind::Nc, "21 22")], ..Default::default() });
+    prj.devices.entry("-K1".into()).or_default().parts.push(PartRef { number: "T.K1".into(), count: 1, total: false, ..Default::default() });
+    let page = prj.pages[0].name.clone();
+    run(&mut s, "set_page", json!({ "page": page, "location": "MP" })).unwrap();
+    let before = s.project().unwrap().to_json();
+    assert!(run(&mut s, "place_open_template", json!({ "tag": "-K1", "page": page, "x": 70.0, "y": 50.0 })).is_err());
+    assert_eq!(s.project().unwrap().to_json(), before);
+}
+
 /// Roadmap 2.22, decision 9: required accessories come with a selected part unless the project
 /// setting says not to; `add_accessories` adds those still missing.
 #[test]
