@@ -131,8 +131,8 @@ fn set_title(set: &str) -> String {
 /// symbol by its texts, the titles of the nodes it lies in (trade, area, category, symbol set),
 /// the title of its symbol category (with the standard it names) and its number (`1.10.20`).
 pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<CatalogNode> {
-    use openecraft_core::item_schemes::{self, symbol_set, tree};
-    use openecraft_core::symbols::{self, Category};
+    use openecraft_core::item_schemes;
+    use openecraft_core::symbols::Category;
     use openecraft_i18n::tr;
     let searching = !center.query.trim().is_empty();
     let mut out = Vec::new();
@@ -151,6 +151,18 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
             out.push(CatalogNode::new(format!("user:{lib}"), title, Vec::new(), items, initially_open));
         }
     }
+    out.extend(builtin_symbol_tree(center));
+    out
+}
+
+/// The built-in symbols the search finds, as the tree of their numbers of [`symbol_tree`]: the
+/// symbol editor offers them to copy in the same places as the Insert center.
+pub fn builtin_symbol_tree(center: &InsertCenter) -> Vec<CatalogNode> {
+    use openecraft_core::item_schemes::{self, symbol_set, tree};
+    use openecraft_core::symbols;
+    use openecraft_i18n::tr;
+    let searching = !center.query.trim().is_empty();
+    let mut out = Vec::new();
     let Some(scheme) = item_schemes::scheme("symbol") else { return out };
     let mut sets: Vec<(&str, Vec<(ItemNumber, Entry)>)> = Vec::new();
     for d in symbols::library() {

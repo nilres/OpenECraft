@@ -26,6 +26,7 @@
 9 · Electrical room	9 · Elrum
 < 10	< 10
 A blind is lowered by 0 to 1 of its window	Ett solskydd är neddraget 0 till 1 av sitt fönster
+A checkpoint needs a name	En kontrollpunkt behöver ett namn
 A column of a view has only a header, a format and a width	En kolumn i en vy har bara en rubrik, ett format och en bredd
 A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
@@ -520,6 +521,7 @@ Device list	Apparatlista
 Device marker	Apparatskylt
 Device model {}: the symbols or the paths are missing	Apparatmodell {}: symbolerna eller vägarna saknas
 Device tag {} must not contain blanks or the separators ; | , :	Beteckningen {} får inte innehålla blanksteg eller avgränsarna ; | , :
+Device tag {} must not contain the reserved character {}	Apparatbeteckningen {} får inte innehålla det reserverade tecknet {}
 Device tag {} must start with -, =, + or #	Beteckningen {} måste börja med -, =, + eller #
 Device {} already exists	Apparat {} finns redan
 Device {} does not exist	Apparat {} finns inte
@@ -1126,6 +1128,8 @@ Mains frequency	Nätfrekvens
 Mains voltage	Nätspänning
 Maintenance	Underhåll
 Maintenance interval	Underhållsintervall
+Make the drawing on page {} a further placement of the function on page {}	Gör ritningen på sida {} till en ytterligare placering av funktionen på sida {}
+Make the drawing on page {} a pair cross-reference of the function on page {}	Gör ritningen på sida {} till en parkorsreferens till funktionen på sida {}
 Maker's enclosure models	Tillverkarens kapslingsmodeller
 Manage project access	Hantera projektåtkomst
 Manifold	Fördelarblock
@@ -1308,6 +1312,7 @@ No plugs	Inga kontakter
 No reference drawing {} on the page	Ingen referensritning {} på sidan
 No report block at or below {}	Inget rapportblock på eller under {}
 No revision style with the ID {}	Ingen revisionsstil med ID {}
+No revision style {}	Ingen revisionsstil {}
 No room has luminaires or asks for light	Inget rum har armaturer eller kräver ljus
 No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
@@ -1805,10 +1810,12 @@ Response time	Reaktionstid
 Results	Resultat
 Return / exhaust line	Retur- / avluftsledning
 Revision overview (changes)	Revisionsöversikt (ändringar)
+Revision style the changes are marked by in this export, by its name; empty: the built-in style (default: the choice of the project)	Revisionsstil som ändringarna markeras med i denna export, efter namn; tomt: den inbyggda stilen (standard: projektets val)
 Revision table: author of the last revision (2: the one before …)	Revisionstabell: författare till den senaste revisionen (2: den före …)
 Revision table: date of the last revision (2: the one before …)	Revisionstabell: datum för den senaste revisionen (2: den före …)
 Revision table: description of the last revision (2: the one before …)	Revisionstabell: beskrivning av den senaste revisionen (2: den före …)
 Revision table: index of the last revision (2: the one before …)	Revisionstabell: index för den senaste revisionen (2: den före …)
+Revision the changes are marked since in this export, by its name; empty: the last released one (default: the choice of the project)	Revision som ändringarna markeras sedan i denna export, efter namn; tomt: den senast frisläppta (standard: projektets val)
 Right door leaf	Höger dörrblad
 Right door leaf (front view)	Höger dörrblad (frontvy)
 Right side panel	Höger sidovägg
@@ -2069,6 +2076,7 @@ Structure boxes on page {} overlap without one lying inside the other: devices i
 Structure identifier {} contains the sign {} of a page aspect: page designations with it are ambiguous	Strukturbeteckningen {} innehåller tecknet {} för en sidaspekt: sidbeteckningar med den är tvetydiga
 Structure identifier {} is not defined in the structure management	Strukturbeteckningen {} är inte definierad i strukturhanteringen
 Structure identifier {} must not contain blanks or the signs = + - & # / :	Strukturbeteckningen {} får inte innehålla blanksteg eller tecknen = + - & # / :
+Structure identifier {} must not contain the reserved character {}	Strukturbeteckningen {} får inte innehålla det reserverade tecknet {}
 Structure identifiers	Strukturbeteckningar
 Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
@@ -2230,6 +2238,7 @@ The kind of the devices drawn as {} in floor plans: they stand in their rooms as
 The last page cannot be deleted	Den sista sidan kan inte tas bort
 The letter code scheme needs a name	Schemat för bokstavskoder behöver ett namn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Våningarna hos våningsplintar: plintar med samma nummer har lagts på våningar i sin ordning
+The library files could not be applied: {}	Biblioteksfilerna kunde inte tillämpas: {}
 The library holds {} macros; name one	Biblioteket innehåller {} makron; ange ett
 The light transmittance of a glass is above 0 and at most 1	Ett glas ljustransmittans är över 0 och högst 1
 The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan.	Belysningen på ett kontorsplan: ett kontorslandskap, en korridor och ett mötesrum med sina användningar, LED-paneler med egen ljusfördelning och downlights som de fält som Belysningsområdet ordnar för den belysningsstyrka varje användning kräver; luxkartan för nivån, rapporten över rummen med vad de kräver och når, armaturerna på installationsplanen.
@@ -2698,6 +2707,7 @@ yellow	gul
 {} has no door or window {}	{} har ingen dörr eller fönster {}
 {} has no input or output {}	{} har ingen ingång eller utgång {}
 {} has no input {}	{} har ingen ingång {}
+{} has no part {}	{} har ingen artikel {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
 {} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash i en kopia av en av de två grenarna, checka in och slå samman igen (en sammanslagning, inte en rebase: git pull --no-rebase); ställ in sammanslagningsdrivrutinen; att ta en version skulle behålla ID:n som används två gånger
@@ -2726,6 +2736,7 @@ yellow	gul
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no luminaire for the ceiling	{} är ingen takarmatur
+{} is no valid library item of the kind {}: it was not applied	{} är inget giltigt biblioteksobjekt av typen {}: det tillämpades inte
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
 {} is not a column of the report	{} är ingen kolumn i rapporten
@@ -2785,6 +2796,7 @@ yellow	gul
 {} takes {} values	{} tar {} värden
 {} texts are not translated into {}	{} texter är inte översatta till {}
 {} unused device data records removed	{} oanvända apparatdataposter borttagna
+{} was not applied: {}	{} tillämpades inte: {}
 {} wiring marks belong to wires that no longer exist	{} inkopplingsmarkeringar hör till ledningar som inte längre finns
 {} without device tag on page {}	{} utan apparatbeteckning på sida {}
 {} {} cannot be routed through its control point {}: no way that keeps half its thickness clear of everything and bends with its radius of {} mm. It is laid without its control points; move the control point.	{} {} kan inte dras genom sin stödpunkt {}: ingen väg som håller halva tjockleken fri från allt och böjer med radien {} mm. Den dras utan sina stödpunkter; flytta stödpunkten.
@@ -2830,6 +2842,8 @@ yellow	gul
 {}: category {} needs a DCavg of at least 60 %	{}: kategori {} kräver en DCavg på minst 60 %
 {}: category {} needs measures against common cause failure	{}: kategori {} kräver åtgärder mot fel med gemensam orsak
 {}: compression method not supported	{}: komprimeringsmetoden stöds inte
+{}: connection points {} of the symbol are wired; only a drawing without wires can be a pair cross-reference	{}: symbolens anslutningspunkter {} är kopplade; bara en ritning utan ledningar kan vara en parkorsreferens
+{}: connection points {} used by {} functions (pages {})	{}: anslutningspunkter {} används av {} funktioner (sidor {})
 {}: core {} is not a core of the cable ({})	{}: ledare {} är inte en ledare i kabeln ({})
 {}: core {} of flat cable {} lands on pin {}	{}: ledare {} i flatkabeln {} hamnar på stift {}
 {}: core {} used for {} connections	{}: ledare {} används för {} förbindelser
@@ -2858,7 +2872,6 @@ yellow	gul
 {}: jumper {} crosses an end plate or end bracket	{}: bygel {} korsar en gavelplatta eller ett ändstopp
 {}: jumper {} includes a PE terminal	{}: bygel {} omfattar en PE-plint
 {}: jumper {} needs {} poles, the longest jumper part has {}	{}: bygel {} behöver {} poler, den längsta bygelartikeln har {}
-{}: jumper {} on terminal {}, which is not placed	{}: bygel {} på plint {}, som inte är placerad
 {}: lets through {} A²s, cable {} withstands {} A²s	{}: släpper igenom {} A²s, kabeln {} tål {} A²s
 {}: linked electrical device {} is not in the schematic	{}: den länkade elektriska apparaten {} finns inte i schemat
 {}: linked fluid device is not in the schematic	{}: den länkade fluidapparaten finns inte i schemat

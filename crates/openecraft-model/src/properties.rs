@@ -1086,6 +1086,9 @@ pub enum Object {
     /// from the analysis, where a report over the connections reads them
     /// ([`DerivedKind::Connection`]).
     Connection(crate::model::connection::ConnectionKey),
+    /// A wire by its id; a view of the root `wire_unit` keys a numbering unit by its first wire. It
+    /// has no properties.
+    Wire(u64),
     /// An object of an analysis (a net, a PLC channel, a hose, a PCT loop, a marker, a connection, a terminal, a plug pin, a connection point, a core, a route, a bundle, a field cable, a bonding conductor or point): its kind and its index among the rows of one
     /// report run. Valid only within that run, never stored.
     Derived(DerivedKind, u32),
@@ -1215,6 +1218,7 @@ impl Object {
             Object::Cable(tag) => tr_fmt!("Cable {}", tag),
             Object::Part(number) => tr_fmt!("Part {}", number),
             Object::Connection(key) => tr_fmt!("Connection {}", key),
+            Object::Wire(id) => tr_fmt!("Wire {}", id),
             Object::Derived(DerivedKind::Net, i) => tr_fmt!("Net {}", i + 1),
             Object::Derived(DerivedKind::PlcChannel, i) => tr_fmt!("PLC channel {}", i + 1),
             Object::Derived(DerivedKind::Hose, i) => tr_fmt!("Hose {}", i + 1),
@@ -1247,6 +1251,7 @@ impl Object {
             // Both connection points are placed; whether they are connected is the analysis's
             // to say (`Analysis::connection`).
             Object::Connection(key) => key.ends().iter().all(|&(id, pin)| find_symbol(prj, id).is_some_and(|(_, s)| prj.symbol(&s.sym).is_some_and(|d| pin < d.pins.len()))),
+            Object::Wire(id) => prj.pages.iter().any(|p| p.wires.iter().any(|w| w.id == *id)),
             Object::Derived(..) => false,
         }
     }
@@ -1267,13 +1272,13 @@ impl Object {
             }
             Object::Cable(_) => vec![ObjectClass::Cable],
             Object::Part(_) => vec![ObjectClass::Part],
-            Object::Connection(_) => Vec::new(),
+            Object::Connection(_) | Object::Wire(_) => Vec::new(),
             Object::Derived(..) => vec![],
         }
     }
 
     /// Parses `project`, `page:<name>`, `device:<tag>`, `function:<symbol id>`,
-    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`
+    /// `cable:<tag>`, `part:<number>`, `connection:<symbol id>:<pin>-<symbol id>:<pin>`, `wire:<id>`
     /// (command line).
     pub fn parse(prj: &Project, text: &str) -> Result<Object, String> {
         let (kind, arg) = text.split_once(':').map(|(k, a)| (k.trim(), a.trim())).unwrap_or((text.trim(), ""));
@@ -1285,6 +1290,7 @@ impl Object {
             "cable" => Object::Cable(arg.into()),
             "part" => Object::Part(arg.into()),
             "connection" => Object::Connection(arg.parse().map_err(|()| tr_fmt!("No such object: {}", text))?),
+            "wire" => Object::Wire(arg.parse().map_err(|_| tr_fmt!("No such object: {}", text))?),
             _ => return Err(tr_fmt!("Unknown object: {}", text)),
         };
         if !obj.exists(prj) {
@@ -1443,7 +1449,7 @@ fn values<'a>(prj: &'a Project, obj: &Object) -> Option<&'a Values> {
         Object::Device(tag) => prj.devices.get(tag).map(|d| &d.values),
         Object::Function(id) => find_symbol(prj, *id).map(|(_, s)| &s.values),
         Object::Cable(tag) => prj.cable(tag).map(|c| &c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1454,7 +1460,7 @@ fn values_mut<'a>(prj: &'a mut Project, obj: &Object) -> Option<&'a mut Values> 
         Object::Device(tag) => Some(&mut prj.devices.entry(tag.clone()).or_default().values),
         Object::Function(id) => find_symbol_mut(prj, *id).map(|s| &mut s.values),
         Object::Cable(tag) => prj.cables.iter_mut().find(|c| c.tag == *tag).map(|c| &mut c.values),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -1471,7 +1477,7 @@ pub fn object_id(prj: &Project, obj: &Object) -> Option<rows::ObjectId> {
         Object::Page(id) | Object::Function(id) => Some(*id),
         Object::Device(tag) => prj.device_id(tag),
         Object::Cable(tag) => prj.cable(tag).map(|c| c.id),
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2206,7 +2212,7 @@ pub fn computed(prj: &Project, obj: &Object, key: &str) -> Option<String> {
                 _ => return None,
             })
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => None,
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => None,
     }
 }
 
@@ -2386,7 +2392,7 @@ fn set_field(prj: &mut Project, obj: &Object, key: &str, v: &str) -> Result<(), 
                 _ => return Err(missing()),
             }
         }
-        Object::Part(_) | Object::Connection(_) | Object::Derived(..) => return Err(missing()),
+        Object::Part(_) | Object::Connection(_) | Object::Wire(_) | Object::Derived(..) => return Err(missing()),
     }
     Ok(())
 }

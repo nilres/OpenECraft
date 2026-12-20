@@ -77,6 +77,17 @@ pub struct Args {
     /// part always stays) [default: no limit].
     #[arg(long, env = "OPENECRAFT_HISTORY_MAX_AGE_DAYS")]
     history_max_age_days: Option<u64>,
+    /// The command line program that imports uploaded EDZ files [default:
+    /// `openecraft-cli` beside the server; without it nothing can be uploaded].
+    #[arg(long, env = "OPENECRAFT_IMPORTER")]
+    importer: Option<PathBuf>,
+    /// Folder of EPLAN symbol library exports (`.esl`) the imports of uploaded EDZ files
+    /// take the symbols from that the macros only name.
+    #[arg(long, env = "OPENECRAFT_MASTER_DATA")]
+    master_data: Option<PathBuf>,
+    /// Largest EDZ file that can be uploaded, in gigabytes [default: 10].
+    #[arg(long, env = "OPENECRAFT_MAX_UPLOAD_GB", value_parser = clap::value_parser!(u64).range(1..))]
+    max_upload_gb: Option<u64>,
 }
 
 /// The configuration file: the options without `--config` and `--migrate-from`.
@@ -97,6 +108,9 @@ struct File {
     base_path: Option<String>,
     history_keep: Option<u64>,
     history_max_age_days: Option<u64>,
+    importer: Option<PathBuf>,
+    master_data: Option<PathBuf>,
+    max_upload_gb: Option<u64>,
     /// The legal notice of the operator (`[legal]`; the variables `OPENECRAFT_LEGAL_…` win).
     legal: LegalNotice,
 }
@@ -128,6 +142,12 @@ pub struct Settings {
     pub history: HistoryRetention,
     /// The legal notice of the operator, shown by the web page.
     pub legal: LegalNotice,
+    /// The program that imports uploaded EDZ files; `None`: beside the server.
+    pub importer: Option<PathBuf>,
+    /// EPLAN master data for the imports of uploaded files.
+    pub master_data: Option<PathBuf>,
+    /// Largest upload in gigabytes.
+    pub max_upload_gb: u64,
 }
 
 impl Settings {
@@ -172,6 +192,9 @@ impl Settings {
                 max_age_days: args.history_max_age_days.or(file.history_max_age_days),
             },
             legal: file.legal,
+            importer: args.importer.or(file.importer.map(in_file)),
+            master_data: args.master_data.or(file.master_data.map(in_file)),
+            max_upload_gb: args.max_upload_gb.or(file.max_upload_gb).unwrap_or(crate::uploads::DEFAULT_MAX_GB).max(1),
             data,
             access,
         }

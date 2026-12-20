@@ -5,7 +5,7 @@ use crate::editor::Tool;
 use openecraft_core::geom::p;
 use openecraft_core::letter_codes;
 use crate::io::Purpose;
-use openecraft_core::symbols::{self, Prim};
+use openecraft_core::symbols::Prim;
 use openecraft_core::symlib::{self, SymbolLibrary, UserPin, UserSymbol};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::symbol_editor::*;
@@ -72,24 +72,33 @@ impl App {
                             u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false });
                             action = Some(Action::Add("new_user_symbol", Box::new(u)));
                         }
-                        ui.menu_button(tr("Copy built-in…"), |ui| {
-                            egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
-                                for cat in symbols::Category::ALL {
-                                    ui.menu_button(cat.title(), |ui| {
-                                        for def in symbols::library().iter().filter(|d| d.category == cat) {
-                                            if ui.button(tr(def.name)).clicked() {
-                                                let mut u = symlib::from_def(def, &prj.symbols);
-                                                if u.class.is_empty() {
-                                                    u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
-                                                }
-                                                action = Some(Action::Add("copy_builtin_symbol", Box::new(u)));
-                                                ui.close();
-                                            }
+                        // Stays open while the search is used; the search has the focus when it opens.
+                        let search_id = egui::Id::unique("symed_copy_search");
+                        let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+                        let (copy, _) = egui::containers::menu::MenuButton::new(tr("Copy built-in…")).config(config).ui(ui, |ui| {
+                            ui.add(egui::TextEdit::singleline(&mut se.copy_query).id(search_id).hint_text(tr("Search (* and ? as placeholders)…")).desired_width(280.0).min_size(egui::vec2(280.0, 28.0)).align(egui::Align2::LEFT_CENTER));
+                            let searching = !se.copy_query.trim().is_empty();
+                            let nodes = se.copy_tree();
+                            // As high as the tree up to 480 px: the popup's room would cut it to a few rows.
+                            egui::ScrollArea::vertical().max_height(480.0).min_scrolled_height(360.0).show(ui, |ui| {
+                                if nodes.is_empty() {
+                                    ui.weak(tr("No symbol found"));
+                                }
+                                for node in nodes.iter() {
+                                    if let Some(def) = copy_node(ui, node, &[], searching) {
+                                        let mut u = symlib::from_def(def, &prj.symbols);
+                                        if u.class.is_empty() {
+                                            u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
                                         }
-                                    });
+                                        action = Some(Action::Add("copy_builtin_symbol", Box::new(u)));
+                                        ui.close();
+                                    }
                                 }
                             });
                         });
+                        if copy.clicked() {
+                            ui.memory_mut(|m| m.request_focus(search_id));
+                        }
                         if icons::text_button(ui, Icon::Image, tr("From image…")).on_hover_text(tr("New symbol showing a picture (PNG, JPEG) or an SVG drawing, named after the file; its connection points are added afterwards")).clicked() {
                             action = Some(Action::FromImage);
                         }

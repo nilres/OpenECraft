@@ -97,7 +97,6 @@ Compressed air filters	Druckluftfilter	Filtres à air comprimé	Filtros de aire 
 Compressors	Kompressoren	Compresseurs	Compresores
 Condensate drain	Kondensatableiter	Purgeur vapeur	Purgador de agua de vapor
 Connect to a parts server	Mit einem Artikelserver verbinden	Se connecter à un serveur d'articles	Conectar con un servidor de artículos
-Connection points: {}	Anschlusspunkte: {}	Points de connexion : {}	Puntos de conexión: {}
 Connection splicer / line connector	Leitungsverteiler / -verbinder	Répartiteurs / Connecteurs de conduits	Distribuidor / conector de líneas
 Contact block	Kontaktelement	Bloc de contacts	Bloque de contactos
 Contact insert	Kontakteinsatz	Insert de contacts	Inserto de contactos
@@ -169,6 +168,7 @@ Duration	Dauer	Durée	Duración
 EDZ archive (7-Zip)	EDZ-Archiv (7-Zip)	Archive EDZ (7-Zip)	Archivo EDZ (7-Zip)
 EDZ archive (ZIP)	EDZ-Archiv (ZIP)	Archive EDZ (ZIP)	Archivo EDZ (ZIP)
 EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal	EPLAN Data Portal
+EPLAN Data Portal archives of up to {} GB each. They are imported one after the other in the background; parts that the server has are merged.	Archive des EPLAN Data Portal mit je bis zu {} GB. Sie werden nacheinander im Hintergrund importiert; Artikel, die der Server hat, werden zusammengeführt.	Archives de l'EPLAN Data Portal de {} Go au plus chacune. Elles sont importées l'une après l'autre en arrière-plan ; les articles que le serveur possède sont fusionnés.	Archivos del EPLAN Data Portal de hasta {} GB cada uno. Se importan uno tras otro en segundo plano; los artículos que el servidor ya tiene se fusionan.
 EPLAN data (EDZ)	EPLAN-Daten (EDZ)	Données EPLAN (EDZ)	Datos EPLAN (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-Makro: {} Darstellungen, davon {} für den Schaltplan	Macro EPLAN : {} représentations, dont {} pour le schéma	Macro EPLAN: {} representaciones, {} de ellas para el esquema
 EPLAN parts XML	EPLAN-Artikel-XML	XML d'articles EPLAN	XML de artículos de EPLAN
@@ -257,6 +257,7 @@ Images (PNG, JPEG, GIF, WebP, SVG)	Bilder (PNG, JPEG, GIF, WebP, SVG)	Images (PN
 Import / export	Import / Export	Import / export	Importar / exportar
 Import parts	Artikel importieren	Importer des articles	Importar artículos
 Imported {} parts (revision {})	{} Artikel importiert (Revision {})	{} articles importés (révision {})	{} artículos importados (revisión {})
+Importing	Wird importiert	Importation	Importando
 In use by	In Bearbeitung von	Utilisé par	En uso por
 In use by {}	In Bearbeitung von {}	Utilisé par {}	En uso por {}
 Inductors	Induktivitäten	Inductances	Inductividades
@@ -330,6 +331,7 @@ No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones 
 No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
 No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
 No submissions	Keine Vorschläge	Aucune proposition	No hay propuestas
+No uploads yet	Noch keine Uploads	Aucun téléversement pour l'instant	Todavía no hay subidas
 No users	Keine Benutzer	Aucun utilisateur	Ningún usuario
 Nobody works on a project	Niemand arbeitet an einem Projekt	Personne ne travaille sur un projet	Nadie trabaja en un proyecto
 Non-return valves	Rückschlagventile	Clapets anti-retour	Válvulas de retención
@@ -552,6 +554,7 @@ Switch NO	Schalter Schließer	Interrupteur NO	Interruptor NA
 Switching jumper	Schaltbrücke	Pont de commutation	Puente de conmutación
 Switching lock	Schaltsperre	Blocage commutation	Bloqueo de interruptor
 Swivel drives	Schwenkantriebe	Entraînements pivotants	Accionamientos giratorios
+Symbols the macros only name are taken from the EPLAN master data of the server.	Symbole, die die Makros nur nennen, werden aus den EPLAN-Stammdaten des Servers genommen.	Les symboles que les macros ne font que nommer sont pris dans les données de base EPLAN du serveur.	Los símbolos que las macros solo nombran se toman de los datos maestros de EPLAN del servidor.
 System monitoring	Systemüberwachung	Surveillance du système	Supervisión del sistema
 Temperature sensors	Temperatursensoren	Capteurs de température	Sensores de temperatura
 Terminal label	Klemmenschild	Plaque de bornes	Portarrótulo de bornes
@@ -611,10 +614,12 @@ The sign-in with Cloudflare Access cannot be saved for this server	Die Anmeldung
 The suggestion was sent; an administrator will check it	Der Vorschlag wurde gesendet; ein Administrator prüft ihn	La proposition a été envoyée ; un administrateur la vérifiera	La propuesta se ha enviado; un administrador la revisará
 The test failed	Der Test ist fehlgeschlagen	Le test a échoué	La prueba falló
 The test succeeded	Der Test war erfolgreich	Le test a réussi	La prueba se realizó con éxito
+The upload broke off	Das Hochladen wurde abgebrochen	Le téléversement a été interrompu	La subida se interrumpió
 The upload is finished	Das Hochladen ist abgeschlossen	L'envoi est terminé	La subida ha terminado
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Die Benutzer mit Rolle, Hersteller, Gruppen und letzter Anmeldung, ohne Passwörter.	Les utilisateurs avec leur rôle, leur fabricant, leurs groupes et leur dernière connexion, sans mots de passe.	Los usuarios con su rol, fabricante, grupos y último inicio de sesión, sin contraseñas.
 Thermometers	Thermometer	Thermomètres	Termómetros
 Thermostat valves	Thermostatventile	Soupapes à thermostat	Válvulas de termostato
+This server imports no uploaded files: put openecraft-cli beside it or start it with --importer.	Dieser Server importiert keine hochgeladenen Dateien: Legen Sie openecraft-cli daneben oder starten Sie ihn mit --importer.	Ce serveur n'importe pas de fichiers téléversés : placez openecraft-cli à côté ou démarrez-le avec --importer.	Este servidor no importa archivos subidos: coloque openecraft-cli junto a él o inícielo con --importer.
 This user name cannot be used	Dieser Benutzername kann nicht verwendet werden	Ce nom d'utilisateur ne peut pas être utilisé	Este nombre de usuario no se puede usar
 This user name is taken	Dieser Benutzername ist vergeben	Ce nom d'utilisateur est déjà pris	Este nombre de usuario ya está en uso
 Three-phase motor	Drehstrommotor	Moteur triphasé	Motor trifásico
@@ -639,8 +644,13 @@ Unexpected Data Portal response	Unerwartete Data-Portal-Antwort	Réponse inatten
 Unknown conflict rule: {} (refuse or rename)	Unbekannte Konfliktregel: {} (refuse oder rename)	Règle de conflit inconnue : {} (refuse ou rename)	Regla de conflicto desconocida: {} (refuse o rename)
 Unknown format	Unbekanntes Format	Format inconnu	Formato desconocido
 Unknown workspace template: {} ({})	Unbekannte Vorlage für Arbeitsbereiche: {} ({})	Modèle d'espace de travail inconnu : {} ({})	Plantilla de espacio de trabajo desconocida: {} ({})
+Upload EDZ files	EDZ-Dateien hochladen	Téléverser des fichiers EDZ	Subir archivos EDZ
+Uploaded: the import runs on the server	Hochgeladen: Der Import läuft auf dem Server	Téléversé : l'importation s'exécute sur le serveur	Subido: la importación se ejecuta en el servidor
+Uploading	Wird hochgeladen	Téléversement	Subiendo
 Uploading {} to Vault ({} %)…	{} wird in Vault hochgeladen ({} %)…	Envoi de {} vers Vault ({} %)…	Subiendo {} a Vault ({} %)…
 Uploading {} to Vault…	{} wird in Vault hochgeladen…	Envoi de {} vers Vault…	Subiendo {} a Vault…
+Uploading {}: {} of {}	{} wird hochgeladen: {} von {}	Téléversement de {} : {} sur {}	Subiendo {}: {} de {}
+Uploads	Uploads	Téléversements	Subidas
 User account	Benutzerkonto	Compte utilisateur	Cuenta de usuario
 User bind	Benutzer-Bind	Liaison utilisateur	Vínculo de usuario
 User deleted	Benutzer gelöscht	Utilisateur supprimé	Usuario eliminado
@@ -663,6 +673,7 @@ Ventilator	Ventilator	Ventilateur	Ventilador
 Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Betrachter öffnen Projekte schreibgeschützt, Prüfer speichern auch Prüfungen, Bearbeiter ändern und erstellen Projekte, Projektleiter löschen sie auch und vergeben Rechte darauf, Administratoren verwalten den Server.	Les lecteurs ouvrent les projets en lecture seule, les réviseurs enregistrent aussi des révisions, les éditeurs modifient et créent des projets, les chefs de projet les suppriment aussi et donnent des droits dessus, les administrateurs gèrent le serveur.	Los lectores abren proyectos en solo lectura, los revisores también guardan revisiones, los editores modifican y crean proyectos, los jefes de proyecto también los eliminan y dan derechos sobre ellos, los administradores gestionan el servidor.
 Voltage source	Spannungsquelle	Source de tension	Fuente de voltaje
 Voltage source and generator	Spannungsquelle und Generator	Source de tension et générateur	Fuente de voltaje y generador
+Waiting	Wartet	En attente	En espera
 Waiting accounts cannot sign in; approve or reject them in Users.	Wartende Konten können sich nicht anmelden; geben Sie sie unter Benutzer frei oder lehnen Sie sie ab.	Les comptes en attente ne peuvent pas se connecter ; approuvez-les ou refusez-les dans Utilisateurs.	Las cuentas pendientes no pueden iniciar sesión; apruébelas o rechácelas en Usuarios.
 Washer	Unterlegscheibe	Rondelle	Arandela
 Water traps	Wasserabscheider	Séparateurs d'eau	Colectores de agua
@@ -703,11 +714,17 @@ unexpected answer: {}	unerwartete Antwort: {}	réponse inattendue : {}	respuesta
 you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
 {} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
+{} files skipped	{} Dateien übersprungen	{} fichiers ignorés	{} archivos omitidos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
+{} imported, {} merged	{} importiert, {} zusammengeführt	{} importés, {} fusionnés	{} importados, {} fusionados
+{} is larger than {} GB	{} ist größer als {} GB	{} dépasse {} Go	{} supera los {} GB
 {} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
+{} of {} parts files	{} von {} Artikeldateien	{} fichiers d'articles sur {}	{} de {} archivos de artículos
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
 {} projects	{} Projekte	{} projets	{} proyectos
+{} steps failed: {}	{} Schritte fehlgeschlagen: {}	{} étapes en échec : {}	{} pasos fallidos: {}
+{} symbols missing in the master data	{} Symbole fehlen in den Stammdaten	{} symboles manquent dans les données de base	faltan {} símbolos en los datos maestros
 {} – save to upload it	{} – zum Hochladen speichern	{} – enregistrer pour l'envoyer	{} – guardar para subirlo
 {}: a logo has at most 512 kB	{}: ein Logo hat höchstens 512 kB	{} : un logo fait au plus 512 Ko	{}: un logotipo tiene como máximo 512 kB
 {}: the catalog is no longer open	{}: der Katalog ist nicht mehr geöffnet	{} : le catalogue n'est plus ouvert	{}: el catálogo ya no está abierto

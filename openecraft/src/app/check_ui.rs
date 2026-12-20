@@ -162,6 +162,7 @@ impl App {
             if sort.1 { o.reverse() } else { o }
         });
         let on = commands_on(&self.plugins);
+        let fixes: std::collections::HashSet<&str> = issues.iter().filter_map(|i| i.fix.as_ref()).map(|f| f.command.as_str()).filter(|c| self.plugins.command(c).is_some()).collect();
         let groups = by_category(&prj.check_settings, rows, |r| r.0.check.as_str());
         let headings = groups.len() > 1 || groups.first().is_some_and(|g| !g.0.is_empty());
         let mut action = None;
@@ -214,6 +215,14 @@ impl App {
                                     action = Some(Action::Jump(pg, id));
                                 }
                                 ui.close();
+                            }
+                            if let Some(fix) = issue.fix.as_ref().filter(|_| !issue.accepted) {
+                                let known = fixes.contains(fix.command.as_str());
+                                let fix_btn = ui.add_enabled(known, egui::Button::new(fix.title())).on_hover_text(tr("Quick fix: one undo step")).on_disabled_hover_text(tr("The plugin of the quick fix is switched off"));
+                                if fix_btn.clicked() {
+                                    action = Some(Action::Edit(Step::Fix(fix.command.clone(), fix.args.clone())));
+                                    ui.close();
+                                }
                             }
                             let label = if issue.accepted { tr("Take the acceptance back") } else { tr("Accept as checked") };
                             if ui.add_enabled(on, egui::Button::new(label)).on_disabled_hover_text(plugin_off()).clicked() {

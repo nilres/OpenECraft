@@ -66,6 +66,20 @@ fn renaming_an_identifier_is_one_undoable_step() {
     assert_eq!(after.pages[0].function, "YY");
 }
 
+/// An identifier with a reserved character from an import is listed by the check and can be renamed or removed.
+#[test]
+fn stored_identifiers_with_reserved_characters_can_be_renamed_and_removed() {
+    let (p, _) = setup();
+    let mut prj = demo_project();
+    prj.pages[0].function = "QQ?".into();
+    let id = prj.pages[0].id;
+    let after = step(&p, &prj, "rename_structure", json!({ "aspect": "function", "id": "QQ?", "new_id": "YY" }), true, &[id]);
+    assert_eq!(after.pages[0].function, "YY");
+    prj.structures.define_code("document", "E\\S", "", None);
+    let after = step(&p, &prj, "remove_structure", json!({ "aspect": "document", "id": "E\\S" }), false, &[]);
+    assert!(after.structures.code("document", "E\\S").is_none());
+}
+
 #[test]
 fn structure_boxes_are_undone_with_the_devices_that_follow() {
     let (p, _) = setup();

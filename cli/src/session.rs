@@ -1023,6 +1023,7 @@ fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
         prj.follow_library_ids(h.committed());
         openecraft_core::conndef::follow(prj, h.committed(), None);
         openecraft_core::checks::follow(prj, h.committed(), None);
+        openecraft_core::model::jumper_links::follow(prj, h.committed(), None);
     }
 }
 

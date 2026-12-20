@@ -105,6 +105,11 @@ fn a_flat_cable_connected_to_an_idc_connector_puts_core_n_on_pin_n() {
     let pin = |l: &str| po.pins.iter().find(|p| p.label == l).unwrap();
     assert_eq!((pin("1").pin.color.as_str(), pin("2").pin.color.as_str()), ("RD", "GY"));
     assert_eq!(pin("3").pin.core, "-W20:3");
+    // A colour set on the core wins, as on the page (#1059).
+    prj.pages[0].wires.iter_mut().find(|w| w.id == below[1]).unwrap().color = "BU".into();
+    let (nl, open) = nets(&prj);
+    let po = pinout(&prj, "-X20", &nl, &open);
+    assert_eq!(po.pins.iter().find(|p| p.label == "1").unwrap().pin.color, "BU");
     assert_eq!(po.pins.len(), 10);
     // A core on the wrong pin, and a cable of another width.
     prj.pages[0].wires.iter_mut().find(|w| w.id == below[2]).unwrap().core = "5".into();

@@ -199,6 +199,43 @@ pub fn replace_device_part(prj:&mut Project,tag:&str,old:&str,new:&str) {
     }
 }
 
+/// Replaces the part `old` assigned to device `tag` by `new`: the rows of `old` keep their place,
+/// quantity and counting mode, the functions bound to `old` follow, the connection point
+/// designations stay. A row of `new` already there gets the quantity of the replaced one added.
+/// The part is copied into the project.
+pub fn replace_part(prj: &mut Project, db: &PartsDb, tag: &str, old: &str, new: &str) -> Result<(), String> {
+    let part = find_part(prj, Some(db), new).cloned().ok_or_else(|| openecraft_i18n::tr_fmt!("Unknown part: {}", new))?;
+    if !prj.devices.get(tag).is_some_and(|d| d.parts.iter().any(|r| r.number == old)) {
+        return Err(openecraft_i18n::tr_fmt!("{} has no part {}", tag, old));
+    }
+    if old == new {
+        return Ok(());
+    }
+    if part.accessory && !find_part(prj, Some(db), old).is_some_and(|p| p.accessory) {
+        return Err(openecraft_i18n::tr_fmt!("{} is an accessory: add it to a part of the device", new));
+    }
+    ensure_in_project(prj, db, new);
+    let dev = prj.devices.get_mut(tag).expect("checked above");
+    let mut rows: Vec<PartRef> = Vec::with_capacity(dev.parts.len());
+    for mut r in std::mem::take(&mut dev.parts) {
+        if r.number == old {
+            r.number = new.into();
+        }
+        match rows.iter_mut().find(|x| x.number == r.number && x.total == r.total) {
+            Some(x) => x.count += r.count,
+            None => rows.push(r),
+        }
+    }
+    dev.parts = rows;
+    // The binding is function data: a further placement holds none.
+    for f in prj.pages.iter_mut().flat_map(|p| &mut p.symbols).filter(|f| f.tag == tag && !f.is_placement()) {
+        if f.values.get("function.part_number").is_some_and(|n| n == old) {
+            f.values.insert("function.part_number".into(), new.into());
+        }
+    }
+    Ok(())
+}
+
 pub fn excluded_from_bom(prj:&Project,tag:&str)->bool {
     prj.devices.get(tag).and_then(|d|d.values.get("device.exclude_from_bom")).is_some_and(|v|v.eq_ignore_ascii_case("true"))
 }
@@ -382,10 +419,12 @@ pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     }
     // A project that cannot be read as JSON keeps all its parts.
     let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return (Vec::new(), Vec::new()) };
-    // The parts themselves, and the baselines, which hold projects of their own.
+    // The parts themselves, and the projects of the revisions, which hold parts of their own (#1178).
     m.remove("parts");
-    m.remove("baselines");
-    let revisions = m.remove("revisions");
+    let mut revisions = m.remove("revisions");
+    for r in revisions.iter_mut().filter_map(|r| r.as_array_mut()).flatten().filter_map(|r| r.as_object_mut()) {
+        r.remove("project");
+    }
     let mut used = std::collections::BTreeSet::new();
     m.values().for_each(|v| texts(v, &mut used));
     let used = with_named(prj, used);
@@ -700,6 +739,12 @@ pub fn apply_designations(prj: &mut Project, db: Option<&PartsDb>, tag: &str) ->
 pub struct Selection {
     pub pairing: Pairing,
     pub replaced: Vec<(u64, Vec<String>)>,
+}
+
+/// The main part of device `tag`: its first part that is not an accessory or counted in total.
+pub fn main_part<'a>(prj: &'a Project, db: Option<&PartsDb>, tag: &str) -> Option<&'a str> {
+    let refs = prj.devices.get(tag)?.parts.as_slice();
+    refs.iter().find(|r| !r.total && !find_part(prj, db, &r.number).is_some_and(|p| p.accessory)).map(|r| r.number.as_str())
 }
 
 /// Device selection: makes `number` the main part of device `tag` (in place of its first
