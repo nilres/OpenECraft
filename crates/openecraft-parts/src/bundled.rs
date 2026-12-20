@@ -1,39 +1,16 @@
-//! Manufacturer catalogs shipped with OpenECraft (`catalogs/<id>.json`, the logo in
-//! `catalogs/logos/<id>.svg`): installed into new databases of the parts server and
-//! with `--install-catalogs`; the example projects take their manufacturer parts from
-//! them.
+//! Manufacturer catalogs shipped with OpenECraft, each a parts folder (`catalogs/<id>/`:
+//! `catalog.json` with the catalog and the links of its parts, a file per part below
+//! `parts/` as a project folder writes it, plan 3.10), the logo in
+//! `catalogs/logos/<id>.svg`: installed into new databases of the parts server and with
+//! `--install-catalogs`; the example projects take their manufacturer parts from them.
 
 use crate::portal::Catalog;
 use crate::{add_generated_models, Part, PartLink};
 use serde::Deserialize;
 
-/// Catalog id and file content, one entry per file in `catalogs/`.
-const FILES: &[(&str, &str)] = &[
-    ("abb", include_str!("../catalogs/abb.json")),
-    ("beckhoff", include_str!("../catalogs/beckhoff.json")),
-    ("cosmo", include_str!("../catalogs/cosmo.json")),
-    ("dehn", include_str!("../catalogs/dehn.json")),
-    ("gira", include_str!("../catalogs/gira.json")),
-    ("hager", include_str!("../catalogs/hager.json")),
-    ("janitza", include_str!("../catalogs/janitza.json")),
-    ("ledvance", include_str!("../catalogs/ledvance.json")),
-    ("jinko", include_str!("../catalogs/jinko.json")),
-    ("longi", include_str!("../catalogs/longi.json")),
-    ("loxone", include_str!("../catalogs/loxone.json")),
-    ("mdt", include_str!("../catalogs/mdt.json")),
-    ("mennekes", include_str!("../catalogs/mennekes.json")),
-    ("merten", include_str!("../catalogs/merten.json")),
-    ("phoenix_contact", include_str!("../catalogs/phoenix_contact.json")),
-    ("pylontech", include_str!("../catalogs/pylontech.json")),
-    ("schneider_electric", include_str!("../catalogs/schneider_electric.json")),
-    ("siemens", include_str!("../catalogs/siemens.json")),
-    ("signify", include_str!("../catalogs/signify.json")),
-    ("spelsberg", include_str!("../catalogs/spelsberg.json")),
-    ("striebel_john", include_str!("../catalogs/striebel_john.json")),
-    ("victron", include_str!("../catalogs/victron.json")),
-    ("wago", include_str!("../catalogs/wago.json")),
-    ("weidmueller", include_str!("../catalogs/weidmueller.json")),
-];
+/// Catalog id, its `catalog.json` and its part files, one entry per folder of `catalogs/`
+/// (`build.rs`).
+const FILES: &[(&str, &str, &[&str])] = include!(concat!(env!("OUT_DIR"), "/bundled.rs"));
 
 /// The logos of the bundled catalogs: the companies' logos from Wikimedia Commons, or
 /// neutral badges with the name where it has no freely licensed one (sources and
@@ -86,22 +63,42 @@ pub fn logo(id: &str) -> Option<&'static str> {
 }
 
 pub fn ids() -> Vec<&'static str> {
-    FILES.iter().map(|(id, _)| *id).collect()
+    FILES.iter().map(|(id, _, _)| *id).collect()
 }
 
 /// A bundled catalog; its parts refer to it, get the licence of the catalog, the links of its
 /// templates and generated models where they have none.
 pub fn load(id: &str) -> Result<Bundle, String> {
-    let (_, text) = FILES.iter().find(|(i, _)| i.eq_ignore_ascii_case(id)).ok_or_else(|| format!("unknown catalog {id} (bundled: {})", ids().join(", ")))?;
-    let mut bundle = parse(text).map_err(|e| format!("catalog {id}: {e}"))?;
+    let (_, head, files) = FILES.iter().find(|(i, _, _)| i.eq_ignore_ascii_case(id)).ok_or_else(|| format!("unknown catalog {id} (bundled: {})", ids().join(", ")))?;
+    let mut bundle: Bundle = serde_json::from_str(head).map_err(|e| format!("catalog {id}: {e}"))?;
+    for file in *files {
+        bundle.parts.push(read_part(file).ok_or_else(|| format!("catalog {id}: a part file holds no part"))?);
+    }
+    fill(&mut bundle);
     bundle.logo = logo(id);
     Ok(bundle)
 }
 
-/// A catalog in the form of the bundled ones (`{ catalog, part_links, parts }`), its parts
-/// filled in as [`load`] fills them; without its logo.
+/// The part of a part file: the library file of a part as a project folder writes it (an
+/// envelope of `kind` `part` with the part as its `item`); none for another file.
+pub fn read_part(text: &str) -> Option<Part> {
+    #[derive(Deserialize)]
+    struct File {
+        kind: String,
+        item: Part,
+    }
+    serde_json::from_str::<File>(text).ok().filter(|file| file.kind == "part").map(|file| file.item)
+}
+
+/// A catalog in one file (`{ catalog, part_links, parts }`), its parts filled in as [`load`]
+/// fills them; without its logo.
 pub fn parse(text: &str) -> Result<Bundle, String> {
     let mut bundle: Bundle = serde_json::from_str(text).map_err(|e| e.to_string())?;
+    fill(&mut bundle);
+    Ok(bundle)
+}
+
+fn fill(bundle: &mut Bundle) {
     for p in &mut bundle.parts {
         p.catalog = bundle.catalog.id.clone();
         if p.licence.trim().is_empty() {
@@ -118,7 +115,6 @@ pub fn parse(text: &str) -> Result<Bundle, String> {
         add_generated_models(p);
     }
     bundle.catalog.logo = None;
-    Ok(bundle)
 }
 
 pub fn all() -> Result<Vec<Bundle>, String> {

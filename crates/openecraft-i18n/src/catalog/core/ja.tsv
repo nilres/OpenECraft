@@ -2668,6 +2668,7 @@ yellow	黄
 {} is not on the same level as {}	{} は {} と同じレベルにありません
 {} is not placed in the plant layout	{} はプラントレイアウトに配置されていません
 {} is on page {}, which is released: renaming it would change the page	{} はリリース済みのページ {} にあります: 名前を変更するとページが変わります
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} はプロジェクトのリビジョンに固定されています：先に固定を解除してください（pin_library_revision に unpin）
 {} is placed at the missing node {}	{} は存在しないノード {} に配置されています
 {} is planned twice ({} and {})	{} が二重に計画されています ({} と {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)

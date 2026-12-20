@@ -2751,6 +2751,7 @@ yellow	sarı
 {} is not on the same level as {}	{0}, {1} ile aynı seviyede değil
 {} is not placed in the plant layout	{} tesis yerleşiminde yerleştirilmemiş
 {} is on page {}, which is released: renaming it would change the page	{}, yayımlanmış {} sayfasında: yeniden adlandırmak sayfayı değiştirir
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} projenin revizyonuna sabitlendi: önce sabitlemeyi kaldırın (unpin ile pin_library_revision)
 {} is placed at the missing node {}	{}, mevcut olmayan {} düğümüne yerleştirilmiş
 {} is planned twice ({} and {})	{} iki kez planlanmış ({} ve {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)

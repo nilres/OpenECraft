@@ -356,13 +356,13 @@ pub const TYPED: &[&str] = &[
     "grid_operators", "grid_requirements", "export_grid_profiles", "module_fill", "plan_meter_cabinet", "generate_meter_cabinet",
     "add_installation_plan_pages", "place_circuit_device", "write_circuit_cables", "set_plan_symbol",
     // management, manufacturing, pages, panel checks
-    "share_link", "list_subprojects", "list_model_options", "check_project_data", "compare_projects", "revision_changes", "set_revision_marking", "verify_incoming", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option",
+    "share_link", "list_subprojects", "list_model_options", "check_project_data", "compare_projects", "revision_changes", "set_revision_marking", "checkpoint", "verify_incoming", "discard_subproject", "define_model_option", "remove_model_option", "assign_model_option", "unassign_model_option", "set_model_option",
     "set_accept_properties_from_macros", "apply_model_options", "compress_project", "remove_resolved_state", "set_cnc_machine", "machining_strategy", "add_copper_bar", "remove_copper_bar", "copper_bar_rules",
     "import_enclosure_configuration", "configure_enclosure", "manufacturing_handoff", "production_feedback", "calibrate_machines", "set_page", "set_model_view",
     "cnc_machines", "machining_plan", "cnc_program", "copper_bars", "copper_bar_program", "export_enclosure_configuration", "production_status", "place_copper_bar",
     "check_panel", "panel_thermal", "panel_rules", "set_collision_rule", "set_item_class", "set_enclosure_elevation", "set_enclosure_site",
     // library
-    "list_library_items",
+    "list_library_items", "pin_library_revision",
     // lighting
     "list_lighting", "list_lighting_uses", "set_room_lighting", "set_luminaire", "set_part_photometry", "calculate_lighting", "estimate_luminaires", "arrange_luminaires",
     "add_furniture", "set_furniture", "delete_furniture", "add_task_area", "set_task_area", "delete_task_area", "add_observer", "set_observer", "delete_observer",

@@ -2,7 +2,7 @@
 
 How the crates fit together, where a new feature goes, and which rules are enforced
 by tests. The analysis that led to the current structure, with the refactoring plan,
-is in [architecture-analysis.md](architecture-analysis.md). The architecture the code is moving to is in
+is in [archive/architecture-analysis.md](archive/architecture-analysis.md). The architecture the code is moving to is in
 [architecture/](architecture/README.md), the plan in [roadmap/](roadmap/README.md).
 
 ## Crates and their direction
@@ -470,7 +470,7 @@ refer to each other (the registry kinds take an `&Analysis`).
   thread of its own (`openecraft_client::update`: the latest release, versions, the file
   of an installation, the check against `SHA256SUMS`); `App` only shows its state
   (`app/update_ui.rs`). Nothing in the window waits for the network.
-- The shell (see `docs/ux-workplan.md`) is described by four modules without UI code,
+- The shell (see `docs/archive/ux-workplan.md`) is described by four modules without UI code,
   each unit tested: `crates/openecraft-shell/src/commands.rs` is the table of every command of the
   editor (id, title, tooltip, icon, kind, default keys, the pane it shows);
   `crates/openecraft-shell/src/ribbon.rs` places the commands in the tabs and groups of the ribbon,

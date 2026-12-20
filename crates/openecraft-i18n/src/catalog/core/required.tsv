@@ -3187,6 +3187,7 @@ starts with	beginnt mit	commence par	empieza por
 suction	Saug	aspiration	aspiración
 supply	Versorgung	alimentation	alimentación
 terminals {} – {}	Klemmen {} – {}	bornes {} – {}	bornas {} – {}
+the catalog cannot be read: {}	der Katalog kann nicht gelesen werden: {}	le catalogue ne peut pas être lu : {}	no se puede leer el catálogo: {}
 the file cannot be read: {}	die Datei kann nicht gelesen werden: {}	le fichier ne peut pas être lu : {}	no se puede leer el archivo: {}
 the file holds no part	die Datei enthält keinen Artikel	le fichier ne contient aucun article	el archivo no contiene ningún artículo
 the file is not written as a project writes it (one property per line)	die Datei ist nicht so geschrieben, wie ein Projekt sie schreibt (eine Eigenschaft pro Zeile)	le fichier n'est pas écrit comme un projet l'écrit (une propriété par ligne)	el archivo no está escrito como lo escribe un proyecto (una propiedad por línea)
@@ -3349,6 +3350,7 @@ yellow	gelb	jaune	amarillo
 {} is not part of a date pattern	{} gehört nicht zu einem Datumsmuster	{} ne fait pas partie d'un motif de date	{} no forma parte de un patrón de fecha
 {} is not placed in the plant layout	{} ist nicht im Anlagenlayout platziert	{} n'est pas placé dans le plan d'installation	{} no está colocado en el plano de la instalación
 {} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{} ist auf dem Stand des Projekts angeheftet: zuerst lösen (pin_library_revision mit unpin)	{} est épinglé à la révision du projet : détachez-le d'abord (pin_library_revision avec unpin)	{} está fijado en la revisión del proyecto: suéltelo primero (pin_library_revision con unpin)
 {} is placed at the missing node {}	{} ist am fehlenden Knoten {} platziert	{} est placé au nœud manquant {}	{} está colocado en el nodo inexistente {}
 {} is planned twice ({} and {})	{} ist doppelt geplant ({} und {})	{} est planifié deux fois ({} et {})	{} está planificado dos veces ({} y {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} ist zu {} nur bis {} A selektiv (Kurzschlussstrom {} A)	{} n'est sélectif avec {} que jusqu'à {} A (courant de court-circuit {} A)	{} es selectivo con {} solo hasta {} A (corriente de cortocircuito {} A)

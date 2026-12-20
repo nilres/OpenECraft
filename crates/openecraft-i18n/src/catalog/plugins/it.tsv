@@ -89,6 +89,7 @@ Aspects separated by commas, e.g. function,location,document; empty: one level p
 Assigns a function definition to a placed symbol (designations and scheme are taken over)	Assegna una definizione di funzione a un simbolo posizionato (designazioni e schema vengono acquisiti)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Assegna un articolo a un dispositivo (dal progetto, dal catalogo integrato o dal server articoli)
 Asynchronous motors add to the short-circuit current	I motori asincroni contribuiscono alla corrente di cortocircuito
+Author (default: the signer of the project)	Autore (predefinito: il firmatario del progetto)
 Automatic hardware configuration: stations for CPUs and bus couplers, bus systems, cards to stations, slots, start addresses, point addresses, IP addresses and a line topology	Configurazione hardware automatica: stazioni per CPU e accoppiatori bus, sistemi bus, schede alle stazioni, slot, indirizzi iniziali, indirizzi dei punti, indirizzi IP e una topologia in linea
 AutomationML content	Contenuto AutomationML
 Back to the default rules first	Ripristina prima le regole predefinite
@@ -565,6 +566,7 @@ Its name	Il suo nome
 Jumper number	Numero di ponticello
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Mantiene i collegamenti (predefinito): i conduttori collegati si allungano, i conduttori spostati restano sui punti di connessione e sui conduttori in cui terminano; false li scollega
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Mantieni il grado di protezione: scambiatore di calore o condizionatore invece di ventilatori con filtro
+Keeps the whole project as a checkpoint: listed and compared with the revisions, without releasing one, locking pages or taking a revision index; with discard it removes the checkpoint of the name. Lists the checkpoints	Conserva l'intero progetto come punto di controllo: elencato e confrontato con le revisioni, senza rilasciarne una, bloccare pagine o occupare un indice di revisione; con discard rimuove il punto di controllo con quel nome. Elenca i punti di controllo
 Key figures of the project and a list of its device tags	Indicatori del progetto e un elenco delle sue sigle dispositivo
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Indicatori del progetto: pagine, simboli, conduttori, dispositivi, articoli, cavi e risultati delle verifiche
 Key of a project symbol (list_symbols)	Chiave di un simbolo del progetto (list_symbols)
@@ -786,6 +788,7 @@ Name of the assembly	Nome dell'assieme
 Name of the bar, e.g. L1 -Q1	Nome della barra, ad es. L1 -Q1
 Name of the block	Nome del blocco
 Name of the check	Nome della verifica
+Name of the checkpoint	Nome del punto di controllo
 Name of the customer rule set to remove	Nome del set di regole del cliente da rimuovere
 Name of the file with its extension (.ldt or .ies)	Nome del file con la sua estensione (.ldt o .ies)
 Name of the frame	Nome della cornice
@@ -834,6 +837,7 @@ No air-termination rod {} on building {}	Nessuna asta di captazione {} sull'edif
 No built-in check is named {}: it applies to a check of a plugin of that name (list_checks)	Nessuna verifica integrata si chiama {}: l'impostazione vale per una verifica di un plugin con questo nome (list_checks)
 No built-in page type {}	Nessun tipo di pagina predefinito {}
 No bus system {}	Nessun sistema bus {}
+No checkpoint {}	Nessun punto di controllo {}
 No connection class {}	Nessuna classe di collegamento {}
 No connection point {} on this page	Nessun punto di connessione {} in questa pagina
 No connection symbol with id {}	Nessun simbolo di collegamento con id {}
@@ -1016,6 +1020,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	Le persone attraversano il locale senza un percorso segnalato: il suo pavimento deve mantenere 0.5 lx in funzionamento di emergenza
 Pin designation	Designazione del pin
 Pin designation to put it before; without it: at the end	Designazione del pin prima del quale inserirlo; senza: alla fine
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	Fissa un elemento di libreria alla revisione del progetto: una sincronizzazione della libreria lo elenca come fissato e non lo sostituisce né lo rimuove, anche quando l'origine è più recente, finché non viene sbloccato
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fissa un elemento di libreria a una norma dell'elenco del suo tipo, così che la sua chiave sia risolta da lì qualunque cosa stia davanti
 Placed by hand: X offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento X del primo contatto dal punto di inserimento in mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Posizionata manualmente: spostamento Y del primo contatto dal punto di inserimento in mm
@@ -1129,6 +1134,7 @@ Release instead of freeze	Sblocca invece di congelare
 Released pages keep their names: {}	Le pagine rilasciate mantengono il loro nome: {}
 Remote I/O: station of the controller	I/O decentrati: stazione del controllore
 Remove the air-termination rod	Rimuovi l'asta di captazione
+Remove the checkpoint instead of creating it	Rimuovi il punto di controllo invece di crearlo
 Remove the earth electrode	Rimuovi il dispersore
 Remove the entry of upstream and downstream	Rimuovi la voce di upstream e downstream
 Remove the parts assigned so far	Rimuovi gli articoli assegnati finora
@@ -1389,6 +1395,7 @@ Takes an observer out of its room	Rimuove un osservatore dal suo locale
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	Applica un armadio configurato nel configuratore del produttore dell'armadio (JSON): sistema, grandezza, componenti, accessori e forature
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	Applica il riscontro della produzione (CSV o JSON): commessa, programma, operazione, elemento, stato, scostamenti, tempo, messaggio
 Takes pages or page items out of their project option (hidden content is shown again)	Toglie pagine o elementi di pagina dalla loro opzione di progetto (il contenuto nascosto viene mostrato di nuovo)
+Takes the pin back: a sync offers newer copies of the item again	Annulla il fissaggio: una sincronizzazione offre di nuovo le copie più recenti dell'elemento
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	Adotta le dimensioni dei testi di un progetto creato prima che fossero altezze delle maiuscole (ISO 3098): scale mantiene l'altezza stampata, scale_round la arrotonda a 0,1 mm, keep lascia i numeri (i testi vengono stampati circa l'11 % più grandi)
 Target language code	Codice della lingua di destinazione
 Target languages separated by commas or blanks, e.g. de, fr	Lingue di destinazione separate da virgole o spazi, ad es. de, fr
@@ -1441,7 +1448,9 @@ The format xlsx needs a path	Il formato xlsx richiede un percorso
 The group to show: its path from an earlier answer (default: the outermost groups)	Il gruppo da mostrare: il suo path da una risposta precedente (predefinito: i gruppi più esterni)
 The items of General are the project's own: edit them where they are	Gli elementi di General sono quelli del progetto: modificali dove si trovano
 The items would leave the page	Gli elementi uscirebbero dalla pagina
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	La chiave dell'elemento; per sbloccarlo anche l'ID del fissaggio, come lo fornisce list_library_items
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	La chiave del progetto nel registro di questo computer, sotto cui sono annotati i numeri abbandonati (predefinito: il progetto a cui appartiene l'ID del computer)
+The kind of the item, e.g. part, symbol or title_block	Il tipo dell'elemento, ad es. part, symbol o title_block
 The length must not be negative	La lunghezza non deve essere negativa
 The library items of the project with their IDs and content hashes	Gli elementi di libreria del progetto con i loro ID e hash del contenuto
 The line of a crossing is vertical or horizontal, not {}	La linea di un incrocio è vertical o horizontal, non {}
@@ -1467,6 +1476,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	Il programma come testo strutturato
 The project has no check scheme {}, and it cannot be read as a file: {}	Il progetto non ha lo schema di verifica {}, e non può essere letto come file: {}
 The project has no letter codes: choose a scheme or set the codes of the classes	Il progetto non ha codici letterali: scegliere uno schema o impostare i codici delle classi
+The project has no library item {} of the kind {}	Il progetto non ha alcun elemento di libreria {} del tipo {}
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Il progetto della base di merge, come JSON di un file di progetto (nessuno: nulla era condiviso)
 The project of the other side, as the JSON of a project file	Il progetto dell'altro lato, come JSON di un file di progetto
 The reference drawing {} has no layer {}	Il disegno di riferimento {} non ha il livello {}

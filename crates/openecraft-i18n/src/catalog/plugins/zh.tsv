@@ -1007,6 +1007,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	人们无标记路线穿过房间：应急运行时其地面须保持 0.5 lx
 Pin designation	引脚标识
 Pin designation to put it before; without it: at the end	要放在其前面的引脚标识；省略：放在末尾
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	将库项固定在项目的修订版本：库同步将其列为已固定，即使来源更新也不会替换或删除，直到取消固定
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	将库项固定到其类型列表中的某个标准，使其键无论前面有什么都从该标准解析
 Placed by hand: X offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 X 偏移（mm）
 Placed by hand: Y offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 Y 偏移（mm）
@@ -1378,6 +1379,7 @@ Takes an observer out of its room	将观察者从其房间中移除
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	采用在机柜制造商配置器中配置的机柜 (JSON)：系统、尺寸、组件、附件和开孔
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
 Takes pages or page items out of their project option (hidden content is shown again)	将页或页元素从其项目选项中移出（隐藏的内容将重新显示）
+Takes the pin back: a sync offers newer copies of the item again	取消固定：同步会再次提供该项的较新副本
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	接管在文本尺寸采用大写字母高度 (ISO 3098) 之前创建的项目的文本尺寸：scale 保持打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值（文本打印时约大 11 %）
 Target language code	目标语言代码
 Target languages separated by commas or blanks, e.g. de, fr	目标语言，以逗号或空格分隔，例如 de, fr
@@ -1428,6 +1430,8 @@ The format xlsx needs a path	xlsx 格式需要路径
 The group to show: its path from an earlier answer (default: the outermost groups)	要显示的组：先前结果中的 path（默认：最外层的组）
 The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
 The items would leave the page	这些元素将移出页面
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	项的键；取消固定时也可以是固定的 ID，如 list_library_items 所给出
+The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The length must not be negative	长度不能为负数
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
@@ -1453,6 +1457,7 @@ The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires a
 The program as Structured Text	结构化文本形式的程序
 The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
+The project has no library item {} of the kind {}	项目没有库项 {}（类型 {}）
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	包含某点或某符号的区域（最内层在前）以及那里有效的结构

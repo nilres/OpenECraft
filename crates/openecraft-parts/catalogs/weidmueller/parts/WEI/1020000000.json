@@ -1,0 +1,45 @@
+{
+  "id": "7fb631dc3f978f7e392be2fad4f274b0",
+  "name": "WEI.1020000000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "WEI.1020000000",
+  "item": {
+    "number": "WEI.1020000000",
+    "type_number": "WDU 2.5",
+    "order_number": "1020000000",
+    "manufacturer": "Weidmüller",
+    "supplier": "",
+    "description": "Feed-through terminal WDU 2.5, screw, 2.5 mm², beige",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Terminals",
+    "subgroup": "Feed-through terminal",
+    "identifier": "X",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "",
+    "current": "",
+    "power": "",
+    "tech_data": "Terminal type: Feed-through\nCross-section: 2.5 mm²\nEnd bracket: WEI.1061200000",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "Terminal",
+        "pins": "",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

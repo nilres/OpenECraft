@@ -1267,6 +1267,14 @@ types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec 
 `id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style` ; un autre
 nom est une erreur qui les énumère.
 
+`pin_library_revision` (`kind`, `key` ; `unpin` le retire) épingle un élément de bibliothèque à
+la révision du projet : `sync_library` et la boîte de dialogue *Synchroniser la bibliothèque* le
+listent avec le cas `pinned` et ne le remplacent ni ne le suppriment, même si la source est plus
+récente, et un `take` de cet élément est refusé. Les épinglages sont gardés dans
+`standards.revision_pins` (par type, les ID des éléments, de sorte qu'un épinglage suit un
+renommage) ; `list_library_items` les donne comme `revision_pins`. `unpin` accepte aussi un tel ID
+comme `key` : l'épinglage d'un élément qui n'existe plus n'est trouvé par aucune clé.
+
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
 triées selon leurs octets UTF-8. Dans les chaînes, seuls `"` et `\` sont échappés (`\"`,

@@ -2125,6 +2125,7 @@ Picture of	Kuva kohteesta
 Pie of a circle: centre, start point and end point	Ympyrän sektori: keskipiste, alkupiste ja loppupiste
 Pin to the top of the list	Kiinnitä luettelon alkuun
 Pin-out	Nastajärjestys
+Pinned at the project's revision	Kiinnitetty projektin revisioon
 Pipe run	Putkireitti
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Putkireitti huoneen seinällä, katossa tai lattialla, jota pitkin letkut, putket ja putkistot reititetään: napsauta kulmat, lopeta kaksoisnapsautuksella tai Enterillä
 Pipe run {} mm – double-click or Enter to finish	Putkireitti {} mm – lopeta kaksoisnapsautuksella tai Enterillä
@@ -3124,6 +3125,7 @@ The project is being saved.	Projektia tallennetaan.
 The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until the project is checked again.	Projektia tarkistetaan workerissa sivun vieressä; näytetyt tulokset ovat aiemmasta tilasta, kunnes se on valmis. Kun sivuja, laitteita tai johtimia on lisätty tai poistettu, paikkaan osoittavat viestit ovat piilossa, kunnes projekti tarkistetaan uudelleen.
 The project is open on the project server again (a new session). Your changes are kept and lock again as needed.	Projekti on taas auki projektipalvelimella (uusi istunto). Muutoksesi säilyvät ja lukitaan tarvittaessa uudelleen.
 The project is open on the project server again. Changed by another user meanwhile: {}. Your version is kept in the Project server pane.	Projekti on taas auki projektipalvelimella. Toinen käyttäjä muutti sillä välin: {}. Oma versiosi säilyy Projektipalvelin-paneelissa.
+The project keeps its revision of this item: unpin it to take the source's	Projekti säilyttää oman revisionsa tästä kohteesta: irrota se ottaaksesi lähteen revision
 The project of the last session could not be read from the browser's file system. It stays there and is shown again at the next start that can read it; download what you draw until then.	Viime istunnon projektia ei voitu lukea selaimen tiedostojärjestelmästä. Se pysyy siellä ja näkyy taas seuraavassa käynnistyksessä, joka voi lukea sen; lataa itsellesi se, mitä piirrät siihen asti.
 The project of the last session is now kept in the browser's file system.	Edellisen istunnon projekti säilytetään nyt selaimen tiedostojärjestelmässä.
 The project server does not answer: changes are not saved on it until the connection is back	Projektipalvelin ei vastaa: muutoksia ei tallenneta sinne ennen kuin yhteys palaa

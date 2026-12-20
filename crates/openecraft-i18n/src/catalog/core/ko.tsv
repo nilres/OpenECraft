@@ -2649,6 +2649,7 @@ yellow	노랑
 {} is not on the same level as {}	{}은(는) {}와(과) 같은 레벨에 있지 않습니다
 {} is not placed in the plant layout	{}이(가) 플랜트 레이아웃에 배치되지 않았습니다
 {} is on page {}, which is released: renaming it would change the page	{}은(는) 릴리스된 페이지 {}에 있습니다: 이름을 바꾸면 페이지가 변경됩니다
+{} is pinned at the project's revision: unpin it first (pin_library_revision with unpin)	{}은(는) 프로젝트의 리비전에 고정되어 있습니다: 먼저 고정을 해제하십시오(pin_library_revision에 unpin)
 {} is placed at the missing node {}	{}이(가) 누락된 노드 {}에 배치되어 있습니다
 {} is planned twice ({} and {})	{}이(가) 두 번 계획되었습니다({} 및 {})
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0}은(는) {1}에 대해 {2} A까지만 선택 차단됩니다(단락 전류 {3} A)

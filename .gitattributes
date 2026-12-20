@@ -13,3 +13,6 @@ website/*.sh text eol=lf
 # The catalog files are sorted lists of independent lines: a merge keeps both sides
 # (the catalog tests catch a text added twice).
 crates/openecraft-i18n/src/catalog/**/*.tsv merge=union
+
+# The bundled catalogs: part files as a project folder writes them (canonical form, \n line ends).
+crates/openecraft-parts/catalogs/*/** text eol=lf

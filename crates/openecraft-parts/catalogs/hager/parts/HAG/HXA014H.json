@@ -1,0 +1,51 @@
+{
+  "id": "28d2a5870795e21a83cd9bc44d34d5ff",
+  "name": "HAG.HXA014H",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "HAG.HXA014H",
+  "item": {
+    "number": "HAG.HXA014H",
+    "type_number": "HXA014H",
+    "order_number": "HXA014H",
+    "manufacturer": "Hager",
+    "supplier": "",
+    "description": "Undervoltage release 200 - 240 V AC for x160 / P160 / x250 / P250 / x630 / P630",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Undervoltage release",
+    "identifier": "Q",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "200 - 240 V AC",
+    "current": "",
+    "power": "",
+    "tech_data": "Only one undervoltage release per circuit breaker",
+    "certificates": "",
+    "datasheet": "",
+    "width": 0,
+    "height": 0,
+    "depth": 0,
+    "weight": 0,
+    "mounting": "",
+    "functions": [
+      {
+        "kind": "Coil",
+        "pins": "D1 D2",
+        "description": ""
+      }
+    ],
+    "accessories": [],
+    "accessory": true,
+    "accessory_mount": "Inside",
+    "fits": [
+      "HAG.HNT161GR",
+      "HAG.HNW401DR"
+    ]
+  }
+}
