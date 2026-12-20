@@ -90,6 +90,13 @@ fn scan(fs: &dyn FileSystem, dir: &Path) -> Scan {
         if !part.picture.is_empty() || part.model_3d.is_some() {
             scan.findings.push(error(&rel, "beside", &number, tr_const!("the picture or the 3D model is in the part file: it belongs in a file beside it"), Vec::new()));
         }
+        // A part file names no path (plan 3.10, decision 5): an id below `files/` in it is not
+        // taken, so no reader opens a path a part file chose (`files/../..`).
+        let named = part.attachments.len();
+        part.attachments.retain(|a| !a.id.starts_with(&format!("{FILES}/")));
+        if part.attachments.len() != named {
+            scan.findings.push(error(&rel, "beside", &number, tr_const!("the part file names a file of the folder: the files of a part are found by its folder"), Vec::new()));
+        }
         let stem = &rel[..rel.len() - ".json".len()];
         let picture = format!("{stem}{PICTURE}");
         if beside.remove(&picture).is_some() {
@@ -178,8 +185,10 @@ fn unix_line_ends(bytes: &[u8]) -> Vec<u8> {
 /// Writes `parts` as a parts folder below `dir`: the library files of the parts as a project
 /// folder writes them, the picture and the 3D model of each beside its file. The attachments
 /// of the folder's own files (`id` below `files/`) are left out of the part file: [`read`]
-/// finds them by their folder. Refuses parts that would take the same file, or a part whose file
-/// would have the name of a 3D model (`ACME.K1.MESH`), before it writes anything.
+/// finds them by their folder, so such a file has to be in the part's folder of `dir` already
+/// (written by the caller). Refuses parts that would take the same file, a part whose file
+/// would have the name of a 3D model (`ACME.K1.MESH`) and an attachment of the folder that is
+/// not in it, before it writes anything.
 pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), String> {
     let put = |rel: &str, content: &[u8]| -> Result<(), String> {
         let path = dir.join(rel);
@@ -199,6 +208,14 @@ pub fn write(fs: &dyn FileSystem, dir: &Path, parts: &[Part]) -> Result<(), Stri
         for file in [format!("{stem}.json"), format!("{stem}{PICTURE}"), format!("{stem}{MODEL}")] {
             if let Some(other) = taken.insert(file.to_lowercase(), &part.number) {
                 return Err(tr_fmt!("the parts '{}' and '{}' would have the same file {}", other, part.number, file));
+            }
+        }
+        // Left out of the part file, a file of the folder that is not in the part's folder would
+        // be lost: read finds the files of a part only there.
+        let folder = format!("{FILES}/{}/", &stem[PARTS.len() + 1..]);
+        for a in part.attachments.iter().filter(|a| a.id.starts_with(&format!("{FILES}/"))) {
+            if !a.id.starts_with(&folder) || a.id.contains("..") || !fs.exists(&dir.join(&a.id)) {
+                return Err(tr_fmt!("the file {} of the part '{}' is not in its folder {} of the parts folder", a.id, part.number, folder));
             }
         }
     }
