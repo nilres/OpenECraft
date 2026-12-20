@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Report predefinito, ad es. device_list
 Bus system name	Nome del sistema bus
 Bus system name, e.g. PN/IE_1	Nome del sistema bus, ad es. PN/IE_1
+Bus system {} exists already	Il sistema bus {} esiste già
 Busbar machine program (CSV)	Programma della macchina per la lavorazione delle barre (CSV)
 CNC operations	Operazioni CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programmi CNC per macchine di foratura, fresatura e punzonatura, piegatura di barre di rame, configuratore di armadi, consegna alla produzione e riscontro della produzione
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Rinomina un dispositivo con tutte le sue
 Renames a layer together with the layer of its items	Rinomina un livello insieme al livello dei suoi elementi
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Rinomina un identificatore di struttura in tutto il progetto: pagine, dispositivi, cavi, definizione e aree di lavoro
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Rinomina un cartiglio del progetto; le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto lo seguono
+Renames the bus system	Rinomina il sistema bus
 Renames the station	Rinomina la stazione
 Repair the repairable findings	Ripara i risultati riparabili
 Replacement	Testo sostitutivo

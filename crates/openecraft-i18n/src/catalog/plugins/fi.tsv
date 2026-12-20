@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Sisäinen raportti, esim. device_list
 Bus system name	Väyläjärjestelmän nimi
 Bus system name, e.g. PN/IE_1	Väyläjärjestelmän nimi, esim. PN/IE_1
+Bus system {} exists already	Väyläjärjestelmä {} on jo olemassa
 Busbar machine program (CSV)	Kiskontyöstökoneen ohjelma (CSV)
 CNC operations	CNC-työvaiheet
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-ohjelmat pora-, jyrsin- ja lävistyskoneille, kuparikiskojen taivutus, kotelokonfiguraattori, luovutus tuotantoon ja tuotannon palaute
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Nimeää laitteen uudelleen kaikkine toi
 Renames a layer together with the layer of its items	Nimeää tason uudelleen yhdessä sen kohteiden tason kanssa
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Nimeää rakennetunnuksen uudelleen koko projektissa: sivut, laitteet, kaapelit, määritys ja työalueet
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Nimeää projektin nimiön uudelleen; sen valinneet sivut, sivumallit, piirustuskehykset ja sivutyypit seuraavat
+Renames the bus system	Nimeää väyläjärjestelmän uudelleen
 Renames the station	Nimeää aseman uudelleen
 Repair the repairable findings	Korjaa korjattavissa olevat havainnot
 Replacement	Korvaava teksti

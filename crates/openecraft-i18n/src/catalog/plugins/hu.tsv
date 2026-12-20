@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Beépített kimutatás, pl. device_list
 Bus system name	Buszrendszer neve
 Bus system name, e.g. PN/IE_1	Buszrendszer neve, pl. PN/IE_1
+Bus system {} exists already	A(z) {} buszrendszer már létezik
 Busbar machine program (CSV)	Sínmegmunkáló gép programja (CSV)
 CNC operations	CNC-műveletek
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	CNC-programok fúró-, maró- és lyukasztógépekhez, rézsínhajlítás, szekrénykonfigurátor, átadás a gyártásnak és gyártási visszajelzés
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Átnevez egy készüléket az összes fu
 Renames a layer together with the layer of its items	Átnevez egy réteget az elemei rétegével együtt
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Átnevez egy struktúraazonosítót a teljes projektben: oldalak, készülékek, kábelek, definíció és munkaterületek
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Átnevezi a projekt egyik szövegmezőjét; az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok követik
+Renames the bus system	Átnevezi a buszrendszert
 Renames the station	Átnevezi az állomást
 Repair the repairable findings	A javítható eltérések javítása
 Replacement	Csereérték

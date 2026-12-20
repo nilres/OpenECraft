@@ -117,6 +117,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	内置报表，例如 device_list
 Bus system name	总线系统名称
 Bus system name, e.g. PN/IE_1	总线系统名称，例如 PN/IE_1
+Bus system {} exists already	总线系统 {} 已存在
 Busbar machine program (CSV)	母线加工机程序 (CSV)
 CNC operations	CNC 工序
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	用于钻孔、铣削和冲压机的 CNC 程序、铜排折弯、机柜配置器、移交生产以及生产反馈
@@ -1155,6 +1156,7 @@ Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
+Renames the bus system	重命名总线系统
 Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题
 Replacement	替换内容

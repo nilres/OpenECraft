@@ -120,6 +120,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	Raport integrat, de ex. device_list
 Bus system name	Nume sistem de magistrală
 Bus system name, e.g. PN/IE_1	Nume sistem de magistrală, de ex. PN/IE_1
+Bus system {} exists already	Sistemul de magistrală {} există deja
 Busbar machine program (CSV)	Programul mașinii de prelucrare a barelor (CSV)
 CNC operations	Operații CNC
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	Programe CNC pentru mașini de găurit, frezat și poansonat, îndoirea barelor de cupru, configurator de carcase, predarea către producție și confirmarea producției
@@ -1164,6 +1165,7 @@ Renames a device with all its functions	Redenumește un dispozitiv cu toate func
 Renames a layer together with the layer of its items	Redenumește un strat împreună cu stratul elementelor sale
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	Redenumește un identificator de structură în tot proiectul: pagini, dispozitive, cabluri, definiție și zone de lucru
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	Redenumește un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales îl urmează
+Renames the bus system	Redenumește sistemul de magistrală
 Renames the station	Redenumește stația
 Repair the repairable findings	Repararea constatărilor reparabile
 Replacement	Înlocuitor

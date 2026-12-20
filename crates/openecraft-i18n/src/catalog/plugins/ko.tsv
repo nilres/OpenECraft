@@ -117,6 +117,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	기본 제공 보고서(예: device_list)
 Bus system name	버스 시스템 이름
 Bus system name, e.g. PN/IE_1	버스 시스템 이름(예: PN/IE_1)
+Bus system {} exists already	버스 시스템 {}이(가) 이미 있습니다
 Busbar machine program (CSV)	부스바 가공기 프로그램(CSV)
 CNC operations	CNC 작업
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	드릴링, 밀링 및 펀칭기용 CNC 프로그램, 동바 굽힘, 외함 컨피규레이터, 생산 인계 및 생산 피드백
@@ -1155,6 +1156,7 @@ Renames a device with all its functions	장치의 이름을 모든 기능과 함
 Renames a layer together with the layer of its items	레이어 이름을 바꾸고 그 항목의 레이어도 바꿉니다
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	전체 프로젝트에서 구조 식별자의 이름을 바꿉니다: 페이지, 장치, 케이블, 정의 및 작업 영역
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	프로젝트의 표제란 이름을 바꿉니다. 이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형도 따라갑니다
+Renames the bus system	버스 시스템 이름을 바꿉니다
 Renames the station	스테이션 이름을 바꿉니다
 Repair the repairable findings	복구 가능한 결과 복구
 Replacement	바꿀 내용
