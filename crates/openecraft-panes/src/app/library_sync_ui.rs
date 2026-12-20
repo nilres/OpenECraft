@@ -5,7 +5,8 @@
 //! changed on both sides starts at the side with the newer date, the others are kept until
 //! chosen. The take is one undo step; the save that writes it records the sync in the history
 //! of the folder. The choices ([`SyncDialog`]) are kept apart from the drawing. Desktop only:
-//! the browser has no folders yet.
+//! the browser has no folders yet. A row shows the fields the source changes in the item
+//! (roadmap 3.5 PR 2: the updates of a company's master library are offered with a diff).
 
 use super::library_items_ui::time_text;
 use crate::session::Session;
@@ -13,7 +14,7 @@ use openecraft_core::fsys::Fs;
 use openecraft_core::model::Project;
 use openecraft_core::store::history::Synced;
 use openecraft_core::store::layout;
-use openecraft_core::store::library_sync::{self, Case, Row, Side, SyncPlan};
+use openecraft_core::store::library_sync::{self, Case, Field, Row, Side, SyncPlan};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -32,6 +33,8 @@ pub struct SyncDialog {
     chosen: BTreeMap<String, bool>,
     /// The writes of the project the plan was made for.
     made: (u64, u64),
+    /// The row whose diff is shown, with its fields ([`library_sync::item_diff`]; none: not at hand).
+    pub shown: Option<(String, Option<Vec<Field>>)>,
 }
 
 impl SyncDialog {
@@ -44,7 +47,21 @@ impl SyncDialog {
         let (source, ours, theirs) = library_sync::sides(&*fs, &session.prj, folder.as_deref(), source)?;
         let plan = library_sync::plan(&ours, &theirs);
         let chosen = plan.rows.iter().filter(|r| r.case != Case::Same).map(|r| (r.name(), proposed(r))).collect();
-        Ok(SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session) })
+        let mut dialog = SyncDialog { fs, folder, source, plan, ours, theirs, chosen, made: writes(session), shown: None };
+        let first = dialog.rows().find(|r| r.case == Case::SourceNewer).map(Row::name);
+        dialog.show(first.as_deref());
+        Ok(dialog)
+    }
+
+    /// Shows the diff of the row of the name `name` (none: no diff).
+    pub fn show(&mut self, name: Option<&str>) {
+        let row = name.and_then(|n| self.plan.rows.iter().find(|r| r.name() == n));
+        self.shown = row.map(|r| (r.name(), library_sync::item_diff(&self.ours, &self.theirs, r)));
+    }
+
+    /// Whether the rows hold one newer in the source.
+    pub fn has_newer(&self) -> bool {
+        self.rows().any(|r| r.case == Case::SourceNewer)
     }
 
     /// The rows shown: every item that is not the same on both sides.
@@ -209,7 +226,8 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
     if rows.is_empty() {
         ui.label(tr("Nothing to synchronize: the library of the project is up to date."));
     } else {
-        egui::ScrollArea::vertical().id_salt("library_sync_rows").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| {
+        let height = if d.shown.is_some() { (ui.available_height() - 40.0) * 0.5 } else { ui.available_height() - 40.0 };
+        egui::ScrollArea::vertical().id_salt("library_sync_rows").max_height(height).auto_shrink([false, true]).show(ui, |ui| {
             egui::Grid::new("library_sync_grid").striped(true).num_columns(7).show(ui, |ui| {
                 for title in [tr("Take"), tr("Kind"), tr("Key"), tr("Case"), tr("Project"), tr("Source"), tr("Proposed")] {
                     ui.strong(title);
@@ -221,7 +239,11 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
                         d.choose(&r.name(), take);
                     }
                     ui.label(&r.kind);
-                    let key = ui.label(&r.key);
+                    let selected = d.shown.as_ref().is_some_and(|(n, _)| *n == r.name());
+                    let key = ui.selectable_label(selected, &r.key).on_hover_text(tr("Shows the fields the source changes in the item"));
+                    if key.clicked() {
+                        d.show(Some(&r.name()));
+                    }
                     if let Some(old) = &r.project_key {
                         key.on_hover_text(tr_fmt!("Named {} in the project", old));
                     }
@@ -237,6 +259,10 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
                 }
             });
         });
+    }
+    if let Some((name, fields)) = &d.shown {
+        ui.separator();
+        diff_body(ui, name, fields.as_deref());
     }
     ui.separator();
     ui.horizontal(|ui| {
@@ -256,6 +282,39 @@ pub fn library_sync_body(st: &mut LibrarySyncUi, ui: &mut egui::Ui) -> Option<Ac
         }
     });
     action
+}
+
+/// The fields the source changes in the item of the row `name`, the project's value beside the source's.
+fn diff_body(ui: &mut egui::Ui, name: &str, fields: Option<&[Field]>) {
+    let Some(fields) = fields else {
+        ui.weak(tr_fmt!("{}: the fields of this item cannot be compared, its kind keeps it in a record of the project", name));
+        return;
+    };
+    if fields.is_empty() {
+        ui.weak(tr_fmt!("{}: no field differs", name));
+        return;
+    }
+    ui.strong(tr_fmt!("{}: {} fields differ", name, fields.len()));
+    egui::ScrollArea::vertical().id_salt("library_sync_diff").max_height(ui.available_height() - 40.0).auto_shrink([false, true]).show(ui, |ui| {
+        egui::Grid::new("library_sync_diff_grid").striped(true).num_columns(3).show(ui, |ui| {
+            for title in [tr("Field"), tr("Project"), tr("Source")] {
+                ui.strong(title);
+            }
+            ui.end_row();
+            for f in fields {
+                ui.monospace(&f.path);
+                for value in [&f.before, &f.after] {
+                    let full = value.as_ref().map(|v| v.to_string()).unwrap_or_default();
+                    let short: String = if full.chars().count() > 80 { full.chars().take(79).chain(['…']).collect() } else { full.clone() };
+                    let label = ui.monospace(short);
+                    if full.chars().count() > 80 {
+                        label.on_hover_text(full);
+                    }
+                }
+                ui.end_row();
+            }
+        });
+    });
 }
 
 #[cfg(test)]

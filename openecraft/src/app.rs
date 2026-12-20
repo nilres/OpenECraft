@@ -359,6 +359,8 @@ pub struct App {
     library_sync: library_sync_ui::LibrarySyncUi,
     /// The time of the input at the last look at the library files of the project folder.
     library_polled: f64,
+    /// The master library of the project just opened is to be looked at (roadmap 3.5 PR 2).
+    library_master_due: bool,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -777,6 +779,7 @@ impl App {
             library_items: Default::default(),
             library_sync: Default::default(),
             library_polled: 0.0,
+            library_master_due: false,
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1472,6 +1475,7 @@ impl App {
             self.browser_read_only = read_only;
         }
         self.session.replace_in(fs, prj, file_name, tracked);
+        self.library_master_due = !own && !read_only;
         if read_only {
             // Before any edit: its step would be written to the folder the other tab holds.
             self.session.detach_store();

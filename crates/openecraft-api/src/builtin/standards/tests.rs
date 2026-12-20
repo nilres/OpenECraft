@@ -210,3 +210,14 @@ fn deleting_generals_item_drops_its_pin_to_general() {
     assert!(s.project().unwrap().standards.pins.is_empty());
     assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "iec");
 }
+
+#[test]
+fn generals_master_library_is_set_and_taken_back() {
+    let mut s = demo_session();
+    assert_eq!(run(&mut s, "list_standards", json!({})).unwrap()["masters"], json!({}));
+    let shown = run(&mut s, "set_library_master", json!({ "folder": " //share/company/library " })).unwrap();
+    assert_eq!(shown["masters"], json!({ "general": "//share/company/library" }));
+    assert_eq!(s.project().unwrap().standards.master(GENERAL), Some("//share/company/library"));
+    run(&mut s, "set_library_master", json!({ "folder": "" })).unwrap();
+    assert!(s.project().unwrap().standards.masters.is_empty());
+}

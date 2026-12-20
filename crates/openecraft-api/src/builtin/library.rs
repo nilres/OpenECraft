@@ -1,7 +1,7 @@
 //! Library items: the items of the project's library (parts, symbols, forms, macros and the
 //! other kinds of `openecraft_core::storage::library`) with their IDs and content hashes.
 
-use crate::params::{optional, param, Args, Kind, Param};
+use crate::params::{optional, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
@@ -9,7 +9,7 @@ use openecraft_core::fsys::FileSystem;
 use openecraft_core::storage::library;
 use openecraft_core::store::{self, history::LibraryHistory, library_sync};
 use std::path::Path;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Library;
@@ -66,7 +66,7 @@ pub const SYNC: FolderTool = FolderTool {
     name: "sync_library",
     help: tr_const!("Synchronizes the library items of the project from another project folder or library folder: an item newer in the source or new is taken, one the project changed later, removed or that changed on both sides is kept and listed with its case and both dates (older_in_source, removed_in_project, removed_in_source, both_changed, no_history); take names further items to take (or remove) despite their case"),
     params: &[
-        param("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from")),
+        optional("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from; default: the master library of the project (set_library_master)")),
         optional("dry_run", Kind::Bool, tr_const!("Only list what the sync would take and keep; nothing is changed")),
         optional("take", Kind::Str, tr_const!("Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists)")),
     ],
@@ -82,7 +82,9 @@ pub fn history(prj: &Project, folder: Option<&LibraryHistory>, a: &Args) -> Resu
 /// on its writer (`Writer::note_sync`).
 pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, a: &Args) -> Result<library_sync::Outcome, String> {
     let take: Vec<String> = a.str("take").unwrap_or_default().split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
-    library_sync::sync(fs, prj, folder, Path::new(a.req("source")), a.flag("dry_run"), &take)
+    let master = prj.standards.master(openecraft_core::model::standards::GENERAL);
+    let source = a.str("source").map(str::trim).filter(|s| !s.is_empty()).or(master).ok_or_else(|| tr("Name the folder to synchronize from: the project has no master library (set_library_master)").to_string())?;
+    library_sync::sync(fs, prj, folder, Path::new(source), a.flag("dry_run"), &take)
 }
 
 #[cfg(test)]

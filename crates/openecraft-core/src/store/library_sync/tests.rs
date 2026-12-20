@@ -443,3 +443,45 @@ fn a_company_check_scheme_is_copied_with_its_id_and_a_later_change_shows_in_the_
     assert_eq!((active.id.as_str(), active.name.as_str()), (id.as_str(), "Strict 2"));
     assert!(!after.check_settings.is_enabled("devices"));
 }
+
+#[test]
+fn the_diff_lists_changed_added_and_removed_fields_by_their_paths() {
+    let before = json!({ "name": "X", "item": { "w": 10, "lines": [{ "to": [0, 1] }, { "to": [2, 3] }], "gone": true } });
+    let after = json!({ "name": "X 2", "item": { "w": 10, "lines": [{ "to": [0, 5] }], "new": "n" } });
+    let fields: Vec<(String, Option<Value>, Option<Value>)> = diff(&before, &after).into_iter().map(|f| (f.path, f.before, f.after)).collect();
+    assert_eq!(
+        fields,
+        vec![
+            ("item.gone".into(), Some(json!(true)), None),
+            ("item.lines[0].to[1]".into(), Some(json!(1)), Some(json!(5))),
+            ("item.lines[1]".into(), Some(json!({ "to": [2, 3] })), None),
+            ("item.new".into(), None, Some(json!("n"))),
+            ("name".into(), Some(json!("X")), Some(json!("X 2"))),
+        ]
+    );
+    assert!(diff(&before, &before).is_empty());
+}
+
+#[test]
+fn a_newer_item_of_the_master_is_offered_with_its_diff_and_a_new_one_with_every_field() {
+    let (p, prj) = pair("diff");
+    let c_dir = p.copy.parent().unwrap().to_path_buf();
+    let mut wc = writer(&p.rec, || 1_000);
+    let mut changed = named(&prj, "X 2");
+    changed.symbols.push(UserSymbol { key: "user:y".into(), name: "Y".into(), ..Default::default() });
+    commit(&p.fs, &p.copy, &prj, &changed, &mut wc);
+
+    let (_, ours, theirs) = sides(&*p.fs, &prj, p.original.parent(), &c_dir).unwrap();
+    let plan = plan(&ours, &theirs);
+    let x = plan.rows.iter().find(|r| r.key == "user:x").unwrap();
+    assert_eq!(x.case, Case::SourceNewer);
+    let fields = item_diff(&ours, &theirs, x).unwrap();
+    assert!(fields.iter().any(|f| f.path == "name" && f.before == Some(json!("X")) && f.after == Some(json!("X 2"))), "{fields:?}");
+    assert!(fields.iter().all(|f| f.before.is_some() && f.after.is_some()), "{fields:?}");
+    let y = plan.rows.iter().find(|r| r.key == "user:y").unwrap();
+    assert_eq!(y.case, Case::New);
+    let fields = item_diff(&ours, &theirs, y).unwrap();
+    assert!(fields.iter().any(|f| f.path == "key" && f.after == Some(json!("user:y"))) && fields.iter().all(|f| f.before.is_none()), "{fields:?}");
+    // The plan and its diff change nothing.
+    assert_eq!(load(&p.fs, &p.original), prj);
+}

@@ -74,6 +74,10 @@ pub struct Standards {
     /// The items of the standards other than General, by standard.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub libraries: BTreeMap<String, Library>,
+    /// The master library of a standard, by standard: a folder of the company of the same
+    /// layout whose newer items the editor offers to take (roadmap 3.5); General's only for now.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub masters: BTreeMap<String, String>,
     /// Fields this version does not know, kept as they are.
     #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
     pub extra: Extra,
@@ -85,6 +89,11 @@ const DEVICES: [&str; 4] = ["con", "prn", "aux", "nul"];
 impl Standards {
     pub fn is_default(&self) -> bool {
         *self == Standards::default()
+    }
+
+    /// The folder of the master library of `standard`, if it has one.
+    pub fn master(&self, standard: &str) -> Option<&str> {
+        self.masters.get(standard).map(|m| m.trim()).filter(|m| !m.is_empty())
     }
 
     /// Whether a standard other than General can hold items of `kind` ([`HELD`]).
