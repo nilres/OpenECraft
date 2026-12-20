@@ -4055,7 +4055,9 @@ impl Project {
         let linked = self.strips.values().any(|d| !d.links.is_empty());
         // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
-        if tags || linked || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
+        if tags || linked || part_refs || variants || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
             return NEWEST_FORMAT;
         }
         let parked_regions = parked().any(|item| matches!(item, options::Item::Page(pg) if !pg.regions.is_empty()));

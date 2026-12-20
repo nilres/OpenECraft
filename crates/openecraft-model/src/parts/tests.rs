@@ -190,3 +190,23 @@ fn an_assembly_that_contains_itself_names_its_way_back() {
     assert_eq!(assembly_cycle("T.X", &components), None);
     assert_eq!(assembly_cycle("T.SELF", &|_: &str| vec!["T.SELF".to_string()]), Some(vec!["T.SELF".to_string()]));
 }
+
+/// Roadmap 2.22 PR 5: a variant brings its base into the project, is resolved by `find_part`, and
+/// makes the project be written in the newest file format.
+#[test]
+fn a_variant_brings_its_base_and_is_resolved_on_read() {
+    let mut db = PartsDb::default();
+    db.upsert(Part { number: "T.BASE".into(), manufacturer: "Maker".into(), width: 45.0, ..Default::default() });
+    db.upsert(Part { number: "T.24V".into(), variant_of: "T.BASE".into(), voltage: "24 V".into(), ..Default::default() });
+    let mut prj = Project::default();
+    let before = prj.file_format();
+    ensure_in_project(&mut prj, &db, "T.24V");
+    let numbers: Vec<&str> = prj.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["T.24V", "T.BASE"]);
+    assert_eq!(prj.parts[0].manufacturer, "", "the project keeps the variant as it is stored");
+    let v = find_part(&prj, None, "T.24V").unwrap();
+    assert_eq!((v.manufacturer.as_str(), v.width, v.voltage.as_str()), ("Maker", 45.0, "24 V"));
+    assert_eq!(stored_part(&prj, None, "T.24V").unwrap().width, 0.0);
+    assert_ne!(before, crate::model::NEWEST_FORMAT);
+    assert_eq!(prj.file_format(), crate::model::NEWEST_FORMAT);
+}
