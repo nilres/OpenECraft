@@ -1253,7 +1253,7 @@ fn a_variant_inheriting_its_dimensions_gets_the_size_of_its_base() {
     let mut prj = Project::new_default();
     let base = Part { number: "VAR.BASE".into(), width: 45., height: 90., depth: 70., ..Default::default() };
     let variant = Part { number: "VAR.24V".into(), variant_of: "VAR.BASE".into(), voltage: "24 V".into(), ..Default::default() };
-    let db = openecraft_core::parts::PartsDb { parts: vec![base, variant] };
+    let db = openecraft_core::parts::PartsDb::new(vec![base, variant]);
     openecraft_core::parts::add_to_device(&mut prj, &db, "-K1", "VAR.24V", 1);
     assert_eq!(part_by_number(&prj, "VAR.24V").and_then(|p| p.size()), Some([45., 90., 70.]));
     assert_eq!(profile(&prj, ItemKind::Rail, "VAR.24V"), (90., 70.));

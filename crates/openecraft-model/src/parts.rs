@@ -358,7 +358,8 @@ pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>)
         return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
-    for p in prj.parts.iter().chain(db.iter()) {
+    // The symbol keys of the representations are in the summaries: no part is read.
+    for p in prj.parts.iter().chain(db.summaries()) {
         for variant in &p.eplan_variants {
             if let Some(set) = variant["symbol"]["key"].as_str().and_then(|key| owners.get_mut(key)) {
                 set.insert(&p.number);

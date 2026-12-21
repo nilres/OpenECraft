@@ -184,9 +184,9 @@ fn a_failed_write_is_taken_again_by_the_next_with_its_deletions() {
 #[test]
 fn a_switch_right_after_a_failed_write_writes_its_edits_into_the_folder_left() {
     let fs = MemoryFs::shared();
-    migrate(&*fs, Path::new("/share/parts"), &PartsDb { parts: vec![part("B.1")] }).unwrap();
+    migrate(&disk(&fs), Path::new("/share/parts"), &PartsDb::new(vec![part("B.1")])).unwrap();
     let mut parts = folders(&fs, None);
-    parts.arrived(PartsDb { parts: vec![part("ACME.K1")] });
+    parts.arrived(PartsDb::new(vec![part("ACME.K1")]));
     let mut db = parts.poll().unwrap();
     let b = parts.add("/share/parts");
     db.upsert(part("ACME.K2"));
@@ -196,7 +196,7 @@ fn a_switch_right_after_a_failed_write_writes_its_edits_into_the_folder_left() {
     fs.remove_dir(&blocked).unwrap();
     // The failure was not taken by a poll before the switch (the save ran on another thread).
     parts.switch(b, &db).unwrap();
-    assert_eq!(numbers(&open(&*fs, &Path::new("/data/parts").join(DEFAULT))), ["ACME.K1", "ACME.K2"]);
+    assert_eq!(numbers(&open(&disk(&fs), &Path::new("/data/parts").join(DEFAULT))), ["ACME.K1", "ACME.K2"]);
     assert_eq!(numbers(&parts.poll().unwrap()), ["B.1"]);
     assert!(parts.take_trouble().is_some(), "the failed write is still told");
 }
@@ -205,7 +205,7 @@ fn a_switch_right_after_a_failed_write_writes_its_edits_into_the_folder_left() {
 fn two_failed_writes_are_both_taken_again_by_the_next() {
     let fs = MemoryFs::shared();
     let mut parts = folders(&fs, None);
-    parts.arrived(PartsDb { parts: vec![part("ACME.K1")] });
+    parts.arrived(PartsDb::new(vec![part("ACME.K1")]));
     let mut db = parts.poll().unwrap();
     let dir = Path::new("/data/parts").join(DEFAULT);
     let blocked = [dir.join("parts/ACME/K2.json.tmp"), dir.join("parts/ACME/K3.json.tmp")];
@@ -223,7 +223,7 @@ fn two_failed_writes_are_both_taken_again_by_the_next() {
         fs.remove_dir(b).unwrap();
     }
     parts.writer(&db).expect("the edits are written again").run(&db).unwrap();
-    assert_eq!(numbers(&open(&*fs, &dir)), ["ACME.K1", "ACME.K2", "ACME.K3"]);
+    assert_eq!(numbers(&open(&disk(&fs), &dir)), ["ACME.K1", "ACME.K2", "ACME.K3"]);
 }
 
 #[test]

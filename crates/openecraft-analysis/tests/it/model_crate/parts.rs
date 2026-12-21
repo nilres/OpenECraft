@@ -228,6 +228,36 @@ fn scaled_ema_channels_still_find_their_card() {
 }
 
 #[test]
+fn finding_the_cards_of_plc_channels_reads_no_part_of_the_database() {
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symbols::{Func, PlcChannel};
+    use openecraft_core::symlib::UserSymbol;
+    use std::sync::{Arc, Mutex};
+    let mut prj = Project::new_default();
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    let mut card = Part { number: "BEC.EL3174".into(), width: 12., height: 100., depth: 68., ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let other = Part { number: "BEC.Other".into(), ..Default::default() };
+    // The summaries hold the symbol keys, not the sizes; the loader gives the whole part.
+    let summaries = vec![Part { width: 0., height: 0., depth: 0., ..card.clone() }, other.clone()];
+    let (whole, reads) = (vec![card, other], Arc::new(Mutex::new(Vec::new())));
+    let read = reads.clone();
+    let loader: Loader = Arc::new(move |number: &str| {
+        read.lock().unwrap().push(number.to_string());
+        whole.iter().find(|p| p.number == number).cloned()
+    });
+    let db = PartsDb::on_demand(summaries, loader);
+    assert_eq!(unassigned_plc_links(&prj, &db, None), [("-A3".to_string(), "BEC.EL3174".to_string())]);
+    assert!(reads.lock().unwrap().is_empty(), "no part file is read to find the links");
+    link_unassigned_plc_parts(&mut prj, &db, None);
+    assert_eq!(*reads.lock().unwrap(), ["BEC.EL3174"], "only the linked card is read");
+    assert_eq!(prj.parts.iter().find(|p| p.number == "BEC.EL3174").map(|p| p.width), Some(12.), "the project gets the whole card");
+}
+
+#[test]
 fn a_part_imported_again_refreshes_the_projects_copy() {
     let mut prj = Project::default();
     let mut old = Part { number: "RIT.1360000".into(), description: "Old".into(), width: 600.0, height: 600.0, depth: 350.0, ..Default::default() };
