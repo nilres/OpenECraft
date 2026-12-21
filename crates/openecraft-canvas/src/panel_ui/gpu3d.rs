@@ -388,7 +388,8 @@ fn visible_instances(spans: &Spans, seen: &[bool]) -> (Vec<u32>, Vec<(usize, i32
     (drawn, groups)
 }
 
-/// The bytes of the vertices of `scene` on the graphics card: faces and lines.
+/// The bytes of the vertices of `scene` on the graphics card: faces, lines, the shared meshes and
+/// the instances of them; `instanced` selects the layout with instances, else all are faces.
 pub(super) fn vertex_bytes(scene: &Scene3d, instanced: bool) -> usize {
     sizes(scene, &face_buckets(scene, instanced), instanced).iter().sum()
 }
@@ -759,7 +760,8 @@ impl Renderer {
             // Instances need OpenGL 3.3 or OpenGL ES 3 (WebGL 2).
             let v = gl.version();
             let meshes = if v.is_embedded || (v.major, v.minor) >= (3, 3) {
-                Some(Program::new(gl, &prefix, INSTANCE_VERTEX, FACE_FRAGMENT, &["a_pos", "a_normal", "a_color", "i_row0", "i_row1", "i_row2", "i_base", "i_tint"], &["u_matrix", "u_eye", "u_alpha", "u_tints", "u_light"])?)
+                // A driver that rejects the program draws the faces instead.
+                Program::new(gl, &prefix, INSTANCE_VERTEX, FACE_FRAGMENT, &["a_pos", "a_normal", "a_color", "i_row0", "i_row1", "i_row2", "i_base", "i_tint"], &["u_matrix", "u_eye", "u_alpha", "u_tints", "u_light"]).ok()
             } else {
                 None
             };

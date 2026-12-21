@@ -2022,6 +2022,12 @@ fn pv_arrays_are_picked_selected_and_drawn_with_their_cabling() {
     let cells: Vec<egui::Color32> = s.faces.iter().filter(|f| f.pv() == Some(id)).filter_map(|f| coloured(&f)).collect();
     assert!(cells.contains(&crate::env::selection(egui::Color32::from_rgb(255, 150, 40))) && cells.contains(&egui::Color32::from_rgb(240, 175, 110)));
     assert!(s.faces.iter().filter(|f| coloured(f).is_some()).all(|f| f.pv() == Some(id)));
+    // A changed selection colour shows at once in the cells of the selected array.
+    let green = openecraft_core::settings::with_levels(user_levels(&[(openecraft_core::settings::SELECTION_COLOR, "#00ff00")]), || {
+        let s = scene(&mut ui);
+        ui.tints_3d(&s, attic)
+    });
+    assert!(s.faces.iter().filter(|f| f.pv() == Some(id)).filter_map(|f| green.get(f.tint as usize).copied().flatten()).any(|c| c.g() > c.r() && c.g() > c.b()));
     // The roof picked: its tops in a colour of their own, in the same scene too.
     ui.selected_array = None;
     let roof = prj.layout.buildings[0].roofs[0].id;

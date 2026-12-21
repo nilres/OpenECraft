@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Опис (макроси
 Designation	Позначення
 Device	Пристрій
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Пристрій (фотоелектричний генератор), до якого належать модулі; його вироби тоді враховують їх у специфікації
-Device connection box three-phase	Приєднувальна коробка приладу трифазна
+Device box	Блок пристрою
 Device connection point	Точка підключення пристрою
 Device description	Опис пристрою
 Device tag	Позначення пристрою
@@ -316,6 +316,7 @@ Integration	Інтеграція
 Internal (bottom)	Внутрішній (знизу)
 Internal separation	Внутрішнє розділення
 Interruption point	Точка розриву
+Invalid segment name: {}	Недійсна назва сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Він не пов'язаний із власниками цих назв, не схвалений і не спонсорується ними.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	Ідентифікатори елементів (за замовчуванням: уся сторінка як макрос сторінки)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	Його MPP-трекер (вхід), з 1
 Job	Завдання
 Join the Discord server	Приєднатися до сервера Discord
 Jumper	Перемичка
-Junction box with terminals	Відгалужувальна коробка з клемами
-Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
@@ -370,6 +369,7 @@ Location (+)	Розташування (+)
 Locked	Заблокований
 Locked by {}	Заблоковано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Опір петлі Zs (Ом)
 Luminaires	Світильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Світильники без світлорозподілу та без світлового потоку залишаються темними: {}
@@ -613,6 +613,7 @@ Press	Прес
 Previous page	Попередня сторінка
 Price	Ціна
 Price unit	Одиниця ціни
+Printing failed: {}	Помилка друку: {}
 Privacy	Конфіденційність
 Problem	Проблема
 Problems	Проблеми
@@ -732,6 +733,7 @@ Search parts	Пошук виробів
 Searching…	Пошук…
 Section	Розділ
 Segment	Ділянка
+Segment {} already exists	Сегмент {} уже існує
 Select	Вибрати
 Select a part in the tree or create a new one.	Виберіть виріб у дереві або створіть новий.
 Selection list	Список вибору

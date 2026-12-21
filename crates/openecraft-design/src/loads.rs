@@ -166,9 +166,10 @@ pub fn demand(p: &Part, kind: FnKind, u: f32, three_phase: bool) -> Option<(f32,
 }
 
 /// The part of a device with a function of this kind.
-fn part_with<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<&'a Part> {
-    let parts = device_parts(prj, tag);
-    parts.iter().find(|p| p.functions.iter().any(|f| f.kind == kind)).or(parts.first()).copied()
+fn part_with<'a>(prj: &'a Project, tag: &str, kind: FnKind) -> Option<std::borrow::Cow<'a, Part>> {
+    let mut parts = device_parts(prj, tag);
+    let i = parts.iter().position(|p| p.functions.iter().any(|f| f.kind == kind)).unwrap_or(0);
+    (i < parts.len()).then(|| parts.swap_remove(i))
 }
 
 /// Consumption of a device on a power supply in A, at the voltage `u`.
@@ -303,7 +304,7 @@ pub fn calculate(prj: &Project, nl: &Netlist) -> LoadCalc {
             let three_phase = matches!(kind, FnKind::Motor3 | FnKind::FrequencyConverter | FnKind::SoftStarter) || phases.len() >= 3;
             // Between two phases: the line-to-line voltage; it counts on both.
             let u = if three_phase || phases.len() == 2 { el.supply.voltage } else { el.supply.u0() };
-            let Some((w, va)) = demand(part, kind, u, three_phase) else { continue };
+            let Some((w, va)) = demand(&part, kind, u, three_phase) else { continue };
             let root = if three_phase { 3f32.sqrt() } else { 1.0 };
             let feeder = cs.iter().find(|c| nets.iter().any(|n| c.nets.contains(n))).map(|c| c.device.clone()).unwrap_or_default();
             calc.loads.push(Load {

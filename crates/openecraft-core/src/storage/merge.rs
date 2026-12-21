@@ -22,6 +22,7 @@ use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
 use super::library::Envelope;
 use super::Group;
+use crate::model::properties::PropId;
 use crate::model::structure_refs::{self, Rows};
 use crate::model::{compare::Baseline, harness::Harness, page_templates::PageTemplate, plugs::PlugData, revision::Revision, Cable, DeviceData, Page, PlcCard, StripData};
 use openecraft_parts::Part;
@@ -139,11 +140,28 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     } else {
         None
     };
+    // Property ids written as numbers by a side before format 2026.12.21: in the form of the other
+    // side (`client.counter`), so that a definition is the same record on both.
+    if path.ends_with("property_db.json") {
+        let mut sides: Vec<&mut Node> = base.iter_mut().chain([&mut ours, &mut theirs]).collect();
+        let mut dotted = false;
+        sides.iter_mut().for_each(|side| prop_ids_of(side, &mut |id| dotted |= matches!(id, Value::String(_))));
+        if dotted {
+            sides.iter_mut().for_each(|side| prop_ids_of(side, &mut |id| {
+                if let Some(n) = id.as_u64().and_then(|n| u32::try_from(n).ok()) {
+                    *id = Value::String(PropId::from_legacy(n).to_string());
+                }
+            }));
+        }
+    }
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
     let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
     let page_order = index || name == "project.json";
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group, at: Vec::new(), conflicts: Vec::new() };
+    // A record of the property values is that of an object that exists elsewhere: added on both
+    // sides, its values merge by property.
+    let records = group && !values_file(path);
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group: records, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its pages are
     // merged as the order of the pages like those of the index, `page_order`; `m.index`
     // stays off for it).
@@ -316,6 +334,12 @@ fn group_file(path: &str) -> bool {
     super::group_kind(rest).is_some_and(|kind| rest[5 + kind.len() + 1..].split('/').count() == 1 && rest.ends_with(".json") && !rest.ends_with("/order.json"))
 }
 
+/// The file is a group file of the property values of objects (`data/property_rows/0.0-255.json`).
+fn values_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    path.rfind("data/").is_some_and(|at| super::group_kind(&path[at..]) == Some(super::ROWS))
+}
+
 /// The file is the order of a grouped kind (`data/cables/order.json`).
 fn group_order(path: &str) -> bool {
     let path = path.replace('\\', "/");
@@ -403,6 +427,32 @@ fn to_keys(node: &mut Node) {
                 if let Ok(id) = text.parse::<u64>() {
                     *text = super::id_key(id);
                 }
+            }
+        }
+    }
+}
+
+/// Calls `f` with the ids of the property definitions of a property library and the ids their
+/// formats are bound to.
+fn prop_ids_of(lib: &mut Node, f: &mut impl FnMut(&mut Value)) {
+    let Node::Map(fields) = lib else { return };
+    let Some((_, Node::List(defs))) = fields.iter_mut().find(|(k, _)| k == "properties") else { return };
+    for def in defs {
+        let Node::Map(def) = def else { continue };
+        for (key, node) in def.iter_mut() {
+            match (key.as_str(), node) {
+                ("id", Node::Value(id)) => f(id),
+                ("format", Node::Map(format)) => {
+                    let Some((_, Node::List(bindings))) = format.iter_mut().find(|(k, _)| k == "bindings") else { continue };
+                    for b in bindings {
+                        if let Node::Map(b) = b {
+                            if let Some((_, Node::Value(id))) = b.iter_mut().find(|(k, _)| k == "id") {
+                                f(id);
+                            }
+                        }
+                    }
+                }
+                _ => {}
             }
         }
     }
@@ -700,11 +750,18 @@ fn by_id(list: &[Node]) -> Option<Entries<'_>> {
             let Node::Map(fields) = node else { return None };
             let number = |name: &str| match fields.iter().find(|(k, _)| k == name) {
                 Some((_, Node::Value(Value::Number(n)))) => Some(n.to_string()),
+                // The id of a property definition, `"client.counter"`.
+                Some((_, Node::Value(Value::String(text)))) if name == "id" && text.contains('.') => PropId::parse(text).map(|p| p.to_string()),
+                _ => None,
+            };
+            // The property of a row, written as a number before format 2026.12.21.
+            let prop = || match fields.iter().find(|(k, _)| k == "prop") {
+                Some((_, Node::Value(v))) => serde_json::from_value::<PropId>(v.clone()).ok().map(|p| p.to_string()),
                 _ => None,
             };
             let id = match number("id") {
                 Some(id) => id,
-                None => format!("row:{}.{}.{}", number("object")?, number("prop")?, number("index").unwrap_or_else(|| "0".into())),
+                None => format!("row:{}.{}.{}", number("object")?, prop()?, number("index").unwrap_or_else(|| "0".into())),
             };
             seen.insert(id.clone()).then_some((id, node))
         })

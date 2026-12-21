@@ -468,6 +468,7 @@ Choose file…	Välj fil…
 Choose image…	Välj bild…
 Choose pages	Välj sidor
 Choose the building.	Välj byggnaden.
+Choose the symbol to draw instead	Välj symbolen som ritas i stället
 Chooses the pages whose structure starts with this	Väljer de sidor vars struktur börjar med det här
 Circle	Cirkel
 Circuits of a generic manifold	Kretsar för en generisk fördelare
@@ -784,7 +785,6 @@ Deselect	Avmarkera
 Designation side	Beteckningens sida
 Designations separated by blanks; empty: those of the symbol	Beteckningar åtskilda med blanksteg; tomt: symbolens beteckningar
 Destination: each end shows the connection point at the other end	Destination: varje ände visar anslutningspunkten i den andra änden
-Device box	Apparatbox
 Device description (GSDML, ESI)	Enhetsbeskrivning (GSDML, ESI)
 Device descriptions	Enhetsbeskrivningar
 Device descriptions of PROFINET (GSDML) and EtherCAT (ESI) devices	Enhetsbeskrivningar för PROFINET-enheter (GSDML) och EtherCAT-enheter (ESI)
@@ -1536,7 +1536,6 @@ Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
 Looking for updates…	Söker efter uppdateringar…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
-Loop	Slinga
 Lower edge	Nederkant
 Lowered	Neddragen
 Lowest fault current	Lägsta felström
@@ -1967,7 +1966,7 @@ Opens	Öppnas
 Opens its properties (in the 3D view: turns the view to it)	Öppnar dess egenskaper (i 3D-vyn: vrider vyn mot den)
 Opens the downloaded disk image: drag OpenECraft into Applications	Öppnar den hämtade skivavbilden: dra OpenECraft till Program
 Opens the page of the release	Öppnar versionens sida
-Opens the pages for printing in the browser with its print dialog	Öppnar sidorna för utskrift i webbläsaren med dess utskriftsdialog
+Opens the print dialog of the system with the pages; in the browser, the browser's	Öppnar systemets utskriftsdialog med sidorna; i webbläsaren webbläsarens
 Opens the project file of another program, such as Elektroplanung (.epr), as a new project	Öppnar projektfilen från ett annat program, till exempel Elektroplanung (.epr), som ett nytt projekt
 Open…	Öppna…
 Operate	Manövrera
@@ -2207,7 +2206,6 @@ Print all pages…	Skriv ut alla sidor…
 Print current page…	Skriv ut aktuell sida…
 Printed	Utskriven
 Printing and export	Utskrift och export
-Printing failed: {}	Utskriften misslyckades: {}
 Priority	Prioritet
 Production	Tillverkning
 Production wire list and bill of materials	Tillverkningsledningslista och stycklista
@@ -3743,6 +3741,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} av {} ledningar
 {} of {} wires assigned to cores of {}	{} av {} ledningar tilldelade ledare i {}
 {} of {} wires numbered	{} av {} ledningar numrerade
+{} on generated pages were left as they are	{} på genererade sidor lämnades oförändrade
 {} on released pages were left as they are	{} på frisläppta sidor lämnades oförändrade
 {} on {}	{} på {}
 {} options switched	{} alternativ växlade

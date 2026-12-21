@@ -26,7 +26,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
 
 - Archivo de configuración (`--config <file>` u `OPENECRAFT_PARTS_SERVER_CONFIG`): un
   archivo TOML con los ajustes de las opciones de la línea de comandos bajo sus nombres
-  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days`; véase
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Las opciones de la línea de comandos o del entorno tienen prioridad; las rutas relativas
@@ -38,6 +38,35 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   junto a él. Un archivo de datos `.json` selecciona el almacenamiento JSON. Las bases de
   datos nuevas se llenan con el catálogo de ejemplo y los catálogos de fabricantes
   incluidos; `--migrate-from` copia una base de datos existente en una nueva.
+- Carpetas de artículos (`--parts <carpeta>`, por defecto `<data>.parts` junto a la base
+  de datos): los artículos y los catálogos se guardan como en todas partes, una carpeta
+  de artículos por catálogo (`<carpeta>/abb/`, `<carpeta>/_/` para los artículos sin
+  catálogo) con su `catalog.json` y un archivo JSON por artículo bajo `parts/`, su imagen
+  y su modelo 3D al lado, sus archivos adjuntos en `files/<prefijo>/<resto>/` (la base de
+  datos también los guarda y los sirve por su identificador: un archivo cambiado o borrado
+  en la carpeta no pierde nada; un archivo que otro programa deja allí se adjunta cuando su
+  archivo de artículo se vuelve a leer). El servidor solo los indexa: la búsqueda, las listas y el panel
+  responden desde un índice en `.cache/parts-server-index.json` de cada carpeta, que se
+  reconstruye a partir de los archivos de artículos si se borra. La base de datos guarda
+  los usuarios, el historial, los archivos adjuntos, los favoritos, las bibliotecas y las
+  propuestas. Un archivo de artículo cambiado fuera del servidor (una edición, un
+  `git pull`) se vuelve a leer en el siguiente arranque y recibe una entrada de historial
+  sin usuario; un archivo de artículo borrado mientras el servidor estaba parado recibe
+  una entrada *Eliminado* (mientras se conserve el índice de su carpeta), y un modelo 3D
+  puesto junto a un archivo de artículo sin cambios se cuenta en el panel. En el primer
+  arranque de esta versión, los artículos de una base de datos
+  existente se copian en las carpetas, cada artículo se relee y se compara; la base de
+  datos conserva sus artículos, y una copia que falla deja el servidor en la base de
+  datos (el registro dice por qué).
+- Catálogos como archivos ZIP: `GET /catalogs/{id}/parts.zip` da un catálogo como archivo
+  ZIP de su carpeta de artículos (`catalog.json`, los archivos de artículos, sus imágenes y
+  modelos 3D, los archivos adjuntos bajo `files/`), `POST /catalogs/{id}/parts.zip`
+  importa un archivo así (también uno con la carpeta un nivel más abajo, como lo empaqueta
+  un gestor de archivos) en el catálogo, que se crea a partir de su `catalog.json` si
+  falta. El control de calidad (las comprobaciones de `check_parts`, un artículo sin
+  licencia toma la de `catalog.json`) se aplica al archivo: un artículo con un error y un
+  archivo que no pertenece a ningún artículo se listan en la respuesta (`failed`) y los
+  demás artículos se importan. Se rechaza un nombre que sale de la carpeta.
 - Catálogos incluidos: `crates/openecraft-parts/catalogs/<id>/` (una carpeta de artículos: `catalog.json`
   y un archivo por artículo bajo `parts/`, listados en `openecraft_parts::bundled`, que también usan los proyectos de
   ejemplo) son conjuntos iniciales seleccionados de artículos reales de
@@ -178,7 +207,11 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   máximo 128 caracteres, los demás campos como máximo 256 (descripción, nota, datos
   técnicos, certificados y hoja de datos 20000), el catálogo que nombra un artículo debe
   existir, y una importación rechaza un archivo que contiene dos veces un número de
-  artículo.
+  artículo. Las comprobaciones de archivos del control de calidad se aplican en cada
+  importación: un artículo cuya imagen no está en base64 o cuyo archivo tendría el nombre
+  de un modelo 3D se omite y se lista en la respuesta (`failed`), los demás se importan.
+  Un artículo propuesto se comprueba de nuevo al aprobarlo, con la licencia de su catálogo
+  si no nombra ninguna, y con las comprobaciones de archivos.
 - Cada cambio es una revisión nueva; cada artículo conserva su revisión, la hora del cambio
   y las últimas 20 versiones (historial; `--history-keep <n>` u `OPENECRAFT_HISTORY_KEEP`,
   y `--history-max-age-days <días>` u `OPENECRAFT_HISTORY_MAX_AGE_DAYS` elimina las
@@ -210,7 +243,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   potencia y las líneas `Name: value` de los datos técnicos), ordenada y paginada, con
   facetas que cuentan los artículos coincidentes por valor (como máximo 150 valores por
   faceta, los más frecuentes). Los datos técnicos ofrecen además *Series* (la serie del producto según el
-  número de tipo, `3RT2015-1BB41` → `3RT20`, si el artículo no tiene una línea *Series* propia) y *3D model*, *2D view*, *Datasheet* y
+  número de tipo, `CL09D400MWJ` → `CL09`, si el artículo no tiene una línea *Series* propia) y *3D model*, *2D view*, *Datasheet* y
   *EPLAN macro* (`yes` para los artículos que lo tienen); los valores sin contenido
   (`-`, `?`, rutas de archivo) se omiten.
 - Página web: `http://<server>:8090/`: panel, búsqueda con facetas, detalles de los
@@ -281,6 +314,7 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   JSON o BMEcat), `GET /export.csv` (todos los artículos, o los de la consulta de la dirección:
   `q`, grupos, fabricante, catálogo, ciclo de vida, orden), `GET /export.json` (lo mismo como
   lista de artículos JSON que lee `/import`), `GET /backup`, `POST /compact`, `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (un catálogo como archivo ZIP de su carpeta de artículos),
   `GET /bundled`, `POST /bundled/{id}` (instalar un catálogo incluido), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (con sus sesiones abiertas y su último
@@ -491,6 +525,8 @@ se guardan en el servidor con *Guardar* (`Ctrl+S`); el editor pregunta antes de 
 los cambios sin guardar y antes de eliminar un artículo. *Archivos e historial* encima del
 editor de artículos sube y quita los archivos de un artículo y muestra sus cambios;
 *Catálogos* mantiene los catálogos de fabricantes (con sus logotipos: *Elegir logotipo…*,
-*Quitar logotipo*, para un catálogo sin cambios sin guardar) y *Usuarios*
+*Quitar logotipo*, para un catálogo sin cambios sin guardar; *Exportar como ZIP…* guarda
+un catálogo como archivo ZIP de su carpeta de artículos, *Importar ZIP…* importa uno y
+lista los artículos que fallaron) y *Usuarios*
 (administradores) las cuentas y los roles. *Logotipos* junto al menú de idioma muestra u
 oculta los logotipos en la lista de catálogos (se recuerda).

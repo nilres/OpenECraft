@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Descriere (macro-uri de 
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
-Device connection box three-phase	Doză de conectare a aparatului trifazată
+Device box	Casetă de dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
@@ -316,6 +316,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
 Jumper	Punte
-Junction box with terminals	Doză de derivație cu cleme
-Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
@@ -370,6 +369,7 @@ Location (+)	Loc de montare (+)
 Locked	Blocat
 Locked by {}	Blocat de {}
 Logo	Siglă
+Loop	Buclă
 Loop impedance Zs (Ω)	Impedanța buclei Zs (Ω)
 Luminaires	Corpuri de iluminat
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Corpurile de iluminat fără distribuție luminoasă și fără flux luminos rămân stinse: {}
@@ -613,6 +613,7 @@ Press	Presă
 Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
+Printing failed: {}	Tipărirea nu a reușit: {}
 Privacy	Confidențialitate
 Problem	Problemă
 Problems	Probleme
@@ -732,6 +733,7 @@ Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
 Segment	Segment
+Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție

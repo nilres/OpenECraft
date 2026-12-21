@@ -94,6 +94,75 @@ pub struct SymbolEditor {
     /// (`Prj::generation`, which changes with every change, also another project opened): counted again when it
     /// changes, not in every frame.
     pub usage: Option<(u64, std::sync::Arc<std::collections::HashMap<String, usize>>)>,
+    /// The choices of *Export as shipped symbol…*.
+    pub ship: ShipForm,
+}
+
+/// How *Export as shipped symbol…* saves a symbol of the project as a shipped symbol file (roadmap 3.32):
+/// `symlib::shipped_symbol` and `openecraft_core::storage::library::shipped_symbol_file`.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ShipForm {
+    /// The standard whose folder the file goes to.
+    pub standard: &'static str,
+    /// The key of the shipped symbol (empty: the default of the key in the project).
+    pub key: String,
+    /// The category of the Insert center (none: not chosen yet).
+    pub category: Option<symbols::Category>,
+    /// The function kind (none: its own, else that of the built-in symbol it copies).
+    pub function_kind: Option<openecraft_core::parts::FnKind>,
+    /// The symbol the key was typed for.
+    pub symbol: String,
+}
+
+impl Default for ShipForm {
+    fn default() -> Self {
+        ShipForm { standard: "general", key: String::new(), category: None, function_kind: None, symbol: String::new() }
+    }
+}
+
+impl ShipForm {
+    /// The standards a symbol is saved to.
+    pub const STANDARDS: [&'static str; 3] = ["iec", "nfpa", "general"];
+}
+
+/// *Export as shipped symbol…* of the symbol `key`: the standard, the key, the category and the function kind of the file; whether *Export…*
+/// was clicked. It stays open while its choices are made; the key typed is forgotten when another symbol is selected.
+pub fn ship_menu(ui: &mut egui::Ui, form: &mut ShipForm, key: &str) -> bool {
+    if form.symbol != key {
+        form.symbol = key.to_string();
+        form.key.clear();
+    }
+    let mut save = false;
+    let config = egui::containers::menu::MenuConfig::new().close_behavior(egui::PopupCloseBehavior::CloseOnClickOutside);
+    egui::containers::menu::MenuButton::new(tr("Export as shipped symbol…")).config(config).ui(ui, |ui| {
+        ui.label(tr("Standard"));
+        ui.horizontal(|ui| {
+            for standard in ShipForm::STANDARDS {
+                ui.selectable_value(&mut form.standard, standard, standard);
+            }
+        });
+        ui.label(tr("Key"));
+        ui.add(egui::TextEdit::singleline(&mut form.key).hint_text(symlib::shipped_key_of(key)));
+        ui.label(tr("Category"));
+        egui::ScrollArea::vertical().id_salt("symed_ship_category").max_height(160.0).show(ui, |ui| {
+            for category in symbols::Category::ALL {
+                ui.selectable_value(&mut form.category, Some(category), category.title());
+            }
+        });
+        ui.label(tr("Function template"));
+        egui::ScrollArea::vertical().id_salt("symed_ship_kind").max_height(160.0).show(ui, |ui| {
+            ui.selectable_value(&mut form.function_kind, None, tr("That of the symbol"));
+            for kind in openecraft_core::parts::FnKind::ALL {
+                ui.selectable_value(&mut form.function_kind, Some(kind), tr(kind.title()));
+            }
+        });
+        ui.weak(tr_fmt!("The file for crates/openecraft-model/library/{}/symbol/ of the source code", form.standard));
+        if ui.add_enabled(form.category.is_some(), egui::Button::new(tr("Export…"))).clicked() {
+            save = true;
+            ui.close();
+        }
+    });
+    save
 }
 
 /// Which symbols the list of the symbol editor shows.
@@ -174,7 +243,7 @@ pub fn list_groups(prj: &Project, counts: &std::collections::HashMap<String, usi
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS), list: egui::Rect::NOTHING, props: egui::Rect::NOTHING, fit_pending: false, copy_query: String::new(), copy_cache: None, filter: UsageFilter::All, list_query: String::new(), shown_frame: None, usage: None, ship: ShipForm::default() }
     }
 }
 
@@ -448,6 +517,8 @@ pub enum Action {
     /// The symbol at the row and its key.
     Duplicate(usize, String),
     Delete(usize, String),
+    /// Save the symbol (key) as a shipped symbol file ([`ShipForm`]).
+    SaveShipped(String),
     /// Choose the fallback image of the selected part picture.
     FallbackImage,
     /// Add the new symbol (a step: `new_user_symbol`, `copy_builtin_symbol`).
@@ -990,14 +1061,14 @@ pub fn delete_hit(se: &mut SymbolEditor, u: &mut UserSymbol) {
 pub fn symbol_preview(u: &UserSymbol) -> SymbolInst {
     let mut inst = SymbolInst {
         tag: "-K1".into(), label: if u.default_label.is_empty() { "1".into() } else { u.default_label.clone() },
-        function_text: u.default_function_text.clone(), values: u.default_values.clone(),
+        function_text: u.default_function_text.clone(), values: u.default_values.clone().into(),
         pins: u.pins.iter().map(|pin| pin.label.clone()).collect(), ..Default::default()
     };
     for prim in &u.prims {
         if let Prim::PropertyBlock(block) = prim {
             for row in &block.rows {
                 if let BlockRow::Property(key) = row {
-                    inst.values.entry(key.clone()).or_insert_with(|| format!("{{{key}}}"));
+                    inst.values.insert_missing(key.clone(), format!("{{{key}}}"));
                 }
             }
         }

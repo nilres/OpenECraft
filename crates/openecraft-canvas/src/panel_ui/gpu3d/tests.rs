@@ -124,6 +124,7 @@ fn a_tinted_face_carries_its_tint_and_the_texture_its_colour() {
     assert_eq!(tint_texels(&[], 0).0, (1, 1));
     // The shader finds a tint in the rows of the texture.
     assert!(FACE_VERTEX.contains(&format!("ivec2(t % {TINT_ROW}, t / {TINT_ROW})")));
+    assert!(INSTANCE_VERTEX.contains(&format!("ivec2(t % {TINT_ROW}, t / {TINT_ROW})")));
 }
 
 #[test]

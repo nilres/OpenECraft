@@ -176,7 +176,7 @@ Description (page macros: default the page description)	Popis (makra stránek: v
 Designation	Označení
 Device	Přístroj
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Zařízení (FV generátor), ke kterému moduly patří; jeho díly je pak počítají v kusovníku
-Device connection box three-phase	Přípojná krabice spotřebiče třífázová
+Device box	Box zařízení
 Device connection point	Připojovací bod zařízení
 Device description	Popis zařízení
 Device tag	Označení přístroje
@@ -316,6 +316,7 @@ Integration	Integrace
 Internal (bottom)	Interní (dole)
 Internal separation	Vnitřní oddělení
 Interruption point	Bod přerušení
+Invalid segment name: {}	Neplatný název segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Není spojen s vlastníky těchto názvů ani jimi není schválen nebo sponzorován.
 Italic	Kurzíva
 Item ids (default: the whole page as a page macro)	ID prvků (výchozí: celá stránka jako makro stránky)
@@ -323,8 +324,6 @@ Its MPP tracker (input), from 1	Jeho MPP tracker (vstup), od 1
 Job	Zakázka
 Join the Discord server	Připojit se k serveru Discord
 Jumper	Propojka
-Junction box with terminals	Odbočná krabice se svorkami
-Junction box with terminals three-phase	Odbočná krabice se svorkami třífázová
 Key	Klíč
 Key of the setting, e.g. project.warn_moved or warn_moved	Klíč nastavení, např. project.warn_moved nebo warn_moved
 Kind	Druh
@@ -370,6 +369,7 @@ Location (+)	Umístění (+)
 Locked	Uzamčená
 Locked by {}	Uzamčeno uživatelem {}
 Logo	Logo
+Loop	Smyčka
 Loop impedance Zs (Ω)	Impedance smyčky Zs (Ω)
 Luminaires	Svítidla
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Svítidla bez rozložení svítivosti a bez světelného toku zůstávají tmavá: {}
@@ -613,6 +613,7 @@ Press	Lis
 Previous page	Předchozí stránka
 Price	Cena
 Price unit	Cenová jednotka
+Printing failed: {}	Tisk selhal: {}
 Privacy	Ochrana soukromí
 Problem	Problém
 Problems	Problémy
@@ -732,6 +733,7 @@ Search parts	Hledat artikly
 Searching…	Hledání…
 Section	Oddíl
 Segment	Úsek
+Segment {} already exists	Segment {} již existuje
 Select	Vybrat
 Select a part in the tree or create a new one.	Vyberte artikl ve stromu nebo vytvořte nový.
 Selection list	Výběrový seznam

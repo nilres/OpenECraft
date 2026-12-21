@@ -11,7 +11,8 @@ const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_o
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
-    /// the devices, the levels of the structure identifiers and the pre-planning.
+    /// the devices, the levels of the structure identifiers, the pre-planning and the bus systems
+    /// and stations of the PLC hardware.
     pub fn object_ids(&self) -> Vec<u64> {
         let mut ids = Vec::new();
         for pg in &self.pages {
@@ -49,6 +50,8 @@ impl Project {
         ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
         ids.extend(self.preplanning.ids());
+        // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
+        ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
         ids
     }
 
@@ -175,8 +178,9 @@ impl Project {
     /// The keys of the library items by kind, as the library files of a project folder
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
-    /// labeling scheme, a report definition, a check scheme, a view definition and a revision style by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 22] {
+    /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
+    /// import scheme, an export profile and a numbering scheme of the revision index by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 25] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -204,6 +208,9 @@ impl Project {
             ("check_scheme", names(&self.check_settings.schemes, |s| &s.name)),
             ("view_definition", names(&forms.view_defs, |v| &v.name)),
             ("revision_style", names(&self.revision_marking.styles, |s| &s.name)),
+            ("import_scheme", names(&self.integration.import_schemes, |s| &s.name)),
+            ("export_profile", names(&self.integration.export_profiles, |p| &p.name)),
+            ("revision_index_scheme", names(&self.revision_marking.index_schemes, |s| &s.name)),
         ]
     }
 
@@ -211,8 +218,13 @@ impl Project {
     /// from the standard `general`, the kind and the key, as the library files of the first
     /// version named every item (`storage::library`).
     pub fn derived_library_id(kind: &str, key: &str) -> String {
+        Project::derived_standard_library_id("general", kind, key)
+    }
+
+    /// The ID derived from a standard, a kind and a key: that of a shipped symbol (roadmap 3.32).
+    pub fn derived_standard_library_id(standard: &str, kind: &str, key: &str) -> String {
         use sha2::{Digest, Sha256};
-        Sha256::digest(format!("general/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
+        Sha256::digest(format!("{standard}/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
     }
 
     /// The hidden ID of the library item `key` of `kind`: its own, or else the derived one.
@@ -529,7 +541,7 @@ impl Project {
                 if let Some(tag) = tag.filter(|t| *t != s.tag) {
                     s.tag = tag.to_string();
                     if cable_symbol {
-                        s.values.insert("function.cable".into(), tag.to_string());
+                        s.values.set_cable(tag);
                     }
                 }
             },

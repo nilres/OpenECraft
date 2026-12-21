@@ -1,0 +1,57 @@
+{
+  "id": "5da521f68a1a355abc0099ae3d09a3f2",
+  "name": "Device box",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "devbox",
+  "item": {
+    "name": "Device box",
+    "key": "devbox",
+    "library": "",
+    "letter": "A",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 24, "y": 0},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 0},
+          "b": {"x": 24, "y": 16},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 16},
+          "b": {"x": 0, "y": 16},
+          "dashed": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 16},
+          "b": {"x": 0, "y": 0},
+          "dashed": true
+        }
+      }
+    ],
+    "pins": [],
+    "bridges": [],
+    "category": "black_box"
+  }
+}

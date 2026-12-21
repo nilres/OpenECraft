@@ -44,14 +44,14 @@ fn settings_stored_before_as_ron_are_read() {
     eframe::set_value(&mut storage, "recent", &recent);
     eframe::set_value(&mut storage, "file", &Some("a.oec".to_string()));
     eframe::set_value(&mut storage, "language", &"de");
-    eframe::set_value(&mut storage, "parts", &openecraft_parts::PartsDb { parts: Vec::new() });
+    eframe::set_value(&mut storage, "parts", &openecraft_parts::PartsDb::new(Vec::new()));
     assert_eq!(get::<Vec<String>>(&storage, "recent"), Some(recent));
     assert_eq!(get::<Option<String>>(&storage, "file").flatten().as_deref(), Some("a.oec"));
     assert_eq!(get::<String>(&storage, "language").as_deref(), Some("de"));
     // The library reads the JSON, RON is read as before.
     let parts = get_as(&storage, "parts", openecraft_parts::PartsDb::from_json);
-    assert_eq!(parts, Some(openecraft_parts::PartsDb { parts: Vec::new() }));
-    let json = openecraft_parts::PartsDb { parts: Vec::new() }.to_json();
+    assert_eq!(parts, Some(openecraft_parts::PartsDb::new(Vec::new())));
+    let json = openecraft_parts::PartsDb::new(Vec::new()).to_json();
     storage.set_string("parts", json);
-    assert_eq!(get_as(&storage, "parts", openecraft_parts::PartsDb::from_json), Some(openecraft_parts::PartsDb { parts: Vec::new() }));
+    assert_eq!(get_as(&storage, "parts", openecraft_parts::PartsDb::from_json), Some(openecraft_parts::PartsDb::new(Vec::new())));
 }
