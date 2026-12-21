@@ -680,9 +680,6 @@ impl Plugins {
         if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
             if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
                 *prj = before.clone();
-                if !self.rights.may_function(FunctionRight::Release) {
-                    return Err(collab::refusal(FunctionRight::Release.title()));
-                }
                 let date = self.today.map(|f| f()).unwrap_or_default();
                 run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&refusal.pages, &date)));
             }

@@ -665,5 +665,11 @@ fn a_change_needs_the_right_of_what_it_changes() {
     assert!(only(&[ProjectRight::View]).refused(&before, &reviewed).is_some(), "a comment needs the right to review");
     assert!(only(&[ProjectRight::Review]).refused(&before, &reviewed).is_none());
     assert!(pages.refused(&before, &reviewed).is_none(), "who edits may review");
+    let mut marked = before.clone();
+    crate::revision::add_checkpoint(&mut marked, "before the test", "2026-01-01", "me", "").unwrap();
+    assert!(Rights::of_role(ProjectRole::Editor).refused(&before, &marked).is_none(), "a checkpoint releases nothing");
+    marked.revisions.push(crate::revision::Revision { name: "Z".into(), ..Default::default() });
+    assert!(Rights::of_role(ProjectRole::Editor).refused(&before, &marked).is_some(), "a revision needs the right to release");
+    assert!(Rights::of_role(ProjectRole::Manager).refused(&before, &marked).is_none());
     assert_eq!(crate::error_kind::kind_of(&refusal(FunctionRight::Export.title())), crate::error_kind::ErrorKind::Refused);
 }

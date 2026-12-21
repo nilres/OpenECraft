@@ -475,8 +475,8 @@ wortlos verloren geht. Ein Plugin in Rust sagt es mit `.without_project()` nach 
 (`Plugins::set_rights`, ein geteiltes Projekt: vom Projektserver gegeben): ein fehlendes Recht, oder ein Schritt, der
 eine Seite ohne `edit_pages` oder Projektdaten ohne `edit_project` ändert, wird mit der Fehlerart `refused` abgelehnt,
 und das Projekt bleibt, wie es war, im Editor, in der Kommandozeile und in MCP gleich. Lesen braucht kein Recht je
-Funktion, außer `export`. Prüfvermerke und Prüfergebnisse brauchen `review` oder ein Recht zum Bearbeiten, und das
-Beginnen der nächsten Revision (`start_revision`) braucht `release`.
+Funktion, außer `export`. Prüfvermerke und Prüfergebnisse brauchen `review` oder ein Recht zum Bearbeiten, und eine
+Revision zu beginnen, freizugeben oder zu entfernen (auch mit `start_revision`) braucht `release`.
 
 `graphics` eines Befehls, einer Prüfung, eines Berichts, eines Exports oder eines Prompts von `describe` ist `false`
 für einen, der keine Zeichnung liest (`document`, `shapes`, `dimensions`, `images` und `ref_drawings` einer Seite):

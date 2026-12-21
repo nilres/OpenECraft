@@ -474,7 +474,8 @@ proyecto abierto (`Plugins::set_rights`, un proyecto compartido: dados por el se
 falta, o un paso que cambia una página sin `edit_pages` o datos del proyecto sin `edit_project`, se rechaza con el
 tipo de error `refused` y el proyecto queda como estaba, en el editor, en la línea de comandos y en MCP por igual.
 Leer no necesita ningún derecho por función, salvo `export`. Los registros de revisión y los resultados de inspección
-necesitan `review` o un derecho de edición, y empezar la siguiente revisión (`start_revision`) necesita `release`.
+necesitan `review` o un derecho de edición, y empezar, liberar o
+eliminar una revisión (también con `start_revision`) necesita `release`.
 
 `graphics` de un comando, una comprobación, un informe, una exportación o un prompt de `describe` es `false` para uno
 que no lee ningún dibujo (`document`, `shapes`, `dimensions`, `images` y `ref_drawings` de una página): sus
