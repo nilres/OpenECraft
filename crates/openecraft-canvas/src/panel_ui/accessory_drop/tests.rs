@@ -32,7 +32,7 @@ fn a_distribution_panel_dragged_over_the_cabinet_drops_into_a_free_field() {
 #[test]
 fn a_variant_dragged_over_the_cabinet_fits_like_its_base_and_brings_it() {
     // The cabinet lists the base among its accessories; the variant names the cabinet itself.
-    let db = PartsDb { parts: vec![Part { number: "X.FV17".into(), variant_of: FV17.into(), fits: vec![CABINET.into()], ..Default::default() }] };
+    let db = PartsDb::new(vec![Part { number: "X.FV17".into(), variant_of: FV17.into(), fits: vec![CABINET.into()], ..Default::default() }]);
     let (prj, _) = drag_into_cabinet(&db, "X.FV17");
     let var = prj.parts.iter().find(|p| p.number == "X.FV17").expect("into the project's parts");
     assert!(var.description.is_empty(), "as it is stored");
