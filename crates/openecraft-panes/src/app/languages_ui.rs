@@ -20,12 +20,24 @@ pub struct LanguagesUi {
     pub filter: String,
     /// Show only lines without a translation into this language.
     pub untranslated: Option<String>,
-    /// The machine translation being worked out beside the window: the target language and the translations by line.
-    pub machine: Option<(String, MachineJob)>,
+    /// The machine translation being worked out beside the window.
+    pub machine: Option<Machine>,
+    /// A machine translation the command `machine_translate` asked for (Plugin commands): the target language and the
+    /// name of the translator (empty: the first one). The pane starts it when it is drawn next.
+    pub asked: Option<(String, String)>,
 }
 
 /// A translator working beside the window: the translations by line.
 pub type MachineJob = Job<Result<BTreeMap<String, String>, String>>;
+
+/// A machine translation being worked out beside the window.
+pub struct Machine {
+    /// The target language.
+    pub lang: String,
+    /// The source language the lines were sent in.
+    pub source: String,
+    pub job: MachineJob,
+}
 
 /// What the pane asks of the app after drawing.
 #[derive(Default, Debug, PartialEq)]
@@ -90,7 +102,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
                     let text = if *n > 0 { tr_fmt!("{} ({} open)", language_name(l), n) } else { language_name(l) };
                     ui.label(RichText::new(text).strong());
                     if let Some(t) = translator {
-                        if st.machine.as_ref().is_some_and(|(m, _)| m == l) {
+                        if st.machine.as_ref().is_some_and(|m| m.lang == *l) {
                             ui.spinner();
                         } else {
                             let hint = tr_fmt!("Sends the {} lines without a translation to {}; what it answers is marked as machine-made", n, openecraft_api::params::text(&t.title));
@@ -191,12 +203,19 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: 
     if let Err(error) = open_languages(session, langs) {
         out.errors.push(error);
     }
-    if let (Some(lang), Some(t)) = (machine, translator) {
+    let mut start = machine.zip(translator);
+    if let Some((lang, name)) = st.asked.take() {
+        match asked_translator(session, st, translators, &lang, &name) {
+            Ok(asked) => start = Some(asked),
+            Err(error) => out.errors.push(error),
+        }
+    }
+    if let Some((lang, t)) = start {
         st.machine = Some(start_machine(session, t, lang, ui.ctx()));
     }
-    if let Some(done) = st.machine.as_ref().and_then(|(_, job)| job.take()) {
-        let (lang, _) = st.machine.take().expect("a job was running");
-        match done.and_then(|made| made).and_then(|made| machine_fill(session, &lang, &made)) {
+    if let Some(done) = st.machine.as_ref().and_then(|m| m.job.take()) {
+        let m = st.machine.take().expect("a job was running");
+        match done.and_then(|made| made).and_then(|made| machine_fill(session, &m.lang, &m.source, &made)) {
             Ok(notice) => out.notice = Some(notice),
             Err(error) => out.errors.push(error),
         }
@@ -226,20 +245,39 @@ pub fn open_languages(session: &mut Session, after: openecraft_core::translation
 
 /// Starts `t` on the lines without a translation into `lang`. Only the lines leave the computer, beside the window:
 /// a service may take its time.
-fn start_machine(session: &Session, t: &Translator, lang: String, ctx: &egui::Context) -> (String, MachineJob) {
+fn start_machine(session: &Session, t: &Translator, lang: String, ctx: &egui::Context) -> Machine {
     let (lines, source, t, target) = (translation::missing(&session.prj, &lang), session.prj.languages.source.clone(), t.clone(), lang.clone());
-    (lang, Job::start(tr("Machine translation").to_string(), ctx, move || t.translate(&lines, &source, &target)))
+    let asked_in = source.clone();
+    Machine { lang, source: asked_in, job: Job::start(tr("Machine translation").to_string(), ctx, move || t.translate(&lines, &source, &target)) }
 }
 
-/// Fills the translations a machine `made` into `lang` as one undo step (`fill_translations`), marked as machine-made;
-/// gives the message. A language that is no longer a target is refused with the reason and changes nothing.
-pub fn machine_fill(session: &mut Session, lang: &str, made: &BTreeMap<String, String>) -> Result<String, String> {
+/// The target language and the translator a request of the command `machine_translate` names (empty: the first one),
+/// checked like the command checks them; the pane translates only into a target language, one job at a time.
+fn asked_translator<'a>(session: &Session, st: &LanguagesUi, translators: &'a [Translator], lang: &str, name: &str) -> Result<(String, &'a Translator), String> {
+    let t = openecraft_api::builtin::languages::translator(translators, Some(name))?;
+    let lang = normalize_code(lang).filter(|l| session.prj.languages.targets.contains(l)).ok_or_else(|| tr_fmt!("{} is not a target language of the project", lang))?;
+    if st.machine.is_some() {
+        return Err(tr("A machine translation is already running").to_string());
+    }
+    Ok((lang, t))
+}
+
+/// Fills the translations a machine `made` from `source` into `lang` as one undo step (`fill_translations`), marked as
+/// machine-made, for the lines that are still without one; gives the message. Another source language or a language
+/// that is no longer a target (the project changed or another one was opened meanwhile) is refused with the reason
+/// and changes nothing.
+pub fn machine_fill(session: &mut Session, lang: &str, source: &str, made: &BTreeMap<String, String>) -> Result<String, String> {
     let mut n = 0;
     edit_copy(session, "fill_translations", |prj| {
+        if prj.languages.source != source {
+            return Err(tr("The source language changed meanwhile").to_string());
+        }
         if !prj.languages.targets.iter().any(|t| t == lang) {
             return Err(tr("The target languages changed meanwhile").to_string());
         }
-        n = translation::fill(prj, lang, made).0;
+        let open: std::collections::BTreeSet<String> = translation::missing(prj, lang).into_iter().collect();
+        let made: BTreeMap<String, String> = made.iter().filter(|(line, _)| open.contains(*line)).map(|(l, t)| (l.clone(), t.clone())).collect();
+        n = translation::fill(prj, lang, &made).0;
         Ok(())
     })?;
     Ok(tr_fmt!("{} machine translations into {} to review", n, language_name(lang)))

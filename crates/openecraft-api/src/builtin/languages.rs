@@ -11,6 +11,9 @@ use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::sync::{Arc, RwLock};
 
+/// The command that sends the open lines to a translator: a front end with a window runs it beside the window.
+pub const MACHINE_TRANSLATE: &str = "machine_translate";
+
 /// The translators of the enabled plugins of a host, kept current by `Plugins`.
 pub type Translators = Arc<RwLock<Vec<Translator>>>;
 
@@ -33,7 +36,7 @@ impl Plugin for Languages {
         add_ctx_commands(reg, CTX_COMMANDS)?;
         let t = self.translators.clone();
         reg.command_ctx(
-            "machine_translate",
+            MACHINE_TRANSLATE,
             tr_const!("Sends the lines of the project texts without a translation into a language to a translator of a plugin and fills its answers, marked as machine-made"),
             vec![
                 param("language", Kind::Str, tr_const!("Target language code")),
