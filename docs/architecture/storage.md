@@ -260,6 +260,14 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   first save or commit of a folder of layout 19 moves them out of its index; the mark of the index stays
   `"library": 2`. Older builds refuse a folder of layout 20 by its layout and an archive of it by the archive
   version 15.
+- Eighth slice (folder layout 22): the numbering schemes of the revision index (`revision_marking.index_schemes`,
+  roadmap F19.4: separators and one counter, numeric or through the characters given) are the kind
+  `revision_index_scheme`, keyed by their name, taken out of the revision marking of the index
+  (`revision_marking/index_schemes`), as the revision styles are. The index keeps the scheme the project uses by its
+  library ID (`revision_marking.index_scheme`); none, or an ID no scheme has, is the built-in counting. No earlier
+  version knew them: the first save or commit of a folder of layout 21 only raises its layout, and the mark of the
+  index stays `"library": 2`. Older builds refuse a folder of layout 22 by its layout and an archive of it by the
+  archive version 16.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -667,7 +675,13 @@ engine gives them so that every format behaves alike.
 **Foreign keys.** Records of the kind `foreign_keys` hold (object ID, system, foreign ID), unique on (system, foreign ID).
 A system is a name such as a PLC exchange format, an automation markup language, a spreadsheet round trip or a
 customer's ERP. A foreign key is data of the project: it is set by an operation, so it is logged, undone and shared,
-and an object can have one per system.
+and an object can have one per system. The keys of each system are a file of their own since split layout 8 and folder layout 23
+(`data/foreign_keys/<x>/<system>~<hash>.json`, one entry per foreign ID; the index of layout 7 and before held them all),
+so a re-import that changes the keys of one system rewrites only its file, and two branches that record different
+keys of a system merge key by key. In memory the keys of a system are shared between copies of the project until one
+of them changes them, with an index by object beside the map by foreign ID, built the first time an object is looked
+up: an import or an export of 100,000 rows finds each key without a search through the system (part of the speed
+benchmark).
 
 **Import.** An importer reads a file and produces **proposed operations**, never writes:
 

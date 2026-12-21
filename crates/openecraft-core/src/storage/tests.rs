@@ -379,6 +379,13 @@ fn the_rules_belong_to_the_layout() {
              languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole property_db:Whole \
              property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
         ),
+        // The foreign keys of each system in a file of their own.
+        (
+            8,
+            "baselines:List(\"name\") cables:Group clients:Numbered(\"number\") configuration:Whole devices:Map electrical:Whole field:Whole foreign_keys:Map forms:Whole harnesses:Group \
+             import_sources:Map languages:Whole layout:Whole mounting_marks:Whole next_id:Whole page_templates:Whole parts:Part pct_loops:Whole plc:Whole plc_cards:Map plugs:Map preplanning:Whole \
+             property_db:Whole property_rows:Group report_blocks:Whole review:Whole revisions:Whole strips:Map structures:Whole symbols:List(\"key\") wiring_marks:Whole",
+        ),
     ];
     let (layout, expected) = layouts.last().unwrap();
     assert_eq!(*layout, LAYOUT, "the rules of layout {LAYOUT} are not listed");
@@ -1129,19 +1136,53 @@ fn a_client_file_with_conflict_markers_names_the_clash_command() {
     assert!(err.contains(&client) && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
 }
 
+/// The foreign keys of each system are a file of their own (layout 8), not part of the index; an
+/// index of layout 7 that holds them is read as before, also beside the files of a merge.
 #[test]
-fn foreign_keys_are_kept_in_the_index() {
-    assert!(!text(&split(&demo_project()).unwrap(), INDEX).contains("foreign_keys"), "nothing is written without keys");
+fn foreign_keys_are_a_file_per_system() {
+    assert!(!split(&demo_project()).unwrap().keys().any(|name| name.contains("foreign_keys")), "nothing is written without keys");
     let mut prj = demo_project();
     let page = prj.pages[0].id;
     prj.foreign_keys.put("eplan", "P1", Some(page));
+    prj.foreign_keys.put("eplan", "P2", Some(prj.pages[1].id));
     prj.foreign_keys.put("erp", "4711", Some(page));
     let files = split(&prj).unwrap();
-    assert!(text(&files, INDEX).contains("\"foreign_keys\""));
+    assert!(!text(&files, INDEX).contains("foreign_keys"));
+    let (eplan, erp) = (record_path("data/foreign_keys", &file_stem("eplan"), true), record_path("data/foreign_keys", &file_stem("erp"), true));
+    assert_eq!(files.keys().filter(|name| name.starts_with("data/foreign_keys/")).collect::<Vec<_>>(), [&eplan, &erp].into_iter().collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>());
+    assert!(text(&files, &eplan).contains("\"P2\"") && !text(&files, &eplan).contains("4711"));
     let (back, _) = join(&files).unwrap();
     assert_eq!(back.foreign_keys, prj.foreign_keys);
+    // A key whose object is gone is no finding of the files.
+    let mut gone = prj.clone();
+    gone.foreign_keys.put("erp", "gone", Some(999_999));
+    let gone = split(&gone).unwrap();
+    let findings = file_check::check(&gone, || Some(join(&gone).map(|(p, _)| p)));
+    assert!(findings.is_empty(), "{findings:?}");
+    // A key of another system leaves the file of the first as it is.
+    let mut edited = prj.clone();
+    edited.foreign_keys.put("erp", "4712", Some(prj.pages[1].id));
+    let again = split(&edited).unwrap();
+    assert_eq!(again[&eplan], files[&eplan]);
+    assert_ne!(again[&erp], files[&erp]);
+    assert_eq!(again[INDEX], files[INDEX], "the index does not change with a key");
+    // Written by layout 7: the keys in the index.
+    let mut old = files.clone();
+    old.retain(|name, _| !name.starts_with("data/foreign_keys/"));
+    let mut index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
+    index["layout"] = 7.into();
+    index["project"]["foreign_keys"] = serde_json::to_value(&prj.foreign_keys).unwrap();
+    old.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    assert_eq!(join(&old).unwrap().0.foreign_keys, prj.foreign_keys);
+    assert!(!only_reformed(Some(&old[INDEX]), INDEX) && only_reformed(Some(&files[INDEX]), INDEX));
+    // A merge with a side of layout 7: the keys of its index and the files both count, the files first.
+    let mut both = files.clone();
+    index["project"]["foreign_keys"] = serde_json::json!({ "eplan": { "P1": 1, "P9": 9 }, "plm": { "x": 3 } });
+    both.insert(INDEX.into(), serde_json::to_vec(&index).unwrap());
+    let joined = join(&both).unwrap().0.foreign_keys;
+    assert_eq!((joined.object("eplan", "P1"), joined.object("eplan", "P2"), joined.object("eplan", "P9")), (Some(page), Some(prj.pages[1].id), Some(9)));
+    assert_eq!((joined.object("plm", "x"), joined.object("erp", "4711")), (Some(3), Some(page)));
 }
-
 
 /// The property values of an object are one JSON object keyed by property id, in its record of a
 /// group file by its id (layout 7); the index keeps none. An index of layout 6 that holds the rows

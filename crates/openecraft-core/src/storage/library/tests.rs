@@ -94,6 +94,7 @@ fn with_every_kind() -> Project {
     with_view_definitions(&mut prj);
     with_revision_styles(&mut prj);
     with_interchange(&mut prj);
+    with_index_schemes(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -174,6 +175,14 @@ fn with_interchange(prj: &mut Project) {
     prj.integration.import_schemes.push(ImportScheme { name: "ERP".into(), system: "erp".into(), key: column("Tag"), id: column("No"), ..ImportScheme::default() });
     prj.integration.import_schemes.push(ImportScheme { name: "PLM".into(), key: column("BMK"), ..ImportScheme::default() });
     prj.integration.export_profiles.push(ExportProfile { name: "Device list for ERP".into(), exporter: "device_list".into(), options: [("system".to_string(), "erp".to_string())].into(), ..ExportProfile::default() });
+}
+
+/// Gives `prj` two numbering schemes of the revision index, the kind of folder layout 22 (roadmap F19.4).
+fn with_index_schemes(prj: &mut Project) {
+    use crate::model::revision_index::{Element, IndexScheme};
+    let counter = |characters: &str, width| Element::Counter { characters: characters.into(), width, filler: String::new() };
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements: vec![counter("AKS", 0)], ..IndexScheme::default() });
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "Numbers".into(), elements: vec![Element::Separator { text: "Rev. ".into() }, counter("", 2)], ..IndexScheme::default() });
 }
 
 /// `with_every_kind` choosing its revision style "Red wires" by its ID.
@@ -865,6 +874,35 @@ fn a_view_definition_is_a_file_of_its_own_that_leaves_the_forms() {
 }
 
 #[test]
+fn a_numbering_scheme_of_the_revision_index_is_a_file_of_its_own_that_leaves_the_index_which_names_the_one_used_by_id() {
+    let mut prj = with_every_kind();
+    let id = prj.library_id("revision_index_scheme", "Numbers");
+    assert!(crate::uuid::is_v7(&id), "{id}");
+    prj.choose_revision_index_scheme(&id).unwrap();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("AKS", "\"AKS\""), ("Numbers", "\"Rev. \"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("revision_index_scheme", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str()), ("revision_index_scheme", key));
+        assert_eq!(envelope.id, prj.library_id("revision_index_scheme", key));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/revision_index_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["AKS", "Numbers"].map(storage::file_stem));
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    let marking = &index["project"]["revision_marking"];
+    assert_eq!(marking["index_scheme"], id.as_str(), "the project names its scheme in the index by its ID");
+    assert!(marking.get("index_schemes").is_none(), "{marking}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.revision_marking, prj.revision_marking);
+    assert_eq!(read.library_ids["revision_index_scheme"], prj.library_ids["revision_index_scheme"]);
+    assert_eq!(read.revision_index_scheme().unwrap().name, "Numbers");
+    assert_eq!(crate::revision::next_name(&read), "Rev. 01");
+}
+
+#[test]
 fn a_revision_style_is_a_file_of_its_own_that_leaves_the_index_which_names_the_one_used_by_id() {
     let prj = chosen_style();
     let id = prj.library_id("revision_style", "Red wires");
@@ -930,13 +968,15 @@ fn the_files_of_layout_19_hold_the_import_schemes_and_export_profiles_in_the_int
     let integration = integration_of(&old);
     assert_eq!(integration["import_schemes"].as_array().map(Vec::len), Some(2));
     assert_eq!(integration["export_profiles"].as_array().map(Vec::len), Some(1));
-    // Read back: the project as it was, without IDs of its own for the schemes and profiles.
+    // Read back: the project as it was, without IDs of its own for the schemes and profiles (nor for
+    // the numbering schemes of the revision index, files from layout 22).
     let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     restore(&mut back, &library_of(&old)).unwrap();
     let read = storage::join(&back).unwrap().0;
     let mut without = prj.clone();
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
+    without.library_ids.remove("revision_index_scheme");
     assert!(read == without);
     // The next save moves them into files of their own, with the IDs derived from their names.
     let mut new = storage::split(&read).unwrap();
@@ -1055,6 +1095,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("revision_style");
     without.library_ids.remove("import_scheme");
     without.library_ids.remove("export_profile");
+    without.library_ids.remove("revision_index_scheme");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();

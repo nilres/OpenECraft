@@ -1423,3 +1423,24 @@ fn values_given_to_one_object_on_both_sides_merge_by_property() {
     let theirs = r#"{"0.17": {"id": 17, "values": {"0.5": {"bool": false}}}}"#;
     assert_eq!(merged("data/property_rows/0.0-255.json", "", ours, theirs).1.len(), 1);
 }
+
+/// Two branches that record different keys of one system merge without a conflict in the file of
+/// the system (layout 8); the same key given to two objects is a conflict that keeps ours.
+#[test]
+fn foreign_keys_of_one_system_merge_key_by_key() {
+    let mut base = demo_project();
+    let (a, b) = (base.pages[0].id, base.pages[1].id);
+    base.foreign_keys.put("eplan", "P0", Some(a));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.foreign_keys.put("eplan", "P1", Some(a));
+    theirs.foreign_keys.put("eplan", "P2", Some(b));
+    theirs.foreign_keys.put("erp", "4711", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    assert_eq!((out.foreign_keys.object("eplan", "P0"), out.foreign_keys.object("eplan", "P1"), out.foreign_keys.object("eplan", "P2")), (Some(a), Some(a), Some(b)));
+    assert_eq!(out.foreign_keys.foreign("erp", b), Some("4711"));
+    theirs.foreign_keys.put("eplan", "P1", Some(b));
+    let (out, conflicts) = merge_projects(&base, &ours, &theirs);
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert_eq!(out.foreign_keys.object("eplan", "P1"), Some(a));
+}

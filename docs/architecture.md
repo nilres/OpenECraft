@@ -299,10 +299,10 @@ Layers, bottom up (a module may use its own layer and the layers below):
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
    for parts, symbols, title blocks, plot frames, report schemes, macros, property arrangements, function and
    property definitions, global replacement tables, page templates, layers, the forms of the report kinds (keyed
-   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes and export profiles, each
-   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 20, the files of `storage::canonical`, with or without library
+   by their report), rule sets, the plot style table and the dictionary (one item each, keyed `project`), labeling schemes, page types, report definitions, check schemes, view definitions, revision styles, import schemes, export profiles and numbering schemes of the revision index, each
+   with its hidden UUIDv7 (`Project::library_ids`), `FOLDER_LAYOUT` 22, the files of `storage::canonical`, with or without library
    files; it saves every committed change, only the files that changed, and packs the
-   folder as an `.oecz` archive of version 12, versions 1 to 11 still read; the files of
+   folder as an `.oecz` archive of version 16, versions 1 to 15 still read; the files of
    a commit take their places as one step of the save journal `store/fold`
    (`.save/fold.json`, flushed before the renames, finished by the next open; a full save
    is not journaled across files yet, unlike the split project's `.oecp-save`);
@@ -618,7 +618,7 @@ analysis refreshed from the cache, a page drawn to the `Draw` trait (counting ba
 all built-in checks and the device view of roadmap 2.41 on the same project with structure in its tags
 (`sample::structured_bench_project`): opened (index, rows and tree), after the edit of one symbol
 (`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a
-keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Each result has a *target*, the budget above, which is only reported,
+keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Apart from the benchmark project it imports a device list of 100,000 rows again by the foreign keys of its system, as `import_into` applies it, and writes the list with those keys (3.22 follow-ups PR 4: each key found by the index by object of `ForeignKeys`). Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
 targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
 machines; they are lowered towards the targets as the architecture lands, and a limit never

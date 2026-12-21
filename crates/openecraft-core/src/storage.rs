@@ -79,7 +79,9 @@ pub const INDEX: &str = "project.oecp";
 /// 7: the property values of an object as one JSON object keyed by property id, in a record
 /// per object in group files by its id (`data/property_rows/0.256-511.json`, [`ROWS`]); the
 /// property rows of the index of layout 6 and before are read as before.
-pub const LAYOUT: u32 = 7;
+/// 8: the foreign keys of each system in a file of their own, `data/foreign_keys/<x>/<system>~<hash>.json`
+/// ([`Rule::Map`]); those in the index of layout 7 and before are read as before.
+pub const LAYOUT: u32 = 8;
 /// The layout that put the graphics of a page in a file of its own.
 const GRAPHICS_LAYOUT: u32 = 4;
 /// The layout that put records in group files by id.
@@ -95,6 +97,10 @@ const ROWS: &str = "property_rows";
 /// The rows that are no value of an object as [`ROWS`] writes it (a record of a newer version,
 /// an object id `client.counter` does not hold): in the index as they were read.
 const ROWS_REST: &str = "property_rows_rest";
+/// The layout that put the foreign keys of each system in a file of their own.
+const KEYS_LAYOUT: u32 = 8;
+/// The field of the foreign keys (`Project::foreign_keys`).
+const KEYS: &str = "foreign_keys";
 /// Records of a kind per group file: an aligned range of the counter of their ids.
 pub const GROUP: u64 = 16;
 /// Records of the property values ([`ROWS`]) per group file: they are small, and a file read or
@@ -156,6 +162,7 @@ const RULES: &[(&str, Rule)] = &[
     ("devices", Rule::Map),
     ("electrical", Rule::Whole),
     ("field", Rule::Whole),
+    (KEYS, Rule::Map),
     ("forms", Rule::Whole),
     ("harnesses", Rule::Group),
     ("import_sources", Rule::Map),
@@ -195,7 +202,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
         }};
     }
     same!(
-        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
+        baselines, cables, clients, configuration, devices, electrical, field, foreign_keys, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
         preplanning, property_db, property_rows, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
@@ -330,14 +337,16 @@ pub(crate) fn form_only(index: Option<&[u8]>, structures: Option<&[u8]>, base: &
 /// file as a page and a group file as one record. Not the index and the part files of a layout
 /// before 6: the builds of such an index look for a part by the stem of an older name. Not the
 /// index and the files of the property values of a layout before 7: the builds of such an index
-/// read the rows from it alone.
+/// read the rows from it alone. Not the index of a layout before 8: the builds of such an index
+/// read the foreign keys from it alone.
 pub(crate) fn only_reformed(index: Option<&[u8]>, name: &str) -> bool {
     let layout = head(index).map_or(0, |(layout, _)| layout);
     let pages = layout >= GRAPHICS_LAYOUT || !name.starts_with("pages/");
     let grouped = layout >= GROUP_LAYOUT || !(name == INDEX || group_kind(name).is_some());
     let parts = layout >= PART_LAYOUT || !(name == INDEX || name.starts_with(PARTS_FOLDER));
     let rows = layout >= ROWS_LAYOUT || !(name == INDEX || group_kind(name) == Some(ROWS));
-    pages && grouped && parts && rows
+    let keys = layout >= KEYS_LAYOUT || name != INDEX;
+    pages && grouped && parts && rows && keys
 }
 
 /// The kind of a file in the folder of a grouped kind (`data/cables/…`).
@@ -976,7 +985,13 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
                 Rule::Whole => None,
             }
         };
-        if let Some(value) = value {
+        if let Some(mut value) = value {
+            // A merge with a side of layout 7 or before brings keys in the index too: both count, the files first.
+            if *field == KEYS {
+                if let Some(index) = project.get(KEYS) {
+                    value = merged_keys(index, &value)?;
+                }
+            }
             project.insert((*field).into(), value);
         }
     }
@@ -991,6 +1006,18 @@ fn join_data(files: &Files, project: &mut Fields) -> Result<(), String> {
         project.insert(ROWS.into(), raw(&rows));
     }
     Ok(())
+}
+
+/// The foreign keys of the index of layout 7 and before `index` and those of the files `files` in one
+/// table, the key of the files where both name one.
+fn merged_keys(index: &RawValue, files: &RawValue) -> Result<Raw, String> {
+    type Table = BTreeMap<String, BTreeMap<String, Raw>>;
+    let mut keys: Table = serde_json::from_str(index.get()).map_err(|e| tr_fmt!("Not a valid project file: {}", format!("{INDEX}: {e}")))?;
+    let theirs: Table = serde_json::from_str(files.get()).map_err(|e| tr_fmt!("Not a valid project file: {}", format!("data/{KEYS}: {e}")))?;
+    for (system, by_foreign) in theirs {
+        keys.entry(system).or_default().extend(by_foreign);
+    }
+    Ok(raw(&keys))
 }
 
 /// The records of the property rows `rows` (as `PropRows` writes them) as a record per object
@@ -1130,7 +1157,7 @@ pub fn take_over(prj: &Project, from: &Project, names: &BTreeSet<String>) -> Pro
         };
     }
     fields!(
-        baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
+        baselines, cables, clients, configuration, devices, electrical, field, foreign_keys, forms, harnesses, import_sources, languages, layout, mounting_marks, page_templates, parts, pct_loops, plc, plc_cards, plugs,
         preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     );
     // The pages in the order of the side the index is from; each page from the side

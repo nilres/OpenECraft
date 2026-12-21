@@ -61,6 +61,7 @@ pub mod review;
 pub mod inspection;
 pub mod revision;
 pub mod revision_style;
+pub mod revision_index;
 pub mod released;
 pub mod protection;
 pub mod compare;
