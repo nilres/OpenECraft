@@ -514,7 +514,7 @@ a split without any files, such as `storage::split` of a new archive, decides by
 driver merges a group file record by record, and a group file new on both branches holds the records both added;
 the same ID added on both is a conflict. A group file whose last record goes stays as `{}` while its kind has
 records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left. The property values of the objects are in group files of their own
-since split layout 7 and folder layout 20 (`data/property_rows/0.256-511.json`, 256 objects a file, [#1211](https://github.com/nilres/OpenECraft/issues/1211)):
+since split layout 7 and folder layout 21 (`data/property_rows/0.256-511.json`, 256 objects a file, [#1211](https://github.com/nilres/OpenECraft/issues/1211)):
 a record per object, `{"id": 17, "values": {"0.12": …, "3.65536[2]": …}}`, its values one JSON object keyed by
 property ID (an index in brackets), without an order file; the index keeps only rows this version cannot place
 (`property_rows_rest`). An edit of a value rewrites the group file of its object, not the index.
