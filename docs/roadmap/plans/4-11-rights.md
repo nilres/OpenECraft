@@ -53,7 +53,7 @@ An operation without the right is refused in the editor, the command line and MC
 4. **Who gives the rights.** `Plugins` holds a `Rights` (`Access<ProjectRight>` and `Access<FunctionRight>` for the
    open project); the default allows everything, so a project opened from a file behaves as today.
    - Editor: from the project server for a shared project (`Remote`; older servers: by role, as `Remote::may`).
-   - Command line and MCP: from the project server when they open a shared project; `--role <name>` narrows it
+   - Command line and MCP: from the project server when they open a shared project; `--as-role <name>` narrows it
      further (an agent run as `viewer`), never widens it.
    - Rights of a project on a file share (without a server) come with 5.5 / F20.x; this item does not invent a file.
 5. **The front ends only show.** The editor disables commands whose right is missing (`cmd_enabled` asks
@@ -75,17 +75,17 @@ An operation without the right is refused in the editor, the command line and MC
 ### PR 2: Front ends (M)
 
 - Editor: rights from `Remote`, `Session::commit` checks direct edits, commands disabled with the reason.
-- Command line and MCP: rights of a shared project, `--role`; the MCP answer carries the error kind `refused`.
+- Command line and MCP: rights of a shared project, `--as-role`; the MCP answer carries the error kind `refused`.
 - Tests: the same refusal through the editor's `Session`, the command line and the MCP server.
 - Texts in four languages, `docs/access-control.md` and its translations, changelog fragment.
 
-### PR 3: External plugins (S)
+### PR 3: External plugins (S), done in PR 1
 
 - `right` in the manifest of an external plugin, read by `external.rs`; `docs/plugins.md` and its translations.
 
 ## Order and parallelism
 
-PR 1, then PR 2 and PR 3 in parallel. F04.11 (change protection), F20.3, F20.5, F20.15 and F24.5 can start after
+PR 1 (with PR 3), then PR 2. F04.11 (change protection), F20.3, F20.5, F20.15 and F24.5 can start after
 PR 1.
 
 ## Risks
@@ -94,7 +94,8 @@ PR 1.
   already forbids writes outside an engine step; PR 2 adds a test that every edit path commits.
 - **Too fine rights annoy.** Five function rights only; more come when an item asks for one (F01.10, F28.11).
 
-## Open questions for the maintainer
+## Answered questions
 
 1. Are the five function rights of decision 3 the right cut, or should each built-in plugin be a right of its own?
-2. Should a project on a file share get rights before 5.5 (a rights file in the project folder)? This plan says no.
+   *Answered: the five are the first cut.*
+2. Should a project on a file share get rights before 5.5 (a rights file in the project folder)? *Answered: no.*
