@@ -359,23 +359,33 @@ pub struct CodeRow {
     pub code: Option<String>,
 }
 
-/// The classes of the project with the letters of their symbols and their codes.
-pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
-    // The drawings of a key in the shipped standards share its letter, so the letters of a
-    // class do not depend on the project's standards.
-    static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
-    let letters = LETTERS.get_or_init(|| {
-        let mut letters: BTreeMap<&'static str, Vec<&str>> = BTreeMap::new();
-        for d in crate::symbols::library() {
-            if let Some(class) = class_of_symbol(d) {
-                let v = letters.entry(class).or_default();
-                if !v.contains(&d.letter) {
-                    v.push(d.letter);
-                }
+/// The letters of the symbols `defs` by their class, separated by `|`.
+fn letters_of_classes<'a>(defs: impl Iterator<Item = &'a SymbolDef>) -> BTreeMap<&'static str, String> {
+    let mut letters: BTreeMap<&'static str, Vec<&'static str>> = BTreeMap::new();
+    for d in defs {
+        if let Some(class) = class_of_symbol(d) {
+            let v = letters.entry(class).or_default();
+            if !v.contains(&d.letter) {
+                v.push(d.letter);
             }
         }
-        letters.into_iter().map(|(class, v)| (class, v.join("|"))).collect()
-    });
+    }
+    letters.into_iter().map(|(class, v)| (class, v.join("|"))).collect()
+}
+
+/// The classes of the project with the letters of their symbols and their codes.
+pub fn code_rows(prj: &Project) -> Vec<CodeRow> {
+    // Without a list of standards the letters are those of the first drawings, read once; with
+    // one, those of the drawings the project's standards give.
+    static LETTERS: std::sync::OnceLock<BTreeMap<&'static str, String>> = std::sync::OnceLock::new();
+    let own;
+    let letters = if crate::symlib::SymbolStandards::is_default(&prj.standards) {
+        LETTERS.get_or_init(|| letters_of_classes(crate::symbols::library().iter()))
+    } else {
+        let drawn: Vec<_> = crate::symbols::library().iter().filter_map(|d| prj.symbol(d.key)).collect();
+        own = letters_of_classes(drawn.iter().map(|d| &**d));
+        &own
+    };
     let s = scheme(prj);
     classes(prj)
         .into_iter()

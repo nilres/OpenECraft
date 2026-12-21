@@ -70,6 +70,14 @@ fn every_class_a_shipped_symbol_names_is_a_class_of_the_schemes() {
     let letters = |class: &str| rows.iter().find(|r| r.class == class).map(|r| r.symbols.clone()).unwrap();
     assert_eq!((letters("relay"), letters("signal_lamp"), letters("terminal")), ("K".to_string(), "P".to_string(), "X".to_string()));
     assert_eq!(class_of_symbol(sym("nfpa_coil").unwrap()), Some("relay"), "an NFPA alias has the class of its drawing");
+    // With NFPA first, the letters of its drawings: its valve is an M, its 1-pole breaker a Q.
+    let mut nfpa = Project::default();
+    nfpa.standards.order = vec!["nfpa".into()];
+    let rows = code_rows(&nfpa);
+    let letters = |class: &str| rows.iter().find(|r| r.class == class).map(|r| r.symbols.clone()).unwrap();
+    assert_eq!(letters("valve"), "M");
+    assert!(letters("miniature_circuit_breaker").split('|').any(|l| l == "Q"), "{}", letters("miniature_circuit_breaker"));
+    assert_eq!(code_rows(&Project::default()).iter().find(|r| r.class == "valve").unwrap().symbols, "QM");
 }
 
 #[test]
