@@ -31,7 +31,9 @@ fn temp_dir(name: &str) -> PathBuf {
 #[test]
 fn the_four_scopes_hold_only_what_they_take() {
     let prj = project();
-    assert_eq!(copy(&prj, Scope::Full), prj);
+    let mut full = copy(&prj, Scope::Full);
+    full.info.id.clone_from(&prj.info.id);
+    assert_eq!(full, prj, "all but the ID");
 
     let without = copy(&prj, Scope::WithoutReports);
     assert!(!kinds(&without).iter().any(|k| matches!(k, PageKind::Report(_))));
@@ -49,7 +51,7 @@ fn the_four_scopes_hold_only_what_they_take() {
     assert_eq!(header.pages.len(), 1, "every project has a page");
     assert!(header.pages[0].symbols.is_empty() && header.pages[0].wires.is_empty());
     assert!(header.devices.is_empty() && header.cables.is_empty() && header.sections.is_empty() && header.layout == Default::default());
-    assert_eq!(header.info, prj.info);
+    assert_eq!(crate::model::ProjectInfo { id: prj.info.id.clone(), ..header.info.clone() }, prj.info, "all but the ID");
     assert_eq!((&header.forms, &header.potentials, &header.structures, &header.parts), (&prj.forms, &prj.potentials, &prj.structures, &prj.parts));
     assert!(!prj.devices.is_empty() && !prj.cables.is_empty());
 }
@@ -280,4 +282,21 @@ fn a_copy_keeps_no_link_of_the_original_to_pdm_or_erp() {
         assert!(c.project.is_default() && c.page_links.is_empty() && c.documents.is_empty() && c.baseline.is_empty() && c.log.is_empty(), "{scope:?}");
         assert_eq!(c.items, prj.integration.items, "{scope:?}: the links of the parts are master data");
     }
+}
+
+#[test]
+fn a_copy_is_a_project_of_its_own_with_other_guids() {
+    let mut prj = project();
+    prj.renew_id();
+    for scope in [Scope::Full, Scope::WithoutReports, Scope::HeaderOnly, Scope::InteractivePages] {
+        let copy = copy(&prj, scope);
+        assert!(!copy.info.id.is_empty() && copy.info.id != prj.info.id, "{scope:?}");
+        assert_ne!(copy.guid(5), prj.guid(5));
+    }
+    // Written as a folder, the copy keeps its ID: one for the folder and its GUIDs.
+    let dir = temp_dir("own-id");
+    let copy = copy(&prj, Scope::Full);
+    let path = write_at(&copy, None, Scope::Full, &dir.join("copy.oecproj"), &opts(), &[]).unwrap();
+    assert_eq!(crate::store::layout::project_key(&path), Some(copy.info.id.clone()));
+    let _ = std::fs::remove_dir_all(&dir);
 }

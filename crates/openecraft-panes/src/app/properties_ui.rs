@@ -168,6 +168,8 @@ pub enum Step {
     Set(Object, String, String),
     /// Turns the value its format computes into the object's own value.
     Freeze(Object, String),
+    /// Sets the value of the key for the whole project (empty: removes it).
+    Project(String, String),
     /// Adds what a property library holds.
     Import(Box<Library>),
 }
@@ -901,6 +903,8 @@ pub enum GridEdit {
     Set(String, String),
     /// The value the format of the key computes becomes the value of its own.
     Freeze(String),
+    /// The value of the key for the whole project, as text (empty: none).
+    Project(String, String),
 }
 
 impl GridEdit {
@@ -909,6 +913,7 @@ impl GridEdit {
         match self {
             GridEdit::Set(k, v) => Step::Set(obj.clone(), k, v),
             GridEdit::Freeze(k) => Step::Freeze(obj.clone(), k),
+            GridEdit::Project(k, v) => Step::Project(k, v),
         }
     }
 }
@@ -969,7 +974,7 @@ pub const VALUE_WIDTH: f32 = 200.0;
 pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
     let name = d.title_of(k);
     let hover = format!("{k}\n{}{}", d.ty.title(), if d.unit.is_empty() { String::new() } else { format!(", {}", d.unit) });
-    ui.label(&name).on_hover_text(&hover);
+    let title = ui.add(egui::Label::new(&name).sense(egui::Sense::click())).on_hover_text(&hover);
     let origin = properties::origin(prj, obj, k);
     // A block property whose format gives the value: shown, with why it failed if it did. So is
     // a property its definition allows no value of its own for; one kept from before is marked.
@@ -996,6 +1001,9 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
             }
         });
         return;
+    }
+    if !d.setting && properties::project_value_allowed(d, k) {
+        project_menu(prj, obj, &title, k, d, edits);
     }
     let own = if d.field {
         properties::get(prj, obj, k)
@@ -1095,7 +1103,12 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
         }
         if origin == Origin::Stored && !d.field {
             if properties::overridden(prj, obj, k) {
-                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(tr_fmt!("Overridden: inherited value is {}", d.format(&properties::inherited(prj, obj, k).unwrap_or_default())));
+                let (value, level) = properties::inherited_origin(prj, obj, k).unwrap_or((String::new(), Origin::None));
+                let mut text = tr_fmt!("Overridden: inherited value is {}", d.format(&value));
+                if let Some(level) = origin_hint(level) {
+                    text = format!("{text}\n{level}");
+                }
+                ui.label(RichText::new("*").color(ui.visuals().warn_fg_color)).on_hover_text(text);
                 if icons::button(ui, Icon::Undo, tr("Reset to inherited")).clicked() {
                     commit = Some(String::new());
                 }
@@ -1113,6 +1126,20 @@ pub fn property_row(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut Gri
     if let Some(v) = commit {
         edits.push(GridEdit::Set(k.to_string(), v));
     }
+}
+
+/// The menu of a row's name: the value shown set for the whole project, or the project value cleared (roadmap 2.14).
+fn project_menu(prj: &Project, obj: &Object, title: &egui::Response, k: &str, d: &PropDef, edits: &mut Vec<GridEdit>) {
+    let value = properties::get(prj, obj, k);
+    let project = properties::project_default(prj, k);
+    title.context_menu(|ui| {
+        if ui.add_enabled(!value.is_empty() && properties::from_map(d, project) != value, egui::Button::new(tr("Set this value for the whole project"))).clicked() {
+            edits.push(GridEdit::Project(k.to_string(), value.clone()));
+        }
+        if ui.add_enabled(!project.is_empty(), egui::Button::new(tr("Clear the value for the project"))).clicked() {
+            edits.push(GridEdit::Project(k.to_string(), String::new()));
+        }
+    });
 }
 
 /// Where an inherited value comes from, as the hover text of its field.
@@ -1340,6 +1367,7 @@ pub fn properties_step(session: &mut Session, plugins: &Plugins, st: &mut Proper
             }
             properties::freeze(prj, &obj, &key).map(|_| ())
         })?,
+        Step::Project(key, value) => edit_copy(session, "set_project_value", |prj| properties::set_project_default(prj, &key, &value))?,
         Step::Import(library) => {
             let mut n = 0;
             edit_copy(session, "import_property_library", |prj| {
@@ -1360,7 +1388,7 @@ pub fn run_steps(session: &mut Session, plugins: &Plugins, st: &mut PropertiesUi
         notices.extend(open_edit(session, edit).err());
     }
     for step in out.steps {
-        let value = matches!(step, Step::Set(..) | Step::Freeze(..));
+        let value = matches!(step, Step::Set(..) | Step::Freeze(..) | Step::Project(..));
         match properties_step(session, plugins, st, step) {
             Ok(notice) => {
                 if value {

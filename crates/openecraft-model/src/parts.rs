@@ -364,7 +364,8 @@ pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>)
         return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
-    for p in prj.parts.iter().chain(&db.parts) {
+    // The symbol keys of the representations are in the summaries: no part is read.
+    for p in prj.parts.iter().chain(db.summaries()) {
         for variant in &p.eplan_variants {
             if let Some(set) = variant["symbol"]["key"].as_str().and_then(|key| owners.get_mut(key)) {
                 set.insert(&p.number);
@@ -420,10 +421,18 @@ pub fn similar<'a>(prj: Option<&'a Project>, text: &str, n: usize) -> Vec<&'a Pa
 /// Group choices with project entries taking precedence over the supplied database,
 /// or the built-in catalog when no database is supplied.
 pub fn group_choices<'a>(project_parts: &'a [Part], db: Option<&'a PartsDb>, group: &str) -> Vec<&'a Part> {
-    let fallback=match db {Some(db)=>db.parts.as_slice(),None=>catalog()};
     let mut choices=BTreeMap::new();
-    for part in project_parts.iter().chain(fallback.iter()) {
+    for part in project_parts {
         choices.entry(part.number.as_str()).or_insert(part);
+    }
+    match db {
+        // The parts of the group only are read (a database reads its parts when they are used).
+        Some(db)=>for part in db.summaries().iter().filter(|p|p.group==group) {
+            choices.entry(part.number.as_str()).or_insert_with(||db.whole(part));
+        },
+        None=>for part in catalog() {
+            choices.entry(part.number.as_str()).or_insert(part);
+        },
     }
     choices.into_values().filter(|p|p.group==group).collect()
 }
@@ -453,7 +462,7 @@ pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
     let mut n = 0;
     for p in &prj.parts {
         if db.get(&p.number).is_none() {
-            db.parts.push(p.clone());
+            db.push(p.clone());
             n += 1;
         }
     }
@@ -559,7 +568,9 @@ pub fn attached_to<'a>(prj: &'a Project, db: Option<&'a PartsDb>, tag: &str, num
 /// the device's parts.
 pub fn accessory_choices(prj: &Project, db: Option<&PartsDb>, tag: &str) -> Vec<(Part, String)> {
     let mains = device_parts(prj, db, tag);
-    let pool = prj.parts.iter().chain(db.map(|d| d.parts.as_slice()).unwrap_or_default()).chain(catalog());
+    // Of the database only the parts that fit a main part are read.
+    let fitting = db.into_iter().flat_map(|d| d.summaries().iter().filter(|s| mains.iter().any(|m| accessory::fits(s, m))).map(|s| d.whole(s)));
+    let pool = prj.parts.iter().chain(fitting).chain(catalog());
     let pool: Vec<&Part> = pool.collect();
     let mut out: Vec<(Part, String)> = Vec::new();
     for main in &mains {

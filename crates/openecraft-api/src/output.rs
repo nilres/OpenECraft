@@ -62,6 +62,7 @@ pub static TOOLS: &[Tool] = &[
             optional("entire_project", Kind::Bool, tr_const!("Check the entire project whatever the scope says")),
             optional("completed_only", Kind::Bool, tr_const!("Check only the messages accepted as checked: those still found stay, the others are listed as resolved")),
             optional("scheme", Kind::Str, tr_const!("Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON")),
+            optional("fail_on", Kind::Str, tr_const!("error or warning: the command fails when a message of this severity or a higher one is open, with the result as JSON on the last line (for scripts and CI)")),
         ],
         needs_project: true,
         effect: Effect::Read,
@@ -293,16 +294,37 @@ pub fn batch_json(results: Vec<Value>) -> Value {
     json!({ "steps": results.len(), "results": results })
 }
 
+/// Most changes and ops a [`preview_batch`] lists one by one; beyond it the answer has their counts only.
+pub const PREVIEW_LIMIT: usize = 1000;
+
 /// The answer of a [`BATCH`] with `dry_run`, which changes neither `prj` nor its history: the commands run on a copy
-/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`).
+/// with a history of its own, and besides their answers it lists the changes of every object (`compare_projects`)
+/// and the typed ops of the step the batch would record (`ops`, as the operation journal writes them). Beyond
+/// [`PREVIEW_LIMIT`] changes or ops the list is left out (`changes_limited`, `ops_limited`) and only the counts are kept.
 pub fn preview_batch(plugins: &Plugins, prj: &Project, batch: &crate::Batch, origin: openecraft_core::engine::Origin, sync_ids: bool) -> Result<Value, String> {
     let mut copy = prj.clone();
     let mut history = openecraft_core::history::History::new(&copy);
     let (results, _) = plugins.run_batch(batch, &mut history, &mut copy, origin, sync_ids, false)?;
     let mut out = batch_json(results);
     out["dry_run"] = json!(true);
-    out["changes"] = changes_json(prj, &copy);
+    let mut changes = changes_json(prj, &copy);
+    let limited = changes["changes"].as_array().is_some_and(|l| l.len() > PREVIEW_LIMIT);
+    if limited {
+        changes["changes"] = json!([]);
+    }
+    out["changes"] = changes;
+    out["changes_limited"] = json!(limited);
+    let ops = history.next_undo().map_or(&[][..], |t| t.ops.as_slice());
+    out["op_count"] = json!(ops.len());
+    out["ops"] = if ops.len() > PREVIEW_LIMIT { json!([]) } else { ops_json(ops) };
+    out["ops_limited"] = json!(ops.len() > PREVIEW_LIMIT);
     Ok(out)
+}
+
+/// `ops` as the lines of the operation journal write them (`engine::journal::LineOp`): typed ops with their values,
+/// whole fields by their names.
+pub fn ops_json(ops: &[openecraft_core::engine::Op]) -> Value {
+    Value::Array(ops.iter().map(|op| serde_json::to_value(openecraft_core::engine::journal::LineOp::of(op)).unwrap_or(Value::Null)).collect())
 }
 
 /// The changes of every object that turn `before` into `after`, as `compare_projects` lists them.
@@ -446,6 +468,7 @@ pub fn check_run_json(plugins: &Plugins, prj: &Project, run: &CheckRun) -> Value
                 "page": i.target.map(|(pg, _)| prj.pages[pg].name.clone()),
                 "id": i.target.map(|(_, id)| id).filter(|id| *id != 0),
                 "fix": i.fix.as_ref().map(|f| json!({ "title": f.title(), "command": f.command, "args": f.args })),
+                "explanation": plugins.explanation(i),
             })
         })
         .collect();
@@ -545,7 +568,23 @@ fn in_structure_node(page: &structure::Dt, node: &str) -> bool {
 }
 
 fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let prj = need(prj)?;
+    let fail_on = match a.str("fail_on").map(str::trim).filter(|s| !s.is_empty()) {
+        None => None,
+        Some("error") => Some(false),
+        Some("warning") => Some(true),
+        Some(other) => return Err(tr_fmt!("Unknown severity {}: give error or warning", other)),
+    };
+    let v = check_scheme(plugins, need(prj)?, a, files)?;
+    let count = |key: &str| v[key].as_u64().unwrap_or(0);
+    let (errors, warnings) = (count("errors"), count("warnings"));
+    match fail_on {
+        Some(with_warnings) if errors > 0 || (with_warnings && warnings > 0) => Err(format!("{}\n{v}", tr_fmt!("The check found {} errors and {} warnings", errors, warnings))),
+        _ => Ok(v),
+    }
+}
+
+/// [`check`] without `fail_on`.
+fn check_scheme(plugins: &Plugins, prj: &mut Project, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let run = check_run_of(prj, a)?;
     let Some(scheme) = a.str("scheme").map(str::trim).filter(|s| !s.is_empty()) else {
         return Ok(check_run_json(plugins, prj, &run));
@@ -572,7 +611,7 @@ fn check(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn
 
 fn list_checks(plugins: &Plugins, prj: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let prj = need(prj)?;
-    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
+    let list: Vec<Value> = plugins.checks().map(|c| json!({ "name": c.name, "title": text(&c.title), "explanation": c.explanation.as_ref().map(text), "enabled": openecraft_core::checks::is_enabled(prj, &c.name) })).collect();
     Ok(Value::Array(list))
 }
 

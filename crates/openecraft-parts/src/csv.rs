@@ -267,7 +267,7 @@ fn import_raw(text: &str) -> Result<Vec<Part>, String> {
     } else if crate::eplan::is_eplan_xml(t) {
         crate::eplan::from_eplan_xml(t)
     } else if t.starts_with('{') {
-        serde_json::from_str::<PartsDb>(t).map(|d| d.parts).map_err(|e| e.to_string())
+        serde_json::from_str::<PartsDb>(t).map(PartsDb::into_parts).map_err(|e| e.to_string())
     } else if t.starts_with('[') {
         serde_json::from_str::<Vec<Part>>(t).map_err(|e| e.to_string())
     } else {

@@ -191,7 +191,7 @@ impl Clip {
             }
         }
         let cable_tags:BTreeSet<_>=self.symbols.iter().map(|s|s.tag.as_str())
-            .chain(self.symbols.iter().filter_map(|s|s.values.get("function.cable").map(String::as_str)))
+            .chain(self.symbols.iter().map(|s|s.values.cable()))
             .chain(self.wires.iter().map(|w|w.cable.as_str()))
             .chain(self.conn_defs.iter().map(|x|x.cable.as_str()))
             .chain(self.cable_defs.iter().map(|x|x.cable.as_str())).filter(|t|!t.is_empty()).collect();
@@ -213,7 +213,7 @@ impl Clip {
         if !project.property_rows.is_empty() {
             for s in &mut self.symbols {
                 for (key, text) in crate::properties::row_texts(project, s.id) {
-                    s.values.entry(key).or_insert(text);
+                    s.values.insert_missing(key, text);
                 }
             }
             for (tag, device) in &mut self.devices {

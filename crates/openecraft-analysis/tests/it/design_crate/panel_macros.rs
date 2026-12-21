@@ -110,3 +110,91 @@ fn macro_from_selection_and_back() {
     assert_eq!(dev.mounted_on,rail.id);
     assert_eq!(group_members(e, dev.group).len(), 2);
 }
+
+#[test]
+fn updating_a_macro_changes_every_placement_where_it_is() {
+    let mut prj = demo_project();
+    let e = &prj.layout.enclosures[0];
+    let k1 = prj.layout.find_device("-K1").unwrap().1.clone();
+    let rail = e.items.iter().find(|i| i.kind == ItemKind::Rail && i.rect().contains(k1.center())).unwrap().clone();
+    let mut m = macro_from_items(e, &[rail.id, k1.id], "Rail with contactor").unwrap();
+    save_macro(&mut prj, m.clone()).unwrap();
+    let other = find(&prj, "Cable entry 5 x M25");
+    let first = insert_macro(&mut prj, 0, &m, Face::Plate, p(50.0, 650.0));
+    let second = insert_macro(&mut prj, 0, &m, Face::Door, p(20.0, 30.0));
+    let glands = insert_macro(&mut prj, 0, &other, Face::Bottom, p(100.0, 80.0));
+    // The second placement moved by hand; the device of the first given a tag.
+    let e = &mut prj.layout.enclosures[0];
+    for id in &second {
+        e.items.iter_mut().find(|i| i.id == *id).unwrap().x += 15.0;
+    }
+    let dev = e.items.iter_mut().find(|i| first.contains(&i.id) && i.part == k1.part).unwrap();
+    (dev.kind, dev.tag) = (ItemKind::Device, "-K9".into());
+    let dev_id = dev.id;
+    let before = prj.clone();
+    // The macro gains a gland under the rail.
+    m.items.push(PanelItem { kind: ItemKind::Accessory, part: "GEN.GLAND-M25".into(), x: 0.0, y: 60.0, w: 25.0, h: 25.0, ..Default::default() });
+    save_macro(&mut prj, m.clone()).unwrap();
+    assert_eq!(changed_with_placements(&before, &prj).iter().map(|m| m.name.as_str()).collect::<Vec<_>>(), ["Rail with contactor"]);
+    let done = update_placements(&mut prj, &m);
+    assert_eq!(done, Updated { groups: 2, enclosures: vec!["+CAB1".into()] });
+    let e = &prj.layout.enclosures[0];
+    let groups: Vec<u64> = e.groups.iter().filter(|g| g.source == m.name).map(|g| g.id).collect();
+    assert_eq!(groups.len(), 2);
+    for g in &groups {
+        assert_eq!(group_members(e, *g).len(), 3);
+    }
+    // Ids and the tag kept, each where it was: the corner of the moved one moved too.
+    let kept = e.item(dev_id).unwrap();
+    assert_eq!((kept.kind, kept.tag.as_str()), (ItemKind::Device, "-K9"));
+    let corner = |ids: &[u64], e: &openecraft_core::model::panel::Enclosure| ids.iter().filter_map(|id| e.item(*id)).map(|i| (i.x, i.face)).fold((f32::INFINITY, Face::Plate), |a, b| if b.0 < a.0 { b } else { a });
+    let old = &before.layout.enclosures[0];
+    assert_eq!(corner(&first, e), corner(&first, old));
+    assert_eq!(corner(&second, e), corner(&second, old));
+    assert_eq!(corner(&second, e).1, Face::Door);
+    let gland = e.items.iter().find(|i| i.group == e.item(second[0]).unwrap().group && i.part == "GEN.GLAND-M25").unwrap();
+    assert_eq!((gland.face, gland.x), (Face::Door, corner(&second, old).0));
+    // The other macro's placement is untouched; nothing left to update.
+    assert!(glands.iter().all(|id| e.item(*id) == old.item(*id)));
+    assert!(changed_with_placements(&prj, &prj).is_empty());
+    assert_eq!(placements(&prj, &m.name), 2);
+}
+
+#[test]
+fn a_placement_whose_items_all_changed_keeps_its_face_and_place() {
+    let mut prj = demo_project();
+    let item = PanelItem { kind: ItemKind::Accessory, part: "GEN.LIGHT-LED-350".into(), w: 40.0, h: 20.0, ..Default::default() };
+    let mut m = PanelMacro { name: "Lamp".into(), description: String::new(), face: Face::Plate, items: vec![item] };
+    save_macro(&mut prj, m.clone()).unwrap();
+    let ids = insert_macro(&mut prj, 0, &m, Face::Door, p(120.0, 80.0));
+    let placed = prj.layout.enclosures[0].item(ids[0]).unwrap().clone();
+    // The only item of the macro gets another part: no item of the placement matches it.
+    m.items[0].part = "GEN.DOC-HOLDER-A4".into();
+    save_macro(&mut prj, m.clone()).unwrap();
+    assert_eq!(update_placements(&mut prj, &m).groups, 1);
+    let e = &prj.layout.enclosures[0];
+    let new = e.items.iter().find(|i| i.group == placed.group).unwrap();
+    assert_eq!((new.part.as_str(), new.face, new.x, new.y), ("GEN.DOC-HOLDER-A4", Face::Door, placed.x, placed.y));
+}
+
+#[test]
+fn items_mounted_on_an_item_gone_from_the_macro_stay_where_they_are() {
+    let mut prj = demo_project();
+    let e = &prj.layout.enclosures[0];
+    let k1 = prj.layout.find_device("-K1").unwrap().1.clone();
+    let rail = e.items.iter().find(|i| i.kind == ItemKind::Rail && i.rect().contains(k1.center())).unwrap().clone();
+    let mut m = macro_from_items(e, &[rail.id], "Bare rail").unwrap();
+    save_macro(&mut prj, m.clone()).unwrap();
+    let ids = insert_macro(&mut prj, 0, &m, Face::Plate, p(50.0, 650.0));
+    let id = prj.new_id();
+    let outside = PanelItem { id, kind: ItemKind::Accessory, part: "GEN.CLIP".into(), x: 60.0, y: 650.0, w: 10.0, h: 10.0, mounted_on: ids[0], seated_on_rail: true, ..Default::default() };
+    prj.layout.enclosures[0].items.push(outside.clone());
+    // The rail of the macro gets another part: the placed rail is gone.
+    m.items[0].part = "OTHER.RAIL".into();
+    save_macro(&mut prj, m.clone()).unwrap();
+    update_placements(&mut prj, &m);
+    let e = &prj.layout.enclosures[0];
+    assert!(e.item(ids[0]).is_none());
+    let it = e.item(id).unwrap();
+    assert_eq!((it.mounted_on, it.seated_on_rail, it.mounting_explicit, it.x, it.y), (0, false, true, outside.x, outside.y));
+}

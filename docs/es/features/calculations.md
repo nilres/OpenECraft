@@ -150,9 +150,15 @@ alimente también un contacto o un interruptor.
   JSON) que endurecen los límites (caída de tensión, tiempos de desconexión, secciones
   mínimas, reserva de carga, desequilibrio de fases, selectividad total, apantallamiento,
   protección contra sobretensiones) y añaden comprobaciones "todo elemento de un ámbito
-  (proyecto, páginas, dispositivos, artículos, cables, conexiones, potenciales) que
-  cumpla estas condiciones debe cumplir esta otra"; informe *Verificación de reglas*;
-  todos los resultados forman parte de la comprobación del proyecto.
+  (proyecto, páginas, dispositivos, artículos, cables, conexiones, potenciales,
+  envolventes) que cumpla estas condiciones debe cumplir esta otra"; informe
+  *Verificación de reglas*; todos los resultados forman parte de la comprobación del
+  proyecto. Una envolvente ofrece sus medidas, su artículo con los datos técnicos, la
+  retícula de sus campos (puestos de contador, fijaciones de contador, puestos de
+  reserva y de control, módulos, zona del punto de conexión, espacio para equipos
+  adicionales, sistemas de red) y la distribuidora del proyecto, de modo que las reglas
+  que una distribuidora añade para los armarios de contadores también son un archivo de
+  conjunto de reglas (ejemplo: `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Informe de inspección y ensayo
 

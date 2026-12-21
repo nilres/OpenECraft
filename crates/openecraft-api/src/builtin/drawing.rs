@@ -1274,7 +1274,7 @@ pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String>
         out["wires_cut"] = json!(cut);
     }
     if let Some(tag) = plc_tag {
-        parts::link_unassigned_plc_parts(prj, &parts::PartsDb { parts: Vec::new() }, Some(&tag));
+        parts::link_unassigned_plc_parts(prj, &parts::PartsDb::new(Vec::new()), Some(&tag));
     }
     Ok(out)
 }
