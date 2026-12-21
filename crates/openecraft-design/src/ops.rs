@@ -1666,6 +1666,16 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
     Ok(())
 }
 
+/// [`check_tag`] that also refuses the characters of the project's notation
+/// ([`crate::structure::notation::Notation::reserved_in`]).
+pub fn check_tag_in(n: &crate::structure::notation::Notation, tag: &str) -> Result<(), String> {
+    check_tag(tag)?;
+    match n.reserved_in(tag) {
+        Some(c) => Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c)),
+        None => Ok(()),
+    }
+}
+
 /// A legacy imported prefix may contain spaces; renaming keeps it unchanged.
 pub fn check_renamed_tag(old:&str,new:&str)->Result<(),String> {
     let result=check_tag(new);

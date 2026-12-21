@@ -1218,7 +1218,7 @@ fn list_symbols(prj: &Project, a: &Args) -> Result<Value, String> {
 /// it is missing or empty.
 fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<String>, String> {
     let Some(tag) = a.str("tag").filter(|t| !t.trim().is_empty()) else { return Ok(None) };
-    ops::check_tag(tag)?;
+    ops::check_tag_in(&prj.structures.notation, tag)?;
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
@@ -1601,7 +1601,7 @@ fn update_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     // A tag typed like in the editor: the structure in effect where the symbol ends up completes it.
     let tag = match a.str("tag") {
         Some(t) => {
-            ops::check_tag(t)?;
+            ops::check_tag_in(&prj.structures.notation, t)?;
             Some(openecraft_core::structure::complete_at(&prj.pages[i], to, t.trim()))
         }
         None => None,

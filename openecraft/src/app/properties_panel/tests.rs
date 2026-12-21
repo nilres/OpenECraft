@@ -1,4 +1,5 @@
 use super::*;
+use openecraft_core::structure::notation::Notation;
 // uses of the module
 
 #[test]
@@ -20,9 +21,21 @@ fn device_tag_field_applies_a_complete_tag_once() {
 fn device_tag_note_warns_of_an_empty_tag() {
     let here = Dt::default();
     let idx = Index::default();
-    assert!(tag_note_of("", "-K1", &here, &idx).is_some_and(|(_, error)| error));
-    assert!(tag_note_of("-K1", "-K1", &here, &idx).is_none());
-    assert!(tag_note_of("-K9", "-K1", &here, &idx).is_some_and(|(_, error)| !error));
+    let n = Notation::default();
+    assert!(tag_note_of(&n, "", "-K1", &here, &idx).is_some_and(|(_, error)| error));
+    assert!(tag_note_of(&n, "-K1", "-K1", &here, &idx).is_none());
+    assert!(tag_note_of(&n, "-K9", "-K1", &here, &idx).is_some_and(|(_, error)| !error));
+}
+
+#[test]
+fn device_tag_note_reads_and_shows_the_project_notation() {
+    let here = Dt { function: "A1".into(), ..Default::default() };
+    let mut n = Notation::default();
+    n.set(openecraft_core::structure::Aspect::Function, Some("!"), None);
+    // The stored tag in the notation of the project is the same device.
+    assert!(tag_note_of(&n, "!A1-K1", "=A1-K1", &here, &Index::default()).is_none());
+    let (note, _) = tag_note_of(&n, "!B2-K1", "=A1-K1", &here, &Index::default()).unwrap();
+    assert!(note.contains("!B2-K1"), "{note}");
 }
 
 #[test]

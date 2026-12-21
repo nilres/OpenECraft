@@ -67,15 +67,15 @@ pub fn tag_edit(typed: &str, current: &str, here: &Dt, cancelled: bool) -> TagEd
 }
 
 /// The note below the field while typing: an empty tag (error), or the device the
-/// function moves to.
-pub fn tag_note_of(typed: &str, current: &str, here: &Dt, idx: &Index) -> Option<(String, bool)> {
+/// function moves to. `typed` and the note are in the notation `n` of the project.
+pub fn tag_note_of(n: &openecraft_core::structure::notation::Notation, typed: &str, current: &str, here: &Dt, idx: &Index) -> Option<(String, bool)> {
     if typed.trim().is_empty() {
         return Some((tr("Enter a device tag – an empty tag is not applied.").to_string(), true));
     }
-    match tag_edit(typed, current, here, false) {
+    match tag_edit(&n.read(typed), current, here, false) {
         TagEdit::Keep => None,
-        TagEdit::Move(tag) if idx.devices.contains_key(&tag) => Some((tr_fmt!("Moves this function to the existing device {}", tag), false)),
-        TagEdit::Move(tag) => Some((tr_fmt!("Moves this function to the new device {}", tag), false)),
+        TagEdit::Move(tag) if idx.devices.contains_key(&tag) => Some((tr_fmt!("Moves this function to the existing device {}", n.show(&tag)), false)),
+        TagEdit::Move(tag) => Some((tr_fmt!("Moves this function to the new device {}", n.show(&tag)), false)),
     }
 }
 

@@ -679,7 +679,7 @@ impl App {
         let pos_text = tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::column_of(&self.session.prj, pi, s.pos));
         // The item id names the symbol in the commands of the plugins and on the command line.
         let pos_text = format!("{pos_text}\n{}", tr_fmt!("Id {}", s.id));
-        let tag_chip = (!s.tag.is_empty()).then(|| here.relative(&s.tag));
+        let tag_chip = (!s.tag.is_empty()).then(|| self.session.prj.structures.notation.show(&here.relative(&s.tag)));
         let can_replace = !self.view_only() && self.page_editable() && self.plugins.command("update_symbol").is_some() && !super::replace_symbol::targets(&self.session.prj, pi, &[s.id].into()).is_empty();
         let replace = ui_kit::identity_header(ui, sym_icon, tr(def.name), &pos_text, tag_chip.as_deref(), |ui| {
             can_replace && icons::button(ui, Icon::ReplaceSymbol, tr("Replace symbol…")).clicked()
@@ -761,19 +761,20 @@ impl App {
                             // Shown relative to the page structure, stored complete; typed into a
                             // copy and applied when the field loses the focus (one undo step).
                             let key = ui.scope_id().with(("device_tag", s.id));
-                            let now = here.relative(&edited.tag);
+                            let notation = self.session.prj.structures.notation.clone();
+                            let now = notation.show(&here.relative(&edited.tag));
                             let mut typed: String = ui.data_mut(|d| d.get_temp(key)).unwrap_or_else(|| now.clone());
                             ui.add_enabled_ui(!linked, |ui| {
                                 let r = ui
                                     .add(egui::TextEdit::singleline(&mut typed).id(key.with("edit")).desired_width(90.0).font(egui::TextStyle::Monospace))
-                                    .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", edited.tag));
+                                    .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", notation.show(&edited.tag)));
                                 if r.lost_focus() {
                                     let esc = ui.input(|i| i.key_pressed(egui::Key::Escape));
-                                    if let TagEdit::Move(tag) = tag_edit(&typed, &edited.tag, &here, esc) {
+                                    if let TagEdit::Move(tag) = tag_edit(&notation.read(&typed), &edited.tag, &here, esc) {
                                         edited.set_tag(tag);
                                     }
                                 }
-                                tag_note = if r.has_focus() { tag_note_of(&typed, &edited.tag, &here, idx) } else { None };
+                                tag_note = if r.has_focus() { tag_note_of(&notation, &typed, &edited.tag, &here, idx) } else { None };
                                 if r.has_focus() {
                                     ui.data_mut(|d| d.insert_temp(key, typed));
                                 } else {
@@ -788,7 +789,7 @@ impl App {
                                             Func::Terminal | Func::Plc | Func::Plug(_) => !dev.others.is_empty(),
                                             _ => true,
                                         };
-                                        if fits && ui.selectable_label(*tag == edited.tag, tag.as_str()).clicked() {
+                                        if fits && ui.selectable_label(*tag == edited.tag, notation.show(tag)).clicked() {
                                             edited.set_tag(tag.clone());
                                         }
                                     }
