@@ -228,12 +228,13 @@ impl App {
                     if color.is_some() || cross_section.is_some() || wire_type.is_some() || class.is_some() {
                         out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section, wire_type, class });
                     }
+                    let notation = self.session.prj.structures.notation.clone();
                     let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                     let mut assign = None;
                     ui.horizontal_wrapped(|ui| {
                         ui.menu_button(tr("Assign to cable"), |ui| {
                             for c in &cables {
-                                if ui.button(c).clicked() {
+                                if ui.button(notation.show(c)).clicked() {
                                     assign = Some(c.clone());
                                 }
                             }
@@ -252,7 +253,7 @@ impl App {
                     ui.horizontal_wrapped(|ui| {
                         ui.menu_button(tr("Assign to harness"), |ui| {
                             for h in &harnesses {
-                                if ui.button(h).clicked() {
+                                if ui.button(notation.show(h)).clicked() {
                                     to_harness = Some(h.clone());
                                 }
                             }
@@ -314,6 +315,7 @@ impl App {
             let given = open_net.as_ref().map(|n| point_values(&self.session.prj, n, id)).unwrap_or_default();
             let mut number = number_now.clone();
             let here = Dt::of_page(&self.session.prj.pages[pi]);
+            let notation = self.session.prj.structures.notation.clone();
             let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
             // Cores of the wire's cable already used by other connections
             let own: Vec<u64> = open_net.as_ref().map(|n| n.wires.iter().map(|w| w.1).collect()).unwrap_or_default();
@@ -377,7 +379,7 @@ impl App {
                     });
                     ui.end_row();
                     ui.label(tr("Cable"));
-                    let shown = if w.cable.is_empty() { "(none)".to_string() } else { here.relative(&w.cable) };
+                    let shown = if w.cable.is_empty() { "(none)".to_string() } else { notation.show(&here.relative(&w.cable)) };
                     egui::ComboBox::from_id_salt("wcable").selected_text(shown).show_ui(ui, |ui| {
                         if ui.selectable_label(w.cable.is_empty(), "(none)").clicked() {
                             w.set_cable("");
@@ -385,7 +387,7 @@ impl App {
                             (w.core_offset, w.cable_offset) = (None, None);
                         }
                         for (tag, _) in &cables {
-                            if ui.selectable_label(w.cable == *tag, tag).clicked() && w.cable != *tag {
+                            if ui.selectable_label(w.cable == *tag, notation.show(tag)).clicked() && w.cable != *tag {
                                 w.set_cable(tag.clone());
                                 w.core.clear();
                                 (w.core_offset, w.cable_offset) = (None, None);
@@ -456,13 +458,13 @@ impl App {
                     egui::Grid::new("wharness").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
                         for (i, (a, b, h)) in conns.iter().enumerate() {
                             ui.label(RichText::new(format!("{a} – {b}")).monospace());
-                            let shown = if h.is_empty() { "(none)".to_string() } else { here.relative(h) };
+                            let shown = if h.is_empty() { "(none)".to_string() } else { notation.show(&here.relative(h)) };
                             egui::ComboBox::from_id_salt(("wharness", i)).selected_text(shown).show_ui(ui, |ui| {
                                 if ui.selectable_label(h.is_empty(), "(none)").clicked() {
                                     harness_change = Some((a.clone(), b.clone(), String::new()));
                                 }
                                 for t in &harnesses {
-                                    if ui.selectable_label(t == h, t).clicked() {
+                                    if ui.selectable_label(t == h, notation.show(t)).clicked() {
                                         harness_change = Some((a.clone(), b.clone(), t.clone()));
                                     }
                                 }
@@ -495,6 +497,7 @@ impl App {
         let mut device = None;
         let tags: Vec<String> = if role.is_device() { Vec::new() } else { self.session.prj.all_tags().into_iter().filter(|t| *t != s.tag).collect() };
         let here = openecraft_core::structure::scope(&self.session.prj.pages[pi], s.pos);
+        let notation = self.session.prj.structures.notation.clone();
         ui_kit::hairline(ui);
         egui::Grid::new("devbox").num_columns(2).spacing([10.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Width"));
@@ -515,9 +518,9 @@ impl App {
             ui.end_row();
             if !s.box_role.is_device() {
                 ui.label(tr("Device"));
-                egui::ComboBox::from_id_salt(("devbox_device", s.id)).selected_text(here.relative(&s.tag)).show_ui(ui, |ui| {
+                egui::ComboBox::from_id_salt(("devbox_device", s.id)).selected_text(notation.show(&here.relative(&s.tag))).show_ui(ui, |ui| {
                     for tag in &tags {
-                        if ui.selectable_label(false, here.relative(tag)).clicked() {
+                        if ui.selectable_label(false, notation.show(&here.relative(tag))).clicked() {
                             device = Some(tag.clone());
                         }
                     }
@@ -576,7 +579,7 @@ impl App {
         let current = device_boxes::box_of(prj, page, s).or_else(|| boxes.iter().find(|b| !s.tag.is_empty() && b.1 == s.tag).map(|b| b.0));
         let here = Dt::of_page(page);
         let name = |tag: &str, text: &str| {
-            let tag = here.relative(tag);
+            let tag = prj.structures.notation.show(&here.relative(tag));
             match text.lines().next().filter(|t| !t.is_empty()) {
                 Some(t) => format!("{tag}  {t}"),
                 None => tag,
@@ -770,7 +773,7 @@ impl App {
                                     .on_hover_text(tr_fmt!("Complete tag: {}\nAspects missing here are taken from the page (=function +location) or the structure box the symbol lies in.", notation.show(&edited.tag)));
                                 if r.lost_focus() {
                                     let esc = ui.input(|i| i.key_pressed(egui::Key::Escape));
-                                    if let TagEdit::Move(tag) = tag_edit(&notation.read(&typed), &edited.tag, &here, esc) {
+                                    if let TagEdit::Move(tag) = typed_tag_edit(&notation, &typed, &edited.tag, &here, esc) {
                                         edited.set_tag(tag);
                                     }
                                 }
