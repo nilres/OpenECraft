@@ -542,6 +542,13 @@ pub fn project_part<'a>(prj: &'a Project, number: &str) -> Option<Cow<'a, Part>>
     Some(variant::resolve(part, &|n| stored_part(prj, None, n)))
 }
 
+/// Part `number` of `parts`, a variant with the fields of its bases from `parts`, then the
+/// built-in catalog (roadmap 2.22).
+pub fn part_in<'a>(parts: &'a [Part], number: &str) -> Option<Cow<'a, Part>> {
+    let find = |n: &str| parts.iter().find(|p| p.number == n).or_else(|| catalog().iter().find(|p| p.number == n));
+    parts.iter().find(|p| p.number == number).map(|p| variant::resolve(p, &find))
+}
+
 /// Copies part `number` into the project as it is stored, a variant with its bases along the chain
 /// (roadmap 2.22), each from `find` where the project lacks it. A chain that comes back to a part
 /// met before ends there.
