@@ -439,7 +439,7 @@ impl App {
                     self.goto(page, id);
                 }
             }
-            T::Integration => self.integration_pane(ui),
+            T::Integration => self.integration_window(ui),
             T::Languages => {
                 let translators: Vec<_> = self.plugins.translators().cloned().collect();
                 let out = super::languages_ui::languages_pane(&mut self.session, &mut self.languages_ui, &translators, ui);
@@ -497,7 +497,7 @@ impl App {
             T::Parts => self.parts_pane(ui),
             T::DataPortal => self.portal_pane(ui),
             T::ProjectServer => self.remote_pane(ui),
-            T::Vault => self.vault_pane(ui),
+            T::Vault => self.vault_window(ui),
             T::Plugins => self.plugins_pane(ui),
             T::PluginCommands => self.plugin_commands_pane(ui),
             T::PluginPanes => {
