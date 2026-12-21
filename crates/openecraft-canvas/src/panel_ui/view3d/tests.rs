@@ -12,7 +12,7 @@ fn faces_at(at: &[(f32, Option<(usize, u64)>, Option<u64>)]) -> Scene3d {
     let mut s = Scene3d::default();
     for &(z, item, pv) in at {
         let pts = [[0.0, 0.0, z], [100.0, 0.0, z], [100.0, 100.0, z], [0.0, 100.0, z]];
-        s.faces.push(super::super::scene3d::SceneFace { pts, n: 4, normal: [0.0, 0.0, -1.0], color: Color32::GRAY, layer: EQUIPMENT, side: None, obj: None, item, outline: false, decal: false, pv });
+        s.faces.push(super::super::scene3d::SceneFace { pts, n: 4, normal: [0.0, 0.0, -1.0], color: Color32::GRAY, layer: EQUIPMENT, side: None, obj: None, item, outline: false, decal: false, pv, tint: super::super::scene3d::NO_TINT });
     }
     s.index_picks();
     s
@@ -166,7 +166,7 @@ fn faces_of_no_object_are_picked_through_their_groups_as_one_by_one() {
         for j in 0..30 {
             let (x0, y0) = (x + (j % 6) as f32 * 15.0, y + (j / 6) as f32 * 15.0);
             let pts = [[x0, y0, z + j as f32], [x0 + 15.0, y0, z + j as f32], [x0 + 15.0, y0 + 15.0, z + j as f32], [x0, y0 + 15.0, z + j as f32]];
-            s.faces.push(super::super::scene3d::SceneFace { pts, n: 4, normal: [0.0, 0.0, -1.0], color: Color32::GRAY, layer: EQUIPMENT, side: None, obj: None, item, outline: false, decal: false, pv });
+            s.faces.push(super::super::scene3d::SceneFace { pts, n: 4, normal: [0.0, 0.0, -1.0], color: Color32::GRAY, layer: EQUIPMENT, side: None, obj: None, item, outline: false, decal: false, pv, tint: super::super::scene3d::NO_TINT });
         }
     }
     s.index_picks();

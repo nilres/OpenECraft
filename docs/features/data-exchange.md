@@ -92,7 +92,9 @@ wire processing feedback as wiring marks. Each export stores the exported values
 so values changed on both sides since are reported as conflicts and values the
 other system left unchanged never overwrite local edits. A neutral exchange file
 (`openecraft.exchange/1`, JSON) holds everything for systems without a connector;
-the exchange log is kept in the project.
+the exchange log is kept in the project. Devices, their places in the panel layout and
+pages carry the GUID of the object (`guid`), so an import finds a device or page that
+was renamed since the export by it.
 
 ## KiCad and FreeCAD
 

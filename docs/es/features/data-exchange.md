@@ -101,7 +101,10 @@ de cableado. Cada exportación guarda los valores exportados, de modo que los va
 modificados en ambos lados desde entonces se notifican como conflictos y los valores que
 el otro sistema dejó sin cambios nunca sobrescriben las ediciones locales. Un archivo de
 intercambio neutro (`openecraft.exchange/1`, JSON) lo contiene todo para los sistemas sin
-conector; el registro de intercambio se conserva en el proyecto.
+conector; el registro de intercambio se conserva en el proyecto. Los dispositivos, sus
+posiciones en el diseño del armario y las páginas llevan el GUID del objeto
+(`guid`), de modo que una importación encuentra por él un dispositivo o una página
+renombrados desde la exportación.
 
 ## KiCad y FreeCAD
 

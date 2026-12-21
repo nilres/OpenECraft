@@ -213,7 +213,6 @@ Field distribution device	Feldverteiler	Répartiteur	Repartidor
 Files and history ({} files)	Dateien und Verlauf ({} Dateien)	Fichiers et historique ({} fichiers)	Archivos e historial ({} archivos)
 Files larger than {} MB are not stored: {}	Dateien größer als {} MB werden nicht gespeichert: {}	Les fichiers de plus de {} Mo ne sont pas enregistrés : {}	Los archivos de más de {} MB no se guardan: {}
 Filter fan	Filterlüfter	Ventilateur à filtre	Ventilador con filtro
-Filter projects…	Projekte filtern …	Filtrer les projets…	Filtrar proyectos…
 Filter sessions…	Sitzungen filtern …	Filtrer les sessions…	Filtrar sesiones…
 Filters	Filter	Filtre	Filtros
 Fixed displacement pumps	Konstantpumpen	Pompes à débit constant	Bombas de desplazamiento fijo
@@ -331,7 +330,6 @@ No grants: the roles of the users apply	Keine Zuweisungen: es gelten die Rollen 
 No grants: users have the rights of their role	Keine Zuweisungen: Benutzer haben die Rechte ihrer Rolle	Aucune attribution : les utilisateurs ont les droits de leur rôle	Sin asignaciones: los usuarios tienen los derechos de su rol
 No groups	Keine Gruppen	Aucun groupe	Sin grupos
 No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones abiertas
-No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
 No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
 No submissions	Keine Vorschläge	Aucune proposition	No hay propuestas
 No uploads yet	Noch keine Uploads	Aucun téléversement pour l'instant	Todavía no hay subidas
@@ -728,7 +726,6 @@ you	Sie	vous	usted
 {} of {} parts files	{} von {} Artikeldateien	{} fichiers d'articles sur {}	{} de {} archivos de artículos
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
-{} projects	{} Projekte	{} projets	{} proyectos
 {} steps failed: {}	{} Schritte fehlgeschlagen: {}	{} étapes en échec : {}	{} pasos fallidos: {}
 {} symbols missing in the master data	{} Symbole fehlen in den Stammdaten	{} symboles manquent dans les données de base	faltan {} símbolos en los datos maestros
 {} – save to upload it	{} – zum Hochladen speichern	{} – enregistrer pour l'envoyer	{} – guardar para subirlo

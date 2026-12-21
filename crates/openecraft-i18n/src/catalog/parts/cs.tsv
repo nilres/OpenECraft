@@ -201,7 +201,6 @@ Field distribution device	Polní rozbočovač
 Files and history ({} files)	Soubory a historie (soubory: {})
 Files larger than {} MB are not stored: {}	Soubory větší než {} MB se neukládají: {}
 Filter fan	Filtrační ventilátor
-Filter projects…	Filtrovat projekty…
 Filter sessions…	Filtrovat relace…
 Filters	Filtry
 Fixed displacement pumps	Čerpadla s konstantním průtokem
@@ -314,7 +313,6 @@ No grants: the roles of the users apply	Žádná přidělení: platí role uživ
 No grants: users have the rights of their role	Žádná přidělení: uživatelé mají práva své role
 No groups	Žádné skupiny
 No open sessions	Žádné otevřené relace
-No projects found	Nebyly nalezeny žádné projekty
 No settings file for the level {}	Žádný soubor nastavení pro úroveň {}
 No users	Žádní uživatelé
 Nobody works on a project	Na žádném projektu nikdo nepracuje
@@ -673,7 +671,6 @@ you	vy
 {} has no checksum in SHA256SUMS	{} nemá kontrolní součet v SHA256SUMS
 {} parts in {} catalogs, revision {}	Artikly: {}, katalogy: {}, revize {}
 {} parts, {} catalogs, {}	Artikly: {}, katalogy: {}, {}
-{} projects	Projekty: {}
 {} – save to upload it	{} – uložením jej nahrajete
 {}: a logo has at most 512 kB	{}: logo má nejvýše 512 kB
 {}: the catalog is no longer open	{}: katalog již není otevřen

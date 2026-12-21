@@ -202,7 +202,6 @@ Field distribution device	Terepi elosztó
 Files and history ({} files)	Fájlok és előzmények ({} fájl)
 Files larger than {} MB are not stored: {}	A(z) {} MB-nál nagyobb fájlok nem kerülnek mentésre: {}
 Filter fan	Szűrős ventilátor
-Filter projects…	Projektek szűrése…
 Filter sessions…	Munkamenetek szűrése…
 Filters	Szűrők
 Fixed displacement pumps	Állandó lökettérfogatú szivattyúk
@@ -316,7 +315,6 @@ No grants: the roles of the users apply	Nincsenek hozzárendelések: a felhaszn�
 No grants: users have the rights of their role	Nincsenek hozzárendelések: a felhasználók a szerepkörük jogaival rendelkeznek
 No groups	Nincsenek csoportok
 No open sessions	Nincsenek nyitott munkamenetek
-No projects found	Nem található projekt
 No settings file for the level {}	Nincs beállításfájl a(z) {} szinthez
 No uploads yet	Még nincs feltöltés
 No users	Nincsenek felhasználók
@@ -689,7 +687,6 @@ you	Ön
 {} of {} parts files	{} / {} alkatrészfájl
 {} parts in {} catalogs, revision {}	{} alkatrész {} katalógusban, {}. revízió
 {} parts, {} catalogs, {}	{} alkatrész, {} katalógus, {}
-{} projects	{} projekt
 {} steps failed: {}	{} lépés sikertelen: {}
 {} symbols missing in the master data	{} szimbólum hiányzik a törzsadatokból
 {} – save to upload it	{} – a feltöltéshez mentse

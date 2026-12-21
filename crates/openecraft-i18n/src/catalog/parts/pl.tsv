@@ -201,7 +201,6 @@ Field distribution device	Rozdzielnica obiektowa
 Files and history ({} files)	Pliki i historia (pliki: {})
 Files larger than {} MB are not stored: {}	Pliki większe niż {} MB nie są zapisywane: {}
 Filter fan	Wentylator filtrujący
-Filter projects…	Filtruj projekty…
 Filter sessions…	Filtruj sesje…
 Filters	Filtry
 Fixed displacement pumps	Pompy o stałej wydajności
@@ -314,7 +313,6 @@ No grants: the roles of the users apply	Brak przydziałów: obowiązują role u�
 No grants: users have the rights of their role	Brak przydziałów: użytkownicy mają prawa swojej roli
 No groups	Brak grup
 No open sessions	Brak otwartych sesji
-No projects found	Nie znaleziono projektów
 No settings file for the level {}	Brak pliku ustawień dla poziomu {}
 No users	Brak użytkowników
 Nobody works on a project	Nikt nie pracuje nad żadnym projektem
@@ -673,7 +671,6 @@ you	ty
 {} has no checksum in SHA256SUMS	{} nie ma sumy kontrolnej w SHA256SUMS
 {} parts in {} catalogs, revision {}	Artykuły: {} w katalogach: {}, rewizja {}
 {} parts, {} catalogs, {}	Artykuły: {}, katalogi: {}, {}
-{} projects	Projekty: {}
 {} – save to upload it	{} – zapisz, aby przesłać
 {}: a logo has at most 512 kB	{}: logo ma najwyżej 512 kB
 {}: the catalog is no longer open	{}: katalog nie jest już otwarty
