@@ -58,11 +58,10 @@ A level is at least {} mm high	Kerros on vähintään {} mm korkea
 A level of the view does not group this kind of object	Näkymän taso ei ryhmittele tällaisia kohteita
 A level, a sort and an input of a view need a format	Näkymän taso, lajittelu ja syöte tarvitsevat muotoilun
 A limit of the glare rating lies between 10 and 40; 0 takes that of the use	Häikäisyluvun raja on 10–40; 0 ottaa käyttötarkoituksen arvon
-A list of devices outside the pages shows a tag other than the name of its device	Sivujen ulkopuolinen laiteluettelo näyttää muun tunnuksen kuin laitteensa nimen
-A loop, a safety function, a change request or an inspection record shows a tag other than the name of its device	Instrumentointipiiri, turvatoiminto, muutospyyntö tai tarkastustietue näyttää muun tunnuksen kuin laitteensa nimen
 A line type needs a name	Viivatyypillä on oltava nimi
 A link joins building entries of two different rooms	Yhteys yhdistää kahden eri tilan läpiviennit
 A link joins two building entries	Yhteys yhdistää kaksi rakennuksen läpivientiä
+A list of devices outside the pages shows a tag other than the name of its device	Sivujen ulkopuolinen laiteluettelo näyttää muun tunnuksen kuin laitteensa nimen
 A luminaire turns in steps of 90°	Valaisin kääntyy 90°:n askelin
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
@@ -1304,7 +1303,6 @@ Location designation	Sijaintitunnus
 Location of the page	Sivun sijainti
 Longest RCD trip time at 5 × IΔn (ms)	Vikavirtasuojan pisin laukaisuaika 5 × IΔn:llä (ms)
 Longest RCD trip time at IΔn (ms)	Vikavirtasuojan pisin laukaisuaika IΔn:llä (ms)
-Loops, safety functions, change requests and inspection records bound to the device of their tag	Instrumentointipiirit, turvatoiminnot, muutospyynnöt ja tarkastustietueet sidottu tunnuksensa laitteeseen
 Longest trip time of selective RCDs at 5 × IΔn (ms)	Selektiivisten vikavirtasuojien pisin laukaisuaika virralla 5 × IΔn (ms)
 Longest trip time of selective RCDs at IΔn (ms)	Selektiivisten vikavirtasuojien pisin laukaisuaika virralla IΔn (ms)
 Louvre blind, 80 mm slats	Lamellikaihdin, 80 mm lamellit
@@ -3059,9 +3057,8 @@ Wire refers to unknown connection class {}	Johdin viittaa tuntemattomaan yhteysl
 Wire {}	Johdin {}
 Wire {} – {} changed after it was wired	Johtoa {} – {} on muutettu johdotuksen jälkeen
 Wires at connection points	Johdot liitäntäpisteissä
-Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin
 Wires at terminal clamps	Johtimet riviliittimien liitäntäkohdissa
-Wires, cable symbols, connection definitions and cable definitions bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt ja kaapelimäärittelyt sidottu tunnuksensa kaapeliin
+Wires, cable symbols, connection definitions, cable definitions, bus connections and field cables bound to the cable of their tag	Johdot, kaapelisymbolit, yhteysmäärittelyt, kaapelimäärittelyt, väyläyhteydet ja kenttäkaapelit sidottu tunnuksensa kaapeliin
 Wires, cables and tubes	Johdot, kaapelit ja putket
 Wiring machine	Johdinkäsittelykone
 Wiring machine job list (CSV)	Johdinkäsittelykoneen työluettelo (CSV)
