@@ -70,6 +70,10 @@ to IDs one table at a time, then add the rows AG-12 has that the code lacks.
 - Paste (`ops.rs` clips with `plc_stations`), macros and `transfer.rs` map station IDs as they map bus IDs in PR 1.
 - Done when: an old file keeps its cards, remote I/O and connections on their stations after save and reload, and a
   renamed station keeps them without rewriting any other row.
+- Built: the ID fields are `station_id` and `controller_id` in the file, the old names `station_name` and
+  `controller_name` (`Project::upgrade_plc_ids`). A copied or compared card and station go by name
+  (`Hardware::card_named`, `named`, `by_name`) and take the IDs of the project they go to. The file format is raised to
+  2026.12.21, which 0.1.7 refuses: it would read the cards as unassigned.
 
 ### PR 3: Racks as rows (M)
 

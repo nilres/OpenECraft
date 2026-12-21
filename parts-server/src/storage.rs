@@ -658,6 +658,7 @@ impl Store {
                 None => (ChangeKind::Deleted, self.backend.history(&o.number)?.into_iter().next().and_then(|s| s.part)),
             };
             change.parts.extend(part.clone().filter(|_| o.part.is_some()));
+            change.files.extend(o.files.iter().cloned());
             if o.part.is_none() {
                 change.deleted.push(o.number.clone());
             }
@@ -1103,15 +1104,17 @@ impl Store {
         Ok(true)
     }
 
-    /// Stores a file and attaches it to a part (a file of the same name is replaced).
+    /// Stores a file and attaches it to a part (a file of the same name, in any case, is
+    /// replaced). The name is made one a parts folder can hold ([`catalog_folders::safe_name`]).
     /// `None` if the part does not exist.
     pub fn attach(&mut self, user: &str, number: &str, name: &str, kind: Option<AttachmentKind>, data: Vec<u8>) -> io::Result<Option<Part>> {
         let Some(mut part) = self.backend.part(number)? else { return Ok(None) };
+        let name = catalog_folders::safe_name(name);
         let id = sha256_hex(&data);
-        let attachment = Attachment { id: id.clone(), name: name.into(), kind: kind.unwrap_or_else(|| AttachmentKind::guess(name)), size: data.len() as u64 };
-        part.attachments.retain(|a| a.name != name);
+        let attachment = Attachment { id: id.clone(), name: name.clone(), kind: kind.unwrap_or_else(|| AttachmentKind::guess(&name)), size: data.len() as u64 };
+        part.attachments.retain(|a| a.name.to_lowercase() != name.to_lowercase());
         part.attachments.push(attachment);
-        let file = StoredFile { id, name: name.into(), data };
+        let file = StoredFile { id, name, data };
         self.put_with_files(user, part, vec![file])
     }
 
