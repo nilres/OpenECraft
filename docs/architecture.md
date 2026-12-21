@@ -590,16 +590,16 @@ runner (`crates/openecraft-base/tests-wasi-runner.mjs`) starts the test program 
 ## Benchmarks
 
 The speed budgets of the target architecture (open a project < 1 s, own edit and refreshed
-analysis < 100 ms, a page drawn < 16 ms) are measured on two generated projects of 1,000 and
-5,000 pages: `openecraft_core::sample::bench_project(pages, seed)`
+analysis < 100 ms, a page drawn < 16 ms) are measured on generated projects of 500, 2,000 and
+5,000 pages (the frame benchmark: 1,000 and 5,000): `openecraft_core::sample::bench_project(pages, seed)`
 (`crates/openecraft-core/src/sample/bench.rs`). A page is a cover sheet, a schematic page
 (fuse, two or three push button / contactor / lamp branches, a PLC input and output,
 every fourth with a terminal and a cable with its core) or, every 50th page, a report; all
 tags are unique and the seed only varies the number of branches, so a project is the same
 on every machine.
 
-    cargo bench -p openecraft-analysis --bench speed             # 1,000 pages
-    cargo bench -p openecraft-analysis --bench speed -- all      # 1,000 and 5,000 pages
+    cargo bench -p openecraft-analysis --bench speed             # 500 pages
+    cargo bench -p openecraft-analysis --bench speed -- all      # 500, 2,000 and 5,000 pages
     cargo bench -p openecraft-analysis --bench speed -- 5000     # one size
 
 `crates/openecraft-analysis/benches/speed.rs` (no benchmark crate: the median of a few runs of a
@@ -616,9 +616,9 @@ all built-in checks and the device view of roadmap 2.41 on the same project with
 (`Session::view`: the index patched, the rows of the devices of that page evaluated, which it asserts) and on a
 keystroke in its filter (no row evaluated), each beside the grouping of today's navigator. Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the
-targets yet, so the limits are the measurements with a wide margin for slower and noisy CI
-machines; they are lowered towards the targets as the architecture lands, and a limit never
-goes up without a reason in its commit.
+targets yet, so a limit is the time measured on a CI machine ×1.5 (roadmap 1.1, decision D-R8;
+a case not yet measured on CI keeps a wide margin); limits are only ever lowered, to the new
+measurement ×1.5 as work lands, never raised to make a change pass.
 
     cargo bench -p openecraft-analysis --bench reads             # 2,000 pages
     cargo bench -p openecraft-analysis --bench reads -- 1000     # another size
@@ -629,19 +629,21 @@ reads everything (median of three runs) and prints the lines of
 order in which their reads are declared; then the reports that declare their reads, asked for the
 first time and again after an edit of what they do not read. It has no limits.
 
-CI (`bench` in `.github/workflows/ci.yml`) runs the 1,000-page project on every push and pull
-request (not in a release). `.github/workflows/bench.yml` also runs the 5,000-page project
-nightly, by hand (workflow dispatch) and when a pull request gets the label `bench-5000`; it
-takes minutes and many GB of memory (more than 12 GB at the time of writing, never measured to
-completion on a runner: the first dispatch run sets its limits, and a runner with less memory
-needs a larger one).
+CI (`bench` in `.github/workflows/ci.yml`) runs the 500-page project on every push and pull
+request (not in a release) and fails over a limit. `.github/workflows/bench.yml` runs the 2,000-
+and 5,000-page projects, each in a job of its own, nightly, by hand (workflow dispatch) and when a
+pull request gets the label `bench-5000`, and writes their times against the targets into the
+summary of the run; it fails only over a limit. The 5,000-page project takes minutes and many GB
+of memory (more than 12 GB at the time of writing, never measured to completion on a runner: the
+nightly runs of 2026-12-07 to 12-10 lost their runner before it; a runner with less memory needs a
+larger one).
 
 Deliberate deviation from "CI fails a pull request over a budget": the limits of `speed.rs` are 2
 to 40 times the targets, because the editor is not at the targets yet (open and edit cost about as
 much as a full analysis; the incremental queries of the architecture change that). A pull
 request that makes a measured step noticeably slower still fails once it crosses a limit, and
-each limit is lowered towards its target as the architecture lands. The 5,000-page project
-is checked nightly and on request, not on every pull request. Switching to another page
+each limit is lowered towards its target as the architecture lands. The 2,000- and 5,000-page projects
+are checked nightly and on request, not on every pull request. Switching to another page
 (target 50 ms) is measured as drawing a page not drawn before, without a view cache.
 
     cargo bench -p openecraft-canvas --bench frame             # a page of 1,000 pages
