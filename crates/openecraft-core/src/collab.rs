@@ -740,7 +740,7 @@ impl Rights {
     /// [`ProjectRight::Review`], as on the project server. A revision started, released, renamed or removed needs
     /// [`FunctionRight::Release`], whatever did it; a checkpoint is none. Coded as [`ErrorKind::Refused`].
     pub fn refused(&self, before: &Project, after: &Project) -> Option<String> {
-        use crate::revision::State;
+        use crate::model::revision::State;
         fn revisions(p: &Project) -> impl Iterator<Item = (&str, bool)> {
             p.revisions.iter().filter(|r| r.state != State::Checkpoint).map(|r| (r.name.as_str(), r.state == State::Released))
         }
