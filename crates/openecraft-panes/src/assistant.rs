@@ -435,6 +435,8 @@ impl Assistant {
         self.token = openecraft_ui::io::random_token();
         let _ = assistant_keys::save_endpoint_token(&self.token);
         self.endpoint = None;
+        // Started again with the new token, also after a start that failed.
+        self.endpoint_error = None;
     }
 
     /// Starts or stops the endpoint as the settings say (desktop only).
