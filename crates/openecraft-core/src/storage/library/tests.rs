@@ -1630,6 +1630,21 @@ fn a_symbol_is_saved_as_another_drawing_of_a_key_of_other_standards() {
     assert!(ship(&prj, "user:coil", "ch", None, Some(crate::symbols::Category::Ch)).is_err(), "a connection point moved");
 }
 
+/// Another drawing of a 4-pole main switch keeps its function kind: the shipped file names it as a 3-pole one, the
+/// connection points make it a 4-pole one, and either is the kind of the key.
+#[test]
+fn another_drawing_of_a_four_pole_main_switch_is_not_refused_for_its_function_kind() {
+    let mut prj = Project::default();
+    let isol4 = crate::symlib::from_def(crate::symbols::builtin("isol4").unwrap(), &[]);
+    prj.symbols.push(crate::symlib::UserSymbol { key: "user:isol4".into(), name: "Main switch (CH)".into(), based_on: "isol4".into(), class: String::new(), function_kind: None, ..isol4 });
+    let shipped = crate::symbols::iec_kind("isol4");
+    for given in [None, Some(crate::parts::FnKind::Disconnector3), Some(crate::parts::FnKind::Disconnector4)] {
+        let symbol = crate::symlib::shipped_symbol(&prj, "user:isol4", None, "ch", Some(crate::symbols::Category::Ch), given).unwrap_or_else(|e| panic!("{given:?}: {e}"));
+        assert_eq!(symbol.function_kind, shipped, "{given:?}");
+    }
+    assert!(crate::symlib::shipped_symbol(&prj, "user:isol4", None, "ch", Some(crate::symbols::Category::Ch), Some(crate::parts::FnKind::Coil)).is_err());
+}
+
 /// Every file of the shipped symbols, those contributed as files included: canonical, of the kind
 /// symbol, of the standard of its folder and named as a project names the file of its key.
 #[test]

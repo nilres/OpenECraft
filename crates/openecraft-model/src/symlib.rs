@@ -822,6 +822,7 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
         return Err(problem);
     }
     // Another drawing of a shipped key: a project that changes its standard keeps its wires and its functions.
+    let mut function_kind = function_kind;
     if let Some(shipped) = symbols::builtin(&shipped_key) {
         let same = symbol.pins.len() == shipped.pins.len() && symbol.pins.iter().zip(&shipped.pins).all(|(a, b)| a.pos == b.pos && a.label == b.label);
         if !same {
@@ -829,12 +830,15 @@ pub fn shipped_symbol(prj: &Project, key: &str, shipped_key: Option<&str>, stand
         }
         let given = function_kind.or(symbol.function_kind);
         if let (Some(kind), Some(given)) = (symbols::iec_kind(&shipped_key), given) {
-            if given.for_points(symbol.pins.iter().map(|p| p.label.as_str())) != kind {
+            // Both as the connection points make them: a 4-pole main switch is written as a 3-pole one.
+            let points: Vec<&str> = symbol.pins.iter().map(|p| p.label.as_str()).collect();
+            if given.for_points(points.iter().copied()) != kind.for_points(points.iter().copied()) {
                 return Err(tr_fmt!("{} has the function kind {} in every standard, not {}", shipped_key, tr(kind.title()), tr(given.title())));
             }
         }
-        // The kind as its first drawing names it (a 4-pole main switch is written as a 3-pole one).
-        symbol.function_kind = given.or_else(|| symbols::iec_kind(&shipped_key));
+        // The kind as its first drawing names it.
+        function_kind = symbols::iec_kind(&shipped_key).or(given);
+        symbol.function_kind = function_kind;
         if let Some(class) = symbols::shipped_class(&shipped_key) {
             symbol.class = class.to_string();
         }
