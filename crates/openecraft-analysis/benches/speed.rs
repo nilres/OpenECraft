@@ -78,9 +78,9 @@ const BLOCK_FULL: Budget = Budget { name: "block values, all computed", target_m
 const BLOCK_ONE: Budget = Budget { name: "block values, one read edited", target_ms: None, limit_ms: [200.0, 200.0] };
 const BLOCK_PAGE: Budget = Budget { name: "  a page of them, all edited", target_ms: Some(100.0), limit_ms: [50.0, 50.0] };
 const BLOCK_ALL: Budget = Budget { name: "block values, all reads edited", target_ms: None, limit_ms: [400.0, 400.0] };
-const BLOCK_TABLE_PLAIN: Budget = Budget { name: "devices table, every value computed", target_ms: None, limit_ms: [1500.0, 1500.0] };
-const BLOCK_TABLE: Budget = Budget { name: "devices table, block values kept", target_ms: None, limit_ms: [1500.0, 1500.0] };
-const BLOCK_TABLE_EDIT: Budget = Budget { name: "  the same after an edit of one", target_ms: None, limit_ms: [1500.0, 1500.0] };
+const BLOCK_TABLE_PLAIN: Budget = Budget { name: "devices table, every value computed", target_ms: None, limit_ms: [300.0, 300.0] };
+const BLOCK_TABLE: Budget = Budget { name: "devices table, block values kept", target_ms: None, limit_ms: [300.0, 300.0] };
+const BLOCK_TABLE_EDIT: Budget = Budget { name: "  the same after an edit of one", target_ms: None, limit_ms: [300.0, 300.0] };
 const BLOCK_ROWS: usize = 10_000;
 /// The block properties a page shows in [`block_budgets`].
 const BLOCK_PAGE_ROWS: usize = 200;
@@ -596,7 +596,10 @@ fn block_table_budgets() -> bool {
     let mut s = Session::new(prj, None);
     let units = Default::default();
     let plain = |s: &Session| tables::rows_in(&s.prj, &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
-    let kept = |s: &Session| tables::rows_with(s.values(), &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units);
+    let kept = |s: &Session| {
+        let values = s.values();
+        tables::rows_with(&s.prj, &|o, k| values.get(o, k), &s.analysis.netlist, &s.analysis.open, TableKind::Devices, &units)
+    };
     assert_eq!(kept(&s), plain(&s));
     let (mut a, mut b) = (Vec::new(), Vec::new());
     for _ in 0..7 {
