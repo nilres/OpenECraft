@@ -27,6 +27,13 @@ pub trait Files {
     fn read(&mut self, _path: &str) -> Result<Vec<u8>, String> {
         Err(tr("Files cannot be read here: give the content instead").to_string())
     }
+
+    /// The file system a tool reads the company library of the project from (`export` with a
+    /// profile the project lacks); a front end without files, or one that reads a master library
+    /// only when its user trusts it (the editor), has none.
+    fn file_system(&self) -> Option<&dyn FileSystem> {
+        None
+    }
 }
 
 /// A front end that writes no files: the tools return the content instead.
@@ -808,7 +815,7 @@ pub fn preview_page(plugins: &Plugins, prj: &Project, page: usize, a: &Args) -> 
 /// Runs an exporter of the registry: `page` and the file name of `path` are passed
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
-    let out = export_content(plugins, &openecraft_core::fsys::Native, need(prj)?, a, a.str("path"))?;
+    let out = export_content(plugins, files.file_system(), need(prj)?, a, a.str("path"))?;
     let changed = serde_json::to_value(&out.changed).unwrap_or_default();
     match a.str("path") {
         Some(path) => {
@@ -826,11 +833,12 @@ fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 
 /// Runs the exporter `format` with `language`, `page` and `options` of `a`, or those of
 /// the export profile `profile` (the others given win): the project's, else that of its company
-/// library on `fs`; `file` is the name of the file it goes to.
-pub fn export_content(plugins: &Plugins, fs: &dyn FileSystem, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
-    let profile = match a.str("profile") {
-        Some(p) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
-        None => None,
+/// library on `fs` (none: the project's only); `file` is the name of the file it goes to.
+pub fn export_content(plugins: &Plugins, fs: Option<&dyn FileSystem>, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
+    let profile = match (a.str("profile"), fs) {
+        (Some(p), Some(fs)) => Some(crate::builtin::integration::export_profile(fs, prj, p)?),
+        (Some(p), None) => Some(interchange::profile(prj, p)?.clone()),
+        (None, _) => None,
     };
     let profile = profile.as_ref();
     let name = a.str("format").or(profile.map(|p| p.exporter.as_str())).ok_or_else(|| tr_fmt!("Missing parameter: {}", "format"))?;

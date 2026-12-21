@@ -17,12 +17,16 @@ impl openecraft_api::output::Files for Disk {
     fn read(&mut self, path: &str) -> Result<Vec<u8>, String> {
         std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))
     }
+
+    fn file_system(&self) -> Option<&dyn openecraft_core::fsys::FileSystem> {
+        Some(&openecraft_core::fsys::Native)
+    }
 }
 
 /// Runs the exporter `format` of `a` on the open project; `file` is the name of the
 /// file it goes to.
 pub(super) fn export_content(s: &Session, a: &Args, file: Option<&str>) -> Result<openecraft_api::Exported, String> {
-    openecraft_api::output::export_content(&s.plugins, &openecraft_core::fsys::Native, s.project()?, a, file)
+    openecraft_api::output::export_content(&s.plugins, Some(&openecraft_core::fsys::Native), s.project()?, a, file)
 }
 
 #[cfg(test)]

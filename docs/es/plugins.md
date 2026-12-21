@@ -131,8 +131,8 @@ recibe entonces esos caracteres como parámetro `charset` (el JSON de `accepts`;
 `interchange::charset_of`) y escribe sus nombres con ellos en lugar de los suyos. Los esquemas de
 importación y los perfiles de exportación son elementos de biblioteca (`import_scheme`,
 `export_profile`; `library/general/`): una sincronización de biblioteca los toma de la biblioteca
-maestra de la empresa (`set_library_master`, `sync_library`), e `import_into` y `export` también
-encuentran uno de la biblioteca maestra que le falta al proyecto (el propio del proyecto con el
+maestra de la empresa (`set_library_master`, `sync_library`), y en la línea de comandos `import_into` y
+`export` también encuentran uno de la biblioteca maestra que le falta al proyecto (el propio del proyecto con el
 mismo nombre tiene prioridad). Una carpeta de un diseño anterior los guarda en su índice hasta el
 siguiente guardado.
 

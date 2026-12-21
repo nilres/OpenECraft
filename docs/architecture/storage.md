@@ -255,7 +255,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   `library/general/<kind>/` as every kind (not `schemes/import` and `schemes/export` as the section on interchange
   first placed them). A library sync takes them from the master library of the company, and `import_into` and
   `export` find one of the master library the project lacks (`builtin::integration::import_scheme`,
-  `export_profile`, reading `store::library_sync::company_items`); the project's own of the same name wins. The
+  `export_profile`, reading `store::library_sync::company_items`); the project's own of the same name wins. Only the command line reads the master for them
+  (`output::Files::file_system`): the editor and its agents read a master only when its user trusts it. The
   first save or commit of a folder of layout 19 moves them out of its index; the mark of the index stays
   `"library": 2`. Older builds refuse a folder of layout 20 by its layout and an archive of it by the archive
   version 15.

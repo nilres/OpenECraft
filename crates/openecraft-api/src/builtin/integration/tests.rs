@@ -232,9 +232,21 @@ fn an_export_takes_a_profile_of_the_company_library() {
     let (p, mut prj) = crate::builtin::step_testing::setup();
     prj.standards.masters.insert("general".into(), dir.to_string_lossy().into_owned());
     let args = json!({ "profile": "Devices" }).as_object().unwrap().clone();
-    let out = crate::output::export_content(&p, &fs, &prj, &crate::params::Args(&args), None).unwrap();
+    let out = crate::output::export_content(&p, Some(&fs), &prj, &crate::params::Args(&args), None).unwrap();
     let text = out.text().unwrap();
     assert!(text.lines().next().unwrap().contains("tag"), "{text}");
     let none = json!({ "profile": "Missing" }).as_object().unwrap().clone();
-    assert!(crate::output::export_content(&p, &fs, &prj, &crate::params::Args(&none), None).is_err());
+    assert!(crate::output::export_content(&p, Some(&fs), &prj, &crate::params::Args(&none), None).is_err());
+}
+
+/// The editor runs `export` without files: it reads no master library (the editor asks its user
+/// before it reads one), only the project's own profiles count.
+#[test]
+fn an_export_without_files_reads_no_master_library() {
+    let (p, mut prj) = crate::builtin::step_testing::setup();
+    prj.standards.masters.insert("general".into(), "/nowhere/company".into());
+    let args = json!({ "profile": "Devices" }).as_object().unwrap().clone();
+    let export = crate::output::find("export").unwrap();
+    let error = (export.run)(&p, Some(&mut prj), &crate::params::Args(&args), &mut crate::output::NoFiles).unwrap_err();
+    assert!(error.contains("Devices") && !error.contains("nowhere"), "{error}");
 }

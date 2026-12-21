@@ -125,8 +125,8 @@ parameters as text and the characters the target accepts. `export` takes it as `
 as the parameter `charset` (the JSON of `accepts`; `interchange::charset_of`) and writes
 its names in them instead of its own. Import schemes and export
 profiles are library items (`import_scheme`, `export_profile`; `library/general/`): a library
-sync takes them from the company's master library (`set_library_master`, `sync_library`), and
-`import_into` and `export` also find one of the master library that the project lacks (the
+sync takes them from the company's master library (`set_library_master`, `sync_library`), and on
+the command line `import_into` and `export` also find one of the master library that the project lacks (the
 project's own of the same name wins). A folder of an older layout keeps them in its index until
 the next save.
 

@@ -133,7 +133,7 @@ Zeichen dann als Parameter `charset` (das JSON von `accepts`; `interchange::char
 schreibt seine Namen in ihnen statt in seinen eigenen. Importschemata und
 Exportprofile sind Bibliothekselemente (`import_scheme`, `export_profile`; `library/general/`):
 ein Bibliotheksabgleich übernimmt sie aus der Stammbibliothek der Firma (`set_library_master`,
-`sync_library`), und `import_into` und `export` finden auch eines der Stammbibliothek, das dem
+`sync_library`), und auf der Kommandozeile finden `import_into` und `export` auch eines der Stammbibliothek, das dem
 Projekt fehlt (das eigene des Projekts mit demselben Namen hat Vorrang). Ein Ordner eines älteren
 Layouts hält sie bis zum nächsten Speichern in seinem Index.
 
