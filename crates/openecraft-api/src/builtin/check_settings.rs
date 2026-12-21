@@ -6,7 +6,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::checks::{Accepted, Level};
+use openecraft_core::model::checks::{Accepted, CheckType, Level};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -54,6 +54,15 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_level,
     },
     CtxSpec {
+        name: "set_message_type",
+        help: tr_const!("Sets when a kind of message or the messages of a check are looked for in the check scheme the project uses; an edit that makes a message set to prevent is refused"),
+        params: &[
+            param("code", Kind::Str, tr_const!("Message code, e.g. wires.3f9a1c, or the name of a check")),
+            param("type", Kind::Str, tr_const!("none, offline, online, prevent, module, or default to take the change back")),
+        ],
+        run: set_type,
+    },
+    CtxSpec {
         name: "accept_message",
         help: tr_const!("Accepts a message as checked, so that it is no longer counted until it changes"),
         params: &[
@@ -83,6 +92,7 @@ fn show(prj: &Project, _: &Args) -> Result<Value, String> {
         "scheme": s.active().map(|x| x.name.as_str()).unwrap_or_default(),
         "scheme_id": s.scheme_id,
         "disabled": s.disabled_checks(),
+        "types": s.active().map(|x| x.types.iter().map(|(code, t)| (code.clone(), json!(t.key()))).collect::<serde_json::Map<_, _>>()).unwrap_or_default(),
         "levels": s.message_levels().iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date, "content": a.content })).collect::<Vec<_>>(),
         "reopen_changed": s.reopen_changed,
@@ -141,6 +151,21 @@ fn set_level(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let level = level(a.req("level"))?;
         prj.check_settings.set_level(&code, level);
+        show(prj, a)
+    })
+}
+
+fn set_type(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let code = a.req("code").trim().to_string();
+        if !is_code(&code) {
+            return Err(tr_fmt!("{} is not a message code as shown by check (e.g. wires.3f9a1c)", code));
+        }
+        let t = match a.req("type").trim().to_ascii_lowercase().as_str() {
+            "default" | "" => None,
+            other => Some(CheckType::ALL.into_iter().find(|t| t.key() == other).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("Unknown type of check: {}", other)))?),
+        };
+        prj.check_settings.set_check_type(&code, t);
         show(prj, a)
     })
 }

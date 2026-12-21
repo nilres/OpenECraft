@@ -802,6 +802,11 @@ fn an_override_survives_a_change_of_the_project_default_and_the_levels_are_enfor
     set_project_default(&mut prj, "custom.zone", "C").unwrap();
     assert_eq!((get(&prj, &m1, "custom.zone"), origin(&prj, &m1, "custom.zone")), ("Z".to_string(), Origin::Stored));
     assert_eq!((get(&prj, &m2, "custom.zone"), origin(&prj, &m2, "custom.zone")), ("C".to_string(), Origin::Project));
+    // The own value names the level it overrides; without the project value, the definition's default.
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("C".to_string(), Origin::Project)));
+    set_project_default(&mut prj, "custom.zone", "").unwrap();
+    assert_eq!(inherited_origin(&prj, &m1, "custom.zone"), Some(("A".to_string(), Origin::Default)));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
     // Renaming and removing the property take the project default with them.
     let id = def(&prj, "custom.zone").unwrap().id;
     openecraft_core::schema::rename(&mut prj, id, "custom.area").unwrap();
@@ -1091,4 +1096,23 @@ fn renamed_cable_cores_keep_their_rows() {
     set(&mut prj, &Object::Cable("-W1".into()), "cable.cores", "BN BK GY").unwrap();
     assert_eq!(prj.cables[0].cores, "BN BK GY");
     assert_eq!(prj.cables[0].core_row("BK").map(|r| (r.id, r.spare)), Some((row, true)));
+}
+
+/// Roadmap 2.14: the properties panel offers the project value only where `set_project_default` takes it; a
+/// binding of a PLC channel is plain text but is never set for the project.
+#[test]
+fn the_project_value_is_offered_only_where_it_can_be_set() {
+    let mut prj = project();
+    let d = PropDef { key: "custom.zone".into(), name: "Zone".into(), class: ObjectClass::Device, ..Default::default() };
+    define(&mut prj, d).unwrap();
+    let zone = def(&prj, "custom.zone").unwrap().clone();
+    assert!(project_value_allowed(&zone, "custom.zone"));
+    set_project_default(&mut prj, "custom.zone", "C").unwrap();
+    let plc = def(&prj, "function.plc_address").unwrap().clone();
+    assert!(!project_value_allowed(&plc, "function.plc_address[1]"));
+    assert!(set_project_default(&mut prj, "function.plc_address[1]", "%I0.0").is_err());
+    let narrowed = PropDef { override_levels: vec!["object".into()], ..zone };
+    assert!(!project_value_allowed(&narrowed, "custom.zone"));
+    define(&mut prj, narrowed).unwrap();
+    assert!(set_project_default(&mut prj, "custom.zone", "D").is_err());
 }

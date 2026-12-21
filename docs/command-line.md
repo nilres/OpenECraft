@@ -654,6 +654,7 @@ plugin names it in its answer (`"code"`, see [plugins](plugins.md#protocol)).
 | `out_of_range` | 14 | a value outside its range |
 | `needs_upgrade` | 15 | the file or plugin was written for a newer version |
 | `cancelled` | 16 | stopped before it was done: a plugin that did not answer in time, a request the user of the editor stopped |
+| `conflict` | 17 | the change makes a message of a kind the check scheme sets to prevent errors (`set_message_type`) |
 
 `OPENECRAFT_LOG` names a log file of the command line and the MCP server: it gets the
 name and code of every failed command and the panics (failed debug asserts too), one line
