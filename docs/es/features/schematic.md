@@ -10,6 +10,9 @@ Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
 Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
 cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
+En la pestaña del marco, **Áreas de ruta** › **Definir uno por uno** convierte las
+columnas y filas uniformes en áreas cuyos bordes y tamaños se pueden cambiar y se
+muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
 
 ## Ingeniería orientada a dispositivos
 
