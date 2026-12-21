@@ -1,0 +1,112 @@
+{
+  "id": "05b61b0770c10d3960c91a8ae17c4275",
+  "name": "Motor (NFPA)",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "nfpa",
+  "key": "nfpa_motor",
+  "item": {
+    "name": "Motor (NFPA)",
+    "key": "nfpa_motor",
+    "library": "",
+    "letter": "M",
+    "class": "motor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Circle": {
+          "c": {"x": 8, "y": 8},
+          "r": 6,
+          "fill": false
+        }
+      },
+      {
+        "Text": {
+          "pos": {"x": 8, "y": 8},
+          "text": "MTR",
+          "size": 2.2,
+          "anchor": "Center"
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 8},
+          "b": {"x": 2, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 8},
+          "b": {"x": 14, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": -4},
+          "b": {"x": 24, "y": 14},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 24, "y": 14},
+          "b": {"x": 8, "y": 14},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "T1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "T2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "T3"
+      },
+      {
+        "pos": {"x": 24, "y": -4},
+        "label": "GND"
+      }
+    ],
+    "bridges": [],
+    "category": "nfpa",
+    "function_kind": "Motor3"
+  }
+}

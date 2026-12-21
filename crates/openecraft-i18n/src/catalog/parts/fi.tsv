@@ -35,6 +35,7 @@ All projects	Kaikki projektit
 Allowed groups	Sallitut ryhmät
 Also groups of groups (Active Directory)	Myös ryhmien ryhmät (Active Directory)
 Amplifiers, controllers	Vahvistimet, säätimet
+An administrator checks and approves the suggestion before the part is added	Ylläpitäjä tarkistaa ja hyväksyy ehdotuksen ennen osan lisäämistä
 Analog sensor	Analoginen anturi
 Approval of new accounts	Uusien tilien hyväksyntä
 Approved user {}	Käyttäjä {} hyväksytty
@@ -108,8 +109,14 @@ Control blocks	Ohjauslohkot
 Control cable	Ohjauskaapeli
 Converters	Muuttajat
 Cooling units	Jäähdytyskoneikot
+Could not read the saved credential (system error {})	Tallennettuja kirjautumistietoja ei voitu lukea (järjestelmävirhe {})
+Could not read the saved project-server sign-in (system error {})	Tallennettua projektipalvelimen kirjautumista ei voitu lukea (järjestelmävirhe {})
 Could not read the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen lukeminen epäonnistui (Windows-virhe {})
+Could not remove the saved credential (system error {})	Tallennettuja kirjautumistietoja ei voitu poistaa (järjestelmävirhe {})
+Could not remove the saved project-server sign-in (system error {})	Tallennettua projektipalvelimen kirjautumista ei voitu poistaa (järjestelmävirhe {})
 Could not remove the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen poistaminen epäonnistui (Windows-virhe {})
+Could not save the credential (system error {})	Kirjautumistietoja ei voitu tallentaa (järjestelmävirhe {})
+Could not save the project-server sign-in (system error {})	Projektipalvelimen kirjautumista ei voitu tallentaa (järjestelmävirhe {})
 Could not save the shared Data Portal token (Windows error {})	Yhteisen Data Portal -tunnisteen tallentaminen epäonnistui (Windows-virhe {})
 Coupling motor pumps	Kytkinmoottoripumput
 Couplings	Pikaliittimet
@@ -161,6 +168,7 @@ Duration	Kesto
 EDZ archive (7-Zip)	EDZ-arkisto (7-Zip)
 EDZ archive (ZIP)	EDZ-arkisto (ZIP)
 EPLAN Data Portal	EPLAN Data Portal
+EPLAN Data Portal archives of up to {} GB each. They are imported one after the other in the background; parts that the server has are merged.	EPLAN Data Portal -arkistoja, enintään {} Gt kukin. Ne tuodaan peräkkäin taustalla; palvelimella jo olevat osat yhdistetään.
 EPLAN data (EDZ)	EPLAN-tiedot (EDZ)
 EPLAN macro: {} representations, {} of them for the schematic	EPLAN-makro: {} esitystapaa, joista {} piirikaaviota varten
 EPLAN parts XML	EPLAN-osien XML
@@ -244,10 +252,12 @@ Housing accessories, external extension	Kotelotarvikkeet, ulkoinen asennus
 Housing accessories, internal extension	Kotelotarvikkeet, sisäinen asennus
 Hydraulic motors	Hydraulimoottorit
 Hydraulic tanks	Hydraulisäiliöt
+I confirm that the data may be passed on under the stated licence	Vahvistan, että tiedot saa jakaa edelleen ilmoitetulla lisenssillä
 Images (PNG, JPEG, GIF, WebP, SVG)	Kuvat (PNG, JPEG, GIF, WebP, SVG)
 Import / export	Tuonti / vienti
 Import parts	Tuo osia
 Imported {} parts (revision {})	{} osaa tuotu (revisio {})
+Importing	Tuodaan
 In use by	Käytössä käyttäjällä
 In use by {}	Käytössä käyttäjällä {}
 Inductors	Induktanssit
@@ -265,6 +275,7 @@ Last sign-in	Viimeisin kirjautuminen
 Legend plate	Kilpi
 Level detector	Raja-arvoanturi
 Level switches	Pintakytkimet
+Licence or source	Lisenssi tai lähde
 Lifter	Nostin
 Light barrier	Valokenno
 Limit switch	Rajakytkin
@@ -319,6 +330,8 @@ No groups	Ei ryhmiä
 No open sessions	Ei avoimia istuntoja
 No projects found	Projekteja ei löytynyt
 No settings file for the level {}	Tasolle {} ei ole asetustiedostoa
+No submissions	Ei ehdotuksia
+No uploads yet	Ei vielä lähetyksiä
 No users	Ei käyttäjiä
 Nobody works on a project	Kukaan ei työskentele minkään projektin parissa
 Non-return valves	Takaiskuventtiilit
@@ -367,8 +380,10 @@ PV rail connector	Aurinkopaneelikiskon jatkos
 Part (source)	Osa (lähde)
 Part (target)	Osa (kohde)
 Part files (documents, images, models, macros)	Osan tiedostot (asiakirjat, kuvat, mallit, makrot)
+Part {} added	Osa {} lisätty
 Part {} exists already	Osa {} on jo olemassa
 Part {} not found	Nimikettä {} ei löytynyt
+Part {} removed	Osa {} poistettu
 Parts import failed: {}	Osien tuonti epäonnistui: {}
 Parts per catalog	Osat luetteloittain
 Parts per manufacturer	Osat valmistajittain
@@ -422,12 +437,15 @@ Reader	Lukija
 Readers keep favorites, manufacturers maintain the parts and catalogs of their manufacturer, editors all parts, administrators also the users.	Lukijat tallentavat suosikkeja, valmistajat ylläpitävät oman valmistajansa osia ja luetteloita, muokkaajat kaikkia osia ja järjestelmänvalvojat myös käyttäjiä.
 Reading Vault items ({} of {})…	Luetaan Vault-nimikkeitä ({} / {})…
 Rear / side panel	Taka- / sivuseinä
+Reason	Syy
 Reducer	Supistus
 Reducing plates	Supistuslevyt
 Register	Rekisteröidy
 Registered users become readers: they keep favorites and read the parts even when reading needs a sign-in. Give them more rights in Users.	Rekisteröityneistä käyttäjistä tulee lukijoita: he tallentavat suosikkeja ja lukevat osia, vaikka lukeminen vaatisi kirjautumisen. Anna heille lisää oikeuksia kohdassa Käyttäjät.
 Registration	Rekisteröityminen
 Reject the registration of {}? The account is deleted.	Hylätäänkö käyttäjän {} rekisteröityminen? Tili poistetaan.
+Reject the suggestion for {}?	Hylätäänkö ehdotus osalle {}?
+Removal	Poisto
 Remove logo	Poista logo
 Remove the file from the part	Poista tiedosto osasta
 Remove the history entries beyond the limits of the server and compact the database? The removed versions cannot be restored; with a large database this takes a few minutes.	Poistetaanko palvelimen rajat ylittävät historiamerkinnät ja tiivistetäänkö tietokanta? Poistettuja versioita ei voi palauttaa; suuressa tietokannassa tämä kestää muutaman minuutin.
@@ -437,6 +455,7 @@ Removes the history entries beyond the limits of the server and the files nothin
 Repeat password	Toista salasana
 Replace the roles and grants with those of the file?	Korvataanko roolit ja myönnöt tiedoston rooleilla ja myönnöillä?
 Replaced by {}	Korvattu osalla {}
+Request removal	Pyydä poistoa
 Resistors	Vastukset
 Restore from a file	Palauta tiedostosta
 Return flushing filters, all-autom.	Huuhtelusuodattimet, täysautomaattiset
@@ -488,6 +507,7 @@ Sign in or connect with the access token to change parts	Kirjaudu sisään tai y
 Sign in or name the inspector in the report data first.	Kirjaudu sisään tai anna ensin tarkastaja pöytäkirjan tiedoissa.
 Sign in to keep favorites	Kirjaudu sisään, jotta voit tallentaa suosikkeja
 Sign in to see the projects	Kirjaudu sisään nähdäksesi projektit
+Sign in to suggest a part or a removal	Kirjaudu sisään ehdottaaksesi osaa tai pyytääksesi poistoa
 Sign in with a user account	Kirjaudu käyttäjätilillä
 Sign in with the access token of the server	Kirjaudu palvelimen käyttöoikeustokenilla
 Sign out everywhere	Kirjaa ulos kaikkialta
@@ -501,6 +521,7 @@ Signal device, optical	Merkinantolaite, optinen
 Signature	Allekirjoitus
 Signed in	Kirjautuneet
 Signed in with Cloudflare Access. You can close this window and go back to OpenECraft.	Kirjauduttu Cloudflare Access-palvelulla. Voit sulkea tämän ikkunan ja palata OpenECraftiin.
+Signed-in users may ask for a part to be removed; an administrator decides	Kirjautuneet käyttäjät voivat pyytää osan poistoa; ylläpitäjä päättää asiasta
 Silencers	Äänenvaimentimet
 Silo	Siilo
 Single-phase motor	Yksivaihemoottori
@@ -520,6 +541,10 @@ Storage	Tallennus
 Strainer	Siivilä
 Strip label	Liitinriman kilpi
 Sub-plates	Liitäntälevyt
+Submissions	Ehdotukset
+Submit	Lähetä
+Submitted	Lähetetty
+Suggest a new part	Ehdota uutta osaa
 Support	Pidike
 Support rails	Liukukiskot
 Suspension	Laakerointi
@@ -529,6 +554,7 @@ Switch NO	Kytkin sulkeutuva
 Switching jumper	Kytkentäsilta
 Switching lock	Kytkentälukitus
 Swivel drives	Kääntötoimilaitteet
+Symbols the macros only name are taken from the EPLAN master data of the server.	Symbolit, jotka makrot vain nimeävät, haetaan palvelimen EPLAN-perustiedoista.
 System monitoring	Järjestelmän valvonta
 Temperature sensors	Lämpötila-anturit
 Terminal label	Riviliittimen merkintäkilpi
@@ -560,13 +586,16 @@ The macro {} was not read completely: {}	Makroa {} ei luettu kokonaan: {}
 The manufacturer's download pages, online catalog and EPLAN data of the catalog's parts	Valmistajan lataussivut, verkkoluettelo ja EPLAN-tiedot luettelon osille
 The password needs at least {} characters	Salasanassa on oltava vähintään {} merkkiä
 The passwords do not match	Salasanat eivät täsmää
+The project changed while loading. Its changes will be loaded again.	Projekti muuttui latauksen aikana. Muutokset ladataan uudelleen.
 The project has no devices	Projektissa ei ole laitteita
 The project has no pages	Projektissa ei ole sivuja
 The project has no parts	Projektissa ei ole osia
+The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server to the release of {} or a later one.	Projektipalvelin ({}) hyväksyy tiedostomuodot versioon {} asti; projekti on muodossa {}. Päivitä palvelin julkaisuun {} tai uudempaan.
 The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.	Projektipalvelin ({}) hyväksyy tiedostomuodot {} asti; projekti on muodossa {}. Päivitä palvelin.
 The projects the role applies to (* and ? as wildcards), separated by commas; empty: all	Projektit, joita rooli koskee (* ja ? jokerimerkkeinä), pilkuilla erotettuina; tyhjä: kaikki
 The registration is closed	Rekisteröityminen on suljettu
 The registration is open	Rekisteröityminen on avoinna
+The removal request was sent; an administrator will decide	Poistopyyntö lähetettiin; ylläpitäjä päättää asiasta
 The roles given here apply to this catalog and its parts, whatever their manufacturer; deny takes the rights of the role away. Reading is a right of the whole server.	Tässä annetut roolit koskevat tätä luetteloa ja sen osia valmistajasta riippumatta; estä poistaa roolin oikeudet. Lukeminen on koko palvelimen oikeus.
 The roles given here apply to this project; deny takes the rights of the role away. Only administrators lift a denial.	Tässä annetut roolit koskevat tätä projektia; estä poistaa roolin oikeudet. Vain järjestelmänvalvojat voivat kumota eston.
 The roles, the grants, the groups and the access without sign-in, with the version of the server. Restoring replaces the roles and grants and adds the groups; the directories stay as set up on the server.	Roolit, myönnöt, ryhmät ja käyttö ilman kirjautumista palvelimen versiolla. Palautus korvaa roolit ja myönnöt ja lisää ryhmät; hakemistopalvelut pysyvät palvelimelle määritettyinä.
@@ -574,6 +603,7 @@ The server cannot be reached	Palvelimeen ei saada yhteyttä
 The server keeps the last {} ended sessions.	Palvelin säilyttää {} viimeisintä päättynyttä istuntoa.
 The server offers no sign-in with Cloudflare Access ({})	Palvelin ei tarjoa Cloudflare Access-kirjautumista ({})
 The server records who changed a part and when (the history of the part).	Palvelin kirjaa, kuka muutti osaa ja milloin (osan historia).
+The server records who suggested a part or asked for its removal.	Palvelin tallentaa tiedon siitä, kuka ehdotti osaa tai pyysi sen poistoa.
 The server records who works on which project and when: the open sessions, the locked pages and the latest ended sessions with their saves. The other users of a project see who has locked a page; administrators see the sessions.	Palvelin kirjaa, kuka työskentelee minkä projektin parissa ja milloin: avoimet istunnot, lukitut sivut ja viimeisimmät päättyneet istunnot tallennuksineen. Projektin muut käyttäjät näkevät, kuka on lukinnut sivun; järjestelmänvalvojat näkevät istunnot.
 The server sent no text	Palvelin ei lähettänyt tekstiä
 The sign-in in the web browser was not finished in time	Kirjautumista verkkoselaimessa ei saatu valmiiksi ajoissa
@@ -581,12 +611,15 @@ The sign-in server of Cloudflare Access does not register clients	Cloudflare Acc
 The sign-in server of Cloudflare Access does not support PKCE (S256)	Cloudflare Accessin kirjautumispalvelin ei tue PKCE:tä (S256)
 The sign-in server of Cloudflare Access names an address that is not https: {}	Cloudflare Accessin kirjautumispalvelin ilmoittaa osoitteen, joka ei ole https: {}
 The sign-in with Cloudflare Access cannot be saved for this server	Cloudflare Access-kirjautumista ei voi tallentaa tälle palvelimelle
+The suggestion was sent; an administrator will check it	Ehdotus lähetettiin; ylläpitäjä tarkistaa sen
 The test failed	Testi epäonnistui
 The test succeeded	Testi onnistui
+The upload broke off	Lähetys keskeytyi
 The upload is finished	Lataus palvelimelle on valmis
 The users with their role, manufacturer, groups and last sign-in, without passwords.	Käyttäjät rooleineen, valmistajineen, ryhmineen ja viimeisimpine kirjautumisineen ilman salasanoja.
 Thermometers	Lämpömittarit
 Thermostat valves	Termostaattiventtiilit
+This server imports no uploaded files: put openecraft-cli beside it or start it with --importer.	Tämä palvelin ei tuo lähetettyjä tiedostoja: sijoita openecraft-cli sen viereen tai käynnistä se valitsimella --importer.
 This user name cannot be used	Tätä käyttäjänimeä ei voi käyttää
 This user name is taken	Käyttäjänimi on varattu
 Three-phase motor	Kolmivaihemoottori
@@ -611,8 +644,13 @@ Unexpected Data Portal response	Odottamaton Data Portal -vastaus
 Unknown conflict rule: {} (refuse or rename)	Tuntematon ristiriitasääntö: {} (refuse tai rename)
 Unknown format	Tuntematon muoto
 Unknown workspace template: {} ({})	Tuntematon työtilan malli: {} ({})
+Upload EDZ files	Lähetä EDZ-tiedostoja
+Uploaded: the import runs on the server	Lähetetty: tuonti on käynnissä palvelimella
+Uploading	Lähetetään
 Uploading {} to Vault ({} %)…	Ladataan {} Vaultiin ({} %)…
 Uploading {} to Vault…	Ladataan {} Vaultiin…
+Uploading {}: {} of {}	Lähetetään {}: {} / {}
+Uploads	Lähetykset
 User account	Käyttäjätili
 User bind	Käyttäjän sidonta
 User deleted	Käyttäjä poistettu
@@ -635,9 +673,11 @@ Ventilator	Puhallin
 Viewers open projects read only, reviewers also save reviews, editors change and create projects, managers also delete them and give rights on them, administrators manage the server.	Katselijat avaavat projektit vain luku -tilassa, tarkastajat tallentavat myös kommentteja, muokkaajat muuttavat ja luovat projekteja, projektipäälliköt myös poistavat niitä ja antavat niihin oikeuksia, järjestelmänvalvojat hallitsevat palvelinta.
 Voltage source	Jännitelähde
 Voltage source and generator	Jännitelähde ja generaattori
+Waiting	Odottaa
 Waiting accounts cannot sign in; approve or reject them in Users.	Odottavat tilit eivät voi kirjautua; hyväksy tai hylkää ne kohdassa Käyttäjät.
 Washer	Aluslevy
 Water traps	Vedenerottimet
+Where the data comes from and under which terms, e.g. manufacturer's datasheet, CC BY 4.0	Mistä tiedot ovat peräisin ja millä ehdoilla, esim. valmistajan datalehti, CC BY 4.0
 Wind deflector	Tuulenohjain
 Wiring material	Johdotustarvikkeet
 Without a user: connects and binds with the service account. With a user: signs them in and shows their groups.	Ilman käyttäjää: yhdistää ja sitoutuu palvelutilillä. Käyttäjän kanssa: kirjaa hänet sisään ja näyttää hänen ryhmänsä.
@@ -647,6 +687,7 @@ Wrong access token	Väärä käyttöoikeustokeni
 Wrong user name or password	Väärä käyttäjänimi tai salasana
 You may not change parts of manufacturer {}	Et saa muuttaa valmistajan {} osia
 You may not see any project	Et saa nähdä yhtään projektia
+You may read the report; entering results needs the right to save reviews.	Voit lukea raportin; tulosten syöttäminen vaatii tarkastusten tallennusoikeuden.
 Your account awaits the approval of an administrator	Tilisi odottaa järjestelmänvalvojan hyväksyntää
 Your account was created. An administrator has to approve it before you can sign in.	Tilisi on luotu. Järjestelmänvalvojan on hyväksyttävä se, ennen kuin voit kirjautua.
 Your browser keeps the language and the settings of the page you chose and, while you are signed in, the key of your session. Signing out removes the key; clearing the site data of the browser removes all of it.	Selaimesi säilyttää valitsemasi kielen ja sivun asetukset sekä istuntosi avaimen niin kauan kuin olet kirjautuneena. Uloskirjautuminen poistaa avaimen; selaimen sivustotietojen tyhjentäminen poistaa kaiken.
@@ -673,10 +714,17 @@ unexpected answer: {}	odottamaton vastaus: {}
 you	sinä
 {} ({}, {})	{} ({}, {})
 {} connections of the EPLAN macro are missing in its symbols	EPLAN-makron {} liitäntää puuttuu sen symboleista
+{} files skipped	{} tiedostoa ohitettu
 {} has no checksum in SHA256SUMS	Tiedostolla {} ei ole tarkistussummaa SHA256SUMS-tiedostossa
+{} imported, {} merged	{} tuotu, {} yhdistetty
+{} is larger than {} GB	{} on suurempi kuin {} Gt
+{} must name an absolute path: {}	Kohteen {} on oltava absoluuttinen polku: {}
+{} of {} parts files	{} / {} osatiedostoa
 {} parts in {} catalogs, revision {}	{} osaa {} luettelossa, revisio {}
 {} parts, {} catalogs, {}	{} osaa, {} luetteloa, {}
 {} projects	{} projektia
+{} steps failed: {}	{} vaihetta epäonnistui: {}
+{} symbols missing in the master data	{} symbolia puuttuu perustiedoista
 {} – save to upload it	{} – tallenna ladataksesi palvelimelle
 {}: a logo has at most 512 kB	{}: logo on enintään 512 kt
 {}: the catalog is no longer open	{}: luettelo ei ole enää auki

@@ -1,0 +1,37 @@
+{
+  "id": "2a49bf71405382bcaa0f8a87aa7fa3da",
+  "name": "Device connection point",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "devconn",
+  "item": {
+    "name": "Device connection point",
+    "key": "devconn",
+    "library": "",
+    "letter": "A",
+    "func": "Connection",
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": -4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "black_box"
+  }
+}

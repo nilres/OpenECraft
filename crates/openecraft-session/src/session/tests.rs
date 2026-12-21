@@ -4656,3 +4656,40 @@ fn a_library_symbol_edit_fits_the_connection_points_of_its_placed_symbols() {
     let placed = &s.prj.pages[0].symbols[0];
     assert_eq!((placed.point_id(2), placed.point_max, placed.point_values.len()), (3, 0, 1));
 }
+
+/// A check that finds every page whose name ends in 9.
+struct PageNines;
+
+impl openecraft_api::Plugin for PageNines {
+    fn info(&self) -> openecraft_api::Info {
+        openecraft_api::Info { id: "page_nines".into(), name: openecraft_api::Text::Borrowed("Nines"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
+    }
+
+    fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
+        reg.check("page_nines", "Nines", |prj, _| {
+            let found = prj.pages.iter().enumerate().filter(|(_, pg)| pg.name.ends_with('9'));
+            Ok(found.map(|(i, pg)| Issue::plain(openecraft_core::issue::Severity::Error, format!("{} ends in 9", pg.name), Some((i, pg.id)))).collect())
+        });
+        Ok(())
+    }
+}
+
+#[test]
+fn a_commit_that_makes_a_message_set_to_prevent_is_taken_back_with_the_page() {
+    use openecraft_core::model::checks::CheckType;
+    let mut plugins = Plugins::default();
+    plugins.add(&PageNines, openecraft_api::Origin::BuiltIn).unwrap();
+    let mut prj = demo_project();
+    prj.check_settings.set_check_type("page_nines", Some(CheckType::Prevent));
+    let mut s = Session::new(prj, None);
+    s.refresh_analysis(&plugins);
+    let before = s.prj.pages[1].clone();
+    s.prj.test_edit().pages[1].name.push('9');
+    assert!(s.commit(true));
+    assert_eq!(s.prj.pages[1], before);
+    let refused = std::mem::take(&mut s.refused);
+    assert!(refused.len() == 1 && refused[0].contains(&format!("page {}9", before.name)), "{refused:?}");
+    assert!(!s.history.can_undo(), "no step was made");
+    s.prj.test_edit().pages[1].name.push('X');
+    assert!(s.commit(true) && s.refused.is_empty() && s.history.can_undo());
+}

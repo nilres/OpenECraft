@@ -38,6 +38,9 @@ pub enum PartsAction {
     /// A macro library (JSON) downloaded from the data portal.
     ImportMacros(String),
     Message(String),
+    /// Reset the parts database: a new empty parts folder, or the example catalog where no
+    /// parts folder keeps it.
+    ResetDatabase,
 }
 
 /// Where the part dropped onto a page comes from.
@@ -52,6 +55,22 @@ pub enum DropSource {
 }
 
 /// The parts of `list` the tree filters: those of the project through its search index.
+/// The parts of `source` as far as they are known without reading them ([`PartsDb::summaries`]).
+fn listed<'a>(source: Source, db: &'a PartsDb, prj: &'a Project) -> &'a [Part] {
+    match source {
+        Source::Database => db.summaries(),
+        Source::Project => &prj.parts,
+    }
+}
+
+/// Adds `part` to the parts of `source`.
+fn add(source: Source, db: &mut PartsDb, prj: &mut Project, part: Part) {
+    match source {
+        Source::Database => db.push(part),
+        Source::Project => prj.parts.push(part),
+    }
+}
+
 fn tree_parts<'a>(source: Source, index: Option<&Narrowing>, text: &str, list: &'a [Part]) -> Vec<&'a Part> {
     match (source, index) {
         (Source::Project, Some(index)) => index.filter_text(text, list),
@@ -139,6 +158,8 @@ pub struct PartsUi {
     model_target: Option<(Source, String)>,
     /// No project is open (the welcome page): its parts and their actions are greyed out.
     pub no_project: bool,
+    /// The parts database is kept in a parts folder: a reset starts a new one and keeps it.
+    pub in_folder: bool,
 }
 
 impl Default for PartsUi {
@@ -163,6 +184,7 @@ impl Default for PartsUi {
             checked: false,
             model_target: None,
             no_project: false,
+            in_folder: false,
         }
     }
 }
@@ -177,11 +199,11 @@ impl PartsUi {
     /// was requested for.
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
         let (source, number) = self.model_target.take().ok_or("no part selected for the model")?;
-        let list = match source {
-            Source::Database => &mut db.parts,
-            Source::Project => &mut prj.parts,
+        let part = match source {
+            Source::Database => db.get_mut(&number),
+            Source::Project => prj.parts.iter_mut().find(|p| p.number == number),
         };
-        let part = list.iter_mut().find(|p| p.number == number).ok_or(tr_fmt!("part {} not found", number))?;
+        let part = part.ok_or(tr_fmt!("part {} not found", number))?;
         Ok(pe::assign_model(part, name, model))
     }
 
@@ -191,9 +213,9 @@ impl PartsUi {
         let mut actions = Vec::new();
         for reply in self.server.poll() {
             if self.server.read_only() && matches!(reply, Reply::Versions(_)) {
-                self.portal.apply(&reply, &self.server.kind.update_candidates(&db.parts));
+                self.portal.apply(&reply, &self.server.kind.update_candidates(db.summaries()));
             } else {
-                self.portal.apply(&reply, &db.parts);
+                self.portal.apply(&reply, db.summaries());
             }
             match reply {
                 Reply::Parts(Ok(list)) => {
@@ -252,9 +274,9 @@ impl PartsUi {
             ui.add_space(4.0);
             // Results are dragged from here onto a schematic page (imported on the drop).
             self.portal.drag_parts = true;
-            if let Some(BrowserEvent::ApplyUpdates) = portal::browser(ui, &mut self.portal, &mut self.server, &db.parts) {
+            if let Some(BrowserEvent::ApplyUpdates) = portal::browser(ui, &mut self.portal, &mut self.server, db.summaries()) {
                 if let Some(updates) = &self.portal.updates {
-                    let n = parts::portal::apply_updates(&mut db.parts, &self.portal.remote, updates);
+                    let n = parts::portal::apply_updates(db.parts_mut(), &self.portal.remote, updates);
                     actions.push(PartsAction::Message(tr_fmt!("{} parts of the database updated – synchronize the project parts in parts management", n)));
                 }
                 self.portal.updates_applied();
@@ -304,11 +326,11 @@ impl PartsUi {
                     self.server.upload(&ctx, std::slice::from_ref(p));
                 }
             }
-            if ui.add_enabled_ui(!busy && full && !db.parts.is_empty(), |ui| icons::text_button(ui, Icon::Upload, &tr_fmt!("Upload database ({})", db.parts.len()))).inner
+            if ui.add_enabled_ui(!busy && full && !db.is_empty(), |ui| icons::text_button(ui, Icon::Upload, &tr_fmt!("Upload database ({})", db.len()))).inner
                 .on_hover_text(tr("Adds / replaces all parts of the local database on the server"))
                 .clicked()
             {
-                self.server.upload(&ctx, &db.parts);
+                self.server.upload(&ctx, &db.to_vec());
             }
             if busy {
                 ui.spinner();
@@ -372,26 +394,42 @@ impl PartsUi {
                         .on_disabled_hover_text(tr("Open or create a project first"));
                     ui.separator();
                     self.keep_checked_of_source();
-                    let list: &mut Vec<Part> = match self.source {
-                        Source::Database => &mut db.parts,
-                        Source::Project => &mut prj.parts,
-                    };
+                    // The database lists its parts by their summaries: a part is read when it is
+                    // copied or edited, never to draw the toolbar or the tree.
+                    let source = self.source;
                     if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
-                        let number = parts::unique_number(list, "NEW.PART");
-                        list.push(Part { number: number.clone(), manufacturer: "NEW".into(), ..Default::default() });
+                        let number = parts::unique_number(listed(source, db, prj), "NEW.PART");
+                        add(source, db, prj, Part { number: number.clone(), manufacturer: "NEW".into(), ..Default::default() });
                         self.selected = Some(number);
                         self.editor.tab = PartTab::General;
                     }
-                    let sel_idx = self.selected.as_ref().and_then(|n| list.iter().position(|p| &p.number == n));
-                    if ui.add_enabled_ui(sel_idx.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
-                        let mut p = list[sel_idx.unwrap()].clone();
-                        p.number = parts::unique_number(list, &format!("{}_COPY", p.number));
-                        self.selected = Some(p.number.clone());
-                        list.push(p);
+                    let selected = self.selected.clone().filter(|n| listed(source, db, prj).iter().any(|p| &p.number == n));
+                    if ui.add_enabled_ui(selected.is_some(), |ui| icons::text_button(ui, Icon::Copy, tr("Copy"))).inner.clicked() {
+                        let number = selected.as_deref().unwrap_or_default();
+                        let copy = match source {
+                            Source::Database => db.get(number).cloned(),
+                            Source::Project => prj.parts.iter().find(|p| p.number == number).cloned(),
+                        };
+                        if let Some(mut p) = copy {
+                            p.number = parts::unique_number(listed(source, db, prj), &format!("{}_COPY", p.number));
+                            self.selected = Some(p.number.clone());
+                            add(source, db, prj, p);
+                        }
                     }
                     if self.checked_parts.is_empty() {
-                        if ui.add_enabled_ui(sel_idx.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
-                            list.remove(sel_idx.unwrap());
+                        if ui.add_enabled_ui(selected.is_some(), |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.clicked() {
+                            let number = selected.unwrap_or_default();
+                            match source {
+                                Source::Database => {
+                                    let mut first = true;
+                                    db.retain(|p| p.number != number || !std::mem::take(&mut first));
+                                }
+                                Source::Project => {
+                                    if let Some(at) = prj.parts.iter().position(|p| p.number == number) {
+                                        prj.parts.remove(at);
+                                    }
+                                }
+                            }
                             self.selected = None;
                         }
                     } else if icons::text_button(ui, Icon::Delete, &tr_fmt!("Delete ({})", self.checked_parts.len()))
@@ -423,14 +461,11 @@ impl PartsUi {
             }
 
             // ---------------------------------------------------------- body
-            let numbers: Vec<String> = db.parts.iter().chain(prj.parts.iter()).map(|p| p.number.clone()).collect();
-            let list: &mut Vec<Part> = match self.source {
-                Source::Database => &mut db.parts,
-                Source::Project => &mut prj.parts,
-            };
+            let numbers: Vec<String> = db.numbers().chain(prj.parts.iter().map(|p| p.number.as_str())).map(String::from).collect();
+            let source = self.source;
             egui::Panel::left("parts_tree_panel").resizable(true).default_size(280.0).size_range(180.0..=460.0).show(ui, |ui| {
                 card(ui, |ui| {
-                    let source = self.source;
+                    let list = listed(source, db, prj);
                     let shown = pe::part_filter_narrowed(ui, "mgr", &list.iter().collect::<Vec<_>>(), &mut self.filter, |text| tree_parts(source, index, text, list));
                     ui.horizontal(|ui| {
                         if ui.button(tr("Check shown")).on_hover_text(tr("Checks every part the filter shows, for deleting them together")).clicked() {
@@ -451,17 +486,21 @@ impl PartsUi {
             });
             egui::CentralPanel::default().show(ui, |ui| {
                 card(ui, |ui| {
-                    let idx = self.selected.as_ref().and_then(|n| list.iter().position(|p| &p.number == n));
-                    match idx {
-                        Some(i) => {
-                            let duplicate = list.iter().filter(|p| p.number == list[i].number).count() > 1;
-                            let before = list[i].number.clone();
-                            if let Some(kind) = pe::part_editor(ui, &mut list[i], &mut self.editor, &numbers, duplicate) {
-                                self.ask_model(self.source, list[i].number.clone());
+                    let selected = self.selected.clone().unwrap_or_default();
+                    let duplicate = listed(source, db, prj).iter().filter(|p| p.number == selected).count() > 1;
+                    // Only the part shown in the editor is read.
+                    let part = match source {
+                        Source::Database => db.get_mut(&selected),
+                        Source::Project => prj.parts.iter_mut().find(|p| p.number == selected),
+                    };
+                    match part.filter(|_| self.selected.is_some()) {
+                        Some(part) => {
+                            if let Some(kind) = pe::part_editor(ui, part, &mut self.editor, &numbers, duplicate) {
+                                self.model_target = Some((source, part.number.clone()));
                                 actions.push(PartsAction::ImportModel(kind));
                             }
-                            if list[i].number != before {
-                                self.selected = Some(list[i].number.clone());
+                            if part.number != selected {
+                                self.selected = Some(part.number.clone());
                             }
                         }
                         None => {
@@ -485,19 +524,21 @@ impl PartsUi {
             if ui.button(tr("Import parts (CSV / JSON)…")).clicked() {
                 actions.push(PartsAction::Import);
             }
-            let src = match self.source {
-                Source::Database => db.parts.clone(),
+            // Every part is read for an export, not to draw the menu.
+            let source = self.source;
+            let whole = |db: &PartsDb, prj: &Project| match source {
+                Source::Database => db.to_vec(),
                 Source::Project => prj.parts.clone(),
             };
             let base = if self.source == Source::Database { "parts_database" } else { "project_parts" };
             if ui.button(tr("Export as CSV…")).clicked() {
-                actions.push(PartsAction::Export { name: format!("{base}.csv"), filter: ("CSV", "csv"), content: parts::to_csv(&src) });
+                actions.push(PartsAction::Export { name: format!("{base}.csv"), filter: ("CSV", "csv"), content: parts::to_csv(&whole(db, prj)) });
             }
             if ui.button(tr("Export as EPLAN parts XML…")).on_hover_text(tr("For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)")).clicked() {
-                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml(&src) });
+                actions.push(PartsAction::Export { name: format!("{base}.xml"), filter: ("XML", "xml"), content: openecraft_parts::to_eplan_xml(&whole(db, prj)) });
             }
             if ui.button(tr("Export as JSON…")).clicked() {
-                let json = serde_json::to_string_pretty(&PartsDb { parts: src }).unwrap_or_default();
+                let json = serde_json::to_string_pretty(&PartsDb::new(whole(db, prj))).unwrap_or_default();
                 actions.push(PartsAction::Export { name: format!("{base}.json"), filter: ("JSON", "json"), content: json });
             }
             ui.separator();
@@ -529,19 +570,19 @@ impl PartsUi {
                 db.sort();
                 actions.push(PartsAction::Message(tr_fmt!("{} example catalog parts refreshed", n)));
             }
-            if self.source == Source::Database
-                && ui
-                    .button(tr("Reset parts database…"))
-                    .on_hover_text(tr("Drops every part of the database and restores the example catalog, e.g. after importing a huge database"))
-                    .clicked()
-            {
+            let tip = if self.in_folder {
+                tr("Starts a new empty parts database in a parts folder of its own, e.g. after importing a huge database; the current one stays in its folder")
+            } else {
+                tr("Drops every part of the database and restores the example catalog, e.g. after importing a huge database")
+            };
+            if self.source == Source::Database && ui.button(tr("Reset parts database…")).on_hover_text(tip).clicked() {
                 self.confirm = Some(Confirm::ResetDatabase);
             }
             if ui.button(tr("Add missing parts of the example catalog")).clicked() {
                 let mut n = 0;
                 for p in parts::default_catalog() {
                     if db.get(&p.number).is_none() {
-                        db.parts.push(p);
+                        db.push(p);
                         n += 1;
                     }
                 }
@@ -565,17 +606,22 @@ impl PartsUi {
     /// Deletes the checked parts from the list shown. Returns how many were deleted.
     fn delete_checked(&mut self, db: &mut PartsDb, prj: &mut Project) -> usize {
         self.keep_checked_of_source();
-        let list: &mut Vec<Part> = match self.source {
-            Source::Database => &mut db.parts,
-            Source::Project => &mut prj.parts,
+        let checked = &self.checked_parts;
+        let (before, after) = match self.source {
+            Source::Database => (db.len(), {
+                db.retain(|p| !checked.contains(&p.number));
+                db.len()
+            }),
+            Source::Project => (prj.parts.len(), {
+                prj.parts.retain(|p| !checked.contains(&p.number));
+                prj.parts.len()
+            }),
         };
-        let before = list.len();
-        list.retain(|p| !self.checked_parts.contains(&p.number));
         if self.selected.as_ref().is_some_and(|n| self.checked_parts.contains(n)) {
             self.selected = None;
         }
         self.checked_parts.clear();
-        before - list.len()
+        before - after
     }
 
     /// The confirmation of a destructive parts action (reset, bulk delete), drawn in the pane under its toolbar: the
@@ -586,8 +632,12 @@ impl PartsUi {
         let mut answer = None;
         card(ui, |ui| {
             match confirm {
+                Confirm::ResetDatabase if self.in_folder => {
+                    ui.label(tr_fmt!("Start a new empty parts database? Its {} parts stay in the parts folder of this one.", db.len()));
+                    ui.weak(tr("Settings › Parts database switches back to it."));
+                }
                 Confirm::ResetDatabase => {
-                    ui.label(tr_fmt!("Reset the parts database? Its {} parts are dropped and the example catalog is restored.", db.parts.len()));
+                    ui.label(tr_fmt!("Reset the parts database? Its {} parts are dropped and the example catalog is restored.", db.len()));
                     ui.weak(tr("Parts already copied into projects stay there. This cannot be undone."));
                 }
                 Confirm::DeleteChecked => {
@@ -619,10 +669,9 @@ impl PartsUi {
         }
         match confirm {
             Confirm::ResetDatabase => {
-                let before = db.reset();
                 self.selected = None;
                 self.checked_parts.clear();
-                actions.push(PartsAction::Message(tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, db.parts.len())));
+                actions.push(PartsAction::ResetDatabase);
             }
             Confirm::DeleteChecked => {
                 let n = self.delete_checked(db, prj);
@@ -653,7 +702,7 @@ impl PartsUi {
         let mut chosen: Option<String> = None;
         // Database parts plus parts that exist only in the project, by reference:
         // cloning the whole database every frame is what a huge import makes hurt.
-        let mut all: Vec<&Part> = db.parts.iter().collect();
+        let mut all: Vec<&Part> = db.iter().collect();
         for p in &prj.parts {
             if db.get(&p.number).is_none() {
                 all.push(p);

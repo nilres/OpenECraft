@@ -46,6 +46,7 @@ pub mod legal;
 mod link;
 mod mounting;
 mod part;
+mod parts_db;
 pub mod photometry;
 pub mod portal;
 pub mod productgroups;
@@ -53,6 +54,7 @@ pub mod quality;
 mod shared;
 mod text;
 pub mod tidy;
+pub mod variant;
 pub mod vec3;
 pub mod xml;
 
@@ -68,6 +70,7 @@ pub use link::{check_links, links_from_text, links_to_text, percent_encode, Link
 pub use mounting::{cutout_outline, cutouts_text, parse_cutouts, Cutout, DrillingPattern, MountingData, PlacedCutout, RailMount, RestrictedArea, Restriction, ENCLOSURE_FACES, MOUNTING_KEYS};
 pub use graphics::{parse_mesh, parse_obj, parse_obj_in, parse_stl, parse_stl_in, parse_svg, parse_svg_with, Mesh3d, MeshBuilder, Model2d, Prim2d, DOOR_PAINT, MAX_TRIANGLES, UNPAINTED};
 pub use part::*;
+pub use parts_db::{Loader, PartsDb};
 pub use photometry::{parse_photometry, Photometry};
 pub use shared::Shared;
 pub use text::{date_from_unix, date_time_from_unix, natural_cmp, unix_from_date, wildcard};

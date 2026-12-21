@@ -12,13 +12,14 @@ pub mod builtin;
 pub mod external;
 mod host;
 pub mod output;
+pub mod prevent;
 
 /// Typed parameters of commands (`openecraft_core::params`).
 pub mod params {
     pub use openecraft_core::params::*;
 }
 
-pub use host::{accepted_check, run_check, run_checks, Batch, run_checks_in, run_checks_until, tell, Loaded, Origin, Plugins, ReportList, Told, PLUGIN_PATH_VAR, START_REVISION};
+pub use host::{accepted_check, run_check, run_checks, Batch, DynamicBatch, run_checks_in, run_checks_until, tell, Loaded, Origin, Plugins, ReportList, Told, PLUGIN_PATH_VAR, START_REVISION};
 pub use openecraft_core::ext::{title, Check, CheckRun, Command, Effect, EventHandler, EventStep, Export, Exported, Exporter, Imported, Importer, LetterScheme, Merger, PluginPane, ProjectEvent, Prompt, Reads, Registry, Report, ReportStep, ReportSteps, RibbonButton, RunScope, Scope, StepReads, Subscription};
 pub use openecraft_core::charset::{Changed, Charset};
 pub use openecraft_core::engine::Ctx;

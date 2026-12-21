@@ -153,7 +153,7 @@ pub fn in_schematic(prj: &Project, an: &Analysis, pick: &LayoutPick, current: us
                     }
                 }
             }
-            for &w in &c.wires {
+            for &w in c.wires.iter() {
                 push(&mut found, w);
             }
         }

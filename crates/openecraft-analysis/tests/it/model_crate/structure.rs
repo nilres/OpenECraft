@@ -389,7 +389,7 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
         pg.function = function.into();
         prj.pages.push(pg);
     }
-    let err = find_page(&prj, "1").unwrap_err();
+    let err = find_page(&prj, "1").unwrap_err().to_string();
     assert!(err.contains("=A1/1") && err.contains("=A2/1"), "{err}");
     assert_eq!(find_page(&prj, "=A2/1").unwrap(), Some(1));
     assert_eq!(find_page(&prj, " 2 ").unwrap(), Some(2), "a name only one page has");
@@ -399,7 +399,7 @@ fn a_page_name_several_pages_share_is_refused_unless_it_is_a_full_name() {
     assert_eq!(find_page(&prj, "1").unwrap(), Some(0));
     // A full name several pages have (two projects without structure merged) is refused.
     prj.pages[1].function.clear();
-    let err = find_page(&prj, "1").unwrap_err();
+    let err = find_page(&prj, "1").unwrap_err().to_string();
     assert!(err.contains("rename"), "{err}");
 }
 

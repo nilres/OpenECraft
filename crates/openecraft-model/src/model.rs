@@ -144,7 +144,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// properties as `"client.counter"` ([`crate::properties::PropId`]; #1211, step b), where
 /// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
 /// of the rows, so they refuse the file. Only a project that holds a property id (a value
-/// row, a property of its own) is written in it; every other stays in [`DATED_FORMAT`] or older.
+/// row, a property of its own) or a part variant (`Part::variant_of`, which those builds would
+/// show without the data of its base) is written in it; every other stays in [`DATED_FORMAT`] or older.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
@@ -1738,6 +1739,10 @@ pub struct SymbolInst {
     /// leaves the blocks as they are ([`terminal_blocks`], roadmap 2.21).
     #[serde(skip_serializing_if = "stored_default")]
     pub block: u64,
+    /// The function template of its device's parts it was paired with: its place in the
+    /// templates of the parts, from 1; 0 is none ([`crate::parts::pair_templates`], roadmap 2.22).
+    #[serde(skip_serializing_if = "is_zero")]
+    pub template: u32,
     /// Further properties shown beside the symbol (part number, description …).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub props: Vec<PlacedProp>,
@@ -1971,6 +1976,7 @@ impl Default for SymbolInst {
             level: None,
             sort_key: String::new(),
             block: 0,
+            template: 0,
             props: Vec::new(),
             scheme: String::new(),
             pin_text: None,
@@ -2491,6 +2497,17 @@ pub enum NumberScheme {
 impl NumberScheme {
     pub const ALL: [NumberScheme; 4] = [NumberScheme::Sequential, NumberScheme::PageColumn, NumberScheme::Potential, NumberScheme::Format];
 
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberScheme::Sequential => "sequential",
+            NumberScheme::PageColumn => "page_column",
+            NumberScheme::Potential => "potential",
+            NumberScheme::Format => "format",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn title(self) -> &'static str {
         match self {
             NumberScheme::Sequential => tr("Sequential (1, 2, 3 …)"),
@@ -2515,6 +2532,15 @@ pub enum NumberPer {
 
 impl NumberPer {
     pub const ALL: [NumberPer; 2] = [NumberPer::Connection, NumberPer::Wire];
+
+    pub const fn key(self) -> &'static str {
+        match self {
+            NumberPer::Connection => "connection",
+            NumberPer::Wire => "wire",
+        }
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
 
     pub fn title(self) -> &'static str {
         match self {
@@ -2660,7 +2686,7 @@ impl JumperKind {
     pub const RAIL: &'static str = "rail";
 
     /// Name in commands, files and the hidden columns of reports (not translated).
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             JumperKind::PlugIn => "plug_in",
             JumperKind::Saddle => "saddle",
@@ -2669,8 +2695,16 @@ impl JumperKind {
         }
     }
 
+    /// Alias of [`JumperKind::code`] for [`openecraft_base::enum_keys!`].
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    /// All jumper kind codes in [`JumperKind::ALL`] order, for parameter metadata.
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<JumperKind> {
-        JumperKind::ALL.into_iter().find(|k| k.code() == code)
+        JumperKind::ALL.into_iter().find(|k| k.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -2817,15 +2851,21 @@ impl ContactImagePlace {
     pub const ALL: [ContactImagePlace; 2] = [ContactImagePlace::Symbol, ContactImagePlace::PageBottom];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImagePlace::Symbol => "symbol",
             ContactImagePlace::PageBottom => "bottom",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImagePlace> {
-        Self::ALL.into_iter().find(|p| p.code() == code)
+        Self::ALL.into_iter().find(|p| p.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -2846,15 +2886,21 @@ impl ContactImageForm {
     pub const ALL: [ContactImageForm; 2] = [ContactImageForm::Mirror, ContactImageForm::Cross];
 
     /// Name in the command line and MCP.
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             ContactImageForm::Mirror => "mirror",
             ContactImageForm::Cross => "cross",
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<ContactImageForm> {
-        Self::ALL.into_iter().find(|f| f.code() == code)
+        Self::ALL.into_iter().find(|f| f.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 
@@ -4098,7 +4144,9 @@ impl Project {
         let refined = self.preplanning.newest_format();
         // The builds before read part references without their ids and roles and would lose them on a save (roadmap 2.22).
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
-        if self.holds_prop_ids() {
+        // The builds before read a variant without its base and would show it without the base's data.
+        let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
+        if variants || self.holds_prop_ids() {
             return NEWEST_FORMAT;
         }
         if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
@@ -4157,6 +4205,7 @@ impl Project {
                 // The check schemes of files before their IDs get the hidden ID of their library item, the scheme the project uses is named by it (#1126).
                 let ids = self.library_ids.get("check_scheme").cloned().unwrap_or_default();
                 self.check_settings.resolve_ids(|name| ids.get(name).cloned().unwrap_or_else(|| Project::derived_library_id("check_scheme", name)));
+                self.check_settings.schemes.iter_mut().for_each(crate::model::checks::CheckScheme::fold_none);
                 // The check `connection_definitions` became `conflicting_definition_points` (plan 2.20, PR 5).
                 let cs = &mut self.check_settings;
                 for name in cs.disabled.iter_mut().filter(|n| *n == "connection_definitions") {

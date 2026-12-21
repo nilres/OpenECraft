@@ -27,7 +27,7 @@ pub(super) fn project() -> Project {
     prj.structures.define(crate::structure::Aspect::Location, "AT1", "Attic");
     prj.structures.define(crate::structure::Aspect::Function, "PV", "Photovoltaics");
     prj.structures.define(crate::structure::Aspect::Function, "PE", "Earthing");
-    let db = PartsDb { parts: crate::parts::bundled::default_parts() };
+    let db = PartsDb::new(crate::parts::bundled::default_parts());
 
     // The office building beside the plant: two levels, a room of 8 × 6 m on each.
     let b3 = bld::add_building(&mut prj, "+B3").expect("house");

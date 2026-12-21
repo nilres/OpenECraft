@@ -9,8 +9,6 @@ A copper bar needs at least one segment	Для медной шины требу�
 A mounting plane cannot be parallel to {}	Монтажная плоскость не может быть параллельна {}
 A new formula {} needs its formula	Новой формуле {} нужно выражение
 A new page type needs the built-in type it is based on: {}	Новому типу листа нужен встроенный тип, на котором он основан: {}
-A page named {} already exists	Лист с именем {} уже существует
-A page needs a name	Странице нужно имя
 A page type key is lower case letters, digits and _: {}	Ключ типа листа состоит из строчных букв, цифр и _: {}
 A page type that connects automatically must be analysed	Тип листа с автоматическим соединением должен анализироваться
 A report definition named {} exists already	Определение отчёта с именем {} уже существует

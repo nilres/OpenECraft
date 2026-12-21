@@ -95,6 +95,9 @@ enum State {
 
 /// The project folder of the autosave on the private file system.
 pub struct Folder {
+    /// The folder as the worker spells it: [`DIR`] for the project, a parts folder
+    /// (`crate::parts_folders`) for the parts database.
+    dir: PathBuf,
     mirror: Arc<MirrorFs>,
     worker: Box<dyn Worker>,
     state: State,
@@ -146,27 +149,42 @@ impl Folder {
     /// The folder of the page, on the worker `opfs.js` beside it: none on the desktop,
     /// which keeps its autosave in files, and where the worker cannot start.
     pub fn start(ctx: &egui::Context) -> Option<Folder> {
+        Folder::start_in(ctx, Path::new(DIR))
+    }
+
+    /// The folder `dir` of the private file system, with a worker of its own; none on the desktop.
+    pub fn start_in(ctx: &egui::Context, dir: &Path) -> Option<Folder> {
         let worker = openecraft_ui::io::OpfsWorker::start(ctx)?;
         // The page draws the nonce and gives the time: std has neither in the browser.
         let mirror = MirrorFs::new(openecraft_ui::io::random()).with_clock(openecraft_ui::io::unix_millis);
-        Some(Folder::with_worker(Arc::new(mirror), Box::new(worker)))
+        Some(Folder::with_worker_in(Arc::new(mirror), Box::new(worker), dir))
     }
 
     /// The folder on `mirror` with `worker`, which is asked for its lock.
     pub fn with_worker(mirror: Arc<MirrorFs>, worker: Box<dyn Worker>) -> Folder {
-        let state = match worker.lock(Path::new(DIR)) {
+        Folder::with_worker_in(mirror, worker, Path::new(DIR))
+    }
+
+    /// The folder `dir` on `mirror` with `worker`, which is asked for its lock.
+    pub fn with_worker_in(mirror: Arc<MirrorFs>, worker: Box<dyn Worker>, dir: &Path) -> Folder {
+        let state = match worker.lock(dir) {
             Ok(()) => State::Locking,
             Err(e) => State::Failed(e.to_string()),
         };
         let asked = mirror.now();
-        Folder { mirror, worker, state, saved: None, asked, held: std::cell::RefCell::new(None) }
+        Folder { dir: dir.to_path_buf(), mirror, worker, state, saved: None, asked, held: std::cell::RefCell::new(None) }
+    }
+
+    /// The folder is no longer used: its lock, if this page holds it, goes to another tab.
+    pub fn close(&mut self) {
+        self.fail("closed".into());
     }
 
     /// The folder is given up: the autosave goes back to IndexedDB, and the lock, if this
     /// page holds it, goes to another tab.
     fn fail(&mut self, why: String) {
         if matches!(self.state, State::Open | State::Loading { held: true }) {
-            self.worker.unlock(Path::new(DIR));
+            self.worker.unlock(&self.dir);
         }
         self.state = State::Failed(why);
     }
@@ -174,7 +192,7 @@ impl Folder {
     /// Asks for the folder as the disk holds it (`held`: with its lock).
     fn load(&mut self, held: bool) {
         self.asked = self.mirror.now();
-        match self.worker.load(&self.mirror, Path::new(DIR)) {
+        match self.worker.load(&self.mirror, &self.dir) {
             Ok(()) => self.state = State::Loading { held },
             Err(e) if held => self.fail(e.to_string()),
             Err(_) => self.state = State::Elsewhere { loaded: false },
@@ -195,13 +213,13 @@ impl Folder {
         }
         match self.state {
             State::Locking => {
-                if let Some(held) = self.worker.held(Path::new(DIR)) {
+                if let Some(held) = self.worker.held(&self.dir) {
                     self.load(held);
                 }
             }
             State::Loading { held } => {
                 for (path, loaded) in self.worker.poll(&self.mirror) {
-                    if path == Path::new(DIR) {
+                    if path == self.dir {
                         match (loaded, held) {
                             (Ok(()), true) => self.state = State::Open,
                             (Ok(()), false) => self.state = State::Elsewhere { loaded: true },
@@ -245,8 +263,16 @@ impl Folder {
         }
     }
 
-    fn fs(&self) -> Fs {
+    /// The files of the folder as the page holds them.
+    pub fn fs(&self) -> Fs {
         self.mirror.clone()
+    }
+
+    /// Hands what was written to [`Folder::fs`] since to the worker: [`Folder::written`] once
+    /// it made it.
+    pub fn hand_over(&mut self) {
+        self.saved = Some(self.mirror.logged());
+        self.pump();
     }
 
     /// The project the folder holds, also read by a tab without its lock; none while it is

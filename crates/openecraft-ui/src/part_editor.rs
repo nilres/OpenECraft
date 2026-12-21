@@ -955,6 +955,19 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
+        // Roadmap 2.22: a variant stores only what differs from its base.
+        ui.label(tr("Variant of")).on_hover_text(tr("The base part: the fields this part leaves empty take its values"));
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut part.variant_of).desired_width(200.0).font(egui::TextStyle::Monospace));
+            egui::ComboBox::from_id_salt("variant").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
+                for n in all_numbers.iter().filter(|n| **n != part.number) {
+                    if ui.selectable_label(part.variant_of == *n, n).clicked() {
+                        part.variant_of = n.clone();
+                    }
+                }
+            });
+        });
+        ui.end_row();
         let c = productgroups::classify(part);
         ui.label(tr("EPLAN numbers"));
         ui.label(tr_fmt!("Top group {}, product group {}, subgroup {}", c.top_group, c.group, c.subgroup))
@@ -968,6 +981,9 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
     });
     if !part.successor.is_empty() && !all_numbers.contains(&part.successor) {
         ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The successor is not in this parts list"));
+    }
+    if !part.variant_of.is_empty() && !all_numbers.contains(&part.variant_of) {
+        ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The base part is not in this parts list"));
     }
     if !part.attachments.is_empty() {
         ui.add_space(8.0);

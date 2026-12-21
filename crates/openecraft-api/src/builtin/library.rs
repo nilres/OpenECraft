@@ -9,7 +9,7 @@ use openecraft_core::fsys::FileSystem;
 use openecraft_core::storage::library;
 use openecraft_core::store::{self, history::LibraryHistory, library_sync};
 use std::path::Path;
-use openecraft_i18n::{tr_const, tr_fmt};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
 pub struct Library;
@@ -101,9 +101,10 @@ pub const SYNC: FolderTool = FolderTool {
     name: "sync_library",
     help: tr_const!("Synchronizes the library items of the project from another project folder or library folder: an item newer in the source or new is taken, one the project changed later, removed or that changed on both sides is kept and listed with its case and both dates (older_in_source, removed_in_project, removed_in_source, both_changed, no_history); take names further items to take (or remove) despite their case"),
     params: &[
-        param("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from")),
+        optional("source", Kind::Str, tr_const!("The project folder (or its manifest) or library folder to synchronize from; default: the master library of the project (set_library_master)")),
         optional("dry_run", Kind::Bool, tr_const!("Only list what the sync would take and keep; nothing is changed")),
         optional("take", Kind::Str, tr_const!("Further items to take despite their case, as <kind>:<key> separated by commas (the names the answer lists)")),
+        optional("update_placements", Kind::Bool, tr_const!("Also update the placements of the 3D macros the sync changes (the answer lists them as panel_macros)")),
     ],
 };
 
@@ -117,7 +118,29 @@ pub fn history(prj: &Project, folder: Option<&LibraryHistory>, a: &Args) -> Resu
 /// on its writer (`Writer::note_sync`).
 pub fn sync(fs: &dyn FileSystem, prj: &Project, folder: Option<&Path>, a: &Args) -> Result<library_sync::Outcome, String> {
     let take: Vec<String> = a.str("take").unwrap_or_default().split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect();
-    library_sync::sync(fs, prj, folder, Path::new(a.req("source")), a.flag("dry_run"), &take)
+    let master = prj.standards.master(openecraft_core::model::standards::GENERAL);
+    let source = a.str("source").map(str::trim).filter(|s| !s.is_empty()).or(master).ok_or_else(|| tr("Name the folder to synchronize from: the project has no master library (set_library_master)").to_string())?;
+    let mut outcome = library_sync::sync(fs, prj, folder, Path::new(source), a.flag("dry_run"), &take)?;
+    if let Some((next, _)) = &mut outcome.taken {
+        outcome.answer["panel_macros"] = panel_macro_placements(prj, next, a.flag("update_placements"));
+    }
+    Ok(outcome)
+}
+
+/// The 3D macros changed from `before` to `next` that have placements, with their number;
+/// with `update`, their placements in `next` are updated and their enclosures listed
+/// (3.9 PR 2). The take of a sync offers this; it is one undo step with the take.
+pub fn panel_macro_placements(before: &Project, next: &mut Project, update: bool) -> Value {
+    let changed = openecraft_core::panel::changed_with_placements(before, next);
+    let list: Vec<Value> = changed
+        .iter()
+        .map(|m| {
+            let placements = openecraft_core::panel::placements(next, &m.name);
+            let done = if update { openecraft_core::panel::update_placements(next, m) } else { Default::default() };
+            json!({ "macro": m.name, "placements": placements, "updated": done.groups, "enclosures": done.enclosures })
+        })
+        .collect();
+    json!(list)
 }
 
 #[cfg(test)]

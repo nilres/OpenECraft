@@ -13,7 +13,16 @@ groupe principal / groupe / sous-groupe de produits, filtre), avec des données 
 commerciales (prix, unité de prix, conditionnement, unité de quantité), techniques, de
 montage (dimensions, poids), des accessoires et un **modèle de fonction** par article
 (par exemple bobine A1/A2, contacts principaux, 13/14 NO). La base de données est
-enregistrée dans le stockage de l'application (bureau) / le stockage local (navigateur).
+conservée dans un **dossier d'articles** : un fichier par article, son image et son
+modèle 3D à côté (le dossier `parts/default/` des données de l'application sur le bureau,
+un dossier du système de fichiers privé dans le navigateur). *Paramètres › Base
+d'articles* liste les dossiers d'articles : l'un est actif, un autre (un checkout git, un
+partage) peut être ajouté et activé. *Réinitialiser la base d'articles…* commence un
+nouveau dossier vide et garde le précédent. Le premier démarrage d'une version avec
+dossiers d'articles y déplace la base qu'une version antérieure conservait. Un dossier
+d'articles s'ouvre depuis son index de recherche (`.cache/parts-index.json`, reconstruit
+à partir des fichiers d'articles s'il manque) : un fichier d'article est lu quand
+l'article est affiché, modifié ou utilisé, si bien qu'une grande base s'ouvre vite.
 
 - **Accessoires** qui ne fonctionnent qu'avec d'autres articles (contacts auxiliaires et
   de signalisation, blocs de contacts, onglet *Accessoires*) : un article liste ses
@@ -66,6 +75,12 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
   ligne par référence d'article avec son appareil par son ID et, en dessous, les composants
   d'un ensemble ; la vérification `assembly_cycle` signale un article qui se contient
   lui-même par ses ensembles.
+- **Variantes** : un article peut être une variante d'un autre (*Variante de* dans l'onglet
+  *Portail de données*, `variant_of` dans les données de l'article). Il n'enregistre que ce
+  qui diffère : chaque champ qu'il laisse vide, à zéro ou sans entrée prend à la lecture la
+  valeur de son article de base, le long d'une chaîne de variantes. Une variante ne peut pas
+  vider à nouveau un champ. Choisir une variante apporte son article de base dans le
+  projet ; la vérification `variant_cycle` signale un article qui est une variante de lui-même.
 - **Données de montage typées** par article (onglet *Montage*) : distances (haut, bas,
   gauche, droite, avant, CEM, espace de service), trous de fixation avec filetage,
   découpes de porte, frontales et de face (plusieurs par article, chacune ronde ou rectangulaire
@@ -163,7 +178,10 @@ pièce.
   liste les modèles restés libres (fonctions de réserve à placer) et les fonctions
   qu'aucun modèle ne fournit. Les accessoires d'un article et les articles d'un
   ensemble arrivent avec lui dans le projet. Les fonctions dont elle remplace les
-  désignations propres sont listées avec les désignations qu'elles avaient.
+  désignations propres sont listées avec les désignations qu'elles avaient. Une fonction garde
+  le modèle auquel elle a été associée ; `open_templates`, `unpaired_functions` et
+  `place_open_template` listent les modèles libres et les fonctions sans modèle et placent une
+  fonction à partir d'un modèle libre.
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
   `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 

@@ -99,7 +99,10 @@ impl App {
         let ext = self.project_ext();
         let filter = (tr("OpenECraft project"), ext);
         let result = match (&self.session.file_name, save_as) {
-            (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| Some((path.clone(), foreign))),
+            (Some(path), false) if FileIo::can_save_in_place() => {
+                let path = path.clone();
+                self.write_with_id(&path).map(|foreign| Some((path, foreign)))
+            }
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save_in(io::projects_folder().as_deref(), &self.save_name(ext), filter) {
                 Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
@@ -310,7 +313,19 @@ impl App {
                 openecraft_core::store::keep_original(std::path::Path::new(&path), from)?;
             }
         }
-        io::write_project(&self.io, &path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer)).map(|foreign| (path, foreign))
+        self.write_with_id(&path).map(|foreign| (path, foreign))
+    }
+
+    /// Writes the project to `path` ([`io::write_project`]) with the project ID it has there:
+    /// saved as another file, a project of its own with a new ID; a project without one gets
+    /// one with its first file. A failed write keeps the ID of before.
+    fn write_with_id(&mut self, path: &str) -> Result<usize, String> {
+        let before = self.session.id_for_save(path);
+        let written = io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked, Some(&mut self.session.writer));
+        if written.is_err() {
+            self.session.take_project_id(before);
+        }
+        written
     }
 
     /// The project was saved to a file (none: the user cancelled). With files of a
@@ -539,6 +554,25 @@ impl App {
                 PartsAction::ImportMacros(text) => self.import_macros(ctx, &text),
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
                 PartsAction::Message(m) => self.notify(ctx, m),
+                PartsAction::ResetDatabase => self.reset_parts_database(ctx),
+            }
+        }
+    }
+
+    /// Resets the parts database: a new empty parts folder, the one before kept (plan 3.10,
+    /// decision 10); where no parts folder keeps it, the example catalog as before.
+    pub(super) fn reset_parts_database(&mut self, ctx: &egui::Context) {
+        let today = openecraft_ui::io::today();
+        // A write of the autosave still under way goes into the folder before it is left.
+        self.autosave.finish();
+        match self.autosave.parts_folders().filter(|f| f.in_folder()) {
+            Some(folders) => match folders.reset(&self.parts_db, &today) {
+                Ok(dir) => self.notify(ctx, tr_fmt!("New empty parts database in {}; the one before stays in its parts folder", dir.display())),
+                Err(why) => self.notify_failure(ctx, tr("The parts database could not be reset."), why),
+            },
+            None => {
+                let before = self.parts_db.reset();
+                self.notify(ctx, tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, self.parts_db.len()));
             }
         }
     }
@@ -1488,7 +1522,7 @@ impl App {
             Ok(list) => {
                 let merged = if merge {
                     let shipped: Vec<parts::Part> = parts::bundled::all().unwrap_or_default().into_iter().flat_map(|b| b.parts).collect();
-                    parts::merge::merge_imported(list, self.parts_db.parts.iter().chain(&shipped))
+                    parts::merge::merge_imported(list, self.parts_db.iter().chain(&shipped))
                 } else {
                     parts::merge::Merged { parts: list, ..Default::default() }
                 };

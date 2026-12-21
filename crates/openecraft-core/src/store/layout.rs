@@ -202,6 +202,13 @@ pub(crate) fn keep_place_in(record: &mut working_copy::Installed, manifest: &Pat
     }
 }
 
+/// The project ID a project saved as `path` takes: that of the project folder there, a
+/// new one for every other place (Save as makes a project of its own).
+pub fn id_at(path: &Path) -> String {
+    let there = is_manifest(path).then(|| ProjectFolder::open(path).ok()).flatten().map(|f| f.manifest.id);
+    there.filter(|id| !id.is_empty()).unwrap_or_else(crate::uuid::v7)
+}
+
 /// Gives the project folder of `manifest` a new project ID ([`ProjectFolder::renew_id`]).
 pub fn renew_id(manifest: &Path) -> Result<String, String> {
     ProjectFolder::open(manifest)?.renew_id()
@@ -531,8 +538,11 @@ impl ProjectFolder {
             return Err(tr_fmt!("The folder {} is not empty: a project folder needs a folder of its own", dir.display()));
         }
         make_dir(&**fs, dir)?;
-        // A project of its own: a new ID, and nothing of the working copy it was.
-        let manifest = Manifest { id: new_id(&**fs, dir, &prj.info.name), standards: vec!["general".into()], ..Default::default() };
+        // The project's ID is the folder's (one for the folder and the GUIDs of its objects); a
+        // project without one gets a new folder ID, and its own when it is saved by a session
+        // ([`id_at`]). Nothing of the working copy it was.
+        let id = if prj.info.id.is_empty() { new_id(&**fs, dir, &prj.info.name) } else { prj.info.id.clone() };
+        let manifest = Manifest { id, standards: vec!["general".into()], ..Default::default() };
         let folder = ProjectFolder { fs: fs.clone(), manifest_path: manifest_path.to_path_buf(), manifest, cache: CacheFor::None, backup: true, writer: None, graphics: None };
         folder.save(&prj.as_new_project())?;
         ProjectFolder::open_in(fs, manifest_path)
@@ -672,6 +682,8 @@ impl ProjectFolder {
     /// `stop`: the read is part of a write of the cache that is to stop (a refresh,
     /// [`ProjectFolder::refresh_cache`]).
     fn read_cached(&self, write: bool, stop: &dyn Fn() -> bool) -> Result<((Loaded, Seen), Opened), String> {
+        // A folder of an older version has another ID than its project: the project keeps its
+        // own, so that the GUIDs of exchange files written before stay.
         let ((mut loaded, seen), opened) = self.read_cached_records(write, stop)?;
         // The revisions whose records name their snapshots get their pages and projects.
         let (dir, fs) = (self.dir(), &*self.fs);

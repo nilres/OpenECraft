@@ -66,15 +66,13 @@ fn part_database_round_trip_retains_surface_colors() {
     use openecraft_parts::{Part, PartsDb};
     let mesh = styled_cube("");
     let expected = mesh.colors.clone();
-    let db = PartsDb {
-        parts: vec![Part {
+    let db = PartsDb::new(vec![Part {
             number: "TEST.COLORED".into(),
             model_3d: Some(mesh.into()),
             ..Default::default()
-        }],
-    };
+        }]);
     let loaded = PartsDb::from_json(&db.to_json()).unwrap();
-    assert_eq!(loaded.parts[0].model_3d.as_ref().unwrap().colors, expected);
+    assert_eq!(loaded.iter().next().unwrap().model_3d.as_ref().unwrap().colors, expected);
 }
 
 #[test]

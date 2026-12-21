@@ -590,8 +590,18 @@ a picture or model inside a part file (`beside`), a part in a file named as a mo
 refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
 parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
 `check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
-`build.rs` of `openecraft-parts`). Not built yet: the parts database of the editor and the parts server in parts
-folders, the search index of a parts folder, the variants of 2.22.
+`build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
+whose content differs (`\r\n` of a checkout counts as `\n`), through a temporary file, and removes the part files,
+pictures and models of parts gone; `catalog.json`, `.cache/` and `files/` stay. `update` writes only the edits of a
+list since a base (the parts changed, the numbers removed), so parts another program added or changed meanwhile stay.
+The editor keeps its parts database in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one
+active, `parts/default/` of the app's data first (a folder of the private file system in the browser); the first
+start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
+value; *Reset* starts a new empty folder. A parts folder opens from its search index (`store::parts_index::open_in`
+over `parts/`, which also keeps a summary of each part: the fields of the tree, its filter, the search, the update
+check of the data portal, the choice of accessories and the insert center) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
+save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. Not
+built yet: the parts server in parts folders, the variants of 2.22.
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
