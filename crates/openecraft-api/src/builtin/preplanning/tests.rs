@@ -97,6 +97,9 @@ fn planning_objects_are_created_and_levelled_in_typed_steps() {
     let prj = step(&p, &prj, "create_planning_object", json!({ "kind": "loop", "name": "FIC1", "segment": "Plant", "container": "-U1" }), true, &[]);
     let mut prj = step(&p, &prj, "set_planning_level", json!({ "segment": "Plant", "tag": "FIC1", "level": 2 }), true, &[]);
     assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "function", "name": "-M2", "segment": "Plant", "container": "-M1" })).is_err());
+    // A planned device of `plan_device` has no id; it is no parent either.
+    run(&p, &mut prj, "plan_device", json!({ "segment": "Plant", "tag": "-M3" })).unwrap();
+    assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "function", "name": "-M4", "segment": "Plant", "container": "-M3" })).is_err());
     assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "cabinet", "name": "-M2", "segment": "Plant" })).is_err());
     assert!(run(&p, &mut prj, "set_planning_level", json!({ "segment": "Plant", "level": 100 })).is_err());
     let tree = run(&p, &mut prj, "preplanning", json!({})).unwrap();

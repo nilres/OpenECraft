@@ -243,3 +243,24 @@ fn templates_and_imports_keep_the_kind_and_level_but_no_container() {
     let copy = segment(&prj, b).unwrap().devices[1].clone();
     assert_eq!((copy.object, copy.parent, copy.level), (PlanningKind::Loop, 0, 2));
 }
+
+#[test]
+fn a_parent_without_an_id_is_a_container_or_refused() {
+    let mut prj = demo_project();
+    let a = add_segment(&mut prj, 0, "A");
+    let b = add_segment(&mut prj, 0, "B");
+    // A planned device of `plan_device` or the import has no id: it is no parent either.
+    segment_mut(&mut prj, a).unwrap().devices.push(device("-M1", 1.0));
+    assert!(container_id(&mut prj, a, "-M1").is_err(), "a function is no parent");
+    assert!(container_id(&mut prj, a, "-NONE").is_err());
+    create_object(&mut prj, PlanningKind::Container, a, 0, "-U1", 0).unwrap();
+    save_template(&mut prj, a, "Skid").unwrap();
+    apply_template(&mut prj, b, "Skid").unwrap();
+    // The copy of the container has no id until it becomes a parent.
+    let skid = container_id(&mut prj, b, "-U1").unwrap();
+    assert_ne!(skid, 0);
+    assert_eq!(container_id(&mut prj, b, "-U1"), Ok(skid));
+    let flow = create_object(&mut prj, PlanningKind::Loop, b, skid, "FIC1", 1).unwrap();
+    assert_eq!(segment(&prj, b).unwrap().devices.iter().find(|d| d.id == flow).unwrap().parent, skid);
+    assert!(prj.object_ids().contains(&skid));
+}

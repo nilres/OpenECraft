@@ -285,7 +285,12 @@ fn create_planning_object(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             None => 0,
         };
         let container = match a.str("container").map(str::trim).filter(|t| !t.is_empty()) {
-            Some(t) => pp::segment(prj, seg).and_then(|s| s.devices.iter().find(|d| d.tag == t)).map(|d| d.id).ok_or_else(|| crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No planned device {}", t)))?,
+            Some(t) => {
+                if !pp::segment(prj, seg).is_some_and(|s| s.devices.iter().any(|d| d.tag == t)) {
+                    return Err(crate::coded(crate::ErrorKind::NotFound, tr_fmt!("No planned device {}", t)));
+                }
+                pp::container_id(prj, seg, t)?
+            }
             None => 0,
         };
         let id = pp::create_object(prj, kind, seg, container, a.req("name"), level)?;

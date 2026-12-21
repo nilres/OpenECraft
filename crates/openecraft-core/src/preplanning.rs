@@ -375,6 +375,25 @@ pub fn create_object(prj: &mut Project, kind: PlanningKind, seg: u64, container:
     Ok(id)
 }
 
+/// The id of the container `tag` in the segment `seg`, the parent for [`create_object`]: an
+/// object of another kind is refused, and a container without an id (copied from a template)
+/// gets one, so that its id never reads as "the segment itself".
+pub fn container_id(prj: &mut Project, seg: u64, tag: &str) -> Result<u64, String> {
+    let tag = tag.trim();
+    let d = segment(prj, seg).and_then(|s| s.devices.iter().find(|d| d.tag == tag));
+    let Some(d) = d.filter(|d| d.object == PlanningKind::Container) else {
+        return Err(tr("The parent of a planning object must be a segment or a container").into());
+    };
+    if d.id != 0 {
+        return Ok(d.id);
+    }
+    let id = prj.new_id();
+    if let Some(d) = segment_mut(prj, seg).and_then(|s| s.devices.iter_mut().find(|d| d.tag == tag)) {
+        d.id = id;
+    }
+    Ok(id)
+}
+
 const HEADER: [&str; 8] = ["Segment", "Tag", "Kind", "Description", "Power (kW)", "Voltage", "Part", "Macro"];
 
 /// The planned devices as CSV (`;`, header [`HEADER`]); segments without devices get a
