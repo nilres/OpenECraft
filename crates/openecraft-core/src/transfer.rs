@@ -672,6 +672,8 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
             }
         }
     }
+    // The cards name their racks by number, the copied stations bring theirs without IDs.
+    to.settle_racks();
     copy_options(from, to, &pasted.ids, &mut copied);
     copied.parts.extend(to.parts.iter().filter(|p| !parts.contains(&p.number)).map(|p| p.number.clone()));
     to.move_values_to_rows();

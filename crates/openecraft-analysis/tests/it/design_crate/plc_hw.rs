@@ -384,6 +384,14 @@ fn racks_of_older_files_become_rows_of_their_station() {
     assert!(found.iter().any(|m| m == "PLC card -A3: slot 3 is beyond the 3 slots of rack 1 of ET1"), "{found:?}");
     assert!(found.iter().any(|m| m == "PLC card -A1: its rack was deleted"), "{found:?}");
     assert!(found.iter().any(|m| m == "PLC card -A2: rack 7 of station ET1 does not exist"), "{found:?}");
+    // A card taken off its station keeps the number of its rack, also when the rack goes.
+    let mut off = old.clone();
+    let mut card = off.plc_cards["-A2"].clone();
+    off.plc.leave_station(&mut card);
+    assert_eq!((card.station, card.rack, card.rack_number.as_str()), (0, 0, "1"));
+    off.plc_cards.insert("-A2".into(), card);
+    off.plc.stations.iter_mut().for_each(|s| s.racks.clear());
+    assert_eq!(off.plc.card_rack(&off.plc_cards["-A2"]), "1");
     // A removed station leaves its cards their rack number, which they take to the next station.
     remove_station(&mut old, "ET1");
     assert_eq!(old.plc_cards["-A3"].rack_number, "1");

@@ -749,9 +749,7 @@ impl HardwareExt for Hardware {
         let id = self.station_id(name);
         // Its cards keep the number of their rack, which goes with the station.
         for c in cards.values_mut().filter(|c| id != 0 && c.station == id) {
-            c.rack_number = self.card_rack(c).to_string();
-            c.rack = 0;
-            c.station = 0;
+            self.leave_station(c);
         }
         self.stations.retain(|s| s.name != name);
         if id == 0 {

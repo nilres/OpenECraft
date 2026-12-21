@@ -278,8 +278,7 @@ impl App {
                             ui.weak(range(m.output_start, m.output_bytes));
                         });
                         if icons::button(ui, Icon::Close, tr("Remove from the station")).clicked() {
-                            data.station = 0;
-                            data.station_name.clear();
+                            self.session.prj.plc.leave_station(&mut data);
                         }
                         if data != before {
                             actions.push(Action::Card(m.card.clone(), data));
