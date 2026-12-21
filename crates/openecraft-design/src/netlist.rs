@@ -530,7 +530,7 @@ impl Netlist {
                 let s = &page_at(*pi).symbols[si];
                 // Connection points left free on purpose (`function.unused_pins`, the
                 // spare traveller of a two-way switch) are not open.
-                let unused = s.pins.get(pin).is_some_and(|d| s.values.get(UNUSED_PINS).is_some_and(|v| v.split_whitespace().any(|u| u == d)));
+                let unused = s.pins.get(pin).is_some_and(|d| s.values.unused_pins().split_whitespace().any(|u| u == d));
                 if unconnected && !unused && !s.pins.get(pin).is_some_and(|d| wired_views.contains(&(s.tag.as_str(), d.as_str()))) {
                     nl.unconnected.push((*pi, sym_id, pin));
                 }
@@ -853,7 +853,7 @@ fn pair_cables<'a>(prj: &Project, net: &Net, wires: &[&'a crate::model::Wire], p
 /// (`page.cable_per_connection`; a circuit looped from device to device, a cable from
 /// one to the next).
 fn per_connection(prj: &Project, net: &Net) -> bool {
-    net.wires.iter().any(|(pg, _)| prj.pages[*pg].values.get("page.cable_per_connection").is_some_and(|v| v == "true"))
+    net.wires.iter().any(|(pg, _)| prj.pages[*pg].values.cable_per_connection())
 }
 
 /// The source end of the connection `net` between its two connection points `pair`
@@ -866,7 +866,7 @@ pub fn source_of(prj: &Project, net: &Net, pair: [PinRef; 2]) -> PinRef {
     }
     let traced = net.wires.iter().any(|&(pi, id)| {
         let pg = &prj.pages[pi];
-        pg.values.get("page.use_drawn_wire_targets").is_some_and(|v| v == "true") || pg.wires.iter().any(|w| w.id == id && w.explicit_junctions == Some(true))
+        pg.values.use_drawn_wire_targets() || pg.wires.iter().any(|w| w.id == id && w.explicit_junctions == Some(true))
     });
     if traced {
         return ends::orient(prj, pair, true)[0];
@@ -1007,7 +1007,7 @@ pub fn chained_pins(prj: &Project, net: &Net) -> Vec<PinRef> {
 
 /// Whether a page states its physical connections instead of leaving them to geometry.
 fn authored_targets(prj: &Project, page: &Page) -> bool {
-    contacts::enabled(prj,page) || page.values.get("page.use_drawn_wire_targets").is_some_and(|v|v=="true")
+    contacts::enabled(prj,page) || page.values.use_drawn_wire_targets()
 }
 
 /// Human readable designation of a pin: `-K1:A1`, `=L1`, `-X1:3`; a terminal's connection
