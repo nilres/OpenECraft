@@ -7,7 +7,7 @@
   `standards`. Opening a project folder means opening this file.
 - `project.json` (a project folder) or `project.oecp` (a split project): the index. Its
   `layout` is the version of the split files; `pages` is the order of the pages by their
-  names; `project` holds the small project-wide settings that have no file of their own
+  IDs (the names of their files in `pages/`); `project` holds the small project-wide settings that have no file of their own
   (project info, names, potentials, wire colours and numbering, property values).
 - `files/<sha256>.<ext>`: documents and images the project embeds, named by the hash of
   their content. A record names one as `file:<name>`.

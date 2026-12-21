@@ -2,7 +2,8 @@
 
 ## What it holds
 
-One client number of the project: `number` and `name`. Every working copy that edits the
+One client number of the project: `number`, `name` and, for a working copy, the `computer`
+that took it. Every working copy that edits the
 project (a computer, an agent) takes a client number, and every object it creates gets an
 ID `<client>.<counter>` from it, so two copies never make the same ID. Client 0 (`local`) is
 the project's own; its counter is `data/next_id.json`.

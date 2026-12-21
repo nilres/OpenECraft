@@ -19,7 +19,7 @@ objects; the engine generates their content.
   `duplicate_id`).
 - A symbol joins its device by `tag`; the device's record is in `data/devices/`
   ([record.md](record.md)). A tag that exists nowhere else makes a new device.
-- A new page also needs its name in the `pages` list of the index ([project.md](project.md)).
+- A new page also needs its ID in the `pages` list of the index ([project.md](project.md)).
 - One property per line, keys in the writer's order, values at their default left out:
   run `fmt`.
 
