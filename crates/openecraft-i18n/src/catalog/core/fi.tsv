@@ -1436,6 +1436,7 @@ Motion detector	Liiketunnistin
 Motion {} of the simulation: no device {} in the circuit	Simulaation liike {}: virtapiirissä ei ole laitetta {}
 Motion {} of the simulation: nothing moves it	Simulaation liike {}: mikään ei liikuta sitä
 Motor (NFPA)	Moottori (NFPA)
+Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor (single-line)	Moottori (yksiviivakaavio)
 Motor 1-phase	Moottori 1-vaiheinen
 Motor 1-phase with auxiliary winding	Moottori, 1-vaiheinen, apukäämillä
@@ -2177,6 +2178,7 @@ Room 001	Tila 001
 Room 002	Tila 002
 Room 101	Tila 101
 Room floor	Huoneen lattia
+Room thermostat	Huonetermostaatti
 Room {} asks for a daylight factor of {} % and has no window to the sky	Tila {} vaatii päivänvalokertoimen {} % eikä siinä ole ikkunaa taivaalle
 Room {} asks for a daylight factor of {} %: half of its working plane reaches {} %	Tila {} vaatii päivänvalokertoimen {} %: puolet sen työtasosta saavuttaa {} %
 Room {} has a use for the lighting calculation but no luminaires	Tilalla {} on käyttötarkoitus valaistuslaskentaa varten mutta ei valaisimia

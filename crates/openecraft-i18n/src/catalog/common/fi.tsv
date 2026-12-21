@@ -447,7 +447,6 @@ Modules	Moduulit
 Modules in series	Moduulit sarjassa
 Modules side by side in a row	Moduulit vierekkäin rivissä
 Motor	Moottori
-Motor (blind, window drive)	Moottori (kaihdin-, ikkunakäyttö)
 Motor protection switch	Moottorinsuojakytkin
 Mounted	Asennettu
 Mounting	Asennus
@@ -769,7 +768,6 @@ Role	Rooli
 Roof	Katto
 Room	Tila
 Room (location, e.g. +ROOM1); without: every room	Tila (sijainti, esim. +ROOM1); ilman: jokainen tila
-Room thermostat	Huonetermostaatti
 Rooms	Tilat
 Rotation	Kierto
 Round	Pyöreä
