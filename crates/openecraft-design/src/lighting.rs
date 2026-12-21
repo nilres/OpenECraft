@@ -232,7 +232,7 @@ pub fn set_part_light(prj: &mut Project, number: &str, light: Option<Photometry>
     installation::take_part(prj, number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
     if !prj.parts.iter().any(|p| p.number == number) {
         // A part of the generic catalog: the project gets its own copy to change.
-        let part = panel::part_by_number(prj, number).cloned().ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
+        let part = panel::part_by_number(prj, number).map(std::borrow::Cow::into_owned).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
         prj.parts.push(part);
     }
     let part = prj.parts.iter_mut().find(|p| p.number == number).ok_or_else(|| tr_fmt!("Unknown part: {}", number))?;
@@ -282,7 +282,7 @@ fn luminaire(prj: &Project, e: &Enclosure, it: &PanelItem) -> Option<Luminaire> 
     if !matches!(it.kind, ItemKind::Device | ItemKind::Accessory) {
         return None;
     }
-    let part = installation::find_part(prj, &it.part).filter(|p| installation::kind_of(p) == Some(Kind::Light))?;
+    let part = &*installation::find_part(prj, &it.part).filter(|p| installation::kind_of(p) == Some(Kind::Light))?;
     let (lo, hi) = panel::item_box(e, it);
     let on_ceiling = it.face == Face::Roof;
     // Room coordinates: y down from the ceiling.

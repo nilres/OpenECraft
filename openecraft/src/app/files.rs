@@ -539,6 +539,25 @@ impl App {
                 PartsAction::ImportMacros(text) => self.import_macros(ctx, &text),
                 PartsAction::ImportForms(text) => self.import_forms(ctx, &text),
                 PartsAction::Message(m) => self.notify(ctx, m),
+                PartsAction::ResetDatabase => self.reset_parts_database(ctx),
+            }
+        }
+    }
+
+    /// Resets the parts database: a new empty parts folder, the one before kept (plan 3.10,
+    /// decision 10); where no parts folder keeps it, the example catalog as before.
+    pub(super) fn reset_parts_database(&mut self, ctx: &egui::Context) {
+        let today = openecraft_ui::io::today();
+        // A write of the autosave still under way goes into the folder before it is left.
+        self.autosave.finish();
+        match self.autosave.parts_folders().filter(|f| f.in_folder()) {
+            Some(folders) => match folders.reset(&self.parts_db, &today) {
+                Ok(dir) => self.notify(ctx, tr_fmt!("New empty parts database in {}; the one before stays in its parts folder", dir.display())),
+                Err(why) => self.notify_failure(ctx, tr("The parts database could not be reset."), why),
+            },
+            None => {
+                let before = self.parts_db.reset();
+                self.notify(ctx, tr_fmt!("Parts database reset: {} parts dropped, {} example catalog parts restored", before, self.parts_db.parts.len()));
             }
         }
     }

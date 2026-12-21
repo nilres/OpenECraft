@@ -164,7 +164,7 @@ pub(super) fn split(prj: &Project, nl: &Netlist, nodes: &mut Vec<Node>) -> Split
             if a == b {
                 continue;
             }
-            for (_, wire) in &c.wires {
+            for (_, wire) in c.wires.iter() {
                 out.wire_lead.entry(*wire).or_insert(out.leads.len());
                 out.wire_node.entry(*wire).or_insert(b);
             }
@@ -173,7 +173,7 @@ pub(super) fn split(prj: &Project, nl: &Netlist, nodes: &mut Vec<Node>) -> Split
         // The wires of the other connections are at the node of their ends.
         for c in &conns {
             let Some(n) = node(c.a) else { continue };
-            for (_, wire) in &c.wires {
+            for (_, wire) in c.wires.iter() {
                 out.wire_node.entry(*wire).or_insert(n);
             }
         }

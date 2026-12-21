@@ -75,6 +75,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| remove(p, a)),
     },
     CtxSpec {
+        name: "set_library_master",
+        help: tr_const!("Sets the master library of General: a project folder or library folder of the company whose newer items the editor offers to take in Synchronize library, when the project is opened and on request; empty takes it back"),
+        params: &[param("folder", Kind::Str, tr_const!("The folder of the master library; empty: none"))],
+        run: |c, a| c.edit(|p| set_master(p, a)),
+    },
+    CtxSpec {
         name: "resolve_library_item",
         help: tr_const!("Shows which standard a key of a library item resolves from and which standards have it"),
         params: &[param("kind", Kind::Str, KIND), param("key", Kind::Str, KEY)],
@@ -89,6 +95,7 @@ fn show(prj: &Project) -> Value {
         "order": s.list(""),
         "kinds": s.kinds.keys().map(|k| (k.clone(), json!(s.list(k)))).collect::<serde_json::Map<_, _>>(),
         "pins": s.pins,
+        "masters": s.masters,
         "items": s.libraries.iter().map(|(name, lib)| (name.clone(), Value::Object(count(lib)))).collect::<serde_json::Map<_, _>>(),
     })
 }
@@ -158,6 +165,14 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
         None => prj.standards.order = order.unwrap_or_default(),
     }
     keep_frames(prj, &before)?;
+    Ok(show(prj))
+}
+
+fn set_master(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    match a.req("folder").trim() {
+        "" => prj.standards.masters.remove(GENERAL),
+        folder => prj.standards.masters.insert(GENERAL.to_string(), folder.to_string()),
+    };
     Ok(show(prj))
 }
 

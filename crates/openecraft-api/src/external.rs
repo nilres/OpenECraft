@@ -291,6 +291,9 @@ struct CheckDesc {
     graphics: Option<bool>,
     #[serde(default)]
     title: String,
+    /// What its messages mean and how to fix them, shown beside each message.
+    #[serde(default)]
+    explanation: Option<String>,
     /// `local` or `global` (default): see `openecraft_core::ext::Scope`.
     #[serde(default)]
     scope: openecraft_core::ext::Scope,
@@ -707,6 +710,9 @@ impl Plugin for External {
             let (t, name, g) = (self.transport.clone(), c.name.clone(), graphics(c.graphics));
             reg.check(c.name.clone(), text(c.title, &c.name), move |prj, _| check_issues(ask(&t, json!({ "method": "check", "name": name, "project": project_value(prj, g)? }))?, prj.pages.len()))
                 .scope(c.scope);
+            if let Some(explanation) = c.explanation.filter(|e| !e.trim().is_empty()) {
+                reg.explain(explanation);
+            }
             if c.pages {
                 let (t, name) = (self.transport.clone(), c.name.clone());
                 reg.check_pages(move |prj, _, pages| {

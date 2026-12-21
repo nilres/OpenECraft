@@ -81,3 +81,11 @@ fn technical_data_line_by_line() {
     assert_eq!(merge_lines("", "A: 1"), "A: 1");
     assert_eq!(merge_lines("A: 1\nfree text", ""), "A: 1\nfree text");
 }
+
+/// Roadmap 2.22: a renamed base part keeps its variants.
+#[test]
+fn a_renamed_base_part_keeps_its_variants() {
+    let mut parts = vec![Part { number: "T.NEW".into(), ..Default::default() }, Part { number: "T.24V".into(), variant_of: "T.OLD".into(), ..Default::default() }];
+    rename_references(&mut parts, &[("T.OLD".into(), "T.NEW".into())]);
+    assert_eq!(parts[1].variant_of, "T.NEW");
+}

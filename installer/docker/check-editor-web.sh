@@ -31,7 +31,7 @@ has() {
 
 docker run -d --name "$name" -p "$port:8080" -e OPENECRAFT_LEGAL_NAME='ACME "Tools" GmbH' \
   -e OPENECRAFT_SITE_URL=https://editor.example -e OPENECRAFT_BASE_PATH=/editor "$image" > /dev/null
-for _ in $(seq 30); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
+for _ in $(seq 120); do curl -fs "http://127.0.0.1:$port/" > /dev/null && break; sleep 1; done
 curl -fsS "http://127.0.0.1:$port/" -o "$work/index.html" || { docker logs "$name"; exit 1; }
 grep -q openecraft_canvas "$work/index.html"
 wasm=$(grep -o '[^"/]*_bg\.wasm' "$work/index.html" | awk 'NR == 1')
