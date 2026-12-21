@@ -1,20 +1,33 @@
-//! National symbol sets: GB (China), GOST (Russia and the CIS) and JIS (Japan).
+//! National symbol sets: GB (China), GOST (Russia and the CIS) and JIS (Japan), the Swiss
+//! set (CH) and the NFPA drawings of IEC keys, as aliases (roadmap 3.32).
 //!
 //! GB/T 4728 and JIS C 0617 adopt the graphical symbols of IEC 60617, so the sets take
 //! the IEC symbols and give them the device letters and names of the national
 //! standards: GB/T 7159 (`KM`, `KA`, `QF`, `SB`, `HL` …), GOST 2.710 (`KM`, `KK`, `QF`,
 //! `SB`, `HL` …) and JIS C 0401 (`MC`, `MCCB`, `PBS`, `PL`, `THR` …). The GOST set
 //! uses the same graphics; the proportions of the ESKD drawings (GOST 2.755, 2.756)
-//! are not reproduced.
+//! are not reproduced. Their device letters are letter-code schemes too
+//! (`letter_codes::BUILTIN`), so a project of these standards places the IEC keys.
 //!
 //! The Swiss set (`CH`) keeps the IEC device letters and differs only in the drawing of
 //! its terminals: a square outline of the same size instead of the circle of the IEC
 //! terminal, as Swiss distribution-board documentation draws them; pins, bridges, fields
-//! and numbering are those of the IEC terminal. Which item of a standard defines the
+//! and numbering are those of the IEC terminal. The standard `ch` holds these drawings
+//! under the IEC keys (`library/ch/symbol/`). Which item of a standard defines the
 //! square outline is not confirmed (`docs/architecture/standards.md`).
+//!
+//! The keys of these sets (`gb_coil_km`, `ch_term`) and of the NFPA symbols whose drawing
+//! the standard `nfpa` now holds under the key of their IEC twin (`nfpa_no`, [`NFPA`]) stay
+//! readable as aliases ([`alias`]): a placement keeps its key, and an alias draws as if
+//! pinned to its standard.
 
-use super::{Category, Prim, SymbolDef};
+use super::{Category, SymbolDef};
+#[cfg(any(test, feature = "tables"))]
+use super::Prim;
+#[cfg(any(test, feature = "tables"))]
 use crate::geom::{p, P};
+use std::collections::HashMap;
+use std::sync::OnceLock;
 
 /// (key, IEC symbol it is drawn like, device letter, name)
 type Entry = (&'static str, &'static str, &'static str, &'static str);
@@ -114,9 +127,74 @@ pub const CH: &[Entry] = &[
     ("ch_term_4", "term_4", "X", "Terminal with four connection points, square (CH)"),
 ];
 
-/// Adds the national sets, drawn like the IEC symbols already in `v` (the Swiss set
-/// with square terminals).
-pub(super) fn add(v: &mut Vec<SymbolDef>) {
+/// The NFPA symbols the standard `nfpa` holds under the key of their IEC twin (the twin of
+/// `item_schemes/symbols.tsv`): old key, IEC key. Only twins with the same function and the
+/// same connection points (positions, order and designations) are taken, so that switching
+/// a project to NFPA keeps every wire and every designation; the other NFPA symbols keep
+/// their own keys in `nfpa`.
+pub const NFPA: &[(&str, &str)] = &[
+    ("nfpa_coil", "coil"),
+    ("nfpa_no", "no"),
+    ("nfpa_nc", "nc"),
+    ("nfpa_pb_no", "pb_no"),
+    ("nfpa_pb_nc", "pb_nc"),
+    ("nfpa_lamp", "lamp"),
+    ("nfpa_notc", "no_on"),
+    ("nfpa_ncto", "nc_on"),
+    ("nfpa_ls_no", "limit"),
+    ("nfpa_ls_nc", "limit_nc"),
+    ("nfpa_ss", "sel"),
+    ("nfpa_fuse", "fuse"),
+    ("nfpa_cb3", "cb3"),
+    ("nfpa_disc3", "disc3"),
+    ("nfpa_sol", "valve"),
+    ("nfpa_estop", "estop"),
+    ("nfpa_fs_no", "level_no"),
+    ("nfpa_ps_no", "pressure_no"),
+    ("nfpa_cb1", "cb1"),
+];
+
+/// Every alias by its key: the standard and the key it draws as.
+fn aliases() -> &'static HashMap<&'static str, (&'static str, &'static str)> {
+    static ALIASES: OnceLock<HashMap<&'static str, (&'static str, &'static str)>> = OnceLock::new();
+    ALIASES.get_or_init(|| {
+        let national = [("iec", GB), ("iec", GOST), ("iec", JIS), ("ch", CH)].into_iter().flat_map(|(standard, entries)| entries.iter().map(move |e| (e.0, (standard, e.1))));
+        national.chain(NFPA.iter().map(|&(alias, key)| (alias, ("nfpa", key)))).collect()
+    })
+}
+
+/// The standard and the key an old key of a national set or of NFPA draws as
+/// (`gb_coil_km`: `iec`, `coil`; `ch_term`: `ch`, `term`; `nfpa_no`: `nfpa`, `no`).
+pub fn alias(key: &str) -> Option<(&'static str, &'static str)> {
+    aliases().get(key).copied()
+}
+
+/// The NFPA alias of the drawing of `key` in the standard `nfpa`.
+pub(super) fn nfpa_alias(key: &str) -> Option<&'static str> {
+    NFPA.iter().find(|e| e.1 == key).map(|e| e.0)
+}
+
+/// Adds the national sets after the shipped symbols `v`: GB, GOST and JIS drawn like the IEC
+/// symbols in `v`, the Swiss set as the drawings of the standard `ch` (`drawing`).
+pub(super) fn add(v: &mut Vec<SymbolDef>, drawing: impl Fn(&str, &str) -> Option<SymbolDef>) {
+    for (category, entries) in [(Category::Gb, GB), (Category::Gost, GOST), (Category::Jis, JIS), (Category::Ch, CH)] {
+        for &(key, iec, letter, name) in entries {
+            if category == Category::Ch {
+                if let Some(def) = drawing("ch", iec) {
+                    v.push(SymbolDef { key, category, ..def });
+                }
+                continue;
+            }
+            let Some(base) = v.iter().find(|d| d.key == iec) else { continue };
+            v.push(SymbolDef { key, name, category, letter, ..base.clone() });
+        }
+    }
+}
+
+/// The national sets as the tables drew them: like the IEC symbols in `v`, the Swiss set with
+/// square terminals.
+#[cfg(any(test, feature = "tables"))]
+pub fn add_from_tables(v: &mut Vec<SymbolDef>) {
     for (category, entries) in [(Category::Gb, GB), (Category::Gost, GOST), (Category::Jis, JIS), (Category::Ch, CH)] {
         for &(key, iec, letter, name) in entries {
             let Some(base) = v.iter().find(|d| d.key == iec) else { continue };
@@ -129,6 +207,7 @@ pub(super) fn add(v: &mut Vec<SymbolDef>) {
 /// The primitives of a terminal with its circle drawn as a square of the same size: the
 /// circle's side lengths are its diameter, and a line from outside that ended on the circle
 /// is cut at the square (the strokes of the PE terminal), so nothing reaches into it.
+#[cfg(any(test, feature = "tables"))]
 fn squared(prims: &[Prim]) -> Vec<Prim> {
     let Some((c, r)) = prims.iter().find_map(|q| match q {
         Prim::Circle { c, r, fill: false, color: None } => Some((*c, *r)),

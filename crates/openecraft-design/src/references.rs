@@ -141,11 +141,12 @@ fn definition_places(prj: &Project, tag: &str, symbols: &[Option<&SymbolInst>]) 
     // The contacts the function templates of its parts define, as often as each part is
     // there, but no more often than there are functions to match.
     let most = u32::try_from(symbols.len()).unwrap_or(u32::MAX);
-    let templates: Vec<(ContactKind, Vec<String>)> = device
-        .parts
+    // A variant defines the contacts of its base (roadmap 2.22), which the project holds with it.
+    let find = |n: &str| prj.parts.iter().find(|p| p.number == n);
+    let parts: Vec<_> = device.parts.iter().filter_map(|r| find(&r.number).map(|p| (openecraft_parts::variant::resolve(p, &find), r.quantity().min(most)))).collect();
+    let templates: Vec<(ContactKind, Vec<String>)> = parts
         .iter()
-        .filter_map(|r| prj.parts.iter().find(|p| p.number == r.number).map(|p| (p, r.quantity().min(most))))
-        .flat_map(|(p, n)| (0..n).flat_map(move |_| p.functions.iter()))
+        .flat_map(|(p, n)| (0..*n).flat_map(move |_| p.functions.iter()))
         .filter_map(|f| Some((template_contact(f.kind)?, f.pin_list())))
         .take(symbols.len().saturating_mul(64))
         .collect();

@@ -1,0 +1,184 @@
+{
+  "id": "459ee5ab8c69603c3ff311103de35a74",
+  "name": "3/2 directional valve",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "general",
+  "key": "fl_valve32",
+  "item": {
+    "name": "3/2 directional valve",
+    "key": "fl_valve32",
+    "library": "",
+    "letter": "QM",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Fluid",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -12, "y": -4},
+            {"x": 0, "y": -4},
+            {"x": 0, "y": 4},
+            {"x": -12, "y": 4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": -4},
+            {"x": 12, "y": -4},
+            {"x": 12, "y": 4},
+            {"x": 0, "y": 4}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 4},
+          "b": {"x": 4.6, "y": -3.2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 4, "y": -4},
+            {"x": 5.3999996, "y": -2.9499998},
+            {"x": 3.9999998, "y": -2.25}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 4},
+          "b": {"x": 4, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 3, "y": 2.6},
+          "b": {"x": 5, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -8, "y": 4},
+          "b": {"x": -8, "y": -3},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -8, "y": -4},
+            {"x": -7.3, "y": -2.6},
+            {"x": -8.7, "y": -2.6}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -4, "y": 4},
+          "b": {"x": -4, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -5, "y": 2.6},
+          "b": {"x": -3, "y": 2.6},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -16, "y": -2},
+            {"x": -12, "y": -2},
+            {"x": -12, "y": 2},
+            {"x": -16, "y": 2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -16, "y": 2},
+          "b": {"x": -12, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 12, "y": 0},
+            {"x": 12.8, "y": -1.5},
+            {"x": 13.6, "y": 1.5},
+            {"x": 14.4, "y": -1.5},
+            {"x": 15.2, "y": 1.5},
+            {"x": 16, "y": 0}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": -8},
+          "b": {"x": 4, "y": -4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 4, "y": 4},
+          "b": {"x": 4, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 4},
+          "b": {"x": 8, "y": 8},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 4, "y": -8},
+        "label": "2"
+      },
+      {
+        "pos": {"x": 4, "y": 8},
+        "label": "1"
+      },
+      {
+        "pos": {"x": 8, "y": 8},
+        "label": "3"
+      }
+    ],
+    "bridges": [],
+    "category": "fluid"
+  }
+}

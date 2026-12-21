@@ -159,6 +159,27 @@ fn a_scheme_reads_columns_of_other_names_with_their_conversion() {
 }
 
 #[test]
+fn a_wrong_conversion_is_reported_in_the_column_status_not_applied() {
+    let csv = "Kennzeichen;Materialnr;Bezeichnung;Artikel\nK1;100;Main contactor;3rt\nF1;101;Breaker;5sy\n";
+    let file = device_csv(csv, "csv").unwrap();
+    let mut s = scheme(Missing::Leave);
+    s.key.convert = "\"-\" & upper(value)".into();
+    s.fields[0].from.convert = "upper(value".into();
+    s.fields[1].from.convert = "if value = \"5sy\" { error(\"no part 5sy\") } else { upper(value) }".into();
+    let p = propose_with(&Project::default(), &file, Some(&s)).unwrap();
+    assert_eq!(p.rows.iter().map(|r| r.key.as_str()).collect::<Vec<_>>(), ["-K1", "-F1"]);
+    assert!(p.rows.iter().all(|r| r.changes.is_empty()), "neither field is applied: {:?}", p.rows);
+    let status = |c: &str| p.columns.iter().find(|s| s.column == c).map(|s| (s.status, s.error.clone())).unwrap();
+    assert_eq!(status("Kennzeichen"), (Status::Found, String::new()));
+    let (description, why) = status("Bezeichnung");
+    assert!(description == Status::Invalid && !why.is_empty(), "an expression that cannot be read: {why}");
+    assert_eq!(status("Artikel"), (Status::Invalid, "no part 5sy".to_string()), "one that fails on a value");
+    s.key.convert = "upper(name)".into();
+    assert!(propose_with(&Project::default(), &file, Some(&s)).unwrap_err().contains("Kennzeichen"), "a tag that cannot be converted stops the import");
+    assert!(check_scheme(&s).is_err(), "and the scheme is not saved");
+}
+
+#[test]
 fn conversions_and_schemes_are_checked() {
     assert_eq!(convert(" k1 ", "upper|prefix:-").unwrap(), "-K1");
     assert_eq!(convert("-K1", "prefix:-").unwrap(), "-K1", "a prefix it has already");

@@ -102,7 +102,7 @@ pub fn junction_boxes(prj: &Project) -> Vec<String> {
 
 /// The devices one of whose parts has a subgroup (lower case) that `wanted` accepts.
 fn devices_of(prj: &Project, wanted: impl Fn(&str) -> bool) -> Vec<String> {
-    let fits = |number: &str| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number).is_some_and(|p| wanted(&p.subgroup.to_lowercase()));
+    let fits = |number: &str| crate::parts::find_part(prj, None, number).is_some_and(|p| wanted(&p.subgroup.to_lowercase()));
     prj.devices.iter().filter(|(_, d)| d.parts.iter().any(|r| fits(&r.number))).map(|(t, _)| t.clone()).collect()
 }
 

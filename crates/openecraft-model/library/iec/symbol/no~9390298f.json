@@ -1,0 +1,58 @@
+{
+  "id": "2d20bc5e6ad4032ba5f6eba6103f376a",
+  "name": "NO contact",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "no",
+  "item": {
+    "name": "NO contact",
+    "key": "no",
+    "library": "",
+    "letter": "K",
+    "func": {
+      "Aux": "No"
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": true,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 2},
+          "b": {"x": -2, "y": -2.4},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "13"
+      },
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": "14"
+      }
+    ],
+    "bridges": [],
+    "category": "contacts",
+    "function_kind": "No"
+  }
+}

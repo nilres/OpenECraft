@@ -54,19 +54,21 @@ pub fn descriptions(prj: &Project) -> Vec<DeviceDescription> {
     v
 }
 
-/// Description by id: imported, project parts, the built-in list, the built-in catalog.
+/// Description by id: imported, project parts, the built-in list, the built-in catalog (a
+/// variant with the fields of its base, roadmap 2.22).
 pub fn find_description(prj: &Project, id: &str) -> Option<DeviceDescription> {
     if id.is_empty() {
         return None;
     }
+    let catalog = |n: &str| crate::parts::catalog().iter().find(|p| p.number == n);
     prj.plc
         .descriptions
         .iter()
         .find(|d| d.id == id)
         .cloned()
-        .or_else(|| prj.parts.iter().find(|p| p.number == id).and_then(crate::devdesc::from_part))
+        .or_else(|| crate::parts::project_part(prj, id).and_then(|p| crate::devdesc::from_part(&p)))
         .or_else(|| crate::devdesc::builtin().into_iter().find(|d| d.id == id))
-        .or_else(|| crate::parts::catalog().iter().find(|p| p.number == id).and_then(crate::devdesc::from_part))
+        .or_else(|| catalog(id).and_then(|p| crate::devdesc::from_part(&crate::parts::variant::resolve(p, &catalog))))
 }
 
 /// Description of a device: the one chosen for the card / station, otherwise from the
@@ -79,8 +81,8 @@ pub fn description_of(prj: &Project, tag: &str) -> Option<DeviceDescription> {
     }
     let dev = prj.devices.get(tag)?;
     dev.parts.iter().find_map(|r| {
-        let part = crate::parts::lookup(prj, None, &r.number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == r.number))?;
-        crate::devdesc::from_part(part)
+        let part = crate::parts::find_part(prj, None, &r.number)?;
+        crate::devdesc::from_part(&part)
     })
 }
 

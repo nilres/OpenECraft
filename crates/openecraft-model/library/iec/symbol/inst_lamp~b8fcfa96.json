@@ -1,0 +1,64 @@
+{
+  "id": "868fa51040e1236a9fd3618c1394cc64",
+  "name": "Lighting outlet",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "inst_lamp",
+  "item": {
+    "name": "Lighting outlet",
+    "key": "inst_lamp",
+    "library": "",
+    "letter": "E",
+    "class": "luminaire",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -2.5},
+          "dashed": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 0, "y": 0},
+          "r": 2.5,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.77, "y": -1.77},
+          "b": {"x": 1.77, "y": 1.77},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": -1.77, "y": 1.77},
+          "b": {"x": 1.77, "y": -1.77},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1"
+      }
+    ],
+    "bridges": [],
+    "category": "installation",
+    "function_kind": "Generic"
+  }
+}

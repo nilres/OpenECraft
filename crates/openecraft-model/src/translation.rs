@@ -156,10 +156,10 @@ fn visit(prj: &mut Project, f: &mut dyn FnMut(&mut String, Place)) {
     for pg in &mut prj.pages {
         let page = Some(pg.id);
         f(&mut pg.description, place("page", page, pg.id, "description"));
-        values(&mut pg.values, "page", page, &pg.id.to_string(), f);
+        pg.values.edit(|v| values(v, "page", page, &pg.id.to_string(), f));
         for s in &mut pg.symbols {
             f(&mut s.function_text, place("symbol", page, s.id, "function_text"));
-            values(&mut s.values, "symbol", page, &s.id.to_string(), f);
+            s.values.edit(|v| values(v, "symbol", page, &s.id.to_string(), f));
         }
         pg.texts.iter_mut().for_each(|t| f(&mut t.text, place("text", page, t.id, "text")));
     }

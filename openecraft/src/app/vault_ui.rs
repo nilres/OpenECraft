@@ -254,7 +254,7 @@ impl App {
                     ui.label(tr("Part"));
                     let shown = if st.model_part.is_empty() { tr("(choose a part)") } else { st.model_part.as_str() };
                     egui::ComboBox::from_id_salt("vault_model_part").width(200.0).selected_text(shown).show_ui(ui, |ui| {
-                        for p in self.session.prj.parts.iter().chain(self.parts_db.parts.iter()) {
+                        for p in self.session.prj.parts.iter().chain(self.parts_db.summaries().iter()) {
                             ui.selectable_value(&mut st.model_part, p.number.clone(), &p.number);
                         }
                     });

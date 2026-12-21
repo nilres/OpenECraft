@@ -2,7 +2,8 @@
 //! of the electrical calculations (voltage drop, disconnection times, minimum
 //! cross-sections, load reserve, selectivity, shielding) and adds checks of the form
 //! "every item of a scope that meets these conditions must meet this one", e.g.
-//! "connections of potential kind PE must be GNYE" or "parts must have a UL listing".
+//! "connections of potential kind PE must be GNYE", "parts must have a UL listing" or
+//! "meter cabinets of this grid operator take plug-in meters only".
 //! The built-in libraries are selected by id; customer rule sets are stored in the
 //! project and exchanged as JSON files.
 
@@ -259,8 +260,46 @@ pub fn items(prj: &Project, conns: &[Connection], scope: Scope) -> Vec<Item> {
                 out.push(it);
             }
         }
+        Scope::Enclosure => out.extend(prj.layout.enclosures.iter().filter(|e| !e.is_room()).map(|e| enclosure_item(prj, e))),
     }
     out
+}
+
+/// An enclosure with its part and the field grid of its panels (summed; the
+/// mountings and network systems listed, the connection point zone if any panel has
+/// one, the highest room for additional devices) and the grid connection of the project.
+fn enclosure_item(prj: &Project, e: &crate::model::panel::Enclosure) -> Item {
+    use openecraft_parts::cabinet::{self, PanelData};
+    let mut it = Item { label: e.name.clone(), ..Default::default() };
+    let found = crate::parts::find_part(prj, None, &e.part);
+    let part = found.as_deref();
+    it.set("name", e.name.clone());
+    it.set("part", e.part.clone());
+    it.set("manufacturer", part.map(|p| p.manufacturer.clone()).unwrap_or_default());
+    for (k, v) in [("width", e.width), ("height", e.height), ("depth", e.depth)] {
+        it.set(k, format!("{v}"));
+    }
+    for l in part.map(|p| p.tech_data.lines()).into_iter().flatten() {
+        if let Some((k, v)) = l.split_once(':') {
+            it.set(&format!("tech:{}", k.trim()), v.trim());
+        }
+    }
+    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).and_then(|p| cabinet::panel(&p))).collect();
+    let sum = |f: fn(&PanelData) -> u32| panels.iter().map(f).sum::<u32>().to_string();
+    it.set("panels", panels.len().to_string());
+    it.set("meter_places", sum(|d| d.meter_places));
+    it.set("reserve_places", sum(|d| d.reserve_places));
+    it.set("control_places", sum(|d| d.control_places));
+    it.set("module_spaces", sum(|d| d.module_spaces));
+    let mountings: BTreeSet<&str> = panels.iter().filter(|d| d.meter_places > 0).filter_map(|d| d.mounting).map(|m| m.key()).collect();
+    it.set("mountings", mountings.into_iter().collect::<Vec<_>>().join(", "));
+    it.set("apz", if panels.iter().any(|d| d.apz) { "yes" } else { "no" });
+    it.set("rfz", format!("{}", panels.iter().map(|d| d.rfz).fold(0.0, f32::max)));
+    let networks: BTreeSet<&str> = panels.iter().flat_map(|d| d.networks.iter().map(String::as_str)).collect();
+    it.set("networks", networks.into_iter().collect::<Vec<_>>().join(", "));
+    it.set("grid_country", prj.grid.country.clone());
+    it.set("grid_operator", prj.grid.operator.clone());
+    it
 }
 
 /// Result of one check.

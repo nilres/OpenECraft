@@ -222,7 +222,7 @@ fn cable_text(f: &mut dyn FnMut(Kind, &mut String), t: &mut crate::model::device
 }
 
 fn symbol(s: &mut SymbolInst, f: &mut dyn FnMut(Kind, &mut String)) {
-    let cable = s.values.get("function.cable").is_some_and(|v| *v == s.tag);
+    let cable = s.is_cable_symbol();
     if cable && s.cable_ref.id().is_some() {
         if changes(&mut s.tag, |t| f(Kind::Cable, t)) {
             s.cable_ref = Default::default();

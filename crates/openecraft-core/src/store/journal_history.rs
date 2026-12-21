@@ -15,12 +15,15 @@
 //! journal (`engine::journal::Line`), with the writer's sequence number and the session:
 //! [`ordered`] rebuilds the order of the lines of all clients. `.gitattributes` turns off
 //! the conversion of line ends for `history/**` and `*.jsonl`, which would break the hashes.
+//!
+//! [`query`] answers the tool `project_history` (roadmap 3.15): the lines in that order,
+//! filtered by object, client, session, front end, command and time, with what [`check`] finds.
 //! shortcut: a new segment reads the headers of all segments of its client; a record of the
 //! heads in `journal/` when that is seen to cost (plan 3.26 PR 6)
 
 use super::journal;
-use crate::engine::journal::Line;
-use crate::engine::Txn;
+use crate::engine::journal::{Line, LineOp};
+use crate::engine::{Origin, Txn, TypedOp};
 use crate::fsys::FileSystem;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, HashMap};
@@ -66,7 +69,8 @@ pub struct Segment {
 }
 
 /// What [`check`] finds wrong.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
 pub enum Broken {
     /// `by` follows `segment`, which is not there (`client/name`).
     Missing { segment: String, by: String },
@@ -250,6 +254,15 @@ fn parse(client: &str, name: &str, bytes: &[u8]) -> Segment {
     segment
 }
 
+impl Broken {
+    /// The segment that is broken (`client/name`).
+    pub fn segment(&self) -> &str {
+        match self {
+            Broken::Missing { segment, .. } | Broken::Changed { segment, .. } | Broken::Header { segment } | Broken::Line { segment, .. } => segment,
+        }
+    }
+}
+
 impl Segment {
     /// `client/name`.
     pub fn id(&self) -> String {
@@ -390,6 +403,81 @@ pub fn record_run(fs: &dyn FileSystem, project_dir: &Path, client: u16, session:
         journal::write_seq(fs, project_dir, start + txns.len() as u64)?;
     }
     Ok(added)
+}
+
+/// A query of the history ([`query`]): a line is answered when every filter set holds.
+#[derive(Clone, Debug, Default)]
+pub struct Query {
+    /// An op of the line touches the object of this ID (`TypedOp::objects`, the ID of a device).
+    pub object: Option<u64>,
+    pub client: Option<String>,
+    pub session: Option<String>,
+    pub front_end: Option<Origin>,
+    pub command: Option<String>,
+    /// From this time on (UTC, `2026-12-03` or `2026-12-03T14:05`).
+    pub since: Option<String>,
+    /// Up to this time, its last moment included (UTC, as `since`).
+    pub until: Option<String>,
+    /// The latest lines that match, at most this many; 0: all.
+    pub limit: usize,
+}
+
+impl Query {
+    fn matches(&self, line: &Line) -> bool {
+        let is = |want: &Option<String>, have: &str| want.as_deref().is_none_or(|w| w == have);
+        is(&self.client, &line.client)
+            && is(&self.session, &line.session)
+            && is(&self.command, &line.command)
+            && self.front_end.is_none_or(|f| f == line.front_end)
+            && self.since.as_deref().is_none_or(|s| line.time.as_str() >= s)
+            && self.until.as_deref().is_none_or(|u| line.time.get(..u.len()).unwrap_or(&line.time) <= u)
+            && self.object.is_none_or(|id| line.ops.iter().any(|op| touches(op, id)))
+    }
+}
+
+/// Whether `op` touches the object `id`.
+fn touches(op: &LineOp, id: u64) -> bool {
+    let LineOp::Typed(t) = op else { return false };
+    match t {
+        TypedOp::RenameDevice { id: device, .. } => *device == id,
+        TypedOp::DeviceId { before, after, .. } | TypedOp::ForeignKey { before, after, .. } => [before, after].contains(&&Some(id)),
+        t => t.objects().contains(&id),
+    }
+}
+
+/// An op as the answer of [`query`] gives it: whole when small, else its kind and the objects
+/// it touches (a created, deleted or replaced object, a device row, a field of the project).
+fn op_json(op: &LineOp) -> serde_json::Value {
+    let LineOp::Typed(t) = op else { return serde_json::to_value(op).unwrap_or_default() };
+    let (kind, about) = match t {
+        TypedOp::Create { .. } => ("create", serde_json::Value::Null),
+        TypedOp::Delete { .. } => ("delete", serde_json::Value::Null),
+        TypedOp::Update { .. } => ("update", serde_json::Value::Null),
+        TypedOp::Device { tag, .. } => ("device", tag.as_str().into()),
+        TypedOp::PartRow { at, .. } => ("part_row", (*at).into()),
+        TypedOp::SetField { after, .. } => ("set_field", after.name().into()),
+        small => return serde_json::to_value(small).unwrap_or_default(),
+    };
+    serde_json::json!({ kind: { "objects": t.objects(), "of": about } })
+}
+
+/// The answer of the tool `project_history` on the history of `project_dir`: the lines that
+/// match `q` in the order they were made ([`ordered`]), how many matched, and what [`check`]
+/// finds wrong with the segments.
+pub fn query(fs: &dyn FileSystem, project_dir: &Path, q: &Query) -> serde_json::Value {
+    let segments = read(fs, project_dir);
+    let matched: Vec<&Line> = ordered(&segments).into_iter().filter(|l| q.matches(l)).collect();
+    let skip = if q.limit == 0 { 0 } else { matched.len().saturating_sub(q.limit) };
+    let lines: Vec<serde_json::Value> = matched[skip..]
+        .iter()
+        .map(|l| {
+            serde_json::json!({
+                "seq": l.seq, "client": l.client, "session": l.session, "time": l.time,
+                "front_end": l.front_end, "command": l.command, "ops": l.ops.iter().map(op_json).collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    serde_json::json!({ "lines": lines, "matched": matched.len(), "broken": check(fs, project_dir) })
 }
 
 #[cfg(test)]
