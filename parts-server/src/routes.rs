@@ -19,13 +19,14 @@ use openecraft_auth::{AccessConfig, AccessFile, ClientIp, Directory, SignInError
 use openecraft_parts::access::{groups_of, with_groups, Access, Grant, Group, Policy, Right, Settings, Subject, SERVER};
 use openecraft_parts::api::error_codes;
 use openecraft_parts::api::{
-    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportResult, Installed, Login, PartList,
+    bearer_token, token_matches, Accessories, ApiError, BundledCatalog, DashboardSettings, DirectoryTest, ExportInfo, ImportFailure, ImportResult, Installed, Login, PartList,
     PartQuery, PartsExport, Registration, ServerInfo, Session, UserEntry, UserUpdate, API_PREFIX, SERVER_VERSION_HEADER, Compact, Compacted, HistoryRetention,
 };
 use openecraft_parts::dashboard::Dashboard;
 use openecraft_parts::portal::{
     catalog_scope, content_type, scopes, AttachmentKind, Catalog, HistoryEntry, PartsRight, Role, SearchResult, Submission, SubmissionKind, User,
 };
+use openecraft_core::store::parts_folder;
 use openecraft_parts::{import, quality, to_csv, Part};
 use serde::Deserialize;
 use std::sync::{Arc, Mutex, MutexGuard};
@@ -211,6 +212,7 @@ pub fn router(state: AppState) -> Router {
         .route(&api("/compact"), post(compact).layer(DefaultBodyLimit::max(SMALL_BODY)))
         .route(&api("/catalogs"), get(catalogs))
         .route(&api("/catalogs/{id}"), get(get_catalog).put(put_catalog).delete(delete_catalog))
+        .route(&api("/catalogs/{id}/parts.zip"), get(export_catalog_zip).post(import_catalog_zip))
         .route(&api("/catalogs/{id}/grants"), get(catalog_grants).put(set_catalog_grants))
         .route(&api("/catalogs/{id}/logo"), get(catalog_logo).put(put_catalog_logo).delete(delete_catalog_logo))
         .route(&api("/groups"), get(list_groups))
@@ -696,9 +698,127 @@ async fn import_parts(State(state): State<AppState>, headers: HeaderMap, body: S
             return Err(bad(format!("successor '{}' of part '{}' not found", p.successor, p.number)));
         }
     }
+    // The checks of the files of the gate (plan 3.10): a part whose files cannot be written as a
+    // parts folder is left out and named, the others are imported.
+    let mut failed = Vec::new();
+    let mut refused = std::collections::BTreeSet::new();
+    for (i, f) in file_findings(&parts, "").map_err(bad)? {
+        refused.insert(i);
+        failed.push(ImportFailure { number: f.number, file: String::new(), check: f.finding.check.into(), message: f.finding.message });
+    }
+    let parts: Vec<Part> = parts.into_iter().enumerate().filter(|(i, _)| !refused.contains(i)).map(|(_, p)| p).collect();
     let imported = store.put_parts(&user.name, parts)?.len();
-    log::info!("imported {imported} parts ({})", user.name);
-    Ok(Json(ImportResult { imported, revision: store.revision }))
+    log::info!("imported {imported} parts, {} refused ({})", failed.len(), user.name);
+    Ok(Json(ImportResult { imported, revision: store.revision, failed }))
+}
+
+/// The errors of the file checks of the quality gate ([`parts_folder::CHECKS`]) over `parts`
+/// written as a parts folder whose catalog has the licence `licence`, with the index of their part.
+fn file_findings(parts: &[Part], licence: &str) -> std::result::Result<Vec<(usize, parts_folder::FileFinding)>, String> {
+    Ok(parts_folder::check_unwritten(parts, licence)?
+        .into_iter()
+        .filter(|(_, f)| f.finding.severity == quality::Severity::Error && parts_folder::CHECKS.contains(&f.finding.check))
+        .collect())
+}
+
+/// The catalog `id` as a ZIP archive of its parts folder ([`crate::folder_zip::pack`]).
+async fn export_catalog_zip(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>) -> Result<impl IntoResponse> {
+    reader(&state, &headers)?;
+    let (catalog, parts, files) = {
+        let store = store(&state);
+        let catalog = store.catalog(&id)?.ok_or_else(|| not_found(format!("catalog '{id}' not found")))?;
+        let query = PartQuery { catalog: Some(catalog.id.clone()), ..Default::default() };
+        let parts = store.list(&query)?.1;
+        let mut files = std::collections::HashMap::new();
+        for a in parts.iter().flat_map(|p| &p.attachments) {
+            if !files.contains_key(&a.id) {
+                if let Some(f) = store.file(&a.id)? {
+                    files.insert(a.id.clone(), f.data);
+                }
+            }
+        }
+        (catalog, parts, files)
+    };
+    let date = openecraft_parts::date_from_unix(now());
+    let bytes = crate::folder_zip::pack(&catalog, parts, &|id| files.get(id).cloned(), &date).map_err(|e| AppError::new(StatusCode::INTERNAL_SERVER_ERROR, e))?;
+    let name: String = catalog.id.chars().map(|c| if c.is_ascii_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
+    Ok((export_headers("application/zip", &format!("{name}.zip")), bytes))
+}
+
+/// Imports a ZIP archive of a parts folder into the catalog `id` ([`crate::folder_zip::unpack`]):
+/// a missing catalog is created from the archive's `catalog.json`, a stored one keeps its
+/// settings. Every part goes into the catalog. A part the quality gate or the checks of the
+/// server refuse is listed in [`ImportResult::failed`]; the others are imported (plan 3.10, #1071).
+async fn import_catalog_zip(State(state): State<AppState>, headers: HeaderMap, Path(id): Path<String>, body: Bytes) -> Result<Json<ImportResult>> {
+    let (user, access) = user(&state, &headers)?;
+    if !access.anywhere(PartsRight::EditParts) {
+        return Err(forbidden(format!("user '{}' is not allowed to do this", user.name)));
+    }
+    if id.trim().is_empty() || id.chars().any(|c| c.is_whitespace() || c.is_control()) {
+        return Err(bad("a catalog id must not be empty or contain blanks"));
+    }
+    // A part that names no licence has the one of its catalog (decision 7): that of the archive's
+    // catalog.json, else that of the stored catalog the part goes into.
+    let stored_licence = store(&state).catalog(&id)?.map(|c| c.licence).unwrap_or_default();
+    let unpacked = crate::folder_zip::unpack(&body, &stored_licence).map_err(|e| bad(format!("invalid parts folder: {e}")))?;
+    let mut store = store(&state);
+    let catalog = match store.catalog(&id)? {
+        Some(catalog) => {
+            need_on(&user, &access, PartsRight::EditParts, &catalog.manufacturer, &catalog.id)?;
+            catalog
+        }
+        None => {
+            let mut catalog = Catalog { id: id.clone(), parts: 0, logo: None, ..unpacked.catalog.clone().unwrap_or_default() };
+            if catalog.name.trim().is_empty() {
+                catalog.name = id.clone();
+            }
+            openecraft_parts::check_links(&catalog.links).map_err(|e| bad(format!("catalog '{id}': {e}")))?;
+            need_on(&user, &access, PartsRight::EditCatalogs, &catalog.manufacturer, &id)?;
+            store.put_catalog(catalog)?
+        }
+    };
+    let licence = unpacked.catalog.as_ref().map(|c| c.licence.clone()).unwrap_or_default();
+    let mut failed = unpacked.failed;
+    let numbers: std::collections::BTreeSet<String> = unpacked.parts.iter().map(|(_, p)| p.number.clone()).collect();
+    let mut parts = Vec::new();
+    for (file, mut part) in unpacked.parts {
+        part.catalog = catalog.id.clone();
+        // The licence the gate checked it with, where the catalog does not give it.
+        if part.licence.trim().is_empty() && licence.trim() != catalog.licence.trim() {
+            part.licence = licence.clone();
+        }
+        let old = store.get(&part.number)?;
+        let checked = (|| -> Result<()> {
+            check_part(&part)?;
+            if part.successor == part.number {
+                return Err(bad(format!("part '{}' cannot be its own successor", part.number)));
+            }
+            if let Some(old) = &old {
+                need_on(&user, &access, PartsRight::EditParts, &old.manufacturer, &old.catalog)?;
+            }
+            need_on(&user, &access, PartsRight::EditParts, &part.manufacturer, &part.catalog)?;
+            check_new_number(&store, &part.number)?;
+            if !part.successor.is_empty() && !numbers.contains(&part.successor) && store.get(&part.successor)?.is_none() {
+                return Err(bad(format!("successor '{}' of part '{}' not found", part.successor, part.number)));
+            }
+            Ok(())
+        })();
+        match checked {
+            Ok(()) => {
+                // The kind of a file the archive does not hold (it is guessed from the name).
+                for a in &mut part.attachments {
+                    if let Some(known) = old.iter().flat_map(|o| &o.attachments).find(|o| o.id == a.id && o.name == a.name) {
+                        a.kind = known.kind;
+                    }
+                }
+                parts.push(part);
+            }
+            Err(e) => failed.push(ImportFailure { number: part.number, file, check: "server".into(), message: e.message }),
+        }
+    }
+    let imported = store.put_parts_with_files(&user.name, parts, unpacked.files)?.len();
+    log::info!("imported {imported} parts into catalog {}, {} refused ({})", catalog.id, failed.len(), user.name);
+    Ok(Json(ImportResult { imported, revision: store.revision, failed }))
 }
 
 /// [`openecraft_auth::announced_size`] for every request but uploads, which have their
@@ -1289,7 +1409,14 @@ fn check_suggestion(store: &Store, part: &Part) -> Result<()> {
     if !part.successor.is_empty() && store.get(&part.successor)?.is_none() {
         return Err(bad(format!("successor '{}' not found", part.successor)));
     }
-    let problems = quality::problems(part, &store.manufacturers()?);
+    // A part that names no licence has the one of its catalog (plan 3.10, decision 7).
+    let licence = match part.catalog.trim() {
+        "" => String::new(),
+        id => store.catalog(id)?.map(|c| c.licence).unwrap_or_default(),
+    };
+    let gated = Part { licence: if part.licence.trim().is_empty() { licence.clone() } else { part.licence.clone() }, ..part.clone() };
+    let mut problems = quality::problems(&gated, &store.manufacturers()?);
+    problems.extend(file_findings(std::slice::from_ref(part), &licence).map_err(bad)?.into_iter().map(|(_, f)| f.finding.message));
     if !problems.is_empty() {
         return Err(bad(format!("part '{}': {}", part.number, problems.join("; "))));
     }

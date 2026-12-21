@@ -1,4 +1,5 @@
 use super::*;
+use crate::PartsDb;
 
 #[test]
 fn literal_part_counts_preserve_zero_and_default_legacy_counts() {
@@ -12,7 +13,7 @@ fn literal_part_counts_preserve_zero_and_default_legacy_counts() {
 
 #[test]
 fn merge_adds_and_updates() {
-    let mut db = PartsDb { parts: vec![Part { number: "A".into(), description: "old".into(), ..Default::default() }] };
+    let mut db = PartsDb::new(vec![Part { number: "A".into(), description: "old".into(), ..Default::default() }]);
     let incoming = vec![
         Part { number: "A".into(), description: "new".into(), ..Default::default() },
         Part { number: "B".into(), ..Default::default() },
@@ -26,9 +27,9 @@ fn merge_adds_and_updates() {
 #[test]
 fn reset_and_bulk_delete_of_an_overfilled_database() {
     let mut db = PartsDb::default();
-    let catalog = db.parts.len();
+    let catalog = db.len();
     db.merge((0..1000).map(|i| Part { number: format!("IMPORTED.{i}"), ..Default::default() }).collect());
-    assert_eq!(db.parts.len(), catalog + 1000);
+    assert_eq!(db.len(), catalog + 1000);
     // Bulk delete takes exactly the named parts, unknown numbers are ignored.
     let checked: std::collections::BTreeSet<String> = ["IMPORTED.1".into(), "IMPORTED.999".into(), "NOPE".into()].into();
     assert_eq!(db.remove_parts(&checked), 2);
@@ -104,7 +105,7 @@ fn catalog_uses_the_function_kinds() {
 
 #[test]
 fn the_stored_database_is_read_back() {
-    let db = PartsDb { parts: vec![Part { number: "A.1".to_string(), ..Default::default() }] };
+    let db = PartsDb::new(vec![Part { number: "A.1".to_string(), ..Default::default() }]);
     assert_eq!(PartsDb::from_json(&db.to_json()), Some(db));
     assert_eq!(PartsDb::from_json(""), None);
     assert_eq!(PartsDb::from_json("(parts:[])"), None, "not JSON");

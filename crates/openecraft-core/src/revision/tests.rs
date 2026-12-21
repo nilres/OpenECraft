@@ -562,3 +562,74 @@ fn the_changes_are_marked_since_the_chosen_revision_or_the_last_released_one() {
     prj.revision_marking.since = "Q".into();
     assert_eq!(marked_index(&prj), Some(1));
 }
+
+/// The demo with the numbering scheme of the revision index `elements`, named `AKS`, chosen.
+fn with_index_scheme(elements: Vec<crate::model::revision_index::Element>) -> Project {
+    use crate::model::revision_index::IndexScheme;
+    let mut prj = demo_project();
+    let was = prj.clone();
+    prj.revision_marking.index_schemes.push(IndexScheme { name: "AKS".into(), elements, ..IndexScheme::default() });
+    prj.sync_library_ids(&was);
+    set_index_scheme(&mut prj, "AKS").unwrap();
+    prj
+}
+
+fn aks() -> Project {
+    use crate::model::revision_index::Element;
+    with_index_scheme(vec![Element::Counter { characters: "AKS".into(), width: 0, filler: String::new() }])
+}
+
+#[test]
+fn a_scheme_with_the_characters_a_k_s_suggests_a_k_s_aa_ak() {
+    let mut prj = aks();
+    let mut names = Vec::new();
+    for _ in 0..5 {
+        let name = next_name(&prj);
+        assert_eq!(breaks_sequence(&prj, &name), None, "the suggestion fits");
+        create(&mut prj, &name, "2026-12-20", "ann", "", false);
+        names.push(name);
+    }
+    assert_eq!(names, ["A", "K", "S", "AA", "AK"]);
+    // Without the scheme the project counts as before.
+    set_index_scheme(&mut prj, "").unwrap();
+    assert_eq!(next_name(&prj), "AL");
+    assert!(set_index_scheme(&mut prj, "Other").is_err());
+}
+
+#[test]
+fn a_typed_index_that_breaks_the_sequence_warns_once_and_restarts_the_counter() {
+    let mut prj = aks();
+    create(&mut prj, "A", "2026-12-20", "ann", "", false);
+    // S instead of K: a warning that names the expected index; once created, the count goes on from S.
+    assert_eq!(breaks_sequence(&prj, " S ").as_deref(), Some("K"));
+    create(&mut prj, "S", "2026-12-20", "ann", "", false);
+    assert_eq!(next_name(&prj), "AA");
+    assert_eq!(breaks_sequence(&prj, "AA"), None, "no second warning: the sequence goes on from S");
+    // An index the scheme does not write: the count goes on from the last one it does.
+    assert_eq!(breaks_sequence(&prj, "X1").as_deref(), Some("AA"));
+    create(&mut prj, "X1", "2026-12-20", "ann", "", false);
+    assert_eq!(next_name(&prj), "AA");
+    // A checkpoint takes no index.
+    add_checkpoint(&mut prj, "Before rework", "2026-12-21", "ann", "").unwrap();
+    assert_eq!(next_name(&prj), "AA");
+    // No warning without a scheme.
+    set_index_scheme(&mut prj, "").unwrap();
+    assert_eq!(breaks_sequence(&prj, "Q"), None);
+}
+
+#[test]
+fn the_first_index_and_the_one_for_a_change_follow_the_scheme() {
+    use crate::model::revision_index::Element;
+    let numbers = || with_index_scheme(vec![Element::Separator { text: "R".into() }, Element::Counter { characters: String::new(), width: 2, filler: String::new() }]);
+    let mut prj = numbers();
+    assert_eq!((next_name(&prj), next_for_change(&prj)), ("R01".to_string(), "R02".to_string()));
+    // The revision the project is at, when the scheme writes it.
+    prj.info.revision = "R00".into();
+    assert_eq!((next_name(&prj), next_for_change(&prj)), ("R00".to_string(), "R01".to_string()));
+    prj.info.revision = "B".into();
+    assert_eq!(next_name(&prj), "R01", "not written by the scheme");
+    // A scheme that cannot number is not chosen.
+    let mut broken = numbers();
+    broken.revision_marking.index_schemes[0].elements.pop();
+    assert!(set_index_scheme(&mut broken, "AKS").is_err());
+}

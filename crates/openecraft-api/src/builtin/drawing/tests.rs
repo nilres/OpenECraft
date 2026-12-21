@@ -3166,6 +3166,26 @@ fn copy_symbol_for_all_draws_every_placement_with_the_copy() {
 }
 
 #[test]
+fn replace_symbol_for_all_draws_every_placement_with_the_other_symbol() {
+    use crate::builtin::step_testing::{refused, step};
+    let mut prj = two_coils();
+    let mut second = Page::new(prj.new_id(), "2", "", PageKind::Schematic);
+    second.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(60.0, 100.0), tag: "-K2".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages.push(second);
+    let mut released = Page::new(prj.new_id(), "3", "", PageKind::Schematic);
+    released.locked = true;
+    released.symbols.push(SymbolInst { id: prj.new_id(), sym: "coil".into(), pos: p(60.0, 100.0), tag: "-K3".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });
+    prj.pages.push(released);
+    let (p, _) = setup();
+    let pages = [prj.pages[0].id, prj.pages[1].id];
+    let after = step(&p, &prj, "replace_symbol_for_all", json!({"symbol": "coil", "replacement": "coil_on"}), true, &pages);
+    let drawn: Vec<&str> = after.pages.iter().flat_map(|pg| pg.symbols.iter().map(|s| s.sym.as_str())).collect();
+    assert_eq!(drawn, ["coil_on", "coil_on", "pot_24", "coil_on", "coil"]);
+    assert!(refused(&p, &prj, "replace_symbol_for_all", json!({"symbol": "coil", "replacement": "no_such_symbol"})).contains("no_such_symbol"));
+    assert!(refused(&p, &after, "replace_symbol_for_all", json!({"symbol": "coil", "replacement": "coil_on"})).contains("released pages"));
+}
+
+#[test]
 fn a_symbol_copied_into_the_project_keeps_what_its_functions_are() {
     let (p, _) = setup();
     let prj = openecraft_core::sample::demo_project();

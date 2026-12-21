@@ -1,0 +1,106 @@
+{
+  "id": "09b04df1f224a20c23f1948ea9e28ff4",
+  "name": "Touch sensor, 2-wire",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "touch2",
+  "item": {
+    "name": "Touch sensor, 2-wire",
+    "key": "touch2",
+    "library": "",
+    "letter": "B",
+    "class": "sensor",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": -5},
+            {"x": 8, "y": -5},
+            {"x": 8, "y": 5},
+            {"x": -3, "y": 5}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 1, "y": -3.8},
+            {"x": 2.6, "y": -2.2},
+            {"x": 1, "y": -0.6},
+            {"x": -0.6, "y": -2.2}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 1, "y": 2.2},
+          "r": 1,
+          "fill": false
+        }
+      },
+      {
+        "Circle": {
+          "c": {"x": 1, "y": 2.2},
+          "r": 0.3,
+          "fill": true
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -8},
+          "b": {"x": 0, "y": -5},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 5},
+          "b": {"x": 0, "y": 8},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 5, "y": -2},
+          "b": {"x": 6, "y": -2},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 6, "y": -2},
+          "b": {"x": 7.4, "y": -3.2},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -8},
+        "label": "BN"
+      },
+      {
+        "pos": {"x": 0, "y": 8},
+        "label": "BU"
+      }
+    ],
+    "bridges": [],
+    "category": "sensors",
+    "function_kind": "Sensor"
+  }
+}

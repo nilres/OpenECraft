@@ -247,13 +247,37 @@ fn new_project_id_gives_a_folder_an_id_of_its_own_and_keeps_the_project() {
     let id = out["project_id"].as_str().unwrap();
     assert_ne!(id, before);
     assert_eq!(openecraft_core::store::layout::project_key(&manifest).as_deref(), Some(id));
-    assert_eq!(s.project().unwrap().to_json(), project, "the project stays as it is");
+    assert_eq!(s.project().unwrap().info.id, id, "the exchange GUIDs follow the new ID");
+    let mut after = s.project().unwrap().clone();
+    after.info.id = before.clone();
+    assert_eq!(after.to_json(), project, "the project stays as it is");
     let reopened = run(&mut s, "open_project", json!({ "path": path })).unwrap();
     assert!(reopened.get("copy_of").is_none(), "{reopened}");
     assert_eq!(run(&mut s, "new_project_id", json!({ "keep": true })).unwrap()["kept"], false, "no copy: nothing to keep");
     // A project file has no project ID.
     run(&mut s, "new_project", json!({ "demo": true, "path": dir.join("p.oec").to_str().unwrap(), "discard": true })).unwrap();
     assert!(run(&mut s, "new_project_id", json!({})).unwrap_err().contains(".oecproj"));
+}
+
+#[test]
+fn save_as_gives_the_project_an_id_of_its_own() {
+    let dir = temp_dir("project-save-as-id");
+    let (first, folder) = (dir.join("a.oec"), dir.join("b").join("b.oecproj"));
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": first.to_str().unwrap() })).unwrap();
+    let id = s.project().unwrap().info.id.clone();
+    assert!(!id.is_empty());
+    // Saved again in place: the same project.
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().info.id, id);
+    // Saved as a folder: a project of its own, whose folder has the project's ID.
+    run(&mut s, "save_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    let new = s.project().unwrap().info.id.clone();
+    assert_ne!(new, id);
+    assert_eq!(openecraft_core::store::layout::project_key(&folder), Some(new.clone()));
+    assert_eq!(run(&mut s, "open_project", json!({ "path": first.to_str().unwrap() })).map(|_| s.project().unwrap().info.id.clone()).unwrap(), id);
+    run(&mut s, "open_project", json!({ "path": folder.to_str().unwrap() })).unwrap();
+    assert_eq!(s.project().unwrap().info.id, new);
 }
 
 #[test]
@@ -508,7 +532,7 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     let mut s = session();
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "import_into", json!({ "path": path })).is_err(), "no tag column without a scheme");
-    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper" }], "missing": "delete" });
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" }, "id": { "column": "Materialnr" }, "fields": [{ "field": "part", "column": "Artikel", "convert": "upper(value)" }], "missing": "delete" });
     run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
     let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
     assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(2), Some("erp")), "{done}");
@@ -521,6 +545,31 @@ fn a_file_with_other_column_names_is_imported_with_a_scheme_of_the_project() {
     let named = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "only": "-F91", "dry_run": false })).unwrap();
     assert_eq!(named["deleted"].as_u64(), Some(1));
     assert!(s.project().unwrap().devices.get("-F91").is_none());
+}
+
+#[test]
+fn an_import_scheme_of_the_company_library_is_used_in_another_project() {
+    let dir = temp_dir("project-import-company-scheme");
+    let company = dir.join("company");
+    std::fs::create_dir_all(&company).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let scheme = json!({ "name": "ERP", "system": "erp", "key": { "column": "Kennzeichen", "convert": "prefix:-" } });
+    run(&mut s, "set_import_scheme", json!({ "scheme": scheme })).unwrap();
+    run(&mut s, "save_project", json!({ "path": company.join("company.oecproj").to_str().unwrap() })).unwrap();
+    assert_eq!(std::fs::read_dir(company.join("library/general/import_scheme")).unwrap().count(), 1, "the scheme is a library file");
+
+    let file = dir.join("erp.csv");
+    std::fs::write(&file, "Kennzeichen;Artikel\nK91;3RT2015\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    assert!(run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP" })).is_err(), "no master library: no scheme");
+    run(&mut s, "set_library_master", json!({ "folder": company.to_str().unwrap() })).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "scheme": "ERP", "dry_run": false })).unwrap();
+    assert_eq!((done["added"].as_u64(), done["system"].as_str()), (Some(1), Some("erp")), "{done}");
+    assert!(s.project().unwrap().devices.get("-K91").is_some());
+    assert!(s.project().unwrap().integration.import_schemes.is_empty(), "the scheme stays in the company library");
 }
 
 #[test]

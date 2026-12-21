@@ -249,3 +249,139 @@ fn the_kinds_are_those_of_the_library_files() {
     let kinds: Vec<&str> = Project::default().library_keys().iter().map(|(kind, _)| *kind).collect();
     assert_eq!(KINDS.to_vec(), kinds);
 }
+
+/// A project with one page placing the symbols `keys`, tagged `-1`, `-2` … in their order.
+fn placing(keys: &[&str]) -> Project {
+    let symbols = keys.iter().enumerate().map(|(i, k)| SymbolInst { id: i as u64 + 1, sym: k.to_string(), tag: format!("-{}", i + 1), ..Default::default() }).collect();
+    Project { pages: vec![Page { id: 1, name: "1".into(), symbols, ..Default::default() }], ..Default::default() }
+}
+
+fn has_circle(def: &crate::symbols::SymbolDef) -> bool {
+    def.prims.iter().any(|q| matches!(q, crate::symbols::Prim::Circle { fill: false, color: None, .. }))
+}
+
+fn pins(def: &crate::symbols::SymbolDef) -> Vec<(crate::geom::P, &str)> {
+    def.pins.iter().map(|p| (p.pos, p.label)).collect()
+}
+
+#[test]
+fn switching_from_iec_to_ch_turns_every_terminal_square_and_keeps_its_connection_points() {
+    let terminals = ["term", "term_pe", "term_n", "term_4"];
+    let mut prj = placing(&[&terminals[..], &["coil", "no"]].concat());
+    let before: Vec<_> = prj.pages[0].symbols.iter().map(|s| prj.symbol(&s.sym).unwrap()).collect();
+    assert!(terminals.iter().all(|k| has_circle(&prj.symbol(k).unwrap())));
+    prj.standards.kinds.insert("symbol".into(), vec!["ch".into()]);
+    for (s, was) in prj.pages[0].symbols.iter().zip(&before) {
+        let now = prj.symbol(&s.sym).unwrap();
+        assert_eq!(pins(&now), pins(was), "{} keeps its connection points, so every wire stays connected", s.sym);
+        if terminals.contains(&s.sym.as_str()) {
+            assert!(!has_circle(&now), "{} is square", s.sym);
+            assert_eq!(now.prims, crate::symbols::builtin(&format!("ch_{}", s.sym)).unwrap().prims, "drawn as the Swiss set drew it");
+            assert_eq!(prj.symbol_standard(&s.sym), Some(Resolved { standard: "ch", pinned: false }));
+        } else {
+            assert_eq!(now.prims, was.prims, "{} has no Swiss drawing", s.sym);
+            assert_eq!(prj.symbol_standard(&s.sym).unwrap().standard, "iec");
+        }
+    }
+    assert!(prj.pages[0].symbols.iter().zip(&placing(&[&terminals[..], &["coil", "no"]].concat()).pages[0].symbols).all(|(a, b)| a == b), "no placed symbol changes");
+    // The snapshot of the table sees the change, so views draw again.
+    let table = prj.symbol_table();
+    prj.standards.kinds.clear();
+    assert!(!table.same_snapshot(&prj.symbol_table()));
+    assert!(has_circle(&prj.symbol("term").unwrap()));
+}
+
+#[test]
+fn nfpa_draws_the_iec_keys_of_its_twins_and_a_pin_takes_one_back() {
+    let mut prj = placing(&["coil", "term"]);
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    assert_eq!(prj.symbol("coil").unwrap().prims, crate::symbols::builtin("nfpa_coil").unwrap().prims);
+    assert_eq!(prj.symbol("term").unwrap().prims, crate::symbols::builtin("term").unwrap().prims, "IEC fills what NFPA lacks");
+    prj.standards.pins.entry("symbol".into()).or_default().insert("coil".into(), "iec".into());
+    assert_eq!(prj.symbol("coil").unwrap().prims, crate::symbols::builtin("coil").unwrap().prims);
+    assert_eq!(prj.symbol_standard("coil"), Some(Resolved { standard: "iec", pinned: true }));
+    // A pin to a standard outside the list counts for nothing.
+    prj.standards.order = vec!["nfpa".into()];
+    assert_eq!(prj.symbol("coil").unwrap().prims, crate::symbols::builtin("nfpa_coil").unwrap().prims);
+}
+
+/// Another standard's drawing of a key keeps the category of the key: the checks go by it (the
+/// electro-fluid links count the solenoid coils of `Category::Coils`).
+#[test]
+fn a_drawing_of_another_standard_keeps_the_category_of_its_key() {
+    let mut prj = Project::default();
+    prj.standards.order = vec!["nfpa".into(), "ch".into()];
+    let twins = crate::symbols::national::NFPA.iter().map(|e| (e.1, "nfpa"));
+    for (key, standard) in twins.chain(["term", "term_pe", "term_n", "term_4"].map(|k| (k, "ch"))) {
+        assert_eq!(prj.symbol_standard(key).unwrap().standard, standard, "{key}");
+        assert_eq!(prj.symbol(key).unwrap().category, crate::symbols::builtin(key).unwrap().category, "{key}");
+    }
+    assert_eq!(prj.symbol("valve").unwrap().category, crate::symbols::Category::Coils);
+    assert_eq!(prj.symbol("coil").unwrap().category, crate::symbols::Category::Coils);
+    assert_eq!(crate::symbols::builtin("nfpa_coil").unwrap().category, crate::symbols::Category::Nfpa, "an alias keeps its own");
+    assert_eq!(crate::symbols::builtin("ch_term").unwrap().category, crate::symbols::Category::Ch);
+}
+
+#[test]
+fn a_project_saved_before_with_old_keys_draws_as_before() {
+    for list in [vec![], vec!["nfpa".to_string()], vec!["ch".to_string(), "nfpa".to_string()]] {
+        let mut prj = placing(&["gb_coil_km", "ch_term", "nfpa_no", "jis_lamp"]);
+        prj.standards.order = list.clone();
+        for s in &prj.pages[0].symbols {
+            let old = crate::symbols::builtin(&s.sym).unwrap();
+            let now = prj.symbol(&s.sym).unwrap();
+            assert_eq!((now.key, &now.prims, now.letter, now.name), (old.key, &old.prims, old.letter, old.name), "{} with {list:?}", s.sym);
+            assert!(prj.symbol_standard(&s.sym).unwrap().pinned, "an alias draws as if pinned");
+        }
+    }
+    assert!(!has_circle(crate::symbols::builtin("ch_term").unwrap()));
+    assert_eq!(crate::symbols::builtin("gb_coil_km").unwrap().prims, crate::symbols::builtin("coil").unwrap().prims);
+}
+
+#[test]
+fn adopting_the_keys_of_a_standard_rewrites_a_project_of_one_set() {
+    let mut prj = placing(&["ch_term", "ch_term_pe", "coil"]);
+    let before: Vec<_> = prj.pages[0].symbols.iter().map(|s| prj.symbol(&s.sym).unwrap().prims.clone()).collect();
+    let done = prj.adopt_standard_keys().unwrap();
+    assert_eq!(done, BTreeMap::from([("ch_term".to_string(), 1), ("ch_term_pe".to_string(), 1)]));
+    assert_eq!(prj.pages[0].symbols.iter().map(|s| s.sym.as_str()).collect::<Vec<_>>(), ["term", "term_pe", "coil"]);
+    assert_eq!(prj.standards.list("symbol"), ["ch", GENERAL]);
+    let after: Vec<_> = prj.pages[0].symbols.iter().map(|s| prj.symbol(&s.sym).unwrap().prims.clone()).collect();
+    assert_eq!(after, before, "what the project shows stays");
+    assert!(prj.adopt_standard_keys().unwrap().is_empty(), "nothing left to adopt");
+
+    // GB draws as IEC: its keys are rewritten without a list.
+    let mut gb = placing(&["gb_coil_km", "term"]);
+    assert_eq!(gb.adopt_standard_keys().unwrap().len(), 1);
+    assert!(gb.standards.is_default());
+    assert_eq!(gb.pages[0].symbols[0].sym, "coil");
+}
+
+#[test]
+fn adopting_the_keys_is_refused_for_a_mixed_project() {
+    // A plain terminal beside a Swiss one would turn square.
+    let mut prj = placing(&["ch_term", "term"]);
+    let err = prj.adopt_standard_keys().unwrap_err();
+    assert!(err.contains("1 -2") && !err.contains("1 -1"), "{err}");
+    assert_eq!(prj.pages[0].symbols[0].sym, "ch_term", "nothing changed");
+    assert!(prj.standards.is_default());
+    // Keys of two standards.
+    let mut prj = placing(&["ch_term", "nfpa_no"]);
+    let err = prj.adopt_standard_keys().unwrap_err();
+    assert!(err.contains("ch (1 -1)") && err.contains("nfpa (1 -2)"), "{err}");
+}
+
+#[test]
+fn the_check_lists_an_iec_symbol_in_a_project_of_nfpa() {
+    let mut prj = Project::default();
+    let used: BTreeSet<(&'static str, String)> = ["coil", "term", "ch_term", "pid_pump"].iter().map(|k| ("symbol", k.to_string())).collect();
+    assert!(prj.lower_standard_items(&used).is_empty(), "without a list");
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    let lower = prj.lower_standard_items(&used);
+    assert_eq!(lower, [Lower { kind: "symbol", key: "term".into(), standard: "iec", first: "nfpa" }]);
+    prj.standards.order = vec!["nfpa".into()];
+    assert_eq!(prj.lower_standard_items(&used).len(), 1, "from a standard not in the list");
+    prj.standards.pins.entry("symbol".into()).or_default().insert("term".into(), "iec".into());
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    assert!(prj.lower_standard_items(&used).is_empty(), "a pinned symbol is where it was put");
+}

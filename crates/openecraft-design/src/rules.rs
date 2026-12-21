@@ -284,7 +284,7 @@ fn enclosure_item(prj: &Project, e: &crate::model::panel::Enclosure) -> Item {
             it.set(&format!("tech:{}", k.trim()), v.trim());
         }
     }
-    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).as_deref().and_then(cabinet::panel)).collect();
+    let panels: Vec<PanelData> = e.items.iter().filter_map(|i| crate::parts::find_part(prj, None, &i.part).and_then(|p| cabinet::panel(&p))).collect();
     let sum = |f: fn(&PanelData) -> u32| panels.iter().map(f).sum::<u32>().to_string();
     it.set("panels", panels.len().to_string());
     it.set("meter_places", sum(|d| d.meter_places));

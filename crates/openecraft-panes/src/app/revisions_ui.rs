@@ -22,6 +22,9 @@ pub struct RevisionsUi {
     /// Approvers as edited (comma separated).
     pub approvers: String,
     pub editing_approvers: bool,
+    /// The typed index the user was warned about: it breaks the sequence of the numbering scheme
+    /// (roadmap F19.4); creating it again takes it.
+    pub warned: String,
 }
 
 pub fn status_color(s: Status) -> Color32 {
@@ -60,6 +63,8 @@ pub enum Step {
     Style(String),
     /// Marks the changes since the revision of this name; empty: the last released one.
     Since(String),
+    /// Numbers the revision index by the scheme of this name; empty: the built-in counting.
+    IndexScheme(String),
 }
 
 /// What the pane asks of the app after drawing.
@@ -226,6 +231,11 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
                             ui.label(tr("Index"));
                             ui.add(egui::TextEdit::singleline(&mut rui.name).desired_width(60.0));
                             ui.end_row();
+                            if let Some(expected) = revision::breaks_sequence(&session.prj, &rui.name).filter(|_| rui.warned == rui.name.trim()) {
+                                ui.label("");
+                                ui.label(RichText::new(tr_fmt!("{} breaks the sequence of the numbering scheme, which continues with {}. Create it again to use it; the numbering continues from it.", rui.warned, expected)).color(crate::style::warning()));
+                                ui.end_row();
+                            }
                             ui.label(tr("Date"));
                             ui.add(egui::TextEdit::singleline(&mut rui.date).hint_text(tr("YYYY-MM-DD")).desired_width(100.0));
                             ui.end_row();
@@ -300,7 +310,7 @@ pub fn revisions_pane(session: &mut Session, st: &mut RevisionsUi, user: &str, m
         if page_locked != session.prj.pages[session.page].locked {
             steps.push(Step::LockPage(session.page, page_locked));
         }
-        if create {
+        if create && confirm_index(&session.prj, st) {
             steps.push(Step::Create);
         }
         if let (Some(action), Some(i)) = (action, open_rev) {
@@ -346,6 +356,7 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
             });
             Some(result.map(|_| {
                 st.name.clear();
+                st.warned.clear();
                 st.description.clear();
                 if session.prj.workflow.active() { tr_fmt!("Draft of revision {} created", name) } else { tr_fmt!("Revision {} created", name) }
             }))
@@ -356,6 +367,15 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
         })
         .err()
         .map(Err),
+        Step::IndexScheme(name) => {
+            let result = super::edit_copy(session, "revision_index", |prj| revision::set_index_scheme(prj, &name));
+            // The form suggests the index of the scheme now.
+            if result.is_ok() && revision::open_revision(&session.prj).is_none() {
+                st.name.clear();
+                st.warned.clear();
+            }
+            result.err().map(Err)
+        }
         Step::Since(name) => super::edit_copy(session, "set_revision_marking", |prj| {
             prj.revision_marking.since = name;
             Ok(())
@@ -394,8 +414,21 @@ pub fn revisions_step(session: &mut Session, st: &mut RevisionsUi, user: &str, s
     }
 }
 
-/// The revision style the changes are marked by and the revision they are marked since, as the
-/// project has them; the step of a new choice.
+/// Whether the revision of the form is created: an index that breaks the sequence of the project's
+/// numbering scheme of the revision index is not, the first time; the form warns about it then
+/// (`warned`) and creates it when asked again.
+pub fn confirm_index(prj: &openecraft_core::model::Project, st: &mut RevisionsUi) -> bool {
+    let name = st.name.trim();
+    if revision::breaks_sequence(prj, name).is_some() && st.warned != name {
+        st.warned = name.to_string();
+        return false;
+    }
+    true
+}
+
+/// The revision style the changes are marked by, the revision they are marked since and the
+/// numbering scheme of the revision index with a preview, as the project has them; the step of a
+/// new choice.
 fn marking_choice(prj: &openecraft_core::model::Project, ui: &mut egui::Ui) -> Option<Step> {
     let mut step = None;
     ui.horizontal_wrapped(|ui| {
@@ -433,6 +466,25 @@ fn marking_choice(prj: &openecraft_core::model::Project, ui: &mut egui::Ui) -> O
                 }
             }
         });
+    });
+    ui.horizontal_wrapped(|ui| {
+        let scheme = prj.revision_index_scheme();
+        let chosen = scheme.map(|s| s.name.as_str()).unwrap_or_default();
+        ui.label(tr("Index numbering"));
+        let shown = if chosen.is_empty() { tr("Built-in counting").to_string() } else { chosen.to_string() };
+        egui::ComboBox::from_id_salt("revision_index_scheme").selected_text(shown).show_ui(ui, |ui| {
+            if ui.selectable_label(chosen.is_empty(), tr("Built-in counting")).on_hover_text(tr("A, B, ... Z, AA or 01, 02, ...")).clicked() && !chosen.is_empty() {
+                step = Some(Step::IndexScheme(String::new()));
+            }
+            for s in prj.revision_marking.index_schemes.iter().filter(|s| !s.name.is_empty() && s.check().is_ok()) {
+                if ui.selectable_label(s.name == chosen, &s.name).clicked() && s.name != chosen {
+                    step = Some(Step::IndexScheme(s.name.clone()));
+                }
+            }
+        });
+        if let Some(scheme) = scheme {
+            ui.weak(tr_fmt!("Preview: {}", scheme.preview(5).join(", ")));
+        }
     });
     step
 }
