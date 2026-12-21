@@ -147,7 +147,8 @@ pub const DATED_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
 /// [`DATED_FORMAT`] wrote numbers. The builds of 2026.12.20 (0.1.7) would not find the values
 /// of the rows, so they refuse the file. Only a project that holds a property id (a value
 /// row, a property of its own), a part variant (`Part::variant_of`, which those builds would
-/// show without the data of its base) or a PLC station is written in it; every other stays in
+/// show without the data of its base), a grid operator profile with checks ([`grid::Profile::checks`],
+/// which those builds would drop on a save) or a PLC station is written in it; every other stays in
 /// [`DATED_FORMAT`] or older. Since 2026.12.21 the PLC cards, remote I/O and bus connections
 /// refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7 would read as unassigned;
 /// opening an older file gives its stations IDs ([`Project::upgrade_plc_ids`]).
@@ -4158,7 +4159,7 @@ impl Project {
         let part_refs = self.devices.values().any(|d| !d.parts.is_empty());
         // The builds before read a variant without its base and would show it without the base's data.
         let variants = self.parts.iter().any(|p| !p.variant_of.is_empty());
-        if variants || stations || self.holds_prop_ids() {
+        if variants || stations || self.holds_newest() {
             return NEWEST_FORMAT;
         }
         if tags || linked || buses || refined || part_refs || self.pages.iter().any(newest) || parked_newest || kept() || keyed || coupled || self.page_templates.iter().any(|t| holds(&t.content.conn_defs, &t.content.symbols)) {
@@ -4172,10 +4173,12 @@ impl Project {
         if held { STANDARDS_FORMAT } else { FORMAT }
     }
 
-    /// Whether the files of the project write a property id ([`NEWEST_FORMAT`]): a value row or a
-    /// property of its own, also in the project kept by a revision or a baseline.
-    fn holds_prop_ids(&self) -> bool {
-        !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_prop_ids()) || self.baselines.iter().any(|b| b.project.0.holds_prop_ids())
+    /// Whether the files of the project write what only [`NEWEST_FORMAT`] has: a property id (a value
+    /// row or a property of its own) or a grid operator profile with checks, also in the project kept
+    /// by a revision or a baseline.
+    fn holds_newest(&self) -> bool {
+        let profile_checks = self.grid.profiles.iter().any(|p| !p.checks.is_empty());
+        profile_checks || !self.property_rows.is_empty() || self.property_db.properties.iter().any(|d| !d.id.is_none()) || self.revisions.iter().any(|r| r.project.0.holds_newest()) || self.baselines.iter().any(|b| b.project.0.holds_newest())
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

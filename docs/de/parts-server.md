@@ -40,7 +40,11 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
 - Artikelordner (`--parts <Ordner>`, standardmäßig `<data>.parts` neben der Datenbank):
   Artikel und Kataloge liegen wie überall sonst in einem Artikelordner je Katalog
   (`<Ordner>/abb/`, `<Ordner>/_/` für Artikel ohne Katalog) mit seiner `catalog.json` und
-  einer JSON-Datei je Artikel unter `parts/`, Bild und 3D-Modell daneben. Der Server
+  einer JSON-Datei je Artikel unter `parts/`, Bild und 3D-Modell daneben, angehängte Dateien
+  in `files/<Präfix>/<Rest>/` (die Datenbank behält sie ebenfalls und liefert sie über ihre
+  ID, sodass eine im Ordner geänderte oder gelöschte Datei nichts verliert; eine von einem
+  anderen Programm dort abgelegte Datei wird angehängt, wenn ihre Artikeldatei neu gelesen
+  wird). Der Server
   indiziert sie nur: Suche, Listen und Dashboard antworten aus einem Index in
   `.cache/parts-server-index.json` jedes Ordners, der nach dem Löschen aus den
   Artikeldateien neu aufgebaut wird. Die Datenbank behält Benutzer, Verlauf, angehängte
