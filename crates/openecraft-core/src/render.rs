@@ -47,7 +47,7 @@ fn field_name(kind: FieldKind) -> String {
 const CELL_LETTER: f32 = 0.576 * crate::text_height::EM;
 
 /// Estimated width of a text.
-fn text_width(text: &str, size: f32) -> f32 {
+pub(crate) fn text_width(text: &str, size: f32) -> f32 {
     text::est_width(text, size)
 }
 
@@ -156,7 +156,7 @@ fn draw_page_drawn(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, 
     }
     let frame = crate::frame::of_page(prj, page_i);
     match page.kind {
-        PageKind::Cover => draw_cover(d, prj, &frame),
+        PageKind::Cover => draw_cover(d, prj, &frame, crate::cover::own_layout(prj, page)),
         PageKind::Report(kind) => match crate::report_blocks::page_table(prj, an, page_i) {
             Some(t) => {
                 if let Some(layout) = &t.layout {
@@ -2135,7 +2135,9 @@ pub fn cover_logo_place(prj: &Project, frame: &crate::frame::PlotFrame) -> crate
     crate::model::CoverLogo { x: a.width() / 2.0 - 60.0, y: 15.0 * k, width: 120.0, height: 38.0 * k }
 }
 
-fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame) {
+/// The cover sheet: the logo of the project and, unless the page draws its `own` layout
+/// ([`crate::cover`]), the built-in one.
+fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame, own: bool) {
     let info = &prj.info;
     let a = frame.area();
     let cx = a.center().x;
@@ -2147,28 +2149,23 @@ fn draw_cover(d: &mut dyn Draw, prj: &Project, frame: &crate::frame::PlotFrame) 
         let o = a.min + p(place.x, place.y);
         d.image(&crate::forms::fitted_image(logo, o, o + p(place.width, place.height)));
     }
+    if own {
+        return;
+    }
     d.text(p(cx, at(80.0)), &info.name, 10.0, Anchor::Center, VAnchor::Middle, Ink::Text);
     for (i, l) in info.description.lines().enumerate() {
         d.text(p(cx, at(100.0) + i as f32 * 8.0), l, 5.0, Anchor::Center, VAnchor::Middle, Ink::Text);
     }
-    let rows = [
-        (tr("Company"), info.company.as_str()),
-        (tr("Created by"), info.creator.as_str()),
-        (tr("Date"), info.date.as_str()),
-        (tr("Revision"), info.revision.as_str()),
-    ];
-    let pages = prj.pages.len().to_string();
-    let rows: Vec<(&str, &str)> = rows.iter().copied().chain(std::iter::once((tr("Number of pages"), pages.as_str()))).collect();
+    let rows = crate::cover::rows(prj);
     // The rows centred in the box, which is wide enough for the longest key and value.
-    let (row, size, pad) = (9.0, 3.5, 3.0);
+    let (row, size, pad) = crate::cover::ROW;
     let top = at(150.0);
     for (i, (k, v)) in rows.iter().enumerate() {
         let y = top + pad + (i as f32 + 0.5) * row;
         d.text(p(cx - 5.0, y), k, size, Anchor::Right, VAnchor::Middle, Ink::FrameText);
         d.text(p(cx + 5.0, y), v, size, Anchor::Left, VAnchor::Middle, Ink::Text);
     }
-    let longest = rows.iter().map(|(k, v)| text_width(k, size).max(text_width(v, size))).fold(0.0, f32::max);
-    let half = (longest + 5.0 + 2.0 * pad).max(100.0).min(a.width() / 2.0 - 5.0);
+    let half = crate::cover::box_half_width(&rows, a);
     d.rect(p(cx - half, top), p(cx + half, top + rows.len() as f32 * row + 2.0 * pad), 0.25, Ink::Frame, false);
 }
 

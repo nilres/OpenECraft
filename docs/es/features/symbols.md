@@ -40,11 +40,12 @@ plano de su artículo (*Símbolo de plano* en los datos de montaje del artículo
 ## Editor de símbolos y bibliotecas
 
 Además de los símbolos IEC hay símbolos NFPA / JIC
-(30: bobinas, bobinas de temporizador, contactos, contactos temporizados y de
-sobrecarga, contactos principales, pulsadores, parada de emergencia, selector,
-interruptores de pedal, de final de carrera, de flotador, de presión, de temperatura, de
-caudal y de proximidad, interruptores automáticos, seccionadores, fusibles, pilotos,
-bocinas, solenoides, transformadores de mando, motores), símbolos de técnica de fluidos
+(40: bobinas, bobinas de temporizador, contactos, contactos de cierre y de apertura
+temporizados, contactos de sobrecarga, contactos principales, pulsadores, parada de
+emergencia, selector, interruptores de pedal, de final de carrera, de flotador, de presión,
+de temperatura, de caudal y de proximidad como NA y NC, interruptores automáticos,
+seccionadores, fusibles, pilotos, bocinas, solenoides, transformadores de mando, motores,
+resistencias en zigzag y condensadores con la placa curva), símbolos de técnica de fluidos
 (ISO 1219: bombas, compresor, motor hidráulico, cilindros de simple y de doble efecto,
 válvulas 3/2, 4/2 y 5/2, válvulas antirretorno, limitadoras, de bola y reguladoras de
 caudal, regulador de presión, unidad de mantenimiento, filtro, acumulador, refrigerador,
@@ -67,8 +68,8 @@ guardan en el proyecto y se intercambian como archivos de biblioteca.
 La lista de normas del proyecto decide cómo se dibujan los símbolos que se entregan
 (comando `set_standards`, también solo para los símbolos con `--kind symbol`): con `ch`
 delante, cada borne se dibuja cuadrado; con `nfpa`, las bobinas, contactos, pulsadores,
-interruptores, interruptores automáticos, fusibles, pilotos y válvulas toman sus dibujos
-NFPA. Los símbolos colocados se quedan como están y sus puntos de conexión no se mueven.
+interruptores, interruptores automáticos, fusibles, pilotos, válvulas, resistencias y
+condensadores toman sus dibujos NFPA. Los símbolos colocados se quedan como están y sus puntos de conexión no se mueven.
 Un símbolo que la lista no dibuja se dibuja como lo dibuja IEC, y la comprobación
 *Elementos de normas más abajo en la lista* lo nombra; `pin_library_item --kind symbol`
 mantiene un símbolo en otra norma. GB, GOST y JIS dibujan como IEC; sus letras de

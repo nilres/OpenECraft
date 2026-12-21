@@ -47,6 +47,7 @@ Aspect	Aspekti
 Assembly ratings (IEC 61439)	Keskuksen mitoitusarvot (IEC 61439)
 At rest	Lepotilassa
 Attribute tags or texts with their placeholders: TAG={placeholder};… (attributes without one are left out)	Attribuuttitunnisteet tai tekstit paikkamerkkeineen: TAG={placeholder};… (attribuutit ilman paikkamerkkiä jätetään pois)
+Author	Tekijä
 Automatic	Automaattinen
 Automation	Automaatio
 Aux	Apu

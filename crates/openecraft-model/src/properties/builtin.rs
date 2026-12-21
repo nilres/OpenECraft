@@ -613,4 +613,5 @@ pub(super) const ROWS: &[Row] = &[
     r("project.skip_required_accessories", tr_const!("Do not add the required accessories of a part selected for a device"), Project, General, Bool, "").setting(),
     r("project.max_planning_level", tr_const!("Highest level of detail of a planning object"), Project, General, Integer, "").setting(),
     r("project.units", tr_const!("Units of measurement"), Project, Documentation, Choice, "").of(&["mm", "in"]),
+    r("page.cover_layout", tr_const!("Cover sheet layout"), Page, General, Choice, "").of(&["built_in", "own"]),
 ];

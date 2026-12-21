@@ -251,10 +251,19 @@ impl App {
         let mut action = None;
         let mut insert = None;
         let mut remove = None;
+        let mut step = None;
         toolbar(ui, |ui| {
             ui.horizontal_wrapped(|ui| {
                 if ui.button(tr("Save current page as template…")).clicked() {
                     self.open_save_template();
+                }
+                let page = self.session.page;
+                let pg = &self.session.prj.pages[page];
+                if pg.kind == openecraft_core::model::PageKind::Cover && !openecraft_core::cover::own_layout(&self.session.prj, pg) {
+                    let hover = tr("Puts the title, the description and the box of the current cover sheet on the page as texts and a rectangle to move, change or delete; their values stay special texts that follow the project");
+                    if ui.button(tr("Edit cover sheet layout")).on_hover_text(hover).clicked() {
+                        step = Some(Step::EditCover(page));
+                    }
                 }
                 if ui.button(tr("Import…")).on_hover_text(tr("Page templates (JSON) from another project")).clicked() {
                     action = Some(TemplateAction::Import);
@@ -295,6 +304,10 @@ impl App {
                             if ui.button(tr("Insert page")).on_hover_text(tr("New page after the current one")).clicked() {
                                 insert = Some(t.clone());
                             }
+                            let copy_hover = if t.kind == openecraft_core::model::PageKind::Cover { tr("A template of the project to change; a cover sheet gets its layout as texts and a box to edit") } else { tr("A template of the project to change") };
+                            if icons::button(ui, Icon::Copy, copy_hover).clicked() {
+                                self.pages_ui.copy_template = Some((t.name.clone(), tr_fmt!("{} (copy)", name)));
+                            }
                             if own && icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
                                 remove = Some(t.name.clone());
                             }
@@ -304,6 +317,34 @@ impl App {
                 });
             });
         });
+        if let Some((from, mut name)) = self.pages_ui.copy_template.take() {
+            let mut keep = true;
+            ui.horizontal(|ui| {
+                ui.label(tr_fmt!("Copy of {} named", page_templates::display_name(&from)));
+                let r = ui.add(openecraft_ui::ui_kit::text_field(ui, &mut name, 200.0));
+                let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+                if ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Copy"))).clicked() || (enter && !name.trim().is_empty()) {
+                    step = Some(Step::CopyTemplate { from: from.clone(), name: name.trim().to_string() });
+                    keep = false;
+                }
+                if ui.button(tr("Cancel")).clicked() {
+                    keep = false;
+                }
+            });
+            if keep {
+                self.pages_ui.copy_template = Some((from, name));
+            }
+        }
+        if let Some(step) = step {
+            let done = match &step {
+                Step::CopyTemplate { name, .. } => tr_fmt!("Page template {} saved", name),
+                _ => tr("The cover sheet has its own layout now").to_string(),
+            };
+            match pages_step(&mut self.session, step) {
+                Ok(_) => self.notify(&ctx, done),
+                Err(e) => self.notify_error(&ctx, e),
+            }
+        }
         if let Some(t) = insert {
             self.insert_template(&ctx, &t);
         }

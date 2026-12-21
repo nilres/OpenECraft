@@ -192,6 +192,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: save_page_template,
     },
     CtxSpec {
+        name: "copy_page_template",
+        help: tr_const!("Copies a page template, a built-in one too, as a template of the project under a new name, to be changed: a copy of a cover sheet with the built-in layout gets that layout as texts and a box that are edited like any other (their values special texts such as {company})"),
+        params: &[param("name", Kind::Str, tr_const!("Name of the template")), param("new_name", Kind::Str, tr_const!("Name of the copy"))],
+        run: copy_page_template,
+    },
+    CtxSpec {
+        name: "edit_cover_layout",
+        help: tr_const!("Puts the built-in layout of a cover sheet on the page as texts and a box to edit, move or delete like any other (their values special texts that follow the project) and switches the built-in layout off (page property page.cover_layout)"),
+        params: &[PAGE],
+        run: edit_cover_layout,
+    },
+    CtxSpec {
         name: "delete_page_template",
         help: tr_const!("Deletes a page template of the project"),
         params: &[param("name", Kind::Str, tr_const!("Name of the template"))],
@@ -658,6 +670,24 @@ fn save_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
         page_templates::save(prj, t)?;
         Ok(json!({ "name": name, "items": items }))
+    })
+}
+
+fn copy_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let t = openecraft_core::cover::copy_template(prj, a.req("name"), a.req("new_name")).map_err(|e| crate::coded(crate::ErrorKind::NameConflict, e))?;
+        let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
+        let name = t.name.clone();
+        page_templates::save(prj, t)?;
+        Ok(json!({ "name": name, "items": items }))
+    })
+}
+
+fn edit_cover_layout(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let i = page_index(prj, a.req("page"))?;
+        let ids = openecraft_core::cover::edit_layout(prj, i)?;
+        Ok(json!({ "page": prj.pages[i].name, "items": ids }))
     })
 }
 

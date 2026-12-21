@@ -22,6 +22,7 @@ pub mod arrange;
 pub mod collab;
 pub mod compare;
 pub mod config;
+pub mod cover;
 pub mod cross_select;
 pub mod analysis;
 pub mod dxf;

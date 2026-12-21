@@ -36,11 +36,12 @@ Artikels, Befehl `set_plan_symbol`, Liste `plan_symbols`) oder dem seiner Art.
 ## Symboleditor und Bibliotheken
 
 Neben den IEC-Symbolen gibt es NFPA- / JIC-Symbole
-(30: Spulen, Zeitrelaisspulen, Kontakte, zeitverzögerte und Überlastkontakte,
-Hauptkontakte, Taster, Not-Halt, Wahl-, Fuß-, Grenz-, Schwimmer-, Druck-,
-Temperatur-, Strömungs- und Näherungsschalter, Leistungsschalter, Trennschalter,
-Sicherungen, Meldeleuchten,
-Hupen, Magnetspulen, Steuertransformatoren, Motoren), Fluidtechnik-Symbole (ISO 1219: Pumpen, Kompressor, Hydraulikmotor, einfach und
+(40: Spulen, Zeitrelaisspulen, Kontakte, verzögert schließende und öffnende Kontakte,
+Überlastkontakte, Hauptkontakte, Taster, Not-Halt, Wahl-, Fuß-, Grenz-, Schwimmer-, Druck-,
+Temperatur-, Strömungs- und Näherungsschalter als Schließer und Öffner, Leistungsschalter,
+Trennschalter, Sicherungen, Meldeleuchten,
+Hupen, Magnetspulen, Steuertransformatoren, Motoren, Widerstände mit der Zickzacklinie und
+Kondensatoren mit der gebogenen Platte), Fluidtechnik-Symbole (ISO 1219: Pumpen, Kompressor, Hydraulikmotor, einfach und
 doppelt wirkende Zylinder, 3/2-, 4/2- und 5/2-Wegeventile, Rückschlag-, Druckbegrenzungs-,
 Kugel- und Stromregelventile, Druckregler, Wartungseinheit, Filter, Speicher, Kühler,
 Manometer, Behälter, Schalldämpfer), einpolige / Übersichtssymbole (Querverweise auf das
@@ -63,7 +64,8 @@ Bibliotheksdateien ausgetauscht.
 Die Liste der Normen des Projekts entscheidet, wie die mitgelieferten Symbole gezeichnet
 werden (Befehl `set_standards`, mit `--kind symbol` auch nur für Symbole): mit `ch` vorn
 wird jede Klemme quadratisch gezeichnet, mit `nfpa` erhalten Spulen, Kontakte, Taster,
-Schalter, Leistungsschalter, Sicherungen, Leuchten und Ventile ihre NFPA-Zeichnungen. Die
+Schalter, Leistungsschalter, Sicherungen, Leuchten, Ventile, Widerstände und Kondensatoren
+ihre NFPA-Zeichnungen. Die
 platzierten Symbole bleiben, wie sie sind, und ihre Anschlusspunkte verschieben sich nicht.
 Ein Symbol, das die Liste nicht zeichnet, wird gezeichnet, wie IEC es zeichnet, und die
 Prüfung *Elemente aus Normen weiter unten in der Liste* nennt es;
