@@ -9,8 +9,6 @@ A copper bar needs at least one segment	铜排至少需要一个段
 A mounting plane cannot be parallel to {}	安装平面不能与 {} 平行
 A new formula {} needs its formula	新公式 {} 需要公式内容
 A new page type needs the built-in type it is based on: {}	新的页类型需要它所基于的内置类型：{}
-A page named {} already exists	名为 {} 的页已存在
-A page needs a name	页面需要名称
 A page type key is lower case letters, digits and _: {}	页类型的键由小写字母、数字和 _ 组成：{}
 A page type that connects automatically must be analysed	自动连接的页类型必须被分析
 A report definition named {} exists already	已存在名为 {} 的报表定义
@@ -117,6 +115,7 @@ Buildings of the plant with levels, shafts, stairs and roofs with PV arrays, ear
 Built-in report, e.g. device_list	内置报表，例如 device_list
 Bus system name	总线系统名称
 Bus system name, e.g. PN/IE_1	总线系统名称，例如 PN/IE_1
+Bus system {} exists already	总线系统 {} 已存在
 Busbar machine program (CSV)	母线加工机程序 (CSV)
 CNC operations	CNC 工序
 CNC programs for drilling, milling and punching machines, copper bar bending, enclosure configurator, hand-off to production and production feedback	用于钻孔、铣削和冲压机的 CNC 程序、铜排折弯、机柜配置器、移交生产以及生产反馈
@@ -156,12 +155,11 @@ Changes the name, place, size, kind or parts of a mounting plane; what is mounte
 Changes the properties of a wire	更改导线的属性
 Changes the system, size and components of an enclosure (plinth, bayed sides, gland plate); anchored items follow	更改机柜的系统、尺寸和构件（底座、并柜侧、法兰板）；锚定的元素随之调整
 Check only the messages accepted as checked: those still found stay, the others are listed as resolved	仅检查已接受为已检查的消息：仍找到的保留，其余列为已解决
-Check scheme for this run only: a check scheme file, or its JSON	仅用于此次运行的检查方案：检查方案文件或其 JSON
+Check scheme for this run only: one of the project by its name or ID, a check scheme file, or its JSON	仅用于此次运行的检查方案：项目的方案（名称或 ID）、检查方案文件或其 JSON
 Check the entire project whatever the scope says	检查整个项目，不论范围
 Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability	检查安装板布局：碰撞、间距（安装、通风、EMC）、维护空间、离地高度、碰撞类别、温度和可制造性
 Checks the project (errors, warnings, hints), or a part of it: pages, a structure node, a device or objects	检查项目（错误、警告、提示）或其中一部分：页、结构节点、设备或对象
 Checks the project and explains its errors and warnings	检查项目并解释其错误和警告
-Chooses how the changes since a revision are marked on the pages and in the exports: the revision style by its name (empty: the built-in style) and the revision they are marked since (empty: the last released one). Without parameters it only reports the setting	选择如何在页面和导出中标记自某个修订以来的更改：按名称选择修订样式（空：内置样式），以及标记所依据的修订（空：最后发布的修订）。不带参数时仅报告设置
 Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only	选择导线端头的端接方式：剥线、管型端子或压接端子；用于一个连接点、设备的所有连接点或仅一根导线
 Chosen value	所选值
 Class name	类别名称
@@ -542,7 +540,6 @@ Invalid form: {}	无效表单：{}
 Invalid item number: {}	无效的条目编号：{}
 Invalid region type: {}	无效的区域类型：{}
 Invalid report definition: {}	无效的报表定义：{}
-Invalid segment name: {}	无效的规划段名称：{}
 Invalid title block elements: {}	无效的标题栏元素：{}
 Invalid view definition: {}	无效的视图定义：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
@@ -564,7 +561,7 @@ Key figures of the project and a list of its device tags	项目的关键指标�
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
 Key of a project symbol (list_symbols)	项目符号的键 (list_symbols)
 Key of the built-in type whose pages may take it (list_page_types)	其页可以使用该类型的内置类型的键 (list_page_types)
-Key of the item: its name; project for the plot style table	项的键：其名称；打印样式表用 project
+Key of the item: its name; project for the plot style table; the key of a symbol	项的键：其名称；打印样式表用 project；符号用其键
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	已布线项目的键：电缆标识，管子为 hose:起点|终点，导线为 起点|终点
 Key of the type	类型的键
 Key of the type (list_page_types)	类型的键 (list_page_types)
@@ -572,7 +569,7 @@ Key, e.g. user.coupling_relay	键，例如 user.coupling_relay
 Key, e.g. user.customer_code	键，例如 user.customer_code
 Keys of the routes, comma separated (all if missing)	布线的键，以逗号分隔（未指定时为全部）
 Kind of furniture: desk, shelf, partition or machine	家具类型：desk、shelf、partition 或 machine
-Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	标准可包含的库项类型：plot_frame、macro、page_template 或 plot_style_table
+Kind of library item a standard can hold: plot_frame, macro, page_template, plot_style_table or symbol	标准可包含的库项类型：plot_frame、macro、page_template、plot_style_table 或 symbol
 Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes 所称的库条目类型，例如 symbol, function_definition, part, plot_frame（宏库文件中宏的编号：list_macros）
 Kind: machining, punching or busbar	类型：machining, punching 或 busbar
 Known length of the cable in m (taken instead of the 3D route)	电缆的已知长度，单位 m（代替 3D 路径）
@@ -1006,6 +1003,7 @@ Path function text: function text of the functions in its column that have none	
 People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation	人们无标记路线穿过房间：应急运行时其地面须保持 0.5 lx
 Pin designation	引脚标识
 Pin designation to put it before; without it: at the end	要放在其前面的引脚标识；省略：放在末尾
+Pins a library item at the project's revision: a library sync lists it as pinned and neither replaces nor removes it, also when the source is newer, until it is unpinned	将库项固定在项目的修订版本：库同步将其列为已固定，即使来源更新也不会替换或删除，直到取消固定
 Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	将库项固定到其类型列表中的某个标准，使其键无论前面有什么都从该标准解析
 Placed by hand: X offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 X 偏移（mm）
 Placed by hand: Y offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 Y 偏移（mm）
@@ -1084,7 +1082,7 @@ Projects of other programs opened as a project: Elektroplanung (.epr), EPLAN pro
 Prompts	提示词
 Property and function definitions, property values and placement schemes	属性定义和功能定义、属性值和放置方案
 Property key	属性键
-Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	属性键和值，例如 {\"device.rated_power\": \"5.5\"}
+Property keys and values, e.g. {\"device.rated_power\": \"5.5 kW\"}	属性键和值，例如 {\"device.rated_power\": \"5.5 kW\"}
 Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	其中的对象在没有自身值时取的属性值（用 inherit_from_region 定义的属性），例如 {\"user.zone\": \"Z1\"}；空值将删除一个值
 Property {} is not inherited from regions	属性 {} 不从区域继承
 Property {} needs a text or a number	属性 {} 需要文本或数字
@@ -1155,6 +1153,7 @@ Renames a device with all its functions	重命名设备及其所有功能
 Renames a layer together with the layer of its items	重命名图层，其元素的图层一同更改
 Renames a structure identifier in the whole project: pages, devices, cables, definition and work areas	在整个项目中重命名结构标识符：页、设备、电缆、定义和工作区
 Renames a title block of the project; the pages, page templates, plot frames and page types that chose it follow	重命名项目的标题栏；选择它的页、页模板、图框和页类型随之更改
+Renames the bus system	重命名总线系统
 Renames the station	重命名站
 Repair the repairable findings	修复可修复的问题
 Replacement	替换内容
@@ -1207,7 +1206,6 @@ Scale 1 : n: millimetres of the drawing per millimetre of the page (1 under a le
 Second port as station:port	第二个端口，格式为 station:port
 Seconds for the whole way (default: 1)	走完整个行程所需的秒数（默认：1）
 Segment path, e.g. Plant/Area 1	规划段路径，例如 Plant/Area 1
-Segment {} already exists	规划段 {} 已存在
 Segments not to use, comma separated	不得使用的布线段，以逗号分隔
 Selective up to this short-circuit current in kA (0: not given)	在此短路电流（kA）以下具有选择性（0：未给定）
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	按部件编号查询制造商表中设备对的选择性和后备保护；添加、替换或删除条目
@@ -1376,6 +1374,7 @@ Takes an observer out of its room	将观察者从其房间中移除
 Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts	采用在机柜制造商配置器中配置的机柜 (JSON)：系统、尺寸、组件、附件和开孔
 Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message	采用生产反馈（CSV 或 JSON）：作业、程序、工序、元素、状态、偏差、时间、消息
 Takes pages or page items out of their project option (hidden content is shown again)	将页或页元素从其项目选项中移出（隐藏的内容将重新显示）
+Takes the pin back: a sync offers newer copies of the item again	取消固定：同步会再次提供该项的较新副本
 Takes the text sizes of a project made before they were heights of the capitals (ISO 3098) over: scale keeps the printed height, scale_round rounds it to 0.1 mm, keep leaves the numbers (the texts print about 11 % larger)	接管在文本尺寸采用大写字母高度 (ISO 3098) 之前创建的项目的文本尺寸：scale 保持打印高度，scale_round 将其取整到 0.1 mm，keep 保留数值（文本打印时约大 11 %）
 Target language code	目标语言代码
 Target languages separated by commas or blanks, e.g. de, fr	目标语言，以逗号或空格分隔，例如 de, fr
@@ -1413,7 +1412,7 @@ The copies would leave the page	副本将移出页面
 The counting step must be at least 1	计数步长必须至少为 1
 The cross references (default: shown)	交叉引用（默认：显示）
 The cycle time has to be between 1 and 10000 ms	周期时间必须在 1 到 10000 ms 之间
-The definition as JSON with its name (snake_case) and title: root (device, page), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	JSON 格式的定义，包含名称 (snake_case) 和标题：root (device)、filter、levels (by: structure、type 或 {\"format\": \"…\"})、leaf (对象标题的格式)、sorts (format, descending)、columns (header, format, width) 和 inputs (name, label, of: 搜索的格式)
+The definition as JSON with its name (snake_case) and title: root (device, page, cable, wire_unit), filter, levels (by: structure, type, page_tree, section, panel_layout or {\"format\": \"…\"}), leaf (the title of an object as a format), sorts (format, descending), columns (header, format, width) and inputs (name, label, of: the formats searched)	JSON 格式的定义，包含名称 (snake_case) 和标题：root (device)、filter、levels (by: structure、type 或 {\"format\": \"…\"})、leaf (对象标题的格式)、sorts (format, descending)、columns (header, format, width) 和 inputs (name, label, of: 搜索的格式)
 The definition as JSON with its name (snake_case) and title: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total, code (a step of list_report_steps)	JSON 格式的定义，含名称 (snake_case) 和标题：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 或 strip_element), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total，code (list_report_steps 的步骤)
 The definition as JSON: root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip or strip_element), filter, each, sorts (format, descending) and columns (header, format, width, optional, aggregate, tags, device_links), groups, total	JSON 格式的定义：root (page, device, function, cable, part, net, plc_channel, hose, tubing, pct_loop, marker, connection, terminal, plug_pin, connection_point, cable_core, route, bundle, field_cable, bonding, terminal_strip 或 strip_element), filter, each, sorts (format, descending) 和 columns (header, format, width, optional, aggregate, tags, device_links), groups, total
 The devices do not fit onto rail {}	设备无法放入导轨 {}
@@ -1426,6 +1425,8 @@ The format xlsx needs a path	xlsx 格式需要路径
 The group to show: its path from an earlier answer (default: the outermost groups)	要显示的组：先前结果中的 path（默认：最外层的组）
 The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
 The items would leave the page	这些元素将移出页面
+The key of the item; to unpin also the ID of the pin, as list_library_items gives it	项的键；取消固定时也可以是固定的 ID，如 list_library_items 所给出
+The kind of the item, e.g. part, symbol or title_block	项的类型，例如 part、symbol 或 title_block
 The length must not be negative	长度不能为负数
 The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
@@ -1449,7 +1450,9 @@ The plugin program failed: {}	插件程序失败：{}
 The points of its centre line in the floor plan of the room (x, z in mm), from the start to the exit; without: from the middle of the room to its door	其中心线的点在房间平面图中的位置（x、z，单位 mm），从起点到出口；不给出：从房间中央到其门
 The potential continues through the poles (1 to 2, 3 to 4, N to N'): the wires after them take its colour and cross-section; without it as the function template has it	电位穿过极（1 到 2、3 到 4、N 到 N'）：其后的导线采用其颜色和截面积；未指定时按功能模板
 The program as Structured Text	结构化文本形式的程序
+The project has no check scheme {}, and it cannot be read as a file: {}	项目没有检查方案 {}，也无法作为文件读取：{}
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
+The project has no library item {} of the kind {}	项目没有库项 {}（类型 {}）
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The reference point of the plot has no latitude and longitude: give both	场地的参考点没有纬度和经度：请同时给出两者
 The regions that contain a point or a symbol, innermost first, and the structure in effect there	包含某点或某符号的区域（最内层在前）以及那里有效的结构

@@ -68,11 +68,13 @@ impl App {
         }
         let mut open = true;
         let can_replace = self.plugins.command("update_symbol").is_some();
+        let held = self.pages_held_by_others();
         let prj = &self.session.prj;
+        let generation = prj.generation();
         let act = window
             .open(&mut open)
             .resizable(false)
-            .show(ctx, |ui| picker_ui(ui, prj, &mut picker, can_replace))
+            .show(ctx, |ui| picker_ui(ui, prj, generation, &mut picker, can_replace, &held))
             .and_then(|r| r.inner)
             .flatten();
         match act {
@@ -81,6 +83,14 @@ impl App {
                 Ok(n) => {
                     let name = self.session.prj.symbol(&key).map_or(key.clone(), |d| tr(d.name).to_string());
                     self.notify(ctx, tr_fmt!("Symbols replaced by {}: {}", name, n));
+                    return;
+                }
+                Err(e) => self.notify_error(ctx, e),
+            },
+            Some(Act::ReplaceAll(key)) => match replace_all_step(&mut self.session, &self.plugins, &picker, &key, &held) {
+                Ok(done) => {
+                    let name = self.session.prj.symbol(&key).map_or(key.clone(), |d| tr(d.name).to_string());
+                    self.notify(ctx, replaced_all_message(&name, &done));
                     return;
                 }
                 Err(e) => self.notify_error(ctx, e),

@@ -30,6 +30,22 @@ deren
 Makro sich in der Bibliothek geändert hat, ein auf der Seite bearbeiteter Kasten wird in
 die
 Bibliothek zurückgespeichert (Befehl `list_macro_boxes`, Werkzeug `update_macro_boxes`).
+Die Schaltfläche neben einem geänderten Kasten aktualisiert jede Platzierung nur dieses
+Makros; der Befehl `update_macro` (Makro- oder Bibliotheks-JSON, `name`) und
+`update_macro_boxes` mit `name` tun dasselbe als ein Rückgängig-Schritt und antworten mit
+den geänderten Seiten (`pages`). Jede Platzierung behält ihre Betriebsmittelkennzeichen und
+Platzhalterwerte.
+
+**3D-Makros** des Aufbauplans: eine aus einem 3D-Makro eingefügte Baugruppe merkt sich
+das Makro. Wird ein 3D-Makro unter seinem Namen erneut gespeichert (*Als 3D-Makro
+speichern…*) oder durch *Bibliothek abgleichen*
+geändert (*Platzierte 3D-Makros aktualisieren*), erhält jede seiner Baugruppen im selben
+Rückgängig-Schritt die neuen Elemente des Makros: jede bleibt an ihrem Platz auf ihrer
+Fläche (auch von Hand verschoben), ihre Elemente behalten ihre IDs und platzierten
+Betriebsmittel. Der Befehl `update_panel_macro` (`macro`) tut dasselbe und nennt die
+Gehäuse; ebenso `save_panel_macro` mit `update` und `sync_library` mit
+`update_placements`, ohne sie nennen sie die zu aktualisierenden Platzierungen
+(`placements`, `panel_macros`).
 
 **Kommandozeile und MCP**: `save_macro` speichert Elemente einer Seite (`ids`) oder die
 ganze Seite als Makro oder weitere Variante (`variant`) eines Makros in einer

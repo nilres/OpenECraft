@@ -2038,13 +2038,15 @@ impl FerruleCode {
     pub const ALL: [FerruleCode; 3] = [FerruleCode::Din, FerruleCode::French, FerruleCode::Special];
 
     /// Key in the project file and on the command line.
-    pub fn key(self) -> &'static str {
+    pub const fn key(self) -> &'static str {
         match self {
             FerruleCode::Din => "din",
             FerruleCode::French => "french",
             FerruleCode::Special => "special",
         }
     }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
 
     pub fn from_key(key: &str) -> Option<FerruleCode> {
         let key = key.trim().to_ascii_lowercase();

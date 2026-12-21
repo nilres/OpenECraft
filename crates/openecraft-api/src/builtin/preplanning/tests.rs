@@ -69,3 +69,40 @@ fn the_context_commands_of_the_area_are_typed() {
     let name = "preplanning";
     assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
 }
+
+#[test]
+fn a_planned_device_is_refined_into_an_existing_device_in_one_typed_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let tag = prj.device_tags().into_iter().next().unwrap().to_string();
+    let prj = step(&p, &prj, "add_segment", json!({ "name": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "plan_device", json!({ "segment": "Plant", "tag": "-X1", "description": "Planned drive" }), true, &[]);
+    let mut prj = step(&p, &prj, "refine_planned_device", json!({ "segment": "Plant", "tag": "-X1", "device": tag }), true, &[]);
+    let d = prj.preplanning.segments[0].devices[0].clone();
+    assert_ne!(d.id, 0);
+    assert_eq!(Some(d.refined), prj.device_id(&tag));
+    let tree = run(&p, &mut prj, "preplanning", json!({})).unwrap();
+    assert_eq!(tree["segments"][0]["devices"][0]["refined"], tag.as_str());
+    assert_eq!(tree["segments"][0]["devices"][0]["state"], "engineered");
+    assert!(run(&p, &mut prj, "refine_planned_device", json!({ "segment": "Plant", "tag": "-X1", "device": "=NO-SUCH" })).is_err());
+}
+
+#[test]
+fn planning_objects_are_created_and_levelled_in_typed_steps() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let prj = step(&p, &prj, "create_planning_object", json!({ "kind": "segment", "name": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "create_planning_object", json!({ "kind": "function", "name": "-M1", "segment": "Plant", "level": 1 }), true, &[]);
+    let prj = step(&p, &prj, "create_planning_object", json!({ "kind": "container", "name": "-U1", "segment": "Plant" }), true, &[]);
+    let prj = step(&p, &prj, "create_planning_object", json!({ "kind": "loop", "name": "FIC1", "segment": "Plant", "container": "-U1" }), true, &[]);
+    let mut prj = step(&p, &prj, "set_planning_level", json!({ "segment": "Plant", "tag": "FIC1", "level": 2 }), true, &[]);
+    assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "function", "name": "-M2", "segment": "Plant", "container": "-M1" })).is_err());
+    // A planned device of `plan_device` has no id; it is no parent either.
+    run(&p, &mut prj, "plan_device", json!({ "segment": "Plant", "tag": "-M3" })).unwrap();
+    assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "function", "name": "-M4", "segment": "Plant", "container": "-M3" })).is_err());
+    assert!(run(&p, &mut prj, "create_planning_object", json!({ "kind": "cabinet", "name": "-M2", "segment": "Plant" })).is_err());
+    assert!(run(&p, &mut prj, "set_planning_level", json!({ "segment": "Plant", "level": 100 })).is_err());
+    let tree = run(&p, &mut prj, "preplanning", json!({})).unwrap();
+    let loop_ = &tree["segments"][0]["devices"][2];
+    assert_eq!((loop_["object"].as_str(), loop_["container"].as_str(), loop_["level"].as_u64()), (Some("loop"), Some("-U1"), Some(2)));
+}

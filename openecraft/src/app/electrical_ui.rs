@@ -306,8 +306,8 @@ impl App {
                     }
                     ui.end_row();
                     for (i, c) in table.iter_mut().enumerate() {
-                        ui.add(egui::TextEdit::singleline(&mut c.upstream).desired_width(150.0));
-                        ui.add(egui::TextEdit::singleline(&mut c.downstream).desired_width(150.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.upstream, 150.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut c.downstream, 150.0));
                         ui.add(egui::DragValue::new(&mut c.selectivity).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
                         ui.add(egui::DragValue::new(&mut c.backup).speed(0.1).range(0.0..=200.0).clamp_existing_to_range(false)).on_hover_text(tr("0 = not given"));
                         if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
@@ -354,7 +354,7 @@ impl App {
             ui.add_space(6.0);
             openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
-                    ui.add(egui::TextEdit::singleline(&mut f.name).desired_width(160.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut f.name, 160.0));
                     ui.add(egui::TextEdit::singleline(&mut f.description).hint_text(tr("Description")).desired_width(240.0));
                     ui.label(tr("Required"));
                     combo(ui, ("sf_req", fi), &mut f.required, &Pl::ALL, |p| safety::pl_text(Some(p)));

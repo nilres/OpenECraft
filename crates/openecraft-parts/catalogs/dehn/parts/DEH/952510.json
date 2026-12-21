@@ -1,0 +1,50 @@
+{
+  "id": "d8e5ab0178f589b224a958917af9a00e",
+  "name": "DEH.952510",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "DEH.952510",
+  "item": {
+    "number": "DEH.952510",
+    "type_number": "DG M YPV SCI 1000",
+    "order_number": "952510",
+    "manufacturer": "DEHN",
+    "supplier": "",
+    "description": "Surge arrester DEHNguard M YPV SCI 1000, type 2, for PV generators up to 1000 V DC",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Safety devices",
+    "subgroup": "Surge protection",
+    "identifier": "F",
+    "price": 248,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "1000 V DC",
+    "current": "12.5 kA (8/20 µs)",
+    "power": "",
+    "tech_data": "Type: 2\nMax. PV voltage: 1000 V DC\nNominal discharge current: 12.5 kA\nVoltage protection level: 4 kV\nModules: 3",
+    "certificates": "",
+    "datasheet": "",
+    "width": 54,
+    "height": 90,
+    "depth": 66,
+    "weight": 0.45,
+    "mounting": "Mounting rail 35 mm",
+    "functions": [
+      {
+        "kind": "SurgeProtection",
+        "pins": "L+ PE",
+        "description": ""
+      },
+      {
+        "kind": "SurgeProtection",
+        "pins": "L- PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

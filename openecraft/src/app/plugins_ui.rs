@@ -37,7 +37,25 @@ impl App {
     }
 
     fn run_plugin_command(&mut self, c: &Command, texts: &[String]) {
-        let result = form_args(&c.params, texts).and_then(|args| self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args));
+        // A translator may call a service: the Languages pane runs it beside the window, never on its thread.
+        if c.name == openecraft_api::builtin::languages::MACHINE_TRANSLATE {
+            let result = form_args(&c.params, texts).map(|args| {
+                let text = |key: &str| args.get(key).and_then(Value::as_str).unwrap_or_default().to_string();
+                self.languages_ui.asked = Some((text("language"), text("translator")));
+                self.languages_ui.open = true;
+                tr("The machine translation runs beside the window; the Languages pane shows when it is done").to_string()
+            });
+            self.plugins_ui.result = Some(result);
+            return;
+        }
+        let result = form_args(&c.params, texts).and_then(|args| {
+            let done = self.session.run_command(&self.plugins, c, openecraft_core::engine::Origin::Editor, &args)?;
+            // The user named this master here: it is read without asking.
+            if let (true, Some(folder)) = (c.name == "set_library_master", args.get("folder").and_then(|v| v.as_str())) {
+                self.library_masters.trust(folder);
+            }
+            Ok(done)
+        });
         if result.is_ok() {
             self.find_ui.clear_results();
             self.unplaced_cache = Default::default();

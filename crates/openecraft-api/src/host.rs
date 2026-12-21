@@ -1,15 +1,15 @@
 //! The loaded plugins of a front end and the access to their extensions.
 
 use crate::params::{self, Args};
-use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps};
+use crate::{Check, CheckRun, Command, DeviceModel, EventHandler, Exporter, Importer, LetterScheme, Merger, Prompt, Registry, Report, ReportStep, ReportSteps, Translator};
 use crate::{external, is_snake_case, Info, Plugin};
 use openecraft_core::engine::{Ctx, Origin as EngineOrigin};
 use openecraft_core::error_kind::{self, ErrorKind};
 use openecraft_core::forms::ViewDef;
-use openecraft_core::history::History;
+use openecraft_core::history::{BatchMark, History};
 use openecraft_core::model::Project;
 use openecraft_core::analysis::Analysis;
-use openecraft_core::collab::{refusal, FunctionRight, ProjectRight, Right, Rights};
+use openecraft_core::collab::{self, FunctionRight, ProjectRight, Right, Rights};
 use openecraft_core::ext::{CheckQueries, ReportSourceFn};
 use openecraft_core::issue::{Issue, Severity};
 use openecraft_i18n::tr_fmt;
@@ -70,7 +70,7 @@ fn steps_since(history: &History, told: Told) -> Vec<crate::EventStep> {
 /// Calls `handlers` ([`Plugins::event_handlers`]) with the part of `event` each subscribes to
 /// ([`crate::ProjectEvent::only`]), on the thread of the caller. Answers their errors, one per handler.
 pub fn tell(handlers: &[(String, EventHandler)], prj: &Project, event: &crate::ProjectEvent) -> Vec<String> {
-    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.areas).map(|e| (id, h, e)));
+    let told = handlers.iter().filter_map(|(id, h)| event.only(&h.of).map(|e| (id, h, e)));
     told.filter_map(|(id, h, e)| (h.run)(prj, &e).err().map(|e| tr_fmt!("Plugin {}: {}", id, e))).collect()
 }
 
@@ -98,6 +98,121 @@ impl ReportList {
     }
 }
 
+/// An imperative, open-ended batch transaction on `history` and `prj` (roadmap 2.18 / 2.50):
+/// callers interleave reads on the in-flight project with mutating commands, joining every
+/// committed step immediately so the whole sequence becomes one undo step and one recompute.
+/// Calling [`DynamicBatch::rollback`] reverts every step and restores the prior redo stack.
+pub struct DynamicBatch<'a> {
+    history: &'a mut History,
+    prj: &'a mut Project,
+    origin: EngineOrigin,
+    sync_ids: bool,
+    known: bool,
+    mark: BatchMark,
+    made: bool,
+    kept: Vec<String>,
+}
+
+impl<'a> DynamicBatch<'a> {
+    pub fn begin(history: &'a mut History, prj: &'a mut Project, origin: EngineOrigin, sync_ids: bool, known: bool) -> DynamicBatch<'a> {
+        let mark = history.batch_mark();
+        DynamicBatch { history, prj, origin, sync_ids, known, mark, made: false, kept: Vec::new() }
+    }
+
+    pub fn project(&self) -> &Project {
+        self.prj
+    }
+
+    pub fn made(&self) -> bool {
+        self.made
+    }
+
+    pub fn read(&mut self, f: impl FnOnce(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        f(self.prj)
+    }
+
+    /// Runs a registered plugin command inside the batch: read-only commands read the in-flight
+    /// project without creating a history step; mutating commands run via [`Plugins::run_txn`]
+    /// and join into the single batch transaction.
+    pub fn step_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
+        if command.effect == crate::Effect::Read {
+            return plugins.run_read(command, self.prj, args);
+        }
+        let state = self.history.state();
+        self.history.set_known(self.known || self.made);
+        let ran = plugins.run_txn(command, self.history, self.prj, self.origin, self.sync_ids, args);
+        self.history.set_known(false);
+        let (value, kept) = ran?;
+        self.kept.extend(kept);
+        if self.history.state() != state {
+            if self.made {
+                self.history.join_batch();
+            }
+            self.made = true;
+        }
+        Ok(value)
+    }
+
+    /// Runs a non-plugin host mutation (e.g. `add_page`, `assign_part`, `set_project_info`)
+    /// inside the same batch transaction by diffing against the committed state and joining. The rights of `plugins`
+    /// hold for it as for a command.
+    pub fn step_change(&mut self, plugins: &Plugins, name: &str, f: impl FnOnce(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        plugins.may_use(name, crate::Effect::Change)?;
+        let before = self.prj.clone();
+        let state = self.history.state();
+        let result = f(self.prj);
+        let value = match result {
+            Ok(v) => v,
+            Err(e) => {
+                *self.prj = before;
+                return Err(e);
+            }
+        };
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), self.prj, name)
+            .or_else(|| openecraft_core::placements::refused(self.history.committed(), self.prj))
+            .or_else(|| plugins.rights.refused(self.history.committed(), self.prj))
+        {
+            *self.prj = before;
+            return Err(reason);
+        }
+        let ops: Vec<_> = openecraft_core::engine::diff(self.history.committed(), self.prj)
+            .into_iter()
+            .map(openecraft_core::engine::Op::Typed)
+            .collect();
+        if !ops.is_empty() {
+            let own = std::mem::replace(&mut self.history.origin, self.origin);
+            let done = self.history.track_ops(self.prj, ops, name);
+            self.history.origin = own;
+            if !done {
+                *self.prj = before;
+                return Err(openecraft_i18n::tr("The change could not be made an undo step and was not made").to_string());
+            }
+        }
+        if self.history.state() != state {
+            if self.made {
+                self.history.join_batch();
+            }
+            self.made = true;
+        }
+        Ok(value)
+    }
+
+    /// Names the joined undo step `name` and returns any `structure_kept` warnings.
+    pub fn commit(self, name: &str) -> Vec<String> {
+        if self.made {
+            self.history.name_last(name);
+        }
+        self.kept
+    }
+
+    /// Reverts every step made in this batch and restores the redo stack from [`DynamicBatch::begin`].
+    pub fn rollback(self) {
+        if self.made {
+            self.history.take_back_batch(self.prj, self.mark);
+        }
+    }
+}
+
 #[derive(Default)]
 pub struct Plugins {
     loaded: Vec<Loaded>,
@@ -113,13 +228,15 @@ pub struct Plugins {
     reports: crate::builtin::reports::Reports,
     /// The rights of the user on the open project (roadmap 4.11); the default allows everything.
     rights: Rights,
+    /// The translators of the enabled plugins, for the built-in `machine_translate`.
+    translators: crate::builtin::languages::Translators,
 }
 
 impl Plugins {
     /// The built-in plugins.
     pub fn new(reserved: impl IntoIterator<Item = impl Into<String>>) -> Plugins {
         let mut p = Plugins { reserved: reserved.into_iter().map(Into::into).collect(), ..Default::default() };
-        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone()) {
+        for plugin in crate::builtin::plugins_with(p.models.clone(), p.reports.clone(), p.translators.clone()) {
             if let Err(e) = p.add(plugin.as_ref(), Origin::BuiltIn) {
                 p.errors.push(e);
             }
@@ -199,13 +316,17 @@ impl Plugins {
         Ok(())
     }
 
-    /// Hands the device models of the enabled plugins to the built-in simulation and their reports to the report blocks.
+    /// Hands the device models of the enabled plugins to the built-in simulation, their reports to the report blocks and
+    /// their translators to `machine_translate`.
     fn share(&self) {
         if let Ok(mut models) = self.models.write() {
             models.set(self.device_models().cloned().collect());
         }
         if let Ok(mut reports) = self.reports.write() {
             *reports = self.report_list();
+        }
+        if let Ok(mut translators) = self.translators.write() {
+            *translators = self.translators().cloned().collect();
         }
     }
 
@@ -274,6 +395,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.checks)
     }
 
+    /// The explanation of an issue in the current language: that of the check that found it (roadmap 6.10).
+    pub fn explanation(&self, issue: &Issue) -> Option<String> {
+        self.checks().find(|c| c.name == issue.check)?.explanation.as_ref().map(|t| params::text(t).to_string())
+    }
+
     pub fn reports(&self) -> impl Iterator<Item = &Report> {
         self.enabled().flat_map(|r| &r.reports)
     }
@@ -316,7 +442,7 @@ impl Plugins {
             return None;
         }
         let changes = history.changes_since(told.rev);
-        (!changes.is_empty()).then(|| crate::ProjectEvent { steps: steps_since(history, told), ..event_of(&changes, history.rev) })
+        (!changes.is_empty()).then(|| crate::ProjectEvent { steps: steps_since(history, told), ..event_of(&changes, &history.objects_since(told.rev), history.rev) })
     }
 
     /// Tells the event handlers of the enabled plugins what changed since `told` ([`Plugins::change_event`]) and waits
@@ -435,6 +561,11 @@ impl Plugins {
         self.enabled().flat_map(|r| &r.device_models)
     }
 
+    /// The machine translations of the project texts, the built-in ones first.
+    pub fn translators(&self) -> impl Iterator<Item = &Translator> {
+        self.enabled().flat_map(|r| &r.translators)
+    }
+
     pub fn prompts(&self) -> impl Iterator<Item = &Prompt> {
         self.enabled().flat_map(|r| &r.prompts)
     }
@@ -465,16 +596,26 @@ impl Plugins {
     }
 
     /// Whether the rights allow `command` before it runs: its right per function and, for a command that changes the
-    /// project, a right to edit it. What a step changed is checked after it ([`Rights::refused`]), so a command cannot
+    /// project, a right to edit or to review it. What a step changed is checked after it ([`Rights::refused`]), so a command cannot
     /// do more than its caller may.
     pub fn allowed(&self, command: &Command) -> Result<(), String> {
+        self.may_run(command.right.as_deref().and_then(FunctionRight::from_name), command.effect)
+    }
+
+    /// Like [`Plugins::allowed`] for the built-in tool `name` of a front end, which is no command of a plugin.
+    pub fn may_use(&self, name: &str, effect: crate::Effect) -> Result<(), String> {
+        self.may_run(crate::builtin::right(name), effect)
+    }
+
+    fn may_run(&self, right: Option<FunctionRight>, effect: crate::Effect) -> Result<(), String> {
         // Reading needs no right per function, except exporting what is read.
-        let right = command.right.as_deref().and_then(FunctionRight::from_name).filter(|r| command.effect != crate::Effect::Read || *r == FunctionRight::Export);
+        let right = right.filter(|r| effect != crate::Effect::Read || *r == FunctionRight::Export);
         if let Some(right) = right.filter(|r| !self.rights.may_function(*r)) {
-            return Err(refusal(right.title()));
+            return Err(collab::refusal(right.title()));
         }
-        if command.effect == crate::Effect::Change && !self.rights.may(ProjectRight::EditPages) && !self.rights.may(ProjectRight::EditProject) {
-            return Err(refusal(ProjectRight::EditProject.title()));
+        // Who may only review runs a command that changes review records or inspection results: what it changed is checked after it.
+        if effect == crate::Effect::Change && !self.rights.may_change() {
+            return Err(collab::refusal(ProjectRight::EditProject.title()));
         }
         Ok(())
     }
@@ -539,6 +680,9 @@ impl Plugins {
         if let (Err(e), true, Some(before)) = (&run.0, again, &before) {
             if let Some(refusal) = openecraft_core::model::released::take(e).filter(|r| r.can_start_revision()) {
                 *prj = before.clone();
+                if !self.rights.may_function(FunctionRight::Release) {
+                    return Err(collab::refusal(FunctionRight::Release.title()));
+                }
                 let date = self.today.map(|f| f()).unwrap_or_default();
                 run = Self::attempt(command, history, prj, sync_ids, &args, &symbols, Some((&refusal.pages, &date)));
             }
@@ -546,7 +690,9 @@ impl Plugins {
         let (result, ops, fixups) = run;
         // A step that changes a protected object or device is taken back (roadmap 2.36).
         // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
-        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)))) {
+        // A command with a context is also asked whether it makes a message set to prevent errors (F15.2); a plain one after its fixups.
+        let prevented = || command.ctx.as_ref().and_then(|_| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(prevented))) {
             Ok((_, Some(reason))) => {
                 if before.is_none() {
                     let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
@@ -575,6 +721,7 @@ impl Plugins {
         let (kept, glands) = fixups.unwrap_or_else(|| {
             let kept = openecraft_core::structure_boxes::follow(prj, history.committed());
             openecraft_core::conndef::follow(prj, history.committed(), None);
+            openecraft_core::line::follow(prj, history.committed(), None);
             openecraft_core::checks::follow(prj, history.committed(), None);
             openecraft_core::model::jumper_links::follow(prj, history.committed(), None);
             let glands = openecraft_core::routing3d::glands::follow(prj, history.committed(), None);
@@ -595,7 +742,9 @@ impl Plugins {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
         }
-        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj))) {
+        // Asked only for a plain command: one with a context was asked above (the guard of prevent errors runs checks).
+        let refused = || openecraft_core::model::protection::refused(history.committed(), prj, &command.name).or_else(|| openecraft_core::placements::refused(history.committed(), prj)).or_else(|| self.rights.refused(history.committed(), prj)).or_else(|| crate::prevent::prevented(self.checks(), history.committed(), prj));
+        if let Some(reason) = command.ctx.is_none().then(refused).flatten() {
             if let Some(before) = before {
                 *prj = before;
             }
@@ -750,6 +899,8 @@ impl Plugins {
                         openecraft_core::checks::follow(p, before, named.as_deref());
                         // A deleted terminal leaves the jumpers of its strip in the same step (plan 2.21, decision B).
                         openecraft_core::model::jumper_links::follow(p, before, named.as_deref());
+                        // The core rows of the cables follow the cores of the wires (plan 2.29, PR 2).
+                        openecraft_core::line::follow(p, before, named.as_deref());
                         // An identifier the renamed devices no longer use is dropped in this step, not in the next one.
                         if sync_ids {
                             p.sync_device_ids();
@@ -849,7 +1000,7 @@ pub fn run_checks_until<'a>(queries: &mut CheckQueries, checks: impl IntoIterato
 
 /// [`run_checks_until`], with the queries or without (each check runs its function).
 fn checks_until<'a>(queries: Option<&mut CheckQueries>, checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, cancelled: &(dyn Fn() -> bool + Sync)) -> Option<Vec<Issue>> {
-    let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).collect();
+    let checks: Vec<&Check> = checks.into_iter().filter(|c| c.runs(prj)).collect();
     if cancelled() {
         return None;
     }
@@ -909,7 +1060,7 @@ pub fn accepted_check(id: &str) -> &str {
 /// No query is kept: a scoped result is no result of the whole project.
 pub fn run_check<'a>(checks: impl IntoIterator<Item = &'a Check>, prj: &Project, an: &Analysis, run: &CheckRun, previous: &[Issue]) -> Vec<Issue> {
     let completed: std::collections::BTreeSet<&str> = prj.check_settings.accepted.iter().map(|a| accepted_check(&a.id)).collect();
-    let checks: Vec<&Check> = checks.into_iter().filter(|c| openecraft_core::checks::is_enabled(prj, &c.name)).filter(|c| !run.completed_only || completed.contains(c.name.as_str())).collect();
+    let checks: Vec<&Check> = checks.into_iter().filter(|c| c.runs(prj)).filter(|c| !run.completed_only || completed.contains(c.name.as_str())).collect();
     let pages = run.pages().map(|p| p.into_iter().filter(|p| *p < prj.pages.len()).collect::<Vec<usize>>());
     let failed = |c: &Check, e: String| vec![openecraft_core::issue!(Severity::Error, None, "Check {} failed: {}", c.name, e)];
     let found = openecraft_core::analysis::par_map(&checks, |c| match (&c.pages, &pages) {
@@ -948,9 +1099,13 @@ pub(crate) fn edit_copy<R>(ctx: &mut Ctx, f: impl FnOnce(&mut Project) -> Result
 }
 
 /// The event of the changes `changes`, at `revision`.
-fn event_of(changes: &openecraft_core::changes::ChangeSet, revision: u64) -> crate::ProjectEvent {
+/// The event of `changes` with the ids of `objects`; one of `everything` when the objects are not all known.
+fn event_of(changes: &openecraft_core::changes::ChangeSet, objects: &openecraft_core::changes::Objects, revision: u64) -> crate::ProjectEvent {
     use openecraft_core::changes::Input;
-    let mut e = crate::ProjectEvent { revision, ..Default::default() };
+    let mut e = crate::ProjectEvent { revision, everything: objects.partial, ..Default::default() };
+    for ((change, kind), ids) in &objects.ids {
+        e.objects.entry(change.name()).or_default().insert(*kind, ids.iter().copied().collect());
+    }
     for input in &changes.0 {
         match input {
             Input::Page(id) => e.pages.push(*id),

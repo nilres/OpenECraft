@@ -115,7 +115,7 @@ fn a_makers_enclosure_keeps_its_part() {
 #[test]
 fn a_plinth_delivered_with_the_enclosure_is_no_part_of_its_own() {
     let mut prj = openecraft_core::model::Project::default();
-    let db = openecraft_core::parts::PartsDb { parts: openecraft_core::parts::bundled::default_parts() };
+    let db = openecraft_core::parts::PartsDb::new(openecraft_core::parts::bundled::default_parts());
     openecraft_core::parts::ensure_in_project(&mut prj, &db, "HAG.FR25S2");
     let e = new_enclosure(&mut prj, "HAG.FR25S2", "+HV");
     assert_eq!((e.part.as_str(), e.width, e.height, e.depth), ("HAG.FR25S2", 1300.0, 1850.0, 275.0));

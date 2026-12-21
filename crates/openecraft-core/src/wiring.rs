@@ -56,7 +56,7 @@ impl Order {
         }
     }
 
-    pub fn code(self) -> &'static str {
+    pub const fn code(self) -> &'static str {
         match self {
             Order::Device => "device",
             Order::Position => "position",
@@ -65,8 +65,14 @@ impl Order {
         }
     }
 
+    pub const fn key(self) -> &'static str {
+        self.code()
+    }
+
+    pub const KEYS: [&'static str; Self::ALL.len()] = openecraft_base::enum_keys!(Self);
+
     pub fn from_code(code: &str) -> Option<Order> {
-        Order::ALL.into_iter().find(|o| o.code() == code.trim())
+        Order::ALL.into_iter().find(|o| o.code().eq_ignore_ascii_case(code.trim()))
     }
 }
 

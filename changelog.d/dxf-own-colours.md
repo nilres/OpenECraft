@@ -1,1 +1,0 @@
-- **DXF export in colour:** every object drawn in a colour of its own now carries it in the DXF file: coloured wires (blue neutral, green-yellow PE with its yellow dashed over the green), circuit colours of installation plans, layer looks and pinout colours. Before, they took the colour of their layer unless the revision style coloured changes.

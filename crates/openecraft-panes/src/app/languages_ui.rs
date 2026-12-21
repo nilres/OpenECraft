@@ -5,7 +5,10 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
+use crate::jobs::Job;
 use crate::session::Session;
+use openecraft_api::Translator;
+use std::collections::BTreeMap;
 use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::translation::{self, language_name, normalize_code};
 use egui::RichText;
@@ -17,6 +20,23 @@ pub struct LanguagesUi {
     pub filter: String,
     /// Show only lines without a translation into this language.
     pub untranslated: Option<String>,
+    /// The machine translation being worked out beside the window.
+    pub machine: Option<Machine>,
+    /// A machine translation the command `machine_translate` asked for (Plugin commands): the target language and the
+    /// name of the translator (empty: the first one). The pane starts it when it is drawn next.
+    pub asked: Option<(String, String)>,
+}
+
+/// A translator working beside the window: the translations by line.
+pub type MachineJob = Job<Result<BTreeMap<String, String>, String>>;
+
+/// A machine translation being worked out beside the window.
+pub struct Machine {
+    /// The target language.
+    pub lang: String,
+    /// The source language the lines were sent in.
+    pub source: String,
+    pub job: MachineJob,
 }
 
 /// What the pane asks of the app after drawing.
@@ -47,11 +67,13 @@ pub enum Step {
     RemoveUnused,
 }
 
-/// Draws the pane. The fields edit a copy of the languages that becomes an edit of the session that stays open while
+/// Draws the pane; `translators` are those of the plugins (the first one translates). The fields edit a copy of the languages that becomes an edit of the session that stays open while
 /// the user types (shortcut: clones the dictionary every frame, upgrade when one is large); the clicks are steps run
 /// after drawing.
-pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui::Ui) -> LanguagesOut {
-    let (mut export_csv, mut import_csv, mut pdf) = (false, false, None);
+pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, translators: &[Translator], ui: &mut egui::Ui) -> LanguagesOut {
+    let (mut export_csv, mut import_csv, mut pdf, mut machine) = (false, false, None, None);
+    // shortcut: the first translator only, offer a choice when plugins bring several.
+    let translator = translators.first();
     let mut steps = Vec::new();
     let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
     let mut langs = session.prj.languages.clone();
@@ -79,6 +101,16 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
                 for (l, n) in &missing {
                     let text = if *n > 0 { tr_fmt!("{} ({} open)", language_name(l), n) } else { language_name(l) };
                     ui.label(RichText::new(text).strong());
+                    if let Some(t) = translator {
+                        if st.machine.as_ref().is_some_and(|m| m.lang == *l) {
+                            ui.spinner();
+                        } else {
+                            let hint = tr_fmt!("Sends the {} lines without a translation to {}; what it answers is marked as machine-made", n, openecraft_api::params::text(&t.title));
+                            if ui.add_enabled(*n > 0 && st.machine.is_none(), egui::Button::new(tr("Machine translation"))).on_hover_text(hint).clicked() {
+                                machine = Some(l.clone());
+                            }
+                        }
+                    }
                     if icons::button(ui, Icon::Close, tr("Remove the language (its translations stay in the dictionary)")).clicked() {
                         steps.push(Step::RemoveTarget(l.clone()));
                     }
@@ -107,7 +139,7 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
             });
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Filter"));
-                ui.add(egui::TextEdit::singleline(&mut st.filter).desired_width(200.0));
+                ui.add(openecraft_ui::ui_kit::text_field(ui, &mut st.filter, 200.0));
                 let shown = st.untranslated.as_deref().map(language_name).unwrap_or_else(|| tr("all lines").to_string());
                 egui::ComboBox::from_id_salt("untranslated").selected_text(shown).show_ui(ui, |ui| {
                     ui.selectable_value(&mut st.untranslated, None, tr("all lines"));
@@ -122,44 +154,28 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
         } else if langs.dictionary.is_empty() {
             ui.weak(tr("The dictionary is empty: collect the texts from the project."));
         }
-        let filter = st.filter.to_lowercase();
-        let targets = langs.targets.clone();
-        let width = ((ui.available_width() - 40.0) / (targets.len() + 1) as f32).max(120.0);
-        egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
-            egui::Grid::new("dictionary").striped(true).num_columns(targets.len() + 1).show(ui, |ui| {
-                ui.label(RichText::new(language_name(&langs.source)).strong());
-                for l in &targets {
-                    ui.label(RichText::new(language_name(l)).strong());
-                }
-                ui.end_row();
-                for (line, tr_map) in langs.dictionary.iter_mut() {
-                    if !filter.is_empty() && !line.to_lowercase().contains(&filter) && !tr_map.values().any(|t| t.to_lowercase().contains(&filter)) {
-                        continue;
-                    }
-                    if let Some(l) = &st.untranslated {
-                        if tr_map.get(l).is_some_and(|t| !t.trim().is_empty()) {
-                            continue;
-                        }
-                    }
-                    ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
-                    for l in &targets {
-                        let mut value = tr_map.get(l).cloned().unwrap_or_default();
-                        if ui.add(egui::TextEdit::singleline(&mut value).desired_width(width)).changed() {
-                            if value.is_empty() {
-                                tr_map.remove(l);
-                            } else {
-                                tr_map.insert(l.clone(), value);
-                            }
-                        }
-                    }
-                    ui.end_row();
-                }
-            });
-        });
+        dictionary_grid(ui, st, &mut langs);
     });
     let mut out = LanguagesOut { import_csv, pdf, ..Default::default() };
     if let Err(error) = open_languages(session, langs) {
         out.errors.push(error);
+    }
+    let mut start = machine.zip(translator);
+    if let Some((lang, name)) = st.asked.take() {
+        match asked_translator(session, st, translators, &lang, &name) {
+            Ok(asked) => start = Some(asked),
+            Err(error) => out.errors.push(error),
+        }
+    }
+    if let Some((lang, t)) = start {
+        st.machine = Some(start_machine(session, t, lang, ui.ctx()));
+    }
+    if let Some(done) = st.machine.as_ref().and_then(|m| m.job.take()) {
+        let m = st.machine.take().expect("a job was running");
+        match done.and_then(|made| made).and_then(|made| machine_fill(session, &m.lang, &m.source, &made)) {
+            Ok(notice) => out.notice = Some(notice),
+            Err(error) => out.errors.push(error),
+        }
     }
     for step in steps {
         match languages_step(session, st, step) {
@@ -173,6 +189,55 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
     out
 }
 
+/// The dictionary as a grid: a column per language, the lines the filter and the untranslated choice keep; an edit of
+/// a machine translation marks it reviewed.
+fn dictionary_grid(ui: &mut egui::Ui, st: &LanguagesUi, langs: &mut openecraft_core::translation::Languages) {
+    let filter = st.filter.to_lowercase();
+    let targets = langs.targets.clone();
+    let width = ((ui.available_width() - 40.0) / (targets.len() + 1) as f32).max(120.0);
+    egui::ScrollArea::both().auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("dictionary").striped(true).num_columns(targets.len() + 1).show(ui, |ui| {
+            ui.label(RichText::new(language_name(&langs.source)).strong());
+            for l in &targets {
+                ui.label(RichText::new(language_name(l)).strong());
+            }
+            ui.end_row();
+            for (line, tr_map) in langs.dictionary.iter_mut() {
+                if !filter.is_empty() && !line.to_lowercase().contains(&filter) && !tr_map.values().any(|t| t.to_lowercase().contains(&filter)) {
+                    continue;
+                }
+                if let Some(l) = &st.untranslated {
+                    if tr_map.get(l).is_some_and(|t| !t.trim().is_empty()) {
+                        continue;
+                    }
+                }
+                ui.add_sized([width, 18.0], egui::Label::new(line.as_str()).truncate());
+                for l in &targets {
+                    let mut value = tr_map.get(l).cloned().unwrap_or_default();
+                    let machine = langs.machine.get(line).is_some_and(|m| m.contains(l));
+                    let mut edit = egui::TextEdit::singleline(&mut value).desired_width(width);
+                    if machine {
+                        edit = edit.text_color(crate::style::warning());
+                    }
+                    let resp = ui.add(edit);
+                    let resp = if machine { resp.on_hover_text(tr("Machine translation: editing it marks it reviewed")) } else { resp };
+                    if resp.changed() {
+                        if machine {
+                            translation::unmark(&mut langs.machine, line, l);
+                        }
+                        if value.is_empty() {
+                            tr_map.remove(l);
+                        } else {
+                            tr_map.insert(l.clone(), value);
+                        }
+                    }
+                }
+                ui.end_row();
+            }
+        });
+    });
+}
+
 /// The languages `after` instead of the project's, as an edit that stays open while the user types: one undo step at
 /// the commit after the gesture.
 pub fn open_languages(session: &mut Session, after: openecraft_core::translation::Languages) -> Result<(), String> {
@@ -182,6 +247,46 @@ pub fn open_languages(session: &mut Session, after: openecraft_core::translation
     // Made from the project's own field: the op fits.
     let op = TypedOp::set_field(FieldValue::languages(session.prj.languages.clone()), FieldValue::languages(after));
     session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Starts `t` on the lines without a translation into `lang`. Only the lines leave the computer, beside the window:
+/// a service may take its time.
+fn start_machine(session: &Session, t: &Translator, lang: String, ctx: &egui::Context) -> Machine {
+    let (lines, source, t, target) = (translation::missing(&session.prj, &lang), session.prj.languages.source.clone(), t.clone(), lang.clone());
+    let asked_in = source.clone();
+    Machine { lang, source: asked_in, job: Job::start(tr("Machine translation").to_string(), ctx, move || t.translate(&lines, &source, &target)) }
+}
+
+/// The target language and the translator a request of the command `machine_translate` names (empty: the first one),
+/// checked like the command checks them; the pane translates only into a target language, one job at a time.
+fn asked_translator<'a>(session: &Session, st: &LanguagesUi, translators: &'a [Translator], lang: &str, name: &str) -> Result<(String, &'a Translator), String> {
+    let t = openecraft_api::builtin::languages::translator(translators, Some(name))?;
+    let lang = normalize_code(lang).filter(|l| session.prj.languages.targets.contains(l)).ok_or_else(|| tr_fmt!("{} is not a target language of the project", lang))?;
+    if st.machine.is_some() {
+        return Err(tr("A machine translation is already running").to_string());
+    }
+    Ok((lang, t))
+}
+
+/// Fills the translations a machine `made` from `source` into `lang` as one undo step (`fill_translations`), marked as
+/// machine-made, for the lines that are still without one; gives the message. Another source language or a language
+/// that is no longer a target (the project changed or another one was opened meanwhile) is refused with the reason
+/// and changes nothing.
+pub fn machine_fill(session: &mut Session, lang: &str, source: &str, made: &BTreeMap<String, String>) -> Result<String, String> {
+    let mut n = 0;
+    edit_copy(session, "fill_translations", |prj| {
+        if prj.languages.source != source {
+            return Err(tr("The source language changed meanwhile").to_string());
+        }
+        if !prj.languages.targets.iter().any(|t| t == lang) {
+            return Err(tr("The target languages changed meanwhile").to_string());
+        }
+        let open: std::collections::BTreeSet<String> = translation::missing(prj, lang).into_iter().collect();
+        let made: BTreeMap<String, String> = made.iter().filter(|(line, _)| open.contains(*line)).map(|(l, t)| (l.clone(), t.clone())).collect();
+        n = translation::fill(prj, lang, &made).0;
+        Ok(())
+    })?;
+    Ok(tr_fmt!("{} machine translations into {} to review", n, language_name(lang)))
 }
 
 /// Runs the click `step` as one undo step named like the click did before (`edit_languages`, `collect_translations`,

@@ -40,6 +40,7 @@ Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
+Author	Автор
 Automatic	Автоматически
 Automation	Автоматизация
 Aux	Вспом.
@@ -176,7 +177,7 @@ Description (page macros: default the page description)	Описание (мак
 Designation	Обозначение
 Device	Устройство
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Устройство (фотоэлектрический генератор), к которому относятся модули; его изделия тогда учитывают их в спецификации
-Device connection box three-phase	Соединительная коробка для подключения прибора трёхфазная
+Device box	Блок устройства
 Device connection point	Точка подключения устройства
 Device description	Описание устройства
 Device tag	Обозначение устройства
@@ -241,7 +242,9 @@ Files	Файлы
 Fill level	Степень заполнения
 Filter	Фильтр
 Filter circuits…	Фильтр цепей…
+Filter connections…	Фильтр соединений…
 Filter devices…	Фильтр устройств…
+Filter projects…	Фильтр проектов…
 First fault current Id (A)	Ток первого замыкания Id (А)
 Fit	Вписать
 Fits	Подходит к
@@ -317,6 +320,7 @@ Integration	Интеграция
 Internal (bottom)	Внутренняя (снизу)
 Internal separation	Внутреннее разделение
 Interruption point	Точка разрыва
+Invalid segment name: {}	Недопустимое имя сегмента: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Он не связан с владельцами этих названий, не одобрен и не спонсируется ими.
 Italic	Курсив
 Item ids (default: the whole page as a page macro)	ID элементов (по умолчанию: весь лист как макрос листа)
@@ -324,8 +328,6 @@ Its MPP tracker (input), from 1	Его MPP-трекер (вход), с 1
 Job	Задание
 Join the Discord server	Присоединиться к серверу Discord
 Jumper	Перемычка
-Junction box with terminals	Распределительная коробка с клеммами
-Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Key	Ключ
 Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
@@ -371,6 +373,7 @@ Location (+)	Место установки (+)
 Locked	Заблокирован
 Locked by {}	Заблокировано: {}
 Logo	Логотип
+Loop	Контур
 Loop impedance Zs (Ω)	Сопротивление петли Zs (Ом)
 Luminaires	Светильники
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Светильники без светораспределения и без светового потока остаются тёмными: {}
@@ -427,6 +430,7 @@ Never	Никогда
 New group	Новая группа
 New installation	Новая установка
 New name	Новое имя
+New part number	Новый номер изделия
 Next	Далее
 Next inspection	Следующая проверка
 Next page	Следующий лист
@@ -436,6 +440,8 @@ No cable {}	Нет кабеля {}
 No circuit {}	Нет цепи {}
 No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
+No connection {}	Нет соединения {}
+No core {} on cable {}	Нет жилы {} в кабеле {}
 No device {}	Нет устройства {}
 No enclosure {}	Нет корпуса {}
 No escape route {}	Нет эвакуационного пути {}
@@ -458,6 +464,7 @@ No parts found	Изделия не найдены
 No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
+No projects found	Проекты не найдены
 No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
@@ -611,6 +618,7 @@ Press	Пресс
 Previous page	Предыдущий лист
 Price	Цена
 Price unit	Единица цены
+Printing failed: {}	Сбой печати: {}
 Privacy	Конфиденциальность
 Problem	Проблема
 Problems	Проблемы
@@ -691,6 +699,7 @@ Required	Требуется
 Required illuminance	Требуемая освещённость
 Required uniformity	Требуемая равномерность
 Reserve	Резерв
+Reset filter	Сбросить фильтр
 Resistor	Резистор
 Resolution	Разрешение
 Responsible for the content	Ответственный за содержание
@@ -730,6 +739,7 @@ Search parts	Поиск изделий
 Searching…	Поиск…
 Section	Раздел
 Segment	Участок
+Segment {} already exists	Сегмент {} уже существует
 Select	Выбрать
 Select a part in the tree or create a new one.	Выберите изделие в дереве или создайте новое.
 Selection list	Список выбора
@@ -795,6 +805,7 @@ Supply system	Питающая сеть
 Swing frame	Поворотная рама
 Symbol	Символ
 Symbol key	Ключ символа
+Symbol: {}	Символ: {}
 Symbolic address	Символьный адрес
 Symbols	Символы
 System	Система
@@ -978,6 +989,7 @@ yes	да
 {} mm	{} мм
 {} must not be negative	{} не может быть отрицательным
 {} parts	Изделий: {}
+{} projects	Проектов: {}
 {} symbols	Символов: {}
 {} users	Пользователей: {}
 {} wires	Проводов: {}

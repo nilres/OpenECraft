@@ -423,7 +423,7 @@ impl App {
                 egui::ScrollArea::horizontal().id_salt("fplaces_scroll").auto_shrink([false, true]).show(ui, |ui| {
                     egui::Grid::new("fplaces").striped(true).spacing([6.0, 4.0]).show(ui, |ui| {
                         for (i, pl) in f.places.iter_mut().enumerate() {
-                            ui.add(egui::TextEdit::singleline(&mut pl.tag).desired_width(110.0).font(egui::TextStyle::Monospace));
+                            ui.add(openecraft_ui::ui_kit::text_field(ui, &mut pl.tag, 110.0).font(egui::TextStyle::Monospace));
                             node_combo(ui, ("fp", i), &mut pl.node);
                             ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
                             if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
@@ -445,7 +445,7 @@ impl App {
                         if ui.selectable_label(selected, "⬉").on_hover_text(tr("Select")).clicked() {
                             self.field_ui.outline_sel = if selected { None } else { Some(o.id) };
                         }
-                        ui.add(egui::TextEdit::singleline(&mut o.name).desired_width(110.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut o.name, 110.0));
                         ui.checkbox(&mut o.conductive, tr("Conductive frame")).on_hover_text(tr("Must be connected to the equipotential bonding"));
                         ui.weak(tr_fmt!("{} corners", o.points.len()));
                         if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
@@ -680,7 +680,7 @@ impl App {
                                 ui.selectable_value(&mut a.kind, k, k.title());
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut a.part).desired_width(110.0).hint_text(tr("part number")));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut a.part, 110.0).hint_text(tr("part number")));
                         ui.add(egui::DragValue::new(&mut a.count).range(1..=999).clamp_existing_to_range(false));
                         if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                             remove = Some((i, a.id));

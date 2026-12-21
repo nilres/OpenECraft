@@ -231,7 +231,7 @@ pub const PAGE_SEARCH_DIRECTION: &str = "page.search_direction";
 /// strip or tag it adopts (F08.10, F04.4): the page's, else the project's setting, as a step
 /// on the page (y down). `None` while neither names one: it joins the one placed last.
 pub fn search_direction(prj: &Project, page: usize) -> Option<P> {
-    let own = prj.pages.get(page).and_then(|p| p.values.get(PAGE_SEARCH_DIRECTION)).filter(|v| !v.is_empty()).cloned();
+    let own = prj.pages.get(page).and_then(|p| p.own(prj, PAGE_SEARCH_DIRECTION)).map(|v| v.into_owned());
     // The setting resolved through its levels (`settings::SEARCH_DIRECTION`).
     let value = own.unwrap_or_else(|| crate::properties::get(prj, &crate::properties::Object::Project, "project.search_direction"));
     match value.to_ascii_lowercase().as_str() {
@@ -295,7 +295,7 @@ pub fn symbol_preview(prj: &Project, def: &SymbolDef) -> SymbolInst {
     };
     if let Some(u) = prj.symbols.iter().find(|u| u.key == def.key) {
         s.function_text.clone_from(&u.default_function_text);
-        s.values.clone_from(&u.default_values);
+        s.values = u.default_values.clone().into();
     }
     s
 }
@@ -657,26 +657,131 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
         [] => return Err(tr("Select a placed symbol").to_string()),
         _ => return Err(tr("The selected symbols are drawn with different symbols").to_string()),
     };
+    let placed: Vec<(usize, u64)> = ids.iter().map(|id| (page, *id)).collect();
+    copy_and_draw(prj, &key, &placed, None)
+}
+
+/// What [`copy_symbol_for_all`] did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct CopiedForAll {
+    /// The key of the copy.
+    pub key: String,
+    /// The placements drawn with the copy now.
+    pub drawn: usize,
+    /// Placements on pages that may not change (released, generated), left drawn with the symbol.
+    pub locked: usize,
+    /// Placements on the pages another user of a shared project holds, left as well.
+    pub held: usize,
+}
+
+/// [`copy_symbol_to_project`] for every placement of the symbol `key` (a scale factor of it is passed over) in the
+/// project, the copy named `name` (empty: as [`crate::symlib::from_def`] names it): so that a change of the copy shows
+/// wherever the symbol is drawn. Placements on pages that may not change and on the pages `held` (ids: locked by
+/// other users) stay drawn with the symbol and are counted.
+pub fn copy_symbol_for_all(prj: &mut Project, key: &str, name: &str, held: &BTreeSet<u64>) -> Result<CopiedForAll, String> {
+    let key = crate::symlib::scale_of(key).0;
+    let found = of_symbol_type(prj, key, held);
+    let done = CopiedForAll { drawn: found.placed.len(), locked: found.released + found.generated, held: found.held, ..Default::default() };
+    let key = copy_and_draw(prj, key, &found.placed, Some(name).filter(|n| !n.trim().is_empty()))?;
+    Ok(CopiedForAll { key, ..done })
+}
+
+/// The placements of one symbol in the project, by the pages they are on ([`of_symbol_type`]).
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct OfSymbolType {
+    /// The placements (page index, id) on pages that may change.
+    pub placed: Vec<(usize, u64)>,
+    /// Ids of the released pages with placements, in page order.
+    pub released_pages: Vec<u64>,
+    /// Placements on released pages.
+    pub released: usize,
+    /// Placements on generated pages (reports, forms).
+    pub generated: usize,
+    /// Placements on the pages another user of a shared project holds.
+    pub held: usize,
+}
+
+/// Every placement of the symbol `key` in the project, a scale factor of it passed over: those on pages that may
+/// change, and those left on released pages, generated pages and the pages `held` (ids: locked by other users)
+/// ([`copy_symbol_for_all`], [`replace_symbol_for_all`]).
+pub fn of_symbol_type(prj: &Project, key: &str, held: &BTreeSet<u64>) -> OfSymbolType {
+    let key = crate::symlib::scale_of(key).0;
+    let mut out = OfSymbolType::default();
+    for (i, pg) in prj.pages.iter().enumerate() {
+        let ids: Vec<u64> = pg.symbols.iter().filter(|s| crate::symlib::scale_of(&s.sym).0 == key).map(|s| s.id).collect();
+        if ids.is_empty() {
+            continue;
+        }
+        if pg.locked {
+            out.released += ids.len();
+            out.released_pages.push(pg.id);
+        } else if !pg.is_editable() {
+            out.generated += ids.len();
+        } else if held.contains(&pg.id) {
+            out.held += ids.len();
+        } else {
+            out.placed.extend(ids.into_iter().map(|id| (i, id)));
+        }
+    }
+    out
+}
+
+/// What [`replace_symbol_for_all`] did.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct ReplacedForAll {
+    /// Placements drawn with the new symbol now.
+    pub replaced: usize,
+    /// Placements on released pages, left as they were.
+    pub released: usize,
+    /// Placements on generated pages, left as they were.
+    pub generated: usize,
+    /// Placements on the pages `held` by other users, left as they were.
+    pub held: usize,
+}
+
+/// [`replace_symbol`] for every placement of the symbol `key` (a scale factor of it is passed over) in the project:
+/// each is drawn with `new` at its scale. Placements on released pages, generated pages and the pages `held` (ids:
+/// locked by other users) stay as they are and are counted. With none left to change it is refused, by the refusal of
+/// the released pages when there are any; a placement `new` cannot stand for refuses the whole change.
+pub fn replace_symbol_for_all(prj: &mut Project, key: &str, new: &str, held: &BTreeSet<u64>) -> Result<ReplacedForAll, String> {
+    if prj.symbol(new).is_none() {
+        return Err(tr_fmt!("Unknown symbol: {}", new));
+    }
+    let found = of_symbol_type(prj, key, held);
+    if found.placed.is_empty() {
+        if !found.released_pages.is_empty() {
+            return Err(Refusal::of(prj, found.released_pages).refuse());
+        }
+        return Err(tr("No editable symbol of this type was found").to_string());
+    }
+    for (page, id) in &found.placed {
+        replace_symbol(prj, *page, *id, new)?;
+    }
+    Ok(ReplacedForAll { replaced: found.placed.len(), released: found.released, generated: found.generated, held: found.held })
+}
+
+/// Copies the symbol `key` into the user symbols of the project (named `name`, else as a copy) and draws the placed
+/// symbols `placed` (page, id) with the copy ([`copy_symbol_to_project`]).
+fn copy_and_draw(prj: &mut Project, key: &str, placed: &[(usize, u64)], name: Option<&str>) -> Result<String, String> {
     // The functions keep what they are: the built-in definition the symbol stood for is assigned to them, the copy
     // stands for none.
     let builtin = !prj.symbols.iter().any(|u| u.key == key);
-    let own: Vec<(u64, String)> = pg
-        .symbols
+    let own: Vec<(u64, String)> = placed
         .iter()
-        .filter(|s| builtin && ids.contains(&s.id) && prj.function_of(s).id == s.id && prj.function_of(s).function_def.is_empty())
-        .map(|s| (s.id, crate::functions::default_for_symbol(prj, &key).key.clone()))
+        .filter_map(|(page, id)| prj.pages.get(*page)?.symbols.iter().find(|s| s.id == *id))
+        .filter(|s| builtin && prj.function_of(s).id == s.id && prj.function_of(s).function_def.is_empty())
+        .map(|s| (s.id, crate::functions::default_for_symbol(prj, key).key.clone()))
         .filter(|(_, d)| d != "fn.generic")
         .collect();
-    let copy = match prj.symbols.iter().find(|u| u.key == key) {
+    let mut copy = match prj.symbols.iter().find(|u| u.key == key) {
         Some(u) => {
             let mut copy = u.clone();
             copy.name = format!("{} (copy)", u.name);
-            copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
             copy.sort_key.clear();
             copy
         }
         None => {
-            let def = crate::symbols::builtin(&key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
+            let def = crate::symbols::builtin(key).ok_or_else(|| tr_fmt!("Unknown symbol: {}", key))?;
             let mut copy = crate::symlib::from_def(def, &prj.symbols);
             if copy.class.is_empty() {
                 copy.class = crate::letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
@@ -684,10 +789,15 @@ pub fn copy_symbol_to_project(prj: &mut Project, page: usize, ids: &[u64]) -> Re
             copy
         }
     };
+    if let Some(name) = name {
+        copy.name = name.to_string();
+    }
+    copy.name = crate::symlib::unique_name(&prj.symbols, &copy.library, &copy.name);
+    copy.key = crate::symlib::new_key(&prj.symbols, &copy.name);
     let new = copy.key.clone();
     prj.symbols.push(copy);
-    for id in ids {
-        replace_symbol(prj, page, *id, &new)?;
+    for (page, id) in placed {
+        replace_symbol(prj, *page, *id, &new)?;
     }
     for (id, d) in own {
         crate::functions::assign(prj, id, &d)?;
@@ -1086,6 +1196,8 @@ fn paste_devices(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
     for (tag,device) in &clip.devices {
         let mut device=device.clone();
+        // A copy of a part reference is a row of its own (roadmap 2.22).
+        crate::model::part_refs::renew(&mut device.parts,&mut ||prj.new_id());
         // A device that gets a new tag is a device of its own only with its main
         // function: a lone contact of it brings no parts.
         let full=target.complete(&source.relative(tag));
@@ -1133,7 +1245,7 @@ fn paste_cables(prj:&mut Project,clip:&Clip,source:&crate::structure::Dt,target:
         } else {tag.clone()};
         reserved.insert(new_tag.clone());rename.insert(tag,new_tag.clone());
         cable_tags.insert(cable.tag.clone(),new_tag.clone());
-        let mut incoming=cable.clone();incoming.id=prj.new_id();incoming.tag=new_tag;
+        let mut incoming=cable.copied(||prj.new_id());incoming.tag=new_tag;
         prj.cables.push(incoming);
     }
     cable_tags
@@ -1274,12 +1386,19 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
         if existing.contains(&to) || prj.plc_cards.contains_key(&to) {
             continue;
         }
-        if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station && !s.name.is_empty()) {
-            if !prj.plc.stations.iter().any(|s| s.name == station.name) {
-                prj.plc.stations.push(station.clone());
+        // The clip names stations and bus systems: the target's of that name, otherwise the station comes
+        // along under a new ID; a bus system or controller the target lacks stays a name and is reported.
+        let mut card = card.clone();
+        if let Some(station) = clip.plc_stations.iter().find(|s| s.name == card.station_name && !s.name.is_empty()) {
+            if prj.plc.station(&station.name).is_none() {
+                let id = prj.new_id();
+                prj.plc.stations.push(crate::model::plc_hw::Station { id, ..station.clone() });
+                prj.plc.resolve_own_names();
             }
+            card.station = prj.plc.station_id(&station.name);
+            card.station_name.clear();
         }
-        prj.plc_cards.insert(to, card.clone());
+        prj.plc_cards.insert(to, card);
     }
 }
 
@@ -1588,8 +1707,9 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
 }
 
 /// A device tag starts with its prefix (`-K1`, or with its structure `=A1+CAB1-K1`)
-/// and holds no blanks, list separators or `:` (which separates the pin of a connection point,
-/// [`crate::model::device_ref::point_tag`]); the message says what is wrong.
+/// and holds no blanks, list separators, `:` (which separates the pin of a connection point,
+/// [`crate::model::device_ref::point_tag`]) or reserved characters ([`crate::structure::RESERVED`]);
+/// the message says what is wrong.
 pub fn check_tag(tag: &str) -> Result<(), String> {
     if tag.trim().is_empty() {
         return Err(openecraft_i18n::tr("A device tag must not be empty").to_string());
@@ -1600,7 +1720,20 @@ pub fn check_tag(tag: &str) -> Result<(), String> {
     if tag.chars().any(|c| c.is_whitespace() || c.is_control() || matches!(c, ';' | '|' | ',' | ':')) {
         return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain blanks or the separators ; | , :", tag));
     }
+    if let Some(c) = crate::structure::reserved_in(tag) {
+        return Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c));
+    }
     Ok(())
+}
+
+/// [`check_tag`] that also refuses the characters of the project's notation
+/// ([`crate::structure::notation::Notation::reserved_in`]).
+pub fn check_tag_in(n: &crate::structure::notation::Notation, tag: &str) -> Result<(), String> {
+    check_tag(tag)?;
+    match n.reserved_in(tag) {
+        Some(c) => Err(openecraft_i18n::tr_fmt!("Device tag {} must not contain the reserved character {}", tag, c)),
+        None => Ok(()),
+    }
 }
 
 /// A legacy imported prefix may contain spaces; renaming keeps it unchanged.
@@ -1854,8 +1987,9 @@ fn sole_cable_id(prj:&Project,tag:&str)->Option<u64> {
 }
 
 fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
-    for device in prj.devices.values_mut() {
-        if device.values.get("device.material_owner").is_some_and(|value|value==old) {device.values.insert("device.material_owner".into(),new.into());}
+    let owned: Vec<String> = prj.devices.keys().filter(|tag| prj.device_own(tag, "device.material_owner").is_some_and(|value| value == old)).cloned().collect();
+    for tag in owned {
+        crate::properties::put(prj, &crate::properties::Object::Device(tag), "device.material_owner", new);
     }
     for enclosure in &mut prj.layout.enclosures {
         if enclosure.owner_device==old {enclosure.set_owner_device(new);}
@@ -1865,13 +1999,13 @@ fn edit_material_owner_references(prj:&mut Project,old:&str,new:&str) {
 
 fn symbol_cable_id(prj:&Project,id:u64)->Option<u64> {
     let symbol=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id)?;
-    symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
+    symbol.is_cable_symbol().then(||symbol.values.cable()).and_then(|tag|prj.cable(tag)).map(|cable|cable.id)
 }
 
 /// Resolves a rename through the selected function, preserving shared device tags.
 pub fn symbol_rename_problem(prj:&Project,id:u64,new:&str)->Option<String> {
     let Some(symbol)=prj.pages.iter().flat_map(|page|&page.symbols).find(|symbol|symbol.id==id) else {return Some(tr_fmt!("No symbol with id {}",id))};
-    if let Some(tag)=symbol.values.get("function.cable").filter(|tag|**tag==symbol.tag) {
+    if let Some(tag)=symbol.is_cable_symbol().then(||symbol.values.cable()) {
         return match prj.cable(tag) {Some(cable)=>cable_rename_problem(prj,cable.id,new),None=>Some(tr_fmt!("No cable {}",tag))};
     }
     rename_problem(prj,&symbol.tag,new.trim())
@@ -1901,8 +2035,7 @@ pub fn remove_cable(prj: &mut Project, index: usize) -> Cable {
 fn edit_cable_symbol(symbol:&mut SymbolInst,old:&str,new:&str) {
     if symbol.values.get("function.cable").is_some_and(|value|value==old) {
         if symbol.tag==old {symbol.set_tag(new);}
-        if new.is_empty() {symbol.values.remove("function.cable");}
-        else {symbol.values.insert("function.cable".into(),new.into());}
+        symbol.values.set_cable(new);
     }
 }
 
@@ -1981,7 +2114,9 @@ pub fn apply_project_cable_part(prj:&mut Project,index:usize,part:&Part)->bool {
 /// "1 2 3 4" becomes "BN BK GY GNYE". All wires of one core keep sharing it. Returns
 /// the number of wires changed.
 pub fn remap_cable_cores(prj:&mut Project,tag:&str,old:&[String])->usize {
-    let Some(new)=prj.cable(tag).map(Cable::core_list) else {return 0};
+    let Some(cable)=prj.cables.iter_mut().find(|c|c.tag==tag) else {return 0};
+    cable.rename_core_rows(old);
+    let new=cable.core_list();
     let cores:BTreeSet<String>=prj.pages.iter().flat_map(|page|&page.wires).filter(|w|w.cable==tag && !w.core.is_empty()).map(|w|w.core.clone()).collect();
     let mut free:Vec<&String>=new.iter().filter(|c|!cores.contains(*c)).collect();
     let mut gone:Vec<&String>=cores.iter().filter(|c|!new.contains(c)).collect();
@@ -2143,6 +2278,8 @@ pub fn rename_level(prj: &mut Project, aspect: Aspect, old: &str, new: &str) -> 
     if old.is_empty() || new.is_empty() {
         return Err(tr("The identifier must not be empty").into());
     }
+    // The new identifier is typed: the rules of a new one ([`crate::structure::check_identifier`]).
+    let new = crate::structure::check_identifier(aspect, &new)?;
     if old == new {
         return Ok(0);
     }
@@ -2170,8 +2307,9 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
             h.tag = to.clone();
         }
     }
-    for d in prj.devices.values_mut() {
-        let Some(v) = d.values.get_mut(crate::structure::FURTHER_DESIGNATIONS) else { continue };
+    let tags: Vec<String> = prj.devices.keys().cloned().collect();
+    for tag in tags {
+        let Some(v) = prj.device_own(&tag, crate::structure::FURTHER_DESIGNATIONS).map(|v| v.into_owned()) else { continue };
         let lines: Vec<String> = v
             .lines()
             .map(|l| {
@@ -2185,7 +2323,10 @@ pub fn rename_level_devices(prj: &mut Project, aspect: Aspect, old: &str, new: &
                 }
             })
             .collect();
-        *v = lines.join("\n");
+        let renamed = lines.join("\n");
+        if renamed != v {
+            crate::properties::put(prj, &crate::properties::Object::Device(tag), crate::structure::FURTHER_DESIGNATIONS, &renamed);
+        }
     }
 }
 

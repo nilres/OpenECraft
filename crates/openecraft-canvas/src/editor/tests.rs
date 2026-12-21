@@ -1120,9 +1120,19 @@ fn black_is_black_on_paper_and_the_line_colour_on_a_dark_canvas() {
     let black = Ink::Color([20, 20, 20]);
     let light = Palette::new(false);
     assert_eq!(light.ink(black), Color32::from_rgb(20, 20, 20), "a black wire is not drawn blue");
-    let dark = Palette::new(true);
+    let dark = Palette::with_sheet(true, true);
     assert_eq!(dark.ink(black), dark.line, "visible on a dark canvas");
     assert_eq!(dark.ink(Ink::Color([200, 0, 0])), Color32::from_rgb(200, 0, 0), "other colours stay");
+}
+
+#[test]
+fn the_dark_theme_keeps_the_sheets_white_on_its_dark_canvas() {
+    let white = Palette::with_sheet(true, false);
+    assert_eq!((white.paper, white.line, white.dark), (Color32::WHITE, Color32::BLACK, false), "a white sheet as in the light theme");
+    assert_eq!(white.canvas, Palette::with_sheet(true, true).canvas, "the canvas around it stays dark");
+    assert_eq!(white.ink(Ink::Color([20, 20, 20])), Color32::from_rgb(20, 20, 20), "black stays black on white paper");
+    assert_eq!(Palette::with_sheet(false, false).canvas, Palette::new(false).canvas, "the light theme is unchanged");
+    assert!(!crate::env::dark_sheets(), "white sheets are the default");
 }
 
 #[test]
@@ -2066,18 +2076,18 @@ fn ctrl_c_and_ctrl_v_keep_the_parts_of_a_device() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.parts.extend(["X.1", "X.2"].map(|n| Part { number: n.into(), ..Default::default() }));
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }, PartRef { number: "X.2".into(), count: 2, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }, PartRef { number: "X.2".into(), count: 2, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Copy]);
     let text = ed.clip_text.clone();
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text.clone())]);
-    assert_eq!(prj.devices.get("-K2").map(|d| &d.parts), Some(&parts));
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(prj.devices.get("-K2").map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
     let mut other = Project::default();
     frame(&mut Editor::default(), &ctx, &mut other, 0, vec![Event::Paste(text)]);
-    assert_eq!(other.devices.get("-K1").map(|d| &d.parts), Some(&parts));
+    assert_eq!(other.devices.get("-K1").map(|d| PartRef::materials(&d.parts)), Some(PartRef::materials(&parts)));
     assert_eq!(other.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["X.1", "X.2"]);
 }
 
@@ -2089,7 +2099,7 @@ fn a_contact_copied_without_its_coil_brings_no_parts() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 501, sym: "no".into(), tag: "-K1".into(), pos: p(200.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([501]), ..Default::default() };
@@ -2099,7 +2109,7 @@ fn a_contact_copied_without_its_coil_brings_no_parts() {
     let copy = prj.pages[0].symbols.iter().find(|s| ed.selection.contains(&s.id)).unwrap().tag.clone();
     assert_ne!(copy, "-K1");
     assert!(prj.devices.get(&copy).is_none_or(|d| d.parts.is_empty()));
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
 /// Review of #863: Ctrl + X and Ctrl + V in one project move the items: the device keeps
@@ -2109,7 +2119,7 @@ fn ctrl_x_and_ctrl_v_move_a_device_and_the_wires_of_a_cable() {
     let ctx = egui::Context::default();
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.cables.push(Cable { id: 400, tag: "-W1".into(), part: "C.1".into(), length: 5.0, ..Default::default() });
     let mut w = Wire { id: 501, a: p(200.0, 100.0), b: p(200.0, 140.0), ..Default::default() };
@@ -2123,7 +2133,7 @@ fn ctrl_x_and_ctrl_v_move_a_device_and_the_wires_of_a_cable() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
     assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1"]);
     assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
     assert_eq!(prj.cables.iter().map(|c| c.tag.as_str()).collect::<Vec<_>>(), ["-W1"]);
     assert_eq!(prj.pages[0].wires.iter().map(|w| w.cable.as_str()).collect::<Vec<_>>(), ["-W1"]);
 }
@@ -2136,7 +2146,7 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
     prj.pages[0].symbols.push(SymbolInst { id: 501, sym: "no".into(), tag: "-K1".into(), pos: p(200.0, 100.0), ..Default::default() });
-    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }];
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }];
     prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
     prj.fix_next_id();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
@@ -2145,7 +2155,7 @@ fn ctrl_x_and_ctrl_v_move_a_coil_whose_contacts_stay() {
     frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text)]);
     assert_eq!(prj.pages[0].symbols.iter().map(|s| s.tag.as_str()).collect::<Vec<_>>(), ["-K1", "-K1"]);
     assert_eq!(prj.devices.keys().map(String::as_str).collect::<Vec<_>>(), ["-K1"]);
-    assert_eq!(prj.devices["-K1"].parts, parts);
+    assert_eq!(PartRef::materials(&prj.devices["-K1"].parts), PartRef::materials(&parts));
 }
 
 /// A main function cut beside an auxiliary one of its device comes back as the main function of the same device, though
@@ -2156,7 +2166,7 @@ fn ctrl_x_and_ctrl_v_move_a_main_function_beside_an_auxiliary_one() {
     let mut prj = Project::default();
     let coil = |id: u64, x: f32, auxiliary: bool| SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), pos: p(x, 100.0), auxiliary, ..Default::default() };
     prj.pages[0].symbols.extend([coil(500, 100.0, false), coil(501, 200.0, true)]);
-    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false }], ..Default::default() });
+    prj.devices.insert("-K1".into(), DeviceData { parts: vec![PartRef { number: "X.1".into(), count: 1, total: false, ..Default::default() }], ..Default::default() });
     prj.fix_next_id();
     let before = prj.clone();
     let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };

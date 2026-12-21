@@ -36,10 +36,10 @@ fn imported_models_go_to_the_requested_part() {
 fn dropped_parts_come_from_the_project_the_database_the_catalog_or_the_server() {
     let mut prj = Project::default();
     // The default database holds the example catalog; this one is empty.
-    let mut db = PartsDb { parts: Vec::new() };
+    let mut db = PartsDb::new(Vec::new());
     assert_eq!(drop_source(&prj, &db, "GEN.LMP-GN-24"), DropSource::Catalog);
     assert_eq!(drop_source(&prj, &db, "SRV.ONLY-1"), DropSource::Server);
-    db.parts.push(Part { number: "SRV.ONLY-1".into(), ..Default::default() });
+    db.push(Part { number: "SRV.ONLY-1".into(), ..Default::default() });
     assert_eq!(drop_source(&prj, &db, "SRV.ONLY-1"), DropSource::Local, "imported into the database");
     prj.parts.push(Part { number: "PRJ.OWN".into(), ..Default::default() });
     assert_eq!(drop_source(&prj, &db, "PRJ.OWN"), DropSource::Local);
@@ -47,7 +47,7 @@ fn dropped_parts_come_from_the_project_the_database_the_catalog_or_the_server() 
 
 #[test]
 fn part_selection_keeps_its_size() {
-    let (prj, db) = (demo_project(), PartsDb { parts: parts::default_catalog() });
+    let (prj, db) = (demo_project(), PartsDb::new(parts::default_catalog()));
     let mut parts_ui = PartsUi::default();
     parts_ui.select_for("-K1");
     let ctx = egui::Context::default();
@@ -63,6 +63,23 @@ fn part_selection_keeps_its_size() {
     }
     // It grew by its rows above and below the list every frame, up to the screen.
     assert!(heights[39] < 700. && heights[39] == heights[20], "{heights:?}");
+}
+
+#[test]
+fn the_part_selection_keeps_the_part_it_replaces_until_it_closes() {
+    let (prj, db) = (demo_project(), PartsDb::new(parts::default_catalog()));
+    let old = prj.devices["-K1"].parts[0].number.clone();
+    let mut parts_ui = PartsUi::default();
+    parts_ui.replace_for("-K1", &old);
+    let ctx = egui::Context::default();
+    for _ in 0..3 {
+        let chosen = ctx.run_ui(egui::RawInput::default(), |ui| assert!(parts_ui.selector(&ui.ctx().clone(), &db, &prj).is_none()));
+        chosen.drop_without_applying_deltas();
+    }
+    assert_eq!(parts_ui.replacing(), Some(old.as_str()));
+    // Opened to add a part, it replaces none.
+    parts_ui.select_for("-K1");
+    assert!(parts_ui.selector_open() && parts_ui.replacing().is_none());
 }
 
 #[test]
@@ -111,7 +128,7 @@ fn part_selection_stays_on_a_small_screen() {
     // that its title bar and close button can be reached (#774).
     let long = "Contactor, 3 main contacts, 1 auxiliary contact, coil 24 V DC, screw terminals, AC-3".repeat(4);
     let part = Part { number: "SIE.3RT2015".into(), description: long.clone(), mounting: long.clone(), accessories: vec![long], ..Default::default() };
-    let (prj, db) = (demo_project(), PartsDb { parts: vec![part] });
+    let (prj, db) = (demo_project(), PartsDb::new(vec![part]));
     let mut parts_ui = PartsUi::default();
     parts_ui.select_for("-K1");
     parts_ui.sel_matching = false;
@@ -136,16 +153,16 @@ fn checked_parts_are_deleted_only_from_the_list_they_were_checked_in() {
     let mut prj = demo_project();
     let mut db = PartsDb::default();
     let part = Part { number: "TEST.CHECKED".into(), ..Default::default() };
-    db.parts.push(part.clone());
+    db.push(part.clone());
     prj.parts.push(part);
     let mut ui = PartsUi::default();
     // Checked in the database's list, then the project's parts are shown: nothing of them is deleted (#1024).
     ui.checked_parts.insert("TEST.CHECKED".into());
     ui.confirm = Some(Confirm::DeleteChecked);
     ui.source = Source::Project;
-    let (in_db, in_prj) = (db.parts.len(), prj.parts.len());
+    let (in_db, in_prj) = (db.len(), prj.parts.len());
     assert_eq!(ui.delete_checked(&mut db, &mut prj), 0);
-    assert_eq!((db.parts.len(), prj.parts.len()), (in_db, in_prj));
+    assert_eq!((db.len(), prj.parts.len()), (in_db, in_prj));
     assert!(ui.checked_parts.is_empty() && ui.confirm.is_none());
     // Checked in the project's list, the part goes from there only.
     ui.checked_parts.insert("TEST.CHECKED".into());
@@ -173,7 +190,7 @@ fn the_confirmation_of_a_bulk_delete_is_drawn_in_the_pane() {
     // confirmation centred on the screen would leave the deletion of project parts on the copy (#1024).
     let (mut prj, mut db) = (demo_project(), PartsDb::default());
     let mut parts_ui = PartsUi::default();
-    parts_ui.checked_parts.extend(db.parts.iter().take(2).map(|p| p.number.clone()));
+    parts_ui.checked_parts.extend(db.iter().take(2).map(|p| p.number.clone()));
     parts_ui.confirm = Some(Confirm::DeleteChecked);
     let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1400., 900.));
     let pane = egui::Rect::from_min_max(egui::pos2(950., 0.), egui::pos2(1400., 900.));

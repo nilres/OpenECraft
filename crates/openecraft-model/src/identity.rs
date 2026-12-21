@@ -11,7 +11,8 @@ const REF_FIELDS: [&str; 5] = ["pages", "layout", "harnesses", "field", "model_o
 impl Project {
     /// Every hidden id stored in the project: pages and the objects on them, the
     /// panel layout, cables, harnesses, field wiring, the parked content of options,
-    /// the devices and the levels of the structure identifiers.
+    /// the devices, the levels of the structure identifiers, the pre-planning and the bus systems
+    /// and stations of the PLC hardware.
     pub fn object_ids(&self) -> Vec<u64> {
         let mut ids = Vec::new();
         for pg in &self.pages {
@@ -39,19 +40,59 @@ impl Project {
         }
         ids.extend(self.layout.site_links.iter().map(|l| l.id));
         ids.extend(self.cables.iter().map(|c| c.id));
+        ids.extend(self.cables.iter().flat_map(|c| c.row_ids()));
         ids.extend(self.harnesses.iter().map(|h| h.id));
         let f = &self.field;
         ids.extend(f.nodes.iter().map(|x| x.id).chain(f.segments.iter().map(|x| x.id)).chain(f.outlines.iter().map(|x| x.id)));
         ids.extend(f.bonds.iter().map(|x| x.id).chain(f.accessories.iter().map(|x| x.id)));
         ids.extend(self.model_options.ids());
         ids.extend(self.names.values());
+        ids.extend(self.devices.values().flat_map(|d| &d.parts).map(|r| r.id).filter(|id| *id != 0));
         ids.extend(self.structures.segments.iter().map(|s| s.id).filter(|id| *id != 0));
+        ids.extend(self.preplanning.ids());
+        // Bus systems and PLC stations (roadmap 2.30 PR 1 and 2): a file of older builds gives them IDs on load.
+        ids.extend(self.plc.networks.iter().map(|n| n.id).chain(self.plc.stations.iter().map(|s| s.id)).filter(|id| *id != 0));
         ids
     }
 
     /// The hidden id of the device with `tag`.
     pub fn device_id(&self, tag: &str) -> Option<u64> {
         self.names.get(tag).copied()
+    }
+
+    /// Writes the own value of a property of the function (symbol) `id` ([`crate::properties::put`]).
+    pub fn put_function_value(&mut self, id: u64, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Function(id), key, value);
+    }
+
+    /// Writes the own value of a property of the device `tag` ([`crate::properties::put`]).
+    pub fn put_device_value(&mut self, tag: &str, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Device(tag.into()), key, value);
+    }
+
+    /// Writes the own value of a property of the cable `tag` ([`crate::properties::put`]).
+    pub fn put_cable_value(&mut self, tag: &str, key: &str, value: &str) {
+        crate::properties::put(self, &crate::properties::Object::Cable(tag.into()), key, value);
+    }
+
+    /// The rows of an object as key and text ([`crate::properties::row_texts`]).
+    pub fn row_values(&self, object: u64) -> Vec<(String, String)> {
+        crate::properties::row_texts(self, object)
+    }
+
+    /// The text rows of the built-in property `key`, to change in place.
+    pub fn row_texts_mut(&mut self, key: &str) -> impl Iterator<Item = &mut String> {
+        let prop = crate::schema::builtin_by_name(key).map(|d| d.id);
+        self.property_rows.texts_mut(prop.unwrap_or_default()).filter(move |_| prop.is_some())
+    }
+
+    /// The own text of a property of the device `tag` ([`crate::properties::own`]).
+    pub fn device_own(&self, tag: &str, key: &str) -> Option<std::borrow::Cow<'_, str>> {
+        let d = self.devices.get(tag);
+        match self.device_id(tag) {
+            Some(id) => crate::properties::own(self, id, d.map_or(crate::properties::no_values(), |d| &d.values), key),
+            None => crate::properties::map_text(self, &d?.values, key),
+        }
     }
 
     /// Tags that name a device: placed, unplaced and of the cabinet layouts.
@@ -68,6 +109,7 @@ impl Project {
             && tags.iter().all(|t| self.names.contains_key(*t))
             && !self.has_dead_rows()
             && self.structure_ids_current()
+            && crate::model::part_refs::settled(self.devices.values())
     }
 
     /// Whether property rows of objects that are gone are left (see [`Project::sync_device_ids`]).
@@ -101,6 +143,7 @@ impl Project {
         }
         self.adopt_device_ids();
         self.bind_devices();
+        self.settle_part_refs();
         // The values of an object that is gone go with it; those of a removed definition
         // or of a property this version does not know stay, hidden.
         if self.has_dead_rows() {
@@ -110,6 +153,24 @@ impl Project {
         }
     }
 
+    /// Gives the part references without an id, or with one another row has, an id and a role
+    /// ([`crate::model::part_refs::settle`], roadmap 2.22).
+    pub fn settle_part_refs(&mut self) {
+        if crate::model::part_refs::settled(self.devices.values()) {
+            return;
+        }
+        let mut devices = std::mem::take(&mut self.devices);
+        let parts = std::mem::take(&mut self.parts);
+        // The parts of the project: an assigned part is copied into it (`parts::ensure_in_project`).
+        let own = |n: &str| parts.iter().find(|p| p.number == n);
+        // A variant of an accessory is an accessory: its role comes from the resolved part (roadmap 2.22).
+        let resolved: Vec<openecraft_parts::Part> = parts.iter().filter(|p| !p.variant_of.is_empty()).map(|p| openecraft_parts::variant::resolve(p, &own).into_owned()).collect();
+        let find = |n: &str| resolved.iter().find(|p| p.number == n).or_else(|| own(n));
+        crate::model::part_refs::settle(devices.values_mut(), &find, &mut || self.new_id());
+        self.parts = parts;
+        self.devices = devices;
+    }
+
     /// The kinds of [`Project::library_keys`] that are one item, keyed `project`: their ID is
     /// always the derived one, so that two branches that each add the item agree on it.
     pub const ONE_ITEM_KINDS: [&'static str; 2] = ["plot_style_table", "dictionary"];
@@ -117,8 +178,9 @@ impl Project {
     /// The keys of the library items by kind, as the library files of a project folder
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
     /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
-    /// labeling scheme, a report definition, a check scheme, a view definition and a revision style by its name.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 22] {
+    /// labeling scheme, a report definition, a check scheme, a view definition, a revision style, an
+    /// import scheme, an export profile and a numbering scheme of the revision index by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 25] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -146,6 +208,9 @@ impl Project {
             ("check_scheme", names(&self.check_settings.schemes, |s| &s.name)),
             ("view_definition", names(&forms.view_defs, |v| &v.name)),
             ("revision_style", names(&self.revision_marking.styles, |s| &s.name)),
+            ("import_scheme", names(&self.integration.import_schemes, |s| &s.name)),
+            ("export_profile", names(&self.integration.export_profiles, |p| &p.name)),
+            ("revision_index_scheme", names(&self.revision_marking.index_schemes, |s| &s.name)),
         ]
     }
 
@@ -153,8 +218,13 @@ impl Project {
     /// from the standard `general`, the kind and the key, as the library files of the first
     /// version named every item (`storage::library`).
     pub fn derived_library_id(kind: &str, key: &str) -> String {
+        Project::derived_standard_library_id("general", kind, key)
+    }
+
+    /// The ID derived from a standard, a kind and a key: that of a shipped symbol (roadmap 3.32).
+    pub fn derived_standard_library_id(standard: &str, kind: &str, key: &str) -> String {
         use sha2::{Digest, Sha256};
-        Sha256::digest(format!("general/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
+        Sha256::digest(format!("{standard}/{kind}/{key}").as_bytes()).iter().take(16).map(|b| format!("{b:02x}")).collect()
     }
 
     /// The hidden ID of the library item `key` of `kind`: its own, or else the derived one.
@@ -471,7 +541,7 @@ impl Project {
                 if let Some(tag) = tag.filter(|t| *t != s.tag) {
                     s.tag = tag.to_string();
                     if cable_symbol {
-                        s.values.insert("function.cable".into(), tag.to_string());
+                        s.values.set_cable(tag);
                     }
                 }
             },

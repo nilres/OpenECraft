@@ -8,6 +8,24 @@ Páginas, dispositivos y su estructura, referencias cruzadas en vivo, herramient
 
 Páginas de esquema multifilar (A3, 10 columnas / 6 filas, cajetín),
 portada y páginas de informe generadas. Navegador de páginas con reordenación.
+Un marco dibujado libremente puede definir sus propias áreas de ruta (columnas y filas de
+cualquier ancho); sus textos, las referencias cruzadas y los números de ruta las siguen.
+En la pestaña del marco, **Áreas de ruta** › **Definir uno por uno** convierte las
+columnas y filas uniformes en áreas cuyos bordes y tamaños se pueden cambiar y se
+muestran sobre la vista previa; **Uniforme** vuelve a la cuadrícula.
+La comprobación *Áreas de ruta de los marcos* (`plot_frame_areas`) avisa de áreas que
+se solapan, están fuera del borde o no tienen ancho ni alto.
+
+La portada integrada (título, descripción y un recuadro con empresa, autor, fecha, revisión y
+número de páginas) se edita como cualquier página: *Editar el diseño de la portada* en la
+pestaña *Plantillas de página* del panel *Formularios y marcos*, que se muestra mientras hay una portada abierta
+(comando `edit_cover_layout`), coloca sus textos y su recuadro en la página como elementos
+para mover, cambiar o eliminar y desactiva el diseño integrado para esa página (propiedad de
+página *Diseño de la portada*); los textos conservan textos especiales como `{company}` como
+valores, así que siguen al proyecto. El botón de copia de una fila de la pestaña *Plantillas de página*
+hace de cualquier plantilla de página, también una integrada, una plantilla del proyecto
+(comando `copy_page_template`); una copia de la portada recibe los mismos elementos, así la
+portada propia de una empresa se diseña una vez y se inserta desde allí.
 
 ## Ingeniería orientada a dispositivos
 

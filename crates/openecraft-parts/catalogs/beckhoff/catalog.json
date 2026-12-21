@@ -1,0 +1,23 @@
+{
+  "catalog": {
+    "id": "beckhoff",
+    "name": "Beckhoff",
+    "manufacturer": "Beckhoff",
+    "version": "2026.2",
+    "licence": "Compiled by the OpenECraft contributors from public data of Beckhoff",
+    "description": "EtherCAT coupler and EtherCAT terminals (digital and analog I/O, system terminals). Curated from public data sheets; check against the manufacturer data before ordering.",
+    "links": [
+      {
+        "kind": "Downloads",
+        "url": "https://www.beckhoff.com/en-en/support/download-finder/",
+        "title": "Beckhoff download finder"
+      }
+    ]
+  },
+  "part_links": [
+    {
+      "kind": "ProductPage",
+      "url": "https://www.beckhoff.com/{type_number}"
+    }
+  ]
+}

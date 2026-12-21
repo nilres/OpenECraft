@@ -238,7 +238,7 @@ fn an_enclosure_accessory_without_fields_goes_onto_its_faces() {
 #[test]
 fn an_accessory_of_a_device_goes_onto_the_placed_device() {
     let mut prj = Project::default();
-    let db = PartsDb { parts: bundled::default_parts() };
+    let db = PartsDb::new(bundled::default_parts());
     crate::parts::add_to_device(&mut prj, &db, "-F1", "HAG.CCA216D", 1);
     crate::parts::add_to_device(&mut prj, &db, "-F2", "HAG.MBN106", 1);
     let mut e = new_enclosure(&mut prj, crate::panel::ENCLOSURE_PART, "+CAB1");
@@ -246,7 +246,7 @@ fn an_accessory_of_a_device_goes_onto_the_placed_device() {
         e.items.push(PanelItem { id, kind: ItemKind::Device, tag: tag.into(), part: part.into(), w: 36.0, h: 90.0, x: 100.0 * id as f32, ..Default::default() });
     }
     prj.layout.enclosures.push(e);
-    let contact = db.parts.iter().find(|p| p.number == "HAG.CZ001").unwrap().clone();
+    let contact = db.iter().find(|p| p.number == "HAG.CZ001").unwrap().clone();
     let found = places(&prj, 0, &contact);
     assert_eq!(found, [Place::Device(1, "-F1".into())]);
     assert_eq!(place_at(&prj.layout.enclosures[0], &found, Face::Plate, p(110.0, 40.0)), Some(&found[0]));

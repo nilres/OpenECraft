@@ -158,7 +158,6 @@ Name of the workspace	工作区名称
 Names of the workspaces, separated by commas (default: all)	工作区名称，用逗号分隔（默认：全部）
 New accounts wait for the approval of an administrator (true) or sign in at once (false)	新帐户等待管理员批准 (true) 或立即登录 (false)
 New file name (save as)	新文件名（另存为）
-New part number	新部件编号
 No grant of {} found	未找到 {} 的授权
 No importer named {} (importers: {})	没有名为 {} 的导入器（导入器：{}）
 No importer reads {} (importers: {})	没有可读取 {} 的导入器（导入器：{}）

@@ -94,7 +94,7 @@ impl App {
             // Devices: parts with function templates (the first function is placed).
             let mut devices: Vec<Entry> = Vec::new();
             let mut found = 0;
-            for p in self.session.prj.parts.iter().chain(self.parts_db.parts.iter()) {
+            for p in self.session.prj.parts.iter().chain(self.parts_db.summaries().iter()) {
                 if p.functions.is_empty() && !p.has_eplan_representations() {
                     continue;
                 }
@@ -439,7 +439,7 @@ impl App {
                         .filter_map(|data| serde::Deserialize::deserialize(data.as_ref()).ok())
                         .collect();
                     if !variants.is_empty() {
-                        if let Err(e) = insert_center_step(&mut self.session, Step::Install(variants)) {
+                        if let Err(e) = self.trial_step(Step::Install(variants)) {
                             self.notify_warning(ctx, e);
                             return;
                         }
@@ -457,7 +457,7 @@ impl App {
         if let Some((variant, m)) = window {
             // The device symbols too, and an older unedited definition is refreshed, as `install` does.
             if openecraft_core::symlib::ema::install_changes(&self.session.prj.symbols, std::slice::from_ref(&variant)) {
-                if let Err(e) = insert_center_step(&mut self.session, Step::Install(vec![variant])) {
+                if let Err(e) = self.trial_step(Step::Install(vec![variant])) {
                     self.notify_warning(ctx, e);
                     return;
                 }
@@ -471,7 +471,7 @@ impl App {
         // Only a definition to put in is a step; the project is not copied for a symbol it has.
         let choice = match openecraft_core::symlib::ema::part_symbol_ready(&self.session.prj, &p, key) {
             openecraft_core::symlib::ema::Ready::Symbol(choice) => choice,
-            openecraft_core::symlib::ema::Ready::NeedsInstall => match insert_center_step(&mut self.session, Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
+            openecraft_core::symlib::ema::Ready::NeedsInstall => match self.trial_step(Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
                 Ok(Done::Symbol(choice)) => choice,
                 Ok(_) => None,
                 Err(e) => {
@@ -487,6 +487,46 @@ impl App {
             self.editor.place_once = Some((String::new(), pins));
         }
         self.editor.place_part = Some(number.into());
+    }
+
+    /// [`insert_center_step`] for the symbols of a part put into the project to place the part: taken back again
+    /// when the placing ends without a change of the project ([`Self::end_symbol_trial`]), so that looking at parts
+    /// leaves no symbols behind. The steps of one placing are joined into one.
+    fn trial_step(&mut self, step: Step) -> Result<Done, String> {
+        let before = self.session.history.state();
+        let pending = self.symbol_trial.as_ref().is_some_and(|(_, at)| *at == before);
+        let mark = (!pending).then(|| self.session.history.batch_mark());
+        let done = insert_center_step(&mut self.session, step)?;
+        if self.session.history.state() != before {
+            if let Some(mark) = mark {
+                self.symbol_trial = Some((mark, self.session.history.state()));
+            } else {
+                self.session.history.join_last();
+                if let Some((_, at)) = self.symbol_trial.as_mut() {
+                    *at = self.session.history.state();
+                }
+            }
+        }
+        Ok(done)
+    }
+
+    /// Takes the symbols [`Self::trial_step`] put into the project back once the placing ended (another tool) with
+    /// the project as they left it: nothing was placed. Any change after them keeps them.
+    pub(super) fn end_symbol_trial(&mut self) {
+        let Some((_, at)) = &self.symbol_trial else { return };
+        if *at != self.session.history.state() {
+            self.symbol_trial = None;
+            return;
+        }
+        if matches!(self.editor.tool, Tool::Place(_) | Tool::Insert) {
+            return;
+        }
+        if let Some((mark, _)) = self.symbol_trial.take() {
+            if self.session.take_back(mark) {
+                // Their previews would show nothing now; selecting the part again puts them back.
+                self.insert_center.variant_part = None;
+            }
+        }
     }
 }
 

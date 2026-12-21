@@ -1,0 +1,122 @@
+{
+  "id": "cb845703506d101822300bffd3fef762",
+  "name": "Soft starter",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "softstarter",
+  "item": {
+    "name": "Soft starter",
+    "key": "softstarter",
+    "library": "",
+    "letter": "Q",
+    "class": "soft_starter",
+    "func": {
+      "Main": {
+        "mirror": false
+      }
+    },
+    "domain": "Electrical",
+    "default_label": "",
+    "auto_number": false,
+    "show_tag": true,
+    "show_pin_labels": true,
+    "prims": [
+      {
+        "Poly": {
+          "pts": [
+            {"x": -3, "y": 0},
+            {"x": 19, "y": 0},
+            {"x": 19, "y": 12},
+            {"x": -3, "y": 12}
+          ],
+          "closed": true,
+          "fill": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": 0, "y": 9},
+            {"x": 5, "y": 9},
+            {"x": 13, "y": 3},
+            {"x": 16, "y": 3}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 0, "y": 12},
+          "b": {"x": 0, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": -4},
+          "b": {"x": 8, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 8, "y": 12},
+          "b": {"x": 8, "y": 16},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": -4},
+          "b": {"x": 16, "y": 0},
+          "dashed": false
+        }
+      },
+      {
+        "Line": {
+          "a": {"x": 16, "y": 12},
+          "b": {"x": 16, "y": 16},
+          "dashed": false
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": "1L1"
+      },
+      {
+        "pos": {"x": 8, "y": -4},
+        "label": "3L2"
+      },
+      {
+        "pos": {"x": 16, "y": -4},
+        "label": "5L3"
+      },
+      {
+        "pos": {"x": 0, "y": 16},
+        "label": "2T1"
+      },
+      {
+        "pos": {"x": 8, "y": 16},
+        "label": "4T2"
+      },
+      {
+        "pos": {"x": 16, "y": 16},
+        "label": "6T3"
+      }
+    ],
+    "bridges": [],
+    "category": "loads",
+    "function_kind": "SoftStarter"
+  }
+}

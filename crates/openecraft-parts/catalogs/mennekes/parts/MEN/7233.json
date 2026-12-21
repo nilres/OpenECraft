@@ -1,0 +1,48 @@
+{
+  "id": "ae9a43035799d05aac021a97614fbd95",
+  "name": "MEN.7233",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MEN.7233",
+  "item": {
+    "number": "MEN.7233",
+    "type_number": "7233",
+    "order_number": "7233",
+    "manufacturer": "Mennekes",
+    "supplier": "",
+    "description": "CEE wall socket 32 A 5-pole 400 V 6 h, IP44, switched, with circuit breaker K and residual current device 30 mA, lockable",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Socket outlet",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "32 A",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nProtection: IP44\nPoles: 5\nClock position: 6 h\nConnection: screw terminals\nProtection devices: circuit breaker K, RCD 30 mA",
+    "certificates": "",
+    "datasheet": "",
+    "width": 134,
+    "height": 411,
+    "depth": 168,
+    "weight": 2.812,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "SocketOutlet",
+        "pins": "L1 L2 L3 N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

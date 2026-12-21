@@ -38,6 +38,22 @@ impl Workspace for Tools<'_> {
         self.0.run_batch(plugins, batch, openecraft_core::engine::Origin::Mcp)
     }
 
+    fn run_code(&mut self, plugins: &Plugins, code: &str, dry_run: bool, offer: &openecraft_assistant::host::Offer, read_only: bool) -> Result<Value, String> {
+        let tools = openecraft_assistant::host::project_tools(plugins);
+        let mut no_files = |_: &Project, name: &str, args: &mut Map<String, Value>| -> Result<(), String> {
+            if openecraft_assistant::host::names_file(name, args) {
+                return Err(openecraft_api::coded(
+                    openecraft_api::ErrorKind::Refused,
+                    format!("{name} reads and writes no files here"),
+                ));
+            }
+            Ok(())
+        };
+        self.0.with_dynamic_batch(openecraft_core::engine::Origin::Mcp, openecraft_api::output::RUN_CODE.name, |batch| {
+            openecraft_assistant::codemode::run_in_batch(code, dry_run, plugins, &tools, offer, batch, read_only, &mut no_files, &|| false)
+        })
+    }
+
     fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
         let mut value = Value::Null;
         super::edit_copy_as(self.0, openecraft_core::engine::Origin::Mcp, name, |prj| {
@@ -853,7 +869,7 @@ impl App {
             openecraft_ui::ui_kit::card(ui, |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.radio_value(&mut self.assistant.settings.current, p.id.clone(), "");
-                    ui.add(egui::TextEdit::singleline(&mut p.name).desired_width(200.0));
+                    ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.name, 200.0));
                     ui.weak(tr(p.kind.title()));
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
@@ -878,7 +894,7 @@ impl App {
                                 ui.selectable_value(&mut p.model, m.clone(), m);
                             }
                         });
-                        ui.add(egui::TextEdit::singleline(&mut p.model).desired_width(150.0));
+                        ui.add(openecraft_ui::ui_kit::text_field(ui, &mut p.model, 150.0));
                         let loading = self.assistant.models_loading.contains(&p.id);
                         if ui.add_enabled(!loading, egui::Button::new(tr("Load models"))).clicked() {
                             load = Some(p.id.clone());

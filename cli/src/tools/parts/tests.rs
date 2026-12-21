@@ -361,7 +361,8 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     run(&mut s, "new_project", json!({})).unwrap();
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap_err().contains("no grid operator profiles"));
     assert!(run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap_err().contains("no grid operator profiles"));
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
     assert!(srv.libraries.borrow()["grid_operators"].contains("de-local"));
@@ -369,6 +370,7 @@ fn grid_operator_profiles_are_shared_on_the_parts_server() {
     let got = run(&mut s, "parts_company_forms", json!({ "library": "grid_operators" })).unwrap();
     assert_eq!(got["imported"], json!(["de-local"]));
     assert_eq!(s.project().unwrap().grid.profiles[0].name, "Local grid");
+    assert_eq!(s.project().unwrap().grid.profiles[0].checks[0].message, "APZ");
 }
 
 #[test]
@@ -691,7 +693,8 @@ fn project_changes_of_the_parts_tools_are_one_named_step() {
     refused(&mut s, "parts_company_forms", json!({ "library": "grid_operators" }));
     run(&mut s, "set_title_block", json!({ "name": "Company", "based_on": "Compact" })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "publish": true })).unwrap();
-    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    let check = json!({ "scope": "Enclosure", "require": { "field": "apz", "op": "Equals", "value": "yes" }, "message": "APZ" });
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false }, "checks": [check] }]);
     run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
     run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
 
@@ -854,4 +857,42 @@ fn a_part_merged_into_a_shipped_catalog_the_server_lacks_is_imported_without_it(
     };
     assert_eq!(catalog_of(false), "");
     assert_eq!(catalog_of(true), shipped.catalog);
+}
+
+#[test]
+fn check_parts_of_a_folder_and_a_catalog_file() {
+    use openecraft_core::store::parts_folder;
+    let mut s = new_session();
+    let dir = temp_dir("check-parts");
+    let good = Part { description: "Contactor".into(), manufacturer: "ACME".into(), licence: "Datasheet of ACME".into(), ..part("ACME.K1", "Contactors") };
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, std::slice::from_ref(&good)).unwrap();
+    let path = dir.to_string_lossy().to_string();
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": path })).unwrap(), json!({ "errors": 0, "warnings": 0, "findings": [] }));
+    // A warning alone passes; an error fails with the findings as JSON on the last line.
+    let warned = Part { number: "ACME.K2".into(), voltage: "24 V".into(), current: "50 A".into(), power: "40 W".into(), ..good.clone() };
+    let refused = Part { number: "acme.k1".into(), ..good.clone() };
+    let catalog = dir.join("catalog.json");
+    std::fs::write(&catalog, json!({ "catalog": { "id": "acme" }, "parts": [good, warned] }).to_string()).unwrap();
+    let file = catalog.to_string_lossy().to_string();
+    let found = run(&mut s, "check_parts", json!({ "path": file })).unwrap();
+    assert_eq!((found["errors"].clone(), found["findings"][0]["check"].clone()), (json!(0), json!("current_power")));
+    parts_folder::write(&openecraft_core::fsys::Native, &dir, &[refused]).unwrap();
+    let err = run(&mut s, "check_parts", json!({ "path": path })).unwrap_err();
+    let last: Value = serde_json::from_str(err.lines().last().unwrap()).unwrap();
+    assert_eq!((last["errors"].clone(), last["findings"][0]["check"].clone()), (json!(1), json!("number_case")));
+    // One check alone.
+    assert_eq!(run(&mut s, "check_parts", json!({ "path": path, "check": "part" })).unwrap()["findings"], json!([]));
+    // A folder without parts/ (one level too deep) and a check that does not exist fail instead
+    // of passing with nothing checked.
+    let deep = dir.join("parts").to_string_lossy().to_string();
+    assert!(run(&mut s, "check_parts", json!({ "path": deep })).unwrap_err().contains("parts/"));
+    assert!(run(&mut s, "check_parts", json!({ "path": path, "check": "duplicates" })).unwrap_err().contains("number_case"));
+}
+
+/// The findings of the gate are English in `openecraft-parts` and translated where they are shown.
+#[test]
+fn the_texts_of_the_quality_gate_are_translated() {
+    for &text in openecraft_parts::quality::TEXTS {
+        assert_ne!(openecraft_i18n::translate(text, openecraft_i18n::Lang::De), text, "catalog/cli/required.tsv lacks {text:?}");
+    }
 }

@@ -659,5 +659,11 @@ fn a_change_needs_the_right_of_what_it_changes() {
     assert_eq!(crate::error_kind::kind_of(&e), crate::error_kind::ErrorKind::Refused);
     assert!(pages.refused(&before, &info).is_some(), "the project data needs edit_project");
     assert!(only(&[]).refused(&before, &before).is_none(), "no change needs no right");
+    let mut reviewed = before.clone();
+    let page = reviewed.pages[0].id;
+    crate::review::add_comment(&mut reviewed, page, crate::geom::p(1.0, 1.0), "me", "", "check fuse");
+    assert!(only(&[ProjectRight::View]).refused(&before, &reviewed).is_some(), "a comment needs the right to review");
+    assert!(only(&[ProjectRight::Review]).refused(&before, &reviewed).is_none());
+    assert!(pages.refused(&before, &reviewed).is_none(), "who edits may review");
     assert_eq!(crate::error_kind::kind_of(&refusal(FunctionRight::Export.title())), crate::error_kind::ErrorKind::Refused);
 }

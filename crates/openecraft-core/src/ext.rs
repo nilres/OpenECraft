@@ -18,6 +18,7 @@ use crate::table::Table;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::any::Any;
+use std::collections::BTreeMap;
 use std::sync::Arc;
 
 pub type CommandFn = dyn Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync;
@@ -50,6 +51,9 @@ pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Syn
 pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
+/// Translates lines of the project texts from the source language into a target language ([`Translator`]):
+/// one answer per line, `None` for a line it cannot translate.
+pub type TranslateFn = dyn Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync;
 
 /// What an importer read: a project of its own.
 #[derive(Clone, Debug, PartialEq)]
@@ -180,6 +184,12 @@ pub struct Check {
     /// those pages. Without it a scoped run runs the check whole and keeps the issues in
     /// the scope ([`CheckRun`]).
     pub pages: Option<Arc<PageCheckFn>>,
+    /// What its messages mean and how to fix them (roadmap 6.10), shown beside each message.
+    pub explanation: Option<Text>,
+    /// The trade of the check (F15.2): `electrical`, `fluid`, `installation`, `process`, …; empty: every trade. A
+    /// check scheme that keeps other trades only ([`CheckScheme::trades`](crate::model::checks::CheckScheme::trades))
+    /// does not run it.
+    pub trade: String,
 }
 
 /// What a check run covers (roadmap F15.3): the whole project, pages, or objects on
@@ -315,6 +325,8 @@ impl Check {
             run: Arc::new(move |prj, _| Ok(whole_run(&whole_read(prj)))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: Vec::new(), slice: Some(Arc::new(move |prj| Slice::new(read(prj)))), run: Arc::new(move |rd| Ok(run(rd.slice::<V>()))) }),
         }
     }
@@ -329,6 +341,8 @@ impl Check {
             run: Arc::new(move |prj, an| whole(&Reader::plain(prj, an))),
             scope: Scope::Global,
             pages: None,
+            explanation: None,
+            trade: String::new(),
             reads: Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run }),
         }
     }
@@ -340,6 +354,23 @@ impl Check {
             d.slice = Some(Arc::new(move |prj| Slice::new(read(prj))));
         }
         self
+    }
+
+    /// Gives the check the explanation of its messages ([`Check::explanation`]).
+    pub fn explained(mut self, text: impl Into<Text>) -> Check {
+        self.explanation = Some(text.into());
+        self
+    }
+
+    /// Gives the check its trade ([`Check::trade`]).
+    pub fn of_trade(mut self, trade: &str) -> Check {
+        self.trade = trade.into();
+        self
+    }
+
+    /// The check runs on `prj`: switched on in its check scheme, and of a trade the scheme keeps.
+    pub fn runs(&self, prj: &Project) -> bool {
+        prj.check_settings.is_enabled(&self.name) && prj.check_settings.keeps_trade(&self.trade)
     }
 
     /// Marks the check as local.
@@ -523,6 +554,37 @@ pub struct ProjectEvent {
     pub everything: bool,
     /// The steps that made the change, oldest first, as far as the log still holds them.
     pub steps: Vec<EventStep>,
+    /// The ids of the objects by kind of change (`created`, `changed`, `moved`, `deleted`) and kind of object
+    /// ([`crate::changes::OBJECT_KINDS`]). Not all when `everything` is set.
+    pub objects: BTreeMap<&'static str, BTreeMap<&'static str, Vec<u64>>>,
+}
+
+/// What an event handler is told of ([`ProjectEvent::only`]); empty for every change.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Subscription {
+    /// `pages`, `layout` or the name of a field of the project.
+    pub areas: Vec<String>,
+    /// Kinds of change of objects: `created`, `changed`, `moved`, `deleted`.
+    pub kinds: Vec<String>,
+    /// Kinds of objects ([`crate::changes::OBJECT_KINDS`]).
+    pub objects: Vec<String>,
+}
+
+impl Subscription {
+    /// The changes of `areas`.
+    pub fn areas(areas: &[&str]) -> Subscription {
+        Subscription { areas: areas.iter().map(|a| a.to_string()).collect(), ..Default::default() }
+    }
+
+    /// The changes of the objects of the kinds `objects` (all when empty) by the kinds of change `kinds` (all when empty).
+    pub fn objects(kinds: &[&str], objects: &[&str]) -> Subscription {
+        let names = |l: &[&str]| l.iter().map(|a| a.to_string()).collect();
+        Subscription { kinds: names(kinds), objects: names(objects), ..Default::default() }
+    }
+
+    fn of_objects(&self) -> bool {
+        !self.kinds.is_empty() || !self.objects.is_empty()
+    }
 }
 
 /// A step of the log behind an event: a transaction done, undone or redone.
@@ -535,14 +597,15 @@ pub struct EventStep {
 }
 
 impl ProjectEvent {
-    /// The part of the event that `areas` subscribe to ([`EventHandler::areas`]): `pages` takes the page ids and the
-    /// list of pages, `layout` the enclosure ids and the layout, any other name that area. No areas take it all.
-    /// `None` when nothing of it is left; an event of `everything` is left whole.
-    pub fn only(&self, areas: &[String]) -> Option<ProjectEvent> {
-        if areas.is_empty() || self.everything {
+    /// The part of the event that `of` subscribes to ([`EventHandler::of`]): of the areas, `pages` takes the page ids
+    /// and the list of pages, `layout` the enclosure ids and the layout, any other name that area; `kinds` and
+    /// `objects` take the ids of those objects. Without `kinds` and `objects` the objects stay whole; an empty
+    /// subscription takes it all. `None` when nothing of it is left; an event of `everything` is left whole.
+    pub fn only(&self, of: &Subscription) -> Option<ProjectEvent> {
+        if self.everything || (of.areas.is_empty() && !of.of_objects()) {
             return Some(self.clone());
         }
-        let has = |a: &str| areas.iter().any(|x| x == a);
+        let has = |a: &str| of.areas.iter().any(|x| x == a);
         let mut e = ProjectEvent { revision: self.revision, steps: self.steps.clone(), ..Default::default() };
         if has("pages") {
             e.pages = self.pages.clone();
@@ -551,7 +614,19 @@ impl ProjectEvent {
             e.enclosures = self.enclosures.clone();
         }
         e.areas = self.areas.iter().filter(|a| has(a)).cloned().collect();
-        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty()).then_some(e)
+        let wanted = |l: &[String], name: &str| l.is_empty() || l.iter().any(|x| x == name);
+        e.objects = match of.of_objects() {
+            false => self.objects.clone(),
+            true => self
+                .objects
+                .iter()
+                .filter(|(change, _)| wanted(&of.kinds, change))
+                .map(|(change, by_kind)| (*change, by_kind.iter().filter(|(kind, _)| wanted(&of.objects, kind)).map(|(k, ids)| (*k, ids.clone())).collect::<BTreeMap<_, _>>()))
+                .filter(|(_, by_kind)| !by_kind.is_empty())
+                .collect(),
+        };
+        let objects = of.of_objects() && !e.objects.is_empty();
+        (!e.pages.is_empty() || !e.enclosures.is_empty() || !e.areas.is_empty() || objects).then_some(e)
     }
 }
 
@@ -561,8 +636,8 @@ pub type EventFn = dyn Fn(&Project, &ProjectEvent) -> Result<(), String> + Send 
 #[derive(Clone)]
 pub struct EventHandler {
     pub name: String,
-    /// What it subscribes to ([`ProjectEvent::only`]); empty for every change.
-    pub areas: Vec<String>,
+    /// What it subscribes to ([`ProjectEvent::only`]).
+    pub of: Subscription,
     pub run: Arc<EventFn>,
 }
 
@@ -575,6 +650,29 @@ pub struct PluginPane {
     /// What the pane shows, in the list of panes.
     pub help: Text,
     pub run: Arc<PaneFn>,
+}
+
+/// A machine translation of the project texts (roadmap 4.13): the lines without a translation go to it only on an
+/// explicit command (`machine_translate`, the Languages pane), and what it answers is filled as machine-made
+/// (`crate::translation::fill`). A service it calls keeps its address and key in the settings of its plugin.
+#[derive(Clone)]
+pub struct Translator {
+    pub name: String,
+    pub title: Text,
+    /// What it translates with, in the lists of translators.
+    pub help: Text,
+    pub run: Arc<TranslateFn>,
+}
+
+impl Translator {
+    /// The translations of `lines` from `source` into `target` by line; lines without one are left out.
+    pub fn translate(&self, lines: &[String], source: &str, target: &str) -> Result<BTreeMap<String, String>, String> {
+        let answers = (self.run)(lines, source, target)?;
+        if answers.len() != lines.len() {
+            return Err(openecraft_i18n::tr_fmt!("The translator {} gave {} answers for {} lines", self.name, answers.len(), lines.len()));
+        }
+        Ok(lines.iter().zip(answers).filter_map(|(l, t)| Some((l.clone(), t.filter(|t| !t.trim().is_empty())?))).collect())
+    }
 }
 
 /// A button of a plugin in the ribbon (Plugins tab): it starts a command of the same plugin.
@@ -618,6 +716,8 @@ pub struct Registry {
     /// (`place_symbol`) or when the editor adds them (Add plugin symbols), so that it draws them without the plugin.
     pub symbols: Vec<crate::model::symlib::UserSymbol>,
     pub events: Vec<EventHandler>,
+    /// Machine translations of the project texts.
+    pub translators: Vec<Translator>,
 }
 
 impl Registry {
@@ -672,7 +772,15 @@ impl Registry {
     }
 
     pub fn check(&mut self, name: impl Into<String>, title: impl Into<Text>, run: impl Fn(&Project, &Analysis) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
-        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None });
+        self.checks.push(Check { name: name.into(), title: title.into(), run: Arc::new(run), scope: Scope::Global, reads: Reads::Everything, pages: None, explanation: None, trade: String::new() });
+        self
+    }
+
+    /// Gives the check added last the explanation of its messages ([`Check::explanation`]).
+    pub fn explain(&mut self, text: impl Into<Text>) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.explanation = Some(text.into());
+        }
         self
     }
 
@@ -682,6 +790,14 @@ impl Registry {
     pub fn check_reads(&mut self, areas: &[Area], reads: impl Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync + 'static) -> &mut Self {
         if let Some(c) = self.checks.last_mut() {
             c.reads = Reads::Declared(Declared { areas: areas.to_vec(), slice: None, run: Arc::new(reads) });
+        }
+        self
+    }
+
+    /// Gives the check added last its trade ([`Check::trade`]; every trade when not said).
+    pub fn check_trade(&mut self, trade: &str) -> &mut Self {
+        if let Some(c) = self.checks.last_mut() {
+            c.trade = trade.into();
         }
         self
     }
@@ -847,13 +963,13 @@ impl Registry {
 
     /// A handler called after the project changed ([`ProjectEvent`]); an error it gives is shown, the change stays.
     pub fn on_change(&mut self, name: impl Into<String>, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.on_change_of(name, &[], run)
+        self.on_change_of(name, Subscription::default(), run)
     }
 
-    /// [`Registry::on_change`] for the changes of `areas` only ([`ProjectEvent::only`]): the handler is called with
+    /// [`Registry::on_change`] for the changes `of` only ([`ProjectEvent::only`]): the handler is called with
     /// that part of an event, and not at all for an event without it.
-    pub fn on_change_of(&mut self, name: impl Into<String>, areas: &[&str], run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
-        self.events.push(EventHandler { name: name.into(), areas: areas.iter().map(|a| a.to_string()).collect(), run: Arc::new(run) });
+    pub fn on_change_of(&mut self, name: impl Into<String>, of: Subscription, run: impl Fn(&Project, &ProjectEvent) -> Result<(), String> + Send + Sync + 'static) -> &mut Self {
+        self.events.push(EventHandler { name: name.into(), of, run: Arc::new(run) });
         self
     }
 
@@ -889,6 +1005,18 @@ impl Registry {
         self
     }
 
+    /// A machine translation of the project texts ([`Translator`]).
+    pub fn translator(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        help: impl Into<Text>,
+        run: impl Fn(&[String], &str, &str) -> Result<Vec<Option<String>>, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        self.translators.push(Translator { name: name.into(), title: title.into(), help: help.into(), run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
@@ -903,7 +1031,8 @@ impl Registry {
         let v = self.panes.iter().map(|x| ("pane", x.name.as_str()));
         let h = self.events.iter().map(|x| ("event", x.name.as_str()));
         let s = self.report_steps.iter().map(|x| ("report_step", x.name.as_str()));
-        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s)
+        let t = self.translators.iter().map(|x| ("translator", x.name.as_str()));
+        c.chain(k).chain(r).chain(e).chain(i).chain(l).chain(w).chain(p).chain(m).chain(v).chain(h).chain(s).chain(t)
     }
 }
 

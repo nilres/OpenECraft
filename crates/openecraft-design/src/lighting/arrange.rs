@@ -62,7 +62,8 @@ pub struct Field {
 pub fn parts(prj: &Project) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = Vec::new();
     let known = prj.parts.iter().chain(crate::parts::catalog()).chain(installation::bundled_parts());
-    for p in known.filter(|p| installation::kind_of(p) == Some(Kind::Light) && installation::on_ceiling(p) && super::light_of(p).0.is_some()) {
+    // A variant is chosen by what it takes from its bases too (roadmap 2.22).
+    for p in known.map(|p| installation::resolved(prj, p)).filter(|p| installation::kind_of(p) == Some(Kind::Light) && installation::on_ceiling(p) && super::light_of(p).0.is_some()) {
         if !out.iter().any(|o| o.0 == p.number) {
             out.push((p.number.clone(), p.description.clone()));
         }
@@ -112,7 +113,7 @@ fn candidates(e: &Enclosure) -> Vec<Candidate> {
 /// of its own to try in, so that it is what placing it in the project makes of it.
 fn template(prj: &Project, ri: usize, part: &str) -> Result<Light, String> {
     let e = &prj.layout.enclosures[ri];
-    let pd = installation::find_part(prj, part).ok_or_else(|| tr_fmt!("Unknown part: {}", part))?;
+    let pd = &*installation::find_part(prj, part).ok_or_else(|| tr_fmt!("Unknown part: {}", part))?;
     if installation::kind_of(pd) != Some(Kind::Light) || !installation::on_ceiling(pd) {
         return Err(tr_fmt!("{} is no luminaire for the ceiling", part));
     }

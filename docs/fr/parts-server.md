@@ -26,7 +26,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 
 - Fichier de configuration (`--config <file>` ou `OPENECRAFT_PARTS_SERVER_CONFIG`) : un
   fichier TOML avec les réglages des options de la ligne de commande sous leurs noms
-  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`,
+  (`bind`, `storage`, `data`, `token`, `admin_user`, `install_catalogs`, `access`, `parts`,
   `registration`, `dashboard`, `history_keep`, `history_max_age_days` ; voir
   [`parts-server/parts-server.example.toml`](../../parts-server/parts-server.example.toml)).
   Les options de la ligne de commande ou de l'environnement l'emportent ; les chemins
@@ -39,8 +39,38 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   JSON. Les nouvelles bases de données sont remplies avec le catalogue d'exemple et les
   catalogues de fabricants fournis ; `--migrate-from` copie une base de données existante
   dans une nouvelle.
-- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>.json` (un `catalog` et ses
-  `parts`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
+- Dossiers d'articles (`--parts <dossier>`, par défaut `<data>.parts` à côté de la base) :
+  les articles et les catalogues sont gardés comme partout ailleurs, un dossier
+  d'articles par catalogue (`<dossier>/abb/`, `<dossier>/_/` pour les articles sans
+  catalogue) avec son `catalog.json` et un fichier JSON par article sous `parts/`, son
+  image et son modèle 3D à côté, ses fichiers joints dans `files/<préfixe>/<reste>/` (la
+  base les garde aussi et les sert par leur identifiant : un fichier modifié ou supprimé
+  dans le dossier ne perd rien ; un fichier qu'un autre programme y dépose est joint quand
+  son fichier d'article est relu). Le serveur ne fait que les indexer : la recherche, les
+  listes et le tableau de bord répondent depuis un index dans
+  `.cache/parts-server-index.json` de chaque dossier, reconstruit à partir des fichiers
+  d'articles s'il est supprimé. La base garde les utilisateurs, l'historique, les
+  fichiers joints, les favoris, les bibliothèques et les propositions. Un fichier
+  d'article modifié hors du serveur (une édition, un `git pull`) est relu au démarrage
+  suivant et reçoit une entrée d'historique sans utilisateur ; un fichier d'article
+  supprimé pendant l'arrêt du serveur reçoit une entrée *Supprimé* (tant que l'index de son
+  dossier est conservé), et un modèle 3D posé à côté d'un fichier d'article inchangé est
+  compté dans le tableau de bord. Au premier démarrage de
+  cette version, les articles d'une base existante sont copiés dans les dossiers, chaque
+  article relu et comparé ; la base garde ses articles, et une copie qui échoue laisse le
+  serveur sur la base (le journal en donne la raison).
+- Catalogues en archives ZIP : `GET /catalogs/{id}/parts.zip` donne un catalogue sous
+  forme d'archive ZIP de son dossier d'articles (`catalog.json`, les fichiers d'articles,
+  leurs images et modèles 3D, les fichiers joints sous `files/`),
+  `POST /catalogs/{id}/parts.zip` importe une telle archive (aussi une dont le dossier est
+  un niveau plus bas, comme un gestionnaire de fichiers la crée) dans le catalogue, créé à
+  partir de son `catalog.json` s'il manque. Le contrôle qualité (les contrôles de
+  `check_parts`, un article sans licence prenant celle de `catalog.json`) s'applique à
+  l'archive : un article en erreur et un fichier qui n'appartient à aucun article sont
+  listés dans la réponse (`failed`) et les autres articles sont importés. Un nom qui sort
+  du dossier est refusé.
+- Catalogues fournis : `crates/openecraft-parts/catalogs/<id>/` (un dossier d'articles : `catalog.json`
+  et un fichier par article sous `parts/`, listés dans `openecraft_parts::bundled`, que les projets d'exemple utilisent aussi)
   sont des jeux de départ choisis avec soin d'articles réels de
   fabricants : `abb` (disjoncteurs, interrupteurs différentiels, contacteurs, disjoncteurs
   moteurs manuels), `beckhoff` (coupleur et bornes EtherCAT), `cosmo` (collecteurs de
@@ -184,6 +214,11 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   caractères, les autres champs au plus 256 (description, note, caractéristiques
   techniques, homologations et fiche technique 20000), le catalogue qu'un article nomme
   doit exister, et un import refuse un fichier qui contient deux fois un numéro d'article.
+  Les contrôles de fichiers du contrôle qualité s'appliquent à chaque import : un article
+  dont l'image n'est pas en base64 ou dont le fichier porterait le nom d'un modèle 3D est
+  laissé de côté et listé dans la réponse (`failed`), les autres sont importés. Un article
+  proposé est contrôlé de nouveau à son approbation, avec la licence de son catalogue s'il
+  n'en nomme pas, et avec les contrôles de fichiers.
 - Chaque modification est une nouvelle révision ; chaque article garde sa révision, l'heure
   de la modification et les 20 dernières versions (historique ; `--history-keep <n>` ou
   `OPENECRAFT_HISTORY_KEEP`, et `--history-max-age-days <jours>` ou
@@ -215,7 +250,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   courant, puissance et les lignes `Name: value` des caractéristiques techniques), triée et
   paginée, avec des facettes qui comptent les articles correspondants par valeur (au plus
   150 valeurs par facette, les plus fréquentes). Les caractéristiques techniques proposent aussi *Series* (la
-  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`, si l'article n'a pas sa propre ligne *Series*) ainsi que
+  série du produit d'après le numéro de type, `CL09D400MWJ` → `CL09`, si l'article n'a pas sa propre ligne *Series*) ainsi que
   *3D model*, *2D view*, *Datasheet* et *EPLAN macro* (`yes` pour les articles qui en
   ont un) ; les valeurs sans contenu (`-`, `?`, chemins de fichiers) sont omises.
 - Page web : `http://<server>:8090/` – tableau de bord, recherche avec facettes, détails
@@ -289,6 +324,7 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   l'adresse : `q`, groupes, fabricant, catalogue, cycle de vie, tri), `GET /export.json` (la
   même chose comme liste d'articles JSON que `/import` lit), `GET /backup`, `POST /compact`,
   `GET|PUT|DELETE /catalogs/{id}`,
+  `GET|POST /catalogs/{id}/parts.zip` (un catalogue en archive ZIP de son dossier d'articles),
   `GET /bundled`, `POST /bundled/{id}` (installer un catalogue fourni), `POST /login`,
   `POST /register`, `GET|PUT /registration`, `POST /users/{name}/approval`,
   `POST /logout`, `GET|PUT /favorites`, `GET /users` (avec leurs sessions ouvertes et leur
@@ -501,6 +537,8 @@ demande avant d'abandonner des modifications non enregistrées et avant de suppr
 article. *Fichiers et historique* au-dessus de l'éditeur d'articles téléverse et retire les
 fichiers d'un article et montre ses modifications ; *Catalogues* gère les catalogues de
 fabricants (avec leurs logos : *Choisir un logo…*, *Supprimer le logo*, pour un catalogue
-sans modifications non enregistrées) et *Utilisateurs* (administrateurs) les comptes et les
+sans modifications non enregistrées ; *Exporter en ZIP…* enregistre un catalogue en archive
+ZIP de son dossier d'articles, *Importer un ZIP…* en importe une et liste les articles qui
+ont échoué) et *Utilisateurs* (administrateurs) les comptes et les
 rôles. *Logos* à côté du menu des langues affiche ou masque les logos dans la liste des
 catalogues (mémorisé).

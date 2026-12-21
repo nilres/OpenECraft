@@ -40,6 +40,7 @@ Area	Zonă
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
+Author	Autor
 Automatic	Automat
 Automation	Automatizare
 Aux	Aux
@@ -176,7 +177,7 @@ Description (page macros: default the page description)	Descriere (macro-uri de 
 Designation	Denumire
 Device	Dispozitiv
 Device (PV generator) the modules belong to; its parts then count them in the bill of materials	Dispozitivul (generator fotovoltaic) căruia îi aparțin modulele; piesele lui le numără atunci în lista de materiale
-Device connection box three-phase	Doză de conectare a aparatului trifazată
+Device box	Casetă de dispozitiv
 Device connection point	Punct de conexiune al dispozitivului
 Device description	Descriere de dispozitiv
 Device tag	Identificator de dispozitiv
@@ -241,7 +242,9 @@ Files	Fișiere
 Fill level	Grad de umplere
 Filter	Filtru
 Filter circuits…	Filtrează circuitele…
+Filter connections…	Filtrare conexiuni…
 Filter devices…	Filtrare dispozitive…
+Filter projects…	Filtrare proiecte…
 First fault current Id (A)	Curentul primului defect Id (A)
 Fit	Încadrare
 Fits	Compatibil cu
@@ -317,6 +320,7 @@ Integration	Integrare
 Internal (bottom)	Intern (jos)
 Internal separation	Separare internă
 Interruption point	Punct de întrerupere
+Invalid segment name: {}	Nume de segment nevalid: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nu este afiliat, aprobat sau sponsorizat de proprietarii acestor denumiri.
 Italic	Cursiv
 Item ids (default: the whole page as a page macro)	ID-uri elemente (implicit: întreaga pagină ca macro de pagină)
@@ -324,8 +328,6 @@ Its MPP tracker (input), from 1	Urmăritorul său MPP (intrare), de la 1
 Job	Comandă de lucru
 Join the Discord server	Alătură-te serverului Discord
 Jumper	Punte
-Junction box with terminals	Doză de derivație cu cleme
-Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Key	Cheie
 Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
@@ -371,6 +373,7 @@ Location (+)	Loc de montare (+)
 Locked	Blocat
 Locked by {}	Blocat de {}
 Logo	Siglă
+Loop	Buclă
 Loop impedance Zs (Ω)	Impedanța buclei Zs (Ω)
 Luminaires	Corpuri de iluminat
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Corpurile de iluminat fără distribuție luminoasă și fără flux luminos rămân stinse: {}
@@ -427,6 +430,7 @@ Never	Niciodată
 New group	Grup nou
 New installation	Instalație nouă
 New name	Nume nou
+New part number	Număr de articol nou
 Next	Următorul
 Next inspection	Următoarea inspecție
 Next page	Pagina următoare
@@ -436,6 +440,8 @@ No cable {}	Niciun cablu {}
 No circuit {}	Niciun circuit {}
 No circuits found	Nu s-au găsit circuite
 No connection point {}	Niciun punct de conectare {}
+No connection {}	Nicio conexiune {}
+No core {} on cable {}	Niciun fir {} pe cablul {}
 No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
 No escape route {}	Nicio cale de evacuare {}
@@ -458,6 +464,7 @@ No parts found	Nu s-au găsit articole
 No planned device {}	Nu există dispozitivul planificat {}
 No plug {}	Niciun conector {}
 No project is open: use open_project or new_project first	Niciun proiect deschis: folosiți mai întâi open_project sau new_project
+No projects found	Nu s-au găsit proiecte
 No protection {}	Nicio protecție {}
 No protective measure of its own	Fără măsură de protecție proprie
 No report block named {}	Niciun bloc de raport cu numele {}
@@ -611,6 +618,7 @@ Press	Presă
 Previous page	Pagina anterioară
 Price	Preț
 Price unit	Unitate de preț
+Printing failed: {}	Tipărirea nu a reușit: {}
 Privacy	Confidențialitate
 Problem	Problemă
 Problems	Probleme
@@ -691,6 +699,7 @@ Required	Necesar
 Required illuminance	Iluminare necesară
 Required uniformity	Uniformitate necesară
 Reserve	Rezervă
+Reset filter	Resetare filtru
 Resistor	Rezistor
 Resolution	Rezoluție
 Responsible for the content	Responsabil pentru conținut
@@ -730,6 +739,7 @@ Search parts	Căutare articole
 Searching…	Se caută…
 Section	Secțiune
 Segment	Segment
+Segment {} already exists	Segmentul {} există deja
 Select	Selectare
 Select a part in the tree or create a new one.	Selectați un articol din arbore sau creați unul nou.
 Selection list	Listă de selecție
@@ -795,6 +805,7 @@ Supply system	Rețea de alimentare
 Swing frame	Cadru rabatabil
 Symbol	Simbol
 Symbol key	Cheie simbol
+Symbol: {}	Simbol: {}
 Symbolic address	Adresă simbolică
 Symbols	Simboluri
 System	Sistem
@@ -978,6 +989,7 @@ yes	da
 {} mm	{} mm
 {} must not be negative	{} nu trebuie să fie negativ
 {} parts	{} articole
+{} projects	{} proiecte
 {} symbols	Simboluri: {}
 {} users	{} utilizatori
 {} wires	{} conductoare

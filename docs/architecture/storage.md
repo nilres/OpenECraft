@@ -116,7 +116,8 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
   (`plot_style_table`), the dictionary (`dictionary`), the labeling schemes (`labeling_scheme`), the page types
   (`page_type`), the report definitions (`report_definition`), the check schemes (`check_scheme`), the view
-  definitions (`view_definition`) and the revision styles (`revision_style`)
+  definitions (`view_definition`), the revision styles (`revision_style`), the import schemes (`import_scheme`) and
+  the export profiles (`export_profile`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -248,11 +249,30 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   name ends its own) becomes the project of its revision, one saved by hand a checkpoint placed by its date, its
   name made unique. The first save writes no baseline. Older builds refuse a folder of layout 19 by its layout and
   an archive of it by the archive version 14.
+- Interchange items (folder layout 20, plan 3.22 follow-ups PR 2): the import schemes and export profiles
+  (`Integration::import_schemes`, `export_profiles`) are the kinds `import_scheme` and `export_profile`, keyed by their
+  name, taken out of the integration of the index (`integration/import_schemes`, `integration/export_profiles`), in
+  `library/general/<kind>/` as every kind (not `schemes/import` and `schemes/export` as the section on interchange
+  first placed them). A library sync takes them from the master library of the company, and `import_into` and
+  `export` find one of the master library the project lacks (`builtin::integration::import_scheme`,
+  `export_profile`, reading `store::library_sync::company_items`); the project's own of the same name wins. Only the command line reads the master for them
+  (`output::Files::file_system`): the editor and its agents read a master only when its user trusts it. The
+  first save or commit of a folder of layout 19 moves them out of its index; the mark of the index stays
+  `"library": 2`. Older builds refuse a folder of layout 20 by its layout and an archive of it by the archive
+  version 15.
+- Eighth slice (folder layout 22): the numbering schemes of the revision index (`revision_marking.index_schemes`,
+  roadmap F19.4: separators and one counter, numeric or through the characters given) are the kind
+  `revision_index_scheme`, keyed by their name, taken out of the revision marking of the index
+  (`revision_marking/index_schemes`), as the revision styles are. The index keeps the scheme the project uses by its
+  library ID (`revision_marking.index_scheme`); none, or an ID no scheme has, is the built-in counting. No earlier
+  version knew them: the first save or commit of a folder of layout 21 only raises its layout, and the mark of the
+  index stays `"library": 2`. Older builds refuse a folder of layout 22 by its layout and an archive of it by the
+  archive version 16.
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
   fields and files (`library/general/`). A project whose standards hold items is written in file format 9
-  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 11, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
+  (`STANDARDS_FORMAT`, `Project::file_format`; a project with regions takes format 10, `REGIONS_FORMAT`, one with points placed for connection numbers or of planned connections, further placements, auxiliary functions or messages accepted by the objects of their finding format 2026.12.20, `NEWEST_FORMAT`, which 0.1.6 refuses): the builds of format 8 refuse it instead of drawing General's
   items in their place; every other project is written in format 8 as before. Writing the items of the other
   standards as `library/<standard>/<kind>/` files, with IDs of their own, is a later slice; until then those
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
@@ -501,7 +521,11 @@ saved without its stamps looks at the files on disk; the archive of a folder kee
 a split without any files, such as `storage::split` of a new archive, decides by the 64 KB alone). The merge
 driver merges a group file record by record, and a group file new on both branches holds the records both added;
 the same ID added on both is a conflict. A group file whose last record goes stays as `{}` while its kind has
-records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left.
+records, so that a branch removing it and one adding to its range merge; it goes when the kind has none left. The property values of the objects are in group files of their own
+since split layout 7 and folder layout 21 (`data/property_rows/0.256-511.json`, 256 objects a file, [#1211](https://github.com/nilres/OpenECraft/issues/1211)):
+a record per object, `{"id": 17, "values": {"0.12": …, "3.65536[2]": …}}`, its values one JSON object keyed by
+property ID (an index in brackets), without an order file; the index keeps only rows this version cannot place
+(`property_rows_rest`). An edit of a value rewrites the group file of its object, not the index.
 
 Stale files go by what the store holds, not by the project before: a commit that writes a kind removes every file
 of the kind's records the new files do not hold (a record file of layout 4 a merge brought in, the second copy of a
@@ -571,6 +595,37 @@ are compared, never a model or picture. The editor keeps the index read from dis
 narrowing too until an edit not committed yet changes the searched text of a part (`Narrowing::fits`). The command line and MCP (`parts_search` without a server) and
 the text filter of the project's parts in the editor's parts pane use it.
 
+**Parts folders (built, 3.10, #1071).** `store::parts_folder`: the parts of a manufacturer catalog, of a parts database
+or of an export, outside a project, in the same part files. `catalog.json` holds the catalog (`catalog`: id, name,
+manufacturer, version, licence, links) and the links every part gets (`part_links`); `parts/<prefix>/<rest>.json`
+is the library file of a part as a project folder writes it below `library/general/part/`, so a part file moves
+between a project and a parts folder as it is. Beside a part file are its picture (`<rest>.jpg`, the JPEG the part
+holds in base64) and its 3D model (`<rest>.mesh.json`, the mesh written by `storage::canonical`); its other files
+(datasheets, manuals) are in `files/<prefix>/<rest>/<name>`. `read` puts them into the part in memory (picture,
+`model_3d`, an attachment per file of its folder with the path as its `id`), and `write` takes them out again, so
+nothing that reads parts changes and a model or picture never makes a part file long. A part without a licence takes
+the one of `catalog.json`. `check` is the quality gate over a folder: a file that is no part, picture or model
+(`read`), a part file under another name than its number's (`file_name`) or not in the canonical form (`canonical`),
+a picture or model inside a part file (`beside`), a part in a file named as a model (`clash`, which `write`
+refuses: `ACME.K1.MESH` beside `ACME.K1` where case is ignored), a file of no part (`stray`), and `quality::check_parts` over the
+parts as read (`part`, `duplicate`, `number_case`, the warning `current_power`). The command line runs it as
+`check_parts`, and a test runs it over the bundled catalogs (`crates/openecraft-parts/catalogs/<id>/`, embedded by the
+`build.rs` of `openecraft-parts`). `sync` makes a folder hold a list of parts and no other: it writes only the files
+whose content differs (`\r\n` of a checkout counts as `\n`), through a temporary file, and removes the part files,
+pictures and models of parts gone; `catalog.json`, `.cache/` and `files/` stay. `update` writes only the edits of a
+list since a base (the parts changed, the numbers removed), so parts another program added or changed meanwhile stay.
+The editor keeps its parts database in parts folders (`openecraft_panes::parts_folders`): a list in the settings, one
+active, `parts/default/` of the app's data first (a folder of the private file system in the browser); the first
+start moves the database of the app's store there, checks that every part reads back as it was and leaves the stored
+value; *Reset* starts a new empty folder. A parts folder opens from its search index (`store::parts_index::open_in`
+over `parts/`, which also keeps a summary of each part: the fields of the tree, its filter, the search, the update
+check of the data portal, the choice of accessories and the insert center) and reads a part file when the part is used (`parts_folder::read_part`, `PartsDb::get`); a
+save compares only the parts read since the last one (`PartsDb::changes_since`) and writes them with `update`. The
+parts server keeps its parts and catalogs in parts folders too, one per catalog below `--parts`
+(`parts-server/src/storage/catalog_folders.rs`), with an index of its own in `.cache/` (`parts_index::open_index`), and its
+database the rest (users, history, files). The attached files of a part are written beside it as well; the database
+keeps them too and serves them by their id. Not built yet: the variants of 2.22.
+
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one
 point per line, and length never changes the layout. Moving a symbol or renaming a device is a one-line diff and the merge
@@ -621,15 +676,22 @@ engine gives them so that every format behaves alike.
 **Foreign keys.** Records of the kind `foreign_keys` hold (object ID, system, foreign ID), unique on (system, foreign ID).
 A system is a name such as a PLC exchange format, an automation markup language, a spreadsheet round trip or a
 customer's ERP. A foreign key is data of the project: it is set by an operation, so it is logged, undone and shared,
-and an object can have one per system.
+and an object can have one per system. The keys of each system are a file of their own since split layout 8 and folder layout 23
+(`data/foreign_keys/<x>/<system>~<hash>.json`, one entry per foreign ID; the index of layout 7 and before held them all),
+so a re-import that changes the keys of one system rewrites only its file, and two branches that record different
+keys of a system merge key by key. In memory the keys of a system are shared between copies of the project until one
+of them changes them, with an index by object beside the map by foreign ID, built the first time an object is looked
+up: an import or an export of 100,000 rows finds each key without a search through the system (part of the speed
+benchmark).
 
 **Import.** An importer reads a file and produces **proposed operations**, never writes:
 
 1. *Match.* Each record is matched to an existing object first by foreign key, then by the key of the **import
-   scheme** for its kind (a format expression such as the device tag, as for unrelated projects in
+   scheme** (library kind `import_scheme`) for its kind (a format expression such as the device tag, as for unrelated projects in
    [queries.md](queries.md#comparison)), else it is new. Ambiguous matches are listed, not guessed.
 2. *Map.* The scheme's **field assignment** maps columns or elements of the file to property IDs, with a conversion
-   expression and a status per field (found, missing, ignored) ([E-16-176](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
+   expression of the format language over the column's `value` and a status per field (found, missing,
+   invalid: the conversion cannot be read or fails, the column is left out; ignored) ([E-16-176](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
    [E-18-111](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/18-preplanning.md)). The **import rules** of the scheme say what to do with an empty
    value (keep the filled one), an object in the project and not in the file (leave, mark, delete) and which
    property is the key ([E-10-068](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/10-plc-bus.md), [E-16-177](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/16-panel-layout.md),
@@ -643,7 +705,7 @@ and an object can have one per system.
 is an export with the object IDs as foreign keys of the system `openecraft`, followed by an import by that key: no
 scheme key is needed, and a row whose object was deleted meanwhile is reported.
 
-**Export profile.** One scheme per target (`schemes/export`): the exporter, the object set, columns or fields as
+**Export profile.** One scheme per target (library kind `export_profile`): the exporter, the object set, columns or fields as
 formats, the languages ([properties.md](properties.md#translation)), the characters the target accepts and which
 foreign-key system to write. Profiles cover labels and signs, manufacturing and production files and the exchange
 formats ([E-21-068](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/21-import-export.md), [E-26-057](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/26-manufacturing.md),

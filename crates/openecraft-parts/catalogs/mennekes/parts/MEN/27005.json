@@ -1,0 +1,48 @@
+{
+  "id": "257543a3c676d751b150c0be21e27b5e",
+  "name": "MEN.27005",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "MEN.27005",
+  "item": {
+    "number": "MEN.27005",
+    "type_number": "27005",
+    "order_number": "27005",
+    "manufacturer": "Mennekes",
+    "supplier": "",
+    "description": "CEE wall socket 16 A 5-pole 400 V 6 h, IP44, screw terminals, cable entry at the top",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Socket outlet",
+    "identifier": "XD",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "400 V AC",
+    "current": "16 A",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nProtection: IP44\nPoles: 5\nClock position: 6 h\nConnection: screw terminals",
+    "certificates": "",
+    "datasheet": "",
+    "width": 87.5,
+    "height": 136.5,
+    "depth": 110,
+    "weight": 0.335,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "SocketOutlet",
+        "pins": "L1 L2 L3 N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

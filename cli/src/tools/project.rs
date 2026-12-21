@@ -4,7 +4,7 @@ use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::model::*;
 use openecraft_core::sample;
-use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, SET_PROJECT_INFO, UNDO};
+use openecraft_api::output::{BATCH, PROJECT_INFO, REDO, RUN_CODE, SET_PROJECT_INFO, UNDO};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -68,7 +68,7 @@ pub static TOOLS: &[Tool] = &[
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
             optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all but deletions; a device is deleted only when its tag is named here)")),
-            optional("scheme", Kind::Str, tr_const!("Import scheme of the project that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
+            optional("scheme", Kind::Str, tr_const!("Import scheme of the project, else of its master library, that says which columns hold the tag, the ID and the fields (list_import_schemes)")),
         ],
         needs_project: true,
         run: import_into,
@@ -92,6 +92,7 @@ pub static TOOLS: &[Tool] = &[
     Tool { name: UNDO.name, help: UNDO.help, params: UNDO.params, needs_project: true, run: undo },
     Tool { name: REDO.name, help: REDO.help, params: REDO.params, needs_project: true, run: redo },
     Tool { name: BATCH.name, help: BATCH.help, params: BATCH.params, needs_project: true, run: batch },
+    Tool { name: RUN_CODE.name, help: RUN_CODE.help, params: RUN_CODE.params, needs_project: true, run: run_code },
 ];
 
 fn ensure_unsaved_ok(s: &Session, a: &Args) -> Result<(), String> {
@@ -288,8 +289,8 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
     let prj = s.project()?;
-    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| interchange::scheme(prj, n.trim())).transpose()?;
-    let mut proposal = interchange::propose_with(prj, &incoming, scheme)?;
+    let scheme = a.str("scheme").filter(|n| !n.trim().is_empty()).map(|n| openecraft_api::builtin::integration::import_scheme(&openecraft_core::fsys::Native, prj, n.trim())).transpose()?;
+    let mut proposal = interchange::propose_with(prj, &incoming, scheme.as_ref())?;
     // A deletion only when its tag is named.
     let chosen = match a.str("only") {
         Some(only) => only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect(),
@@ -372,7 +373,14 @@ fn redo(s: &mut Session, _: &Args) -> Result<Value, String> {
 
 fn batch(s: &mut Session, a: &Args) -> Result<Value, String> {
     let batch = openecraft_api::output::batch_steps(&s.plugins, a.0)?;
+    if a.flag("dry_run") {
+        return openecraft_api::output::preview_batch(&s.plugins, s.project()?, &batch, s.origin, s.is_folder());
+    }
     s.run_batch(&batch).map(openecraft_api::output::batch_json)
+}
+
+fn run_code(s: &mut Session, a: &Args) -> Result<Value, String> {
+    s.run_code(a.req("code"), a.flag("dry_run"))
 }
 
 #[cfg(test)]

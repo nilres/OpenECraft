@@ -464,15 +464,21 @@ impl App {
                 let sel: Vec<usize> = if cmd == Cmd::PrintAll { (0..self.session.prj.pages.len()).collect() } else { vec![page] };
                 self.session.analysis_now(&self.plugins);
                 let (prj, an) = (&self.session.prj, &self.session.analysis);
-                let html = drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
-                if let Err(e) = html.and_then(|html| openecraft_ui::io::print_html(&html)) {
+                let svg = |i: usize| drawings_read(|| (openecraft_core::svg::page_svg_with(prj, an, i), openecraft_core::frame::of_page(prj, i).size()));
+                let pdf = || drawings_read(|| openecraft_pdf::pdf::document_pages_with(prj, an, &sel, Default::default()).into_bytes());
+                let html = || drawings_read(|| openecraft_core::svg::print_document_pages(prj, an, &sel, Default::default()));
+                let current = sel.iter().position(|&i| i == page).unwrap_or(0);
+                let title = if prj.info.name.is_empty() { "OpenECraft".to_string() } else { prj.info.name.clone() };
+                let job = openecraft_ui::io::PrintJob { title, pages: sel.clone(), current, svg: &svg, pdf: &pdf, html: &html };
+                if let Err(e) = self.io.print(ctx, &job) {
                     self.notify_error(ctx, tr_fmt!("Printing failed: {}", e));
                 }
             }
             Cmd::ProjectProperties => self.show_project = true,
             Cmd::ProjectMaintenance => self.open_maintenance(),
             Cmd::Settings => self.settings.open(),
-            Cmd::SyncLibrary => self.start_library_sync(ctx),
+            Cmd::PartsFolders => self.settings.open_at(settings_ui::Node::PartsFolders),
+            Cmd::SyncLibrary => self.start_library_sync(ctx, false),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
             Cmd::VersionHistory => self.help_version(None),
@@ -719,9 +725,13 @@ impl App {
                     self.rename_device = Some((tag.clone(), tag));
                 }
             }
+            // On a device with a main part the selection replaces it; the dialog can add the part instead.
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
-                    self.parts_ui.select_for(&tag);
+                    match openecraft_core::parts::main_part(&self.session.prj, Some(&self.parts_db), &tag) {
+                        Some(main) => self.parts_ui.replace_for(&tag, main),
+                        None => self.parts_ui.select_for(&tag),
+                    }
                 }
             }
             Cmd::EditSymbol => {

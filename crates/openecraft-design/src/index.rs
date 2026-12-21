@@ -214,7 +214,7 @@ pub fn chain_targets(prj: &Project, all: &[Loc], at: usize) -> (Vec<Loc>, bool) 
 /// or down.
 pub fn outgoing(prj: &Project, l: &Loc) -> bool {
     let Some(s) = prj.pages[l.page].symbols.iter().find(|s| s.id == l.sym_id) else { return true };
-    if let Some(out) = crate::references::chain_direction(s) {
+    if let Some(out) = crate::references::chain_direction(prj, s) {
         return out;
     }
     let Some(def) = prj.symbol(&s.sym) else { return true };

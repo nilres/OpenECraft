@@ -10,6 +10,12 @@ bind = "0.0.0.0:8090"
 # Database file; created with the example and the bundled catalogs if missing.
 data = "parts-db.sqlite"
 
+# Folder of the parts and catalogs (or OPENECRAFT_PARTS): one parts folder per catalog
+# with one JSON file per part, as the editor and the bundled catalogs keep them; the
+# database keeps users, history, files and the rest. The parts of an existing database are
+# copied there once at startup. Default: <data>.parts.
+# parts = "parts-db.parts"
+
 # Storage backend: "sqlite" or "json". Default: from the extension of the data file.
 # storage = "sqlite"
 
