@@ -172,7 +172,9 @@ importierte nehmen die Farbe, die die 3D-Ansicht dem Betriebsmittel gibt. Bodens
   offenen Vorlagen (Reservefunktionen zum Platzieren) und die Funktionen, die keine
   Vorlage bereitstellt. Zubehör eines Artikels und die Artikel einer Baugruppe kommen
   mit ihm ins Projekt. Funktionen, deren eigene Bezeichnungen es ersetzt, listet es mit
-  den Bezeichnungen, die sie hatten.
+  den Bezeichnungen, die sie hatten. Eine Funktion behält die Vorlage, mit der sie gepaart
+  wurde; `open_templates`, `unpaired_functions` und `place_open_template` listen die offenen
+  Vorlagen und die Funktionen ohne eine und platzieren eine Funktion aus einer offenen Vorlage.
 - **Artikelnummern, die sich nur in der Groß-/Kleinschreibung unterscheiden**
   (`SIE.3RT2015` und `Sie.3rt2015`): die Prüfung `part_number_case` warnt vor ihnen.
 

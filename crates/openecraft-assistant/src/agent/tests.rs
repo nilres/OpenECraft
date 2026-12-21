@@ -253,3 +253,12 @@ fn a_dry_batch_needs_no_approval_and_answers_with_the_changes() {
     assert!(out["changes"]["changes"].as_array().unwrap().iter().any(|c| c["object"] == "Page" && c["new"] == "Power"), "{out}");
     assert!(prj == before, "a dry run changes nothing");
 }
+
+/// A program runs on the open project without a limit of time or memory: it waits for the user even as a dry run.
+#[test]
+fn a_program_waits_for_the_user_even_as_a_dry_run() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for args in [json!({ "code": "1" }), json!({ "code": "1", "dry_run": true })] {
+        assert_eq!(project_effect(&plugins, "run_code", args.as_object().unwrap()), Some(Effect::Change), "{args}");
+    }
+}

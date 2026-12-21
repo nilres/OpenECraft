@@ -83,7 +83,7 @@ liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les outils qu'une interface avec un projet ouvert exécute
 elle-même, parce qu'ils ont besoin de son historique d'annulation, de son fichier ou de l'ordinateur
-(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), sont
+(`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), sont
 définis une seule fois dans `openecraft_api::output::HOSTED`, et ce qu'ils changent dans le projet
 est partagé ; le serveur MCP et l'assistant IA de l'éditeur les exécutent sur le projet ouvert, chaque modification y
 étant une étape d'annulation, et ses `find_tools` et `describe_tool` nomment les outils du serveur
@@ -821,6 +821,16 @@ lignes d'accessoire, sauf si le réglage `project.skip_required_accessories` est
 les liste dans `accessories` ; `add_accessories` ajoute ceux qui manquent encore à un
 appareil ; la vérification `required_accessories` signale un article sans l'un d'eux.
 `replace_part` et `replace_device_part` ajoutent de même ceux du nouvel article.
+
+Une fonction garde le modèle de fonctions auquel elle a été associée : `template` de son
+symbole, le numéro du modèle parmi les modèles des articles de l'appareil (à partir de 1 ; 0 ou
+absent signifie aucun). L'association le prend avant les désignations de points de connexion,
+et `select_part` le fixe sur les fonctions qu'il associe. `open_templates` liste les modèles
+qu'aucune fonction ne complète, chacun avec son numéro `template` ; `unpaired_functions` liste
+les fonctions qu'aucun modèle ne fournit ; `place_open_template` place une fonction à partir
+d'un modèle libre (sans `template`, le premier) à `page`, `x` et `y`, avec les désignations du
+modèle, et fixe son `template`. Un projet avec une telle fonction est écrit dans le format de
+fichier le plus récent.
 
 `Enclosure.device_tag` lie un corps physique à son affectation d'appareil primaire, comme
 le `tag` sur un élément structurel d'armoire. Leur article automatique primaire est compté

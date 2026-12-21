@@ -80,7 +80,7 @@ bloques de informes, gestión del proyecto). Un área lista sus comandos en una 
 ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las herramientas que una interfaz con
 un proyecto abierto ejecuta ella misma, porque necesitan su historial de deshacer, su archivo o el
 equipo (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
-`add_title_block_image`, `batch`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
+`add_title_block_image`, `batch`, `run_code`), se definen una sola vez en `openecraft_api::output::HOSTED`, y lo que
 cambian en el proyecto es compartido; el servidor MCP y el asistente de IA del editor las ejecutan en el proyecto
 abierto, cada cambio un paso de deshacer allí, y sus `find_tools` y `describe_tool` nombran las
 herramientas del servidor sin interfaz que deja fuera, con el motivo. Las propias
@@ -818,6 +818,16 @@ accesorio de ella, salvo que el ajuste `project.skip_required_accessories` esté
 los lista en `accessories`; `add_accessories` añade los que aún le faltan a un dispositivo;
 la comprobación `required_accessories` informa de un artículo sin alguno de ellos.
 `replace_part` y `replace_device_part` añaden del mismo modo los del nuevo artículo.
+
+Una función conserva la plantilla de funciones con la que se emparejó: `template` de su
+símbolo, el número de la plantilla entre las plantillas de los artículos del dispositivo (desde
+1; 0 o ausente es ninguna). El emparejamiento la toma antes que las designaciones de puntos de
+conexión, y `select_part` la fija en las funciones que empareja. `open_templates` lista las
+plantillas que ninguna función completa, cada una con su número `template`;
+`unpaired_functions` lista las funciones que ninguna plantilla proporciona;
+`place_open_template` coloca una función a partir de una plantilla libre (sin `template`, la
+primera) en `page`, `x` e `y`, con las designaciones de la plantilla, y fija su `template`. Un
+proyecto con una función así se escribe en el formato de archivo más reciente.
 
 `Enclosure.device_tag` liga un cuerpo físico a su asignación de dispositivo primaria, como
 el `tag` de un elemento estructural del armario. Su artículo automático primario lo cuenta

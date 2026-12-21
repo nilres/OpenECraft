@@ -76,7 +76,7 @@ blocks, project management). An area lists its commands in a `CTX_COMMANDS` tabl
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The tools a front end with an open
 project runs itself, since they need its undo history, its file or the machine (`undo`, `redo`,
-`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), are defined once in
+`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), are defined once in
 `openecraft_api::output::HOSTED`, and what they change in the project is shared; the MCP server
 and the AI assistant of the editor run them on the open project, each change one undo step there, and its
 `find_tools` and `describe_tool` name the tools of the headless server it leaves out, with why. The project checks themselves are registry
@@ -779,6 +779,15 @@ accessory rows of it, unless the setting `project.skip_required_accessories` is 
 lists them as `accessories`; `add_accessories` adds those a device still lacks; the check
 `required_accessories` reports a part without one. `replace_part` and `replace_device_part`
 add those of the new part in the same way.
+
+A function keeps the function template it was paired with: `template` of its symbol, the
+template's number among the templates of the device's parts (from 1; 0 or missing is none).
+The pairing takes it before the connection point designations, and `select_part` sets it on
+the functions it pairs. `open_templates` lists the templates no function fills, each with its
+`template` number; `unpaired_functions` lists the functions no template provides;
+`place_open_template` places a function from an open template (without `template` the first
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+project with such a function is written in the newest file format.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by

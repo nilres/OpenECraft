@@ -83,7 +83,7 @@ Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
 neben den Sitzungswerkzeugen von `cli/` an. Die Werkzeuge, die eine Oberfläche mit
 offenem Projekt selbst ausführt, weil sie ihre Rückgängig-Historie, ihre Datei oder den Computer
 brauchen (`undo`, `redo`, `project_info`, `set_project_info`, `assign_part`,
-`add_title_block_image`, `batch`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
+`add_title_block_image`, `batch`, `run_code`), sind einmal in `openecraft_api::output::HOSTED` definiert, und was sie am
 Projekt ändern, ist gemeinsam; der MCP-Server und der KI-Assistent des Editors führen sie am geöffneten Projekt aus,
 jede Änderung dort ein Rückgängig-Schritt, und seine `find_tools` und `describe_tool` nennen die
 Werkzeuge des Servers ohne Oberfläche, die er auslässt, mit dem Grund. Die Projektprüfungen selbst sind
@@ -820,6 +820,16 @@ seiner Hauptzeile fehlen, als ihre Zubehörzeilen hinzu, außer die Einstellung
 `add_accessories` fügt die hinzu, die einem Gerät noch fehlen; die Prüfung
 `required_accessories` meldet einen Artikel ohne eines davon. `replace_part` und
 `replace_device_part` fügen die des neuen Artikels ebenso hinzu.
+
+Eine Funktion behält die Funktionsschablone, mit der sie gepaart wurde: `template` ihres
+Symbols, die Nummer der Schablone unter den Schablonen der Artikel des Geräts (ab 1; 0 oder
+fehlend heißt keine). Die Paarung nimmt sie vor den Anschlussbezeichnungen, und `select_part`
+setzt sie an den Funktionen, die es paart. `open_templates` listet die Schablonen, die keine
+Funktion füllt, jeweils mit ihrer `template`-Nummer; `unpaired_functions` listet die
+Funktionen, die keine Schablone bereitstellt; `place_open_template` platziert eine Funktion aus
+einer offenen Schablone (ohne `template` die erste) an `page`, `x` und `y`, mit den
+Bezeichnungen der Schablone, und setzt ihr `template`. Ein Projekt mit einer solchen Funktion
+wird im neuesten Dateiformat geschrieben.
 
 `Enclosure.device_tag` bindet einen physischen Körper an seine primäre
 Betriebsmittelzuordnung, wie das `tag` an einem strukturellen Element des

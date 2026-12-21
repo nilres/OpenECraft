@@ -13,6 +13,9 @@ use std::borrow::Cow;
 /// variants. A part without `variant_of`, or whose base `find` does not know, is returned as it
 /// is; a chain that comes back to a part met before ends there ([`cycle`] names it).
 pub fn resolve<'a>(part: &'a Part, find: &dyn Fn(&str) -> Option<&'a Part>) -> Cow<'a, Part> {
+    if part.variant_of.is_empty() {
+        return Cow::Borrowed(part);
+    }
     let mut chain = vec![part];
     while let Some(base) = chain.last().filter(|p| !p.variant_of.is_empty()).and_then(|p| find(&p.variant_of)) {
         if chain.iter().any(|p| p.number == base.number) {
