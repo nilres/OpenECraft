@@ -90,6 +90,7 @@
 3D macro	3D-Makro	Macro 3D	Macro 3D
 3D macro {} inserted	3D-Makro {} eingefügt	Macro 3D {} insérée	Macro 3D {} insertada
 3D macro {} saved	3D-Makro {} gespeichert	Macro 3D {} enregistrée	Macro 3D {} guardada
+3D macro {} saved, {} placements updated in {}	3D-Makro {} gespeichert, {} Platzierungen in {} aktualisiert	Macro 3D {} enregistrée, {} placements mis à jour dans {}	Macro 3D {} guardada, {} colocaciones actualizadas en {}
 3D topology	3D-Topologie	Topologie 3D	Topología 3D
 3D view in new window	3D-Ansicht in neuem Programmfenster	Vue 3D dans une nouvelle fenêtre	Vista 3D en una ventana nueva
 4. Draw wires with the wire tool ({}); they end on connection points. Potentials and interruption points name the nets across pages.	4. Verbindungen mit dem Verbindungswerkzeug ({}) zeichnen; sie enden an Anschlusspunkten. Potenziale und Unterbrechungsstellen benennen die Netze seitenübergreifend.	4. Tracez des fils avec l'outil fil ({}) ; ils se terminent sur les points de connexion. Les potentiels et les points d'interruption nomment les réseaux entre les pages.	4. Dibuje conductores con la herramienta de conductor ({}); terminan en los puntos de conexión. Los potenciales y los puntos de interrupción nombran las redes entre páginas.
@@ -134,6 +135,7 @@ A level on top of the highest one	Eine Ebene über der höchsten	Un niveau au-de
 A link joins two building entries: add building entries to the outer walls of rooms in different buildings (Layout space › Building entry).	Eine Verbindung verbindet zwei Gebäudeeinführungen: Gebäudeeinführungen in Außenwände von Räumen verschiedener Gebäude setzen (Layoutraum › Gebäudeeinführung).	Une liaison relie deux entrées de bâtiment : ajoutez des entrées de bâtiment aux murs extérieurs de pièces de bâtiments différents (Espace de montage › Entrée de bâtiment).	Un enlace une dos entradas de edificio: añada entradas de edificio a los muros exteriores de salas de distintos edificios (Espacio de montaje › Entrada de edificio).
 A local file opens locally, a server project is opened on the project server again	Eine lokale Datei wird lokal geöffnet, ein Serverprojekt wieder auf dem Projektserver	Un fichier local s'ouvre en local, un projet du serveur est rouvert sur le serveur de projets	Un archivo local se abre localmente, un proyecto del servidor se vuelve a abrir en el servidor de proyectos
 A local file or a project on the project server	Eine lokale Datei oder ein Projekt auf dem Projektserver	Un fichier local ou un projet du serveur de projets	Un archivo local o un proyecto del servidor de proyectos
+A machine translation is already running	Eine maschinelle Übersetzung läuft bereits	Une traduction automatique est déjà en cours	Ya hay una traducción automática en curso
 A manufacturer for each role, from the catalogs with matching parts. A role it cannot fill takes a generic part, listed in the summary.	Ein Hersteller je Aufgabe, aus den Katalogen mit passenden Artikeln. Eine Aufgabe, die er nicht erfüllen kann, übernimmt ein generischer Artikel, in der Zusammenfassung aufgeführt.	Un fabricant par rôle, parmi les catalogues aux articles adaptés. Un rôle qu'il ne peut pas remplir prend un article générique, indiqué dans le résumé.	Un fabricante por función, de los catálogos con artículos adecuados. Una función que no pueda cubrir la toma un artículo genérico, indicado en el resumen.
 A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts	Ein Zählerschrank mit seiner Verteilung aus wenigen Antworten: Standort und Netzbetreiber, Gebäude und Verbraucher, die Hersteller der Artikel	Une armoire de comptage et sa distribution à partir de quelques réponses : site et gestionnaire de réseau, bâtiment et charges, fabricants des articles	Un armario de contadores y su distribución a partir de unas pocas respuestas: emplazamiento y distribuidora, edificio y cargas, fabricantes de los artículos
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Eine Bewegung ist, was die Schaltung bewegt: Ein Zylinder fährt aus, solange sein Ventil ein ist, ein Teil wandert, solange der Motor läuft. Positionsschalter sind auf einem Teil des Weges betätigt.	Un mouvement est ce que le circuit déplace : un vérin sort tant que son distributeur est activé, une pièce avance tant que le moteur tourne. Les interrupteurs de position sont actionnés sur une partie de la course.	Un movimiento es lo que el circuito mueve: un cilindro sale mientras su válvula está activada, una pieza avanza mientras el motor gira. Los interruptores de posición se accionan en una parte del recorrido.
@@ -179,6 +181,7 @@ A terminal strip without terminals: add spare terminals to it, or place terminal
 A value of its own ({}) is kept but does not apply: the definition allows no value per object	Ein eigener Wert ({}) bleibt erhalten, gilt aber nicht: die Definition erlaubt keinen Wert je Objekt	Une valeur propre ({}) est conservée mais ne s'applique pas : la définition n'autorise aucune valeur par objet	Se conserva un valor propio ({}) pero no se aplica: la definición no permite ningún valor por objeto
 A way through free air costs this many times the way in a duct or routing path	Ein Weg durch freien Raum kostet so viel mal mehr als im Kanal oder Verlegeweg	Un chemin à l'air libre coûte autant de fois plus que dans une goulotte ou un chemin de routage	Un recorrido por aire libre cuesta tantas veces más que en una canaleta o ruta de tendido
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Ein Arbeitsbereich beschränkt die Seiten und Betriebsmittel im Navigator auf einen Teil des Projekts. Filter: leer = beliebig, * = beliebige Zeichen; A1 umfasst auch A1.2.	Une zone de travail limite les pages et appareils du navigateur à une partie du projet. Filtres : vide = tout, * = caractères quelconques ; A1 couvre aussi A1.2.	Un área de trabajo limita las páginas y dispositivos del navegador a una parte del proyecto. Filtros: vacío = cualquiera, * = cualquier carácter; A1 incluye también A1.2.
+A, B, ... Z, AA or 01, 02, ...	A, B, ... Z, AA oder 01, 02, ...	A, B, ... Z, AA ou 01, 02, ...	A, B, ... Z, AA o 01, 02, ...
 AI agents on this computer (MCP)	KI-Agenten auf diesem Computer (MCP)	Agents IA sur cet ordinateur (MCP)	Agentes de IA en este equipo (MCP)
 AI assistant	KI-Assistent	Assistant IA	Asistente de IA
 API key of the service	API-Schlüssel des Dienstes	Clé API du service	Clave API del servicio
@@ -207,6 +210,7 @@ Add a level	Ebene hinzufügen	Ajouter un niveau	Añadir un nivel
 Add a spare terminal	Reserveklemme hinzufügen	Ajouter une borne de réserve	Añadir un borne de reserva
 Add a target language to translate the project texts.	Fügen Sie eine Zielsprache hinzu, um die Projekttexte zu übersetzen.	Ajoutez une langue cible pour traduire les textes du projet.	Añada un idioma de destino para traducir los textos del proyecto.
 Add an AI service	KI-Dienst hinzufügen	Ajouter un service IA	Añadir un servicio de IA
+Add column	Spalte hinzufügen	Ajouter une colonne	Añadir columna
 Add control point	Stützpunkt hinzufügen	Ajouter un point de passage	Añadir punto de paso
 Add default property	Standardeigenschaft hinzufügen	Ajouter une propriété par défaut	Añadir propiedad predeterminada
 Add dimension	Bemaßung hinzufügen	Ajouter une cote	Añadir cota
@@ -320,6 +324,7 @@ An AI agent asks to change the project: see the AI assistant.	Ein KI-Agent möch
 An AI agent connected over MCP wants to change the project: {}	Ein über MCP verbundener KI-Agent möchte das Projekt ändern: {}	Un agent IA connecté par MCP veut modifier le projet : {}	Un agente de IA conectado por MCP quiere cambiar el proyecto: {}
 An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own.	Ein Archiv (.oecz) ist eine ZIP-Datei mit dem Projekt, einem Manifest und den eingebetteten Dokumenten und Bildern als eigene Dateien.	Une archive (.oecz) est un fichier ZIP contenant le projet, un manifeste ainsi que les documents et images incorporés sous forme de fichiers distincts.	Un archivo comprimido (.oecz) es un archivo ZIP con el proyecto, un manifiesto y los documentos e imágenes incrustados como archivos propios.
 An estimate for sizing fans and coolers (linear heat balance), not the temperature-rise verification of IEC 61439-1, 10.10	Eine Abschätzung zur Auslegung von Lüftern und Kühlgeräten (lineare Wärmebilanz), nicht der Nachweis der Erwärmung nach IEC 61439-1, 10.10	Une estimation pour dimensionner ventilateurs et climatiseurs (bilan thermique linéaire), pas la vérification de l'échauffement selon la CEI 61439-1, 10.10	Una estimación para dimensionar ventiladores y equipos de refrigeración (balance térmico lineal), no la verificación del calentamiento según IEC 61439-1, 10.10
+An expression of the format language over value, the text of the column, e.g. \"-\" & upper(value); empty: the text as it is	Ein Ausdruck der Formatsprache über value, den Text der Spalte, z. B. \"-\" & upper(value); leer: der Text, wie er ist	Une expression du langage de format sur value, le texte de la colonne, par ex. \"-\" & upper(value) ; vide : le texte tel quel	Una expresión del lenguaje de formato sobre value, el texto de la columna, p. ej. \"-\" & upper(value); vacío: el texto tal cual
 An input or output stays as it is set until it is let go, also with a click on its symbol on the page; a variable of the program is written once.	Ein Ein- oder Ausgang bleibt, wie er gesetzt ist, bis er freigegeben wird, auch mit einem Klick auf sein Symbol auf der Seite; eine Variable des Programms wird einmal geschrieben.	Une entrée ou une sortie reste comme elle est réglée jusqu'à ce qu'elle soit libérée, aussi par un clic sur son symbole sur la page ; une variable du programme est écrite une fois.	Una entrada o salida queda como se fija hasta que se libera, también con un clic en su símbolo en la página; una variable del programa se escribe una vez.
 An interruption point can have its own in its property Cross reference text	Ein Unterbrechungspunkt kann einen eigenen in seiner Eigenschaft Querverweistext haben	Un point d'interruption peut avoir le sien dans sa propriété Texte du renvoi	Un punto de interrupción puede tener el suyo en su propiedad Texto de la referencia cruzada
 An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	Eine alte Zeichnung als Grafik auf einer neuen Schaltplanseite (Linien, Bögen, Texte, Blöcke)	Un ancien dessin comme graphique sur une nouvelle page de schéma (lignes, arcs, textes, blocs)	Un dibujo antiguo como gráfico en una nueva página de esquema (líneas, arcos, textos, bloques)
@@ -423,6 +428,7 @@ Back	Zurück	Retour	Atrás
 Back to a rectangle of the room's width and depth	Zurück zu einem Rechteck aus Breite und Tiefe des Raums	Revenir à un rectangle de la largeur et de la profondeur de la salle	Volver a un rectángulo del ancho y la profundidad de la sala
 Back to its automatic place	Zurück an seinen automatischen Platz	Retour à son emplacement automatique	Volver a su posición automática
 Back to main window	Zurück ins Hauptfenster	Retour dans la fenêtre principale	Volver a la ventana principal
+Back to the even columns and rows	Zurück zu gleichmäßigen Spalten und Zeilen	Revenir aux colonnes et lignes régulières	Volver a columnas y filas uniformes
 Back to the project (Esc)	Zurück zum Projekt (Esc)	Retour au projet (Échap)	Volver al proyecto (Esc)
 Back to the workspace (Esc)	Zurück zum Arbeitsbereich (Esc)	Retour à l'espace de travail (Échap)	Volver al espacio de trabajo (Esc)
 Back to what the part of the window says, or to the usual values	Zurück auf das, was der Artikel des Fensters angibt, oder auf die üblichen Werte	Revenir à ce qu'indique l'article de la fenêtre, ou aux valeurs habituelles	Volver a lo que indica el artículo de la ventana, o a los valores habituales
@@ -482,6 +488,7 @@ Building {} at x {} m, z {} m	Gebäude {} bei x {} m, z {} m	Bâtiment {} à x {
 Building {} at x {} m, z {} m, turned {}°	Gebäude {} bei x {} m, z {} m, um {}° gedreht	Bâtiment {} à x {} m, z {} m, tourné de {}°	Edificio {} en x {} m, z {} m, girado {}°
 Building {} at x {} m, z {} m, turned {}°: it stands outside the plot boundary	Gebäude {} bei x {} m, z {} m, um {}° gedreht: es steht außerhalb der Grundstücksgrenze	Bâtiment {} à x {} m, z {} m, tourné de {}° : il se trouve hors de la limite de la parcelle	Edificio {} en x {} m, z {} m, girado {}°: está fuera del límite de la parcela
 Buildings of the plant: levels with their rooms, shafts through the levels, links between buildings and the site plan	Gebäude der Anlage: Ebenen mit ihren Räumen, Schächte durch die Ebenen, Verbindungen zwischen Gebäuden und der Lageplan	Bâtiments de l'installation : niveaux avec leurs pièces, gaines à travers les niveaux, liaisons entre bâtiments et plan de masse	Edificios de la instalación: niveles con sus salas, patinillos a través de los niveles, enlaces entre edificios y el plano de situación
+Built-in counting	Eingebaute Zählung	Comptage intégré	Conteo integrado
 Built-in frames cannot be changed; copy one to adapt it.	Eingebaute Rahmen sind nicht änderbar; zum Anpassen kopieren.	Les cadres intégrés ne sont pas modifiables ; copiez-en un pour l'adapter.	Los marcos integrados no se pueden cambiar; copie uno para adaptarlo.
 Built-in style	Eingebauter Stil	Style intégré	Estilo integrado
 Built-in symbol: read only. Copy it into the project to change it.	Integriertes Symbol: schreibgeschützt. Kopieren Sie es in das Projekt, um es zu ändern.	Symbole intégré : en lecture seule. Copiez-le dans le projet pour le modifier.	Símbolo integrado: solo lectura. Cópielo en el proyecto para modificarlo.
@@ -619,6 +626,7 @@ Choose folder…	Ordner wählen…	Choisir le dossier…	Elegir carpeta…
 Choose image…	Bild wählen…	Choisir une image…	Elegir imagen…
 Choose pages	Seiten wählen	Choisir les pages	Elegir páginas
 Choose the building.	Das Gebäude wählen.	Choisir le bâtiment.	Elija el edificio.
+Choose the symbol to draw instead	Wählen Sie das Symbol, das stattdessen gezeichnet wird	Choisissez le symbole à dessiner à la place	Elija el símbolo que se dibujará en su lugar
 Choose the symbol to draw instead. A double click replaces at once.	Wählen Sie das Symbol, das stattdessen gezeichnet wird. Ein Doppelklick ersetzt sofort.	Choisissez le symbole à dessiner à la place. Un double-clic remplace aussitôt.	Elija el símbolo que se dibujará en su lugar. Un doble clic lo reemplaza de inmediato.
 Chooses the pages whose structure starts with this	Wählt die Seiten, deren Struktur damit beginnt	Choisit les pages dont la structure commence par ceci	Elige las páginas cuya estructura empieza por esto
 Chosen: the item is removed from the project, as in the source	Gewählt: das Element wird wie in der Quelle aus dem Projekt entfernt	Choisi : l'élément est supprimé du projet, comme dans la source	Elegido: el elemento se elimina del proyecto, como en el origen
@@ -636,6 +644,7 @@ Claude Code, Claude Desktop, VS Code, Cursor and other agents can use the projec
 Claude subscription (Claude Code)	Claude-Abo (Claude Code)	Abonnement Claude (Claude Code)	Suscripción de Claude (Claude Code)
 Clear	Leeren	Effacer	Borrar
 Clear the search	Suche leeren	Effacer la recherche	Borrar la búsqueda
+Clear the value for the project	Wert des Projekts entfernen	Effacer la valeur du projet	Borrar el valor del proyecto
 Clearance	Abstand	Distance	Distancia
 Clearance (mm)	Abstand (mm)	Dégagement (mm)	Separación (mm)
 Click	Klicken	Clic	Clic
@@ -768,6 +777,7 @@ Columns / rows	Spalten / Zeilen	Colonnes / lignes	Columnas / filas
 Columns not imported: {}	Nicht importierte Spalten: {}	Colonnes non importées : {}	Columnas no importadas: {}
 Columns × rows	Spalten × Zeilen	Colonnes × lignes	Columnas × filas
 Columns, filter, sort order and rows of the report pages	Spalten, Filter, Sortierung und Zeilen der Auswertungsseiten	Colonnes, filtre, tri et lignes des pages de rapport	Columnas, filtro, orden y filas de las páginas de informe
+Columns: left edge / width (mm)	Spalten: linke Kante / Breite (mm)	Colonnes : bord gauche / largeur (mm)	Columnas: borde izquierdo / ancho (mm)
 Columns: {}	Spalten: {}	Colonnes : {}	Columnas: {}
 Comma	Komma	Virgule	Coma
 Command	Befehl	Commande	Comando
@@ -837,7 +847,7 @@ Continuous	Durchlaufend	En continu	Seguido
 Control point {} added to {}: routing again…	Stützpunkt {} zu {} hinzugefügt: wird neu verlegt…	Point de passage {} ajouté à {} : nouveau routage…	Punto de paso {} añadido a {}: tendiendo de nuevo…
 Control point {} of {} moved: routing again…	Stützpunkt {} von {} verschoben: wird neu verlegt…	Point de passage {} de {} déplacé : nouveau routage…	Punto de paso {} de {} movido: tendiendo de nuevo…
 Control points: {}	Stützpunkte: {}	Points de passage : {}	Puntos de paso: {}
-Conversion, e.g. trim|prefix:-	Umrechnung, z. B. trim|prefix:-	Conversion, par ex. trim|prefix:-	Conversión, p. ej. trim|prefix:-
+Conversion, e.g. upper(trim(value))	Umrechnung, z. B. upper(trim(value))	Conversion, par ex. upper(trim(value))	Conversión, p. ej. upper(trim(value))
 Cooling estimate (IEC 60890)	Kühlungsabschätzung (IEC 60890)	Estimation du refroidissement (CEI 60890)	Estimación de la refrigeración (IEC 60890)
 Coordinate reference system	Koordinatenreferenzsystem	Système de coordonnées de référence	Sistema de referencia de coordenadas
 Coordinates	Koordinaten	Coordonnées	Coordenadas
@@ -1304,6 +1314,8 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Estimated along the installation zones: not all connections are routed in 3D yet	Entlang der Installationszonen geschätzt: noch nicht alle Verbindungen sind in 3D verlegt	Estimée le long des zones d'installation : toutes les connexions ne sont pas encore tracées en 3D	Estimada a lo largo de las zonas de instalación: todavía no todas las conexiones están trazadas en 3D
 Estimated from the luminous flux of its part	Aus dem Lichtstrom ihres Artikels geschätzt	Estimée à partir du flux lumineux de son article	Estimada a partir del flujo luminoso de su artículo
 Estimated steps	Geschätzte Schritte	Étapes estimées	Pasos estimados
+Even	Gleichmäßig	Régulier	Uniforme
+Even columns and rows	Gleichmäßige Spalten und Zeilen	Colonnes et lignes régulières	Columnas y filas uniformes
 Evenness	Größte zu kleinste	Plus grand sur plus petit	Mayor entre menor
 Every change of the assistant is an undo step of its own	Jede Änderung des Assistenten ist ein eigener Rückgängig-Schritt	Chaque modification de l'assistant est une étape d'annulation à part	Cada cambio del asistente es un paso de deshacer propio
 Every command of the editor and of the plugins by name	Jeder Befehl des Editors und der Plugins nach Namen	Toutes les commandes de l'éditeur et des plugins par leur nom	Todos los comandos del editor y de los plugins por nombre
@@ -1341,6 +1353,7 @@ Export all pages as PDF in {}	Alle Seiten als PDF in {} exportieren	Exporter tou
 Export as EPLAN parts XML…	Als EPLAN-Artikel-XML exportieren…	Exporter en XML d'articles EPLAN…	Exportar como XML de artículos EPLAN…
 Export as PDF in language	Als PDF in Sprache exportieren	Exporter en PDF dans la langue	Exportar como PDF en idioma
 Export as file…	Als Datei exportieren…	Exporter comme fichier…	Exportar como archivo…
+Export as shipped symbol…	Als mitgeliefertes Symbol exportieren…	Exporter comme symbole livré…	Exportar como símbolo incluido…
 Export check scheme…	Prüfschema exportieren…	Exporter le schéma de vérification…	Exportar el esquema de comprobación…
 Export favorites…	Favoriten exportieren…	Exporter les favoris…	Exportar favoritos…
 Export library…	Bibliothek exportieren…	Exporter la bibliothèque…	Exportar biblioteca…
@@ -1742,6 +1755,7 @@ Include manually set numbers	Manuell gesetzte Nummern einbeziehen	Inclure les nu
 Incoming point	Ankommender Punkt	Point entrant	Punto entrante
 Increment	Schrittweite	Incrément	Incremento
 Index	Index	Indice	Índice
+Index numbering	Indexnummerierung	Numérotation de l'indice	Numeración del índice
 Indices	Indizes	Indices	Índices
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Erstprüfung (IEC 60364-6, DIN VDE 0100-600): aus dem Schaltplan ausgefüllt, die Ergebnisse hier eingetragen	Vérification initiale (IEC 60364-6, DIN VDE 0100-600) : remplie à partir du schéma, les résultats saisis ici	Verificación inicial (IEC 60364-6, DIN VDE 0100-600): rellenada a partir del esquema, los resultados introducidos aquí
 Inner walls	Innenwände	Murs intérieurs	Paredes interiores
@@ -1912,6 +1926,7 @@ Letters of the symbols	Buchstaben der Symbole	Lettres des symboles	Letras de los
 Letters of the symbols (not checked)	Buchstaben der Symbole (nicht geprüft)	Lettres des symboles (non vérifiées)	Letras de los símbolos (sin comprobar)
 Letters, digits, space, - _ . (up to 64 characters)	Buchstaben, Ziffern, Leerzeichen, - _ . (bis zu 64 Zeichen)	Lettres, chiffres, espace, - _ . (64 caractères au plus)	Letras, dígitos, espacio, - _ . (hasta 64 caracteres)
 Level of a multi-level terminal: upper levels sit on the block of the terminal before, or on the block of their designation where a terminal of it has its level on the symbol	Etage einer Etagenklemme: obere Etagen sitzen auf dem Block der Klemme davor, oder auf dem Block ihrer Bezeichnung, wenn eine Klemme davon ihre Etage am Symbol hat	Étage d'une borne à étages : les étages supérieurs sont sur le bloc de la borne précédente, ou sur le bloc de leur repère si une de ses bornes a son étage sur le symbole	Piso de un borne de varios pisos: los pisos superiores están en el bloque del borne anterior, o en el bloque de su designación si uno de sus bornes tiene su piso en el símbolo
+Level of detail	Detaillierungsgrad	Niveau de détail	Nivel de detalle
 Level of this kind of message	Stufe dieser Meldungsart	Niveau de ce type de message	Nivel de este tipo de mensaje
 Level on top	Ebene oben	Niveau au-dessus	Nivel encima
 Level {} added to building {}; new rooms go onto it	Ebene {} zu Gebäude {} hinzugefügt; neue Räume kommen auf sie	Niveau {} ajouté au bâtiment {} ; les nouvelles pièces y vont	Nivel {} añadido al edificio {}; los nuevos recintos van en él
@@ -1977,7 +1992,6 @@ Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo
 Longer values are drawn smaller (0 = no limit)	Längere Werte werden kleiner gezeichnet (0 = keine Begrenzung)	Les valeurs plus longues sont dessinées plus petites (0 = sans limite)	Los valores más largos se dibujan más pequeños (0 = sin límite)
 Looking for updates…	Suche nach Updates…	Recherche de mises à jour…	Buscando actualizaciones…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft; Einstellungen › Updates legt fest, ob sie im Hintergrund installiert wird	Recherche une nouvelle version d'OpenECraft sur GitHub ; Paramètres › Mises à jour décide si elle est installée en arrière-plan	Busca una nueva versión de OpenECraft en GitHub; Ajustes › Actualizaciones decide si se instala en segundo plano
-Loop	Stelle	Boucle	Lazo
 Lower edge	Unterkante	Bord inférieur	Borde inferior
 Lowered	Heruntergelassen	Descendu	Bajada
 Lowest fault current	Kleinster Fehlerstrom	Courant de défaut minimal	Corriente de defecto mínima
@@ -1988,6 +2002,7 @@ Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Leuch
 Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Leuchten: {} ({} × {}), {} lx im Mittel, Gleichmäßigkeit {}	Luminaires : {} ({} × {}), {} lx en moyenne, uniformité {}	Luminarias: {} ({} × {}), {} lx de media, uniformidad {}
 Luminance of the background	Leuchtdichte des Hintergrunds	Luminance du fond	Luminancia del fondo
 Luminous flux this luminaire gives in emergency operation with an emergency unit of its own, whatever its part says; 0: as its part says	Lichtstrom, den diese Leuchte im Notbetrieb mit einem eigenen Notlichtbaustein gibt, unabhängig davon, was ihr Artikel sagt; 0: wie ihr Artikel sagt	Flux lumineux que ce luminaire donne en fonctionnement de secours avec son propre module de secours, quoi que dise son article ; 0 : comme le dit son article	Flujo luminoso que esta luminaria da en funcionamiento de emergencia con un kit de emergencia propio, diga lo que diga su artículo; 0: como dice su artículo
+Machine translation	Maschinelle Übersetzung	Traduction automatique	Traducción automática
 Machine translation: editing it marks it reviewed	Maschinelle Übersetzung: Bearbeiten markiert sie als geprüft	Traduction automatique : la modifier la marque comme vérifiée	Traducción automática: editarla la marca como revisada
 Macro box	Makrokasten	Boîte de macro	Caja de macro
 Macro boxes	Makrokästen	Boîtes de macro	Cajas de macro
@@ -2477,6 +2492,7 @@ OpenECraft rule sets (JSON)	OpenECraft-Regelwerke (JSON)	Jeux de règles OpenECr
 OpenECraft split project	Geteiltes OpenECraft-Projekt	Projet fractionné OpenECraft	Proyecto dividido de OpenECraft
 OpenECraft structure template	OpenECraft-Strukturvorlage	Modèle de structure OpenECraft	Plantilla de estructura de OpenECraft
 OpenECraft structure template (JSON)	OpenECraft-Strukturvorlage (JSON)	Modèle de structure OpenECraft (JSON)	Plantilla de estructura de OpenECraft (JSON)
+OpenECraft symbol file	OpenECraft-Symboldatei	Fichier de symbole OpenECraft	Archivo de símbolo de OpenECraft
 OpenECraft symbol library	OpenECraft-Symbolbibliothek	Bibliothèque de symboles OpenECraft	Biblioteca de símbolos de OpenECraft
 OpenECraft title blocks	OpenECraft-Schriftfelder	Cartouches OpenECraft	Cajetines de OpenECraft
 OpenECraft title blocks and report schemes (JSON)	OpenECraft-Schriftfelder und Auswertungsschemata (JSON)	Cartouches et schémas de rapport OpenECraft (JSON)	Cajetines y esquemas de informe de OpenECraft (JSON)
@@ -2656,6 +2672,9 @@ Paste	Einfügen	Coller	Pegar
 Paste pages	Seiten einfügen	Coller les pages	Pegar páginas
 Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path	Pfad	Chemin	Ruta
+Path areas	Pfadbereiche	Zones de chemin	Áreas de ruta
+Path areas with their own position and size, e.g. for a freely drawn frame	Pfadbereiche mit eigener Lage und Größe, z. B. für einen frei gezeichneten Rahmen	Zones de chemin avec leur propre position et taille, p. ex. pour un cadre dessiné librement	Áreas de ruta con posición y tamaño propios, p. ej. para un marco dibujado libremente
+Path areas: {} columns, {} rows	Pfadbereiche: {} Spalten, {} Zeilen	Zones de chemin : {} colonnes, {} lignes	Áreas de ruta: {} columnas, {} filas
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Weg für Kabel, Schläuche oder Drähte über der Platte: Eckpunkte klicken, Doppelklick oder Enter zum Abschließen	Chemin pour câbles, tuyaux ou fils au-dessus de la plaque : cliquer les angles, double-clic ou Entrée pour terminer	Ruta para mangueras, tubos o cables sobre la placa: haga clic en las esquinas, doble clic o Intro para terminar
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
@@ -2721,6 +2740,7 @@ Places the devices not placed yet one after the other: a click in the site plan 
 Placing symbols	Symbole platzieren	Placer des symboles	Colocar símbolos
 Placing {}	Platzieren: {}	Placement de {}	Colocando {}
 Plan devices in the single-line diagram, generate the schematic and keep both in sync	Geräte im Übersichtsschaltplan planen, den Stromlaufplan erzeugen und beide synchron halten	Planifier les appareils dans le schéma unifilaire, générer le schéma développé et garder les deux synchronisés	Planificar los equipos en el esquema unifilar, generar el esquema desarrollado y mantener ambos sincronizados
+Planning object	Planungsobjekt	Objet de planification	Objeto de planificación
 Plant layout	Anlagenlayout	Plan d'installation	Plano de la instalación
 Plant layout, route network, field cable planning, equipotential bonding and cable accessories	Anlagenlayout, Trassennetz, Feldkabelplanung, Potentialausgleich und Kabelzubehör	Plan d'installation, réseau de cheminement, planification des câbles de terrain, liaison équipotentielle et accessoires de câble	Plano de la instalación, red de recorridos, planificación de cables de campo, conexión equipotencial y accesorios de cable
 Plant segments with planned devices before the schematic	Anlagensegmente mit geplanten Geräten vor dem Schaltplan	Segments d'installation avec les appareils planifiés avant le schéma	Segmentos de la planta con los equipos planificados antes del esquema
@@ -2784,6 +2804,7 @@ Press a key…	Taste drücken…	Appuyez sur une touche…	Pulse una tecla…
 Pressure: {} bar	Druck: {} bar	Pression : {} bar	Presión: {} bar
 Preview	Vorschau	Aperçu	Vista previa
 Preview only. Applying replaces the manual positions of these core labels.	Nur Vorschau. Anwenden ersetzt die manuellen Positionen dieser Adertexte.	Aperçu uniquement. Appliquer remplace les positions manuelles de ces textes de conducteurs.	Solo vista previa. Aplicar sustituye las posiciones manuales de estos textos de conductores.
+Preview: {}	Vorschau: {}	Aperçu : {}	Vista previa: {}
 Previous hash	Vorheriger Hash	Hash précédent	Hash anterior
 Previous item	Vorheriges Teil	Élément précédent	Elemento anterior
 Previous open pane	Vorheriges offenes Fenster	Panneau ouvert précédent	Panel abierto anterior
@@ -3022,6 +3043,7 @@ Reopen last project	Letztes Projekt wieder öffnen	Rouvrir le dernier projet	Vol
 Repair {} findings	{} Befunde reparieren	Réparer {} constats	Reparar {} hallazgos
 Replace	Ersetzen	Remplacer	Reemplazar
 Replace all	Alle ersetzen	Tout remplacer	Reemplazar todo
+Replace all {} symbols of this type	Alle {} Symbole dieses Typs ersetzen	Remplacer tous les {} symboles de ce type	Reemplazar los {} símbolos de este tipo
 Replace part…	Artikel ersetzen…	Remplacer l'article…	Reemplazar artículo…
 Replace symbol	Symbol ersetzen	Remplacer le symbole	Reemplazar símbolo
 Replace symbol…	Symbol ersetzen…	Remplacer le symbole…	Reemplazar símbolo…
@@ -3034,6 +3056,7 @@ Replace {}	{} ersetzen	Remplacer {}	Reemplazar {}
 Replaced by the version on the project server: {}. Your version is kept in the Project server pane.	Durch die Fassung auf dem Projektserver ersetzt: {}. Ihre Fassung bleibt im Bereich Projektserver erhalten.	Remplacé par la version du serveur de projets : {}. Votre version est conservée dans le volet Serveur de projets.	Reemplazado por la versión del servidor de proyectos: {}. Su versión se conserva en el panel Servidor de proyectos.
 Replaced when the configurator generates again; switch off to keep the page	Wird beim nächsten Erzeugen ersetzt; ausschalten, um die Seite zu behalten	Remplacée lors de la prochaine génération ; désactiver pour garder la page	Se reemplaza al volver a generar; desactivar para conservar la página
 Replaced while you held no lock	Ersetzt, während Sie keine Sperre hielten	Remplacé alors que vous ne déteniez aucun verrou	Reemplazado mientras no tenía ningún bloqueo
+Replaces every placement of this symbol type in the project as one undo step; released pages and pages locked by other users stay as they are	Ersetzt jede Platzierung dieses Symboltyps im Projekt in einem Rückgängig-Schritt; freigegebene Seiten und von anderen Benutzern gesperrte Seiten bleiben unverändert	Remplace tous les placements de ce type de symbole dans le projet en une seule étape d'annulation ; les pages libérées et les pages verrouillées par d'autres utilisateurs restent inchangées	Reemplaza todas las colocaciones de este tipo de símbolo en el proyecto en un solo paso de deshacer; las páginas liberadas y las páginas bloqueadas por otros usuarios permanecen como estaban
 Replaces in free texts, function texts, page, device and cable descriptions; released pages stay	Ersetzt in freien Texten, Funktionstexten, Seiten-, Betriebsmittel- und Kabelbeschreibungen; freigegebene Seiten bleiben	Remplace dans les textes libres, textes de fonction, descriptions de pages, d'appareils et de câbles ; les pages validées restent	Reemplaza en textos libres, textos de función, descripciones de páginas, dispositivos y cables; las páginas liberadas se mantienen
 Replaces the GEN.* parts in the database with the current example catalog (including models)	Ersetzt die GEN.*-Artikel in der Datenbank durch den aktuellen Beispielkatalog (inklusive Modelle)	Remplace les articles GEN.* de la base par le catalogue d'exemple actuel (modèles inclus)	Reemplaza los artículos GEN.* de la base de datos por el catálogo de ejemplo actual (incluidos los modelos)
 Replaces the company library with the project's own title blocks, report schemes and plot frames (editors of the parts server)	Ersetzt die Firmenbibliothek durch die eigenen Schriftfelder, Auswertungsschemata und Zeichnungsrahmen des Projekts (Bearbeiter des Artikelservers)	Remplace la bibliothèque de l'entreprise par les cartouches, schémas d'évaluation et cadres de dessin du projet (éditeurs du serveur d'articles)	Sustituye la biblioteca de la empresa por los cajetines, esquemas de informe y marcos de dibujo propios del proyecto (editores del servidor de artículos)
@@ -3157,6 +3180,7 @@ Rows of tables behind each other	Reihen von Modultischen hintereinander	Rangées
 Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place	Reihen geneigter Modultische auf Pfosten vor dem, was in der Anlage steht, nach vorn ausgerichtet; an ihren Platz verschieben	Rangées de tables inclinées sur pieux devant ce qui se trouve dans l'installation, orientées vers l'avant ; déplacez-le à sa place	Filas de mesas inclinadas sobre postes delante de lo que hay en la instalación, orientadas hacia delante; muévalo a su sitio
 Rows on released pages cannot be changed. A line break in a text is written as \\n.	Zeilen auf freigegebenen Seiten können nicht geändert werden. Ein Zeilenumbruch in einem Text wird als \\n geschrieben.	Les lignes sur des pages validées ne peuvent pas être modifiées. Un saut de ligne dans un texte s'écrit \\n.	Las filas en páginas liberadas no se pueden cambiar. Un salto de línea en un texto se escribe como \\n.
 Rows per page	Zeilen pro Seite	Lignes par page	Filas por página
+Rows: top edge / height (mm)	Zeilen: obere Kante / Höhe (mm)	Lignes : bord supérieur / hauteur (mm)	Filas: borde superior / alto (mm)
 Rule libraries	Regelbibliotheken	Bibliothèques de règles	Bibliotecas de reglas
 Rule set {}	Regelwerk {}	Jeu de règles {}	Conjunto de reglas {}
 Rule sets and verification	Regelwerke und Prüfung	Jeux de règles et vérification	Conjuntos de reglas y verificación
@@ -3318,6 +3342,7 @@ Selectivity and back-up protection of device pairs as tested by the manufacturer
 Semicolon	Semikolon	Point-virgule	Punto y coma
 Send	Senden	Envoyer	Enviar
 Send to back	In den Hintergrund	Mettre à l'arrière-plan	Enviar al fondo
+Sends the {} lines without a translation to {}; what it answers is marked as machine-made	Sendet die {} Zeilen ohne Übersetzung an {}; was er antwortet, wird als maschinell markiert	Envoie les {} lignes sans traduction à {} ; ce qu'il répond est marqué comme automatique	Envía las {} líneas sin traducción a {}; lo que responde se marca como automático
 Separator	Abscheider	Collecteur	Colector
 Separator text	Trenntext	Texte de séparation	Texto separador
 Server URL	Server-URL	URL du serveur	URL del servidor
@@ -3330,8 +3355,10 @@ Service space in front	Serviceraum davor	Espace de service devant	Espacio de ser
 Set base point	Basispunkt setzen	Définir le point de base	Fijar punto base
 Set by hand	Von Hand setzen	Régler à la main	Fijar a mano
 Set for the project	Für das Projekt gesetzt	Défini pour le projet	Fijado para el proyecto
+Set one by one	Einzeln festlegen	Définir un par un	Definir uno por uno
 Set scale	Maßstab setzen	Définir l'échelle	Fijar escala
 Set the cable lengths to the planned cut lengths	Kabellängen auf die geplanten Schnittlängen setzen	Régler les longueurs de câble sur les longueurs de coupe prévues	Fijar las longitudes de cable en las longitudes de corte planificadas
+Set this value for the whole project	Diesen Wert für das ganze Projekt setzen	Définir cette valeur pour tout le projet	Fijar este valor para todo el proyecto
 Set value	Wert setzen	Définir la valeur	Establecer valor
 Sets every choice back to what the sync proposes	Setzt jede Wahl auf den Vorschlag des Abgleichs zurück	Remet chaque choix à ce que la synchronisation propose	Restablece cada elección a lo que propone la sincronización
 Sets the aspects of the pages and adds the template's identifiers	Setzt die Aspekte der Seiten und fügt die Kennzeichen der Vorlage hinzu	Définit les aspects des pages et ajoute les identificateurs du modèle	Establece los aspectos de las páginas y añade los identificadores de la plantilla
@@ -3558,7 +3585,6 @@ Stations, modules, addresses, subnets and tag comments from a PLC tool	Stationen
 Stations, racks, modules, bus systems, AutomationML exchange with PLC tools	Stationen, Baugruppenträger, Baugruppen, Bussysteme, AutomationML-Austausch mit SPS-Werkzeugen	Stations, châssis, modules, systèmes de bus, échange AutomationML avec les outils automate	Estaciones, bastidores, módulos, sistemas de bus, intercambio AutomationML con herramientas PLC
 Step	Schrittweite	Pas	Paso
 Step {} of {}: {}	Schritt {} von {}: {}	Étape {} sur {} : {}	Paso {} de {}: {}
-Steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new	Schritte, getrennt durch |: trim (Leerzeichen entfernen), upper (groß), lower (klein), prefix:Text (voranstellen), suffix:Text (anhängen), strip:Text (vorne entfernen), replace:alt=neu (ersetzen)	Étapes séparées par | : trim (espaces), upper (majuscules), lower (minuscules), prefix:texte (préfixe), suffix:texte (suffixe), strip:texte (retirer au début), replace:ancien=nouveau (remplacer)	Pasos separados por |: trim (espacios), upper (mayúsculas), lower (minúsculas), prefix:texto (prefijo), suffix:texto (sufijo), strip:texto (quitar al inicio), replace:viejo=nuevo (reemplazar)
 Still reported	Wird noch gemeldet	Encore signalé	Se sigue notificando
 Stock length	Lagerlänge	Longueur de stock	Longitud de stock
 Stop placing for this device	Platzieren für dieses Gerät beenden	Arrêter le placement pour cet appareil	Dejar de colocar para este equipo
@@ -3698,6 +3724,7 @@ Text box	Textfeld	Zone de texte	Cuadro de texto
 Text contrast	Textkontrast	Contraste du texte	Contraste del texto
 Text offset	Textversatz	Décalage du texte	Desplazamiento del texto
 Text size	Textgröße	Taille du texte	Tamaño del texto
+That of the symbol	Die des Symbols	Celle du symbole	La del símbolo
 The EPLAN Data Portal only offers searching and reading parts: open the data portal window to add its parts.	Das EPLAN Data Portal bietet nur das Suchen und Lesen von Artikeln: Öffnen Sie das Datenportal-Fenster, um seine Artikel zu übernehmen.	L'EPLAN Data Portal permet seulement de rechercher et de lire des articles : ouvrez la fenêtre du portail de données pour ajouter ses articles.	El EPLAN Data Portal solo permite buscar y leer artículos: abra la ventana del portal de datos para añadir sus artículos.
 The EPLAN master data could not be read: {}	Die EPLAN-Stammdaten konnten nicht gelesen werden: {}	Les données de base EPLAN n'ont pas pu être lues : {}	No se pudieron leer los datos maestros de EPLAN: {}
 The Insert center finds symbols, macros, devices and unplaced functions; favorites and recently used ones come first.	Das Einfügezentrum findet Symbole, Makros, Betriebsmittel und nicht platzierte Funktionen; Favoriten und zuletzt verwendete stehen vorn.	Le centre d'insertion trouve symboles, macros, appareils et fonctions non placées ; les favoris et les éléments récents viennent en premier.	El centro de inserción encuentra símbolos, macros, dispositivos y funciones no colocadas; los favoritos y los usados recientemente aparecen primero.
@@ -3709,6 +3736,7 @@ The address of the service must start with https:// or http://	Die Adresse des D
 The agent programs of subscriptions run only in the desktop app.	Die Agentenprogramme von Abos laufen nur in der Desktop-App.	Les programmes d'agent des abonnements ne fonctionnent que dans l'application de bureau.	Los programas de agente de las suscripciones solo funcionan en la aplicación de escritorio.
 The answer reached its length limit.	Die Antwort hat ihre Längengrenze erreicht.	La réponse a atteint sa longueur maximale.	La respuesta alcanzó su límite de longitud.
 The aspect ratio is kept.	Das Seitenverhältnis bleibt erhalten.	Les proportions sont conservées.	Se mantiene la relación de aspecto.
+The assemblies inserted from a 3D macro the sync changes take its new items, in the same undo step	Die aus einem 3D-Makro eingefügten Baugruppen, das der Abgleich ändert, übernehmen seine neuen Elemente, im selben Rückgängig-Schritt	Les ensembles insérés à partir d'une macro 3D que la synchronisation modifie prennent ses nouveaux éléments, dans la même étape d'annulation	Los conjuntos insertados a partir de una macro 3D que cambia la sincronización toman sus nuevos elementos, en el mismo paso de deshacer
 The assistant may change the project; you allow each change	Der Assistent darf das Projekt ändern; Sie erlauben jede Änderung	L'assistant peut modifier le projet ; vous autorisez chaque modification	El asistente puede cambiar el proyecto; usted permite cada cambio
 The assistant reads the project and answers; it changes nothing	Der Assistent liest das Projekt und antwortet; er ändert nichts	L'assistant lit le projet et répond ; il ne modifie rien	El asistente lee el proyecto y responde; no cambia nada
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Der Assistent sendet Ihre Anfragen, was dazu mitgeht (Seite, Auswahl, Meldungen der Prüfung) und die Ergebnisse seiner Werkzeuge an den gewählten KI-Dienst. Dessen Bedingungen bestimmen, was damit geschieht.	L'assistant envoie vos requêtes, ce qui les accompagne (page, sélection, messages du contrôle) et les résultats de ses outils au service IA choisi. Ses conditions décident de ce qu'il en advient.	El asistente envía sus solicitudes, lo que las acompaña (página, selección, mensajes de la comprobación) y los resultados de sus herramientas al servicio de IA elegido. Sus condiciones deciden qué ocurre con ellos.
@@ -3737,6 +3765,7 @@ The comment or markup is no longer in the project	Der Kommentar oder die Markier
 The comparison failed: {}	Der Vergleich ist fehlgeschlagen: {}	La comparaison a échoué : {}	La comparación falló: {}
 The comparison was stopped.	Der Vergleich wurde abgebrochen.	La comparaison a été interrompue.	La comparación se detuvo.
 The connection runs from {} to {} now	Die Verbindung läuft jetzt von {} nach {}	La liaison va maintenant de {} à {}	La conexión va ahora de {} a {}
+The conversion cannot be applied, the column is not imported: {}	Die Umrechnung lässt sich nicht anwenden, die Spalte wird nicht importiert: {}	La conversion ne peut pas être appliquée, la colonne n'est pas importée : {}	No se puede aplicar la conversión, la columna no se importa: {}
 The coordinates start from the page origin again	Die Koordinaten beginnen wieder am Ursprung der Seite	Les coordonnées repartent de l'origine de la page	Las coordenadas vuelven a partir del origen de la página
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Die Kopie entsteht aus dem auf dem Projektserver gespeicherten Stand. Änderungen, die andere Benutzer noch nicht gespeichert haben, gehören nicht dazu. Sitzungen, Sperren und Zugriffsrechte werden nicht kopiert; das Original bleibt, wie es ist.	La copie est créée à partir de l'état enregistré sur le serveur de projets. Les modifications que d'autres utilisateurs n'ont pas encore enregistrées n'en font pas partie. Les sessions, les verrous et les droits d'accès ne sont pas copiés ; l'original reste tel quel.	La copia se crea a partir del estado guardado en el servidor de proyectos. Los cambios que otros usuarios aún no han guardado no forman parte de ella. Las sesiones, los bloqueos y los derechos de acceso no se copian; el original queda como está.
 The crossed wires get free cores of the cable in order	Die gekreuzten Verbindungen erhalten der Reihe nach freie Adern des Kabels	Les fils croisés reçoivent dans l'ordre les conducteurs libres du câble	Los cables cruzados reciben en orden los conductores libres de la manguera
@@ -3773,6 +3802,7 @@ The endpoint cannot start: {}	Der Endpunkt kann nicht starten: {}	Le point d'acc
 The face of the cabinet the sheet is parallel to: its place and its distance are measured on and from that face	Die Fläche des Schaltschranks, zu der das Blech parallel liegt: Lage und Abstand werden auf und von dieser Fläche gemessen	La face de l'armoire à laquelle la tôle est parallèle : sa position et sa distance sont mesurées sur cette face et à partir d'elle	La cara del armario a la que la chapa es paralela: su posición y su distancia se miden sobre esa cara y desde ella
 The file changes nothing	Die Datei ändert nichts	Le fichier ne change rien	El archivo no cambia nada
 The file could not be imported as parts.	Die Datei konnte nicht als Artikel importiert werden.	Le fichier n'a pas pu être importé comme articles.	El archivo no se pudo importar como artículos.
+The file for crates/openecraft-model/library/{}/symbol/ of the source code	Die Datei für crates/openecraft-model/library/{}/symbol/ des Quellcodes	Le fichier pour crates/openecraft-model/library/{}/symbol/ du code source	El archivo para crates/openecraft-model/library/{}/symbol/ del código fuente
 The file has no column of this name	Die Datei hat keine Spalte mit diesem Namen	Le fichier n'a pas de colonne de ce nom	El archivo no tiene ninguna columna con este nombre
 The file is imported as a whole: the rows show what changes.	Die Datei wird als Ganzes importiert: Die Zeilen zeigen, was sich ändert.	Le fichier est importé en entier : les lignes montrent ce qui change.	El archivo se importa completo: las filas muestran lo que cambia.
 The file is none of the formats parts are read from: CSV, JSON, BMEcat, EPLAN XML, EDZ or the ZIP package of an enclosure configurator.	Die Datei hat keines der Formate, aus denen Artikel gelesen werden: CSV, JSON, BMEcat, EPLAN-XML, EDZ oder das ZIP-Paket eines Gehäusekonfigurators.	Le fichier n'est dans aucun des formats lus pour les articles : CSV, JSON, BMEcat, XML EPLAN, EDZ ou le paquet ZIP d'un configurateur d'enveloppes.	El archivo no tiene ninguno de los formatos de los que se leen artículos: CSV, JSON, BMEcat, XML de EPLAN, EDZ o el paquete ZIP de un configurador de envolventes.
@@ -3823,6 +3853,7 @@ The logo is fitted into this area keeping its aspect ratio	Das Logo wird mit sei
 The logo of the project properties, e.g. the customer's	Das Logo aus den Projekteigenschaften, z. B. das des Kunden	Le logo des propriétés du projet, p. ex. celui du client	El logotipo de las propiedades del proyecto, p. ej. el del cliente
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Die Logos der Herstellerkataloge auf dem Artikelserver, neben den Details eines Artikels	Les logos des catalogues des fabricants sur le serveur d'articles, à côté des détails d'un article	Los logotipos de los catálogos de los fabricantes en el servidor de artículos, junto a los detalles de un artículo
 The low eaves at the rear or left instead of the front or right	Die niedrige Traufe hinten oder links statt vorne oder rechts	L'égout bas à l'arrière ou à gauche au lieu de l'avant ou de la droite	El alero bajo detrás o a la izquierda en lugar de delante o a la derecha
+The machine translation runs beside the window; the Languages pane shows when it is done	Die maschinelle Übersetzung läuft neben dem Fenster; der Bereich Sprachen zeigt, wann sie fertig ist	La traduction automatique s'exécute à côté de la fenêtre ; le volet Langues indique quand elle est terminée	La traducción automática se ejecuta junto a la ventana; el panel Idiomas muestra cuándo ha terminado
 The macro library has no page macros (Macros › Save page as macro…).	Die Makrobibliothek hat keine Seitenmakros (Makros › Seite als Makro speichern…).	La bibliothèque de macros n'a pas de macros de page (Macros › Enregistrer la page comme macro…).	La biblioteca de macros no tiene macros de página (Macros › Guardar página como macro…).
 The macro {} is not a page macro	Das Makro {} ist kein Seitenmakro	La macro {} n'est pas une macro de page	La macro {} no es una macro de página
 The macro {} uses {} property definitions the project does not have:	Das Makro {} verwendet {} Eigenschaftsdefinitionen, die das Projekt nicht hat:	La macro {} utilise {} définitions de propriétés que le projet n'a pas :	La macro {} usa {} definiciones de propiedades que el proyecto no tiene:
@@ -3988,6 +4019,7 @@ The share of the opening its frame and bars take	Der Anteil der Öffnung, den se
 The share of the working plane where the daylight alone is enough in at least half of the hours of use	Der Anteil der Nutzebene, auf dem das Tageslicht allein in mindestens der Hälfte der Nutzungsstunden reicht	La part du plan utile où la lumière du jour seule suffit pendant au moins la moitié des heures d'utilisation	La parte del plano de trabajo donde la luz diurna sola basta en al menos la mitad de las horas de uso
 The side of {} is open	Die Seite von {} ist offen	Le côté de {} est ouvert	El lado de {} está abierto
 The sign-in preference was changed in another window.	Die Anmeldeeinstellung wurde in einem anderen Fenster geändert.	La préférence de connexion a été modifiée dans une autre fenêtre.	La preferencia de inicio de sesión se cambió en otra ventana.
+The source language changed meanwhile	Die Quellsprache wurde inzwischen geändert	La langue source a changé entre-temps	El idioma de origen cambió entretanto
 The standard {} has a template of this name: choose another name	Die Norm {} hat eine Vorlage dieses Namens: Wählen Sie einen anderen Namen	La norme {} a un modèle de ce nom : choisissez un autre nom	La norma {} tiene una plantilla con este nombre: elija otro nombre
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Der Stand der Speicherung steht in der Statusleiste und im Bereich Projektserver: gespeichert, noch nicht gespeichert, wird gespeichert, wartet auf den Server, fehlgeschlagen oder teilweise gespeichert. Die lokale Wiederherstellungskopie wird daneben geführt; sie ist keine Speicherung auf dem Projektserver.	L'état de l'enregistrement s'affiche dans la barre d'état et dans le volet Serveur de projets : enregistré, pas encore enregistré, enregistrement en cours, en attente du serveur, échec ou enregistré en partie. La copie de récupération locale est tenue en plus ; elle n'est pas un enregistrement sur le serveur de projets.	El estado del guardado se muestra en la barra de estado y en el panel Servidor de proyectos: guardado, aún no guardado, guardando, esperando al servidor, fallido o guardado en parte. La copia de recuperación local se mantiene aparte; no es un guardado en el servidor de proyectos.
 The states of the devices and the values at the probes over the time of the simulation	Die Zustände der Betriebsmittel und die Werte an den Messpunkten über die Zeit der Simulation	Les états des appareils et les valeurs aux points de mesure au cours du temps de la simulation	Los estados de los dispositivos y los valores en los puntos de medida a lo largo del tiempo de la simulación
@@ -4142,7 +4174,9 @@ Unused schemes: {}	Nicht verwendete Schemas: {}	Schémas inutilisés : {}	Esquem
 Up	Oben	Haut	Arriba
 Update all	Alle aktualisieren	Tout mettre à jour	Actualizar todo
 Update every placement of this macro	Jede Platzierung dieses Makros aktualisieren	Mettre à jour chaque placement de cette macro	Actualizar cada colocación de esta macro
+Update its {} placements	Seine {} Platzierungen aktualisieren	Mettre à jour ses {} placements	Actualizar sus {} colocaciones
 Update part links from Vault items	Artikelverknüpfungen aus Vault-Elementen aktualisieren	Mettre à jour les liens d'articles depuis les éléments Vault	Actualizar los vínculos de artículos desde elementos de Vault
+Update placed 3D macros	Platzierte 3D-Makros aktualisieren	Mettre à jour les macros 3D placées	Actualizar las macros 3D colocadas
 Update report blocks	Berichtsblöcke aktualisieren	Mettre à jour les blocs de rapport	Actualizar bloques de informe
 Update {} changed macros	{} geänderte Makros aktualisieren	Mettre à jour {} macros modifiées	Actualizar {} macros modificadas
 Updates	Updates	Mises à jour	Actualizaciones
@@ -4567,6 +4601,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} attached to {}	{} an {} angereiht	{} juxtaposée à {}	{} alineada con {}
 {} belongs to a project folder. Choose that folder: the browser asks to read its files, keeps a copy of the project in its own file system and opens it there. The folder on your computer stays as it is.	{} gehört zu einem Projektordner. Wählen Sie diesen Ordner: Der Browser fragt, ob er seine Dateien lesen darf, behält eine Kopie des Projekts in seinem eigenen Dateisystem und öffnet sie dort. Der Ordner auf Ihrem Computer bleibt, wie er ist.	{} appartient à un dossier de projet. Choisissez ce dossier : le navigateur demande à lire ses fichiers, conserve une copie du projet dans son propre système de fichiers et l'y ouvre. Le dossier de votre ordinateur reste tel quel.	{} pertenece a una carpeta de proyecto. Elija esa carpeta: el navegador pide leer sus archivos, guarda una copia del proyecto en su propio sistema de archivos y la abre allí. La carpeta de su equipo queda como está.
 {} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} gehört zu einem geteilten Projekt, einem Ordner mit Dateien. Wählen Sie diesen Ordner, um das Projekt zu öffnen; der Browser fragt, ob er seine Dateien lesen darf.	{} appartient à un projet fractionné, un dossier de fichiers. Choisissez ce dossier pour ouvrir le projet ; le navigateur demande l'autorisation de lire ses fichiers.	{} pertenece a un proyecto dividido, una carpeta de archivos. Elija esa carpeta para abrir el proyecto; el navegador pide permiso para leer sus archivos.
+{} breaks the sequence of the numbering scheme, which continues with {}. Create it again to use it; the numbering continues from it.	{} unterbricht die Folge des Nummernschemas, das mit {} fortfährt. Erneut erstellen, um ihn zu verwenden; die Nummerierung wird von ihm aus fortgesetzt.	{} rompt la séquence du schéma de numérotation, qui continue avec {}. Créez-le à nouveau pour l'utiliser ; la numérotation continue à partir de lui.	{} rompe la secuencia del esquema de numeración, que continúa con {}. Créelo de nuevo para usarlo; la numeración continúa a partir de él.
 {} bundles, {} branch points	{} Bündel, {} Abzweigpunkte	{} faisceaux, {} points de dérivation	{} haces, {} puntos de derivación
 {} bundles, {} branch points, {} cable ties	{} Bündel, {} Abzweigpunkte, {} Kabelbinder	{} faisceaux, {} points de dérivation, {} colliers de serrage	{} haces, {} puntos de derivación, {} bridas
 {} bus cables created	{} Buskabel angelegt	{} câbles de bus créés	{} cables de bus creados
@@ -4661,6 +4696,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} ist keine Projektdatei: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} n'est pas un fichier de projet : déposez un fichier de projet (.oec, .oecz) pour l'ouvrir ; un dossier s'ouvre avec Fichier › Ouvrir	{} no es un archivo de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrirlo; una carpeta se abre con Archivo › Abrir
 {} is not a project kept in the browser	{} ist kein im Browser aufbewahrtes Projekt	{} n'est pas un projet conservé dans le navigateur	{} no es un proyecto guardado en el navegador
 {} is not a project: drop a project file or folder to open it	{} ist kein Projekt: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} n'est pas un projet : déposez un fichier ou un dossier de projet pour l'ouvrir	{} no es un proyecto: suelte un archivo o una carpeta de proyecto para abrirlo
+{} is not a target language of the project	{} ist keine Zielsprache des Projekts	{} n'est pas une langue cible du projet	{} no es un idioma de destino del proyecto
 {} is not an OpenECraft project template.	{} ist keine OpenECraft-Projektvorlage.	{} n'est pas un modèle de projet OpenECraft.	{} no es una plantilla de proyecto de OpenECraft.
 {} is not an enclosure: only enclosures can be dropped here	{} ist kein Gehäuse: hier können nur Gehäuse abgelegt werden	{} n'est pas une enveloppe : seules des enveloppes peuvent être déposées ici	{} no es una envolvente: aquí solo se pueden soltar envolventes
 {} is not available now	{} ist jetzt nicht verfügbar	{} n'est pas disponible maintenant	{} no está disponible ahora
@@ -4676,12 +4712,14 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} items, {} %	{} Elemente, {} %	{} éléments, {} %	{} elementos, {} %
 {} library items are the same on both sides.	{} Bibliothekselemente sind auf beiden Seiten gleich.	{} éléments de bibliothèque sont identiques des deux côtés.	{} elementos de biblioteca son iguales en ambos lados.
 {} library items synchronized	{} Bibliothekselemente abgeglichen	{} éléments de bibliothèque synchronisés	{} elementos de biblioteca sincronizados
+{} library items taken from the master library the project follows	{} Bibliothekselemente aus der Stammbibliothek übernommen, der das Projekt folgt	{} éléments de bibliothèque repris de la bibliothèque maître que suit le projet	{} elementos de biblioteca tomados de la biblioteca maestra que sigue el proyecto
 {} links created, {} function texts copied	{} Verknüpfungen erstellt, {} Funktionstexte übernommen	{} liens créés, {} textes de fonction copiés	{} vínculos creados, {} textos de función copiados
 {} lm	{} lm	{} lm	{} lm
 {} lm, an emergency luminaire: dark while the mains are there	{} lm, eine Notleuchte: dunkel, solange das Netz da ist	{} lm, un bloc de secours : éteint tant que le secteur est présent	{} lm, una luminaria de emergencia: apagada mientras hay red
 {} m of the route lie outside the rooms of its level or in furniture and are not calculated	{} m des Wegs liegen außerhalb der Räume seiner Etage oder in Möbeln und werden nicht berechnet	{} m du chemin se trouvent hors des salles de son niveau ou dans des meubles et ne sont pas calculés	{} m de la ruta quedan fuera de las salas de su nivel o dentro de muebles y no se calculan
 {} m of {} m wired	{} m von {} m verdrahtet	{} m sur {} m câblés	{} m de {} m cableados
 {} m: {} m east, {} m north, {}° from north	{} m: {} m nach Osten, {} m nach Norden, {}° von Norden	{} m : {} m vers l'est, {} m vers le nord, {}° depuis le nord	{} m: {} m al este, {} m al norte, {}° desde el norte
+{} machine translations into {} to review	{} maschinelle Übersetzungen ins {} zu prüfen	{} traductions automatiques en {} à vérifier	{} traducciones automáticas al {} por revisar
 {} macro boxes updated	{} Makrokästen aktualisiert	{} boîtes de macro mises à jour	{} cajas de macro actualizadas
 {} markers	{} Markierer	{} repères	{} marcadores
 {} meter places	{} Zählerplätze	{} emplacements de compteur	{} puestos de contador
@@ -4724,6 +4762,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} of {} wires	{} von {} Drähten	{} fils sur {}	{} de {} cables
 {} of {} wires assigned to cores of {}	{} von {} Leitungen den Adern von {} zugewiesen	{} fils sur {} affectés aux âmes de {}	{} de {} hilos asignados a los núcleos de {}
 {} of {} wires numbered	{} von {} Leitungen nummeriert	{} fils sur {} numérotés	{} de {} hilos numerados
+{} on generated pages were left as they are	{} auf generierten Seiten blieben unverändert	{} sur des pages générées sont restées inchangées	{} en páginas generadas se dejaron como estaban
 {} on pages locked by other users were left as they are	{} auf von anderen Benutzern gesperrten Seiten blieben unverändert	{} sur des pages verrouillées par d'autres utilisateurs sont restées inchangées	{} en páginas bloqueadas por otros usuarios se dejaron como estaban
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}

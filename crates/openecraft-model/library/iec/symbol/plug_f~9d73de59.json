@@ -1,0 +1,78 @@
+{
+  "id": "584727499ec7d50286e51c1bf20c818b",
+  "name": "Plug female socket",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "plug_f",
+  "item": {
+    "name": "Plug female socket",
+    "key": "plug_f",
+    "library": "",
+    "letter": "X",
+    "class": "plug",
+    "func": {
+      "Plug": "Female"
+    },
+    "domain": "Electrical",
+    "default_label": "1",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": -4},
+          "b": {"x": 0, "y": -1.6},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.6, "y": -1.3987645e-7},
+            {"x": -1.5454813, "y": -0.4141105},
+            {"x": -1.3856406, "y": -0.8},
+            {"x": -1.1313709, "y": -1.1313708},
+            {"x": -0.7999999, "y": -1.3856407},
+            {"x": -0.4141104, "y": -1.5454814},
+            {"x": 1.907981e-8, "y": -1.6},
+            {"x": 0.41411042, "y": -1.5454813},
+            {"x": 0.7999999, "y": -1.3856407},
+            {"x": 1.1313708, "y": -1.131371},
+            {"x": 1.3856405, "y": -0.8000003},
+            {"x": 1.5454812, "y": -0.41411087},
+            {"x": 1.6, "y": 2.797529e-7}
+          ],
+          "closed": false,
+          "fill": false
+        }
+      },
+      {
+        "Field": {
+          "kind": "Tag",
+          "pos": {"x": -2.2, "y": -1.6},
+          "size": 2,
+          "anchor": "Right"
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 2.2, "y": -1.6},
+          "size": 2.2,
+          "anchor": "Left"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": -4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "plugs",
+    "function_kind": "PlugPin"
+  }
+}

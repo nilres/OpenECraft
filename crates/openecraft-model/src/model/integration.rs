@@ -81,14 +81,21 @@ pub struct ImportScheme {
     pub missing: Missing,
 }
 
-/// A column of the file and the conversion of its values (steps separated by `|`, see
-/// `openecraft_design::interchange::convert`).
+/// A column of the file and the conversion of its values: an expression of the format language
+/// over `value` (`openecraft_base::import_conversion`). The steps of older versions
+/// (`trim|prefix:-`) are read as the expression that gives the same values.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct ColumnMap {
     pub column: String,
-    #[serde(skip_serializing_if = "String::is_empty")]
+    #[serde(skip_serializing_if = "String::is_empty", deserialize_with = "conversion")]
     pub convert: String,
+}
+
+/// A conversion as it is read: steps of older versions become the expression.
+fn conversion<'de, D: serde::Deserializer<'de>>(d: D) -> Result<String, D::Error> {
+    let s = String::deserialize(d)?;
+    Ok(openecraft_base::import_conversion::upgrade(&s).unwrap_or(s))
 }
 
 impl ColumnMap {
@@ -583,3 +590,6 @@ impl Integration {
         self.profiles.iter().find(|p| p.name == name)
     }
 }
+
+#[cfg(test)]
+mod tests;

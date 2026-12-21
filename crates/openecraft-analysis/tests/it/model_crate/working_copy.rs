@@ -700,13 +700,13 @@ fn custom_properties_defined_under_the_clashing_number_are_renumbered() {
     };
     let (mine, theirs) = (define(&mut a, "Mine"), define(&mut b, "Theirs"));
     assert_eq!(mine, theirs, "the same id on both sides");
-    assert_eq!(mine.0 >> 16, u32::from(number) + 1);
+    assert_eq!((mine.client(), mine.counter()), (number, PropId::FIRST_CUSTOM));
     let page = add(&mut a, "A", 0)[0];
     a.property_rows.set(page, mine, 0, Some(PropValue::Text("x".into())));
     add(&mut b, "B", 0);
     let done = resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().unwrap();
-    let moved = PropId(done.props[&mine.0]);
-    assert_eq!(moved.0 >> 16, u32::from(done.to) + 1);
+    let moved = done.props[&mine];
+    assert_eq!(moved.client(), done.to);
     let def = a.property_db.properties.iter().find(|d| d.key == "Mine").unwrap();
     assert_eq!(def.id, moved);
     assert_eq!(a.property_rows.get(done.ids[&page], moved, 0), Some(&PropValue::Text("x".into())));
@@ -719,7 +719,7 @@ fn custom_properties_defined_under_the_clashing_number_are_renumbered() {
     theirs_now.clients.0.retain(|c| c.number != pushed.client);
     theirs_now.clients.add(Client { number: pushed.client, name: NAME.into(), computer: "other".into() });
     let again = resolve(&mut pushed.clone(), &theirs_now, Some(&pushed), &computer(1)).unwrap().unwrap();
-    assert!(!again.props.contains_key(&shared.0));
+    assert!(!again.props.contains_key(&shared));
 }
 
 #[test]

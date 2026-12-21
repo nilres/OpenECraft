@@ -194,6 +194,7 @@ Turn the model so that its front faces the viewer (+Z) and its top is +Y	Drehe d
 Turn the view 90° to the left	Ansicht um 90° nach links drehen	Tourner la vue de 90° vers la gauche	Girar la vista 90° a la izquierda
 Turn the view 90° to the right	Ansicht um 90° nach rechts drehen	Tourner la vue de 90° vers la droite	Girar la vista 90° a la derecha
 Uploaded {} parts, server revision {}	{} Artikel hochgeladen, Server-Revision {}	{} articles envoyés, révision du serveur {}	{} artículos subidos, revisión del servidor {}
+Uploaded {} parts, server revision {}; not uploaded: {}	{} Artikel hochgeladen, Serverrevision {}; nicht hochgeladen: {}	{} articles envoyés, révision du serveur {} ; non envoyés : {}	{} artículos subidos, revisión del servidor {}; no subidos: {}
 Uploading parts file…	Artikeldatei wird hochgeladen …	Envoi du fichier d'articles…	Subiendo archivo de artículos…
 Uploading {} parts…	{} Artikel werden hochgeladen …	Envoi de {} articles…	Subiendo {} artículos…
 Use generated connection points again	Wieder erzeugte Anschlüsse verwenden	Utiliser à nouveau les points de connexion générés	Volver a usar los puntos de conexión generados

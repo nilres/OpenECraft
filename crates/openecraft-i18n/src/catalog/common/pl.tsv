@@ -320,6 +320,7 @@ Integration	Integracja
 Internal (bottom)	Wewnętrzny (dół)
 Internal separation	Wewnętrzne przedzielenie
 Interruption point	Punkt przerwania
+Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 It is not affiliated with, endorsed by or sponsored by the owners of these names.	Nie jest powiązany z właścicielami tych nazw ani przez nich zatwierdzony lub sponsorowany.
 Italic	Kursywa
 Item ids (default: the whole page as a page macro)	Identyfikatory elementów (domyślnie: cała strona jako makro strony)
@@ -374,6 +375,7 @@ Location (+)	Miejsce montażu (+)
 Locked	Zablokowana
 Locked by {}	Zablokowane przez {}
 Logo	Logo
+Loop	Pętla
 Loop impedance Zs (Ω)	Impedancja pętli zwarcia Zs (Ω)
 Luminaires	Oprawy
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Oprawy bez rozsyłu światła i bez strumienia świetlnego pozostają ciemne: {}
@@ -737,6 +739,7 @@ Search parts	Wyszukaj artykuły
 Searching…	Wyszukiwanie…
 Section	Sekcja
 Segment	Odcinek
+Segment {} already exists	Segment {} już istnieje
 Select	Zaznacz
 Select a part in the tree or create a new one.	Wybierz artykuł w drzewie lub utwórz nowy.
 Selection list	Lista wyboru

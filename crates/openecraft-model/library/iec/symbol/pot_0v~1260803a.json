@@ -1,0 +1,56 @@
+{
+  "id": "cf78323c15771ee18baf5500aecb1502",
+  "name": "Potential 0V",
+  "format": 1,
+  "kind": "symbol",
+  "standard": "iec",
+  "key": "pot_0v",
+  "item": {
+    "name": "Potential 0V",
+    "key": "pot_0v",
+    "library": "",
+    "letter": "",
+    "func": "Potential",
+    "domain": "Electrical",
+    "default_label": "0V",
+    "auto_number": false,
+    "show_tag": false,
+    "show_pin_labels": false,
+    "prims": [
+      {
+        "Line": {
+          "a": {"x": 0, "y": 0},
+          "b": {"x": 0, "y": 4},
+          "dashed": false
+        }
+      },
+      {
+        "Poly": {
+          "pts": [
+            {"x": -1.2, "y": 0},
+            {"x": 1.2, "y": 0},
+            {"x": 0, "y": 2}
+          ],
+          "closed": true,
+          "fill": true
+        }
+      },
+      {
+        "Field": {
+          "kind": "Label",
+          "pos": {"x": 0, "y": -1.6},
+          "size": 2.5,
+          "anchor": "Center"
+        }
+      }
+    ],
+    "pins": [
+      {
+        "pos": {"x": 0, "y": 4},
+        "label": ""
+      }
+    ],
+    "bridges": [],
+    "category": "potentials"
+  }
+}

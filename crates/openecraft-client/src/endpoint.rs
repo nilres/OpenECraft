@@ -247,6 +247,17 @@ impl Endpoint {
         self.authorized(with_content_type(ehttp::Request::post(self.url(&format!("{API_PREFIX}/import")), body), content_type))
     }
 
+    /// GET /api/v1/catalogs/{id}/parts.zip: the catalog as a ZIP archive of its parts folder.
+    pub fn export_catalog(&self, id: &str) -> ehttp::Request {
+        self.authorized(ehttp::Request::get(self.url(&api::catalog_zip_path(id))))
+    }
+
+    /// POST /api/v1/catalogs/{id}/parts.zip: imports a ZIP archive of a parts folder into the
+    /// catalog → `ImportResult` with the parts that failed.
+    pub fn import_catalog(&self, id: &str, zip: Vec<u8>) -> ehttp::Request {
+        self.authorized(with_content_type(ehttp::Request::post(self.url(&api::catalog_zip_path(id)), zip), "application/zip"))
+    }
+
     /// GET /api/v1/export.csv
     pub fn export(&self) -> ehttp::Request {
         self.authorized(ehttp::Request::get(self.url(&format!("{API_PREFIX}/export.csv"))))

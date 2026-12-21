@@ -77,9 +77,20 @@ pub fn functions() -> impl Iterator<Item = &'static Function> {
     super::eval::CORE.iter().chain(text::FUNCTIONS).chain(math::FUNCTIONS).chain(dates::FUNCTIONS).chain(units::FUNCTIONS).chain(address::FUNCTIONS).chain(super::sets::FUNCTIONS).chain(super::regex::FUNCTIONS).chain(super::replace::FUNCTIONS)
 }
 
-/// The function of this name.
+/// The function of this name (the first of [`functions`] with it); asked on every call a
+/// program runs, so it is found by a table made once.
 pub fn find(name: &str) -> Option<&'static Function> {
-    functions().find(|f| f.name == name)
+    static BY_NAME: std::sync::OnceLock<std::collections::HashMap<&'static str, &'static Function>> = std::sync::OnceLock::new();
+    BY_NAME
+        .get_or_init(|| {
+            let mut by_name = std::collections::HashMap::new();
+            for f in functions() {
+                by_name.entry(f.name).or_insert(f);
+            }
+            by_name
+        })
+        .get(name)
+        .copied()
 }
 
 /// The cost of a call of this function that does not depend on its values.

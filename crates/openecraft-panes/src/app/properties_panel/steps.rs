@@ -214,6 +214,8 @@ pub enum Open {
     Property { object: properties::Object, key: String, value: String },
     /// The value of a property frozen as a value of its own (it followed a format).
     Freeze { object: properties::Object, key: String },
+    /// The value of a property for the whole project (empty: none).
+    ProjectValue { key: String, value: String },
 }
 
 /// A click of the pane: one named undo step each.
@@ -400,6 +402,7 @@ impl Open {
             }
             Open::Property { object, key, value } => tables::set_property(prj, &object, &key, &value)?,
             Open::Freeze { object, key } => properties::freeze(prj, &object, &key).map(|_| ())?,
+            Open::ProjectValue { key, value } => properties::set_project_default(prj, &key, &value)?,
         }
         Ok(())
     }

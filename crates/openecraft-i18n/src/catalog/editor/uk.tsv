@@ -468,6 +468,7 @@ Choose file…	Вибрати файл…
 Choose image…	Вибрати зображення…
 Choose pages	Вибрати сторінки
 Choose the building.	Виберіть будівлю.
+Choose the symbol to draw instead	Виберіть символ, який буде намальовано замість нього
 Chooses the pages whose structure starts with this	Вибирає сторінки, структура яких починається з цього
 Circle	Коло
 Circuits of a generic manifold	Контури типового розподільника
@@ -1535,7 +1536,6 @@ Logo on the cover page	Логотип на титульній сторінці
 Longer values are drawn smaller (0 = no limit)	Довші значення відображаються меншими (0 = без обмеження)
 Looking for updates…	Пошук оновлень…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Шукає нову версію OpenECraft на GitHub; Параметри › Оновлення визначають, чи встановлюється вона у фоні
-Loop	Контур
 Lower edge	Нижній край
 Lowered	Опущено
 Lowest fault current	Найменший струм замикання
@@ -3741,6 +3741,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} з {} проводів
 {} of {} wires assigned to cores of {}	{} з {} проводів призначено жилам {}
 {} of {} wires numbered	Пронумеровано {} з {} проводів
+{} on generated pages were left as they are	На згенерованих сторінках залишено без змін: {}
 {} on released pages were left as they are	На затверджених сторінках залишено без змін: {}
 {} on {}	{} на {}
 {} options switched	Перемкнуто опцій: {}

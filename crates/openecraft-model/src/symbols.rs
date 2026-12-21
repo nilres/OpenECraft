@@ -8,18 +8,22 @@
 use openecraft_i18n::tr;
 use crate::geom::{p, P, R};
 use serde::{Deserialize, Serialize};
-use std::sync::{Arc, OnceLock};
+use std::sync::Arc;
 
+#[cfg(any(test, feature = "tables"))]
 pub mod iec;
 pub mod national;
-pub use iec::kind as iec_kind;
-pub use national::iec_equivalent;
+mod shipped;
+#[cfg(any(test, feature = "tables"))]
+pub mod tables;
+pub use national::{alias, iec_equivalent};
+pub use shipped::{drawing, holds, iec_kind, read_file, shipped_class, standards_of, STANDARDS};
 
 /// A hand-operated switch that stays in its position until it is operated again
 /// (detent, turning or a key to reset it); a push button returns when it is let go.
 pub fn latching(key: &str) -> bool {
     let key = iec_equivalent(key).unwrap_or(key);
-    matches!(key, "estop" | "sel" | "sel_nc" | "key_no" | "disc3" | "co_man" | "co_inter") || iec::latching(key)
+    matches!(key, "estop" | "sel" | "sel_nc" | "key_no" | "disc3" | "co_man" | "co_inter") || shipped::latching(key)
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -173,7 +177,8 @@ impl Func {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Category {
     Coils,
     Contacts,
@@ -662,11 +667,13 @@ impl SymbolDef {
     }
 }
 
+#[cfg(any(test, feature = "tables"))]
 struct B {
     prims: Vec<Prim>,
     pins: Vec<PinDef>,
 }
 
+#[cfg(any(test, feature = "tables"))]
 impl B {
     fn new() -> B {
         B { prims: Vec::new(), pins: Vec::new() }
@@ -774,6 +781,7 @@ impl B {
     }
 }
 
+#[cfg(any(test, feature = "tables"))]
 /// Fuse link along the open switch blade of a pole at x (single-line fuse switch-disconnector).
 fn fuse_blade(b: &mut B, x: f32) {
     let (mx, my) = (x - 1.0, -0.2);
@@ -783,6 +791,7 @@ fn fuse_blade(b: &mut B, x: f32) {
     b.poly(&[c(-1.7, -0.7), c(1.7, -0.7), c(1.7, 0.7), c(-1.7, 0.7)], true, false);
 }
 
+#[cfg(any(test, feature = "tables"))]
 struct Def {
     key: &'static str,
     name: &'static str,
@@ -797,6 +806,7 @@ struct Def {
     bridges: Vec<(usize, usize)>,
 }
 
+#[cfg(any(test, feature = "tables"))]
 fn def(key: &'static str, name: &'static str, category: Category, letter: &'static str, func: Func) -> Def {
     Def {
         key,
@@ -813,6 +823,7 @@ fn def(key: &'static str, name: &'static str, category: Category, letter: &'stat
     }
 }
 
+#[cfg(any(test, feature = "tables"))]
 impl Def {
     fn label(mut self, l: &'static str) -> Self {
         self.label = l;
@@ -881,9 +892,12 @@ pub fn bounds_of(prims: &[Prim], pins: impl Iterator<Item = P>) -> R {
     bounds.expand(0.5)
 }
 
+#[cfg(any(test, feature = "tables"))]
 const MAIN: Func = Func::Main { mirror: false };
+#[cfg(any(test, feature = "tables"))]
 const MAIN_MIRROR: Func = Func::Main { mirror: true };
 
+#[cfg(any(test, feature = "tables"))]
 #[allow(clippy::too_many_lines)]
 fn build_library() -> Vec<SymbolDef> {
     use Anchor::*;
@@ -2432,20 +2446,21 @@ fn build_library() -> Vec<SymbolDef> {
     v.push(instrument.build(&mut b));
 
     iec::add(&mut v);
-    national::add(&mut v);
     v
 }
 
-/// Built-in symbols.
+/// Built-in symbols: the shipped symbol files ([`shipped`]), each key once in the first
+/// standard that draws it, and the aliases of the national sets and of NFPA
+/// ([`national::alias`]).
 pub fn library() -> &'static [SymbolDef] {
-    static LIB: OnceLock<Vec<SymbolDef>> = OnceLock::new();
-    LIB.get_or_init(build_library)
+    &shipped::get().defs
 }
 
-/// A built-in symbol. User symbols of a project are found with
-/// [`Project::symbol`](crate::model::Project::symbol), which looks here first.
+/// A built-in symbol as a project without a list of standards draws it. User symbols of a
+/// project and the drawings of its standards are found with
+/// [`Project::symbol`](crate::model::Project::symbol).
 pub fn builtin(key: &str) -> Option<&'static SymbolDef> {
-    library().iter().find(|d| d.key == key)
+    shipped::builtin(key)
 }
 
 /// A symbol definition: a built-in one or a user symbol of a project (shared with

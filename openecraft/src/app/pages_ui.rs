@@ -72,6 +72,7 @@ impl App {
         ui.add_space(4.0);
         let mut f = frame::find(prj, &pu.frame);
         let used = prj.pages.iter().enumerate().filter(|(i, _)| frame::page_frame_name(prj, *i) == pu.frame).count();
+        let mut areas = None;
         egui::ScrollArea::vertical().id_salt("frame_scroll").auto_shrink([false, false]).show(ui, |ui| {
             egui::ScrollArea::horizontal().id_salt("frame_scroll_h").auto_shrink([false, true]).show(ui, |ui| {
                 ui.horizontal_top(|ui| {
@@ -137,9 +138,12 @@ impl App {
                                 ui.end_row();
                                 ui.label(tr("Columns / rows"));
                                 ui.horizontal(|ui| {
-                                    ui.add(egui::DragValue::new(&mut f.columns).range(1..=60).clamp_existing_to_range(false));
-                                    ui.add(egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
+                                    ui.add_enabled(f.column_areas.is_empty(), egui::DragValue::new(&mut f.columns).range(1..=60).clamp_existing_to_range(false));
+                                    ui.add_enabled(f.row_areas.is_empty(), egui::DragValue::new(&mut f.rows).range(1..=40).clamp_existing_to_range(false));
                                 });
+                                ui.end_row();
+                                ui.label(tr("Path areas"));
+                                ui.vertical(|ui| areas = areas_ui(ui, &mut f));
                                 ui.end_row();
                                 for (label, value, id_source) in [(tr("Column labels"), &mut f.column_labels, "col_labels"), (tr("Row labels"), &mut f.row_labels, "row_labels")] {
                                     ui.label(label);
@@ -188,11 +192,17 @@ impl App {
                         ui.label(RichText::new(f.summary()).strong());
                         let a = f.area();
                         ui.label(tr_fmt!("Drawing area {} x {} mm, column width {} mm", format!("{:.0}", a.width()), format!("{:.0}", a.height()), format!("{:.1}", f.column_width())));
+                        if !f.column_areas.is_empty() || !f.row_areas.is_empty() {
+                            ui.label(tr_fmt!("Path areas: {} columns, {} rows", f.column_count(), f.row_count()));
+                        }
                         ui.label(tr_fmt!("Used by {} pages", used));
                     });
                 });
             });
         });
+        if let Some(a) = areas {
+            edit_areas(&mut f, a);
+        }
         // The values first: a rename is a step of its own after them.
         if let Some(i) = custom {
             if let Err(e) = open_frame(&mut self.session, i, f) {

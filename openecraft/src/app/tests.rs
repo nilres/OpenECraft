@@ -676,7 +676,7 @@ fn placing_app() -> (App, SymbolInst, SymbolInst) {
     let mut card = openecraft_core::parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
     let relay = openecraft_core::parts::Part { number: "REL.1".into(), ..Default::default() };
-    app.parts_db = PartsDb { parts: vec![card, relay] };
+    app.parts_db = PartsDb::new(vec![card, relay]);
     app.session = crate::session::Session::new(prj, None);
     app.closed = false;
     let id = app.session.prj.next_id + 100;
@@ -816,7 +816,7 @@ fn with_unassigned_plc_part() -> (Project, PartsDb) {
     prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
     let mut card = Part { number: "BEC.EL3174".into(), ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
-    (prj, PartsDb { parts: vec![card] })
+    (prj, PartsDb::new(vec![card]))
 }
 
 #[test]

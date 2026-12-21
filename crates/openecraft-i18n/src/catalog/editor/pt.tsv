@@ -468,6 +468,7 @@ Choose file…	Escolher arquivo…
 Choose image…	Escolher imagem…
 Choose pages	Escolher páginas
 Choose the building.	Escolha o edifício.
+Choose the symbol to draw instead	Escolha o símbolo a desenhar no lugar
 Chooses the pages whose structure starts with this	Escolhe as páginas cuja estrutura começa com isto
 Circle	Círculo
 Circuits of a generic manifold	Circuitos de um coletor genérico
@@ -1536,7 +1537,6 @@ Logo on the cover page	Logotipo na capa
 Longer values are drawn smaller (0 = no limit)	Valores mais longos são desenhados menores (0 = sem limite)
 Looking for updates…	Procurando atualizações…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Procura uma nova versão do OpenECraft no GitHub; Configurações › Atualizações decide se ela é instalada em segundo plano
-Loop	Malha
 Lower edge	Borda inferior
 Lowered	Abaixada
 Lowest fault current	Menor corrente de falta
@@ -3742,6 +3742,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} of {} wires	{} de {} fios
 {} of {} wires assigned to cores of {}	{} de {} fios atribuídos às veias de {}
 {} of {} wires numbered	{} de {} fios numerados
+{} on generated pages were left as they are	{} em páginas geradas foram mantidas como estão
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} options switched	{} opções comutadas

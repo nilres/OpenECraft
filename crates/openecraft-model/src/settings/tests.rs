@@ -519,3 +519,12 @@ fn the_import_of_3d_data_resolves_from_the_levels_of_this_computer_and_takes_its
     assert_eq!(set_in(&mut Values::new(), "import_tessellation", "FINE"), Ok(IMPORT_TESSELLATION));
     assert!(set_in(&mut Values::new(), IMPORT_UNIT, "ft").is_err(), "a unit that is no choice");
 }
+
+#[test]
+fn the_highest_planning_level_takes_a_whole_number_in_its_range() {
+    let mut prj = Project::default();
+    assert_eq!(max_planning_level(&prj), MAX_PLANNING_LEVEL_DEFAULT);
+    set(&mut prj, "max_planning_level", "1").unwrap();
+    assert_eq!(max_planning_level(&prj), 1);
+    assert!(set(&mut prj, MAX_PLANNING_LEVEL, "100").is_err());
+}
