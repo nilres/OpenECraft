@@ -11,6 +11,7 @@ pub mod format_lang;
 pub mod formula;
 pub mod fsys;
 pub mod geom;
+pub mod import_conversion;
 pub mod issue;
 pub mod item_number;
 pub mod keywords;

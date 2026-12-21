@@ -159,11 +159,12 @@ fn import_schemes_are_typed_steps_that_undo() {
     let prj = step(&p, &prj, "set_import_scheme", json!({ "scheme": scheme }), true, &[]);
     let s = &prj.integration.import_schemes[0];
     assert_eq!((s.key.column.as_str(), s.fields[0].from.column.as_str()), ("Kennzeichen", "Artikel"));
+    assert_eq!(s.key.convert, "if starts_with(value, \"-\") { value } else { \"-\" & value }", "the steps of older versions become an expression");
     let mut work = prj.clone();
     let list = p.command("list_import_schemes").unwrap().clone();
     assert_eq!(p.run(&list, &mut work, json!({}).as_object().unwrap()).unwrap()["schemes"][0]["missing"], "mark");
     let set = p.command("set_import_scheme").unwrap().clone();
-    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
+    for bad in [json!({ "name": "X" }), json!({ "name": "X", "key": { "column": "A", "convert": "reverse" } }), json!({ "name": "X", "key": { "column": "A", "convert": "upper(value" } }), json!({ "name": "X", "key": { "column": "A" }, "fields": [{ "field": "colour", "column": "B" }] })] {
         assert!(p.run(&set, &mut work, json!({ "scheme": bad }).as_object().unwrap()).is_err(), "{bad}");
     }
     let prj = step(&p, &prj, "remove_import_scheme", json!({ "name": "ERP" }), true, &[]);

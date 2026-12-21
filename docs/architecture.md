@@ -177,7 +177,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (the formulas of project templates, a dialect of `format_lang`: numbers, texts, names,
    operators, functions such as `step`), `tag_format` (the device tag formats, a dialect of `format_lang` with
    the names `letter`, `page`, `column`, `row` and the counter `n`; reads and converts the `{letter}{n}` syntax of
-   older versions), `issue` (`Issue`, `Severity`; a built-in check's
+   older versions), `import_conversion` (the conversions of the columns of import schemes, a dialect of
+   `format_lang` with the name `value`; converts the `trim|prefix:-` steps of older versions), `issue` (`Issue`, `Severity`; a built-in check's
    message is an English template with its arguments, `issue!(severity, target, "…",
    args)`, translated by `Issue::message()` where it is shown, so that the analysis
    survives a language change and MCP clients get a stable `key`; plugin and generated
@@ -291,7 +292,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `.cache/parts-index.json`, a cache rebuilt from them, opened by
    `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
    parts ([storage.md](architecture/storage.md)); `store/parts_folder` is a parts folder (the part files of a
-   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/layout` is the project folder `Name.oecproj`:
+   project folder's library below `parts/`, #1071) with its quality gate `check`; `store/parts_zip` packs a parts
+   folder into a ZIP archive and unpacks one into memory (the catalog export and import of the parts server); `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)

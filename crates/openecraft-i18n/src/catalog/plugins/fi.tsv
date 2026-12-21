@@ -2272,7 +2272,7 @@ The report {} has no graphical form	Raportilla {} ei ole graafista muotoa
 The report's tree (e.g. the devices below the residual current device they are fed from) instead of a plain table	Raportin puurakenne (esim. laitteet niitä syöttävän vikavirtasuojan alla) tavallisen taulukon sijaan
 The results are an object of fields and values	Tulokset ovat kenttien ja arvojen objekti
 The rotation must be 0, 90, 180 or 270	Kierron on oltava 0, 90, 180 tai 270
-The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); conversion steps separated by |: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new	Kaavio JSON-muodossa: name, system, key ja id (kukin column ja convert), fields (kukin field description tai part, column ja convert), missing (leave, mark tai delete); muunnosvaiheet pystyviivalla | erotettuina: trim, upper, lower, prefix:text, suffix:text, strip:text, replace:old=new
+The scheme as JSON: name, system, key and id (each column and convert), fields (each field description or part, column and convert), missing (leave, mark or delete); convert is an expression of the format language over value, the text of the column, e.g. upper(trim(value))	Kaavio JSON-muodossa: name, system, key ja id (kukin column ja convert), fields (kukin field description tai part, column ja convert), missing (leave, mark tai delete); convert on muotokielen lauseke arvosta value, sarakkeen tekstistä, esim. upper(trim(value))
 The scheme names columns the report does not have: {}	Malli nimeää sarakkeita, joita raportissa ei ole: {}
 The shape has no size	Muodolla ei ole kokoa
 The shape would leave the page	Muoto ulottuisi sivun ulkopuolelle

@@ -849,6 +849,12 @@ impl Store {
     /// Inserts or replaces parts as one revision. Parts equal to the stored version
     /// are left as they are. Returns the stored parts, with whether each was created.
     pub fn put_parts(&mut self, user: &str, parts: Vec<Part>) -> io::Result<Vec<(Part, bool)>> {
+        self.put_parts_with_files(user, parts, Vec::new())
+    }
+
+    /// [`Store::put_parts`] with the files the parts' attachments name, stored in the same
+    /// revision (an import of a parts folder).
+    pub fn put_parts_with_files(&mut self, user: &str, parts: Vec<Part>, files: Vec<StoredFile>) -> io::Result<Vec<(Part, bool)>> {
         let revision = self.revision + 1;
         let time = now();
         let mut change = Change::default();
@@ -880,6 +886,8 @@ impl Store {
             out.push((stored, old.is_none()));
         }
         if !change.parts.is_empty() {
+            let used: HashSet<&str> = change.parts.iter().flat_map(|p| p.attachments.iter().map(|a| a.id.as_str())).collect();
+            change.files = files.into_iter().filter(|f| used.contains(f.id.as_str())).collect();
             self.commit(change, true)?;
         }
         Ok(out)

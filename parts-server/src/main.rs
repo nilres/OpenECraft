@@ -28,6 +28,7 @@ static TEST_ALLOCATOR: mimalloc::MiMalloc = mimalloc::MiMalloc;
 mod auth;
 mod bundled;
 mod cloudflare;
+mod folder_zip;
 mod groups;
 mod routes;
 mod settings;
