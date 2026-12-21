@@ -531,7 +531,8 @@ pub fn copy_pages_at(from: &Project, chosen: &[usize], to: &mut Project, at: usi
     let first_cable = to.cables.len();
     let parts = copy_device_data(&stage, to, &mut copied);
     let tags = tags_of(&stage.pages);
-    let values = stage.pages.iter().flat_map(|p| p.values.keys().chain(p.symbols.iter().flat_map(|s| s.values.keys())))
+    // The keys of the fields of a page or a symbol are built in: no definition to copy.
+    let values = stage.pages.iter().flat_map(|p| p.values.rest().keys().chain(p.symbols.iter().flat_map(|s| s.values.rest().keys())))
         .chain(tags.iter().filter_map(|t| stage.devices.get(t)).flat_map(|d| d.values.keys()))
         .chain(stage.cables.iter().filter(|c| tags.contains(&c.tag)).flat_map(|c| c.values.keys()));
     copy_properties(&stage, to, values, &mut copied);
@@ -647,7 +648,7 @@ pub fn copy_objects(from: &Project, page: u64, sel: &BTreeSet<u64>, to: &mut Pro
     copy_layers(from, to, clip_layers(&clip), &mut copied);
     copy_line_types(from, to, clip.shapes.iter().map(|s| &s.line_type), &mut copied);
     copy_classes(from, to, clip.wires.iter().map(|w| &w.class).chain(clip.conn_defs.iter().map(|c| &c.class)), &mut copied);
-    let values = clip.symbols.iter().flat_map(|s| s.values.keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
+    let values = clip.symbols.iter().flat_map(|s| s.values.rest().keys()).chain(clip.devices.values().flat_map(|d| d.values.keys())).chain(clip.cables.iter().flat_map(|c| c.values.keys()));
     copy_properties(from, to, values, &mut copied);
     let parts: BTreeSet<String> = to.parts.iter().map(|p| p.number.clone()).collect();
     let cards: BTreeSet<String> = to.plc_cards.keys().cloned().collect();

@@ -134,8 +134,13 @@ busbar to a circuit breaker – is protected against overload by that device
   limits (voltage drop, disconnection times, minimum cross-sections, load reserve,
   phase unbalance, total selectivity, shielding, surge protection) and add checks
   "every item of a scope (project, pages, devices, parts, cables, connections,
-  potentials) that meets these conditions must meet this one"; report *Rule set
-  verification*; all results are part of the project check.
+  potentials, enclosures) that meets these conditions must meet this one"; report *Rule set
+  verification*; all results are part of the project check. An enclosure offers its
+  size, its part with the technical data, the field grid of its panels (meter places,
+  meter mountings, reserve and control places, module spaces, connection point zone,
+  room for additional devices, network systems) and the grid operator of the project,
+  so that the rules a grid operator adds for meter cabinets are a rule set file too
+  (example: `examples/rule-sets/grid-operator-meter-cabinets.json`).
 
 ## Inspection and test report
 

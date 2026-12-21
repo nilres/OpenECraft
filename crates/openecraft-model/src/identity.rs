@@ -534,7 +534,7 @@ impl Project {
                 if let Some(tag) = tag.filter(|t| *t != s.tag) {
                     s.tag = tag.to_string();
                     if cable_symbol {
-                        s.values.insert("function.cable".into(), tag.to_string());
+                        s.values.set_cable(tag);
                     }
                 }
             },
