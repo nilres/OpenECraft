@@ -177,8 +177,8 @@ fn module(prj: &Project, card: &str, data: &PlcCard) -> Module {
     }
 }
 
-/// Modules of a station, by rack and slot.
-pub fn modules(prj: &Project, station: &str) -> Vec<Module> {
+/// Modules of the station of ID `station` (0: of no station), by rack and slot.
+pub fn modules(prj: &Project, station: u64) -> Vec<Module> {
     let mut v: Vec<Module> = prj.plc_cards.iter().filter(|(_, c)| c.station == station).map(|(t, c)| module(prj, t, c)).collect();
     v.sort_by(|a, b| (a.rack, a.slot).cmp(&(b.rack, b.slot)).then_with(|| natural_cmp(&a.card, &b.card)));
     v
@@ -192,13 +192,13 @@ pub fn head_slot(st: &Station) -> u32 {
 
 /// Station of a card (if assigned to an existing one).
 pub fn station_of<'a>(prj: &'a Project, card: &str) -> Option<&'a Station> {
-    prj.plc_cards.get(card).and_then(|c| prj.plc.station(&c.station))
+    prj.plc_cards.get(card).and_then(|c| prj.plc.station_by_id(c.station))
 }
 
 /// Name of the address space a station's addresses are in: its controller's.
 pub fn domain(prj: &Project, st: &Station) -> String {
-    if st.kind != StationKind::Controller && prj.plc.station(&st.controller).is_some() {
-        st.controller.clone()
+    if let Some(c) = prj.plc.station_by_id(st.controller).filter(|_| st.kind != StationKind::Controller) {
+        c.name.clone()
     } else {
         st.name.clone()
     }
@@ -316,11 +316,6 @@ pub fn claim_start_bytes(prj: &mut Project, card: &str, analog: bool) {
     }
 }
 
-/// Renames a station everywhere (cards, controllers, connections).
-pub fn rename_station(prj: &mut Project, old: &str, new: &str) {
-    prj.plc.rename_station(&mut prj.plc_cards, old, new);
-}
-
 /// Removes a station; its cards become unassigned, its connections are removed.
 pub fn remove_station(prj: &mut Project, name: &str) {
     prj.plc.remove_station(&mut prj.plc_cards, name);
@@ -338,9 +333,9 @@ pub fn connect(prj: &mut Project, a: PortRef, b: PortRef, cable: &str) -> Result
 
 /// Port with the device tag of its station if there is one (`-A0:X1 P1`).
 pub fn port_label(prj: &Project, p: &PortRef) -> String {
-    match prj.plc.station(&p.station).filter(|s| !s.tag.is_empty()) {
+    match prj.plc.station_by_id(p.station).filter(|s| !s.tag.is_empty()) {
         Some(s) => format!("{}:{}", s.tag, p.port),
-        None => p.to_string(),
+        None => prj.plc.port_text(p),
     }
 }
 
@@ -352,7 +347,7 @@ pub fn cable_links<'a>(prj: &'a Project, cable: &str) -> Vec<&'a BusConnection> 
 /// Bus kind of a connection: its bus system, otherwise the bus of the first port.
 pub fn connection_bus(prj: &Project, c: &BusConnection) -> Option<BusKind> {
     prj.plc.bus(c.bus).map(|n| n.kind).or_else(|| {
-        let st = prj.plc.station(&c.a.station)?;
+        let st = prj.plc.station_by_id(c.a.station)?;
         ports(prj, st).into_iter().find(|p| p.name == c.a.port).map(|p| p.bus)
     })
 }
@@ -436,12 +431,14 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
         }
         let (kind, base) = if d.kind == ModuleKind::Cpu { (StationKind::Controller, "PLC") } else { (StationKind::IoDevice, "IO") };
         let name = next_name(prj, base);
-        prj.plc.stations.push(Station { name, kind, tag, device: d.id.clone(), ..Default::default() });
+        let id = prj.new_id();
+        prj.plc.stations.push(Station { id, name, kind, tag, device: d.id.clone(), ..Default::default() });
         res.stations += 1;
     }
     if prj.plc.stations.is_empty() && !cards.is_empty() {
         let name = next_name(prj, "PLC");
-        prj.plc.stations.push(Station { name, device: "GEN.CPU-PN".into(), ..Default::default() });
+        let id = prj.new_id();
+        prj.plc.stations.push(Station { id, name, device: "GEN.CPU-PN".into(), ..Default::default() });
         res.stations += 1;
     }
     if !prj.plc.stations.iter().any(|s| s.kind == StationKind::Controller) {
@@ -472,20 +469,22 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
     // Remote I/O without controller: the controller in the same network.
     for i in 0..prj.plc.stations.len() {
         let st = &prj.plc.stations[i];
-        if st.kind == StationKind::Controller || prj.plc.station(&st.controller).is_some() {
+        if st.kind == StationKind::Controller || prj.plc.station_by_id(st.controller).is_some() {
             continue;
         }
         let ctrl = prj.plc.stations.iter().filter(|c| c.kind == StationKind::Controller);
-        let ctrl = ctrl.clone().find(|c| c.bus == st.bus).or_else(|| ctrl.clone().next()).map(|c| c.name.clone());
+        let ctrl = ctrl.clone().find(|c| c.bus == st.bus).or_else(|| ctrl.clone().next()).map(|c| c.id);
         prj.plc.stations[i].controller = ctrl.unwrap_or_default();
+        prj.plc.stations[i].controller_name.clear();
     }
 
     // Cards without (existing) station go to the first controller.
-    let first = prj.plc.stations.iter().find(|s| s.kind == StationKind::Controller).map(|s| s.name.clone()).unwrap_or_default();
+    let first = prj.plc.stations.iter().find(|s| s.kind == StationKind::Controller).map(|s| s.id).unwrap_or_default();
     for card in &cards {
         let data = prj.plc_cards.entry(card.clone()).or_default();
-        if !prj.plc.stations.iter().any(|s| s.name == data.station) {
-            data.station = first.clone();
+        if !prj.plc.stations.iter().any(|s| s.id == data.station) {
+            data.station = first;
+            data.station_name.clear();
             res.assigned += 1;
         }
     }
@@ -494,7 +493,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
     let stations = prj.plc.stations.clone();
     for st in &stations {
         let first_slot = head_slot(st) + 1;
-        let mut list: Vec<String> = prj.plc_cards.iter().filter(|(_, c)| c.station == st.name).map(|(t, _)| t.clone()).collect();
+        let mut list: Vec<String> = prj.plc_cards.iter().filter(|(_, c)| c.station == st.id).map(|(t, _)| t.clone()).collect();
         list.sort_by(|a, b| {
             let key = |t: &str| parse_num(&prj.plc_cards[t].slot).unwrap_or(u32::MAX);
             key(a).cmp(&key(b)).then_with(|| natural_cmp(a, b))
@@ -515,7 +514,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
     let mut next: HashMap<String, (u32, u32)> = HashMap::new();
     for st in order {
         let dom = domain(prj, st);
-        for m in modules(prj, &st.name) {
+        for m in modules(prj, st.id) {
             let (ni, no) = next.entry(dom.clone()).or_insert((0, 0));
             let c = prj.plc_cards.get_mut(&m.card).unwrap();
             let (ib, ob) = (m.input_bytes, m.output_bytes);
@@ -571,7 +570,7 @@ pub fn auto_configure(prj: &mut Project, cables: bool) -> AutoResult {
             let (pa, pb) = (ports(prj, &a), ports(prj, &b));
             let out = pa.get(1).or(pa.first()).map(|p| p.name.clone()).unwrap_or_default();
             let inp = pb.first().map(|p| p.name.clone()).unwrap_or_default();
-            prj.plc.connections.push(BusConnection { bus: net.id, a: PortRef::new(&a.name, &out), b: PortRef::new(&b.name, &inp), ..Default::default() });
+            prj.plc.connections.push(BusConnection { bus: net.id, a: PortRef::new(a.id, &out), b: PortRef::new(b.id, &inp), ..Default::default() });
             res.connections += 1;
         }
     }
@@ -607,17 +606,20 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         } else if st.bus != 0 && hw.bus(st.bus).is_none() {
             v.push(crate::issue!(Severity::Error, None, "Station {}: bus system {} does not exist", st.name, st.bus));
         }
-        if st.kind == StationKind::IoDevice && hw.station(&st.controller).is_none() {
+        // A controller named by an older file that no station has is no controller either.
+        if st.kind == StationKind::IoDevice && hw.station_by_id(st.controller).is_none() {
             v.push(crate::issue!(Severity::Warning, None, "Remote I/O {} has no controller", st.name));
         }
     }
     for card in crate::plc::cards(prj) {
-        if !hw.stations.is_empty() && prj.plc_cards.get(&card).is_none_or(|d| d.station.is_empty()) {
+        if !hw.stations.is_empty() && prj.plc_cards.get(&card).is_none_or(|d| d.station == 0 && d.station_name.is_empty()) {
             v.push(crate::issue!(Severity::Warning, None, "PLC card {} is not assigned to a station", card));
         }
     }
     for (card, data) in &prj.plc_cards {
-        if !data.station.is_empty() && hw.station(&data.station).is_none() {
+        if !data.station_name.is_empty() {
+            v.push(crate::issue!(Severity::Error, None, "PLC card {}: station {} does not exist", card, data.station_name));
+        } else if data.station != 0 && hw.station_by_id(data.station).is_none() {
             v.push(crate::issue!(Severity::Error, None, "PLC card {}: station {} does not exist", card, data.station));
         }
     }
@@ -626,7 +628,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     type Ranges = Vec<(String, (u32, u32), (u32, u32))>;
     let mut ranges: BTreeMap<String, Ranges> = BTreeMap::new();
     for st in &hw.stations {
-        let mods = modules(prj, &st.name);
+        let mods = modules(prj, st.id);
         for (i, a) in mods.iter().enumerate() {
             if let Some(b) = mods[i + 1..].iter().find(|b| (b.rack, b.slot) == (a.rack, a.slot)) {
                 v.push(crate::issue!(Severity::Error, None, "{}: slot {} of rack {} is used by {} and {}", st.name, a.slot, a.rack, a.card, b.card));
@@ -666,7 +668,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         }
         let linked = hw.connections.iter().any(|c| c.bus == net.id);
         for st in &members {
-            if linked && !hw.connections.iter().any(|c| c.a.station == st.name || c.b.station == st.name) {
+            if linked && !hw.connections.iter().any(|c| c.a.station == st.id || c.b.station == st.id) {
                 v.push(crate::issue!(Severity::Warning, None, "Station {} is not connected to bus {}", st.name, net.name));
             }
         }
@@ -679,7 +681,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         if !c.cable.is_empty() {
             *cable_use.entry(c.cable.as_str()).or_default() += 1;
             match prj.cable(&c.cable) {
-                None => v.push(crate::issue!(Severity::Warning, None, "Bus connection {} - {}: cable {} does not exist", c.a, c.b, c.cable)),
+                None => v.push(crate::issue!(Severity::Warning, None, "Bus connection {} - {}: cable {} does not exist", hw.port_text(&c.a), hw.port_text(&c.b), c.cable)),
                 Some(cable) => {
                     if let (Some(cb), Some(b)) = (cable.bus, bus) {
                         if cb != b {
@@ -693,8 +695,8 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             let e = seen.entry(p).or_insert((0, 1));
             e.0 += 1;
             e.1 = e.1.max(bus.map(|b| b.cables_per_port()).unwrap_or(1));
-            let Some(st) = hw.station(&p.station) else {
-                v.push(crate::issue!(Severity::Error, None, "Bus connection to {}: the station does not exist", p));
+            let Some(st) = hw.station_by_id(p.station).filter(|_| p.station_name.is_empty()) else {
+                v.push(crate::issue!(Severity::Error, None, "Bus connection to {}: the station does not exist", hw.port_text(p)));
                 continue;
             };
             let list = ports(prj, st);
@@ -711,6 +713,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut full: Vec<(&&PortRef, &(usize, usize))> = seen.iter().filter(|(_, (n, limit))| n > limit).collect();
     full.sort();
     for (p, (_, limit)) in full {
+        let p = hw.port_text(p);
         v.push(err(if *limit > 1 { tr_fmt!("Port {} has more than {} cables", p, limit) } else { tr_fmt!("Port {} is connected more than once", p) }));
     }
     for (cable, n) in cable_use.into_iter().filter(|(_, n)| *n > 1) {
@@ -721,41 +724,24 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
 
 /// Behaviour of [`Hardware`] that needs more than the model.
 pub trait HardwareExt {
-    /// Renames a station everywhere (the cards of `cards`, controllers, connections).
-    fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str);
-
-    /// Removes a station; its cards of `cards` become unassigned, its connections are removed.
+    /// Removes a station; its cards of `cards` become unassigned, its remote I/O loses its
+    /// controller, its connections are removed.
     fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str);
 }
 
 impl HardwareExt for Hardware {
-    fn rename_station(&mut self, cards: &mut ByDevice<PlcCard>, old: &str, new: &str) {
-        if old == new || old.is_empty() {
+    fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
+        let id = self.station_id(name);
+        self.stations.retain(|s| s.name != name);
+        if id == 0 {
             return;
         }
-        for st in &mut self.stations {
-            if st.name == old {
-                st.name = new.to_string();
-            }
-            if st.controller == old {
-                st.controller = new.to_string();
-            }
+        for c in cards.values_mut().filter(|c| c.station == id) {
+            c.station = 0;
         }
-        for c in cards.values_mut().filter(|c| c.station == old) {
-            c.station = new.to_string();
+        for st in self.stations.iter_mut().filter(|s| s.controller == id) {
+            st.controller = 0;
         }
-        for p in self.connections.iter_mut().flat_map(|c| [&mut c.a, &mut c.b]) {
-            if p.station == old {
-                p.station = new.to_string();
-            }
-        }
-    }
-
-    fn remove_station(&mut self, cards: &mut ByDevice<PlcCard>, name: &str) {
-        self.stations.retain(|s| s.name != name);
-        for c in cards.values_mut().filter(|c| c.station == name) {
-            c.station.clear();
-        }
-        self.connections.retain(|c| c.a.station != name && c.b.station != name);
+        self.connections.retain(|c| c.a.station != id && c.b.station != id);
     }
 }

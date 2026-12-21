@@ -9,7 +9,7 @@ use crate::netlist::Netlist;
 use crate::plc_hw::{self, BusKind, BusSystem, DescPort, DeviceDescription, ModuleKind, PortRef, Scheme, Station, StationKind};
 use crate::xml::{self, Element, Writer};
 use openecraft_core::interchange::{Action, FieldChange, Kind, Matched, Proposal, Row};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap};
 
 /// The system of the foreign keys of AutomationML: the IDs of the elements of the file.
 pub const SYSTEM: &str = "automationml";
@@ -99,13 +99,14 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
         w.open("InternalElement", &[("ID", &guid(&st.name)), ("Name", &st.name)]);
         attribute(&mut w, "StationKind", "xs:string", st.kind.key());
         attribute(&mut w, "AddressScheme", "xs:string", st.scheme.key());
-        if !st.controller.is_empty() {
-            attribute(&mut w, "Controller", "xs:string", &st.controller);
+        let controller = hw.controller_name(st);
+        if !controller.is_empty() {
+            attribute(&mut w, "Controller", "xs:string", controller);
         }
         if !st.comment.is_empty() {
             attribute(&mut w, "Comment", "xs:string", &st.comment);
         }
-        let modules = plc_hw::modules(prj, &st.name);
+        let modules = plc_hw::modules(prj, st.id);
         let mut racks: BTreeSet<u32> = modules.iter().map(|m| m.rack).collect();
         racks.insert(0);
         for rack in racks {
@@ -197,7 +198,7 @@ pub fn export(prj: &Project, nl: &Netlist) -> String {
             w.empty("InternalLink", &[("Name", &format!("{} - {}", st.name, net.name)), ("RefPartnerSideA", &a), ("RefPartnerSideB", &subnet_node)]);
         }
         for (i, c) in hw.connections.iter().filter(|c| c.bus == net.id).enumerate() {
-            let side = |p: &PortRef| hw.station(&p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
+            let side = |p: &PortRef| hw.station_by_id(p.station).map(|s| format!("{}:{}", iface_id(s), p.port)).unwrap_or_default();
             let name = if c.cable.is_empty() { format!("Link_{}", i + 1) } else { c.cable.clone() };
             w.empty("InternalLink", &[("Name", &name), ("RefPartnerSideA", &side(&c.a)), ("RefPartnerSideB", &side(&c.b))]);
         }
@@ -394,7 +395,7 @@ impl Parsed {
                         name: name.clone(),
                         kind: value(item, "StationKind").and_then(|k| StationKind::parse(&k)).unwrap_or_default(),
                         scheme: value(item, "AddressScheme").and_then(|k| Scheme::parse(&k)).unwrap_or_default(),
-                        controller: value(item, "Controller").unwrap_or_default(),
+                        controller_name: value(item, "Controller").unwrap_or_default(),
                         comment: value(item, "Comment").unwrap_or_default(),
                         ..Default::default()
                     };
@@ -484,7 +485,7 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
             (Some(End::Port(sa, pa)), Some(End::Port(sb, pb))) => {
                 let cable = if name.starts_with("Link") { String::new() } else { name.clone() };
-                connections.push((PortRef::new(&sa, &pa), PortRef::new(&sb, &pb), cable));
+                connections.push((PortRef::named(&sa, &pa), PortRef::named(&sb, &pb), cable));
             }
             _ => {}
         }
@@ -511,10 +512,14 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
         }
         st.device = d.id;
     }
+    // A station of the project keeps its ID, a new one gets one.
     for st in stations {
         match prj.plc.stations.iter_mut().find(|s| s.name == st.name) {
-            Some(s) => *s = st,
-            None => prj.plc.stations.push(st),
+            Some(s) => *s = Station { id: s.id, ..st },
+            None => {
+                let id = prj.new_id();
+                prj.plc.stations.push(Station { id, ..st });
+            }
         }
     }
     // A bus system of the project keeps its ID, a new one gets one; the stations take them by name.
@@ -529,10 +534,11 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             }
         }
     }
-    let ids: BTreeMap<String, u64> = prj.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
-    prj.plc.resolve_bus_names(|name| ids.get(name).copied());
+    prj.plc.resolve_own_names();
+    let ids = prj.plc.station_ids();
     for (a, b, cable) in connections {
-        if plc_hw::connect(prj, a, b, &cable).is_ok() {
+        let by_id = |p: PortRef| PortRef::new(ids.get(&p.station_name).copied().unwrap_or(0), &p.port);
+        if plc_hw::connect(prj, by_id(a), by_id(b), &cable).is_ok() {
             res.connections += 1;
         }
     }
@@ -591,8 +597,10 @@ pub fn import(prj: &mut Project, text: &str) -> Result<ImportResult, String> {
             d
         });
         let from_parts = plc_hw::description_of(prj, tag).map(|d| d.order_number);
+        let station = prj.plc.station_id(station);
         let c = prj.plc_cards.entry(tag.clone()).or_default();
-        c.station = station.clone();
+        c.station = station;
+        c.station_name.clear();
         c.rack = rack.to_string();
         c.slot = slot.to_string();
         match (ri, ro) {

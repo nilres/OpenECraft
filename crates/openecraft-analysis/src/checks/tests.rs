@@ -644,8 +644,9 @@ fn the_plc_hardware_check_follows_a_plc_card_placed_on_a_page() {
     // With a station, a PLC card on a page that is assigned to none is reported: the pages are read.
     let check = builtin().into_iter().find(|c| c.name == "plc_hardware").unwrap();
     let mut prj = demo_project();
-    prj.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ZZ-PLC".into(), ..Default::default() });
-    prj.plc_cards.values_mut().for_each(|c| c.station = "ZZ-PLC".into());
+    let id = prj.new_id();
+    prj.plc.stations.push(openecraft_core::model::plc_hw::Station { id, name: "ZZ-PLC".into(), ..Default::default() });
+    prj.plc_cards.values_mut().for_each(|c| c.station = id);
     let mut cache = openecraft_core::analysis::QueryDb::default();
     let first = ask(&mut cache, &check, &prj);
     let ran = cache.checks_mut().recomputed();

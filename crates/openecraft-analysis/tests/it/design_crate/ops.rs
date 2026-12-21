@@ -1145,17 +1145,19 @@ fn a_pasted_plc_point_brings_its_card_or_takes_a_free_address_on_it() {
     let mut src = Project::default();
     place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
     place(&mut src, 2, "plc_in", "-A1", "I4.1", None);
-    let card = PlcCard { start_byte: 4, rack: "0".into(), slot: "1".into(), station: "ST1".into(), ..Default::default() };
+    let card = PlcCard { start_byte: 4, rack: "0".into(), slot: "1".into(), station: 5, ..Default::default() };
     src.plc_cards.insert("-A1".into(), card.clone());
-    src.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
-    src.plc.stations.push(openecraft_core::model::plc_hw::Station { name: "ST2".into(), ..Default::default() });
+    src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 5, name: "ST1".into(), tag: "-A0".into(), ..Default::default() });
+    src.plc.stations.push(openecraft_core::model::plc_hw::Station { id: 6, name: "ST2".into(), ..Default::default() });
     let clip = copy_all(&src);
     assert_eq!(clip.plc_stations.len(), 1);
 
     let mut prj = Project::default();
     paste(&mut prj, 0, &clip, p(20., 40.));
-    assert_eq!(prj.plc_cards["-A1"], card);
-    assert_eq!(prj.plc.stations, clip.plc_stations);
+    // The IDs are each project's own: compared by name.
+    assert_eq!(prj.plc.card_named(&prj.plc_cards["-A1"]), src.plc.card_named(&card));
+    assert_eq!(prj.plc.by_name().stations, clip.plc_stations);
+    assert_ne!(prj.plc.stations[0].id, 0, "the station gets an ID of the target");
     assert_eq!(labels_of(&prj, "-A1"), ["I4.0", "I4.1"]);
     // The card is there now: the second insert takes its next free addresses.
     prj.plc_cards.get_mut("-A1").unwrap().description = "Local".into();
@@ -1172,9 +1174,9 @@ fn a_pasted_station_is_on_the_bus_system_of_its_name_in_the_target() {
     use openecraft_core::model::plc_hw::{BusSystem, Station};
     let mut src = Project::default();
     place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
-    src.plc_cards.insert("-A1".into(), PlcCard { station: "ST1".into(), ..Default::default() });
+    src.plc_cards.insert("-A1".into(), PlcCard { station: 3, ..Default::default() });
     src.plc.networks.push(BusSystem { id: 7, name: "PN1".into(), ..Default::default() });
-    src.plc.stations.push(Station { name: "ST1".into(), bus: 7, ..Default::default() });
+    src.plc.stations.push(Station { id: 3, name: "ST1".into(), bus: 7, ..Default::default() });
     let clip = copy_all(&src);
     assert_eq!((clip.plc_stations[0].bus, clip.plc_stations[0].network_name.as_str()), (0, "PN1"), "the clip names the bus system");
 
@@ -1189,6 +1191,26 @@ fn a_pasted_station_is_on_the_bus_system_of_its_name_in_the_target() {
     paste(&mut prj, 0, &clip, p(20., 40.));
     let st = prj.plc.station("ST1").unwrap();
     assert_eq!((st.bus, st.network_name.as_str()), (0, "PN1"));
+}
+
+/// The clip names the station of a card: pasted into another project, the card is on that
+/// project's station of the name, never on the one that has the source's ID there.
+#[test]
+fn a_pasted_card_is_on_the_station_of_its_name_in_the_target() {
+    use openecraft_core::model::plc_hw::Station;
+    let mut src = Project::default();
+    place(&mut src, 1, "plc_in", "-A1", "I4.0", None);
+    src.plc_cards.insert("-A1".into(), PlcCard { station: 3, ..Default::default() });
+    src.plc.stations.push(Station { id: 3, name: "ST1".into(), ..Default::default() });
+    let clip = copy_all(&src);
+    assert_eq!((clip.plc_cards["-A1"].station, clip.plc_cards["-A1"].station_name.as_str()), (0, "ST1"), "the clip names the station");
+
+    let mut prj = Project::default();
+    prj.plc.stations.push(Station { id: 3, name: "OTHER".into(), ..Default::default() });
+    prj.plc.stations.push(Station { id: 9, name: "ST1".into(), ..Default::default() });
+    paste(&mut prj, 0, &clip, p(20., 40.));
+    assert_eq!((prj.plc_cards["-A1"].station, prj.plc_cards["-A1"].station_name.as_str()), (9, ""));
+    assert_eq!(prj.plc.stations.len(), 2, "no station comes along");
 }
 
 #[test]

@@ -138,14 +138,16 @@ pub const REGIONS_FORMAT: FileFormat = FileFormat::counted(10);
 /// they refuse the file. Settings of device tags of their own
 /// ([`allocation::DeviceTags`]) need it too: their formats are expressions of the format language,
 /// which those builds cannot read. A project without them is still written in
-/// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`].
+/// [`REGIONS_FORMAT`], [`STANDARDS_FORMAT`] or [`FORMAT`]. Since 2026.12.21 the PLC cards, remote
+/// I/O and bus connections refer to their station by its ID (roadmap 2.30 PR 2), which 0.1.7
+/// would read as unassigned: it refuses the file.
 ///
 /// The one place that names the format of the unreleased work: the format of the last release
 /// until a change needs a new one, which is named after the date of that change until its own
 /// release renames it after the release's date (`docs/releasing.md`). Development builds thus
 /// write a format every later release reads (as older, upgraded with a backup) and no earlier
 /// one does.
-pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 20);
+pub const NEWEST_FORMAT: FileFormat = FileFormat::dated(2026, 12, 21);
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared. The
 /// counter, and the drawn IDs the source of the pages on disk read after the open.
 #[derive(Clone, Debug, Default)]
@@ -2717,9 +2719,13 @@ pub struct PlcCard {
     pub slot: String,
     #[serde(skip_serializing_if = "stored_default")]
     pub description: String,
-    /// Station of the hardware configuration the card is plugged into.
-    #[serde(skip_serializing_if = "String::is_empty")]
-    pub station: String,
+    /// Hidden ID of the station of the hardware configuration the card is plugged into (0: none).
+    #[serde(rename = "station_id", skip_serializing_if = "is_zero")]
+    pub station: u64,
+    /// The station by name, as older files, clips and macros hold it: resolved to `station`
+    /// where a station has that name, otherwise kept and reported.
+    #[serde(rename = "station", skip_serializing_if = "String::is_empty")]
+    pub station_name: String,
     /// Device description (overrides the one from the parts).
     #[serde(skip_serializing_if = "String::is_empty")]
     pub device: String,
@@ -4129,8 +4135,9 @@ impl Project {
         // The builds before read device tag formats only in the syntax of #952 and would give plain tags.
         let tags = !self.device_tags.is_default();
         let coupled = self.plugs.values().any(|p| p.mate.is_some());
-        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1).
-        let buses = self.plc.stations.iter().any(|s| s.bus != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
+        // Older builds read the bus system of a station or connection only by name (roadmap 2.30 PR 1), and the
+        // station of a card, remote I/O or connection too (PR 2).
+        let buses = self.plc.stations.iter().any(|s| s.bus != 0 || s.id != 0) || self.plc.connections.iter().any(|c| c.bus != 0);
         let linked = self.strips.values().any(|d| !d.links.is_empty());
         // The builds before drop the IDs and links of refined planned devices: a renamed device would be generated again.
         let refined = self.preplanning.newest_format();
@@ -4208,7 +4215,7 @@ impl Project {
                     self.clients.add(crate::objectid::Client { number: 0, name: "local".into(), computer: String::new() });
                 }
                 self.sync_device_ids();
-                self.upgrade_bus_ids();
+                self.upgrade_plc_ids();
                 let floor = self.property_rows.next_prop_above((self.client as u32 + 1) << 16);
                 self.property_db.assign_ids_above(self.client, floor);
                 // Values of files before format 4, and of built-in quantities before #1211, become rows.
@@ -4245,25 +4252,37 @@ impl Project {
         }
     }
 
-    /// Gives the bus systems of older files their hidden IDs and resolves the names that stations
-    /// and connections refer to them by (roadmap 2.30 PR 1); a baseline takes the IDs of the
-    /// bus systems of the same name here, so that it still equals what it was taken of.
-    fn upgrade_bus_ids(&mut self) {
+    /// Gives the bus systems and stations of older files their hidden IDs and resolves the names
+    /// that stations, connections and cards refer to them by (roadmap 2.30 PR 1 and 2); a baseline
+    /// takes the IDs of the bus systems and stations of the same name here, so that it still equals
+    /// what it was taken of. Also for hardware built by name, as an import or a test builds it.
+    pub fn upgrade_plc_ids(&mut self) {
         for i in 0..self.plc.networks.len() {
             if self.plc.networks[i].id == 0 {
                 self.plc.networks[i].id = self.new_id();
             }
         }
+        for i in 0..self.plc.stations.len() {
+            if self.plc.stations[i].id == 0 {
+                self.plc.stations[i].id = self.new_id();
+            }
+        }
         let ids: BTreeMap<String, u64> = self.plc.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
-        self.plc.resolve_bus_names(|name| ids.get(name).copied());
+        let stations = self.plc.station_ids();
+        self.plc.resolve_own_names();
+        self.plc.resolve_cards(&mut self.plc_cards);
         let mut baselines = std::mem::take(&mut self.baselines);
-        for b in baselines.iter_mut().filter(|b| b.project.0.plc.networks.iter().any(|n| n.id == 0)) {
-            let hw = &mut std::sync::Arc::make_mut(&mut b.project.0).plc;
-            for n in hw.networks.iter_mut().filter(|n| n.id == 0) {
+        let old = |p: &Project| p.plc.networks.iter().any(|n| n.id == 0) || p.plc.stations.iter().any(|s| s.id == 0);
+        for b in baselines.iter_mut().filter(|b| old(&b.project.0)) {
+            let prj = std::sync::Arc::make_mut(&mut b.project.0);
+            for n in prj.plc.networks.iter_mut().filter(|n| n.id == 0) {
                 n.id = ids.get(&n.name).copied().unwrap_or_else(|| self.new_id());
             }
-            let own: BTreeMap<String, u64> = hw.networks.iter().map(|n| (n.name.clone(), n.id)).collect();
-            hw.resolve_bus_names(|name| own.get(name).copied());
+            for s in prj.plc.stations.iter_mut().filter(|s| s.id == 0) {
+                s.id = stations.get(&s.name).copied().unwrap_or_else(|| self.new_id());
+            }
+            prj.plc.resolve_own_names();
+            prj.plc.resolve_cards(&mut prj.plc_cards);
         }
         self.baselines = baselines;
     }

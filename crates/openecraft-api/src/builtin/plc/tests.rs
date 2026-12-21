@@ -65,6 +65,11 @@ fn hardware_is_configured_and_changed() {
     let cable = hw["connections"][0]["cable"].as_str().unwrap().to_string();
     let bus = hw["bus_cables"].as_array().unwrap().iter().find(|c| c["cable"] == cable.as_str()).unwrap();
     assert_eq!((bus["bus"].as_str(), bus["connections"].as_u64()), (Some("profinet"), Some(1)));
+    // Cards, remote I/O and connections refer to the station by ID: a rename changes only its name.
+    let hw = run(&mut s, "set_station", json!({ "name": "Main", "new_name": "CPU" })).unwrap();
+    assert_eq!((hw["stations"][1]["controller"].as_str(), hw["connections"][0]["a"].as_str()), (Some("CPU"), Some("CPU:X1 P2")));
+    assert_eq!(hw["stations"][0]["modules"][0]["card"], "-A1");
+    assert!(run(&mut s, "set_station", json!({ "name": "ET1", "controller": "NONE" })).unwrap_err().contains("No station"));
     // Stations and connections refer to the bus system by ID: a rename changes only its name.
     let hw = run(&mut s, "set_bus_system", json!({ "name": "BUS_1", "new_name": "PN/IE_1" })).unwrap();
     assert_eq!((hw["stations"][1]["network"].as_str(), hw["connections"][0]["network"].as_str()), (Some("PN/IE_1"), Some("PN/IE_1")));
@@ -117,6 +122,20 @@ fn a_bus_system_made_with_the_name_an_older_file_gave_takes_its_stations() {
     let hw = run(&mut s, "set_bus_system", json!({ "name": "PN1" })).unwrap();
     assert!(!missing(&hw), "{}", hw["problems"]);
     assert_eq!(hw["stations"][0]["network"], "PN1");
+}
+
+/// A card of an older file on a station that did not exist is on it once one of that name is made.
+#[test]
+fn a_station_made_with_the_name_an_older_file_gave_takes_its_cards() {
+    use openecraft_core::model::PlcCard;
+    let mut prj = Project::default();
+    prj.plc_cards.insert("-A1".into(), PlcCard { station_name: "PLC_1".into(), ..Default::default() });
+    let mut s = with_project(prj);
+    let missing = |hw: &Value| hw["problems"].as_array().unwrap().iter().any(|p| p.as_str().unwrap().contains("station PLC_1 does not exist"));
+    assert!(missing(&run(&mut s, "get_plc_hardware", json!({})).unwrap()));
+    let hw = run(&mut s, "set_station", json!({ "name": "PLC_1" })).unwrap();
+    assert!(!missing(&hw), "{}", hw["problems"]);
+    assert_eq!(hw["stations"][0]["modules"][0]["card"], "-A1");
 }
 
 #[test]
