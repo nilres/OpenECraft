@@ -174,6 +174,20 @@ fn an_edz_file_gives_the_required_accessories_and_the_variants_of_its_parts() {
 }
 
 #[test]
+fn the_files_of_a_package_belong_to_every_variant_of_its_part() {
+    let manifest = r#"<manifest><packages><package type="part" key="SIE.3RT2015" name="SIE.3RT2015"><items>
+        <item type="partxml" name="part" locator="SIE.3RT2015.part.xml"/>
+        <item type="picture" name="picturefile" locator="SIE\3RT2015.png"/>
+        </items></package></packages></manifest>"#;
+    let part = r#"<partsmanagement><part P_ARTICLE_PARTNR="SIE.3RT2015" P_ARTICLE_MANUFACTURER="SIE"><variant P_ARTICLE_VARIANT="1"/><variant P_ARTICLE_VARIANT="2"/></part></partsmanagement>"#;
+    let edz = read(&archive(&[("manifest.xml", manifest.as_bytes()), ("items/partxml/SIE.3RT2015.part.xml", part.as_bytes()), ("items/picture/SIE/3RT2015.png", b"PNG")])).unwrap();
+    let numbers: Vec<&str> = edz.parts.iter().map(|p| p.number.as_str()).collect();
+    assert_eq!(numbers, ["SIE.3RT2015", "SIE.3RT2015-V2"]);
+    let owners: Vec<&str> = edz.files.iter().map(|f| f.part.as_str()).collect();
+    assert_eq!(owners, ["SIE.3RT2015", "SIE.3RT2015-V2"], "the picture of the package is that of both variants");
+}
+
+#[test]
 fn archives_without_parts_and_other_files_are_refused() {
     assert!(read(&archive(&[("items/picture/logo.png", b"PNG")])).is_err());
     assert!(read(b"7z\xBC\xAF\x27\x1Cbroken").is_err());
