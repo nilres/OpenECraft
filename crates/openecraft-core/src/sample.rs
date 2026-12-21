@@ -180,6 +180,8 @@ pub const EXAMPLES: [Example; 19] = [
 /// The project with the hidden ids of its devices.
 fn synced(mut prj: Project) -> Project {
     prj.sync_device_ids();
+    // The values the builders wrote into the maps are rows, as a file read keeps them.
+    prj.move_values_to_rows();
     // In the format it is written in: part references need the newest (roadmap 2.22).
     prj.format = prj.format.max(prj.file_format());
     prj
@@ -453,6 +455,7 @@ pub fn demo_project() -> Project {
     add_door_harness(&mut prj);
     add_simulation(&mut prj);
     prj.sync_device_ids();
+    prj.move_values_to_rows();
     prj
 }
 

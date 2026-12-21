@@ -202,10 +202,10 @@ fn place_installation(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let tag = inst::add_device(prj, &breaker, part, ri, at, &opts)?;
         let mut out = placed_json(prj, &tag)?;
         let page = prj.pages.iter().find(|pg| prj.layout.installation_pages.contains(&pg.id) && pg.symbols.iter().any(|s| s.tag == tag)).map(|pg| pg.name.clone());
-        let cable = prj.cables.iter().find(|c| c.values.get("cable.target").is_some_and(|t| *t == tag));
+        let cable = prj.cables.iter().find(|c| c.own(prj, "cable.target").is_some_and(|t| t == tag));
         out["page"] = json!(page);
         out["cable"] = json!(cable.map(|c| c.tag.clone()));
-        out["from"] = json!(cable.and_then(|c| c.values.get("cable.source").cloned()));
+        out["from"] = json!(cable.and_then(|c| c.own(prj, "cable.source").map(|v| v.into_owned())));
         Ok(out)
     })
 }

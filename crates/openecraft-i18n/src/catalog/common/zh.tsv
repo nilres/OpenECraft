@@ -430,6 +430,8 @@ No cable {}	没有电缆 {}
 No circuit {}	没有回路 {}
 No circuits found	未找到回路
 No connection point {}	没有连接点 {}
+No connection {}	没有连接 {}
+No core {} on cable {}	电缆 {1} 上不存在芯线 {0}
 No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
 No escape route {}	没有疏散路线 {}
@@ -683,6 +685,7 @@ Required	要求
 Required illuminance	要求照度
 Required uniformity	要求均匀度
 Reserve	备用
+Reset filter	重置筛选
 Resistor	电阻器
 Resolution	分辨率
 Responsible for the content	内容管理人
@@ -787,6 +790,7 @@ Supply system	供电系统
 Swing frame	旋转框架
 Symbol	符号
 Symbol key	符号键
+Symbol: {}	符号：{}
 Symbolic address	符号地址
 Symbols	符号
 System	系统

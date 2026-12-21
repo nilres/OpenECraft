@@ -1,0 +1,48 @@
+{
+  "id": "f804415b415b753b85ec83d1c694567c",
+  "name": "LDV.4058075617964",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "LDV.4058075617964",
+  "item": {
+    "number": "LDV.4058075617964",
+    "type_number": "SF CIRC 350 V 18W 840 IP44",
+    "order_number": "4058075617964",
+    "manufacturer": "LEDVANCE",
+    "supplier": "",
+    "description": "LED ceiling light SURFACE CIRCULAR 350, 18 W, 1440 lm, 4000 K, IP44, round 350 mm, white, surface-mounted on ceilings or walls",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Installation devices",
+    "subgroup": "Luminaire",
+    "identifier": "EA",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "220 - 240 V AC",
+    "current": "",
+    "power": "18 W",
+    "tech_data": "Ceiling mounting: yes\nLuminous flux: 1440 lm\nColour temperature: 4000 K\nProtection: IP44 on ceilings, IP20 on walls\nImpact resistance: IK03\nProtection class: I\nDimmable: no\nEAN: 4058075617964",
+    "certificates": "",
+    "datasheet": "",
+    "width": 350,
+    "height": 350,
+    "depth": 115,
+    "weight": 0.41,
+    "mounting": "Ceiling",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "Signal",
+        "pins": "L N PE",
+        "description": ""
+      }
+    ],
+    "accessories": []
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "f12b6c443b18fc76be0bfc8ccf13ebd8",
+  "name": "GIRA.315000",
+  "format": 1,
+  "kind": "part",
+  "standard": "general",
+  "key": "GIRA.315000",
+  "item": {
+    "number": "GIRA.315000",
+    "type_number": "3150 00",
+    "order_number": "315000",
+    "manufacturer": "Gira",
+    "supplier": "",
+    "description": "Rocker push button insert NO 10 A 250 V with N terminal, flush-mounted",
+    "note": "",
+    "top_group": "Electrical",
+    "group": "Sensors, switches, pushbuttons",
+    "subgroup": "Push button",
+    "identifier": "SF",
+    "price": 0,
+    "currency": "EUR",
+    "price_unit": 1,
+    "pack_quantity": 1,
+    "quantity_unit": "pcs",
+    "voltage": "250 V AC",
+    "current": "10 A",
+    "power": "",
+    "tech_data": "Mounting height: 1050 mm\nRockers: 1\nDesign: with rocker 0296 03 and frame 0211 03 (System 55)\nDimensions: with rocker and frame",
+    "certificates": "",
+    "datasheet": "",
+    "width": 81,
+    "height": 81,
+    "depth": 12,
+    "weight": 0.06,
+    "mounting": "Wall",
+    "mounting_data": {
+      "wall_mount": true
+    },
+    "functions": [
+      {
+        "kind": "PushbuttonNo",
+        "pins": "L 1",
+        "description": ""
+      }
+    ],
+    "accessories": [
+      "GIRA.029603",
+      "GIRA.021103"
+    ]
+  }
+}

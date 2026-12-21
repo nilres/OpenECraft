@@ -53,6 +53,7 @@ pub mod quality;
 mod shared;
 mod text;
 pub mod tidy;
+pub mod variant;
 pub mod vec3;
 pub mod xml;
 

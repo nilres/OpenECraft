@@ -41,7 +41,9 @@ the project it was given. A change that cannot be made one undo step (it does no
 project as last committed) is refused: the command fails and the project stays as it was. Commands of any plugin can
 run as a batch (the tool `batch`, `Plugins::run_batch`): one step for all of them, with the analysis,
 the report pages that follow and the writing of a project folder once at the end; when one fails
-the whole batch is taken back and the error names its step, counted from 0.
+the whole batch is taken back and the error names its step, counted from 0. With `dry_run`
+(`output::preview_batch`) the commands run on a copy with a history of its own: the project and
+its history stay as they were, and the answer lists the changes of every object (`changes`).
 
 A Rust plugin can register a command with `reg.command_ctx(name, help, params, body)`
 instead of `reg.command(…)`: the body gets a `Ctx` (`project`, `set`, `create`,
@@ -74,7 +76,7 @@ blocks, project management). An area lists its commands in a `CTX_COMMANDS` tabl
 `CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The tools a front end with an open
 project runs itself, since they need its undo history, its file or the machine (`undo`, `redo`,
-`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`), are defined once in
+`project_info`, `set_project_info`, `assign_part`, `add_title_block_image`, `batch`, `run_code`), are defined once in
 `openecraft_api::output::HOSTED`, and what they change in the project is shared; the MCP server
 and the AI assistant of the editor run them on the open project, each change one undo step there, and its
 `find_tools` and `describe_tool` name the tools of the headless server it leaves out, with why. The project checks themselves are registry
@@ -416,6 +418,8 @@ The jumpers of a strip are links between its terminals, `strips[].links` (roadma
 
 A revision keeps the whole project of its release in `revisions[].project` (without revisions and review), and a state of the project kept by hand is a revision with the `state` `checkpoint`, which locks no pages and takes no revision index (#1178). `baselines` is gone: a project a plugin answers with `baselines` has them turned into revisions. `API_VERSION` stays 2.
 
+Property values are SI (#1211): the built-in numbers with a unit (`device.rated_power` in kW, lengths in mm, times in ms, temperatures in °C …) are quantities, kept in `property_rows` in the SI unit of their group and no longer in the `values` of their object. `get_properties` gives `value` in SI (`"5500"` for 5.5 kW) and `unit`, that SI unit (`"W"`; `null` for a property that is no quantity); `display` stays in the unit of the property (`"5.5 kW"`). `set_properties`, `set_project_defaults` and the `values` of a region take a number in SI or a number with a unit (`"5.5 kW"`). Every other stored built-in value is a row of `property_rows` too (#1211, step a2) and no longer an entry of `values`: numbers and yes / no values typed, other values and a text that does not read as its type (`"007"`) as text. Only the values the model reads without the project stay in `values` (`page.explicit_wire_junctions`, `page.use_drawn_wire_targets`, `page.cable_per_connection`, `function.cable`, `function.connection_scope`, `function.unused_pins`, `function.plc_*`). `API_VERSION` stays 2.
+
 Every page of `project` has a `kind`: `"Schematic"`, `"Cover"`, `"Overview"`,
 `"Graphic"` or `"Document"`, and for a page that shows something of the project, what
 it shows: `{"Report": "terminal_diagram"}` (a report by its name in `list_reports`,
@@ -685,6 +689,14 @@ is reported by `orphan_definition_point`. Planning the same connection again
 changes its point; a planned point whose connection is drawn is reported by
 `conflicting_definition_points`. Automatic numbering does not give its number to
 another connection.
+The cores of a cable carry connections by key (roadmap 2.29): `assign_core` (`cable`, `core`,
+`connection` as the `key` of `list_connections`; without it the core is freed) refuses a
+connection another core carries, `set_core_spare` marks a spare core, `add_shield` (`extent`
+`all`, `group` with the `cores` it covers, or `external`) and `remove_shield` edit the shields,
+and `list_cable_cores` lists cores and shields with their IDs. A pasted cable carries no
+connection. The check `cable_cores` reports a core whose connection is not drawn, a connection
+carried by two cores, and data or a group shield on a core the cable does not have. Wires keep
+their `cable` and `core` until the cores are read instead.
 The number of a connection is on its definition points (placed points first: on a
 connection between two connection points the one nearer its source along the wires, else
 the lowest ID), never on its wires; the check `conflicting_definition_points` reports a
@@ -761,7 +773,21 @@ Every `PartRef` is a row of its device with an `id` of its own (roadmap 2.22), a
 when the project syncs its ids, with its role from the part data. `list_devices` gives
 `id` and `role` for every row. `replace_device_part` gives a row another part and keeps
 its id; `remove_device_part` removes a row with its accessories. A project with part
-references is written in the newest file format.
+references is written in the newest file format. A part's `required_accessories` (a
+subset of its `accessories`) come with it: `select_part` adds those its main row lacks as
+accessory rows of it, unless the setting `project.skip_required_accessories` is on, and
+lists them as `accessories`; `add_accessories` adds those a device still lacks; the check
+`required_accessories` reports a part without one. `replace_part` and `replace_device_part`
+add those of the new part in the same way.
+
+A function keeps the function template it was paired with: `template` of its symbol, the
+template's number among the templates of the device's parts (from 1; 0 or missing is none).
+The pairing takes it before the connection point designations, and `select_part` sets it on
+the functions it pairs. `open_templates` lists the templates no function fills, each with its
+`template` number; `unpaired_functions` lists the functions no template provides;
+`place_open_template` places a function from an open template (without `template` the first
+one) at `page`, `x` and `y`, with the template's designations, and sets its `template`. A
+project with such a function is written in the newest file format.
 
 `Enclosure.device_tag` binds a physical body to its primary device assignment, like
 the `tag` on a structural panel item. Their primary automatic article is counted by
@@ -1153,7 +1179,7 @@ Plug counterparts (roadmap 2.21): a row of `project.plugs` may have `mate`, the 
 
 Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards hold items is written in file format 9, one without in format 8. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
-The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame the pages use would no longer be found. Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` and `import_plot_styles`; `list_page_templates` gives `standard` (the standard a template comes from) and counts a template as `builtin` only while no standard has it; `parts_company_forms` leaves out the plot frames a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames of the pages taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
+The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_library_master` (`folder`; empty takes it back) sets the master library of General, a folder of the company that `sync_library` takes as its `source` when none is named and the editor compares with when the project is opened (`masters` of `list_standards`). `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame the pages use would no longer be found. Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` and `import_plot_styles`; `list_page_templates` gives `standard` (the standard a template comes from) and counts a template as `builtin` only while no standard has it; `parts_company_forms` leaves out the plot frames a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames of the pages taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
 
 ### Library item hashes
 
@@ -1162,6 +1188,13 @@ The built-in plugin `standards` has the commands `list_standards`, `set_standard
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
 `kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`, `labeling_scheme`, `page_type`, `report_definition`, `check_scheme`, `view_definition`, `revision_style`; another name is an error that
 lists these.
+
+`pin_library_revision` (`kind`, `key`; `unpin` takes it back) pins a library item at the
+project's revision: `sync_library` and the *Synchronize library* dialog list it with the case
+`pinned` and neither replace nor remove it, also when the source is newer, and a `take` of it is
+refused. The pins are kept in `standards.revision_pins` (by kind, the IDs of the items, so that a
+pin follows a rename); `list_library_items` gives them as `revision_pins`. `unpin` also takes such an ID as `key`: the
+pin of an item that is gone is found by no key.
 
 The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
 `item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8

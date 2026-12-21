@@ -483,6 +483,10 @@ pub struct Part {
     pub picture: String,
     /// Part numbers of accessories.
     pub accessories: Vec<String>,
+    /// The accessories the part does not work without (roadmap 2.22): selecting the part for a
+    /// device adds them, and a check reports a device that lacks one.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub required_accessories: Vec<String>,
     /// The part is an accessory: it only works attached to one of the parts it fits
     /// (see [`crate::accessory`]).
     #[serde(skip_serializing_if = "std::ops::Not::not")]
@@ -523,6 +527,10 @@ pub struct Part {
     /// Part number of the part replacing this one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub successor: String,
+    /// The part this one is a variant of (roadmap 2.22): it stores only what differs and takes
+    /// every field left at its default from the base ([`crate::variant::resolve`]).
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub variant_of: String,
     /// Files stored on the parts server (datasheets, images, models, macros).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub attachments: Vec<Attachment>,
@@ -623,6 +631,7 @@ impl Default for Part {
             eplan_variants: Vec::new(),
             picture: String::new(),
             accessories: Vec::new(),
+            required_accessories: Vec::new(),
             accessory: false,
             accessory_mount: AccessoryMount::Auto,
             fits: Vec::new(),
@@ -634,6 +643,7 @@ impl Default for Part {
             catalog: String::new(),
             lifecycle: Lifecycle::Active,
             successor: String::new(),
+            variant_of: String::new(),
             attachments: Vec::new(),
             revision: 0,
             modified: 0,

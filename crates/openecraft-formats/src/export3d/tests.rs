@@ -270,7 +270,7 @@ fn a_part_models_colours_are_exported_to_gltf() {
     let (grey, green) = ([128, 128, 128], [0, 160, 60]);
     let mut prj = demo_project();
     let it = prj.layout.enclosures[0].items.iter().find(|i| i.kind == ItemKind::Device && !i.part.is_empty() && !i.tag.is_empty() && panel::device_mesh(&prj, i).is_some()).unwrap().clone();
-    let mut part = panel::part_by_number(&prj, &it.part).cloned().unwrap_or_default();
+    let mut part = panel::part_by_number(&prj, &it.part).map(std::borrow::Cow::into_owned).unwrap_or_default();
     part.number = it.part.clone();
     let mut mesh = openecraft_core::parts::Mesh3d::default();
     for (color, tris) in [(grey, box_triangles([0.0, 0.0, 0.0], [10.0, 10.0, 8.0])), (green, box_triangles([2.0, 2.0, 8.0], [8.0, 8.0, 10.0]))] {

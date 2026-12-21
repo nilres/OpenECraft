@@ -799,18 +799,29 @@ pub fn part_editor(ui: &mut egui::Ui, part: &mut Part, state: &mut EditorState, 
             ui.weak(tr("Accessories only work together with the parts they fit. A part lists its accessories, an accessory the parts it fits; either side is enough."));
             ui.add_space(4.0);
             ui.label(RichText::new(tr("Accessories of this part")).strong());
-            let mut remove = None;
+            let (mut remove, mut toggle) = (None, None);
             for (i, a) in part.accessories.iter().enumerate() {
                 ui.horizontal(|ui| {
                     let known = all_numbers.contains(a);
                     ui.label(RichText::new(a).monospace().color(if known { ui.visuals().text_color() } else { Color32::from_rgb(220, 60, 60) }));
+                    let mut required = part.required_accessories.contains(a);
+                    if ui.checkbox(&mut required, tr("Required")).on_hover_text(tr("The part does not work without it: selecting the part for a device adds it, and the project check reports a device that lacks it")).changed() {
+                        toggle = Some(a.clone());
+                    }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
             }
+            if let Some(a) = toggle {
+                match part.required_accessories.iter().position(|r| *r == a) {
+                    Some(i) => drop(part.required_accessories.remove(i)),
+                    None => part.required_accessories.push(a),
+                }
+            }
             if let Some(i) = remove {
-                part.accessories.remove(i);
+                let gone = part.accessories.remove(i);
+                part.required_accessories.retain(|r| *r != gone);
             }
             let mut add = None;
             egui::ComboBox::from_id_salt("acc").selected_text(tr("➕ Add accessory")).width(240.0).show_ui(ui, |ui| {
@@ -944,6 +955,19 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
             });
         });
         ui.end_row();
+        // Roadmap 2.22: a variant stores only what differs from its base.
+        ui.label(tr("Variant of")).on_hover_text(tr("The base part: the fields this part leaves empty take its values"));
+        ui.horizontal(|ui| {
+            ui.add(egui::TextEdit::singleline(&mut part.variant_of).desired_width(200.0).font(egui::TextStyle::Monospace));
+            egui::ComboBox::from_id_salt("variant").selected_text("…").width(24.0).height(320.0).show_ui(ui, |ui| {
+                for n in all_numbers.iter().filter(|n| **n != part.number) {
+                    if ui.selectable_label(part.variant_of == *n, n).clicked() {
+                        part.variant_of = n.clone();
+                    }
+                }
+            });
+        });
+        ui.end_row();
         let c = productgroups::classify(part);
         ui.label(tr("EPLAN numbers"));
         ui.label(tr_fmt!("Top group {}, product group {}, subgroup {}", c.top_group, c.group, c.subgroup))
@@ -957,6 +981,9 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
     });
     if !part.successor.is_empty() && !all_numbers.contains(&part.successor) {
         ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The successor is not in this parts list"));
+    }
+    if !part.variant_of.is_empty() && !all_numbers.contains(&part.variant_of) {
+        ui.colored_label(Color32::from_rgb(220, 140, 40), tr("The base part is not in this parts list"));
     }
     if !part.attachments.is_empty() {
         ui.add_space(8.0);

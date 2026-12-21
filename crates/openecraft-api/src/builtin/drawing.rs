@@ -265,6 +265,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|p| copy_symbol_to_project(p, a)),
     },
     CtxSpec {
+        name: "copy_symbol_for_all",
+        help: tr_const!("Copies a symbol into the symbols of the project and draws all its placements with the copy, so that a change of the copy shows on them; placements on released pages stay as they are"),
+        params: &[param("symbol", Kind::Str, tr_const!("Symbol key from list_symbols")), optional("name", Kind::Str, tr_const!("Name of the copy"))],
+        run: |c, a| c.edit(|p| copy_symbol_for_all(p, a)),
+    },
+    CtxSpec {
         name: "place_part",
         help: tr_const!("Places a part on a page: the symbol of its main function with its connection point designations, as a new device the part is assigned to (project parts and the example catalog)"),
         params: &[
@@ -1216,7 +1222,7 @@ fn entered_tag(prj: &Project, page: usize, pos: P, a: &Args) -> Result<Option<St
     Ok(Some(openecraft_core::structure::complete_at(&prj.pages[page], pos, tag.trim())))
 }
 
-fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
+pub(super) fn place_symbol(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let symbols = prj.symbol_table();
     let i = editable(prj, a.req("page"))?;
     let def = symbol_def(prj, a.req("symbol"))?;
@@ -1409,6 +1415,13 @@ fn copy_symbol_to_project(prj: &mut Project, a: &Args) -> Result<Value, String> 
     let ids = a.ids("ids");
     let key = ops::copy_symbol_to_project(prj, i, &ids)?;
     Ok(json!({ "symbol": key, "ids": ids }))
+}
+
+fn copy_symbol_for_all(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let key = a.req("symbol");
+    symbol_def(prj, key)?;
+    let done = ops::copy_symbol_for_all(prj, key, a.str("name").unwrap_or_default(), &BTreeSet::new())?;
+    Ok(json!({ "symbol": done.key, "drawn": done.drawn, "left_on_released_pages": done.locked }))
 }
 
 fn merge_symbol_definitions(prj:&mut Project,a:&Args)->Result<Value,String> {
