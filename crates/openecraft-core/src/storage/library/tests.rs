@@ -1023,6 +1023,7 @@ fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
     without.library_ids.remove("check_scheme");
     without.library_ids.remove("view_definition");
     without.library_ids.remove("revision_style");
+    without.library_ids.remove("revision_index_scheme");
     assert!(read == without);
     let mut new = storage::split(&read).unwrap();
     extract(&mut new).unwrap();
